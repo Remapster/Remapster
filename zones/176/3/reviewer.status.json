@@ -92,6 +92,111 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #855",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "1051119a6bf4460c785be8af1ec3711d14b9e494",
+      "drawing.svg": "b7f1c005c4a3bb77fbb02a8fc1480ac27b5e0096",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a140d236900341e706f8f343ed201329044a1fa6"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "D-10/b3",
+       "severity": "medium",
+       "category": "design",
+       "title": "ledge-16 and ledge-17 line low wooden stages that the game map does not draw"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "D-9/c3",
+       "severity": "medium",
+       "category": "design",
+       "title": "the dry hollow in D-9 is no pit yet"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "D-9/b3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "water.west-pool fills a dry hollow"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ae665156381634bb8fc170bf88ac435ba202d46d",
+      "drawing.svg": "77ee4f4f8bdc46224a39cd5d4c7451657fdf4ce8",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "465f650afdd73d6dff9af20a9d412f8f6e714cb0"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+      "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+      "walkable.geojson": "eb4ffb436874c66faee18810d5ab4cec5cd77243"
+     },
+     "cartographer": {
+      "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+      "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+      "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+      "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+      "walkable.geojson": "eb4ffb436874c66faee18810d5ab4cec5cd77243"
+     },
+     "decorator": {
+      "drawing.svg": "77ee4f4f8bdc46224a39cd5d4c7451657fdf4ce8",
+      "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+      "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+      "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+      "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+      "walkable.geojson": "eb4ffb436874c66faee18810d5ab4cec5cd77243"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -114,6 +219,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #855; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 3 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

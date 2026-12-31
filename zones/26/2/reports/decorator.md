@@ -18,3 +18,12 @@ There were no remarks and no findings.
 # r1
 
 The floorplan now opens the ring hall to the plank stairs up to map 26/1. Added five tread lines on them, as far as the floor shows before it fades, fanned as the planks lie in the 3D view; they are placed by eye. The strip on the west side, down to map 26/3, stays plain: it is a ramp. All else is unchanged, and what r0 lists as unsure still holds.
+
+# Regeneration run of 2026-12-31, r0
+
+There were no remarks and no findings. decor.svg and labels.json are unchanged.
+
+- W-12: the shaft on both sides of Breakaway Bridge is now two brown pits, by the cartographer. The five treads of the stairs up to map 26/1 still end at the new pit line, and none lies on the brown.
+- N-02: the data has no teleport and no Elevator to another zone on this map, so no name was added.
+- Unsure: the leader of Breakaway Bridge now runs over the brown of the east pit. It is readable, and it follows the game map, so it stays.
+- What the earlier rounds list as unsure still holds.

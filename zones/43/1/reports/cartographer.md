@@ -1,28 +1,23 @@
-# Cartographer's report, map 43/1, rounds r0 to r2
+# Cartographer's report, map 43/1, rounds r0 and r1 of the regeneration run
 
-There were no remarks. Round r0 had no findings; round r1 had six, all fixed.
+There were two remarks, done in r0, and four findings, all fixed in r1. Everything else in the drawing is as the last run left it.
+
+**The remarks**
+- tunnel-mouth-ledge-j8: done. A ledge line runs across the east mouth of the hut's tunnel, from (1213,1050) to (1212,1060), and joins the hill's edge on both sides. The height map has 20 yalms inside the mouth and 0 on the valley floor.
+- behind-palisades-out: done. Both tunnels behind the palisades are out, floor and sides. Each way ends at its palisade with one wall line, at (1112,1434) to (1112,1450) and (1241,1382) to (1259,1382). The floor and the side walls beside them moved by up to about 5 px to meet it.
 
 **Changed in r1**
-- F001, F002: both rope bridges are open over their whole width at each end.
-- F005: the rock faces east and west of the plateau stand between two lines, with paper between.
-- F003: the outer lines of the river's west arm are at half opacity.
-- F006, F007: the river's west line is even, and one line runs where two lay side by side.
+- F009: at four rock bulges (F-7, F-10, G-10, I-10) the rim runs round the foot of the rock, and the floor behind it is out.
+- F010: the hump at (851,1206) is a closed outline with bare paper inside; its arch is gone.
+- F012: the way down to the west plank bridge has its two ledges, so that its zigzag shows.
+- F013: the ledge along the south rope bridge ends on the bridge's edge.
 
-**Changed in r2**
-- F008: the ledge under the camp valley's terrace runs on to the plateau's rock. There is no way down to the river bank there.
-
-**Drawn:** the valleys, plateau, rock pillar and high path, with a cliff line at every edge; the river between its two lines; five bridges (one of earth, two of planks, two of rope); two huts.
-
-**Added to the game map, from the data:** the caves under the plateau, the north tunnel and its basin, the hut's tunnel, eleven side caves, and the two tunnels behind the palisades (half opacity, nobody reaches them).
-
-**Changed or left out on purpose**
-- Where a cliff's top and foot lie close together, one line stands for both, as round the rock pillar.
-- River banks under about 6 px wide are left out, though people can stand on some of them.
-- The tunnel beyond the broken rope bridge is left out.
-- Straight edges of the land pieces, crates, tree trunks and small rocks have no line.
+**Left out on purpose**
+- No red arrow at the tunnel mouth, as the remark says.
+- The tunnel beyond the broken rope bridge, the river banks under about 6 px wide, crates, tree trunks and small rocks.
 
 **Unsure**
-- How strong the river's lines should be: full walls beside the floor, thinner shore lines on the west arm and past the floor.
-- Whether the editors want the side caves, which the game map leaves out.
-- Whether the palisades and the fence by the valley hut need a line of their own.
-- Whether people can get down to the low river banks; no way down is drawn.
+- Whether the two smaller humps at (908,1275) and (1267,1211) should have an outline too. They are as steep, but only about 14 px wide, and are left to the decorator as rocks.
+- Whether people can jump down from the tunnel mouth. If they can, it needs a red arrow.
+- The game map lets the south-east way end about 18 px farther south than the palisade line. The line stands where the remark has it.
+- Still open from the last run: how strong the river's lines should be, whether the editors want the side caves, and whether people can get down to the low river banks.

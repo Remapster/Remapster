@@ -38,38 +38,39 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f9caf3de199c16879d212a6c95ddcbea8f855e04",
+    "drawing.svg": "dfb51d5382eb917b670cd6f182f2a9d9826661f7",
+    "edges.geojson": "f3cab54aed11e51f7a72df4968e93cca3d6fcc3a",
+    "features.geojson": "81c0c4bd49dc72ecfee5575bcf4d0b55b0b5da37",
+    "frame.json": "62e09c67909f5ec14be89f954710a0f8f88fd1ee",
+    "trim.json": "9fd3e6e80b930f47aacf431d16f0dabc660a52d6",
+    "walkable.geojson": "754383f45c524bed9cd2d759e5f6cfa44624d218"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "roots-drawn",
-   "text": "The small, uneven, paper-coloured shape in the north-west round chamber is the pair of big roots that stand there from floor to ceiling in a hole in the floor. The game map does not draw them. They are drawn because people walk round them (L-03). L-09 shows roots that only hang in as not drawn; these stand on the floor. If the reviewer reads L-09 as covering them too, take out the shape roots.",
    "applies_to": {
     "box": [
-     852,
-     1016,
-     876,
-     1040
+     727,
+     645,
+     1307,
+     1326
     ]
    },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
    "id": "no-labels",
    "text": "labels.json is empty on purpose: the game map prints no name but the title, and the brief lists no exits to other zones. Passages to the other maps of the zone get no label (E-04).",
-   "applies_to": {
-    "box": [
-     727,
-     645,
-     1307,
-     1326
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -78,16 +79,16 @@
    "at": "2026-12-28"
   },
   {
+   "applies_to": {
+    "box": [
+     727,
+     645,
+     1307,
+     1326
+    ]
+   },
    "id": "no-stairs",
    "text": "No stairs on purpose: the ramps of the north-west and south halls and the sloping corridors show no treads in the texture or in 3D (F-08).",
-   "applies_to": {
-    "box": [
-     727,
-     645,
-     1307,
-     1326
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -96,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "shrine-left-out",
-   "text": "The pointed shrine in the south niche is a relief against the back wall. The game map draws only the niche, and so does this map.",
    "applies_to": {
     "box": [
      1168,
@@ -106,6 +105,8 @@
      1330
     ]
    },
+   "id": "shrine-left-out",
+   "text": "The pointed shrine in the south niche is a relief against the back wall. The game map draws only the niche, and so does this map.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +115,24 @@
    "at": "2026-12-28"
   },
   {
-   "id": "flat-arrows",
-   "text": "The two one-way arrows in the north-west hall cross their ledges at a flat angle on purpose: the raised strip behind each ledge is 16 px deep, and the tail of a small arrow is 24 px long. Square to the ledge it would lie over the wall.",
+   "applies_to": {
+    "box": [
+     850,
+     1016,
+     878,
+     1044
+    ]
+   },
+   "id": "root-is-cartographers",
+   "text": "No landmark or stencil on the great root on purpose: the remark old-root-shape-out took the decorator's shape out, and the cartographer's outline wall-1 stands there alone.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      850,
@@ -124,12 +141,32 @@
      774
     ]
    },
+   "id": "no-arrows-north-west",
+   "text": "No one-way arrows at the two ledges of the north-west hall on purpose: the ramp between them leads back up in the same hall (E-09, 2026-12-30). F003 asked for them before that rule.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1101,
+     1180,
+     1267,
+     1232
+    ]
+   },
+   "id": "no-arrows-south",
+   "text": "No one-way arrows at the two ledges of the south hall on purpose: the ramp between them leads back up in the same hall (E-09, 2026-12-30). F003 asked for them before that rule.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -164,6 +201,24 @@
    },
    "outputs": {
     "decor.svg": "73e88b90c8cb18ee35fe389e8ed9b57a2b0ecdca",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f9caf3de199c16879d212a6c95ddcbea8f855e04",
+    "drawing.svg": "dfb51d5382eb917b670cd6f182f2a9d9826661f7",
+    "edges.geojson": "f3cab54aed11e51f7a72df4968e93cca3d6fcc3a",
+    "features.geojson": "81c0c4bd49dc72ecfee5575bcf4d0b55b0b5da37",
+    "frame.json": "62e09c67909f5ec14be89f954710a0f8f88fd1ee",
+    "trim.json": "9fd3e6e80b930f47aacf431d16f0dabc660a52d6",
+    "walkable.geojson": "754383f45c524bed9cd2d759e5f6cfa44624d218"
+   },
+   "outputs": {
+    "decor.svg": "25f3e1aa7620b920749b907fce782fa563f38aec",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

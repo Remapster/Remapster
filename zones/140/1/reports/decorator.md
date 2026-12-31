@@ -1,21 +1,20 @@
-# Decorator, 140/1 Ghelsba Outpost, r0
+# Decorator, 140/1 Ghelsba Outpost, r0 of the regeneration of 2026-12-31
 
-There were no remarks and no findings.
+There were no remarks and no findings for the decorator. The decor of the last run stays, but for one change.
 
-- **Water:** the river between the drawn banks, and two ponds, at (809,680) and (744,1303), in the pond colour.
-- **Landmarks:** the three rocks of the game map, and the middle post of each round hut. The hut doors stay open.
-- **Decorations:** tents in the camps and on the plateau, and six trees in the south woods. The game map has neither; both stand in the game.
-- **Labels:** the three exits only, each arrow starting where the drawn way ends. The game map prints no names.
-- **Stairs:** none drawn. The slopes show no steps; the short plank ramps at the huts are left plain.
+- **River, changed:** the water ends at the new straight south bank on both sides of the land bridge (river-bank-at-land-bridge). Before, it reached down to y 1012, onto dry ground.
+- **Ponds, kept:** the wall now runs along their back. The water meets it and does not go past it (ponds-at-the-rock).
+- **Hut at (813,1223), kept:** its middle post stays. The east door is closed by the cartographer's wall line.
+- **Blind cave at (1126,1037):** nothing of the decor is there.
+- **Labels, kept:** the three exits. The game map prints no other names.
+- **One-way arrows:** none, now checked against `stops.geojson`. Every drop without a way back has a top nobody is known to reach. The rest are the river's banks, with a way back up.
 
 ## Unsure
 
-- Tents and trees go beyond the game map. They are easy to take out: ids `tent.*` and `tree.*`.
-- The river stops with a cut end in the west, north and east, where the game map fades it.
-- I drew no one-way arrows. I did not find out whether people can drop from the plateau, the round hill or the hanging bridges.
+- The data lets people drop about 2 yalms from the low ground into the river, and get out again somewhere. I drew no arrows for it, as the game map shows no way there. I did not look for the place where they get out.
+- Tents and trees go beyond the game map. They stand in the game and are easy to take out: ids `tent.*` and `tree.*`.
+- The river's bank lines still end square in the west, north and east (F007). That finding is for compose.
 
 ## Round r1
 
-- **F005, fixed:** the four tents stand clear of every line. tent.6 and tent.7 moved about 30 px, because the ground between the tunnel's sides is narrow; tent.10 and tent.11 only a few px.
-- **F006, fixed:** the three rocks have uneven, rounded outlines at the same places and sizes.
-- **Drawing changes:** the river's edge follows the changed bank at (873,1013). Nothing else of mine needed a change.
+There were no findings and no new feedback for the decorator. The drawing changed at the round hut in F-9, at the two rock spurs and at the ramp's ledge under the hanging bridge. None of these changes touches the decor or the labels, so both stay as they were in r0.

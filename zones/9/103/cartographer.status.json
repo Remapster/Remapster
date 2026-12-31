@@ -1,0 +1,215 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "721ac8d86b15a5db14b2b832262d1a27e4ea23d7",
+    "features.geojson": "8ceeeef3f71451a9cdf1a674571f8a881e9563b6",
+    "frame.json": "9ebb52562e494a176ed1d042d08f51b5ef1897cf",
+    "trim.json": "8678485ffefa42b9782bcd7f6d64b91faedfbe72",
+    "walkable.geojson": "a7a12a68b76b740462cf1cd1cd44814adc86ca28"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rubble-closed",
+   "text": "The heap of fallen stone fills the west corridor from wall to wall, so by E-01 a wall line closes the way at its south foot, and the corridor north of it is drawn as a part nobody can reach (F-03, pale lines). Not certain: reachable.geojson counts the north part as reached, and in the height map a slope just under 45 degrees leads up over the slabs on the west side (about 2.4 yalms), with a drop behind it and no such slope back. Editor: can people climb over the heap in the game? If so, the line wall-2 goes and the walls behind it get full strength. Decorator: the heap itself, y 1012 to 1048, could have rocks.",
+   "applies_to": {
+    "box": [
+     880,
+     956,
+     912,
+     1052
+    ]
+   },
+   "meant": true,
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-end",
+   "text": "The west corridor ends in a black opening at y 960. No exit or passage is listed there, so a wall line closes it (E-01). It lies behind the heap and is pale with the rest.",
+   "applies_to": {
+    "box": [
+     880,
+     952,
+     912,
+     968
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dome-hole",
+   "text": "North hall: the half ring is the stone dome, about 3 to 4 yalms high, bare paper inside. The circle is the round hole in the floor under it. The data has only the south half of the dome and nothing below the hole, on any map of the zone, so the circle has no hole or pit mark (W-12). Editor: what does one see there in the game: a whole dome that covers the hole, a dark shaft, or a spiral stair with a way on? The door with a crystal is on the south side of the dome, at (1024, 759), and is not in the brief's doors; no opening is drawn there. The dome may need a landmark to make sense.",
+   "applies_to": {
+    "box": [
+     1004,
+     730,
+     1044,
+     762
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-gate",
+   "text": "Door _i9f, 8 yalms wide, stands free on the north edge of the lift plate at (1024, 1011), with no wall beside it and no mesh of it in the 3D pictures. From its place it is probably a gate that shuts while the lift is away; that is a guess from its position. The way is left open and no line is drawn. Editor: does it need a marker?",
+   "applies_to": {
+    "box": [
+     1008,
+     1006,
+     1040,
+     1016
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift",
+   "text": "The lift up to map 9/4 is the round plate at (1024, 1024), about 26 px across, plain floor here (E-10: label Elevator). Four slim pillars stand round it at about (1012, 1012), (1035, 1012), (1012, 1035), (1035, 1035). They are left out as walls, being under 9 square yalms (W-08). The rings in the floor are steps of up to about half a yalm.",
+   "applies_to": {
+    "box": [
+     1000,
+     1000,
+     1048,
+     1048
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform",
+   "text": "Solid stone platform, 2.5 yalms high, on floor-L1, with its ledge open only at the stairs. The two short lines to the west are the sides of the stairs. The way out to Beaucedine Glacier is a teleport on its top, near (1158, 1152): there is no way beyond to draw, so nothing is in context. No walls run under it.",
+   "applies_to": {
+    "box": [
+     1130,
+     1136,
+     1174,
+     1168
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs, left as plain floor. West bend: one flight between x 912 and 948, y 1139 to 1165, going down to the west; one between y 1090 and 1138, x 883 to 909, going down to the north. Platform: about seven steps, x 1131 to 1145, y 1146 to 1158, going up to the east. North hall: two or three low steps at x 1017 to 1031, y 713 to 722, up to the north.",
+   "applies_to": {
+    "box": [
+     883,
+     1088,
+     1172,
+     1166
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-09r",
+   "text": "Door _09r at y 960 is an opening. It is 21.6 px wide in a corridor of 26 px; the frame's 2 px on each side is left out, as it would vanish in the wall lines.",
+   "applies_to": {
+    "box": [
+     1008,
+     952,
+     1040,
+     968
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars-left-out",
+   "text": "The half-round pilasters along the corridors and the exit chamber are about 1 yalm deep and are left out (W-07). The five larger half-round pillars at the wall of the north hall are drawn. Four free pillars in that hall, at (1001, 729), (1046, 729), (1001, 755) and (1046, 755), are under 9 square yalms and left out (W-08).",
+   "applies_to": {
+    "box": [
+     883,
+     700,
+     1186,
+     1186
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "721ac8d86b15a5db14b2b832262d1a27e4ea23d7",
+    "features.geojson": "8ceeeef3f71451a9cdf1a674571f8a881e9563b6",
+    "frame.json": "9ebb52562e494a176ed1d042d08f51b5ef1897cf",
+    "trim.json": "8678485ffefa42b9782bcd7f6d64b91faedfbe72",
+    "walkable.geojson": "a7a12a68b76b740462cf1cd1cd44814adc86ca28"
+   },
+   "outputs": {
+    "drawing.svg": "4c533d19b4926d05ce9c519453b80c170e6e59a3"
+   }
+  }
+ ]
+}

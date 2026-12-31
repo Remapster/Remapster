@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "98/0",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -39,6 +39,77 @@
     "whole": "Beside its original only the listed changes show. No other new wall, road or building in the texture. Arrows point the way of their exits and each name is the nearest to its tip. The western Garlaige Citadel [S] stands on the sea: with the longer names no room is left on land between the two arrows. The 8 doors are all open; the free ends lint lists are short free-standing walls and the rampart's ramps."
    },
    "summary": "The map shows the zone as it is in the past: the way to Port Jeuno and the north shore are closed, and the rampart, the gated walls and the fort are drawn where the data has them. Every exit can be reached and every gate is open. Two low blemishes are left at the west rampart."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T09:15Z",
+   "reviewed": {
+    "decor.svg": "89de606ef957cab1e7561e8e6a3a40c5580147fe",
+    "drawing.svg": "7ded7e38f4d3c670a975325398c6d358c83552ec",
+    "labels.json": "d9e2d9d5ecebd9466d4b080914e817341b0a4ddb",
+    "map.svg": "85a8607c54086fd6b0caef78cf9e758a9e33dad0"
+   },
+   "coverage": {
+    "S1": "the banner of Jeuno is gone, as N-16 leaves this alternate out; only the compass is there",
+    "S2": "empty paper and the compass point where the banner was, right by N-16",
+    "S3": "compass and open sea, no rest of the banner",
+    "S4": "open sea and the coast corner, no rest of the banner",
+    "S5": "open sea where the name Harbor Bridge was; gone with the closed way (E-11)",
+    "S6": "the coast runs on closed where the bridge began, bare land behind it, nothing of the old way left",
+    "S7": "coast closed and unbroken past the old bridge, nothing drawn on the sea; place 4's gone ground is not here",
+    "S8": "wall-115 closes the way to Port Jeuno where the walkable floor ends; bare land behind it, gate _2q0 open",
+    "S9": "the rampart's walk runs from cliff to cliff, the way through its gate is open, the road passes it",
+    "S10": "both ramps have a short wall across the inner lane and an open foot; the road goes through the middle of gate _2q2; gate _2q1 is open",
+    "S11": "wall-47 is a short free wall clear of the ledge, the towers and ruins are as on the original",
+    "S12": "the H-7 wall runs from cliff to cliff and is open at _2q3 where the road goes through; the campaign fort is closed and reads as a building",
+    "S13": "wall-116 closes the north shore without a gate, land and coast behind it empty; the four craters left stand clear of the walls",
+    "S14": "the bridge to Rolanberry fades out at its end and the arrow starts past it; place 4 shows no change that a player would see",
+    "S15": "open way to the bridge, no line across; place 15 is only small objects",
+    "S16": "the cliff and wall-129 now bound the map in H-9 as the remark asks, bare paper behind them, gate _2q4 open, wall-130 meets the cliff",
+    "S17": "wall-54 and wall-55 are short free walls clear of the ledge and the road",
+    "S18": "ledges, tower and hut as on the original; the places differ only in small objects",
+    "S19": "ledges, huts and crater as on the original, the gone cover too small to draw",
+    "S20": "huts and ledges as on the original; places 10 and 14 are only small objects",
+    "S23": "huts, tower, ledges and road as on the original; the places differ only in small objects",
+    "S21": "the western Garlaige exit is open between the wall ends at 970 and 976 and its arrow starts past the dashed way; the rest is as on the original",
+    "S22": "the eastern Garlaige exit is open and its arrow starts past the dashed way; two leaders start at the maw's dot, see the new finding",
+    "S24": "the K-11 wall is open at gate _2q5; a second leader to the maw crosses the field and wall-16, see the new finding",
+    "S25": "the valley is closed at its mouth by wall-134 with nothing behind it; the second name of the maw stands just south of it, see the new finding",
+    "S26": "the pass to Meriphataud is open and runs on without a seam",
+    "whole": "beside the original only the listed changes and the maw's second name differ; no other way, wall, road or water of this zone is missing. Each exit's arrow points to its own name, which is the nearest to its tip; Map #1 and Map #2 are clear of coast, grid lines and other names. svgq labels flags three exit names on the sea: the handoff exit-names-on-sea gives a good reason, and the letters are clear of the coast. The eastern Garlaige exit, which reach calls cut off, lies behind the same ledges as on the approved original"
+   },
+   "remarks": {
+    "cartographer:east-valley-blocked": "followed: wall-134 closes the mouth at x 1525 and joins both sides, nothing is drawn behind it, and the ground to the west is as before",
+    "cartographer:ground-behind-wall-h9": "followed: the cliff runs unbroken from 954,1071 to the new wall at 1007,1072, the new wall goes on to 978,1139, bare paper lies behind, and the gate and the ledge to the south are as before"
+   },
+   "summary": "The map shows the zone as it is in the past, and both new remarks and the wish of ticket #92 are carried out: both map numbers stand clear beside their own names. One fault sends it back: the Cavernous Maw has its name and its leader twice, because the decorator's label still has the original's id. The two findings at the west rampart are fixed."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T09:19Z",
+   "reviewed": {
+    "decor.svg": "89de606ef957cab1e7561e8e6a3a40c5580147fe",
+    "drawing.svg": "7ded7e38f4d3c670a975325398c6d358c83552ec",
+    "labels.json": "35e6098c51babbfd65329d03f26a6293ede92534",
+    "map.svg": "089e61d5136a58c59c46ef29fb9c231f0bafa660"
+   },
+   "coverage": {
+    "J-8": "unchanged and clean",
+    "K-8": "unchanged and clean",
+    "J-9": "unchanged: ledges and huts as before",
+    "K-9": "only one leader leaves the maw's dot now, and the red arrow is free of it",
+    "L-8": "unchanged and clean",
+    "L-9": "unchanged and clean",
+    "J-10": "unchanged: the exit is open, its way dashed",
+    "J-11": "unchanged: the arrow starts past the dashed way",
+    "K-10": "the second leader is gone; the one left crosses the field once, as on the approved original",
+    "K-11": "unchanged: the wall is open at gate _2q5, the pass is clear",
+    "L-10": "the second name is gone; the valley stays closed at its mouth with bare paper behind",
+    "L-11": "one name for the maw, its leader ends beside the first line, clear of the pass"
+   },
+   "summary": "The map shows the zone as it is in the past, with its closed ways, the rampart and the gated walls, and every exit's name and map number stands clear. The Cavernous Maw now has one name and one leader. Nothing is open."
   }
  ],
  "findings": [
@@ -61,7 +132,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rampart's two ramps are open wider than their feet",
@@ -73,6 +144,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both ramps now have the short built wall across the inner lane, with the floor's edge along it. The walls end at 763,729 and 767,783, 1 px short of the points you gave: the line's square end adds 1.5 px, and the opening would have shrunk to about 2 px. As drawn, about 3 px stay open, over the foot of the outer lane. 3D views of both ramps show the inner lane ending in a high wall.",
+     "changed": [
+      "wall-123",
+      "wall-125",
+      "floor-120"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both ramps now have a short built wall across the inner lane, ending at about 762,730 and 766,784, and only the outer lane's foot is open, about 3 px wide"
     }
    ]
   },
@@ -91,7 +181,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The road misses the gate in the west rampart",
@@ -103,6 +193,71 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The road now goes through the middle of the gate _2q2, at y 757, 8 px wide and clear of the ends of wall-121 and wall-124. It is back on its old line at x 794, about 22 px east of the rampart. Its short west end moved down with it.",
+     "changed": [
+      "road"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the road passes the rampart at y 757, through the middle of the gate and clear of the wall ends on both sides, and is back on its line east of it"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "K-10/d3",
+   "box": [
+    1340,
+    1200,
+    1710,
+    1410
+   ],
+   "ids": [
+    "teleport.maw_present_left:98",
+    "teleport.maw_past_left:120"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The Cavernous Maw has its name and leader twice",
+   "text": "Two names Sauromugue Champaign belong to the one maw at 1352,1205: one on a single line from about 1458,1296, one on two lines from 1516,1365. Each has its own leader from the same dot. The two leaders run side by side across the field, and the upper one also runs over the red arrow and ends right behind wall-16. A player would look for two places. The cause: labels.json has the label under the original's id, teleport.maw_present_left:98, while exits.json calls this map's label teleport.maw_past_left:120. That one is missing in labels.json, so it was added to the finished map from exits.json. Right would be one label: give the entry in labels.json the id teleport.maw_past_left:120 and keep its text, link, place and leader, which goes round the arrow as on the original. No entry with the old id should stay. svgq labels and leaders read labels.json and do not show the second one, so look at the finished map or the preview. Also in: K-9, L-10, L-11.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The entry in labels.json now has the id teleport.maw_past_left:120, with its text, link, place and leader as they were. No entry has the old id. The preview shows one name and one leader for the maw.",
+     "changed": [
+      "teleport.maw_past_left:120"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "map.svg has one label and one leader for the maw, under the id teleport.maw_past_left:120; its place and leader are the approved original's, going round the red arrow. svgq leaders flags the leader only because it knows it by the old id"
     }
    ]
   }

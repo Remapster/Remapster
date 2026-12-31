@@ -1,21 +1,20 @@
-# Report, 184/2, round r2
+# Report, 184/2, round r1
 
-There were no remarks. One finding, F004, is partly done.
+A run for a regeneration ticket. Two remarks, both done in r0, and one finding, F008, fixed in r1. The rest of the drawing is as it was.
 
-- F004: the south-east quarter of the stair up is plain main floor again, open to the east corridor and to the foot of the stairs. The last flight is left to 184/3.
-- Not done from F004: the dashed walls under the stair. The walls of the room below run under the stair's own edge, so there is nothing to dash.
-- Added: a line at x=1216 where the flight ends, 12 yalms over the floor. It keeps F001 settled.
+- south-corridor-barrier: one built wall (wall-5) stands straight across the south corridor at y=1215, from x=1010 to 1038. The floor and the side walls are unchanged. The pictures show the lattice at the same place.
+- stairs-up-open: the line from (1216,1235) to (1216,1270) is out. The inner rim ends at (1216,1235). The outer ring, the edge of the stairs over the west corridor and the plain floor in the south-east are unchanged.
+- F008: the circles in the middle of both stairs down are now closed wall lines marked as pits (wall-3, wall-4), and compose fills them brown. Their arcs are out of the two long walls. Place and size are the same.
 
 ## Moved or left out on purpose
 
-- The bulges in the walls, the ring and the patch of the third floor, the lattice in the south corridor, and the scalloped outline of the game map are left out.
-- The game map draws the stair up as a closed circle. This map opens it to the east corridor, as F004 asks.
-- `svgq lint` names three loose ends: where the two curved ledges begin, level with the floor, and the end of the stair's rim at its foot.
+- The bulges in the walls, the ring and the patch of the third floor, and the scalloped outline of the game map are left out.
+- The game map draws the stair up as a closed circle. This map opens it to the east corridor, as F004 asked.
+- `svgq lint` names four loose ends, all meant: where the two curved ledges begin, level with the floor, and the two ends of the inner rim of the stair up.
+- `svgq finish` names drops at the stair up with no line. They lie across the flight itself or at places where the data was cut, so none is drawn.
 
 ## Unsure
 
-- The line at x=1216 lies on the passage to 184/3. It shows the drop, but a reviewer may want the passage open there (E-01).
-- The way from the south room under the stair shows only by the stair's edges.
+- Without its end line, the stair up may seem to come back to the floor it starts from (F001). The decorator's treads and dashes have to show that it goes on.
 - The west quarter of the stairs down belongs to 184/1 and is drawn as floor of this map, as settled in F002.
-- The openings in the middle of the stairs down are not marked as holes, because a rim about 1.5 yalms high stands round them. This was not tried in the game.
-- Whether players can pass the lattice in the south corridor (about y=1214): the data does not say. The corridor is drawn open.
+- The free ends of the stair's inner rim are drawn square, not tapered (F007, for compose). There are now two of them.

@@ -151,6 +151,93 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #892",
+   "new_remarks": [
+    "cartographer:passage-at-gate-k5"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "914503a9bb1030b7eba2c3f0fd311d76665e11e1",
+      "drawing.svg": "e26dbc9c370b8e30a53dbd1ddcc68774ef217d72",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "4a37f4cd84a78433f07bbba5cf8de8fe021b4200"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "K-5/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "Ragged edge of the tone step in the north tunnel"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "F-11",
+       "severity": "low",
+       "category": "design",
+       "title": "The two lava lakes are filled as pits"
+      }
+     ],
+     "remarks": {
+      "cartographer:passage-at-gate-k5": "3712d76e3deb"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:passage-at-gate-k5"
+    ],
+    "remarks": {
+     "cartographer:passage-at-gate-k5": "3712d76e3deb"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3b3206fd69259c1f9f080f63d94efc504b3c1a95",
+      "frame.json": "3b89576c754a1c9340c91966575ce82531eba8ef",
+      "walkable.geojson": "16ac6b2beb2f2021347cf9bd18a193cb4eedf94b"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "9c37a4de3bcdd321d03223e4e277b81444ed1540",
+      "edges.geojson": "9d57800a5d7271bc9d8032af33039ed440d804ad",
+      "features.geojson": "3b3206fd69259c1f9f080f63d94efc504b3c1a95",
+      "frame.json": "3b89576c754a1c9340c91966575ce82531eba8ef",
+      "trim.json": "8be4252b352f945197cf33a85f782cfd7e153227",
+      "walkable.geojson": "16ac6b2beb2f2021347cf9bd18a193cb4eedf94b"
+     },
+     "decorator": {
+      "drawing.svg": "e26dbc9c370b8e30a53dbd1ddcc68774ef217d72",
+      "edges.geojson": "9d57800a5d7271bc9d8032af33039ed440d804ad",
+      "features.geojson": "3b3206fd69259c1f9f080f63d94efc504b3c1a95",
+      "frame.json": "3b89576c754a1c9340c91966575ce82531eba8ef",
+      "trim.json": "8be4252b352f945197cf33a85f782cfd7e153227",
+      "walkable.geojson": "16ac6b2beb2f2021347cf9bd18a193cb4eedf94b"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -183,6 +270,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #892; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

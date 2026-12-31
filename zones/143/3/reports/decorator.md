@@ -40,3 +40,17 @@ Unsure: the south arrow stands about 17 px inside the exit line, not on it. A se
 - **no-river-arrow**: the small red arrow on the river west of the lift, one-way.zeruhn-boat, is taken out, which undoes F010. No other red arrow is at the river. The name Zeruhn Mines and its leader are unchanged.
 - **Regeneration ticket (#177)**: the south way from Waughroon Shrine already has its red arrow, one-way.waughroon-south; it stays as it was, as the remark asks. The boat to Zeruhn Mines is one way too, but the remark goes before E-09.
 - Nothing else changed.
+
+## Run of 2026-12-31, round r0
+
+- **no-river-arrow**: already met by the last run, and still so: no red arrow at the river, the name Zeruhn Mines and its leader unchanged, one-way.waughroon-south in its place.
+- **Regeneration ticket**: the floorplan now has the six shut gates, the closed tunnel ends, the closed east rockfall and the paler north half of the mill gallery. None of them touches the water, the landmarks, the stairs, the red arrow or a name, so decor.svg and labels.json stay as they were.
+- **Handoff**: no-arrow-at-boat no longer speaks of drops along the canal, as stops.geojson lists none there now.
+- The checks still report Elevator, Zeruhn Mines, the mill and the engine block. The handoff explains each.
+
+Unsure: at normal size the red arrow in the south tunnel is very small. The tunnel leaves no room for a larger one.
+
+### Round r1
+
+- **Floorplan changed**: two ledge lines close the mouths on the south bank at (928, 1076) and (1184, 1076), and the mushroom shelf in G-10 has one unbroken ledge with bare paper behind it. None of them touches the decor or a name, so decor.svg and labels.json stay as they were.
+- **No red arrow** at the two mouths: people are stopped there from both sides. The shelf gets none either, as nobody gets onto it.

@@ -160,6 +160,66 @@
     "M-11": "south island 5 likewise; clean"
    },
    "summary": "Only the land people walk on from this map has floor and full lines now; the 15 islands of map 30/2 stand back as pale outlines, and the pit has its rock. One small thing is left: islet-west is drawn in a lighter, thinner line than the other islands. The exits still wait for the editors."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T08:08Z",
+   "reviewed": {
+    "decor.svg": "307032c758e30fd011ddb307835003c5822d31de",
+    "drawing.svg": "6957c0cf1d3c660c76e9e224a3ae8d833038db89",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "41c0ccd80e033a042965a9574e29af136b57cdde"
+   },
+   "coverage": {
+    "G-5": "only the open north end of the upper valley, where the data stops; the floor fades and the line runs out",
+    "G-6": "upper valley: wall-4 and wall-52 pale with floor kept, as the remark asks; hill edge wall-17 stays full",
+    "H-6": "wall-52 pale, wall-17 full beside it; clean",
+    "G-7": "pale meets full at (914, 841), the cliff to floor-23 stays closed; lower valley and tunnel mouth clean",
+    "H-7": "north mouth of the tunnel open, wall-22 runs out in points where the data ends",
+    "I-7": "only the open end of wall-23, tapered, as on the game map",
+    "K-7": "wall-24 and wall-23 end in points where the data ends; clean",
+    "L-7": "wall-6, wall-15, wall-31, wall-14 and wall-8 pale, floor-4 kept; wall-18 stays full",
+    "E-8": "wall-34, pale closed outline, now the same line as islet-west",
+    "D-9": "wall-33, pale outline without floor, as on the game map",
+    "E-9": "wall-33 and wall-35, pale outlines without floor; clean",
+    "F-8": "jump line leaves the coast's west tip at (789, 1033) and reads well; coast clean",
+    "G-8": "valley and double hill lines clean, all full",
+    "F-9": "two jump lines end inside the pale islands of wall-35 and wall-36; readable",
+    "G-9": "jump line starts at the coast's corner; wall-10 closes the join to floor-1; the key begins at the south edge",
+    "H-8": "tunnel dashed with open mouths; hill rings clean; the narrow way over the ring by (1080, 1046) is open on the map and in the data",
+    "I-8": "valley between the hill lines clean, all joined",
+    "H-9": "wall-16 pale over the bay, coast full and joined",
+    "I-9": "wall-7 pale with floor-5 kept, wall-12 and wall-13 full as the remark leaves them",
+    "J-8": "hill lines and wall-23 clean",
+    "K-8": "two lines round the hill, east valley open; clean",
+    "J-9": "the pit has four corners, its rock and an even brown ring; clean",
+    "K-9": "coast and pit clean, wall-44 pale in the bay",
+    "L-8": "jump line from (1484, 1006) to the pale island, over nothing; wall-8 pale, wall-32 full as the remark leaves it",
+    "L-9": "wall-40 pale without floor, coast corner clean",
+    "M-9": "east side of wall-40, pale; clean",
+    "E-10": "west tip of the mound's island, pale; clean",
+    "F-10": "wall-38 runs by the points of the remark, from (708, 1298) to (752, 1328); the mound touches it at (715, 1299), as on the game map",
+    "G-10": "the key stands at the jump line's end on this map's side and covers a few px of the coast's corner; the line and island read well",
+    "H-10": "wall-39 pale without floor; coast clean",
+    "G-11": "wall-46 has its east side at about x 912, by the points of the remark; the bulge is gone, which is what gone.md lists",
+    "I-10": "south coast and hill edge clean",
+    "J-10": "jump line from the coast's south corner into wall-42; wall-44 pale; clean",
+    "I-11": "wall-47 pale without floor; clean",
+    "J-11": "wall-42, wall-48 and wall-49 pale without floor; clean",
+    "K-10": "jump line from the coast's south-east corner into wall-43; wall-44 and wall-45 pale, close side by side as on the game map",
+    "L-10": "wall-43 and wall-41 pale; clean",
+    "K-11": "wall-49 and wall-43 pale without floor; clean",
+    "L-11": "wall-43 and wall-50 pale; clean",
+    "M-10": "wall-41, pale; clean",
+    "M-11": "wall-50 pale without floor; clean"
+   },
+   "remarks": {
+    "cartographer:cut-off-land-unreached": "followed",
+    "cartographer:pale-islands-edges": "followed",
+    "decorator:west-islet-line": "followed"
+   },
+   "summary": "The three remarks are followed: the four cut-off pieces of land have pale lines and keep their floor, two pale islands have their mended outlines, and islet-west has the same line as the other islands. Six red jump lines, one with a key, now join the land to the pale islands and read well. Nothing is left for the roles; only the exits wait for the editors."
   }
  ],
  "findings": [
@@ -382,7 +442,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "Two zone markers, but no exit and no label",
@@ -408,6 +468,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "exits.json is still empty and the two zone markers are still off the floor; the editors have to decide"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "exits.json is still empty and the map names no exit; the zone markers at (636, 940) and (1764, 1105) are still off the floor, so the editors have to decide"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-31T08:23Z",
+     "text": "Both ways out stand on islands of map 2 and have their names there: Monarch Linn and Misareaux Coast. Map 1 shows those islands pale, so it has no exit of its own.",
+     "status": "withdrawn"
     }
    ]
   },
@@ -590,7 +663,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "islet-west has a lighter line than the other islands",
@@ -602,6 +675,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "islet-west has the class rm-s-wall now, in place of rm-s-decoration, and keeps data-unreached=\"1\", its shape and its place. In the preview it has the walls' ink, 3 px at half opacity, like wall-34. Its line is a little more even in width, as compose varies the width of the cartographer's walls only.",
+     "changed": [
+      "islet-west"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "islet-west has the walls' ink, 3 px at half opacity, like wall-34 beside it; shape and place are as before"
     }
    ]
   }

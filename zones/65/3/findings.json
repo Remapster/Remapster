@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "65/3",
- "next_id": 13,
+ "next_id": 14,
  "rounds": [
   {
    "loop": 1,
@@ -123,6 +123,43 @@
     "K-9": "the arrow is unchanged, see F001; the rest is clean"
    },
    "summary": "Both streams have the pond colour now, and nothing else on the map changed. What is left is the one-way arrow in K-9, which waits for the editors, and the doubled fronts of the four houses, a blemish. The rest of the map is sound and every way out is open."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2026-12-31T08:18Z",
+   "reviewed": {
+    "decor.svg": "5e4a904adeae92efb62e3219594ea9bbbbc19689",
+    "drawing.svg": "7726271c1f23a70510be86346d0fd4373381886b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5b0d8b48230d06f4fe52cebbac881d8b4da1231d"
+   },
+   "coverage": {
+    "E-6": "The end of the two tunnels with the small red arrow up, clear of the paler wall ends; clean.",
+    "F-6": "Both ways past the passages are solid and fade out; the lower wall of the way east breaks at 735,804 (raised for compose).",
+    "E-7": "Tunnel wall and side chamber closed, no loose line.",
+    "F-7": "Tunnels and side chamber join; wall-59 marks a real step of about 3 yalm that runs out as a ramp; terrace and tier out of reach as handed off.",
+    "E-8": "Dais ring open to its steps in the east, the cave closed all round; clean.",
+    "F-8": "Door _1t2 is open, the stream runs under the terrace edge; the closed-off south-west ground is handed off and judged before.",
+    "G-7": "House front is one even line now; the terrace ledge ends taper at the ramp, stream shows; clean.",
+    "H-7": "Tunnel corner and court wall join, nothing across the way.",
+    "G-8": "House front is one line; bank, ledges and the short dead end join; clean.",
+    "H-8": "House-west has one front line, the side chamber and its tunnel are closed and open where they should be.",
+    "I-7": "Terrace, tiers and the pair of jar huts as before, court wall whole; clean.",
+    "I-8": "Plank bridges lie over the stream, the rock stands on its shelf, the banks join; clean.",
+    "H-9": "Court corner and terrace edge join, no line across; clean.",
+    "I-9": "House-east has one front line, the ledge ends taper at the ramp, the stream ends at its bank; clean.",
+    "J-8": "The way into the court is open, terrace pieces join the court wall, door _1t6 is open; clean.",
+    "J-9": "Tunnel loop is open all round; wall-58 marks a step of about 3 yalm that runs out as a ramp beside it; the tip of the red arrow keeps clear of wall-25.",
+    "K-8": "The way north past the passage is solid and fades out evenly; clean.",
+    "K-9": "The red arrow starts on the high floor, crosses wall-57 square and its head lies in the chamber; the way at 1408,1118 fades out; clean."
+   },
+   "remarks": {
+    "cartographer:hut-fronts-once": "followed",
+    "decorator:arrow-starts-above": "followed",
+    "decorator:arrow-to-map-1": "followed"
+   },
+   "summary": "The map is sound: all ways, doors and passages are open, the four house fronts have one even line, and both red arrows stand as the remarks ask. The solid sides of the four ways past the passages came through from master. One blemish is new: a small break in the tunnel wall at 735,804."
   }
  ],
  "findings": [
@@ -180,6 +217,13 @@
      "at": "2026-12-28T21:48Z",
      "text": "Settled by the editors' rule of 2026-12-28 (L-06): where its head would be wider than the way, the red arrow is 65 % of its size. Changed by hand here. The light border lies under the lines since the repair of the finishing step, so walls and ledges keep their ink.",
      "status": "fixed"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow is at 0.55 of its size: its tail lies on the high floor, its head in the chamber, clear of the walls. Only the ledge wall-57 fades where the arrow crosses it, as E-09 has it."
     }
    ]
   },
@@ -820,7 +864,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The old front walls double the new fronts of the four houses",
@@ -839,6 +883,57 @@
      "by": "reviewer",
      "status": "open",
      "text": "The cartographer has not run since: wall-36, wall-37, wall-53 and wall-54 are still there, and the four fronts still look too thick."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-36, wall-37, wall-53 and wall-54 are gone. The court walls wall-21, wall-11, wall-13 and wall-15, the ledges and the floor are unchanged. My preview has no decor in it, so I have not seen the four fronts with the houses on them.",
+     "changed": [
+      "wall-36",
+      "wall-37",
+      "wall-53",
+      "wall-54"
+     ]
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-36, wall-37, wall-53 and wall-54 are gone. At zoom 10 each of the four fronts is one even line, the court walls reach the houses on both sides, and no floor shows inside."
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "role": "compose",
+   "cell": "F-6/b4",
+   "box": [
+    730,
+    799,
+    742,
+    809
+   ],
+   "ids": [
+    "floor-5",
+    "wall-t5cb6d.1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 5,
+   "raised": 0,
+   "title": "The tunnel wall breaks where the way past the passage begins",
+   "text": "On the finished map the south wall of the way east has a small break at about 735,804: the side that compose adds along floor-5 ends with a round end, and wall-t5cb6d.1 starts again about 1 px further east and 1 to 2 px lower. It shows as a nick even at zoom 1. In drawing.svg the two meet exactly: floor-5 has its corner at 736,805 and wall-t5cb6d.1 starts there, so the cartographer has nothing to mend. Right: one line without a break (W-04, E-02), as at the other passages, 704,832, 1344,1088 and 1408,1152, where the sides run through.",
+   "history": [
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

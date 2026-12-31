@@ -174,6 +174,138 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #822",
+   "new_remarks": [
+    "cartographer:south-corridor-barrier",
+    "cartographer:stairs-up-open",
+    "decorator:stairs-up-go-on"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "54348643a9b69b528277dd3fe5e06dc22dd2fc3c",
+      "drawing.svg": "a80c25406cea501675475a4e3480a7f7067539e1",
+      "labels.json": "1903d5336885b0926a8db34097b8918bc66e0dc7",
+      "map.svg": "4a39d89c8667bd045da6c80b10d1c65bcabc229c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "J-10/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The free end of the stair's rim is cut off square"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "F-7/a1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The railed openings in both stairs down are not drawn as pits"
+      }
+     ],
+     "remarks": {
+      "cartographer:south-corridor-barrier": "403a3d0bc5df",
+      "cartographer:stairs-up-open": "4957b5c736ed",
+      "decorator:stairs-up-go-on": "a223238a2818"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "54348643a9b69b528277dd3fe5e06dc22dd2fc3c",
+      "drawing.svg": "627265fd92d2865d56a06104a21c94c8b574f24b",
+      "labels.json": "1903d5336885b0926a8db34097b8918bc66e0dc7",
+      "map.svg": "f1df6bbce52a6f70726ac363dd1cf4e846bce2b0"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "J-10/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The free end of the stair's rim is cut off square"
+      }
+     ],
+     "remarks": {
+      "cartographer:south-corridor-barrier": "403a3d0bc5df",
+      "cartographer:stairs-up-open": "4957b5c736ed",
+      "decorator:stairs-up-go-on": "a223238a2818"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:south-corridor-barrier",
+     "cartographer:stairs-up-open",
+     "decorator:stairs-up-go-on"
+    ],
+    "remarks": {
+     "cartographer:south-corridor-barrier": "403a3d0bc5df",
+     "cartographer:stairs-up-open": "4957b5c736ed",
+     "decorator:stairs-up-go-on": "a223238a2818"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+      "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+      "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "193e7bc62220c3a241a993f662de6d6334dde2cd",
+      "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+      "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+      "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+      "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+      "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+     },
+     "decorator": {
+      "decorator.feedback.json": "374a1c46cf66a1f03886d9f53d3613ef86af92f7",
+      "drawing.svg": "627265fd92d2865d56a06104a21c94c8b574f24b",
+      "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+      "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+      "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+      "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+      "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -211,6 +343,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #822; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

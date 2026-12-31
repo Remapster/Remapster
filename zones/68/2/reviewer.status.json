@@ -151,6 +151,106 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1007",
+   "new_remarks": [
+    "cartographer:bank-upper-step",
+    "decorator:way-down-arrows"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "b8239c4b4762ed427180f8d28c4086b08b1c4765",
+      "drawing.svg": "6f6c3fe1001464cecd5622ab782fc93b7092471d",
+      "labels.json": "871d29663ac9e24797ba81b498c92f5ea5629ca0",
+      "map.svg": "aede05599d64f07613b66853862e1f294d547800"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "K-8/d1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The arrow at the round chamber hardly starts behind its ledge"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "I-10/d1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A wing of the arrow at the way from 68/7 lies on the ledge"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "E-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "Hard-edged tone patches at the bends where the shade changes"
+      }
+     ],
+     "remarks": {
+      "cartographer:bank-upper-step": "826a7211dd38",
+      "decorator:way-down-arrows": "55da0d9833cb"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:bank-upper-step",
+     "decorator:way-down-arrows"
+    ],
+    "remarks": {
+     "cartographer:bank-upper-step": "826a7211dd38",
+     "decorator:way-down-arrows": "55da0d9833cb"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+      "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+      "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "62be85d9086b8aa766c1c4e67efb2c27c4ff8413",
+      "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+      "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+      "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+      "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+      "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+     },
+     "decorator": {
+      "decorator.feedback.json": "249b12ff4b6df7f7674f5e54e9edfca2312d4bc0",
+      "drawing.svg": "6f6c3fe1001464cecd5622ab782fc93b7092471d",
+      "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+      "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+      "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+      "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+      "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -183,6 +283,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1007; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

@@ -1,9 +1,9 @@
-# Report, 175/2, round r1
+# Report, 175/2, round r0
 
-No remarks and no findings were open for me.
+- **no-arrow-m-8**: done. The red arrow at (1698, 992) in M-8 had come over from the original 195/16; I took it out. The 3D view shows even ground there with no step, and the drawing has no ledge. The arrow in L-7, at (1565, 928), pointing east across its ledge, stays.
+- The other five red arrows stay. Each lies on a drop that `stops.geojson` lists and points to its lower side.
+- Nothing else is changed. The stairs are the original's. The six exit labels are clear of lines and stand where they stood; I left them alone, as mg may set signs for six exits into one zone (E-12). The preview shows names, no signs.
+- Nothing of mine lies west of the wall at L-13.
+- No findings were open.
 
-- The drawing changed only at L-13: the way west now ends at a wall (`wall-90`). None of my decor or labels touches it, and nothing of mine lies west of the wall.
-- Decor and labels are unchanged since r0. All six exit labels are clear, on one line where the game map prints them, each arrow from the end of its drawn road.
-- Handoff: I took out `closed-way-L-13`, which is fixed, and `island-K-12`, which the cartographer's `l12-pocket` answers.
-
-Unsure: nothing new. That people fall into the part round L-12 and L-13 from above is the cartographer's reading; I did not check it again.
+Unsure: at the drop in F-9, (812, 1178), the walker finds a way back up, unlike at the others. The arrow is the original's, which is approved, so I left it.

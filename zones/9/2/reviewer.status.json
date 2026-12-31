@@ -196,6 +196,87 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #876",
+   "new_remarks": [
+    "decorator:one-way-doorways",
+    "reviewer:one-way-doorways"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "a35db6960e1ff6e66b9f8676733f1260caf9b736",
+      "drawing.svg": "c4e7e72cdd83d1817bcfd69c504ab9516e5795af",
+      "labels.json": "83f04e115e1bb4037014bbc7cab0d20de15ea57e",
+      "map.svg": "bce367165009d998ce7bf9422a2ef8c2f4343239"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "H-8",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the outer ring of the shaft is slightly pointed on four sides"
+      }
+     ],
+     "remarks": {
+      "decorator:one-way-doorways": "0c48955f481d",
+      "reviewer:one-way-doorways": "cb42f093c5b9"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:one-way-doorways",
+     "reviewer:one-way-doorways"
+    ],
+    "remarks": {
+     "decorator:one-way-doorways": "0c48955f481d",
+     "reviewer:one-way-doorways": "cb42f093c5b9"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "af5c67feb4fd9baf11fef81860f0edd409b7de0a",
+      "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+      "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+     },
+     "cartographer": {
+      "edges.geojson": "fcd405ccc98598d109d42d77955a7f8145e4b21d",
+      "features.geojson": "af5c67feb4fd9baf11fef81860f0edd409b7de0a",
+      "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+      "trim.json": "3e1d6b064193e832f3bb0b0e4122baa672350805",
+      "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+     },
+     "decorator": {
+      "decorator.feedback.json": "e149e6139339daa7c1363fad7c9c8034362787e7",
+      "drawing.svg": "c4e7e72cdd83d1817bcfd69c504ab9516e5795af",
+      "edges.geojson": "fcd405ccc98598d109d42d77955a7f8145e4b21d",
+      "features.geojson": "af5c67feb4fd9baf11fef81860f0edd409b7de0a",
+      "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+      "trim.json": "3e1d6b064193e832f3bb0b0e4122baa672350805",
+      "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -243,6 +324,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #876; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

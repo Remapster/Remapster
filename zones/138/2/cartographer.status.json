@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "cartographer",
@@ -19,12 +19,87 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "d8c0ecb732aeb5f37b78d2cd27b1289a4efe2968",
+    "edges.geojson": "19203bed2882420d6f9400f197897bdf5c7805b0",
+    "features.geojson": "aeabd18b8742be2bec8eef5f5009f49d6efbe604",
+    "frame.json": "a0785760d77b0f05adf1e4b781723bfe59c9ea21",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c24be0cb117076b129e021388c39eb9aef42bb99"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "east-alcoves-closed",
-   "text": "The two side ways north and south of the east door way are closed on this map, which the brief's table does not list. In the original they lead on to map 161/1; here the 3D view shows a solid wall across each at x 1152, no floor lies behind it, and the brief lists no passage there. The walls now close them and the floor past them is taken out (E-01, E-11). The game map still draws both open to about x 1180. They get no link, name or arrow. The middle way, by door _3u3, stays open. The markers map_a and map_b lie about 3 px behind the new walls.",
+   "id": "raised-way-open",
+   "applies_to": {
+    "box": [
+     966,
+     980,
+     1206,
+     1004
+    ]
+   },
+   "text": "The raised middle way is open at both doors, _3u4 (987,992) and _3u3 (1176,992), as the remark raised-way-doors-open asks. wall-54 of the original, across the way at x 1176, is left out on purpose, and the floor past the gate (floor-13) stays. At _3u4 the 3D view shows a grille across the way; the game lists it as a door, so it is drawn open (E-01). For the editor: does it open for players in the game? The faint line at x 985 is the edge of the low walk under the way (wall-30), no wall across it.",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-grilles",
+   "applies_to": {
+    "box": [
+     990,
+     840,
+     1006,
+     1144
+    ]
+   },
+   "text": "The four short walls at x 998 across the low walks (wall-49, wall-50, wall-51, wall-52) came over from the original. The 3D view shows a grille from side to side at each here too, and the brief lists no door there, so they stay (E-01).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-low-walk-island",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     998,
+     874,
+     1116,
+     983
+    ]
+   },
+   "text": "The low walk inside the ring at the north-east, 4 yalm under the raised hall, with the north side room: people drop into it over ledge-9, and the grille at wall-50 shuts its west end. It is the mirror image of the one at the south-east, which the approved original has too. No way out of it is known from the data.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      1138,
@@ -33,6 +108,8 @@
      1022
     ]
    },
+   "id": "east-alcoves-closed",
+   "text": "The two side ways north and south of the east door way are closed on this map, which the brief's table does not list. In the original they lead on to map 161/1; here the 3D view shows a solid wall across each at x 1152, no floor lies behind it, and the brief lists no passage there. The walls now close them and the floor past them is taken out (E-01, E-11). The game map still draws both open to about x 1180. They get no link, name or arrow. The middle way, by door _3u3, stays open. The markers map_a and map_b lie about 3 px behind the new walls.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,27 +119,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "table-1-south-room",
-   "text": "Row 1 of the brief's table, gone ground in the south side room: the walkable floor still fills the whole room, and what stands there is crates. Nothing to draw, so it stays as in the original.",
-   "applies_to": {
-    "box": [
-     1043,
-     1069,
-     1069,
-     1098
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "table-2-middle-room-pillar",
-   "text": "Row 2 of the brief's table: a slim pillar at the east edge of the middle room's raised floor, on ledge-14. It is about 8 px at most and changes no way, so it is not drawn (W-08).",
    "applies_to": {
     "box": [
      966,
@@ -71,17 +127,17 @@
      1010
     ]
    },
+   "id": "table-1-middle-room-pillar",
+   "text": "Row 1 of the brief's table: a slim pillar at the east edge of the middle room's raised floor, on ledge-14. It is about 8 px at most and changes no way, so it is not drawn (W-08).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "table-3-north-room",
-   "text": "Row 3 of the brief's table: crates and a jar in the middle of the north side room. They are not floor and too small to draw (F-05); the room's floor runs on under them.",
    "applies_to": {
     "box": [
      1043,
@@ -90,13 +146,15 @@
      915
     ]
    },
+   "id": "table-2-north-room",
+   "text": "Row 2 of the brief's table: crates and a jar in the middle of the north side room. They are not floor and too small to draw (F-05); the room's floor runs on under them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -113,6 +171,22 @@
    },
    "outputs": {
     "drawing.svg": "b685b5190d7cc450cbf786331c654bd3407f2272"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "d8c0ecb732aeb5f37b78d2cd27b1289a4efe2968",
+    "edges.geojson": "19203bed2882420d6f9400f197897bdf5c7805b0",
+    "features.geojson": "aeabd18b8742be2bec8eef5f5009f49d6efbe604",
+    "frame.json": "a0785760d77b0f05adf1e4b781723bfe59c9ea21",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c24be0cb117076b129e021388c39eb9aef42bb99"
+   },
+   "outputs": {
+    "drawing.svg": "858311db29ed4e3378839ed049945d1758280e70"
    }
   }
  ]

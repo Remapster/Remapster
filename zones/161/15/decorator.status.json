@@ -58,6 +58,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a8b017f7e40cbb0e3b281897d54d9f59fba84548",
+    "drawing.svg": "091615497468e908d9b7308af9494bac97cd4090",
+    "edges.geojson": "c977ca7b08465105ad93bd70465b722fec2ea7a8",
+    "features.geojson": "d47b613a34e0d1c75f3349dceaf7ecef921db5e6",
+    "frame.json": "56364a9d5f12060dfc43b70ec81d237072ad294b",
+    "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+    "walkable.geojson": "fda8edb9398a46b2ba857b5fb26a29925fa6fe7a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -98,7 +117,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "balcony-arrows",
    "applies_to": {
     "box": [
      860,
@@ -107,16 +125,16 @@
      1185
     ]
    },
-   "text": "Twelve red one-way arrows at K 0.3 stand at the balconies of the four round rooms, as decorator:balcony-drop-arrows asks, at its points and in its directions. Their ids are drop-<room>-<corner>, such as drop-nw-sw. Only drop-nw-nw and drop-nw-sw are written out in the remark; the other ten follow the same pattern and could not be compared with 138/3 from this sandbox. If an id differs there, that arrow would stand twice on the alternate.",
+   "id": "balcony-arrows",
+   "text": "One red one-way arrow at K 0.3 stands in each of the four round rooms, at the highest ledge (8 down to -4): drop-nw-nw, drop-ne-ne, drop-sw-sw and drop-se-se. The other eight balconies have none on purpose: decorator:round-rooms-one-arrow asks for this and says that it takes the place of decorator:balcony-drop-arrows, which asked for twelve. The drops at those eight are real (4 and 8 yalms), so stops.geojson still lists them. The alternate 138/3 is not in this sandbox: check whether its round rooms still have twelve.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
-   "id": "hall-ledge-arrows",
    "applies_to": {
     "box": [
      918,
@@ -125,6 +143,7 @@
      1066
     ]
    },
+   "id": "hall-ledge-arrows",
    "text": "Eight red one-way arrows at K 0.3 stand at the ledges of the great hall (4 down to 0), as finding F003 asks, with the ids drop-hall-<arm>-<side>. They rest on E-09, stops.geojson and the 3D view; no try in the game is known here. balcony-drop-arrows does not name them. Whether the alternate 138/3 has arrows at these ledges already, under other ids, cannot be seen from this sandbox: check it, so that none stands there twice.",
    "for": [
     "reviewer"
@@ -203,6 +222,24 @@
    },
    "outputs": {
     "decor.svg": "99774ffe090e768295fefada879326db6acf7a75",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a8b017f7e40cbb0e3b281897d54d9f59fba84548",
+    "drawing.svg": "091615497468e908d9b7308af9494bac97cd4090",
+    "edges.geojson": "c977ca7b08465105ad93bd70465b722fec2ea7a8",
+    "features.geojson": "d47b613a34e0d1c75f3349dceaf7ecef921db5e6",
+    "frame.json": "56364a9d5f12060dfc43b70ec81d237072ad294b",
+    "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+    "walkable.geojson": "fda8edb9398a46b2ba857b5fb26a29925fa6fe7a"
+   },
+   "outputs": {
+    "decor.svg": "7ba8820b4fc60426511dd127011cd6b59d52a552",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

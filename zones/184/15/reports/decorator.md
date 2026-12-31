@@ -29,3 +29,12 @@ The floorplan now ends at the gate _543, as the remarks behind-gate-543-corridor
 - Unchanged: all other treads, the tower outline and the label "Basement". The outline does not meet the part that was left out.
 
 Unsure of: the same two points as before, whether "Basement" should be a label or part of the title, and how strong the tower outline should be.
+
+## Run of 2026-12-31 (regeneration ticket), round r0
+
+- west-stairs-steps-out: done. Taken out are the 9 treads in the corridor at I-8 and all 38 of the spiral stairs at H-8. All other treads stay. What the rounds above say about steps at these two places no longer holds.
+- exit-upper-delkfutts: done. A brown arrow points west along y 1024, from x 1168 to 1116. The name "Upper Delkfutt's Tower" stands left of it in three lines, right edge at x 1102. It has no map number, door symbol or red arrow. The name is centred at y 1016, not about 1008: at 1008 the grid line y 960 ran through "Upper".
+- F005: fixed. The tread went out with the rest of the spiral stairs.
+- Unchanged: the tower outline and the label "Basement".
+
+Unsure of: whether 8 px lower is fine for the exit name. The label check still reports the grid line, as its text box is taller than the letters. The two older points, on "Basement" and on the strength of the tower outline, are still open.

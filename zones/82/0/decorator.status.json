@@ -80,6 +80,30 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f2ca74e3cd177822c7efbdbccc5d5f581cab2fbd",
+    "drawing.svg": "21bd662c2c83da3c3358a8f42d1c5789c1603632",
+    "edges.geojson": "14cfbf11a8b832bdeb972bf01d2e7ab10ce31bb5",
+    "features.geojson": "cd407ddb6c4a157967a7b3dd432a3712bde30e97",
+    "frame.json": "429d1b833ead4cd5756bdc43b378b7ab97024de2",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "b2f1231707954c635a1fe2becc15f9b206b02770"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -113,13 +137,13 @@
    },
    "id": "crystals-mushrooms-gone",
    "meant": true,
-   "text": "The crystals (places 4, 6, 8) and the mushrooms of Spore Hollow (place 10) of the original are left out on purpose: the game no longer has them. crystal-chain-1 to -3 had come in with the original's changes and are taken out in this run: 3D views show bare ground at L-7 and J-9 and plain rock at J-10. The ones at L-7 and J-9 also lay behind closed palisades (E-11).",
+   "text": "The crystals (places 4, 6, 8) and the mushrooms of Spore Hollow (place 10) of the original are left out on purpose: the game no longer has them. crystal-chain-1 to -3 had come in with the original's changes and were taken out in an earlier run: 3D views show bare ground at L-7 and J-9 and plain rock at J-10. The ones at L-7 and J-9 also lay behind closed palisades (E-11).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -214,8 +238,6 @@
    "at": "2026-12-26"
   },
   {
-   "id": "tree-20-gone",
-   "meant": true,
    "applies_to": {
     "box": [
      1136,
@@ -224,6 +246,8 @@
      1010
     ]
    },
+   "id": "tree-20-gone",
+   "meant": true,
    "text": "tree-20 is left out, as palisade-one-way-arrows allows: between the ramp at I-7, the rock, the river and the road no spot nearby holds a whole tree. The game map draws one there.",
    "for": [
     "reviewer"
@@ -233,22 +257,60 @@
    "at": "2026-12-30"
   },
   {
-   "id": "trail-1-not-carried",
+   "id": "abyssea-maw-gone",
+   "meant": true,
    "applies_to": {
     "box": [
-     1250,
-     840,
-     1276,
-     875
+     1235,
+     960,
+     1585,
+     1030
     ]
    },
-   "text": "The brief lists a change of trail-1 in the original at J-7 (1260,857) that was not carried over. The original's version is not in my folder. The drawn road lies on the painted track of the texture within about 2 px and clear of the ledges, so I left it. Please compare with the original.",
+   "text": "The name Abyssea - Vunkerl of the original, with its leader, is left out on purpose. The brief's exits and markers for this zone have no maw at (1245, 1023), only the one at H-11. The leader also ran along the red arrow at wall-61. The 3D view cannot tell, as it shows no maw anywhere.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "maw-to-jugner-forest",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     955,
+     1360,
+     1155,
+     1445
+    ]
+   },
+   "text": "The name at the maw in H-11 is Jugner Forest and links to zone 104, as the brief's table of exits has it. The label that came in from the original said Jugner Forest [S] and linked to 82, this map itself. Its id is now teleport.maw_past_right:104, its place is the same.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tree-43-moved",
+   "applies_to": {
+    "box": [
+     1234,
+     1242,
+     1262,
+     1308
+    ]
+   },
+   "text": "tree-43 stood on the new ledge-326. It now stands north-west of it, its foot at (1248, 1272), clear of ledge, rock and river and near a tree of the game map. tree-44 stays: its tip is about 6 px clear of the end of ledge-327.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -337,6 +399,42 @@
    "outputs": {
     "decor.svg": "69d10723185c9d203b7dc209fc22903a71885f63",
     "labels.json": "af4eb440befa4061fce8606865cee320717c0305"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f2ca74e3cd177822c7efbdbccc5d5f581cab2fbd",
+    "drawing.svg": "e42a7839fa6565c0ad2fe374db1f683cef53ef78",
+    "edges.geojson": "14cfbf11a8b832bdeb972bf01d2e7ab10ce31bb5",
+    "features.geojson": "cd407ddb6c4a157967a7b3dd432a3712bde30e97",
+    "frame.json": "429d1b833ead4cd5756bdc43b378b7ab97024de2",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "b2f1231707954c635a1fe2becc15f9b206b02770"
+   },
+   "outputs": {
+    "decor.svg": "019e980af6c78fcc0812a01b238b01b0eef935a7",
+    "labels.json": "4686860ca83c8ac91843cf34ede4070b66534014"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f2ca74e3cd177822c7efbdbccc5d5f581cab2fbd",
+    "drawing.svg": "21bd662c2c83da3c3358a8f42d1c5789c1603632",
+    "edges.geojson": "14cfbf11a8b832bdeb972bf01d2e7ab10ce31bb5",
+    "features.geojson": "cd407ddb6c4a157967a7b3dd432a3712bde30e97",
+    "frame.json": "429d1b833ead4cd5756bdc43b378b7ab97024de2",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "b2f1231707954c635a1fe2becc15f9b206b02770"
+   },
+   "outputs": {
+    "decor.svg": "cb95562051835549daf9be130d8e2df697859c6b",
+    "labels.json": "29405a66da56bcf66ccceeae3f84f268dca3cd04"
    }
   }
  ]

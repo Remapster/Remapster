@@ -1,6 +1,12 @@
 # Yahse Hunting Grounds, map 260/0, round r0
 
-There were no remarks and no findings.
+This run is for a regeneration ticket. `drawing.svg` is unchanged.
+
+## Remarks and findings
+
+- **islet-line-full** (Bev): followed. The islet's line, `wall-29`, stays at full strength, without `data-unreached`.
+- **F002**: refused, as it asks for the opposite of that remark, which ranks higher. It rested on my handoff entry `islet`, which said that nobody reaches the islet. That entry is corrected.
+- **The ticket's reasons**, the woods and the nation's banner, are the decorator's. They ask nothing of the walls and floors.
 
 ## What is drawn
 
@@ -22,6 +28,7 @@ The traced lines follow the step beside the path only in pieces. I drew the wall
 
 ## Unsure
 
+- **The islet.** That players get there by watercraft rests on the remark, which cites players' guides, and on the marker on the beach across from it. Nobody has tried it. The data has no walkable floor on the islet, so it is drawn without floor; an editor should say whether it needs some.
 - **The grass above the paths.** The data lets people climb it at some 20 short spots where the step is under 1 yalm, and a few gathering points stand on the bank. Somebody who knows the zone should say whether players get up there.
 - **The coast past the data**, north of (1516, 832) and south of (1484, 1248), rests on the game map alone, which may sit some px off.
 - **The shore of the middle and south bay** is about 15 px farther west than the beach the game map paints.

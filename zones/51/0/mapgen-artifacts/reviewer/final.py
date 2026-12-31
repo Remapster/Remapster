@@ -1,13 +1,33 @@
 import json
 p='out/review-delta.json'; d=json.load(open(p))
-d["coverage"]["J-15"]="south tip of the islet, sea fading south; clean"
-d["coverage"]["E-13"]+="; the name Mamook keeps about 5 px from wall-404, enough"
-d["summary"]="The one thing asked for in this run is done: a red one-way arrow stands across ledge-1 at the Mamook clearing and points north. The ways are open and read well, and no new fault was found. The four low findings are unchanged and stay open."
-d["remarks"]={"decorator:mamook-clearing-drop":"followed"}
-w="Looked at the spot again: unchanged. The decorator held it back because mamook-clearing-drop allows no other change in this correction, which is a good reason to wait, and it agrees with the finding. Open for a later round. "
+d["summary"]="The ways, hollows and exits read well, and all that the ticket asks for is there: bushes, the four towers, the banner, the signs with their map numbers and the name Aht Urhgan Whitegate. The land round Zfech Rise is left empty for a name that the finished map does not draw, so bushes of the game map are missing there and its mountains stand aside. Three of the ten signs lie on a way, a tunnel or the coast; those are for compose."
+d["remarks"]={k:"followed" for k in ["cartographer:wood-edge-walls","cartographer:hollow-g9","decorator:whitegate-exit","decorator:leader-hook","decorator:leader-in-tunnel","decorator:leader-beside-wall","decorator:judenah-signal-tower","decorator:watchtowers","decorator:hollow-g9-drops"]}
+d["remarks"]["decorator:woods-not-hills"]="partly: no hill stencil is left and bushes stand for the clusters, but at least three clusters north of Zfech Rise are missing on free land; raised as a finding"
+d["new"]=[
+{"role":"decorator","cell":"H-7/a2","box":[890,830,1090,1040],"ids":["zfech-rise","relief.zfech-rise"],"severity":"medium","category":"missing",
+ "title":"The land north of Zfech Rise is empty where the game map has bushes and the mountains",
+ "text":"Between the tunnel z1fa and the way at x 1120 there is nothing from y 840 to 960. The game map has three clusters there, at about (910, 865), (1020, 845) and (1060, 900), and the peaks of Zfech Rise over about x 760 to 1090, y 870 to 1010. The three clusters have no bushes, though decorator:woods-not-hills asks for them in the place of each cluster, and the mountains stand about 140 px too far south-east, at x 918 to 1157. The handoffs bushes and zfech-place give the names' room as the reason, but the name of z1fa (box 894 837 to 1093 959) is not on the finished map: a sign with a number stands at (852, 913) in its place (E-12). Right: set the three clumps of bushes, move the mountains of Zfech Rise back toward the game map's place, clear of the sign and its number (about x 834 to 872, y 900 to 946), and let the name Zfech Rise stand by them. Leave the label z1fa itself alone; what labels --full reports against it does not count. If other clusters of the ten left out gave way only to a name of Aydeewa Subterrane, set them too. Also in: G-7, G-8, H-8, I-8."},
+{"role":"compose","cell":"F-11/b4","box":[738,1450,758,1472],"ids":["sign.exit.zone_line:z1f6.number"],"severity":"medium","category":"readability",
+ "title":"The number 7 of a sign lies across a way and its two walls",
+ "text":"The number of the sign z1f6 stands at (747, 1462), on the mouth of the narrow way that runs south from the hollow. It lies on the end of wall-404, its glow fades that wall and wall-414, and it fills most of the way, so the way looks blocked and the 7 is hard to read. The ticket asks that each number stands clear of walls. Right: the number stands on the free land left of the sign, at about (727, 1428), as at the signs of z1f4 and z1fg."},
+{"role":"compose","cell":"I-6/a3","box":[1086,766,1126,808],"ids":["sign.exit.zone_line:z1f8","sign.exit.zone_line:z1f8.number"],"severity":"medium","category":"correctness",
+ "title":"A sign stands on the bend of its tunnel and opens away from it",
+ "text":"The tunnel z1f8 leaves the hollow at (1125, 780) to the west, bends at about (1104, 785) and runs south to its zone line at (1104, 800). The sign lies on that bend and the number 2 on the dashes before it, so only a few dashes show and nobody sees a tunnel. The bracket also opens to the south, to bare land, while at every other sign it opens toward the tunnel (E-12: the sign stands at the end of the way). The floor behind the zone line, floor-6, runs on under the way south of it, which may be why. Right: the sign stands south of the zone line, at about (1104, 812), and opens to the north, with the number beside it, for instance at (1078, 808)."},
+{"role":"compose","cell":"D-9/b2","box":[476,1114,498,1154],"ids":["sign.exit.zone_line:z1fc"],"severity":"low","category":"design",
+ "title":"The back of a sign lies on the coast line",
+ "text":"The sign z1fc stands with its back on the coast wall-6 at (479, 1125), and its glow wipes out about 10 px of the shore line there. Right: the sign stands about 8 px further east, over the last dashes of its tunnel, so that the shore line stays whole."},
+{"role":"data","cell":"D-9/a3","box":[454,1148,476,1174],"ids":["sign.exit.zone_line:z1fc.number"],"severity":"low","category":"correctness",
+ "title":"The sign of one tunnel says 3, the list of exits says maps 3 and 4",
+ "text":"In exits.json the exit z1fc has the second line Map #3, #4, but its sign shows only 3. It is a single tunnel, so one of the two is probably wrong. An editor should say which map it leads to, or whether both numbers belong at the sign."},
+{"role":"cartographer","cell":"F-5/c1","box":[771,578,797,604],"ids":["wall-t65229","wall-329","floor-33"],"severity":"low","category":"design",
+ "title":"The plans of the watchtowers show as dark corners behind the towers",
+ "text":"The octagons wall-t65229 and wall-329 and the outline of floor-33 are the towers seen from above. Behind the new upright stencils their corners show as thick dark blocks on both sides of the arch and as a bar across its foot, where the stencil has no line. L-01: the tower stands upright, without its plan. The decorator asks for the same in the handoff tower-octagons. Right: take these three shapes out and let the floor run on under the towers. The opening for the door _1f0 goes with floor-33; the tower and its name show the way in. Also in: C-8, M-7."}]
 d["changes"]=[
-{"id":"F015","status":"open","why":w+"The leader still lies along the middle of the dashed way."},
-{"id":"F016","status":"open","why":w+"The leader still passes the last letter and ends in a hook."},
-{"id":"F017","status":"open","why":w+"The leader still runs down close beside the west wall of the hollow."},
-{"id":"F018","status":"open","why":"Looked at all four ponds again: the thin rim of floor behind them is unchanged. The cartographer did not run, and mamook-clearing-drop allows no other change in this correction. Open for a later round."}]
+{"id":"F015","status":"fixed","why":"The leader is gone, and the finished map has a sign with the number 3 at the end of the tunnel. The two dashed sides stand alone."},
+{"id":"F016","status":"fixed","why":"The leader with its hook is gone, and a sign with the number 4 stands at the end of the tunnel."},
+{"id":"F017","status":"fixed","why":"The finished map draws neither the name nor the leader of z1f2: a sign with the number 2 stands at the end of the tunnel, and nothing runs beside the west wall."},
+{"id":"F018","status":"fixed","why":"At all four ponds the wall runs along the water on the far side and no rim of floor is left; the open side has only the thin edge of the water."}]
+c=d["coverage"]
+c["H-7"]="empty land where the game map has two clusters of bushes and the peaks, see the finding; the way in the corner is clean"
+c["G-7"]="sign of z1fa closes its tunnel well; a cluster of bushes is missing east of it, see the finding"
 json.dump(d,open(p,"w"),indent=1,ensure_ascii=False)

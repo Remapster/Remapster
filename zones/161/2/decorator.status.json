@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "898a4d4a30304efcf9ca3f2184a07320b8f0789c",
+    "drawing.svg": "bd4966b72b99892bf9359bbda8fb5674e3e59f11",
+    "edges.geojson": "fa51ed77f7c1c434d119a0686290bbb685c0d272",
+    "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+    "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "flights-are-stairs",
-   "text": "platform-ramps and middle-room-ramps are stairs, not ramps: mg view shows treads. The same goes for the raised middle of the west hall, the ways north and south, and the way to the Keep. They have tread lines now. The low walks of the west hall show no treads and stay plain. The openings in the ledges are right as drawn.",
    "applies_to": {
     "box": [
      750,
@@ -52,6 +69,8 @@
      1235
     ]
    },
+   "id": "flights-are-stairs",
+   "text": "platform-ramps and middle-room-ramps are stairs, not ramps: mg view shows treads. The same goes for the raised middle of the west hall, the ways north and south, and the way to the Keep. They have tread lines now. The low walks of the west hall show no treads and stay plain. The openings in the ledges are right as drawn.",
    "for": [
     "cartographer",
     "reviewer"
@@ -61,8 +80,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "castle-wall-east",
-   "text": "The game map draws the castle's outer wall in the east, off this map's floor. mg view of the whole zone shows it in the same place. It is decor on landmarks, group ways-past, from y 682 to 1306 as on the game map, and open at the three ways east, though the game map runs its line across them (E-01). Since F005 it is a filled ink shape, 3 px wide, with ends that narrow to a point over 30 px: my role may not use wall classes, and none of the line classes I may use gives a 3 px line with a point. If compose comes to taper outlines (F004), this shape needs nothing from it.",
    "applies_to": {
     "box": [
      1156,
@@ -71,17 +88,17 @@
      1308
     ]
    },
+   "id": "castle-wall-east",
+   "text": "The game map draws the castle's outer wall in the east, off this map's floor. mg view of the whole zone shows it in the same place. It is decor on landmarks, group ways-past, from y 682 to 1306 as on the game map, and open at the two low ways east, though the game map runs its line across them (E-01). The raised middle way is shut by wall-54 at x 1176; the two short pieces beside it (castle-wall-mid-n and -s) now stand at x 1176 too, 2 px west of before, so that they make one straight line with it. It is a filled ink shape, 3 px wide, with ends that narrow to a point over 30 px (F005), as my role may not use wall classes.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "seam-east-ways",
-   "text": "In the preview a faint upright line shows at x 1151 across both side ways to the east, where floor-1 meets floor-14 and floor-15 (E-02 asks for no seam). It was there before any decor. A tiny pale strip also shows past the end of the north side way, near (1204, 977). I do not know whether the drawing or compose causes them.",
    "applies_to": {
     "box": [
      1148,
@@ -90,13 +107,34 @@
      1020
     ]
    },
+   "id": "seam-east-ways",
+   "text": "In this run's preview the dark upright line at x 1151 across the two side ways east (F002) no longer shows; at zoom 8 only a very faint change of tone is left there. The pale strip past the end of the north side way (F003) no longer shows either. Both were compose's, not the decor's; the reviewer may want to check whether they can be closed.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tower-drop-arrows-meant",
+   "applies_to": {
+    "box": [
+     868,
+     804,
+     1116,
+     1180
+    ]
+   },
+   "text": "Each of the four round openings has one red one-way arrow (drop-nw, drop-ne, drop-sw, drop-se) over its rim, by the remark tower-drop-arrows. It goes before the rule that a hole has no arrow (W-11, E-09). The ledges inside have none, on purpose. The arrows are at the smallest size, 0.3, as the remark asks.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -131,6 +169,24 @@
    },
    "outputs": {
     "decor.svg": "d075a37f272c38eb40ab036599b5666bd49f5352",
+    "labels.json": "dc088f01c88232880f88cbd137596db07b297818"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "898a4d4a30304efcf9ca3f2184a07320b8f0789c",
+    "drawing.svg": "bd4966b72b99892bf9359bbda8fb5674e3e59f11",
+    "edges.geojson": "fa51ed77f7c1c434d119a0686290bbb685c0d272",
+    "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+    "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+   },
+   "outputs": {
+    "decor.svg": "76b4b3640717377c9ef3bdda615382815b20a96e",
     "labels.json": "dc088f01c88232880f88cbd137596db07b297818"
    }
   }

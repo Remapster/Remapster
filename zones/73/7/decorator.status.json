@@ -57,6 +57,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "57f44dd655d7d9893c54ff4e3032ec604f0f6cfa",
+    "drawing.svg": "0f6641f143f8cb25c33e81a104aeeb4fe325fb7a",
+    "edges.geojson": "2862dac0b47f6991325d71d49050ba94e76fc7bd",
+    "features.geojson": "3b2633491e3ef495a960c1b892ea0c11c60430fa",
+    "frame.json": "b68895c17ede93c5cd626cf7a90ba584b4619518",
+    "trim.json": "55fd16ff296ad7ad1ffaa21af4d515fab9888f49",
+    "walkable.geojson": "b1ef432f24b07847c434e789afc2fe0518ffb835"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -106,13 +125,13 @@
     ]
    },
    "id": "platforms",
-   "text": "The five squares with a ring are the low platforms with blue-green tops, in the common form of the zone (F001). The game map does not draw them. People can step onto them, so they have no fill. They are not water.",
+   "text": "The five low platforms with blue-green tops are the stencil teleporter-aht-urhgan at 20 px, a little under its own 24 px, as the remark platform-stencil asks. This takes the place of the square with a ring from F001. The game map does not draw them. The pale blue disc belongs to the stencil and is not water.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -165,6 +184,24 @@
    },
    "outputs": {
     "decor.svg": "ee744b19ef00b1e71eba0f6c556ba805c187a85c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "57f44dd655d7d9893c54ff4e3032ec604f0f6cfa",
+    "drawing.svg": "0f6641f143f8cb25c33e81a104aeeb4fe325fb7a",
+    "edges.geojson": "2862dac0b47f6991325d71d49050ba94e76fc7bd",
+    "features.geojson": "3b2633491e3ef495a960c1b892ea0c11c60430fa",
+    "frame.json": "b68895c17ede93c5cd626cf7a90ba584b4619518",
+    "trim.json": "55fd16ff296ad7ad1ffaa21af4d515fab9888f49",
+    "walkable.geojson": "b1ef432f24b07847c434e789afc2fe0518ffb835"
+   },
+   "outputs": {
+    "decor.svg": "1de74635eddc56cc94593a1860b176afe56cb627",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

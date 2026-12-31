@@ -41,72 +41,28 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "d73e0d8c82565922b32b16cb4d684dd6243dd648",
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "island-north-centre",
-   "text": "This land is parted from the others by the rivers. People cross at the five shallow crossings (doors _7a0 to _7aj) or by boat, so no floor joins it. No mistake.",
-   "applies_to": {
-    "box": [
-     907,
-     694,
-     1037,
-     1032
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "island-north",
-   "text": "This land is parted from the others by the rivers. People cross at the five shallow crossings (doors _7a0 to _7aj) or by boat, so no floor joins it. No mistake.",
-   "applies_to": {
-    "box": [
-     728,
-     598,
-     877,
-     882
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "island-south-east",
-   "text": "This land is parted from the others by the rivers. People cross at the five shallow crossings (doors _7a0 to _7aj) or by boat, so no floor joins it. No mistake.",
-   "applies_to": {
-    "box": [
-     1195,
-     1173,
-     1387,
-     1395
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "island-sand-clearing",
-   "text": "This land is parted from the others by the rivers. People cross at the five shallow crossings (doors _7a0 to _7aj) or by boat, so no floor joins it. No mistake.",
    "applies_to": {
     "box": [
      752,
@@ -115,78 +71,18 @@
      1489
     ]
    },
+   "id": "island-sand-clearing",
    "meant": true,
+   "text": "The rivers part this land from all others, and no palm bridge leads to it: people get here by its landing on the river at (844,1336). So no floor joins it. No mistake.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "island-exit-z7a2",
-   "text": "This land is parted from the others by the rivers. People cross at the five shallow crossings (doors _7a0 to _7aj) or by boat, so no floor joins it. No mistake.",
-   "applies_to": {
-    "box": [
-     907,
-     1094,
-     1165,
-     1427
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "island-exit-z7a4",
-   "text": "This land is parted from the others by the rivers. People cross at the five shallow crossings (doors _7a0 to _7aj) or by boat, so no floor joins it. No mistake.",
-   "applies_to": {
-    "box": [
-     550,
-     848,
-     664,
-     1045
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "island-exit-z7a6",
-   "text": "This land is parted from the others by the rivers. People cross at the five shallow crossings (doors _7a0 to _7aj) or by boat, so no floor joins it. No mistake.",
-   "applies_to": {
-    "box": [
-     557,
-     928,
-     877,
-     1401
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "land-is-paper",
-   "text": "Only the sunken paths, clearings, landings and beaches are floor, as on the game map. The green land between them (about 11 yalms) has steep banks and stays paper, although the walkable data covers it. The upper step some 10 px behind the shore is left out on purpose: the game map has one line there and nobody walks between the two.",
    "applies_to": {
     "box": [
      444,
@@ -195,6 +91,8 @@
      1508
     ]
    },
+   "id": "land-is-paper",
+   "text": "Only the sunken paths, clearings, landings and beaches are floor, as on the game map. The green land between them (about 11 yalms) has steep banks and stays paper, although the walkable data covers it. The upper step some 10 px behind the shore is left out on purpose: the game map has one line there and nobody walks between the two.",
    "for": [
     "decorator",
     "reviewer"
@@ -204,8 +102,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "landing-shore",
-   "text": "Where a path or beach meets the water the shore is the lighter water edge, not a wall: people step into the water, or a boat, there. The five river crossings lie where two such edges face each other. The water itself is yours: rivers, and the sea in the west and south.",
    "applies_to": {
     "box": [
      568,
@@ -214,17 +110,17 @@
      1312
     ]
    },
+   "id": "landing-shore",
+   "text": "Where a path or beach meets the water the shore is the lighter water edge, not a wall: people step into the water, or a boat, there. At the five crossings two such edges face each other, and the palm bridges (palm-bridges) lead over the water between them; the edge is open only at the ends of the bridges. The water itself is yours: rivers, and the sea in the west and south.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "coast-south-west",
-   "text": "The data ends straight here. The coast from (524,1440) to (860,1500) is drawn freely, after the game map, with an inlet between the two tips at about (703,1450). On the game map a channel runs through there to the river; in the data the river ends at a bank at y 1430, so a narrow land bridge stays between the river and the inlet. The inlet is sea.",
    "applies_to": {
     "box": [
      520,
@@ -233,6 +129,8 @@
      1526
     ]
    },
+   "id": "coast-south-west",
+   "text": "The data ends straight here. The coast from (524,1440) to (860,1500) is drawn freely, after the game map, with an inlet between the two tips at about (703,1450). On the game map a channel runs through there to the river; in the data the river ends at a bank at y 1430, so a narrow land bridge stays between the river and the inlet. The inlet is sea.",
    "for": [
     "decorator",
     "reviewer"
@@ -242,8 +140,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "open-coasts",
-   "text": "The banks end open where the data ends: rivers in the north, west and east, and the west coast at (523,1286). Let water fade out there. In the south-east my coast ends at the corner (1352,1425), where coast.south-east carries it on; the land runs on behind it as on the game map.",
    "applies_to": {
     "box": [
      444,
@@ -252,6 +148,8 @@
      1430
     ]
    },
+   "id": "open-coasts",
+   "text": "The banks end open where the data ends: rivers in the north, west and east, and the west coast at (523,1286). Let water fade out there. In the south-east my coast ends at the corner (1352,1425), where coast.south-east carries it on; the land runs on behind it as on the game map.",
    "for": [
     "decorator",
     "reviewer"
@@ -261,8 +159,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "sand-clearing-added",
-   "text": "The sand clearing and its path are real floor that the game map leaves out (it has trees there). Keep trees off it. The shaft at its south end (828,1486) drops to about -7 yalms and leads to no known floor: it is marked as a pit.",
    "applies_to": {
     "box": [
      752,
@@ -271,6 +167,8 @@
      1489
     ]
    },
+   "id": "sand-clearing-added",
+   "text": "The sand clearing and its path are real floor that the game map leaves out (it has trees there). Keep trees off it. The shaft at its south end (828,1486) drops to about -7 yalms and leads to no known floor: it is marked as a pit.",
    "for": [
     "decorator",
     "reviewer"
@@ -280,8 +178,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tunnel-ends",
-   "text": "The four exits run through tunnels under the land: dashed covered ways. Past z7a2 and z7a6 the way bends, as the tunnel does, so that it does not cut the coast beside it. Those two pieces start about 8 to 10 px before the zone line, to be long enough to fade.",
    "applies_to": {
     "box": [
      534,
@@ -290,6 +186,8 @@
      1328
     ]
    },
+   "id": "tunnel-ends",
+   "text": "The four exits run through tunnels under the land: dashed covered ways. Past z7a2 and z7a6 the way bends, as the tunnel does, so that it does not cut the coast beside it. Those two pieces start about 8 to 10 px before the zone line, to be long enough to fade.",
    "for": [
     "decorator",
     "reviewer"
@@ -299,8 +197,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "path-width",
-   "text": "The narrow paths are drawn about 2 to 3 px wider on each side than the reddish ground, up to the bank, so that two walls leave light floor between them as on the game map.",
    "applies_to": {
     "box": [
      550,
@@ -309,6 +205,8 @@
      1489
     ]
    },
+   "id": "path-width",
+   "text": "The narrow paths are drawn about 2 to 3 px wider on each side than the reddish ground, up to the bank, so that two walls leave light floor between them as on the game map.",
    "for": [
     "reviewer"
    ],
@@ -317,24 +215,57 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-z7a0-land",
-   "text": "This land is parted from the others by the rivers, as the lands of the other three exits are. No mistake.",
+   "id": "palm-bridges",
    "applies_to": {
     "box": [
-     1068,
-     720,
-     1355,
-     1107
+     568,
+     704,
+     1202,
+     1320
     ]
    },
-   "meant": true,
+   "text": "Ten felled palms lie over the river as narrow bridges, two at each of the five crossings (H-7, G-6, G-9/G-10, I-10, E-8), drawn as the remark palm-bridges asks: floor-17 to floor-26, 6 px wide, with a thin line (rm-s-detail, wall-102 to wall-121) along each side, 4 px of free floor between them. Their ends are open on purpose. The river runs on under them, so let the water pass through; keep stencils, labels and arrows off them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lands-north",
+   "meant": true,
+   "applies_to": {
+    "feature": "z7a0"
+   },
+   "text": "The palm bridges at G-6 and H-7 join the three lands in the north and north-east, with the exit z7a0. The rivers part them from the lands with the other three exits, and no palm lies between the two groups: people go by boat. No mistake.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lands-south",
+   "applies_to": {
+    "box": [
+     550,
+     848,
+     1387,
+     1427
+    ]
+   },
+   "text": "The palm bridges at E-8, G-9/G-10 and I-10 join the four lands in the west, south-west, south and south-east, with the exits z7a2, z7a4 and z7a6.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -381,6 +312,22 @@
    },
    "outputs": {
     "drawing.svg": "916387496c60fae22e1743f30e55867a24929d5f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "d73e0d8c82565922b32b16cb4d684dd6243dd648",
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   },
+   "outputs": {
+    "drawing.svg": "41c25d7d1fa707d63298d6f2cdb5310be907a5cc"
    }
   }
  ]

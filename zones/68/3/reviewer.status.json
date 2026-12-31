@@ -183,6 +183,94 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1008",
+   "new_remarks": [
+    "cartographer:exit-roads-shorter",
+    "cartographer:bank-upper-step",
+    "decorator:exit-arrows-along-roads"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "232ef9a6cc2a18d69e06899ce4dccd73d0bb3241",
+      "drawing.svg": "c695a35c9cd1399a9ab8cbef1b2c324bb3dd11bb",
+      "labels.json": "808e5e4bb891991745bbd0d9e766cbaa77cb4a3e",
+      "map.svg": "e101de3ef07722bfbd41a6d97273d3ae474ef026"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "G-7/d2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "A pale, square-edged patch on the floor of the north round chamber"
+      }
+     ],
+     "remarks": {
+      "cartographer:bank-upper-step": "b60ad084fdb0",
+      "cartographer:exit-roads-shorter": "ae81648e6aab",
+      "decorator:exit-arrows-along-roads": "1b9b43ea0731"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:exit-roads-shorter",
+     "cartographer:bank-upper-step",
+     "decorator:exit-arrows-along-roads"
+    ],
+    "remarks": {
+     "cartographer:exit-roads-shorter": "ae81648e6aab",
+     "cartographer:bank-upper-step": "b60ad084fdb0",
+     "decorator:exit-arrows-along-roads": "1b9b43ea0731"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+      "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+      "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "9adc842aa10d38673a6905872433719b13e26f9f",
+      "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+      "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+      "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+      "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+      "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+     },
+     "decorator": {
+      "decorator.feedback.json": "5c4446737f1725195098a3d204301743adfad9f2",
+      "drawing.svg": "c695a35c9cd1399a9ab8cbef1b2c324bb3dd11bb",
+      "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+      "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+      "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+      "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+      "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -220,6 +308,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1008; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

@@ -1,18 +1,20 @@
-# Mamook, map 65/2, round r2
+# Mamook, map 65/2, round r0
 
-No remarks and no open findings. In the new floorplan only the short piece west of (1152, 736) changed: its sides are now dashed. It touches nothing of mine, so the decor and the labels are as in r1.
+## Remarks
+- arrows-across-ledge: done. Both red one-way arrows are at 0.55 of the stencil's size and cross their ledge about at a right angle: the western one at (992, 927) to the south-east, the eastern one at (1118, 925) to the south-west. In the preview each tail lies on the high side and the whole head on the low side, clear of the ledge and the walls.
 
-## Drawn
-- Two red one-way arrows (E-09), at the ledge in the west (997, 922) and the one in the east (1124, 929). Both point south, from the upper to the lower floor.
+There are no open findings.
+
+## Changed on master
+The short tunnel west of the chamber at (1184, 736) now ends in a wall at x = 1152. As the remark i6-tunnel-ends asks, it has no name, arrow or sign.
 
 ## Not drawn, and why
 - Water: the data and the game map have none.
-- Stairs: the heights change along several tunnels, but the texture shows no lines across the climb. They are ramps.
+- Stairs: the heights change along several tunnels, but earlier rounds found no lines across the climb in the texture. They are ramps.
 - Landmarks: the game map shows none.
-- Labels: the game map prints only the title, and the brief lists no exits.
+- Labels: the game map prints only the title. The brief's one exit is a passage to map 65/1, and passages get no label.
 - Arrows at the three short ledges (ledge-3, ledge-4, ledge-5): people walk round them both ways.
 
 ## Unsure
-- The arrows are large for tunnels 10 to 14 px wide: the heads lie over the walls on both sides, and the shafts over parts of the east walls (F001). I kept the stencil's own size (L-06). A smaller one would read better here, if the editors allow it.
+- The tips of both heads come within about 3 px of the wall across from the ledge, so their light border nearly reaches it. A slightly smaller arrow would leave more room; I kept the size the remark names.
 - The round chamber in the west has a standing white and gold ornament at about (623, 1263). It could be a landmark, but the game map leaves the chamber out and nothing here names it.
-- The tunnel that fades out west of (1152, 736) has no label, as the data does not say where it leads.

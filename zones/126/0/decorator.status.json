@@ -61,26 +61,69 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c35a936d033c0b433058a2f80cd70c5e6886c5e9",
+    "drawing.svg": "5a03b466af03c780e4936f423840a3e3ed4691a0",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c35a936d033c0b433058a2f80cd70c5e6886c5e9",
+    "drawing.svg": "5a03b466af03c780e4936f423840a3e3ed4691a0",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "applies_to": {
     "box": [
-     686,
-     723,
-     776,
-     813
+     688,
+     692,
+     774,
+     809
     ]
    },
-   "id": "tower-from-above",
-   "text": "The game map draws Delkfutt's Tower from the side, 170 px high. Here it is drawn from above, at its true place and size (radius 43), with the rings and four spires of the texture. The side view would cover the north-west cave, which the game map does not show.",
+   "id": "tower-shorter",
+   "text": "Delkfutt's Tower is drawn from the front by the remark tower-front-view: shorter than on the game map, so that it hides nothing of the north-west cave. It covers the end of the way in and the ends of ledge-5 and ledge-6 on purpose. In F007 these two ledges ended on the old circle; the tower that stood there is gone and its outline now lies over both ends.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -103,20 +146,20 @@
   {
    "applies_to": {
     "box": [
-     575,
-     721,
-     645,
-     761
+     560,
+     716,
+     1254,
+     1378
     ]
    },
-   "id": "conduits-over-walls",
-   "text": "The conduits lie over cave walls and coast lines on purpose: in the data they run through the caves above the floor, and in the south cave the floor east of them is not reached. The one in the north-west cave is not on the game map; it is there because it shuts off the floor at the cave's south edge.",
+   "id": "chains-over-walls",
+   "text": "The crystal ridges are chains by the remark crystal-ridges-as-chains, along its points. They lie over cave walls, the coast and the sea on purpose. The one in E-6 is not on the game map but is in the data. The one in J-8 does not keep to the remark's points: it runs from (1226, 1026) to (1244, 1052), the ridge's middle in the texture and 1 px north-east, so that the way into the south cave stays open (F008).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -128,13 +171,13 @@
     ]
    },
    "id": "tower-labels",
-   "text": "Known departures from the label rules. Lower Delkfutt's Tower stands in three lines under its arrow, with the grid line y 832 in the gap between its first and second line: the land there is too narrow for two lines, and too low for three in one row. Delkfutt's Tower stands north of the cave, and its leader crosses both sides of the narrow cave corridor. Nothing stands between Behemoth's Dominion and its arrow (F002).",
+   "text": "Known departures from the label rules. Lower Delkfutt's Tower stands in three lines under its arrow, with the grid line y 832 in the gap between its first and second line: the land there is too narrow for two lines, and too low for three in one row. Delkfutt's Tower stands north of the cave, and its leader crosses both dashed sides of the cave and goes in between two spires. Nothing stands between Behemoth's Dominion and its arrow (F002).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -150,7 +193,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "sea-beside-north-land",
    "applies_to": {
     "box": [
      64,
@@ -159,6 +201,7 @@
      350
     ]
    },
+   "id": "sea-beside-north-land",
    "text": "North of the two coast ends at (296, 346) and (586, 304) the sea goes on to the top edge of the map with no shore line, as neither the data nor the game map shows one. In the preview compose fades the water out softly there. No line is wanted from the cartographer.",
    "for": [
     "reviewer",
@@ -169,7 +212,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pit-is-water",
    "applies_to": {
     "box": [
      996,
@@ -178,6 +220,7 @@
      956
     ]
    },
+   "id": "pit-is-water",
    "text": "The hole at (1008, 944) is filled as water, not with the pit fill of W-12: the data has water in it and the game map gives it the colour of the sea (F005).",
    "for": [
     "reviewer"
@@ -185,6 +228,42 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "jeuno-banner",
+   "applies_to": {
+    "box": [
+     1232,
+     1091,
+     1672,
+     1477
+    ]
+   },
+   "text": "The banner of Jeuno (N-16) stands on the open sea at full size, at the first place svgq.py banner gives. The rule allows the sea for Jeuno. The map had no small label The Grand Duchy of Jeuno to take out.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "teleport-dots",
+   "applies_to": {
+    "box": [
+     676,
+     744,
+     870,
+     972
+    ]
+   },
+   "text": "The dots of the two teleport names stand a little off their markers on purpose: Misareaux Coast at (684, 753) in the middle of the cave's arm, not (682, 746) on its side (F011), and Escha - Zi'Tah at (866, 968) on the floor, not (851, 964) on the wall (F010).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -254,6 +333,60 @@
    "outputs": {
     "decor.svg": "e63f7ef63cde48570c4fe73409a0cbadc56e5ced",
     "labels.json": "ca329925b96e9bb37ada0ac63f8dae397a5afb72"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c35a936d033c0b433058a2f80cd70c5e6886c5e9",
+    "drawing.svg": "f368803567a7378f64ea34480616a36ef874fe56",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   },
+   "outputs": {
+    "decor.svg": "e63f7ef63cde48570c4fe73409a0cbadc56e5ced",
+    "labels.json": "f4e0fbb840a0eead5f9de7bcbcaee594ee74496f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c35a936d033c0b433058a2f80cd70c5e6886c5e9",
+    "drawing.svg": "5a03b466af03c780e4936f423840a3e3ed4691a0",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   },
+   "outputs": {
+    "decor.svg": "245a3f17cbdd458d337be9d3083f5254a57b7de0",
+    "labels.json": "fa6b49ce02938ceb96f7320667f1bfc23e619a85"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c35a936d033c0b433058a2f80cd70c5e6886c5e9",
+    "drawing.svg": "5a03b466af03c780e4936f423840a3e3ed4691a0",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   },
+   "outputs": {
+    "decor.svg": "8e41a87e83fcb2861be0d25b0ce4d872d528ef0b",
+    "labels.json": "a7e7e1b333f1ecc2d0329a55868f0a71a3bad3f1"
    }
   }
  ]

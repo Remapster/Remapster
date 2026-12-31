@@ -1,10 +1,63 @@
 alternate 82/0 of 104/0, layout 1
-drawing.svg   from de49f2105392900d395df8e7e3ee5ec5bb635633 gives e720ac61c583b764e7e2f58676499448ff8c7448
-decor.svg     from 9aecaceab02b830cfec29ff43625ededf60df2d0 gives 69d10723185c9d203b7dc209fc22903a71885f63
-labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
+drawing.svg   from 651772ca3943a15511c93564a91b4d7c68394f01 gives 21bd662c2c83da3c3358a8f42d1c5789c1603632
+decor.svg     from 73574c426f2955352d75f8833cfa2f360a2439bb gives cb95562051835549daf9be130d8e2df697859c6b
+labels.json   from 0fd7cc1dc780ed5dbd42d77a39b65afb2eb8be1d
 --- 104/0/drawing.svg
 +++ 82/0/drawing.svg
-@@ -206,9 +206,15 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+@@ -16,51 +16,7 @@ <style id="rm-tokens">
+ </defs>
+ <g id="forest" data-name="Jugner Forest">
+ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="evenodd" d="
+-M802,1066
+-L815,1073
+-L822,1084
+-L822,1090
+-L815,1103
+-L802,1110
+-L792,1108
+-L784,1116
+-L782,1129
+-L784,1147
+-L787,1159
+-L784,1168
+-L783,1176
+-L784,1190
+-L774,1199
+-L761,1201
+-L756,1210
+-L752,1214
+-L752,1221
+-L750,1239
+-L752,1251
+-L745,1263
+-L732,1264
+-L721,1274
+-L718,1290
+-L722,1305
+-L715,1325
+-L706,1328
+-L691,1324
+-L685,1303
+-L670,1296
+-L661,1304
+-L663,1309
+-L662,1314
+-L655,1327
+-L643,1334
+-L634,1333
+-L628,1338
+-L629,1346
+-L623,1359
+-L609,1366
+-L593,1363
+-L576,1366
+-L576,1387
+-L598,1389
++M598,1389
+ L604,1386
+ L617,1388
+ L623,1385
+@@ -275,9 +231,15 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
  L1234,1422
  L1238,1439
  L1236,1449
@@ -23,7 +76,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  L1243,1484
  L1255,1483
  L1258,1492
-@@ -298,12 +304,11 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+@@ -367,12 +329,11 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
  L1302,1268
  L1297,1271
  L1292,1268
@@ -40,7 +93,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  L1258,1251
  L1259,1242
  L1254,1236
-@@ -322,43 +327,8 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+@@ -391,43 +352,8 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
  L1199,1146
  L1200,1140
  L1214,1130
@@ -86,7 +139,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  L1233,1103
  L1226,1089
  L1228,1079
-@@ -379,79 +349,11 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+@@ -448,79 +374,11 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
  L1322,990
  L1329,977
  L1343,970
@@ -106,7 +159,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
 -L1459,907
 -L1468,905
 -L1481,908
--L1485,906
+-L1488,909
 -L1500,909
 -L1510,902
 -L1513,892
@@ -171,10 +224,62 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  L1343,886
  L1338,881
  L1332,880
-@@ -840,15 +742,6 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+@@ -838,6 +696,50 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L786,1047
+ L784,1056
+ L793,1068
++L802,1066
++L815,1073
++L822,1084
++L822,1090
++L815,1103
++L802,1110
++L792,1108
++L784,1116
++L782,1129
++L784,1147
++L787,1159
++L784,1168
++L783,1176
++L784,1190
++L774,1199
++L761,1201
++L756,1210
++L752,1214
++L752,1221
++L750,1239
++L752,1251
++L745,1263
++L732,1264
++L721,1274
++L718,1290
++L722,1305
++L715,1325
++L706,1328
++L691,1324
++L685,1303
++L670,1296
++L661,1304
++L663,1309
++L662,1314
++L655,1327
++L643,1334
++L634,1333
++L628,1338
++L629,1346
++L623,1359
++L609,1366
++L593,1363
++L576,1366
++L576,1387
+ Z
+ M1475,760
+ L1481,755
+@@ -848,15 +750,6 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L1496,755
  L1481,764
  L1477,764
- Z
+-Z
 -M1287,1171
 -L1287,1165
 -L1292,1159
@@ -183,11 +288,58 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
 -L1307,1174
 -L1300,1178
 -L1294,1177
--Z
+ Z
  M1129,817
  L1132,813
- L1130,799
-@@ -1152,42 +1045,7 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+@@ -996,23 +889,7 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L926,885
+ L913,879
+ Z
+-M925,1109
+-L922,1105
+-L916,1104
+-L908,1095
+-L906,1082
+-L903,1078
+-L893,1077
+-L876,1063
+-L874,1058
+-L876,1046
+-L873,1041
+-L876,1037
+-L875,1018
+-L869,1012
+-L862,1013
+-L849,1007
+-L842,991
++M842,991
+ L849,977
+ L862,970
+ L877,971
+@@ -1056,6 +933,22 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L946,1130
+ L944,1116
+ L942,1107
++L925,1109
++L922,1105
++L916,1104
++L908,1095
++L906,1082
++L903,1078
++L893,1077
++L876,1063
++L874,1058
++L876,1046
++L873,1041
++L876,1037
++L875,1018
++L869,1012
++L862,1013
++L849,1007
+ Z
+ M647,787
+ L647,781
+@@ -1168,42 +1061,7 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
  L1260,1456
  L1260,1463
  Z
@@ -231,7 +383,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  L1236,1347
  L1235,1336
  L1237,1331
-@@ -1197,30 +1055,39 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+@@ -1213,30 +1071,39 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
  L1232,1267
  L1231,1262
  L1227,1262
@@ -295,7 +447,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  L1178,1109
  L1190,1107
  L1197,1104
-@@ -1241,6 +1108,42 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+@@ -1257,6 +1124,42 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
  L1196,1091
  L1195,1095
  L1187,1100
@@ -338,7 +490,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  Z
  M1160,884
  L1166,903
-@@ -1270,25 +1173,6 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+@@ -1286,25 +1189,6 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
  L1168,883
  L1167,877
  L1163,878
@@ -364,7 +516,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  Z
  M1070,1200
  L1070,1205
-@@ -1903,9 +1787,17 @@ <path id="wall-tf8aef" data-layer="walls" class="rm-s-wall" d="
+@@ -1919,9 +1803,17 @@ <path id="wall-tf8aef" data-layer="walls" class="rm-s-wall" d="
  L1234,1422
  L1238,1439
  L1236,1449
@@ -385,7 +537,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  L1243,1484
  L1255,1483
  L1258,1492
-@@ -1956,7 +1848,9 @@ <path id="wall-tf8aef" data-layer="walls" class="rm-s-wall" d="
+@@ -1972,7 +1864,9 @@ <path id="wall-tf8aef" data-layer="walls" class="rm-s-wall" d="
  L1478,1163
  L1484,1158
  L1483,1146
@@ -396,7 +548,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  L1470,1141
  L1457,1135
  L1450,1123
-@@ -1995,12 +1889,11 @@ <path id="wall-tf8aef" data-layer="walls" class="rm-s-wall" d="
+@@ -2011,12 +1905,11 @@ <path id="wall-tf8aef" data-layer="walls" class="rm-s-wall" d="
  L1302,1268
  L1297,1271
  L1292,1268
@@ -413,7 +565,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  L1258,1251
  L1259,1242
  L1254,1236
-@@ -2019,44 +1912,10 @@ <path id="wall-tf8aef" data-layer="walls" class="rm-s-wall" d="
+@@ -2035,44 +1928,10 @@ <path id="wall-tf8aef" data-layer="walls" class="rm-s-wall" d="
  L1199,1146
  L1200,1140
  L1214,1130
@@ -462,7 +614,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  L1226,1089
  L1228,1079
  L1225,1073
-@@ -2079,423 +1938,10 @@ <path id="wall-tefd77" data-layer="walls" class="rm-s-wall" d="
+@@ -2095,421 +1954,10 @@ <path id="wall-tefd77" data-layer="walls" class="rm-s-wall" d="
  L1322,990
  L1329,977
  L1343,970
@@ -482,7 +634,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
 -L1459,907
 -L1468,905
 -L1481,908
--L1485,906
+-L1488,909
 -"/>
 -<path id="wall-t940ee" data-layer="walls" class="rm-s-wall" d="
 -M1475,760
@@ -708,6 +860,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
 -L921,1168
 -L934,1165
 -L943,1168
+-L952,1168
 -"/>
 -<path id="ledge-tc9679" data-layer="walls" class="rm-s-wall" d="
 -M952,1168
@@ -718,6 +871,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
 -L990,1199
 -L998,1197
 -L1007,1200
+-L1017,1200
 -"/>
 -<path id="ledge-t9022c" data-layer="walls" class="rm-s-wall" d="
 -M1017,1200
@@ -725,6 +879,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
 -L1039,1211
 -L1043,1222
 -L1040,1231
+-L1040,1240
 -"/>
 -<path id="ledge-1" data-layer="walls" class="rm-s-wall" d="
 -M1040,1240
@@ -772,6 +927,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
 -L784,1147
 -L787,1159
 -L784,1168
+-L783,1176
 -"/>
 -<path id="ledge-3" data-layer="walls" class="rm-s-wall" d="
 -M783,1176
@@ -814,15 +970,9 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
 -L1136,631
 -L1149,629
 -"/>
--<path id="ledge-6" data-layer="walls" class="rm-s-wall" d="
--M1485,906
--L1500,889
--L1515,875
--L1528,862
--L1545,849
--"/>
+-<path id="ledge-6" data-layer="walls" class="rm-s-wall" d="M1488,909 L1545,848"/>
 -<path id="wall-300" data-layer="walls" class="rm-s-wall" data-unreached="1" d="
--M1485,906
+-M1488,909
 -L1500,909
 -L1510,902
 -L1513,892
@@ -890,7 +1040,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  L1338,881
  L1332,880
  L1324,871
-@@ -2561,7 +2007,9 @@ <path id="wall-301" data-layer="walls" class="rm-s-wall" d="
+@@ -2575,7 +2023,9 @@ <path id="wall-301" data-layer="walls" class="rm-s-wall" d="
  L1519,777
  L1523,780
  L1541,778
@@ -901,7 +1051,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  L1547,765
  L1540,757
  L1533,757
-@@ -2599,6 +2047,330 @@ <path id="wall-301" data-layer="walls" class="rm-s-wall" d="
+@@ -2613,6 +2063,334 @@ <path id="wall-301" data-layer="walls" class="rm-s-wall" d="
  L1519,590
  L1530,588
  "/>
@@ -1129,6 +1279,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
 +L921,1168
 +L934,1165
 +L943,1168
++L952,1168
 +"/>
 +<path id="ledge-tc9679" data-layer="walls" class="rm-s-wall" d="
 +M952,1168
@@ -1139,6 +1290,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
 +L990,1199
 +L998,1197
 +L1007,1200
++L1017,1200
 +"/>
 +<path id="ledge-t9022c" data-layer="walls" class="rm-s-wall" d="
 +M1017,1200
@@ -1146,6 +1298,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
 +L1039,1211
 +L1043,1222
 +L1040,1231
++L1040,1240
 +"/>
 +<path id="ledge-1" data-layer="walls" class="rm-s-wall" d="
 +M1040,1240
@@ -1193,6 +1346,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
 +L784,1147
 +L787,1159
 +L784,1168
++L783,1176
 +"/>
 +<path id="ledge-3" data-layer="walls" class="rm-s-wall" d="
 +M783,1176
@@ -1232,7 +1386,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  <path id="ledge-300" data-layer="walls" class="rm-s-wall" d="
  M1235,1415
  L1239,1418
-@@ -2619,7 +2391,6 @@ <path id="ledge-301" data-layer="walls" class="rm-s-wall" d="
+@@ -2633,7 +2411,6 @@ <path id="ledge-301" data-layer="walls" class="rm-s-wall" d="
  L784,1056
  L793,1068
  "/>
@@ -1240,8 +1394,52 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  <path id="ledge-302" data-layer="walls" class="rm-s-wall" d="
  M1386,617
  L1385,621
-@@ -2942,17 +2713,6 @@ <path id="ledge-325" data-layer="walls" class="rm-s-wall" d="
+@@ -2799,26 +2576,6 @@ <path id="ledge-313" data-layer="walls" class="rm-s-wall" d="
+ L1040,966
+ L1034,969
  "/>
+-<path id="ledge-314" data-layer="walls" class="rm-s-wall" d="
+-M1175,1002
+-L1173,1002
+-L1164,995
+-L1162,996
+-L1156,999
+-L1135,999
+-L1130,1002
+-"/>
+-<path id="ledge-315" data-layer="walls" class="rm-s-wall" d="
+-M1129,1014
+-L1135,1016
+-L1137,1019
+-L1137,1018
+-L1141,1020
+-L1147,1017
+-L1162,1018
+-L1168,1017
+-L1175,1014
+-"/>
+ <path id="ledge-316" data-layer="walls" class="rm-s-wall" d="
+ M842,1065
+ L841,1069
+@@ -2954,19 +2711,23 @@ <path id="ledge-325" data-layer="walls" class="rm-s-wall" d="
+ L1396,1325
+ L1391,1325
+ "/>
++<path id="ledge-326" data-layer="walls" class="rm-s-wall" d="
++M1262,1270
++L1263,1276
++L1263,1284
++L1261,1291
++L1260,1297
++L1259,1303
++"/>
++<path id="ledge-327" data-layer="walls" class="rm-s-wall" d="
++M1297,1271
++L1296,1276
++L1296,1284
++L1298,1289
++L1299,1292
++"/>
  </g>
  <g id="exits" data-name="Ways out">
 -<path id="floor-2" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
@@ -1258,7 +1456,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  <path id="floor-3" data-layer="context" class="rm-f-floor_field" d="
  M1530,564
  L1537,565
-@@ -2983,13 +2743,6 @@ <path id="floor-4" data-layer="context" class="rm-f-floor_field" d="
+@@ -2997,13 +2758,6 @@ <path id="floor-4" data-layer="context" class="rm-f-floor_field" d="
  L853,1502
  Z
  "/>
@@ -1272,7 +1470,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  <path id="floor-11" data-layer="context" class="rm-f-floor_field" d="
  M780,645
  L786,645
-@@ -2997,21 +2750,151 @@ <path id="floor-11" data-layer="context" class="rm-f-floor_field" d="
+@@ -3011,21 +2765,151 @@ <path id="floor-11" data-layer="context" class="rm-f-floor_field" d="
  L769,616
  Z
  "/>
@@ -1435,7 +1633,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  "/>
  </g>
  <g id="lakes" data-name="Lake Mechieume and rivers">
-@@ -3139,47 +3022,8 @@ <path id="wall-6" data-layer="walls" class="rm-s-water_edge" d="
+@@ -3153,47 +3037,8 @@ <path id="wall-6" data-layer="walls" class="rm-s-water_edge" d="
  L1260,1478
  L1256,1482
  "/>
@@ -1484,7 +1682,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  L1236,1347
  L1235,1336
  L1237,1331
-@@ -3189,34 +3033,41 @@ <path id="wall-9" data-layer="walls" class="rm-s-water_edge" d="
+@@ -3203,34 +3048,41 @@ <path id="wall-9" data-layer="walls" class="rm-s-water_edge" d="
  L1232,1267
  L1231,1262
  L1227,1262
@@ -1551,7 +1749,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  L1178,1109
  L1190,1107
  L1197,1104
-@@ -3237,6 +3088,42 @@ <path id="wall-11" data-layer="walls" class="rm-s-water_edge" d="
+@@ -3251,6 +3103,42 @@ <path id="wall-11" data-layer="walls" class="rm-s-water_edge" d="
  L1196,1091
  L1195,1095
  L1187,1100
@@ -1594,7 +1792,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  Z
  "/>
  <path id="wall-12" data-layer="walls" class="rm-s-water_edge" d="
-@@ -3270,27 +3157,6 @@ <path id="wall-12" data-layer="walls" class="rm-s-water_edge" d="
+@@ -3284,27 +3172,6 @@ <path id="wall-12" data-layer="walls" class="rm-s-water_edge" d="
  L1163,878
  Z
  "/>
@@ -1622,7 +1820,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  <path id="wall-14" data-layer="walls" class="rm-s-water_edge" d="
  M1070,1200
  L1070,1205
-@@ -3440,29 +3306,6 @@ <path id="wall-21" data-layer="walls" class="rm-s-water_edge" d="
+@@ -3454,29 +3321,6 @@ <path id="wall-21" data-layer="walls" class="rm-s-water_edge" d="
  "/>
  </g>
  <g id="caves" data-name="Cave tunnels">
@@ -1652,7 +1850,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  <path id="floor-7" data-layer="floor-L0" class="rm-f-paper" d="
  M798,661
  L790,656
-@@ -3507,26 +3350,106 @@ <path id="wall-28" data-layer="walls" class="rm-s-trail" d="
+@@ -3521,26 +3365,106 @@ <path id="wall-28" data-layer="walls" class="rm-s-trail" d="
  L1012,1553
  L1022,1545
  "/>
@@ -1856,22 +2054,35 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
  <use id="hill-s-1" data-layer="decorations" height="30.6" href="#rm-hill" width="32.4" x="1209.8" y="1136.2" transform="translate(2452,0) scale(-1,1)"/>
  <use id="hill-s-2" data-layer="decorations" height="30.6" href="#rm-hill" width="32.4" x="1240.8" y="1172.2" transform="translate(2514,0) scale(-1,1)"/>
  <use id="hill-s-3" data-layer="decorations" height="30.6" href="#rm-hill" width="32.4" x="1241.8" y="1202.2"/>
-@@ -398,11 +360,9 @@ <use id="tree-13" data-layer="decorations" height="50.4" href="#rm-conifer" widt
- <use id="tree-13" data-layer="decorations" height="50.4" href="#rm-conifer" width="28.8" x="1258.6" y="659.4"/>
- <use id="tree-14" data-layer="decorations" height="50.4" href="#rm-conifer" width="28.8" x="1292.6" y="629.4"/>
- <use id="tree-15" data-layer="decorations" height="53.2" href="#rm-conifer" width="30.4" x="1266.8" y="574.7"/>
--<use id="tree-16" data-layer="decorations" height="53.2" href="#rm-conifer" width="30.4" x="1410.8" y="849.7" transform="translate(2852,0) scale(-1,1)"/>
- <use id="tree-17" data-layer="decorations" height="53.2" href="#rm-conifer" width="30.4" x="1306.8" y="875.7"/>
- <use id="tree-18" data-layer="decorations" height="50.4" href="#rm-conifer" width="28.8" x="1180.6" y="908.4" transform="translate(2390,0) scale(-1,1)"/>
- <use id="tree-19" data-layer="decorations" height="58.8" href="#rm-conifer" width="33.6" x="1128.2" y="888.3" transform="translate(2290,0) scale(-1,1)"/>
--<use id="tree-20" data-layer="decorations" height="50.4" href="#rm-conifer" width="28.8" x="1138.6" y="945.4"/>
- <use id="tree-21" data-layer="decorations" height="50.4" href="#rm-conifer" width="28.8" x="796.6" y="1109.4"/>
- <use id="tree-22" data-layer="decorations" height="58.8" href="#rm-conifer" width="33.6" x="837.2" y="1113.3" transform="translate(1708,0) scale(-1,1)"/>
- <use id="tree-23" data-layer="decorations" height="50.4" href="#rm-conifer" width="28.8" x="887.6" y="1111.6"/>
-@@ -439,28 +399,16 @@ <use id="tree-56" data-layer="decorations" height="50.4" href="#rm-conifer" widt
- <use id="tree-56" data-layer="decorations" height="50.4" href="#rm-conifer" width="28.8" x="675.6" y="1367.4"/>
- <use id="tree-57" data-layer="decorations" height="50.4" href="#rm-conifer" width="28.8" x="1261.6" y="1308.4"/>
- <use id="tree-58" data-layer="decorations" height="50.4" href="#rm-conifer" width="28.8" x="1350.6" y="1301.4"/>
+@@ -398,11 +360,9 @@ <use id="tree-13" data-layer="decorations" data-tree="pine" height="35.3" href="
+ <use id="tree-13" data-layer="decorations" data-tree="pine" height="35.3" href="#rm-pine-1" width="26" x="1259.2" y="674.9"/>
+ <use id="tree-14" data-layer="decorations" data-tree="pine" height="30" href="#rm-pine-2" width="24" x="1295.3" y="649.7"/>
+ <use id="tree-15" data-layer="decorations" data-tree="pine" height="35.3" href="#rm-pine-1" width="26" x="1268.2" y="592.9"/>
+-<use id="tree-16" data-layer="decorations" data-tree="pine" height="27.5" href="#rm-pine-2" width="22" x="1415.3" y="875.1" transform="translate(2852,0) scale(-1,1)"/>
+ <use id="tree-17" data-layer="decorations" data-tree="pine" height="31.2" href="#rm-pine-1" width="23" x="1309.8" y="897.8"/>
+ <use id="tree-18" data-layer="decorations" data-tree="pine" height="33.9" href="#rm-pine-1" width="25" x="1181.7" y="925.2"/>
+ <use id="tree-19" data-layer="decorations" data-tree="pine" height="27.5" href="#rm-pine-2" width="22" x="1134.3" y="919.1"/>
+-<use id="tree-20" data-layer="decorations" data-tree="pine" height="30" href="#rm-pine-2" width="24" x="1141.3" y="965.7" transform="translate(2306,0) scale(-1,1)"/>
+ <use id="tree-21" data-layer="decorations" data-tree="pine" height="31.2" href="#rm-pine-1" width="23" x="798.8" y="1128.8"/>
+ <use id="tree-22" data-layer="decorations" data-tree="pine" height="27.5" href="#rm-pine-2" width="22" x="843.3" y="1144.1" transform="translate(1708,0) scale(-1,1)"/>
+ <use id="tree-23" data-layer="decorations" data-tree="pine" height="30" href="#rm-pine-2" width="24" x="890.3" y="1131.9"/>
+@@ -422,10 +382,10 @@ <use id="tree-37" data-layer="decorations" data-tree="pine" height="32.6" href="
+ <use id="tree-37" data-layer="decorations" data-tree="pine" height="32.6" href="#rm-pine-1" width="24" x="1082.2" y="1097.5" transform="translate(2190,0) scale(-1,1)"/>
+ <use id="tree-38" data-layer="decorations" data-tree="pine" height="27.5" href="#rm-pine-2" width="22" x="1056.3" y="1127.1"/>
+ <use id="tree-39" data-layer="decorations" data-tree="pine" height="31.2" href="#rm-pine-1" width="23" x="1047.8" y="1070"/>
+-<use id="tree-40" data-layer="decorations" data-tree="pine" height="30" href="#rm-pine-2" width="24" x="891.3" y="1395.7"/>
++<use id="tree-40" data-layer="decorations" data-tree="pine" height="32.6" href="#rm-pine-1" width="24" x="890.2" y="1389.5"/>
+ <use id="tree-41" data-layer="decorations" data-tree="pine" height="33.9" href="#rm-pine-1" width="25" x="975.7" y="1428.2" transform="translate(1978,0) scale(-1,1)"/>
+ <use id="tree-42" data-layer="decorations" data-tree="pine" height="31.2" href="#rm-pine-1" width="23" x="1409.8" y="1130.8" transform="translate(2844,0) scale(-1,1)"/>
+-<use id="tree-43" data-layer="decorations" data-tree="pine" height="29.9" href="#rm-pine-1" width="22" x="1244.3" y="1279"/>
++<use id="tree-43" data-layer="decorations" data-tree="pine" height="29.9" href="#rm-pine-1" width="22" x="1236.3" y="1244"/>
+ <use id="tree-44" data-layer="decorations" data-tree="pine" height="35.3" href="#rm-pine-1" width="26" x="1289.2" y="1296.9" transform="translate(2606,0) scale(-1,1)"/>
+ <use id="tree-45" data-layer="decorations" data-tree="pine" height="28.8" href="#rm-pine-2" width="23" x="1320.8" y="1293.9"/>
+ <use id="tree-46" data-layer="decorations" data-tree="pine" height="30" href="#rm-pine-2" width="24" x="1326.3" y="1342.7" transform="translate(2676,0) scale(-1,1)"/>
+@@ -439,28 +399,16 @@ <use id="tree-56" data-layer="decorations" data-tree="pine" height="32.6" href="
+ <use id="tree-56" data-layer="decorations" data-tree="pine" height="32.6" href="#rm-pine-1" width="24" x="677.2" y="1385.5"/>
+ <use id="tree-57" data-layer="decorations" data-tree="pine" height="30" href="#rm-pine-2" width="24" x="1264.3" y="1328.7"/>
+ <use id="tree-58" data-layer="decorations" data-tree="pine" height="29.9" href="#rm-pine-1" width="22" x="1353.3" y="1322"/>
 -<path id="crystal-chain-1" data-layer="decorations" class="rm-s-detail" data-chain="crystal-chain" d="M1551,842 L1488,909"/>
 -<path id="crystal-chain-2" data-layer="decorations" class="rm-s-detail" data-chain="crystal-chain" d="M1345,1181 L1303,1223"/>
 -<path id="crystal-chain-3" data-layer="decorations" class="rm-s-detail" data-chain="crystal-chain" d="M1285,1259 L1276,1303"/>
@@ -2158,7 +2369,7 @@ labels.json   from c06448a9786e938e865b95bbfe17fa2115e8e592
 -L1261.7,1383.4
 -Z
 -"/>
- <use id="tree-island" data-layer="decorations" height="56" href="#rm-conifer" width="32" x="1039" y="630"/>
+ <use id="tree-island" data-layer="decorations" data-tree="pine" height="27.5" href="#rm-pine-2" width="22" x="1044.3" y="655.1" transform="translate(2110,0) scale(-1,1)"/>
  <use id="rock-1" data-layer="decorations" height="18" href="#rm-rock" width="25.2" x="914.4" y="605.8"/>
  <use id="rock-2" data-layer="decorations" height="18" href="#rm-rock" width="25.2" x="926.4" y="614.8"/>
 -<use id="rock-3" data-layer="decorations" height="18" href="#rm-rock" width="25.2" x="916.4" y="694.8"/>

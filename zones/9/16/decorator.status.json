@@ -56,12 +56,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "de22b55866a4b475680077b4d17f426b275a69bd",
+    "drawing.svg": "e9e3225d9a3133b48ccfaa91d5b9cc64a8be1b71",
+    "edges.geojson": "50763c359891ba12aa02d4ef420a884afb5aab29",
+    "features.geojson": "9aa7456ef12a2150ea3ebbcadfc495babf5f721e",
+    "frame.json": "1f7ee4010b1e0f2172baad88a16ff6cefc96b3b3",
+    "trim.json": "5e95790df81283302d36b33020269c7db0514c50",
+    "walkable.geojson": "6dec145c65f3e46fb6a0fc21a215f3555d3d4492"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "beaucedine-left-out",
-   "text": "The game's map prints Beaucedine Glacier at (938, 1538) with a road from the south rooms. The name is left out on purpose (F003): this map has no exit there, and the passage to the glacier stands on 9/8.",
    "applies_to": {
     "box": [
      802,
@@ -70,6 +87,8 @@
      1600
     ]
    },
+   "id": "beaucedine-left-out",
+   "text": "The game's map prints Beaucedine Glacier at (938, 1538) with a road from the south rooms. The name is left out on purpose (F003): this map has no exit there, and the passage to the glacier stands on 9/8.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "elevator-label",
-   "text": "The name Elevator is not on the game's map. It stands for lift @094 of the brief, which goes to map 9/0, in the word of the style guide (E-10). The small circle of the last run is gone: the cartographer's floor inside the ring is the platform now. The leader has no dot, so that the ring does not look like a target (F002). It runs along the middle of the bridge and through the door opening on purpose: that way it crosses only the wall of the hall.",
    "applies_to": {
     "box": [
      860,
@@ -88,31 +105,32 @@
      1045
     ]
    },
+   "id": "elevator-label",
+   "text": "The name Elevator is not on the game's map. It stands for lift @094 of the brief, which goes to map 9/105 by the brief, in the word of the style guide (E-10). The cartographer's floor inside the ring is the platform now. The leader has no dot, so that the ring does not look like a target (F002). It runs along the middle of the bridge and through the door opening on purpose: that way it crosses only the wall of the hall.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "west-wall-corners",
-   "text": "In the finished map the round west wall of the hall (wall-t90c0e, from (983, 983) to (967, 1032)) shows as five straight pieces with corners, while the rest of the circle is round. The drawing has a true arc there; compose flattens it, on this open line on the walls layer but not on the closed wall-tb3d5a. Perhaps the arc drawn as its own line, or as a curve, stays round; otherwise it is for compose.",
    "applies_to": {
     "box": [
-     960,
-     978,
-     990,
-     1036
+     1120,
+     848,
+     1152,
+     944
     ]
    },
+   "id": "portal-waves-drawn",
+   "text": "By remark portal-waves two waves lie across the east corridors: portal-north, purple, at (1136, 864), and portal-south, white, at (1136, 928). Both have their own size, 26 by 20 px, turned by 90 degrees, and reach from wall to wall. No name or mark says where they lead, as the remark asks. The game's map shows neither portal, and draws the bend behind them, which is left off on purpose (corridors-fade-behind-portals).",
    "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -165,6 +183,24 @@
    "outputs": {
     "decor.svg": "a3da96386e87e530318fca574813b97d3e3794a0",
     "labels.json": "64ac6e41012efc1ffc5836711f0d5538f26ee313"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "de22b55866a4b475680077b4d17f426b275a69bd",
+    "drawing.svg": "e9e3225d9a3133b48ccfaa91d5b9cc64a8be1b71",
+    "edges.geojson": "50763c359891ba12aa02d4ef420a884afb5aab29",
+    "features.geojson": "9aa7456ef12a2150ea3ebbcadfc495babf5f721e",
+    "frame.json": "1f7ee4010b1e0f2172baad88a16ff6cefc96b3b3",
+    "trim.json": "5e95790df81283302d36b33020269c7db0514c50",
+    "walkable.geojson": "6dec145c65f3e46fb6a0fc21a215f3555d3d4492"
+   },
+   "outputs": {
+    "decor.svg": "4ed63c9637d8b6c07bbac9dabb95808f88aaa6df",
+    "labels.json": "9424bcf9ad441817af2051ed3fb3c40c5287f66c"
    }
   }
  ]

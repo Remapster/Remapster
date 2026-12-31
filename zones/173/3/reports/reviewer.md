@@ -1,13 +1,26 @@
-# Review 0, map 173/3 (ticket #350)
+# Review 0, map 173/3 (ticket #772)
 
-The pits are done as asked. Two low findings: the dashed sides of the south-west passage, and the colour of the pools.
+No new finding. F003 and F004 are fixed, and both remarks are followed. The change from master, solid sides at the south-west passage, is in the finished map.
 
-What I am unsure of:
+## Routes
 
-- data-pit or data-hole: the ticket asks for data-hole, the cartographer set data-pit. I agree with the cartographer. In 3D, with the whole zone shown, each pit has only a short stub under the rock that ends in black, and no walked floor. W-12 names pits of this zone as its example. If the editors know a way on from the bottom, the mark must be data-hole.
-- The data flags the pit bottoms as water at -0.7. The texture shows dark rock and the game map no water, so I raised nothing.
-- The pools: S-03 does not say whether a pool in a cave is a pond. I read it so; earlier reviews let the river colour pass.
-- The game map draws one of the thirteen pools only; the others are from the texture and the water data.
-- The thinner rock column, wall-16 at (1318,1043): the walkable data runs over it, the texture and heights show it.
+- South-west passage (F-10) to the west chamber, by F-9: open. The passage's sides are solid now.
+- West chamber to the middle chamber, by E-8, F-8, G-8, G-7: open, the pools leave room to walk.
+- Middle chamber to the south passage, by H-8, H-9: open.
+- Middle chamber to the north-east chamber, by H-7, I-7, J-7, K-7, K-6: open. The way runs between the two pits; the clam and three pools stand in the last chamber, which is a dead end on the game map too.
+- South passage of the lower tunnel (I-9) to the east passage (L-8), by I-8, J-8, K-8: open. The way runs between the two pits and between the shelves.
+- The upper and the lower tunnel do not meet on this map; the game map shows the same.
 
-Looked at and found fine: the free ends of ledge-5 and ledge-6, door _4t1 (a free-standing clam), and the five drops with no line: coral strands at (709,1047), the sloping foot of the wall at (1153,877) and (1407,1043), a small mound at (806,1124), and a steep nook in the rock behind pool-w7 at (891,1056), which the wall line leaves out.
+## What I am unsure of
+
+- The south coral shelf in K-8, about (1348,1048): the data calls it out of reach. Its front is a step of 1.1 to 1.3 yalm, but behind the rock column wall-16 the ground climbs gently, from 5.2 to 7.2 yalm over about 4 yalm. I left it as floor with an open west end. Only a try in the game would settle it.
+- data-pit or data-hole: still data-pit. The data now has unseen walls along all four pits, which fits a pit nobody falls into.
+- Ponds: that cave pools count as ponds is a reading of S-03; the remark pools-pond-colour says the same, an editor has not.
+
+## Looked at and found fine
+
+- The free ends of ledge-5 and ledge-6: the rock slopes up beside them.
+- Door _4t1: the giant clam itself, free on the floor.
+- The two drops with no line, 1.2 yalm, at (1153,877) and (1407,1043): the sloping foot of the wall. I took this from the last review; nothing drawn there has changed.
+- A rock of about 7 px at (757,1206), close to the wall: too small for an outline (W-08).
+- The clam in gone.md: the old circle, replaced on purpose.

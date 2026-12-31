@@ -135,14 +135,14 @@ class Step(Case):
         boxes = {(s, n): S.Legend([('Aydeewa Subterrane', '#78aae6')], S.Sign(REPO), s, n) for s in S.SIZES for n in (1, 2)}
         lo, hi = T.FIELD
 
-        def corner(*full, hand=None):
+        def corner(*full):
             """Where the box stands on a map with something in these boxes, in px."""
             mask = np.zeros((2048 // T.CELL,) * 2, bool)
             for b in full:
                 mask[T.cells(b)] = True
-            got = S.place_legend(boxes, mask, hand or {})
+            got = S.place_legend(boxes, mask)
             at = boxes[got['size'], got['lines']].box_at(got['at'])
-            self.assertTrue(hand or T.free(mask, at))
+            self.assertTrue(T.free(mask, at))
             return ('top' if at[1] - lo <= S.BELOW + 4 else 'bottom' if hi - at[3] <= 4 else '') + (' left' if at[0] - lo <= 4 else ' right' if hi - at[2] <= S.ASIDE + 4 else ''), got
         title, right = (400, lo, 1950, 300), (1400, lo, hi, 900)
         self.assertEqual(corner()[0], 'top right')
@@ -150,7 +150,6 @@ class Step(Case):
         self.assertEqual(corner(right, (lo, 200, 700, 900), (1300, 1000, hi, 1750))[0], 'bottom left')
         self.assertEqual(corner(right, (lo, 200, 700, 1800))[0], 'bottom right')
         self.assertEqual(corner(right, (lo, 1000, hi, hi))[0], 'top left')
-        self.assertEqual(corner(hand={'at': [500, 1500]})[1]['at'], [500, 1500])
         self.assertEqual(corner((lo, lo, hi, 1000), (lo, 1100, hi, hi))[1]['size'], 1)             # no corner, but a free strip
 
     def test_a_second_run_changes_nothing(self):
@@ -166,6 +165,24 @@ class ByHand(Case):
         got = S.standing(self.b, self.repo.root)
         self.assertEqual((got.signs[SIGN('a')]['at'], got.signs[SIGN('a')]['turn']), ([1100, 160], gen['signs'][SIGN('a')]['turn']))
         self.assertEqual(got.box[1], [1500, 1500])
+
+    def test_a_box_by_hand_leaves_the_steps_own_place_as_generated(self):
+        box = self.step()['generated']['box']
+        got = self.step({'box': {'at': [1500, 1500]}})
+        self.assertEqual((got['generated']['box'], got['by_hand']['box']), (box, {'at': [1500, 1500]}))
+        self.assertIn('legend at [1500, 1500]', self.line)
+        self.assertNotIn('covers', self.line)
+        self.step({'box': {'at': [500, 300]}})                          # on the floor
+        self.assertIn('the legend covers something there', self.line)
+
+    def test_a_change_that_is_not_saved_can_be_drawn(self):
+        saved = self.step()
+        tokens = json.load(open(os.path.join(REPO, compose.TOKENS), encoding='utf-8'))
+        doc = {**saved, 'by_hand': {'signs': {SIGN('a'): {'at': [1100, 160]}}, 'box': {'at': [1500, 1500], 'size': 0.7, 'lines': 2}}}
+        got = S.drawn(self.b, tokens, self.repo.root, doc)
+        self.assertEqual((got[SIGN('a')]['at'], got['box']['at'], got['box']['size'], got['box']['lines']), ([1100, 160], [1500, 1500], 0.7, 2))
+        self.assertEqual(S.drawn(self.b, tokens, self.repo.root)['box']['at'], saved['generated']['box']['at'])
+        self.assertEqual(S.read(self.b), saved)
 
     def test_the_number_goes_along_with_its_sign_unless_it_has_a_place_by_hand(self):
         gen = self.step()['generated']['signs'][SIGN('a')]

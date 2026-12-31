@@ -151,20 +151,50 @@
       "type": "exit"
     },
     {
-      "id": "water.senroh-sea",
-      "type": "sea",
       "anchor": {
         "map": [
           1711,
           961
         ]
       },
+      "id": "water.senroh-sea",
       "label": {
-        "text": "Senroh\nSea",
         "align": "center",
+        "text": "Senroh\nSea",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1674, 1115); place from water-names.json. Type sea with one word to a line (N-14): on one line the capitals are 670 px wide and run over the beach and past the frame"
+      "note": "gamemap: printed at (1674, 1115); place from water-names.json. Type sea with one word to a line (N-14): on one line the capitals are 670 px wide and run over the beach and past the frame",
+      "type": "sea"
+    },
+    {
+      "id": "exit.eastern-adoulin",
+      "type": "exit",
+      "style": "label.exit",
+      "link": {
+        "zone": 257
+      },
+      "anchor": {
+        "map": [
+          1412,
+          1152
+        ]
+      },
+      "arrow": {
+        "angle": 0.0,
+        "gap": 8,
+        "length": 90
+      },
+      "label": {
+        "text": "Eastern Adoulin",
+        "offset": [
+          113,
+          0
+        ],
+        "align": "left",
+        "valign": "middle",
+        "wrap": 420
+      },
+      "note": "feedback: exit-eastern-adoulin; the boat to Eastern Adoulin, placed by hand, as exits.json has no label for it"
     }
   ],
   "units": "px"

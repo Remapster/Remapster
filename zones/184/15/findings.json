@@ -168,6 +168,51 @@
     "cartographer:behind-gate-543-stairs": "followed"
    },
    "summary": "The way is now closed at the gate _543, and nothing of the part behind it is left; the rest of the basement stands as before, with the passage to 184/1 at (768, 1088) open and every way joined. The great hall's south-east edge has its corner back. Two blemishes are open, both at the spiral stairs."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T08:49Z",
+   "reviewed": {
+    "decor.svg": "0f2531914773bd0cbeaefd44e3657783de1c0d69",
+    "drawing.svg": "b8650b3fe17540f48b8ee9c1ecd4c2aef23cb86e",
+    "labels.json": "388b2346e2aa4aab262fe16f436116dc71397599",
+    "map.svg": "aba0a58c392a6b860f8b95d3404438e24edcb7cd"
+   },
+   "coverage": {
+    "L-5": "round hall, one clean arc",
+    "M-5": "round hall, arc closed, floor to the wall",
+    "L-6": "corridor opens into the round hall, corners join; the pale tower outline stops at the wall",
+    "M-6": "round hall, the arc meets wall-1, clean",
+    "I-6": "wall-19 closes the way at the gate _543, as the older remarks ask; nothing behind it",
+    "J-6": "straight corridor, both walls clean",
+    "J-7": "north-west arc of the great hall, clean",
+    "K-6": "the stairs open into the corridor, treads faint and inside the walls; the tower outline stops at the walls",
+    "K-7": "the stairs come down open into the great hall, both arcs join the stair walls",
+    "I-8": "the short way behind the west door fades out, the exit arrow points west from its end, no treads or stair walls left",
+    "J-8": "west door: two jambs with an opening of about 18 px, corridor open to the hall, arcs join",
+    "L-7": "corridor from the hall to the north cell is open, corners join; the tower outline stops at the walls",
+    "M-7": "north cell, opening at the door _540 as wide as the door",
+    "L-8": "corridor from the hall to the middle cell is open, corners join",
+    "M-8": "middle cell, opening at the door _541 as wide as the door",
+    "F-8": "the way on to 184/1 follows the bend and fades out, no line across",
+    "F-9": "bend with treads, walls join, open to the passage in the north and to the round hall in the east",
+    "G-9": "round hall, open to both sides; the exit name above keeps clear of its wall",
+    "K-8": "wall-5 keeps its inward corner at (1428, 1044), as F004 asked",
+    "J-9": "the south corridor leaves the hall open, corners join",
+    "K-9": "the way to the south cell leaves the hall open, corners join",
+    "L-9": "south cell, opening at the door _542 as wide as the door; the tower outline stops at its walls",
+    "H-9": "bend with treads fanning round the inner corner, walls join, way open",
+    "H-10": "corridor turns east, both walls clean",
+    "I-10": "straight corridor, clean",
+    "J-10": "bend with treads fanning round the inner corner, walls join, way open to the hall and the south corridor"
+   },
+   "remarks": {
+    "cartographer:west-door-exit": "followed",
+    "decorator:exit-upper-delkfutts": "followed",
+    "decorator:west-stairs-steps-out": "followed"
+   },
+   "summary": "The west door at J-8 is now an exit to Upper Delkfutt's Tower: an open doorway, a short way that fades out, an arrow and the name. The corridor and the spiral stairs behind it are gone without a trace. The rest of the basement stands as before, every way is open, and nothing is left to fix."
   }
  ],
  "findings": [
@@ -369,7 +414,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "free ends of built walls are cut square",
@@ -388,6 +433,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The west end of the corridor is gone with everything behind the gate _543, so that part is settled. The free end of wall-tb78a3 at (1040, 1034), H-8, is still cut square where W-10 asks for a taper. It is the only end left of the three."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "None of the three ends is left: the west end of the corridor went out with the part behind the gate _543, and wall-tb78a3 at the spiral stairs with the remark west-door-exit. The wall ends that remain are door jambs, which keep their full width (W-10), or fade out past an exit or passage."
     }
    ]
   },
@@ -455,7 +507,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "a tread lies under the dashed wall of the spiral stairs",
@@ -467,6 +519,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "stair-h8-33 is gone. The neighbours stair-h8-32 and stair-h8-34 are gone too, with every other tread of the spiral stairs: the newer remark west-stairs-steps-out asks for that, and the dashed wall-17 is no longer in the floorplan.",
+     "changed": [
+      "stair-h8-33"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "stair-h8-33 and the dashed wall-17 are both gone from the map, with all of the spiral stairs, as the remarks west-stairs-steps-out and west-door-exit ask."
     }
    ]
   }

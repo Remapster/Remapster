@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/3",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -68,6 +68,31 @@
     "H-9": "rooms and doorways match texture and heights; the hole at (1056, 1120) is filled to its line; door _i9w lies flat over it, so the flagged wall is right; the lift room is plain, its Elevator label close by and clear"
    },
    "summary": "The map is in today's style: straight built walls at 3 px, plain laid floor, the hall and three small openings filled as holes right up to their lines, a fading exit with its arrow, faint stairs, and lifts as plain platforms named Elevator. Walls, floors and doorways sit on the texture and heights. No fault found."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T06:53Z",
+   "reviewed": {
+    "decor.svg": "d9e06cae8c7290f9bf299a34597d6091a9b1ead5",
+    "drawing.svg": "dac73e25255b33eac46f1e617c83de38dcc3016d",
+    "labels.json": "9c7cded04486e78a9fd4ffdb69ee1f20113e16a2",
+    "map.svg": "456ec474f89500fa38859f077b7a6b8a091a63f4"
+   },
+   "coverage": {
+    "H-7": "North elevator room closed at (1056,890), open at its door (1030,864); hole at (992,928) filled to its line, _i9u lies flat over it and is no doorway; soft shade in the closed neck",
+    "G-8": "West elevator room closed at (864,1030), open at (890,1056); wide passage between the two north rooms and solid wall to the south ones as in the texture; faint shade in the closed neck",
+    "H-8": "Ledges and passages of the round hall sit on the texture, shaft filled up to its line, all four ways in open; no red arrow at the round drop, raised",
+    "F-8": "Entrance corridor turns east into the northwest block, both sides unbroken, plain laid floor; clean",
+    "F-9": "Corridor with the lower flight of stairs, thin and across the whole width; the west Elevator name begins at the cell's edge, clear of the wall",
+    "I-8": "East elevator room closed at (1158,1056), open at (1184,1030); hole at (1120,992) filled to its line, _i9v lies flat over it; clear brown shade in the closed neck though the floor is level",
+    "H-9": "South elevator room closed at (992,1158), open at (1018,1184); hole at (1056,1120) filled to its line, _i9w lies flat over it; faint shade in the closed neck",
+    "F-10": "Upper flight goes on past the zone line, walls fade out, arrow starts at the end of the way and points to the name Beaucedine Glacier; clean"
+   },
+   "remarks": {
+    "cartographer:elevator-rooms-one-door": "followed: the wall line runs straight across at (864,1030), (1056,890), (1158,1056) and (992,1158), the necks stay as floor, and the doors at (890,1056), (1030,864), (1184,1030) and (1018,1184) are open. The 3D view shows all four walled up."
+   },
+   "summary": "The four doorways of the elevator rooms are closed as the editors' feedback asks, and each room keeps its one open door. Walls, floors, stairs, exit and names sit on the data and read well. Two blemishes: compose shades the four closed necks as if there were a drop, and the round hall has no red arrow, which W-11 asks for if people can drop in."
   }
  ],
  "findings": [
@@ -139,6 +164,69 @@
    "title": "Four lifts have no name and another sign than on 9/4",
    "text": "Lifts @099 (864, 1056), @097 (1056, 864), @098 (1184, 1056) and @09a (992, 1184) go down to 9/4. 9/4 draws them as two squares, one in the other, and names each Lift. Here they are a wheel with four arms and no name, while the three open pits (992, 928), (1120, 992) and (1056, 1120) are drawn as squares in squares, which is 9/4's sign for a lift. A player coming from 9/4 takes the pits for the lifts. The platforms are square and fill their rooms. Right: draw the four lifts as 9/4 does (squares of 30 and 14 px), without hub and arms. Name each lift \"Lift\" as 9/4, 9/13 and 9/15 do (label type door, beside or by the lift, with a leader only if it stands far off). With that, the thin inner squares pit-rim-north, pit-rim-east and pit-rim-south should go, so that a pit does not look like a lift; the pits' own walls stay.",
    "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-7/d3",
+   "box": [
+    1043,
+    890,
+    1069,
+    925
+   ],
+   "ids": [
+    "wall-28",
+    "wall-58",
+    "wall-14",
+    "wall-74"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Drop shadow on level floor in the four closed necks",
+   "text": "A soft brown shade lies on the neck side of the four closed walls, as at the foot of a drop (H-06). The floor there is level at 0 in the height map, and the 3D view shows a plain wall at the end of each neck, so nothing drops. At (1056,894) the floor is (227,199,143) against (241,218,164) in the middle of the room; the east neck at (1154,1056) is as dark, the west one at (864,1026) and the south one at (992,1154) are fainter. Likely cause, not proven: the elevator rooms have no floor in the height data, so the top edge of the wall counts as the higher ground. Right would be the even tone of the rest of the room (H-01). The wall lines are right and stay. Also in: I-8, G-8, H-9.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "H-8/d2",
+   "box": [
+    967,
+    979,
+    1068,
+    1082
+   ],
+   "ids": [
+    "wall-41"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The round drop in the hall has no red arrow",
+   "text": "wall-41 is drawn as a hole people can drop through, with ledges round it and the hall of map 9/4 below. The 3D view of the zone shows just that. For a round drop with ledges inside, W-11 now asks for exactly one red arrow (Akaden, 2026-12-30); the handoffs that say no arrow go by the older rule for plain holes. Right would be one small rm-one-way across the inner edge of the ledge, its tail on the ledge and its head in the dark part, with floor left free on both sides, for example at the north-east edge near (1056,991). The three small square holes keep none. One doubt: the data has an unseen plate at -0.8 yalm over the shaft. If an editor finds that it keeps people from falling in, the shaft is a pit (W-12) without an arrow, and then this is the cartographer's to change. If you leave the arrow out for that reason, say so in your reply.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

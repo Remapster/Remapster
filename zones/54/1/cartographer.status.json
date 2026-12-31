@@ -53,12 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "9adc7e0b858f789ed7abbbd165434dfca4b3eb86",
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "west-wreck-way",
-   "text": "The way west to map 54/10 is by planks from the high terrace onto a fourth wreck that lies on that map. Only its stern is drawn, as a way on.",
    "applies_to": {
     "box": [
      600,
@@ -67,6 +83,8 @@
      975
     ]
    },
+   "id": "west-wreck-way",
+   "text": "The way west to map 54/10 is by planks from the high terrace onto a fourth wreck that lies on that map. Only its stern is drawn, as a way on.",
    "for": [
     "decorator",
     "reviewer"
@@ -76,8 +94,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "wreck-stairs",
-   "text": "Stairs on the wreck decks, plain floor here: across the deck on both sides of the masts. North wreck near (938,730) and (955,755); middle wreck near (1052,1230), from the mid deck up to the east; south wreck near (1070,1283) and (1048,1305). The planks between wrecks and shore are bridges.",
    "applies_to": {
     "box": [
      900,
@@ -86,6 +102,8 @@
      1340
     ]
    },
+   "id": "wreck-stairs",
+   "text": "Stairs on the wreck decks, plain floor here: across the deck on both sides of the masts. North wreck near (938,730) and (955,755); middle wreck near (1052,1230), from the mid deck up to the east; south wreck near (1070,1283) and (1048,1305). The planks between wrecks and shore are bridges.",
    "for": [
     "decorator"
    ],
@@ -94,8 +112,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "wreck-decks-plain",
-   "text": "The raised decks have ledges along their long sides only. Toward the mid deck there is none on purpose: stairs take up almost the whole width there. The middle wreck has one raised deck, at its east end; its west end is broken off. The dashed line in it is the end of the hold under its deck.",
    "applies_to": {
     "box": [
      900,
@@ -104,6 +120,8 @@
      1340
     ]
    },
+   "id": "wreck-decks-plain",
+   "text": "The raised decks have ledges along their long sides only. Toward the mid deck there is none on purpose: stairs take up almost the whole width there. The middle wreck has one raised deck, at its east end; its west end is broken off. The dashed line in it is the end of the hold under its deck.",
    "for": [
     "reviewer"
    ],
@@ -123,8 +141,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "strip-unreached",
-   "text": "The north-east strip is cut off by sheer rock at (915,610), measured on the heights, so it has pale lines. Its east end at x 1088 is open because the data ends there. The game map leaves it out. Unsure: nobody tested it in the game.",
    "applies_to": {
     "box": [
      900,
@@ -133,7 +149,9 @@
      602
     ]
    },
+   "id": "strip-unreached",
    "meant": true,
+   "text": "The north-east strip is cut off by sheer rock at (915,610), measured on the heights, so it has pale lines. Its east end at x 1088 is open because the data ends there. The game map leaves it out. Unsure: nobody tested it in the game.",
    "for": [
     "decorator",
     "reviewer"
@@ -153,8 +171,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-west-shore",
-   "text": "Nobody can reach this shore, so its lines are pale, as on map 54/10, where it goes on. The rock ridge at (795,1365) stands between it and the rest of this map. The game map does not draw it here.",
    "applies_to": {
     "box": [
      765,
@@ -163,7 +179,9 @@
      1466
     ]
    },
+   "id": "south-west-shore",
    "meant": true,
+   "text": "Nobody can reach this shore, so its lines are pale, as on map 54/10, where it goes on. The rock ridge at (795,1365) stands between it and the rest of this map. The game map does not draw it here.",
    "for": [
     "decorator",
     "reviewer"
@@ -184,8 +202,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "door-576",
-   "text": "Room 576 is only a doorway people walk through, so it is street: the walls narrow there to the door's width and there is no room outline.",
    "applies_to": {
     "box": [
      1215,
@@ -194,6 +210,8 @@
      690
     ]
    },
+   "id": "door-576",
+   "text": "Room 576 is only a doorway people walk through, so it is street: the walls narrow there to the door's width and there is no room outline.",
    "for": [
     "reviewer"
    ],
@@ -202,8 +220,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "islet-a",
-   "text": "An islet nobody reaches, pale lines.",
    "applies_to": {
     "box": [
      966,
@@ -212,7 +228,9 @@
      765
     ]
    },
+   "id": "islet-a",
    "meant": true,
+   "text": "An islet nobody reaches, pale lines.",
    "for": [
     "reviewer"
    ],
@@ -221,8 +239,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "islet-b",
-   "text": "An islet nobody reaches, pale lines.",
    "applies_to": {
     "box": [
      1093,
@@ -231,7 +247,9 @@
      893
     ]
    },
+   "id": "islet-b",
    "meant": true,
+   "text": "An islet nobody reaches, pale lines.",
    "for": [
     "reviewer"
    ],
@@ -240,8 +258,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "islet-c",
-   "text": "An islet nobody reaches, pale lines.",
    "applies_to": {
     "box": [
      839,
@@ -250,7 +266,9 @@
      1145
     ]
    },
+   "id": "islet-c",
    "meant": true,
+   "text": "An islet nobody reaches, pale lines.",
    "for": [
     "reviewer"
    ],
@@ -260,13 +278,109 @@
   },
   {
    "id": "exit-ways",
-   "text": "The ways past the two exits to Caedarva Mire end straight now: east at (1316,800), south at (1120,1508). The arrows start at those ends.",
+   "text": "The ways past the two exits to Caedarva Mire end straight now: east at (1316,800), south at (1120,1508). The arrows start at those ends. Their sides are solid now, as in any cave (E-02).",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "northern-island",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     700,
+     515,
+     862,
+     768
+    ]
+   },
+   "text": "Nobody can reach the northern island, so its lines are pale, down to the ledge across the neck (feedback northern-island-unreached and north-neck-step). The ledge ledge-117 and all south of it have full strength. People could only come down there, from north to south.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "neighbour-caves",
+   "applies_to": {
+    "box": [
+     1145,
+     970,
+     1350,
+     1225
+    ]
+   },
+   "text": "The pale caves in the east are part of map 54/4, drawn on purpose (feedback neighbour-caves-east): they show which iron gates belong together. Their floor starts 5 px past this map's floor at each gate, so a narrow strip of paper there is meant. They get no name and no arrow. The gates stay open. The short ways floor-82 to floor-85 are gone.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "neighbour-land-west",
+   "applies_to": {
+    "box": [
+     770,
+     1262,
+     830,
+     1342
+    ]
+   },
+   "text": "The pale piece of land in F-10 is part of map 54/10, drawn on purpose (feedback neighbour-caves-east). It ends open in the narrow neck in the north, near (801,1266), with no line across. It stands in the place of floor-80. The water beside it stays as it is; it must not run over this floor.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-rock",
+   "applies_to": {
+    "box": [
+     1168,
+     678,
+     1200,
+     724
+    ]
+   },
+   "text": "A rock shuts this tunnel, so it ends rounded on both sides with bare paper between (feedback tunnel-shut-at-rock). The caves north of it are reached another way and have full strength.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-shore-ledges",
+   "applies_to": {
+    "box": [
+     1026,
+     650,
+     1084,
+     750
+    ]
+   },
+   "text": "ledge-119 ends in the open at (1063,702) on purpose: south of it the ground is a slope people walk up and down, so it gets no red arrow (feedback north-shore-step). ledge-48 now closes the way from wall to wall; its high side is the north, and people get down at its east end but not back up there (feedback east-ledge-end).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -313,6 +427,22 @@
    },
    "outputs": {
     "drawing.svg": "7638c688f086a96ae877c50163447b5c595c4c54"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "9adc7e0b858f789ed7abbbd165434dfca4b3eb86",
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   },
+   "outputs": {
+    "drawing.svg": "95205d5b7b855f3baf341866117ec69ba0b6153c"
    }
   }
  ]

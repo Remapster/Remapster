@@ -1,32 +1,24 @@
-# Batallia Downs, 105/0, round r1
+# Batallia Downs, 105/0, round r0 of the regeneration
 
-The drawing is that of r0 with three findings worked in.
+The drawing goes on from the last run. Only the mounds and the ledges in the north-west changed.
 
-## This round
-- F003: every burrow goes on through its passage to an open mouth at the foot of the mound. Mound arches stop short of the passages.
-- F008: floor and coast share their points beside both bridges, and the rock edge ends on the coast in one join.
-- F009: both bridges are laid floor with straight sides, each a piece of its own.
+## The remarks
+- burrows-taken-out: done. The fifteen burrows (floor-11 to floor-25, with their dashed walls) and the arches ledge-1 to ledge-15 are out. The ground there is open floor. The handoff `mounds-open-floor` gives the decorator the middle of each mound, its way in and the side it opens to. The three tunnels in the rock stay dashed.
+- plateau-ledge-whole: done with the points of the remark. The four ledges are one line, ledge-t40f9c, from wall-1 to wall-2.
 
-## What I drew
-- One floor for the downs, with its edge at the foot of the rock. It comes from the walkable floor and the slope of the ground; the traced lines there run higher up the rock, so most of them are not used. Three rock masses stand inside it.
-- The ledges in the north-west and west, from the traced lines, with gaps where the step is low enough to walk.
-- The ruined walls as single straight lines, and the white rock band across I-10 and J-10 with its gap.
-- Fifteen burrows and three tunnels as covered ways, and a slope arc north of each mound.
-- The ways to Jugner Forest, Rolanberry Fields, Upper Jeuno and Beaucedine Glacier past their exits, with both bridges.
-- The coast: from the data near the floor, from the game map beyond it.
+## Changed beyond the remarks
+- W-05 now allows a gap in a ledge only where the ground slopes smoothly. Four more gaps failed that: in ledge-tffff2 (F-5), ledge-t2d929 (G-5) and two in ledge-ta2d24 (F-7). Their heights are nearly the same as in the gaps Remy tried out. They are closed.
+- These ledges also run on to where the ground gets smooth, and ledge-t2d929 to the rock wall in the north.
 
-## Left out on purpose
-- Stone rings on the mounds, small steps under 2 yalm round their tops, tree trunks, short wall stubs.
-- The curved piece and the second span past the Artisan Bridge, and the closed valley past the Jugner Forest exit.
-- Ground behind the mountains that nobody reaches.
+## The ticket
+- Trees, hills and doors, exit names, entrance signs and the banner are the decorator's. Nothing in the drawing had to change for them.
 
 ## Checks
-- svgq reach: every exit is reached but the one on the island, which is only reached through The Eldieme Necropolis.
-- svgq lint lists loose ends: they are the ends of ruins, ledges and burrow mouths, which stand free.
-- svgq drops still lists many drops. Most lie on the rock outside the floor or along the bridges; those I looked at inside the floor are ruins, trees and low steps.
+- svgq reach: the exits to Beaucedine Glacier and to The Eldieme Necropolis on the plateau are cut off from the rest, as is the island. That is meant: I followed the heights up from the downs at slopes of 40, 50 and 55 degrees, and none led onto the plateau.
+- svgq lint: the loose ends are the free ends of ruins and ledges.
+- svgq drops: the tallest are the burrows under the mounds, which the pictures show cut open. They are not drawn any more, so they stay in the list. I did not go through the rest of the list again.
 
 ## Unsure
-- Whether fifteen dashed burrows are welcome, as the game map shows none.
+- The four gaps closed by W-05 were measured, not tried in the game.
 - Where the cave at K-7 leads.
 - The far coast, for which there is only the game map.
-- Whether the exits to The Eldieme Necropolis need a short way past them; I drew none under the mounds.

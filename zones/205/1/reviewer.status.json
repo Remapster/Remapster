@@ -126,6 +126,121 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1054",
+   "new_remarks": [
+    "cartographer:tunnel-drop-h7",
+    "decorator:tunnel-drop-h7",
+    "reviewer:tunnel-drop-h7"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "45f8f937571f7bf690cecfaeb58072b616aad6d9",
+      "drawing.svg": "0a3b69d80f92abc8f4bcc450e4187f9d88064f44",
+      "labels.json": "a85dc736bf16505b5326b45f5549a6cabddef1cc",
+      "map.svg": "d6a38804009777c8fbc1bd973afa8d129327582d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "F-8/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The shelves along the walls of the west chamber have no ledge"
+      }
+     ],
+     "remarks": {
+      "cartographer:tunnel-drop-h7": "42db8ec330c8",
+      "decorator:tunnel-drop-h7": "a01ebb128278",
+      "reviewer:tunnel-drop-h7": "9beaa586d398"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "45f8f937571f7bf690cecfaeb58072b616aad6d9",
+      "drawing.svg": "2e0071967924ded897bb36ec3dbd92b588fa9751",
+      "labels.json": "a85dc736bf16505b5326b45f5549a6cabddef1cc",
+      "map.svg": "467f1b76523dd7394286fd93fed2d01623da1288"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:tunnel-drop-h7": "42db8ec330c8",
+      "decorator:tunnel-drop-h7": "a01ebb128278",
+      "reviewer:tunnel-drop-h7": "9beaa586d398"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:tunnel-drop-h7",
+     "decorator:tunnel-drop-h7",
+     "reviewer:tunnel-drop-h7"
+    ],
+    "remarks": {
+     "cartographer:tunnel-drop-h7": "42db8ec330c8",
+     "decorator:tunnel-drop-h7": "a01ebb128278",
+     "reviewer:tunnel-drop-h7": "9beaa586d398"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+      "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+      "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "cb4fc394d1e53cd2f964da72ced414554ee6fd90",
+      "edges.geojson": "90472146d016fe823a2f5efc0f195c6666870c7a",
+      "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+      "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+      "trim.json": "7f7b8e90ca0b67ca7c7961a949b0f41c26963cd2",
+      "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+     },
+     "decorator": {
+      "decorator.feedback.json": "fbb11c51fc14e04417dca60ac81eea57de66c08e",
+      "drawing.svg": "2e0071967924ded897bb36ec3dbd92b588fa9751",
+      "edges.geojson": "90472146d016fe823a2f5efc0f195c6666870c7a",
+      "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+      "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+      "trim.json": "7f7b8e90ca0b67ca7c7961a949b0f41c26963cd2",
+      "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -158,6 +273,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1054; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

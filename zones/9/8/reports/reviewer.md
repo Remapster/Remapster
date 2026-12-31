@@ -1,15 +1,24 @@
 # Report, review r0 of 9/8
 
-No new findings. The two old ones (F001 spelling in the exit data, F002 title and compass) are fixed.
+No findings. The map has what the ticket asked for:
 
-The ticket asked for walls, floors, exits, holes and pits, and labels by today's style guide. All are there, except holes and pits: the surveyor found none in the data, and I saw none in the texture and height pictures I opened (the south rooms; for the staircase the texture only).
+- The floor, rooms and loops behind the three coloured portals are gone.
+- A wave stands across each corridor, from wall to wall: red at (992, 928), green at (1120, 992), blue at (928, 1056).
+- Each corridor runs straight on behind its wave and fades out. The pieces are 48 px long; the ink is gone after about 35 to 40 px, as the fade ends before the piece does.
 
-## For the editors
+The hall, the south rooms and the stairs match the texture and the walkable floor.
 
-- **Far doorways of the three loops.** At (1082, 928), (928, 966) and (1120, 1082) the loops open at full width, as remark narrow-doorways says, because they had no measured geometry. The surveyor has now measured narrow doorways of about 10 px there in another copy of the tower. R-06 in the dungeon page would want them narrow. The remark ranks first, so I raised nothing. Should they change?
-- **Loops and long rooms.** This tower's own data has a wall where the map shows the three long rooms, and nothing behind the doors to the loops. They are drawn from the game map, and by the surveyor's measurements they match another copy of the tower. A player in this copy may meet a wall there.
+## Routes
+
+- Round hall to the red portal, H-8, H-7: open, ends at the wave and fades. Nothing raised.
+- Round hall to the green portal, H-8, I-8: the same.
+- Round hall to the blue portal, H-8, G-8: the same.
+- Round hall to Beaucedine Glacier, H-8, H-9, G-9, G-10, G-11: through both south rooms and along the stairs, which climb to the south. The doorway at (1030, 1184) is narrow but open, as remark narrow-doorways asks. The way ends with arrow and name.
+- The thin brown arcs across the four mouths of the hall could be taken for doors at first sight. The game map closes the circle the same way, and they are lighter than walls. Nothing raised.
 
 ## Less sure
 
-- **Staircase tone.** It climbs about 10 yalms to the zone line and keeps almost the floor's tone. One step of tone is 15 yalms on this map, so I take that as meant (H-01).
+- **Where the portals lead.** No name or mark says that the waves lead to map 9/9. Remark portal-waves wants it so.
+- **Floor behind the portals.** The walkable data still counts it as reached, since its simulated walker knows no portals. I followed the remarks, which rest on a test in the game.
+- **Staircase tone.** It climbs about 10 yalms to the zone line and keeps almost the floor's tone. The last review found one step of tone to be 15 yalms on this map, so I take it as meant (H-01).
 - **End of the staircase.** The data goes on round a corner to (960, 1408), past the zone line. The map fades out before it, as the game map does.

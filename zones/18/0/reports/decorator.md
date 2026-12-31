@@ -1,29 +1,22 @@
-# Decorator report, 18/0 Promyvion - Dem, r0 of the run for the regeneration ticket
+# Decorator report, 18/0 Promyvion - Dem, r0 of the run of 2026-12-31 for the regeneration ticket
 
-There were no remarks or open findings for me. I went on from the last decor and changed nothing in `decor.svg` or `labels.json`.
+I went on from the last decor. The three new remarks are done; there were no open findings.
 
-## Checked against the changed floorplan
-- The two large openings at K-6 and H-12 are now brown. No decor or label lies on them.
-- The four tiny openings are gone, and the floor there is plain. None of the decor stood on them.
-- The new short walls of the gate at the Spire (y 992) are clear of the exit arrow, which starts at about y 1031.
-- `decor-check`, `labels --full` and `leaders` report nothing wrong. I looked at the preview beside the texture for all five parts and the Spire.
-- `stops.geojson` has no drops, so there is no red arrow.
+## The remarks
+- **spire-tower-from-front**: done. The Spire seen from above (spire-base, spire-rings, spire-core) is out. The stencil `spire` stands in its place, upright, 71 by 85 px, its foot at about y 1189. Floor is free on all sides.
+- **spire-no-exit-arrow**: done. The exit keeps its entry and link, without an arrow. The name "Spire of Dem" has its middle at (1088, 1333), without a leader.
+- **grid-signs-at-edges**: done, all 38, at the given places, sizes and turns. One is moved: the sign in H-9 has its foot at (1032, 1102), 4 px east of the given spot, because its bars lay on the floor west of it.
 
-## Drawn, as before
-- **Spire of Dem**, the one landmark of the game map, filled with paper.
-- **16 platforms**: 11 square ones at the memory receptacles, 5 round ones at the promyvion_exit markers.
-- **Four mill towers** (F004) and **three rings with posts** (F005).
-- **Exit label "Spire of Dem"**: the arrow on the neck, slanted off the grid line (F006), the name under the island.
+## Kept as it was
+- The 16 platform symbols, the four mill towers and the three rings with posts.
+- No water, stairs or red arrows. The exit is the only name.
 
-## Left out
-- Water: the brief lists none and there is no water picture.
-- Stairs: I saw no flight on the walkable floor.
-- Names: the game map prints none, so the exit is the only label. The exit to the Hall of Transferrence has no id in the brief, so it has no label.
-- Seven small round spiky things about 6 px wide, and the bare trees: see the handoff `left-out-small`.
-- Single posts, rubble, mounds, crates and the fallen sails of the mills: too small, and not on the game map.
+## Checked
+- I measured the bars of every sign against the drawn floor, and looked at the preview of all five parts and the Spire.
+- `decor-check` and `leaders` report nothing. `labels --full` reports the name of the Spire, see below.
 
 ## Unsure
-- Whether the editors want the bare trees. L-09 allows trees that grow in the dungeon itself. They are thin and stand far apart, and the game map shows none.
-- Whether the editors want the platform symbols, as Remapster's markers stand on or near the same spots.
-- Whether the Spire's name is too far from its arrow (206 px, no leader). It stands right under the island; N-10 calls up to 80 px near.
-- The inner rings of the Spire are simplified from a picture with its top cut away.
+- The grid line at y 1344 runs through the lower part of the name "Spire of Dem", against N-04. The remark gives this place, so I kept it. About 12 px higher the name would clear the line, but nearly touch the island.
+- The sign in H-9 fills its small bay, and its bars touch the outline on both sides. A narrower sign, such as the 32 px one in I-9, would have more room.
+- The stencil of the Spire is filled with the light floor colour, not the paper colour the remark names.
+- Still open from before: whether the editors want the platform symbols and the bare trees (handoff `platforms`, `left-out-small`).

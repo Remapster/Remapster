@@ -51,6 +51,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "851b9326e3ba72a45c71f4708bf4abd73d795f10",
+    "drawing.svg": "899d9621dfb544664b0843a3994e7f66ed3ae67b",
+    "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+    "features.geojson": "16a137f912ceaed478a88277516ab9ddd82b1635",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "trim.json": "2722e2c5c5cbcf8de1643a2f887f0ad857e4dcb4",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -75,24 +94,22 @@
   {
    "applies_to": {
     "box": [
-     836,
-     836,
-     1212,
+     880,
+     880,
+     1168,
      1212
     ]
    },
    "id": "no-other-decor",
-   "text": "There is no water, and the rooms and halls are left empty: the game's map draws nothing in them. The ring in the hub floor and the frames in the rooms are 0.25 yalm steps the game's map does not draw, so they are left out. The one thing drawn beside the hub arcs is the stairs, see stairs-south-drawn.",
+   "text": "There is no water, and the hall and the south rooms are left empty: the game's map draws nothing in them. The ring in the hub floor and the frames in the rooms are 0.25 yalm steps the game's map does not draw, so they are left out. Drawn are only the hub arcs, the stairs (stairs-south-drawn) and the waves at the portals (portal-waves-drawn).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "stairs-south-drawn",
-   "text": "Stairs by F-08, though the game's map draws none: 20 lines for the first flight (y 1230-1325) and 6 for the second (y 1348-1373), 5 px apart, so fewer than the real steps. The gap between them is the level landing. The lines stop where the way past the exit begins to fade.",
    "applies_to": {
     "box": [
      880,
@@ -101,12 +118,32 @@
      1378
     ]
    },
+   "id": "stairs-south-drawn",
+   "text": "Stairs by F-08, though the game's map draws none: 20 lines for the first flight (y 1230-1325) and 6 for the second (y 1348-1373), 5 px apart, so fewer than the real steps. The gap between them is the level landing. The lines stop where the way past the exit begins to fade.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "portal-waves-drawn",
+   "applies_to": {
+    "box": [
+     880,
+     880,
+     1168,
+     1069
+    ]
+   },
+   "text": "By remark portal-waves a wave lies across each corridor at its portal: red at (992, 928), blue at (928, 1056), green at (1120, 992), the last two turned by 90 degrees. The game's map draws none. Nothing is drawn or named behind them, though the game's map has rooms and loops there, and no name says where a portal leads.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -142,6 +179,24 @@
    "outputs": {
     "decor.svg": "1e57d9dff43281c561c4619acbe06a381c746f1f",
     "labels.json": "fab3c2929d9f3bd2f77416ea8dbbf91503c1bc9b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "851b9326e3ba72a45c71f4708bf4abd73d795f10",
+    "drawing.svg": "899d9621dfb544664b0843a3994e7f66ed3ae67b",
+    "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+    "features.geojson": "16a137f912ceaed478a88277516ab9ddd82b1635",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "trim.json": "2722e2c5c5cbcf8de1643a2f887f0ad857e4dcb4",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   },
+   "outputs": {
+    "decor.svg": "b33565c57b106a04d6ba1406455b1dbf00ffe993",
+    "labels.json": "6833fbe09f4ae5f10b2b58b30747efe823d8b820"
    }
   }
  ]

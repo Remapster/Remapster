@@ -43,12 +43,29 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the feedback of 2026-12-27 from the tries in the game is carried out by hand, at the request of Akaden"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9c84d310378bfd85a1f60c8aae5dfc2cbaf16b11",
+    "drawing.svg": "e39480accd64831eddd0430f71c28df64004fb49",
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "nyzul-isle-name",
-   "text": "Nyzul Isle is the only name the game map prints besides the title. It stands under the title there and names the whole map, not a spot in the open land. If mapgen's title takes it in as a second line, the label goes.",
    "applies_to": {
     "box": [
      860,
@@ -57,6 +74,8 @@
      420
     ]
    },
+   "id": "nyzul-isle-name",
+   "text": "Nyzul Isle is the only name the game map prints besides the title. It stands under the title there and names the whole map, not a spot in the open land. If mapgen's title takes it in as a second line, the label goes.",
    "for": [
     "reviewer"
    ],
@@ -65,8 +84,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-lifts",
-   "text": "No platform shows at _20r (1322, 1066) and _20s (1322, 1110): the floor there is level at 0 yalms, and the 3D view shows four candle stands round each spot. The data does not say they are lifts, so they have no shape and no Elevator label.",
    "applies_to": {
     "box": [
      1308,
@@ -75,6 +92,8 @@
      1124
     ]
    },
+   "id": "no-lifts",
+   "text": "No platform shows at _20r (1322, 1066) and _20s (1322, 1110): the floor there is level at 0 yalms, and the 3D view shows four candle stands round each spot. The data does not say they are lifts, so they have no shape and no Elevator label.",
    "for": [
     "cartographer",
     "reviewer"
@@ -84,26 +103,7 @@
    "at": "2026-12-27"
   },
   {
-   "id": "arrows-set-back",
-   "text": "Each hall has one one-way arrow (F002). Its anchor lies 14 px back from the ledge, on the hall: the low court is only some 50 px deep there and the head reaches 60 px past the anchor, so on the edge itself the arrow would run through the outer wall. Whether people can really step off is still open in F001; if not, the three arrows go.",
-   "applies_to": {
-    "box": [
-     892,
-     700,
-     1410,
-     1476
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
    "id": "platforms-and-pillars",
-   "text": "The six square platforms with a disc, the two round and two three-sided pillar bases in the chambers and the four round bases in the east hall are not on the game map. They come from the texture and height maps, and tell the like chambers apart. All have the paper colour; for the platforms F003 asks for it, as on the other maps of the zone.",
    "applies_to": {
     "box": [
      800,
@@ -112,12 +112,31 @@
      1240
     ]
    },
+   "text": "The game map draws none of these. The six teleporter platforms are the stencil teleporter-aht-urhgan at 20 px, as platform-stencil asks; their blue disc comes with the stencil and is no water. The two round and two three-sided pillar bases in the chambers and the four round bases in the east hall come from the texture map and keep the paper colour.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "whitegate-name",
+   "applies_to": {
+    "box": [
+     1300,
+     1075,
+     1550,
+     1200
+    ]
+   },
+   "text": "New by N-02: the platform in the east hall has the name Aht Urhgan Whitegate, type door. The brief's table of exits has a Runic Portal to that zone on each side of the platform, at (1351, 1061) and (1351, 1129), set by hand; that both mean this platform is my reading. The third entry to that zone, (1180, 1105), is the marker assault_seal, with no word on a portal, so it has no name.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -171,6 +190,24 @@
    "outputs": {
     "decor.svg": "968de5ce4923f5847729123a1a888b2f458377f1",
     "labels.json": "32f35531f373767505500e51b35913c590804ba2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9c84d310378bfd85a1f60c8aae5dfc2cbaf16b11",
+    "drawing.svg": "e39480accd64831eddd0430f71c28df64004fb49",
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   },
+   "outputs": {
+    "decor.svg": "1e8e87fa279c71971748912af44d5a46b2d9c906",
+    "labels.json": "c27ce7e4bfcf228231435d57849b4e5f0ac61594"
    }
   }
  ]

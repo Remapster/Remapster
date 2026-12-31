@@ -159,6 +159,116 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #785",
+   "new_remarks": [
+    "decorator:no-drop-low-hall",
+    "decorator:stairs-full-width",
+    "decorator:platform-stencil"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "f571a689d5ec08c9f26a446dd6795df30cc84d0a",
+      "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1",
+      "labels.json": "6375a0604fe3078ac402a6fc7a382850c6d67c9e",
+      "map.svg": "46b86bf177745fa36e355aa93284c1fe34576e6c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "H-9/c1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The way into Silver Sea Remnants has no name"
+      }
+     ],
+     "remarks": {
+      "decorator:no-drop-low-hall": "3c0fa8d8be98",
+      "decorator:platform-stencil": "793e853c8d28",
+      "decorator:stairs-full-width": "abac93803cdb"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "f571a689d5ec08c9f26a446dd6795df30cc84d0a",
+      "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1",
+      "labels.json": "72b3160d93bdc53850b1c58415268aa6643d529f",
+      "map.svg": "b2c5942495e96de2ee3f347526b2184ae7231d7f"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:no-drop-low-hall": "3c0fa8d8be98",
+      "decorator:platform-stencil": "793e853c8d28",
+      "decorator:stairs-full-width": "abac93803cdb"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "decorator:no-drop-low-hall",
+     "decorator:stairs-full-width",
+     "decorator:platform-stencil"
+    ],
+    "remarks": {
+     "decorator:no-drop-low-hall": "3c0fa8d8be98",
+     "decorator:stairs-full-width": "abac93803cdb",
+     "decorator:platform-stencil": "793e853c8d28"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "7a43355ccd0abe73eba94c76dcacb3dda046aa9a",
+      "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+      "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+     },
+     "cartographer": {
+      "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+      "features.geojson": "7a43355ccd0abe73eba94c76dcacb3dda046aa9a",
+      "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+      "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+      "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+     },
+     "decorator": {
+      "decorator.feedback.json": "26039861183d4fe2f04e9a8602998341a754d90b",
+      "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1",
+      "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+      "features.geojson": "7a43355ccd0abe73eba94c76dcacb3dda046aa9a",
+      "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+      "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+      "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -191,6 +301,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #785; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

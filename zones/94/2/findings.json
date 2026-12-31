@@ -237,6 +237,68 @@
     "decorator:river-name-on-water": "followed"
    },
    "summary": "All four new remarks are followed: the islet and the grove yard have paler lines, all water has the greener pond colour, and Blacktea River's name lies on the river. Every way reads right and nothing was lost. One new low finding: the river's south end is closed by a line, where the game map leaves it open."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2026-12-31T07:30Z",
+   "reviewed": {
+    "decor.svg": "4030bd1b2c9c02a8f944c1742f0aa364714e87d2",
+    "drawing.svg": "b27613391311f817c33daae4e903a91fcf235b1a",
+    "labels.json": "d2ab9cf2754f7c0cf71be4916e8449d35fd22be2",
+    "map.svg": "801654189f8fb21d6245f9c51b28edfe2c7a39ec"
+   },
+   "coverage": {
+    "L-3": "the river's open north end: both banks taper apart and the water fades between them, no line across",
+    "L-4": "river in the green pond colour between two even banks; the first word of its name lies in mid water, clear of both",
+    "H-5": "the path to 94/1 fades out open at its end, with no line across",
+    "I-5": "only the tip of the fading path's east side; open",
+    "H-6": "path and pond shore meet the bridge's west side without a gap; the bank left of it is bare paper on purpose (wooded-land)",
+    "I-6": "path runs onto the bridge with no line across; the shores join both sides, and the fork's east arm begins its torn end here",
+    "L-5": "both banks run on unbroken, the water is even and the second word of the river's name is clear of them",
+    "M-5": "only the river's east bank; it goes on into M-6 without a break",
+    "L-6": "the west bank tapers to its end at (1581,755) with no line across; Rhinostery's last letters stand clear on paper",
+    "M-6": "the east bank tapers to its end at (1613,755); the water has faded to paper before it, no hard edge",
+    "D-6": "the yard's way north fades out in the open, its line at half strength as grove-yard-paler-lines asks",
+    "E-6": "yard wall pale and unbroken; the gold house and its porch stand as on the game map",
+    "D-7": "the yard's west side fades out where the data ends, no line across; its south line is pale",
+    "E-7": "gold house with porch whole, yard wall pale all round; no way in is known (grove-yard)",
+    "F-6": "Baren-Moren's name stands clear on paper; the pond's north-west shore is one clean line",
+    "G-6": "name and leader read together, the leader crosses only the shore; shore unbroken",
+    "F-7": "west shore unbroken with water right up to it; the bank outside is paper as on the game map",
+    "G-7": "west and middle shop are whole gold shapes; Federal Magic Reserve's dot stands in the middle of its shop",
+    "J-6": "the Rhinostery's leader bends on free paper and crosses the shore at a right angle; north shore unbroken",
+    "K-6": "Rhinostery's name stands clear of the shore; the shore turns south in one clean line",
+    "J-7": "the island's north wall joins at its corners; vegetable bed meets the wall with one line only, the leader keeps clear of it",
+    "K-7": "east shore and the inlet to the south are one unbroken line, water up to it on the pond side only",
+    "D-8": "the grove road fades out open where the data ends; Gingerberry Grove's name stands west of it, clear of both sides",
+    "E-8": "both sides of the road are unbroken and at full strength, as grove-yard-paler-lines leaves them",
+    "F-8": "the road leads up to the west gate; its sides end on the two towers without a gap",
+    "G-8": "west gate open, its red arrow points from the road to the street (west-gate-one-way); the walkway to the west shop is open at the street",
+    "H-7": "the bridge's west arm is open and its sides solid; Baren-Moren's dot stands well inside its shop; the islet's line is pale (islet-paler-line)",
+    "I-7": "the east arm ends torn over the pond as bridge-broken says; islet pale with its tree; the arm opens into the island below",
+    "H-8": "bridge meets the street with no line across; the bed has one edge line, and the arrow at the south gate points to the street",
+    "I-8": "street runs over the stone bridge onto the island with nothing across; walls meet at every corner",
+    "L-7": "the pond's north-east corner is one natural line, with bare paper outside",
+    "K-8": "the jetty is open from the island to its platform; both sides are straight and join at each bend",
+    "L-8": "the platform is closed on the water side, a dead end over the pond as on the game map; east shore unbroken",
+    "J-8": "one gold shape for both Rhinostery houses and the footbridge, as on the game map; street free all round it, jetty mouth open",
+    "J-9": "south house gold with its inner line; ledge over the lower terrace, pale stairs beside it lead down and back up, so no arrow",
+    "K-9": "the island's south-east corner joins cleanly; the pond's shore is one line",
+    "L-9": "the pond's south-east shore turns west in one natural line, water up to it and paper outside",
+    "H-9": "the arrow's tail starts on the road south of the gate, as south-gate-one-way asks; road sides end on the towers without a gap",
+    "I-9": "west shore and island wall keep clear water between them; the shore joins the street's edge at the bridge",
+    "H-10": "the south road bends west with both sides unbroken",
+    "I-10": "the pond's south-west shore is one natural line",
+    "J-10": "only water and the south shore, one natural line as on the game map",
+    "K-10": "the south-east shore bends round without a break, water on the pond side only",
+    "G-10": "the south road curves to the south with both sides unbroken, floor even",
+    "G-11": "the road fades out open where the data ends (south-end), no line across"
+   },
+   "remarks": {
+    "cartographer:blacktea-south-end-open": "followed"
+   },
+   "summary": "The one new remark is followed: the Blacktea River's south end is open, its two banks stop apart and the water fades out between them, as at the north end. F007 is fixed. The earlier remarks still hold, every way reads right, and nothing new is wrong in the 45 cells."
   }
  ],
  "findings": [
@@ -565,7 +627,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "A line closes the south end of the Blacktea River",
@@ -577,6 +639,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The piece across the south end is gone. The west bank (wall-t475e6) ends at (1581,755), the east bank (wall-t475e6.1) at (1613,755); their course and the open north end are as they were. The preview shows both ends tapering, with nothing between them. The water is not in my sandbox, so I could not see whether it fades out there; the handoff river-banks asks the decorator to see to it.",
+     "changed": [
+      "wall-t475e6",
+      "wall-t475e6.1"
+     ]
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The line across is gone. wall-t475e6 tapers to its end at (1581,755) and wall-t475e6.1 at (1613,755), and in the finished map the water has faded to paper between them, with no hard edge. The banks' course and the north end read as before."
     }
    ]
   }

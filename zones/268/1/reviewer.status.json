@@ -91,6 +91,121 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #723",
+   "new_remarks": [
+    "cartographer:east-shore-full-lines",
+    "decorator:climbs-two-way-arrows",
+    "reviewer:east-shore-full-lines"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "be2df0037aad1405081a33424c0ef334efb3d368",
+      "drawing.svg": "e9ac595a0d2a16db6f8a5e2935491c32fb067528",
+      "labels.json": "4cf6dddfe78bf6d9f8a531767efd00dc8b6612a7",
+      "map.svg": "27862c27c0f200644f910cacfecda6d548b2b854"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-9/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The free rock in the junction is not drawn"
+      }
+     ],
+     "remarks": {
+      "cartographer:east-shore-full-lines": "562a32fc2490",
+      "decorator:climbs-two-way-arrows": "99a967d7c389",
+      "reviewer:east-shore-full-lines": "85005e6a16d7"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "be2df0037aad1405081a33424c0ef334efb3d368",
+      "drawing.svg": "3781039905c5a74517651cbc9e602c78d91fef62",
+      "labels.json": "4cf6dddfe78bf6d9f8a531767efd00dc8b6612a7",
+      "map.svg": "45560e5e98a38d31194cb29a7b91ed2bcf5a7563"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:east-shore-full-lines": "562a32fc2490",
+      "decorator:climbs-two-way-arrows": "99a967d7c389",
+      "reviewer:east-shore-full-lines": "85005e6a16d7"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:east-shore-full-lines",
+     "decorator:climbs-two-way-arrows",
+     "reviewer:east-shore-full-lines"
+    ],
+    "remarks": {
+     "cartographer:east-shore-full-lines": "562a32fc2490",
+     "decorator:climbs-two-way-arrows": "99a967d7c389",
+     "reviewer:east-shore-full-lines": "85005e6a16d7"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+      "frame.json": "8a02010f298cac74c6ea8492b1e09021962ee0ea",
+      "walkable.geojson": "70dd01472f5d2a51c904d3d23849546f1d0d82c1"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "ebb6004e7cf91d26b70d399927d6a3db6314bd32",
+      "edges.geojson": "efe179effd61e96b7ee84ac56bbdcecd5490e4ce",
+      "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+      "frame.json": "8a02010f298cac74c6ea8492b1e09021962ee0ea",
+      "trim.json": "5922349ef4a379531f1fa465c780e8cae236e09e",
+      "walkable.geojson": "70dd01472f5d2a51c904d3d23849546f1d0d82c1"
+     },
+     "decorator": {
+      "decorator.feedback.json": "4beac20a59a9c9809927a0e09e6f3f478a1b81d3",
+      "drawing.svg": "3781039905c5a74517651cbc9e602c78d91fef62",
+      "edges.geojson": "efe179effd61e96b7ee84ac56bbdcecd5490e4ce",
+      "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+      "frame.json": "8a02010f298cac74c6ea8492b1e09021962ee0ea",
+      "trim.json": "5922349ef4a379531f1fa465c780e8cae236e09e",
+      "walkable.geojson": "70dd01472f5d2a51c904d3d23849546f1d0d82c1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -113,6 +228,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #723; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

@@ -1,36 +1,41 @@
 import json
-H=[
-("ledges",["decorator","reviewer"],"Lines across the tunnels are banks 2 to 3.5 yalms high, measured in the height map, not stray walls. Full width: (1052,1118), (1378,1055), (928,668), (1053,744); the game map draws the first two. Half width, with a way past beside them: (1111,1178), (1303,1061). People can probably only drop down the full-width ones: high side north-east at (1052,1118), south-east at (1378,1055), north-east at (928,668) and at (1053,744). E-09 may ask for a red arrow there; that they work one way only is judged from the height, not tested in the game.",None),
-("pond",["decorator","reviewer"],"The east half of the end chamber is left without floor on purpose: in 3D it shows a level waterline on the rock, lily pads and reeds, so it reads as a pond (about 182 yalm2, ground 2 to 3 yalms under the bank). The surveyor calls it a pit. Water belongs between the bank ledge-t504f0 and the outer wall. If the reviewer finds it dry, it becomes a pit instead.",[1050,1286,1082,1326]),
-("shrine-drawn",["decorator","reviewer"],"Laid floor: a stairway climbs west from x 914 to a narrow platform in front of a solid round tower. The chamber's wall ends on the tower's front, so the chamber is about 10 px shorter in the west than on the game map. The platform is drawn some 3 px wider than it is, so that it stays open between its lines. Stairs run from about x 884 to 918, y 1274 to 1286; the tower stands west of x 874 and may be a landmark.",[860,1256,920,1304]),
-("columns-drawn",["decorator","reviewer"],"The five closed rings in the great chamber are thick stone columns, about 5 yalms across, not holes. The game map has none of them. The thinner ones (at the foot of the stairway, in the north-east round hall) are left out as too small.",[944,1210,990,1354]),
-("chamber-hollows",["decorator","reviewer"],"Not drawn in the great chamber: the low mounds either side of the stairway, whose edges are about 1 yalm, the dark shallow hollows with a few lily pads, and the fallen trunks and roots, which svgq reports as tall drops.",[880,1180,1002,1380]),
-("north-exit",["reviewer"],"The way past the exit at (928,768) bends east, because the lower tunnel lies 24 px north of the cut. The game's data has nothing past the cut; the bend is chosen to stay clear and to point where the game map's arrow points.",[918,748,970,770]),
-("hall-corner",["reviewer"],"The way past the passage at (1055,736) is approximate: on 68/5 the floor there is a strip along the edge of a large hall.",[1040,698,1074,750]),
-]
-o=[]
-for i,f,t,b in H:
-    e={"id":i,"for":f,"text":t}
-    if b:e["applies_to"]={"box":b}
-    o.append(e)
-json.dump(o,open('out/handoff.json','w'),indent=1)
-open('out/report.md','w').write("""# Cartographer, map 68/3, round r0
+p='out/handoff.json'; h=json.load(open(p)); D={e['id']:e for e in h}
+del D['bent-exits']
+D['ledges']['text']=("Lines across the tunnels are banks 2 to 3.5 yalms high, measured in the height map, not stray walls. Full width: (1052,1118), (1378,1055), (928,668), (1053,744); the game map draws the first two. Half width, with a way past beside them: (1111,1178), (1303,1061). "
+"stops.geojson has all four full-width ones as drops people get down but not up: down to the south-west at (1052,1118), (928,668) and (1053,744), down to the north-west at (1378,1055). At (1052,1118) another way leads back round. E-09 asks for a red arrow at each. From a simulated walker, not tried in the game.")
+D['pond']['text']+=" stops.geojson has an unseen wall along that edge, (1053,1296) to (1063,1322), which stops people both ways: nobody gets into the east half."
+D['banks']={"id":"banks","for":["decorator","reviewer"],"applies_to":{"box":[895,1222,956,1344]},"text":
+"Remark bank-upper-step: the two raised banks beside the shrine now have two ledges each, the lower one along the foot (ledge-5, ledge-6, unchanged) and the upper step inside it (ledge-7, ledge-8), each about 2 yalms high. One end of each line stays open on purpose, where the slope turns gentle: lower at (941,1232) and (913,1297), upper at (913,1249) and (929,1327). People can walk up there, so these are no one-way drops and need no red arrow. lint reports the open ends as loose."}
+D['exit-roads']={"id":"exit-roads","for":["decorator","reviewer"],"text":
+"Remark exit-roads-shorter: the ways past the four exits run straight on and end open where the game map ends them. The bends behind, though the data has floor there, are left out on purpose. This replaces the bends that finding F001 asked for. Open ends, for the exit arrows: G-6 (z1wc) at (922,799), going east; H-8 into G-8 (z1wi) at (942,991), going west; I-8 into J-8 (z1wg) at (1238,993), going east; E-7 into E-6 (z1wo, Halvung) at (673,806), going north. Arrows and names placed for the old ends no longer fit."}
+D['exit-roads-context']={"id":"exit-roads-context","for":["reviewer"],"text":
+"The context floor of three of these roads starts 9 to 15 px before the exit (floor-3 at y 841, floor-5 at x 977, floor-6 at x 1204). With 20 to 26 px of context, compose drew no sides past the exit; with about 33 px it does. The open ends are where the remark puts them."}
+D['wall-banks']={"id":"wall-banks","for":["decorator","reviewer"],"text":
+"No line on purpose: the low grassy banks at the wall of three chambers, (870,985), (1062,1050) and (1370,987), which reachable.geojson has as out of reach. They are about 2 yalms high in all. Where they fall in one step they are at most about 10 px wide; where they are wider, the fall is split in two steps of about 1 yalm or less (W-05). The game map draws none of them."}
+json.dump(list(D.values()),open(p,'w'),indent=2)
+open('out/report.md','w').write('''# Cartographer, map 68/3, round r0 (regeneration)
 
-No findings and no feedback in this round.
+No open findings. Two remarks, both done. The rest of the drawing is as the last run left it.
 
-**Drawn.** All tunnels and chambers as one natural floor, from the traced lines, with the floor the game map leaves out in the north-east, south-east and far east. All four exits and three passages are open, with a short way past each.
+## Remarks
 
-**Moved or added on purpose**
-- Closed the gaps in the traced lines at the west dead end (764,988) and north of the chamber at (862,977).
-- Ledges at six banks 2 to 3.5 yalms high. The tracer had found only parts of two. The game map draws the ones at (1052,1118) and (1378,1055).
-- The shrine: stairway and platform as laid floor; the chamber's wall ends on the tower's front. The platform is about 3 px wider than measured.
-- Five thick columns in the great chamber.
+- **exit-roads-shorter**, done. All four ways run straight on past the exit and end open: G-6 at x 922, G-8 at x 942, J-8 at x 1238, Halvung at y 806. The floor and walls behind are gone, also where the data has floor. I compared each with the game map, and they end about where its roads fade. This replaces the bend asked for in F001.
+- **bank-upper-step**, done. The upper step of both banks is a ledge (ledge-7, ledge-8) along the points given. The heights show a fall of about 2 yalms there. One point differs: the south one starts at (912,1314), not (912,1313), so that it sits on the wall. The lower ledges are unchanged.
 
-**Left out on purpose.** Three tiny stray lines; the "upper pieces" (ceiling, roots, trunks); thin columns; the low mounds and hollows of the great chamber. `svgq finish` still reports drops, the tall ones at trunks and roots, and two loose ends, which are the open ends of the half-width banks.
+## Chosen by me
 
-**Unsure**
-- The end chamber in the south-east (1066,1308): drawn as a pond without floor; the surveyor calls it a pit.
-- Whether the four full-width banks can be climbed. The data joins the floor across them, but the height map shows them nearly upright.
-- The ways past the exit at (928,768) and the passage at (1055,736) are chosen, not measured.
-- The two round chambers are plain floor, as the surveyor says, though the data flags them as water.
-""")
+- On three of the exit roads the piece that fades starts 9 to 15 px before the exit. When it started at the exit, it was too short and compose drew no sides on it.
+
+## Checked, nothing changed
+
+- stops.geojson: every drop in it already has its ledge, and its one unseen wall runs along the pond's edge.
+- Out of reach: the low banks at the wall of three chambers, (870,985), (1062,1050), (1370,987). No line, by W-05: about 2 yalms high in all, and either narrow or split in two low steps. The game map draws none.
+- svgq finish: exits and passages are fine. It lists five loose ends, which are the open ends of ledges, and drops at trunks, roots and a hollow of the great chamber, left out on purpose as before.
+
+## Unsure
+
+- The three banks at the chamber walls are close to the limit of W-05. If other maps of the zone draw the same banks, these should follow (Z-01); I cannot see those maps from here.
+- The end chamber in the south-east (1066,1308) is still drawn as a pond; the surveyor calls it a pit.
+- That the four full-width ledges work one way only comes from a simulated walker, not from the game.
+- The ways past the passages at (1055,736), (960,672) and (1408,1056) are still approximate; the remark names only the exits.
+''')

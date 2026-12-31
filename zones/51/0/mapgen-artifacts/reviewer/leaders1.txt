@@ -1,0 +1,72 @@
+leaders: NOT OK, 5 of 9: exit.zone_line:z1f8 crosses 2 lines: northern-way/<use>#11, wall-300 (one line may be crossed: its own room's outline, or the street edge); exit.zone_line:z1fa crosses 2 lines: northern-way/<use>#10, wall-303 (one line may be crossed: its own room's outline, or the street edge); exit.zone_line:z1f0 crosses 3 lines: judenah/<use>#24, judenah/<use>#25, wall-311 (one line may be crossed: its own room's outline, or the street edge), runs along judenah/<use>#24 (decorations) for 17.1 px, runs along judenah/<use>#25 (decorations) for 25.1 px; exit.zone_line:z1f2 crosses 3 lines: wall-312, wall-405, wall-412 (one line may be crossed: its own room's outline, or the street edge); tower.judenah-name ends on no drawn floor
+exit.zone_line:z1fq  "Mamook"  straight, 56.6 px, 0 bends, from 680,1550
+    end: floor floor-27; door door._1f1 334.4 px away; room outline (none found)
+    room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
+    crosses 1 line: wall-323
+    crossing walls wall-323 at 678,1556
+exit.zone_line:z1f8  "Aydeewa / Subterrane"  straight, 73.3 px, 0 bends, from 1120,783
+    end: floor floor-5; door door._1f0 515.9 px away; room outline (none found)
+    room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
+    crosses 2 lines: northern-way/<use>#11, wall-300 (one line may be crossed: its own room's outline, or the street edge)
+    crossing decorations northern-way/<use>#11 at 1120,750.3
+    crossing walls wall-300 at 1120,778.4
+exit.zone_line:z1fa  "Aydeewa / Subterrane"  straight, 32.6 px, 0 bends, from 848,873
+    end: floor floor-7; door door._1f0 765.8 px away; room outline (none found)
+    room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
+    crosses 2 lines: northern-way/<use>#10, wall-303 (one line may be crossed: its own room's outline, or the street edge)
+    crossing walls wall-303 at 852,873
+    crossing decorations northern-way/<use>#10 at 876.4,873
+exit.zone_line:z1f0  "Aydeewa / Subterrane"  straight, 183.8 px, 1 bends, from 1421,1187
+    end: floor floor-15; door door._1f0 306.9 px away; room outline (none found)
+    room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
+    crosses 3 lines: judenah/<use>#24, judenah/<use>#25, wall-311 (one line may be crossed: its own room's outline, or the street edge)
+    also crosses the water's edge, which is fine: wall-7
+    runs along judenah/<use>#24 (decorations) for 17.1 px
+    runs along judenah/<use>#25 (decorations) for 25.1 px
+    crossing decorations judenah/<use>#24 at 1490,1161.6
+    crossing decorations judenah/<use>#25 at 1472.5,1168
+    crossing walls wall-311 at 1425.7,1185.3
+    crossing walls wall-7 at 1537.4,1152
+exit.zone_line:z1f2  "Aydeewa / Subterrane"  straight, 176.3 px, 0 bends, from 1135,1246
+    end: floor floor-17; door door._1f2 396.1 px away; room outline (none found)
+    room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
+    crosses 3 lines: wall-312, wall-405, wall-412 (one line may be crossed: its own room's outline, or the street edge)
+    also crosses the water's edge, which is fine: wall-7
+    crossing walls wall-412 at 1197.6,1284.7
+    crossing walls wall-312 at 1140,1249.1
+    crossing walls wall-7 at 1282,1336.9
+    crossing walls wall-405 at 1207.1,1290.6
+tower.giwahb-name  "Giwahb / Watchtower"  straight, 261.2 px, 0 bends, from 773,604
+    end: floor floor-1; door door._1f0 903.4 px away; room outline (none found)
+    room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
+    also crosses its own building's lines, which is fine: tower.giwahb, wall-400
+    also crosses the water's edge, which is fine: wall-6
+    crossing landmarks tower.giwahb at 767,604
+    crossing walls wall-400 at 756.5,604
+    crossing walls wall-6 at 692.1,604
+tower.ghuluf-name  "Ghuluf / Watchtower"  straight, 220.1 px, 0 bends, from 421,1017
+    end: floor floor-1; door door._1f1 848.4 px away; room outline (none found)
+    room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
+    crosses 1 line: wall-400
+    also crosses its own building's lines, which is fine: tower.ghuluf
+    also crosses the water's edge, which is fine: wall-6
+    crossing landmarks tower.ghuluf at 415,1004.6
+    crossing walls wall-400 at 401.1,976
+    crossing walls wall-6 at 354.6,880
+tower.judenah-name  "Judenah / Signal Tower"  straight, 107.2 px, 0 bends, from 1476,1280
+    end: no drawn floor; door door._1f0 360.3 px away
+    ends on no drawn floor
+    also crosses its own building's lines, which is fine: tower.judenah
+    also crosses the water's edge, which is fine: wall-7
+    crossing walls wall-7 at 1522.2,1280
+    crossing landmarks tower.judenah at 1489.5,1280
+exit.aht-urhgan-whitegate  "Aht Urhgan / Whitegate"  straight, 87.7 px, 0 bends, from 1626,953
+    end: floor floor-1; door door._1f0 16.8 px away; room outline (none found)
+    room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
+    crosses 1 line: wall-408
+    also crosses its own building's lines, which is fine: tower.eastern
+    also crosses the water's edge, which is fine: wall-7
+    crossing landmarks tower.eastern at 1631,956.7
+    crossing walls wall-408 at 1642.5,965.2
+    crossing walls wall-7 at 1681,993.6
+9 leaders. Rules: ends on its room's data floor; crosses at most one line (its own outline, or the street edge); never along a line (<4 px for >16 px) nor beside another leader (<12 px)

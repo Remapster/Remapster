@@ -1,16 +1,18 @@
 # Report, 42/3, round r0
 
-This map is an alternate of 26/3. There were no remarks and no findings. I changed only the places the brief's table lists.
+This map is an alternate of 26/3. This run is for a regeneration ticket, with one new remark and no open findings.
 
-- **Row 3, I-7, gone exit:** the way past the north tunnel is removed. The floor goes to the end of the walkable floor (y 819) and a wall closes it (`wall-7`).
-- **Row 2, H-9, gone exit:** the way past the south tunnel is removed. The tunnel is walkable down to y 1280, so the wall stands there (`wall-8`), not at the old zone line at y 1158.
-- **Row 1, H-8, new banner and rope:** nothing drawn. It hangs high over the hall and changes no floor or wall.
+## Remarks
 
-## Left as in the original
+- **north-gate-closed (done):** the north tunnel in I-7 now ends at its gate. One straight built wall (`wall-9`) runs from (1104, 877) to (1124, 877) and meets `wall-3` and `wall-t9c31f` at their ends. The floor north of y 877 and `wall-4`, `wall-5` and `wall-7` are gone. The floor and walls south of the gate are unchanged. In 3D the shut wooden gate with its bar shows from both sides.
 
-`svgq.py finish` still names a free ledge end, some drops with no line and four ways to 42/1 and 42/2 with no drawn floor. All were in the approved drawing, and the table does not list them.
+## Kept
+
+- The changes from master, with `floor-3` (H-8/a4), are untouched.
+- The south tunnel (H-9, gone exit) still ends with a wall at y 1280, the end of the walkable floor.
+- `svgq.py finish` is clear. It still names the free end of `ledge-t54909` and four ways to 42/1 and 42/2 with no drawn floor; the approved original has them too.
 
 ## Unsure
 
-- Nothing in the 3D data closes either tunnel: the north one ends in black, the south one at the edge of the data. The walls follow E-01 (a way whose exit is gone is closed).
-- Whether players are stopped in the south tunnel before y 1280 cannot be seen in the data.
+- **South tunnel, y 1099:** the data has an unseen wall across the tunnel that stops only people coming from the hall. Nothing shows there in 3D. The way is left open, and the handoff asks the editor whether people are stopped there in the game.
+- **South tunnel, y 1280:** nothing in the 3D data closes the tunnel at its end. The wall there follows E-01.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "205/18",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -61,6 +61,39 @@
     "I-9": "crater outline unchanged"
    },
    "summary": "The west branch now fades out just past the bend, as on the game map, and Cloister of Flames stands beside it with its arrow at the way's end. The rest is as clean as before. Only the flat tone over the climb is left, a question for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T07:22Z",
+   "reviewed": {
+    "decor.svg": "2192593c263e07265ef46d4bd09581852437e9c7",
+    "drawing.svg": "c6f60d92d3adaf4852dc5a3b57ce7283ad7993d2",
+    "labels.json": "622daf0a8763f5ba652deb015b1e471ab8577198",
+    "map.svg": "79eafd9f78af7e5d4e2a756f1ae27eb0d7e805ee"
+   },
+   "coverage": {
+    "F-5": "The exit arrow starts at (824, 640), past the faded end of the way, and points west to its name; its head is clear of text and lines.",
+    "G-5": "The bend has full floor and joins floor-2 without a seam; both sides fade out at about x 835 to 850, nothing lies across the way.",
+    "G-6": "The tunnel past the zone line at (900, 735) is open, both walls unbroken; the home point is on floor.",
+    "H-5": "The floor gets lighter round the bend as it climbs to -18, soft and without a hard edge (F003); walls unbroken.",
+    "I-5": "The passage to 205/16 is open and fades out past the cut, sides solid as in a cave; lighter tone fits its height.",
+    "H-6": "Both walls run on unbroken, the side bay at d2 follows the data, floor even and open.",
+    "G-7": "The bend and the side way west run on open, both walls unbroken, floor even.",
+    "H-7": "The junction is open on all three arms; the low rocks at (1008, 840) have no line, as W-07 allows.",
+    "G-8": "Only the crater line, at half strength (F-03), joined to the mouth; nothing else is due here.",
+    "H-8": "The red arrow of drop-into-crater is there, small, pointing south, floor free on both sides; it sits about 14 px short of the real lip (new low finding). The way fades without a line across, as E-09 shows for a drop to another map.",
+    "I-8": "Only the crater line, at half strength and unbroken; nothing else is due here.",
+    "G-9": "The crater side is one unbroken line at half strength, after the game map.",
+    "G-10": "The crater line runs on unbroken to H-10; nothing else is due here.",
+    "H-10": "The south side of the crater closes without a gap; nothing else is due here.",
+    "I-9": "The east side of the crater is one unbroken pale line, as on the game map.",
+    "I-10": "The crater line runs on unbroken into H-10; nothing else is due here."
+   },
+   "remarks": {
+    "decorator:drop-into-crater": "followed: a small red one-way arrow stands at the end of the way in H-8, points south into the crater, and leaves floor free on both sides. Its place on the edge can be better by a few px (new low finding)."
+   },
+   "summary": "The map reads clearly: one forked tunnel with a named exit in the west, an open passage in the east and a red arrow down into the pale crater. The wanted arrow is there, and the floor now gets lighter as it climbs to the east. One blemish: the arrow sits about 14 px short of the real edge of the drop."
   }
  ],
  "findings": [
@@ -182,7 +215,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "One flat tone over a climb of 33 yalm",
@@ -201,6 +234,43 @@
      "by": "reviewer",
      "status": "open",
      "text": "map.svg still has the single white shape tone.L0.b0 over the whole floor, and H-5, H-6 and I-5 look as they did. The main floor is now -40.04, so with steps of 15 yalm the part above about -25 would be a step lighter. For the editors to decide."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The floor now has a lighter shade from the bend in H-5 to the east passage in I-5, with a soft change along the climb, and map.svg has the tone shape tone.L0.b1 for it. H-6 and the rest keep the main tone, as steps of 15 yalm round -40 give."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "H-8/c3",
+   "box": [
+    1008,
+    1004,
+    1042,
+    1044
+   ],
+   "ids": [
+    "drop-into-crater"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The red arrow crosses the way short of the real edge",
+   "text": "The arrow drop-into-crater crosses at y 1020 and its tip is at about y 1042. The handoff reads the edge of the drop near y 1025, but it is at about y 1036: mg view of the whole zone, straight down from (1026, 1036) at height -20, has the end of the tunnel's floor at the middle of the picture, where the perspective shifts nothing. The game map draws the rounded end of the way at about y 1042 as well. So most of the head still lies over the tunnel's floor, while E-09 wants the head on the level people get to. Right: the same arrow, same size and direction, about 14 px further south, crossing at about (1026, 1034). The tail then still starts on drawn floor, and the head is in the free crater, well clear of lava-pool.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

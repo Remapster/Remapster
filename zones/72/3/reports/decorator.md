@@ -1,14 +1,14 @@
-# Decorator, map 72/3, round r1
+# Decorator, map 72/3, round r0 (regeneration ticket)
 
-No remarks from the editors. Four findings, all fixed.
+Two remarks, no open findings.
 
-- **F001**: the discs of the three platforms are plain rings, no pond colour.
-- **F002**: a red one-way arrow leads from the hall over the ledge to the low court, west of the balcony. It is in its own size but slanted, to pass between the platform and the new column.
-- **F003**: the platforms have the thin brown outline.
-- **F004**: the stair lines go from wall to wall.
+- **no-drop-court**: the red arrow into the low court was already gone from the file on master. It stays out, and no other is drawn. The ledge line is whole.
+- **platform-stencil**: the three platforms are the stencil `teleporter-aht-urhgan`, upright, 20 px square, with their middles at (982, 1098), (1066, 1098) and (1024, 1125). The six old `basin.*` shapes are out.
 
-The changed floorplan (two columns on the terrace) touches nothing else of the decor. The column bases and the label Bhaflau Remnants are as in r0.
+One addition nobody asked for: a small, pale **Bhaflau Remnants** beside the north door, at the way to that zone. The style guide (N-02) asks for it since 2026-12-30.
+
+The stairs, the column bases and the large name under the title are unchanged. The label, leader and decor checks report nothing wrong.
 
 ## Unsure
-- The arrow is large for this place. Its shaft passes close to the column, the balcony's wall and its platform, and its light border pales the lines there a little.
-- Whether mapgen's title banner leaves room for Bhaflau Remnants; the preview shows no title.
+- Bhaflau Remnants now stands on the map twice. If that is too much, the small one can go.
+- Whether mapgen's title banner leaves room for the large name; the preview shows no title.

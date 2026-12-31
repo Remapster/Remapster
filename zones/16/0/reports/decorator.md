@@ -2,13 +2,23 @@
 
 ## This run, round r0
 
+Three remarks, no findings. All three are done.
+
+- spire-tower-from-front: the drawing from above (spire-platform, spire-outer, spire-tower, spire-core) is gone. The stencil spire stands in its place in its own size, 71 by 85 px, its middle at 1440,925 and its foot at y 966, with no paper colour under it.
+- spire-no-exit-arrow: the arrow is gone; the entry of the exit, its anchor and its link stay. The name stands right of the tower on one line, its left end near x 1534, its middle at y 912 to 915, with no leader. It is 14 px clear of the ground of the Spire.
+- grid-signs-at-edges: all 36 pieces are drawn (grid-01 to grid-36, in the order of the remark), with the number, width, turn and mirroring it gives. 35 stand at its px. The one in L-5 is moved 4 px west, from 1543,699 to 1539,699, as its bars lay on the floor of the narrow neck. No piece touches a gate, the name or another piece.
+- Unchanged: the three gate end signs. No water, no stairs.
+- Looked at: the whole preview and every island close up, and the game map beside it. The label, leader and decor checks are clean, but for the note that the name is 177 px from the exit, which is meant.
+
+The scripts are scratch/r0_decor.py (draws the pieces from the text of the remark) and scratch/r0_check.py (measures them against floor and walls).
+
+## Earlier run, round r0 (yard-fences-missing)
+
 There were no remarks and no findings for the decorator. The run is for the remark yard-fences-missing, which is the cartographer's: the missing pieces of fence on the South-West Island are now drawn (wall-91 to wall-106).
 
 - Unchanged: decor.svg and labels.json. The new fences touch no decor and no label. The label, leader and decor checks are clean.
 - Looked at: the whole preview, the South-West Island beside the texture map, the Spire and its exit beside the game map and the texture map, and all islands on the game map.
 - The exit to Hall of Transferrence (F004) still has no name. That question is with the editors.
-
-The sections below are from the run before this one.
 
 ## Earlier run, round r2
 
@@ -30,7 +40,9 @@ There were no remarks and no findings for the decorator. The run is for the rema
 
 ## Unsure
 
-- The exit label could go back to the right of the Spire, if it should read as the name of the tower rather than of the exit.
 - The three gate end signs can go if the map should show only what the game map shows.
 - The spots of dead plants on the islands are left out, as the game map does not show them.
 - Two things by the fences are left out, as the game map shows neither: the hanging growth over a round dark spot inside the yard, near 889,1113, and the four brick pillars round a low platform near 960,1056, beside a promyvion_exit marker. If the pillars are wanted, the other promyvion_exit places should be looked at too, so that all are treated alike.
+- The piece in K-7 (1393,866) stands on a slope: its left leg ends a few px above the edge line. The px of the remark are kept.
+- Four large pieces (K-9, E-5, D-7, K-5) have a corner of the foot 1.5 to 2.2 px past the middle of a slanted edge line. It hardly shows, so the px of the remark are kept.
+- The exit to Hall of Transferrence (F004) still has no name.

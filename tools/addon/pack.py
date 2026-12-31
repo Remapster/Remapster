@@ -47,6 +47,7 @@ FIELDS = {'bridge': ({'door', 'move', 'size', 'under', 'seconds'}, PLACE), 'gate
           'lift': ({'door'}, PLACE | {'size', 'floors', 'round'})}
 GATE_SECONDS = 0.5
 SHIPS = {'airship', 'ferry', 'manaclipper'}      # crates/core/src/pack.rs
+BOX = re.compile(r'legend\.\d+')         # a name in the box of the signs, tools/mapgen/signs.py: it stands for all ways into its zone, so it leads nowhere
 NUMBER = re.compile(r'Map #(\d+)')     # how the title of a map begins that has a number, tools/mapgen/title.py
 MANY, SECONDS = 200, 60        # as many on a map, and as long, as the addon takes (crates/core/src/pack.rs)
 
@@ -150,14 +151,15 @@ def map_data(atlas, m, svg, composed, kinds):
     committed = m.read('labels.json')
     if committed['units'] != 'px':
         raise Stop(f'{m.key}: labels.json is in {committed["units"]}, not px')
-    ids = {a['id'] for a in committed['labels']}
+    ids, signs = {a['id'] for a in committed['labels']}, signs_of(m)
+    numbers = {f'sign.{i}.number': i for i in signs}
     shown, labels, strange = {}, [], 0
     for a in composed['labels']:
-        own = a['id'].removeprefix('agent:')     # compose puts it before an id without a colon
+        own = numbers.get(a['id']) or a['id'].removeprefix('agent:')     # compose puts it before an id without a colon
         cls = a['class'].removeprefix('rm-mt-')
         if cls not in PRIORITY:
             raise Stop(f'{m.key}: the label {a["id"]} has the class {a["class"]}, which has no priority')
-        if own not in ids:
+        if own not in ids and own not in signs and not BOX.fullmatch(own):
             if cls.startswith('exit'):
                 raise Stop(f'{m.key}: the exit {a["id"]} is not in labels.json, so nothing says where it leads')
             strange += 1
@@ -165,15 +167,26 @@ def map_data(atlas, m, svg, composed, kinds):
         labels.append({**a, 'priority': PRIORITY[cls]})
     if strange:
         atlas.notes['maps composed from another version than git has'].append(f'{m.key}: {strange} labels are not in labels.json')
-    exits = atlas.exits(m, committed['labels'], shown)
+    # A number is in place of a name, which can be missing in labels.json or stand for several ways there: its sign says where it is and leads.
+    signed = {i: {'id': i, 'link': {'zone': signs[i]['zone']}, 'anchor': {'map': signs[i]['at']}} for i in shown if i in signs}
+    exits = atlas.exits(m, [*(a for a in committed['labels'] if a['id'] not in signed), *signed.values()], shown)
     for e in exits:
         if e['kind']:
             e['kind'] = kinds.of_exit(m.zone, e['kind'])
-    add_arrows(svg, labels, composed['leaders'], exits)
+    # A number stands at its way and not at the tip of an arrow, even where there is one: the addon would move it past the tip.
+    add_arrows(svg, labels, composed['leaders'], [e for e in exits if e['label'] not in numbers])
     marks = [(kinds.of_marker(m.zone, p.doc), p) for p in m.markers if not is_exit(p.doc)]
     return {'format': FORMAT, 'labels': labels, 'leaders': composed['leaders'], 'exits': [placed(e) for e in exits],
             'markers': [placed({'kind': kind, 'x': p.x, 'y': p.y}) for kind, p in marks if kind],
             'walls': walls_near(svg, composed['leaders'], exits), 'moving': moving(atlas, m), 'ships': ships(atlas, m)}
+
+
+def signs_of(m):
+    """{exit: its sign} of a map with signs at many ways into one zone (mapgen's SPEC 57). Only `generated` says where a way is and leads: by
+    hand a sign can be moved or hidden."""
+    if not os.path.exists(os.path.join(m.folder, 'signs.json')):
+        return {}
+    return (m.read('signs.json').get('generated') or {}).get('signs') or {}
 
 
 def moving(atlas, m):

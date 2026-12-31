@@ -41,3 +41,13 @@ First drawing, no remarks and no findings to answer.
 - F006, fixed: the stone pier beside the south ramp is a closed outline, with no floor inside. Its south and east sides are built and straight, its north end is natural. I took its corners from 3D views, so it is about 6 px narrower than on the game map.
 - Nothing else changed.
 - Unsure: a second pier stands south of the arch in the same hall, at about y 1178 to 1203. The game map leaves it out, so I did too.
+
+# Regeneration run of 2026-12-31, r0
+
+- F007, fixed: the open shaft inside the ring is a brown pit (W-12). The two lines round it, wall-t2f772 and wall-2, are one closed line now, wall-t2f772, with the same points. compose fills it.
+- Remark southwest-gate-shut: done in the last run and still in place (wall-22, wall-23, wall-24). floor-4 is kept as changed on master.
+- N-02 is about names, so it is left to the decorator.
+- Nothing else changed.
+
+## Unsure
+- That nobody can fall into the shaft rests on the rock face seen in 3D in the west and on the unseen walls in the data. Between those lines, in the southwest and at the foot of the stairs, the data lists neither an unseen wall nor a drop. Nobody tried it in the game.

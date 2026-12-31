@@ -62,6 +62,44 @@
     "H-10": "corner of the south corridor, walls meet; clean"
    },
    "summary": "The corridors and round chambers now have the width of the walkable floor, with narrow doorways, and all seven ways to other maps are open and look alike. The ledges of the large hall have their one-way arrows. Only the square ends of these two ledges remain, for compose."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T06:51Z",
+   "reviewed": {
+    "decor.svg": "d1c63609387759665f0ff6a44e213b936d4e5a90",
+    "drawing.svg": "68a68d186dcaa1129b5c31c73eac520592ab3a9a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "36f14d74078bb80b9f26de0e33f701a1c54133eb"
+   },
+   "coverage": {
+    "I-5": "The way north to 275/2 narrows at its door, is open and fades out; clean.",
+    "I-6": "The northeast corridor joins the large hall through a narrow doorway, corners closed; clean.",
+    "H-6": "North end of the large hall with cut corners, the doorway to the northwest corridor open; clean.",
+    "G-6": "The way north to 275/1 is open, narrows at its door and fades out; clean.",
+    "H-7": "Ramp with its two ledges, whose free ends now taper; corner blocks closed, no arrows, as E-09 has it for this hall; clean.",
+    "I-7": "East side of the large hall and its corner block mirror the west; the south way to 275/2 is open; clean.",
+    "F-8": "West hall with its west pier, tip at (823,1084); the north way to 275/4 is open and fades out; clean.",
+    "G-8": "North and east piers, tips at (860,1047) and (898,1084), floor follows them; doorway to the east corridor open; clean.",
+    "F-9": "The west way to 275/4 is open and fades out; hall corner closed; clean.",
+    "G-9": "South pier, tip at (860,1122); doorway to the south corridor open; west side of the south chamber joins; clean.",
+    "H-8": "East round chamber a full octagon, both corridors open into it; the south way of the large hall fades out; clean.",
+    "H-9": "The corridor ends at the shaft's edge with the line across; its floor turns one shade darker at x 1013 because it slopes down from 150 to 140 yalms (H-02), which is no step and no fault.",
+    "I-8": "Bare paper but for the edge of the fading way to 275/2; clean.",
+    "I-9": "Brown shaft with its line and nothing else inside, as asked; clean.",
+    "G-10": "The way west to 275/8 narrows at its door, is open and fades out; clean.",
+    "H-10": "The corridor's corner is closed; the shaft's southwest corner is closed and filled up to its line; clean.",
+    "I-10": "South side of the shaft closed and filled up to its line; clean.",
+    "J-9": "Northeast corner of the shaft closed, nothing drawn beyond; clean.",
+    "J-10": "Southeast corner of the shaft closed, nothing drawn beyond; clean."
+   },
+   "remarks": {
+    "cartographer:wall-blocks-in-halls": "followed",
+    "cartographer:lift-shaft-pit": "followed",
+    "reviewer:lift-shaft-pit": "followed"
+   },
+   "summary": "Both changes the editors' side asked for are in the map: the four piers of the west hall and the brown lift shaft, with the corridor ending at its edge. All six ways to other maps are open, the ledges of the large hall taper and have no arrows any more. Nothing new was found."
   }
  ],
  "findings": [
@@ -130,7 +168,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The free ends of the two ramp ledges are cut square",
@@ -149,6 +187,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Both free ends, at (1030,854) and (1074,854), are still cut square at full width in map.svg; compose has not tapered them (W-10)."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "In map.svg both free ends, at (1030,854) and (1074,854), now narrow to a point (W-10)."
     }
    ]
   },

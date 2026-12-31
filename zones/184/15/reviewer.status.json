@@ -257,6 +257,91 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #823",
+   "new_remarks": [
+    "cartographer:west-door-exit",
+    "decorator:exit-upper-delkfutts",
+    "decorator:west-stairs-steps-out"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "0f2531914773bd0cbeaefd44e3657783de1c0d69",
+      "drawing.svg": "b8650b3fe17540f48b8ee9c1ecd4c2aef23cb86e",
+      "labels.json": "388b2346e2aa4aab262fe16f436116dc71397599",
+      "map.svg": "aba0a58c392a6b860f8b95d3404438e24edcb7cd"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:behind-gate-543-corridor": "13a16bc1b521",
+      "cartographer:behind-gate-543-stairs": "8810c622b8ea",
+      "cartographer:west-door-exit": "98106f765711",
+      "decorator:exit-upper-delkfutts": "e5bf71e92f46",
+      "decorator:west-stairs-steps-out": "a5407c151a56"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:behind-gate-543-corridor",
+     "cartographer:behind-gate-543-stairs",
+     "cartographer:west-door-exit",
+     "decorator:exit-upper-delkfutts",
+     "decorator:west-stairs-steps-out"
+    ],
+    "remarks": {
+     "cartographer:behind-gate-543-corridor": "13a16bc1b521",
+     "cartographer:behind-gate-543-stairs": "8810c622b8ea",
+     "cartographer:west-door-exit": "98106f765711",
+     "decorator:exit-upper-delkfutts": "e5bf71e92f46",
+     "decorator:west-stairs-steps-out": "a5407c151a56"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+      "frame.json": "24ef241da656f0690d15b1f7daeb2bbb287d478e",
+      "walkable.geojson": "1ff79f68b3045509c355ea9e3a10f9e97bcac857"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "f77779680aa878bbbf5d84ad67d025d6734771e9",
+      "edges.geojson": "ed54fa03d244b07d1fde5320984acc752e2cbb74",
+      "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+      "frame.json": "24ef241da656f0690d15b1f7daeb2bbb287d478e",
+      "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+      "walkable.geojson": "1ff79f68b3045509c355ea9e3a10f9e97bcac857"
+     },
+     "decorator": {
+      "decorator.feedback.json": "f15167769ed1e68275b2b1b4be1831be8a91f26e",
+      "drawing.svg": "b8650b3fe17540f48b8ee9c1ecd4c2aef23cb86e",
+      "edges.geojson": "ed54fa03d244b07d1fde5320984acc752e2cbb74",
+      "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+      "frame.json": "24ef241da656f0690d15b1f7daeb2bbb287d478e",
+      "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+      "walkable.geojson": "1ff79f68b3045509c355ea9e3a10f9e97bcac857"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -309,6 +394,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #823; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

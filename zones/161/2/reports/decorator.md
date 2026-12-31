@@ -1,15 +1,13 @@
-# Castle Zvahl Baileys, map 161/2: decorator, r1
+# Castle Zvahl Baileys, map 161/2: decorator, r0
 
-No feedback. One finding, F005: the castle's outer wall is now 3 px like the built wall on 161/1, with ends that narrow to a point. Nothing else changed since r0.
+A run for a regeneration ticket. One remark, no findings.
 
-- **Water**: none; the brief lists none and the game map shows none.
-- **Stairs**: tread lines on the raised middle of the west hall (two flights), the ways north and south, the way to the Keep, the eight short flights at the towers and the two in the middle room. mg view shows treads on them. The low walks of the west hall show none, so they are plain ramps.
-- **Landmark**: the castle's outer wall in the east, as the game map draws it, open at the three ways.
-- **Shafts**: the four round holes in the towers are left to compose (W-11), with no arrows.
-- **Labels**: only the exit, Castle Zvahl Keep, now on one line, as two lines lay on a grid line. The arrow starts at the end of the drawn way. The game map prints no names besides its title.
+- **tower-drop-arrows**: done. One red one-way arrow, size 0.3, at each of the four round openings, over the rim at (920,828), (1064,828), (920,1156) and (1064,1156), from the floor into the dark. The heads touch no ledge, and the ledges have no arrows.
+- **Castle wall in the east**: the two short pieces beside the raised middle way moved 2 px west, to x 1176. The way is now shut by a wall there, and the pieces stood out from it by 2 px.
+- **The rest** is as it was: the stairs, the long outer wall and the one exit label, Castle Zvahl Keep. The new grille walls touch none of it. The map has no water, and the game map prints no names besides its title.
 
 ## Unsure
 
-- The points of the outer wall are 30 px long. I cannot see 161/1, so that length may differ from the one there.
-- The game map draws the outer wall across the three ways east. I left them open (E-01).
-- A faint seam shows across the two side ways east, at x 1151. It is not from the decor; see the handoff.
+- At size 0.3 the arrows are small on the whole map. The remark gives this size, so I kept it.
+- The game map draws the outer wall across the two low ways east. I left them open (E-01).
+- The seam and the pale strip on those two ways (F002, F003, both for compose) hardly show or are gone in this preview. The reviewer decides; see the handoff.

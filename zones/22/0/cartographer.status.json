@@ -19,12 +19,46 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "63a3c9d33e7e60a5b2a94c839b569cb1b147d9f1",
+    "edges.geojson": "e6ee4e03a24ed3f3a6be0c88be4ac491513c16a9",
+    "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+    "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+    "trim.json": "0a8522b14e97e51a1bb8002d92f94c0183a32dd3",
+    "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "63a3c9d33e7e60a5b2a94c839b569cb1b147d9f1",
+    "edges.geojson": "e6ee4e03a24ed3f3a6be0c88be4ac491513c16a9",
+    "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+    "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+    "trim.json": "0a8522b14e97e51a1bb8002d92f94c0183a32dd3",
+    "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "island-east",
-   "text": "A separate ground with empty air round it, as in the data and on the game map. Drawn as open floor with walls, not as a room, although the brief calls some of it floor behind a door. No way leads to it on the map.",
    "applies_to": {
     "box": [
      1187,
@@ -33,7 +67,9 @@
      955
     ]
    },
+   "id": "island-east",
    "meant": true,
+   "text": "A separate ground with empty air round it, as in the data and on the game map. Drawn as open floor with walls, not as a room, although the brief calls some of it floor behind a door. No way leads to it on the map.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "island-southeast",
-   "text": "A separate ground with empty air round it, as in the data and on the game map. Drawn as open floor with walls, not as a room, although the brief calls some of it floor behind a door. No way leads to it on the map.",
    "applies_to": {
     "box": [
      1222,
@@ -52,7 +86,9 @@
      1438
     ]
    },
+   "id": "island-southeast",
    "meant": true,
+   "text": "A separate ground with empty air round it, as in the data and on the game map. Drawn as open floor with walls, not as a room, although the brief calls some of it floor behind a door. No way leads to it on the map.",
    "for": [
     "reviewer"
    ],
@@ -61,8 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "island-south",
-   "text": "A separate ground with empty air round it, as in the data and on the game map. Drawn as open floor with walls, not as a room, although the brief calls some of it floor behind a door. No way leads to it on the map.",
    "applies_to": {
     "box": [
      931,
@@ -71,7 +105,9 @@
      1565
     ]
    },
+   "id": "island-south",
    "meant": true,
+   "text": "A separate ground with empty air round it, as in the data and on the game map. Drawn as open floor with walls, not as a room, although the brief calls some of it floor behind a door. No way leads to it on the map.",
    "for": [
     "reviewer"
    ],
@@ -80,8 +116,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "island-north",
-   "text": "A separate ground with empty air round it, as in the data and on the game map. Drawn as open floor with walls, not as a room, although the brief calls some of it floor behind a door. No way leads to it on the map.",
    "applies_to": {
     "box": [
      734,
@@ -90,7 +124,9 @@
      797
     ]
    },
+   "id": "island-north",
    "meant": true,
+   "text": "A separate ground with empty air round it, as in the data and on the game map. Drawn as open floor with walls, not as a room, although the brief calls some of it floor behind a door. No way leads to it on the map.",
    "for": [
     "reviewer"
    ],
@@ -99,8 +135,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "spire-ground",
-   "text": "The ground round the Spire of Vahzl lies past exit z0m0. It is on floor-L0 with paler lines (data-unreached), not on context: as context, compose faded out the south lobe, or left a gap in the neck, and the game map shows the whole ground. The floor is whole under the tower; the tower itself is yours to add, centre about 800,1216, radius about 62 px. The exit label now lies over the outline.",
    "applies_to": {
     "box": [
      670,
@@ -109,17 +143,17 @@
      1362
     ]
    },
+   "id": "spire-ground",
+   "text": "Feedback spire-ground-plain-floor: the way to the Spire and the ground round it are ordinary floor on floor-L0, with full-strength natural walls, no fade and no context, although the data has no walkable floor round the Spire. The floor is whole under the tower; the tower is the decorator's, centre about 800,1216, radius about 62 px. By the dungeon page of the style guide: no arrow on the way, only the zone's name.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "pits",
-   "text": "The five openings in the grounds drop into empty air, so they are pits, not holes. Beside four of them is a small gap in the ground, about 10 px wide, drawn as a pit as well.",
    "applies_to": {
     "box": [
      972,
@@ -128,17 +162,17 @@
      1397
     ]
    },
+   "id": "pits",
+   "text": "The five openings in the grounds drop into empty air, so they are pits, not holes. The small gap beside four of them (about 1008,949; 1099,688; 1355,1136; 1099,1392) is plain floor now, without a line, as W-12 asks (it names this map, K-9).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "door-platforms",
-   "text": "The three round platforms behind doors _0m0 (416,736), _0mc (1248,1056) and _0md (1760,736) have full-strength lines: the walkable floor takes them in, although the surveyor found no way for players onto them. On each stands a kiosk about 12 px wide, left out of the walls: a landmark, if wanted.",
    "applies_to": {
     "box": [
      384,
@@ -147,6 +181,8 @@
      1092
     ]
    },
+   "id": "door-platforms",
+   "text": "The three round platforms behind doors _0m0 (416,736), _0mc (1248,1056) and _0md (1760,736) have full-strength lines: the walkable floor takes them in, although the surveyor found no way for players onto them. On each stands a kiosk about 12 px wide, left out of the walls: a landmark, if wanted.",
    "for": [
     "decorator",
     "reviewer"
@@ -156,8 +192,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ruins",
-   "text": "Straight lines inside the western ground are ruined brick walls that block the way, with two real doorways at 598,829 and 627,838. Their free ends are meant. Shorter wall pieces, posts and the feet of arcades are left out.",
    "applies_to": {
     "box": [
      520,
@@ -166,36 +200,36 @@
      904
     ]
    },
+   "id": "ruins",
+   "text": "Straight lines inside the western ground are ruined brick walls that block the way. One real doorway is open, at 598,829. By feedback close-shut-ruin-door the opening at 627,838 is closed (a door stands shut there), and by close-ruin-wall-gap the wall at x 553 runs without a gap from y 720 to 783. Their free ends are meant. Shorter wall pieces, posts and the feet of arcades are left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "rocks",
-   "text": "The six small closed outlines without a fill are rocks of 50 square yalms or more. Smaller rocks and all trees are left out. The snow patches are plain floor and have no line.",
    "applies_to": {
     "box": [
-     1275,
-     1134,
+     1050,
+     890,
      1663,
-     1350
+     1395
     ]
    },
+   "id": "rocks",
+   "text": "The small closed outlines without a mark are rocks people walk round, about 10 px across or more, with bare paper inside, as the dungeon page asks. Ten are new in this run, ids wall-23 to wall-32: 1064,904; 1647,1234; 1621,1259; 1515,1239; 1460,1322; 1444,1126; 1448,1332; 1531,1386; 1506,1092; 1506,1129. No rock stencil belongs on them (F001, settled). Smaller rocks and all trees are left out. The snow patches are plain floor and have no line.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "narrow-rim",
-   "text": "Between the big pit and the outer edge the ground is only a few px wide in the data. It is not a mistake.",
    "applies_to": {
     "box": [
      1300,
@@ -204,6 +238,8 @@
      760
     ]
    },
+   "id": "narrow-rim",
+   "text": "Between the big pit and the outer edge the ground is only a few px wide in the data. It is not a mistake.",
    "for": [
     "reviewer"
    ],
@@ -226,6 +262,38 @@
    },
    "outputs": {
     "drawing.svg": "a9dfe682ef5c93b3bb4a7ce14baecfd6c39edd35"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "63a3c9d33e7e60a5b2a94c839b569cb1b147d9f1",
+    "edges.geojson": "e6ee4e03a24ed3f3a6be0c88be4ac491513c16a9",
+    "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+    "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+    "trim.json": "0a8522b14e97e51a1bb8002d92f94c0183a32dd3",
+    "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+   },
+   "outputs": {
+    "drawing.svg": "b88b24841e0a54d662178a0581ebd97e3d96f6c3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "63a3c9d33e7e60a5b2a94c839b569cb1b147d9f1",
+    "edges.geojson": "e6ee4e03a24ed3f3a6be0c88be4ac491513c16a9",
+    "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+    "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+    "trim.json": "0a8522b14e97e51a1bb8002d92f94c0183a32dd3",
+    "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+   },
+   "outputs": {
+    "drawing.svg": "ab153e84cbadbdb30d775eaa21f12caf33b1932c"
    }
   }
  ]

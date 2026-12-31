@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "43/1",
- "next_id": 9,
+ "next_id": 14,
  "rounds": [
   {
    "loop": 1,
@@ -130,6 +130,109 @@
     "I-9": "unchanged, clean; the plank bridge's bars are F004"
    },
    "summary": "The map is ready as far as the roles go: every way is open, no false way is left, and it reads like the game map with more on it. Only the solid bars across the two plank bridges remain, and they wait for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T09:57Z",
+   "reviewed": {
+    "decor.svg": "0950b7da0b5b1d36ec1169989256836aa9900515",
+    "drawing.svg": "e30bedcb3b1962c056364f40107fda521d160e93",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "853bb5f624722ea9fc92f995e67ad846c30b96bc"
+   },
+   "coverage": {
+    "F-5": "rim and pond as on the game map, the pond has its thin edge; clean",
+    "G-5": "the rim follows the texture and the game map; clean",
+    "F-6": "the west rim follows the texture and joins on; clean",
+    "G-6": "both rims follow the ground, the side cave at (952,796) is dashed and open at its mouth; clean",
+    "H-5": "side cave at (988,648) dashed with an open mouth, the high path's two rims follow the ground; clean",
+    "I-5": "basin, its tunnel and the high path over it read right, the tunnel's sides are dashed under the path; the river fades north; lint's gap at (1135,629) is the tunnel's mouth",
+    "H-6": "camp valley rim and the caves' north mouth at (1004,796) are open and right; clean",
+    "I-6": "both rope bridges meet the high path and the pillar with their whole width open; ledge-tb89e5.1 tapers at (1149,784) where the slope runs out in the heights",
+    "J-5": "the unreached river has pale banks and follows the game map; its north end is judged with the other river ends",
+    "J-6": "the river's banks meet the valley rim at (1206,712), the shore is one line on each side; clean",
+    "D-8": "the river's west end is cut off square at (562,992), see the finding on the river ends; the rest is clean",
+    "E-8": "river and its pale outer banks follow the texture, nobody reaches them; clean",
+    "F-7": "the west rim cuts through the rock bulge at (745,932), raised; the north rim is right",
+    "G-7": "valley rims, the way down and the caves' west mouth at (928,932) are right, the rock face beside the plateau is bare paper",
+    "F-8": "earth bridge open, ledge-13 and the river below the terrace right, unreached banks pale; clean",
+    "G-8": "two ledges of the zigzag way down to the plank bridge are missing, raised; the bridge is open and has no bar under it any more (F004)",
+    "H-7": "the caves under the plateau are dashed from mouth to mouth, the plateau's north rim lies over them; clean",
+    "I-7": "south rope bridge open at both ends, rock face bare paper, rock on the hump right; the ledge beside the bridge makes a blot, raised as low",
+    "H-8": "plateau rim, ledge end at (979,978), hut with two open doors and the side cave under it; clean",
+    "I-8": "the hut tunnel runs dashed to ledge-91, which closes its mouth as the remark asks; the side cave crosses under it; clean",
+    "J-7": "the river's two shore lines follow the texture and the game map; clean",
+    "J-8": "nothing of the cut-off tunnel east of the river is drawn, as handed on; the river is right; clean",
+    "F-9": "rock bulge at (812,1190) drawn as floor, raised with F-7; the side cave and the narrow way are right",
+    "G-9": "the hump at (850,1206) needs a closed outline, raised; side caves and rims are right",
+    "F-10": "hut with two open doors, fence open at gate _171, pond with its edge; the bulge's south end is raised with F-7",
+    "G-10": "rock bulge at (920,1240) drawn as floor, raised with F-7; the rock at (907,1275) and the side cave are right",
+    "H-9": "river banks and the side cave at (1052,1155) are right; clean",
+    "I-9": "the rim meets the river line in one point at (1157,1120), the plank bridge is open; clean",
+    "H-10": "the south valley's rims follow the ground; the steep banks in its two west corners are narrow and need no line; trees as in the data",
+    "I-10": "rock bulge at (1112,1305) drawn as floor, raised with F-7; the way south-east is right",
+    "J-9": "plank bridge open, no bar under it (F004), rock at (1267,1211) for the game map's ring, the bank turns pale where nobody gets to; clean",
+    "K-9": "the unreached river with pale banks follows the texture; clean",
+    "J-10": "the south-east valley's rim and the way to the palisade are right; clean",
+    "K-10": "the river's east end is cut off square at (1470,1226), see the finding on the river ends",
+    "G-11": "the way down to the south valley follows the ground; clean",
+    "H-11": "rims and the side cave at (1060,1400) are right; nothing is left of the tunnel behind the west palisade",
+    "I-11": "the way ends at the palisade (1112,1442) with one wall line and nothing behind it, as the remark asks; side cave at (1112,1400) right",
+    "J-11": "the way ends at the palisade (1249,1382) with one wall line and nothing behind it, as the remark asks"
+   },
+   "remarks": {
+    "cartographer:tunnel-mouth-ledge-j8": "followed: ledge-91 runs across the whole mouth at (1212,1055) and joins the hill's outline on both sides; no red arrow, as asked",
+    "cartographer:behind-palisades-out": "followed: both tunnels are gone, floor and walls, and each way ends at its palisade with one wall line, at (1112,1442) and (1249,1382)"
+   },
+   "summary": "Both changes of the ticket are in the map: the hut tunnel ends at a ledge line, and both southern ways end at their palisade with nothing behind. The ways read well, but rock is drawn as floor at four rims, a hump nobody can climb looks walkable, and the way down to the west plank bridge lacks its two ledges. The rest is small."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T10:03Z",
+   "reviewed": {
+    "decor.svg": "330e694718f8c8cdf9118dbeb0c1a4af832b51c3",
+    "drawing.svg": "86b28fcf5e6066ea4139e9eb81fd6bb505fac087",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9f62f695500b3ed7d05f1681e909bfe923545d48"
+   },
+   "coverage": {
+    "F-6": "as before, the rim is right; clean",
+    "G-6": "as before, rims and side cave right; clean",
+    "F-7": "the west rim now runs round the foot of the rock bulge, out to (755,934), as on the game map",
+    "G-7": "as before, caves' west mouth and rock face right; clean",
+    "G-8": "both ledges of the zigzag way are drawn, the shelf is open in the west and the turn in the east; bridge open",
+    "H-8": "as before, plateau rim, hut and ledge end right; clean",
+    "G-9": "the hump at (850,1206) is a closed outline with bare paper inside, as the game map's ring; clean",
+    "H-9": "as before, rims and side cave right; tree-1 stands clear of the walls",
+    "H-6": "as before, caves' north mouth open; clean",
+    "I-6": "as before, both rope bridges open; the ledge tapers where the slope runs out; clean",
+    "H-7": "as before, caves dashed under the plateau; clean",
+    "I-7": "the blot is gone, the bridge's edge is one line of even width down to the plateau; clean",
+    "E-8": "as before, river and pale banks right; clean",
+    "F-8": "as before, the changed rim joins on at (727,956); earth bridge open; clean",
+    "F-9": "the west rim now runs round the foot of the rock, out to (819,1192), as on the game map; clean",
+    "F-10": "the hut keeps both doors open and a way between it and the rock; fence open at _171; clean",
+    "G-10": "the east rim runs round the rock's foot, out to (909,1237); room is left beside the rock at (907,1275); clean",
+    "G-11": "as before; clean",
+    "H-10": "trees moved a little and stand clear of walls and of each other; rims right; clean",
+    "I-10": "the rim runs round the rock's foot, out to (1101,1302), and the way past the trees stays open; clean",
+    "H-11": "as before, nothing behind the west palisade; clean",
+    "I-11": "as before, the way ends at the palisade with one line; clean",
+    "I-5": "basin, tunnel and high path as before; the river's north end is still cut off square (F011)",
+    "J-6": "as before; clean",
+    "J-7": "as before; clean",
+    "I-8": "as before, ledge-91 still closes the tunnel's mouth; clean",
+    "J-8": "as before; clean",
+    "I-9": "as before, plank bridge open; clean",
+    "J-9": "as before, bridge open and rock right; clean",
+    "K-9": "as before; clean",
+    "J-10": "as before; clean",
+    "K-10": "the river's east end is still cut off square (F011)",
+    "J-11": "as before, the way ends at the palisade with one line and nothing behind it; clean"
+   },
+   "summary": "The cartographer's four fixes hold: the rims run round the rock at all four bulges, the hump is closed, the zigzag way to the west plank bridge has its two ledges, and the blot beside the south rope bridge is gone. Every way is open and nothing new is wrong. Only the river's square ends are left, and they wait for compose."
   }
  ],
  "findings": [
@@ -347,6 +450,13 @@
      "at": "2026-12-26T19:33Z",
      "text": "This depends on whether the covered line is a wall for a walkway or not. For walkways, we can use C. If it's a river or canal, which is what your example appears to be, use B. (B: the line under the bridge is left out)",
      "status": "accepted"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "settled by Spalose: under a bridge over a river the line is left out. The map now does so: no bar is left under the plank bridges at (851,992) and (1218,1119)."
     }
    ]
   },
@@ -553,6 +663,246 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "ledge-tfa91e.1 runs on to wall-t20e72.1 at (979,978) and ends in it, so the way down that is not there is gone"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "cartographer",
+   "cell": "F-7/b4",
+   "box": [
+    724,
+    898,
+    760,
+    954
+   ],
+   "ids": [
+    "wall-t004e8.1",
+    "wall-t90857.1",
+    "wall-t07dd9.1",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "Four rock bulges at the valley rims are drawn as floor",
+   "text": "At four places the rim runs along the back of a rock that stands out into the valley, so rock that nobody walks on shows as floor. The textures show the rock, the heights a steep face at its foot, and barriers.geojson marks that face; only the walkable floor runs over it. Lead the rim round the foot of the rock at each and take the floor behind it out. 1. F-7, the box: the game map draws the bulge. The valley is at 10 yalms and the rock at 13 to 20; on y = 934 the valley floor begins at x = 755, the rim is at about x = 735. Foot: about (729,900), (742,914), (749,926), (755,934), (753,943), (745,949), (733,951), back on the present line at (727,956). 2. F-9 to F-10, (788..820, 1155..1212): the game map draws this one too, out to about (818,1192). Rock at 13 to 20 yalms over a valley at 10. Foot: about (793,1156), (802,1165), (810,1175), (814,1185), (819,1192), (815,1200), (800,1205), back on the present line at about (792,1210). The hut and the way between it and the rock stay as they are. 3. G-10, (909..938, 1222..1275): rock at 13 to 19 yalms over 10. Foot: about (935,1222), (925,1226), (914,1229), (909,1237), (911,1244), (916,1254), (925,1265), (934,1275). 4. I-10, (1101..1132, 1285..1340): rock at 3 to 9 yalms over 0. Foot: about (1127,1286), (1117,1290), (1107,1293), (1101,1302), (1106,1312), (1114,1325), (1126,1339). At 3 and 4 the game map's line lies near ours, but the shape is the data's (M-03). Also in: F-9, F-10, G-10, I-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "At all four bulges the rim now runs round the foot of the rock, on the points you gave, and the floor behind it is out. I checked each against the heights. At F-10 the way between the rock and the hut stays open; the hut is as it was.",
+     "changed": [
+      "wall-t004e8.1",
+      "wall-t90857.1",
+      "wall-t07dd9.1",
+      "wall-tfcd61.1",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at all four bulges the rim runs round the foot of the rock, bare paper lies behind it, and the ways past them stay open"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "cartographer",
+   "cell": "G-9/a4",
+   "box": [
+    838,
+    1194,
+    862,
+    1220
+   ],
+   "ids": [
+    "ledge-90",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "A hump nobody can climb has a hillock's arch and floor on it",
+   "text": "ledge-90 is the arch of a hillock people walk over (H-03), but this hump has steep sides all round: on y = 1206 the ground goes from 10.0 to 12.4 yalms within 1 px in the west and from 13.3 down to 10.2 within 3 px in the east, on x = 850 from 11 to 12.8 yalms within 2 px in the north and down from 13.1 to 10.0 in one step in the south. Its top is at 15 yalms. The game map draws it as a closed ring. Right is a closed natural outline round its foot, about (841,1199), (847,1196), (857,1197), (861,1205), (861,1213), (855,1217), (846,1217), (841,1208), with a hole in the floor inside and no arch.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The arch ledge-90 is gone. The hump has a closed natural outline round its foot, wall-20, and the floor has a hole there. The two smaller humps at (908,1275) and (1267,1211), about 14 px wide and also steep, have no outline: they are left to the decorator as rocks.",
+     "changed": [
+      "ledge-90",
+      "wall-20",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the arch is gone; wall-20 closes the foot of the hump all round and there is no floor inside"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "role": "compose",
+   "cell": "I-5/d1",
+   "box": [
+    1164,
+    574,
+    1190,
+    600
+   ],
+   "ids": [
+    "water-river",
+    "wall-tddd14.1",
+    "wall-t3c27a.1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The river's three ends are cut off square",
+   "text": "Where the data ends, the river stops in a straight cut and its bank lines in blunt ends. The game map lets it fade out at the north end (1180,578) and the west end (562,992). S-05 asks for banks that stop apart, with the water fading out between them. In the west two pale scraps of bank floor also stick out up to 8 px past the cut, at (555,983) and (555,1006). At the third end, (1470,1226), the game map's river has already ended farther west; it should fade out like the other two. Also in: D-8, K-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged: the river still ends in a straight cut at (1180,578), (562,992) and (1470,1226); it waits for compose, no role can mend it"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "role": "cartographer",
+   "cell": "G-8/a1",
+   "box": [
+    838,
+    960,
+    888,
+    980
+   ],
+   "ids": [
+    "ledge-13",
+    "ledge-tfa91e.1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The way down to the west plank bridge lacks its two ledges",
+   "text": "The map shows open floor from the camp valley straight down to the plank bridge. In the data the way zigzags: a shelf starts at the west end, near (843,968) at 10 yalms, falls eastward to 5.5 yalms at (880,974), turns there, and a second slope runs back west to the bridge at 1 yalm. Between them are two steep edges, which the heights, the 3D view, barriers.geojson and the unseen walls of stops.geojson all show. Upper edge: at x = 860 from 10 to 7.4 yalms, at x = 875 from 10 to 6.3. Lower edge: at x = 850 from 8.6 to 1.4 yalms, at x = 860 from 7.3 to 3.2, at x = 870 from 5.8 to 4.4. Draw both as ledges (W-05): the upper one from an open end at about (853,965) by (865,966) and (876,968) to the corner of ledge-tfa91e.1 at (883,970); the lower one from ledge-13 at about (840,974) by (848,975) and (860,975) to an open end at about (873,975). Leave the shelf open in the west and the turn open in the east.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both ledges are drawn. The upper one, ledge-92, runs from an open end at (853,965) to the corner of ledge-tfa91e.1 at (883,970). The lower one, ledge-93, runs from ledge-13 to an open end at (873,975). It starts at ledge-13's own point (841,977), 3 px below the spot you named, so that the lines share a point. The shelf is open in the west and the turn in the east.",
+     "changed": [
+      "ledge-92",
+      "ledge-93"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-92 and ledge-93 are both drawn, joined to ledge-tfa91e.1 and ledge-13, and leave the shelf open in the west and the turn open in the east"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "role": "cartographer",
+   "cell": "I-7/b2",
+   "box": [
+    1130,
+    848,
+    1150,
+    880
+   ],
+   "ids": [
+    "ledge-t4f154.2",
+    "wall-t4f154.5"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "A ledge beside the south rope bridge makes a thick blot",
+   "text": "South-east of the south rope bridge ledge-t4f154.2 runs from (1148,851) to (1130,875) right against the bridge's edge, wall-t4f154.5, so that both melt into one line up to about 8 px thick. End the ledge on the bridge's edge where it comes out from under it, at about (1148,851), and let the bridge's edge alone run on to the plateau.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "ledge-t4f154.2 is taken out. The ledge now ends under the bridge on its south-east edge, at (1147,853), and that edge runs on to the plateau alone.",
+     "changed": [
+      "ledge-t4f154.2"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-t4f154.2 is out and the bridge's south-east edge runs on alone, at its normal width; the ledge ends under the bridge"
     }
    ]
   }

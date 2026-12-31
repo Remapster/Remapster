@@ -133,8 +133,8 @@
         "text": "Cascade\nEdellaine",
         "valign": "middle"
       },
-      "type": "water_name",
-      "note": "gamemap: printed at (655, 498); place, type and line breaks from water-names.json"
+      "note": "gamemap: printed at (655, 498); place, type and line breaks from water-names.json",
+      "type": "water_name"
     },
     {
       "anchor": {
@@ -149,8 +149,8 @@
         "text": "Rafeloux\nRiver",
         "valign": "middle"
       },
-      "type": "water_name",
-      "note": "gamemap: printed at (1140, 650); type and line breaks from water-names.json, moved from its place (1123, 650) by (-6, -21), since the river bank wall-4 runs through it there"
+      "note": "gamemap: printed at (1140, 650); type and line breaks from water-names.json, moved from its place (1123, 650) by (-6, -21), since the river bank wall-4 runs through it there",
+      "type": "water_name"
     },
     {
       "anchor": {
@@ -165,8 +165,107 @@
         "text": "Sea\nof\nZafmlug",
         "valign": "middle"
       },
-      "type": "sea",
-      "note": "gamemap: printed at (684, 1755); place, type and line breaks from water-names.json"
+      "note": "gamemap: printed at (684, 1755); place, type and line breaks from water-names.json",
+      "type": "sea"
+    },
+    {
+      "id": "exit.riverne-a01",
+      "type": "exit",
+      "style": "label.exit",
+      "link": {
+        "zone": 30
+      },
+      "anchor": {
+        "map": [
+          482,
+          804
+        ]
+      },
+      "arrow": {
+        "angle": 176,
+        "gap": 0,
+        "length": 76
+      },
+      "label": {
+        "text": "Riverne - Site #A01",
+        "offset": [
+          -385,
+          64
+        ],
+        "align": "left",
+        "valign": "middle",
+        "wrap": 420
+      },
+      "note": "feedback: riverne-exit-names; brief: exits to Riverne - Site #A01, zone 30; one arrow for both, on the A01 name"
+    },
+    {
+      "id": "exit.riverne-b01",
+      "type": "exit",
+      "style": "label.exit",
+      "link": {
+        "zone": 29
+      },
+      "anchor": {
+        "map": [
+          482,
+          804
+        ]
+      },
+      "label": {
+        "text": "Riverne - Site #B01",
+        "offset": [
+          -385,
+          116
+        ],
+        "align": "left",
+        "valign": "middle",
+        "wrap": 420
+      },
+      "note": "feedback: riverne-exit-names; brief: exits to Riverne - Site #B01, zone 29; one arrow for both, on the A01 name"
+    },
+    {
+      "id": "door.qufim-island",
+      "type": "door",
+      "anchor": {
+        "map": [
+          847,
+          893
+        ]
+      },
+      "label": {
+        "text": "Qufim Island",
+        "offset": [
+          8,
+          43
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "brief: exits, teleport to Qufim Island (126) at (847, 893), the swirling vortex; named by N-02"
+    },
+    {
+      "id": "door.escha-ruaun",
+      "type": "door",
+      "anchor": {
+        "map": [
+          896,
+          632
+        ]
+      },
+      "label": {
+        "text": "Escha -\nRu'Aun",
+        "offset": [
+          -121,
+          18
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "leader": {
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "brief: exits, teleport to Escha - Ru'Aun (289) at (899, 620), the undulating confluence; named by N-02. In two lines with a leader, since no box fits in the narrow valley; the dot stands on the floor just south of the marker"
     }
   ],
   "units": "px"

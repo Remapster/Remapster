@@ -1,6 +1,6 @@
 """python -m tools.mapgen.tests.drive_parts CHECKOUT [--part N] [--shots DIR] [--reset]: drives the remarks and the shapes of the page of `mg edit`.
 
-Like drive_edit, whose browser and rules it has: a throwaway checkout, with the maps 230/0, 245/0, 25/0, 82/0, 103/0, 104/0, 111/0, 123/0 and 176/4. It places remarks, writes and
+Like drive_edit, whose browser and rules it has: a throwaway checkout, with the maps 230/0, 245/0, 25/0, 82/0, 102/0, 103/0, 104/0, 111/0, 123/0 and 176/4. It places remarks, writes and
 draws, saves them and looks at the files; it sets glows; then it moves, turns, reshapes, adds and removes stencils and shapes, saves, composes, and looks
 at the file and at the new picture.
 """
@@ -501,7 +501,7 @@ class Parts(Drive):
         self.shot('shapes')
         self.ok('labels are pale and are not hit', js("tab.stage.over.style.opacity") == '0.35' and js("tab.state.labels.every(e => { const g = KINDS.label.geom(tab, e.id); return !g || !hitAt(centre(g))?.startsWith('label'); })"))
         # a tree with nothing over its middle
-        i = js("itemsOf(tab.state).filter(i => i.attrs.href === '#rm-conifer' && !i.attrs.transform).find(i => hitAt(formOf(i).use.at) === 'item:' + i.id).id")
+        i = js("itemsOf(tab.state).filter(i => /^#rm-pine-/.test(i.attrs.href) && !i.attrs.transform).find(i => hitAt(formOf(i).use.at) === 'item:' + i.id).id")
         self.tree, was = i, self.item(i)
         self.zoom(i, 1.5)
         p = self.at(f"formOf(item(tab, '{i}')).use.at")
@@ -1235,7 +1235,7 @@ class Parts(Drive):
 
     def glow_of_shapes(self):
         b, js = self.b, self.js
-        self.open('104', '104/0')
+        self.open('102/0', '102/0')
         self.button('Edit stencils')
         self.ready()
         i, k = js("(() => { const all = itemsOf(tab.state).filter(i => i.attrs.href === '#rm-conifer' && hitAt(formOf(i).use.at) === 'item:' + i.id).map(i => i.id); return [all[0], all[1]]; })()")
@@ -1257,10 +1257,10 @@ class Parts(Drive):
         self.button('Only this one')
         b.key('s', CTRL)
         self.wait('!tab.saving && !tab.dirty', 'saved')
-        self.ok('the file has both', self.file('104/0', 'labels.json')['glow'] == {'conifer': {'strength': 1}} and
-                data_of(os.path.join(self.repo, 'zones/104/0/decor.svg')).decode().count('data-glow="width_px:6;softness:0;colour:#ff0000"') == 1)
+        self.ok('the file has both', self.file('102/0', 'labels.json')['glow'] == {'conifer': {'strength': 1}} and
+                data_of(os.path.join(self.repo, 'zones/102/0/decor.svg')).decode().count('data-glow="width_px:6;softness:0;colour:#ff0000"') == 1)
         self.b.call('Page.reload')
-        self.wait("typeof tab !== 'undefined' && tab?.map === '104/0' && !!tab.state && tab.stage?.ready", 'open again', 30)
+        self.wait("typeof tab !== 'undefined' && tab?.map === '102/0' && !!tab.state && tab.stage?.ready", 'open again', 30)
         self.ok('saved and not composed: the page draws the shapes itself', js('ownShapes(tab)'))
 
     def glow_under_its_own(self):

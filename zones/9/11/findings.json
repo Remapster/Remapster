@@ -65,6 +65,28 @@
     "I-7": "Both east corridors have straight sides on the measured floor, the pilasters are rightly left out, and both are open at their warps. The loop east of x 1136 is left out by north-rooms-only. The four walls end square (see the new finding)."
    },
    "summary": "The map holds the two north rooms and their three corridors up to the warps, as north-rooms-only asks, and it fits the measured floor. The walls are built and straight and join at every corner, the floor is laid floor in one tone, and the three doorways and three passages are open. The one blemish is that the corridor walls are cut off square at the warps."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T07:34Z",
+   "reviewed": {
+    "decor.svg": "602d8fe88efee85caf16420a6be443bf7c49d023",
+    "drawing.svg": "39e4d378164b506e957c866ff1dedb83257cd47f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "da5c5df6c036d29ee10028909727572795481721"
+   },
+   "coverage": {
+    "H-7": "both rooms closed and joined at every corner, the three doorways open; the red wave lies across the south corridor at (992, 928), not turned, from wall to wall, and the corridor starts to fade behind it",
+    "I-7": "both east corridors run straight to x 1136; purple wave at (1136, 864) and white wave at (1136, 928), both turned, from wall to wall; floor and walls fade out behind them, and the end of the loop is left off",
+    "H-8": "only the last of the south corridor's fade, gone softly by about y 968; no hall, line or floor behind it, as north-rooms-only wants"
+   },
+   "remarks": {
+    "cartographer:corridors-fade-behind-portals": "followed",
+    "decorator:portal-waves": "followed",
+    "reviewer:corridors-fade-behind-portals": "followed"
+   },
+   "summary": "The map holds the two north rooms and their three corridors. Each corridor is drawn in full up to its portal, has a wave of the right colour across it from wall to wall, and fades out behind it. The floor nobody can reach is left off, the walls join and the doorways are open; nothing new to raise."
   }
  ],
  "findings": [
@@ -125,7 +147,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "the corridor walls are cut off square at the warps",
@@ -137,6 +159,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The six corridor walls no longer stop square at the warps: they go on behind the portals and fade out to nothing, at about x 1176 and y 968."
     }
    ]
   }

@@ -19,12 +19,33 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "32bd20463497a72b71d4c6f4d5354a652047ee7f",
+    "features.geojson": "c5b4e1ba60fc2bf27b4598b59e344c6efaea5763",
+    "frame.json": "f957048a2e1762f5c836f2cd13e2f3a53605c428",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "856340c0781953f69c350c378fefaa2bbcef03a1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "closed-tunnels",
-   "text": "The four cave tunnels were exits on the original. The exits are gone here, but people still walk to the rounded, dark ends of the tunnels, so the floor runs to there and the wall closes round each end. No exit label belongs there. The game map leaves the ends open.",
    "applies_to": {
     "box": [
      855,
@@ -33,35 +54,16 @@
      815
     ]
    },
+   "text": "The four cave tunnels were exits on the original. The exits are gone here, and an unseen wall stops people who come from the cave a few yalms into each tunnel. The map ends there with a natural wall (wall-43 north-west, wall-44 north-east, wall-45 south-east, wall-46 south-west), and nothing is drawn behind it, though the game map and the texture show the tunnels going on. No exit label, name or arrow belongs there. The data has these walls stop people from the cave side only; nobody is known to come from behind, so no one-way arrow either. reachable.geojson counts the tunnels as reached; no way in was found. The sliver of gone ground in I-6 lies on the south-east wall.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-31"
   },
   {
-   "id": "gone-ground-i6",
-   "text": "Row 1 of the brief's table (gone ground): a sliver about 2 px wide and 8 px long in the middle of the tunnel floor, with plain level floor round it in the 3D view. It is far under the smallest hole that gets a line (W-08), so the floor stays as it was.",
-   "applies_to": {
-    "box": [
-     1116,
-     755,
-     1124,
-     764
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-25"
-  },
-  {
-   "id": "west-channel-end",
-   "text": "The low way under the west walkway still runs on past x 745 and fades, as on the original. The data's floor ends there, and the brief lists no exit, passage or change at this spot. Left as approved.",
    "applies_to": {
     "box": [
      715,
@@ -70,6 +72,8 @@
      1166
     ]
    },
+   "id": "west-channel-end",
+   "text": "The low way under the west walkway still runs on past x 745 and fades, as on the original. The data's floor ends there, and the brief lists no exit, passage or change at this spot. Left as approved.",
    "for": [
     "reviewer"
    ],
@@ -92,6 +96,36 @@
    },
    "outputs": {
     "drawing.svg": "35ad9435a396f417e95486f51d9d104a83778c47"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "32bd20463497a72b71d4c6f4d5354a652047ee7f",
+    "features.geojson": "c5b4e1ba60fc2bf27b4598b59e344c6efaea5763",
+    "frame.json": "f957048a2e1762f5c836f2cd13e2f3a53605c428",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "856340c0781953f69c350c378fefaa2bbcef03a1"
+   },
+   "outputs": {
+    "drawing.svg": "11dbb746420c4051623fac1fbf634996a7a3b8da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "32bd20463497a72b71d4c6f4d5354a652047ee7f",
+    "features.geojson": "c5b4e1ba60fc2bf27b4598b59e344c6efaea5763",
+    "frame.json": "f957048a2e1762f5c836f2cd13e2f3a53605c428",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "856340c0781953f69c350c378fefaa2bbcef03a1"
+   },
+   "outputs": {
+    "drawing.svg": "c1a36a56281368879ba13c4728dda820f5580004"
    }
   }
  ]

@@ -215,6 +215,82 @@
     "decorator:river-boat-band": "followed"
    },
    "summary": "The map has what the ticket and the new remarks ask for: all eleven woods are of tree-adoulin, the five river ends stay open and fade, and the boat band runs along the middle river. The landings now have a lighter shore, so the five crossings read as open. One blemish is left: a palm frond lies on a wall in E-10."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T10:25Z",
+   "reviewed": {
+    "decor.svg": "8985adedb8236207d11d8280f7542e24e9620073",
+    "drawing.svg": "41c25d7d1fa707d63298d6f2cdb5310be907a5cc",
+    "labels.json": "15db0241605b4f730133217c30f167c7de6f33dc",
+    "map.svg": "a0a2c648cc470bf5f8c404372233868a03b7963a"
+   },
+   "coverage": {
+    "F-5": "round clearing closed, its path leads south, woods clear of it; clean",
+    "G-5": "river banks join, water up to the line; clean",
+    "F-6": "loop paths and dead end closed, joins the crossing in G-6; clean",
+    "G-6": "both palm bridges reach the landings on both banks, ends open, crowns beside the trunks and off the way; clean",
+    "H-5": "river, palm and wood stand clear of the banks; clean",
+    "I-5": "both banks join the walls, water between them; clean",
+    "H-6": "clearing and paths closed, the river passes east of them; clean",
+    "I-6": "landing has the lighter shore, path and tunnel mouth of z7a0 open; clean",
+    "J-5": "tunnel of z7a0 dashed and fading, arrow starts past it, trees clear; clean",
+    "J-6": "wood on paper, the path in the south-west closed on both sides; clean",
+    "E-6": "tunnel of z7a4 dashed, fades, arrow beyond it; clean",
+    "E-7": "path and loop closed, tunnel mouth open (door _7ak stands in it, no line needed); clean",
+    "F-7": "landing has the lighter shore, waves of the boat band clear of both banks; clean",
+    "D-7": "west side of the loop path closed, woods clear; clean",
+    "D-8": "both banks of the west river, wood clear of them; clean",
+    "E-8": "path reaches the crossing, two palm bridges from north to south landing, crowns clear of the way",
+    "F-8": "path and its side clearing closed, forks open; clean",
+    "G-7": "boat band passes south of the islet, both landings with lighter shore; clean",
+    "G-8": "long landing with lighter shore, waves keep off banks and headland; clean",
+    "H-7": "two palm bridges join both landings, crowns beside the way; clean",
+    "I-7": "network of paths closed at its walls, landing in the south-west has the lighter shore; clean",
+    "H-8": "arrow of z7a2 and boat band clear of the headland and islet, band narrow beside the name as before",
+    "I-8": "Sih Gates on the wide river, letters clear of walls 43 and 60; clean",
+    "J-7": "two clearings and their paths closed and joined; clean",
+    "K-7": "east edge of the round clearing closed, wood north of it; clean",
+    "J-8": "path south from the clearing open all the way; clean",
+    "K-8": "river basin with its bank, water up to the line; clean",
+    "L-8": "corner of the river basin closed, wood above it; clean",
+    "K-9": "headland bank whole, leader of Zoldeff River ends in open water; clean",
+    "L-9": "east bank bends south-east and fades, stops short of the leader; clean",
+    "D-9": "river bend closed in the north, wood on paper; clean",
+    "E-9": "paths and fork open, walls whole; clean",
+    "D-10": "tunnel of z7a6 dashed, fades before the coast, arrow on the sea; clean",
+    "E-10": "palm now clear of wall-12 and of the tunnel's dashes, path open round it; clean",
+    "F-9": "paths, fork and the closed ground between them whole; clean",
+    "G-9": "northern palm bridge joins both landings, landing at the river in the north-east lighter; clean",
+    "F-10": "landing with lighter shore, wood clear of the bank; clean",
+    "G-10": "southern palm bridge joins both landings, landing of the sand clearing lighter; clean",
+    "H-9": "dead ends closed, tunnel of z7a2 dashed with its mouth open to the path; clean",
+    "I-9": "boat band runs down the river clear of the banks; clean",
+    "H-10": "path network open at every fork; clean",
+    "I-10": "two palm bridges join both landings, crowns beside the way; clean",
+    "J-9": "landings on both banks have the lighter shore, last wave clear of them; clean",
+    "J-10": "paths and dead end closed, forks open; clean",
+    "K-10": "dead end closed, wood and bank clear of it; clean",
+    "H-11": "beach with lighter shore, dead end closed; the foot of palm.south-centre stands close to the coast but not over it",
+    "I-11": "beach and its shore joined, the strip up to the crossing open; clean",
+    "J-11": "beach with lighter shore, its walls end on the coast; clean",
+    "K-11": "coast fades out in the east, palm stands clear of wall and coast; clean",
+    "D-11": "beach with lighter shore joins the coast on both sides; clean",
+    "E-11": "land bridge between river end and inlet, small wood clear of walls; clean",
+    "D-12": "coast and full sea; clean",
+    "E-12": "south coast whole, sea full below it; clean",
+    "F-11": "sand clearing closed, its path leads to the river landing; clean",
+    "G-11": "river to the sea and beach shore; clean",
+    "F-12": "pit closes the clearing, filled up to its line; coast whole",
+    "G-12": "south coast and river mouth; clean"
+   },
+   "remarks": {
+    "cartographer:palm-bridges": "followed",
+    "decorator:palm-crowns": "followed",
+    "reviewer:palm-bridges": "followed"
+   },
+   "summary": "The map has what the new remarks ask for: ten felled palms cross the rivers as narrow bridges, two at each of the five crossings, each with its crown at the far end. All ten join the landings without a gap or a line, and the way over them stays free. The palm in E-10 no longer touches the wall, and nothing new was found."
   }
  ],
  "findings": [
@@ -421,7 +497,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "the right frond of palm.south-west lies on wall-12",
@@ -433,6 +509,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The palm moved 2 px east and 6 px north, at the same size. All its fronds now stand clear of wall-12 (about 1.5 px at the closest) and of the tunnel's dashes (about 5 px). The shift named in the finding, 2 px west and 5 px north, still touched wall-12 by measure, so I took the free spot nearest to it that keeps clear of both.",
+     "changed": [
+      "palm.south-west"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "palm.south-west moved up; in the crop at zoom 8 all its fronds stand clear of wall-12, of the wall north of it and of the tunnel's dashes"
     }
    ]
   }

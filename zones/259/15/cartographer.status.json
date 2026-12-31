@@ -36,12 +36,33 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "dc8cd929f17dedd2e5a34d8cddc6fb51403b9be6",
+    "edges.geojson": "2383e8c2f8c4c2f7deed80caa95aab8ca8a0f4ed",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "1c2e60722bbb0c0b548d2a36eaf09f8e89b9b616",
+    "trim.json": "7eeb60bab80a5f1a2fc5f41007644c1d11ce6f32",
+    "walkable.geojson": "43572c2296388a415d84dc8115882022c136021e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-exit",
-   "text": "The data lists no exit or passage, so reach may report the whole walkable floor as an island. That is no mistake: the floor hangs together, and its way on is the passage west to map 1 (finding F001).",
    "applies_to": {
     "box": [
      724,
@@ -50,14 +71,14 @@
      1249
     ]
    },
+   "id": "no-exit",
    "meant": true,
+   "text": "The data lists no exit or passage, so reach may report the whole walkable floor as an island. That is no mistake: the floor hangs together, and its way on is the passage west to map 1 (finding F001).",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
   },
   {
-   "id": "low-ground",
-   "text": "The ground round the walkways lies at -5 yalm, 6 to 11 yalm below them, and nobody can walk there. The game map draws it green, so the outer lines of the three chambers are drawn with no floor inside. The data has no water surface here; finding F002 asks for water there, as on the zone's other maps.",
    "applies_to": {
     "box": [
      724,
@@ -66,6 +87,8 @@
      1272
     ]
    },
+   "id": "low-ground",
+   "text": "The ground round the walkways lies at -5 yalm, 6 to 11 yalm below them, and nobody can walk there. The game map draws it green, so the outer lines of the three chambers are drawn with no floor inside. The data has no water surface here; finding F002 asks for water there, as on the zone's other maps.",
    "for": [
     "decorator",
     "reviewer"
@@ -75,8 +98,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "planting-beds",
-   "text": "The four L shapes are open planting beds: holes in the floor with vegetables on poles over the low ground. They have no pit mark on purpose, because the game map fills them green and a brown pit would hide that. They need the farm green.",
    "applies_to": {
     "box": [
      925,
@@ -85,6 +106,8 @@
      1071
     ]
    },
+   "id": "planting-beds",
+   "text": "The four L shapes are open planting beds: holes in the floor with vegetables on poles over the low ground. They have no pit mark on purpose, because the game map fills them green and a brown pit would hide that. They need the farm green.",
    "for": [
     "decorator",
     "reviewer"
@@ -94,8 +117,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "west-end",
-   "text": "The west walkway is a passage to map 1, through door _77s. The wall is open there and a short piece of floor in context runs on west. The gap of about 7 yalm between the two decks, seen in the 3D view, is the open gate and is left out. The game map draws a line across here, and the data lists no passage.",
    "applies_to": {
     "box": [
      692,
@@ -104,13 +125,13 @@
      976
     ]
    },
+   "id": "west-end",
+   "text": "The west walkway is a passage to map 1, through door _77s. The wall is open there and a short piece of floor in context runs on west. The gap of about 7 yalm between the two decks, seen in the 3D view, is the open gate and is left out. The game map draws a line across here, and the data lists no passage.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
   },
   {
-   "id": "south-gate",
-   "text": "The south-west walkway ends at a closed water gate with a raised bridge flap. The wall across it is meant.",
    "applies_to": {
     "box": [
      888,
@@ -119,32 +140,32 @@
      1156
     ]
    },
+   "id": "south-gate",
+   "text": "The south-west walkway ends at a closed water gate with a raised bridge flap. The wall across it is meant.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
   },
   {
-   "id": "east-stairs",
-   "text": "Stairs climb east here from 5.8 to 12.6 yalm, x 1196 to 1228, treads running north to south. The walkable data stops at their foot and lists no exit, but the game map draws them. Their floor is in context, so it fades at the end; the game map closes it with a line. Please draw the flight, without an exit label.",
    "applies_to": {
     "box": [
-     1196,
-     1208,
-     1228,
-     1224
+     1188,
+     1200,
+     1236,
+     1232
     ]
    },
+   "id": "east-end-closed",
+   "text": "The corridor is closed at x 1196, at the foot of the east stairs, by remark east-stairs-shut: nobody gets onto the first step in the game. Its two walls and the end are one line, wall-t3e148. The wall is meant, and nothing is drawn behind it: no stairs, name, arrow or fading floor. This takes the place of the older handoffs named east-stairs, the surveyor's too. The stairs do show in the 3D view, and the game map draws a piece beyond this line.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "left-out",
-   "text": "Left out on purpose, as on the game map: the four stone pillars at (908, 960), (1036, 960), (908, 1088) and (1036, 1088), and the small buttresses along the walls of the west channel and round the platform. All stand in the low ground.",
    "applies_to": {
     "box": [
      724,
@@ -153,6 +174,8 @@
      1272
     ]
    },
+   "id": "left-out",
+   "text": "Left out on purpose, as on the game map: the four stone pillars at (908, 960), (1036, 960), (908, 1088) and (1036, 1088), and the small buttresses along the walls of the west channel and round the platform. All stand in the low ground.",
    "for": [
     "reviewer"
    ],
@@ -161,8 +184,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "game-map-offset",
-   "text": "The game map lies about 32 px east and 2 px north of the data. The drawing follows the data.",
    "applies_to": {
     "box": [
      700,
@@ -171,6 +192,8 @@
      1290
     ]
    },
+   "id": "game-map-offset",
+   "text": "The game map lies about 32 px east and 2 px north of the data. The drawing follows the data.",
    "for": [
     "decorator",
     "reviewer"
@@ -209,6 +232,38 @@
    },
    "outputs": {
     "drawing.svg": "0ad41dd0be2581b3a0ebd2add39ad9f2ccb2d8f6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "dc8cd929f17dedd2e5a34d8cddc6fb51403b9be6",
+    "edges.geojson": "2383e8c2f8c4c2f7deed80caa95aab8ca8a0f4ed",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "1c2e60722bbb0c0b548d2a36eaf09f8e89b9b616",
+    "trim.json": "7eeb60bab80a5f1a2fc5f41007644c1d11ce6f32",
+    "walkable.geojson": "43572c2296388a415d84dc8115882022c136021e"
+   },
+   "outputs": {
+    "drawing.svg": "04518effb933da33cf2b116dec4fd357e1f5e47e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "dc8cd929f17dedd2e5a34d8cddc6fb51403b9be6",
+    "edges.geojson": "2383e8c2f8c4c2f7deed80caa95aab8ca8a0f4ed",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "1c2e60722bbb0c0b548d2a36eaf09f8e89b9b616",
+    "trim.json": "7eeb60bab80a5f1a2fc5f41007644c1d11ce6f32",
+    "walkable.geojson": "43572c2296388a415d84dc8115882022c136021e"
+   },
+   "outputs": {
+    "drawing.svg": "fdc696e4b464e637a02e9596d035655ddc904751"
    }
   }
  ]

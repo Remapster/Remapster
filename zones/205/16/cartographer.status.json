@@ -36,13 +36,46 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "98da0ee77bdcbe55b738ce55b1fd25602a02c354",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "98da0ee77bdcbe55b738ce55b1fd25602a02c354",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "crater-floor",
-   "meant": true,
-   "text": "The crater floor lies 20 to 40 yalms under the ring ledge. People drop in from the ledge and cannot climb back, so the closed rim line is meant.",
    "applies_to": {
     "box": [
      866,
@@ -51,13 +84,14 @@
      1182
     ]
    },
+   "id": "crater-floor",
+   "meant": true,
+   "text": "The crater floor lies 20 to 40 yalms under the ring ledge, so the closed rim line is meant. Corrected this run: earlier text said people drop in from the ledge. stops.geojson has unseen walls along nearly all of the rim, which stop people both ways, and the brief calls the crater out of reach from this map's exits. Its one drop at the rim is at about (1025,871), onto the terrace of the lower tunnel, and an unseen wall stops people from going on south from there. It keeps its full lines, as the rim is also the edge of the walked ledge.",
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "crater-centre",
-   "text": "F002: the middle of the crater (about 976,974 to 1071,1070) is the glowing lava the game map draws in gold. The crater floor runs on under it, with no line and no hole; the lava shape is the decorator's (F003). The ground drops there from about -67 to -79 and on to -87; that edge has no line, as the lava's outline will stand on it. The straight traced lines round it follow gaps in the walkable data.",
    "applies_to": {
     "box": [
      976,
@@ -66,6 +100,8 @@
      1070
     ]
    },
+   "id": "crater-centre",
+   "text": "F002: the middle of the crater (about 976,974 to 1071,1070) is the glowing lava the game map draws in gold. The crater floor runs on under it, with no line and no hole; the lava shape is the decorator's (F003). The ground drops there from about -67 to -79 and on to -87; that edge has no line, as the lava's outline will stand on it. The straight traced lines round it follow gaps in the walkable data.",
    "for": [
     "decorator",
     "reviewer"
@@ -75,8 +111,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "door-5p4",
-   "text": "Door _5p4 is a 1 by 1 yalm box in mid-air over the crater's centre, at -64.9. No wall stands there, so it has no opening.",
    "applies_to": {
     "box": [
      1016,
@@ -85,6 +119,8 @@
      1032
     ]
    },
+   "id": "door-5p4",
+   "text": "Door _5p4 is a 1 by 1 yalm box in mid-air over the crater's centre, at -64.9. No wall stands there, so it has no opening.",
    "for": [
     "decorator",
     "reviewer"
@@ -94,9 +130,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tunnel-mouth-h7",
-   "meant": true,
-   "text": "The small terrace under the north rim is the mouth of the lower tunnel at -40 to map 205/18. It ends in a drop of about 10 yalms to the crater floor. The tunnel runs north under the ledge and the north way; its sides are dashed as far as the cut at y 832. The way over it at -20 is this map's own and goes on north. The game map draws only a small round shape here.",
    "applies_to": {
     "box": [
      986,
@@ -105,13 +138,14 @@
      910
     ]
    },
+   "id": "tunnel-mouth-h7",
+   "meant": true,
+   "text": "The small terrace under the north rim is the mouth of the lower tunnel at -40 to map 205/18. It ends in a drop of about 10 yalms to the crater floor. The tunnel runs north under the ledge and the north way; its sides are dashed as far as the cut at y 832. The way over it at -20 is this map's own and goes on north. The game map draws only a small round shape here.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
   },
   {
-   "id": "spur-h7",
-   "text": "The narrow rock spur between the north way and the ledge is real (checked in 3D): people pass on its east side.",
    "applies_to": {
     "box": [
      1004,
@@ -120,6 +154,8 @@
      858
     ]
    },
+   "id": "spur-h7",
+   "text": "The narrow rock spur between the north way and the ledge is real (checked in 3D): people pass on its east side.",
    "for": [
     "decorator",
     "reviewer"
@@ -129,9 +165,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "side-cave-west",
-   "meant": true,
-   "text": "Low side cave at about -29, reached from the bottom of the west pit. The game map leaves it out. The line across its mouth is the chamber wall above and the pit's edge.",
    "applies_to": {
     "box": [
      590,
@@ -140,14 +173,14 @@
      1316
     ]
    },
+   "id": "side-cave-west",
+   "meant": true,
+   "text": "F005: low side cave at about -29, open to the bottom of the west pit. The game map leaves it out. Nobody gets there, as unseen walls keep people out of the pit, so its wall is paler. The line across its mouth is the chamber wall above and the pit's edge.",
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "side-cave-east",
-   "meant": true,
-   "text": "Low side cave at about -29, reached from the bottom of the east pit. The game map leaves it out. The line across its mouth is the chamber wall above and the pit's edge.",
    "applies_to": {
     "box": [
      755,
@@ -156,13 +189,14 @@
      1303
     ]
    },
+   "id": "side-cave-east",
+   "meant": true,
+   "text": "F005: low side cave at about -29, open to the bottom of the east pit. The game map leaves it out. Nobody gets there, as unseen walls keep people out of the pit, so its wall is paler. The line across its mouth is the chamber wall above and the pit's edge.",
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "bridge-e10",
-   "text": "Rock bridge at about -20 between the two pits; the pit floor at -28 runs on under it, so the pit walls are dashed across it. The rock cones and the bridge's feet in the pits are left out.",
    "applies_to": {
     "box": [
      686,
@@ -171,6 +205,8 @@
      1310
     ]
    },
+   "id": "bridge-e10",
+   "text": "Rock bridge at about -20 between the two pits; the pit floor at -28 runs on under it, so the pit walls are dashed across it. The rock cones and the bridge's feet in the pits are left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -180,28 +216,22 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ring-dips",
-   "text": "West and east, beside the small nooks, the ledge dips from -20 to about -25 and rises again. The walkable data has a narrow gap there; the height map shows a steep slope and no drop, and the game map draws the ring whole, so no line crosses it.",
    "applies_to": {
     "box": [
      836,
-     1030,
+     1010,
      884,
      1076
     ]
    },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
+   "id": "ring-dips",
+   "text": "Changed this run: the ring is no longer open at its west dip. On the north side the ground falls from -20 to -26 in about 3 yalms, a rock face (ledge-912). On the south side it is a slope, but stops.geojson has an unseen wall there that stops people both ways, as it has on the north side (wall-914). The nook between is out of reach, so its own wall is paler. The game map draws the ring whole. Not tried in the game.",
+   "meant": true,
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "tip-i10",
-   "meant": true,
-   "text": "F001: the small tip south of the cave at I-10 cannot be reached: solid rock and a step of 3.6 yalms stand between them. The cave wall stays closed and the tip's own wall is paler.",
    "applies_to": {
     "box": [
      1149,
@@ -210,13 +240,14 @@
      1346
     ]
    },
+   "id": "tip-i10",
+   "meant": true,
+   "text": "F001: the small tip south of the cave at I-10 cannot be reached: solid rock and a step of 3.6 yalms stand between them. The cave wall stays closed and the tip's own wall is paler.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
   },
   {
-   "id": "small-pits",
-   "text": "F004: the five small pockets at J-4, K-4, J-9 and I-10 are pits, with no way on from their bottom. The two large ones at E-10 are holes: side caves lead on from them.",
    "applies_to": {
     "box": [
      1135,
@@ -225,13 +256,127 @@
      1290
     ]
    },
+   "id": "small-pits",
+   "text": "F004: the five small pockets at J-4, K-4, J-9 and I-10 are pits, with no way on from their bottom. The two large ones at E-10 are pits too since F005.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-dips-east",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1164,
+     1010,
+     1214,
+     1078
+    ]
+   },
+   "text": "The same as ring-dips, on the east side: ledge-913 on the north, wall-915 on the south, the nook between them out of reach with a paler wall.",
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-dips-editor",
+   "applies_to": {
+    "box": [
+     836,
+     1010,
+     1214,
+     1078
+    ]
+   },
+   "text": "Please try in the game whether people can walk round the crater ring past its west and east dips, at (860,1050) and (1188,1050). The data says no, both ways, so the north and south halves of the ring are now drawn apart. If they can, take out ledge-912, ledge-913, wall-914 and wall-915.",
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-drop-i4",
+   "applies_to": {
+    "box": [
+     1136,
+     498,
+     1180,
+     534
+    ]
+   },
+   "text": "Remark tunnel-drop-i4: ledge-910 crosses the tunnel from wall to wall on purpose. It is a one-way drop: the red arrow (E-09) goes across it at about (1157,517), pointing east, though the ground is higher further east.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-drop-i11",
+   "applies_to": {
+    "box": [
+     1156,
+     1380,
+     1204,
+     1448
+    ]
+   },
+   "text": "Remark tunnel-drop-i11: ledge-911 crosses the tunnel from wall to wall on purpose. It is a one-way drop: the red arrow (E-09) goes across it, from the west to the deeper ground in the east. The shelves along the walls east of it have no line.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pits-e10",
+   "applies_to": {
+    "box": [
+     590,
+     1244,
+     818,
+     1316
+    ]
+   },
+   "text": "F005: the two large pits at E-10 are pits, not holes, though there is floor at their bottom: stops.geojson has unseen walls round both and along the bridge that keep people from dropping in. Not tried in the game at this spot; if people can drop in, they are holes again and the side caves get full lines.",
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bank-j11",
+   "applies_to": {
+    "box": [
+     1270,
+     1374,
+     1318,
+     1432
+    ]
+   },
+   "text": "F006: ledge-916 is the edge of a bank 1.5 to 2 yalms high in the corner at J-11. Its west end is open on purpose, as the step falls to about a yalm there and people find a way back up; so it gets no red arrow.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -263,6 +408,38 @@
    },
    "outputs": {
     "drawing.svg": "bfd121de8016bdaee4739c0ed0dd67137d501063"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "98da0ee77bdcbe55b738ce55b1fd25602a02c354",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   },
+   "outputs": {
+    "drawing.svg": "684fa805b37021b01aa9681d54b630a25dd5e441"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "98da0ee77bdcbe55b738ce55b1fd25602a02c354",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   },
+   "outputs": {
+    "drawing.svg": "1ef843d25077a623d64db241326d401d52dacaae"
    }
   }
  ]

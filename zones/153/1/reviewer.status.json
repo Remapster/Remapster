@@ -69,6 +69,129 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #924",
+   "new_remarks": [
+    "cartographer:burrow-and-chamber-gap",
+    "decorator:arrivals-from-map-2",
+    "decorator:west-pool-mouth-edge"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "7defca337bb4ecd5348d9d8b8817c6c4ba76f6a9",
+      "drawing.svg": "b2e7e24dfeaa78ba784affb1232ee60466941a40",
+      "labels.json": "1b82742a83db88c439944868b89b01fdd1fd6279",
+      "map.svg": "dfe41b1a2b188cf793241a31014b1b3f3b67c159"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "F-4/a3",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The chamber behind the root bars is drawn as an open way"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "D-6/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Scraps of floor-1 lie on the pool at the tunnel mouth"
+      }
+     ],
+     "remarks": {
+      "cartographer:burrow-and-chamber-gap": "5e01ac626fb7",
+      "decorator:arrivals-from-map-2": "740b89056778",
+      "decorator:west-pool-mouth-edge": "d8404489d4d2"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "7defca337bb4ecd5348d9d8b8817c6c4ba76f6a9",
+      "drawing.svg": "7364469c774fbc193b83ae71eab82cf67bafd802",
+      "labels.json": "1b82742a83db88c439944868b89b01fdd1fd6279",
+      "map.svg": "be9a24f8539160b3cf267f054703e6a0a2f76ca7"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:burrow-and-chamber-gap": "5e01ac626fb7",
+      "decorator:arrivals-from-map-2": "740b89056778",
+      "decorator:west-pool-mouth-edge": "d8404489d4d2"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:burrow-and-chamber-gap",
+     "decorator:arrivals-from-map-2",
+     "decorator:west-pool-mouth-edge"
+    ],
+    "remarks": {
+     "cartographer:burrow-and-chamber-gap": "5e01ac626fb7",
+     "decorator:arrivals-from-map-2": "740b89056778",
+     "decorator:west-pool-mouth-edge": "d8404489d4d2"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+      "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+      "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "44966818cdcb6893aee7f1651377d34cb4942278",
+      "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+      "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+      "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+      "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+      "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+     },
+     "decorator": {
+      "decorator.feedback.json": "6010d256c4f1df72f219e32455a4ee953f484a18",
+      "drawing.svg": "7364469c774fbc193b83ae71eab82cf67bafd802",
+      "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+      "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+      "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+      "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+      "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -86,6 +209,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #924; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 high, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

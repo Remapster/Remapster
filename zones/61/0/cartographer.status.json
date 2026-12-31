@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "9e47b213466289f2224b2ad7679fa81c72d2e58c",
+    "edges.geojson": "8c8c00b775b878debf9536b7dae79e7ab958eac5",
+    "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+    "frame.json": "b00bfbd0b5954628c2cfda9bcce17d91edfa7cdc",
+    "trim.json": "9208ba65d11aa7286896cfd1875b3aa8fe05ddb9",
+    "walkable.geojson": "dfbea29dbdf522bec07329c229fedad3c6ff7ed1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "vozold-reached",
-   "text": "Vozold Island is reached only through other zones, so its floor is an island in this drawing. Players do get there: normal lines, not paler ones.",
    "applies_to": {
     "box": [
      196,
@@ -50,7 +66,9 @@
      1340
     ]
    },
+   "id": "vozold-reached",
    "meant": true,
+   "text": "Vozold Island is reached only through other zones, so its floor is an island in this drawing. Players do get there: normal lines, not paler ones.",
    "for": [
     "reviewer"
    ],
@@ -59,8 +77,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-islet-reached",
-   "text": "The west islet is reached only from Halvung, by the tunnel in its south. Normal lines, as the surveyor asks.",
    "applies_to": {
     "box": [
      740,
@@ -69,7 +85,9 @@
      1244
     ]
    },
+   "id": "west-islet-reached",
    "meant": true,
+   "text": "The west islet is reached only from Halvung, by the tunnel in its south. Normal lines, as the surveyor asks.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-islet-floor",
-   "text": "The brief calls this floor a room behind door _1p7. It is open ground on the game map and in the texture, so it is natural floor. No path in the data reaches it, so its lines are the paler ones for land players cannot reach. One hint against that: a small stone object stands here (_1p7, 1150, 1489), and its like stands at the south tip of the main island (_1p6, 1152, 1327), facing it across the water. If the two are a way over, the lines go back to full strength.",
    "applies_to": {
     "box": [
      1120,
@@ -88,17 +104,18 @@
      1528
     ]
    },
+   "id": "south-islet-floor",
    "meant": true,
+   "text": "The brief calls this floor a room behind door _1p7. It is open ground on the game map and in the texture, so it is natural floor. No path in the data reaches it, but players do get there: the Engraved Tablet at the south tip of the main island, (1152, 1327), carries them over, and one on the islet, about (1150, 1489), brings them back. So its lines are at full strength (remark south-islet-full).",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "undersea-tunnel",
-   "text": "The tunnel to Alzadaal Undersea Ruins (z1pm) runs under the north-west canyon, about 20 yalm down, and comes out south of it. The canyon wall crosses it on purpose, and its dashed sides show through the canyon floor. No stairs or doors there.",
    "applies_to": {
     "box": [
      866,
@@ -107,7 +124,9 @@
      914
     ]
    },
+   "id": "undersea-tunnel",
    "meant": true,
+   "text": "The tunnel to Alzadaal Undersea Ruins (z1pm) runs under the north-west canyon, about 20 yalm down, and comes out south of it. The canyon wall crosses it on purpose, and its dashed sides show through the canyon floor. No stairs or doors there.",
    "for": [
     "decorator",
     "reviewer"
@@ -117,8 +136,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tunnel-under-canyon",
-   "text": "A tunnel joins the two canyons and passes under the south edge of the canyon above. The dashed sides cross the wall on purpose; the canyon has no way down there.",
    "applies_to": {
     "box": [
      1322,
@@ -127,6 +144,8 @@
      964
     ]
    },
+   "id": "tunnel-under-canyon",
+   "text": "A tunnel joins the two canyons and passes under the south edge of the canyon above. The dashed sides cross the wall on purpose; the canyon has no way down there.",
    "for": [
     "decorator",
     "reviewer"
@@ -136,8 +155,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-z1p2",
-   "text": "This exit lies in a tunnel under the canyon floor. Its dashed sides stop just inside the canyon: a floor piece past the exit would have shown as a pale strip on the open ground, so there is none.",
    "applies_to": {
     "box": [
      1396,
@@ -146,6 +163,8 @@
      1050
     ]
    },
+   "id": "exit-z1p2",
+   "text": "This exit lies in a tunnel under the canyon floor. Its dashed sides stop just inside the canyon: a floor piece past the exit would have shown as a pale strip on the open ground, so there is none.",
    "for": [
     "decorator",
     "reviewer"
@@ -155,8 +174,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "bent-exit-ways",
-   "text": "The ways past z1p4, z1p8, z1pc and z1pe run straight on in the data, under a canyon or out to sea. Here they bend aside in the rock, so that their dashes do not cross a canyon wall, open floor or the coast. At z1pe the bend starts about 34 px before the exit line, at (564, 1167); the arrow belongs at the new end, about (562, 1195).",
    "applies_to": {
     "box": [
      556,
@@ -165,6 +182,8 @@
      1236
     ]
    },
+   "id": "bent-exit-ways",
+   "text": "The ways past z1p4, z1p8, z1pc and z1pe run straight on in the data, under a canyon or out to sea. Here they bend aside in the rock, so that their dashes do not cross a canyon wall, open floor or the coast. At z1pe the bend starts about 34 px before the exit line, at (564, 1167); the arrow belongs at the new end, about (562, 1195).",
    "for": [
     "decorator",
     "reviewer"
@@ -174,8 +193,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ramparts",
-   "text": "The pale bands with round turrets are ramparts, walked on top, 8 to 9 yalm over the ground. The curved lines beside the turrets are ramps up, open where they join the walk; they are drawn a little wider than they are. The short pale lines across a band mark a gate people pass under. A small mark at each gate would help.",
    "applies_to": {
     "box": [
      916,
@@ -184,6 +201,8 @@
      1108
     ]
    },
+   "id": "ramparts",
+   "text": "The pale bands with round turrets are ramparts, walked on top, 8 to 9 yalm over the ground. The curved lines beside the turrets are ramps up, open where they join the walk; they are drawn a little wider than they are. The short pale lines across a band mark a gate people pass under. A small mark at each gate would help.",
    "for": [
     "decorator",
     "reviewer"
@@ -193,8 +212,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rampart-ends",
-   "text": "The outer ends of the ramparts run into the rock; the game map shows them so too. They are cut a little shorter there than in the data.",
    "applies_to": {
     "box": [
      956,
@@ -203,6 +220,8 @@
      1096
     ]
    },
+   "id": "rampart-ends",
+   "text": "The outer ends of the ramparts run into the rock; the game map shows them so too. They are cut a little shorter there than in the data.",
    "for": [
     "reviewer"
    ],
@@ -211,8 +230,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "coast-by-game-map",
-   "text": "Where the data has no coast (the north and east of the main island, the west and south of Vozold, the south of the south islet, and all of the land in the south-west, south and south-east), the coast is the game map's. Two parts lie further out than on the game map, so that the tunnels stay on land: at the east exit z1p0 and on the south-east of Vozold.",
    "applies_to": {
     "box": [
      80,
@@ -221,6 +238,8 @@
      1970
     ]
    },
+   "id": "coast-by-game-map",
+   "text": "Where the data has no coast (the north and east of the main island, the west and south of Vozold, the south of the south islet, and all of the land in the south-west, south and south-east), the coast is the game map's. Two parts lie further out than on the game map, so that the tunnels stay on land: at the east exit z1p0 and on the south-east of Vozold.",
    "for": [
     "decorator",
     "reviewer"
@@ -230,8 +249,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lava-tongues",
-   "text": "Lava runs into the sea at the coast here and at (490, 760), (1050, 1230) and (1280, 1100). No lines are drawn for it; the floor has none of it.",
    "applies_to": {
     "box": [
      1326,
@@ -240,6 +257,8 @@
      1092
     ]
    },
+   "id": "lava-tongues",
+   "text": "Lava runs into the sea at the coast here and at (490, 760), (1050, 1230) and (1280, 1100). No lines are drawn for it; the floor has none of it.",
    "for": [
     "decorator"
    ],
@@ -248,8 +267,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "volcanoes",
-   "text": "The game map draws a volcano north of the canyons, about (1090, 550), and one on Vozold at about (510, 910), over the tunnels. The land there is left empty for them.",
    "applies_to": {
     "box": [
      330,
@@ -258,12 +275,52 @@
      1010
     ]
    },
+   "id": "volcanoes",
+   "text": "The game map draws a volcano north of the canyons, about (1090, 550), and one on Vozold at about (510, 910), over the tunnels. The land there is left empty for them.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     425,
+     900,
+     450,
+     922
+    ]
+   },
+   "id": "covered-way-step-c7",
+   "text": "ledge-6 crosses the covered way on purpose, at x 437 (remark covered-way-step-c7). The floor drops 4.5 to 5 yalms from east to west, and people get down only. It needs its red arrow (E-09), pointing west, small, as the way is about 9 px wide.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1275,
+     962,
+     1307,
+     994
+    ]
+   },
+   "id": "covered-way-step-j8",
+   "text": "ledge-7 crosses the covered way on purpose, at x 1290 (remark covered-way-step-j8). The floor drops 4.5 to 5.5 yalms from west to east, and people get down only. It needs its red arrow (E-09), pointing east, small, as the way is about 6 px wide there. That another way leads back round changes nothing.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -295,6 +352,22 @@
    },
    "outputs": {
     "drawing.svg": "3b324153c1e8e48d3b98c51d929237cec3824868"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "9e47b213466289f2224b2ad7679fa81c72d2e58c",
+    "edges.geojson": "8c8c00b775b878debf9536b7dae79e7ab958eac5",
+    "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+    "frame.json": "b00bfbd0b5954628c2cfda9bcce17d91edfa7cdc",
+    "trim.json": "9208ba65d11aa7286896cfd1875b3aa8fe05ddb9",
+    "walkable.geojson": "dfbea29dbdf522bec07329c229fedad3c6ff7ed1"
+   },
+   "outputs": {
+    "drawing.svg": "ce3716fd094f3a292063697c23efdddd48968e3f"
    }
   }
  ]

@@ -167,6 +167,95 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #795",
+   "new_remarks": [
+    "decorator:south-elevator-off-grid-line",
+    "decorator:root-stencil"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "206c1bc93c8ab216705722ed54a728c6f2ce415d",
+      "drawing.svg": "b97782b3baf1af85276eb3883cf5b58fbb6a3a69",
+      "labels.json": "6f1e285b009bbf0af1d3fbf297f713aea27f0128",
+      "map.svg": "29363c3d40e4c1d4de99b2e53853dd0d6c6ec3f4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "E-4/d3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Ragged patches of darker tone in the corridors"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "D-2/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "The red arrows' heads reach back over the ledge"
+      }
+     ],
+     "remarks": {
+      "decorator:root-stencil": "290fff59cbea",
+      "decorator:south-elevator-off-grid-line": "e2ff08601ef6"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:south-elevator-off-grid-line",
+     "decorator:root-stencil"
+    ],
+    "remarks": {
+     "decorator:south-elevator-off-grid-line": "e2ff08601ef6",
+     "decorator:root-stencil": "290fff59cbea"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+      "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+      "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+     },
+     "cartographer": {
+      "edges.geojson": "2f65b772f2c08671335ded76f2566dc17315de05",
+      "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+      "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+      "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8",
+      "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+     },
+     "decorator": {
+      "decorator.feedback.json": "acf21e7265ac99cb4bdbdd2b3d147935894b9762",
+      "drawing.svg": "b97782b3baf1af85276eb3883cf5b58fbb6a3a69",
+      "edges.geojson": "2f65b772f2c08671335ded76f2566dc17315de05",
+      "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+      "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+      "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8",
+      "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -199,6 +288,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #795; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

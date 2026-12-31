@@ -1,22 +1,22 @@
-# Decorator's report, 196/15 Gusgen Mines, r2
+# Decorator's report, 196/15 Gusgen Mines, r0 of the regeneration
 
-No remarks and no findings to answer in r0, r1 or r2.
+No remarks and no findings to answer. `decor.svg` and `labels.json` are unchanged.
 
-## Round r2
-The cartographer added terrace ledges in the caverns, straight walls round the decks, floors for the three covered ways, narrower south doorways and the fade at the passage to 196/17. None of it touches the decor: the pool, its edge and the stairs still fit in the preview, so `decor.svg` and `labels.json` are as in r0.
-## Round r1
-The cartographer added the shaft in the north-east cavern (`wall-17`) and a ledge on the west side of the west deck (`ledge-4`). Neither touches the decor, so `decor.svg` and `labels.json` are as in r0. The shaft gets no arrow and no fill from the decorator (W-11, W-12). The handoff `shaft-missing` is settled and taken out.
+## This round
+On master the floorplan got bare paper inside the raised ground of the hall and behind the eleven rock shelves, and bent covered ways under the north deck. All of it stays. The preview shows the pool, its edge and the four stair flights still in place, and `decor-check` finds nothing. Only the handoff changed: the entry on the hall's edges is up to date, and one on the shaft is new.
 
-## Drawn
+## On the map
 - **Pool** at the end of the south-east tunnel, the only filled shape of the game map: pond colour, a thin edge towards the floor, the cave wall round the rest.
-- **Stairs**: the four flights in the middle hall, from its floor up to the upper deck. No others found; the tunnels that climb are ramps.
-- **Labels**: none. The game map prints no names here, and no exit leads to another zone.
+- **Stairs**: the four flights in the middle hall, from its floor up to the upper deck.
+- **Labels**: none. The game map prints no names here but the title, and no exit leads to another zone.
 
 ## Left out
-- Rail tracks, sheds, carts and fences: the game map draws none of them. The tracks run nearly everywhere and would crowd the narrow tunnels.
+- Rail tracks, sheds, carts and fences: the game map draws none of them, and they would crowd the narrow tunnels.
 - One-way arrows in the hall: the deck fronts have railings.
+- An arrow at the shaft in the north-east cavern: a hole gets none (E-09).
 
 ## Unsure
+- **Shaft**: people drop through it to map 196/16. E-09 gives a one-way drop to another map an arrow, but a hole none; the rule for holes was followed.
 - **Pool colour**: the game map's fill is a dull tan. The data and the texture say water, so it is a pond.
 - **Stairs**: the flights are only 6 to 8 px wide between thick lines, so their treads are short and faint.
-- Whether people can get over a deck railing in the game was judged from pictures, not tried.
+- **Railings**: whether people can get over one was judged from pictures in an earlier session, not tried in the game.

@@ -1,12 +1,10 @@
-# Decorator, map 72/11, r1
+# Decorator, map 72/11, r0 (regeneration)
 
-- **F002**, fixed: a red one-way arrow across the ledge east of the balcony, from the hall down to the lower hall. It stands 15 px farther south than its anchor asks, so that its head stays clear of the north wall.
-- **F003**, fixed: both platforms are plain squares with a paper fill and a thin brown outline.
-- **F004**, fixed: the five stair lines run from wall to wall.
+- **no-drop-low-hall**, done: there is no red arrow at the edge to the lower hall. `one-way-court` was already gone from the file I was given, and I put no other one there. The ledge line runs without a gap.
+- **platform-stencil**, done: both platforms are now the stencil `teleporter-aht-urhgan`, upright, 20 px wide, with their middles at (982, 982) and (1024, 955). The old squares `platform-teleporter` and `platform-balcony` are taken out. Over the texture, both lie on the real platforms.
 
-Unchanged from r0: the label "Mount Zhayolm" and its arrow, where the game map prints them. There is no water, and the game map draws no landmarks.
+Unchanged: the five stair lines, and the label "Mount Zhayolm" with its arrow, where the game map prints them. There is no water, and the game map draws no landmarks.
 
 ## Unsure
 
-- Whether people can really jump down to the lower hall (F001). If the game stops them at the edge, take out `one-way-court`.
-- I cannot see the other maps of the zone, so the match with them rests on the findings' descriptions.
+- Nobody can reach the lower hall, but its walls are drawn at full strength. F-03 has paler lines for such a part. That is the cartographer's to change, so it is in the handoff (`lower-hall-unreached`).

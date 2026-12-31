@@ -38,12 +38,48 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c9b8e62bd2a99e3ec206f0809e1e5d65e9b5443e",
+    "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+    "edges.geojson": "e5bba26a1bc5963725862dfeece1db7038c451a6",
+    "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+    "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+    "trim.json": "91661ded7acc097f331065ac6442ef066900af64",
+    "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c9b8e62bd2a99e3ec206f0809e1e5d65e9b5443e",
+    "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+    "edges.geojson": "e5bba26a1bc5963725862dfeece1db7038c451a6",
+    "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+    "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+    "trim.json": "91661ded7acc097f331065ac6442ef066900af64",
+    "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lookouts-as-towers",
-   "text": "The three wooden lookouts of the brief are tower stencils. The game map does not draw them. The south one stands about 12 px from its true spot (1056, 1252), so that it touches no ledge or wall.",
    "applies_to": {
     "box": [
      737,
@@ -52,6 +88,8 @@
      1266
     ]
    },
+   "id": "lookouts-as-towers",
+   "text": "The three wooden lookouts of the brief are tower stencils. The game map does not draw them. The south one stands about 12 px from its true spot (1056, 1252), so that it touches no ledge or wall.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +98,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "sea-name-box",
-   "text": "svgq labels says the sea's name crosses the islet (wall-23). Only the empty corner of its box does: the letters stay clear. Its position is the given one.",
    "applies_to": {
     "box": [
      900,
@@ -70,6 +106,8 @@
      1787
     ]
    },
+   "id": "sea-name-box",
+   "text": "svgq labels says the sea's name crosses the islet (wall-23). Only the empty corner of its box does: the letters stay clear. Its position is the given one.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +116,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lagoon-name-grid",
-   "text": "The grid line y=832 runs between the two lines of Leremieu Lagoon, not through a word, as on the game map. The given position was moved 6 px north for that.",
    "applies_to": {
     "box": [
      1062,
@@ -88,6 +124,8 @@
      864
     ]
    },
+   "id": "lagoon-name-grid",
+   "text": "The grid line y=832 runs between the two lines of Leremieu Lagoon, not through a word, as on the game map. The given position was moved 6 px north for that.",
    "for": [
     "reviewer"
    ],
@@ -96,26 +134,24 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-name-place",
-   "text": "Rafeloux River stands at its given position, 22 px north of it to clear a grid line. It is some 165 px west of the river and has no leader (N-08). The game map prints it near (435, 1220) with a leader, where the exit names now stand.",
    "applies_to": {
     "box": [
-     258,
-     896,
-     358,
-     958
+     536,
+     998,
+     636,
+     1059
     ]
    },
+   "id": "river-name-place",
+   "text": "Rafeloux River stands south of the river in E-8, where the remark river-name-beside-river puts it, with no leader (N-08). The place in water-names.json is therefore not used.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-drop-arrows",
-   "text": "The five terrace ledges have no one-way arrows: nothing in the data here says that people can drop down them.",
    "applies_to": {
     "box": [
      720,
@@ -124,12 +160,68 @@
      1266
     ]
    },
+   "id": "no-drop-arrows",
+   "text": "The five terrace ledges have no one-way arrows: nothing in the data here says that people can drop down them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "high-hills",
+   "applies_to": {
+    "box": [
+     600,
+     580,
+     1770,
+     1560
+    ]
+   },
+   "text": "All hill and mountain stencils are now high-hill, for the regeneration ticket (#277). They are wider than the old ones, so there are fewer, each at 90 to 100 % of its size. Six hills of the game map have no room at that size and are left out: near (1058, 1158), (1374, 872), (1400, 934), (1275, 1058), (1290, 1104) and (1346, 1134).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "banner-tavnazia",
+   "applies_to": {
+    "box": [
+     264,
+     323,
+     688,
+     709
+    ]
+   },
+   "text": "The banner of Tavnazia (N-16) is at full size at the first place svgq banner gives. Its lettering and crest look worn and fade to the right: the stencil is drawn so.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "vortex-name",
+   "applies_to": {
+    "box": [
+     1439,
+     1000,
+     1564,
+     1062
+    ]
+   },
+   "text": "Valkurm Dunes names the swirling vortex at (1439, 1034), as N-02 asks. The brief says that position is set by hand and not exact. The hill the game map draws there made way for the name. svgq labels reports high-hill-66: only the boxes touch, the lines stay clear.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -165,6 +257,42 @@
    "outputs": {
     "decor.svg": "0fd10b278b9426f1806747ae5bae954001538f90",
     "labels.json": "92e63cd928cd22c275943159cf7a103b3b4e638b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c9b8e62bd2a99e3ec206f0809e1e5d65e9b5443e",
+    "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+    "edges.geojson": "e5bba26a1bc5963725862dfeece1db7038c451a6",
+    "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+    "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+    "trim.json": "91661ded7acc097f331065ac6442ef066900af64",
+    "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+   },
+   "outputs": {
+    "decor.svg": "2944b01617e8ff7474aafe142fcf9b81935104ca",
+    "labels.json": "0f30f11f86c75896a4675f2beea96680bec0d573"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c9b8e62bd2a99e3ec206f0809e1e5d65e9b5443e",
+    "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+    "edges.geojson": "e5bba26a1bc5963725862dfeece1db7038c451a6",
+    "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+    "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+    "trim.json": "91661ded7acc097f331065ac6442ef066900af64",
+    "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+   },
+   "outputs": {
+    "decor.svg": "2944b01617e8ff7474aafe142fcf9b81935104ca",
+    "labels.json": "200a8d940b666582066f7788834a0795d6e951a8"
    }
   }
  ]

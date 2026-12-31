@@ -255,6 +255,114 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #879",
+   "new_remarks": [
+    "cartographer:false-doors-closed",
+    "decorator:one-way-south-rooms",
+    "decorator:one-way-north-room",
+    "reviewer:one-way-doorways"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4f1855b8ef2645c4ccd7ac44f5532bac9c9ed690",
+      "drawing.svg": "f5a6183822a4d648b77440cb881675224a63ab3c",
+      "labels.json": "1c2d0d6098fe82606d884bf4b1b10e1039d76e43",
+      "map.svg": "3e444b5e032f7fa37c4683706cfa783fb1f3ccf0"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "H-8/c2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "the label Elevator can hardly be read on the pit"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "H-8/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "the shaft's wall is angular behind the balcony"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "G-8/b2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "a faint shadow lies on flat floor in two rooms"
+      }
+     ],
+     "remarks": {
+      "cartographer:false-doors-closed": "74b7c26ace05",
+      "decorator:one-way-north-room": "993b2c1e9898",
+      "decorator:one-way-south-rooms": "3796303d0e84",
+      "reviewer:one-way-doorways": "59a6f492e695"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:false-doors-closed",
+     "decorator:one-way-south-rooms",
+     "decorator:one-way-north-room",
+     "reviewer:one-way-doorways"
+    ],
+    "remarks": {
+     "cartographer:false-doors-closed": "74b7c26ace05",
+     "decorator:one-way-south-rooms": "3796303d0e84",
+     "decorator:one-way-north-room": "993b2c1e9898",
+     "reviewer:one-way-doorways": "59a6f492e695"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+      "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+      "walkable.geojson": "be2f6e4ace9a04ae6211753be93317d29b340ec4"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "1243bed8b94e36f790a0bb6c5389057c4187d446",
+      "edges.geojson": "06f8fd587c37b51543ba2ac121902effa63e1fe3",
+      "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+      "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+      "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
+      "walkable.geojson": "be2f6e4ace9a04ae6211753be93317d29b340ec4"
+     },
+     "decorator": {
+      "decorator.feedback.json": "a4cd5582483298e9be7400fc0c72c629280292a3",
+      "drawing.svg": "f5a6183822a4d648b77440cb881675224a63ab3c",
+      "edges.geojson": "06f8fd587c37b51543ba2ac121902effa63e1fe3",
+      "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+      "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+      "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
+      "walkable.geojson": "be2f6e4ace9a04ae6211753be93317d29b340ec4"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -307,6 +415,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #879; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

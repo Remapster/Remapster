@@ -133,6 +133,126 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #888",
+   "new_remarks": [
+    "cartographer:tunnel-end-f11"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ae4712d174f4d1721fd1fa82ced88e05827d79e2",
+      "drawing.svg": "eadf12b52f4492091fbee961c0cf1e692d11039f",
+      "labels.json": "96188dc458cd080bd7de4b8a0aaf3a19f031adbf",
+      "map.svg": "76eab0f9626eebee96d63a4543ff1d6a278e2dd7"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "F-11/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No line at the barricade that shuts the tunnel south of the south hall"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "G-9/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The wall between two decks stops 9 px short"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "G-8/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The head of a one-way arrow lies on a wall corner"
+      }
+     ],
+     "remarks": {
+      "cartographer:tunnel-end-f11": "1404a9128e9b"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "106f9aab7f77d35b484917876390723d47095dfc",
+      "drawing.svg": "51745a525489c35a393aa7912864e4c01491ca72",
+      "labels.json": "96188dc458cd080bd7de4b8a0aaf3a19f031adbf",
+      "map.svg": "b8c9ef82555fee58ed12c0e0cc3067dcaad92418"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:tunnel-end-f11": "1404a9128e9b"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:tunnel-end-f11"
+    ],
+    "remarks": {
+     "cartographer:tunnel-end-f11": "1404a9128e9b"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+      "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+      "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "38913b7cff6301837ca245b68f52d8ef90f7b52a",
+      "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+      "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+      "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+      "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+      "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+     },
+     "decorator": {
+      "drawing.svg": "51745a525489c35a393aa7912864e4c01491ca72",
+      "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+      "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+      "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+      "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+      "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -155,6 +275,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #888; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

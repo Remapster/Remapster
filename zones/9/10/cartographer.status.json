@@ -73,6 +73,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "5497a669eeb7a1a49a6b6a511bdc3f38a0dbe4e2",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "1bf5e4fa2f221eee0f0d9423c0586e892caf3f58",
+    "frame.json": "ce06ee0dcab0c0360dbba5e07af0162f5f4dcb7f",
+    "trim.json": "22aaa056cec21ece9d4f9dd4efa2e6033100178e",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -86,33 +104,33 @@
     ]
    },
    "id": "north-rooms-only-drawn",
-   "text": "As note north-rooms-only asks, only the two north rooms and their corridors up to the warps are drawn. The round hall, the other wings, the south rooms and the glacier passage of the game's map are left out on purpose; so is the label Beaucedine Glacier.",
+   "text": "As note north-rooms-only asks, only the two north rooms and their corridors up to the warps are drawn, with a 48 px fade behind each. The round hall, the other wings, the south rooms and the glacier passage of the game's map are left out on purpose; so is the label Beaucedine Glacier.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
     "box": [
      976,
      848,
-     1140,
-     944
+     1186,
+     978
     ]
    },
-   "id": "corridor-ends-at-warps",
-   "text": "Three corridors fade out up to their warps: south to (992, 928), east to (1136, 864) and (1136, 928). The fading part is walkable floor inside the warps, drawn on the context layer, 27 px long because compose fades nothing shorter than the corridor's width of 26 px. Nothing is drawn past the warps, and no label or mark is wanted there. The guide asks for at least 32 px past a passage (E-02); note north-rooms-only ranks before it, so the fade stays inside the warps. The three pieces are marked data-covered=\"no\": compose had dashed their sides, but the same vaulted corridor runs on there and the game's map draws it open, so the sides are solid and fade.",
+   "id": "corridors-fade-behind-portals-drawn",
+   "text": "As remark corridors-fade-behind-portals asks, the three corridors are drawn in full, floor and both side walls, up to their coloured portals: south at y 928 (x 979 to 1005), east at x 1136 (y 851 to 877 and y 915 to 941). Behind each portal floor-3, floor-4 and floor-5 lie on the context layer, 48 px long, and only fade the corridor out. Nobody gets behind the portals, so this is no floor to walk on and wants no label. They are marked data-covered=\"no\" so that their sides are solid. This replaces the earlier entry corridor-ends-at-warps, which had the fade before the portals. The coloured waves across the portals are the decorator's (L-06): they belong on the three lines named here, from wall to wall.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -134,8 +152,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "no-holes-here",
-   "text": "Checked in 3D for W-11 and W-12: the floor of both rooms and the corridors is whole, with no hole, pit or stair. The dark spots in the floor texture are painted wear. The step of 0.25 yalm round the rooms has no line (W-05).",
    "applies_to": {
     "box": [
      964,
@@ -144,6 +160,8 @@
      956
     ]
    },
+   "id": "no-holes-here",
+   "text": "Checked in 3D for W-11 and W-12: the floor of both rooms and the corridors is whole, with no hole, pit or stair. The dark spots in the floor texture are painted wear. The step of 0.25 yalm round the rooms has no line (W-05).",
    "for": [
     "decorator",
     "reviewer"
@@ -151,6 +169,26 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "data-shows-past-portals",
+   "applies_to": {
+    "box": [
+     832,
+     832,
+     1216,
+     1460
+    ]
+   },
+   "text": "The texture map and walkable.geojson of this run still show the floor past the three portals (the hall and the east loop), although the brief says trim halls takes it away, and there is no walls.svg. The drawing leaves that floor out on purpose, as remarks north-rooms-only and corridors-fade-behind-portals ask; it is no missing floor.",
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -215,6 +253,22 @@
    },
    "outputs": {
     "drawing.svg": "4c689462384d1c69244e26b5ff6c639792b57d2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "5497a669eeb7a1a49a6b6a511bdc3f38a0dbe4e2",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "1bf5e4fa2f221eee0f0d9423c0586e892caf3f58",
+    "frame.json": "ce06ee0dcab0c0360dbba5e07af0162f5f4dcb7f",
+    "trim.json": "22aaa056cec21ece9d4f9dd4efa2e6033100178e",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   },
+   "outputs": {
+    "drawing.svg": "60f14632728d7325c1c883c7c975ff02d0bca609"
    }
   }
  ]

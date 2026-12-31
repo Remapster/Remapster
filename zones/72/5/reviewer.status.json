@@ -143,6 +143,102 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #786",
+   "new_remarks": [
+    "cartographer:upper-floor-columns",
+    "decorator:no-drop-halls",
+    "decorator:platform-stencil"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "1e8e87fa279c71971748912af44d5a46b2d9c906",
+      "drawing.svg": "e39480accd64831eddd0430f71c28df64004fb49",
+      "labels.json": "c27ce7e4bfcf228231435d57849b4e5f0ac61594",
+      "map.svg": "3b7d6ff51aa6d501ef742fc1ad4c97b844a02353"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "data",
+       "cell": "H-6/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "Do the three window courts nobody can reach get paler lines (F-03)?"
+      },
+      {
+       "id": "F007",
+       "role": "data",
+       "cell": "K-9/a1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Are the portals to Aht Urhgan Whitegate the platform the name points to?"
+      }
+     ],
+     "remarks": {
+      "cartographer:upper-floor-columns": "819c998ebc0a",
+      "decorator:no-drop-halls": "141c9491078a",
+      "decorator:platform-stencil": "87b94e2128be"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:upper-floor-columns",
+     "decorator:no-drop-halls",
+     "decorator:platform-stencil"
+    ],
+    "remarks": {
+     "cartographer:upper-floor-columns": "819c998ebc0a",
+     "decorator:no-drop-halls": "141c9491078a",
+     "decorator:platform-stencil": "87b94e2128be"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+      "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+      "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "74a2aaccbacd292c8a3d4220bf1a13c21e9c4130",
+      "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+      "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+      "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+      "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+      "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+     },
+     "decorator": {
+      "decorator.feedback.json": "9c84d310378bfd85a1f60c8aae5dfc2cbaf16b11",
+      "drawing.svg": "e39480accd64831eddd0430f71c28df64004fb49",
+      "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+      "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+      "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+      "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+      "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -175,6 +271,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #786; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

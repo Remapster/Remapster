@@ -106,8 +106,8 @@
       "label": {
         "align": "center",
         "offset": [
-          -6.5,
-          91
+          -170,
+          63
         ],
         "text": "Crawlers' Nest",
         "valign": "middle",
@@ -116,7 +116,7 @@
       "link": {
         "zone": 197
       },
-      "note": "exits.json: the exit label compose generates (rid:z328>z5h1)",
+      "note": "exits.json: the exit label compose generates (rid:z328>z5h1); beside its arrow, so that the grid line at y 1856 does not run through Map #1 (N-05)",
       "style": "label.exit",
       "type": "exit"
     },
@@ -137,7 +137,7 @@
         "align": "right",
         "offset": [
           -100,
-          -10
+          -31
         ],
         "text": "Crawlers' Nest",
         "valign": "middle",
@@ -146,7 +146,7 @@
       "link": {
         "zone": 197
       },
-      "note": "exits.json: the exit label compose generates (rid:z32a>z5h3)",
+      "note": "exits.json: the exit label compose generates (rid:z32a>z5h3); 21 px higher, so that the grid line at y 1472 does not run through Map #2 (N-05)",
       "style": "label.exit",
       "type": "exit"
     },
@@ -231,7 +231,7 @@
       "label": {
         "align": "center",
         "offset": [
-          -63,
+          -61,
           122
         ],
         "text": "Great Jeuno\nBridge",
@@ -313,13 +313,13 @@
       "label": {
         "align": "center",
         "offset": [
-          19,
-          14
+          18,
+          11
         ],
         "text": "Brutus's\nField",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1190, 1199); wrapped, two types smaller and moved east: ledges run through the place there",
+      "note": "gamemap: printed at (1190, 1199); wrapped, two types smaller and moved east: ledges run through the place there; 3 px higher than before, as wall-16 and its crystal chain now run beside it",
       "type": "door"
     },
     {
@@ -357,6 +357,31 @@
       },
       "note": "gamemap: printed at (1690, 1560); position and line break from water-names.json",
       "type": "sea"
+    },
+    {
+      "id": "maw.rolanberry-s",
+      "type": "door",
+      "anchor": {
+        "map": [
+          980,
+          769
+        ]
+      },
+      "label": {
+        "text": "Rolanberry Fields [S]",
+        "align": "center",
+        "valign": "middle",
+        "offset": [
+          42,
+          -81
+        ]
+      },
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "brief: exits table, Cavernous Maw at (960, 772), set by hand there; the dot is on the floor beside it (N-02)"
     }
   ],
   "units": "px"

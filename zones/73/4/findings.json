@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "73/4",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -52,6 +52,34 @@
     "H-10": "both column rings gone, hall plain floor with closed walls, open to the corridor"
    },
    "summary": "The two halves of the map keep their true shapes, and every hall and chamber of a half can be reached. Doorways, teleporter platforms and stairs now have the form the zone review asked for, and the column rings are gone. Nothing new to fix was found."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T09:18Z",
+   "reviewed": {
+    "decor.svg": "0b5bf56bf40b7cec90dfd1b48e2fe0a22133f942",
+    "drawing.svg": "c0ac0d12adbf52310d52426e72c0caa5c79b4e4c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b1168e0dacc002366e7b5f1b8963eb9c4fb14a43"
+   },
+   "coverage": {
+    "H-6": "The north hall is closed all round and open to the stairs corridor; plain floor, no columns (F002). Clean.",
+    "H-7": "The stairs corridor, its two doorways and the six stair lines are unchanged and join well; the platform of the north-east chamber is the stencil, upright, clear of the walls.",
+    "I-7": "teleporter-platform-north-east-chamber has its middle at (1088,896) and is 20 px square; the old square and ring are gone. The doorway of _21c below it is open.",
+    "G-7": "Only the corner of the bent west corridor lies here; its two walls meet and run on into H-7 and G-8. Clean.",
+    "G-8": "West hall, short corridor and west chamber are joined by an open doorway at (928,1024) and one at (960,992); plain floor, no columns. Clean.",
+    "H-8": "teleporter-platform-north-chamber has its middle at (1024,960), clear of the walls and of the ways to its three doorways; the old drawing is gone. The empty square between the halves is no floor, as on the game map.",
+    "I-8": "East chamber, short corridor and east hall are joined by open doorways at (1120,1024) and (1088,1056); plain floor, no columns. Clean.",
+    "H-9": "teleporter-platform-south-chamber at (1024,1088) and teleporter-platform-south-west-chamber at (960,1152) are the stencil, upright, 20 px square; nothing of the old drawing is left. Stairs and doorways are unchanged; _21b is open, its gap in the chamber wall at (960,1123).",
+    "I-9": "Only the corner of the bent east corridor lies here; its walls meet. Clean.",
+    "G-9": "The west half of the south-west chamber, with half of teleporter-platform-south-west-chamber in its middle, clear of the walls; the corridor's doorway at (960,1123) is open. Clean.",
+    "H-10": "The south hall is closed all round and open to the stairs corridor; plain floor, no columns (F002). Clean."
+   },
+   "remarks": {
+    "decorator:platform-stencil": "followed"
+   },
+   "summary": "The four teleporter platforms are now the stencil the remark platform-stencil asks for, at the right places and size, and nothing of their old drawing is left. Walls, doorways, stairs and floors are clean, and every hall and chamber of each half can be reached. One blemish for compose: the stencils have no soft halo of paper."
   }
  ],
  "findings": [
@@ -351,6 +379,39 @@
    "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
    "text": "The flight is 12 px wide in the texture, between two raised borders, and maps 73/2 and 73/3 draw it so. Here its lines are 20 px long, nearly from wall to wall. Shorten each line to the 12 px of the flight, centred in the corridor, so that the same stairs look the same on all maps. Both flights, stair-north and stair-south, all their lines. Also in: H-9.",
    "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "I-7/a3",
+   "box": [
+    1072,
+    880,
+    1104,
+    912
+   ],
+   "ids": [
+    "teleporter-platform-north-east-chamber",
+    "teleporter-platform-north-chamber",
+    "teleporter-platform-south-chamber",
+    "teleporter-platform-south-west-chamber"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The platform stencils have no halo",
+   "text": "L-06 says the paper shows through softly round every symbol, and that compose does it. Round these four stencils the floor keeps its full, even colour right up to their outline, and map.svg has nothing that thins the fill there. Right would be the soft halo the guide describes, or, if stencils on the landmarks layer are not meant to have one, a word on that in L-06. The platforms read well as they are. Also in: H-7, H-8, H-9, G-9.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

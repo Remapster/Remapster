@@ -43,7 +43,7 @@ from .bundle import Bundle
 
 FROM = 4                             # so many ways of one map into the same zone get signs: the one place that says it (Spalose and Akaden, 2026-12-30)
 # Maps whose own landmarks at the ways are the signs, so that only a number stands over each: {zone: (what the names of these stencils begin with,
-# px from their foot up to the number)}. The mounds of Batallia Downs (Akaden and Spalose, 2026-12-30); the towers of Beaucedine Glacier (proposed)
+# px from their foot up to the number)}. The mounds of Batallia Downs (Akaden and Spalose, 2026-12-30); the towers of Beaucedine Glacier (Spalose, 2026-12-30)
 DOORS = {105: ('burrow-door-', 27), 84: ('burrow-door-', 27), 111: ('tower-beaucedine', 52)}
 
 FILE = 'signs.json'
@@ -466,12 +466,9 @@ class Legend:
         return f'<g id="{BOX}"><g transform="matrix({k:g} 0 0 {k:g} {x:.6g} {y:.6g})">{frame}</g>{texts}</g>'
 
 
-def place_legend(boxes, mask, hand):
+def place_legend(boxes, mask):
     """{at, size, lines} of the first size of `boxes` ({(size, lines): Legend}) that is free somewhere; {'why'} when none is. It stands top right
     where there is room (Spalose, 2026-12-30), else in the corner with the most room, else as near a corner as it can be."""
-    if hand.get('at'):
-        (size, lines) = next((k for k, b in boxes.items() if T.free(mask, b.box_at(hand['at']))), next(iter(boxes)))
-        return {'at': hand['at'], 'size': size, 'lines': lines}
     total = np.pad(mask.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
     lo, hi = T.FIELD[0] // T.CELL, T.FIELD[1] // T.CELL
     for size in dict.fromkeys(s for s, _ in boxes):
@@ -549,13 +546,15 @@ def work_out(bundle, repo='.', hand=None, legend=True):
             there = T.obstacles(bundle, repo, signs=doc)
             there = shapely.union_all([there, *others])
             mask = T.taken(there)
-            got['box'] = place_legend(boxes, mask, box_hand)
-            if 'at' in got['box'] and not T.free(mask, boxes[got['box']['size'], got['box']['lines']].box_at(got['box']['at'])):
+            got['box'] = place_legend(boxes, mask)                      # the step's own place, also when one by hand counts before it
+            stands = {**got['box'], **box_hand}
+            if box_hand.get('at') and not T.free(mask, Legend(rows, shape, stands.get('size') or 1, stands.get('lines') or 1, seen_door(doors)).box_at(stands['at'])):
                 covered.append('the legend covers something there')
     elif zones and 'box' in was.get('generated', {}):
         got['box'] = was['generated']['box']
+    stands = {**got.get('box', {}), **(hand.get('box') or {})}
     line = '; '.join([*([f'{len(got["signs"])} at the ways into {", ".join(map(C.zone_namer(repo), zones))}'] if zones else []),
-                      *([f'legend at {got["box"]["at"]}' if 'at' in got['box'] else f'no legend: {got["box"]["why"]}'] if 'box' in got else []),
+                      *([f'legend at {stands["at"]}' if 'at' in stands else f'no legend: {got["box"]["why"]}'] if 'box' in got else []),
                       *([f'names at {", ".join(got["names"])}'] if 'names' in got else []), *covered, *told])
     return doc, 'signs: ' + (line or 'none')
 
@@ -797,10 +796,10 @@ def replaced(bundle, repo='.'):
     return got.instead if got else set()
 
 
-def drawn(bundle, tokens, repo='.'):
+def drawn(bundle, tokens, repo='.', doc=None):
     """What an editor needs without composing: {id: {'svg', 'number', 'box', 'number_box', 'at', 'turn'}} of the signs, `box` for the legend with
-    {'svg', 'box', 'at', 'size', 'lines'}. SVG in map units, all else in px."""
-    got = standing(bundle, repo)
+    {'svg', 'box', 'at', 'size', 'lines'}. SVG in map units, all else in px. `doc`: in place of the file, such as a change not saved yet."""
+    got = standing(bundle, repo, doc)
     if not got:
         return {}
     frames = got.frames()

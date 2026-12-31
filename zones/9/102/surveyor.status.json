@@ -1,0 +1,199 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (main 0.995; all floor 0.991); marked not floor, in none of these shares: 185.5 m.u.² of reached floor: main.ops[2] 147.7 (wall cornices and pillar tops of the round hall and the stone rings round the lift shaft, 3 to 16 yalm over the hall floor; the ring at -31.9 is the rim of map 9/2's floor); main.ops[3] 37.8 (sealed base inside the raised platform: closed masonry on all four sides, nobody can stand there; the platform top and its steps stay as floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "11a308431c01429c8a1c8c19b4cfb95394098396",
+    "frame.json": "8dc585b2fcfc36b72624eaaeeb934a32d14fc76a",
+    "walkable.geojson": "71c4424bb739f2a7a5a15bde1efc03d57f2d3386"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platform-steps",
+   "text": "Square room at G-7: a raised stone platform, top at -45.4, 2.5 yalm over the room, with steps on its east side. People walk up; the brief sets the exit to Beaucedine Glacier here. Draw it as floor with a ledge on the north, west and south sides, open at the steps. The floor data under it (-48) is the closed base: all four sides are masonry, so it is marked as not floor.",
+   "applies_to": {
+    "box": [
+     219,
+     220,
+     228,
+     228
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "round-hall-rings",
+   "text": "Round hall at H-8: removed are the vault, the cornices (-45 to -36), the four pillars and arches round the lift, and the rings of the shaft at -40 and -31.9. The brief lists the rings and cornices as pieces P2, P15 and P16 and calls P2 a bar that crosses the floor. It is not: P2 is the cornice along the wall. Draw no upper level here. The ring at -31.9 is the rim of the floor of map 9/2.",
+   "applies_to": {
+    "box": [
+     241,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift",
+   "text": "The patterned disc in the middle of the round hall is the lift to 9/2. Four pillars stand on low plinths round it; the trim cuts them, so the picture does not show them.",
+   "applies_to": {
+    "box": [
+     250,
+     250,
+     262,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rubble",
+   "text": "East corridor at I-8: fallen blocks and a column lie across the whole width, up to about 3 yalm high. The data says the corridor south of them is out of reach. In the 3D pictures there is air over the top of the heap, but I saw no way to walk up. The south part shows in the trim, dark because the game lights it so. Treat it as a part nobody can reach (F-03).",
+   "applies_to": {
+    "box": [
+     284,
+     248,
+     292,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-end",
+   "text": "The corridor south of the rubble ends at v 272 (px y 1088) in plain black. The zone has no floor beyond it, and the brief has no exit or passage there.",
+   "applies_to": {
+    "box": [
+     284,
+     268,
+     292,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "missing-wall-lines",
+   "text": "The wall lines miss both sides of the stairs in the east corridor, though the walls are there: px y 883 and y 909 from x 1094 to 1139, x 1139 from y 909 to 954 and x 1165 from y 906 to 954. The floor goes down from -48 to -56 there. Six other tracing values did not bring them.",
+   "applies_to": {
+    "box": [
+     273,
+     220,
+     292,
+     239
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shrine",
+   "text": "South room at H-10: a domed shrine with a crystal in a niche on its north side. The data has only its north half; its cut face lies on v 326.4, and south of it the room floor has a half-round hole with nothing below, in the whole zone too. The fan inside the dome looks like steps from above, but leads nowhere. It is probably the missing half of the shrine, which I could not confirm. The trim cuts the top of the dome at -44.4.",
+   "applies_to": {
+    "box": [
+     252,
+     322,
+     260,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-room-stumps",
+   "text": "The four small dark holes in the south room are the hollow tops of stone stumps standing on the floor, no pits.",
+   "applies_to": {
+    "box": [
+     249,
+     322,
+     263,
+     331
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-line",
+   "text": "The short wall line across the corridor at px y 1088, x 1013 to 1033, is the closed door _09h: leave the way open there.",
+   "applies_to": {
+    "box": [
+     252,
+     271,
+     260,
+     273
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "11a308431c01429c8a1c8c19b4cfb95394098396",
+    "frame.json": "8dc585b2fcfc36b72624eaaeeb934a32d14fc76a",
+    "walkable.geojson": "71c4424bb739f2a7a5a15bde1efc03d57f2d3386"
+   },
+   "outputs": {
+    "trim.json": "ec6f087d29de627cadf4eb823da3d08118825899"
+   }
+  }
+ ]
+}
