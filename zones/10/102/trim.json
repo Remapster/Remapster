@@ -1,0 +1,46 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "hall",
+   "why": "the whole map: the square chamber with its stone platform, the hall north of it, the stairs up, the big door and the upper end",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceiling and the vault lie over the whole chamber and hall"
+    },
+    {
+     "op": "cut",
+     "h": 11,
+     "box": [
+      244,
+      140,
+      268,
+      148
+     ],
+     "why": "the lintel and arch over the big door hide the floor of the doorway at 8 yalms; the jambs and the two door leaves stay up to 11"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      245,
+      375.8,
+      267,
+      398.5
+     ],
+     "h": [
+      -0.3,
+      0.3
+     ],
+     "why": "floor data inside the solid stone platform (0:241 warp): closed by masonry on every side, nobody can stand there; its top at 2.5 yalms is the floor"
+    }
+   ]
+  }
+ ]
+}
