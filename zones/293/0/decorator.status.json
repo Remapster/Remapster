@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b3e44e1dcb5c573c1a1534c439e6796b244c03b5",
+    "edges.geojson": "95a716948da9a93f6b3c9d98b9cb336fb8e5f05a",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "42ed8581089a483df967c92bd06e5f56cab5db9b",
+    "trim.json": "e08ca1f07cde0771644741993bad9866af7cf411",
+    "walkable.geojson": "aede0fa5df0c4a90dd5db6ce8bc65f7118f706bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "great-crystal",
+   "text": "The front of the great crystal is the wall line, so the crystal's own outline is left open there. It has no fill, as the bare paper of the map shows inside it. Its front follows the model, and its width roughly. The jagged back edge and the inner lines are a simple drawing of our own: the model is an open shell with no back, and there is no game map to follow.",
+   "applies_to": {
+    "box": [
+     864,
+     400,
+     1136,
+     510
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-steps",
+   "text": "The corridor climbs by real steps about 19 px apart, seen in the height map and in 3D. Each has one faint stair line at its true place, so the lines are wider apart than the 4 to 6 px of F-08. The floor and walls need no change.",
+   "applies_to": {
+    "box": [
+     971,
+     1090,
+     1182,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-stairs",
+   "text": "The flight has about twelve treads only 2 to 3 px deep. Six lines 5 px apart stand for them (F-08).",
+   "applies_to": {
+    "box": [
+     981,
+     1046,
+     1019,
+     1077
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-step",
+   "text": "The middle of the hall lies about 0.3 yalm lower than its sides. People walk over that edge anywhere, so it has no line.",
+   "applies_to": {
+    "box": [
+     942,
+     506,
+     1058,
+     1019
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "There is no label: the map has no game map, the data has no exit, and no file here names the hall, the crystal or the stone door.",
+   "applies_to": {
+    "box": [
+     864,
+     400,
+     1190,
+     1610
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b3e44e1dcb5c573c1a1534c439e6796b244c03b5",
+    "edges.geojson": "95a716948da9a93f6b3c9d98b9cb336fb8e5f05a",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "42ed8581089a483df967c92bd06e5f56cab5db9b",
+    "trim.json": "e08ca1f07cde0771644741993bad9866af7cf411",
+    "walkable.geojson": "aede0fa5df0c4a90dd5db6ce8bc65f7118f706bf"
+   },
+   "outputs": {
+    "decor.svg": "eccfecaeee83bc07a98bc0d3582b31ec9885e9f8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
