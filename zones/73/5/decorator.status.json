@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e66a8a85d309531d0e38823cea886f865bd78c20",
+    "drawing.svg": "c01ebf8b3f19bf431094b63e2463d6f7875157bb",
+    "edges.geojson": "4cbd63e2bb07186e715a9120457e3f6937d3e85b",
+    "features.geojson": "9cd5ef4e1cd5a8eef47b5b36620f28808d84bf3a",
+    "frame.json": "32a980d03fc018d403c84b6d9a9e1b55266aea7c",
+    "trim.json": "e0aa24b13d12f24be9c9bb900d17efd6eacffee0",
+    "walkable.geojson": "9459adecaf32816040218fe7fd8c70e3725887f3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "teleporters-drawn",
-   "text": "The three squares with a ring are the teleporter platforms, drawn as on the zone's other maps (F001). The game map draws none of them. Their blue-green plate is not water.",
    "applies_to": {
     "box": [
      950,
@@ -52,16 +69,16 @@
      1162
     ]
    },
+   "id": "teleporters-drawn",
+   "text": "The three teleporter platforms are the stencil teleporter-aht-urhgan, upright, 20 by 20 px, as the remark platform-stencil asks. That is a little under the stencil's own 24 px on purpose: the remark goes before L-06, and 20 px is the platform's size in the texture. The game map draws none of them, and their blue disc is not water. The grid lines at x 960 and x 1088 run over two of them; compose draws those.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-labels",
-   "text": "The game map prints no name but the title, and the brief lists no exits and no names. labels.json is empty on purpose.",
    "applies_to": {
     "box": [
      832,
@@ -70,6 +87,8 @@
      1248
     ]
    },
+   "id": "no-labels",
+   "text": "The game map prints no name but the title, and the brief lists no exits and no names. labels.json is empty on purpose.",
    "for": [
     "reviewer"
    ],
@@ -110,6 +129,24 @@
    },
    "outputs": {
     "decor.svg": "5472ebf60bc0553d82620d9063855155a5c3d61c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e66a8a85d309531d0e38823cea886f865bd78c20",
+    "drawing.svg": "c01ebf8b3f19bf431094b63e2463d6f7875157bb",
+    "edges.geojson": "4cbd63e2bb07186e715a9120457e3f6937d3e85b",
+    "features.geojson": "9cd5ef4e1cd5a8eef47b5b36620f28808d84bf3a",
+    "frame.json": "32a980d03fc018d403c84b6d9a9e1b55266aea7c",
+    "trim.json": "e0aa24b13d12f24be9c9bb900d17efd6eacffee0",
+    "walkable.geojson": "9459adecaf32816040218fe7fd8c70e3725887f3"
+   },
+   "outputs": {
+    "decor.svg": "0051e3c45b0377b56fe013eaae55ec55f4f8dd30",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

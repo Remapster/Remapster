@@ -57,6 +57,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "58889b546855dacae8506aba4f5007abb8526d5f",
+    "drawing.svg": "29ab239bf0f1d1509139fe2cd3639639756dc622",
+    "edges.geojson": "1155eda3bf43ffd7642a987cda5eff0232ff661c",
+    "features.geojson": "453ab751ecfb4805a565b6ffc6e4e66b36a827b8",
+    "frame.json": "e878d259404e41db40ff00f874455c026e2b76ce",
+    "trim.json": "e9ec32a2bcdeb7cb63a8266f34f6ae79134896fa",
+    "walkable.geojson": "a40e56419d76801025aa217a63bd8997c77116ed"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -71,13 +90,13 @@
    },
    "id": "platforms-not-on-gamemap",
    "meant": true,
-   "text": "The square with a disc in the centre of each hall and of the middle room is the low stepped platform seen in the texture and in 3D. The game map leaves it out; it is drawn on purpose, as a decoration. It has no fill because the data counts it as walkable floor, and it is not water.",
+   "text": "The five teleporter platforms, one in the centre of each hall and one in the middle room, are the stencil teleporter-aht-urhgan at 20 px instead of its own 24, as the remark platform-stencil asks. The game map leaves them out; they are drawn on purpose. The blue disc is the stencil's own and is not water. The wider gold plate round the platforms of the four halls, about 28 px, is plain floor and is no longer outlined.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -187,6 +206,24 @@
    },
    "outputs": {
     "decor.svg": "61db430f1316161cf7f282db3037b5c2d579154d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "58889b546855dacae8506aba4f5007abb8526d5f",
+    "drawing.svg": "29ab239bf0f1d1509139fe2cd3639639756dc622",
+    "edges.geojson": "1155eda3bf43ffd7642a987cda5eff0232ff661c",
+    "features.geojson": "453ab751ecfb4805a565b6ffc6e4e66b36a827b8",
+    "frame.json": "e878d259404e41db40ff00f874455c026e2b76ce",
+    "trim.json": "e9ec32a2bcdeb7cb63a8266f34f6ae79134896fa",
+    "walkable.geojson": "a40e56419d76801025aa217a63bd8997c77116ed"
+   },
+   "outputs": {
+    "decor.svg": "1dff57fa224ed43b1b178778a05677a5ad8c8d9f",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

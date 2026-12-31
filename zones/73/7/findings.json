@@ -75,6 +75,32 @@
     "decorator:no-arrow-north-hall": "followed: one-way-hall is gone from decor.svg and map.svg, and nothing stands in its place"
    },
    "summary": "The curved lower end of the north hall now has pale outer walls and keeps its floor, the ledge and the machine have full strength, and the red arrow is gone: both remarks and the ticket are met. All rooms and corridors join and every door is open. One low finding: two small gaps at the machine look like a way from the ramp onto the ring."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T09:19Z",
+   "reviewed": {
+    "decor.svg": "1de74635eddc56cc94593a1860b176afe56cb627",
+    "drawing.svg": "0f6641f143f8cb25c33e81a104aeeb4fe325fb7a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e5ea799c1955215444c773d9e11f805c2b13f8e4"
+   },
+   "coverage": {
+    "G-6": "bare paper, only the tip of the arc at the corner to H-7; right",
+    "H-6": "the arc wall-1 is pale, as nobody gets to the lower end; floor and shadow round the machine as before; clean",
+    "I-6": "bare paper, only the tip of the arc at the corner to H-7; right",
+    "I-7": "bare paper beside the hall, nothing missing",
+    "G-8": "west room and its corridor join and are open; the teleporter's zone name stands on bare paper below left of the room, clear of walls and grid lines",
+    "H-8": "teleporter-west and teleporter-south stand upright at (960,992) and (1024,1056), clear of the walls; stairs 12 px wide; all doors open, also _21g and _21i, which the check lists without a line but which have their gap",
+    "I-8": "teleporter-east stands upright at (1088,992), clear of the walls; the zone name stands beside its room, clear of all lines; corridor open, walls join",
+    "G-7": "bare paper beside the hall, nothing missing",
+    "H-7": "teleporter-nw and teleporter-ne stand upright at (982,886) and (1066,886), clear of walls and ledges; ledges, pit and pale walls right; the two gaps of F003 are still there"
+   },
+   "remarks": {
+    "decorator:platform-stencil": "followed: five teleporter-aht-urhgan of 20 by 20 px, upright, with their middles at (1088,992), (960,992), (1024,1056), (982,886) and (1066,886); the ten old platform shapes are gone from decor.svg and map.svg"
+   },
+   "summary": "The five teleporter platforms now have the stencil teleporter-aht-urhgan in the places and size the remark gives, and the old rings and squares are gone. The names of the two teleporters to Alzadaal Undersea Ruins stand clear on bare paper. Walls, doors and pale lower end are right as before; one low finding, the gaps at the machine, stays open."
   }
  ],
  "findings": [
@@ -224,6 +250,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The cartographer did not run and the drawing is the same: the floor still runs from the ramp into the ring on both sides of the bridge, between (1016,864) and (1020,859) and between (1032,864) and (1028,859), and stops.geojson still has the unseen wall across both gaps."
     }
    ]
   }
