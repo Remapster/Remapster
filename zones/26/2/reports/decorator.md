@@ -27,3 +27,12 @@ There were no remarks and no findings. decor.svg and labels.json are unchanged.
 - N-02: the data has no teleport and no Elevator to another zone on this map, so no name was added.
 - Unsure: the leader of Breakaway Bridge now runs over the brown of the east pit. It is readable, and it follows the game map, so it stays.
 - What the earlier rounds list as unsure still holds.
+
+# Regeneration run of 2026-12-31, second ticket, r0
+
+One remark, no findings. labels.json is unchanged; decor.svg has one new shape.
+
+- ramp-drop-arrow (Bev): done. One small red one-way arrow, `ramp-drop.arrow`, points east across the edge between the ramp and the west shaft at (1048, 1168). It is about 22 px long, tail on the ramp, head over the shaft. Pit, ramp and lines are as they were.
+- Unsure: the arrow crosses the edge inside y 1164 to 1171, but its head is 9 px high, so the lower wing reaches y 1173 and touches the edge line. Only a shorter arrow would avoid that.
+- `svgq.py leaders` still reports the leader of Breakaway Bridge, as before; see handoff `bridge-leader`.
+- What the earlier rounds list as unsure still holds.
