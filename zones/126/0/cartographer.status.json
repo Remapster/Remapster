@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "cartographer",
@@ -48,6 +48,24 @@
     "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
     "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
    }
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "af9facb5d82017d9abd6f37a2d5bf4ccd6ba9cf6",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -117,14 +135,14 @@
     ]
    },
    "id": "tower-surroundings",
-   "text": "Delkfutt's Tower is a landmark still to be added at about (731, 768), radius 43. The context floor from (792, 768) runs on under its edge. The faint cliff lines north and south of it end at the tower. The game map also has a lobe west of the tower: it is left out, because the west cave runs there and the data has no such ground.",
+   "text": "Delkfutt's Tower is a landmark still to be added at about (731, 768), radius 43. The context floor from (792, 768) runs on under its edge. The faint cliff lines north and south of it end on the tower's circle, at (754, 732) and (754, 804) (F007). The game map also has a lobe west of the tower: it is left out, because the west cave runs there and the data has no such ground.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -136,14 +154,14 @@
     ]
    },
    "id": "cave-dead-ends",
-   "text": "The arms ending at (753, 588) and (691, 754) are closed on purpose: the data ends there and the brief has no exit.",
+   "text": "The arms ending at (753, 588) and (691, 754) are closed on purpose, with a dashed line across the end: the data ends there and the brief has no exit.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -155,14 +173,14 @@
     ]
    },
    "id": "north-west-cave",
-   "text": "The game map does not draw this cave. It is drawn with solid walls and floor, not as a covered way, because it has two chambers and side arms.",
+   "text": "The whole cave, with its two chambers and two dead-end arms, is a covered way by the remark north-west-cave-covered: floor-7 and the short floor past the exit (floor-2) have the colour of the land, both sides are dashed (wall-te125b, wall-t741ad). The game map does not draw it. Its mouth is at about (848, 648); the solid walls start there. The dashed sides are easily lost under a label's border: keep names off them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -193,14 +211,14 @@
     ]
    },
    "id": "conduits",
-   "text": "The pale conduits are not drawn as walls, also where the traced lines run along them in the south cave, at about (1176, 1184) and (1155, 1325). They are landmarks still to be added.",
+   "text": "The pale conduits are not drawn as walls, also where the traced lines run along them in the south cave, at about (1176, 1184) and (1155, 1325). They are landmarks. The two ridges that stand on the open snow are the exception, see crystal-walls.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -243,19 +261,57 @@
    "applies_to": {
     "box": [
      812,
-     890,
+     840,
      992,
      1010
     ]
    },
    "id": "narrow-ways",
-   "text": "At (976, 904) both plateau walls are set 1 to 3 px back from the floor's edge so that the way stays open. The coast runs unbroken through (817, 1004).",
+   "text": "At (976, 904) both plateau walls are set 1 to 3 px back from the floor's edge so that the way stays open. The coast runs unbroken through (817, 1004). At (943, 853) the plateau wall is set 1 to 2 px back too, so that the way round the east end of wall-15 stays open.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-cave-tunnel",
+   "text": "From x 1174 to about x 1226 the way into the south cave is a covered way by the remark south-cave-tunnel-covered: floor-6, sides wall-t14cca.2 and wall-tbadb1.2. Solid walls and ground colour go on at both mouths.",
+   "applies_to": {
+    "box": [
+     1160,
+     1022,
+     1245,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crystal-walls",
+   "text": "wall-15, (853,815) to (940,850), and wall-16, (1093,959) to (1143,1000), are the middle lines of the two crystal ridges on the snow, by the remark crystal-chain-walls. The remark names them chain-wall-1 and chain-wall-2; mg does not take such ids. The decorator's chains of crystals go over them. People can walk round both ends of wall-15 and the north-west end of wall-16: the crystals should leave these open, above all the small gap at (943, 852), where flat ground about 4 yalm wide lies between the ridge's tip and the rock. The south-east end of wall-16 runs into the rock and is shut.",
+   "applies_to": {
+    "box": [
+     837,
+     799,
+     1160,
+     1016
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -287,6 +343,22 @@
    },
    "outputs": {
     "drawing.svg": "f368803567a7378f64ea34480616a36ef874fe56"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "af9facb5d82017d9abd6f37a2d5bf4ccd6ba9cf6",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   },
+   "outputs": {
+    "drawing.svg": "5a03b466af03c780e4936f423840a3e3ed4691a0"
    }
   }
  ]
