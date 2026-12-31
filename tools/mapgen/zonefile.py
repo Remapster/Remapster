@@ -29,7 +29,8 @@ Where each field comes from (`mapgen zones` writes them again; it keeps what the
   (alternate.py). It is a map to draw like any other;
 - `frame`: an editor's. `"frame": {"scale": 32, "off_x": -254, "off_y": -291}`: where the map lies and how large it is, in place of the
   game's map record, whose numbers these are like (frame.project). The map then has no game map: for a ship, whose game map is
-  a chart of the route. Setup reads it;
+  a chart of the route. Setup reads it. Beside `same_as` it says where a copy of that map lies, such as an arena that a zone
+  has three times. Only the addon goes by that;
 - `decks` of the zone: an editor's. For a zone where the game says map 0 on every deck, as on the ships: which map the player is on,
   by boxes. The addon goes by it, mapgen does not (SPEC 32);
 - `level`: which storey of the zone the map lies on, 0 the lowest, worked out from its height maps (levels.py).

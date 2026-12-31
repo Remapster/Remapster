@@ -126,6 +126,8 @@ class Atlas:
         self._check()
         for m in self.maps.values():
             m.frame = frame_of(m)
+        for m in self.maps.values():
+            self.frame_on(m)
         for zone in sorted(self.hand):
             self._place(zone)
 
@@ -153,6 +155,31 @@ class Atlas:
             for i in {d['map'] for d in self.zones[ship]['decks']} if ship not in (None, zone) else ():
                 if f'{zone}/{i}' not in self.maps or self.maps[f'{zone}/{i}'].entry.get('same_as') != f'{ship}/{i}':
                     raise Stop(f'zone {zone}: has the decks of zone {ship}, but no map {i} that is the same_as {ship}/{i}')
+
+    def is_copy(self, m):
+        """Whether a map is a copy of a drawn room at another place of the world, such as an arena that a zone has three times."""
+        return bool(m.entry.get('same_as') and m.entry.get('frame'))
+
+    def frame_on(self, m):
+        """The Frame that a map shows its drawing in: its own for a copy, else that of the map whose drawing it is. None: nobody has drawn that."""
+        home = self.maps[m.home] if m.home else m
+        if not self.is_copy(m) or not home.frame:
+            return home.frame
+        said = m.entry['frame']
+        if not (isinstance(said, dict) and said.keys() == {'scale', 'off_x', 'off_y'} and all(type(v) in (int, float) and abs(v) < 1e6 for v in said.values())):
+            raise Stop(f'{m.key}: its frame in zone.json is not a scale, an off_x and an off_y')
+        f = Frame(said['scale'] / 5, said['off_x'], said['off_y'])
+        if f.scale != home.frame.scale:
+            raise Stop(f'{m.key}: has the scale {said["scale"]}, but {home.key}, whose drawing it shows, has {home.frame.scale * 5:g}')
+        boxes = [d for d in self.zones[m.zone].get('decks', []) if d['map'] == m.id]
+        if not boxes:
+            raise Stop(f'{m.key}: is a copy of {home.key} at another place, but no box in decks says where')
+        for d in boxes:
+            (west, east), (south, north) = d['x'], d['n']
+            ends = [f.units(v, 0)[0] for v in (west, east) if v is not None] + [f.units(0, v)[1] for v in (south, north) if v is not None]
+            if not all(0 <= v <= UNITS for v in ends):
+                raise Stop(f'{m.key}: its box x {d["x"]}, n {d["n"]} in decks is not on the sheet of {home.key}, but at {", ".join(f"{v:.0f}" for v in ends)} of {UNITS} units')
+        return f
 
     def _is_deck(self, zone, deck):
         """Whether an entry of zone.json's decks is as docs/mapgen/SPEC.md, section 32, has it."""

@@ -348,6 +348,54 @@ class EdgeTests(unittest.TestCase):
         self.assertEqual(kinds(b, 'water'), [])
         self.assertEqual(len(b.read_json('geometry', 'summary.json')['water']), 1)
 
+    @staticmethod
+    def hollow(terrain, bed=-6, under=True):
+        """Floor with a square hollow 8 yalms wide, steep sides and water at the bottom, which goes on under the floor round it."""
+        s = Soup()
+        for x0, n0, x1, n1 in ((0, 0, 30, 10), (0, 20, 30, 30), (0, 10, 10, 20), (20, 10, 30, 20)):
+            s.floor(x0, n0, x1, n1, 0)
+        for x0, n0, x1, n1 in ((10, 10, 20, 10), (10, 20, 20, 20), (10, 10, 10, 20), (20, 10, 20, 20)):
+            s.wall(x0, n0, x1, n1, bed, 0)
+        return s.floor(*((2, 2, 28, 28) if under else (11, 11, 19, 19)), bed, terrain=terrain)
+
+    def test_the_water_of_a_hollow_is_a_kind_of_its_own(self):
+        seed = [box('e', 5, 5, 1)]
+        for terrain, under in ((9, True), (9, False), (8, False)):
+            with self.subTest(terrain=terrain, under=under):
+                b = run(self.root, self.hollow(terrain, under=under), seed)
+                bed, = kinds(b, 'water_bed')
+                p = bed['properties']
+                self.assertEqual((p['terrain'], round(p['rim'] - p['h'][1])), (terrain, 6))
+                self.assertAlmostEqual(bed['geometry'].area, 100 if under else 64, delta=12)      # what is under the floor is left out
+                self.assertEqual(kinds(b, 'water'), [])
+                walk = shapely.union_all([f['geometry'] for f in kinds(b, 'walkable')])
+                self.assertAlmostEqual(walk.area, 800, delta=25)
+                self.assertLess(walk.intersection(bed['geometry']).area, 2)
+
+    def test_a_dry_hollow_and_water_people_reach_are_no_beds(self):
+        seed = [box('e', 5, 5, 1)]
+        self.assertEqual(kinds(run(self.root, self.hollow(1, under=False), seed), 'water_bed'), [])
+        beside = Soup().floor(0, 0, 10, 20, 0).floor(10, 0, 20, 20, 0, terrain=9)
+        self.assertEqual(kinds(run(self.root, beside, seed), 'water_bed'), [])
+        shallow = Soup().floor(0, 0, 10, 20, 0).floor(10, 0, 20, 20, 0, terrain=8)
+        self.assertEqual(kinds(run(self.root, shallow, seed), 'water_bed'), [])
+        drain = Soup().floor(0, 0, 30, 30, 0).floor(5, 5, 15, 15, -4, terrain=9)                 # all under the floor
+        self.assertEqual(kinds(run(self.root, drain, seed), 'water_bed'), [])
+
+    def test_a_lake_is_no_bed_and_sheets_over_each_other_are_one(self):
+        seed = [box('e', 5, 5, 1)]
+        with mock.patch.object(walkable, 'BED_MOST', 50.0):
+            self.assertEqual(kinds(run(self.root, self.hollow(9, under=False), seed), 'water_bed'), [])
+        b = run(self.root, self.hollow(9, bed=-8, under=False).floor(11, 11, 19, 19, -4, terrain=9), seed)
+        bed, = kinds(b, 'water_bed')
+        self.assertAlmostEqual(bed['properties']['water'], -4, delta=0.1)
+
+    def test_beds_with_reach_off(self):
+        """All dry floor counts as reached there, the shallow water at the bottom of a hollow too."""
+        for terrain in (9, 8):
+            b = run(self.root, self.hollow(terrain, under=False), reach='off')
+            self.assertEqual([f['properties']['terrain'] for f in kinds(b, 'water_bed')], [terrain])
+
     def test_outline_side_drop_and_rise(self):
         s = Soup().floor(0, 0, 10, 20, 0).floor(10, 0, 20, 20, -4).wall(0, 0, 0, 20, 0, 4)
         b = run(self.root, s, [box('e', 5, 5, 1)])

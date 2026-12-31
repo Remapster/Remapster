@@ -298,13 +298,14 @@ def build(atlas, folder):
         ship = atlas.ship(m.zone)
         decks = {'decks': atlas.zones[ship]['decks']} if ship is not None else {}
         zone = zones.setdefault(m.zone, {'type': atlas.zones[m.zone]['type'], 'maps': {}, **decks})
-        # The decks have the names of the ship that this one looks like
-        named = home if ship not in (None, m.zone) and home.zone == ship else m
+        # The decks have the names of the ship that this one looks like. A copy has that of its original: the addon lists the two as one
+        named = home if atlas.is_copy(m) or ship not in (None, m.zone) and home.zone == ship else m
         # zone.json gives the only map of a zone the zone's name, and that one the launcher knows
         own = named.entry['name'] if named.entry['name'] != atlas.zones[named.zone]['name'] else None
         line = title_line(home)
         numbers[m.key] = int(said[1]) if (said := NUMBER.match(line)) else None
-        zone['maps'][m.id] = {'file': name, 'name': own or (None if numbers[m.key] else line or None), 'scale': home.frame.scale, 'off_x': home.frame.off_x, 'off_y': home.frame.off_y,
+        frame = atlas.frame_on(m)
+        zone['maps'][m.id] = {'file': name, 'name': own or (None if numbers[m.key] else line or None), 'scale': frame.scale, 'off_x': frame.off_x, 'off_y': frame.off_y,
                               'box': drawn_part(home, data), **({'route': True} if route(atlas.repo, name) else {})}
     if not drawn:
         raise Stop('no composed map, so no pack')
