@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7f0dbb9c9244560e62d92d4122d17962cde83ebb",
+    "features.geojson": "d5d20149ad1ecc3011a69e63f63163d17a1c2956",
+    "frame.json": "add2d07cbeea8df4297b435015015deebcea503e",
+    "trim.json": "cecce5a6dba11a374bd9a2a3c5a4bb94c9dd671e",
+    "walkable.geojson": "e5c0d80da3fc988b6e273d169eb71fe4d64985db"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-rim",
+   "meant": true,
+   "text": "The rim is closed all round on purpose, so reach reports one island. The way to 182/0 is the Veridical Conflux at 548,935, which stands inside the floor and carries players; no exit label or arrow belongs at the rim. The brief marks that way 'set by hand, not exact', and nothing in the data proves that the broken stub just south of it is no way out. If the editor knows it is one, the wall-t650a2 line has to open.",
+   "applies_to": {
+    "box": [
+     530,
+     785,
+     1465,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-ends",
+   "text": "Three ways break off in the air and are closed with a line at the break: the stub south of the north-west court (y 1012), the stair north of the east court (y 966 to 979) and the top of the south stair (y 1296 to 1306). No arrow: no floor lies past them.",
+   "applies_to": {
+    "box": [
+     530,
+     960,
+     1335,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen on the texture and height maps, left as plain floor. West corridor, x about 746 to 860, y 791 to 817, up to the east. East corridor, x about 1130 to 1248, y 1175 to 1201, down to the east. South stair, x 919 to 945, y 1258 to 1306, up to the south. Stair north of the east court, x 1303 to 1329, y 966 to about 990, down to the north.",
+   "applies_to": {
+    "box": [
+     689,
+     785,
+     1335,
+     1312
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "basin",
+   "text": "wall-1 is the inner edge of the basin in the middle court. The brief has deep water in it, so the floor is left out and it is a pond (W-12), to be filled with rm-f-pond. A tall pillar stands in its middle, about 985 to 1007 on both axes; its four corner braces are not drawn.",
+   "applies_to": {
+    "box": [
+     950,
+     950,
+     1042,
+     1042
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The six small squares are the bases of tall pillars that people walk round, not holes: no fill.",
+   "applies_to": {
+    "box": [
+     600,
+     860,
+     1390,
+     1134
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "earth",
+   "text": "Low earth lies on the paving of the middle court. The two patches that reach the broken rim are natural floor, with a natural line at the rim only, as people walk over them. Two smaller ones inside the court, at about 1050,896 and 1115,957, are left as plain paving: in the colour of the land they read as holes. The drops measured on all four are bushes.",
+   "applies_to": {
+    "box": [
+     1005,
+     791,
+     1203,
+     1075
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-rim",
+   "text": "The line is on the inner face of the parapet, about 9 px inside the edge of the floor data. The five spikes outside are ornament stonework and are left out, as are the backdrop courts and floating rocks.",
+   "applies_to": {
+    "box": [
+     1296,
+     1024,
+     1488,
+     1224
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7f0dbb9c9244560e62d92d4122d17962cde83ebb",
+    "features.geojson": "d5d20149ad1ecc3011a69e63f63163d17a1c2956",
+    "frame.json": "add2d07cbeea8df4297b435015015deebcea503e",
+    "trim.json": "cecce5a6dba11a374bd9a2a3c5a4bb94c9dd671e",
+    "walkable.geojson": "e5c0d80da3fc988b6e273d169eb71fe4d64985db"
+   },
+   "outputs": {
+    "drawing.svg": "8acf02c4794bc63077f6f5f10d86eb66d97f8fb1"
+   }
+  }
+ ]
+}
