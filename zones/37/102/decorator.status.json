@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bbe25afb0796462af320cba520d8f1bbf4c45a70",
+    "edges.geojson": "55274b42278faf59d0c194a4e349f976075e06a4",
+    "features.geojson": "849dc1342def0e2c583645f49e53af5531f2fccb",
+    "frame.json": "7f0ec8f8a92fcb49c64be711d03fd0d33ec27f4d",
+    "trim.json": "55384f0b8d11cfd6e913e937b4e92aab5b621890",
+    "walkable.geojson": "375917453ed2d580ddef6b03f585552dc8667f72"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "The map has no labels on purpose: there is no game map, the exits list is empty, and no file here names a place. The group names in the drawing (Main Hall, West Wing and so on) are working names, not names from the game. The teleporters stay inside the zone, so they get no name (N-02).",
+   "applies_to": {
+    "box": [
+     704,
+     476,
+     1344,
+     1568
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars-on-ledges",
+   "text": "The eight pillars cover the ledge lines for 18 px each, which decor-check reports. That is meant: they stand on the edge of the lower middle floor in the texture map and in 3D.",
+   "applies_to": {
+    "box": [
+     916,
+     544,
+     1132,
+     760
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-landmarks",
+   "text": "Each teleporter ring is the edge of the floor plus an inner circle of radius 24 px. The circle has no fill because people stand inside it. The three small points in the shaft are the pointed ornaments of the ring. Their arms are left out, since they would look like walkways over the shaft.",
+   "applies_to": {
+    "box": [
+     772,
+     1368,
+     1276,
+     1568
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-ring-arrival",
+   "text": "The brief marks the west ring as arrival only. It has no red arrow, because it is a teleporter without a mouth, ledge or gate for one to cross (E-09). Please check that you agree.",
+   "applies_to": {
+    "box": [
+     832,
+     1452,
+     896,
+     1516
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bbe25afb0796462af320cba520d8f1bbf4c45a70",
+    "edges.geojson": "55274b42278faf59d0c194a4e349f976075e06a4",
+    "features.geojson": "849dc1342def0e2c583645f49e53af5531f2fccb",
+    "frame.json": "7f0ec8f8a92fcb49c64be711d03fd0d33ec27f4d",
+    "trim.json": "55384f0b8d11cfd6e913e937b4e92aab5b621890",
+    "walkable.geojson": "375917453ed2d580ddef6b03f585552dc8667f72"
+   },
+   "outputs": {
+    "decor.svg": "648911a1420ff90625e9168b0da943ee57205411",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
