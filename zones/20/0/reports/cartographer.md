@@ -1,25 +1,27 @@
 # Report: Promyvion - Mea, 20/0, round r0
 
-There was no feedback and there were no findings.
+A run for a regeneration ticket: three new remarks and one open finding. The rest of the drawing is as it was.
 
-## Drawn
+## Remarks
 
-- Five islands on level 0, natural ground with natural walls, from the traced lines, made simpler. The land at -20 and -40 yalms is left out.
-- Six closed gaps inside the islands, marked as pits (W-12).
-- The gates at doors _0k0, _0kc and _0kd, each open as wide as its door. The round ends behind them are floor, not rooms.
-- The way to the Spire of Mea: open at y 736, its floor going on in `context` to y 800.
-- The walls of the ruin on the west island that stop people.
+- **spire-ground-plain-floor**: done. floor-3, the way that faded out, is gone. floor-2 and the outline wall-tc3e02 run on through all the points of the remark, so the North Island has one closed outline round the way and the Spire.
+- **spire-gate-side-walls**: done. Two short built walls at y 736, wall-15 and wall-16, with 10 px between their ends.
+- **close-shut-ruin-door**: done. wall-8 now runs from 618,877 to 618,954; wall-9 went into it. The other walls of the ruin are untouched.
 
-## Moved or left out on purpose
+## Findings
+
+- **F001**: refused, for both places. W-12 says since 2026-12-30 that a small gap nobody can fall into stays plain floor, with Promyvion - Vahzl as its example. The finding is older than that line.
+
+## Moved or left out on purpose, as before
 
 - The traced loops round grass and paving: no drop there.
-- Beams on pillars, single pillars, tree trunks, bones and short wall pieces on the west and north islands. The drops report still lists them.
+- Beams on pillars, single pillars, tree trunks, bones and short wall pieces. The drops report still lists 32 of them.
 - The small square outlines round the devices in the three round ends.
 - Lines at three narrow necks are about 2 px further out, so that the way stays open to the eye.
 
 ## Unsure
 
-- **The pits.** The rule asks for the mark, but the large one on the southwest island is the same open air as that round the islands, which is paper. Brown may read as too heavy there.
+- **The small gaps of F001**: that nobody can fall in is read from their size, not proved by the data.
 - **The narrow tips** at about 843,403, 885,750, 978,826 and 460,1135 end in open air with no zone line in the data. They are closed.
-- **The doorway in the ruin** at 618,918: the walkable floor runs through, but the 3D view shows a door leaf. It is drawn open.
-- **The game map** shows only green stains and no outline, so the shapes come from the data alone.
+- **The game map** shows only green stains and no outline, so the shapes come from the data, and round the Spire from the remark, which fits the texture.
+- **The gate to the Spire**: drawn at the points of the remark. The square line ends take 3 px, so about 7 px look open, against 9 px at the other three gates.

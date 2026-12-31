@@ -20,48 +20,122 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6dcba7c3c9c316071dba73dde6a79b21a1e98024",
+    "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+    "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+    "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+    "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+    "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+    "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6dcba7c3c9c316071dba73dde6a79b21a1e98024",
+    "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+    "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+    "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+    "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+    "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+    "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6dcba7c3c9c316071dba73dde6a79b21a1e98024",
+    "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+    "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+    "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+    "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+    "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+    "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "spire-land-outline",
-   "text": "The pale line round the Spire of Mea is the edge of its land, which the game map shows and nobody walks on. It is open to the north, where the way from the island arrives.",
+   "id": "spire-tower",
    "applies_to": {
     "box": [
-     1050,
-     790,
-     1316,
-     1046
+     1148,
+     858,
+     1220,
+     943
     ]
    },
+   "text": "The Spire of Mea is the stencil spire, seen from the front on the ordinary floor, by the remark spire-tower-from-front. The drawing from above and the pale line of its land are gone; the cartographer's wall line is the edge now.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "exit-label-beside-spire",
-   "text": "The exit label stands beside the tower, about 99 px from its arrow: the tower fills the place south of the arrow. The one name serves both the exit and the landmark.",
    "applies_to": {
     "box": [
-     1170,
-     780,
-     1500,
-     960
+     1165,
+     726,
+     1510,
+     925
     ]
    },
+   "text": "The exit to the Spire of Mea has no arrow and no leader on purpose, by the remark spire-no-exit-arrow. The label check says it is 175 px from what it names: that is the exit's point at the gate. The name stands beside the tower, and serves both.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "trees-from-3d",
-   "text": "The texture map shows no trees, as the trim drops them. They were placed from views of the 3D model: green trees and two palms on the grass, and some of the grey dead trees. Dead ones have the same stencil, as there is no other. A few stand up to about 45 px off so that no crown lies on a wall or pit.",
+   "id": "grid-signs",
+   "applies_to": {
+    "box": [
+     480,
+     440,
+     1660,
+     1620
+    ]
+   },
+   "text": "The 37 pieces of grid (grid-1 to grid-37) are decoration, by the remark grid-signs-at-edges, in its order. Three stand in the large pit of the southwest island, wall-t6bf9d, whose brown they need. Six feet were moved 1 to 3 px from the given places so that they meet the edge and keep off the floor: grid-14, 19, 26, 32, 33 and 34. If an outline moves, they have to move with it.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      530,
@@ -70,6 +144,8 @@
      1520
     ]
    },
+   "id": "trees-from-3d",
+   "text": "The texture map shows no trees, as the trim drops them. They were placed from views of the 3D model: green trees and two palms on the grass, and some of the grey dead trees. Dead ones have the same stencil, as there is no other. A few stand up to about 45 px off so that no crown lies on a wall or pit.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +154,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ruin-pillars",
-   "text": "The small brown squares are the pillars of the ruin, on the floor. The beams they carry are left out, as people walk under them.",
    "applies_to": {
     "box": [
      620,
@@ -88,31 +162,32 @@
      960
     ]
    },
+   "id": "ruin-pillars",
+   "text": "The small brown squares are the pillars of the ruin, on the floor. The beams they carry are left out, as people walk under them. The row at x 627 has eight, not six: those at y 937 and 947 stand on lighter ground in the texture, but the 3D view shows their feet on the floor.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "large-pit-colour",
-   "text": "The large pit wall-t6bf9d reads as the heaviest thing on the map, while the game map shows plain paper there. Taking data-pit off that one line, as the cartographer offered, would bring it closer to the game map.",
+   "id": "name-hall-of-transferrence",
    "applies_to": {
     "box": [
+     585,
+     690,
      846,
-     1241,
-     1063,
-     1458
+     742
     ]
    },
+   "text": "The name belongs to the round platform at 832,704, a teleport to zone 14. A short leader with its dot in the middle of the platform joins them, as the name stands between two islands. It crosses only the outline of the northwest island. No arrow, as it is a teleport.",
    "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -131,6 +206,60 @@
    "outputs": {
     "decor.svg": "8855f548dd4564da725199bff6067a4a5bd84cab",
     "labels.json": "75acbd041fd2725e0816a84d9a6f9e7573b64f2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6dcba7c3c9c316071dba73dde6a79b21a1e98024",
+    "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+    "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+    "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+    "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+    "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+    "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+   },
+   "outputs": {
+    "decor.svg": "98f2e966c5378b3700df5ef6cdc57f3f4fb029fc",
+    "labels.json": "478b37643bc1923c11c6b2e1159bc2c32bb28493"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6dcba7c3c9c316071dba73dde6a79b21a1e98024",
+    "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+    "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+    "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+    "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+    "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+    "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+   },
+   "outputs": {
+    "decor.svg": "dc8a1552e8a2cb5b5b78e5d6f9c1b29df38b56ce",
+    "labels.json": "7497ca21704146fbae807b155705719cb562ce6f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6dcba7c3c9c316071dba73dde6a79b21a1e98024",
+    "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+    "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+    "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+    "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+    "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+    "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+   },
+   "outputs": {
+    "decor.svg": "dc8a1552e8a2cb5b5b78e5d6f9c1b29df38b56ce",
+    "labels.json": "411c332daebb8f230e259dfff93487910907dd08"
    }
   }
  ]
