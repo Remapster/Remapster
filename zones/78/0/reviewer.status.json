@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "9131815781aaa7b8a97bdf673a4c614751fc23f7",
+      "drawing.svg": "9f117148dad00de0a3d08251d8b12f718fb23388",
+      "labels.json": "f17b41fd12011dbcf46e3bc0e2930b05e948ddae",
+      "map.svg": "b918ed2b1d849d61dc40b91b84452be267eecba4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "E-7/a2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The towers on the 18 shelves touch the ledge"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "581152efeffd77a630737586334da82eabe52121",
+      "frame.json": "4071c402bb60224a7ce08ec7158496d7950a1dd4",
+      "walkable.geojson": "87607cd1b5d6dc6ee284fc1e4e17421734ac5185"
+     },
+     "cartographer": {
+      "edges.geojson": "c03fd87b6fe95fe8ced450f7500fc360dffcb35a",
+      "features.geojson": "581152efeffd77a630737586334da82eabe52121",
+      "frame.json": "4071c402bb60224a7ce08ec7158496d7950a1dd4",
+      "trim.json": "621c32a99386ab06979a67e6b62763d5434a26cd",
+      "walkable.geojson": "87607cd1b5d6dc6ee284fc1e4e17421734ac5185"
+     },
+     "decorator": {
+      "drawing.svg": "9f117148dad00de0a3d08251d8b12f718fb23388",
+      "edges.geojson": "c03fd87b6fe95fe8ced450f7500fc360dffcb35a",
+      "features.geojson": "581152efeffd77a630737586334da82eabe52121",
+      "frame.json": "4071c402bb60224a7ce08ec7158496d7950a1dd4",
+      "trim.json": "621c32a99386ab06979a67e6b62763d5434a26cd",
+      "walkable.geojson": "87607cd1b5d6dc6ee284fc1e4e17421734ac5185"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
