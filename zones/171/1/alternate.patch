@@ -1,6 +1,6 @@
 alternate 171/1 of 197/15, layout 1
-drawing.svg   from b7af18225581c584297bec7ea9af999bebe8ae6c gives 02a4c3e5f72f1eb8810305ee9e2f3aef2b63d9cc
-decor.svg     from 3fcab6b91c39f05b6394ddb505ef552da8c1a88a gives cdb285391f9754211b7e45d4586f6cce79c07a54
+drawing.svg   from e9f2575b03341845f14637198b445f58c2d4a4e8 gives ba672de3ef5bee771cf36db9cf089af9e4734098
+decor.svg     from 3292edad7e01e6f896744cb424e89fcfa5845cd7 gives ffa0252fd01af2e0ae461c260a57937f92a913ce
 labels.json   from 25c709b6f45e458a00b6b1fbbef05ffb12aa0fae
 --- 197/15/drawing.svg
 +++ 171/1/drawing.svg
@@ -12,7 +12,7 @@ labels.json   from 25c709b6f45e458a00b6b1fbbef05ffb12aa0fae
  L1233,1092
  L1242,1084
  L1241,1051
-@@ -164,13 +165,14 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+@@ -164,14 +165,14 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
  L1389,1030
  L1382,1033
  L1380,1043
@@ -22,6 +22,7 @@ labels.json   from 25c709b6f45e458a00b6b1fbbef05ffb12aa0fae
 -L1384,1080
 -L1388,1085
 -L1386,1090
+-L1374,1094
 -L1368,1096
 +L1383,1057
 +L1388,1068
@@ -34,7 +35,7 @@ labels.json   from 25c709b6f45e458a00b6b1fbbef05ffb12aa0fae
  L1354,1093
  L1338,1095
  L1330,1090
-@@ -416,15 +418,13 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+@@ -417,15 +418,13 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
  L1352,1029
  L1364,1030
  L1367,1033
@@ -57,7 +58,7 @@ labels.json   from 25c709b6f45e458a00b6b1fbbef05ffb12aa0fae
  L1351,1081
  L1341,1082
  L1330,1076
-@@ -441,55 +441,8 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+@@ -442,55 +441,8 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
  L1258,1131
  L1251,1129
  L1248,1117
@@ -115,7 +116,7 @@ labels.json   from 25c709b6f45e458a00b6b1fbbef05ffb12aa0fae
  Z
  "/>
  <path id="floor-2" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
-@@ -593,6 +546,7 @@ <path id="wall-t4b530" data-layer="walls" class="rm-s-wall" d="
+@@ -594,6 +546,7 @@ <path id="wall-t4b530" data-layer="walls" class="rm-s-wall" d="
  L1207,1087
  L1221,1089
  L1225,1086
@@ -123,7 +124,7 @@ labels.json   from 25c709b6f45e458a00b6b1fbbef05ffb12aa0fae
  L1233,1092
  L1242,1084
  L1241,1051
-@@ -689,13 +643,14 @@ <path id="wall-t0d6e2" data-layer="walls" class="rm-s-wall" d="
+@@ -690,14 +643,14 @@ <path id="wall-t0d6e2" data-layer="walls" class="rm-s-wall" d="
  L1389,1030
  L1382,1033
  L1380,1043
@@ -133,6 +134,7 @@ labels.json   from 25c709b6f45e458a00b6b1fbbef05ffb12aa0fae
 -L1384,1080
 -L1388,1085
 -L1386,1090
+-L1374,1094
 -L1368,1096
 +L1383,1057
 +L1388,1068
@@ -145,7 +147,7 @@ labels.json   from 25c709b6f45e458a00b6b1fbbef05ffb12aa0fae
  L1354,1093
  L1338,1095
  L1330,1090
-@@ -947,15 +902,13 @@ <path id="wall-t33ff5" data-layer="walls" class="rm-s-wall" d="
+@@ -949,15 +902,13 @@ <path id="wall-t33ff5" data-layer="walls" class="rm-s-wall" d="
  L1352,1029
  L1364,1030
  L1367,1033
@@ -168,13 +170,19 @@ labels.json   from 25c709b6f45e458a00b6b1fbbef05ffb12aa0fae
  L1351,1081
  L1341,1082
  L1330,1076
-@@ -972,82 +925,102 @@ <path id="wall-t33ff5" data-layer="walls" class="rm-s-wall" d="
+@@ -974,87 +925,107 @@ <path id="wall-t33ff5" data-layer="walls" class="rm-s-wall" d="
  L1258,1131
  L1251,1129
  L1248,1117
 +L1251,1109
 +L1246,1105
  Z
+ "/>
+-<path id="ledge-2" data-layer="walls" class="rm-s-wall" d="
++<path id="ledge-6" data-layer="walls" class="rm-s-wall" d="
+ M1370,1080
+ L1373,1086
+ L1374,1094
  "/>
  </g>
  <g id="west-chamber" data-name="West chamber">
@@ -335,7 +343,7 @@ labels.json   from 25c709b6f45e458a00b6b1fbbef05ffb12aa0fae
  </svg>
 --- 197/15/decor.svg
 +++ 171/1/decor.svg
-@@ -92,7 +92,12 @@ <g id="north-chamber" data-name="North chamber">
+@@ -93,7 +93,12 @@ <g id="north-chamber" data-name="North chamber">
  <g id="north-chamber" data-name="North chamber">
  </g>
  <g id="middle-chamber" data-name="Middle chamber">
