@@ -1,0 +1,252 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bed81e530056d47ce33d80ebbb6a58d389ab7812",
+    "features.geojson": "8ad678a0b8f31a82fcfa673490b7037b831a4fad",
+    "frame.json": "f9f6254e8e55046ce76e9a384024e6d65ddfa02a",
+    "trim.json": "64a1492d5b51e121750f0b91a79b90f27fe55276",
+    "walkable.geojson": "549e1c0e4c8eec1c40a35d8e9a04203a22b289e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exit",
+   "text": "The data has no exit, so the rim is closed (T-06) and the whole floor is one closed arena. svgq reach calls it an island; that is meant.",
+   "applies_to": {
+    "box": [
+     400,
+     760,
+     1650,
+     1290
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "road-end",
+   "text": "wall-3 closes the road where the floor data stops. No wall stands there in the pictures: the open road goes on east, down more stairs. It is closed because the data has no exit here and a single arena has no opening (T-06). Editor: does something stop players on this road in the game, and where?",
+   "applies_to": {
+    "box": [
+     1630,
+     964,
+     1652,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arm-ends",
+   "text": "wall-1 and wall-2 close the two short arms of the forecourt at x 1128, where floor and 3D shapes both stop. The data has no exit there. No wall is seen at these ends.",
+   "applies_to": {
+    "box": [
+     1118,
+     782,
+     1200,
+     1266
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-rim",
+   "text": "The low rock along the foot of the hall wall, 0.5 to 1 yalm high and out of reach, is drawn as floor up to the wall, with no line of its own: it is under the height of a ledge (W-05), and the brief lists it as floor nobody walks. The toothed edge in walkable.geojson is this rock.",
+   "applies_to": {
+    "box": [
+     649,
+     768,
+     1169,
+     1280
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "colonnade",
+   "text": "The two closed arcs in the forecourt are the sill (0.87 yalm, too high to step on) with its square columns and arches. The way through is the gap in the middle, y 1006 to 1042. The columns are not drawn singly. The walk between the arcs and the parapet is floor.",
+   "applies_to": {
+    "box": [
+     1191,
+     807,
+     1418,
+     1241
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "parapet",
+   "text": "The line runs along the inner foot of the parapet. walkable.geojson also has the top of the parapet as floor; that is left out.",
+   "applies_to": {
+    "box": [
+     1282,
+     792,
+     1642,
+     1256
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "front-wall",
+   "text": "The front of the hall is drawn at x 1191, the face people see. The gap about 1 yalm wide behind it (x 1179 to 1191), which the data has as floor, is left out. The opening at y 992 to 1056 is door _4c2.",
+   "applies_to": {
+    "box": [
+     1169,
+     819,
+     1191,
+     1229
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Two flights of stairs, both left as plain floor: from the hall up to the dais, x 604 to 740, y 984 to 1064, with a sloping stone border on each side; and in the road, down to the east, x 1550 to 1588, y 974 to 1074.",
+   "applies_to": {
+    "box": [
+     604,
+     973,
+     1588,
+     1075
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dais",
+   "text": "The dais is 5 yalm over the hall. Its edge at x 621 and the outer sides of the stairs (y 973 and 1075) are ledges, which end where the drop falls under half a yalm. People can drop from the dais into the side bays; the stairs in the same hall lead back up, so no red arrow (E-09).",
+   "applies_to": {
+    "box": [
+     610,
+     915,
+     760,
+     1133
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "throne",
+   "text": "The throne stands at about x 490 to 540, y 960 to 1088 and is not in the drawing: it needs its landmark. The ground behind it is out of reach but drawn as floor, as the brief lists it.",
+   "applies_to": {
+    "box": [
+     405,
+     915,
+     560,
+     1133
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "braziers",
+   "text": "Ten braziers on stands, about 3 yalm high, are not in the drawing. Centres: (1224,954) (1224,1094) (1128,960) (1128,1088) (748,960) (748,1088) (676,960) (676,1088) (591,968) (591,1080).",
+   "applies_to": {
+    "box": [
+     576,
+     940,
+     1248,
+     1108
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bed81e530056d47ce33d80ebbb6a58d389ab7812",
+    "features.geojson": "8ad678a0b8f31a82fcfa673490b7037b831a4fad",
+    "frame.json": "f9f6254e8e55046ce76e9a384024e6d65ddfa02a",
+    "trim.json": "64a1492d5b51e121750f0b91a79b90f27fe55276",
+    "walkable.geojson": "549e1c0e4c8eec1c40a35d8e9a04203a22b289e7"
+   },
+   "outputs": {
+    "drawing.svg": "c58856cb2690b88ca9e0a78741558e5c26f3598b"
+   }
+  }
+ ]
+}
