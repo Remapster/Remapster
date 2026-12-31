@@ -1,0 +1,33 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cove: caves, pool, corridors and the wooden rooms, on one level",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave's roof and the ceilings of the wooden rooms"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:218",
+      "0:219"
+     ],
+     "h": [
+      8.0,
+      15
+     ],
+     "why": "upper shelves of the two storage racks: chests and crates on them, no ladder or ramp up; they hide the rack floor people walk on"
+    }
+   ]
+  }
+ ]
+}

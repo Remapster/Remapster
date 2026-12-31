@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8bf5d7a8a2a0cd40001cc3c5c83f2daa276f99a7",
+    "edges.geojson": "dc0298b9255d6a3301760fe8103dfe7f4c65f7e2",
+    "features.geojson": "b5bd78f993555827bd8e61f0a2cab0a9ae333703",
+    "frame.json": "f1c605b74d0ba655e0102666c4f28308edd176cf",
+    "trim.json": "49900eacc93cff064b318c56648818de1ba67dec",
+    "walkable.geojson": "518b9b8b45a9f4a1e6c1d5f504c7eb907588ddc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "coast-beyond-data",
+   "text": "The coast north of (1358,867) and south of (1149,1333) is my own line (coast.north, coast.south). The data ends there and there is no game map. It only gives the sea a natural edge up to the edge of the map; it follows no measured shore.",
+   "applies_to": {
+    "box": [
+     1070,
+     0,
+     1640,
+     2048
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wreck-over-rock",
+   "text": "The northern piece of the wreck lies over the rock wall-17 on purpose: its mast leans on that rock in the data. decor-check names it.",
+   "applies_to": {
+    "box": [
+     1400,
+     924,
+     1460,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "raft-left-out",
+   "text": "The planks that lean on the south-east side of the pool island are left out on purpose: drawn across the shore line they would look like a way up, and there is none.",
+   "applies_to": {
+    "box": [
+     970,
+     1080,
+     1002,
+     1106
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-one-way-arrows",
+   "text": "No red arrow on this map: stops.geojson has no drop, and people walk round every ledge.",
+   "applies_to": {
+    "box": [
+     640,
+     620,
+     1330,
+     1360
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8bf5d7a8a2a0cd40001cc3c5c83f2daa276f99a7",
+    "edges.geojson": "dc0298b9255d6a3301760fe8103dfe7f4c65f7e2",
+    "features.geojson": "b5bd78f993555827bd8e61f0a2cab0a9ae333703",
+    "frame.json": "f1c605b74d0ba655e0102666c4f28308edd176cf",
+    "trim.json": "49900eacc93cff064b318c56648818de1ba67dec",
+    "walkable.geojson": "518b9b8b45a9f4a1e6c1d5f504c7eb907588ddc9"
+   },
+   "outputs": {
+    "decor.svg": "ffe8a1f2a30d0239b2bbb63db62ff916bca12fa7",
+    "labels.json": "b86e3b5504c68fa9972442ff8e4cc3598b14028c"
+   }
+  }
+ ]
+}

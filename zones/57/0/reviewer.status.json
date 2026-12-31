@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ffe8a1f2a30d0239b2bbb63db62ff916bca12fa7",
+      "drawing.svg": "8bf5d7a8a2a0cd40001cc3c5c83f2daa276f99a7",
+      "labels.json": "b86e3b5504c68fa9972442ff8e4cc3598b14028c",
+      "map.svg": "78c9e9beffe049b44e443844f7444cbbb6ce7892"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-9/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "Three rocks in the sea are dark, not pale"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b5bd78f993555827bd8e61f0a2cab0a9ae333703",
+      "frame.json": "f1c605b74d0ba655e0102666c4f28308edd176cf",
+      "walkable.geojson": "518b9b8b45a9f4a1e6c1d5f504c7eb907588ddc9"
+     },
+     "cartographer": {
+      "edges.geojson": "dc0298b9255d6a3301760fe8103dfe7f4c65f7e2",
+      "features.geojson": "b5bd78f993555827bd8e61f0a2cab0a9ae333703",
+      "frame.json": "f1c605b74d0ba655e0102666c4f28308edd176cf",
+      "trim.json": "49900eacc93cff064b318c56648818de1ba67dec",
+      "walkable.geojson": "518b9b8b45a9f4a1e6c1d5f504c7eb907588ddc9"
+     },
+     "decorator": {
+      "drawing.svg": "8bf5d7a8a2a0cd40001cc3c5c83f2daa276f99a7",
+      "edges.geojson": "dc0298b9255d6a3301760fe8103dfe7f4c65f7e2",
+      "features.geojson": "b5bd78f993555827bd8e61f0a2cab0a9ae333703",
+      "frame.json": "f1c605b74d0ba655e0102666c4f28308edd176cf",
+      "trim.json": "49900eacc93cff064b318c56648818de1ba67dec",
+      "walkable.geojson": "518b9b8b45a9f4a1e6c1d5f504c7eb907588ddc9"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
