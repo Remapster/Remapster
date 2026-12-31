@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -116,7 +116,40 @@
    "new_remarks": [
     "cartographer:arena-closed"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "8b82150c32f764b1b08b7b535b9219089265ebe2",
+      "drawing.svg": "fad93530fef39c1e821dba2677ab76009d75053c",
+      "labels.json": "c8d2f1cf704d25c3d29a8439533d3d804471e8e2",
+      "map.svg": "c4d8c1f41562e9ade614b0f5d1eeadb6861e42cd"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "K-10/a2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The south coast is pale along its whole length"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "H-5/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The giant tree is a stencil that is not for Ulbuka"
+      }
+     ],
+     "remarks": {
+      "cartographer:arena-closed": "dbbb27919754"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -127,7 +160,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:arena-closed"
+    ],
+    "remarks": {
+     "cartographer:arena-closed": "dbbb27919754"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+      "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+      "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "e9e3df8e0f1f70e543b364bcb14795c9414eac78",
+      "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+      "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+      "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+      "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+      "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+     },
+     "decorator": {
+      "drawing.svg": "fad93530fef39c1e821dba2677ab76009d75053c",
+      "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+      "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+      "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+      "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+      "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -155,6 +221,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #291; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
