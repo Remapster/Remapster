@@ -1,0 +1,232 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b05acd243a0e8ab29bacb21da26cf60014a7659c",
+    "features.geojson": "65a1f52d2c15181df174fa4992dde5e1f2e5f334",
+    "frame.json": "5eebd80eb13f0e41c61d0b63672a519bcf00ba9f",
+    "trim.json": "c0ad7b86b931e95d8fecc3ba684b12809d355c3d",
+    "walkable.geojson": "3eb2ac44f391a4d58509a0cee826e4059133ae42"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "side-recesses",
+   "meant": true,
+   "text": "The two recesses beside the stage are drawn as floor, closed by a ledge to the hall. At the seven points measured on the west one, the step up from the hall is 1.3 to 1.6 yalm; the east one is its mirror. From the stage a parapet of about 0.9 yalm is in the way. The data still counts them as reached, so the lines have full strength. If nobody gets there, they should be paler (F-03) or bare paper (F-05): not tried in the game.",
+   "applies_to": {
+    "box": [
+     944,
+     1012,
+     986,
+     1062
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-recess-east",
+   "meant": true,
+   "text": "East twin of side-recesses, the same case.",
+   "applies_to": {
+    "box": [
+     1062,
+     1012,
+     1104,
+     1062
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "whole-map-island",
+   "meant": true,
+   "text": "svgq reach finds no exit in the data, so it calls the whole map an island. Corridor, stage and hall are joined.",
+   "applies_to": {
+    "box": [
+     850,
+     470,
+     1198,
+     1522
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-door",
+   "text": "A grille door fills the corridor at y 608. It is not in the brief's door list. Left open, because the exit to Promyvion - Mea lies behind it. Whether it opens for players is not known.",
+   "applies_to": {
+    "box": [
+     996,
+     598,
+     1052,
+     620
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stage-door",
+   "text": "Door _0e2: the opening is 22 px, the clear width between the stone jambs in the height map (R-06). The 37 px of the game's box include the jambs, so svgq doors calls it narrow.",
+   "applies_to": {
+    "box": [
+     1000,
+     1000,
+     1048,
+     1012
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "machines",
+   "text": "Two standing machines: solid rock at the back (bare paper), two thin arms, and a round dark plate at floor height, open to the south, centre about (960,1153) and (1088,1153), radius about 13 px. The plates may want a landmark. _0e7 and _0e8 are half a yalm wide and sit on the rock face at the back of the plates: no doorways, so no opening there. The rings on top are left out.",
+   "applies_to": {
+    "box": [
+     936,
+     1110,
+     1112,
+     1170
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs: the wide flight from the stage down south to the hall, x 1006 to 1042, about y 1085 to 1184, treads slightly bowed; and a short flight up to the south platform, x 1014 to 1034, about y 1360 to 1384. Plain floor is left for both.",
+   "applies_to": {
+    "box": [
+     1003,
+     1085,
+     1045,
+     1385
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-platform",
+   "text": "Round platform about 1.6 yalm over the hall, with a glowing round pattern in its middle (1024,1412). The brief sets the exit to Tahrongi Canyon here by hand. There is no way through the hall wall, so nothing is drawn past it. The hand-set teleporter marker stands elsewhere, at the top of the stairs (1027,1087): please check which is right.",
+   "applies_to": {
+    "box": [
+     992,
+     1350,
+     1056,
+     1446
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-columns",
+   "text": "Two tall leaning columns stand beside the platform at about (983,1436) and (1065,1436), each about 16 px long. Too small for a wall line (W-08); a landmark could show them. Three low stone spurs at its foot are left out too.",
+   "applies_to": {
+    "box": [
+     974,
+     1426,
+     1074,
+     1446
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "built-lines",
+   "text": "All walls are drawn as built. The hall's walls look like rock, but corridor and hall have the same smooth stone floor, and the hall is symmetric, with inlaid lines in the stage. If the hall should look natural, its class changes on walls and floor together.",
+   "applies_to": {
+    "box": [
+     850,
+     1050,
+     1198,
+     1522
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b05acd243a0e8ab29bacb21da26cf60014a7659c",
+    "features.geojson": "65a1f52d2c15181df174fa4992dde5e1f2e5f334",
+    "frame.json": "5eebd80eb13f0e41c61d0b63672a519bcf00ba9f",
+    "trim.json": "c0ad7b86b931e95d8fecc3ba684b12809d355c3d",
+    "walkable.geojson": "3eb2ac44f391a4d58509a0cee826e4059133ae42"
+   },
+   "outputs": {
+    "drawing.svg": "6d5dfbdee568bc9787397d85700c81bd65c97dec"
+   }
+  }
+ ]
+}
