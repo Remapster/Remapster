@@ -82,40 +82,35 @@
     "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
     "walkable.geojson": "5c7074db02823308195e9a9466eb416b09783b53"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ed0247434f258549eb94ccde4b0bdc00afacbcf1",
+    "edges.geojson": "aef1922c8470ec3310430111bc5393414a71fd0f",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "41c7ef2f930f252bd87c091545cb223c41c0b1a7",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "5c7074db02823308195e9a9466eb416b09783b53"
+   }
   }
  ],
  "handoff": [
   {
    "id": "decor-kept",
-   "text": "decor.svg and labels.json are the original's as it is now, unchanged. None of the nine places in the table of differences needs other water, landmarks, decorations or labels: places 1 to 4 are changes of floor and rock, which are the drawing's; places 5 to 9 are gone exits, and labels.json has no exit label. No decor and no label lies behind a closed way at D-7 or I-9, nor in the tunnel at F-6 or the cave at K-6.",
+   "text": "decor.svg and labels.json are the original's as it is now, unchanged. None of the nine places in the table of differences needs other water, landmarks, decorations or labels: places 1 to 4 are changes of floor and rock, which are the drawing's; places 5 to 9 are gone exits, and labels.json has no exit label. No decor and no label lies behind the closings at D-7, F-6, I-9 and K-6.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "id": "names-from-original",
    "text": "The game map of this zone prints no place names, only the title Buburimu Peninsula. The five labels (Outpost, Mighoya Dunes, Khoonta Dunes, Kibubu Lighthouse, Gugru Blue) are kept from the original by T-03. Their notes 'gamemap: printed at' can only mean the original's game map, not this one.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-24"
-  },
-  {
-   "applies_to": {
-    "box": [
-     756,
-     726,
-     782,
-     750
-    ]
-   },
-   "id": "f6-new-rocks-decor",
-   "text": "Place 3: the new rocks are the spur of the wall in the drawing, so no rock decoration is added on them. rock.15 in front of the tunnel mouth is the original's; the walkable floor has a hole there and goes round it to the mouth.",
    "for": [
     "reviewer"
    ],
@@ -160,40 +155,40 @@
    "at": "2026-12-27"
   },
   {
+   "id": "f6-shut-decor",
    "applies_to": {
     "box": [
-     705,
-     668,
-     771,
-     736
+     700,
+     664,
+     790,
+     752
     ]
    },
-   "id": "f6-tunnel-not-walkable",
-   "text": "Place 6: the walkable floor ends at the tunnel mouth, about (764,728), and the brief lists the ground in the tunnel as floor no path reaches. The cartographer keeps the tunnel, as its mouth stands open in 3D with no rock or step. I saw the same in 3D, and leave it at that. If the tunnel should go after all, no decor or label changes. stops.geojson has an unseen wall of 2.2 yalms at the mouth, (761,728) to (763,727); it stops people who come from the north-west.",
+   "text": "Places 3 and 6, remark f6-tunnel-shut: the tunnel is gone from the drawing and the cliff runs on across its mouth. Nothing of mine stood in it, so nothing was taken out. rock.15, the fill of the loose rock wall-62, stays in front of the line, as the remark asks; about 3 px lie between the rock and the line. This replaces f6-new-rocks-decor and f6-tunnel-not-walkable.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
+   "id": "k6-shut-decor",
    "applies_to": {
     "box": [
-     1376,
-     776,
-     1392,
-     818
+     1364,
+     768,
+     1404,
+     828
     ]
    },
-   "id": "k6-cave-not-walkable",
-   "text": "Places 2 and 9: the walkable floor in the sea cave is only a small piece at its mouth, (1382,807) to (1387,814), not joined to the beach in the data. The cave is drawn on to y 780. In the 3D view it is open and goes on into the rock past the mouth, so I cannot tell where people stop. stops.geojson has an unseen wall of 2.4 yalms at (1382,808), which stops people both ways.",
+   "text": "Places 2 and 9, remark k6-cave-shut: the cave is gone from the drawing and the cliff runs on to the coast line. No decor or label stood there. The sea begins under the land and shows only east of the coast line, so no water shows in the small corner of beach. This replaces k6-cave-not-walkable.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
