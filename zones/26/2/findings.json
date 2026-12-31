@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "26/2",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -140,6 +140,50 @@
     "G-11": "Unchanged: door _0q7 open, stub closed at its back."
    },
    "summary": "The shaft round Breakaway Bridge is two brown pits now, as the ticket asks, with the bridge, the ramp and the stairs light and both ways open at the ring. The far ends of the two ways stop hard against the brown instead of fading, which is for compose; small blemishes are left at the bridge's edge and at those ends. Whether the shaft is a pit or a hole is a question for the editor."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T21:32Z",
+   "reviewed": {
+    "decor.svg": "122e998239d58b7bbaa61f9a5592ce57aa6ad8eb",
+    "drawing.svg": "48345e8c941610e47eb464dfed5258443dfab4c8",
+    "labels.json": "02c71a3c6d6537a465e3ed241a678ec84993ca6e",
+    "map.svg": "33c06477b67909b823210caafbc815644eaa6e72"
+   },
+   "coverage": {
+    "G-5": "Road to Misareaux Coast open, solid sides fading, arrow from its end; clean",
+    "H-5": "North cave: one natural line, pillars wall-35 and wall-36 closed and bare inside; clean",
+    "G-6": "Southern road to Misareaux Coast open and fading, its own arrow; clean",
+    "H-6": "Cave with its pillars and the boulder, both roads open into it; clean",
+    "I-5": "Road to Lufaise Meadows open, solid sides fading, arrow beyond its end; clean",
+    "I-6": "Southern road leaves the cave between wall-1 and wall-2, open; clean",
+    "J-6": "End of the southern road fades, arrow on free paper; clean",
+    "E-8": "Shop floor-25 behind its open door, built outline; clean",
+    "F-8": "West hall with its pillars; the lower way sinks in tone between its two ledges and goes under the ramp in dashes; clean",
+    "F-7": "North room with pillar wall-t891f0 and the shop behind _0q3, both doors' gaps kept; clean",
+    "G-7": "Shop floor-26 open at _0q2, short built outline; clean",
+    "G-8": "North way to the ring hall open; dashed sides show the lower way under the ramp; clean",
+    "H-7": "Winding passage from the cave, open both ends; clean",
+    "I-7": "East side of the same passage joins well; clean",
+    "H-8": "Gate _0q0 and _0qk open, as people walk through; northwest way meets the ring in one soft bend; clean",
+    "I-8": "Gate door _0ql open for the same reason; leader of Breakaway Bridge slants across the ring wall as on the game map; clean",
+    "F-9": "West walkway solid over the dashed tunnel, channel with plank bridge below; west tunnel dry as the data has it (west-tunnel-dry); clean",
+    "E-10": "Shop floor-27 behind its open door; clean",
+    "F-10": "South-west hall, pillars wall-38 and wall-39, lower way in its own tone between its ledges; clean",
+    "G-9": "Pool and channel with their two plank bridges, floor on both sides; the water has the river's colour, not the pond's: raised, low",
+    "G-10": "South way open to the ring; dashed sides of the lower way end at the ramp; clean",
+    "H-9": "Red arrow ramp-drop.arrow stands on the ramp's edge as the remark asks; end of the ramp now fades softly into the brown; bridge edge a little uneven (F007)",
+    "I-9": "Stairs to 26/1 open at the ring, their end fades into the brown now; speck and hook, F004; bridge edge F007",
+    "H-10": "South-west way and the altar's niche, wall-7 joins it; clean",
+    "I-10": "Altar with steps, low walls and table, leader ends on the table; clean",
+    "F-11": "Shop floor-28 open at _0q6, south room with pillar wall-t6abc8; clean",
+    "G-11": "Shop floor-29 open at _0q7; clean"
+   },
+   "remarks": {
+    "decorator:ramp-drop-arrow": "followed"
+   },
+   "summary": "The red arrow the ticket asks for stands on the ramp's edge west of the shaft, with its tail on the ramp and its head over the pit; pit, ramp and lines are as before. The far ends of the ways to 26/3 and 26/1 now fade softly into the brown. All routes are open and readable; only low blemishes are left."
   }
  ],
  "findings": [
@@ -334,6 +378,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still there in another shape: the line of wall-42 turns at (1138, 1150) and runs on faintly for about 12 px along the open end of floor-30. A dark ragged speck of about 2 px also stands where each way's end meets the ring, at (1159, 1142) and (1052, 1090). compose makes them; low."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still there at zoom 8: the line of wall-42 turns at about (1138, 1150) and runs on faintly for some 12 px along the open end of floor-30, and small ragged dark specks stand where each way's end meets the ring, at about (1158, 1141) and (1052, 1090). compose makes them; low."
     }
    ]
   },
@@ -415,7 +466,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 1,
    "title": "The ways to 26/3 and 26/1 end hard against the brown pit",
@@ -427,6 +478,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The brown now comes in softly over the last stretch of floor-23 and floor-30, with no sharp edge across either end. At zoom 2 both read as ways that lead on into the shaft."
     }
    ]
   },
@@ -457,6 +515,45 @@
     {
      "loop": 3,
      "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The drawing has not changed here: at zoom 8 the edges of the bridge still swell and narrow on the pit side along wall-33 and wall-34. At zoom 2 it hardly shows; low."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "decorator",
+   "cell": "G-9/b3",
+   "box": [
+    787,
+    1115,
+    934,
+    1190
+   ],
+   "ids": [
+    "water.channel-west",
+    "water.channel-middle",
+    "water.pool"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The fishing cave's water has the river's colour, not the pond's",
+   "text": "water.channel-west, water.channel-middle and water.pool are filled with rm-f-water. The brief's table \"Hollows with water\" lists all three, at (797, 1152), (829, 1151) and (886, 1152), and says each is a pond; W-12 and S-03 fill such a hollow with rm-f-pond, the greener colour. The game map tints this pool green too. Right: the same three shapes with rm-f-pond in place of rm-f-water, nothing else changed. If the water is meant as a river, because it runs on into the east tunnel, say so in the reply. Also in: F-9.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
