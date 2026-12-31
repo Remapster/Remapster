@@ -53,12 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1713734f1ccf0668c63f24c33e7917a05eb4b5a1",
+    "edges.geojson": "0083d68f74b279ed91d95d7d88cd88c2f95b6ca3",
+    "features.geojson": "d0632785f5672b40c0aff714302f5815e14f6f07",
+    "frame.json": "4c3d9bcf1b7414ee38f7fd5fbcfafdf034a547c4",
+    "trim.json": "21e55a6f45397b19bd0f7442f462c9943bf47951",
+    "walkable.geojson": "2f4020e588f634f8b3fa88ef87d665d4d636be02"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "middle-hall-partition",
-   "text": "A thick wall crosses the middle hall, open 12 px wide at door _7m2. The data has it, the game map does not. The hall's narrower waist beside it is in the data too.",
    "applies_to": {
     "box": [
      1001,
@@ -67,6 +83,8 @@
      1024
     ]
    },
+   "id": "middle-hall-partition",
+   "text": "A thick wall crosses the middle hall, open 12 px wide at door _7m2. The data has it, the game map does not. The hall's narrower waist beside it is in the data too.",
    "for": [
     "decorator",
     "reviewer"
@@ -76,8 +94,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "slab-ends",
-   "text": "The thin strips that stick out of the north, middle and south halls in the texture map and the walkable floor are ends of low slabs behind the wall. The hall walls run straight past them on purpose.",
    "applies_to": {
     "box": [
      708,
@@ -86,6 +102,8 @@
      1332
     ]
    },
+   "id": "slab-ends",
+   "text": "The thin strips that stick out of the north, middle and south halls in the texture map and the walkable floor are ends of low slabs behind the wall. The hall walls run straight past them on purpose.",
    "for": [
     "reviewer"
    ],
@@ -94,8 +112,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "red-cross",
-   "text": "The dark red cross in the middle of the east hall is a hollow to the eye, but the data has walkable floor across it. It is plain floor here, with no hole or pit. The game map does not draw it.",
    "applies_to": {
     "box": [
      1252,
@@ -104,6 +120,8 @@
      1016
     ]
    },
+   "id": "red-cross",
+   "text": "The dark red cross in the middle of the east hall is a hollow to the eye, but the data has walkable floor across it. It is plain floor here, with no hole or pit. The game map does not draw it.",
    "for": [
     "decorator",
     "reviewer"
@@ -113,27 +131,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "south-door-end",
-   "text": "The east hall's south corridor is open at door _pmh and runs on 32 px (F003, which takes the place of F001), to match the same doors on 275/5, 275/9 and 275/14. No floor lies behind the door on any map of the zone and the brief lists no exit or passage there, so it has no destination to name. The game map closes the end with a line.",
-   "applies_to": {
-    "box": [
-     1260,
-     1150,
-     1292,
-     1205
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "passage-ends",
-   "text": "Six passages listed in the brief are five ways: the two to 275/11 are one doorway. All are open and run on 32 px. The game map closes the ends of the west and east corridors and does not show the three doorways in the north and south walls of the halls. data-covered is no on those three, so that all five ways look alike.",
    "applies_to": {
     "box": [
      631,
@@ -142,6 +139,8 @@
      1368
     ]
    },
+   "id": "passage-ends",
+   "text": "Six passages listed in the brief are five ways: the two to 275/11 are one doorway. All are open and run on 32 px. The game map closes the ends of the west and east corridors and does not show the three doorways in the north and south walls of the halls. data-covered is no on those three, so that all five ways look alike.",
    "for": [
     "decorator",
     "reviewer"
@@ -151,8 +150,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "corridor-ramps",
-   "text": "Several corridors climb or fall by 5 to 10 yalms between the halls. They are ramps; I saw no flights of stairs in the 3D views I took.",
    "applies_to": {
     "box": [
      755,
@@ -161,12 +158,52 @@
      1173
     ]
    },
+   "id": "corridor-ramps",
+   "text": "Several corridors climb or fall by 5 to 10 yalms between the halls. They are ramps; I saw no flights of stairs in the 3D views I took.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "lift-shaft",
+   "applies_to": {
+    "box": [
+     1191,
+     1163,
+     1361,
+     1333
+    ]
+   },
+   "text": "By the remark lift-shaft-pit: the brown square south of the east hall is an open lift shaft nobody can walk on, drawn as a pit (wall-1). The corridor at door _pmh ends at its north edge, closed by that line on purpose, so F003 (open end) no longer holds and floor-11 is gone. The door has no opening. Put no lift, platform, name or arrow there. The game map draws no shaft.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-points",
+   "applies_to": {
+    "box": [
+     745,
+     717,
+     1103,
+     1331
+    ]
+   },
+   "text": "By the remark wall-blocks-in-halls: the shallow points in the middle of the hall walls (four in the north hall, two each in the south and middle halls) are solid piers. The game map draws straight walls there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -213,6 +250,22 @@
    },
    "outputs": {
     "drawing.svg": "5b9aa32ac953f10f19b19fef388662b8966072a8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1713734f1ccf0668c63f24c33e7917a05eb4b5a1",
+    "edges.geojson": "0083d68f74b279ed91d95d7d88cd88c2f95b6ca3",
+    "features.geojson": "d0632785f5672b40c0aff714302f5815e14f6f07",
+    "frame.json": "4c3d9bcf1b7414ee38f7fd5fbcfafdf034a547c4",
+    "trim.json": "21e55a6f45397b19bd0f7442f462c9943bf47951",
+    "walkable.geojson": "2f4020e588f634f8b3fa88ef87d665d4d636be02"
+   },
+   "outputs": {
+    "drawing.svg": "de74fbd3b8cb3fcd1c51aae6ce5b2235e803b35b"
    }
   }
  ]
