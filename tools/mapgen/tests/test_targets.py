@@ -69,16 +69,28 @@ class Targets(unittest.TestCase):
         icons = targets.Icons({'markers': ['layer:travel']}, REPO)
         shown = {k: icons.of(230, {'marker': k}) for k in ('homepoint_2', 'residential', 'auctionhouse', 'chest', 'zone_a')}
         self.assertEqual([k for k, v in shown.items() if v], ['homepoint_2', 'residential'])         # not a shop, a treasure or an ordinary exit
-        for (data, (x, y)), at in ((shown['homepoint_2'], (12, 34)), (shown['residential'], None)):   # no anchor: its middle
+        for (data, (x, y), _), at in ((shown['homepoint_2'], (12, 34)), (shown['residential'], None)):   # no anchor: its middle
             size = Image.open(io.BytesIO(data)).size
             self.assertEqual((round(x), round(y)), at or tuple(round(v / 2) for v in size))
         with self.assertRaisesRegex(SystemExit, 'no layer trvel; there are travel, shops'):
             targets.Icons({'markers': ['layer:trvel']}, REPO)
 
     def test_the_size_of_the_markers(self):
-        root = etree.fromstring(f'<svg {SVG}><g id="labels"/></svg>')
-        targets.add_markers(root, 33, [SimpleNamespace(doc={'marker': 'coffer'}, x=100, y=200)], targets.Icons(targets.load('bg-wiki'), REPO), 1)
-        self.assertEqual([root[0][0].get(k) for k in ('x', 'width')], ['97.00', '5.75'])
+        def drawn(size, *kinds):
+            root = etree.fromstring(f'<svg {SVG}><g id="labels"/></svg>')
+            icons = targets.Icons({'markers': ['coffer', 'layer:travel', 'layer:shops'], 'icon_size': size, 'icons': targets.load('bg-wiki')['icons']}, REPO)
+            targets.add_markers(root, 230, [SimpleNamespace(doc={'marker': k}, x=100, y=200) for k in kinds], icons)
+            return [[float(e.get(k)) for k in ('x', 'y', 'width', 'height')] for e in root[0]]
+        self.assertEqual(drawn(1, 'coffer')[0][::2], [97, 5.75])
+        big, small = (drawn({'layer:travel': 1.5, 'layer:shops': k}, 'homepoint_2', 'auctionhouse', 'coffer') for k in (1.5, 1))
+        self.assertEqual((small[0], small[2]), (big[0], big[2]))             # only the shops change; one without a size has 2
+        self.assertEqual(small[2][2], 11.5)
+        for (x, y, w, h), one in ((big[1], 1.5), (small[1], 1)):             # a sign keeps its middle on the place
+            self.assertAlmostEqual(x + w / 2, 100, delta=.01)
+            self.assertAlmostEqual(y + h / 2, 200, delta=.01)
+            self.assertAlmostEqual(w / one, small[1][2])
+        with self.assertRaisesRegex(SystemExit, 'icon_size has layer:shop, which is not in markers'):
+            drawn({'layer:shop': 1})
 
     def run_mg(self, *args):
         """What `mg <args>` wrote into a work root of its own: (its code, what it printed, {file: bytes})."""

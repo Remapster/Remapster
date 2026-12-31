@@ -2244,7 +2244,7 @@ Added 2026-12-30, decided by Akaden. `mg compose` draws the whole map into `map.
 | `output` | `addon`: the two files of section 41. `png`: one picture of 2048 px with 256 colours, 0.7 to 1.4 MB, transparent outside the torn edge. `dat`: the same in all its colours, and the game's map file made from it (section 57). Another kind is one more function in `targets.OUTPUTS` |
 | `leave_out` | what of the finished map it does without, by the names below |
 | `markers` | the kinds of markers drawn on the map, by their names in `markers.json` and the exits' files. `layer:travel` and `layer:shops` are all that the addon shows on that layer, with its pictures. None for the addon, which draws them itself |
-| `icon_size` | px of the 2048 px map for one of an icon, 2 without it |
+| `icon_size` | px of the 2048 px map for one of an icon, 2 without it. Or one size for each name in `markers`: `{"layer:shops": 1}` |
 | `icons` | pictures for kinds that the addon has none for, with the px that is on the place. The others come from the addon's own table, `addons/remapster2/data/markers.toml` |
 
 | name | in `map.svg` | section |
@@ -2278,7 +2278,7 @@ Added 2026-12-30, asked for by Akaden: our maps in the game's own map window, as
 
 **Not in git:** PNGs and DATs. A DAT has 272 bytes of the game's file around our picture: names, sizes and the corner.
 
-**The look** starts from the packs of 2022: the whole map with title, compass, letters and torn edge, and the addon's travel and shop markers at 1.5 px for one of an icon. Those packs also had a watermark at the bottom, which is not here. Akaden decided on 2026-12-30 that these markers stay, and that finished DATs may be published. The watermark and the torn edge are still open.
+**The look** starts from the packs of 2022: the whole map with title, compass, letters and torn edge, and the addon's travel and shop markers. Akaden decided on 2026-12-30: the travel markers have 1.5 px for one of an icon, and the shop signs 1 px, as at 1.5 they hid much of a town. The torn edge stays see-through. The watermark that those packs had at the bottom is gone. Finished DATs may be published.
 
 **Tested in the game** on 2026-12-30 in a copy of the client: 230/0, 100/0 (a palette in the game's own file) and 259/15. The map lies on the window to a tenth of a px, and its colours are those of the PNG at half brightness (correlation 0.99). At 29 places in the three zones the marker was at most 6 px of 2048 off. That is the game's rounding to 512 px: with its own files it puts the marker on the same spot of the screen, to one px.
 

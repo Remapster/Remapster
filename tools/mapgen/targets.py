@@ -67,6 +67,10 @@ class Icons:
     def __init__(self, target, repo):
         from tools.addon import kinds
         self.repo, self.kinds, self.own = repo, kinds.Kinds(repo), {}
+        size = target.get('icon_size', ICON_SIZE)
+        self.sizes = size if isinstance(size, dict) else dict.fromkeys(target['markers'], size)
+        if unknown := set(self.sizes) - set(target['markers']):
+            raise SystemExit(f'icon_size has {", ".join(sorted(unknown))}, which is not in markers')
         self.layers = {m[len(LAYER):] for m in target['markers'] if m.startswith(LAYER)}
         if unknown := self.layers - set(kinds.LAYERS):
             raise SystemExit(f'the addon has no layer {", ".join(sorted(unknown))}; there are {", ".join(kinds.LAYERS)}')
@@ -84,29 +88,29 @@ class Icons:
             return fh.read()
 
     def of(self, zone, doc):
-        """(its PNG, the px of it that is on the place) of a marker, or None when the target does not show it."""
+        """(its PNG, the px of it that is on the place, its `icon_size`) of a marker, or None when the target does not show it."""
         from tools.addon import kinds
         if doc['marker'] in self.own:
-            return self.own[doc['marker']]
+            return *self.own[doc['marker']], self.sizes.get(doc['marker'], ICON_SIZE)
         entry = self.kinds.find(zone, doc)[0] if self.layers else None
         if not entry or entry['layer'] not in self.layers:
             return None
         data = self.read(f'{kinds.ICONS}/{entry["icon"]}.png')
         w, h = Image.open(io.BytesIO(data)).size
         x, y = entry.get('anchor', (0.5, 0.5))
-        return data, (x * w, y * h)
+        return data, (x * w, y * h), self.sizes.get(LAYER + entry['layer'], ICON_SIZE)
 
 
-def add_markers(root, zone, markers, icons, size=ICON_SIZE):
+def add_markers(root, zone, markers, icons):
     """Lays the markers (tools.addon.rules.Placed) that have a picture over the drawing, under the names. Returns how many."""
     from lxml import etree
     from . import addon
-    k = size / 4                # map units for a px of an icon
     group = etree.Element(f'{V.SVG}g', id='markers')
     for m in markers:
         if not (icon := icons.of(zone, m.doc)):
             continue
-        data, (ax, ay) = icon
+        data, (ax, ay), size = icon
+        k = size / 4            # map units for a px of the icon
         w, h = Image.open(io.BytesIO(data)).size
         etree.SubElement(group, f'{V.SVG}image', x=f'{m.x - ax * k:.2f}', y=f'{m.y - ay * k:.2f}', width=f'{w * k:g}', height=f'{h * k:g}',
                          href='data:image/png;base64,' + base64.b64encode(data).decode())
@@ -157,7 +161,7 @@ def main(argv):
         root = etree.parse(path, etree.XMLParser(huge_tree=True)).getroot()
         at = addon.projection(root, path)
         addon.leave_out(root, target['leave_out'])
-        n = add_markers(root, at['zone'], atlas.maps[at['map']].markers, icons, target.get('icon_size', ICON_SIZE))
+        n = add_markers(root, at['zone'], atlas.maps[at['map']].markers, icons)
         data = OUTPUTS[target['output']](root, repo)
         out = os.path.join(folder, f'{at["zone"]}-{at["map_id"]}.png')
         atomic_write(out, data)
