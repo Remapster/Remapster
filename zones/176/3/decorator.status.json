@@ -69,6 +69,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "513ea7b91abd133fe7881de699a6daaf03dfaba0",
+    "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+    "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+    "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+    "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+    "walkable.geojson": "76e8e7213a15b61961fcc6c37bab731ab3359f6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -82,7 +100,7 @@
      1313
     ]
    },
-   "text": "Six ponds, on purpose (hollows-with-water, W-12, S-03): D-9, E-9, F-9, I-6, J-9 and the small pool in D-10. Each is filled with rm-f-pond exactly up to the cartographer's closed line (wall-10, wall-21 to wall-25), which is its edge, so the decor adds no edge of its own. The game map tints only the one in D-9, and neither the texture nor the 3D view shows the water: the floor data decides. This takes back the older handoff west-pool-dry and finding F005. The dark ground east of the pond in D-9 stays floor, as the cartographer's west-shelf says.",
+   "text": "Seven pond fills, on purpose (hollows-with-water, W-12, S-03): two in D-9, E-9, F-9, I-6, J-9 and the small pool in D-10. Each is filled with rm-f-pond exactly up to the cartographer's closed line (wall-10, wall-21 to wall-26), which is its edge, so the decor adds no edge of its own. The game map tints only the deep hollow in D-9, and neither the texture nor the 3D view shows the water: the floor data decides. This takes back the older handoff west-pool-dry and finding F005. In D-9 the full wall wall-10 stands between the two waters: the shallow bed on the east (wall-26, F006, west-bed) and the deep hollow, where an unseen wall runs.",
    "for": [
     "reviewer"
    ],
@@ -194,6 +212,23 @@
    },
    "outputs": {
     "decor.svg": "880ae9ae70d1179bbf2d80f10ee967eef614c908",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "513ea7b91abd133fe7881de699a6daaf03dfaba0",
+    "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+    "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+    "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+    "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+    "walkable.geojson": "76e8e7213a15b61961fcc6c37bab731ab3359f6a"
+   },
+   "outputs": {
+    "decor.svg": "9d87e94f1f9d9131d3637228d726620cbee8cdb5",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
