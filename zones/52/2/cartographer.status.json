@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "b713a462f43b4fe0f81a1531c6e826de89446351",
+    "edges.geojson": "a0d6b74fc3f9b5afb171d7e4f902b5d5433dfa00",
+    "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+    "frame.json": "91730fc8dcf1aeb3f12bab83c32f7e06421dbd70",
+    "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+    "walkable.geojson": "2e2ac7fb3086027e52b790552492a968e0cc6d0d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "high-ground-left-out",
-   "text": "The data counts the wooded high ground round both valleys as floor. It is left out on purpose: the walkable data has a closed barrier along most of the valley edge, and it follows the game map. Between (1064, 1212) and (1114, 1230) the data has no barrier, and the wall there follows the game map only.",
    "applies_to": {
     "box": [
      928,
@@ -33,6 +49,8 @@
      1408
     ]
    },
+   "id": "high-ground-left-out",
+   "text": "The data counts the wooded high ground round both valleys as floor. It is left out on purpose: the walkable data has a closed barrier along most of the valley edge, and it follows the game map. Between (1064, 1212) and (1114, 1230) the data has no barrier, and the wall there follows the game map only.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +60,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "coast-source",
-   "text": "The coast has no geometry in the data; it follows the ink line of the game map. The sea lies west and north of wall-4, south of wall-5 and round wall-1, wall-2 and wall-3. The open coast ends at (1856, 301), (1932, 1485), (860, 1945) and (1062, 1962) are where the game map lets the line fade out.",
    "applies_to": {
     "box": [
      160,
@@ -52,6 +68,8 @@
      1965
     ]
    },
+   "id": "coast-source",
+   "text": "The coast has no geometry in the data; it follows the ink line of the game map. The sea lies west and north of wall-4, south of wall-5 and round wall-1, wall-2 and wall-3. The open coast ends at (1856, 301), (1932, 1485), (860, 1945) and (1062, 1962) are where the game map lets the line fade out.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "islet-coast-moved",
-   "text": "Known difference from the game map: the east coast of Tandjana Islet is moved out by up to about 60 px beside the Alzadaal exit and about 25 px beside the Mamook exit. On the game map line both tunnels would run out over the sea before or just past their exits.",
    "applies_to": {
     "box": [
      836,
@@ -71,6 +87,8 @@
      880
     ]
    },
+   "id": "islet-coast-moved",
+   "text": "Known difference from the game map: the east coast of Tandjana Islet is moved out by up to about 60 px beside the Alzadaal exit and about 25 px beside the Mamook exit. On the game map line both tunnels would run out over the sea before or just past their exits.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +98,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "islet-ledge",
-   "text": "ledge-t1ce37 is a drop of about 2 yalms, the east side higher; the game map does not draw it. The walkable data does not join the two sides. People can perhaps jump down from east to west, but this is not proved: check before placing a red arrow (E-09).",
    "applies_to": {
     "box": [
      784,
@@ -90,17 +106,17 @@
      792
     ]
    },
+   "id": "islet-ledge",
+   "text": "ledge-t1ce37 is a drop of about 2 yalms, the east side higher; the game map does not draw it. stops.geojson has it as a drop down to the west with no way back up. That comes from the simulated walker, not from a try in the game.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "islet-apart",
-   "text": "Islet and mainland are not joined on this map, and the ledge parts the Halvung side of the islet from its east side. So svgq reach names exits z1ga, z1ge and z1gi; that is no mistake.",
    "applies_to": {
     "box": [
      676,
@@ -109,17 +125,17 @@
      840
     ]
    },
+   "id": "islet-apart",
    "meant": true,
+   "text": "Islet and mainland are not joined on this map. Two ledges part the islet: ledge-t1ce37 and ledge-38 (remark drop-f6). On both, people only get down from east to west, so svgq reach names exits z1ga, z1ge and z1gi and the ground between the ledges; that is no mistake.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "islet-pool",
-   "text": "The bare spot in the floor is a hollow with steep rock on its south side. The data has water there at about 11 yalms over a bed at about 5; the game map draws an outlined shape with no clear water colour. The floor is cut out for a pool; its north shore has no line yet and is yours.",
    "applies_to": {
     "box": [
      740,
@@ -128,6 +144,8 @@
      795
     ]
    },
+   "id": "islet-pool",
+   "text": "The bare spot in the floor is a hollow with steep rock on its south side. The data has water there at about 11 yalms over a bed at about 5; the game map draws an outlined shape with no clear water colour. The floor is cut out for a pool; its north shore has no line yet and is yours.",
    "for": [
     "decorator"
    ],
@@ -136,8 +154,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "islet-west-edge",
-   "text": "The south-west edge of the islet floor follows the game map. The data has flat ground going on past it to the west and south, but no path reaches it, so nothing shows where people are stopped.",
    "applies_to": {
     "box": [
      680,
@@ -146,6 +162,8 @@
      800
     ]
    },
+   "id": "islet-west-edge",
+   "text": "The south-west edge of the islet floor follows the game map. The data has flat ground going on past it to the west and south, but no path reaches it, so nothing shows where people are stopped.",
    "for": [
     "reviewer"
    ],
@@ -154,8 +172,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "camp-tents",
-   "text": "Two round tents with steps stand on the floor here, at (1015, 1325) and (1008, 1334). They are left as plain floor; a landmark would help. The wall runs a little outside the game map line so that they stand inside.",
    "applies_to": {
     "box": [
      998,
@@ -164,6 +180,8 @@
      1342
     ]
    },
+   "id": "camp-tents",
+   "text": "Two round tents with steps stand on the floor here, at (1015, 1325) and (1008, 1334). They are left as plain floor; a landmark would help. The wall runs a little outside the game map line so that they stand inside.",
    "for": [
     "decorator",
     "reviewer"
@@ -173,8 +191,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-tunnel-end",
-   "text": "This covered way has a door (_1g2) but no exit in the data, and the game map does not draw it. It is drawn to where its floor ends; where it leads is not known.",
    "applies_to": {
     "box": [
      1034,
@@ -183,6 +199,8 @@
      1429
     ]
    },
+   "id": "south-tunnel-end",
+   "text": "This covered way has a door (_1g2) but no exit in the data, and the game map does not draw it. It is drawn to where its floor ends; where it leads is not known.",
    "for": [
     "decorator",
     "reviewer"
@@ -192,8 +210,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "doors-narrow",
-   "text": "svgq doors names _1g4 and _1g2: the ways there are as wide as the tunnel floor, about 6 px, though the door boxes are 12 px. _1g1 lies across the open way south, which has no line across.",
    "applies_to": {
     "box": [
      810,
@@ -202,12 +218,52 @@
      1376
     ]
    },
+   "id": "doors-narrow",
+   "text": "svgq doors names _1g4 and _1g2: the ways there are as wide as the tunnel floor, about 6 px, though the door boxes are 12 px. _1g1 lies across the open way south, which has no line across.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "islet-ledge-west",
+   "text": "New: ledge-38, drawn for remark drop-f6, from wall-7 to wall-10 with no gap. The ground falls by 2 to 3.5 yalms from east to west; tried in the game: people drop down and never get back up. The game map does not draw it. It needs a red one-way arrow (E-09), tail on the east side, head on the west side.",
+   "applies_to": {
+    "box": [
+     708,
+     710,
+     738,
+     762
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bare-islets-pale",
+   "text": "wall-1 and wall-3, the coasts of the two bare islets, are paler on purpose (data-unreached, remark bare-islets-paler, S-02). All other coast stays at full strength.",
+   "applies_to": {
+    "box": [
+     168,
+     477,
+     1382,
+     743
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -224,6 +280,22 @@
    },
    "outputs": {
     "drawing.svg": "f811e07f53dee9c6a4b5eb6f674d0aad44ff0206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "b713a462f43b4fe0f81a1531c6e826de89446351",
+    "edges.geojson": "a0d6b74fc3f9b5afb171d7e4f902b5d5433dfa00",
+    "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+    "frame.json": "91730fc8dcf1aeb3f12bab83c32f7e06421dbd70",
+    "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+    "walkable.geojson": "2e2ac7fb3086027e52b790552492a968e0cc6d0d"
+   },
+   "outputs": {
+    "drawing.svg": "cc6e44a7d080bf8d7da6d9f87df4bb4b06d0a35f"
    }
   }
  ]
