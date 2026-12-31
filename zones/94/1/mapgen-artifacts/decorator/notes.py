@@ -1,34 +1,25 @@
 import json
+json.dump([{"id":"F011","reply":"fixed","text":"The link is now two shapes. culinarians-link has only the paper fill; I moved its west end by about 3 px, under the west house, so that no water shows between them. culinarians-link-sides has the two long sides and nothing along the houses. Each side is a closed path that runs there and back: compose moves the open ends of a line onto the middle of the house's outline, and there the corners came out dark again. At zoom 16 there is one evenly pale line on each shared side and no dark corner. Both have data-unreached; the two houses are unchanged.","changed":["culinarians-link","culinarians-link-sides"]}],open('out/replies.json','w'),indent=2)
 p='out/handoff.json'; h=json.load(open(p))
 for e in h:
-    if e['id']=='guild-link':
-        e['id']='guild-houses-unreached'; e['applies_to']['box']=[536,1032,660,1138]
-        e['text']="The two houses of the Culinarians' Guild and the small link between them have the pale lines of a part nobody reaches, as the remark guild-houses-unreached asks. The game map draws walkways from the deck to both houses; they are left out on purpose, as the zone has none. The link is only on the game map."
-    elif e['id']=='river-name-place':
-        e['id']='river-name-on-water'; e['applies_to']['box']=[1240,1265,1500,1820]
-        e['text']="The name Blacktea River lies on the river at (1281, 1355), turned by 94 degrees, on one line, as the remark river-name-on-water asks. That goes before the place in water-names.json and answers F008."
-    elif e['id']=='east-gate-closed':
-        e['text']=e['text'].split(' wall-107 stands at x 1408')[0]+" The posts now stand at x 1408, in one line with wall-107 (F010). wall-107 is 3 px wide (rm-s-wall_built) and the posts 2.5 px (rm-s-building), so at zoom 12 the middle is wider by about 0.25 px on each side."
-h.append({"id":"water-pond-colour","for":["reviewer"],"text":"All three waters, the river too, have the greener rm-f-pond on purpose: the remark pond-green-water asks for it and goes before S-03."})
+    if e['id']=='guild-houses-unreached':
+        e['text']+=" Since F011 the link is a paper fill (culinarians-link) and its two long sides (culinarians-link-sides). Each side is a closed path that runs there and back on purpose: compose pulls open ends onto the houses' outlines, which makes dark corners."
+h.append({"id":"blacktea-south-end-open","for":["reviewer"],"applies_to":{"box":[1290,1500,1385,1605]},"text":"The south end of the Blacktea River is open on purpose, as the remark blacktea-south-end-open asks: the line at y 1587 (bank.blacktea-end) and the rounded end of the water are gone. The water stops at the edge of the data, y 1568, between the ends of the cartographer's two banks, and compose fades it out there. The remark is newer than F006, which asked for the closed end, and goes before it."})
 json.dump(h,open(p,'w'),indent=2,ensure_ascii=False)
-json.dump([{"id":"F010","reply":"fixed","text":"The two posts now run from (1408, 1102) to (1408, 1117) and from (1408, 1127) to (1408, 1141), and share their end points with wall-107. The sideways jog is gone; the towers are unchanged. At zoom 12 the middle piece is still wider by about 0.25 px on each side, as wall-107 is a wall of 3 px and the posts are landmark lines of 2.5 px. I left that, as the decorator uses no wall classes.","changed":["east-gate-posts"]}],open('out/replies.json','w'),indent=2)
-r=open('out/report.md').read()
-i=r.index('## Drawn')
-new="""# Decorator, map 94/1, regeneration run, r0
+r=open('out/report.md').read(); i=r.index('## Drawn')
+r="""# Decorator, map 94/1, regeneration run of 2026-12-31, r0
 
-Three remarks, all done as written:
-- pond-green-water: the west lake, the north-east lake and the Blacktea River have the greener colour of ponds. Shapes and edges are unchanged.
-- river-name-on-water: Blacktea River lies on the river at (1281, 1355), turned by 94 degrees, on one line. It keeps clear of both banks. This also answers F008.
-- guild-houses-unreached: both houses of the Culinarians' Guild have paler lines, like the link between them. No walkway is drawn.
+Changed in this round:
+- F011, fixed: the link between the two houses of the Culinarians' Guild has lines only on its two long sides. Each side it shares with a house shows one pale line, with no dark corners.
+- blacktea-south-end-open (the cartographer's remark, handed on to me): the line that closed the Blacktea River at y 1587 is gone. The two banks end apart and the water fades out between them.
 
-One finding:
-- F010, fixed: the posts of the gate over the road east stand at x 1408, in one line with wall-107. The towers are unchanged.
+My three remarks were carried out in the last run. I looked at them again, and they still hold:
+- pond-green-water: all three waters have the greener colour of ponds.
+- river-name-on-water: Blacktea River lies on the river at (1281, 1355), turned by 94 degrees, on one line.
+- guild-houses-unreached: both houses and the link have paler lines. No walkway is drawn.
 
-All other shapes and labels are as they were.
+All other shapes and all labels are as they were.
 
-"""
-r=new+r[i:]
-r=r.replace("Blacktea River stands where water-names.json puts it.","Blacktea River lies on the river.")
-L=[l for l in r.split('\n') if not l.startswith('- Blacktea River: its name keeps')]
-L=["- Gate over the road east: wall-107 is 3 px wide and the posts 2.5 px. Close up, the middle is wider by about 0.25 px on each side; at normal size it does not show." if l.startswith('- Gate over the road east: wall-107 stands') else l for l in L]
-open('out/report.md','w').write('\n'.join(L))
+"""+r[i:]
+r=r.rstrip('\n')+"\n- Blacktea River: it now ends at y 1568, where this map's data stops. The game map draws it further south, to about y 1700. I did not see 94/2, so whether both maps end the river alike is not checked.\n"
+open('out/report.md','w').write(r)
