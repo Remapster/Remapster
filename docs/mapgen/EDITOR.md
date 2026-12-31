@@ -6,12 +6,13 @@
 |---|---|
 | `tools/mapgen/edit.py` | the command, the server, its guard, the compose jobs, the lists |
 | `tools/mapgen/editdoc.py` | a map's files as one state, and back; drafts; bringing a draft onto changed files. No HTTP in it |
+| `tools/mapgen/editmarkers.py` | the shop and travel markers: `zones/<zone>/markers.json`, one file for all maps of a zone |
 | `tools/mapgen/editwork.py` | who changed which map, and whether it was composed since. No HTTP in it |
 | `tools/mapgen/editpic.py` | the pictures of the map without what is edited live, and the drawing of one label, title or compass, with compose's own code |
 | `tools/mapgen/edit.html` | the page: one file, plain JavaScript |
 | `tools/mapgen/byhand.py` | the marks of what a person edited or removed, and how the agents' tools keep them |
 
-Positions and sizes are px of the 2048 px map everywhere between server and page.
+Positions and sizes are px of the 2048 px map everywhere between server and page, but for the places of the markers ("Markers").
 
 ## What a map's files get
 
@@ -58,7 +59,7 @@ What the page edits, what a draft holds, and what is saved:
 - `labels`: the entries of labels.json, in its order, with their extra fields. After them come the exit labels that compose would draw by itself, each with `"_from": "exits"`. The page takes `_from` off an entry when it changes it. The server drops the others on save.
 - `label.text` may be an object (`{"key": "zone.name", ...}`). `drawn[id].text` is what it says. An edit replaces it by a string.
 - `title`, `compass`, `signs`: `by_hand` of the three files, `{}` when nothing is set. Absent when the map has no such file. A rebase takes each sign for itself, and the box; in `both` they are `signs.<id>` and `signs.box`.
-- Later parts add keys of their own: `remarks` (part 2), `decor` (part 3). The server and the page pass on what they do not know.
+- Later parts add keys of their own: `remarks` (part 2), `decor` (part 3), `markers` ("Markers"). The server and the page pass on what they do not know.
 
 A new label gets the id `<type>.<slug of its text>`, with `-2`, `-3` when that is taken. Its `note` is `by hand`.
 
@@ -108,6 +109,7 @@ The page's Content-Security-Policy runs its own `<script>` alone: no `onclick=` 
  "generated": {"title": {"at": [1024, 80], "size": 1, "title": "..."}, "compass": {"at": [1728, 1728], "size": 1}},
  "pics": {"stamp": "ab12", "size": 4096, "below": "<url>", "below_large": "<url>", "grid": "<url>", "edge": "<url>" or null,
           "paper": {"dark": "<url>", "light": "<url>"} or null, "whole": "<url>", "css": "<tokens.css of the map's theme>", "glow": {"label": Glow, "paper": Glow, "arrow": Glow}, "line_fade": 0.5},
+ "markers": {"frame": {"s": 0.8, "x": -288, "y": -272}, "markers": {"<id>": Marker}, "fixed": [Marker]} or null,
  "problems": ["<a sentence>"]}
 ```
 
@@ -127,7 +129,7 @@ The page's Content-Security-Policy runs its own `<script>` alone: no `onclick=` 
 
 ## The layers of the page
 
-From below: `below` (all under the labels), the glow, leaders and texts (one inline SVG, viewBox 0 0 512 512, with tokens.css and the three fonts of `addons/remapster2/themes/paper/paper/fonts/`), signs and their box, title and compass, `grid` (`mix-blend-mode: multiply`; the page cuts the box of the signs out of it), `paper.dark` (multiply), `paper.light` (color-dodge), `edge` (no blend mode). Handles lie over all of it, in an SVG of screen px. `below` has no paper round the labels: the page draws it as it draws the glow. It shows where trees made way for labels when the map was last composed; that is right again after the next compose.
+From below: `below` (all under the labels), the markers, the glow, leaders and texts (one inline SVG, viewBox 0 0 512 512, with tokens.css and the three fonts of `addons/remapster2/themes/paper/paper/fonts/`), signs and their box, title and compass, the nation's banner (`paintBanners`, from the items of decor.svg, in both modes; only its glow is in `below`), `grid` (`mix-blend-mode: multiply`; the page cuts the box of the signs out of it), `paper.dark` (multiply), `paper.light` (color-dodge), `edge` (no blend mode). Handles lie over all of it, in an SVG of screen px. `below` has no paper round the labels: the page draws it as it draws the glow. It shows where trees made way for labels when the map was last composed; that is right again after the next compose.
 
 - **The pictures** are made when they are asked for: `editpic.pics` names them at once, and `GET /pic/...` answers with `editpic.path(bundle, stamp, name)`, which makes the picture first where it is missing. So the page asks for all it needs and shows each as it comes: `below` (2048 px, 0.1 to 1 s), and then `below_large` (`size` px, 0.5 to 2.5 s) over it or in its place. `whole` takes 2 to 3 s and is asked for only to compare. The server asks for the old map's `whole` before a compose, since a picture of an older map is no longer made after it. `editpic` gives the paper as a file of the repository (`assets/paper/default-dark.jpg`), for `/asset/`.
 - **Colours**: a map with a theme ([S], Dynamis, Abyssea) has its own. `pics.css` is tokens.css in them, and Drawn's SVG has them too. The page takes the css of the tab that is shown, in place of the one of `/api/start`.
@@ -140,7 +142,7 @@ From below: `below` (all under the labels), the glow, leaders and texts (one inl
 
 ## Whose changes
 
-Work is `{"Spalose": {"104/0": "saved"}}`: for each name the maps that this person changed, each `saved`, `composed` or `remarks` (nothing but remarks, which need no compose). The list of maps filters by it. The page sends the name of "Who are you?" as `who` with a save. It is in the browser's localStorage as `edit.by`, the same one that remarks take. A save without it is not counted for anybody.
+Work is `{"Spalose": {"104/0": "saved"}}`: for each name the maps that this person changed, each `saved`, `composed`, `remarks` (nothing but remarks) or `markers` (nothing but markers, or both). The last two need no compose. The list of maps filters by it. The page sends the name of "Who are you?" as `who` with a save. It is in the browser's localStorage as `edit.by`, the same one that remarks take. A save without it is not counted for anybody.
 
 - **Why a file of its own.** `by_hand` has no name, a commit has the name of whoever sent it, and one pull request can hold the work of both editors. So the server keeps it in `work.json`, on this computer, from the first save with a name on.
 - **Work from before.** The page sends the name with `POST /api/who` when somebody says it, and when it opens and knows it already. While `work.json` has no name at all, the server then counts the files that are not committed as that person's, against the last commit. A map is `composed` if its map.svg is not committed either and is no older than the change, by the times of the files. If an uncommitted remark is new and by somebody else, two people worked here, and nobody gets any of it. The name is in `work.json` after that, so this happens once. If the wrong person said it first, delete `work.json` and reload the page as the right one: what is not committed is counted anew, the rest is lost. Work that was committed before stays unknown.
@@ -149,6 +151,19 @@ Work is `{"Spalose": {"104/0": "saved"}}`: for each name the maps that this pers
 - **Git is asked once** for all maps, with `cat-file --batch-check` and `GIT_NO_LAZY_FETCH=1`: a clone with `--filter=blob:none` would otherwise fetch each blob it lacks from GitHub.
 
 The page keeps the filter as `edit.filter` and the list for the next map as `edit.queue`, both in localStorage. The queue is what the list showed when maps were last opened from it. If a search left only one map, the queue is the filter without the search.
+
+## Markers
+
+`tools/mapgen/editmarkers.py`. The page shows the shop and travel markers where and as large as the target `dat` draws them, and moves those of `markers.json`. What shows and how large is `assets/targets/dat.json` and `targets.add_markers`, read each time a map is opened.
+
+- **In the state**: `"markers": {"<id>": [x, y]}`, all of the map's markers that have a place, also those that do not show, in the game's coordinates as the file has them. So a marker that nobody moved is never worked out anew. The page turns them into px and back with `frame`: `px = 4 * (s * x - frame.x), 4 * (-s * y - frame.y)`. A moved one gets three decimals, less than 0.01 px.
+- **The id** is the kind, and `#2`, `#3` for more of a kind on the map, in the order of the file. The file itself has none.
+- **Marker**: `{"href": "data:...", "box": [x0, y0, x1, y1], "name": "Item Shop", "layer": "shops", "also": ["138/1"]}`. `box` is in px from the place. `fixed` are ways to other maps, from `exits.json`, with their place in px as `at`. They show and do not move: exits decide on labels and signs too.
+- **The save** changes the numbers of `x` and `y` in the text of the file, nothing else, also no `position` or `z`. It refuses a place off the map.
+- **One file, several maps**: `base.files["markers.json"]` is the hash of this map's entries alone, so a save of another floor is no change here. Saves take turns. A draft from before the editor had markers does not count as behind for lack of that hash.
+- **`also`**: the maps that have the marker too. An alternate or its original with the same kind at the same place has an entry of its own, which moves along, in the file of its zone. A map that shows this one's drawing (`part_of`) has no entry of its own.
+- **A rebase** takes each marker for itself; in `both` it is `markers.<id>`. Where markers of a kind came or went meanwhile, nobody can say which one was moved: those stay as the file has them, and are named as `markers.lost.<id>`.
+- compose reads no marker of this file, so a map with nothing else changed needs none.
 
 ## Part 2: remarks
 

@@ -11,7 +11,7 @@ The page of `mg edit` (docs/mapgen/EDITOR.md is the interface with the server). 
   tabs, store          a tab is one open map; its state is immutable, so undo is a list of states; drafts, saving, composing
   drawn                what the server drew of each entry: the page never works out a label's look
   view                 zoom and pan; the layers of the map; the handles over them
-  kinds                what can be selected: label, title, compass, sign, legend (the box of the signs). A new kind is one more entry of KINDS with the same functions
+  kinds                what can be selected: label, title, compass, sign, legend (the box of the signs), marker (shops and travel). A new kind is one more entry of KINDS with the same functions
   tools                pointer, keys, typing on the map
   remarks              KINDS.remark, its tools and its panel
   shapes               KINDS.item, stencils and shapes, in a mode of their own: how they are read and written, drawn, reshaped and added
@@ -244,6 +244,7 @@ const ICONS = {
   remark: 'M12 21l-5-7.500a6.500 6.500 0 1110 0zM12 7v5M9.500 9.500h5', eye: 'M3 12q9-13 18 0-9 13-18 0zM9.500 12a2.500 2.500 0 105 0 2.500 2.500 0 10-5 0', shut: 'M3 12q9-13 18 0-9 13-18 0zM5 20L19 4',
   toback: 'M5 20h14M12 4v11M8 11l4 4 4-4', back: 'M12 5v13M8 14l4 4 4-4', fore: 'M12 19V6M8 10l4-4 4 4', tofront: 'M5 4h14M12 20V9M8 13l4-4 4 4',
   stencil: 'M12 3l6 9h-4l4 5H6l4-5H6zM12 17v4', pen: 'M6 18l3-10 8-3 2 2-3 8-10 3zM6 18l6-6', point: 'M5 19L19 5M10 5h9v9', round: 'M5 12a7 7 0 1014 0 7 7 0 10-14 0', box: 'M5 6h14v12H5z', free: 'M4 16c3-9 6-9 6-3s3 6 5 0 3-6 5-6',
+  marker: 'M4 10l2-5h12l2 5M5 10v9h14v-9M4 10h16M10 19v-5h4v5',
   none: 'M4 12h16', dot: 'M9 12h11M5.500 12a1.500 1.500 0 103 0 1.500 1.500 0 10-3 0', ring: 'M10 12h10M4 12a3 3 0 106 0 3 3 0 10-6 0', square: 'M9 12h11M4 9.500h5v5H4z', arrow: 'M4 12h16M10 7l-6 5 6 5',
 };
 function icon(name) {
@@ -329,8 +330,9 @@ function step(t, from, to) {                             // undo and redo
   t[to].push({ state: t.state, sel: t.sel, node: t.node });
   const was = t.state, mode = t.mode;
   t.state = s.state; t.node = null; t.merge = null;
+  if (!marks && !same(was.markers, s.state.markers)) setMarks(true);
   if (!same(shapesOf(was), shapesOf(s.state))) t.mode = 'shapes';                      // where one sees what came back
-  else if (['labels', 'removed', 'glow', ...HANDS].some(k => !same(was[k], s.state[k]))) t.mode = 'labels';
+  else if (['labels', 'removed', 'glow', 'markers', ...HANDS].some(k => !same(was[k], s.state[k]))) t.mode = 'labels';
   t.sel = s.sel.filter(k => exists(t, k) && ORDER[t.mode].includes(splitKey(k)[0]));
   if (t === tab && t.mode !== mode && tool !== 'select') setTool('select');
   changed(t);
@@ -482,7 +484,7 @@ async function load(t) {
     for (const p of doc.problems || []) note(`${shortName(mapOf(t.map))}: ${p}`, { bad: true });
     if (doc.draft) {
       const state = { ...doc.draft.state };
-      for (const k of ['remarks', 'decor', 'glow']) if (!(k in state) && k in doc.base.state && !doc.behind.length) state[k] = doc.base.state[k];      // of an editor that did not know them
+      for (const k of ['remarks', 'decor', 'glow', 'markers']) if (!(k in state) && k in doc.base.state && !doc.behind.length) state[k] = doc.base.state[k];      // of an editor that did not know them
       t.state = intern(state, doc.base.state); t.kept = new Date();
       t.over = doc.draft.rev; t.hasDraft = true;
       t.dirty = !same(t.state, t.base.state);
@@ -519,7 +521,7 @@ async function behind(t, files) {
   return false;
 }
 const kindName = k => START.stencils.find(s => s.kind === k)?.kind_name || START.styles.find(s => labelKind(s) === k)?.name || k;
-const nameOf = (t, id) => { const e = t.state.labels.find(e => e.id === id); return e ? said(t, e).replace(/\n/g, ' ') || id : id.startsWith('glow.') ? `The glow of all of a kind: ${kindName(id.slice(5))}` : ONE_NAME[id] || (id.startsWith('signs.') ? signName(t, id.slice(6)) : remark(t, id) ? `Remark ${numberOf(t, id)}: ${remark(t, id).text.slice(0, 60)}` : item(t, id) ? `A shape: ${itemName(item(t, id))}` : id); };
+const nameOf = (t, id) => { const e = t.state.labels.find(e => e.id === id); return e ? said(t, e).replace(/\n/g, ' ') || id : id.startsWith('glow.') ? `The glow of all of a kind: ${kindName(id.slice(5))}` : ONE_NAME[id] || (id.startsWith('markers.lost.') ? `${markerName(t, id.slice(13))}: there are more or fewer of these now, so they stand as the file has them. Move yours again` : id.startsWith('markers.') ? markerName(t, id.slice(8)) : id.startsWith('signs.') ? signName(t, id.slice(6)) : remark(t, id) ? `Remark ${numberOf(t, id)}: ${remark(t, id).text.slice(0, 60)}` : item(t, id) ? `A shape: ${itemName(item(t, id))}` : id); };
 
 function finish(t) {                                     // what is being typed, on the map or in a field, counts
   endTyping();
@@ -541,7 +543,7 @@ async function save(t, compose) {
     await writer();
     if (t.saving || t.job || !tabs.includes(t)) return;
   }
-  const held = heldBack(t), wrote = withoutHeld(t, whole(t), held), only = onlyRemarks(t);
+  const held = heldBack(t), wrote = withoutHeld(t, whole(t), held), only = undrawn(t);
   missing?.remove(); missing = null;
   if (held.length && !compose && same(wrote, t.base.state)) return sayMissing(t, held, true);
   t.saving = compose ? 'Saving and composing' : 'Saving'; paintTabs();
@@ -557,7 +559,7 @@ async function save(t, compose) {
     if (t.dirty) changed(t); else aside.drop(t.map);
     sayMissing(t, held);
     if (r.job) { t.compare = false; watch(t, r.job); }
-    else note(`${shortName(mapOf(t.map))} is saved. ${only ? 'Remarks are not in the picture of the map, so there is nothing to compose.' : 'The picture of the map is made by Save and compose.'}${t.pen ? '\n' + tooFew(t) : ''}`, { good: true });
+    else note(`${shortName(mapOf(t.map))} is saved. ${only ? 'Remarks and markers are not in the picture of the map, so there is nothing to compose.' : 'The picture of the map is made by Save and compose.'}${t.pen ? '\n' + tooFew(t) : ''}`, { good: true });
     if (t.dirty) await keepDraft(t);
     lists();
   } catch (e) {
@@ -711,7 +713,7 @@ function paintTabs() {                                   // built anew only when
   const next = tab && nextOf(tab), to = next && mapOf(next);
   $('next').disabled = !tab; $('next').textContent = to ? `Next: ${tabName(to)}` : tab ? 'End of the list' : 'Next map';
   $('next').title = to ? `Open the next map of the list: ${to.name}${to.line ? ', ' + to.line : ''} (G)` : 'The list you last opened a map from has no more maps';
-  const only = onlyRemarks(tab);                         // they are not in the picture, so there is nothing to compose
+  const only = undrawn(tab);                             // they are not in the picture, so there is nothing to compose
   $('save').className = only ? 'main' : 'line'; $('compose').className = only ? 'line' : 'main';
   paintStatus();
 }
@@ -830,10 +832,11 @@ function picture(url, blend) {
 // A stage holds the layers of EDITOR.md, from below, for the pictures `pics`. `hold` has them while they are not on the page. It is shown once
 // `ready`: until its pictures have come, the tab shows the stage that it had, so that nobody sees a map without its land.
 function buildStage(t) {
-  const p = t.doc.pics, s = { pics: p, ready: false, hold: h('div'), own: false, below: picture(p.below), under: layer('svg', 'under', `<defs></defs><g></g><g></g><g></g>`), glow: layer('svg', 'glow', '<g></g>'), tints: layer('svg', 'tints', '<g></g>'), over: layer('svg', 'texts', '<g></g><g></g><g></g>'), grid: picture(p.grid, 'multiply'), nodes: new Map(), order: '' };
+  const p = t.doc.pics, s = { pics: p, ready: false, hold: h('div'), own: false, below: picture(p.below), under: layer('svg', 'under', `<defs></defs><g></g><g></g><g></g>`), glow: layer('svg', 'glow', '<g></g>'), tints: layer('svg', 'tints', '<g></g>'), banners: pxLayer('items'), over: layer('svg', 'texts', '<g></g><g></g><g></g>'), grid: picture(p.grid, 'multiply'), nodes: new Map(), order: '' };
   s.glow.style.mixBlendMode = 'screen';
   s.groups = { paper: s.under.children[1], lines: s.under.children[2], tinted: s.under.children[3], glow: s.glow.children[0], own: s.tints.children[0], text: s.over.children[0], signs: s.over.children[1], ones: s.over.children[2] };
-  s.hold.append(s.below, s.under, s.glow, s.tints, s.over, s.grid);
+  s.marks = layer('svg', 'marks');                         // the names lie over them
+  s.hold.append(s.below, s.marks, s.under, s.glow, s.tints, s.over, s.banners, s.grid);
   if (p.paper) s.hold.append(picture(p.paper.dark, 'multiply'), picture(p.paper.light, 'color-dodge'));
   if (p.edge) s.hold.append(picture(p.edge));
   if (ownShapes(t)) shapeLayers(t, s);
@@ -946,7 +949,7 @@ function paintLabels(t) {
     n.text.style.visibility = typing ? 'hidden' : ''; n.glow.style.visibility = typing ? 'hidden' : '';
     n.lines.style.visibility = got.d.leader && !e.leader ? 'hidden' : '';
   }
-  paintSigns(t);
+  paintSigns(t); paintMarkers(t);
   for (const k of ONES) {                                // title and compass
     const v = t.state[k], d = v && drawn.get(v), last = t.shown[k];
     if (d) t.shown[k] = { v, d };
@@ -988,6 +991,24 @@ function paintSigns(t) {                                 // the brackets with th
   }
   const b = all?.box && signGeom(t, 'box').box, hole = b ? `path(evenodd, "M0 0H${SIDE}V${SIDE}H0Z M${b[0]} ${b[1]}H${b[2]}V${b[3]}H${b[0]}Z")` : '';
   if (s.hole !== hole) { s.hole = hole; s.grid.style.clipPath = hole; }
+}
+
+function paintMarkers(t) {
+  const s = t.stage, all = t.doc.markers, box = s.marks, image = m => {
+    const e = document.createElementNS(NS, 'image'), [x, y, right, low] = m.box.map(v => v / U);
+    for (const [k, v] of Object.entries({ href: m.href, x, y, width: right - x, height: low - y })) e.setAttribute(k, v);
+    return e;
+  };
+  box.style.display = marks ? '' : 'none';
+  if (s.marked !== all) {                                // in the order of the file, as the target draws them
+    s.marked = all; s.marker = new Map(Object.entries(all?.markers || {}).map(([id, m]) => [id, image(m)]));
+    box.replaceChildren(...s.marker.values(), ...(all?.fixed || []).map(m => { const e = image(m); e.setAttribute('transform', `translate(${m.at[0] / U} ${m.at[1] / U})`); return e; }));
+  }
+  for (const [id, e] of s.marker) {
+    const at = markerAt(t, id);
+    e.style.display = at ? '' : 'none';
+    if (at) e.setAttribute('transform', `translate(${at[0] / U} ${at[1] / U})`);
+  }
 }
 
 // All that depends on the state is drawn by paint(), once per frame.
@@ -1253,10 +1274,53 @@ KINDS.sign = {                                           // the signs at the way
       : `${d.to ? `The way to ${d.to}. ` : ''}${d.svg ? 'Drag it to where it should be. Its number goes along.' : 'Its sign is a part of the map, so only the number moves.'}`), h('div', { cls: 'row' }, own))];
   },
 };
+// The shop and travel markers (EDITOR.md, "Markers"). In the state they are in the game's coordinates, `markers: {id: [x, y]}`, as their file has them
+let marks = true;
+try { marks = localStorage.getItem('edit.markers') !== 'no'; } catch (e) {}
+function setMarks(on) {
+  marks = on;
+  try { localStorage.setItem('edit.markers', on ? 'yes' : 'no'); } catch (e) {}
+  if (!on && tab?.sel.some(k => k.startsWith('marker:'))) select(tab, tab.sel.filter(k => !k.startsWith('marker:')));
+  panelSign = ''; hover = null; paint(); cursor();
+}
+const markerOf = (t, id) => t.doc?.markers?.markers[id];
+const toPx = (f, [x, y]) => [U * (f.s * x - f.x), U * (-f.s * y - f.y)];
+const toGame = (f, [x, y]) => [(x / U + f.x) / f.s, -(y / U + f.y) / f.s].map(v => Math.round(v * 1000) / 1000 || 0);     // the file has three places
+const markerAt = (t, id, state = t.state) => { const at = state.markers?.[id]; return at && markerOf(t, id) ? toPx(t.doc.markers.frame, at) : null; };
+const markerName = (t, id) => markerOf(t, id)?.name || id;
+KINDS.marker = {
+  stays: true, has: (t, id) => marks && !!markerAt(t, id), tip: (t, id) => `${markerName(t, id)}. Drag to move`,
+  ids: t => marks && t.state.markers ? Object.keys(t.doc.markers?.markers || {}).filter(id => t.state.markers[id]) : [],
+  geom(t, id) { const at = markerAt(t, id); return at && { box: markerOf(t, id).box.map((v, i) => v + at[i % 2]), at, turn: 0, size: 1 }; },
+  hit(t, p) {                                            // the chosen one first, then the one that lies on top
+    const on = id => { const b = this.geom(t, id)?.box; return b && p[0] >= b[0] && p[0] <= b[2] && p[1] >= b[1] && p[1] <= b[3]; }, all = this.ids(t).reverse();
+    return all.find(id => t.sel.includes('marker:' + id) && on(id)) || all.find(on);
+  },
+  move(state, t, id, dx, dy) {
+    const at = markerAt(t, id, state);
+    if (!at || !dx && !dy) return state;
+    return { ...state, markers: { ...state.markers, [id]: toGame(t.doc.markers.frame, add(at, [dx, dy]).map(v => clamp(v, .01, SIDE - .01))) } };
+  },
+  handles: () => [], remove: state => state,
+  panel(t, id) {
+    const m = markerOf(t, id), was = () => t.base.state.markers?.[id], where = h('p', { cls: 'small muted' });
+    const back = h('button', { cls: 'line', tip: 'Put it where its file has it', onclick: () => commit(t, { ...t.state, markers: { ...t.state.markers, [id]: was() } }) }, 'Back to its saved place');
+    sync(() => { const at = t.state.markers?.[id]; back.disabled = !was() || same(at, was()); where.textContent = at ? `In the game: ${at[0]} east, ${at[1]} north` : ''; });
+    const also = m.also.map(k => { const o = START.maps.find(x => x.map === k); return o ? shortName(o) : k; }).join(', ');
+    return [section(m.name, h('p', { cls: 'small muted' }, m.layer === 'shops' ? 'A marker of a shop.' : 'A marker for travel.', ' It moves in the addon and on the maps for the game\'s own map window.'),
+      also && h('p', { cls: 'small' }, `It is on ${also} too, and moves there as well.`), where, h('div', { cls: 'row' }, back))];
+  },
+};
+function markersPart(t) {                                // in the panel of the map
+  const all = t.doc.markers, n = Object.keys(all?.markers || {}).length;
+  if (!all) return [];
+  return [section([h('span', {}, `Markers (${n})`), h('button', { cls: 'reset', tip: (marks ? 'Hide' : 'Show') + ' the shop and travel markers (K)', onclick: () => setMarks(!marks) }, marks ? 'Hide' : 'Show')],
+    h('p', { cls: 'small muted' }, 'Shops and travel, as large as on the maps for the game\'s own map window.', all.fixed.length > 0 && ` ${all.fixed.length} more ${all.fixed.length > 1 ? 'are ways to other maps and do' : 'is a way to another map and does'} not move here.`))];
+}
 const signName = (t, id) => { if (id === 'box') return 'Box of the signs'; const d = signDrawn(t, id); return d?.n != null ? `Sign, number ${d.n}` : 'Sign'; };
 const tipOf = key => { const [K, id] = kindOf(key); return typeof K.tip === 'string' ? K.tip : K.tip(tab, id); };
 const kindOf = key => { const [k, id] = splitKey(key); return [KINDS[k], id]; };
-const ORDER = { labels: ['remark', 'label', 'sign', 'compass', 'title'], shapes: ['remark', 'item'] };       // what a mode has, and what is hit first: a label under an empty corner of the compass or banner too
+const ORDER = { labels: ['remark', 'label', 'sign', 'marker', 'compass', 'title'], shapes: ['remark', 'item'] };       // what a mode has, and what is hit first: a label under an empty corner of the compass or banner too
 function hitAt(p) {
   const tol = 7 / tab.view.z;
   for (const k of ORDER[tab.mode]) { const id = KINDS[k].hit(tab, p, tol); if (id !== undefined) return `${k}:${id}`; }
@@ -1265,7 +1329,8 @@ function hitAt(p) {
 const under = (t, p) => topFirst(t).filter(i => inItem(i, p, 3.5 / t.view.z)).map(i => i.id);
 let deep = null, again = null;                           // {id, p}: the shape that one more click at a place chose, under others; the click that may do so
 function pressedAt(p) {                                  // the chosen shape comes before those that lie over it, so that a drag goes on with it
-  const key = hitAt(p), i = key?.startsWith('item:') && oneItem(tab);
+  const key = hitAt(p), i = key?.startsWith('item:') && oneItem(tab), m = tab.sel.length === 1 && tab.sel[0].startsWith('marker:') && splitKey(tab.sel[0])[1];
+  if (m && key?.startsWith('label:') && KINDS.marker.hit(tab, p) === m) return tab.sel[0];       // also where a name lies over it
   return i && KINDS.item.on(tab, i.id, p) ? 'item:' + i.id : key;
 }
 function deeper(t, { id, p }) {                          // from the top down; at another place it begins at the top again
@@ -1294,7 +1359,8 @@ const allKeys = t => ORDER[t.mode].flatMap(k => KINDS[k].ids(t).map(id => `${k}:
 const boxNow = (t, key) => { const [K, id] = kindOf(key); return upright(K.geom(t, id)); };
 function marksOf(t, skip, points = []) {                 // [axis, where, from, to] of all that one can snap to
   const out = [];
-  for (const key of allKeys(t)) if (!skip.includes(key)) {
+  const markers = skip.some(k => k.startsWith('marker:'));      // they stop at each other, and names do not stop at them
+  for (const key of allKeys(t)) if (!skip.includes(key) && (markers || !key.startsWith('marker:'))) {
     const b = boxNow(t, key);
     for (const a of [0, 1]) for (const v of [b[a], (b[a] + b[a + 2]) / 2, b[a + 2]]) out.push([a, v, b[1 - a], b[3 - a]]);
   }
@@ -1450,7 +1516,8 @@ function drag(g) {
     live(tab, back ? g.state : k.drag(g.state, tab, id, g.hd, g.from, to, g.ev));
   } else if (g.type === 'frame') {
     const box = round([[...g.from, ...g.from], [...g.to, ...g.to]]);
-    tab.sel = [...new Set([...g.was, ...allKeys(tab).filter(key => { const [K, id] = kindOf(key); return K.inFrame ? K.inFrame(tab, id, box) : overlaps(K.geom(tab, id), box); })])];
+    tab.sel = [...new Set([...g.was, ...allKeys(tab).filter(key => { const [K, id] = kindOf(key); if (K === KINDS.marker) return false;      // who frames names to line them up moves nothing of the game
+      return K.inFrame ? K.inFrame(tab, id, box) : overlaps(K.geom(tab, id), box); })])];
     paint();
   }
   else paintOver();
@@ -1529,7 +1596,7 @@ function removeSel(t) {
   if (!t.sel.length) return;
   const stay = t.sel.filter(k => kindOf(k)[0].stays);
   if (stay.length) {
-    note('The signs and their box stay on the map: the exits decide on them. They can only be moved.');
+    note(stay.some(k => k.startsWith('marker:')) ? 'Markers can only be moved here.' : 'The signs and their box stay on the map: the exits decide on them. They can only be moved.');
     t.sel = t.sel.filter(k => !stay.includes(k));
     if (!t.sel.length) { t.sel = stay; return; }
   }
@@ -1678,7 +1745,8 @@ function sayMissing(t, held, alone) {                    // `alone`: there was n
   missing = note(now.map(r => `Remark ${numberOf(t, idOf(r))} ${alone ? 'has no text yet. Write what should be done there, then save again.' : inFile(t, r) ? 'has no text any more, so its file keeps the old one until you write another.' : 'has no text yet, so it is not saved. It is kept here as a draft.'}`).join('\n'),
     { bad: true, act: alone ? null : ['Show it', go] });
 }
-const onlyRemarks = t => !!t?.state && t.dirty && [...new Set([...Object.keys(t.state), ...Object.keys(t.base.state)])].every(k => k === 'remarks' || same(t.state[k], t.base.state[k]));
+// Whether all that changed is not in the picture of the map
+const undrawn = t => !!t?.state && t.dirty && [...new Set([...Object.keys(t.state), ...Object.keys(t.base.state)])].every(k => k === 'remarks' || k === 'markers' || same(t.state[k], t.base.state[k]));
 
 // The place of a remark: its pin, else its first drawing, else the box that its file has
 const drawnBox = d => d.shape === 'circle' ? [d.at[0] - d.r, d.at[1] - d.r, d.at[0] + d.r, d.at[1] + d.r] : roundPoints(d.shape === 'arrow' ? [d.from, d.to] : d.shape === 'rectangle' ? [d.box.slice(0, 2), d.box.slice(2)] : d.points);
@@ -2161,11 +2229,12 @@ const pathOf = f => f.path ||= new Path2D(f.d);
 let order = { of: null, all: [] };
 const STANDING = new Set(['tree', 'conifer', 'palm', 'canopy', 'tuft', 'rock', 'mountain', 'hill', 'tower', 'hut', 'crystal',
   'tree-bare-1', 'tree-bare-2', 'tree-bare-3', 'tree-jungle', 'tree-adoulin', 'tree-giant', 'bush-1', 'bush-2', 'bush-3', 'high-hill-1', 'high-hill-2', 'high-hill-3', 'crystal-cluster', 'tower-aht-urhgan', 'tower-horutoto', 'burrow-hill', 'burrow-door-south-west', 'burrow-door-south-east', 'burrow-door-north-west', 'burrow-door-north-east', 'watchtower-aht-urhgan', 'watchtower-whitegate', 'crag', 'bamboo-1', 'bamboo-2', 'bamboo-3', 'spire', 'giant-clam', 'tower-beaucedine', 'gate-reisenjima', 'great-root', 'pine-1', 'pine-2'].map(n => '#rm-' + n));       // tokens.json, woods.standing
+const isBanner = i => i.tag === 'use' && i.attrs.href.startsWith('#rm-banner-');       // compose.is_banner
 const stands = i => i.tag === 'use' && (STANDING.has(i.attrs.href) || !!i.attrs['data-live']);       // a ship at its dock: compose.place_live
 const STANDS = 'Trees, towers and the like lie over all other shapes, and what stands lower on the map is in front. Ships lie over them.';
 function topFirst(t) {                                   // the items as compose lays them (woods.stand), the uppermost first
   const of = itemsOf(t.state);
-  if (order.of !== of) order = { of, all: [...LAYERS.flatMap(l => of.filter(i => i.layer === l && !stands(i))), ...of.filter(stands).sort((a, b) => !!a.attrs['data-live'] - !!b.attrs['data-live'] || footOf(formOf(a).use, a)[1] - footOf(formOf(b).use, b)[1])].reverse() };
+  if (order.of !== of) order = { of, all: [...LAYERS.flatMap(l => of.filter(i => i.layer === l && !stands(i) && !isBanner(i))), ...of.filter(stands).sort((a, b) => !!a.attrs['data-live'] - !!b.attrs['data-live'] || footOf(formOf(a).use, a)[1] - footOf(formOf(b).use, b)[1]), ...of.filter(isBanner)].reverse() };
   return order.all;
 }
 const inItem = (i, p, tol) => {
@@ -2335,7 +2404,15 @@ function shapeLayers(t, s) {
   d.loaded = Promise.all([d.bare.decode(), d.lines.decode(), askCrossed(t, d)]).then(() => { d.bare.decoding = d.lines.decoding = 'sync'; d.ready = true; paint(); sharper(d, 'bare', p.bare_large); sharper(d, 'lines', p.lines_large); },
     () => note('The land of this map could not be drawn without its shapes. Close the map and open it again.', { bad: true }));
 }
+function paintBanners(t) {                               // the nation's banner, in both modes: over the names, as compose lays it. Its glow is in the picture `below`
+  const s = t.stage, of = itemsOf(t.state);
+  if (s.bannersOf === of) return;
+  s.bannersOf = of;
+  s.banners.replaceChildren(...of.filter(isBanner).map(elementOf));
+  s.banners.style.visibility = '';
+}
 function paintShapes(t) {
+  paintBanners(t);
   const s = t.stage, wanted = ownShapes(t);
   if (!t.next) s.own = !!t.state.decor && notComposed(t);
   if (wanted && !s.decor) shapeLayers(t, s);
@@ -2346,7 +2423,7 @@ function paintShapes(t) {
   for (const e of [d.water, d.bare, d.fills, d.light, d.lines, d.items]) e.style.visibility = show ? '' : 'hidden';
   const items = itemsOf(t.state);
   if (!show || d.of === items && d.glow === t.state.glow) return;
-  const all = [...topFirst(t)].reverse(), sign = all.map(i => i.id + i.layer).join('\n'), anew = d.sign !== sign;
+  const all = topFirst(t).filter(i => !isBanner(i)).reverse(), sign = all.map(i => i.id + i.layer).join('\n'), anew = d.sign !== sign;
   if (anew) { const ids = new Set(items.map(i => i.id)); for (const [id, n] of d.nodes) if (!ids.has(id)) { for (const e of [n.e, n.fill, n.around, n.filter, n.fade]) e?.remove(); d.nodes.delete(id); } }
   const first = {};
   for (const i of all) {
@@ -2721,7 +2798,7 @@ const KEYS = [
   ['The map', [['Mouse wheel', 'Zoom towards the mouse'], ['Space + drag, middle button', 'Move the map'], ['0', 'The whole map'], ['1', '100 %'], ['+  -', 'Zoom in, zoom out'], [`${CTRL}+O,  G`, 'Open maps; go to the next of the list']]],
   ['Labels', [['V', 'Select'], ['T', 'New label: click, or drag for one with a line'], ['Double click, Enter', 'Change the text'], ['Esc', 'End typing, let go of the selection'], ['Arrow keys', 'Move by 1 px, with Shift by 10 px'], ['Shift while dragging', 'Straight across or down; turns in steps of 15 degrees'], ['Shift + click, drag a frame', 'Select several'], ['S', 'Snapping on or off'], [`${CTRL} while dragging`, 'No snapping'], ['Delete', 'Remove what is selected, or only its selected node'], ['Alt + click a node', 'Take the node away']]],
   ['Shapes', [['M', 'From labels to shapes, and back'], ['T', 'New stencil: each click sets one'], ['P', `New shape by its nodes: Enter ends it, ${CTRL}+Z takes a node back`], ['F', 'New shape, drawn freehand'], ['Double click, N', 'Show the nodes of a shape'], ['Click once more', 'What else lies there'], ['Page up, Page down', 'Before or behind what it touches; with Shift to the front or the back']]],
-  ['Remarks', [['R', 'New remark: click where it belongs'], ['C  A  B  F', 'Circle, arrow, rectangle or freehand drawing for the chosen remark'], ['H', 'Hide or show all remarks']]],
+  ['Remarks', [['R', 'New remark: click where it belongs'], ['C  A  B  F', 'Circle, arrow, rectangle or freehand drawing for the chosen remark'], ['H,  K', 'Hide or show the remarks, the markers']]],
   ['Changes', [[`${CTRL}+C  X  V`, 'Copy, cut, paste, also into another map'], [`${CTRL}+D`, 'Another one of the same'], [`${CTRL}+Z`, 'Undo'], [`${CTRL}+Shift+Z, ${CTRL}+Y`, 'Redo'], [`${CTRL}+S`, 'Save'], [`${CTRL}+Shift+S`, 'Save and compose']]],
 ];
 const help = () => ask('All keys', [h('div', { cls: 'halves' }, KEYS.map(([name, rows]) => h('div', {}, h('p', { cls: 'muted', style: 'margin:10px 0 5px' }, name), h('div', { cls: 'keys' }, rows.flatMap(([k, v]) => [h('kbd', {}, k), h('span', {}, v)])))))], [['Close', null, 'main']], 'wide');
@@ -2759,6 +2836,7 @@ addEventListener('keydown', ev => {
   if (k === 'v') return setTool('select');
   if (k === 't') return setTool('label');
   if (k === 's') return setSnaps(!snaps);
+  if (k === 'k') return setMarks(!marks);
   if (remarkKey(k)) return did();
   if (k === 'Delete' || k === 'Backspace') { did(); return removeSel(tab); }
   if (k === 'Enter' && !ev.target.closest('button') && tab.sel.length === 1) { did(); return changeText(tab, tab.sel[0]); }
@@ -3030,7 +3108,7 @@ function mapPanel(t) {
       gone.map(e => h('div', { cls: 'row' }, h('span', { cls: 'grow' }, typeof e.label?.text === 'string' ? e.label.text.replace(/\n/g, ' ') : e.id), h('button', { cls: 'reset', tip: 'Put it on the map again', onclick: () => bringBack(t, e.id) }, 'Bring back'))),
       hidden.map(k => h('div', { cls: 'row' }, h('span', { cls: 'grow' }, t.state[k].hidden ? ONE_NAME[k] : `${ONE_NAME[k]} (this map has none)`), h('button', { cls: 'reset', tip: `${ONE_NAME[k]}: put it on the map`, onclick: () => showOne(t, k) }, t.state[k].hidden ? 'Bring back' : 'Add'))))),
     t.result?.state === 'done' && section('Composed', h('button', { cls: 'line', tip: 'The finished map before and after', onclick: () => { t.compare = true; paint(); } }, 'Compare before and after')),
-    ...remarksPart(t), ...listParts()];
+    ...markersPart(t), ...remarksPart(t), ...listParts()];
 }
 function paintStatus() {
   const t = tab, j = t?.job;
@@ -3038,13 +3116,14 @@ function paintStatus() {
 }
 function paintTools() {
   const b = (name, tip, act, on, off) => h('button', { tip, 'aria-label': tip, cls: on ? 'on' : '', disabled: off, onclick: act }, icon(name)), t = tab, no = !t?.state;
-  const back = drawing(t) || t?.undo.length > 0, on = !drawing(t) && t?.redo.length > 0, sign = [tool, no, snaps, pins, t?.mode, !!back, on].join();
+  const back = drawing(t) || t?.undo.length > 0, on = !drawing(t) && t?.redo.length > 0, sign = [tool, no, snaps, pins, marks, t?.mode, !!back, on].join();
   if (paintTools.was === sign) return;
   paintTools.was = sign;
   [...$('mode').children].forEach((e, i) => { const on = !no && t.mode === ['labels', 'shapes'][i]; e.disabled = no; e.classList.toggle('on', on); e.setAttribute('aria-pressed', String(on)); });
   $('tools').replaceChildren(b('select', 'Select and move (V)', () => setTool('select'), tool === 'select', no), ...(shaping(t) ? [b('stencil', 'New stencil (T)', () => setTool('stencil'), tool === 'stencil', no), b('pen', 'New shape by its nodes (P)', () => setTool('pen'), tool === 'pen', no), b('free', 'New shape, freehand (F)', () => setTool('free'), tool === 'free', no)]
       : [b('label', 'New label (T)', () => setTool('label'), tool === 'label', no)]), h('hr'),
-    b('remark', 'New remark for those who draw the map (R)', () => remarkKey('r'), tool === 'remark', no), b(pins ? 'eye' : 'shut', `${pins ? 'Hide' : 'Show'} all remarks (H)`, () => setPins(!pins), false, no), h('hr'),
+    b('remark', 'New remark for those who draw the map (R)', () => remarkKey('r'), tool === 'remark', no), b(pins ? 'eye' : 'shut', `${pins ? 'Hide' : 'Show'} all remarks (H)`, () => setPins(!pins), false, no),
+    b('marker', `${marks ? 'Hide' : 'Show'} the shop and travel markers (K)`, () => setMarks(!marks), marks, no), h('hr'),
     b('undo', `Undo (${CTRL}+Z)`, () => undo(tab), false, no || !back), b('redo', `Redo (${CTRL}+Shift+Z)`, () => redo(tab), false, no || !on), h('hr'),
     b('snap', `Snapping is ${snaps ? 'on' : 'off'} (S). ${CTRL} held: drag freely`, () => setSnaps(!snaps), snaps, no || shaping(t)), h('hr'), b('help', 'All keys (?)', help));
 }
@@ -3066,7 +3145,7 @@ function busy(text) {                                    // nothing else can be 
   return () => { if (d.isConnected) { d.close(); d.remove(); } };
 }
 const FILTERS = [['all', 'All maps', 'Every finished map'], ['mine', 'Changed by me', 'Maps that you changed in this editor and saved'], ['saved', 'Only saved', 'Your newest change is saved, but not in the picture of the map yet'], ['composed', 'Composed', 'Your changes are in the picture of the map']];
-const WORK = { saved: ['only saved', 'You changed this map and saved it. It is not composed yet'], composed: ['composed', 'You changed this map, and it was composed since'], remarks: ['remarks', 'You wrote remarks on this map. They need no composing'] };
+const WORK = { saved: ['only saved', 'You changed this map and saved it. It is not composed yet'], composed: ['composed', 'You changed this map, and it was composed since'], remarks: ['remarks', 'You wrote remarks on this map. They need no composing'], markers: ['only markers', 'You moved markers on this map. They need no composing'] };
 let filter = 'all';
 try { const was = localStorage.getItem('edit.filter'); if (FILTERS.some(([k]) => k === was)) filter = was; } catch (e) {}
 const workOf = key => START.work?.[by]?.[key];

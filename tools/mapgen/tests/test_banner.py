@@ -3,11 +3,12 @@ import json
 import os
 import re
 import unittest
+from types import SimpleNamespace
 
 from lxml import etree
 from shapely.geometry import box
 
-from tools.mapgen import addon, byhand, compose, draw, editdecor, title as T, ximap_repo
+from tools.mapgen import addon, byhand, compose, draw, editdecor, editpic, title as T, ximap_repo
 from tools.mapgen.tests.test_addon import DRAWING, LABELS, SEA, SVG, THINGS
 from tools.mapgen.tests.test_compose import HAVE_RSVG, REPO, TempRepo, by_id, decor, parse, street
 from tools.mapgen.tests.test_svgq import Folder, Q
@@ -165,6 +166,12 @@ class ComposeTests(unittest.TestCase):
         self.assertIsNotNone(by_id(root, 'rm-banner-bastok'))
         self.assertEqual((self.report['banner'], self.banner_report['banner']), (0, 1))
         self.assertNotIn('banner', self.without)
+
+    def test_the_editor_has_its_glow_in_the_picture_and_draws_the_banner_itself(self):
+        self.file(self.with_banner)
+        root = etree.fromstring(editpic._below(SimpleNamespace(map=self.b.map, repo=self.repo.root, zone=self.repo.root)))
+        self.assertEqual([e.get('id') for e in root.iter(f'{SVG}use') if e.get('href') == '#rm-banner-bastok'], ['glow.banner.0'])
+        self.assertEqual([by_id(root, i) for i in editpic.LIVE], [None] * len(editpic.LIVE))
 
     def test_it_glows_as_the_labels_do(self):
         root, t = parse(self.file(self.with_banner)), json.loads(read('assets', 'style', 'tokens.json'))['shading']['label_glow']

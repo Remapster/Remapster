@@ -8,7 +8,7 @@ The files are written so that git shows what a person changed and nothing else. 
 keys or not, a line end at the end): `rewrite` finds the one that gives the old file and keeps it. The page's JavaScript turns 15.0
 into 15, so a value that is equal keeps the form that the file has (`as_was`).
 
-PARTS says which file holds which keys of the state; editremarks.py and editdecor.py are the two parts with a file of their own. A key
+PARTS says which file holds which keys of the state; editremarks.py, editdecor.py and editmarkers.py are the parts with a file of their own. A key
 that no part has goes through drafts and rebase as it is, and is not saved.
 
 Drafts are what a person changed and has not saved, one file per map in build/edit/drafts/. None is ever deleted when it is put away:
@@ -26,7 +26,7 @@ import threading
 import time
 from types import SimpleNamespace
 
-from . import alternate, compass, editdecor, editremarks, osys, zonefile
+from . import alternate, compass, editdecor, editmarkers, editremarks, osys, zonefile
 from . import glow as G
 from . import signs as S
 from . import title as T
@@ -261,15 +261,24 @@ def _said(hand):
 
 # Each has `files`, `keys`, load(bundle, {file: its bytes or None}) -> its keys, and save(bundle, the same, state) -> {file: new bytes}
 SIGNS = Signs()
-PARTS = [Labels, Ornament('title', T), Ornament('compass', compass), SIGNS, editremarks, editdecor]
+PARTS = [Labels, Ornament('title', T), Ornament('compass', compass), SIGNS, editremarks, editdecor, editmarkers]
+
+
+def path_of(bundle, name):
+    """Where a file of PARTS is: in the map's folder, but for the markers, which all maps of a zone share."""
+    return editmarkers.path(bundle) if name == editmarkers.FILE else os.path.normpath(os.path.join(bundle.zone, name))
 
 
 def _data(bundle):
-    return {n: data_of(os.path.join(bundle.zone, n)) for part in PARTS for n in part.files}
+    return {n: data_of(path_of(bundle, n)) for part in PARTS for n in part.files}
+
+
+def _hash(bundle, name, data):
+    return sha(editmarkers.own(bundle, data) if name == editmarkers.FILE else data)
 
 
 def hashes(bundle):
-    return {n: sha(d) for n, d in _data(bundle).items()}
+    return {n: _hash(bundle, n, d) for n, d in _data(bundle).items()}
 
 
 def read(bundle):
@@ -277,7 +286,7 @@ def read(bundle):
     data, state = _data(bundle), {}
     for part in PARTS:
         state.update(part.load(bundle, data))
-    return {'files': {n: sha(d) for n, d in data.items()}, 'state': state}
+    return {'files': {n: _hash(bundle, n, d) for n, d in data.items()}, 'state': state}
 
 
 def generated(bundle):
@@ -292,9 +301,10 @@ def generated(bundle):
 
 
 def behind(bundle, base):
-    """The files that are not as the base has them. One that the base does not name counts as it was not there."""
+    """The files that are not as the base has them. One that the base does not name counts as it was not there, but for the
+    markers: a draft from before the editor had them says nothing of them."""
     was = (base or {}).get('files') or {}
-    return [n for n, h in hashes(bundle).items() if h != was.get(n)]
+    return [n for n, h in hashes(bundle).items() if h != was.get(n) and (n in was or n != editmarkers.FILE)]
 
 
 def lock(bundle):
@@ -304,7 +314,7 @@ def lock(bundle):
 
 def save(bundle, state, base):
     """Write the files that the state changes. Returns their names. Behind, with nothing written, when the files are not the base's."""
-    with lock(bundle):
+    with lock(bundle), osys.lock(folder(bundle.repo, 'locks', 'markers')):       # a file of the markers is that of several maps
         try:
             alternate.ready(bundle)               # first: a pull may have brought another patch, and what it stops at is said before a write
             late = behind(bundle, base)
@@ -313,9 +323,9 @@ def save(bundle, state, base):
             data, new = _data(bundle), {}
             for part in PARTS:
                 new.update(part.save(bundle, data, state))
-            new = {n: d for n, d in new.items() if d != data[n]}
+            new = {n: d for n, d in new.items() if d != data.get(n)}
             for n, d in new.items():
-                atomic_write(os.path.join(bundle.zone, n), d)
+                atomic_write(path_of(bundle, n), d)
             alternate.ready(bundle)               # an alternate's drawing.svg and decor.svg are in git as its patch
         except SystemExit as e:
             raise Wrong(str(e)) from None
@@ -369,6 +379,8 @@ def _merge(name, was, mine, new):
     """As `_three`, of one key of the state, with the names of what both changed: things with ids one by one, also when a key has
     several lists of them (`decor`), and anything else as a whole."""
     three = was, mine, new
+    if name == 'markers':
+        return editmarkers.merge(*three)
     if any(three) and _ids(*(x or [] for x in three)):
         got, both = _merged(*({_key(x): x for x in xs or []} for xs in three), lambda a, b: a == b)
         return got, [f'{role}:{i}' if role else i for role, i in both]

@@ -4,7 +4,7 @@
     saved(bundle, who, was)             after a save: what `who` changed
     claim(repo, who, changed)           the first name: what is not committed yet is theirs
     composed(bundle, since)             after a compose that began at `since` (time.time_ns())
-    states(repo, changed)               -> {who: {map: 'saved', 'composed' or 'remarks'}}
+    states(repo, changed)               -> {who: {map: 'saved', 'composed', 'remarks' or 'markers'}}
 
 Neither the files nor git say who: a label by hand has a mark without a name, and a commit has the name of whoever sent it. So the
 editor writes it down, in build/edit/work.json: {who: {map: {"was", "saved", "svg", "composed", "at"}}}. `was` has the blobs of the files
@@ -23,15 +23,20 @@ import subprocess
 import threading
 import time
 
-from . import alternate, editdoc
+from . import alternate, editdoc, editmarkers
 from .bundle import Bundle
 from .imgio import atomic_write
 
 FILE = 'work.json'
 MAP_SVG = 'map.svg'
-REMARKS = '.feedback.json'                  # they are not in the picture, so they need no compose
+REMARKS = '.feedback.json'
 LOCK = threading.Lock()
 _blobs = {}                                 # {path: (its time and size, its blob)}: the list is asked for after every save
+
+
+def undrawn(name):
+    """Whether what a file has is not in the picture of the map, so that a change of it needs no compose."""
+    return name.endswith(REMARKS) or name == editmarkers.FILE
 
 
 def _blob(path):
@@ -51,7 +56,7 @@ def _blob(path):
 
 
 def _at(bundle, name):
-    return _blob(os.path.join(bundle.zone, name))
+    return _blob(editdoc.path_of(bundle, name))
 
 
 def before(bundle):
@@ -111,7 +116,7 @@ def saved(bundle, who, was):
             e = {**e, 'was': {n: e['was'][n] for n in count}, 'saved': {n: e['saved'][n] for n in count}}
         e = e or {'was': {}, 'saved': {}, 'svg': None, 'composed': False}
         e = {**e, 'was': {**{n: was.get(n) for n in wrote}, **e['was']}, 'saved': {**e['saved'], **wrote}}
-        if any(not n.endswith(REMARKS) for n in wrote):
+        if any(not undrawn(n) for n in wrote):
             e |= {'svg': _at(bundle, MAP_SVG), 'composed': False, 'at': at}
         maps[bundle.map] = e
         _write(bundle.repo, doc)
@@ -151,7 +156,7 @@ def _uncommitted(bundle, names, head):
     e = {'was': {n: head.get(n) for n in names}, 'saved': {n: _at(bundle, n) for n in names}, 'svg': _at(bundle, MAP_SVG), 'composed': False, 'at': 0}
     names = [n for n in names if e['was'][n] != e['saved'][n]]
     time_of = lambda n: os.stat(os.path.join(bundle.zone, n)).st_mtime_ns if _at(bundle, n) else 0
-    e['at'] = max([time_of(n) for n in names if not n.endswith(REMARKS)], default=0)
+    e['at'] = max([time_of(n) for n in names if not undrawn(n)], default=0)
     e['composed'] = e['svg'] != head.get(MAP_SVG) and time_of(MAP_SVG) >= e['at']
     return {**e, 'was': {n: e['was'][n] for n in names}, 'saved': {n: e['saved'][n] for n in names}} if names else None
 
@@ -193,7 +198,7 @@ def states(repo, changed):
     for who, b, e, at in rows:
         count, here = _count(e, at, git.intersection)
         if count:
-            drawn, open_ = {n for n in here if not n.endswith(REMARKS)}, dirty.get(b.map, set())
+            drawn, open_ = {n for n in here if not undrawn(n)}, dirty.get(b.map, set())
             by_tool = drawn and _at(b, MAP_SVG) != e['svg'] and not (drawn & open_ and MAP_SVG not in open_)
-            out.setdefault(who, {})[b.map] = 'remarks' if all(n.endswith(REMARKS) for n in count) else 'composed' if e['composed'] or by_tool else 'saved'
+            out.setdefault(who, {})[b.map] = 'remarks' if all(n.endswith(REMARKS) for n in count) else 'markers' if all(undrawn(n) for n in count) else 'composed' if e['composed'] or by_tool else 'saved'
     return out
