@@ -1,0 +1,100 @@
+{
+ "format": "remapster-findings/2",
+ "map": "168/101",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T22:30Z",
+   "reviewed": {
+    "decor.svg": "5cb16eb9aa147aa8e11d394fe0ab6a15f2ad7551",
+    "drawing.svg": "0d79b3231422ff2700737d0f666033007dcf392d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c05535ea135e0549e906a3c24617b3f16a1ccfd7"
+   },
+   "coverage": {
+    "H-3": "tip of the platform; tablet clear of the paler wall. The drop that svgq.py lists at y 448 is the tablet's edge, drawn by the decorator",
+    "G-4": "paler west wall of the platform follows the data and meets the ledge",
+    "H-4": "tablet foot whole, floor plain; the platform is out of reach and its walls are paler",
+    "I-4": "paler east wall mirrors the west one and joins the ledge at 1134,564; clean",
+    "F-5": "only the wall's corner; follows the data",
+    "G-5": "wall runs along the carved slab under the arch (E-01); ledge joins the wall",
+    "F-6": "wall round the pillar follows the data",
+    "G-6": "arena wall and the rim of the hollow sit right; parapet ledge joins at 879,818",
+    "H-5": "ledge of the platform over the arena right, hollow's rim a thin line",
+    "I-5": "wall mirrors the west one along the slab",
+    "H-6": "open arena floor, plain; rim of the hollow whole",
+    "I-6": "pillar and parapet ledge follow the data",
+    "J-5": "only the wall's corner; clean",
+    "J-6": "wall south of the pillar follows the data",
+    "F-7": "paler chamber wall follows the floor",
+    "E-8": "nothing of this map here but the wall's stroke; the bit behind the grille is rightly left out",
+    "F-8": "wall runs on across the grille (E-01); the thin columns stand where nobody walks",
+    "G-7": "parapet ledge and arena wall meet at 933,872; clean",
+    "G-8": "chamber wall and the pit's west wall right",
+    "H-7": "ramp foot open to the arena; ledge-3 and ledge-4 are short but close the 4 yalm drop to the pit; no arrow is right for a pit (E-09)",
+    "H-8": "ramp on the upper level, the pit's ends dashed under it, gate open 48 px",
+    "I-7": "mirrors G-7, ledge and paler walls join",
+    "I-8": "pit's east wall and chamber wall right",
+    "J-7": "paler chamber wall follows the floor",
+    "J-8": "wall runs on across the east grille, mirrors F-8",
+    "K-8": "only the edge of the east chamber's wall stroke",
+    "H-9": "straight corridor, piers of 1.2 yalm left out (W-07)",
+    "H-10": "as H-9, clean",
+    "G-11": "hall wall and west pillar follow the data",
+    "H-11": "corridor opens into the hall without a line across",
+    "G-12": "west side of the hall follows the foot of the kerb",
+    "H-12": "rings are thin lines, clear of the pillars; south pillar right",
+    "I-11": "mirrors G-11, clean",
+    "I-12": "mirrors G-12, clean",
+    "G-13": "south-west wall of the hall, clean",
+    "H-13": "foot of the south pillar joins the hall's walls",
+    "I-13": "corner of the hall, clean"
+   },
+   "summary": "The arena, ramp, corridor and round hall read clearly as one closed way, and shapes and heights match the data. The platform and the two side chambers step back as parts nobody can reach. One low finding: built wall lines beside a floor drawn as natural ground."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-10",
+   "box": [
+    912,
+    1053,
+    1136,
+    1635
+   ],
+   "ids": [
+    "wall-t4fc9c",
+    "wall-3",
+    "wall-t6ec66",
+    "wall-t93f52",
+    "wall-te9a16",
+    "wall-t312a5",
+    "wall-ta1692",
+    "wall-t4090d",
+    "wall-taf942",
+    "wall-taeb5e",
+    "wall-t05f74"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Built walls beside natural ground in the corridor and round hall",
+   "text": "The gate, corridor and round hall have straight built walls (rm-s-wall_built), but their floors, floor-7 and floor-8, are natural ground (rm-f-floor_field). W-01 lets the line follow the ground beside it. The texture and the 3D view show the same rough stone here as in the arena, with no joints or tiles, on floor and walls alike. Right would be one kind at each place: with the floor as it is, these eleven walls as rm-s-wall on the same points. If you hold the corridor and hall to be laid stone, give floor-7 and floor-8 rm-f-floor_built instead and say why. Also in: H-8, H-9, G-11, H-11, I-11, G-12, H-12, I-12, G-13, H-13, I-13.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
