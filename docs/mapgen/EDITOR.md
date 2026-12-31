@@ -40,6 +40,8 @@ compose draws no label, and no generated exit label, whose id is in `removed`. T
 
 **`title.json`, `compass.json`**: `by_hand`, as they have it (SPEC 43, 45).
 
+**`signs.json`**: `by_hand` too (SPEC 57). The page does not have it yet: it shows the names that the signs replace, and no signs. A change is made in the file until then.
+
 **`decor.svg`** (part 3): an element that a person made or changed has `data-by-hand="1"`. One that a person removed stays where it is, with `data-by-hand="removed" display="none"`: no picture shows it, `layout.from_px` leaves it out, so compose never sees it, and an alternate's patch has it like any other line.
 
 **The agents** leave all of it alone. `byhand.keep(old, new)` gives a labels.json with every `by_hand` entry of the old one as it was, every removed one still removed (the same id, or a new label with the same words), and says what it put back. agent-out, the seeding of exits, `fresh`, and `mg patch --update` go through it.

@@ -47,6 +47,7 @@ Written by tools/mapgen (`python -m tools.mapgen workdir` prints this folder). N
 PUBLISHED = {('frame.json',): 'frame.json',
              ('title.json',): 'title.json',
              ('compass.json',): 'compass.json',
+             ('signs.json',): 'signs.json',
              ('geometry', 'walkable.geojson'): 'walkable.geojson',
              ('geometry', 'edges.geojson'): 'edges.geojson',
              ('geometry', 'features.geojson'): 'features.geojson',

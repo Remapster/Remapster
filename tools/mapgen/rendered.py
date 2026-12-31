@@ -25,7 +25,7 @@ from typing import NamedTuple
 
 from . import mapnumbers as MN
 
-COMPOSED = ('drawing.svg', 'decor.svg', 'labels.json', 'title.json', 'compass.json', 'heightmap.L*.webp', 'heightmap.L*.json',
+COMPOSED = ('drawing.svg', 'decor.svg', 'labels.json', 'title.json', 'compass.json', 'signs.json', 'heightmap.L*.webp', 'heightmap.L*.json',
             'heightmap.unreached*.webp', 'heightmap.unreached.json')
 # also read: the map itself (what an editor drew in it stays), an alternate's drawing, the frame, the exits and names, what is hidden
 BESIDE = ('map.svg', 'alternate.patch', 'frame.json', 'ornaments.json', 'settings.json')
