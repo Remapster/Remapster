@@ -36,6 +36,38 @@
     "E-11": "broken stairs south of the low terrace, four treads, closed at the jagged end; clean"
    },
    "summary": "The arena reads at once: three terraces joined by two open ramps, a closed rim that follows the data, four broken stairs and the fountain. The one fault is the trees: all eight are drawn as conifers, but the game has broadleaf trees there."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T19:55Z",
+   "reviewed": {
+    "decor.svg": "9473a0ae8b4ed2cfa3ad67f11f55b1fa824ebbe9",
+    "drawing.svg": "adfcd93eea6a142ae0f5e0f9192c8407829b975d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c2352a320ef1bbe4e7c1a591cd2693fe141409d1"
+   },
+   "coverage": {
+    "J-7": "bay and curve unchanged and clean; crown of tree-high-3 clear of the rim",
+    "K-7": "curve unchanged; broadleaf crown stands clear of it; clean",
+    "J-8": "tree-high-1 and tree-high-2 are broadleaf, crowns apart, feet on the earth patch; clean",
+    "K-8": "tree-high-3 is broadleaf, clear of the broken edge and the shrub; clean",
+    "G-8": "unchanged; rim and way to the north stairs clean",
+    "F-9": "tree-low-1 and tree-low-2 are broadleaf, clear of the bay's corners, each other and the shrub; clean",
+    "G-9": "tree-low-4 is broadleaf, clear of the slanted rim; ramp still open; clean",
+    "F-10": "tree-low-3 and tree-low-5 are broadleaf with their feet on the earth patches, clear of the broken edge; clean",
+    "G-10": "crown of tree-low-5 keeps clear of the broken edge and of tree-low-4; edge unchanged; clean",
+    "E-9": "bend unchanged; edge of tree-low-1's crown well clear of it; clean",
+    "E-10": "unchanged; way to the south-west stairs open; clean",
+    "H-8": "unchanged; fountain and north bay clean",
+    "I-8": "unchanged; ramp to the high terrace open; clean",
+    "H-9": "unchanged; fountain's south side and south bay clean",
+    "I-9": "unchanged; way to the south stairs open; clean",
+    "I-6": "unchanged; broken north stairs closed at their end; clean",
+    "I-7": "unchanged; way to the north stairs open; clean",
+    "E-11": "unchanged; broken south-west stairs closed at their end; clean"
+   },
+   "summary": "The arena reads at once: three terraces joined by two open ramps, a closed rim that follows the data, four broken stairs and the fountain. The eight trees are broadleaf now, as in the game, and stand clear of the walls and of each other. Nothing is left open."
   }
  ],
  "findings": [
@@ -61,7 +93,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The eight broadleaf trees are drawn as conifers",
@@ -90,6 +122,13 @@
       "tree-low-4",
       "tree-low-5"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eight trees are rm-tree now. Their feet stand on or at the edge of the earth patches, tree-low-1 is clear of the bay's corner, and the crowns of tree-high-1 and tree-high-2 stay apart."
     }
    ]
   }
