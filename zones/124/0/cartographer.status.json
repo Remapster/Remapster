@@ -72,6 +72,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "93a0dabd36baef9bf5eaddac3a6f3fba74d38ca5",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -319,7 +337,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "tunnels-dashed-done",
    "applies_to": {
     "box": [
      552,
@@ -328,6 +345,7 @@
      1460
     ]
    },
+   "id": "tunnels-dashed-done",
    "text": "The 35 tunnels of the remark tunnels-dashed are covered ways: paper floor, dashed rm-s-trail sides, mouths open. Each mouth lies 3 to 8 px inside the point the remark gives, where the way narrows under the bank. Keep trees and other stencils off the dashed ways. The five ways out to Yuhtunga Jungle and the Den of Rancor go on dashed past the exit (data-covered).",
    "for": [
     "decorator",
@@ -338,7 +356,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "short-tunnels",
    "applies_to": {
     "box": [
      946,
@@ -347,16 +364,16 @@
      1082
     ]
    },
-   "text": "Two tunnels are very short, so each side shows only one to three dashes: (984, 1008) to (1000, 1007), and (950, 1073) to (958, 1071), which goes on as the dashed piece under the swamp ground.",
+   "id": "short-tunnels",
+   "text": "The tunnel (984, 1008) to (1000, 1007) is very short, so each side shows only one to three dashes. The one from (950, 1073) goes on dashed over the bare paper to the clearing's new west wall at (976, 1068) and (978, 1074), and from there under the clearing's ground to the sunken way.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
-   "id": "temple-front-ledges",
    "applies_to": {
     "box": [
      1226,
@@ -365,6 +382,7 @@
      1140
     ]
    },
+   "id": "temple-front-ledges",
    "text": "New ledges across the front gaps: x 1229, y 1127 to 1135 (high side east) and y 1325, x 1030 to 1038 (high side south). stops.geojson has a drop of 2.1 yalms at both, with no way back. People inside the temples come from the Temple of Uggalepih and can drop out here, but not climb back in, by the step of about 2 yalms. If you draw the one-way arrow (E-09), it points west in the eastern temple and north in the southern one.",
    "for": [
     "decorator",
@@ -375,7 +393,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "temple-front-ledge-south",
    "applies_to": {
     "box": [
      1026,
@@ -384,6 +401,7 @@
      1330
     ]
    },
+   "id": "temple-front-ledge-south",
    "text": "The southern temple's new ledge, y 1325, x 1030 to 1038: see temple-front-ledges. A one-way arrow (E-09) would point north.",
    "for": [
     "decorator",
@@ -394,7 +412,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "cave-pits",
    "applies_to": {
     "box": [
      1130,
@@ -403,6 +420,7 @@
      1087
     ]
    },
+   "id": "cave-pits",
    "text": "Each of the two caves ends in two open shafts at about 13 yalms down, drawn as one pit outline (data-pit), wall-240 at (1392, 1386) and wall-242 at (1138, 1079) (F006). The eastern pit lies in the cave, under the clearing's ground, which people walk over; it is no hole in the clearing. It is drawn 1 to 3 px larger than the shafts, so that the fill shows.",
    "for": [
     "decorator",
@@ -413,7 +431,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "cave-pit-south-east",
    "applies_to": {
     "box": [
      1383,
@@ -422,6 +439,7 @@
      1395
     ]
    },
+   "id": "cave-pit-south-east",
    "text": "The pit at the end of the south-eastern cave: see cave-pits. The solid line just west of it is the clearing's wall, above the cave; the cave runs on under it to the pit.",
    "for": [
     "decorator",
@@ -430,6 +448,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-30"
+  },
+  {
+   "id": "h8-sides",
+   "applies_to": {
+    "box": [
+     957,
+     1034,
+     1060,
+     1104
+    ]
+   },
+   "text": "The west and east walls of the H-8 clearing stand at the foot of the step now (h8-clearing-sides). The strips outside them, x 960 to 976 and x 1041 to 1056, are raised ground nobody gets onto: bare paper (F-05), though the texture map shows ground there. The west tunnel crosses the western strip with dashed sides: keep trees and other stencils off it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -493,6 +530,22 @@
    },
    "outputs": {
     "drawing.svg": "9da382568262b4aac0343f1088f4eb604b8fc461"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "93a0dabd36baef9bf5eaddac3a6f3fba74d38ca5",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   },
+   "outputs": {
+    "drawing.svg": "3cb2f59fad22b0b35a049075d411116e4ad68e38"
    }
   }
  ]
