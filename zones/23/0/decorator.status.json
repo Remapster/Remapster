@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,50 +20,35 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "948f508426207566276b390446acae7cac86b7f4",
+    "edges.geojson": "e642e3903efead2c0f2f01013a0e507efb8e1c59",
+    "features.geojson": "822523214d598c486cde7a3bf626a14768a0e2b4",
+    "frame.json": "6db28d600867f85ba171def379f735a52a8e43d7",
+    "trim.json": "61ebb3669848863efb18eb70889718e98883e96a",
+    "walkable.geojson": "4db49a161a9141bccf5ff87e8de3df399ae7c0a5"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "rim-off-the-ground-west",
-   "text": "wall-1 lies outside the ground in the texture and height maps. At y=935 the wall is at x=879 and the ground starts at 954; at y=1010 it is 973 against 992. The unseen walls in stops.geojson follow the ground, not the drawn line. The brief lists no difference from the original 19/0, so the original may have the same line: please check whether it is meant.",
-   "applies_to": {
-    "box": [
-     868,
-     895,
-     1000,
-     1080
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "rim-off-the-ground-east",
-   "text": "wall-2 lies outside the ground in the texture and height maps. At y=1085 the wall reaches x=1160 and the ground ends at 1084; along the neck, y=980 to 1025, it is 12 to 23 px too far east. Same question as for the west side.",
-   "applies_to": {
-    "box": [
-     1055,
-     960,
-     1172,
-     1135
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
-  },
-  {
    "id": "decor-as-original",
    "text": "The decor is the original's, unchanged: only the two flights of stairs, which match this map's own texture and height maps. There is no water in the data, no drop in stops.geojson, so no one-way arrow, and no name in the brief but the exit's. The low blocks on the side walls of the stairs, about 0.3 yalm high, stay undrawn as on the original.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-grid-signs",
+   "text": "The cartographer's note rim-decor speaks of grid signs along the old rim. This decor has none, so nothing had to move with the new rim. None were added: L-06 names the grid-edge stencils for Promyvion, their files list zones 16, 18, 20 and 22, and the original's decor has none here.",
    "for": [
     "reviewer"
    ],
