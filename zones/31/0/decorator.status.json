@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2d74aca2b62230df430d916193338856b4cce5f7",
+    "edges.geojson": "d49ce03b25d7af0ddc330f5eaff746bc62eb44b5",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "aa83af08c3c0d6e427f7392c2e46ff4f5a3fdf4d",
+    "trim.json": "eca8327dd2b12d9d0cf96acbcc848556d0fb15c9",
+    "walkable.geojson": "bfdc783c6a7c40ec2f23c3f2dd900d87281d7a24"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "There is no game map, and the data has no exit and names no place here, so labels.json is empty on purpose (N-01, N-02, T-06). There is no water and there are no stairs either.",
+   "applies_to": {
+    "box": [
+     410,
+     895,
+     1290,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-drop-no-arrow",
+   "text": "No red arrow at the drop to the east ledge: an unseen wall along x 1112 stops people before it. This comes from the data and has not been tried in the game. If people can drop down, it needs one rm-one-way pointing east (E-09) and full-strength lines on the ledge.",
+   "applies_to": {
+    "box": [
+     1105,
+     980,
+     1135,
+     1078
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rocks-from-3d",
+   "text": "The two rocks are in the game's 3D shapes, not invented. The leaning boulder is filled inside the cartographer's outline of its foot; its overhang to the south is left out, as people walk under it. The rock at (942, 1064) is about 2.5 yalms high and a stencil. The smaller, lower rocks are left out.",
+   "applies_to": {
+    "box": [
+     800,
+     950,
+     960,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "islands-left-out",
+   "text": "The floating islands with their trees east of the ledge are left out, as nothing is invented round an arena (T-06). They are real scenery that can be seen from the arena, so an editor may want them.",
+   "applies_to": {
+    "box": [
+     1276,
+     860,
+     1660,
+     1168
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2d74aca2b62230df430d916193338856b4cce5f7",
+    "edges.geojson": "d49ce03b25d7af0ddc330f5eaff746bc62eb44b5",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "aa83af08c3c0d6e427f7392c2e46ff4f5a3fdf4d",
+    "trim.json": "eca8327dd2b12d9d0cf96acbcc848556d0fb15c9",
+    "walkable.geojson": "bfdc783c6a7c40ec2f23c3f2dd900d87281d7a24"
+   },
+   "outputs": {
+    "decor.svg": "3c9e4623d3c4e85a052004b37d72ab6ab26b503a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
