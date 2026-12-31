@@ -978,7 +978,7 @@ class Drive:
         self.ok('a click selects one', js('tab.sel') == [f'marker:{i}'])
         self.wait("$('panel').textContent.startsWith('Auction House')", 'its panel has its name')
         back = "[...document.querySelectorAll('#panel button')].find(e => e.textContent === 'Back to its saved place')"
-        self.ok('it is at its saved place', js(f'{back}.disabled'))
+        self.wait(f'{back}.disabled', 'it is at its saved place')
         was = js(f'markerAt(tab, "{i}")')
         self.carry(i, 40, -30, hold=lambda: self.shot('marker-dragging'))
         now = js(f'markerAt(tab, "{i}")')
@@ -1000,7 +1000,7 @@ class Drive:
         self.wait("[...document.querySelectorAll('.note')].some(e => /Markers can only be moved/.test(e.textContent))", 'Delete says that a marker stays')
         self.ok('and it does', js('tab.state.markers') == end)
         self.button('Back to its saved place')
-        self.ok('the button puts it back', not js('tab.dirty') and js(f'{back}.disabled'))
+        self.wait(f'!tab.dirty && {back}.disabled', 'the button puts it back')
         b.key('z', CTRL)
         self.ok('which undo takes back too', js('tab.state.markers') == end)
         far = js("(() => { let n = 0; for (const id of KINDS.marker.ids(tab)) { const at = markerAt(tab, id), f = tab.doc.markers.frame; for (const p of [at, [0, 0], [1234.56, 78.9], [2048, 2048]]) n = Math.max(n, dist(toPx(f, toGame(f, p)), p)); } return n; })()")
