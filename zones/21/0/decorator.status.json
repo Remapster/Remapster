@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fd940f0c2f71dd32aae0c8c4f6a5064ec3a4a336",
+    "edges.geojson": "698b1b298ba54cdefcd79925476823d90cb7261a",
+    "features.geojson": "2d0f82d45c9d461bdff94187ee15349521c6449d",
+    "frame.json": "fc421baa8687390e155122e5a51357b5237a416d",
+    "trim.json": "61ebb3669848863efb18eb70889718e98883e96a",
+    "walkable.geojson": "d3d0554da4fce86b9bd3fba2323187bd0b841e44"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-label-moved",
+   "text": "The label Promyvion - Mea stands 20 px lower than the generated one, because the grid line y=576 ran through it (N-05). Its arrow is 64 px long in place of 84 and still starts at the end of the road. If the original 19/0 has its exit label at the generated place, the two maps differ here on purpose.",
+   "applies_to": {
+    "box": [
+     872,
+     581,
+     1176,
+     704
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fd940f0c2f71dd32aae0c8c4f6a5064ec3a4a336",
+    "edges.geojson": "698b1b298ba54cdefcd79925476823d90cb7261a",
+    "features.geojson": "2d0f82d45c9d461bdff94187ee15349521c6449d",
+    "frame.json": "fc421baa8687390e155122e5a51357b5237a416d",
+    "trim.json": "61ebb3669848863efb18eb70889718e98883e96a",
+    "walkable.geojson": "d3d0554da4fce86b9bd3fba2323187bd0b841e44"
+   },
+   "outputs": {
+    "decor.svg": "abe91f1371712e64c980d1e0d74ac060a53b907a",
+    "labels.json": "1d5cc5bbb50e6b3cc4be8a150d71fb89dafe6419"
+   }
+  }
+ ]
+}
