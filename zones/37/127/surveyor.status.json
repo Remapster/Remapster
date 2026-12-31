@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (hall 0.998; all floor 0.998); marked not floor, in none of these shares: 894.5 m.u.² of reached floor: hall.ops[1] 781.5 (flat plane in mid-air in the pit of the north chamber: nothing is drawn at -4, the pit's drawn bottom is at -5 to -13, and it runs on behind the ledges round the pit); hall.ops[2] 58 (tops of the panelling and pillar bases along the walls of the great hall); hall.ops[3] 55 (tops of the panelling and beams over the entrance corridor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "05836fac3d98b18dfb4bcdf88368450d38ad5a22",
+    "frame.json": "30b13586c8acf343afb11213392176e0ae0d937f",
+    "walkable.geojson": "a6816aac691aae17a269836e6dbd590cb33bf6b7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chamber-pit",
+   "text": "North chamber: the dark area round and inside the ring is an open pit, its drawn bottom at about -5 to -13 yalm. The data has a flat plane at -4 there, with nothing drawn at that height; it even runs on behind the ledges. The trim marks it as not floor. walkable.floor-L0.png shows it as floor: do not draw it as a lower floor. Whether it is a catch plane is judged from the geometry, not seen in the game; the cover says players reach it, brief.md says out of reach.",
+   "applies_to": {
+    "box": [
+     240,
+     108,
+     272,
+     140
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-platform",
+   "text": "The ring (height 2.4) is a platform with walkable floor over its whole disc, though only the rim is drawn and the pit shows through the middle. The way up to it, between the two rails (x 252 to 260, y 130 to 143, height 1 to 2.4), is walkable too with nothing drawn: in the pictures it looks like pit. Both are the L1 piece P2.",
+   "applies_to": {
+    "box": [
+     246,
+     112,
+     266,
+     152
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-ledges",
+   "text": "The pale ledges round the pit show in the picture, but the wall preview has no line along the chamber's outer rim nor along the pit's edge; other tracing settings and a higher cut changed nothing. Take both from the texture and height maps. brief.md calls the chamber out of reach (H-4, 314 square yalms), without saying which of it: the ring has a way up from the corridor in the data, for the ledges I found none.",
+   "applies_to": {
+    "box": [
+     232,
+     101,
+     280,
+     143
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The great hall has two rows of free pillars (x 240 and 272) and pillars along the side walls. The cut leaves only small marks of them, and the wall preview has no lines for the free ones. Their bases show as small holes in walkable.floor-L0.png.",
+   "applies_to": {
+    "box": [
+     226,
+     171,
+     286,
+     330
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arches-and-doors",
+   "text": "The arches at the south end (y 331) and north end (y 171) of the great hall stand open in the 3D view; the dark bars and wall lines across them are no walls. The doors at the ends of the two side arms (x 206 and 305) are shut, and the data has no exit there.",
+   "applies_to": {
+    "box": [
+     204,
+     168,
+     308,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-position",
+   "text": "The exit z110 to Al'Taieu is at y 340 in the data, near the north end of the entrance corridor, but the corridor runs on south to y 411 and ends there in an open archway. I take that archway for the way out; this is not confirmed.",
+   "applies_to": {
+    "box": [
+     246,
+     331,
+     266,
+     412
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map to compare with. The trim removes ceilings, arches, beams, the upper walls and the tall pillars over the floor. The rails, the ring and the three lower crystal arms of the chamber stay; the arms hide about 18 square map units at the ring's edge.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "05836fac3d98b18dfb4bcdf88368450d38ad5a22",
+    "frame.json": "30b13586c8acf343afb11213392176e0ae0d937f",
+    "walkable.geojson": "a6816aac691aae17a269836e6dbd590cb33bf6b7"
+   },
+   "outputs": {
+    "trim.json": "a3644d165906edbe9890f09ca0dfbfdaa9187b22"
+   }
+  }
+ ]
+}
