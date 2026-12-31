@@ -1,0 +1,82 @@
+{
+ "format": "remapster-findings/2",
+ "map": "181/101",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T22:21Z",
+   "reviewed": {
+    "decor.svg": "851a0f4efcfecfc53cf9b70e015201d9ad05376b",
+    "drawing.svg": "24d38e154c12dedf970ffcdeded4ad0fc6cadc46",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3f87e1b1cdb1e68e20d3a4eafc81126cd39d63af"
+   },
+   "coverage": {
+    "C-8": "The west piece of the tunnel, out of reach: paler lines, closed at its last doors, floor as it is (F-03). Clean.",
+    "D-8": "wall-3 shuts the tunnel at the double doors where the reached floor starts; the data has no door or exit there (E-01). Corners join.",
+    "E-8": "Tunnel sides straight and joined; door _515 at 658,1025 is open to its full width. The step out at x 707 is the end wall of the platforms.",
+    "F-8": "Upper ramp, terrace and both ledges sit on the edges of the height map. ledge-2 and ledge-3 end cut off square at x 746; raised for compose.",
+    "F-9": "wall-2 follows the outer edge of the pale rim, ledge-1 the south edge of the terrace with its shadow on the low side. Clean.",
+    "F-7": "wall-1 runs on the outer edge of the pale rim, corners join; the soft shade at the foot of ledge-t7f574 is the shadow of its drop. Traced lines on the platform are the edge of the hexagons, rightly left out.",
+    "G-7": "North platform: wall-1 on the rim in a few straight strokes, closed floor over the hexagons. Clean.",
+    "G-8": "ledge-t7f574 and ledge-1 taper out at x 914, where the parapet ends and walkway (19.1) and platforms (18.7 to 18.9) meet: the loose ends lint names are right. The way back up lies in the same hall, so no arrow (E-09).",
+    "H-8": "Walkway and platforms run level into each other; plain open floor is right. The traced lines are the edges of the paving and hexagons, no walls.",
+    "G-9": "wall-2 on the rim, corner joins; mirror of the north side. Clean.",
+    "H-9": "Neck of the platforms: wall-2 straight on the rim, clean.",
+    "H-7": "Neck of the platforms, wall-1 on the rim, mirror of H-9. Clean.",
+    "I-7": "wall-1 meets the ring's wall-t963e3 at 1187,909 without a gap or spur. Clean.",
+    "I-8": "Walkway runs level onto the ring, no line across; the traced lines are seams of the floor's look. Clean.",
+    "J-8": "wall-tf90a6 follows the ring's inner edge; the crystal is a closed shape inside it, clear of the ring. The gap drops 4 to 6 yalm to dark rock and is left unfilled with the question to the editor, as W-12 asks.",
+    "I-9": "wall-2 meets wall-t963e3 at 1187,1140 cleanly.",
+    "J-9": "Outer and inner ring lines run even, floor closed over the hexagons. Clean.",
+    "J-6": "Top of the ring's rim, one even line; nothing beyond it (T-06).",
+    "K-6": "Top of the ring's rim, even and closed. Clean.",
+    "J-7": "The rim runs on closed past the foot of the north-west pillar, which is no way. Clean.",
+    "K-7": "The rim runs on closed past the foot of the north-east pillar; the inner line is on the ring's edge. Clean.",
+    "L-7": "North-east arc of the rim, closed and even. Clean.",
+    "K-8": "The crystal: closed outline at the height of the floor, paper inside, five ridges to its top; reads as a pointed rock people walk round.",
+    "L-8": "East arc of the rim, closed past the foot of the east pillar, which is no way out. Clean.",
+    "K-9": "Inner ring line and open floor, no line over it. Clean.",
+    "L-9": "South-east arc of the rim, closed past the pillar's foot. Clean.",
+    "J-10": "Foot of the ring's rim, even and closed; nothing beyond it.",
+    "K-10": "Foot of the ring's rim, even and closed. Clean."
+   },
+   "summary": "A single closed arena: tunnel, ramp, two platforms and a ring round a pointed crystal, true to the heights and easy to read. The rim is closed, the one door is open, and no way is cut off. Only a blemish at two ledge ends is raised, for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "F-8/b2",
+   "box": [
+    718,
+    994,
+    750,
+    1055
+   ],
+   "ids": [
+    "ledge-2",
+    "ledge-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-2 and ledge-3 end cut off square",
+   "text": "Both short ledges beside the upper ramp stop in the open at x 746 (y 998 and y 1051) at full width with a square end. The heights show no opening in a wall there: the ramp only comes level with the terrace beside it (1 yalm at x 735, nothing sharp left at x 745). By W-10 such an end narrows to a point, as ledge-1 and ledge-t7f574 do at x 914. The lines themselves are in the right place and have the right length.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

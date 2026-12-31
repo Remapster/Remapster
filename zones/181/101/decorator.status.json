@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "24d38e154c12dedf970ffcdeded4ad0fc6cadc46",
+    "edges.geojson": "70a8b606e712deaac0b57f6e541b3d14945e2186",
+    "features.geojson": "e94133d64ec83c41306c27a4a9ebff1b2b39473f",
+    "frame.json": "35b4a58cf48a291c201da7867e6b42b5d0db10bf",
+    "trim.json": "adf0a0cabca25d6a3b460d7d5bc5403dbf86db92",
+    "walkable.geojson": "8bdc3b6782322269811dc108ecef14fa8f8c1cfa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crystal-outline",
+   "text": "The crystal in the middle ring is outlined where it passes the height of the floor (about 18 yalm). Below that it widens under the ring, so the strip of paper between crystal and ring is rock below the floor, not floor. The five inner lines are its main ridges, simplified, up to the top at about (1359, 1024).",
+   "applies_to": {
+    "box": [
+     1266,
+     931,
+     1453,
+     1118
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: there is no game map, no exit, and no file here names an area of this map. The title is added by mapgen.",
+   "applies_to": {
+    "box": [
+     380,
+     816,
+     1568,
+     1233
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrows-no-stairs",
+   "text": "No red arrows at the walkway's ledges: the ramp in the same hall leads back up (E-09), and stops.geojson has no drop here, only unseen walls. No stair lines: the texture shows none across the climb, so it is a ramp (F-08).",
+   "applies_to": {
+    "box": [
+     707,
+     960,
+     914,
+     1089
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "scenery-left-out",
+   "text": "The dark hexagons in the floor, the feet of the five pillars and the rock below the arena are left out on purpose. The hexagons are walkable and would read as holes; nothing is drawn outside the rim (T-06).",
+   "applies_to": {
+    "box": [
+     692,
+     760,
+     1660,
+     1288
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "24d38e154c12dedf970ffcdeded4ad0fc6cadc46",
+    "edges.geojson": "70a8b606e712deaac0b57f6e541b3d14945e2186",
+    "features.geojson": "e94133d64ec83c41306c27a4a9ebff1b2b39473f",
+    "frame.json": "35b4a58cf48a291c201da7867e6b42b5d0db10bf",
+    "trim.json": "adf0a0cabca25d6a3b460d7d5bc5403dbf86db92",
+    "walkable.geojson": "8bdc3b6782322269811dc108ecef14fa8f8c1cfa"
+   },
+   "outputs": {
+    "decor.svg": "851a0f4efcfecfc53cf9b70e015201d9ad05376b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

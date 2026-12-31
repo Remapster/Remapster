@@ -1,0 +1,43 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the ring arena, the walkway to it and the entrance tunnel: one level, no floor over floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the shell of the entrance tunnel, the spokes and the high rings over the arena"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:311"
+     ],
+     "why": "the crystal rising through the middle of the ring: a landmark, hides no floor; the cut took its tip and left a hole"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "piller03u",
+      "piller03d",
+      "piller03m",
+      "piller04",
+      "piller07u",
+      "piller07d",
+      "piller07m",
+      "piller07dd"
+     ],
+     "why": "the far halves of the five spokes and the rings hung round the arena: the cut leaves loose pieces of them over the rock, where nobody walks. The feet of the spokes at the rim (piller01d, piller05) stay: they hold up the floor"
+    }
+   ]
+  }
+ ]
+}
