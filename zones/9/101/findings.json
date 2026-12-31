@@ -1,0 +1,63 @@
+{
+ "format": "remapster-findings/2",
+ "map": "9/101",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T06:56Z",
+   "reviewed": {
+    "decor.svg": "b66cea5b650af862a18f6727ac3341a8dce13a0a",
+    "drawing.svg": "c3528484520e5c371b97ee753bda34da46831dcb",
+    "labels.json": "3095d776ea5087dc1f3817ad7fe49982575b9678",
+    "map.svg": "6a23a98324e6ad27e687be15bef1b7eec4c3b415"
+   },
+   "coverage": {
+    "E-8": "only the west tip of the chamber's round wall, clean",
+    "F-8": "round chamber and corridor mouth follow the data; the device reads as a broken keyhole shape, raised; the 1 yalm rim round it is mostly two low steps, no line needed",
+    "I-7": "chamber, dais and stairs match the heights; the ledge's two free ends are the sides of the stairs; no arrow, as the stairs lead back up; teleport named beside it",
+    "H-8": "round hall, lift with four pillars, open ways on both sides; Elevator leader clear; door _i9b is open as a moving gate and its handoff asks the editor for a marker; door _09g open at true width, its 2 px stubs are right",
+    "I-8": "T of corridors open on all three sides, walls join, small pilasters rightly left out",
+    "G-8": "plain corridor, straight walls, pilasters rightly left out",
+    "G-9": "only the pale west end of the unreached corridor touches the cell edge, closed as E-01 asks",
+    "H-9": "rockfall line closes the way, rocks explain it, corridor behind it pale (F-03); the drops listed here are the rubble itself",
+    "I-9": "both stair flights and the square corner match heights and texture; walls join"
+   },
+   "summary": "A small, clean map: walls, stairs, dais, lift and the blocked south corridor agree with the data and read well. One thing needs work: the device in the west chamber is drawn with the cut of the data as if it were a real edge, and nobody can tell what it is."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "F-8/b3",
+   "box": [
+    730,
+    1002,
+    763,
+    1046
+   ],
+   "ids": [
+    "device",
+    "device-drum"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The device in the west chamber is drawn as a cut half, and nobody can recognise it",
+   "text": "device has two straight shoulders at x 742 (y 1004 to 1014 and 1034 to 1044), and device-drum a straight stroke at x 742. In mg view from above these are no edges of the thing: the model stops there, exactly through its centre. On the map they read as walls, and the whole as a broken keyhole. The data points to a round thing about 742,1024: the hole in the floor is a full circle of 10 px radius that also runs on under the east half, the walkable floor and the traced wall-t3e60f close the same ring all the way round, and the dome's ribs and the round top run out from that centre. Right would be one closed round outline about 742,1024 with paper inside, the east side where it is now and the west side mirrored, and device-drum as a full ring of 6 px radius, with no stroke along x 742. The west half is then inferred, not measured: say so in your handoff device-half, and address it to the editor too, asking what stands there in the game.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
