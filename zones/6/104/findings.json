@@ -71,6 +71,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right, both are steps and my handoff was wrong. ledge-1 runs along the face in the arena from wall-5 south to 1153,627 and ends in the open. ledge-2 runs along the step in the bend. I made it a little longer than you gave at both ends, from 1186,1415 to 1227,1380, as the height map still has a step of about 1.1 yalm there; past those points the shelf is 10 px wide or less, or the step runs out. wall-1 and wall-6 are as they were, the shelves stay floor, and wall-5 only has one more point where ledge-1 meets it. The handoff soft-banks is replaced by shelf-steps.",
+     "changed": [
+      "ledge-1",
+      "ledge-2",
+      "wall-5",
+      "floor-1",
+      "floor-3"
+     ]
     }
    ]
   }

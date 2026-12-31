@@ -1,6 +1,9 @@
-# Bearclaw Pinnacle (6/104), cartographer, r0
+# Bearclaw Pinnacle (6/104), cartographer, r1
 
-There were no remarks and no findings, and there is no game map to compare with.
+## This round
+- F001, fixed: two steps in front of the wall now have a ledge line, at the arena's east side (ledge-1) and in the tunnel's bend (ledge-2). ledge-2 is a little longer at both ends than the finding asked, as the step goes on there. Nothing else moved.
+
+There are no remarks, and there is no game map to compare with.
 
 ## Drawn
 - The ice tunnel from the exit to Uleguerand Range up to the arena, all as natural walls. The 14 traced lines were a start; the gaps come from the height map and the walkable floor.
@@ -18,4 +21,4 @@ There were no remarks and no findings, and there is no game map to compare with.
 - Whether the tunnel past the exit is ever walked, for example in a cutscene.
 
 ## Checks
-`svgq.py finish`: no loose ends. The island it names is the ice behind the unseen wall. The drops it still lists lie past the exit or on rock outside the arena's rim.
+`svgq.py finish`: it names the three open ends of ledge-1 and ledge-2. They are meant: each step runs out there into a slope. The island it names is the ice behind the unseen wall. The drops it still lists lie past the exit or on rock outside the arena's rim.

@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "913e9bd54e4c89f6e8a394a7bacb6b1588e9ca72",
+    "features.geojson": "ffccda4ab398ef59e2552e759b399500d1795457",
+    "frame.json": "8a660e82e39705787ceabec7fc594367fe818753",
+    "trim.json": "d85f231908e688c0608203747dc993fc3537907e",
+    "walkable.geojson": "c1e80204e0f2a928f99f0e666c4e282ea24d3f7b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -103,8 +120,8 @@
    "at": "2026-12-31"
   },
   {
-   "id": "soft-banks",
-   "text": "No line on the smooth banks at the arena's east side (about 1.5 to 2 yalm) and in the tunnel's bend at 1210,1395 and 1235,1470: the height map has slopes without a sharp edge there. The wall stands behind them. Rock shelves with a steep face have one line in front and no floor on top.",
+   "id": "shelf-steps",
+   "text": "Two shelves in front of the wall have a ledge line since F001: at the arena's east side (ledge-1) and in the tunnel's bend (ledge-2). The lines end in the open on purpose: a slope beside each leads up to its shelf, so neither needs a red arrow. The bank near 1235,1470 rises gently and has no line. Other rock shelves with a steep face have one line in front and no floor on top.",
    "applies_to": {
     "box": [
      1130,
@@ -114,6 +131,7 @@
     ]
    },
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -135,6 +153,21 @@
    },
    "outputs": {
     "drawing.svg": "3c3cc1209bc6c022db7a40c1b88765f627f48069"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "913e9bd54e4c89f6e8a394a7bacb6b1588e9ca72",
+    "features.geojson": "ffccda4ab398ef59e2552e759b399500d1795457",
+    "frame.json": "8a660e82e39705787ceabec7fc594367fe818753",
+    "trim.json": "d85f231908e688c0608203747dc993fc3537907e",
+    "walkable.geojson": "c1e80204e0f2a928f99f0e666c4e282ea24d3f7b"
+   },
+   "outputs": {
+    "drawing.svg": "4f74d9cf7249f48faf29e2de61e2a951d17ae8fc"
    }
   }
  ]
