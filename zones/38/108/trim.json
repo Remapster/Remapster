@@ -1,0 +1,50 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the ground of the island, the only floor people walk on",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the grid of beams on pillars over the ground"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      90,
+      110,
+      420,
+      400
+     ],
+     "h": [
+      5,
+      16
+     ],
+     "why": "tops of the ruined beams and pillars, 7 and 12 yalms up, with no stair or ramp to them: ornament over the ground, not bridges"
+    },
+    {
+     "op": "drop",
+     "box": [
+      90,
+      110,
+      420,
+      400
+     ],
+     "h": [
+      5,
+      16
+     ],
+     "why": "the beams that stick out past the edge of the island, where the cut has no floor to measure from"
+    }
+   ]
+  }
+ ]
+}
