@@ -1,0 +1,172 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "49dbaeeef0b63374c9ee625452fb67d2e60e0213",
+    "features.geojson": "73f391021ea851879991dcc6ddfa5c298fe2bf1c",
+    "frame.json": "4fefa11e28ddc85d79150c375c846e8003c75546",
+    "trim.json": "ee28696018fb9c56a6fa42ab760609a5c96596a1",
+    "walkable.geojson": "23623f6366947159216b1e84ddeb2f9b2691b1f1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-arena",
+   "meant": true,
+   "text": "The rim is closed all round on purpose. The arena floats in the air, and its one passage, to 182/0, is the conflux at (1260, 1032), not a way through the rim. It therefore counts as an island in the reach report.",
+   "applies_to": {
+    "box": [
+     755,
+     695,
+     1430,
+     1450
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "conflux-in-pond",
+   "text": "The marker verdical_conflux_6 is at (1260, 1032), which is inside the pond and set by hand, not exact. The brief wants markers on drawn floor, but the data has deep water here, so the floor stays out of the pond. The marker's position needs a check.",
+   "applies_to": {
+    "box": [
+     1240,
+     1012,
+     1280,
+     1052
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sky-hole",
+   "text": "The eight-sided opening at H-8 to I-8 has a parapet round it and only air below in the 3D view, with no floor of this map under it. It has an outline and no fill (W-12). Question for the editor: does one see sky or black there in the game? If black, it becomes a pit.",
+   "applies_to": {
+    "box": [
+     1038,
+     978,
+     1146,
+     1086
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond",
+   "text": "wall-1 is the edge of the pond at J-8, and the floor is left out inside it: fill it with the pond colour. The statue (about 1284, 1032) and the four corner pillars are left for the decorator. The corner braces that reach a little into the water are left out of the edge.",
+   "applies_to": {
+    "box": [
+     1236,
+     984,
+     1332,
+     1080
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs, all on plain floor. North walkway: x 1099 to 1213, y 699 to 725, up to the east, 18 yalms. South walkway: x 971 to 1086, y 1339 to 1365, up to the east, 18 yalms. West stub: x 782 to 828, y 1083 to 1109, up to the west, broken off. South-west stub: about y 1415 to 1444, x 759 to 785, down to the south, broken off. The wide diagonal ways between the terraces are smooth paved ramps: no stairs there.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-ends",
+   "text": "The walkways at F-9 and F-11 break off in the air. A jagged wall line closes each end on purpose; no exit is there, so no arrow and no label.",
+   "applies_to": {
+    "box": [
+     755,
+     1080,
+     800,
+     1448
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bare-earth",
+   "text": "At four places the paving and parapet have broken away to bare earth: about (910, 740), (1400, 1085), (1280, 1105) and (1045, 1205). The rim is a natural line there. The earth itself is drawn as laid floor on purpose: in the natural colour it looked like the land outside, as if the floor were missing. More small patches lie inside at about (940, 1080), (1092, 1125) and (1152, 1310). Real trees and bushes grow on most of them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-line-posts",
+   "text": "No line on purpose for: the four square lamp or pillar bases on the terraces, (964, 776), (1092, 904), (964, 1032) and (1220, 1288), each under 9 square yalms; the pillars on the parapet; and the five rock spikes outside the rim of the terrace at F-10 to G-10. The spikes and the blocks at (1242, 913) and (1326, 913) stand outside the floor.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "49dbaeeef0b63374c9ee625452fb67d2e60e0213",
+    "features.geojson": "73f391021ea851879991dcc6ddfa5c298fe2bf1c",
+    "frame.json": "4fefa11e28ddc85d79150c375c846e8003c75546",
+    "trim.json": "ee28696018fb9c56a6fa42ab760609a5c96596a1",
+    "walkable.geojson": "23623f6366947159216b1e84ddeb2f9b2691b1f1"
+   },
+   "outputs": {
+    "drawing.svg": "64f02dcde11b96910a7056a50e58c0b7d88eda4c"
+   }
+  }
+ ]
+}
