@@ -141,6 +141,106 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #861",
+   "new_remarks": [
+    "cartographer:ramps-to-plateau",
+    "decorator:one-way-l8"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "bd19413f26ecdc71a003616f9e12d1186a6cc1c0",
+      "drawing.svg": "7a8f0e6cc80e1f945a5594db35186b0f12a98513",
+      "labels.json": "56992de34514f1c36bba7e883814d44af00fc6e0",
+      "map.svg": "b1d37a6cbb51810a43154fc0ed35160ccacff3ad"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The mud fill does not fade at the west exit"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "F-8/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The covered ways to map 147/15 do not fade out"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "F-10/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "A ground fill on decorations lies over the walls and misses their wobble"
+      }
+     ],
+     "remarks": {
+      "cartographer:ramps-to-plateau": "409d94cc20bf",
+      "decorator:one-way-l8": "c7be803da5c2"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ramps-to-plateau",
+     "decorator:one-way-l8"
+    ],
+    "remarks": {
+     "cartographer:ramps-to-plateau": "409d94cc20bf",
+     "decorator:one-way-l8": "c7be803da5c2"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+      "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+      "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "1a65071608e328170da20568150294098fba5912",
+      "edges.geojson": "cb0c74a5f2c229476ef7ad6ec1fa8662f5b93c0b",
+      "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+      "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+      "trim.json": "ce09897e20028b17809fad5b7fcf7c2c243cfd04",
+      "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c300e45517612655284d9bcc37fd441e6b4ff8be",
+      "drawing.svg": "7a8f0e6cc80e1f945a5594db35186b0f12a98513",
+      "edges.geojson": "cb0c74a5f2c229476ef7ad6ec1fa8662f5b93c0b",
+      "features.geojson": "49c48043da87e844212d09fafe30b68c77021823",
+      "frame.json": "b27903a9c48dc025d04a5872f20f4a8281e2af01",
+      "trim.json": "ce09897e20028b17809fad5b7fcf7c2c243cfd04",
+      "walkable.geojson": "f9b7b73cbdb4ae81dcd522273c4a662275fc4587"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -163,6 +263,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #861; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

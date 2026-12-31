@@ -1,25 +1,19 @@
-# Beadeaux, map 147/1: decorator, r0
+# Beadeaux, map 147/1: decorator, r0 of the regeneration
 
-There were no remarks and no findings.
+There were no findings, and one remark.
 
-**Drawn**
-- The mud ways and mud flats, as a flat green fill, as the game map has them. The fill follows the cartographer's banks, stays just inside them, and leaves out the bridges, the ramp and the islets.
-- The five furnace huts on the south island, as a landmark (two circles each). They are not on the game map.
-- The exit label Pashhow Marshlands, the only name on this map. Its arrow now starts where the drawn mud way ends.
+**Remark one-way-l8: done**
+- A small red one-way arrow stands in the covered way at L-8, across the step, with its middle at (1475, 1043). It points south and has the smallest size, 0.3.
 
-**Left out on purpose**
-- Stair lines on the four ways down to map 147/15: they are smooth earth ramps.
-- The other huts, boulders and trees, as on the game map.
-- Labels for the burrows: neither the game map nor the brief names them.
+**Changed with the floorplan**
+- The green of the mud leaves the four new stone ramps up to the grass free: two in J-7, one in K-7, one in E-10. It is made anew from the drawn mud floor, in the same way as before.
+
+**Unchanged**
+- The five furnace huts, the exit label Pashhow Marshlands and its arrow, and the four ways down to map 147/15, which are smooth earth ramps without stair lines.
 
 **Unsure**
-- The colour of the mud. It is mud, not water, and has no class of its own. I took `rm-f-pond`, which is nearest the game map.
-- The green ends in a straight edge at the west exit, while the ground beside it fades.
-- Whether the furnace huts should stay, as the game map does not show them.
-- The game map prints "Pashhow Swamp"; the label has the zone's name from `exits.json`.
-
-# Round r1
-
-- F004, partly: the mud fill is drawn anew from the cartographer's own points. The wide pale gaps are gone. Hairlines under about 1 px remain in places, because compose paints this fill over the walls and wobbles only the walls. The rest is compose's part (handoff `mud-over-walls`).
-- The fill leaves the new ramp and the six new islets free.
-- Labels, furnace huts and the ways down are unchanged.
+- The arrow is about 1 px from the west dashes, and its light border just meets them. Two px to the east it would have more room, but the remark gives the exact spot.
+- Map 147/15 may need the same arrow at its end of this way (E-09). I cannot see that map from here.
+- People can drop from the grass into the mud along most banks. I drew no arrows there, as the data finds a way back up from those drops.
+- As before: the mud has no colour class of its own (I use `rm-f-pond`), its green ends in a straight edge at the west exit, and pale or dark hairlines of about 1 px stay along some banks. The last two are compose's part, F005 and F007.
+- As before: the furnace huts are not on the game map, and the game map prints "Pashhow Swamp" where the label has the zone's name from `exits.json`.

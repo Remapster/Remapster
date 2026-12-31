@@ -38,57 +38,58 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e799348fd592204b5072d69704f05b79b6b5c7fa",
+    "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664",
+    "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+    "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+    "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e799348fd592204b5072d69704f05b79b6b5c7fa",
+    "drawing.svg": "affdb31648366018acc5a5d50f8fcf68b00bb93c",
+    "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+    "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+    "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-decor",
-   "text": "decor.svg has only the two red one-way arrows, on purpose. The game map draws only tunnels and chambers here: no water, landmark, wood or gold building. The slopes, the four passages to 147/1 included, show no steps in the texture or in the 3D view, so they are ramps without stair lines (F-08). The statues are the afflictor and mute markers, which are not part of the drawing (N-02). The two steam vents at (1756, 856) and (1768, 872) are not on the game map and are left out.",
+   "id": "little-decor",
+   "text": "decor.svg has only the burnt hole and the three red one-way arrows, on purpose. Beside them the game map draws only tunnels and chambers here: no water, landmark, wood or gold building. The slopes, the four passages to 147/1 included, show no steps in the texture or in the 3D view, so they are ramps without stair lines (F-08). The statues are the afflictor and mute markers, which are not part of the drawing (N-02). The two steam vents at (1756, 856) and (1768, 872) are not on the game map and are left out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
-   "applies_to": {
-    "box": [
-     1472,
-     820,
-     1648,
-     1028
-    ]
-   },
-   "id": "burnt-hole-left-out",
-   "text": "The black burnt hole of the game map is a picture on the paper, with no shape in the data. It is not drawn; one exit label stands in its place.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1450,
-     830,
-     1750,
-     1070
-    ]
-   },
-   "id": "two-dome-labels",
-   "text": "The exits z432 and z434 each keep a Qulun Dome label. They are about 201 px apart, over the 160 px within which E-05 asks for one shared label, though the drawn ends of their ways are only about 136 px apart.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "one-way-arrows",
    "applies_to": {
     "box": [
      1490,
@@ -97,6 +98,7 @@
      1030
     ]
    },
+   "id": "one-way-arrows",
    "text": "The red arrows at z432 and z434 have the least size L-06 allows, 0.3. The ways are about 9 px wide between their wall lines, so about 1.5 px stay free on each side of the head, not 2.",
    "for": [
     "reviewer"
@@ -106,22 +108,41 @@
    "at": "2026-12-30"
   },
   {
-   "id": "passage-one-way",
+   "id": "burnt-hole-drawn",
    "applies_to": {
     "box": [
-     1440,
-     995,
-     1490,
+     1465,
+     810,
+     1655,
      1030
     ]
    },
-   "text": "The brief also marks the passage to 147/1 at (1471, 1008) as 'people only leave here', set by hand and not exact. It has no red arrow: E-09 speaks of exits, this is a passage to another map of the zone, and neither the ticket nor a finding asks for one. If the rule is meant for passages too, one is missing there.",
+   "text": "The burnt hole is drawn as the remark burnt-hole asks: two fills on landmarks, burnt-hole-rim under burnt-hole. It is burnt into the paper and is no drop, so it has no outline, no hole mark and no arrow. It covers the faded ends of the two ways to Qulun Dome on purpose. This takes the place of the earlier handoffs that left it out.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "one-dome-name",
+   "applies_to": {
+    "box": [
+     1450,
+     980,
+     1755,
+     1072
+    ]
+   },
+   "text": "The exits z432 and z434 share one name, as the remark one-name-below-hole asks. A label has only one leader, and compose prints the name of exits.json for an exit that has no entry. So exit.zone_line:z434 stays in labels.json with an empty text, and has only the slanted leader. svgq.py leaders calls both leaders NOT OK, and that is expected: the slanted one stops before the way and meets the shared name, as asked; the upright one has a point at (1665, 1025), 8 px below where compose would end it, so that it reaches near the name, and svgq takes the way back for a hook. It shows as one straight line.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -157,6 +178,42 @@
    "outputs": {
     "decor.svg": "a354d283bc60e96dc7a14465a8b7041a1e76e398",
     "labels.json": "c3a549fc557af770b02d1c1aab5897f364285e07"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e799348fd592204b5072d69704f05b79b6b5c7fa",
+    "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664",
+    "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+    "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+    "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+   },
+   "outputs": {
+    "decor.svg": "d655f8316ff2d786f1622772a32119e94955d331",
+    "labels.json": "b4cf07df508c1c59a2d41bfc9d175353bbb61288"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e799348fd592204b5072d69704f05b79b6b5c7fa",
+    "drawing.svg": "affdb31648366018acc5a5d50f8fcf68b00bb93c",
+    "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+    "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+    "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+   },
+   "outputs": {
+    "decor.svg": "893e14bccd21863982c2dde702329efde75fc776",
+    "labels.json": "b4cf07df508c1c59a2d41bfc9d175353bbb61288"
    }
   }
  ]

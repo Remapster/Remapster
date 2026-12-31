@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "147/15",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -91,6 +91,64 @@
     "M-6": "unchanged and right: bend and north chamber whole"
    },
    "summary": "Two groups of tunnels and chambers, true to the data and as the game map composes them. Both one-way exits to Qulun Dome now have their red arrow at the mouth, each pointing the way people go, and the wrong brown arrow is gone. Nothing is left open."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T07:39Z",
+   "reviewed": {
+    "decor.svg": "d655f8316ff2d786f1622772a32119e94955d331",
+    "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664",
+    "labels.json": "b4cf07df508c1c59a2d41bfc9d175353bbb61288",
+    "map.svg": "406af079f54f57dceb2d7a95499046f8e6870cee"
+   },
+   "coverage": {
+    "J-6": "the passage to 147/1 is open and fades out to the north; clean",
+    "K-6": "bend and fork are joined and open to L-6 and K-7; clean",
+    "K-7": "big chamber has one even tone and is open at both ends; the hole's rim only touches the east edge of the cell; clean",
+    "L-6": "tunnel and chamber are open right through; the tip of the burnt hole stays below them and touches no wall",
+    "M-6": "the bend and the north chamber are closed and joined, open to M-7; clean",
+    "M-7": "the narrow crossing is open at all four doors, the chambers are whole; the hole stays clear of the west chamber",
+    "F-7": "three chambers in a row and the tunnel south are joined and open; clean",
+    "G-7": "both chambers are whole, the tunnels between them and to G-8 are open; clean",
+    "F-8": "the hook ends in the open passage to 147/1, which fades out to the north; clean",
+    "G-8": "chamber and fork are joined and open on every side; clean",
+    "H-7": "exit way to Qulun Dome and the passage to 147/1 beside it are both open and stay apart; clean",
+    "I-7": "the exit way fades out and the brown arrow goes on from its end to the name; clean",
+    "H-8": "the chamber is closed all round and open to the west; clean",
+    "K-8": "south chamber is whole and the passage to 147/1 is open, but its red one-way arrow is missing",
+    "L-8": "hole, red arrow and slanted leader are as asked; svgq's leader flag is expected, as the leader stops before the way on purpose. The way fades out just before the hole",
+    "M-8": "hole, dot and red arrow keep clear of each other; svgq's hook in the upright leader does not show, it is one straight line. The way fades out just before the hole",
+    "N-7": "chamber and bend are whole and open; clean",
+    "N-8": "the bend goes on to the exit way without a gap; the name stays clear below it; clean"
+   },
+   "remarks": {
+    "decorator:burnt-hole": "followed: rim and hole are two flat fills with the outline and tears asked for, over the ends of both ways and clear of every chamber; the red arrow in L-8 is 5 px lower and its tail is clear of the hole",
+    "decorator:one-name-below-hole": "followed: one name in one line below the hole, a slanted leader that stops just before the way in L-8 and an upright one with its dot in the middle of the way from the east; the upper name and the brown arrow are gone. The name is 3 px east and 4 px down, to stay clear of the rim, which is fine"
+   },
+   "summary": "Two groups of tunnels and chambers, true to the data and as the game map composes them, with all ways open. The burnt hole and the one shared name with its two leaders are drawn as the remarks ask, and nothing of the ticket is lost. One red arrow is missing, at the passage to 147/1 that people can only leave by; the ways that run into the hole also fade out just before it."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T07:42Z",
+   "reviewed": {
+    "decor.svg": "893e14bccd21863982c2dde702329efde75fc776",
+    "drawing.svg": "affdb31648366018acc5a5d50f8fcf68b00bb93c",
+    "labels.json": "b4cf07df508c1c59a2d41bfc9d175353bbb61288",
+    "map.svg": "8edee7ab9f4950b33326ba98e91224fc0c059ad3"
+   },
+   "coverage": {
+    "K-7": "chamber and both tunnels as before, open; the hole's rim stays clear of them",
+    "L-7": "the way under the hole (floor-9) is wholly covered and nothing of it shows; hole and rim are as asked",
+    "K-8": "the red arrow stands in the mouth of the passage and points out along the way, clear of both walls",
+    "L-8": "the way now runs into the hole at full strength; red arrow, leader and name are as before",
+    "M-7": "crossing and chambers as before, all doors open; the hole stays clear of them",
+    "N-7": "chamber and bend are whole and open; clean",
+    "M-8": "both walls of the way now reach the hole's rim; dot, red arrow and hole keep clear of each other. svgq's leader flag is expected, the leader is one straight line",
+    "N-8": "the bend goes on to the exit way without a gap; clean"
+   },
+   "summary": "Two groups of tunnels and chambers, true to the data and as the game map composes them, with all ways open. The burnt hole and the one shared name are as the remarks ask, both ways now run into the hole, and all three one-way mouths have their red arrow. Nothing is left open."
   }
  ],
  "findings": [
@@ -223,6 +281,102 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "a small red arrow at the mouth points west, out to Qulun Dome, and touches no wall; brown arrow and name stay. The 1.5 px free beside its head are fine, as 0.3 is the least size L-06 allows"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "K-8/d2",
+   "box": [
+    1450,
+    998,
+    1484,
+    1022
+   ],
+   "ids": [
+    "floor-10"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The passage people can only leave by has no red one-way arrow",
+   "text": "The brief marks the passage to 147/1 at (1471, 1008) as 'people only leave here', and nothing on the map says that there is no way back in. E-09 is not only about exits: where a one-way drop leads to another map, the map people leave from has the red arrow too, at the end of its way (Akaden, 2026-12-30; on the sheet: 'The way down to the next map has its arrow here too'). In mg view --of zone the tunnel goes on south-east from here and ends at a stone sill in L-8; W-05 names Beadeaux (147/1, L-8) as a tunnel that ends in a drop, under the red arrow. I could not measure the drop itself. Right: one stencil rm-one-way on decorations in the mouth of the passage, at about (1464, 1011), pointing out along the way, east and slightly north, its tail in the tunnel. Size 0.3 as for the other two, clear of both walls. It answers the handoff passage-one-way.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "A small rm-one-way (size 0.3) stands in the mouth of the passage to 147/1, at (1464, 1010.5), and points out along the way, east and slightly north, its tail in the tunnel. About 2 px stay free on each side of its head. The handoff passage-one-way is taken out.",
+     "changed": [
+      "one-way-to-147-1"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "a small red arrow stands in the mouth of the passage to 147/1 and points out along the way, clear of both walls. It is no duplicate of F002: that one is about exit z434 in L-8 with its brown arrow, this one about the passage at the other end of the tunnel, and F002 is still fixed"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "M-8/b2",
+   "box": [
+    1640,
+    980,
+    1672,
+    1004
+   ],
+   "ids": [
+    "floor-7",
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The two ways fade out before they reach the burnt hole",
+   "text": "On the game map both ways run into the burnt hole at full strength. Here the way from the east (floor-7, end at x 1640) is nearly gone at the rim, from about x 1668 to 1647, and the west wall of the way in L-8 (floor-9, end at y 985) from about y 1004 to 990, so they seem to stop beside the hole instead of running under it. Right: the floor of each way goes on under the hole, so that compose's fade lies hidden there: floor-7 to about x 1606, floor-9 to about y 950. Both ends then still lie wholly under the hole, and none of the chambers behind is drawn. Also in: L-8/b2.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both ways now go on under the burnt hole: floor-7 ends at x 1606 (was 1640), floor-9 at y 950 (was 985). On the game map both ends lie wholly in the black, walls included, and no chamber behind is drawn. The hole itself is not in my preview, so I checked the two rims against the game map, not on the finished map.",
+     "changed": [
+      "floor-7",
+      "floor-9"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both ways now run into the burnt hole; only a trace of the fade shows in the last few px at the rim in M-8, and nothing of the longer floors shows beyond the hole"
     }
    ]
   }
