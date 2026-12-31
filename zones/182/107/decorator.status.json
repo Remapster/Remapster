@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "64f02dcde11b96910a7056a50e58c0b7d88eda4c",
+    "edges.geojson": "49dbaeeef0b63374c9ee625452fb67d2e60e0213",
+    "features.geojson": "73f391021ea851879991dcc6ddfa5c298fe2bf1c",
+    "frame.json": "4fefa11e28ddc85d79150c375c846e8003c75546",
+    "trim.json": "ee28696018fb9c56a6fa42ab760609a5c96596a1",
+    "walkable.geojson": "23623f6366947159216b1e84ddeb2f9b2691b1f1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. There is no game map, no file here names a place in the arena, and the only passage leads to another map of the same zone (182/0), which gets no label (E-04, N-02).",
+   "applies_to": {
+    "box": [
+     755,
+     695,
+     1430,
+     1450
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-drop-arrows",
+   "text": "No red arrows on purpose. The drops in stops.geojson belong to the large flat squares of floor under the arena, which the surveyor says are no floor of this map. The short one at (1312, 1106) leads down to them as well.",
+   "applies_to": {
+    "box": [
+     755,
+     695,
+     1430,
+     1450
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trees-moved",
+   "text": "The trees and bushes are real ones, on the patches of bare earth. Some stand up to about 35 px from their true spot, so that the symbols cross no wall. At G-6 one of the two trees is shown as a bush, and the tree at (1285, 1102) is left out beside its bushes, for want of room. At G-8 two trees stand close together and one is drawn. They do not mark floor as closed.",
+   "applies_to": {
+    "box": [
+     887,
+     699,
+     1425,
+     1330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "conflux-on-pond",
+   "text": "The marker verdical_conflux_6 at (1260, 1032) will lie on the pond, just west of the statue. Its position is set by hand and needs a check in the game.",
+   "applies_to": {
+    "box": [
+     1236,
+     984,
+     1332,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-west-steps",
+   "text": "The steps of the south-west stub start at y 1424 in the texture, not at 1415 as the cartographer's note says. They are drawn from 1425.",
+   "applies_to": {
+    "box": [
+     759,
+     1415,
+     785,
+     1445
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "64f02dcde11b96910a7056a50e58c0b7d88eda4c",
+    "edges.geojson": "49dbaeeef0b63374c9ee625452fb67d2e60e0213",
+    "features.geojson": "73f391021ea851879991dcc6ddfa5c298fe2bf1c",
+    "frame.json": "4fefa11e28ddc85d79150c375c846e8003c75546",
+    "trim.json": "ee28696018fb9c56a6fa42ab760609a5c96596a1",
+    "walkable.geojson": "23623f6366947159216b1e84ddeb2f9b2691b1f1"
+   },
+   "outputs": {
+    "decor.svg": "b813a9fbd4459e3c83582d9b4b000b2e318e09ee",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
