@@ -1,6 +1,8 @@
-# Decorator, 37/122 Temenos, r0
+# Decorator, 37/122 Temenos, r1
 
-No findings and no feedback this round.
+No findings and no feedback for the decorator.
+
+r1: the cartographer drew the five piers round each teleporter shaft (F001). The three arms of each ring line up with the north-west, north-east and south piers, so decor.svg and labels.json stay as they were. The rest below is from r0 and still holds.
 
 - Drawn: the teleporter ring in each of the two teleporter halls, the same drawing twice: the inner edge of the ring and its three arms over the shaft (north-west, north-east, south). The upright fins on the arms are left out, too small to read.
 - Not drawn: water (the map has none), stairs (the ways between levels are smooth ramps), the inlaid lines of the floor and the low kerbs along the walls.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0219e82786a2f7da1714f3d016c80405bebb9821",
+    "edges.geojson": "0d50310cd2c6cf9657ba42976c3fbddf1f77a9e3",
+    "features.geojson": "6fe8e1deb291a8f669912dc1e8ace03ce9194480",
+    "frame.json": "b7dbb003181da9e0151c2000065afee799c38ad4",
+    "trim.json": "7d59ccde41c4dd089c71011caf8d8575f5b74f21",
+    "walkable.geojson": "2368205ea9e1583a1dd0e7cd30535e06c79c6305"
+   }
   }
  ],
  "handoff": [
@@ -44,7 +57,7 @@
   },
   {
    "id": "ring-arms-on-pit-edge",
-   "text": "The three arms of each teleporter ring lie over the dark shaft and end on its edge line, on purpose: decor-check lists these six. The arms are paper, as nobody walks there. The inner circle is only a line; the disc in it stays floor, as the cartographer drew it, though the game shows the shaft through it.",
+   "text": "The three arms of each teleporter ring lie over the dark shaft and end on its edge line, where the piers of the floorplan go on, on purpose: decor-check lists these six. The arms are paper, as nobody walks there. The inner circle is only a line; the disc in it stays floor, as the cartographer drew it, though the game shows the shaft through it.",
    "applies_to": {
     "box": [
      849,
