@@ -1,4 +1,9 @@
-# Report, The Shrouded Maw (10/0), r0
+# Report, The Shrouded Maw (10/0), r1
+
+## Round r1
+- F001, fixed: the north arm is closed with a wall line at x 1052, as the ground ends there and no exit is in the data.
+
+## Round r0
 
 There were no remarks and no findings. The map has no game map, so shapes come from the height and texture maps, the traced lines and the 3D view.
 
@@ -15,7 +20,6 @@ There were no remarks and no findings. The map has no game map, so shapes come f
 
 ## Unsure, for an editor
 - The exit to Pso'Xja lies across the south stairs. Players may never see the part north of it; it is drawn at full strength.
-- The north arm ends open, with no exit in the data.
 - The carved door in the west is drawn shut.
 - The veiled doorway may work one way only.
 - The zone's 3D model has large halls, probably the arenas, that are not on this map.

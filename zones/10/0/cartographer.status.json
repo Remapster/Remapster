@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b0e5930869471304e688bd81da9e7f1c55fccb84",
+    "features.geojson": "bfb3c733aeeecfdec2481db35a3245d8ae4d8c96",
+    "frame.json": "c0499e948dda44a659612b8ecad4f6f0b861a8ae",
+    "trim.json": "32094f672c3bc5d78c4b0973bf9b094ad96271bd",
+    "walkable.geojson": "2ada98be9562ead018bf982ef1df2453b4b2d457"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -62,8 +79,8 @@
    "at": "2026-12-31"
   },
   {
-   "id": "north-end-open",
-   "text": "The north arm ends open at x 1052: an open arch with nothing behind it and no exit in the data. The floor stops there with the data on purpose. An editor may want it closed with a wall line; it gets no exit label.",
+   "id": "north-end-closed",
+   "text": "The north arm ends at x 1052 in an arch with nothing behind it, and the data has no exit there. The ground ends, so a wall line closes it (E-01, finding F001). It gets no exit label and no arrow.",
    "applies_to": {
     "box": [
      1048,
@@ -73,7 +90,6 @@
     ]
    },
    "for": [
-    "editor",
     "decorator",
     "reviewer"
    ],
@@ -193,6 +209,21 @@
    },
    "outputs": {
     "drawing.svg": "32daa77c45009fd99d2537ea6d8eac597813f365"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b0e5930869471304e688bd81da9e7f1c55fccb84",
+    "features.geojson": "bfb3c733aeeecfdec2481db35a3245d8ae4d8c96",
+    "frame.json": "c0499e948dda44a659612b8ecad4f6f0b861a8ae",
+    "trim.json": "32094f672c3bc5d78c4b0973bf9b094ad96271bd",
+    "walkable.geojson": "2ada98be9562ead018bf982ef1df2453b4b2d457"
+   },
+   "outputs": {
+    "drawing.svg": "ed3e7d5822260acd475f5aad63fc37d19d319e38"
    }
   }
  ]
