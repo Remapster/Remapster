@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f9c440eca7f91f37a42d7f49444fa43d2842689e",
+    "edges.geojson": "b8c26b7e54fe89639c147a5002af84beee5a9db0",
+    "features.geojson": "806e2e34b8dc3378b38bbfabec5e39f4c33f73c6",
+    "frame.json": "b32ec6616188225a652c9a0f0ca7e2fc9b763425",
+    "trim.json": "de8e259ef0250cd0156ded82cdd59c6fcc2d7649",
+    "walkable.geojson": "2f747ecff06e1d5c0e81cf0a5ce99b9468a91cd4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "bones",
-   "text": "The bones are landmarks taken from the 3D view, as there is no game map: a rib cage high on the north wall (drawn outside the wall line, over the rock, on purpose), a spine in two pieces with loose ribs, one standing rib in the west, two lying tails near (902, 678) and (996, 908), and four loose ribs near (1255, 1149). People walk round or over them; the floor runs on under them.",
+   "text": "The bones are landmarks taken from the 3D view, as there is no game map: a rib cage high on the north wall (drawn outside the wall line, over the rock, on purpose), a spine in two pieces with ribs and one loose rib beside it, one standing rib in the west, two lying tails near (902, 678) and (996, 908), and three loose ribs near (1254, 1151); the game has four there, but two lie only 5 px apart and are drawn as one. People walk round or over them; the floor runs on under them.",
    "applies_to": {
     "box": [
      800,
@@ -43,7 +61,7 @@
   },
   {
    "id": "giant-plants",
-   "text": "Four giant broad-leaved plants, drawn with the palm stencil as the nearest one there is. The three in the north stand about 10 px apart in the game and are spread a little. Each foot is lower on the map than the real trunk, so that the crown lies near the real leaves and covers no wall.",
+   "text": "Giant broad-leaved plants, drawn with the palm stencil as the nearest one there is. The game has three in the north about 10 px apart; two stand for them, 30 px apart, as three do not fit at this size. Their outermost leaf tips touch, and some reach the wall line and the end of ledge-2. The fourth, in the south, has its foot lower on the map than the real trunk, so that its crown lies near the real leaves.",
    "applies_to": {
     "box": [
      1230,
@@ -111,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "c8315a62c47b4d8a540dc308a490d8f28262a413",
+    "labels.json": "df5769c702a944b976cf5e77ca63761cfb12a4e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f9c440eca7f91f37a42d7f49444fa43d2842689e",
+    "edges.geojson": "b8c26b7e54fe89639c147a5002af84beee5a9db0",
+    "features.geojson": "806e2e34b8dc3378b38bbfabec5e39f4c33f73c6",
+    "frame.json": "b32ec6616188225a652c9a0f0ca7e2fc9b763425",
+    "trim.json": "de8e259ef0250cd0156ded82cdd59c6fcc2d7649",
+    "walkable.geojson": "2f747ecff06e1d5c0e81cf0a5ce99b9468a91cd4"
+   },
+   "outputs": {
+    "decor.svg": "a9b03492ed0cc81b424c4cca4c074cb6ab8a22d2",
     "labels.json": "df5769c702a944b976cf5e77ca63761cfb12a4e9"
    }
   }
