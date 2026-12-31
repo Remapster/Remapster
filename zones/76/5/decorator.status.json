@@ -57,6 +57,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c64d55dbb9604b99ffea980ee8e6306edc585d88",
+    "drawing.svg": "54541834349e4aa37a0630cdcf220a13260bb03e",
+    "edges.geojson": "cfcff1843a55a88a988ea13dbb777b8151d4e08c",
+    "features.geojson": "57a73024bae8c823217ea49c0017b3b75329daf8",
+    "frame.json": "81b209319e4907d3098ede93147aad5f8c2ff3a5",
+    "trim.json": "fc04013b7c4a1da27584b7fdf96d7505a51e5fb2",
+    "walkable.geojson": "6253dfb41823e74840873c54e61816086e7416a3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -115,14 +134,14 @@
    "at": "2026-12-31"
   },
   {
-   "id": "teleport-names",
-   "text": "The two names Alzadaal Undersea Ruins are new and follow N-02: the brief's table of exits has a teleporter to that zone in the west and in the east hall. The game map prints no name, and no remark asks for these. They stand outside the halls because they are too wide for them. Please check that the other maps of the zone treat their teleporters the same way (Z-01).",
+   "id": "labels-empty",
+   "text": "labels.json is empty on purpose: the game map prints no name here, and compose places the names of the two teleporters to Alzadaal Undersea Ruins from exits.json. They are left where compose puts them, at y 1112 below the side halls. They belong to the platforms in the west and east halls, not to the two in the arena.",
    "applies_to": {
     "box": [
-     760,
-     1028,
-     1288,
-     1088
+     680,
+     1090,
+     1384,
+     1136
     ]
    },
    "for": [
@@ -184,6 +203,24 @@
    "outputs": {
     "decor.svg": "353e832641dd783d31e893be2d548a9588140116",
     "labels.json": "4f5a2fdd397f4eec98d29bd078823664dcb10b85"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c64d55dbb9604b99ffea980ee8e6306edc585d88",
+    "drawing.svg": "54541834349e4aa37a0630cdcf220a13260bb03e",
+    "edges.geojson": "cfcff1843a55a88a988ea13dbb777b8151d4e08c",
+    "features.geojson": "57a73024bae8c823217ea49c0017b3b75329daf8",
+    "frame.json": "81b209319e4907d3098ede93147aad5f8c2ff3a5",
+    "trim.json": "fc04013b7c4a1da27584b7fdf96d7505a51e5fb2",
+    "walkable.geojson": "6253dfb41823e74840873c54e61816086e7416a3"
+   },
+   "outputs": {
+    "decor.svg": "353e832641dd783d31e893be2d548a9588140116",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
  ]
