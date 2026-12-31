@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2598bd77f688c00c6bf50d08e5a7d9fa401917af",
+    "edges.geojson": "52447ccfa48d8e21164cd0aba0938bbcab0dd124",
+    "features.geojson": "6e49b8825ac82af39a4b78f6a38d413c1efb37da",
+    "frame.json": "6bd51d29015a9aaac95c4fd0f265ce9ad8f4b763",
+    "trim.json": "5e74adf18b2a3a9276800ff0f94edc55518e4fed",
+    "walkable.geojson": "8fde0ec17d2777cd8aae7121a0771fb8419dcd4f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "low-blocks",
+   "text": "Four low square blocks, about 23 px wide and 0.3 yalm above the platforms, lie at (962, 800), (1086, 800), (962, 1248) and (1086, 1248). They are left out on purpose: people walk over them, and they hardly show in the 3D pictures.",
+   "applies_to": {
+    "box": [
+     950,
+     788,
+     1098,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars-on-wall",
+   "text": "The four pillars lie across the line of the end walls on purpose. In the data they stand half in front of the wall and half behind it.",
+   "applies_to": {
+    "box": [
+     944,
+     720,
+     1104,
+     1328
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-way-unnamed",
+   "text": "The way behind the north door has no name and no arrow: the data lists no exit there. Whether players ever walk through is the cartographer's open question to the editor.",
+   "applies_to": {
+    "box": [
+     988,
+     620,
+     1060,
+     733
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2598bd77f688c00c6bf50d08e5a7d9fa401917af",
+    "edges.geojson": "52447ccfa48d8e21164cd0aba0938bbcab0dd124",
+    "features.geojson": "6e49b8825ac82af39a4b78f6a38d413c1efb37da",
+    "frame.json": "6bd51d29015a9aaac95c4fd0f265ce9ad8f4b763",
+    "trim.json": "5e74adf18b2a3a9276800ff0f94edc55518e4fed",
+    "walkable.geojson": "8fde0ec17d2777cd8aae7121a0771fb8419dcd4f"
+   },
+   "outputs": {
+    "decor.svg": "c8b0e5d43ae005f7cce3626d3b02f360a0bb3c0b",
+    "labels.json": "f4de7d9506fb1a890dca54e8db6746005c517c7e"
+   }
+  }
+ ]
+}
