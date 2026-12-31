@@ -1,0 +1,115 @@
+{
+ "format": "remapster-findings/2",
+ "map": "209/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:10Z",
+   "reviewed": {
+    "decor.svg": "f641553c9e94ffc6f602f7fff1778f1ac4691e44",
+    "drawing.svg": "fc4ef1f9ed0b5443d7c25aa5d3622b4472242949",
+    "labels.json": "d2a6e50d3ab92988d4f18dac7189e7f36c5d86b0",
+    "map.svg": "bfbeb078603f77ab32a9e388b75874ff0ec68b00"
+   },
+   "coverage": {
+    "D-5": "only bare paper; the tunnel's north wall runs just below this cell",
+    "C-6": "way past the exit fades out, arrow and name stand clear of it",
+    "D-6": "exit to Eastern Altepa Desert open, both walls go on past it; a straight edge of tone crosses the floor at about x 565",
+    "E-6": "bend of the west tunnel, both walls follow the floor's edge",
+    "F-6": "outer wall of the bend, one unbroken line",
+    "E-7": "inner wall follows the floor, tunnel open to its full width",
+    "F-7": "outer wall runs on without a gap, bare paper outside",
+    "E-8": "wall follows the floor; the tone changes softly across the climb, no drop there",
+    "F-8": "inner wall runs on to the bend, clean",
+    "E-9": "outer wall of the bend follows the floor's edge",
+    "F-9": "tunnel turns east, both walls whole and the way open",
+    "G-9": "straight tunnel, both walls whole",
+    "F-10": "only the lowest edge of the south wall, bare paper below",
+    "H-9": "junction of the three tunnels, north wall whole, no line across a way",
+    "I-9": "junction, east arm open, north wall whole",
+    "H-10": "west side of the south tunnel, joins the junction cleanly",
+    "I-10": "east side of the south tunnel, corner drawn as in the data",
+    "H-11": "exit to Quicksand Caves open to its full width, the way past it fades out",
+    "I-11": "east wall goes on past the exit and fades with the floor",
+    "H-12": "exit arrow on bare paper, about 36 px past the end of the drawn way, the program's own distance; it points straight out of the tunnel",
+    "I-12": "bare paper, nothing missing: the tunnel past the exit is only needed as a short piece",
+    "K-8": "west wall of the north tunnel follows the floor, no gap",
+    "J-9": "straight tunnel, both walls whole",
+    "K-9": "corner closed at the foot of the rockfall, as the heights and texture show; the rocks behind the wall tell why it ends",
+    "L-8": "east wall whole down to the bend",
+    "L-9": "wall-1 meets the rockfall's wall at its corner without a gap; the rock stands clear of it",
+    "K-7": "mouth of the chamber open, west wall leads into it",
+    "L-7": "east side of the chamber's mouth follows the floor, way open",
+    "J-6": "west wall of the chamber, whole and on the floor's edge",
+    "J-7": "south-west rim of the chamber, whole",
+    "J-5": "north-west corner of the chamber's wall, whole",
+    "K-5": "north rim smoothed over the small notches of the floor data, right as W-07 asks",
+    "K-6": "plain floor; nothing marks the passage to map 209/101 set here, and the wall is rightly closed, as no way leads on through the rock",
+    "L-5": "north-east rim of the chamber, whole, on the floor's edge",
+    "L-6": "east wall of the chamber, whole"
+   },
+   "summary": "The cave reads at once: two exits, one junction, one closed chamber, and every wall joins and follows the floor. Nothing stops a player. What is left is a hard edge of tone in the west tunnel and a protocrystal marker that lies in solid rock."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "D-6/d2",
+   "box": [
+    558,
+    704,
+    572,
+    816
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A hard edge of tone crosses the west tunnel",
+   "text": "From (561, 706) to (567, 811) the floor changes from one shade to the next along one straight, sharp line, from wall to wall. The other change of shade in the same tunnel, at y 1000 to 1030 in E-8, is soft. The height map has a smooth climb at both places, with no step, so the line can be taken for a kerb or a seam. Right is a soft change like the one in E-8. The two shades themselves are fine.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "I-6/c4",
+   "box": [
+    1170,
+    806,
+    1190,
+    826
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The protocrystal marker lies in solid rock",
+   "text": "The brief puts the marker at (1180, 816). There is no floor there, neither in walkable.geojson nor in the texture or height map; the nearest floor is the chamber, about 130 px to the east. On the finished map the icon would stand on bare paper outside the cave. It probably belongs in the chamber: the passage to map 209/101 is set by hand at (1447, 710), beside a tiny hole in the floor data. That is a guess, as the 3D views show no crystal, so the place needs a look in the game. The drawing needs no change for it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
