@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "197/16",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -39,6 +39,47 @@
     "I-11": "tunnel bend fits the data; clean"
    },
    "summary": "The map is complete and reads well: every chamber, tunnel, crossing and dead-end arm of the game map is there in its true shape, the walls join, and the ways, the exit and the passage are open. The three lips where a tunnel ends high in a round chamber's wall are real drops in the height map and rightly drawn. Two blemishes are left: the red arrows' light border fades the tunnel walls beside them, and the hole in the west chamber's wall looks like floor people can reach."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T06:15Z",
+   "reviewed": {
+    "decor.svg": "6a99c05af60530fafa29be71310b43f950b23dd6",
+    "drawing.svg": "ffb848435f0efbea4a4ff5930d3be0669f8883c9",
+    "labels.json": "e9bfedbba1b4489a5299b091cb94dae54396948d",
+    "map.svg": "6070c72e5c432abb40fbde9a3701f0d725b7f6ca"
+   },
+   "coverage": {
+    "F-6": "northwest chamber closed and true to the game map; wall-3 and wall-12 are the free-standing rocks, bare paper inside",
+    "G-6": "both tunnels open; ledge-5 runs from wall to wall, one-way.g6 crosses it to the northeast and touches no wall",
+    "F-7": "only the edge of the west chamber with wall-1, clean",
+    "G-7": "tunnels join; ledge-1 closes the lip and one-way.west points down into the chamber",
+    "H-6": "the tunnel bend and the northeast chamber are closed and join; wall-8 and wall-9 are free-standing rocks",
+    "I-6": "the way to Rolanberry Fields is open and fades out before its arrow; the tunnel south is open",
+    "H-7": "ledge-2 closes the lip, one-way.north points down into the chamber and keeps clear of wall-7; the dead-end arms are right",
+    "I-7": "tunnel, crossing and the wide place are open and closed where they should be",
+    "D-7": "empty but for the tip of the pale hole at its east edge, clean",
+    "E-7": "the hole's own two walls are pale now, ledge-4 and the chamber's wall keep full strength; wall-4 is a rock",
+    "E-8": "west chamber closed; wall-2, wall-5 and wall-6 are free-standing rocks with floor all round them",
+    "F-8": "the way from the west chamber through the small wide place is open, its walls join",
+    "G-8": "round chamber with its dead-end arms and wall-10 as a rock; the tunnel south is open",
+    "G-9": "ledge-6 runs from wall to wall, one-way.g9 crosses it to the southeast; the crossing south of it is open",
+    "H-8": "round chamber and its arms are right; wall-13 is a rock, the head of one-way.south lies clear below it",
+    "I-8": "ledge-3 closes the lip of the tunnel from the south; one-way.south points down into the chamber",
+    "H-9": "ledge-7 runs from wall to wall and one-way.h9 crosses it to the southeast, clear of the walls; crossing and dead end are right",
+    "I-9": "tunnel and crossing open, the short arm in the east is on the game map too",
+    "G-10": "south end of the south chamber, closed; wall-11 is a free-standing rock",
+    "H-10": "passage to 197/15 open, fading out to the north",
+    "I-10": "tunnel and small round place are closed and join",
+    "H-11": "bend and mouth of the passage are open; a light patch with uneven edges lies on its floor",
+    "I-11": "bend of the tunnel, walls join, clean"
+   },
+   "remarks": {
+    "cartographer:tunnel-step-ledges": "followed",
+    "decorator:tunnel-step-arrows": "followed"
+   },
+   "summary": "The map is complete and reads well. The three new ledges with their small red arrows stand at the places the two remarks name, the free-standing rocks are drawn, and the hole in the west chamber's wall is pale. One new blemish is left, for compose: a pale patch with uneven edges on the floor of the passage in the south."
   }
  ],
  "findings": [
@@ -59,7 +100,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the light border of the red arrows fades the tunnel walls beside them",
@@ -71,6 +112,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at zoom 8 the tunnel walls beside all six red arrows keep their full ink; only the crossed ledge fades under the arrow's light border, as E-09 has it since 2026-12-29"
     }
    ]
   },
@@ -90,7 +138,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the hole in the west chamber's wall looks like floor people can reach",
@@ -98,6 +146,56 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-t2675a and wall-t55227 have data-unreached=\"1\" and are paler in the preview. wall-t2675a now ends at (611,922); its short piece east of there is the chamber's wall and went to wall-t41e24, at full strength. ledge-4 is unchanged.",
+     "changed": [
+      "wall-t2675a",
+      "wall-t55227",
+      "wall-t41e24"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t2675a and wall-t55227 are pale up to (611, 922), while ledge-4 and the chamber's own wall wall-t41e24 are at full strength"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "H-11/c1",
+   "box": [
+    1047,
+    1312,
+    1064,
+    1360
+   ],
+   "ids": [
+    "tone.L0.b1",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "a pale patch with uneven edges on the floor of the passage",
+   "text": "The floor of the passage to map 197/15 has a pale strip along its west wall and a fainter one along its east wall, with a darker streak between them. The west one ends in a ragged spot at about (1050, 1356). In the height map the way is a smooth ramp there, about 14 yalms at y 1360 and 15.7 at y 1347; the pale strips lie where hollows and the foot of the wall beside it reach about 16 to 17 yalms, so the tone seems to be taken from them. Right: one even tone across the width of the way, changing only along the climb (H-02), with no patch at the walls. Also in: H-10.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",

@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "9f9ba43b581aed1d768335a1d87f43d94e089c79",
+    "edges.geojson": "b91f845dbedd676a3d0d3de54c690e94dea3a945",
+    "features.geojson": "bd1ee31dd7aae03133347dd23fe1d956a5aee70a",
+    "frame.json": "86fa85051585b118d90b7ab6c45a787ded5c4e84",
+    "trim.json": "59f8122bcd2d34ce05348bbd999904b0d94fa17e",
+    "walkable.geojson": "029c9c6511fe8ccdff50d8347e486b876110916f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ne-drop",
-   "text": "ledge-1 is a drop, not a wall: the way from the north-east climbs to about 41 yalms and ends at this lip, 6 to 8 yalms over the floor of the middle chamber. From the heights people can jump down and not climb back, so a red one-way arrow (E-09) fits here, from north-east to south-west; not tested in the game. The game map draws the way open into the chamber.",
    "applies_to": {
     "box": [
      1220,
@@ -33,6 +49,8 @@
      1114
     ]
    },
+   "id": "ne-drop",
+   "text": "ledge-1 is a drop, not a wall: the way from the north-east climbs to about 41 yalms and ends at this lip, 6 to 8 yalms over the floor of the middle chamber. From the heights people can jump down and not climb back, so a red one-way arrow (E-09) fits here, from north-east to south-west; not tested in the game. The game map draws the way open into the chamber.",
    "for": [
     "decorator",
     "reviewer"
@@ -40,6 +58,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-step",
+   "applies_to": {
+    "box": [
+     1360,
+     1072,
+     1392,
+     1100
+    ]
+   },
+   "text": "ledge-2 is a drop, not a wall across the way (remark tunnel-step-ledge). The west side is the high one, about 36.7 yalms, the east side about 34.6. The remark says it was tried in the game: people get down to the east and never back up. So a red one-way arrow (E-09) belongs across it, from west to east. The tunnel is only about 14 px wide here, so the arrow must be small. The game map draws the way open. With ledge-1 it makes a loop: from the crossing over ledge-1 down into the middle chamber, and back to the crossing over ledge-2.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   },
   {
    "id": "boulders",
@@ -53,8 +90,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-bend",
-   "text": "The way past the exit to Rolanberry Fields is the floor of the data, which bends east behind the zone line. The game map lets it end going north. The exit arrow points north, as on the game map.",
    "applies_to": {
     "box": [
      1614,
@@ -63,6 +98,8 @@
      984
     ]
    },
+   "id": "exit-bend",
+   "text": "The way past the exit to Rolanberry Fields is the floor of the data, which bends east behind the zone line. The game map lets it end going north. The exit arrow points north, as on the game map.",
    "for": [
     "decorator",
     "reviewer"
@@ -72,8 +109,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "passages",
-   "text": "The ways to 197/16 and 197/17 run on for about 32 px past the edge of the data, in the shape the floor has on those maps. Both go down from about 32 to 16 yalms as slopes; no stairs were seen in the pictures, although the brief calls them stairs.",
    "applies_to": {
     "box": [
      1040,
@@ -82,6 +117,8 @@
      1026
     ]
    },
+   "id": "passages",
+   "text": "The ways to 197/16 and 197/17 run on for about 32 px past the edge of the data, in the shape the floor has on those maps. Both go down from about 32 to 16 yalms as slopes; no stairs were seen in the pictures, although the brief calls them stairs.",
    "for": [
     "decorator",
     "reviewer"
@@ -91,8 +128,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "chamber-shelf",
-   "text": "The bulge in the east wall of the middle chamber that the texture shows is a rock shelf some 5 yalms up. The wall runs past it on purpose, away from the traced line.",
    "applies_to": {
     "box": [
      1238,
@@ -101,6 +136,8 @@
      1118
     ]
    },
+   "id": "chamber-shelf",
+   "text": "The bulge in the east wall of the middle chamber that the texture shows is a rock shelf some 5 yalms up. The wall runs past it on purpose, away from the traced line.",
    "for": [
     "reviewer"
    ],
@@ -123,6 +160,22 @@
    },
    "outputs": {
     "drawing.svg": "b7af18225581c584297bec7ea9af999bebe8ae6c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "9f9ba43b581aed1d768335a1d87f43d94e089c79",
+    "edges.geojson": "b91f845dbedd676a3d0d3de54c690e94dea3a945",
+    "features.geojson": "bd1ee31dd7aae03133347dd23fe1d956a5aee70a",
+    "frame.json": "86fa85051585b118d90b7ab6c45a787ded5c4e84",
+    "trim.json": "59f8122bcd2d34ce05348bbd999904b0d94fa17e",
+    "walkable.geojson": "029c9c6511fe8ccdff50d8347e486b876110916f"
+   },
+   "outputs": {
+    "drawing.svg": "e9f2575b03341845f14637198b445f58c2d4a4e8"
    }
   }
  ]

@@ -41,6 +41,49 @@
     "J-9": "ledge-1 stands at the real drop, from about 41 to 33 yalms, but is pale under the arrow's border, see the finding; boulder and ways right"
    },
    "summary": "The map shows every way, chamber, exit and passage of the game map, in the shapes of the data, and every way is open. The five boulders and the drop into the middle chamber are right. The only blemish is the red arrow at that drop, which is large for its place and pales the ledge."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T06:09Z",
+   "reviewed": {
+    "decor.svg": "3292edad7e01e6f896744cb424e89fcfa5845cd7",
+    "drawing.svg": "e9f2575b03341845f14637198b445f58c2d4a4e8",
+    "labels.json": "25c709b6f45e458a00b6b1fbbef05ffb12aa0fae",
+    "map.svg": "ed50ddeb10279f85bcea8d2852657d905f81ef65"
+   },
+   "coverage": {
+    "F-7": "north-west chamber: closed and round, open to the south, clean",
+    "F-8": "way south from the chamber: both walls whole, open all along",
+    "G-8": "only the top of the tunnel wall at the south edge, no floor missing",
+    "H-7": "top of the bend toward the passage to 197/16, walls joined, clean",
+    "H-8": "the passage to 197/16 is open and fades out; the top of the chamber below is closed",
+    "I-7": "west part of the north chamber with its boulder outline, the way south is open",
+    "I-8": "both ways run through with whole walls, no line across either",
+    "J-7": "east part of the north chamber: one whole round wall, clean",
+    "J-8": "the way from the crossing bends south to the middle chamber, both walls whole; the tail of one-way-1 begins at its south edge",
+    "M-7": "the exit arrow starts over the end of the way and points north as on the game map; the way fades out",
+    "L-8": "the way to the exit is whole and open; the 3 yalm drop at (1516, 1012) is a small round thing about 4 px wide standing by the north wall, no edge of the floor, so it needs no line",
+    "M-8": "the bend to Rolanberry Fields is open, no line at the zone line",
+    "F-9": "west chamber: closed all round, open to the north, two boulders with paper inside as W-08 has it",
+    "G-9": "the chamber's east side and the way east are open with whole walls; both boulders leave room to walk round",
+    "H-9": "the bend of the west way is whole; the drops at (998, 1128) and (980, 1092) are small round things standing on the floor, about 4 px wide, no edges",
+    "I-9": "small chamber and the four ways into the middle chamber are open; the head of one-way-1 lies free on the chamber floor",
+    "J-9": "middle chamber: ledge-1 ends on both walls and one-way-1 at 0.7 now stays clear of the corridor walls, the chamber's west wall and the boulder; its border still fades part of ledge-1, which E-09 allows",
+    "K-8": "the new ledge-2 runs from wall to wall on the step in the heights, high side west; one-way-2 crosses it to the east with floor free round it; crossing and hook are right",
+    "K-9": "the south walls of the step's tunnel and of the bend to the east are whole; ledge-2 ends on the wall here",
+    "L-9": "only the south wall of the way to the exit, whole",
+    "K-10": "east part of the south-east chamber: round wall whole, boulder outline closed",
+    "I-10": "the way south to 197/17: whole walls, open",
+    "J-10": "the passage to 197/17 is open and fades out; west part of the south-east chamber with room round its boulder",
+    "I-11": "lower bend of the way to 197/17, closed below, clean",
+    "J-11": "lower bend of the way to 197/17, closed below, clean"
+   },
+   "remarks": {
+    "cartographer:tunnel-step-ledge": "followed",
+    "decorator:tunnel-step-arrow": "followed"
+   },
+   "summary": "Both changes of the ticket are on the map: the ledge across the tunnel at K-8 and its small red arrow to the east, in the place and direction the remarks ask for. Every way, chamber, exit and passage of the game map is there and open. Nothing new to raise."
   }
  ],
  "findings": [
@@ -60,7 +103,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The one-way arrow is too large for this drop and pales the ledge",
@@ -72,6 +115,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way-1 is now drawn at 0.7: it no longer lies over the corridor's west wall, its head has open floor before the chamber's west wall, and it clears the boulder wall-tc6712. Its light border still fades part of ledge-1, which E-09 allows for a line the arrow crosses; the ledge can still be made out."
     }
    ]
   }

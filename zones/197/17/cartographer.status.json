@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "862060e10ae1d831b04058530da5ba1d4b7986c2",
+    "edges.geojson": "b413a48707618f1618f989318dd4b40a6b202f1e",
+    "features.geojson": "77078ea44bbb24d2576e101296ecfc0d1c9c5571",
+    "frame.json": "93957cfcfa6dd5211278b781ecc5c203214a43f4",
+    "trim.json": "3c87b1f8354aaf79537664f62eecfd30f766fd46",
+    "walkable.geojson": "247caa421ff622268b274f999e1b10cf2f2d5fc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "burrow-holes-closed",
-   "text": "The wall is closed across the dark claws south of the small chamber and south-west of the western end chamber. They are small burrow holes high in the wall, not ways. The game map shows two short points at the small chamber; they are left out for the same reason.",
    "applies_to": {
     "box": [
      830,
@@ -33,6 +49,8 @@
      1165
     ]
    },
+   "id": "burrow-holes-closed",
+   "text": "The wall is closed across the dark claws south of the small chamber and south-west of the western end chamber. They are small burrow holes high in the wall, not ways. The game map shows two short points at the small chamber; they are left out for the same reason.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +60,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "burrow-holes-west",
-   "text": "Same as burrow-holes-closed: the wall is closed across the claws in the south-west corner of the end chamber.",
    "applies_to": {
     "box": [
      440,
@@ -52,6 +68,8 @@
      962
     ]
    },
+   "id": "burrow-holes-west",
+   "text": "Same as burrow-holes-closed: the wall is closed across the claws in the south-west corner of the end chamber.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "bays-of-the-ring",
-   "text": "The bays along both walls of the ring end in a narrow strip of rock 9 to 10 yalms up, 2 to 3 yalms deep. It is the wall leaning out, not floor on another level. The wall line runs behind it, as on the game map, and there is no ledge in front. The small double notches between the bays are left out on purpose, up to about 4 px.",
    "applies_to": {
     "box": [
      910,
@@ -71,6 +87,8 @@
      1202
     ]
    },
+   "id": "bays-of-the-ring",
+   "text": "The bays along both walls of the ring end in a narrow strip of rock 9 to 10 yalms up, 2 to 3 yalms deep. It is the wall leaning out, not floor on another level. The wall line runs behind it, as on the game map, and there is no ledge in front. The small double notches between the bays are left out on purpose, up to about 4 px.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,27 +98,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-passage",
-   "text": "The way east to 197/14 is open and runs on a little. The game map does not draw it; the data has it.",
-   "applies_to": {
-    "box": [
-     1250,
-     1040,
-     1320,
-     1072
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "north-east-passage",
-   "text": "The tunnel climbs about 16 yalms from the ring to the passage to 197/15 at its end, which runs on south for 32 px and fades just short of the ring's wall. It passes high above the ring and does not join it. The brief calls the way stairs; the pictures show a ramp of bare ground without steps, so it needs none drawn.",
    "applies_to": {
     "box": [
      1172,
@@ -109,6 +106,8 @@
      870
     ]
    },
+   "id": "north-east-passage",
+   "text": "The tunnel climbs about 16 yalms from the ring to the passage to 197/15 at its end, which runs on south for 32 px and fades just short of the ring's wall. It passes high above the ring and does not join it. The brief calls the way stairs; the pictures show a ramp of bare ground without steps, so it needs none drawn.",
    "for": [
     "decorator",
     "reviewer"
@@ -118,8 +117,45 @@
    "at": "2026-12-27"
   },
   {
-   "id": "boulders-and-pods",
-   "text": "Loose boulders, hanging pods, web and the pale rings have no line and no floor of their own. The game map draws none.",
+   "id": "east-way-whole",
+   "applies_to": {
+    "box": [
+     1250,
+     1020,
+     1412,
+     1092
+    ]
+   },
+   "text": "Remark round-chamber-whole: the way east is drawn to its end as floor and walls of this map: natural tunnel, door at x 1322 as a plain opening, built hall, round chamber closed all the way round. Nothing leads on, so it has no passage, no fade and no link. The brief still lists a passage to 197/14 at (1280,1056): that map shows the same tunnel, hall and chamber. This map's own pictures and heights stop at x 1280; past it, only mg view --of zone shows the ground. The way from the hall into the chamber is only 8 px wide between the wall lines, as the remark gives it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "free-rocks",
+   "applies_to": {
+    "box": [
+     640,
+     868,
+     1244,
+     1176
+    ]
+   },
+   "text": "18 rocks that stand free have a closed outline with bare paper inside, by rule W-08 of the dungeon page (2026-12-30): 16 in the ring, one in the middle chamber, one in the round chamber in the west. 10 are the boulders the surveyor took out of the picture, 8 are rock pillars from floor to roof, which the last run took for remains of the pods. The game map draws none of them, and boulders-removed in the brief says to draw none: the rule is newer and goes first. The outlines of the 16 follow the floor people reach; the two in the chambers are read from views straight down, exact to about 2 px. The chest at (1088,1014) stands in the notch of the middle chamber's rock.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pods-and-web",
    "applies_to": {
     "box": [
      640,
@@ -128,13 +164,14 @@
      1190
     ]
    },
+   "text": "Hanging pods, web and the pale rings on the ground have no line. The game map draws none.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -151,6 +188,22 @@
    },
    "outputs": {
     "drawing.svg": "c6f8d9f81e583e2d7eef18c5f7e1f181556c8f9c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "862060e10ae1d831b04058530da5ba1d4b7986c2",
+    "edges.geojson": "b413a48707618f1618f989318dd4b40a6b202f1e",
+    "features.geojson": "77078ea44bbb24d2576e101296ecfc0d1c9c5571",
+    "frame.json": "93957cfcfa6dd5211278b781ecc5c203214a43f4",
+    "trim.json": "3c87b1f8354aaf79537664f62eecfd30f766fd46",
+    "walkable.geojson": "247caa421ff622268b274f999e1b10cf2f2d5fc9"
+   },
+   "outputs": {
+    "drawing.svg": "6e0b5421905e93219e494f0bed6bb0a95b136615"
    }
   }
  ]

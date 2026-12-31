@@ -69,6 +69,90 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #765",
+   "new_remarks": [
+    "cartographer:tunnel-step-ledges",
+    "decorator:tunnel-step-arrows"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "6a99c05af60530fafa29be71310b43f950b23dd6",
+      "drawing.svg": "ffb848435f0efbea4a4ff5930d3be0669f8883c9",
+      "labels.json": "e9bfedbba1b4489a5299b091cb94dae54396948d",
+      "map.svg": "6070c72e5c432abb40fbde9a3701f0d725b7f6ca"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-11/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "a pale patch with uneven edges on the floor of the passage"
+      }
+     ],
+     "remarks": {
+      "cartographer:tunnel-step-ledges": "f2b815ea7866",
+      "decorator:tunnel-step-arrows": "19523c4c8864"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:tunnel-step-ledges",
+     "decorator:tunnel-step-arrows"
+    ],
+    "remarks": {
+     "cartographer:tunnel-step-ledges": "f2b815ea7866",
+     "decorator:tunnel-step-arrows": "19523c4c8864"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "88dfcc2963513382793800f05f0e365a2bbf20a8",
+      "frame.json": "a549fe8be704d13472f8ec5eaca5d936d28e62ae",
+      "walkable.geojson": "663a04ffc1b70264868845fa6ff3361838c33165"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "f833bb19575adea2b1bb85582297376f34db7f28",
+      "edges.geojson": "70317cbb101c8899a5ecd424aabbb25debb72b91",
+      "features.geojson": "88dfcc2963513382793800f05f0e365a2bbf20a8",
+      "frame.json": "a549fe8be704d13472f8ec5eaca5d936d28e62ae",
+      "trim.json": "7453172524948ed4d7f0fbaed47de3b34d07136c",
+      "walkable.geojson": "663a04ffc1b70264868845fa6ff3361838c33165"
+     },
+     "decorator": {
+      "decorator.feedback.json": "804313ad9623c59c8ec4a68214d5a34381381cc9",
+      "drawing.svg": "ffb848435f0efbea4a4ff5930d3be0669f8883c9",
+      "edges.geojson": "70317cbb101c8899a5ecd424aabbb25debb72b91",
+      "features.geojson": "88dfcc2963513382793800f05f0e365a2bbf20a8",
+      "frame.json": "a549fe8be704d13472f8ec5eaca5d936d28e62ae",
+      "trim.json": "7453172524948ed4d7f0fbaed47de3b34d07136c",
+      "walkable.geojson": "663a04ffc1b70264868845fa6ff3361838c33165"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -86,6 +170,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #765; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

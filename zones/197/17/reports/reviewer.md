@@ -1,11 +1,21 @@
 # Review r0 of 197/17, Crawlers' Nest
 
-No findings. All 20 cells were looked at beside the heights, the texture and the game map. Lint, reach, doors, labels and leaders are clean.
+No findings. All 21 cells were looked at, 19 of them beside the heights, the texture and the game map; for the way east past x 1280, which those pictures do not have, 3D views of the whole zone were used. Lint, reach, doors, labels and leaders are clean.
 
-- **Drops:** the check lists 330 places without a line. Those far from a wall are the pale rings, plants and what is left of the pods; the tall ones lie in the bays of the ring, where the rock leans out. None is a ledge people meet, so none was raised.
+- **Remark round-chamber-whole:** followed. The points of tunnel, hall and chamber are those it gives, the fading piece is gone, the door is a plain opening, and the chamber is closed but for the hall.
+- **Free rocks:** 3D views of the eight pillars and of the two rocks in the chambers show rock standing on the floor, with ground to walk on round it. The other eight, boulders in the ring, were judged by the data and the surveyor's list, not by a view of each.
+- **Drops:** the check lists 44 places without a line. For 39 a drawn line runs just beside. Of the other five, three were viewed or lie at web on the ground, (1055,861), (1015,899) and (1212,1105); (1055,854) and (460,945) lie at the wall's foot. None is a ledge people meet.
 
-Unsure:
+## Routes
 
-- **Bays of the ring:** the wall runs behind a strip of rock 9 to 10 yalms up, so the floor looks 2 to 3 yalms deeper there than people can walk. The game map draws it the same way.
-- **North-east tunnel:** it climbs 16 yalms, but its tone hardly changes, as one step of tone is 15 yalms here. Nothing on the map tells the player that it climbs.
-- **Passage to 197/14:** the game map does not show it. It is drawn from the data only.
+- Ring, all the way round (G-7, H-7, I-7, J-7, J-8, J-9, I-9, H-9, G-9, G-8): open, with room to pass every rock.
+- Ring to the passage to 197/15 (I-7, I-6, J-6, J-7): open, fades out at its end. It stops short of the ring's wall and does not look joined to it.
+- Ring to the round chamber in the east (J-8, K-8): open through door and hall, and the chamber is plainly a dead end.
+- Ring to the middle chamber (H-8, I-8): open, a dead end with a closed wall.
+- Ring to the western end chamber (G-9, F-9, F-8, E-8, E-7, D-7, C-7): open through the small chamber and the round chamber, a dead end with a closed wall.
+
+## Unsure
+
+- **Machine in the round chamber:** the shape agrees with the 3D view, but it is only about 17 by 20 px, so at normal size a player may not know what it is. The remark does not mention it, and map 197/14 could not be compared from here (Z-01).
+- **Bays of the ring:** the wall runs behind a strip of rock 9 to 10 yalms up, so the floor looks 2 to 3 yalms deeper than people can walk. The game map draws it the same way.
+- **North-east tunnel:** it climbs about 16 yalms, but its tone hardly changes, so nothing on the map tells the player that it climbs.
