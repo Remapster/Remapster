@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "c8cbc5b0cacdd3234af5f61dd5e6d51da8083741",
+      "drawing.svg": "da4cc81ae0e0de875eafce52390e6c4b9795193b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "565ba115dea1c1213cb2f5efca8a197c8688cb1a"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-7/c3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The south arm's open end has no red arrow"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-12/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The dais has no floor of its own, so no height tone and no shadow"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "E-10/a4",
+       "severity": "low",
+       "category": "missing",
+       "title": "One tread is missing in the west ramp's lower flight"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "H-10/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "A thick speck where two walls meet in the middle of the terrace's south line"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "K-10/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The two mirrored ramps change their height tone at different places"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}
