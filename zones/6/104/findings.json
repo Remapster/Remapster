@@ -40,6 +40,35 @@
     "J-12": "outer side of the bend; wall-9 joins cleanly on both ends"
    },
    "summary": "A clear, simple map: one ice tunnel from the exit to Uleguerand Range up to the arena, with the crevasse behind it. Walls, pit, exit, label and arrow are right. Only two steep steps in front of the wall, one in the arena and one in the tunnel's bend, have no ledge line."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T22:01Z",
+   "reviewed": {
+    "decor.svg": "ddbbd8be7bf8e619b01dd235e2a951e8b522f5e9",
+    "drawing.svg": "4f74d9cf7249f48faf29e2de61e2a951d17ae8fc",
+    "labels.json": "e342e94c82b126f6b236cac78e3e5548746ab0d1",
+    "map.svg": "6271dcdbdda9574c77e77edefa6657184aea7e29"
+   },
+   "coverage": {
+    "H-3": "unchanged, the pale outer wall is clean",
+    "H-4": "unchanged, crevasse filled to its line, pale ground beside it right",
+    "I-4": "ledge-1 starts on wall-5 at (1142, 569) without a gap or a stub on the far side; pale and dark lines join as before",
+    "H-5": "unchanged; wall-4, wall-5 and pale wall-11 meet cleanly",
+    "I-5": "ledge-1 follows the steep face from wall-5 to (1153, 627), tapers there, with its shadow on the low side; the slope south of it stays open. The loose end lint lists is meant",
+    "J-5": "unchanged, wall at the foot of the rock face",
+    "I-6": "unchanged, west wall clean",
+    "J-6": "unchanged, tunnel open and both walls clean",
+    "J-10": "unchanged, tunnel open, both walls clean",
+    "J-11": "ledge-2 follows the edge of the dark rock shelf and tapers at (1227, 1380), where the step runs out; the bend stays wide open. The small gap to wall-1 that lint lists is the way up to the shelf",
+    "H-11": "unchanged; exit open, way fades, arrow starts at its end",
+    "H-12": "unchanged, south side of the way past the exit fades cleanly",
+    "I-11": "west end of ledge-2 tapers at (1186, 1415), where the rise turns into a slope; the 9 px to wall-1 that lint lists are right as an open end, not a missed join",
+    "I-12": "unchanged, south wall clean",
+    "J-12": "unchanged, outer side of the bend clean"
+   },
+   "summary": "A clear, simple map: one ice tunnel from the exit to Uleguerand Range up to the arena, with the crevasse behind it. The two steep steps, in the arena and in the tunnel's bend, now have their ledge lines. Nothing is left to fix."
   }
  ],
  "findings": [
@@ -59,7 +88,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two steep steps in front of the wall have no ledge line",
@@ -85,6 +114,13 @@
       "floor-1",
       "floor-3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 runs down the steep face in the arena from wall-5 to (1153, 627), and ledge-2 along the step in the bend from (1186, 1415) to (1227, 1380). Both lie on the face in the height map and taper where the step turns into a slope. The longer ends of ledge-2 are right: the step goes on there. wall-1, wall-6 and the shelves' floor are as they were."
     }
    ]
   }
