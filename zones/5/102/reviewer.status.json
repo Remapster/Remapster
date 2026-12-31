@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "a5fed9f5ef36bb7431a089632395c6900ea0ae52",
+      "drawing.svg": "afed30e72d2bb5fd45be04e391a3c2726f8dab1f",
+      "labels.json": "31b06d0f7d82bd5b9472d131429a73a1aad1551b",
+      "map.svg": "bff723567e4b97e5cb5f09d6176660c9132181ad"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-9/c1",
+       "severity": "high",
+       "category": "missing",
+       "title": "No signs at the six ways to Bearclaw Pinnacle"
+      },
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "F-14/c1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Xarcabard is named on a map that has no way there"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-9/a4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The high tunnel's south mouth looks joined to the middle tunnel"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "F-8/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The high tunnel's west mouth is cut off square"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "G-9/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Dark crumbs on two tunnel junctions"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "G-9/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A sliver of the low tunnel shows outside the high wall"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}
