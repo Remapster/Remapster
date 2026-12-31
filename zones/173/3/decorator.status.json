@@ -75,6 +75,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4bc09b7f033fc60547d3c0de29961cb67e7e6200",
+    "drawing.svg": "a2dab22c83a40a664823fbacbc551aebf1dcd92f",
+    "edges.geojson": "ac88c0c3ad9b943c046c2ad52cfb38f758c68aff",
+    "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+    "frame.json": "f3104400aee24ed3fd78ff82266f383f03200452",
+    "trim.json": "fb841f57a40f6b4d4e56466a481b5d13192d75e0",
+    "walkable.geojson": "57b67c7df3a970500f6841766107fca9d0b0c3f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -97,16 +116,16 @@
    "at": "2026-12-22"
   },
   {
+   "id": "hollows-are-ponds",
    "applies_to": {
     "box": [
      1252,
-     855,
+     853,
      1308,
-     1064
+     1066
     ]
    },
-   "id": "pits-filled-by-compose",
-   "text": "The four dark shapes near x 1280 are deep pits, not water and not rocks. What shows is ledge-1 to ledge-4 of the floorplan and the fill compose lays in them (W-12). My decor has nothing there.",
+   "text": "The four hollows near x 1280 are ponds, no pits (the cartographer's remark hollows-with-water, W-12). This takes back my older entry pits-filled-by-compose. hollow-1 to hollow-4 in decor.svg fill them with rm-f-pond, on the points of ledge-1 to ledge-4. Their edge is the floorplan's wall line, thicker than the thin shore of the shallow pools: the remark keeps that line, so I drew no edge of my own. No red arrow. The texture shows them black; the floor data has the water.",
    "for": [
     "reviewer"
    ],
@@ -124,17 +143,15 @@
     ]
    },
    "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game's map prints no name but the title, and the brief lists no exits or named places. The four open ends lead to other maps of the same zone, and no file here says which.",
+   "text": "labels.json is empty on purpose: the game's map prints no name but the title, and the brief lists no exits to other zones and no named places. The four open ends are passages, three to map 173/2 and the east one to 173/1, and passages get no label (E-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-31"
   },
   {
-   "id": "giant-clam-size",
-   "text": "The giant clam at K-6 is the stencil giant-clam at 16 px wide, smaller than its own 23 px, and its foot is at (1391,757). Size and place are those of the remark giant-clam-stencil. The game's map does not draw the clam; the texture map shows it at about (1391,747).",
    "applies_to": {
     "box": [
      1378,
@@ -143,6 +160,8 @@
      764
     ]
    },
+   "id": "giant-clam-size",
+   "text": "The giant clam at K-6 is the stencil giant-clam at 16 px wide, smaller than its own 23 px, and its foot is at (1391,757). Size and place are those of the remark giant-clam-stencil. The game's map does not draw the clam; the texture map shows it at about (1391,747).",
    "for": [
     "reviewer"
    ],
@@ -218,6 +237,24 @@
    },
    "outputs": {
     "decor.svg": "626cc1350300af936cd1e81893b1e6af6bd80a0a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4bc09b7f033fc60547d3c0de29961cb67e7e6200",
+    "drawing.svg": "a2dab22c83a40a664823fbacbc551aebf1dcd92f",
+    "edges.geojson": "ac88c0c3ad9b943c046c2ad52cfb38f758c68aff",
+    "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+    "frame.json": "f3104400aee24ed3fd78ff82266f383f03200452",
+    "trim.json": "fb841f57a40f6b4d4e56466a481b5d13192d75e0",
+    "walkable.geojson": "57b67c7df3a970500f6841766107fca9d0b0c3f8"
+   },
+   "outputs": {
+    "decor.svg": "1ed72b25422550f632cd54a85d5e1e2b904dd92c",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

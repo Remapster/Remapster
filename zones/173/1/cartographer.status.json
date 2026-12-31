@@ -53,6 +53,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "89287e69952c4efef663b102a64fe8772704c80e",
+    "edges.geojson": "8e6641b4b74ccf38e997e4268d8b0bcaaf72365f",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "28043700512c304177214791a85757f7179ab2fc",
+    "trim.json": "65939aa6bf1ac0d611c48b15211f322fd87dcda8",
+    "walkable.geojson": "e3591573dcb443b0fa2a0c5927cce643120af3b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -85,15 +103,15 @@
      1258
     ]
    },
-   "id": "west-pits",
-   "text": "Two pits in the cavern floor with a natural rock bridge between them (style guide W-12, which names them). ledge-2 (north) and ledge-3 (south) are closed lines with data-pit, not data-hole as the ticket says: 3D views of the whole zone show a closed gully about 8 yalms down with dark ends and no way on. compose fills them: take out your own fills, edges and red arrows there and add none. Both open into the cavern wall, so the pit's line is the wall there, and wall-te35af, wall-10, wall-tf4e81 and wall-11 end on it.",
+   "id": "west-ponds",
+   "text": "Two ponds in the cavern floor with a natural rock bridge between them (remark hollows-with-water; style guide W-12, S-03). ledge-2 (north) and ledge-3 (south) are their edges: closed lines with no mark and no floor inside, so compose fills nothing there. Decorator: fill each with the pond colour, rm-f-pond, right up to its line; no pit fill and no red arrow. This takes back the older handoff west-pits, which called them pits that compose fills and a closed gully with no way on, and told you to take out your own fills: they are not dry. The surveyor's west-pits-rims holds for the rims only. The 3D view does not show this water; the floor data has deep water there and it was seen in the game. Both open into the cavern wall, so the pond's line is the wall there, and wall-te35af, wall-10, wall-tf4e81 and wall-11 end on it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -180,14 +198,33 @@
     ]
    },
    "id": "left-out-rocks",
-   "text": "Flat boulder plates 1 to 1.5 yalms high on the low cavern floor, and the rock pillars along the ledge edges, have no line on purpose: the game's map leaves them out and one walks round them. The decorator may show some as rocks.",
+   "text": "Flat boulder plates 1 to 1.5 yalms high on the low cavern floor, and the rock pillars along the ledge edges, have no line on purpose: the game's map leaves them out. So have two stubs of rock, 10 px from tip to tip and under 6 square yalms each, at (525, 1248) and (1165, 1120), and smaller ones beside them: they are at the lower limit of W-08. The two large free rocks have outlines, see hall-rocks. Add no rock stencils for any of these.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     522,
+     1104,
+     573,
+     1166
+    ]
+   },
+   "id": "hall-rocks",
+   "text": "wall-12 and wall-13 are the closed outlines of the two free-standing rocks in the hall (F010, W-08), with bare paper inside. Decorator: take out outcrop-1 and outcrop-2, which stand on them, and put nothing in their place. They are rock, no holes and no ponds.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -234,6 +271,22 @@
    },
    "outputs": {
     "drawing.svg": "d26d36d7deaaf03f738c5b1f4b384ee20deffc93"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "89287e69952c4efef663b102a64fe8772704c80e",
+    "edges.geojson": "8e6641b4b74ccf38e997e4268d8b0bcaaf72365f",
+    "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+    "frame.json": "28043700512c304177214791a85757f7179ab2fc",
+    "trim.json": "65939aa6bf1ac0d611c48b15211f322fd87dcda8",
+    "walkable.geojson": "e3591573dcb443b0fa2a0c5927cce643120af3b3"
+   },
+   "outputs": {
+    "drawing.svg": "58ef53842fbb43438d1f93178ae89c36fcbfb239"
    }
   }
  ]

@@ -1,19 +1,19 @@
-# Decorator, 173/2, rounds 0 and 1
+# Decorator, 173/2, round 0
 
-Round 1, finding F009: done. Four small red arrows, one on each ledge people can only drop down: the north shelf, the north gallery on both sides of the bridge, and the south gallery.
+New in this run: the two hollows at the east end (M-7 and N-8) are ponds, no longer pits. I filled both with the pond colour, right up to the cartographer's lines, as the remark hollows-with-water says. In the preview both show green with no gap at the edge, and the land bridge between them is free.
 
-Round 0:
+Nothing else in decor.svg or labels.json changed.
 
-What I did with each remark:
+The remarks for me:
 
-- pools-pond-colour: done. All seven pools have the class rm-f-pond; shapes and edges are as they were.
-- hall-steps: done. Seven thin, bowed stair lines at F-9 and G-9, along the step edges in the texture; the upper four are shorter, between the rock banks.
-- giant-clam-stencil: done. The stencil giant-clam, 16 px wide, foot at (1103, 1268); the paths shell and shell-ribs are taken out. It is clear of the pools.
-- hall-rocks: not done, on purpose. The cartographer now draws the four rocks as outlines with bare paper inside, as the editors' rule W-08 of 2026-12-30 says. With the stencils on top each rock showed twice, so I took them out again.
+- pools-pond-colour: done in the last run, still holds. The two new ponds have the same colour as the seven pools.
+- hall-steps: done in the last run, still holds. Seven thin, bowed stair lines at F-9 and G-9.
+- giant-clam-stencil: done in the last run, still holds. 16 px wide, foot at (1103, 1268).
+- hall-rocks: not done, on purpose. The cartographer draws the four rocks as outlines with bare paper inside, as the editors' rule W-08 says. A stencil on top showed each rock twice when I tried it in the last run.
 
-The ticket (E-02): nothing to do in my files. In the preview the sides of the way past the exit and of the passages are solid. The exit label and its arrow are unchanged.
+Checks: decor-check, labels and leaders report nothing.
 
 Unsure of:
 
-- hall-rocks: Bev's remark and W-08 ask for different things. An editor should say which holds. Map 173/1 is said to have stencils for its rocks, so the two maps differ until then.
-- The top stair line lies at x 788 to 791, just west of the range in the remark, where the texture has the edge.
+- hall-rocks: Bev's remark and W-08 ask for different things. An editor should say which holds, also for map 173/1, which is said to have stencils.
+- The ponds keep the thick wall line as their edge, while the seven pools have a thin one (S-04). The remark says the line stays as the edge, so I left it.
