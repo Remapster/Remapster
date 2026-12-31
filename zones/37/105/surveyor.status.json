@@ -1,0 +1,196 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (halls 0.995, shafts 0.987; all floor 0.980); marked not floor, in none of these shares: 419 m.u.² of reached floor: halls.ops[2] 46.5 (tips of the three dark pylons round the east platform (si_wp_sn01), ornaments over 4 yalm above it); shafts.ops[2] 31.5 (west tower, north-west corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[3] 31.5 (west tower, north-east corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[4] 10.5 (west tower, north-west corner, inner part: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[5] 10.5 (west tower, north-east corner, inner part: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[6] 31.2 (west tower, south-west corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[7] 31.2 (west tower, south-east corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[8] 16 (west tower, west side, by the pillar: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[9] 16 (west tower, east side, by the pillar: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[10] 31.5 (east tower, north-west corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[11] 31.5 (east tower, north-east corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[12] 10.5 (east tower, north-west corner, inner part: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[13] 10.5 (east tower, north-east corner, inner part: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[14] 31.5 (east tower, south-west corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[15] 31.5 (east tower, south-east corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[16] 16 (east tower, west side, by the pillar: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[17] 16 (east tower, east side, by the pillar: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there); shafts.ops[18] 3.8 (west tower, north-west corner, last step along the slanting shaft wall: the data's square ground plane runs on behind it, inside the masonry; nothing is drawn there); shafts.ops[19] 3.8 (west tower, north-east corner, last step along the slanting shaft wall: the data's square ground plane runs on behind it, inside the masonry; nothing is drawn there); shafts.ops[20] 3.8 (east tower, north-west corner, last step along the slanting shaft wall: the data's square ground plane runs on behind it, inside the masonry; nothing is drawn there); shafts.ops[21] 3.8 (east tower, north-east corner, last step along the slanting shaft wall: the data's square ground plane runs on behind it, inside the masonry; nothing is drawn there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3e2cfcbc92042a071c873af837d0ca87cf4b3673",
+    "frame.json": "7a19e197bf43f6fccd96485d325a01088b15751f",
+    "walkable.geojson": "0fd9395c776f0bea7f549429089033e7554e653d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platform-floor",
+   "text": "West tower (the east one is the same, 80 map units east): the way south ends in a ramp between two rails, up to a round platform at -77.6. In the picture the ramp past v 293.5 and the middle of the ring look like black shaft. The data has floor there: the ramp between the rails (u 212 to 220, v 293 to 301) and the whole disc inside the ring, centre (216, 309). Draw both as floor on the upper level.",
+   "applies_to": {
+    "box": [
+     192,
+     286,
+     240,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-floor-east",
+   "text": "As in the west tower: ramp u 292 to 300, v 293 to 301, and the whole disc, centre (296, 309). The picture shows black shaft there. The line the tracer puts across the ramp at v 293 is the end of the hall's drawn floor, not a wall.",
+   "applies_to": {
+    "box": [
+     272,
+     286,
+     320,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-ground",
+   "text": "Under the west platform the data has a square ground plane at -84. Nothing is drawn on it: the picture shows the shaft going on down to about -93. The trim shafts shows the outline of the open shaft. I did not find out whether people ever stand there. The surveyor's advice: draw it as a dark shaft round the platform, not as a second floor. The reviewer or an editor may see it otherwise.",
+   "applies_to": {
+    "box": [
+     192,
+     286,
+     240,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-ground-east",
+   "text": "The same in the east tower, with the plane at -100, 20 yalm under the hall. brief.md calls this part out of reach (320 square yalm), the cover says players reach it: the two disagree. A storey between -85 and -99 belongs to the shaft further down, not to these halls; the trim shafts cuts it away.",
+   "applies_to": {
+    "box": [
+     272,
+     286,
+     320,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-corners",
+   "text": "20 notfloor boxes in the trim shafts take out only the corners of the two square ground planes that lie behind the drawn shaft wall, inside the masonry, where no trim can show anything. The open shaft stays in the count. Without them the cover cannot pass; with them all floor is at 98.0%, just at the limit.",
+   "applies_to": {
+    "box": [
+     200,
+     293,
+     312,
+     324
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tower-walls",
+   "text": "The tracer gives no line round the towers: neither the outer wall nor the rim of the shaft. Four tracing settings changed nothing. Take both from the texture and height maps. The five sloping panels round each shaft (-82 to -79) are the feet of the walls; the data has small pieces of floor on them (P23 to P28, P36, P37), no way leads along them that I found.",
+   "applies_to": {
+    "box": [
+     192,
+     286,
+     320,
+     332
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gates",
+   "text": "The black bars across the gates (jo_cover1) are what is left of dark panels over the gate frames, from -79 up. They are no walls across the way: the floor runs through at the gates between the halls and side rooms, in the middle at (256, 221) and to the south at (216, 261) and (296, 261). The gates at the outer ends, (216, 182), (296, 182), (177, 221) and (335, 221), hold a door model (door01), have no door in brief.md and no exit behind them: closed, a wall line.",
+   "applies_to": {
+    "box": [
+     176,
+     180,
+     336,
+     264
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "raised-way",
+   "text": "The way between the halls rises from -80 to -74 at the gate in the middle. Its sides over the four bays are drops of up to 6 yalm, not walls.",
+   "applies_to": {
+    "box": [
+     220,
+     206,
+     292,
+     236
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Taken away in every trim: ceilings and vaults, gate tops, the upper walls, the black lid over each tower, the storey over the west tower and the upper halves of the six dark pylons round the platforms (their feet stay). None has floor people walk on in this map. There is no game map to compare with.",
+   "applies_to": {
+    "box": [
+     176,
+     180,
+     336,
+     332
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "3e2cfcbc92042a071c873af837d0ca87cf4b3673",
+    "frame.json": "7a19e197bf43f6fccd96485d325a01088b15751f",
+    "walkable.geojson": "0fd9395c776f0bea7f549429089033e7554e653d"
+   },
+   "outputs": {
+    "trim.json": "eb0ed970999addffd4d47624ef1cd8a843d45cc3"
+   }
+  }
+ ]
+}
