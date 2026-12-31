@@ -37,6 +37,32 @@
     "H-11": "way past the exit fades, arrow starts at its end, clean"
    },
    "summary": "The arena, its rim, the two platforms, the pillars and the south exit are right and easy to read. One thing misleads: the way behind the north door fades out like a second exit, though the data has none there."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T22:00Z",
+   "reviewed": {
+    "decor.svg": "c8b0e5d43ae005f7cce3626d3b02f360a0bb3c0b",
+    "drawing.svg": "36665461e3dc4a0edb01ee4f19a17423e871b542",
+    "labels.json": "f4de7d9506fb1a890dca54e8db6746005c517c7e",
+    "map.svg": "2da80d7c9e8bddf1f75485912d44af782d40081d"
+   },
+   "coverage": {
+    "H-4": "the way ends at y 464 with a wall across, corners joined",
+    "H-5": "both sides solid and straight, landing as wide as its floor, no fade any more",
+    "I-5": "east corner of the landing joins, clean",
+    "G-5": "west corner of the landing joins, clean",
+    "G-6": "landing wall and end wall both end in the pillar, no gap",
+    "H-6": "door open x 988 to 1060 between full-width wall ends, landing behind it whole",
+    "F-7": "bare paper, as before",
+    "G-7": "rim as before, clean",
+    "I-6": "landing wall and end wall both end in the pillar, no gap",
+    "H-7": "stairs as before, clean",
+    "I-7": "rim as before, clean",
+    "J-7": "bare paper beside the rim, as before"
+   },
+   "summary": "The way behind the north door is now a plain dead end with a wall across it, so only the south exit reads as an exit. The rest of the map is as before and clean."
   }
  ],
  "findings": [
@@ -55,7 +81,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The north way fades out like an exit, but it is a dead end",
@@ -78,6 +104,13 @@
       "floor-4",
       "wall-t7b847"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-4 is laid floor on floor-L0 down to y 464, with solid walls on both sides and across the end. The landing is x 957 to 1091, the door open from x 988 to 1060, and nothing fades there any more."
     }
    ]
   }
