@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -411,14 +411,82 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #1365",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "13a4f0a195552b0d594939a51edda292ca4d510b",
+      "drawing.svg": "307d8a42461bcf064176396260adfd2afa1ec0c5",
+      "labels.json": "984074d4da67c89407015a32c608f63d257056c4",
+      "map.svg": "8294e0d83a38446c9433a92d0c10386447e0b7ec"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The east basin's floor stops at two ruler-straight edges"
+      }
+     ],
+     "remarks": {
+      "cartographer:both-basins-floor": "2812231bf6a0",
+      "cartographer:east-basin-south-ledge": "3591b5b86e9b",
+      "decorator:bushes-not-hills": "275b924c3310",
+      "decorator:hills-stay": "b38c40529f3a"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
    ],
    "done": [
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:east-basin-south-ledge",
+     "cartographer:both-basins-floor",
+     "decorator:hills-stay",
+     "decorator:bushes-not-hills"
+    ],
+    "remarks": {
+     "cartographer:east-basin-south-ledge": "3591b5b86e9b",
+     "cartographer:both-basins-floor": "2812231bf6a0",
+     "decorator:hills-stay": "b38c40529f3a",
+     "decorator:bushes-not-hills": "275b924c3310"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+      "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+      "walkable.geojson": "fca696ce506457224f5934130c885d38f4293033"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "c2c92b7b58663027a941ef46ffc3669c26ba0671",
+      "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+      "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+      "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+      "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+      "walkable.geojson": "fca696ce506457224f5934130c885d38f4293033"
+     },
+     "decorator": {
+      "decorator.feedback.json": "a7714432ef63d97d2096326e07a006d42b4dc731",
+      "drawing.svg": "307d8a42461bcf064176396260adfd2afa1ec0c5",
+      "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+      "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+      "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+      "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+      "walkable.geojson": "fca696ce506457224f5934130c885d38f4293033"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -496,6 +564,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 5 started: regeneration ticket #1365; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
