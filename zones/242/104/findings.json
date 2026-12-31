@@ -96,6 +96,73 @@
     "I-14": "bottom of the ring, clean"
    },
    "summary": "The map reads well: the walkways, the lift, the pits and the chamber are at their places, every door is open, and the parts nobody reaches are pale. The shadow along the southern stair lies on the wrong side, on the higher ring, and the stairs up into the chamber are missing from the finished map. The rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T21:05Z",
+   "reviewed": {
+    "decor.svg": "8ef4be5d31df164152e11fbbe63841370780798f",
+    "drawing.svg": "7a479afcace7db6c6261de0f500314b0798419be",
+    "labels.json": "d8f3a0482a0074c6d0e649437c52c1d526af3542",
+    "map.svg": "eb753f12570ca494a99b061d5b859daafced88a2"
+   },
+   "coverage": {
+    "H-3": "step, screen and urns as before; treads still missing at the well's top (F003)",
+    "H-4": "well unchanged, no treads in it (F003)",
+    "I-4": "east wall and stair outline unchanged, clean",
+    "G-4": "round wall and stair foot unchanged, clean",
+    "H-5": "balcony shows the floor's colour inside its outline, stairs end on it",
+    "I-5": "stair and wall unchanged, clean",
+    "H-6": "door and walkway unchanged, clean",
+    "I-6": "ring and pit unchanged, clean",
+    "G-5": "telescope stand without fill touches the stair it joins, as in the data; fine",
+    "F-6": "ring unchanged, clean",
+    "G-6": "ring and pit unchanged, clean",
+    "E-8": "ring, pit and arm unchanged, clean",
+    "E-9": "ring, pit and arm unchanged, clean",
+    "D-9": "ring unchanged, clean",
+    "G-8": "disc between the pits unchanged, clean",
+    "G-9": "disc between the pits unchanged, clean",
+    "F-9": "star's tip clear of the arm's edge",
+    "I-8": "disc and pits unchanged, clean",
+    "I-9": "disc and pits unchanged, clean",
+    "K-8": "ring, pit and east arm unchanged, clean",
+    "K-9": "ring, pit and east arm unchanged, clean",
+    "J-9": "feathered statue's tips now clear of the arm's edge",
+    "D-10": "ring unchanged, clean",
+    "D-11": "ring unchanged, clean",
+    "E-10": "star's west tip only just reaches in; bare strip over the 242/103 stairs is meant",
+    "E-11": "ring's inner edge runs on pale, clean",
+    "F-10": "star's foot clear of the arm's south edge now",
+    "G-10": "disc unchanged, clean",
+    "G-11": "disc unchanged, clean",
+    "F-11": "pit edge fades beside the way out, as E-02 has it",
+    "I-10": "disc, arm and pits unchanged, clean",
+    "I-11": "disc, arm and pits unchanged, clean",
+    "J-10": "statue stands free of both edges now, F005 fixed",
+    "K-10": "arm, ring and pit unchanged, clean",
+    "K-11": "arm, ring and pit unchanged, clean",
+    "D-12": "ring's outer edge unchanged, clean",
+    "E-13": "ring's outer edge unchanged, clean",
+    "E-12": "dark wall ends with the map's own floor, the ring's pale edge runs on; no shadow on the ring any more",
+    "F-12": "shadow lies on the stairs below the ring, stronger to the west, right",
+    "F-13": "shadow lies on the stairs below the ring, stronger to the west, right",
+    "G-12": "stairs and pit edge clean",
+    "G-13": "shadow fades out where stairs and ring come level, right",
+    "H-12": "walkway and landing join at y 1530 to 1535 without a seam",
+    "I-12": "landing's round edge clean",
+    "H-13": "no shadow between landing and ring, which lie level, right",
+    "I-13": "no shadow between landing and ring, which lie level, right",
+    "J-12": "ring and pit unchanged, clean",
+    "K-12": "ring and pit unchanged, clean",
+    "K-13": "ring and pit unchanged, clean",
+    "J-13": "landing's tip meets the ring, the shadow is gone",
+    "G-14": "bottom of the ring unchanged, clean",
+    "H-14": "bottom of the ring unchanged, clean",
+    "I-14": "bottom of the ring unchanged, clean"
+   },
+   "summary": "The southern stairs now read as going down below the ring, and the balcony, the statues and the way out are put right. One thing is left, for compose: the stairs up into the chamber are still missing from the finished map."
   }
  ],
  "findings": [
@@ -115,7 +182,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The shadow along wall-14 lies on the ring, though the ring is the higher side",
@@ -138,6 +205,13 @@
       "floor-6",
       "floor-16"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The shadow lies on the stairs now, stronger to the west where they are lowest. The ring and the landing, which lie level, have none, and no seam shows where floor-6 and floor-16 meet."
     }
    ]
   },
@@ -157,7 +231,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-14 stays at full strength to the end of the way down, while the other side fades",
@@ -180,6 +254,13 @@
       "wall-14",
       "wall-tcffc3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-14 ends at 698,1554 with the map's own floor, and the ring's pale edge runs on from there. That this side does not fade to nothing is right, as it is also the edge of the ring."
     }
    ]
   },
@@ -210,6 +291,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "map.svg still has no stairs-chamber, and the well at H-4 shows no treads. decor.svg has them; this is for compose."
     }
    ]
   },
@@ -228,7 +316,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The balcony is filled with paper, as if nobody could stand on it",
@@ -251,6 +339,13 @@
       "balcony",
       "telescope-stand"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The balcony is an outline with the chamber's floor colour in it. The telescope stand was changed the same way; it touches the west stair, which it joins in the data."
     }
    ]
   },
@@ -270,7 +365,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The feathered statue touches the edge of its arm",
@@ -295,6 +390,13 @@
       "statue-star",
       "statue-star-eye"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The feathered statue stands clear of both edges of its arm, and so does the star after its move."
     }
    ]
   }
