@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a3322fd21d6a20d6bf4b08f1d6f9b796de076daf",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "623411292dae07ade92d700a8df498a520a8fe2f",
+    "trim.json": "93db04b43d94d00dfd301112bad7ca5c28f53c3d",
+    "walkable.geojson": "8f774d1fd12567f025ed60716987948bc44ace91"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-is-bamboo",
+   "text": "The rim is the edge of the walkable floor, smoothed. Nothing is seen there but the front of dense bamboo: an unseen wall stops people along it. Without bamboo outside the line the rim has no visible reason. The land outside it is bare paper on purpose: a bank under bamboo that nobody reaches.",
+   "applies_to": {
+    "box": [
+     370,
+     530,
+     1690,
+     1515
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bank-is-no-floor",
+   "text": "The brief's table of floor nobody walks lists four pieces round the arena. They are the foot of the bank behind the unseen wall, under bamboo, so they are left out: a single arena shows the arena and its rim (T-06). The low hollow behind the terraces is left out for the same reason.",
+   "applies_to": {
+    "box": [
+     286,
+     480,
+     1726,
+     1570
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-terraces",
+   "text": "South of the front stone wall lie raised terraces nobody gets onto: bare paper with the lines of their stone walls. The side walls end open because they run into the bank. The front of the west terrace stands 8 px behind the front wall and has no line of its own (W-05). The traced back edges are hidden in the ground and left out.",
+   "applies_to": {
+    "box": [
+     464,
+     1212,
+     1000,
+     1428
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-exit",
+   "text": "The data has no exit here, so the rim is closed all round.",
+   "applies_to": {
+    "box": [
+     370,
+     530,
+     1690,
+     1515
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-bulge",
+   "text": "The unseen wall has a sharp spike into the floor here, its tip at 1304, 829, with nothing standing at the tip. It is drawn as a blunt bulge.",
+   "applies_to": {
+    "box": [
+     1236,
+     780,
+     1316,
+     836
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a3322fd21d6a20d6bf4b08f1d6f9b796de076daf",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "623411292dae07ade92d700a8df498a520a8fe2f",
+    "trim.json": "93db04b43d94d00dfd301112bad7ca5c28f53c3d",
+    "walkable.geojson": "8f774d1fd12567f025ed60716987948bc44ace91"
+   },
+   "outputs": {
+    "drawing.svg": "19ccf9d549cfbc63f8dde5a4592d29c08dcfa3f8"
+   }
+  }
+ ]
+}
