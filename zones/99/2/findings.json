@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "99/2",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -74,6 +74,31 @@
     "whole": "same layout as the original but for the north way, the platforms, the idol's stand and the dashes to 99/5, all with a reason; game map and texture show no other way or road; no exits and no labels here"
    },
    "summary": "The map matches its approved original, with this zone's changes kept: two new platforms over the great hall, the north drop with its ledge and arrow, and the idol's stand. The stairs and braziers that came from the original fit this map's floor. One low blemish stays, for compose: the arrow's light border fades the side walls of the north corridor."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T10:43Z",
+   "reviewed": {
+    "decor.svg": "537b8100074d0bd90fcd516d8a4555131eac59c2",
+    "drawing.svg": "47844ba6b8dfecde60dd0b5d91a38b40f0ce7219",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "df165d9d668e1b31c507f4ee83ed0521292d7569"
+   },
+   "coverage": {
+    "S1": "Two arrows on each other at the north drop, raised. In 3D a rock wall stands at the corridor's end with the way on above it, so ledge-1 and the direction north are right. The sides past the ledge are solid and fade.",
+    "S2": "Corner of the North Passage: walls join, stairs lie between them, clean.",
+    "S3": "Way to 99/6: solid sides that fade, open; only a faint tone step where it begins, raised for compose.",
+    "S4": "Way to 99/3: solid sides that fade, stairs clear. The door in the West Passage is open. wall-2 and wall-3 stand at the rock pillars that fill the ring, as in the original.",
+    "S5": "Places 2 and 4: both platforms are there with their edge. stops.geojson has a drop of 13 yalm at each end and unseen walls along most of the rest of the rim, so the hole fill is right and W-11 asks for no arrow. Places 1, 6, 7 and 8 are banners and war machines beside a free way, rightly left out. The four small islands reach lists are the feet of rock pillars, out of reach in the data too and alike in the original.",
+    "S6": "Place 3: the idol stands in the middle of its ledge, open to the west; door _kr0 is that pedestal and needs no opening. Place 5 is a war machine at the rim, rightly left out.",
+    "S7": "South-east part of the ring and its side room: walls join, the pillar at wall-4 is closed as in the data, clean.",
+    "S8": "Way to 99/1: solid sides that fade, stairs clear, walls join.",
+    "S9": "South Hall: ways open, the gap between wall-tea386 and wall-1 is door _2rn, both braziers lie on those of the texture.",
+    "S10": "Way to 99/5: its sides are solid now and no longer dashed, and fade out. Faint tone step at x 1150, raised for compose.",
+    "whole": "Same ways, walls and rooms as the original and the game map. Differences are the two platforms, the open north way with its ledge, and the idol's ledge, all with a reason. No road, water or building is missing; the map has no zone exits and so no names."
+   },
+   "summary": "The ways past all five passages have solid sides that fade, as the ticket asks (E-02), and the map matches its original except where this zone differs. One clear fault: at the north drop two one-way arrows lie on each other, this map's own and the one that came from the original. The two platforms, the idol's stand and the ring follow the data."
   }
  ],
  "findings": [
@@ -222,6 +247,76 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still so at zoom 8: beside the wings of the head, near (986, 762) and (998, 764), the border leaves pale spots in both side walls, and it fades ledge-1 beside the shaft. It is for compose; the decorator has nothing to change."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so at zoom 8: the head and border of drop-north lie on both side walls near (987, 775) and (998, 776). It should go when drop-north is taken out, as the new finding on the two arrows asks; the smaller one-way-north keeps clear of the walls."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "H-6/b3",
+   "box": [
+    982,
+    760,
+    1002,
+    790
+   ],
+   "ids": [
+    "drop-north",
+    "one-way-north"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Two one-way arrows lie on each other at the north drop",
+   "text": "drop-north (56 by 20, this map's own) and one-way-north (33.6 by 12, which came from the original, 151/2) both cross ledge-1 at about (992, 781) and point north. Together they show as one arrow with two heads, four wings and a torn border, and hardly anything of ledge-1 is left to see. One drop has one arrow (E-09). Right: keep one-way-north where it is, as on the approved original, and take out drop-north. The small one fits better too: its head is about 6 px wide in a way with about 9 px between the walls, so floor stays free on both sides, while the head of drop-north, about 10 px, touches both walls. The direction is right: in 3D the way beyond lies above the rock wall at the corridor's end, and people drop north into this map. This should also settle F003.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "I-9/c4",
+   "box": [
+    1146,
+    1178,
+    1156,
+    1190
+   ],
+   "ids": [
+    "floor-6",
+    "floor-3",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "A faint tone step where the ways past the passages begin",
+   "text": "At x 1150 the floor changes from (228, 215, 185) to (226, 212, 179) in one straight line across the way to 99/5. E-02 asks for floor that goes on without a seam. The original has one colour, (241, 218, 164), on both sides at the same place, so the step seems to come with this zone's own colours. Right: the same tone on both sides, then the fade. Also in: G-7 (floor-3, near x 898) and J-8 (floor-5, near x 1282). It is very faint and shows only when zoomed in.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
