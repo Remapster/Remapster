@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (garden 0.996, passage 1.000; all floor 0.996); marked not floor, in none of these shares: 11.8 m.u.² of reached floor: garden.ops[5] 11.8 (the flat top of the ore boulder past31, no floor); passage.ops[5] 11.8 (the flat top of the ore boulder past31, no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e442773799fde887c7a6cae30f7a000ab8c5966b",
+    "frame.json": "4fb1244c1a64e09cbcc206cccffc4f005b79a974",
+    "walkable.geojson": "d43c1296905da2a92f0f103d854d101046b38414"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-passage",
+   "text": "The rock at F-8 has two states in the data. The trims drop the closed one (mg_door_a, door _7sj) and keep the open one (mga_exit_b_h): a way at beach height, -1.4 to -0.6 yalm, runs from the garden's beach west to a sand cove. Rock overhangs its middle, so the garden trim shows only a slit there: take its sides from the passage trim. The data has no exit at its end and calls it out of reach because of the door. The sand of the cove ends straight at the edge of the data.",
+   "applies_to": {
+    "box": [
+     104,
+     234,
+     206,
+     277
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "passage-trim-use",
+   "text": "Use the passage trim only for the way through the rock. Everything over 1.5 yalm is cut there, so its rocks and islands are cut open and their lines mean nothing.",
+   "applies_to": {
+    "box": [
+     134,
+     238,
+     206,
+     257
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "upper-ground",
+   "text": "The grass round the garden is raised: north of the paving it stands about 3 yalm above it, east and west up to 15. The floor data counts it as walkable, so both show it. Whether players get up there is not certain: the brief puts it behind doors _7s9, _7sa, _7sb, _7sf and _7sg and calls the east side out of reach. If nobody can, F-05 asks for an outline and bare paper.",
+   "applies_to": {
+    "box": [
+     166,
+     58,
+     328,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-things",
+   "text": "There is no game map to compare with. Removed from the pictures: all trees, palms, ferns, bushes, flowers and vines, the grove's trees at about 222,212 (all growth stages stand there at once), and the parasol, table, stool, lamp, crate and barrel on the beach at about 271,241. They hid the ground. The grove and the beach place may be worth a landmark.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "kept-things",
+   "text": "Still in the pictures: the pond with its lily pads and rock, the three furrows with crops, and at 258-275,168-186 a grey boulder with small rocks and a low wooden platform with a ramp at both ends. The boulder's top is marked as no floor.",
+   "applies_to": {
+    "box": [
+     224,
+     168,
+     282,
+     224
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "far-land",
+   "text": "The large land in the south-west and south-east corners and the small islands and rocks in the sea are far scenery that no path reaches. The wall preview has many lines on them.",
+   "applies_to": {
+    "box": [
+     0,
+     216,
+     512,
+     512
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-over-ledge",
+   "text": "About 34 square map units of ledge, 1.5 to 3.7 yalm high, stay hidden: the island rock yas_isl01a stands in them. It is ground inside a rock, not a way.",
+   "applies_to": {
+    "box": [
+     176,
+     265,
+     186,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e442773799fde887c7a6cae30f7a000ab8c5966b",
+    "frame.json": "4fb1244c1a64e09cbcc206cccffc4f005b79a974",
+    "walkable.geojson": "d43c1296905da2a92f0f103d854d101046b38414"
+   },
+   "outputs": {
+    "trim.json": "b91f78aff8eef8bff2a77b3f326e46e0c3dcbe67"
+   }
+  }
+ ]
+}
