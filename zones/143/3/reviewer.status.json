@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -397,6 +397,26 @@
      }
     }
    }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #918",
+   "new_remarks": [
+    "cartographer:closed-gates",
+    "cartographer:cut-ends-closed",
+    "cartographer:east-rockfall-closed",
+    "cartographer:gallery-north-unreached"
+   ],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -469,6 +489,11 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 5 started: regeneration ticket #918; first the cartographer"
   }
  ]
 }
