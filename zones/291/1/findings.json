@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "291/1",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -187,6 +187,62 @@
     "G-12": "river end unchanged, small bamboos clear of it"
    },
    "summary": "Both findings of the last review are fixed: the mouth of the exit to Reisenjima Sanctorium is open, and the large bamboos stand clear of walls, floor and water. The small bamboos of the wood stand in new places, all behind the walls. I found nothing new."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T10:27Z",
+   "reviewed": {
+    "decor.svg": "197a6c0f770cac531f9f5d1827698b3406414c77",
+    "drawing.svg": "c2e6baac2949e40d98548db4bfd55ca16ca136f3",
+    "labels.json": "d0f68512b7418117dc09ce55a4536f337931cfbc",
+    "map.svg": "be4fe41b38a36106fa9ce7a4198f2e1b01b30855"
+   },
+   "coverage": {
+    "F-5": "wall-1, 3, 4 and 6 are heavy as remark closed-banks asks; only the bend, wall-2 and wall-5, is light; shrine and strip whole",
+    "G-5": "north way ends at the river, wall-67 closes it; the bamboos stand clear",
+    "H-5": "nook at (1055,645) open to the path, closed round by wall-67; plants clear",
+    "I-5": "path between wall-67 and wall-69 open all the way; both walls unbroken",
+    "J-5": "west bank wall-30 light from y 660, east bank light only at wall-42, y 662 to 669, then wall-83 heavy, as remark closed-banks asks",
+    "E-6": "both banks heavy, river ends open with a straight edge as before",
+    "F-6": "western clearing closed by wall-72, open only to the big clearing; plants clear of it",
+    "F-7": "ring and dark shape of the north dome whole; plants stand outside it",
+    "G-6": "way north between the two walls free of leaves, path runs clear to the clearing",
+    "H-6": "bay at (1015,750) is a closed dead end; small dark blot whole, after the game map",
+    "G-7": "retaining wall with its red arrow west, way round its south end open",
+    "H-7": "ruin's walls join as before, open uphill; wall-71 meets it; plants clear",
+    "I-6": "wood only, stands clear of wall-69",
+    "J-6": "bridge open, both banks below it heavy as remark closed-banks asks; wall-74, 75 and 40 join without a gap",
+    "J-7": "glade's shore wall-39 light from (1302,787) round to (1279,934), wall-36 heavy after it; glade open to the path in the north-east",
+    "K-6": "wood and the foot of a mountain, no floor; clean",
+    "K-7": "way between wall-76 and wall-68 open and clear, its short nook in the east closed",
+    "E-8": "wood beside the dome's ring, clean; the way's corner at wall-77 closed",
+    "F-8": "river mouth ends on the dome's ring; path to the bridge open between wall-77 and wall-78",
+    "E-9": "way down to the bridge open, wall-77 unbroken; plants clear",
+    "F-9": "pool's shore wall-9 light along the floor only, as remark closed-banks asks; wall-11 heavy after it",
+    "G-8": "whole east bank wall-24 heavy; bridge open; ways between wall-72 and wall-71 clear, leaves of bamboo-11 stay behind wall-72",
+    "H-8": "wood and mountains only, clean",
+    "G-9": "both banks of the bend heavy, wall-20 and wall-11 unbroken; wood behind",
+    "J-8": "both banks of the river heavy all round the bend, as remark closed-banks asks; wood clear of it",
+    "K-8": "three small gates stand on the track with their feet at y 1003, 1020 and 1039, clear of both walls, no thin step lines left; the rock's line ends in one corner at (1414,1081); pillars, steps and boulders kept, way open",
+    "J-9": "both banks heavy to the river's straight end; the rock's line tapers out as before",
+    "K-9": "large gate upright below the open cleft, its feet at y 1152, clear of both lines; arrow straight down from below it, name beside it; no old gate left",
+    "E-10": "all banks heavy as remark closed-banks asks; bridge open through them, path clear to the south",
+    "F-10": "strip south of the river closed by the heavy bank wall-20 now; middle dome whole",
+    "E-11": "thicket wall-82 closed, way open on both sides of it",
+    "F-11": "way south open between wall-80 and wall-81; both walls join and nothing covers the path",
+    "E-12": "both banks heavy, wood clear of the river",
+    "F-12": "north bank heavy up to the broken bridge, south bank and the two broken ends thin, as remark closed-banks asks; water shows between the stubs",
+    "E-13": "river ends at the south dome's ring as before; clean",
+    "G-12": "both banks heavy to the river's straight end; wood clear"
+   },
+   "remarks": {
+    "cartographer:closed-banks": "followed: wall-1, 3, 4, 6, 7, 8, 11, 13, 16, 20, 24, 29, 33, 36, 40, 44, 47, 51 and 83 are natural walls, and only wall-2, 5, 9, 30, 39 and 42 are the lighter shore, on the points of the remark; the south bank in F-12 and the broken bridge ends kept their thin edge",
+    "cartographer:shrine-rock-spike": "followed: the rock's line ends at (1414,1081) on the end of the bamboo wall, in one corner with nothing past it",
+    "decorator:gate-on-the-way": "followed: the gate stands upright below the open cleft, 45 px wide, its feet at (1392,1152), clear of both lines; the arrow starts below it at y 1156, and the name, pillars, steps and boulders stayed",
+    "decorator:gates-over-the-steps": "followed: the ten thin lines are gone, and three small gates stand at y 1003, 1020 and 1039, clear of both walls, with the track showing between their legs"
+   },
+   "summary": "The four changed remarks are all followed: the closed banks are heavy and only the places where people step into the water stay light, the rock at the shrine ends in one corner, the large gate stands on the way below the cleft, and three small gates stand over the steps. Nothing else was lost: walls, ways, wood and exit are as they were. One low finding goes to compose, about the straight ends of the rivers' water."
   }
  ],
  "findings": [
@@ -496,6 +552,39 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "bamboo-3, -4, -7, -11 and -17 have moved, and their leaves stand clear of the walls, the ways and the river in the finished map."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "E-10/a2",
+   "box": [
+    584,
+    1252,
+    602,
+    1276
+   ],
+   "ids": [
+    "water.middle-river",
+    "water.northwest-river",
+    "water.east-river",
+    "water.south-river"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The rivers' water stops at a straight edge instead of fading out",
+   "text": "Where the rivers run on beyond the end of the data, the banks stop apart as S-05 asks, but the water between them ends in full colour at a straight cut, here from (587,1268) to (596,1273). On the game map these rivers fade out into the paper. Right: the water fades out softly between the two banks over their last stretch, with no line across; the banks stay as they are. Also in: E-6 (682,777), F-5 (802,620), J-5 (1308,592), J-9 (1254,1164), G-12 (892,1580), and E-13 (684,1615) beside the south dome.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
