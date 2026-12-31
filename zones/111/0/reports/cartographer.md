@@ -2,9 +2,11 @@
 
 ## This round
 
-- dry-hollows-pits, done: the three hollows at J-7, H-9 and G-10 are marked as pits, and the preview fills them brown up to their lines. Their lines and the holes in the floor are as they were.
-- Regeneration ticket: I looked at the map as compose now draws it, beside the game map. Nothing else in the drawing needed a change for it.
-- Unseen walls and drops: a script measured each line of that data against the drawing. All but four lie within 5 px of a drawn line. Those four are unseen walls under 3 px long, too small to draw.
+- tower-rings-out, done: the plan of all six towers is out, with its rooms, light floor, dashed stairs and paper-coloured strips (floor-10 to floor-27, wall-8 to wall-19, and their six groups). The ground under them had no hole, so it runs on. No line lies within 23 px of a tower's middle. No cliff, ledge or ramp was changed, and all six exits to Pso'Xja are still reached.
+- dry-hollows-pits, still holds: the three pits are marked, brown in the preview, and unchanged.
+- Entrance signs (#910): nothing in the drawing needed a change for them. The style guide pages I have say nothing about signs, so I leave them to the decorator.
+- The check for drops now names 145 places, against 98 in the last run. The tallest are the stairwells of the towers, which have no line now on purpose. I did not go through the whole list one by one.
+- Unseen walls and drops: measured again without the tower rooms. The same kind of result as before: four unseen walls under 3 yalms long lie more than 5 px from a drawn line, too small to draw.
 
 The rest of this report describes the drawing as the last run left it.
 
@@ -13,7 +15,7 @@ The rest of this report describes the drawing as the last run left it.
 - The floor of the glacier as one piece, from the walkable floor. Cliff faces between terraces are filled, and nooks under about 1.5 yalms are smoothed away.
 - One line for each cliff between the terraces, from the traced lines, joined and cleaned. The ramps between terraces are open at both ends.
 - The three pits, as closed lines round holes in the floor, marked as pits.
-- Six towers, each a round room open at its porch and at its stairs. The stairs' way under the ground is a covered way up to the zone line.
+- The six towers are not in the drawing: the decorator's tower stencils stand for them.
 - The tunnels to Ranguemont Pass and Batallia Downs as covered ways.
 - The gate of Fei'Yin as a straight built wall, with its two great legs. The ground round it that nobody reaches has lighter lines.
 - The coast north and south of the floor.
