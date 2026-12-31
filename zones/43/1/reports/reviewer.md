@@ -1,16 +1,8 @@
-# Review r0 of map 43/1 (regeneration ticket #890)
+# Review r1 of map 43/1 (regeneration ticket #890)
 
-Both changes the ticket is about are in the map. The hut tunnel ends at a ledge line at (1212,1055), and both southern ways end at their palisade with one wall line and nothing behind it.
+F009, F010, F012 and F013 are fixed, and there are no new findings. Nothing is open for a role. Both changes of the ticket are still in the map.
 
-Three medium findings go to the cartographer, all of them older than this run and missed in the last one:
-
-- Four rock bulges at the valley rims are drawn as floor (F-7, F-9 to F-10, G-10, I-10).
-- The hump at (850,1206) has a hillock's arch, but nobody can climb it.
-- The zigzag way down to the west plank bridge (G-8) lacks its two ledges.
-
-Two low findings: a ledge that melts into the south rope bridge (I-7, cartographer), and the three ends of the river, cut off square (compose).
-
-F004: the bars under the two plank bridges are gone, as Spalose decided.
+F011 stays open for compose (low): the river's three ends are cut off square.
 
 ## Routes
 
@@ -18,10 +10,10 @@ The map has no exits and no names, so the walk starts on the largest floor and g
 
 - Camp valley (F-7) to the north-west valley and its pond, by G-7, G-6, F-5: clear.
 - North-west valley to the plateau, by H-5, I-5, both rope bridges in I-6 and I-7: clear, both bridges open.
-- Camp valley over the earth bridge to the valley of the huts, by F-8, F-9, G-9: clear, but the rock bulges in F-7 and F-9 show as floor. Raised.
-- Camp valley to the west plank bridge and on south, by G-8, G-9: the map shows a straight way down, the data a zigzag between two ledges. Raised.
+- Camp valley over the earth bridge to the valley of the huts, by F-8, F-9, G-9: clear; the rims now run round the rock in F-7 and F-9. Walked again in r1.
+- Camp valley to the west plank bridge and on south, by G-8, G-9: the zigzag between its two ledges can be followed on the map. Walked again in r1.
 - Valley of the huts through the hut to the south pond (F-10): clear, both doors and the gate are open.
-- Valley of the huts to the south valley by H-9, and by G-11 and H-11: clear; the bulges in G-10 and I-10 are raised.
+- Valley of the huts to the south valley by H-9, and by G-11 and H-11: clear, with room left beside the new rims in G-10 and I-10. Walked again in r1.
 - South valley to the east palisade (J-11) and the west palisade (I-11): both ways end at a wall line, clear.
 - Caves under the plateau, from the west mouth (G-7) to the north mouth (H-6) and the east mouth (I-7): dashed all the way, mouths open.
 - East valley to the round basin, by I-6 and I-5: the tunnel runs dashed under the high path, clear.
@@ -31,9 +23,9 @@ The map has no exits and no names, so the walk starts on the largest floor and g
 ## The checks
 
 - reach: the one problem is the main land itself, as the map has no exits; the five it calls meant are right.
-- lint: the gap at (1135,629) is a tunnel mouth, the loose end at (1149,784) is where a slope runs out. Neither is a finding.
+- lint: the gap at (1135,629) is a tunnel mouth, the loose end at (1149,784) is where a slope runs out, and those at (853,965) and (873,975) are the open ends of the two ledges at the plank bridge. None is a finding.
 - doors: both open. Labels, leaders and the decor's edges: OK.
-- drops: 81 without a line. I looked at the long and tall ones and did not go through the rest one by one.
+- drops: I looked at the long and tall ones in r0 and did not go through the rest one by one.
 
 ## What I am unsure of
 

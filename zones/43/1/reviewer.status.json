@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -258,6 +258,31 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "330e694718f8c8cdf9118dbeb0c1a4af832b51c3",
+      "drawing.svg": "86b28fcf5e6066ea4139e9eb81fd6bb505fac087",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9f62f695500b3ed7d05f1681e909bfe923545d48"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F011",
+       "role": "compose",
+       "cell": "I-5/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The river's three ends are cut off square"
+      }
+     ],
+     "remarks": {
+      "cartographer:behind-palisades-out": "efcba2394aea",
+      "cartographer:tunnel-mouth-ledge-j8": "11fb65e2e028"
+     }
     }
    ],
    "ticket": true,
@@ -270,7 +295,42 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:tunnel-mouth-ledge-j8",
+     "cartographer:behind-palisades-out"
+    ],
+    "remarks": {
+     "cartographer:tunnel-mouth-ledge-j8": "11fb65e2e028",
+     "cartographer:behind-palisades-out": "efcba2394aea"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+      "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+      "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "fc644946d0ea0606c5ac93db5b83c4fac608149f",
+      "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+      "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+      "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+      "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+      "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+     },
+     "decorator": {
+      "drawing.svg": "86b28fcf5e6066ea4139e9eb81fd6bb505fac087",
+      "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+      "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+      "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+      "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+      "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -308,6 +368,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 2 r0: open for the roles: 3 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

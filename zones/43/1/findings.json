@@ -186,6 +186,53 @@
     "cartographer:behind-palisades-out": "followed: both tunnels are gone, floor and walls, and each way ends at its palisade with one wall line, at (1112,1442) and (1249,1382)"
    },
    "summary": "Both changes of the ticket are in the map: the hut tunnel ends at a ledge line, and both southern ways end at their palisade with nothing behind. The ways read well, but rock is drawn as floor at four rims, a hump nobody can climb looks walkable, and the way down to the west plank bridge lacks its two ledges. The rest is small."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T10:03Z",
+   "reviewed": {
+    "decor.svg": "330e694718f8c8cdf9118dbeb0c1a4af832b51c3",
+    "drawing.svg": "86b28fcf5e6066ea4139e9eb81fd6bb505fac087",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9f62f695500b3ed7d05f1681e909bfe923545d48"
+   },
+   "coverage": {
+    "F-6": "as before, the rim is right; clean",
+    "G-6": "as before, rims and side cave right; clean",
+    "F-7": "the west rim now runs round the foot of the rock bulge, out to (755,934), as on the game map",
+    "G-7": "as before, caves' west mouth and rock face right; clean",
+    "G-8": "both ledges of the zigzag way are drawn, the shelf is open in the west and the turn in the east; bridge open",
+    "H-8": "as before, plateau rim, hut and ledge end right; clean",
+    "G-9": "the hump at (850,1206) is a closed outline with bare paper inside, as the game map's ring; clean",
+    "H-9": "as before, rims and side cave right; tree-1 stands clear of the walls",
+    "H-6": "as before, caves' north mouth open; clean",
+    "I-6": "as before, both rope bridges open; the ledge tapers where the slope runs out; clean",
+    "H-7": "as before, caves dashed under the plateau; clean",
+    "I-7": "the blot is gone, the bridge's edge is one line of even width down to the plateau; clean",
+    "E-8": "as before, river and pale banks right; clean",
+    "F-8": "as before, the changed rim joins on at (727,956); earth bridge open; clean",
+    "F-9": "the west rim now runs round the foot of the rock, out to (819,1192), as on the game map; clean",
+    "F-10": "the hut keeps both doors open and a way between it and the rock; fence open at _171; clean",
+    "G-10": "the east rim runs round the rock's foot, out to (909,1237); room is left beside the rock at (907,1275); clean",
+    "G-11": "as before; clean",
+    "H-10": "trees moved a little and stand clear of walls and of each other; rims right; clean",
+    "I-10": "the rim runs round the rock's foot, out to (1101,1302), and the way past the trees stays open; clean",
+    "H-11": "as before, nothing behind the west palisade; clean",
+    "I-11": "as before, the way ends at the palisade with one line; clean",
+    "I-5": "basin, tunnel and high path as before; the river's north end is still cut off square (F011)",
+    "J-6": "as before; clean",
+    "J-7": "as before; clean",
+    "I-8": "as before, ledge-91 still closes the tunnel's mouth; clean",
+    "J-8": "as before; clean",
+    "I-9": "as before, plank bridge open; clean",
+    "J-9": "as before, bridge open and rock right; clean",
+    "K-9": "as before; clean",
+    "J-10": "as before; clean",
+    "K-10": "the river's east end is still cut off square (F011)",
+    "J-11": "as before, the way ends at the palisade with one line and nothing behind it; clean"
+   },
+   "summary": "The cartographer's four fixes hold: the rims run round the rock at all four bulges, the hump is closed, the zigzag way to the west plank bridge has its two ledges, and the blot beside the south rope bridge is gone. Every way is open and nothing new is wrong. Only the river's square ends are left, and they wait for compose."
   }
  ],
  "findings": [
@@ -637,7 +684,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Four rock bulges at the valley rims are drawn as floor",
@@ -663,6 +710,13 @@
       "wall-tfcd61.1",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at all four bulges the rim runs round the foot of the rock, bare paper lies behind it, and the ways past them stay open"
     }
    ]
   },
@@ -682,7 +736,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "A hump nobody can climb has a hillock's arch and floor on it",
@@ -706,6 +760,13 @@
       "wall-20",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the arch is gone; wall-20 closes the foot of the hump all round and there is no floor inside"
     }
    ]
   },
@@ -738,6 +799,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged: the river still ends in a straight cut at (1180,578), (562,992) and (1470,1226); it waits for compose, no role can mend it"
     }
    ]
   },
@@ -757,7 +825,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The way down to the west plank bridge lacks its two ledges",
@@ -780,6 +848,13 @@
       "ledge-92",
       "ledge-93"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-92 and ledge-93 are both drawn, joined to ledge-tfa91e.1 and ledge-13, and leave the shelf open in the west and the turn open in the east"
     }
    ]
   },
@@ -799,7 +874,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "A ledge beside the south rope bridge makes a thick blot",
@@ -821,6 +896,13 @@
      "changed": [
       "ledge-t4f154.2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-t4f154.2 is out and the bridge's south-east edge runs on alone, at its normal width; the ledge ends under the bridge"
     }
    ]
   }
