@@ -17,7 +17,37 @@
     "date": "2026-12-31",
     "orphans": []
   },
-  "generated": [],
+  "generated": [
+    {
+      "id": "agent:lift.elevator",
+      "type": "door",
+      "anchor": {
+        "map": [
+          256,
+          307
+        ]
+      },
+      "label": {
+        "text": "Elevator",
+        "offset": [
+          0,
+          47.75
+        ],
+        "align": "center"
+      },
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "lift.elevator",
+        "confidence": "medium"
+      }
+    }
+  ],
   "manual": [],
   "overrides": {}
 }
