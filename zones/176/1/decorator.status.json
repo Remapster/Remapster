@@ -89,27 +89,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4081c0a71a5aad2afb9f05be3f63621c572dd79b",
+    "drawing.svg": "6f1a1ac9c67706710d22646688c9dfca9d0a4abf",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "8105f7e1e718c08f0be549a881ddd607d479836c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "applies_to": {
-    "box": [
-     1500,
-     1290,
-     1810,
-     1830
-    ]
-   },
-   "id": "dark-gravel-dry",
-   "text": "The other water in the brief is left out: the game map shows plain ground there, and the texture map and the 3D view of the south-east chamber show dark gravel. The data does flag it as water.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
   {
    "applies_to": {
     "box": [
@@ -147,7 +148,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "walkway-no-arrows",
    "applies_to": {
     "box": [
      1220,
@@ -156,6 +156,7 @@
      1690
     ]
    },
+   "id": "walkway-no-arrows",
    "text": "No red arrows beside the raised walkway of the south chamber, on purpose (F006). stops.geojson has unseen walls along both its edges at the walkway's height, about -3.2, that stop people both ways, and lists no drop there. The drop in M-10 (ledge-t1027a) and the rock steps of the two tunnels are listed as drops. The walls come from the simulated walker; nobody has tried it in the game.",
    "for": [
     "reviewer"
@@ -165,10 +166,10 @@
    "at": "2026-12-31"
   },
   {
-   "id": "central-steps-arrow-size",
    "applies_to": {
     "feature": "drop.central-steps"
    },
+   "id": "central-steps-arrow-size",
    "text": "Remark central-steps-arrow: one arrow for the whole tunnel, across ledge-44, pointing north. It is about 41 px long, not 45, and crosses 1 px west of the asked spot, so that floor stays free on both sides of the head.",
    "for": [
     "reviewer"
@@ -178,10 +179,10 @@
    "at": "2026-12-31"
   },
   {
-   "id": "east-steps-arrow-size",
    "applies_to": {
     "feature": "drop.east-steps"
    },
+   "id": "east-steps-arrow-size",
    "text": "Remark east-steps-arrow: one arrow for all four steps, across ledge-51, pointing south. It is about 41 px long, not 45, and stands 1 to 4 px west of the asked line, as the wall comes close on the east side of the head.",
    "for": [
     "reviewer"
@@ -191,7 +192,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "hollow-rim-drops",
    "applies_to": {
     "box": [
      860,
@@ -200,9 +200,83 @@
      656
     ]
    },
+   "id": "hollow-rim-drops",
    "text": "stops.geojson lists short drops of about 1.8 yalm at the wall here and at about (795, 832). They are the ends of narrow rock rims, a few px wide, beside the wall line. The map draws neither rim nor ledge there, so there is no arrow.",
    "for": [
     "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ponds-filled",
+   "text": "Eight ponds are filled with rm-f-pond, as the cartographer's handoffs pond-h7, ponds-south, pond-g5, pond-f6, pond-l11, pond-m10 and pond-n14 ask, after remark hollows-with-water and W-12. This replaces what F007 and F008 settled about dry pits. The pictures show bare ground there; the floor data has deep water.",
+   "applies_to": {
+    "box": [
+     738,
+     632,
+     1800,
+     1828
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "map2-arrow-smaller",
+   "text": "drop.map2-ledge is now 0.8 of its full size, at the same spot. The new shore ran through the tip of its head. The head now lies in the pond on purpose, as the pond reaches up to the ledge.",
+   "applies_to": {
+    "box": [
+     1620,
+     1286,
+     1700,
+     1330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-short-of-shore-h7",
+   "text": "Minor: floor-1 runs by (1036,945) and (1036,947), while the shore wall-41 has (1038,947), so up to 2 px between floor and shore had no floor. The pond's fill covers the strip. Moving those two floor points onto the shore would settle it.",
+   "applies_to": {
+    "box": [
+     1030,
+     936,
+     1046,
+     962
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-water-left-out",
+   "text": "No water is drawn at (397,775) in the plank chamber, though the brief lists it as a hollow with water, nor on the small patches of M-13 to N-14. They are floor in the drawing, which would hide water, and the cartographer has open questions on both (plank-chamber-water, small-puddles). If they become ponds, I fill them.",
+   "applies_to": {
+    "box": [
+     388,
+     690,
+     446,
+     782
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -277,6 +351,24 @@
    },
    "outputs": {
     "decor.svg": "790e75b1a010ed1e2bbf4541d6d0e12193a8b89b",
+    "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4081c0a71a5aad2afb9f05be3f63621c572dd79b",
+    "drawing.svg": "6f1a1ac9c67706710d22646688c9dfca9d0a4abf",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "8105f7e1e718c08f0be549a881ddd607d479836c"
+   },
+   "outputs": {
+    "decor.svg": "2af895d929e3178855cdaf3f0d2e5ad72262f963",
     "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298"
    }
   }
