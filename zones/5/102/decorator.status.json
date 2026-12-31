@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "acc6a23e6709135fae8fbc458b2fa29e5d2b6a67",
+    "edges.geojson": "22020c87c8f647759f8703b03218ab4afa0c9fe6",
+    "features.geojson": "68ba0b25634f048c0060d0867395ecbad03e8c85",
+    "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+    "trim.json": "2ba4a148fa1f101dd9f69f129c0ddbabd29ea6a5",
+    "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+   }
   }
  ],
  "handoff": [
   {
    "id": "bearclaw-signs",
-   "meant": true,
    "applies_to": {
     "box": [
      950,
@@ -34,7 +46,7 @@
      1182
     ]
    },
-   "text": "Six ways lead to Bearclaw Pinnacle, so E-12 asks for signs made by mapgen and for their labels to be left alone. The five Bearclaw labels are therefore still at their starting places. The decorator's preview draws no signs: there the names and arrows lie over the tunnels and over each other, and z052 and z05a overlap. Check that the finished map has a sign at all six ways: z052 (1312, 1104), z054 (1360, 899), z056 (1072, 705), z058 (1090, 912), z05a (864, 1104; its way fades out at about (880, 1070)) and z05c (1168, 959). z05c has no label of its own, it shares that of z058. If mapgen makes no signs here, the labels must be placed by hand: send the map back to the decorator.",
+   "text": "F001, open with compose. In round r1 the decorator's preview still draws no signs at the six ways to Bearclaw Pinnacle, and the five labels are untouched at their starting places, as E-12 asks. z05c (1168, 959) shares the label of z058 and needs a sign of its own. If mapgen cannot make the signs, send the map back to the decorator with leave to place the labels by hand.",
    "for": [
     "reviewer"
    ],
@@ -52,7 +64,7 @@
      1785
     ]
    },
-   "text": "The label of exit z050, Xarcabard, does not belong on this map: the exit is on the surface, on map 5/0, and no floor of this map is near it (E-04; surface-exit-z050 of the cartographer). The decorator took it out of labels.json, but compose puts it back from exits.json, and the decorator has no way to stop that. It has to be left out in the data or by compose, or taken off by an editor.",
+   "text": "F002, open with data. The label of exit z050, Xarcabard, does not belong on this map: the exit is on the surface, on map 5/0, and no floor of this map is near it (E-04; surface-exit-z050 of the cartographer). The decorator took it out of labels.json, but compose puts it back from exits.json, and the decorator has no way to stop that. It has to be left out in the data or by compose, or taken off by an editor.",
    "for": [
     "reviewer"
    ],
@@ -62,7 +74,6 @@
   },
   {
    "id": "small-arrows",
-   "meant": true,
    "text": "The five red arrows, at ledge-1 to ledge-5, have the smallest size allowed, 0.3 (L-06). The tunnels are about 6 to 8 px wide between their lines, so the head, 6 px wide, cannot keep 2 px free on both sides.",
    "for": [
     "reviewer"
@@ -73,7 +84,6 @@
   },
   {
    "id": "no-arrow-shaft",
-   "meant": true,
    "applies_to": {
     "box": [
      1216,
