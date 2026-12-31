@@ -81,6 +81,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "84840313486c003c012395aa794afd8668c0ce39",
+    "edges.geojson": "14cfbf11a8b832bdeb972bf01d2e7ab10ce31bb5",
+    "features.geojson": "cd407ddb6c4a157967a7b3dd432a3712bde30e97",
+    "frame.json": "429d1b833ead4cd5756bdc43b378b7ab97024de2",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "b2f1231707954c635a1fe2becc15f9b206b02770"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -387,13 +405,13 @@
     ]
    },
    "id": "places-as-they-were",
-   "text": "Places of the table that stay as they were: 10 and 15 lost trees only. 6 and 8 lost only crystal lines, and lie in the land behind the palisades that is now left out. At place 4 the crystal line is gone and the rock spike follows the traced line.",
+   "text": "Places of the table that stay as they were: 10 and 15 lost trees only. 6 and 8 lost only crystal lines, and lie in the land behind the palisades that is now left out. At place 4 the crystal line is gone, the rock spike follows the traced line, and two ledges stand beside it: see spike-ledges.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-26"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -415,7 +433,6 @@
    "at": "2026-12-26"
   },
   {
-   "id": "palisades-closed",
    "applies_to": {
     "box": [
      900,
@@ -424,8 +441,9 @@
      1020
     ]
    },
-   "text": "By the editor's remark palisades-to-the-rock, wall-61, wall-62 and wall-66 run without a gap to the rock or the lake shore. The check of ways therefore calls z2a2 (Batallia Downs [S]) and z2a4 (northern Vunkerl Inlet [S]) not reachable. That is meant: people get over wall-61 on its platform. The land behind stays, as it has exits and people reach it.",
+   "id": "palisades-closed",
    "meant": true,
+   "text": "By the editor's remark palisades-to-the-rock, wall-61, wall-62 and wall-66 run without a gap to the rock or the lake shore. The check of ways therefore calls z2a2 (Batallia Downs [S]) and z2a4 (northern Vunkerl Inlet [S]) not reachable. That is meant: people get over wall-61 on its platform. The land behind stays, as it has exits and people reach it.",
    "for": [
     "decorator",
     "reviewer"
@@ -435,7 +453,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "oneway-j8",
    "applies_to": {
     "box": [
      1254,
@@ -444,6 +461,7 @@
      984
     ]
    },
+   "id": "oneway-j8",
    "text": "One-way drop (E-09): the platform at wall-61 has its ramp on the west side. People go over at 1264,976 from west to east only. It needs the red arrow, pointing east.",
    "for": [
     "decorator",
@@ -454,7 +472,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "oneway-g6",
    "applies_to": {
     "box": [
      906,
@@ -463,6 +480,7 @@
      840
     ]
    },
+   "id": "oneway-g6",
    "text": "Probably a one-way drop too: the platform at wall-66 is built like the one at wall-61, with its ramp on the south-west side, so people would get over at about 916,831 from south-west to north-east. Seen in 3D and in stops.geojson (it stops people from the north-east only); the remark palisades-to-the-rock names only wall-61. Decorator: red arrow as at J-8. Editor: please confirm.",
    "for": [
     "decorator",
@@ -474,7 +492,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "oneway-j11",
    "applies_to": {
     "box": [
      1228,
@@ -483,6 +500,7 @@
      1436
     ]
    },
+   "id": "oneway-j11",
    "text": "One-way drop (E-09) at ledge-300, by the remark southeast-bank-ledge: people coming from the gate at J-12 get down over the platform at 1250,1421, from south to north; nobody can walk up. It needs the red arrow, pointing north.",
    "for": [
     "decorator",
@@ -493,7 +511,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "river-closed",
    "applies_to": {
     "box": [
      1160,
@@ -502,6 +519,7 @@
      1452
     ]
    },
+   "id": "river-closed",
    "text": "By the remark river-gaps-closed the river has no crossing at (1168,1115), (1178,1199), (1242,1359) and (1265,1388). wall-11 now holds the banks of the old wall-11, wall-13 and wall-10; wall-9 those of wall-9, wall-8 and wall-7. The water must run through, and any log, bridge or stones at these four places go. The other crossings stay open.",
    "for": [
     "decorator",
@@ -512,7 +530,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "original-lines-left-out",
    "applies_to": {
     "box": [
      1330,
@@ -521,6 +538,7 @@
      1225
     ]
    },
+   "id": "original-lines-left-out",
    "text": "wall-300, wall-301 and wall-302 came in with the original's change and are removed: they stood in the land behind the palisades wall-58 and wall-59, which this map leaves out (E-11). The rest of wall-301 lay on wall-36 and wall-37, and shut the exit z2a4 at 1544,775.",
    "for": [
     "reviewer"
@@ -528,6 +546,63 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-30"
+  },
+  {
+   "id": "spike-ledges",
+   "applies_to": {
+    "box": [
+     1252,
+     1262,
+     1306,
+     1310
+    ]
+   },
+   "text": "By the remark rock-spike-steps two ledges stand beside the rock spike: ledge-326 west of it, open at both ends, and ledge-327 east of it, from the rock to an open end. The open ends are meant: people walk round there, so no red arrow. Decorator: tree-43 and tree-44 stand over these two lines; move them clear of both, or leave them out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "raised-grounds",
+   "applies_to": {
+    "box": [
+     655,
+     996,
+     1145,
+     1335
+    ]
+   },
+   "text": "By the remark raised-grounds-bare four raised grounds have no floor any more, only bare paper inside their closed outlines: H-9 (ledge-2 and the hill wall-td312e), G-9 to H-10 (ledge-t8a06a, ledge-tc9679, ledge-t9022c, ledge-1), E-8 to F-10 (ledge-ta08ec, ledge-3) and F-8 (ledge-301). Nobody gets onto them, so they are no missing floor and need no red arrow. Decorator: the trees on them stay.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "road-i8",
+   "applies_to": {
+    "box": [
+     1122,
+     988,
+     1182,
+     1026
+    ]
+   },
+   "text": "By the remark no-ledges-on-filled-road ledge-314 and ledge-315 are gone, and nothing takes their place: the hollow of the original's road is filled here. ledge-312 and ledge-313 end in the open at x 1111 on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -622,6 +697,22 @@
    },
    "outputs": {
     "drawing.svg": "e42a7839fa6565c0ad2fe374db1f683cef53ef78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "84840313486c003c012395aa794afd8668c0ce39",
+    "edges.geojson": "14cfbf11a8b832bdeb972bf01d2e7ab10ce31bb5",
+    "features.geojson": "cd407ddb6c4a157967a7b3dd432a3712bde30e97",
+    "frame.json": "429d1b833ead4cd5756bdc43b378b7ab97024de2",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "b2f1231707954c635a1fe2becc15f9b206b02770"
+   },
+   "outputs": {
+    "drawing.svg": "21bd662c2c83da3c3358a8f42d1c5789c1603632"
    }
   }
  ]
