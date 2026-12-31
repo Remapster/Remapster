@@ -30,22 +30,38 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f49a943c90306c988147e50c117e03bb9b3eefe5",
+    "edges.geojson": "9d190c82897fa6d89ed9a50070a7cf928ff3aeba",
+    "features.geojson": "b3620ea34e20d75ed67b38b904c4f6c0427bd665",
+    "frame.json": "8705185040d871967a7e2379da754e37eb809d2e",
+    "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+    "walkable.geojson": "41fa9e80bfb36ae4e3b50090d074aea6ccee272b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "decor-as-original",
-   "text": "The decor is the original's, unchanged. No stairs, name or arrow was left behind any of the 23 closed ways (rows 2 to 24 of the brief's table), so nothing had to go. labels.json is empty on purpose: this map has no exits, and the game map prints no names.",
+   "text": "No stairs, name or arrow stands behind any of the 23 closed ways (rows 2 to 24 of the brief's table). Besides the ponds, the decor is as it was placed. labels.json has one label, Misareaux Coast, the zone the undulating confluence leads to; the game map prints no names.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "rubble-g6-decor",
-   "text": "Row 1 (brk_01, brk_02 gone): the original's decor has no rubble there. The broad stairs beside it stay as they were.",
    "applies_to": {
     "box": [
      824,
@@ -54,6 +70,8 @@
      736
     ]
    },
+   "id": "rubble-g6-decor",
+   "text": "Row 1 (brk_01, brk_02 gone): the original's decor has no rubble there. The broad stairs beside it stay as they were.",
    "for": [
     "reviewer"
    ],
@@ -62,8 +80,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hall-shut",
-   "text": "The Hall of the Gods keeps its shape. In 3D its door is shut, and the cartographer's wall at y 1500 closes the 8 px opening in the decor's outline. The gap in the roof line at y 1511 is the recess between the two pillars at the front, not a way in.",
    "applies_to": {
     "box": [
      992,
@@ -72,6 +88,8 @@
      1634
     ]
    },
+   "id": "hall-shut",
+   "text": "The Hall of the Gods keeps its shape. In 3D its door is shut, and the cartographer's wall at y 1500 closes the 8 px opening in the decor's outline. The gap in the roof line at y 1511 is the recess between the two pillars at the front, not a way in.",
    "for": [
     "reviewer"
    ],
@@ -88,6 +106,34 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "ponds-from-walls",
+   "text": "58 ponds were added for F002. Their shapes are the closed basin walls of drawing.svg, not a copy of original.svg, which the decorator does not get. Their numbers follow the order of the walls, so a number may differ from the original's.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-rings-dry",
+   "text": "The two long closed rings at the south edge, (972, 1350) to (989, 1386) and (1059, 1350) to (1076, 1386), have no pond on purpose: the brief lists no water there, and F002 names none.",
+   "applies_to": {
+    "box": [
+     972,
+     1350,
+     1076,
+     1386
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -140,6 +186,23 @@
    "outputs": {
     "decor.svg": "890cf83968d1fffab832a00bafd322f9ee99f3de",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f49a943c90306c988147e50c117e03bb9b3eefe5",
+    "edges.geojson": "9d190c82897fa6d89ed9a50070a7cf928ff3aeba",
+    "features.geojson": "b3620ea34e20d75ed67b38b904c4f6c0427bd665",
+    "frame.json": "8705185040d871967a7e2379da754e37eb809d2e",
+    "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+    "walkable.geojson": "41fa9e80bfb36ae4e3b50090d074aea6ccee272b"
+   },
+   "outputs": {
+    "decor.svg": "2279f79e2e2e50ca89d2de19d6f573d737e98c02",
+    "labels.json": "5a5879263e4ea706efbe7fbf6ec86c33b83fcb2a"
    }
   }
  ]
