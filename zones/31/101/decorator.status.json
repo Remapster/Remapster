@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "eb8223be42fd0b125a6ca7eba7f354055ecfdcab",
+    "edges.geojson": "de42c5c80d1592681f456197a32266852984de13",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "b2e47cf4a1d756dc701a8701304595afadce689c",
+    "trim.json": "4a8ef331498109ee542b56f6f5b20bb16e59fee5",
+    "walkable.geojson": "50dc343c989ccd3220ee82d001b738d3e351e798"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wood-round-arena",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     877,
+     795,
+     1382,
+     1290
+    ]
+   },
+   "text": "Remark wood-round-the-arena: no wood is drawn, on purpose. The 3D views from the disc, in eight directions, show the gap and bare rock faces all round it. Trees and bushes stand only on top of the cliffs and high rock pillars, so rock and the gap stop people, not a wood. The remark asks for nothing in that case, and T-06 holds.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "terrace-conifer",
+   "applies_to": {
+    "box": [
+     872,
+     1040,
+     916,
+     1084
+    ]
+   },
+   "text": "One tall conifer stands on the east end of the west terrace and shows from the disc. It is left out, as T-06 keeps scenery to what a game map draws and this map has none. If it is wanted as a landmark, it is one conifer stencil.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cave-steps",
+   "applies_to": {
+    "box": [
+     1277,
+     999,
+     1326,
+     1042
+    ]
+   },
+   "text": "The way from the disc to the lower cave is a few broad, uneven stone slabs. The stair lines keep the spacing of F-08, so there are more lines than slabs.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "No labels on purpose: the brief lists no exit, and neither a game map nor the data here names a place.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "eb8223be42fd0b125a6ca7eba7f354055ecfdcab",
+    "edges.geojson": "de42c5c80d1592681f456197a32266852984de13",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "b2e47cf4a1d756dc701a8701304595afadce689c",
+    "trim.json": "4a8ef331498109ee542b56f6f5b20bb16e59fee5",
+    "walkable.geojson": "50dc343c989ccd3220ee82d001b738d3e351e798"
+   },
+   "outputs": {
+    "decor.svg": "d50a6942e1345cefb62ec14a22dd8daf32ca2d26",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

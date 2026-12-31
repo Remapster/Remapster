@@ -1,0 +1,111 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the grass disc of the battle, the lower cave east of it and the terrace to the west, with the cliffs round them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      100,
+      140,
+      410,
+      370
+     ],
+     "h": [
+      17.5,
+      90
+     ],
+     "why": "tops of the cliffs, of the high rock pillars and of the floating rocks: 18 to 73 yalms up, nobody can reach them (F-05, H-03)"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ba_rock*"
+     ],
+     "why": "tops of the free rock pillars, the floating rocks and the boulders: raised rock nobody can get onto (F-05)"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_bah_tree*",
+      "_tab_w*",
+      "_rat_w*"
+     ],
+     "why": "trees and bushes on the cliff tops: their crowns hang over the cliff edges and the ground below"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock over the lower cave with the upper cave in it, the cliffs that lean over the terrace, ledges and cleft, and the floating rocks over the east rim of the disc"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:232",
+      "0:233",
+      "0:234",
+      "0:235",
+      "0:236",
+      "0:237",
+      "0:238",
+      "0:239",
+      "0:240",
+      "0:242",
+      "0:251",
+      "0:252",
+      "0:255",
+      "0:622",
+      "0:627",
+      "0:717",
+      "0:719",
+      "0:721"
+     ],
+     "why": "the free rock pillars round the disc and by the terrace: they hide no floor, and their whole outline is wanted (F-05)"
+    }
+   ]
+  },
+  {
+   "name": "upper-cave",
+   "why": "the upper cave, which lies over the lower one in the east cliff",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      320,
+      236,
+      394,
+      280
+     ],
+     "h": [
+      15,
+      17.4
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_bah_tree*",
+      "_tab_w*",
+      "_rat_w*"
+     ],
+     "why": "trees and bushes on the cliff top over the upper cave"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock over the upper cave"
+    }
+   ]
+  }
+ ]
+}

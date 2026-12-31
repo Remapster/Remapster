@@ -1,0 +1,132 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e0bbe21adbd0ddff5a82205f8c22c3757ff2205b",
+    "edges.geojson": "f9da352c72c2a88f4cfda228fd13295bc2396101",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "13c6e9808e8756f548b2e30c66953e7f150f777b",
+    "trim.json": "d01ddac6d43be5941599e4eb16253aabf91884f3",
+    "walkable.geojson": "d68e79cf73489f967e1fba64344cf5c0d2e77fd5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "boulder-only",
+   "meant": true,
+   "text": "The boulder is the only thing drawn in the arena: it is about 2.5 yalms high, the other lumps on the floor are under 1 yalm. There is no water, no stair and no exit in the data.",
+   "applies_to": {
+    "box": [
+     964,
+     1044,
+     996,
+     1074
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. There is no game map, and the brief names no place, water or exit inside the arena (N-01, N-02, T-06).",
+   "applies_to": {
+    "sub_area": "arena"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "islands-left-out",
+   "text": "The five floating islands north of the cavern, and their trees, are left out: no way leads there and no game map shows them (T-06). An editor may want them as scenery, as players see them through the north opening.",
+   "applies_to": {
+    "box": [
+     820,
+     380,
+     1220,
+     796
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrow-south-step",
+   "text": "The 4 yalm step has no red arrow, because the tunnel south of it is drawn as out of reach. If players start or arrive in that tunnel, the step needs a one-way arrow pointing north (E-09) and the tunnel's lines full strength.",
+   "applies_to": {
+    "box": [
+     978,
+     1434,
+     1040,
+     1450
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrow-north-drop",
+   "text": "No red arrow at the north drop: stops.geojson has an unseen wall there that stops people before the edge.",
+   "applies_to": {
+    "box": [
+     966,
+     920,
+     1064,
+     944
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e0bbe21adbd0ddff5a82205f8c22c3757ff2205b",
+    "edges.geojson": "f9da352c72c2a88f4cfda228fd13295bc2396101",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "13c6e9808e8756f548b2e30c66953e7f150f777b",
+    "trim.json": "d01ddac6d43be5941599e4eb16253aabf91884f3",
+    "walkable.geojson": "d68e79cf73489f967e1fba64344cf5c0d2e77fd5"
+   },
+   "outputs": {
+    "decor.svg": "d015e5c67a87ff1900d82d74e706a16603a70589",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

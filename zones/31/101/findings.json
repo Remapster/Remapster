@@ -1,0 +1,90 @@
+{
+ "format": "remapster-findings/2",
+ "map": "31/101",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:17Z",
+   "reviewed": {
+    "decor.svg": "d50a6942e1345cefb62ec14a22dd8daf32ca2d26",
+    "drawing.svg": "eb8223be42fd0b125a6ca7eba7f354055ecfdcab",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a286a26e09535261c72ba27671b07f62cc8ae133"
+   },
+   "coverage": {
+    "H-8": "West rim of the disc on its edge, pit fill up to the line; clean.",
+    "I-8": "Open disc floor, even tone.",
+    "H-9": "Rim follows the disc's edge and its low flank; pillars at (1006,1160) and (1023,1212) bare inside; clean.",
+    "I-9": "The disc comes within 5 to 8 px of the south cliff, whose rock there is 4 to 8 yalms down; one line for that seam (wall-3) is right.",
+    "J-8": "Steps join the disc and the cave with no line across; pit and pillars in place.",
+    "K-8": "Cave mouth and walls on the rock faces; the way is clear.",
+    "J-9": "Rim, pillar and east side of the pit follow the data.",
+    "L-8": "Closed chamber on the data's outline; no exit there, so no opening.",
+    "M-8": "East wall of the chamber closes; clean.",
+    "F-8": "Terrace and its sunk pocket have their ledges, pale; the way between is clear.",
+    "G-8": "The terrace steps down east in three shelves, each with its ledge, to the pit's edge.",
+    "F-9": "South cleft: a drop of about 3 yalms inside it has no line (raised).",
+    "G-9": "Pit edge follows the foot of the cliff; pillar bare inside.",
+    "F-7": "North cleft: drops of 3 to 4 yalms inside it have no line (raised).",
+    "F-6": "Only the tip of the north cleft, closed.",
+    "G-7": "Pit edge and pillar outlines meet; clean.",
+    "H-6": "Pit edge at the foot of the north cliff meets the cave's wall; clean.",
+    "I-6": "Cave mouth ends in its drop to the pit, sides pale and joined.",
+    "H-7": "Rim and pillars follow the data; the outlines of neighbouring pillars share their ends.",
+    "I-7": "Rim and four pillars in place, bare inside; clean.",
+    "J-6": "Edge of the pit along the northeast cliff foot; clean.",
+    "J-7": "Two pillars bare inside, pit edge on the cliff foot; clean.",
+    "K-7": "The pit narrows into a crack in the cliff and is closed where it gets too thin to show; fine.",
+    "I-4": "Only the end line of the north cave; closed, as the ground ends there with no exit (E-01).",
+    "I-5": "North cave pale and closed at its end; walls on the data.",
+    "D-8": "West end of the terrace, pale and closed; clean.",
+    "E-8": "Terrace floor plain, walls and ledge-8 joined.",
+    "D-9": "Boulder with bare paper inside, pale as the terrace beside it.",
+    "E-9": "The lower corner of the terrace ends at the bare rock slope; closed, clean.",
+    "D-7": "Northwest corner of the terrace on its grass edge; the bare slope north of it is rock, rightly left out.",
+    "E-7": "Terrace edge follows the cliff foot; clean.",
+    "H-10": "South end of the pit at the cliff foot, pillar bare inside; clean.",
+    "I-10": "The pit runs out into a crack between two cliffs, cut short where it gets thin; fine.",
+    "J-10": "Only the last bit of the pit's south edge, drawn whole; clean."
+   },
+   "remarks": {
+    "decorator:wood-round-the-arena": "followed"
+   },
+   "summary": "The arena reads at once: a grass disc in a dark pit with free rock pillars, and steps east into a closed cave. The pale terrace, clefts and north cave are rightly shown as out of reach, and nothing suggests a way out. Only the drops inside the two side clefts of the terrace lack their lines."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-9/b2",
+   "box": [
+    738,
+    832,
+    784,
+    1160
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Drops inside the two side clefts of the west terrace have no line",
+   "text": "The clefts north and south of the terrace look like one flat floor each, but heightmap.arena has sharp drops across them (W-05). South cleft, F-9: the grass shelf in the northwest (8 yalms) stands about 3 yalms above the bottom (5 yalms), with its edge from about (776,1101) by (764,1110), (760,1122) and (758,1136) to (743,1136); and the ground rises again by 2 to 3 yalms along y 1157, from (749,1157) to (775,1157). North cleft, F-7: a shelf of 8 yalms ends 3.5 to 4 yalms above the bottom (4 yalms) along (751,938), (762,935), (762,912), (776,912); and the west side (11.5 yalms) stands about 3 yalms above that shelf, from about (760,832) by (757,890) to (748,906). Right would be a ledge along each of these edges, ending on wall-10, pale like the other ledges there (data-unreached). Nobody was found to reach the clefts, so it misleads nobody. Also in: F-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
