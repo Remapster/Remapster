@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3ad6485bdbcaad354c5bc49529001501152387b2",
+    "edges.geojson": "3dee7b12d3ad9b983d03e49e1bbf9ebd395c19d5",
+    "features.geojson": "bd0f819d49baebb6f5762d8ac6af189724501dde",
+    "frame.json": "92c8dda4b4288e2be3725a0040723692fc3990dd",
+    "trim.json": "c1678c1c24cbbf6a86a46cd413f08497d45b284d",
+    "walkable.geojson": "8c4a3d1f166f43a7caf9ac665540da63441ab5c3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "The map has no labels on purpose: there is no game map, the data names no area, and the two teleporters lead to other maps of the same zone, which get no name.",
+   "applies_to": {
+    "box": [
+     716,
+     732,
+     1332,
+     1316
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arms-end-at-shaft",
+   "text": "The three arms that hold each platform are drawn only across the shaft and end at its edge. In the models they run on over the sloping floor to the outer wall, where the floorplan has floor.",
+   "applies_to": {
+    "box": [
+     800,
+     1170,
+     1248,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "columns-by-ledge",
+   "text": "The four small circles by the ledges are columns that stand on the upper way, seen in the 3D view. They are close to the ledge in the models too.",
+   "applies_to": {
+    "box": [
+     830,
+     846,
+     1218,
+     946
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3ad6485bdbcaad354c5bc49529001501152387b2",
+    "edges.geojson": "3dee7b12d3ad9b983d03e49e1bbf9ebd395c19d5",
+    "features.geojson": "bd0f819d49baebb6f5762d8ac6af189724501dde",
+    "frame.json": "92c8dda4b4288e2be3725a0040723692fc3990dd",
+    "trim.json": "c1678c1c24cbbf6a86a46cd413f08497d45b284d",
+    "walkable.geojson": "8c4a3d1f166f43a7caf9ac665540da63441ab5c3"
+   },
+   "outputs": {
+    "decor.svg": "f93fdac48b52701b4796f55d27b3662802d0d276",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
