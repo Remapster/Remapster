@@ -47,6 +47,35 @@
     "L-11": "tunnel ends open at the edge of the data with no exit; closed by wall-5, see the finding"
    },
    "summary": "The walls, the two tunnels and the narrow ways fit the measured heights, and the way from Attohwa Chasm to both ends of the gully can be followed. The one thing a player cannot read is the great rock arch at H-6 and I-6: its four thin lines look like low ledges or paths on the floor. The rest is two low points."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T20:50Z",
+   "reviewed": {
+    "decor.svg": "30cb267cff2546e08aac7a3742d175088b750e8d",
+    "drawing.svg": "1155772f6e2c698b762baac9902e6cb1bb191050",
+    "labels.json": "9aa301a38238f110ac1dc0c4abb813978d579017",
+    "map.svg": "402b963c03b827d1b8ad73413a5ff7bc38260fdc"
+   },
+   "coverage": {
+    "H-5": "north leg of the arch now a light piece that ends on the cliff; wall unchanged and clean",
+    "I-5": "arch edge wall-7 meets the wall; the bay beside it stays open floor",
+    "H-6": "arch reads as one light body over the arena, edges paler than the cliffs, no doubled lines left",
+    "I-6": "east leg ends on the cliff, south leg on the rock foot wall-t93c13; arena floor runs on under it",
+    "G-6": "unchanged: cliff and trees, no floor",
+    "G-7": "unchanged, way west open",
+    "H-7": "arch edge wall-9 ends on the rock foot; terrace ledge as before, its open end is the slope",
+    "G-8": "unchanged: narrow way open over the crack and past door _081; the walls the door check names are the way's two sides",
+    "I-7": "unchanged: rock foot closed, open floor on both sides of it",
+    "J-7": "unchanged, wall at the cliff's foot",
+    "I-8": "unchanged, way south open",
+    "K-10": "unchanged, south end closed",
+    "L-10": "unchanged, tunnel mouth open",
+    "L-11": "tunnel end closed by a solid wall line that meets both dashed sides",
+    "H-2": "the line under the title still says West Entrance, F003 stays open for the editors"
+   },
+   "summary": "The rock arch now reads as one light body over the arena, and the south-east tunnel has a clear end. The ways, walls and tunnels are as before and can be followed from Attohwa Chasm to both ends of the gully. Only the name under the title is left, a question for the editors."
   }
  ],
  "findings": [
@@ -68,7 +97,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock arch overhead reads as ledges or paths on the floor",
@@ -94,6 +123,13 @@
       "wall-8",
       "wall-9"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arch is one light piece from cliff to cliff and down to the rock foot, with edges paler than the walls; the arena's floor goes on under it and the four old lines are gone. Its outline lies on the arch's edges seen straight down from 200 yalms. The laid-floor class on rock departs from F-01, but it only stands in for the height tone compose cannot give here, and without it the arch does not show; accepted."
     }
    ]
   },
@@ -112,7 +148,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The closed end of the south-east tunnel is dashed like its sides",
@@ -134,6 +170,13 @@
      "changed": [
       "wall-5"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-5 is a solid wall line and meets both dashed sides at their ends."
     }
    ]
   },
@@ -161,6 +204,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The title line is unchanged. It comes from zone.json, so the editors decide."
     }
    ]
   }
