@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8bd3cdc60c6c870760d5a3af2d8119ec5db8f365",
+    "edges.geojson": "4ea07e1a52ca6f5d5dec1a9bc6f72550827cac92",
+    "features.geojson": "d50a6d3b70ba19c985b35b87c5feab3a7709c2cb",
+    "frame.json": "b334178e35fcb0dd7d4d35fdb686598906bd2c02",
+    "trim.json": "738958cc3fa1fad183e80bdb8a476ea53d129e2d",
+    "walkable.geojson": "39ad6f2fee57d547cd6b5c51e8d7b502fb416933"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "deck-things",
+   "text": "There is no game map. The mine track in the tunnel and the three crates on the deck come from the texture map and the 3D view. They are the only decor: no water, stairs or one-way drops show in the data. The rails are 6 px apart, true are 4, so that they read as two lines. The deck that nobody reaches is left empty, though barrels and crates stand on it too.",
+   "applies_to": {
+    "box": [
+     866,
+     944,
+     1176,
+     1024
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "track-start",
+   "text": "The mine track begins at the exit (x 872). In the game it runs on west; it is not drawn on the short way past the exit, because that way fades out.",
+   "applies_to": {
+    "box": [
+     805,
+     960,
+     885,
+     1008
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8bd3cdc60c6c870760d5a3af2d8119ec5db8f365",
+    "edges.geojson": "4ea07e1a52ca6f5d5dec1a9bc6f72550827cac92",
+    "features.geojson": "d50a6d3b70ba19c985b35b87c5feab3a7709c2cb",
+    "frame.json": "b334178e35fcb0dd7d4d35fdb686598906bd2c02",
+    "trim.json": "738958cc3fa1fad183e80bdb8a476ea53d129e2d",
+    "walkable.geojson": "39ad6f2fee57d547cd6b5c51e8d7b502fb416933"
+   },
+   "outputs": {
+    "decor.svg": "f28df21186d49677f1abd75fc8efdc5498ca414b",
+    "labels.json": "963a5aefd7c822055ebf0815e6f7c8b973162cde"
+   }
+  }
+ ]
+}
