@@ -62,6 +62,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "26039861183d4fe2f04e9a8602998341a754d90b",
+    "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "7a43355ccd0abe73eba94c76dcacb3dda046aa9a",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -128,6 +147,24 @@
      909,
      1080,
      1024
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "name-at-south-way",
+   "text": "Silver Sea Remnants stands twice on purpose: map.name is the name the game map prints for the whole map, teleport-remnants names the way to zone 76 (F010). It has no exit arrow, as F010 asks.",
+   "applies_to": {
+    "box": [
+     795,
+     1100,
+     1040,
+     1150
     ]
    },
    "for": [
@@ -207,6 +244,24 @@
    "outputs": {
     "decor.svg": "f571a689d5ec08c9f26a446dd6795df30cc84d0a",
     "labels.json": "6375a0604fe3078ac402a6fc7a382850c6d67c9e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "26039861183d4fe2f04e9a8602998341a754d90b",
+    "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "7a43355ccd0abe73eba94c76dcacb3dda046aa9a",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   },
+   "outputs": {
+    "decor.svg": "f571a689d5ec08c9f26a446dd6795df30cc84d0a",
+    "labels.json": "72b3160d93bdc53850b1c58415268aa6643d529f"
    }
   }
  ]
