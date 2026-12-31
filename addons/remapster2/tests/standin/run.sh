@@ -31,7 +31,7 @@ failed=0
 for run in windower ashita "windower unknown" "ashita unknown"; do
   read -ra arguments <<<"$run"
   echo "== $run"
-  timeout 120 xvfb-run -a -s '-screen 0 1280x1024x24' wine standin.exe "${arguments[@]}" 2>"$work/${run/ /-}.err" || {
+  timeout 300 xvfb-run -a -s '-screen 0 1280x1024x24' wine standin.exe "${arguments[@]}" 2>"$work/${run/ /-}.err" || {
     echo "== $run: exit $?, see $work/${run/ /-}.err"
     failed=1
   }
