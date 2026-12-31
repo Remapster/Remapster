@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6e5d7023228b1bbae93a182a05a804c764f3de15",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "42fee5de92104e5973ede034ccb85dcb7437841a",
+    "trim.json": "2fc1dc988cc4b728759610bb38389c17a038e220",
+    "walkable.geojson": "db1193f5d96e4fc81811bd9931e727ad6133fdfc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rims-from-floor-data",
+   "text": "Both rims are drawn along the edge of the walkable floor, not along traced lines: the ground runs on past them with no step, and bamboo and bushes stand there. The teeth of the data are smoothed, by up to about 2 yalms, and 3 at the west gate. The rim is closed: the data has no exit. That no exit reaches the floor is therefore right.",
+   "applies_to": {
+    "box": [
+     468,
+     484,
+     1584,
+     1564
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "middle-mound",
+   "text": "The middle mound is a closed outline with bare paper inside (F-05, H-03): it rises to about 16 yalms and nobody gets onto it, though the brief lists its ground as floor nobody walks. In the game a dense bamboo wood covers it.",
+   "applies_to": {
+    "box": [
+     780,
+     768,
+     1312,
+     1284
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "outer-ground",
+   "text": "The ground outside the rim, which the brief lists as floor nobody walks, is left out on purpose: it is the bamboo slope round a single arena (T-06). Bamboo wood there would explain the rim.",
+   "applies_to": {
+    "box": [
+     64,
+     256,
+     1808,
+     1792
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "leaning-stone",
+   "text": "A carved leaning stone, about 9 yalms high, stands on the floor against the east side of the mound. People cannot walk through it. It has no wall line, and plain floor lies under it, so it needs a landmark here. Its traced line wall-ta1a6e is left out for that reason.",
+   "applies_to": {
+    "box": [
+     1296,
+     924,
+     1340,
+     972
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-gates",
+   "text": "A stone gate, two posts and a beam, stands just inside the west rim at x 501, y 990 to 1052. It leads nowhere people can go, so the rim is closed behind it. Its posts are too small for walls (W-08). More gates stand outside the rim to the west and up on the mound, and need landmarks if they are to show.",
+   "applies_to": {
+    "box": [
+     96,
+     980,
+     1110,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "mound-way-up",
+   "text": "The notch in the west side of the mound is the foot of the way up through the gates. A low bamboo fence closes it at x 812, so the line runs across.",
+   "applies_to": {
+    "box": [
+     784,
+     988,
+     820,
+     1058
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6e5d7023228b1bbae93a182a05a804c764f3de15",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "42fee5de92104e5973ede034ccb85dcb7437841a",
+    "trim.json": "2fc1dc988cc4b728759610bb38389c17a038e220",
+    "walkable.geojson": "db1193f5d96e4fc81811bd9931e727ad6133fdfc"
+   },
+   "outputs": {
+    "drawing.svg": "52574b235ef2e65adb90dd989cd7728f6b0abe14"
+   }
+  }
+ ]
+}
