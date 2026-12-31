@@ -69,6 +69,40 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "tunnel-shut-at-rock",
+   "by": "Akaden",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Cell I-6: a rock shuts the tunnel at about (1183,702) px. Close the tunnel there with a rounded end on both sides, about 3 yalms (5 px) apart, and leave out the floor between them. North end: from the west wall at (1178,694) by (1179,697) (1181,699) (1184,700) (1187,699) (1189,697) to the east wall at (1190,694). South end: from the west wall at (1176,710) by (1178,707) (1181,705) (1187,705) (1190,707) to the east wall at (1191,710). Take out the walls between the two ends (parts of wall-t103a5, wall-t7dd66 and wall-t5b65b), and let floor-70 stop at both ends, so that bare paper lies between them. The tunnels, caves and shore north of the rock are real ground that people reach: they stay as drawn, at full strength, not pale. The doorway in the tunnel at about (1226,672) stays open.",
+   "why": "Akaden, 2026-12-30, from playing, relayed by Bev: \"The way up there requires a key I think. But you can get up there another way. Not through the rock\". Tried in the game on 2026-12-30: a rock fills the tunnel, and nobody gets through. Where a way is shut, the wall closes it (E-01).",
+   "applies_to": {
+    "box": [
+     292.0,
+     169.5,
+     300.0,
+     181.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "north-shore-step",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Cell H-5, the shore west of the tunnel: draw a natural ledge line (rm-s-wall) along the step between the low shore in the west and the high ground at the tunnel's mouth. It starts on the rock wall (wall-4) at (1070,657) and goes by (1065,657) (1062,661) (1059,666) (1057,672) (1057,677) (1060,681) (1063,686) (1064,694) to (1063,702). The low side is the west. It ends there in the open: south of y 703 the ground is a slope, and the way up at about (1048,723) to (1060,724), then north between the ledge and the rock, stays open. No red arrow: people walk round the step on open ground. The short edge north-west of the start, from (1057,647) to (1065,654), gets no line.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the height map has an upright step of 2 to 3 yalms along this line, from about 4.5 to 7.3 yalms, and a drop people cannot walk up has a line (W-05). Tried in the game on 2026-12-30: from (1068,677) to (1050,677) people get down and never back up; further south, at (1048,723) to (1060,724), they walk up and down, 3 of 3 times each way. A ledge has no arrow where a way in the same place leads back up (E-09, 275/5, H-7).",
+   "applies_to": {
+    "box": [
+     258.5,
+     162.5,
+     269.0,
+     177.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }

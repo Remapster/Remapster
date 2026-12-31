@@ -1,0 +1,58 @@
+name: mapdat
+
+# Tests tools/mapdat and builds the program: for Linux with each pull request, for Windows only by hand, as in remapster2.yml, because a
+# minute on Windows costs nearly two. The files are at the end of the run's page, for 14 days. Nothing is published.
+on:
+  pull_request:
+    paths:
+      - tools/mapdat/**
+      - '!tools/mapdat/README.md'
+      - '!tools/mapdat/maps.tsv'
+      - .github/workflows/mapdat.yml
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Which system
+        type: choice
+        options: [windows, linux]
+        default: windows
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.job }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ${{ inputs.job == 'windows' && 'windows-latest' || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    env:
+      TARGET: ${{ inputs.job == 'windows' && 'x86_64-pc-windows-msvc' || 'x86_64-unknown-linux-musl' }}
+      FILE: ${{ inputs.job == 'windows' && 'mapdat.exe' || 'mapdat' }}
+      RUSTFLAGS: -Dwarnings -Ctarget-feature=+crt-static      # one file, that needs no library of the system
+    defaults:
+      run:
+        shell: bash
+        working-directory: tools/mapdat
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            /tools/mapdat/
+            /LICENSE
+            /NOTICE
+          sparse-checkout-cone-mode: false
+      - run: rustup target add $TARGET && rustup component add rustfmt clippy
+      - run: cargo fmt --check && cargo clippy --locked --target $TARGET --all-targets
+      - run: cargo test --locked --target $TARGET
+      - run: cargo build --release --locked --target $TARGET
+      - run: |
+          mkdir out
+          cp target/$TARGET/release/$FILE README.md maps.tsv LICENCES.txt ../../LICENSE ../../NOTICE out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mapdat-${{ env.TARGET }}
+          path: tools/mapdat/out/
+          retention-days: 14

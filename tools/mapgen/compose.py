@@ -1699,6 +1699,17 @@ def fade_tints(decorations, ways):
                 el.set('mask', 'url(#rm-way-fade)')
 
 
+def fade_treads(stairs, ways, floor, near):
+    """The treads that lie on the `ways` past the exits fade out with them (245): the mask of the ways on each such shape. Not those
+    of a stairwell, a way with the floor along all of its outline (223/0, down through the deck): it leads nowhere past the floor,
+    and the mask, which leaves the floor's rim as it is, would take the middle out of each tread."""
+    ground = floor.buffer(near)
+    out = shapely.union_all([w for w in ways if w.boundary.difference(ground).length > 2 * near]).difference(floor)
+    for el, ln in tread_lines({'stairs': list(stairs)}):
+        if ln.intersection(out).length > ln.length / 2:
+            el.set('mask', 'url(#rm-way-fade)')
+
+
 def picture(root, parts, size):
     """The elements `parts` of the map `root` alone, drawn `size` px wide, as RGBA."""
     alone = etree.Element(f'{SVG}svg', viewBox='0 0 512 512', nsmap=root.nsmap)
@@ -2717,7 +2728,7 @@ def outward(line, away, win, end):
 def covered_exits(bundle, found, drawing, frame, previous=None, water=None):
     """Whether each way past an exit runs underground, under an overhang or through a building (style guide E-04):
     `data-covered` ("yes" or "no") on its floor where the cartographer put it, a covered way (E-08) by its class, else what
-    the models say (`overhead.py`), else what the map had before. A bridge, a way that lies mostly on the drawn `water`, is
+    the models say (`overhead.py`; in a cave that is no, but at a gate), else what the map had before. A bridge, a way that lies mostly on the drawn `water`, is
     open: the models would take its own deck for a roof. The answer goes on the floor, for the next compose; so does where the
     roof begins when that is not at the exit (COVERED_FROM). For each way None when it is open, else that distance."""
     from . import overhead as OV
@@ -2725,7 +2736,8 @@ def covered_exits(bundle, found, drawing, frame, previous=None, water=None):
     given = [g or ('no' if water is not None and way.intersection(water).area > way.area / 2 else None) for g, (way, _) in zip(given, found)]
     todo = [i for i, (_, els) in enumerate(found) if given[i] is None and not any('rm-f-paper' in cls_of(el) for el in els)]
     ground = shapely.union_all(list(drawing.floors.values())).buffer(way_near(frame)) if drawing.floors else Polygon()
-    share = dict(zip(todo, OV.shares(bundle, [(found[i][0], ground) for i in todo], drawing.floors, way_near(frame))))
+    share = dict(zip(todo, OV.shares(bundle, [(found[i][0], ground) for i in todo], drawing.floors, way_near(frame), frame['params']['theme_kind'] == 'dungeon')))
+    doors = OV.doors(bundle) if any(s and s[2:] for s in share.values()) else Polygon()
     had = {}
     if any(v is None for v in share.values()) and previous is not None and os.path.exists(previous):
         had = {el.get('id'): float(el.get(COVERED_FROM) or 0) for el in etree.parse(previous, etree.XMLParser(huge_tree=True)).getroot().iter()
@@ -2734,7 +2746,8 @@ def covered_exits(bundle, found, drawing, frame, previous=None, water=None):
     for i, (_, els) in enumerate(found):
         if given[i] is None and i in share:
             if share[i] is not None:
-                from_ = share[i][1] if share[i][0] > OV.SHARE else None
+                cave = any(s > OV.SHARE for s in share[i][2:]) and not found[i][0].distance(doors) <= OV.GATE      # NaN without any door
+                from_ = share[i][1] if share[i][0] > OV.SHARE and not cave else None
             else:
                 from_ = max((had[el.get('id')] for el in els if el.get('id') in had), default=None)
         else:
@@ -3668,9 +3681,9 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             f'fill="{colour_of(tokens, tokens["shading"]["drops"]["colour"])}" mask="url(#rm-drops)" clip-path="url(#rm-clip-floor)"/>')
     if way_fade:
         outside = shapely.union_all([way for way, _ in exits]).difference(floor_all)
-        on_way = any(ln.intersection(outside).length > ln.length / 2 for _, ln in tread_lines(decor))     # 245's ways to Upper and Port Jeuno
-        for gid in ('terrain.gen.context', 'walls.gen', *(['steps.gen.stairs'] if on_way else [])):
+        for gid in ('terrain.gen.context', 'walls.gen'):
             by_id(root, gid).set('mask', 'url(#rm-way-fade)')
+        fade_treads(by_id(root, DECOR_MAP['stairs']), [way for way, _ in exits], floor_all, way_near(frame))
         fade_tints(by_id(root, DECOR_MAP['decorations']), outside)
     if tone_paths:
         add('shading.gen.tone', f'<g id="tone" opacity="{sh["opacity"]}" clip-path="url(#{clip})">'

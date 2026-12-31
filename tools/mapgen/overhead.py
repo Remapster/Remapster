@@ -4,7 +4,9 @@ through a building or gate. compose dashes the sides of such a way.
 It goes by the map's models as the game shows them (`extract.scene`, nothing trimmed). From the floor at the exit the way's
 own floor is followed outward, point by point, over the surface nearest in height; a point is covered when any surface lies
 HEAD or more over it. Leaves and branches (alpha-tested meshes) are none: a road under trees is open. A way is covered when
-most of its points are, of those the models know, and from where its open stretch at the exit ends (`begins`). The answer stays
+most of its points are, of those the models know, and from where its open stretch at the exit ends (`begins`). On a map with
+the look of a dungeon it is not when the map's own floor before it is covered too: in a cave rock lies over everything. A gate is told
+by a door of the data at the way; a building or an upper floor there the cartographer marks (E-02; Akaden and Spalose, 2026-12-30). The answer stays
 in `<cache>/overhead.json`, so only the first compose of a drawing reads the models."""
 import functools
 import hashlib
@@ -14,6 +16,7 @@ import os
 
 import numpy as np
 import shapely
+import shapely.geometry
 
 from . import imgio
 from .bundle import atomic_write, json_text
@@ -26,6 +29,8 @@ STEP = 4.0                # yalm: from one point to the next the floor changes n
 POINTS = 80               # about how many points of a way are looked at
 SHARE = 0.6               # of those with any surface have something over them on a covered way: a gate at its start is not enough
 OPEN = 4.0                # map units: a shorter open stretch before a tunnel counts to it
+GATE = 5.0                # map units: a door of the data this near to the way is the gate it goes through
+BEFORE = 10.0             # map units: so far before its mouth the map's own floor tells whether the way is in a cave
 
 
 def grid(way):
@@ -142,14 +147,26 @@ def floor_beside(read, way, floors, near):
     return None
 
 
-def shares(bundle, ways, floors, near):
+def doors(bundle):
+    """The doors of the data, as one shape."""
+    found = bundle.read_features('geometry', 'features.geojson') if bundle.exists('geometry', 'features.geojson') else []
+    return shapely.union_all([shapely.geometry.shape(f['geometry']) for f in found if f['properties'].get('kind') == 'door'])
+
+
+def before(way, ground, near):
+    """The map's own floor in front of a way's mouth, within BEFORE of it; None without any."""
+    parts = [g for g in shapely.get_parts(way.buffer(BEFORE).intersection(ground.buffer(-near))) if g.area > 1]
+    return min(parts, key=way.distance, default=None)
+
+
+def shares(bundle, ways, floors, near, cave=False):
     """[covered share, where that begins (`begins`)] of each of `ways` ([(polygon, floor it goes on from)]), None where nothing
-    is known of it."""
+    is known of it. With `cave` a third number: the covered share of the map's own floor before the way (`before`)."""
     if not ways:
         return []
     frame = bundle.frame()
     key = hashlib.sha256(json.dumps([[[round(c, 2) for c in p] for p in w.exterior.coords] for w, _ in ways]
-                                    + [frame.get('client'), frame.get('cut'), frame['s'], HEAD, STEP, POINTS, OPEN, 4]).encode()).hexdigest()[:24]
+                                    + [frame.get('client'), frame.get('cut'), frame['s'], HEAD, STEP, POINTS, OPEN, 4] + [BEFORE] * cave).encode()).hexdigest()[:24]
     path = os.path.join(bundle.cache, FILE)
     try:
         with open(path, encoding='utf-8') as fh:
@@ -158,11 +175,12 @@ def shares(bundle, ways, floors, near):
             return kept['shares']
     except (OSError, ValueError, KeyError):
         pass
-    near_by = triangles(bundle, [w for w, _ in ways])
+    fronts = [before(w, ground, near) if cave else None for w, ground in ways]
+    near_by = triangles(bundle, [w if front is None else shapely.union(w, front) for (w, _), front in zip(ways, fronts)])
     if near_by is None:
         return [None] * len(ways)
     read, out = functools.cache(lambda k: imgio.read_height(bundle.zone, f'heightmap.L{k}')[0]), []
-    for (way, ground), (tri, h) in zip(ways, near_by):
+    for (way, ground), front, (tri, h) in zip(ways, fronts, near_by):
         pts = grid(way)
         over = heights_at(tri, h, pts)
         beside = floor_beside(read, way, floors, near)
@@ -174,6 +192,9 @@ def shares(bundle, ways, floors, near):
         start = shapely.distance(shapely.points(pts), ground)
         under = covered_points(pts, over, start, beside)
         out.append([round(sum(under.values()) / len(under), 2), round(begins(under, start), 2)])
+        if cave:
+            pts = grid(front) if front is not None else []
+            out[-1].append(round(covered_share(pts, heights_at(tri, h, pts), shapely.distance(shapely.points(pts), way), beside), 2) if len(pts) else 0.0)
     os.makedirs(bundle.cache, exist_ok=True)
     atomic_write(path, json_text({'key': key, 'shares': out}))
     return out
