@@ -1,28 +1,25 @@
 import json
-p='out/handoff.json';H=json.load(open(p));by={h['id']:h for h in H}
-e=by['eldieme-labels'];e['id']='necropolis-signs'
-e['text']="By the remark necropolis-hills the mounds' doors are the signs of the seven ways into The Eldieme Necropolis [S], with the island's exit as the eighth. The six exit labels of these eight ways stay in labels.json as they were, with their leaders, and are not to be shown on the finished map. The preview in this sandbox still draws them, without numbers over the doors and without the box, so the signs could not be checked here: look at them in the finished map. What svgq.py labels and leaders report about z2ci, z2ce, z2ca, z2cc, z2c6 and z2ck concerns only these labels. The small arrow at the far side of the mound in H-7 (z2cc) is out of decor.svg; the island's arrow (z2c8) stays."
-by['trees-moved'].update(id='trees-bare-feet',text="By the remark trees-bare the last three leafy trees are bare now: tree.1 (F-5, 66 px), tree.3 (F-6, 60 px), tree.7 (J-6, 62 px). tree.3 and tree.7 keep their feet. The foot of tree.1 went 3 px east, to (849,692), as its lowest twig touched the end of the ramp wall at (827,650). These three stand a little off the original's places because of this zone's new fort walls.")
-by['coveffe-close'].update(applies_to={'box':[742,961,850,1029]},text="Coveffe Barrows stands about 15 px further west by the remark necropolis-hills, already so on master, clear of the entrance at (874,1027). There its box touches the soft edge of the road, and is 0.8 px from the free wall wall-136 and about 2 px from the feet of tree.4 and tree.5. In the preview no letter touches a wall or a tree. Left where it is.")
-H.insert(2,{"id":"z2ci-leader-not-redrawn","for":["reviewer"],"applies_to":{"box":[700,425,835,690]},"text":"The remark z2ci-leader-slanted asks for a slanted leader at the mound in F-5. The editors' later remark necropolis-hills says no leader and no name there, and that the exit labels stay as they are. An editor's remark goes before Bev's, so the leader is not redrawn. If the finished map does show this label, the slanted line is still wanted."})
-H.insert(3,{"id":"j7-number-under-wall","for":["reviewer"],"applies_to":{"box":[1140,795,1195,840]},"text":"Check the number over the door at (1160,835): the fort wall at y 799 runs only about 17 px above the top of the door, so a number of usual size may touch it. The door stands at its px by the remark necropolis-hills, so the decorator cannot make room."})
-json.dump(H,open(p,'w'),indent=2,ensure_ascii=False)
-open('out/report.md','w').write("""# Decorator, 84/0 Batallia Downs [S], round r0 (regeneration)
+p='out/handoff.json';h=json.load(open(p))
+h=[e for e in h if e['id']!='j7-number-under-wall']
+for e in h:
+    if e['id']=='maw-name-added': e['text']=e['text'].replace('New in this round: the','The').replace(', taken over',' is taken over',1)
+h.append({"id":"plateau-drop-arrows","for":["reviewer"],"text":"By the remark plateau-drop-arrows three red one-way arrows cross the ledge round the north-west plateau, from the plateau down to the plain: at (815,660) pointing east and at (783,724) pointing south-east, both at K 0.4, and at (749,751) pointing south-east at K 0.32. The third is smaller because at 0.4 its tip lay on the end of the ruin wall at (757,763). Its head still lies over the bare end of the ledge at (754,755), because the place is given.","applies_to":{"box":[730,640,840,775]}})
+json.dump(h,open(p,'w'),indent=2,ensure_ascii=False);open(p,'a').write('\n')
+open('out/report.md','w').write('''# Decorator, 84/0 Batallia Downs [S], round r0 (regeneration)
 
 ## Remarks
 
-- **necropolis-hills, done:** all fifteen hills and doors were in the file from master. I compared each with the remark: px, direction, size and order all match. I took out the last small arrow at the far side of a mound (z2cc, H-7). The island keeps its arrow. Coveffe Barrows already stood about 15 px further west. The exit labels stay in the file as they were.
-- **trees-bare, done:** the last three leafy trees (F-5, F-6, J-6) are bare trees of 60 to 66 px. The other eight were bare already. The feet stay, but for the tree in F-5: 3 px east, off the end of a ramp wall. The Aged Arbor is unchanged.
-- **z2ci-leader-slanted, not done:** the editors' later remark necropolis-hills wants no leader and no name at the mounds, and goes before it.
+- **plateau-drop-arrows, done (new):** three red one-way arrows cross the ledge round the north-west plateau, down to the plain: at (815,660) pointing east, at (783,724) and (749,751) pointing south-east. The first two have K 0.4. The third has K 0.32: at 0.4 its tip lay on the end of the ruin wall at (757,763). No arrow of the original was in the file, so none is doubled.
+- **necropolis-hills, still done:** all fifteen hills and doors match the remark in px, direction, size and order, checked again by script. Nothing changed.
+- **trees-bare, still done:** all eleven trees are bare. The Aged Arbor is unchanged.
+- **z2ci-leader-slanted, not done:** the editors' remark necropolis-hills wants no leader and no name at the mounds, and goes before it.
 
-## Reasons of the ticket
-
-- **Second line with the map's number (#92):** only names of The Eldieme Necropolis [S] have one here, and the finished map shows none of these. No name was moved. The names to Jugner Forest [S], Beaucedine Glacier [S] and Rolanberry Fields [S] have no second line.
-- **Entrance signs (#910):** the doors of the mounds are the signs. They stand at their px.
+Nothing else was changed: the labels are as they came. The handoff entry about the number over the door in I-6 is out, as that number has been moved (F005).
 
 ## Unsure of
 
-- The preview here draws no signs: it still shows the necropolis names and leaders, and no numbers or box. The signs have to be looked at in the finished map.
-- The number over the door in I-6, at (1160,835), may touch the fort wall about 17 px above that door.
+- The third arrow stands in a tight corner. Its head lies over the bare end of the ledge at (754,755), and its tip is only a few px from the ruin wall.
+- The preview here draws no signs: it still shows the necropolis names and leaders. The signs have to be looked at in the finished map.
+- In the preview the maw's name Batallia Downs overlaps the necropolis name of z2ce, which the finished map does not show, so it was left there.
 - Coveffe Barrows touches the soft edge of the road and is close to a free wall and two trees. No letter touches a wall or a tree.
-""")
+''')
