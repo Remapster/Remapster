@@ -1,0 +1,115 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tower",
+   "why": "the round hall with its bridges, the ramp that winds round it, and the alcove with the beds under its dome",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub",
+     "h": [
+      25,
+      28
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the canopy over the middle of the hall and the dome over the alcove with the beds hide the floor under them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "wi_t_bed"
+     ],
+     "h": [
+      29.4,
+      37
+     ],
+     "box": [
+      277,
+      198,
+      359,
+      277
+     ],
+     "why": "the low rim of the dome over the beds, which the cut leaves; the wall and pillars under it stay"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      277,
+      190,
+      372,
+      278
+     ],
+     "h": [
+      30.6,
+      37
+     ],
+     "why": "top of the dome over the beds: a roof with no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      290,
+      272,
+      322
+     ],
+     "h": [
+      46,
+      48
+     ],
+     "why": "top of the light over the middle of the hall, 21 yalms up; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:77",
+      "0:155",
+      "0:156",
+      "0:157"
+     ],
+     "h": [
+      28,
+      30.2
+     ],
+     "why": "tops of the four stone half domes at the outer ends of the bridges"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      139,
+      190,
+      374,
+      390
+     ],
+     "h": [
+      42.9,
+      45.3
+     ],
+     "why": "crest of the outer wall, 45 yalms up; the ramp ends at 41 yalms"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      274,
+      389,
+      303,
+      418
+     ],
+     "h": [
+      26,
+      31
+     ],
+     "why": "ledges inside the wall over the stairs that come up from the ground floor: closed on all sides, no way in"
+    }
+   ]
+  }
+ ]
+}

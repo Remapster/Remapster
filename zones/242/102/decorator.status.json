@@ -1,0 +1,171 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "06316ed0687c6e3b935762ee9590dec9d8db2a3e",
+    "edges.geojson": "93196a1da5411842be88cc94be520db85eb58a5e",
+    "features.geojson": "80eee38cef24760841072320e9ac8e9f4316f1b7",
+    "frame.json": "b0f5fa1ca9899b1f1f559c1b36f1d38dad8b1443",
+    "trim.json": "95e7e3d94a6c910524b41490eff2a03da7390d02",
+    "walkable.geojson": "326a9663203301dcf28ae3edbdcacf447f5853ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b213b43ddfe8c03914911932eca4f65d03c77cf6",
+    "edges.geojson": "93196a1da5411842be88cc94be520db85eb58a5e",
+    "features.geojson": "80eee38cef24760841072320e9ac8e9f4316f1b7",
+    "frame.json": "b0f5fa1ca9899b1f1f559c1b36f1d38dad8b1443",
+    "trim.json": "95e7e3d94a6c910524b41490eff2a03da7390d02",
+    "walkable.geojson": "326a9663203301dcf28ae3edbdcacf447f5853ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-label-by-hand",
+   "text": "The label Windurst Walls has no zone line behind it: exits.json is empty and the brief gives the exit as set by hand. It is there under E-04, at the south gate.",
+   "applies_to": {
+    "box": [
+     860,
+     1784,
+     1190,
+     1930
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stops-drops",
+   "text": "The two drops of stops.geojson, 0.7 yalm long with a fall of 31.5 yalm, lie at the south turrets and lead out of the hall's floor to nothing drawn. They look like errors of the data, so they have no arrow.",
+   "applies_to": {
+    "box": [
+     810,
+     1465,
+     1240,
+     1495
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "root-leans",
+   "text": "The trunk in the foot of the great root is a symbol drawn from the front. In the game the root leans out over the stairs down to the Basement; drawn whole it would hide floor people walk on.",
+   "applies_to": {
+    "box": [
+     1222,
+     1077,
+     1340,
+     1170
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-steps",
+   "text": "The single thin curves in the hall are real steps of about 0.3 yalm: the raised edge round the hall, the two steps at the south gate and the platform by the root. They are no flights, so each is one line. The steps at the north door and at the counter are left out as door steps and steps in a room (F-08).",
+   "applies_to": {
+    "box": [
+     700,
+     920,
+     1345,
+     1545
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "paving-layer",
+   "text": "paving.1 to paving.8 are on the drawing layer stairs and are no stairs: they are the outlines of sunken squares in the paving. On decorations compose leaves a line of this class out.",
+   "applies_to": {
+    "box": [
+     872,
+     1076,
+     1176,
+     1380
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "06316ed0687c6e3b935762ee9590dec9d8db2a3e",
+    "edges.geojson": "93196a1da5411842be88cc94be520db85eb58a5e",
+    "features.geojson": "80eee38cef24760841072320e9ac8e9f4316f1b7",
+    "frame.json": "b0f5fa1ca9899b1f1f559c1b36f1d38dad8b1443",
+    "trim.json": "95e7e3d94a6c910524b41490eff2a03da7390d02",
+    "walkable.geojson": "326a9663203301dcf28ae3edbdcacf447f5853ba"
+   },
+   "outputs": {
+    "decor.svg": "efeea88a5690937a70e1fd21be40ded40f6a83b6",
+    "labels.json": "303c736525cdcea60bd7771020df23b00464cb14"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b213b43ddfe8c03914911932eca4f65d03c77cf6",
+    "edges.geojson": "93196a1da5411842be88cc94be520db85eb58a5e",
+    "features.geojson": "80eee38cef24760841072320e9ac8e9f4316f1b7",
+    "frame.json": "b0f5fa1ca9899b1f1f559c1b36f1d38dad8b1443",
+    "trim.json": "95e7e3d94a6c910524b41490eff2a03da7390d02",
+    "walkable.geojson": "326a9663203301dcf28ae3edbdcacf447f5853ba"
+   },
+   "outputs": {
+    "decor.svg": "061bcff4493d37a3e0e38fd8ca0531213d3afb8a",
+    "labels.json": "303c736525cdcea60bd7771020df23b00464cb14"
+   }
+  }
+ ]
+}

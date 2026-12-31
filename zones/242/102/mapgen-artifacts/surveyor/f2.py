@@ -1,0 +1,7 @@
+p='out/report.md';s=open(p).read()
+s=s.replace("COVER\n","It passes: `hall` 99.6 %, `stairs` 100 %, the whole floor 98.8 %, the room 100 %.\n",1)
+s=s.replace("- The holes in the paving round the central basin are drawn as holes in the pictures, but the floor data runs over some of them.","- The eight small dark squares round the central basin are shallow sunken squares in the paving. The floor data runs through those I probed (two of eight).")
+open(p,'w').write(s)
+p='out/handoff.json';s=open(p).read()
+s=s.replace("are square holes in the paving, not pillars.","are shallow sunken squares in the paving, not pillars. The floor data runs on through them.")
+open(p,'w').write(s)

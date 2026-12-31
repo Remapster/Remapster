@@ -1,0 +1,237 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (main 0.984, balcony 1.000, passage 1.000, basin 1.000; all floor 0.987); marked not floor, in none of these shares: 2199 m.u.² of reached floor: main.ops[4] 791.7 (floor of the map below (242/103) at 26 and 33 yalm, inside the lift room's data; nothing of it is drawn here); main.ops[5] 1210.2 (roof, cornice and window sills of the chamber and the side room); main.ops[6] 197.1 (telescope, folding screens, hammock and lamp: furniture nobody walks on); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "bffe616bb590aeff83aa3ac642252de94cfb736a",
+    "frame.json": "7b51a9055d15611fde4a04ff965efab43e36d479",
+    "walkable.geojson": "5c82936902ac9fe49be5f7c4a9f261656ba5de92"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "trims",
+   "text": "Four trims. main: everything at its own floor, with the chamber's stairs and balcony off. balcony: only the chamber's twin stairs, balcony and telescope stand. passage: only the covered foot of the stairway. basin: only the dark basin. Outside its own place each of the last three shows cut scraps, such as the torn chamber floor in passage and the dark ceiling in balcony: take nothing from there.",
+   "applies_to": {
+    "box": [
+     128,
+     70,
+     384,
+     440
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairway",
+   "text": "The stairway climbs north from the door _6q2 (49 yalm) to the chamber (60.5). North of about y 143 it is an open well in the chamber's floor; from there south to the door the chamber's floor (61) lies over it. Trim passage shows it whole.",
+   "applies_to": {
+    "box": [
+     246,
+     108,
+     266,
+     178
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "balcony",
+   "text": "Two curved stairs rise from the chamber's floor (61.5) at about y 133 along the wall to a round balcony (67.5) in the south; a small round stand for the telescope (66) joins the west stair. Upper level; the chamber's floor with its book shelves runs on below, shown in main.",
+   "applies_to": {
+    "box": [
+     217,
+     131,
+     295,
+     173
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-platform",
+   "text": "Room 427 is only a round platform at 47 yalm, level with the tips of the two jetties and apart from them by a narrow gap. It looks like the lift to the floors below; the data given here does not say so in words. Its data also holds floor at 26 and 33 yalm of the map below (242/103): marked as not floor, do not draw it.",
+   "applies_to": {
+    "box": [
+     243,
+     294,
+     269,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "basin",
+   "text": "The black disc round the platform is a flat black surface at 42 to 43 yalm that stands for a dark shaft; its rim is at 45. The data calls it floor. I left it as floor and gave it the trim basin, but nobody seems to walk there: the brief lists the rim and basin as out of reach. An editor may want it drawn as a shaft.",
+   "applies_to": {
+    "box": [
+     211,
+     261,
+     301,
+     351
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-arms",
+   "text": "Two arms run from the ring to the rim, west and east, at 45 yalm, each with a statue (star in the west, feather in the east). The floor data has no floor on them, but they stand in the scene at the ring's height, so main shows them. Nobody seems to get there: they belong with the ring.",
+   "applies_to": {
+    "box": [
+     140,
+     296,
+     372,
+     316
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring",
+   "text": "The ring at 45 yalm lies behind low copings, and the brief lists it as out of reach. The dark strip along its outside in the pictures is the ring wall's foot, not a second way.",
+   "applies_to": {
+    "box": [
+     128,
+     179,
+     384,
+     435
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-stairs",
+   "text": "The landing in the south ends in a straight edge at x 256, and a curved flight goes on down west of it from about 45 to 41 yalm. The gap between them (x 240 to 256) is where the data was cut: the piece belongs to 242/103. It is one way down, not two separate floors.",
+   "applies_to": {
+    "box": [
+     176,
+     366,
+     310,
+     436
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "well",
+   "text": "The white circle in the side room is a glowing well with a stone rim, not missing floor: a landmark. Nothing is drawn in the data below its light.",
+   "applies_to": {
+    "box": [
+     339,
+     80,
+     353,
+     94
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "window-sills",
+   "text": "The pale wedges outside the chamber's wall in the south-west and south-east are cut window sills. Not floor: leave them out.",
+   "applies_to": {
+    "box": [
+     208,
+     144,
+     304,
+     172
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "No game map exists here to compare with. Taken away in main: the domes and roofs, the lamp, the hammock, the telescope and most of the wooden arch, as they hang over floor. The folding screens are cut and marked as not floor.",
+   "applies_to": {
+    "box": [
+     211,
+     74,
+     358,
+     180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "bffe616bb590aeff83aa3ac642252de94cfb736a",
+    "frame.json": "7b51a9055d15611fde4a04ff965efab43e36d479",
+    "walkable.geojson": "5c82936902ac9fe49be5f7c4a9f261656ba5de92"
+   },
+   "outputs": {
+    "trim.json": "9c0d24c3a2a6e6de7099cd2d7ad49e153d1e5f3d"
+   }
+  }
+ ]
+}

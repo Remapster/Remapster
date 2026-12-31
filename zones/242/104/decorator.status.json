@@ -1,0 +1,192 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1a31212df3e368d8c9c37bad813c1d90d84fd3e7",
+    "edges.geojson": "7eeb86c16fbfbf30162ee5406467b3e144a86459",
+    "features.geojson": "bffe616bb590aeff83aa3ac642252de94cfb736a",
+    "frame.json": "7b51a9055d15611fde4a04ff965efab43e36d479",
+    "trim.json": "9c0d24c3a2a6e6de7099cd2d7ad49e153d1e5f3d",
+    "walkable.geojson": "5c82936902ac9fe49be5f7c4a9f261656ba5de92"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7a479afcace7db6c6261de0f500314b0798419be",
+    "edges.geojson": "7eeb86c16fbfbf30162ee5406467b3e144a86459",
+    "features.geojson": "bffe616bb590aeff83aa3ac642252de94cfb736a",
+    "frame.json": "7b51a9055d15611fde4a04ff965efab43e36d479",
+    "trim.json": "9c0d24c3a2a6e6de7099cd2d7ad49e153d1e5f3d",
+    "walkable.geojson": "5c82936902ac9fe49be5f7c4a9f261656ba5de92"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-in-the-well",
+   "text": "The flight from the door _6q2 up to the chamber is in decor.svg as stairs-chamber (treads of about 0.25 yalm, 49 to 60.5 yalm, seen in the height map). compose leaves it out of the finished map, because it lies wholly inside room 428. F-08 asks for it, as it is the only way up between two levels. It would show if the open stairwell were street and not part of the room, or if compose had an exception. I did not work round it. The reviewer has raised it for compose as F003.",
+   "applies_to": {
+    "box": [
+     984,
+     440,
+     1064,
+     580
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-step",
+   "text": "In the chamber the floor east of x 1075 is about 1.2 yalm higher than the floor west of it from y 300 to about 480, and the difference shrinks to about 0.6 yalm by y 500. I drew it as a thin decoration line, with the folding screen beside it. If it should be a ledge with its shadow, that is the cartographer's line, and mine (chamber-step) goes. No red arrow: people walk round in the south of the same room (E-09).",
+   "applies_to": {
+    "box": [
+     1072,
+     300,
+     1094,
+     512
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "balcony-stairs",
+   "text": "The twin stairs, the balcony and the telescope's stand are outlines without treads, as stairs inside a room are not drawn (F-08) and compose leaves them out. In the 3D view a cloth hangs across the foot of both stairs. The data says people get up there; whether the cloth stops them it does not say.",
+   "applies_to": {
+    "box": [
+     868,
+     528,
+     1180,
+     692
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "statues-from-the-front",
+   "text": "The star and the feathered statue are drawn from the front and 30 to 40 px wide, smaller than the real 72 px, so that they stay whole on the arms and clear of their edges. The star stands about 18 px west of its true place and the feathered statue about 19 px east of it, over their plinths.",
+   "applies_to": {
+    "box": [
+     700,
+     1186,
+     1348,
+     1270
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "elevator-label",
+   "text": "The name Elevator comes from the brief. It stands on the south walkway, the nearest light floor that is wide enough, with a leader to the platform. The data does not say in words that the platform moves.",
+   "applies_to": {
+    "box": [
+     970,
+     1170,
+     1080,
+     1440
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-chamber-name",
+   "text": "The upper chamber has no name on this map: no file here gives one, and there is no game map. An editor may want to name it.",
+   "applies_to": {
+    "box": [
+     848,
+     300,
+     1200,
+     700
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1a31212df3e368d8c9c37bad813c1d90d84fd3e7",
+    "edges.geojson": "7eeb86c16fbfbf30162ee5406467b3e144a86459",
+    "features.geojson": "bffe616bb590aeff83aa3ac642252de94cfb736a",
+    "frame.json": "7b51a9055d15611fde4a04ff965efab43e36d479",
+    "trim.json": "9c0d24c3a2a6e6de7099cd2d7ad49e153d1e5f3d",
+    "walkable.geojson": "5c82936902ac9fe49be5f7c4a9f261656ba5de92"
+   },
+   "outputs": {
+    "decor.svg": "656e7edc6e9bdebee253ed8c918beb183f70d7d9",
+    "labels.json": "d8f3a0482a0074c6d0e649437c52c1d526af3542"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7a479afcace7db6c6261de0f500314b0798419be",
+    "edges.geojson": "7eeb86c16fbfbf30162ee5406467b3e144a86459",
+    "features.geojson": "bffe616bb590aeff83aa3ac642252de94cfb736a",
+    "frame.json": "7b51a9055d15611fde4a04ff965efab43e36d479",
+    "trim.json": "9c0d24c3a2a6e6de7099cd2d7ad49e153d1e5f3d",
+    "walkable.geojson": "5c82936902ac9fe49be5f7c4a9f261656ba5de92"
+   },
+   "outputs": {
+    "decor.svg": "8ef4be5d31df164152e11fbbe63841370780798f",
+    "labels.json": "d8f3a0482a0074c6d0e649437c52c1d526af3542"
+   }
+  }
+ ]
+}

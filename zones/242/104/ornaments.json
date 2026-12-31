@@ -1,0 +1,53 @@
+{
+  "format": "remapster-ornaments/1",
+  "zone": 242,
+  "map": 4,
+  "map_id": 104,
+  "projection": {
+    "scale": 16,
+    "off_x": -256,
+    "off_y": -307
+  },
+  "theme": "default",
+  "generator": {
+    "tool": "tools/mapgen (build step 4)",
+    "version": "4",
+    "rules": "docs/ornaments/ornament-rules.yaml",
+    "client": "2026-11-27",
+    "date": "2026-12-31",
+    "orphans": []
+  },
+  "generated": [
+    {
+      "id": "agent:lift.elevator",
+      "type": "door",
+      "anchor": {
+        "map": [
+          256,
+          307
+        ]
+      },
+      "label": {
+        "text": "Elevator",
+        "offset": [
+          0,
+          47.75
+        ],
+        "align": "center"
+      },
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "lift.elevator",
+        "confidence": "medium"
+      }
+    }
+  ],
+  "manual": [],
+  "overrides": {}
+}

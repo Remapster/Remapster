@@ -1,0 +1,186 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (hall 0.996, stairs 1.000; all floor 0.988); marked not floor, in none of these shares: 1954.6 m.u.² of reached floor: hall.ops[1] 509.4 (tops of the outer and inner wall; the stairs in this half stay under 16.5); hall.ops[2] 102.4 (tops of the walls beside the stairs, which are at 16 to 18.5 here); hall.ops[3] 219.5 (tops of the walls beside the stairs, which end at 21.1); hall.ops[4] 470.4 (wall tops, lintel and root over the stairs down to the basement, which are at 0.5 and lower); hall.ops[5] 46.1 (wall top and lintel in the east; the hall floor is at 0.2); hall.ops[6] 336.6 (ledges and roof of the room's front; the floor is at 0.5 and lower); hall.ops[7] 113.3 (mantel of the west fireplace); hall.ops[8] 126.1 (mantel of the east fireplace); hall.ops[9] 105.6 (domed tops of the three wall turrets); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "80eee38cef24760841072320e9ac8e9f4316f1b7",
+    "frame.json": "b0f5fa1ca9899b1f1f559c1b36f1d38dad8b1443",
+    "walkable.geojson": "326a9663203301dcf28ae3edbdcacf447f5853ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "The hall trim shows everything but the stairs over the way in from the south gate; the stairs trim shows those (height 15.25 to 17.25). One flight in the game: it runs unbroken over the way in. Below, the way in is at height 0. Use the stairs trim only in this box; elsewhere it still has the ceiling of the room and the root.",
+   "applies_to": {
+    "box": [
+     243,
+     392,
+     269,
+     423
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cut-ends",
+   "text": "Two straight ends of the floor are where the data was cut, not walls: the stairs down to the Basement, about (358, 307), and the stairs up to the Second Floor, about (328, 380). Leave both open.",
+   "applies_to": {
+    "box": [
+     312,
+     297,
+     372,
+     392
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "root",
+   "text": "A great root comes up through the broken floor of the hall and leans out over the stairs down to the Basement, up to height 19. The hall trim cuts it at about height 3, so only its foot shows as a dark round patch. The floor and stairs under it are walked. Nobody walks on the root.",
+   "applies_to": {
+    "box": [
+     312,
+     256,
+     370,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "vault",
+   "text": "The vault over the way in from the south gate is removed in the hall trim; it hid both sides of the floor. The way is covered by the vault and by the stairs over it.",
+   "applies_to": {
+    "box": [
+     243,
+     384,
+     269,
+     438
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fireplaces",
+   "text": "West and east, each: a recess in the wall with a dark back, a mantel at height 5.5 and a low basin before it, which is the hollow with water of the brief. The wall lines of the mantel (box 165-179, 331-353 and 333-348, 329-352) lie behind the hall wall, the west one under the stairs. They are no rooms and no doors.",
+   "applies_to": {
+    "box": [
+     165,
+     322,
+     348,
+     353
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "turrets",
+   "text": "Three small solid turrets with domed tops and walled-up arches stand against the hall wall: about (171, 307), (195, 368) and (317, 368). The tops are no floor. The arches in the walls are walled up too: no doors.",
+   "applies_to": {
+    "box": [
+     166,
+     298,
+     325,
+     376
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-tops",
+   "text": "What the cover lists as shown nowhere is wall tops, ledges, lintels and the root, at heights far over the floor beside them; most have nothing drawn at all. The patch at (1272, 1474) px is the floor data inside a solid turret.",
+   "applies_to": {
+    "box": [
+     140,
+     176,
+     373,
+     438
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-holes",
+   "text": "The eight small dark diamonds round the basin are shallow sunken squares in the paving, not pillars. The floor data runs on through them.",
+   "applies_to": {
+    "box": [
+     217,
+     268,
+     295,
+     346
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "80eee38cef24760841072320e9ac8e9f4316f1b7",
+    "frame.json": "b0f5fa1ca9899b1f1f559c1b36f1d38dad8b1443",
+    "walkable.geojson": "326a9663203301dcf28ae3edbdcacf447f5853ba"
+   },
+   "outputs": {
+    "trim.json": "95e7e3d94a6c910524b41490eff2a03da7390d02"
+   }
+  }
+ ]
+}

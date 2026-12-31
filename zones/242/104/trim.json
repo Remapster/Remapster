@@ -1,0 +1,207 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "main",
+   "why": "the ring hall with its arms, the open stairway up, the chamber's floor and the side room; the chamber's stairs, balcony and hangings are off",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      244,
+      140,
+      268,
+      180
+     ],
+     "h": [
+      48.5,
+      58.9
+     ]
+    },
+    {
+     "source": "sub",
+     "h": [
+      62.9,
+      80
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      210,
+      260,
+      302,
+      352
+     ],
+     "h": [
+      40,
+      44.9
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs, domes and upper walls over the floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "428:0",
+      "428:1",
+      "428:2",
+      "428:3",
+      "428:8",
+      "428:12"
+     ],
+     "why": "the twin stairs, the balcony, the telescope with its stand and the hammock hang over the chamber's floor; the trim balcony shows them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      300.3,
+      83,
+      304.5,
+      91.5
+     ],
+     "h": [
+      63.5,
+      70
+     ],
+     "why": "the lintel over the door between the chamber and the side room (_6q3)"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:115",
+      "0:116"
+     ],
+     "why": "the two statues, star and feather, on the arms of the ring hall: landmarks, and no floor under them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      128,
+      60,
+      384,
+      440
+     ],
+     "h": [
+      20,
+      40
+     ],
+     "why": "floor of the map below (242/103) at 26 and 33 yalm, inside the lift room's data; nothing of it is drawn here"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:87",
+      "0:88"
+     ],
+     "why": "roof, cornice and window sills of the chamber and the side room"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "428:8",
+      "428:9",
+      "428:12",
+      "428:20"
+     ],
+     "why": "telescope, folding screens, hammock and lamp: furniture nobody walks on"
+    }
+   ]
+  },
+  {
+   "name": "balcony",
+   "why": "the chamber's twin stairs, the balcony and the telescope stand over its floor",
+   "target": [
+    {
+     "source": "sa428",
+     "h": [
+      62.9,
+      70.9
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 69.5,
+     "why": "the dome and the lamp over the balcony"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:87",
+      "428:8",
+      "428:12",
+      "428:20"
+     ],
+     "why": "roof ring, telescope, hammock and lamp over the stairs and the balcony"
+    }
+   ]
+  },
+  {
+   "name": "passage",
+   "why": "the covered foot of the stairway, from the door (_6q2) up under the chamber",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      244,
+      104,
+      268,
+      182
+     ],
+     "h": [
+      48.5,
+      60.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the vault and the chamber's floor over the stairway"
+    }
+   ]
+  },
+  {
+   "name": "basin",
+   "why": "the dark basin under the lift platform (427) and under the tips of the two jetties",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      210,
+      260,
+      302,
+      352
+     ],
+     "h": [
+      40,
+      44.9
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the lift platform and the tips of the jetties, 3 to 5 yalm over the basin"
+    }
+   ]
+  }
+ ]
+}
