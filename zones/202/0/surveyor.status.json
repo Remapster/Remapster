@@ -1,0 +1,164 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3585de0d3ae277014e0c9fe1e7234ae11f496952",
+    "frame.json": "1589c052ef9a14fcdb4b3f8bbfd7546fe2ffeaab",
+    "walkable.geojson": "69dd84cef3c0a343536b019b383411301c47822f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "few-wall-lines",
+   "text": "Only 7 short wall lines (699 px) come out of the trace, nearly all of them on the inner foot of rock bulges; most of the cave has none. Changed natural-line settings (waist, reach, gap, jump, shortest line, cliff drop) and cuts from 1.5 to 3.5 yalm brought at most one more. Draw the rim of the way and the arena by hand, from the edge of the floor and the foot of the rock in the height map.",
+   "applies_to": {
+    "box": [
+     50,
+     15,
+     360,
+     410
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-rim-in-picture",
+   "text": "The trim keeps the lowest 2.5 yalm of the rock walls, so the green in the texture reaches a little past the floor people walk on. The bright band along the edges of the height map is wall, not floor. Notches in the outer edge, such as at 238,367, come from the cut and are no real shape.",
+   "applies_to": {
+    "box": [
+     50,
+     15,
+     360,
+     410
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-shelf",
+   "text": "At the south end of the arena a rock shelf lies at about 18 to 19 yalm, over the arena floor at 13.5. The data counts it as floor that players reach, and the trim shows it, but the faces up to it measured steeper than 45 degrees at two places (x 262 and x 280), and no way up was found. If it is raised ground nobody gets onto, it gets a full outline and bare paper; the arena's own edge is then the foot of the face, at about y 378 to 380.",
+   "applies_to": {
+    "box": [
+     250,
+     376,
+     304,
+     406
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ledges-removed",
+   "text": "The cut removes the cave ceiling and the narrow rock ledges high in the walls west and south-east of the arena (17.7 to 22 yalm, and one patch at 31 to 33). The data says nobody reaches them, and in 3D they are folds of the rock wall. There is no game map to compare with.",
+   "applies_to": {
+    "box": [
+     200,
+     268,
+     362,
+     380
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-past-exit",
+   "text": "The ground west and north of the exit to The Boyahda Tree (z5m0, at about 154,122) is the way on beyond the zone line. The trim shows it up to the edge of the data at y 18; it is no part of the arena map and belongs in context as a short piece.",
+   "applies_to": {
+    "box": [
+     50,
+     15,
+     154,
+     162
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "passage-in-arena",
+   "text": "The passage to 202/101 at about 259,353 lies inside the arena, so the rim needs no gap for it. The floor data has a square hole there (254,348 to 264,358, about 2 yalm wide), while the ground shape runs on under it at 13.5. An object probably stands there that the 3D does not show, perhaps the protocrystal; that is a guess. Draw the floor through it.",
+   "applies_to": {
+    "box": [
+     252,
+     346,
+     266,
+     360
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "protocrystal-off-floor",
+   "text": "The protocrystal marker (262,268) lies on the rock at the north-west rim of the arena, at 16.3 yalm, about 4 map units outside the floor players reach (14.2 at 266,272). So the floor drawn by the data does not hold it. Check its place before the rim is bent round it: the square hole in the floor at 259,353 may be where it really stands.",
+   "applies_to": {
+    "box": [
+     256,
+     262,
+     270,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "3585de0d3ae277014e0c9fe1e7234ae11f496952",
+    "frame.json": "1589c052ef9a14fcdb4b3f8bbfd7546fe2ffeaab",
+    "walkable.geojson": "69dd84cef3c0a343536b019b383411301c47822f"
+   },
+   "outputs": {
+    "trim.json": "7418f8aea8565d2fcb2ad5fef15e76ce02671999"
+   }
+  }
+ ]
+}

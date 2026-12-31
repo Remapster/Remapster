@@ -1,0 +1,117 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e9cb2a1ca5bb3d7587fb3a7329a92b16c2e6312a",
+    "features.geojson": "d9df2ce7279ce333b7287de564e7c1a24f8553e7",
+    "frame.json": "4c5592c4269cc9201984a91364432247ea782584",
+    "trim.json": "4a58edbdbf90a77bcc666a17243e8133247052e6",
+    "walkable.geojson": "d067ae6100fcf87884f3ac2ffb60127237d1ae22"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-shelf-left-out",
+   "text": "The rocky shelf south of the arena is drawn as cave wall: the rim runs along its foot. reachable.geojson has the shelf as reached, but every place measured along its foot rises at least 1.1 yalm at about 60 degrees or more, over the 45 degrees of the brief. Not tried in the game. If people do get up there, it needs floor, a ledge along the present rim line and a rim round its back.",
+   "applies_to": {
+    "box": [
+     1000,
+     1504,
+     1232,
+     1628
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "northwest-slope-left-out",
+   "text": "The floor data also runs up the rock northwest of the arena, 2 yalms and more over the floor. It is drawn as cave wall, for the same reason as the south shelf.",
+   "applies_to": {
+    "box": [
+     960,
+     1076,
+     1060,
+     1154
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-past-exit-short",
+   "text": "There is no game map, so only a short piece of the way past exit z5m2 is drawn, to x 500. The cave really goes on west and then north to y 72. The south side of the short piece is simplified: the real wall turns south there into a wider bend.",
+   "applies_to": {
+    "box": [
+     500,
+     420,
+     592,
+     556
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "traced-strokes-not-kept",
+   "text": "The 12 traced strokes are not kept as lines of their own. The rim is one natural line drawn by hand from the heights and the walkable floor; it runs along six of them. The others lie past the exit, or behind the south shelf.",
+   "applies_to": {
+    "box": [
+     190,
+     190,
+     1340,
+     1626
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e9cb2a1ca5bb3d7587fb3a7329a92b16c2e6312a",
+    "features.geojson": "d9df2ce7279ce333b7287de564e7c1a24f8553e7",
+    "frame.json": "4c5592c4269cc9201984a91364432247ea782584",
+    "trim.json": "4a58edbdbf90a77bcc666a17243e8133247052e6",
+    "walkable.geojson": "d067ae6100fcf87884f3ac2ffb60127237d1ae22"
+   },
+   "outputs": {
+    "drawing.svg": "963e44d0d0ef85e1ef34cf3c577b842ff5bd6d89"
+   }
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d9df2ce7279ce333b7287de564e7c1a24f8553e7",
+    "frame.json": "4c5592c4269cc9201984a91364432247ea782584",
+    "walkable.geojson": "d067ae6100fcf87884f3ac2ffb60127237d1ae22"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "natural-walls-untraced",
+   "text": "The wall lines of the arena trim are 12 short loose strokes, all of class wall_built, though every wall here is natural rock. The tracer of natural lines gives nothing on this map: waist, reach, cliff drop, gap and shortest line were tried and changed no line. Do not take the strokes as the rim. Draw the rim of the way in and of the arena from the heightmap, the texturemap and walkable.geojson, as natural wall.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ceiling-removed",
+   "text": "The cave is a closed shell. The arena trim removes its ceiling and the walls from 2.5 yalms over the floor up. So the outer edge of the picture is where the cut meets the sloping rock, not the foot of the wall; the foot is further in, about at the edge of the walkable floor. No bridge, room or second storey was removed.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-ledge",
+   "text": "South of the arena a rocky shelf lies up to about 5 yalms over the arena floor (-3 to -6 against -8.4). The data has it as walkable and reached, but as a piece of its own with a steep strip between: about 3 yalms high at x 270, but only about 1 yalm at x 285. Whether people get onto it in the game is not certain.",
+   "applies_to": {
+    "box": [
+     250,
+     376,
+     308,
+     404
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-slopes",
+   "text": "The floor data also has patches on the sloping rock beside the arena, west and southeast, 3 yalms and more over the floor. Nobody reaches them. They are cave wall, and the trim leaves parts of them out.",
+   "applies_to": {
+    "box": [
+     205,
+     270,
+     365,
+     380
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-in-past-exit",
+   "text": "The way in goes on past exit z5m2 west of x 148 and then north to a straight end at y 18, where the data ends. The trim shows all of it. It lies beyond the zone line, so it is context, not floor of the map.",
+   "applies_to": {
+    "box": [
+     48,
+     17,
+     148,
+     162
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d9df2ce7279ce333b7287de564e7c1a24f8553e7",
+    "frame.json": "4c5592c4269cc9201984a91364432247ea782584",
+    "walkable.geojson": "d067ae6100fcf87884f3ac2ffb60127237d1ae22"
+   },
+   "outputs": {
+    "trim.json": "4a58edbdbf90a77bcc666a17243e8133247052e6"
+   }
+  }
+ ]
+}

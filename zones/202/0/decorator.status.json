@@ -1,0 +1,95 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "139fdf34ae254d841f7ed30aa9fc904f329014f6",
+    "edges.geojson": "6c04367aed47a827857cc030372a9c3ddb49ac6b",
+    "features.geojson": "3585de0d3ae277014e0c9fe1e7234ae11f496952",
+    "frame.json": "1589c052ef9a14fcdb4b3f8bbfd7546fe2ffeaab",
+    "trim.json": "7418f8aea8565d2fcb2ad5fef15e76ce02671999",
+    "walkable.geojson": "69dd84cef3c0a343536b019b383411301c47822f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "protocrystal-place",
+   "text": "The protocrystal marker, set by hand at (1048, 1072), lies on the rock outside the north-west rim. The best place for it in the data is (1036, 1412): the walkable floor has a square hole of about 2 yalm there, from (1016, 1393) to (1055, 1432), and the passage to 202/101 is set by hand at its middle. The 3D view shows only bare ground at that spot, so this is inferred, not seen. The marker is not in the decorator's files: whoever keeps the markers has to move it, after a check in the game. The decor has no crystal of its own.",
+   "applies_to": {
+    "box": [
+     1010,
+     1050,
+     1080,
+     1440
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-decor",
+   "text": "decor.svg is empty on purpose. The map has no game map, no water and no rooms. The texture, the height map and the 3D views show only mossy ground and rock, with no stairs, landmark or free-standing thing, and stops.geojson lists no drop. By T-06 nothing is invented round an arena.",
+   "applies_to": {
+    "sub_area": "cloister"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "passage-no-label",
+   "text": "The passage to 202/101 inside the arena has no label and no sign: passages get none (E-04).",
+   "applies_to": {
+    "box": [
+     1008,
+     1384,
+     1064,
+     1440
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "139fdf34ae254d841f7ed30aa9fc904f329014f6",
+    "edges.geojson": "6c04367aed47a827857cc030372a9c3ddb49ac6b",
+    "features.geojson": "3585de0d3ae277014e0c9fe1e7234ae11f496952",
+    "frame.json": "1589c052ef9a14fcdb4b3f8bbfd7546fe2ffeaab",
+    "trim.json": "7418f8aea8565d2fcb2ad5fef15e76ce02671999",
+    "walkable.geojson": "69dd84cef3c0a343536b019b383411301c47822f"
+   },
+   "outputs": {
+    "decor.svg": "e984c7ee9d84d226c460d0a6f35d14600774b6a3",
+    "labels.json": "2d8973bf47a5652395e0cae7e6fedaee8cda48c2"
+   }
+  }
+ ]
+}
