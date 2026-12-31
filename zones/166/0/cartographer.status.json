@@ -53,6 +53,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c00e245e9e07378b91b8ae51b607790be9bc2b52",
+    "edges.geojson": "bea0a9683ffb1ca33842a4668475557ebbae3ed5",
+    "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+    "frame.json": "3e70911b41fba710bbd089589a8c36600b88a30d",
+    "trim.json": "143aad5878bf387f4a4d8d0a668801d28b524786",
+    "walkable.geojson": "5910878c76f679dc10fe6bb0736f07d4ec92f796"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -80,21 +98,21 @@
    "applies_to": {
     "box": [
      582,
-     540,
+     530,
      622,
      628
     ]
    },
    "id": "north-way-covered",
    "meant": true,
-   "text": "The tunnel north of the north-west chamber is drawn as a covered way (E-08) on purpose. In the 3D view a rock face covers its mouth from the chamber side, yet the walkable floor runs through it, and the game map does not draw the tunnel. It leads to door _4m6 at (608,534) and a chamber that is on no map, so the way fades out there and gets no name.",
+   "text": "The tunnel north of the north-west chamber is a covered way (E-08) on purpose, open at both ends (way-to-the-round-chamber). A rock face hides its mouth at about (594,620), but people walk through it: no wall and no ledge there. The game map does not draw the tunnel. It runs to the door _4m6 at (608,534) and no longer fades out. The door opens from both sides: a plain opening, no red bar and no arrow. This replaces what this handoff said before about a chamber on no map.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-26"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -106,14 +124,14 @@
     ]
    },
    "id": "north-west-hole",
-   "text": "The dark closed shape in the corner of the north-west chamber is a pit (W-12), no longer a hole (W-11): the regeneration ticket says nobody can walk in, tried in the game, and the data has no walked floor in it. It goes down to about 37 to 40 yalms where the floor is at 46. compose lays the brown pit fill on. The data flags it as water, but the 3D view shows dry rock and the game map draws neither water nor pit: no water here, and no arrow.",
+   "text": "The closed line in the corner of the north-west chamber (D-5, wall-2) is the edge of a pond (W-12, hollows-with-water). It has no mark and no floor inside. Decorator: fill it with the pond colour, rm-f-pond (S-03), up to the line; the line is there already. Until then it shows bare paper. This takes back what this handoff said before about a dry pit: the floor data has deep water at the bottom, and it was seen in the game. The 3D view and the game map do not show it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -178,6 +196,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-26"
+  },
+  {
+   "id": "round-chamber",
+   "applies_to": {
+    "box": [
+     578,
+     450,
+     638,
+     536
+    ]
+   },
+   "text": "The anteroom and the round chamber (E-4) are laid floor with built walls, not a room in interiors, as way-to-the-round-chamber asks. The chamber's wall is one smooth round line of radius 28 px round (608,480), open only to the south; the pillars and the niches between them are left out on purpose. The floor runs on under the machine in the middle, which is no wall. Decorator: draw the machine there, about x 599 to 617 and y 470 to 486, its front to the south, with floor free all round it. The game map shows none of this.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -224,6 +261,22 @@
    },
    "outputs": {
     "drawing.svg": "de27c2998a554fbf04858c7a6264d4ffc5fffac4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c00e245e9e07378b91b8ae51b607790be9bc2b52",
+    "edges.geojson": "bea0a9683ffb1ca33842a4668475557ebbae3ed5",
+    "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+    "frame.json": "3e70911b41fba710bbd089589a8c36600b88a30d",
+    "trim.json": "143aad5878bf387f4a4d8d0a668801d28b524786",
+    "walkable.geojson": "5910878c76f679dc10fe6bb0736f07d4ec92f796"
+   },
+   "outputs": {
+    "drawing.svg": "15f1ebcbc34f9ff34039c8a4fb9429c2d06177fe"
    }
   }
  ]
