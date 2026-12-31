@@ -21,6 +21,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "e982db0566eefaaa6cc6d9dad5a8c0c393beefed",
+    "edges.geojson": "b2e615cc3ae75f7c451c4e4f1c98a80d02adbbb4",
+    "features.geojson": "bdbb530ca5ae8ef22a8927492b2535a88ff57e67",
+    "frame.json": "3f8a847463172d86adba6b59b36a98335b463986",
+    "trim.json": "521a1cd15e431f2119ee24948da25e8e4b8339a6",
+    "walkable.geojson": "76908cbd7f6a13d4464fd2bcdb1cf546e4ba1160"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -98,7 +117,7 @@
   },
   {
    "id": "trees-moved",
-   "text": "Tree, tower and rock symbols are larger than the real things, so some stand up to 17 px from their true place to keep clear of each other. Two pairs of dead trees about 10 px apart, at (580, 794) with (590, 791) and at (1605, 1240) with (1617, 1237), are one symbol each, and so are the two at (805, 1384) and (806, 1400). The tips of a few trees reach over the rim; their feet stand on the floor.",
+   "text": "Tree, tower and rock symbols are larger than the real things, so some stand up to 19 px from their true place to keep clear of each other. Two pairs of dead trees about 10 px apart, at (580, 794) with (590, 791) and at (1605, 1240) with (1617, 1237), are one symbol each, and so are the two at (805, 1384) and (806, 1400). The tips of a few trees reach over the rim; their feet stand on the floor.",
    "applies_to": {
     "box": [
      643,
@@ -131,6 +150,24 @@
    },
    "outputs": {
     "decor.svg": "a8a6bdd96a64366b12384bedc091c9bcaac60c59",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "e982db0566eefaaa6cc6d9dad5a8c0c393beefed",
+    "edges.geojson": "b2e615cc3ae75f7c451c4e4f1c98a80d02adbbb4",
+    "features.geojson": "bdbb530ca5ae8ef22a8927492b2535a88ff57e67",
+    "frame.json": "3f8a847463172d86adba6b59b36a98335b463986",
+    "trim.json": "521a1cd15e431f2119ee24948da25e8e4b8339a6",
+    "walkable.geojson": "76908cbd7f6a13d4464fd2bcdb1cf546e4ba1160"
+   },
+   "outputs": {
+    "decor.svg": "658e486918670c4e6adaf548a619f107dc5668a0",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
