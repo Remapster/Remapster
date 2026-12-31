@@ -1,6 +1,6 @@
-# Report: decorator, map 9/101, round r0
+# Report: decorator, map 9/101, round r1
 
-No remarks and no findings were open. The map has no game map, so shapes and places come from the texture map, the height map and the 3D views.
+F001: fixed. The device is a closed round shape with a full ring inside, in place of the cut half. No remarks were open. The map has no game map, so shapes and places come from the texture map, the height map and the 3D views.
 
 ## Drawn
 - Stairs: two flights round the southeast corner (treads 6 px apart), and the short flight up to the dais (4 px apart).
@@ -17,5 +17,5 @@ No remarks and no findings were open. The map has no game map, so shapes and pla
 - The low rings on the floors of the lift hall and the west chamber: steps people walk over.
 
 ## Unsure
-- The device is lopsided. The data has the dome over the east half only, and a round gap in the floor on the west. It is drawn so; the game may add the other half.
+- The west half of the device is inferred, not measured. The data has the dome over the east half only; the west is its mirror image. The handoff asks the editor what stands there in the game.
 - Door _i9b at the lift is not marked. What it does is not confirmed.
