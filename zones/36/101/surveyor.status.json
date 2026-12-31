@@ -1,0 +1,86 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "740b1795da9282c06174894188d6e1705a803029",
+    "walkable.geojson": "326f3e3c33078017d145b345980806a1b42850e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "floor-not-drawn",
+   "text": "The game draws no arena floor here: it exists only in the walking data, flat at 0 yalm. What the texture and height pictures show is a backdrop, the planet seen from above, 112 to 120 yalms further down (4 meshes, va14, va15, va20, va21). Its coasts, clouds, islands and water are no part of the map: take no shape, water or height from them. The trim keeps the backdrop only because the cover counts floor as shown only where something is drawn; dropping it takes the cover from 100% to 0.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-is-a-circle",
+   "text": "There are no wall lines to start from: the trace finds none, and no setting can. Draw the rim by hand from the floor data. The floor players reach is a circle, middle 256,256, radius 119 map units (middle 1024,1024, radius 476 px; 29.8 yalms), measured every 5 degrees with at most about 0.6 map units of deviation. The steps and twelve notches in the outline of walkable.geojson lie on a regular grid and look like marks of how the data was made, not real shapes; the reach of the cover has none of them. The rim is an unseen wall about 6 yalms high. No exit or passage is in the data, so it has no opening.",
+   "applies_to": {
+    "box": [
+     136,
+     136,
+     376,
+     376
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-outside-the-rim",
+   "text": "Outside the rim the walking data goes on as a flat ring at 0 yalm, out to a radius of about 160 map units (640 px). Nobody reaches it and nothing is drawn there. I suggest leaving it out: style rule T-06 shows an arena, its rim and nothing invented round it. F-03, which draws parts nobody can reach with paler lines, could be read the other way; the reviewer decides. The narrow pieces at 5.95 yalms along the rim are the top of the unseen wall, no floor.",
+   "applies_to": {
+    "box": [
+     96,
+     96,
+     417,
+     417
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "740b1795da9282c06174894188d6e1705a803029",
+    "walkable.geojson": "326f3e3c33078017d145b345980806a1b42850e6"
+   },
+   "outputs": {
+    "trim.json": "7045691b2dd94772bf7b06c1be646d6459026840"
+   }
+  }
+ ]
+}
