@@ -1,0 +1,118 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "gully",
+   "why": "the whole gully, its floor in the open",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock arch over the arena, the roofs of the two tunnels, and rock hanging over the floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1221",
+      "0:1222",
+      "0:1223",
+      "0:1224"
+     ],
+     "why": "four giant plants at J-8 and J-9: their leaves hide the ground, 3 to 9 yalms up"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1221",
+      "0:1222",
+      "0:1223",
+      "0:1224"
+     ],
+     "why": "the leaves of the same four plants: canopy tops, no floor (F-05)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      172,
+      114,
+      190,
+      190.4
+     ],
+     "h": [
+      0,
+      30
+     ],
+     "why": "F-4 to F-6, west: ground sealed under the solid rock of the arena, cut off straight at x 188, and small flats on top of that rock; no way in"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      190,
+      114,
+      220.4,
+      130.3
+     ],
+     "h": [
+      10,
+      30
+     ],
+     "why": "F-4, north: the same sealed ground under the rock, cut off straight at y 130"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251.8,
+      161.5,
+      262.5,
+      182
+     ],
+     "h": [
+      0,
+      14
+     ],
+     "why": "H-5, east: the same sealed ground under the rock, cut off straight at x 252"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:222",
+      "0:225"
+     ],
+     "box": [
+      172,
+      114,
+      190,
+      192
+     ],
+     "h": [
+      0,
+      40
+     ],
+     "why": "the solid rock over the sealed ground of the west side: its top and foot show in place of the ground"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:227"
+     ],
+     "box": [
+      250,
+      161.5,
+      262.5,
+      188
+     ],
+     "h": [
+      0,
+      40
+     ],
+     "why": "the solid rock over the sealed ground of the east side, likewise"
+    }
+   ]
+  }
+ ]
+}
