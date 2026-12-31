@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5efea1453b8f1278e75d48dbeb2de99b4b03750d",
+    "edges.geojson": "a756816ea1afe9f39489ddebb97caafd074bb31b",
+    "features.geojson": "356d7ad8f387ee8e0571c13fb0136baacec475b7",
+    "frame.json": "edb9ec7db412c77e06871a1f844f35ad0889545d",
+    "trim.json": "56944556b22ea245d822b8515f4e93bb9c01b290",
+    "walkable.geojson": "f239936847aff9df4aa25f78d7f5a1a6cdcae28d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The map has no labels on purpose. It has no game map, no exits, no water, no feedback, and no file here names a chamber or hall (N-01, battlefield N-02). The names in the drawing's groups, such as Chamber F-7, are working names. No label or arrow is missing.",
+   "applies_to": {
+    "box": [
+     580,
+     540,
+     1470,
+     1510
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "round-columns-drawn",
+   "text": "The round columns in the middle of I-7 and I-9 are drawn as landmarks: a thin ring without fill for the base, 0.5 yalm high, which people can walk up, the column in paper colour inside it, and short lines for the struts. Each column has three struts, not four as the earlier handoff round-columns says: seen in the height map and in 3D from four sides. The struts of I-9 are those of I-7 mirrored north to south, as in the data. The floorplan needs no change.",
+   "applies_to": {
+    "box": [
+     1120,
+     838,
+     1170,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-patterns-left-out",
+   "text": "Left out on purpose: the bronze grilles, discs and tiles of the floors, which are paving that people walk over, the same in every chamber, and the wall panels. There are no stairs and no drops, so there are no stair lines and no red arrows.",
+   "applies_to": {
+    "box": [
+     580,
+     540,
+     1470,
+     1510
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5efea1453b8f1278e75d48dbeb2de99b4b03750d",
+    "edges.geojson": "a756816ea1afe9f39489ddebb97caafd074bb31b",
+    "features.geojson": "356d7ad8f387ee8e0571c13fb0136baacec475b7",
+    "frame.json": "edb9ec7db412c77e06871a1f844f35ad0889545d",
+    "trim.json": "56944556b22ea245d822b8515f4e93bb9c01b290",
+    "walkable.geojson": "f239936847aff9df4aa25f78d7f5a1a6cdcae28d"
+   },
+   "outputs": {
+    "decor.svg": "0d7004dec4202627cde7141a946f0dd4f1348130",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
