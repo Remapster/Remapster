@@ -1,0 +1,103 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d6a19524091af625454ae1529c26106d45bcec5d",
+    "edges.geojson": "0c98cd6037ade44dbbe33d2d11aa29f143fac1b2",
+    "features.geojson": "938be1da31c7485e552f41e6c25f003e02f33674",
+    "frame.json": "98c4048c877bdb2ad54c98fb8c29cf19ab0429f1",
+    "trim.json": "a540b4e5b9fefbe141c750c85d20d8fc4dc27905",
+    "walkable.geojson": "cdfc803c93b0885c2fc72c8abe125348e4389fe0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The map has no labels on purpose. It has no game map, no exits and no rooms, and the brief names no place. The area names in drawing.svg are working names, not names from the game.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "disc-platforms",
+   "text": "The five blue discs are drawn as landmarks, not water: the data has no water there. The discs have the paper colour (L-01). The plate round each keeps the floor colour, as the data has reachable floor on it. Three have large posts and a ramp, two have small posts and no ramp, as in the textures. The stencil teleporter-aht-urhgan is not used: its text names zones 72 to 76 only, and it is 24 px where these are about 80 px.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lower-hall-no-arrow",
+   "text": "No one-way arrow at the edge of the lower hall: stops.geojson has an unseen wall there that stops people both ways, and no drop. The two columns down there are pale like its walls. If people can get down in the game, the arrow, the columns and the walls all change.",
+   "applies_to": {
+    "box": [
+     460,
+     760,
+     716,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-stairs-drawn",
+   "text": "The ribbed slope in the middle corridor, 4 yalms down to 0 from west to east, is drawn as stairs, between the side borders and not from wall to wall, as in the texture.",
+   "applies_to": {
+    "box": [
+     1160,
+     996,
+     1260,
+     1052
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d6a19524091af625454ae1529c26106d45bcec5d",
+    "edges.geojson": "0c98cd6037ade44dbbe33d2d11aa29f143fac1b2",
+    "features.geojson": "938be1da31c7485e552f41e6c25f003e02f33674",
+    "frame.json": "98c4048c877bdb2ad54c98fb8c29cf19ab0429f1",
+    "trim.json": "a540b4e5b9fefbe141c750c85d20d8fc4dc27905",
+    "walkable.geojson": "cdfc803c93b0885c2fc72c8abe125348e4389fe0"
+   },
+   "outputs": {
+    "decor.svg": "3d772d33e258c24709dcce9083086d04de3628dd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
