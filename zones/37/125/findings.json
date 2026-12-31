@@ -1,0 +1,180 @@
+{
+ "format": "remapster-findings/2",
+ "map": "37/125",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:48Z",
+   "reviewed": {
+    "decor.svg": "8cb42ae711ed40c34522dd9f293d98c507afd5b8",
+    "drawing.svg": "52f8ab4879075061381b99a65d2a841295224d12",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "010ea855f129e55c22c54233024a09e092a2a576"
+   },
+   "coverage": {
+    "G-3": "north-west corner of the north hall, closed and joined; clean",
+    "H-3": "north wall of the north hall with its shallow recess between two corners; clean",
+    "G-4": "west wall of the north hall, straight and joined; clean",
+    "H-4": "low middle floor with a ledge on each side, eight pillars on the ledges, open at the four corners for the ramps",
+    "I-3": "north-east corner of the north hall, mirrors G-3; clean",
+    "I-4": "east wall of the north hall, joined at every corner; clean",
+    "H-5": "recessed south wall of the north hall between the two ramps; both ledges meet it",
+    "I-5": "ledge-2 and ledge-3 stand on the two sides of the ramp, open at its ends as in the height map; clean",
+    "G-5": "ledge-1 and ledge-te8d0d stand on both sides of the ramp down to the north hall; the neck south of it is open",
+    "G-6": "corridor and crossing open on all sides, the 7 px stubs are the door jambs; clean",
+    "H-6": "corridor with one doorway, 24 px wide as in the data; clean",
+    "E-6": "corner hall's outer wall with its cut corner; clean",
+    "F-6": "ledge-32 and the bend's ledge leave the ramp open between them; pillars at the ledge's ends; clean",
+    "E-7": "ledge-33 mirrors ledge-32 and leaves the second ramp open; west hall's outer wall clean",
+    "F-7": "neck between corner hall and west hall 24 px wide and open; stepped room follows the height map",
+    "I-6": "crossing open in all four directions, doorway to the corner hall 24 px; clean",
+    "J-6": "ledge-34 and the bend's ledge leave the ramp open, as in F-6; clean",
+    "I-7": "wall-15 and wall-16 are the sides of the ramp up to the great hall and start where it rises; clean",
+    "J-7": "neck to the east hall open; stepped room mirrors F-7; clean",
+    "K-6": "outer wall of the north-east corner hall; clean",
+    "K-7": "ledge-35 leaves the second ramp open; east hall's outer wall clean",
+    "G-7": "ramp up to the great hall, open at top and foot, low floor on both sides of it closed; clean",
+    "H-7": "north wall of the great hall straight, bays north of it closed; clean",
+    "G-8": "great hall with pillars at the gaps of the walkable floor; west doorway and south neck open",
+    "H-8": "great hall, pillars in their true places, south wall straight; clean",
+    "E-8": "outer wall of the west hall and the balcony's rounded edge with its shadow on the hall; clean",
+    "F-8": "balcony opens only to the room behind it, covered wall dashed, stepped rooms open to that room; clean",
+    "E-9": "south-west corner hall, ledge-37 leaves the ramp open; clean",
+    "F-9": "bend with ledge and two pillars, neck to the west hall open; clean",
+    "I-8": "east part of the great hall, doorway to the small rooms and south neck open; clean",
+    "J-8": "east balcony and stepped rooms mirror F-8, covered wall dashed; clean",
+    "I-9": "ledges of the east square hall end where the height map shows the ramps level out; pillars on the platform's corners",
+    "J-9": "doorway into the corner hall open, bend with ledge and pillars; clean",
+    "K-8": "east hall's outer wall and the balcony's edge with its shadow; clean",
+    "K-9": "ledge-39 leaves the ramp open; outer wall clean",
+    "G-9": "west square hall: gallery ledge, platform with four pillars, covered corner dashed; ledges end where the ramps level out",
+    "H-9": "doorway between the two square halls 24 px and open; covered corners dashed; clean",
+    "G-10": "ledge-52 leaves the ramp's top open, doorway south of it and ramp down to the south corridor open",
+    "H-10": "south galleries of both square halls and the bays below them closed as in the height map; clean",
+    "J-10": "ledge-38 leaves the ramp open, corner hall's south wall clean",
+    "K-10": "cut corner of the south-east corner hall; clean",
+    "E-10": "cut corner of the south-west corner hall; clean",
+    "F-10": "ledge-36 leaves the ramp open, hall's south wall clean",
+    "F-11": "only the west end of the south corridor, a door that never opens, drawn as a wall (E-01)",
+    "I-10": "ledge-61 leaves the ramp's top open, doorway 24 px, wall-28 and wall-29 hold the ramp down to the corridor; clean",
+    "I-11": "south corridor and its branch south open; both ramp sides end where the ramp meets the floor; clean",
+    "J-11": "only the east end of the south corridor, a door that never opens, drawn as wall-30 (E-01)",
+    "G-11": "south corridor crossing and the branch to the west portal open; clean",
+    "H-11": "doorway in the south corridor 24 px and open; clean",
+    "G-12": "door _11p open 28 px; walkway between the rails runs open into the ring, pit filled up to its line; lint's gap at the door is its jamb and compose joins it",
+    "H-12": "only the outer corners of both portal hexagons; clean",
+    "G-13": "south side of the west portal: pit closed, strut over it, ring walk closed outside; clean",
+    "H-13": "only slanted outer sides of the two portals; clean",
+    "I-12": "east portal, the place of arrival: walkway open from the corridor into the ring, pit filled to its line; no exit arrow, as people only arrive",
+    "I-13": "south side of the east portal, same drawing as the west one; clean"
+   },
+   "summary": "The map is complete and can be walked: every hall, ramp, doorway and ledge agrees with the height map, and nothing closes a way. No label is right, as neither the data nor a game map names anything. Three points are left: the levels hardly differ in tone, open ledge ends are finished in two ways, and one marker lies off the floor."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-9/d3",
+   "box": [
+    842,
+    1107,
+    1206,
+    1261
+   ],
+   "ids": [
+    "floor-21",
+    "floor-22",
+    "floor-23",
+    "floor-24",
+    "floor-25",
+    "floor-26"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The levels of the halls have almost the same tone",
+   "text": "In the two square halls floor at 0, 2.5 and 6 yalm lies side by side and has practically one colour, so only the soft shadows tell which side of a ledge is high. The great hall and the two balconies (6 yalm) and the north hall (-4 and -5 yalm) also look level with the corridors at 0. The cause: no heights are set, and mg tone then spreads the shades over 120 yalm, 15 yalm a step, while the map's floor lies between about -5 and 6. H-02 wants each area's height to show in its shade. Try the three heights with mg tone, for example lowest -5, main 0, highest 6, or a somewhat wider span if that is too strong, and look at the square halls. No line needs to change. Also in: H-9, I-9, G-10, H-10, I-10, G-8, H-8, I-8, F-8, J-8, H-4.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "F-6/c2",
+   "box": [
+    767,
+    748,
+    803,
+    756
+   ],
+   "ids": [
+    "ledge-32",
+    "ledge-33",
+    "ledge-34",
+    "ledge-35",
+    "ledge-36",
+    "ledge-37",
+    "ledge-38",
+    "ledge-39"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Open ends of ledges beside ramps are finished in two ways",
+   "text": "The eight short ledges of the corner halls (ledge-32 to ledge-39) narrow at their open end, while the ledges of the north hall and the square halls, such as ledge-1, ledge-60 and ledge-61, are cut off square. All of them end in the same way, where a ramp comes level with the floor. W-10 has rules for both, a point in the open and full width at an opening, but the same case should look the same on one map. The drawing has plain lines in all places, so no role can change it. Also in: E-7, J-6, K-7, E-9, K-9, F-10, J-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "data",
+   "cell": "I-14/b4",
+   "box": [
+    1100,
+    1830,
+    1144,
+    1870
+   ],
+   "ids": [
+    "map_to_a"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Marker map_to_a lies on empty paper, 210 px south of the last floor",
+   "text": "The brief lists the marker map_to_a at (1122,1850) among the points the drawn floor must hold. The southernmost floor of the map ends at about y 1638, and the data has no floor near the marker. It was set by hand. The arrival point in the list of exits, also set by hand, is at (1122,1591), in the middle of the east portal's ring. An editor should say where the marker belongs; the ring is the likely place, but nothing here proves it. The drawing is right to have no floor there.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
