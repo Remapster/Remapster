@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -84,7 +84,44 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #853",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "489f6bbb18812588e5c3224995a640bb013506a1",
+      "drawing.svg": "92c5e996dde569a7dc0413441f1ae8a2c07e12fe",
+      "labels.json": "df0d8de341ab67aedbf3ab09a86a4bf7b0bb9cff",
+      "map.svg": "3e263c416377e7f993705fce3f9216f44a8f6e0b"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-9/b4",
+       "severity": "low",
+       "category": "missing",
+       "title": "No line between the pool under the fall and the gully"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "E-7/b2",
+       "severity": "medium",
+       "category": "design",
+       "title": "Clefts nobody can enter are still drawn as spikes"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -114,6 +151,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #853; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   }
  ]
 }
