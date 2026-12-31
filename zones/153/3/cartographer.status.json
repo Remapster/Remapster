@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "a8fde0a9a861dec889c20459b1c408eb56832a02",
+    "edges.geojson": "78adb4f82d5b1a44f55446c2e8554e19a8b04753",
+    "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+    "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+    "trim.json": "e324b1639806d29a47fe2afa41d1ce8951725c6b",
+    "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "west-ledge",
-   "text": "The line across the tunnels here is meant: a bank about 3 yalm high. The tunnels to the west and south-west lie at -5, the floor to the east at -8.7. People can drop down to the east, not climb back, so it may want a one-way arrow (E-09). The game map draws only the east side.",
    "applies_to": {
     "box": [
      884,
@@ -50,7 +66,9 @@
      1438
     ]
    },
+   "id": "west-ledge",
    "meant": true,
+   "text": "The line across the tunnels here is meant: a bank about 3 yalm high. The tunnels to the west and south-west lie at -5, the floor to the east at -8.7. People can drop down to the east, not climb back, so it may want a one-way arrow (E-09). The game map draws only the east side.",
    "for": [
     "decorator",
     "reviewer"
@@ -60,8 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-west-part",
-   "text": "In the data the south-west chamber and its tunnels touch the rest of the map only across the west pond, and over the bank at west-ledge, which people can only drop down. So the way in is through the pond, if people can wade it. I found no data on that. No wall is missing an opening here.",
    "applies_to": {
     "box": [
      618,
@@ -70,7 +86,9 @@
      1566
     ]
    },
+   "id": "south-west-part",
    "meant": true,
+   "text": "In the data the south-west chamber and its tunnels touch the rest of the map only across the west pond, and over the bank at west-ledge, which people can only drop down. So the way in is through the pond, if people can wade it. I found no data on that. No wall is missing an opening here.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +98,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-ledge",
-   "text": "The line across the tunnels here is meant: a bank about 3 yalm high. The south-east tunnels, with the exit to the Cloister of Storms, lie above it. People can drop down to the north-west, not climb back, so it may want a one-way arrow (E-09).",
    "applies_to": {
     "box": [
      1132,
@@ -90,7 +106,9 @@
      1306
     ]
    },
+   "id": "east-ledge",
    "meant": true,
+   "text": "The line across the tunnels here is meant: a bank about 3 yalm high. The south-east tunnels, with the exit to the Cloister of Storms, lie above it. People can drop down to the north-west, not climb back, so it may want a one-way arrow (E-09).",
    "for": [
     "decorator",
     "reviewer"
@@ -101,7 +119,6 @@
   },
   {
    "id": "pool-shelf",
-   "text": "A small raised shelf between the south end of the stream and the wall. Its ledge is also the shore there.",
    "applies_to": {
     "box": [
      886,
@@ -110,18 +127,16 @@
      818
     ]
    },
-   "meant": true,
+   "text": "The shelf beside the south end of the stream is part of the rock now (stream-shelf-wall, F008): one wall, wall-28, along the old line of ledge-8, with no floor behind it. The wall stands straight at the water from (907,779) to (894,805), so no pond edge is needed there. The short jog at (902,813) is where the old wall goes on, as the remark asks.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "stream",
-   "text": "The floor has a gap here for the stream and pool; I took its edge from the dark area in the texture. Water goes in it. The game map shows plain ground. The floor in the south-east and the way east to map 2 touch the rest only across the water: I found no data on whether people can wade it.",
    "applies_to": {
     "box": [
      838,
@@ -130,7 +145,9 @@
      820
     ]
    },
+   "id": "stream",
    "meant": true,
+   "text": "The floor has a gap here for the stream and pool; I took its edge from the dark area in the texture. Water goes in it. The game map shows plain ground. The floor in the south-east and the way east to map 2 touch the rest only across the water: I found no data on whether people can wade it.",
    "for": [
     "decorator",
     "reviewer"
@@ -140,8 +157,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stream-bank",
-   "text": "The ledge round the hillock runs exactly on the shore of the stream. A pond edge there would double it; the other shores have no line yet.",
    "applies_to": {
     "box": [
      856,
@@ -150,6 +165,8 @@
      684
     ]
    },
+   "id": "stream-bank",
+   "text": "The ledge round the hillock runs exactly on the shore of the stream. A pond edge there would double it; the other shores have no line yet.",
    "for": [
     "decorator"
    ],
@@ -158,8 +175,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-pond",
-   "text": "The floor has a gap here for the pond, with an island. In the west and along the east side the wall stands straight at the water, so only the north and south shores and the island need a pond edge. The game map leaves the whole chamber out.",
    "applies_to": {
     "box": [
      506,
@@ -168,7 +183,9 @@
      1442
     ]
    },
+   "id": "west-pond",
    "meant": true,
+   "text": "The floor has a gap here for the pond, with an island. In the west and along the east side the wall stands straight at the water, so only the north and south shores and the island need a pond edge. The game map leaves the whole chamber out.",
    "for": [
     "decorator",
     "reviewer"
@@ -179,7 +196,6 @@
   },
   {
    "id": "fall-top",
-   "text": "The top of a rock face, 28 yalm over the pond. Nobody reaches it (F-03), so its outer walls are marked as unreached; the cliff down to the pond is a full line. It may be the head of a waterfall, but the 3D pictures show no falling water.",
    "applies_to": {
     "box": [
      470,
@@ -188,18 +204,16 @@
      1388
     ]
    },
-   "meant": true,
+   "text": "The top of a rock face, 28 yalm over the pond, with no way up. It has a full outline and bare paper inside on purpose (cliff-top-bare, F-05): no floor is missing. It may be the head of a waterfall, but the 3D pictures show no falling water.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "pond-east-rim",
-   "text": "The wall stands at the foot of the rock, at the water. The walkable data also has a strip on top of that rock, up to 10 yalm over the pond, which I left out: nobody gets up from the chamber, and the tunnel behind it is closed.",
    "applies_to": {
     "box": [
      760,
@@ -208,6 +222,8 @@
      1450
     ]
    },
+   "id": "pond-east-rim",
+   "text": "The wall stands at the foot of the rock, at the water. The walkable data also has a strip on top of that rock, up to 10 yalm over the pond, which I left out: nobody gets up from the chamber, and the tunnel behind it is closed.",
    "for": [
     "reviewer"
    ],
@@ -216,8 +232,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-way",
-   "text": "The exit is the zone line at x 1372. The tunnel behind it is drawn as the way past the exit, down to the end of the data.",
    "applies_to": {
     "box": [
      1366,
@@ -226,6 +240,8 @@
      1602
     ]
    },
+   "id": "exit-way",
+   "text": "The exit is the zone line at x 1372. The tunnel behind it is drawn as the way past the exit, down to the end of the data.",
    "for": [
     "decorator",
     "reviewer"
@@ -235,8 +251,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "side-tunnel-end",
-   "text": "The line across the blind side tunnel is meant: a steep bank, about 2.4 yalm high at its lowest spot, with the tunnel's end above it.",
    "applies_to": {
     "box": [
      1328,
@@ -245,7 +259,9 @@
      1452
     ]
    },
+   "id": "side-tunnel-end",
    "meant": true,
+   "text": "The line across the blind side tunnel is meant: a steep bank, about 2.4 yalm high at its lowest spot, with the tunnel's end above it.",
    "for": [
     "decorator",
     "reviewer"
@@ -255,8 +271,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "mounds",
-   "text": "Five round mounds stand at the walls, in G-4, F-5, F-7, G-7 and G-9. Each has a ledge along its steep side that ends in the open, where the ground can be walked. People get up there, so these need no one-way arrow.",
    "applies_to": {
     "box": [
      738,
@@ -265,6 +279,8 @@
      1194
     ]
    },
+   "id": "mounds",
+   "text": "Five round mounds stand at the walls, in G-4, F-5, F-7, G-7 and G-9. Each has a ledge along its steep side that ends in the open, where the ground can be walked. People get up there, so these need no one-way arrow.",
    "for": [
     "decorator",
     "reviewer"
@@ -272,6 +288,45 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "hall-step",
+   "applies_to": {
+    "box": [
+     884,
+     1018,
+     922,
+     1052
+    ]
+   },
+   "meant": true,
+   "text": "The line right across the way between the north hall and the middle hall is meant (hall-step-ledge): an upright rock face, about 2.4 yalm high, from wall to wall. The north-west side is the high one. People can drop down to the south-east, not climb back there, so it may want a one-way arrow (E-09). The game map draws no line here.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-east-slope",
+   "applies_to": {
+    "box": [
+     1034,
+     620,
+     1090,
+     654
+    ]
+   },
+   "text": "The way east to map 2 is a smooth rock slope from about 5 yalm at the passage down to -8 at the pool. Its middle, x 1062 to 1075, is a little too steep to walk up, and the data says that people only arrive here from map 2. It has no sharp edge, so I drew no ledge (W-05). It may want a one-way arrow to the west (E-09), and no brown exit arrow.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -303,6 +358,22 @@
    },
    "outputs": {
     "drawing.svg": "da01ca51e0483b46c29bd9955fa1a9d787f7dad2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "a8fde0a9a861dec889c20459b1c408eb56832a02",
+    "edges.geojson": "78adb4f82d5b1a44f55446c2e8554e19a8b04753",
+    "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+    "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+    "trim.json": "e324b1639806d29a47fe2afa41d1ce8951725c6b",
+    "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+   },
+   "outputs": {
+    "drawing.svg": "ff3b489398c8b64071e83bb24f6040310f259bed"
    }
   }
  ]
