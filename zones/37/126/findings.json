@@ -86,6 +86,40 @@
     "K-12": "south room's end closed"
    },
    "summary": "A clean, symmetrical map: walls join, every archway is open at its true 20 px, every ledge in the halls stands on a real drop and leaves its ramp open. The one real fault is at the two shafts, where the pit fill covers sloping floor that people walk onto from the corridor. No exits and no labels is right for this map."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T19:56Z",
+   "reviewed": {
+    "decor.svg": "2980d44d83833c709ba6c9d85692478cd9226d27",
+    "drawing.svg": "211323e00571efcfe2777f6b07f05077d2038178",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "23cacfd101bf35685f10efc0f031b5913fe7dff9"
+   },
+   "coverage": {
+    "G-11": "corridor now open on both sides of the rails; the pit's line meets the rails at the brink",
+    "G-12": "shoulders and far slopes are floor, the pit follows the brink of the height map; pale outer walls are right where no way is known",
+    "H-12": "pale outer tips of both chambers, floor inside, joined",
+    "I-11": "corridor open beside the rails, as in G-11",
+    "I-12": "shoulders and far slopes are floor, pit along the brink, arrival disc and way unchanged",
+    "J-11": "only the hall's corner, unchanged",
+    "J-12": "pale outer tip of the east chamber, joined",
+    "E-11": "south room unchanged, open to the ramp",
+    "F-11": "only the hall's corner, unchanged",
+    "E-12": "south room's end closed, unchanged",
+    "F-12": "pale outer tip of the west chamber, floor inside",
+    "F-10": "archway from the crossing open, unchanged",
+    "G-10": "hall and way into the side chamber unchanged, open",
+    "H-10": "ends of the two side chambers unchanged, closed, clear gap between",
+    "I-10": "hall and way into the side chamber unchanged, open",
+    "J-10": "archway into the crossing open, unchanged",
+    "K-11": "south room unchanged, open to the ramp",
+    "K-12": "south room's end closed, unchanged",
+    "E-5": "ledge-5 still narrows to a point across from a square end (F002); the ramp is open",
+    "F-5": "ledge-5 meets the wall; unchanged"
+   },
+   "summary": "The two shaft chambers are now right: people can walk on beside the rails onto the shoulders, and the pit begins at the real brink. Walls join and every way is open. Only a low blemish for compose is left, the ledge ends at the ramps of the corner halls."
   }
  ],
  "findings": [
@@ -105,7 +139,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pits cover sloping floor beside the rails",
@@ -158,6 +192,13 @@
       "wall-54",
       "wall-55"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "In both chambers the corridor is open at y 1460 beside the rails, the shoulders are floor, and the pit's line follows the brink of the height map. The far slopes are floor with pale outer walls. That is right: the lamp arms leave about 1 yalm of room and no other way is known. The reach data's single patches there have no link to the corridor."
     }
    ]
   },
@@ -191,6 +232,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: ledge-5 still narrows to a point at the ramp, while ledge-t07779 across from it ends at full width. No role can change it; it is for compose."
     }
    ]
   }

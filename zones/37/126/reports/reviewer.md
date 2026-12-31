@@ -1,11 +1,11 @@
-# Review r0, map 37/126 (Temenos)
+# Review r1, map 37/126 (Temenos)
 
-One medium finding for the cartographer (the pits cover sloping floor beside the rails) and one low one for compose (ledge ends).
+F001 (the pits covered sloping floor) is fixed. F002 (ledge ends, low, for compose) stays open. Nothing new.
 
 ## Routes
 
-- East disc (arrival) to the central hall, by I-12, I-11, I-10, I-9, I-8: clear. Raised: the corridor looks shut beside the rails, though its floor slopes on there.
-- West disc to the central hall, by G-12, G-11, G-10, G-9, G-8: the same, the same finding.
+- East disc (arrival) to the central hall, by I-12, I-11, I-10, I-9, I-8: clear. Walked again in r1: the way between the rails leads to the disc, and beside the rails the floor goes on to a shoulder that ends at a lamp arm.
+- West disc to the central hall, by G-12, G-11, G-10, G-9, G-8: the same, walked again in r1.
 - Central hall to the north hall by the west, F-8, E-7, E-6, F-6, G-6, G-5: clear; the ramps read as gaps between two ledges.
 - Central hall to the north hall by the east, J-8, K-7, K-6, J-6, I-6, I-5: clear, mirror of the west.
 - Side halls to the crossings and south rooms, E-9, E-10, E-11 and K-9, K-10, K-11: clear; the ramp climbs 6 yalm between two ledges.
@@ -18,10 +18,11 @@ One medium finding for the cartographer (the pits cover sloping floor beside the
 - lint, 4 loose ends (614,1268; 666,1268; 1382,1268; 1434,1268): the ledges start where the ramp starts to climb. Fine.
 - doors: _11l is an arch 20 px wide like the others; _j1b lies in the middle of the west disc and needs no wall. Fine.
 - decor-check, 8 columns on ledges: they stand on the rim in the height map. Fine.
-- drops: all 16 are inside the two shaft chambers and belong to the finding there.
+- drops: none left without a line since r1.
+- reach: the eight small islands are the far slopes of the two shaft chambers, with pale walls; meant.
 
 ## Unsure
 
 - Whether anybody can fall into the shafts and walk on. The data has a flat floor at -4 and -20 yalm that no picture shows. I left the shaft a pit; the cartographer's question to the editor stands.
-- Whether people get past the lamp arms to the slopes farther round the shafts. The reach data says yes, the 3D view looks shut.
+- Whether people get past the lamp arms to the slopes farther round the shafts. The reach data has single patches there as reached, but the arms leave only about 1 yalm of room. They are drawn as out of reach; a try in the game would settle it.
 - This map has no game map, so landmarks could only be checked against the 3D data.
