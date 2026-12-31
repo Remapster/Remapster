@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4c533d19b4926d05ce9c519453b80c170e6e59a3",
+    "edges.geojson": "721ac8d86b15a5db14b2b832262d1a27e4ea23d7",
+    "features.geojson": "8ceeeef3f71451a9cdf1a674571f8a881e9563b6",
+    "frame.json": "9ebb52562e494a176ed1d042d08f51b5ef1897cf",
+    "trim.json": "8678485ffefa42b9782bcd7f6d64b91faedfbe72",
+    "walkable.geojson": "a7a12a68b76b740462cf1cd1cd44814adc86ca28"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-dome-stair",
+   "applies_to": {
+    "box": [
+     1004,
+     730,
+     1044,
+     762
+    ]
+   },
+   "text": "North hall: looking straight down into the stone dome in 3D, the treads of a spiral stair are there under it, in the south half only, the half the data has. The brief lists no passage here, so no stair is drawn and the hole has no fill. Three ribs on the dome show that it is a built thing. Editor: is there a way down in the game? If so it needs a stair and an opening.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "decor-fallen-stone",
+   "applies_to": {
+    "box": [
+     883,
+     1012,
+     909,
+     1048
+    ]
+   },
+   "text": "Five plain slabs, placed after the texture map, show the fallen stone behind wall-2. They stand on the part drawn as out of reach. In 3D there is a gap over the heap on its west side; whether people can climb it is not known. If they can, wall-2 goes and the slabs need a gap.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "decor-pillars",
+   "applies_to": {
+    "feature": "lift-pillar-1"
+   },
+   "text": "The four pillars round the lift and the four in the north hall are small landmarks, not walls: they are under 9 square yalms (W-08). They are drawn 6 px across so that they can be seen.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "decor-lift-leader",
+   "applies_to": {
+    "feature": "step-ring-inner"
+   },
+   "text": "The leader of Elevator crosses the faint step lines of the hall besides the wall, and svgq.py leaders reports it. The rings go all round the lift, so every leader from outside crosses them, and the word does not fit inside the hall.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "decor-teleport",
+   "applies_to": {
+    "box": [
+     1130,
+     1136,
+     1390,
+     1170
+    ]
+   },
+   "text": "Beaucedine Glacier is a teleport on the platform, so its name is small and pale, without an arrow (N-02). It stands outside the chamber, 34 px from the spot, as it does not fit inside.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4c533d19b4926d05ce9c519453b80c170e6e59a3",
+    "edges.geojson": "721ac8d86b15a5db14b2b832262d1a27e4ea23d7",
+    "features.geojson": "8ceeeef3f71451a9cdf1a674571f8a881e9563b6",
+    "frame.json": "9ebb52562e494a176ed1d042d08f51b5ef1897cf",
+    "trim.json": "8678485ffefa42b9782bcd7f6d64b91faedfbe72",
+    "walkable.geojson": "a7a12a68b76b740462cf1cd1cd44814adc86ca28"
+   },
+   "outputs": {
+    "decor.svg": "d03d17e52434f4f2df81c71a265d3b9132ffd4c9",
+    "labels.json": "64dc9f303fa76fe1649515e0cf00f4b5af3a805f"
+   }
+  }
+ ]
+}
