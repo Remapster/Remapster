@@ -1,12 +1,16 @@
-# Decorator, map 37/127 (Temenos), r0
+# Decorator, map 37/127 (Temenos), r1
 
-No feedback, no findings, no game map. Shapes come from the texture and height maps, the floor data and the 3D views.
+No feedback and no game map. Shapes come from the texture and height maps, the floor data and the 3D views.
+
+## Findings of r1
+- F001: fixed. The two lines round the dais are out; the stair lines stay.
+- F002: fixed. The arrow starts at the end of the drawn floor, and the name moved up with it.
 
 ## Drawn
 - North chamber: the ring's inner edge and the three arms that hold the ring over the pit.
 - Great hall: 12 free pillars, 8 half pillars on the side walls, and 8 round pillars against the end walls and in the side arms.
-- The dais before the north archway: its outline and four stair lines.
-- Label: the exit to Al'Taieu, at its given place; it is clear of all lines.
+- The steps of the dais before the north archway: four stair lines. The dais itself is plain floor.
+- Label: the exit to Al'Taieu, 26 px above its given place, with its arrow from the end of the drawn floor; it is clear of all lines.
 
 No water: the brief lists none. No red arrows: `stops.geojson` has no drop, only the two unseen walls along the rails.
 

@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bd30975876b071859244c4d41327514ee91771f5",
+    "edges.geojson": "f3765e4a06d403496ba98118f6d56e28129c4cac",
+    "features.geojson": "05836fac3d98b18dfb4bcdf88368450d38ad5a22",
+    "frame.json": "30b13586c8acf343afb11213392176e0ae0d937f",
+    "trim.json": "a3644d165906edbe9890f09ca0dfbfdaa9187b22",
+    "walkable.geojson": "a6816aac691aae17a269836e6dbd590cb33bf6b7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -78,24 +96,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "dais-outline",
-   "text": "The thin brown outline before the north archway is the edge of a dais 0.6 yalm high. It is a decoration that explains the four stair lines, no ledge.",
-   "applies_to": {
-    "box": [
-     967,
-     684,
-     1081,
-     782
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
-  },
-  {
    "id": "floor-inlay",
    "text": "The white lines inlaid in the floor of the hall and the north corridor are left out: they are flat, and as lines they would read as walls or steps.",
    "applies_to": {
@@ -130,6 +130,23 @@
    "outputs": {
     "decor.svg": "e1c9d294b8ebcc6d290debefa31965eeb140f796",
     "labels.json": "8e7d1c4854728e7258a43300d695f1d938a76633"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bd30975876b071859244c4d41327514ee91771f5",
+    "edges.geojson": "f3765e4a06d403496ba98118f6d56e28129c4cac",
+    "features.geojson": "05836fac3d98b18dfb4bcdf88368450d38ad5a22",
+    "frame.json": "30b13586c8acf343afb11213392176e0ae0d937f",
+    "trim.json": "a3644d165906edbe9890f09ca0dfbfdaa9187b22",
+    "walkable.geojson": "a6816aac691aae17a269836e6dbd590cb33bf6b7"
+   },
+   "outputs": {
+    "decor.svg": "f4f4cb36dec0ccd86953d04589bf01051768df0d",
+    "labels.json": "2cdd1cd22eb485a9377431c5f40e3fefa6d05f0f"
    }
   }
  ]
