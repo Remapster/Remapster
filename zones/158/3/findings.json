@@ -131,6 +131,37 @@
     "J-10": "landing and parapet meet the outer wall, clean; well raised under I-6"
    },
    "summary": "The drawn floor, walls, stairs and landmarks are right and read like the game map. Neither of the two new rules of the ticket is met yet: the wells of both stairs are filled as holes, not as pits, and the teleport to Stellar Fulcrum has no name."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T07:01Z",
+   "reviewed": {
+    "decor.svg": "de1b15b3840cc09a5481f00610e378a45da24863",
+    "drawing.svg": "e2d546141dc78ad4dbb23d3296079ce9fc42d9f7",
+    "labels.json": "8052cda096f458e59edd8fd60815830fefa71505",
+    "map.svg": "55f2b5905a799b69d09d77e04bac6093f9ca80df"
+   },
+   "coverage": {
+    "H-6": "unchanged, hall's north-west wall clean",
+    "I-6": "well is now a brown pit up to its line, hall arc clean",
+    "H-7": "unchanged, clean",
+    "I-7": "steps and low wall as before, pit brown; wall-1's free end at 1158,832 is where the low wall beside the stair ends",
+    "J-6": "pit brown up to its line, chamber wall clean",
+    "J-7": "way on to 158/2 open and fading, pit brown, no free rim for dashes (E-03)",
+    "H-8": "unchanged, plain hall floor",
+    "I-8": "unchanged, east arc clean",
+    "H-9": "unchanged, south arc clean",
+    "I-9": "steps as before, pit brown up to its line",
+    "F-9": "unchanged, chamber wall clean",
+    "G-9": "unchanged, corridor open",
+    "F-10": "Stellar Fulcrum stands just under the chamber, small and pale, clear of the wall; no leader needed at 40 px (N-10); platform as before",
+    "G-10": "end of the name lies on bare paper, clear of the wall",
+    "J-9": "way on to 158/2 open and fading, pit brown",
+    "I-10": "landing clean, pit brown up to its line",
+    "J-10": "landing and parapet meet the wall, pit brown"
+   },
+   "summary": "Both new rules of the ticket are met: the wells of both stairs are brown pits, and the teleport in the south-west chamber has the name Stellar Fulcrum. Nothing else changed. The map is clean, with no open finding."
   }
  ],
  "findings": [
@@ -358,7 +389,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The wells of both stairs are filled as holes, not as pits",
@@ -381,6 +412,13 @@
       "wall-2",
       "wall-3"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-2 and wall-3 have data-pit and both wells are filled brown right up to their line. The cartographer's correction is right and my text was wrong on the height: measured round both wells, the rim is about 1.2 to 1.5 yalm over the floor at its posts but only about 0.6 to 0.9 between them, under the climb of 1 yalm. The pit rests on W-12, which names the same tower as its example, and on the ticket, not on the height."
     }
    ]
   },
@@ -399,7 +437,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The teleport to Stellar Fulcrum has no name",
@@ -421,6 +459,13 @@
      "changed": [
       "teleport.stellar-fulcrum"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The label Stellar Fulcrum, type door, stands just under the chamber, small and pale, clear of the wall and of the horizontal grid lines, with no arrow. At 40 px it needs no leader (N-10). It is no duplicate of F002, F003 or F004: those are about the tower's outline, the platform's shape and its step lines, and none asks for a name."
     }
    ]
   }
