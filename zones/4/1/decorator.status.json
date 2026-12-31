@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -103,6 +103,20 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "1acd20b963e8b088b98472cbc4189e3a6b0332eb",
+    "drawing.svg": "2343da17d690a48a59e8468d9fc76684909110a2",
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   }
   }
  ],
  "handoff": [
@@ -216,7 +230,7 @@
   },
   {
    "id": "terrace-drop",
-   "text": "A small red arrow crosses the terrace ledge (E-09): people can jump down about 4.6 yalms to the east there, and not back up at the ledge (stops.geojson, drop.0.2a9e441a). People can still walk round it, between the two ledges at y 771 to 781 and round the west end. The game map draws neither the ledge nor the drop.",
+   "text": "A small red arrow crosses the terrace ledge (E-09): people can jump down about 4.6 yalms to the east there, and not back up at the ledge (stops.geojson, drop.0.2a9e441a). The ledge is now one line from the north wall on (F005), and the only way back up is round its west end, at 882,815. The game map draws neither the ledge nor the drop.",
    "applies_to": {
     "box": [
      896,
