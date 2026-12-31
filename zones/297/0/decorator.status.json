@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "593959a95d9ff1605ee4bd6e355a281f42374ddc",
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "4c33017a6ef4401b01cafa91ff622c1406164022",
+    "frame.json": "eee88f228a227072ff50a66b76f5fa3617b53fd4",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -96,8 +114,8 @@
    "at": "2026-12-31"
   },
   {
-   "id": "exit-without-name",
-   "text": "The only way out, to Ru'Lude Gardens at (810, 1118), has no name on the map. It is no zone line, it is set by hand and not exact, and mg placed no label for it. If N-02 (teleports to another zone) is meant to cover it, it needs a door label: Ru'Lude Gardens on two lines misses the 3 px clearance in the gap below the floor by 1 to 2 px, between wall-t46119 and pillar-4.",
+   "id": "exit-name-tight",
+   "text": "The name of the way out, Ru'Lude Gardens (exit-rulude, F001), stands just below its floor and keeps about 2 px from wall-t46119, pillar-4 and wall-tdf4c2, not the 3 px of N-06. It crosses nothing. A place farther out keeps the 3 px, at box 841,1285 to 929,1340, with a leader, but it is some 170 px from the spot and its leader runs close past pillar-4, so it reads worse.",
    "applies_to": {
     "box": [
      738,
@@ -148,6 +166,23 @@
    "outputs": {
     "decor.svg": "37c87c580841cd358dc8754f1710b5d5fb2d9f56",
     "labels.json": "7f249177156162dadb2895fa2bc669bc551006b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "593959a95d9ff1605ee4bd6e355a281f42374ddc",
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "4c33017a6ef4401b01cafa91ff622c1406164022",
+    "frame.json": "eee88f228a227072ff50a66b76f5fa3617b53fd4",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   },
+   "outputs": {
+    "decor.svg": "37c87c580841cd358dc8754f1710b5d5fb2d9f56",
+    "labels.json": "85fc84fc7c27a93a5867c12780ecb3492a5b7b9f"
    }
   }
  ]

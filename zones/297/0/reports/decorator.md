@@ -13,4 +13,7 @@ There were no remarks and no findings. This map is an alternate of Ru'Lude Garde
 
 ## Unsure
 - The gold blocks west and east of the hall. N-15 keeps the shape of a closed room, but nothing stands there in the game's data, and E-11 would leave them out.
-- The way out to Ru'Lude Gardens (F-9) has no name. It is no zone line, and its place is set by hand. A small name would be 1 to 2 px too tight in the gap below that floor.
+- The name Ru'Lude Gardens keeps about 2 px from the lines round it, not 3.
+
+## Round r1
+- F001: the way out has its name now, Ru'Lude Gardens, small and pale, just below its floor (F-9), with no arrow and no opening. A place farther out with a leader was tried and read worse.
