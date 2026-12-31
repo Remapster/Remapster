@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5e86cfd1d3501a70d5f0b4d8270764f929aca8a9",
+    "features.geojson": "eb0e55ccf46a8c0f1cd294e74d971fdf85c57fac",
+    "frame.json": "e9ece7021b9aa8a40de646e8463488d3a8523d82",
+    "trim.json": "ac715e9a44efeeab5e74d31d1eca7da5786eb70e",
+    "walkable.geojson": "cbdedfd45e506118e2f1ecdf906df5965ba59ab7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -252,6 +269,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "tone",
+   "text": "Heights set for the tone: -68, 22, 52, so that the foredeck is lighter than the main deck. The hold at 14.5 yalm stays plain. mg keeps the scale at least 120 yalm wide, with 30 on each side of the main floor, so 14.5 / 22 / 32.5 is refused. A deck changes tone only when it is a whole step (a quarter of its side of the scale) from the main floor. The steps below and above then add up to 30 yalm, but hold and foredeck are only 16.5 apart: only one of the two can get a tone. An editor may prefer the hold dark instead (-7, 23, 113), or a smaller minimum for this map.",
+   "applies_to": {
+    "box": [
+     939,
+     663,
+     1109,
+     1386
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -268,6 +304,21 @@
    },
    "outputs": {
     "drawing.svg": "cf47d0a1451b2a173cab89b6c9508707b5c813ac"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5e86cfd1d3501a70d5f0b4d8270764f929aca8a9",
+    "features.geojson": "eb0e55ccf46a8c0f1cd294e74d971fdf85c57fac",
+    "frame.json": "e9ece7021b9aa8a40de646e8463488d3a8523d82",
+    "trim.json": "ac715e9a44efeeab5e74d31d1eca7da5786eb70e",
+    "walkable.geojson": "cbdedfd45e506118e2f1ecdf906df5965ba59ab7"
+   },
+   "outputs": {
+    "drawing.svg": "f3350e89973c9196a504c2963aa378488dce4525"
    }
   }
  ]
