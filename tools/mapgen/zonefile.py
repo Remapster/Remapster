@@ -373,7 +373,7 @@ def build(zone, client, repo='.', file_ids=None):
                      'name': was.get('name') or (title if len(records) == 1 else None), 'remapster': n, 'image': entries[n - 1].get('bg') if n else None, 'linked_by': how,
                      **{k: was[k] for k in (*MARKS, 'alternate_of', 'frame') if was.get(k)}, **{k: was[k] for k in STYLE if k in was}})
     maps += [m for i, m in sorted(had.items()) if i not in {r.map_id for r in records}]       # an editor's own (101, ...)
-    used = {n for n, _ in by.values()}
+    used = {n for n, _ in by.values()} | {m.get('remapster') for m in maps}
     rest = [{'remapster': n, 'image': e.get('bg')} for n, e in enumerate(entries, 1) if n not in used]
     style = {k: old[k] for k in STYLE if k in old}
     style.setdefault('wade', wades(old.get('look') or old.get('type'), len(records)))

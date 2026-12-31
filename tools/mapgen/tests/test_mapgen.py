@@ -73,6 +73,20 @@ class OwnFrameTests(unittest.TestCase):
         self.client.file_table = lambda: {}
         self.assertEqual(zonefile.build(900, self.client, self.repo)['maps'][0]['frame'], self.OURS)
 
+    def test_mg_zones_lists_no_old_number_that_a_map_of_ours_has(self):
+        self.client.file_table = lambda: {}
+        os.makedirs(os.path.join(self.repo, frame.ZONES_DIR))
+        with open(os.path.join(self.repo, frame.ZONES_DIR, '900.json'), 'w', encoding='utf-8') as fh:
+            json.dump({'maps': [{'id': 0, 'bg': 'a.png'}, {'bg': 'b.png'}, {'bg': 'c.png'}]}, fh)
+        self.zone()
+        rest = lambda: [m['remapster'] for m in zonefile.build(900, self.client, self.repo)['remapster_only']]
+        self.assertEqual(rest(), [2, 3])
+        doc = zonefile.load(900, self.repo)
+        doc['maps'].append({'id': 102, 'name': None, 'remapster': 2})
+        with open(zonefile.path(900, self.repo), 'w', encoding='utf-8') as fh:
+            fh.write(zonefile.text(doc))
+        self.assertEqual(rest(), [3])
+
     def test_a_copy_of_a_room_is_no_map_to_draw(self):
         """An arena that a zone has three times: `same_as` with a frame says where a copy lies, and only the addon goes by that."""
         self.client.file_table = lambda: {}
