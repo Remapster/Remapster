@@ -27,9 +27,19 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1407; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ],
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -89,7 +99,23 @@
    "new_remarks": [
     "cartographer:hollows-with-water"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "887d722fe44c3b6c2044c78dd48d1db2476a9ab0",
+      "drawing.svg": "7d00886cb6d967c42f65775541da511e8a17038e",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5171113dbd3e3bb5b964639553477cb3639157ae"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:hollows-with-water": "2c95fbc1a3c6"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -100,7 +126,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:hollows-with-water"
+    ],
+    "remarks": {
+     "cartographer:hollows-with-water": "2c95fbc1a3c6"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fa48ec50fec4babbb423ac1dda18d946ac544288",
+      "frame.json": "bcaf8cb7853949c14cd94405006f150ce248bedb",
+      "walkable.geojson": "494aecddd44f3fc188852d13f8c1431d4fc8ffbb"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "d57a9e7ccf0fda88d25183ecc7fc632f34fdccf9",
+      "edges.geojson": "7ba7848a74b0a0867eff3d79d6ab4f07c2bfa19e",
+      "features.geojson": "fa48ec50fec4babbb423ac1dda18d946ac544288",
+      "frame.json": "bcaf8cb7853949c14cd94405006f150ce248bedb",
+      "trim.json": "d00c86bd46c14da7d1bdae8bdf3a2ff8f6db2e0d",
+      "walkable.geojson": "494aecddd44f3fc188852d13f8c1431d4fc8ffbb"
+     },
+     "decorator": {
+      "drawing.svg": "7d00886cb6d967c42f65775541da511e8a17038e",
+      "edges.geojson": "7ba7848a74b0a0867eff3d79d6ab4f07c2bfa19e",
+      "features.geojson": "fa48ec50fec4babbb423ac1dda18d946ac544288",
+      "frame.json": "bcaf8cb7853949c14cd94405006f150ce248bedb",
+      "trim.json": "d00c86bd46c14da7d1bdae8bdf3a2ff8f6db2e0d",
+      "walkable.geojson": "494aecddd44f3fc188852d13f8c1431d4fc8ffbb"
+     }
+    }
+   }
   }
  ]
 }
