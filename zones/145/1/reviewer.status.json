@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -220,7 +220,39 @@
     "cartographer:tunnel-hollow-ledges",
     "cartographer:hollows-with-water"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4b32ea39ba424a89d25d3f7fde7cd9b0eb3063ac",
+      "drawing.svg": "68cee9e07a127223489d894f3d4234b490acee0a",
+      "labels.json": "a084bc7d48ac9f3fd96074d86dda40f1835cb1c6",
+      "map.svg": "dc53ae1387b30aa10c9fabbc1cbe981e3cae9f0f"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "G-10/a2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The sunken channels with water are drawn as plain floor"
+      }
+     ],
+     "remarks": {
+      "cartographer:hollows-with-water": "8416ad74298e",
+      "cartographer:tunnel-hollow-ledges": "36d9d47a4769"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -279,6 +311,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1396; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
