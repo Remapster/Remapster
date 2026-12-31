@@ -43,7 +43,7 @@ from .bundle import Bundle
 
 FROM = 4                             # so many ways of one map into the same zone get signs: the one place that says it (Spalose and Akaden, 2026-12-30)
 # Maps whose own landmarks at the ways are the signs, so that only a number stands over each: {zone: (what the names of these stencils begin with,
-# px from their foot up to the number)}. The mounds of Batallia Downs (Akaden and Spalose, 2026-12-30); the towers of Beaucedine Glacier (proposed)
+# px from their foot up to the number)}. The mounds of Batallia Downs (Akaden and Spalose, 2026-12-30); the towers of Beaucedine Glacier (Spalose, 2026-12-30)
 DOORS = {105: ('burrow-door-', 27), 84: ('burrow-door-', 27), 111: ('tower-beaucedine', 52)}
 
 FILE = 'signs.json'
