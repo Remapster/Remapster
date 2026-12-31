@@ -280,6 +280,45 @@ class Pack(unittest.TestCase):
         self.assertTrue(all('decks' not in z for z in zones.values()))
         self.assertEqual([zones[z]['maps']['1']['name'] for z in '79'], ['Main Deck', None])     # as before, without decks
 
+    COPY = {'same_as': '7/1', 'frame': {'scale': 4, 'off_x': 381, 'off_y': 324}}        # 480 yalms east and 400 south of 7/1
+    BOXES = [{'map': 1, 'x': [0, 120], 'n': [-125, -5], 'h': [None, None]}, {'map': 4, 'x': [480, 600], 'n': [-525, -405], 'h': [None, None]}]
+
+    def copies(self, boxes=BOXES, **maps):
+        self.repo.zone(9, m1={})                    # no ship that looks like zone 7
+        self.repo.put('zones/7/zone.json', {'zone': 7, 'name': 'Z', 'type': 'battlefield', 'decks': list(boxes), 'maps': [
+            {'id': int(k[1:]), 'name': None, 'remapster': None, **v} for k, v in maps.items()]})
+        return json.loads(self.build()['index.json'])['zones']['7']
+
+    def test_an_arena_that_a_zone_has_three_times(self):
+        """Drawn once, and each copy shows the drawing at its own place in the world, as the same map in the addon's list."""
+        third = {'same_as': '7/1', 'frame': {'scale': 4, 'off_x': -483.5, 'off_y': 4}, 'name': 'not this one'}
+        west = {'map': 5, 'x': [-600, -480], 'n': [-125, None], 'h': [None, None]}
+        zone = self.copies([*self.BOXES, west], m1={'name': 'Arena'}, m4=self.COPY, m5=third)
+        maps = zone['maps']
+        self.assertEqual([(m['file'], m['name'], m['scale'], m['off_x'], m['off_y']) for m in maps.values()],
+                         [('7-1', 'Arena', 0.8, -3, 4), ('7-1', 'Arena', 0.8, 381, 324), ('7-1', 'Arena', 0.8, -483.5, 4)])
+        self.assertEqual((maps['4']['box'], len(zone['decks'])), (maps['1']['box'], 3))
+        # The same spot of the arena is the same spot of the sheet
+        spot = lambda m, x, n: (round(m['scale'] * x - m['off_x'], 3), round(-m['scale'] * n - m['off_y'], 3))
+        self.assertEqual(spot(maps['1'], 50, -60), spot(maps['4'], 50 + 480, -60 - 400))
+        # Without a name they have one number, or none when the zone has nothing else
+        self.repo.drawn(7, 3, square(0, 0, 100, 100), off=(-3, 4))
+        self.repo.put('composed/7-3.json', {'format': 2, 'map': '7/3', 'scale': 0.8, 'off_x': -3, 'off_y': 4, 'labels': [], 'leaders': []})
+        self.repo.text('composed/7-3.svg', SVG)
+        self.assertEqual([m.get('number') for m in self.copies(m1={}, m3={}, m4=self.COPY)['maps'].values()], [1, 2, 1])
+        self.assertEqual(['number' in m for m in self.copies(m1={}, m4=self.COPY)['maps'].values()], [False] * 2)
+
+    def test_a_copy_that_makes_no_sense(self):
+        frame = self.COPY['frame']
+        for said, bad in (('has the scale 8', {**frame, 'scale': 8}), ('is not a scale', {**frame, 'off_x': None}), ('is not a scale', {**frame, 'off_y': float('nan')}),
+                          ('is not a scale', {**frame, 'z': 1}), ('is not a scale', [4, 381, 324]), ('not on the sheet of 7/1', {**frame, 'off_x': -387})):
+            with self.subTest(bad), self.assertRaisesRegex(Stop, f'7/4: .*{said}'):
+                self.copies(m1={}, m4={**self.COPY, 'frame': bad})
+        with self.assertRaisesRegex(Stop, '7/4: is a copy of 7/1 .*no box'):
+            self.copies(self.BOXES[:1], m1={}, m4=self.COPY)
+        # Nobody has drawn the arena yet, so there is nothing to compare, and it is not in the pack
+        self.assertEqual(list(self.copies(self.BOXES[:1], m1={}, m4={**self.COPY, 'same_as': '7/3'}, m3={})['maps']), ['1'])
+
     def test_decks_that_make_no_sense(self):
         good = {'map': 1, 'x': [-2, 4], 'n': [-18.2, -10], 'h': [4.0, None]}
         for bad in ({**good, 'map': 8}, {**good, 'map': None}, {**good, 'map': '1'}, {**good, 'x': [4, -2]}, {**good, 'x': [4, 4]}, {**good, 'h': [0]},

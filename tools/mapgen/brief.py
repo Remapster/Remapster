@@ -538,9 +538,33 @@ def water_section(bundle, feats, summary, free):
     return ['', '## Water', '', 'All the water that shows from above, the largest first. Water is cut out of the floor: draw the floor and walls round '
             'it, no floor over it. Compose draws the decorator\'s water under the floor, so floor drawn over water '
             'hides it. The data\'s water flag can be wrong (a building filled on the game map, a dry strip): the last '
-            'column says what the game map shows there. Where it shows no water, the flag is unsure: look at both.',
+            'column says what the game map shows there. Where it shows no water, look at both. But '
+            'at the bottom of a hollow the data decides, not the 3D view or the game map: its water there is water (W-12 in '
+            '`style-guide/walls.html`), but where a sheet of ice or snow lies over it.',
             '', '| yalm² | height | box (px) | on the game map |', '|---|---|---|---|'] + \
         [f'| {round(a, 1)} | {h} | {b} | {gm_} |' for a, h, b, gm_ in rows[:len(rows) - len(small)]] + after
+
+
+def hollows_section(bundle, feats):
+    """The hollows whose bottom is water by the terrain of the floor data (`water_bed` of walkable.geojson, walkable.water_beds), each
+    with its cell and place; [] when there is none. The pictures may show bare ground there: they do not have the water."""
+    s, rows = bundle.frame()['s'], []
+    beds = {}
+    for f in feats:
+        if f['properties']['kind'] == 'water_bed':
+            beds.setdefault(f['properties']['component'], []).append(f)
+    for fs in beds.values():
+        big, p = max((f['geometry'] for f in fs), key=lambda g: g.area), fs[0]['properties']
+        area, at = sum(f['geometry'].area for f in fs) / (s * s), big.representative_point()
+        at = round(at.x * PX), round(at.y * PX)
+        rows.append((area, f'| {ways.cell(at)} | ({at[0]}, {at[1]}) | {area:.0f} | {p["rim"] - p["water"]:.1f} | '
+                           f'{"shallow" if p["terrain"] == 8 else "deep"} |'))
+    if not rows:
+        return []
+    return ['', '## Hollows with water', '', 'The floor data has water at the bottom of these hollows. The pictures and the 3D view do not show '
+            'this water, so bare ground there says nothing against it: each is a pond and no pit (W-12 in `style-guide/walls.html`), but where a '
+            'sheet of ice or snow lies over the water. The cartographer draws its edge and leaves the floor out of it, the decorator fills it.', '',
+            '| cell | a point in it (px) | yalm² | yalms under the floor beside it | water |', '|---|---|---|---|---|'] + [row for _, row in sorted(rows, reverse=True)]
 
 
 def zone_title(frame, repo):
@@ -729,6 +753,7 @@ def text(bundle, repo='.'):
 
     lines += left_out(bundle, s)
     lines += water_section(bundle, feats, summary, wet)
+    lines += hollows_section(bundle, feats)
     lines += not_floor(summary, [n['id'] for n in N.notes(bundle, 'cartographer')])
 
     warn, unreached = [], []

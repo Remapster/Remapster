@@ -16,6 +16,8 @@ zones/<zone>/                zone-wide files (npcs.json, icons.json: names reser
                              editors' marks, "same_as", "part_of", "empty", "alternate_of", and "frame", a place and scale of our own
                              in place of the game map's (SPEC 32, 46; `mg zones` writes it and keeps what they wrote).
                              "decks", of a zone, says by boxes which map the player is on, only where the game's number is wrong or missing (SPEC 32).
+                             "same_as" with a "frame" is a copy of a drawn room at another place of the zone, such as an arena that is there
+                             three times; "decks" has a box round each (SPEC 32)
                              "level" is the storey a map lies on, 0 the lowest. To correct one: `mg levels 9/2 --set 2`, or type the
                              number and "level_by_hand": true, which no tool changes. Then `mg levels 9` numbers the zone's other maps
                              to fit and names the maps that need `mg title` and `mg compose` (SPEC 43)
