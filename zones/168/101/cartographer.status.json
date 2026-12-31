@@ -1,0 +1,290 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "49b239e50002bddf3bdca3ecf2fb540e1eba7044",
+    "features.geojson": "3a10900ddf3f3d7784e697d588279ab763315d83",
+    "frame.json": "10224b99c037b661a7d35507a9c62bbcc26e1717",
+    "trim.json": "3536859433fdfaf43422b6b3775bb1ddb6e67158",
+    "walkable.geojson": "5b0ee8072ac789a873d786640a43178c0b8294cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exit",
+   "text": "The data has no exit here, so the arena, ramp, corridor and round hall are one closed floor (T-06). That svgq.py reach calls it an island is no mistake.",
+   "applies_to": {
+    "box": [
+     820,
+     560,
+     1228,
+     1640
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform",
+   "text": "The north platform lies 1.7 to 2.4 yalm over the arena, with a steep face all along, and nobody gets onto it by the data. It is kept as floor with paler back walls (F-03) and a ledge at full strength, not as bare paper (F-05), because it is a part of the chamber and the tablet stands on it. No arrow at this ledge.",
+   "applies_to": {
+    "box": [
+     908,
+     404,
+     1140,
+     608
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-chamber-west",
+   "text": "Out of reach: floor at -3.8 yalm, seen from the arena over a parapet 0.9 yalm high. The ledge follows the outer edge of the parapet, where the drop starts. The walls are paler (F-03). No arrow at this ledge.",
+   "applies_to": {
+    "box": [
+     702,
+     814,
+     936,
+     1050
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-chamber-east",
+   "text": "The mirror image of the west chamber: out of reach, with paler walls and no arrow.",
+   "applies_to": {
+    "box": [
+     1112,
+     814,
+     1346,
+     1050
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-grilles",
+   "text": "A stone grille fills the neck at the far end of each side chamber, so the wall runs along it (E-01) and the small floor behind it is left out. This is the west one; the east one is its mirror image at 1299 to 1329, 1002 to 1033.",
+   "applies_to": {
+    "box": [
+     676,
+     1000,
+     752,
+     1074
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sealed-doors",
+   "text": "Under each of the two large arches at the arena's sides stands a carved stone slab that looks like a shut door. The data has no door there. The wall runs along the slab, and the floor the data has behind it is left out, though the texture map shows it. This is the west one; the east one is its mirror image at 1150 to 1208, 590 to 666. Two smaller slabs stand at the sides of the north platform.",
+   "applies_to": {
+    "box": [
+     838,
+     590,
+     898,
+     666
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pit-drop",
+   "text": "The pit floor lies 4 yalm below the arena. By the data people can drop in at the two short ledges at y 950, beside the ramp, and I saw no way back up. Nobody tried it in the game. If it holds, E-09 asks for a one-way arrow at each ledge, which has only 15 px of width there; if something stops people, the ledges stay without arrows. Please check in the game.",
+   "applies_to": {
+    "box": [
+     966,
+     944,
+     1082,
+     956
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramp-over-pit",
+   "text": "The ramp (0.2 to 2.6 yalm, no steps seen) is on floor-L1, its walls are ledges along the outer foot of the low rounded parapets. The parapets' inner side is under 1 yalm and has no line. The pit runs on under the ramp, dashed. Left out on purpose: a niche of the pit under the gate, 36 px wide, down to y 1088, whose dashes would lie 11 px from the gate's walls, and two small stone knobs on each side wall of the pit.",
+   "applies_to": {
+    "box": [
+     949,
+     888,
+     1099,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-tablet",
+   "text": "The carved stone tablet, about 9 yalm high, is left to the decorator as a landmark. Its foot is about x 987 to 1061, y 410 to 475. The floor under it is plain, and nothing marks it in the drawing. svgq.py lists its edge as a drop with no line: that is meant.",
+   "applies_to": {
+    "box": [
+     984,
+     408,
+     1064,
+     476
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-circle",
+   "text": "In the middle of the arena is a round, shallow hollow with a carved rim, centre about 1024, 728 and radius about 90 px, at most 0.9 yalm deep at its middle. People walk over it, so it has no wall. It could be a faint detail line.",
+   "applies_to": {
+    "box": [
+     932,
+     636,
+     1116,
+     820
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-floor",
+   "text": "The round hall has a glowing round pattern of rings and hexagons in its floor, centre about 1024, 1525, radius about 64 px. No wall is drawn for it.",
+   "applies_to": {
+    "box": [
+     956,
+     1460,
+     1092,
+     1592
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-kind",
+   "text": "The same rough stone lies everywhere, so there is one floor colour, the natural one. The arena, the pit and the chambers have moulded, uneven walls and are drawn natural; the gate, the corridor and the round hall are regular and straight and have built lines. Should the whole map be of one kind?",
+   "applies_to": {
+    "box": [
+     900,
+     1060,
+     1148,
+     1640
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-pilasters",
+   "text": "Three pairs of pilasters in the corridor, about 1.2 yalm deep and 1.5 long, are left out (W-07). The wall runs behind the low kerb at its foot, which people can step on.",
+   "applies_to": {
+    "box": [
+     980,
+     1088,
+     1068,
+     1412
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "49b239e50002bddf3bdca3ecf2fb540e1eba7044",
+    "features.geojson": "3a10900ddf3f3d7784e697d588279ab763315d83",
+    "frame.json": "10224b99c037b661a7d35507a9c62bbcc26e1717",
+    "trim.json": "3536859433fdfaf43422b6b3775bb1ddb6e67158",
+    "walkable.geojson": "5b0ee8072ac789a873d786640a43178c0b8294cd"
+   },
+   "outputs": {
+    "drawing.svg": "0d79b3231422ff2700737d0f666033007dcf392d"
+   }
+  }
+ ]
+}
