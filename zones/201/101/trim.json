@@ -1,0 +1,30 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the whole way: the arena in the south, the winding way and the upper ground in the north, all one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 40,
+     "why": "rocks that float high over the ground (surface 138 to 226 yalms) and hide the way at G-7 and F-6 and the ground at J-4"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:91",
+      "0:92"
+     ],
+     "why": "the ring of rocks (syo_bos_iwa) that hovers at 28 to 54 yalms over the ground at J-4 (21 to 27 yalms); the cut at 40 would leave it sliced"
+    }
+   ]
+  }
+ ]
+}

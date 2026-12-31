@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "1279dd1c0041b2809a56a36983b3fb9d5153cb82",
+    "walkable.geojson": "f0f99b73e7c3573302cecb6d8b657ea1578b369c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wall-lines-sparse",
+   "text": "The wall lines cover only part of the rim (20 lines, about 2260 px), and a few lie on rocks away from the ground. The settings tried (tracers, waist, cliff drop, cliff run, reach, shortest line, deepest line) added none. The ground ends at a cliff in open air all the way round: take the missing rim from the edge in the texture and height maps. It is natural rock everywhere.",
+   "applies_to": {
+    "box": [
+     130,
+     70,
+     395,
+     430
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crater",
+   "text": "A round hollow (about 21 to 24 yalms) inside a rocky ring (up to 30). It joins the walked ground in the pictures, but the walkable data leaves it out, so nobody seems to get there. The target of the trim does not count it.",
+   "applies_to": {
+    "box": [
+     304,
+     76,
+     392,
+     160
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-ring-removed",
+   "text": "Removed by the trim: two ring-shaped groups of rock (0:91 and 0:92, syo_bos_iwa) that hover at 28 to 54 yalms over the crater. They hide its ground. There is no game map to say whether they are drawn.",
+   "applies_to": {
+    "box": [
+     312,
+     88,
+     379,
+     153
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "high-rocks-removed",
+   "text": "The cut at 40 yalms takes the floating rocks above that height, over the way at G-7 and F-6 and over the crater. Some rocks beside the ground are cut through at 40 and look hollow or sliced in the pictures: that is the cut, not their shape.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floating-rocks",
+   "text": "All loose rocks round the ground float in the air, from far below it to 40 yalms where the cut ends. None is part of the walked ground. They stay in the trim because they hide no floor.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sheet-at-zero",
+   "text": "The data has a wide flat floor at height 0 under the whole map. Nothing is drawn there in the pictures (open air), and nobody reaches it. The cover lists its parts as floor no picture shows; it is no cave and no water I could see.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "out-of-reach-doubt",
+   "text": "brief.md calls the way and the northern ground (1540 square yalms) out of reach, starting from an exit in the south that was set by hand. The ground is unbroken between the two: 5.0 to 5.3 yalms at ten points checked from (235,322) to (280,360), no wall in the pictures. The cover counts it as reached. Not settled: an unseen wall, or two separate fights on one map, would explain it. An editor or the reviewer should decide whether F-03 (paler lines) applies.",
+   "applies_to": {
+    "box": [
+     134,
+     89,
+     371,
+     341
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "h5-barrier",
+   "text": "The barrier at H-5 runs along the inner foot of low humps on the west rim. The 3D view shows uneven ground there and no built wall. The strip of floor behind it is very narrow.",
+   "applies_to": {
+    "box": [
+     241,
+     144,
+     256,
+     185
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "1279dd1c0041b2809a56a36983b3fb9d5153cb82",
+    "walkable.geojson": "f0f99b73e7c3573302cecb6d8b657ea1578b369c"
+   },
+   "outputs": {
+    "trim.json": "e801bbaf5fb3772773ccbdce214c9202efa1a701"
+   }
+  }
+ ]
+}
