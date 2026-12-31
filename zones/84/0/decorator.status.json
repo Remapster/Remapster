@@ -81,6 +81,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d2b11d60cb1c815246c5684383fbfa015aec4019",
+    "drawing.svg": "120794393206411786a645b6c16f4292cda2ac12",
+    "edges.geojson": "ab0f69cc824d18710086715f8449af52f8a21d80",
+    "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+    "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "b69efb07eb91f3d2e7fec96efa2146314f8bf968"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -121,7 +140,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "z2ci-leader-not-redrawn",
    "applies_to": {
     "box": [
      700,
@@ -130,25 +148,8 @@
      690
     ]
    },
+   "id": "z2ci-leader-not-redrawn",
    "text": "The remark z2ci-leader-slanted asks for a slanted leader at the mound in F-5. The editors' later remark necropolis-hills says no leader and no name there, and that the exit labels stay as they are. An editor's remark goes before Bev's, so the leader is not redrawn. If the finished map does show this label, the slanted line is still wanted.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "j7-number-under-wall",
-   "applies_to": {
-    "box": [
-     1140,
-     795,
-     1195,
-     840
-    ]
-   },
-   "text": "Check the number over the door at (1160,835): the fort wall at y 799 runs only about 17 px above the top of the door, so a number of usual size may touch it. The door stands at its px by the remark necropolis-hills, so the decorator cannot make room.",
    "for": [
     "reviewer"
    ],
@@ -265,7 +266,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "maw-name-added",
    "applies_to": {
     "box": [
      950,
@@ -274,7 +274,26 @@
      630
     ]
    },
-   "text": "New in this round: the name Batallia Downs for the maw at (1049,610), taken over from exits.json as it is given there, small and pale. It stands about 100 px north of the maw, outside the rock wall. In the sandbox's preview it overlaps the name of exit z2ce, which the finished map does not show (remark necropolis-hills), so it was not moved. Should that name ever show, the free paper just east of the maw, centred at about (1152,628), has room.",
+   "id": "maw-name-added",
+   "text": "The name Batallia Downs for the maw at (1049,610) is taken over from exits.json as it is given there, small and pale. It stands about 100 px north of the maw, outside the rock wall. In the sandbox's preview it overlaps the name of exit z2ce, which the finished map does not show (remark necropolis-hills), so it was not moved. Should that name ever show, the free paper just east of the maw, centred at about (1152,628), has room.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "plateau-drop-arrows",
+   "text": "By the remark plateau-drop-arrows three red one-way arrows cross the ledge round the north-west plateau, from the plateau down to the plain: at (815,660) pointing east and at (783,724) pointing south-east, both at K 0.4, and at (749,751) pointing south-east at K 0.32. The third is smaller because at 0.4 its tip lay on the end of the ruin wall at (757,763). Its head still lies over the spot where the ledge meets the upper ruin wall, at (754,755), because the place is given.",
+   "applies_to": {
+    "box": [
+     730,
+     640,
+     840,
+     775
+    ]
+   },
    "for": [
     "reviewer"
    ],
@@ -370,6 +389,24 @@
    "outputs": {
     "decor.svg": "31cac24476fccff20206df930ea56bbeb2455ec2",
     "labels.json": "c80fe8aea5a7badd748410169715345580a7e94f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d2b11d60cb1c815246c5684383fbfa015aec4019",
+    "drawing.svg": "120794393206411786a645b6c16f4292cda2ac12",
+    "edges.geojson": "ab0f69cc824d18710086715f8449af52f8a21d80",
+    "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+    "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "b69efb07eb91f3d2e7fec96efa2146314f8bf968"
+   },
+   "outputs": {
+    "decor.svg": "ce1ca1d85f55a507d3bffae9c0b1518924a76a40",
+    "labels.json": "f90f4fe4b767edf8f175d4da4ca6896c710b24e0"
    }
   }
  ]
