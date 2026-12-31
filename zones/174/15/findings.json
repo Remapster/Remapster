@@ -77,6 +77,26 @@
     "cartographer:slope-rock-shoulder": "followed: wall-t2cf3e runs through all the points of the remark, the floor ends on it, and the way beside it stays open, about 30 px wide"
    },
    "summary": "The tunnel is closed all round, every way is open and the passage to map 174/2 fades out. The wall now runs round the rock on the west side of the slope as the remark asks, and the floor has a darker and a lighter shade at its two ends. The slope in G-9 and G-10 still has the two shelf lines that the picture of W-05 shows as wrong."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T07:56Z",
+   "reviewed": {
+    "decor.svg": "d7f65c0d5c8bdedec3f7599e6a0768cec73a68f1",
+    "drawing.svg": "8212524d0b23ec331ff7336d5e64fb977e96afd9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "dc343fe7e3ae7b9a38e267732e9c3ac58d74c59a"
+   },
+   "coverage": {
+    "G-8": "unchanged: the west chamber and the hall below it are closed on the west",
+    "H-8": "unchanged: the way between the chamber and the hall is open, the inner rock is closed",
+    "G-9": "ledge-tbd88e is gone, the slope is open floor from the walled rock on the west to the whole east wall",
+    "H-9": "unchanged: south wall whole, the way round the tip of the inner rock is open",
+    "F-10": "unchanged: the lowest chamber is closed all round, one shade darker",
+    "G-10": "ledge-1 is gone and the east wall is whole where it ended; the 1.7 yalm step at (886,1243) is the shelf W-05 leaves without a line; the edge of the darker shade follows the foot of the slope"
+   },
+   "summary": "The tunnel is closed all round, every way is open and the passage to map 174/2 fades out. The slope to the lowest chamber is now plain floor between its two walls, as the picture of W-05 shows it. Nothing is left open."
   }
  ],
  "findings": [
@@ -140,7 +160,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The two shelf lines on the slope are the ones W-05 shows as wrong",
@@ -163,6 +183,13 @@
       "ledge-tbd88e",
       "ledge-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both lines are gone from the finished map, the east wall and the floor are unchanged, and the place now looks like the right half of the W-05 picture."
     }
    ]
   }
