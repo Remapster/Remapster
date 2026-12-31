@@ -1,0 +1,103 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "shaft",
+   "why": "the mine tunnel and the plank deck it leads to: one storey, all of it in one picture",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "names": [
+      "gb_yuka01"
+     ],
+     "why": "the black plane 40 yalms under the deck, the dark bottom of the shaft: a backdrop with no way down to it and none back"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      116.5,
+      241,
+      144.5,
+      251
+     ],
+     "h": [
+      -169.8,
+      -166.0
+     ],
+     "why": "flat bits of the tunnel's ceiling and its supports, 3 yalms and more over the track; they lift the cut and leave ceiling standing"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      161,
+      241.5,
+      193,
+      251
+     ],
+     "h": [
+      -173.2,
+      -169.8
+     ],
+     "why": "the same: ceiling and supports, F-8"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      207,
+      239,
+      245,
+      250.5
+     ],
+     "h": [
+      -176.0,
+      -173.1
+     ],
+     "why": "the same: ceiling, supports and the wire net under the ceiling, F-8 to H-8"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the tunnel's ceiling, and the upper halves of the rock columns with their scaffolds, which hang over the deck"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "gb_hako_big2",
+      "gb_hako_mid2",
+      "gb_hako_smal2",
+      "gb_k_bomb_01",
+      "gb_k_bomb_02"
+     ],
+     "why": "tops of crates and powder boxes on the deck, no floor (F-05)",
+     "h": [
+      -178.0,
+      -174.0
+     ]
+    },
+    {
+     "op": "drop",
+     "names": [
+      "gb_hako_big2",
+      "gb_hako_mid2",
+      "gb_hako_smal2",
+      "gb_k_bomb_01",
+      "gb_k_bomb_02"
+     ],
+     "why": "the same crates and boxes: they hide the planks people walk between them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "gb_yuka01"
+     ],
+     "why": "the black plane again: left in, it reads as a floor or a pit with a square rim, and wall lines are traced along its edges"
+    }
+   ]
+  }
+ ]
+}

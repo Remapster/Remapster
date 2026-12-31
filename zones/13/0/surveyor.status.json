@@ -1,0 +1,191 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (shaft 0.997; all floor 0.997); marked not floor, in none of these shares: 9609.6 m.u.² of reached floor: shaft.ops[0] 9427.6 (the black plane 40 yalms under the deck, the dark bottom of the shaft: a backdrop with no way down to it and none back); shaft.ops[1] 21.3 (flat bits of the tunnel's ceiling and its supports, 3 yalms and more over the track; they lift the cut and leave ceiling standing); shaft.ops[2] 48 (the same: ceiling and supports, F-8); shaft.ops[3] 40.8 (the same: ceiling, supports and the wire net under the ceiling, F-8 to H-8); shaft.ops[5] 71.9 (tops of crates and powder boxes on the deck, no floor (F-05)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d50a6d3b70ba19c985b35b87c5feab3a7709c2cb",
+    "frame.json": "b334178e35fcb0dd7d4d35fdb686598906bd2c02",
+    "walkable.geojson": "39ad6f2fee57d547cd6b5c51e8d7b502fb416933"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "black-plane",
+   "text": "The big rectangle of level 0 in walkable.geojson and walkable.floor-L0.png (px 860,873 to 1532,1095, height -220) is no floor. It is the flat black mesh gb_yuka01, 40 yalms under the deck, the dark bottom of the shaft. The trim drops it. Do not draw it, its edges, or a level below the deck: the deck is the floor there, and nothing people walk on lies under it, so none of its walls are dashed.",
+   "applies_to": {
+    "box": [
+     215,
+     218,
+     383,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "few-wall-lines",
+   "text": "The wall lines traced for this trim are nearly empty: 3 short lines, and none along the tunnel or the deck. No tracing setting I tried changed that in a useful way; the untrimmed map gives only a few short pieces along the tunnel's ceiling. The texture and height pictures are right. Take the tunnel's sides and the deck's edge from them and from walkable.geojson (level 0 west of px 860, level 1 east of it). The small quadrilateral line at px 1041,965 to 1067,988 is a metal plate lying on the planks: no wall.",
+   "applies_to": {
+    "box": [
+     103,
+     225,
+     384,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rope-across-deck",
+   "text": "At px x 1294, from y 964 to 1004, three posts with a rope stand across the deck (mesh _gb_boss10), and the data has a wall 3.9 yalms high there. The deck behind, round the rock column to px x 1532, is out of reach by the data (521 square yalms). It is real planking at the same height and shows in the trim, so F-03 seems to hold: draw it, with paler lines.",
+   "applies_to": {
+    "box": [
+     322,
+     225,
+     384,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-column",
+   "text": "The deck goes round a rock column (middle about px 1416,984). The trim cuts the column 3 yalms over the deck, so it shows as a ring of rock with an empty middle: that middle is the cut, solid rock in the game, no hole. The planks do not close round it: there is a gap in the south-west, about px 1376 to 1400, y 1010 to 1050.",
+   "applies_to": {
+    "box": [
+     333,
+     225,
+     376,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "other-columns",
+   "text": "The other round shapes north, south and east of the deck are free rock columns, cut open or seen from above, some with broken scaffolds round them. They stand in the shaft beside the deck. The data has no floor on them.",
+   "applies_to": {
+    "box": [
+     247,
+     166,
+     436,
+     358
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wire-gratings",
+   "text": "The dark, dotted rectangles in the deck round the column are wire gratings laid in the planks: floor, no holes, also where walkable.geojson leaves a hole for one.",
+   "applies_to": {
+    "box": [
+     330,
+     225,
+     384,
+     262
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-past-exit",
+   "text": "The exit to Newton Movalpolos (z0d2) lies at px 869,984, in the middle of the tunnel and not at its end. West of it the tunnel goes on for about 455 px to px x 412, where the data ends in an open mouth. The trim shows all of it, as the data has floor there and counts it as reached. How much of it to draw as the way past the exit (E-02) is not decided here.",
+   "applies_to": {
+    "box": [
+     103,
+     238,
+     218,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-end",
+   "text": "The deck ends at px x 1532 with a straight edge over the shaft. No exit or passage is in the data there, and nothing stands beyond it.",
+   "applies_to": {
+    "box": [
+     376,
+     238,
+     384,
+     256
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map to compare with. Removed: the tunnel's ceiling with the upper parts of its supports, the upper halves of the rock columns with their scaffolds and the rocks hanging from above, the crates and powder boxes on the deck, and the black plane. Each hides floor, or, the plane, is none.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d50a6d3b70ba19c985b35b87c5feab3a7709c2cb",
+    "frame.json": "b334178e35fcb0dd7d4d35fdb686598906bd2c02",
+    "walkable.geojson": "39ad6f2fee57d547cd6b5c51e8d7b502fb416933"
+   },
+   "outputs": {
+    "trim.json": "738958cc3fa1fad183e80bdb8a476ea53d129e2d"
+   }
+  }
+ ]
+}
