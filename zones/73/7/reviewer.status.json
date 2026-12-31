@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -208,7 +208,34 @@
    "new_remarks": [
     "decorator:platform-stencil"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "1de74635eddc56cc94593a1860b176afe56cb627",
+      "drawing.svg": "0f6641f143f8cb25c33e81a104aeeb4fe325fb7a",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "e5ea799c1955215444c773d9e11f805c2b13f8e4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-7/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two small gaps look like a way from the ramp onto the ring"
+      }
+     ],
+     "remarks": {
+      "cartographer:lower-end-unreached": "769e18b49a85",
+      "decorator:no-arrow-north-hall": "85ea55fed17f",
+      "decorator:platform-stencil": "4d495319ae7a"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -217,7 +244,45 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:lower-end-unreached",
+     "decorator:no-arrow-north-hall",
+     "decorator:platform-stencil"
+    ],
+    "remarks": {
+     "cartographer:lower-end-unreached": "769e18b49a85",
+     "decorator:no-arrow-north-hall": "85ea55fed17f",
+     "decorator:platform-stencil": "4d495319ae7a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3b2633491e3ef495a960c1b892ea0c11c60430fa",
+      "frame.json": "b68895c17ede93c5cd626cf7a90ba584b4619518",
+      "walkable.geojson": "b1ef432f24b07847c434e789afc2fe0518ffb835"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "d47e047eb41d5e23e15bb1cc23ec7473282b4e22",
+      "edges.geojson": "2862dac0b47f6991325d71d49050ba94e76fc7bd",
+      "features.geojson": "3b2633491e3ef495a960c1b892ea0c11c60430fa",
+      "frame.json": "b68895c17ede93c5cd626cf7a90ba584b4619518",
+      "trim.json": "55fd16ff296ad7ad1ffaa21af4d515fab9888f49",
+      "walkable.geojson": "b1ef432f24b07847c434e789afc2fe0518ffb835"
+     },
+     "decorator": {
+      "decorator.feedback.json": "57f44dd655d7d9893c54ff4e3032ec604f0f6cfa",
+      "drawing.svg": "0f6641f143f8cb25c33e81a104aeeb4fe325fb7a",
+      "edges.geojson": "2862dac0b47f6991325d71d49050ba94e76fc7bd",
+      "features.geojson": "3b2633491e3ef495a960c1b892ea0c11c60430fa",
+      "frame.json": "b68895c17ede93c5cd626cf7a90ba584b4619518",
+      "trim.json": "55fd16ff296ad7ad1ffaa21af4d515fab9888f49",
+      "walkable.geojson": "b1ef432f24b07847c434e789afc2fe0518ffb835"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -270,6 +335,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #803; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
