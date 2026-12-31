@@ -68,6 +68,32 @@
     "H-9": "south wing: rooms, alcoves and door gaps clean, both mouths to the hall open"
    },
    "summary": "The map has what the ticket asks for: built walls that join, light laid floor, the open shaft filled as a pit with its bridge and ring kept as floor, stairs in the passage, an exit that fades out, and the lift named Elevator. The way from Beaucedine through the east, south, west and north wings to the bridge and the lift is open. Only one very faint tone patch is new."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T06:30Z",
+   "reviewed": {
+    "decor.svg": "d7d9d63edc903fffa5e36ab2d3a979b9708215f9",
+    "drawing.svg": "313cd67a28f28255a182804e4ea721b214954223",
+    "labels.json": "3d6712c5fa8b7c32a2d6fd5e2adb787baeca8555",
+    "map.svg": "cbb8cb95747274952daa50e9bc5ba389a01c8d9f"
+   },
+   "coverage": {
+    "H-7": "all four bars and arrows of the north wing are there: north, east, south, south; bars fill the gaps; walls clean; the two faint tone patches of F004 are still there",
+    "I-7": "passage and its corner are clean, open into the east wing at (1120, 966), which has no door and no bar",
+    "H-8": "pit, ledges, bridge and ring as before; the arrows out of the wings end on their ledges, clear of the pit's line; the Elevator leader crosses the ring, a ledge and a wall point, accepted as before: the name does not fit in the hall",
+    "I-8": "all four bars and arrows of the east wing: east, south, west, west out to the ledge; walls clean",
+    "G-8": "all four bars and arrows of the west wing: west, north, east, east out to the ledge; (954, 1056) is open with no bar, as asked; walls clean",
+    "H-9": "all four bars and arrows of the south wing: south, west, north, north out to the ledge; (1056, 1094) is open with no bar, as asked; walls clean",
+    "J-7": "passage walls straight, first flight of stairs thin and faint, the landing after it plain; clean",
+    "K-7": "second flight, then floor and walls fade out at the exit; the arrow starts past the fade and points to Beaucedine Glacier; clean"
+   },
+   "remarks": {
+    "decorator:one-way-stone-doors": "followed: all 16 bars and arrows in map.svg have the places, sizes and turns the remark gives (compared by script); the four first doorways have none and the walls keep their gaps",
+    "reviewer:one-way-stone-doors": "checked: all 16 are there, each arrow points the way named, and each bar is 3 px thick like the wall and meets both wall ends without a gap; not raised"
+   },
+   "summary": "The map has the 16 one-way doors the ticket asks for: each has its red bar in the gap of the wall and a small red arrow the way the remark names. With them the map shows the one way from Beaucedine through the east, south, west and north wings to the bridge and the Elevator. Walls, pit, passage and labels are right; only the very faint tone patches of F004 are left."
   }
  ],
  "findings": [
@@ -259,6 +285,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still there: at (975, 945) and (1072, 945) the floor is (240, 216, 162), against (241, 218, 164) in the rest of both rooms. Hardly visible, and low."
     }
    ]
   }
