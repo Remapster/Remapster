@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "cdaa903a6b4776dba6ce630acbed085730460b2d",
+      "drawing.svg": "35d0fac93aa0e365376dcd44ae688cf96fe3dccb",
+      "labels.json": "18227b63dd00aff5b5f81aff7aaa07e12e23c8d2",
+      "map.svg": "76d27b6b28fef0de4fb427be1fd47d6c8e46e58c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-10/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The opening south of the shrine is drawn as plain floor"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-10/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Five large half-round pillars are missing from the south room's wall"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
