@@ -61,6 +61,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "97c4632ad381f5f2de02449cb50728ce18f05cb3",
+    "drawing.svg": "580a8bfbbe2ab193ecc95b90964b5e1f7008fdac",
+    "edges.geojson": "c0331d77770b36fccafcf21c2b67c93e5004b1fc",
+    "features.geojson": "02489d3e5420041f7010a35d06aeb4be24d0a04b",
+    "frame.json": "f8985d6f9bb6d90148ac91f70b6345260ba50837",
+    "trim.json": "c501ce65b9b5397a19af8d42fd610cafe1a70495",
+    "walkable.geojson": "70e66d2bc4ca671171b5145edf409285f00127d7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -96,16 +115,16 @@
    "at": "2026-12-31"
   },
   {
-   "id": "teleport-names",
+   "id": "platform-names",
    "applies_to": {
     "box": [
-     790,
-     790,
-     1330,
-     1260
+     676,
+     706,
+     1528,
+     1344
     ]
    },
-   "text": "To decide: the three warp platforms have no name beside them. The brief lists three ways to Lower Delkfutt's Tower (184) at (657, 636), (1509, 971) and (654, 1452), one of them marked 'Teleport to'. All three points lie off the floor, set by hand and not exact, and mapgen placed no teleport label. They probably belong to the northwest, east and southwest platforms, as each lies outward from one, but no data here says so. I left the names out (E-04). If they are the teleports, N-02 asks for Lower Delkfutt's Tower, type door, beside each platform.",
+   "text": "The remark platform-names asks for Lower Delkfutt's Tower beside each of the three platforms, so the name stands there three times, type door, without arrows. It does not fit in the halls: each stands just outside on two lines, with a leader whose dot is in the middle of the platform. Each leader crosses the platform's edge and the hall's wall, no more. The points of the brief's exits table lie off the floor and are not used.",
    "for": [
     "reviewer"
    ],
@@ -181,6 +200,24 @@
    "outputs": {
     "decor.svg": "3a2ea5d6bc7c4302f16e37fbf36a4dd79882a628",
     "labels.json": "d72f155d03ff6e833b64e36e45cf0721e73f698d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "97c4632ad381f5f2de02449cb50728ce18f05cb3",
+    "drawing.svg": "580a8bfbbe2ab193ecc95b90964b5e1f7008fdac",
+    "edges.geojson": "c0331d77770b36fccafcf21c2b67c93e5004b1fc",
+    "features.geojson": "02489d3e5420041f7010a35d06aeb4be24d0a04b",
+    "frame.json": "f8985d6f9bb6d90148ac91f70b6345260ba50837",
+    "trim.json": "c501ce65b9b5397a19af8d42fd610cafe1a70495",
+    "walkable.geojson": "70e66d2bc4ca671171b5145edf409285f00127d7"
+   },
+   "outputs": {
+    "decor.svg": "3a2ea5d6bc7c4302f16e37fbf36a4dd79882a628",
+    "labels.json": "2c5dcbf34f10a4d0c4fb8808b8480f3b1e3b7fc8"
    }
   }
  ]

@@ -1,25 +1,103 @@
 {
-  "labels": [
-    {
-      "anchor": {
-        "map": [
-          1024,
-          422
-        ]
-      },
-      "id": "floor-name",
-      "label": {
-        "align": "center",
-        "offset": [
-          0,
-          0
-        ],
-        "text": "Fourth Floor",
-        "valign": "middle"
-      },
-      "note": "gamemap: printed at (1024, 422), under the title as ~Fourth Floor~; without the tildes, as on 157/5 and 157/7",
-      "type": "place"
-    }
-  ],
-  "units": "px"
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     1024,
+     422
+    ]
+   },
+   "id": "floor-name",
+   "label": {
+    "align": "center",
+    "offset": [
+     0,
+     0
+    ],
+    "text": "Fourth Floor",
+    "valign": "middle"
+   },
+   "note": "gamemap: printed at (1024, 422), under the title as ~Fourth Floor~; without the tildes, as on 157/5 and 157/7",
+   "type": "place"
+  },
+  {
+   "id": "platform.nw",
+   "type": "door",
+   "anchor": {
+    "map": [
+     853,
+     811
+    ]
+   },
+   "label": {
+    "text": "Lower\nDelkfutt's Tower",
+    "offset": [
+     7,
+     -75
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "attach": "bottom",
+    "start": "dot"
+   },
+   "note": "feedback: platform-names, the teleport on this platform. The name is too long for the hall beside the platform, so it stands above the hall with a leader, on two lines"
+  },
+  {
+   "id": "platform.e",
+   "type": "door",
+   "anchor": {
+    "map": [
+     1301,
+     1045
+    ]
+   },
+   "label": {
+    "text": "Lower\nDelkfutt's Tower",
+    "offset": [
+     56,
+     0
+    ],
+    "align": "left",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "attach": "left",
+    "start": "dot"
+   },
+   "note": "feedback: platform-names, the teleport on this platform. The name is too long for the hall beside the platform, so it stands right of the hall with a leader, on two lines"
+  },
+  {
+   "id": "platform.sw",
+   "type": "door",
+   "anchor": {
+    "map": [
+     811,
+     1237
+    ]
+   },
+   "label": {
+    "text": "Lower\nDelkfutt's Tower",
+    "offset": [
+     -46,
+     73
+    ],
+    "align": "center",
+    "valign": "middle"
+   },
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "attach": "top",
+    "start": "dot"
+   },
+   "note": "feedback: platform-names, the teleport on this platform. The name is too long for the hall beside the platform, so it stands below the hall with a leader, on two lines"
+  }
+ ],
+ "units": "px"
 }

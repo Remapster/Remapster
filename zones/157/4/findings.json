@@ -123,6 +123,47 @@
     "cartographer:east-room-barrier": "followed"
    },
    "summary": "The three lattice walls the feedback asks for are drawn, each from wall to wall with floor on both sides, and every hall can still be reached. Halls, corridors, platforms and the winding stair, now open at its top, are clean. One question goes to the data: the three platforms are probably the teleports to Lower Delkfutt's Tower and have no name."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T22:38Z",
+   "reviewed": {
+    "decor.svg": "3a2ea5d6bc7c4302f16e37fbf36a4dd79882a628",
+    "drawing.svg": "580a8bfbbe2ab193ecc95b90964b5e1f7008fdac",
+    "labels.json": "2c5dcbf34f10a4d0c4fb8808b8480f3b1e3b7fc8",
+    "map.svg": "e19b055da30636064f3aeb8155e3964cfbee6a30"
+   },
+   "coverage": {
+    "F-6": "hall wall runs unbroken, the platform's steps open southwest; the first letters of the new name stand clear above the wall",
+    "G-6": "Lower Delkfutt's Tower above the hall, small and pale; its leader crosses the hall wall and the platform's edge and its dot sits in the middle of the platform",
+    "F-7": "hall opens into the corridor southwest, both corridor walls join the hall, way free",
+    "G-7": "wall-1 still closes the corridor from wall to wall, floor on both sides, no door symbol; hall wall clean",
+    "H-6": "north hall round and closed, open south into its corridor; the marked arrival point lies on plain floor",
+    "I-6": "outer wall of the stair hall whole, treads fan evenly between ring and outer wall",
+    "H-7": "T-junction below the north hall, all corners meet, three ways open",
+    "I-7": "corridor bend clean on both sides; stair treads reach both rims without crossing them",
+    "J-6": "top of the winding stair stays open at y 832 without a line; treads run up to it",
+    "J-7": "dashed arc shows the stair going on to 157/5; low floor plain, foot of the stair and the corridor south both open. The drop drops reports at (1252, 820) is this open top, as the dungeon page asks",
+    "F-8": "corridor turns east with both walls joined, way free",
+    "G-8": "junction with the long corridor open on all three sides, corners meet",
+    "F-9": "north edge of the southwest hall closed, soft shadow only at the platform's foot",
+    "G-9": "corridor enters the southwest hall by its diagonal mouth, open; walls join",
+    "I-8": "junction west of the east hall, all three ways open, corners meet",
+    "J-8": "platform whole with steps northwest; the new leader leaves its middle eastward and crosses the platform's edge and the hall wall only; all three mouths of the hall open",
+    "I-9": "corridor comes down into the cross corridor, ways open on three sides",
+    "J-9": "wall-3 still closes the corridor under the hall from wall to wall with floor on both sides; the junction below is open",
+    "F-10": "platform whole, steps northeast; the new name stands below the hall, its leader runs from the middle of the platform across the platform's edge and the hall wall only",
+    "G-10": "southeast mouth of the hall open into the corridor, walls join; the end of the name keeps clear of the corridor wall",
+    "H-9": "wall-2 still closes the corridor just east of its bend from wall to wall, floor on both sides, no door symbol",
+    "H-10": "south hall with its three mouths open, all walls join",
+    "I-10": "straight corridor to the south hall, both walls whole",
+    "J-10": "corridor bend clean, both walls joined, way open"
+   },
+   "remarks": {
+    "decorator:platform-names": "followed"
+   },
+   "summary": "The three platforms now carry the name Lower Delkfutt's Tower, small and pale, each with a leader to the middle of its platform and no arrow. The three lattice walls, the halls, corridors, platforms and the winding stair are as the feedback asks, and every hall can be reached. No faults found."
   }
  ],
  "findings": [
@@ -244,7 +285,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The three platforms have no teleport name",
@@ -256,6 +297,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "platform-names confirms the three teleports, and Lower Delkfutt's Tower now stands beside each platform in type door, with a leader whose dot lies in the middle of the platform: G-6, J-8 and F-10"
     }
    ]
   }
