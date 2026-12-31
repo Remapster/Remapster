@@ -1,0 +1,53 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "pinnacle",
+   "why": "the ice tunnel and the open way up to the pinnacle",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock roof over the tunnel"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      367.6,
+      275.7,
+      375.8,
+      287.5
+     ],
+     "h": [
+      43.95,
+      45.65
+     ],
+     "why": "top of an ice shelf with icicles under the roof, 7 to 8 yalm over the tunnel floor, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      357.5,
+      254.1,
+      363.0,
+      261.4
+     ],
+     "h": [
+      40.55,
+      41.25
+     ],
+     "why": "top of a small ice shelf with icicles, 5 yalm over the tunnel floor, no way up"
+    }
+   ],
+   "tracing": {
+    "city_deepest_line_yalm": 20,
+    "waist_yalm": 0.5
+   }
+  }
+ ]
+}
