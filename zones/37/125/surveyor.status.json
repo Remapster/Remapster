@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (main 0.996, under 0.998; all floor 0.996); marked not floor, in none of these shares: 1027.9 m.u.² of reached floor: main.ops[1] 418.1 (tops of wall windows, lamps and pillars and the thin beams under the ceilings: ornament 1.5 yalm and more over the highest walked floor (6.6)); main.ops[2] 285.8 (unseen plate across the open shaft under the west portal: nothing is drawn at its height, the first thing below is the dark backdrop at -11 to -13); main.ops[3] 323.9 (unseen plate across the open shaft under the east portal: nothing is drawn at its height, the first thing below is the dark backdrop at -27 to -29); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "121c576fc3d537d23d5442163c76bd54f683d4c8",
+    "frame.json": "202e1a23b9653a924e4ceb2542eb29bbb7fca58a",
+    "walkable.geojson": "5fa26a958693aa9318cb115e0b61e56a3eb07664"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "portal-walkway",
+   "text": "At both portals people walk on an unseen plate: between the two rails it climbs from the corridor to the ring and goes on as a disc inside the ring, height about 1 to 2.7 yalm. Nothing is drawn there, so the picture shows the dark shaft through it and the cover lists it under 'Floor no picture shows'. It is floor all the same: draw walkway and disc from walkable.geojson (level 1, pieces 3 and 4).",
+   "applies_to": {
+    "box": [
+     218,
+     385,
+     294,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "portal-shafts",
+   "text": "The dark ground round the portal rings is an open shaft. The data has an unseen plate across it (height -4 west, -20 east), with nothing drawn at that height and only a dark backdrop further down. The trim marks both plates as no floor, 610 square map units in all. The data calls the plates reached, but it knows no arrival point on this map and calls all its floor doubtful. If an editor holds the shaft bottoms for floor, remove the two notfloor operations and give them a trim.",
+   "applies_to": {
+    "box": [
+     218,
+     385,
+     294,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "portal-wall-pieces",
+   "text": "The small closed wall lines round the two portals are pieces of the slanted shaft walls and struts, not rooms or rocks. Both portals have the same shape.",
+   "applies_to": {
+    "box": [
+     218,
+     384,
+     294,
+     410
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "under-trim",
+   "text": "The trim 'under' counts only in the west hall, the east hall and the two square halls: it shows the low floor that runs on under the balconies (height 6), under the corner ledges and under the upper walks of the square halls. What it shows elsewhere is the same floor as in 'main', partly cut open: take that from 'main'.",
+   "applies_to": {
+    "box": [
+     160,
+     224,
+     352,
+     316
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "balconies",
+   "text": "The rounded platforms at the inner side of the west and east halls are balconies at height 6 with their outer edge standing out over the hall floor (height 0). The wall below stands further in; 'under' shows it. The preview has both lines side by side: the outer one is the drop, the inner one is the covered wall.",
+   "applies_to": {
+    "box": [
+     174,
+     236,
+     338,
+     260
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stray-line",
+   "text": "The thin slanted line from the south-west corner hall to the west square hall follows no wall.",
+   "applies_to": {
+    "box": [
+     199,
+     304,
+     214,
+     313
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ceiling-parts",
+   "text": "Removed in both trims: ceilings, arches, and the beams between the pillars of the long middle hall (about height 12). No floor lies on them. The tops of windows, lamps, pillars and beams over height 8.2 are marked as no floor; the highest walked floor is at 6.6. There is no game map to compare with.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "121c576fc3d537d23d5442163c76bd54f683d4c8",
+    "frame.json": "202e1a23b9653a924e4ceb2542eb29bbb7fca58a",
+    "walkable.geojson": "5fa26a958693aa9318cb115e0b61e56a3eb07664"
+   },
+   "outputs": {
+    "trim.json": "675d139ca138170bca835a4e55c0318784b9fc9d"
+   }
+  }
+ ]
+}
