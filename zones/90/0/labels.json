@@ -219,6 +219,40 @@
       "note": "exits: Beadeaux [S] (rid:z2i4>z2k1); not on the game map; 10 px under its arrow, clear of the grid line y 1344",
       "style": "label.exit",
       "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1359.3,
+          1033.82
+        ]
+      },
+      "id": "teleport.maw_present_left:90",
+      "label": {
+        "align": "center",
+        "offset": [
+          -17,
+          -176
+        ],
+        "text": "Pashhow Marshlands [S]",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "auto",
+        "points": [
+          [
+            56,
+            -34
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "link": {
+        "zone": 90
+      },
+      "note": "exits.json: the zone that the maw present left here leads to; its line is led east of the name Luremarsh by hand",
+      "type": "door"
     }
   ],
   "units": "px"
