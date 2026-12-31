@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -144,7 +144,38 @@
    "new_remarks": [
     "decorator:falls-one-way"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "79dc1321ab20a4c2a0dbc620c492d860710d143c",
+      "drawing.svg": "e2b35da66700dca47af918697b1def1b69707cda",
+      "labels.json": "bee8c406538a5a94fdbbf76dc1f1ce1e46b6ea67",
+      "map.svg": "7cf7bfce99e46b04a09442b07c866203029be257"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "H-6/b1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The three falls have a red arrow but no ledge line"
+      }
+     ],
+     "remarks": {
+      "decorator:falls-one-way": "8231d21308dd"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -191,6 +222,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #925; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
