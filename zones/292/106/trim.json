@@ -1,0 +1,30 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the one floor of the map: the square ring of grass round the middle mound",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_bah*",
+      "_ba_hst_fl_h",
+      "_bamboo2_h",
+      "bamk*",
+      "_sasa*",
+      "_k0*",
+      "_kusa*"
+     ],
+     "why": "bamboo crowns, stems, bushes and grass over the edge of the floor and over the mound; plants only, the ground under them stays"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "42fee5de92104e5973ede034ccb85dcb7437841a",
+    "walkable.geojson": "db1193f5d96e4fc81811bd9931e727ad6133fdfc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wall-lines",
+   "text": "The wall lines give almost nothing here: 5 short pieces, on the gate posts and the leaning stone. Neither the outer rim nor the edge round the middle mound has a line. The ground runs on past both edges with no step (it rises or falls gently); the floor data ends there, about where the bamboo and bushes stand. No tracing setting tried (waist 0.3, reach 6, cliff drop 0.5) brings a line. Draw both rims from the edge of walkable.geojson: outer about x 118 to 395, y 122 to 390, inner about x 195 to 332, y 192 to 320 (map units). Its small teeth are steps of the data, not real shapes.",
+   "applies_to": {
+    "box": [
+     117,
+     121,
+     396,
+     391
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "plants-removed",
+   "text": "The arena trim removes every plant: bamboo crowns and stems, bushes, grass. The crowns hid about a fifth of the floor. In the game a dense bamboo wood stands outside the outer rim and all over the middle mound. The untrimmed picture shows it. There is no game map to say which plants to draw.",
+   "applies_to": {
+    "box": [
+     0,
+     64,
+     465,
+     448
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "middle-mound",
+   "text": "The middle mound rises to about 16 yalms over the floor. The data says nobody reaches it, so it is no target of the trim. It is raised ground nobody gets onto (F-05). Its slope is gentle at the foot, so it has no cliff.",
+   "applies_to": {
+    "box": [
+     195,
+     192,
+     332,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-gates",
+   "text": "The thin dark bars with two dots are stone gates (two posts and a beam), kept in the trim. Seven stand in a row west of the floor, x 24 to 127, y 247 to 263; the one at x 125 stands on its west edge. Five climb the mound from the west, x 205 to 247; three more stand on its top. A low bamboo fence closes the way up at x 203, y 250 to 263. The data has no exit at either row and the floor does not go on through them, so neither is an opening.",
+   "applies_to": {
+    "box": [
+     24,
+     241,
+     276,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "leaning-stone",
+   "text": "The grey block is a carved stone about 9 yalms high, leaning, on the east edge of the mound. It hides about 21 square map units of floor and stays, as a landmark. The notch and the hole in the floor data here are its foot. A second one like it lies west, out of reach, at x 74 to 89, y 235 to 246.",
+   "applies_to": {
+    "box": [
+     324,
+     231,
+     335,
+     243
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "42fee5de92104e5973ede034ccb85dcb7437841a",
+    "walkable.geojson": "db1193f5d96e4fc81811bd9931e727ad6133fdfc"
+   },
+   "outputs": {
+    "trim.json": "2fc1dc988cc4b728759610bb38389c17a038e220"
+   }
+  }
+ ]
+}
