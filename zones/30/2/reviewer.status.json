@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -324,7 +324,45 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #296",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "75fd60a1ba23ac28a699fd31c49fd6040851ebad",
+      "drawing.svg": "1504e86f953a74f4b00e7b44eac5cb1444810095",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "83f3459395d7541753efc2d1e3e76bc5618ec484"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "E-8/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The way to Monarch Linn has no name"
+      },
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "M-9/a1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The way to Misareaux Coast has no name"
+      }
+     ],
+     "remarks": {
+      "cartographer:central-land-unreached": "490f1dbcf849"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -394,6 +432,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #296; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 2 medium, sent back from the decorator"
   }
  ]
 }
