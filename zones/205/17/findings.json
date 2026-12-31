@@ -80,6 +80,25 @@
     "reviewer:west-hollow-pit": "kept to: no way in, ledge or arrow asked for at the hollow"
    },
    "summary": "One clear way leads from the Yuhtunga Jungle exit through the hall to the passage in the south-east, and both ends are open. The west hollow is now a closed pit like the three others, as the editors' feedback asks. The rock shelves in the corners of the east tunnel, up to 3 yalm high, have no ledge."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T07:27Z",
+   "reviewed": {
+    "decor.svg": "b3314d335426b19030232f5f2687d6988e3943ab",
+    "drawing.svg": "26a87e050ec95cb3b43eeb0d918444e6ef1c8731",
+    "labels.json": "2879fb0fe818b8780e7107e932070905a496ce77",
+    "map.svg": "1416772d62887a7cf33074d4e537cd960a4f008b"
+   },
+   "coverage": {
+    "J-9": "ledge-4 and ledge-5 lie on the shelf edges of the height map and leave the middle open; their free ends are where the shelf gets narrow or a slope leads up",
+    "K-9": "clear; the end of ledge-4 tapers out just at the cell's edge",
+    "I-10": "unchanged and clear, the way is open at door _5p2, which has no gate in the geometry",
+    "J-10": "ledge-3 and ledge-6 lie on the shelf edges, the middle is open; no red arrow is right, as a smooth slope leads up beside ledge-6",
+    "L-10": "walls whole, way open; the blotches of F002 are still there"
+   },
+   "summary": "The way from the Yuhtunga Jungle exit through the hall to the passage in the south-east is open and easy to follow. The wide rock shelves in the corners of the east tunnel now have their ledges, and the tunnel stays wide open between them. Only small blotches of tone near the passage are left."
   }
  ],
  "findings": [
@@ -98,7 +117,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The wide rock shelves in the corners of the east tunnel have no ledge",
@@ -123,6 +142,13 @@
       "ledge-5",
       "ledge-6"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-3 to ledge-6 follow the shelf edges in the height map. The free ends that lint names are meant: ledge-3 and ledge-4 end where the shelf is down to about 10 px, ledge-5 and ledge-6 beside a slope that I measured as smooth, from (1300,1147) to (1285,1135) and from (1250,1290) to (1275,1296)."
     }
    ]
   },
@@ -150,6 +176,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The map is unchanged here: the small spots of the other tone at about (1507,1281), (1525,1280) and (1533,1262) are still there. It is for compose and holds nothing up."
     }
    ]
   }
