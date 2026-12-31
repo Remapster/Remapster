@@ -79,6 +79,25 @@
     "decorator:platform-stencil": "followed"
    },
    "summary": "The map is right in shape and easy to follow, and all three remarks came through: no arrow at the low court, stairs from wall to wall, three platform stencils. The curved north wall is smooth now. One thing is missing: the way into Silver Sea Remnants, behind the south doorway, has no name."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T09:27Z",
+   "reviewed": {
+    "decor.svg": "f571a689d5ec08c9f26a446dd6795df30cc84d0a",
+    "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1",
+    "labels.json": "72b3160d93bdc53850b1c58415268aa6643d529f",
+    "map.svg": "b2c5942495e96de2ee3f347526b2184ae7231d7f"
+   },
+   "coverage": {
+    "G-8": "unchanged: west way and west chamber; the new name stands clear below the chamber",
+    "H-8": "unchanged: hall, four column bases, both side ways and the south way open",
+    "H-9": "the new name ends 10 px west of the south way's wall, level with the stairs, and plainly belongs to it; stairs and doorway as before",
+    "I-8": "unchanged: east way and middle chamber, their doorways open",
+    "I-9": "unchanged: west half of the east chamber"
+   },
+   "summary": "The map is right and complete. The way into Silver Sea Remnants south of the hall now has its name, small and pale beside it, and nothing else changed. No finding is left open."
   }
  ],
  "findings": [
@@ -580,7 +599,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The way into Silver Sea Remnants has no name",
@@ -602,6 +621,13 @@
      "changed": [
       "teleport-remnants"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the label teleport-remnants, type door, stands beside the south way from x 797 to 1004, without an arrow, clear of every wall and between two horizontal grid lines; map.name is unchanged. It is no duplicate of F002, which is about the width of the stairs at the same spot"
     }
    ]
   }

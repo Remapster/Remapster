@@ -1,6 +1,6 @@
-# Review r0, map 72/4 (Alzadaal Undersea Ruins), regeneration ticket #785
+# Review r1, map 72/4 (Alzadaal Undersea Ruins), regeneration ticket #785
 
-All ten cells were looked at. The three changed remarks are followed and nothing of them got lost. F003 (corners in the north wall) is fixed. F002 is accepted as it is now, since remark stairs-full-width replaces it. One new finding for the decorator (medium): the way into Silver Sea Remnants has no name.
+The way into Silver Sea Remnants now has its name (F010 fixed), and nothing else on the map changed. Nothing new, and no finding is open. The three changed remarks were followed already in r0. F010 is no duplicate of F002: one is about the missing name, the other about the width of the stairs at the same spot.
 
 ## Routes
 
@@ -8,7 +8,7 @@ The map has no zone line; people come and go by the teleporters, so the walk sta
 
 - West platform to the west chamber, H-7, H-8, G-8: open all the way, both doorways read as openings.
 - East platform to the middle chamber and on to the east chamber, H-7, H-8, I-8, J-8, I-9, J-9: open all the way.
-- Hall to the south way, H-8, H-9: the doorway and the stairs read well, but nothing says that this is the way into Silver Sea Remnants. Raised.
+- Hall to the south way, H-8, H-9: the doorway and the stairs read well, and the name beside them now says that this is the way into Silver Sea Remnants (F010, cleared up).
 - Hall to the low court, H-7: the ledge closes it from wall to wall, with no gap and no arrow. That is right by remark no-drop-low-hall and by the unseen wall in stops.geojson.
 
 ## What I am unsure of
