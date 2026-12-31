@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0d50310cd2c6cf9657ba42976c3fbddf1f77a9e3",
+    "features.geojson": "6fe8e1deb291a8f669912dc1e8ace03ce9194480",
+    "frame.json": "b7dbb003181da9e0151c2000065afee799c38ad4",
+    "trim.json": "7d59ccde41c4dd089c71011caf8d8575f5b74f21",
+    "walkable.geojson": "2368205ea9e1583a1dd0e7cd30535e06c79c6305"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -118,7 +135,7 @@
   },
   {
    "id": "teleporter-ring",
-   "text": "The way onto each ring, and the disc inside the ring, are floor in the data but nothing is drawn there in the game: the pictures show the shaft. They are drawn as an upper-level bridge and disc. What one sees is a ring, outer radius 25 px and inner about 19, round (896,1322) and (1152,1322), held by three arms with upright fins at north-west, north-east and south, and two rails from y 1229. The ring is a landmark for the decorator; the inner circle is not in the drawing.",
+   "text": "The way onto each ring, and the disc inside the ring, are floor in the data but nothing is drawn there in the game: the pictures show the shaft. They are drawn as an upper-level bridge and disc. What one sees is a ring, outer radius 25 px and inner about 19, round (896,1322) and (1152,1322), held by three arms with upright fins at north-west, north-east and south, and two rails from y 1229. The ring is a landmark for the decorator; the inner circle is not in the drawing. The three arms run on outward into the north-west, north-east and south piers.",
    "applies_to": {
     "box": [
      866,
@@ -137,17 +154,19 @@
   },
   {
    "id": "west-teleporter-reach",
-   "text": "reachable.geojson leaves out the outer floor of the west teleporter hall and has the same floor in the east, reached by a drop. Both halls have the same shape and the west gateway is open, so both are drawn alike, with full lines.",
+   "text": "Five piers cut the floor round each teleporter shaft into parts (F001). The north-west and north-east parts join the corridor and have full lines. The west, east, south-west and south-east parts have no way on foot in either hall. In the west hall reachable.geojson leaves out most of their floor; in the east hall it has them, but only by a drop and across the flat floor of the shaft, which is drawn as a pit. So by F-03 their own walls are paler (data-unreached), alike in both halls (T-07); their floor keeps its colour, and the edge of the pit keeps full strength. If people can drop from the ring onto these parts in the game, they count as reached and the lines should be full. svgq reach lists the four parts of each hall as islands: that is meant.",
    "applies_to": {
     "box": [
      820,
      1255,
-     972,
+     1228,
      1390
     ]
    },
+   "meant": true,
    "for": [
     "editor",
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -206,6 +225,21 @@
    },
    "outputs": {
     "drawing.svg": "dcd9293b8cd91407210f973f8a5bd9c60c67bd2e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0d50310cd2c6cf9657ba42976c3fbddf1f77a9e3",
+    "features.geojson": "6fe8e1deb291a8f669912dc1e8ace03ce9194480",
+    "frame.json": "b7dbb003181da9e0151c2000065afee799c38ad4",
+    "trim.json": "7d59ccde41c4dd089c71011caf8d8575f5b74f21",
+    "walkable.geojson": "2368205ea9e1583a1dd0e7cd30535e06c79c6305"
+   },
+   "outputs": {
+    "drawing.svg": "0219e82786a2f7da1714f3d016c80405bebb9821"
    }
   }
  ]
