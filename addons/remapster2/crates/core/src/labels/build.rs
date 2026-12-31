@@ -22,6 +22,9 @@ const FAINTEST: f32 = 0.75;
 
 const DOT: f32 = 1.8;
 
+/// How the id of the number at a sign begins, as `mg compose` writes it: `sign.exit.zone_line:z1p0.number`.
+const SIGN: &str = "sign.";
+
 /// About the room for what is drawn in the window of the full map.
 const OPENING: [f32; 2] = [1490.0, 820.0];
 const CLOSEST_OPENING: f32 = 4.0;
@@ -68,14 +71,18 @@ impl Labels {
         let mut labels: Vec<_> = data.labels.iter().filter(|l| !l.lines.is_empty()).collect();
         labels.sort_by_key(|l| (Reverse(exit_of(&l.id).is_some()), Reverse(l.priority)));
         let named = labels.iter().take_while(|l| exit_of(&l.id).is_some()).count();
+        // Their texts come after all names, as those matter more when the sheet is full.
+        let mut tips = Vec::new();
         for label in &labels[..named] {
             let leader = data.leaders.iter().find(|l| l.label == label.id);
             let e = exit_of(&label.id).expect("it is one of these");
+            // It is only a number, where many ways lead into one zone. A box on the map has the zone's name.
+            if label.id.starts_with(SIGN) {
+                tips.push((new.items.len(), leads_to(map, index, e, words)));
+            }
             new.label(label, leader, Some((exit(index, e), e)));
         }
         let bare = data.exits.iter().filter(|e| !labels.iter().any(|l| e.label.as_ref() == Some(&l.id)));
-        // Their texts come after all names, as those matter more when the sheet is full.
-        let mut tips = Vec::new();
         // Players look for the home points more than for anything beside them.
         let is_home = |m: &pack::Marker| m.kind.starts_with("homepoint");
         let markers = |new: &mut Self, tips: &mut Vec<_>, layer, home| {

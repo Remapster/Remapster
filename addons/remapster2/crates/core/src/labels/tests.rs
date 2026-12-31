@@ -333,6 +333,37 @@ fn the_exit_under_the_mouse_is_brighter_and_an_icon_says_where_it_leads() {
 }
 
 #[test]
+fn a_number_at_a_way_says_where_it_leads_and_a_name_does_not() {
+    let number = |id: &str, at| pack::Label {
+        lines: vec![pack::Line { text: "1".into(), x: at, y: 256.0, font_size: None }],
+        ..name(id, 6, [at, 256.0])
+    };
+    // Two ways to the same map have the same number.
+    let ids = ["sign.exit.zone_line:a.number", "sign.exit.zone_line:b.number", "exit.zone_line:c"];
+    let places = [200.0, 256.0, 312.0];
+    let labels = labels(&MapData {
+        labels: ids.into_iter().zip(places).map(|(id, at)| number(id, at)).collect(),
+        exits: ids.into_iter().zip(places).map(|(id, at)| way(Some(id), [at, 256.0], 2, Some(3))).collect(),
+        ..Default::default()
+    });
+    let there = |a: &&Art| matches!(a, Art::Text { text, .. } if text == "There");
+    assert_eq!(labels.art.iter().filter(there).count(), 1, "one picture for all of them");
+    let titles = [0, 1, 2].map(|n| {
+        // All of the plate that can be clicked, and nothing beside it.
+        let (without, buttons) = draw(&labels, 2.0, None);
+        let area = buttons[n].area;
+        let corner = [area.middle[0] - area.half[0] + 1.0, area.middle[1] - area.half[1] + 1.0];
+        let more = |mouse| draw(&labels, 2.0, Some(mouse)).0.vertices.len() - without.vertices.len();
+        assert_eq!(more([corner[0] - 3.0, corner[1]]), 0);
+        // The light on its plate and its text, and for a number the plate of the tooltip and its text.
+        let light = labels.items[n].sprites.len() * 6;
+        assert_eq!(more(corner) > light, n < 2, "{} and {light}", more(corner));
+        labels.at(&view(2.0), CLIP, corner).unwrap().title
+    });
+    assert_eq!(titles, ["There", "There", "1"]);
+}
+
+#[test]
 fn a_name_has_the_colour_that_the_map_gives_it() {
     for (colour, class) in [
         ("way_home", "way-home"),
