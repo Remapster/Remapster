@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -320,7 +320,40 @@
    "new_remarks": [
     "decorator:spiral-goes-on-up"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4a30506309063b2ad7ab18a098103eac7b811f59",
+      "drawing.svg": "74d12b0010088a44c82c19eee4f49b5167832352",
+      "labels.json": "dcc6b2901dc24ebbffe49f49b613e4e914e36c19",
+      "map.svg": "1de94b2f23661ea012198c4c041dc59531d5ac92"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way to The Celestial Nexus stops with a seam instead of fading"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "H-7/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The shadow round the north platform is nearly gone at its south side"
+      }
+     ],
+     "remarks": {
+      "decorator:spiral-goes-on-up": "2d377b276836"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -329,7 +362,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:spiral-goes-on-up"
+    ],
+    "remarks": {
+     "decorator:spiral-goes-on-up": "2d377b276836"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     },
+     "cartographer": {
+      "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     },
+     "decorator": {
+      "decorator.feedback.json": "10378738f0f18f914858968fdc48d90aba407c36",
+      "drawing.svg": "74d12b0010088a44c82c19eee4f49b5167832352",
+      "edges.geojson": "069d7e6f1ac05ab5f739942b048d3f63a15124ab",
+      "features.geojson": "edbced2c611d9ad2dc4a66e57f1ce7e9e1998a6c",
+      "frame.json": "a6f0eb3eb6bea0bbf43958931ef4223a09513f3c",
+      "trim.json": "6761730a5c306019cd951bda735d2b29b4617fc8",
+      "walkable.geojson": "c429ce9f55df933d22991e8bc6f4a738c1b26226"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -392,6 +458,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #908; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
