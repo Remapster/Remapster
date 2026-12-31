@@ -1,8 +1,8 @@
-# Report, 37/126, round r1
+# Report, 37/126, regeneration, round r0
 
-**This round.** F001 is fixed in both six-sided chambers. The slopes round the shaft are floor now, and the pit's line follows the brink. The two shoulders beside the rails join the corridor. The four slopes farther round have pale walls, because the lamp arms and pillars close the way to them. Nothing else changed.
+**This round.** Remark shut-gates is done. The west gate of the central hall (F-8) and its east gate (J-8) each have a built wall line straight across: wall-56 from (770,974) to (770,994), wall-57 from (1278,974) to (1278,994). In the 3D view, door leaves fill both openings, seen from either side, and one sees through both south doors. The floor on both sides is as it was. In the drawing every hall and corridor is still joined to the rest, the central hall by its two south doors. Nothing else changed, and there were no open findings.
 
-**The first round.** There were no remarks, no findings and no game map to compare with.
+**Earlier rounds.** The first drawing had no remarks, findings or game map to go by. The round after it fixed F001 in both six-sided chambers: the slopes round the shaft became floor, and the pit's line follows the brink. The four far slopes of each have pale walls, because the lamp arms and pillars close the way to them.
 
 **Drawn.** Twelve areas: north hall, two corner halls, west and east hall, central hall, two crossings with their south rooms, two south halls, two six-sided chambers. The place is mirrored about x = 1024, and halls of the same shape have the same drawing (T-07). All walls are built: the floor is laid stone.
 
