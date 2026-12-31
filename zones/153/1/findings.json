@@ -167,6 +167,39 @@
     "decorator:west-pool-mouth-edge": "followed"
    },
    "summary": "The map is easy to follow and agrees with the data, and all three new remarks and the change to floor-5 are in it. One thing misleads: the chamber in F-4 is drawn as part of an open loop, though root bars close both its mouths and nobody gets in. Beside that, scraps of floor lie on the west pool at the tunnel mouth."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T08:40Z",
+   "reviewed": {
+    "decor.svg": "7defca337bb4ecd5348d9d8b8817c6c4ba76f6a9",
+    "drawing.svg": "7364469c774fbc193b83ae71eab82cf67bafd802",
+    "labels.json": "1b82742a83db88c439944868b89b01fdd1fd6279",
+    "map.svg": "be9a24f8539160b3cf267f054703e6a0a2f76ca7"
+   },
+   "coverage": {
+    "A-4": "west cave closed by wall-1; unchanged, clean",
+    "B-4": "tunnel to the west hall open; wall-7 only changed at its far end; clean",
+    "A-5": "ledge-tbf4ff joined and tapering; clean",
+    "B-5": "twin platform with its ledge; clean",
+    "C-4": "tunnel opens into the hall, no line across; clean",
+    "D-4": "ledge-2 joined to wall-7, tapering in the west; clean",
+    "C-5": "ledge-t1a59f joined and tapering; clean",
+    "D-5": "island bank, tree and stream as before; clean",
+    "E-4": "the tunnel runs into the bars at wall-56, full lines up to them; clean",
+    "F-4": "wall-56 and wall-57 close both mouths, the chamber behind has pale lines and keeps its floor; F003 fixed",
+    "E-5": "stream crosses the hall to wall-53, light edge, no wall line in it; clean",
+    "F-5": "the south stub ends at wall-57, open to the hall; clean",
+    "D-6": "no scrap or spike left on the pool, one calm edge across the mouth, floor-9 joins without a seam; F004 fixed",
+    "E-6": "ledge-3 joined and tapering; clean",
+    "G-5": "wall-14 follows the hall's edge; clean",
+    "F-6": "wall-13 whole along the hall; clean",
+    "G-6": "side tunnel open between wall-14 and wall-51; clean",
+    "C-6": "wall-8 closes the hall's south-west; clean",
+    "D-7": "arrival from 153/2 open and fading, no seam at floor-9; clean"
+   },
+   "summary": "The map is complete and nothing is open. The chamber in F-4 now reads as shut and out of reach, the west pool is clean at the tunnel mouth, and the ways, exits and one-way drops can be followed without doubt."
   }
  ],
  "findings": [
@@ -287,7 +320,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The chamber behind the root bars is drawn as an open way",
@@ -316,6 +349,13 @@
       "wall-54",
       "wall-55"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-56 and wall-57 close both mouths from wall to wall at the bars, wall-12 and wall-54 between them are pale, the floor stays, and the tunnels outside keep full lines."
     }
    ]
   },
@@ -334,7 +374,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Scraps of floor-1 lie on the pool at the tunnel mouth",
@@ -357,6 +397,13 @@
       "floor-1",
       "floor-9"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 8 no scrap and no spike is left: the water reaches the wall west of the mouth, and floor-9 follows the edge line across it."
     }
    ]
   }
