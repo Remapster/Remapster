@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "93196a1da5411842be88cc94be520db85eb58a5e",
+    "features.geojson": "80eee38cef24760841072320e9ac8e9f4316f1b7",
+    "frame.json": "b0f5fa1ca9899b1f1f559c1b36f1d38dad8b1443",
+    "trim.json": "95e7e3d94a6c910524b41490eff2a03da7390d02",
+    "walkable.geojson": "326a9663203301dcf28ae3edbdcacf447f5853ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -228,6 +245,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "tone",
+   "text": "The main floor of the tone is set to -2, 1.5 yalm under the hall, on purpose (F006): the hall stays plain, and the stairs change tone in the west and south-west, not at the gate.",
+   "applies_to": {
+    "box": [
+     570,
+     823,
+     1385,
+     1682
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -244,6 +279,21 @@
    },
    "outputs": {
     "drawing.svg": "06316ed0687c6e3b935762ee9590dec9d8db2a3e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "93196a1da5411842be88cc94be520db85eb58a5e",
+    "features.geojson": "80eee38cef24760841072320e9ac8e9f4316f1b7",
+    "frame.json": "b0f5fa1ca9899b1f1f559c1b36f1d38dad8b1443",
+    "trim.json": "95e7e3d94a6c910524b41490eff2a03da7390d02",
+    "walkable.geojson": "326a9663203301dcf28ae3edbdcacf447f5853ba"
+   },
+   "outputs": {
+    "drawing.svg": "b213b43ddfe8c03914911932eca4f65d03c77cf6"
    }
   }
  ]

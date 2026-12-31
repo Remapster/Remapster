@@ -18,5 +18,8 @@ First drawing. There was no feedback and there are no findings. The zone has no 
 - The north room is drawn as street, because the only way from the hall to the stairs up leads through it (R-01). The brief lists it as a room (426).
 - The root's foot is a closed outline with bare paper inside. If the decorator draws the root as a landmark, the outline may be too much.
 - `reach` misses floor at (1374, 1438). That door box lies at height -8.4, on the Basement's stairs, not on this map.
-- The height tone is compose's own; the stairs climb 21 yalms but take only two shades.
 - At about (1296, 1452) compose's fade at the way up lightens about 5 px of the hall wall. The drawing has the wall whole.
+
+## Round r1
+- F006, fixed: the height tone is set to lowest -92, main -2, highest 28. The stairs up now go through three tones, and the change no longer falls at the gate. More shades are not possible: `mg tone` wants 30 yalm above the main floor and four steps.
+- The pieces of the stairs' floor now meet at the walls of the way in (x 976 and 1072), so that the part over the gate has the right tone. No wall or ledge changed.
