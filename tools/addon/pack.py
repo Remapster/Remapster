@@ -150,12 +150,17 @@ def check_theme(atlas, m, home):
         raise Stop(f'{m.key}: the theme of its zone is {theme}, but {home.key} is drawn in the colours of {drawn}: run `mg compose {home.key}`')
 
 
+def leads_away(label):
+    """Whether a name of labels.json is that of a way out, not of a place. That of a conflux or a teleporter often has no link, only its id says it."""
+    return bool(label.get('link')) or label['id'].startswith('teleport.')
+
+
 def without_exits(m, svg, composed):
     """(svg, composed) of a drawing for a zone that has its own exits (Atlas.has_own): without the exits of the zone it was drawn in, their names
     and their arrows. The names of places stay."""
     if signs_of(m):
         raise Stop(f'{m.key}: has signs with numbers at its ways out, so its drawing cannot show the exits of another zone')
-    ways = {a['id'] for a in m.read('labels.json')['labels'] if a.get('link')}
+    ways = {a['id'] for a in m.read('labels.json')['labels'] if leads_away(a)}
     gone = {a['id'] for a in composed['labels'] if a['id'].removeprefix('agent:') in ways or a['class'].startswith('rm-mt-exit')}
     keep = lambda key, field: [a for a in composed[key] if a[field] not in gone]
     return WAY_OUT.sub('', svg), {**composed, 'labels': keep('labels', 'id'), 'leaders': keep('leaders', 'label')}
@@ -167,7 +172,7 @@ def map_data(atlas, m, svg, composed, kinds):
     if committed['units'] != 'px':
         raise Stop(f'{m.key}: labels.json is in {committed["units"]}, not px')
     if m.home:              # the exits of the zone it was drawn in, see without_exits
-        committed['labels'] = [a for a in committed['labels'] if not a.get('link')]
+        committed['labels'] = [a for a in committed['labels'] if not leads_away(a)]
     ids, signs = {a['id'] for a in committed['labels']}, signs_of(m)
     numbers = {f'sign.{i}.number': i for i in signs}
     shown, labels, strange = {}, [], 0
