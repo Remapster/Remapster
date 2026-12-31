@@ -1,6 +1,6 @@
 alternate 84/0 of 105/0, layout 1
 drawing.svg   from 80c86a0b631bf105360fa668f4bf9a88cdf09078 gives 7598fcb15787e7b6bea46b90b050d76c8cafd7c2
-decor.svg     from 7febb3baf51ec040f0e93dfc5fa33ce3a2716892 gives 8221c0f571cc4fe27eb1fca64772d95036a5d4bf
+decor.svg     from 7febb3baf51ec040f0e93dfc5fa33ce3a2716892 gives 0c635c46b9125daee316f8eca4a3b31ef5ffea9b
 labels.json   from d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae
 --- 105/0/drawing.svg
 +++ 84/0/drawing.svg
@@ -693,15 +693,15 @@ labels.json   from d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae
  <use id="hill.12" data-layer="decorations" height="32.3" href="#rm-hill" width="34.2" x="1266.9" y="1099.6"/>
  <use id="hill.13" data-layer="decorations" height="34" href="#rm-hill" width="36" x="1233" y="1106"/>
 -<use id="tree.1" data-layer="decorations" height="66" href="#rm-tree-bare-1" width="40.5" x="772.6" y="607.7"/>
-+<use id="tree.1" data-layer="decorations" height="56.2" href="#rm-tree" width="47.5" x="822.2" y="638"/>
++<use id="tree.1" data-layer="decorations" height="61.5" href="#rm-tree-bare-1" width="37.7" x="829" y="632.1"/>
  <use id="tree.2" data-layer="decorations" height="59.9" href="#rm-tree-bare-2" width="36.8" x="894.7" y="618.3" transform="translate(1824,0) scale(-1,1)"/>
 -<use id="tree.3" data-layer="decorations" height="60.4" href="#rm-tree-bare-2" width="37.1" x="711.5" y="687.7"/>
-+<use id="tree.3" data-layer="decorations" height="47.8" href="#rm-tree" width="40.5" x="692.8" y="686"/>
++<use id="tree.3" data-layer="decorations" height="59.9" href="#rm-tree-bare-2" width="36.8" x="695.7" y="674.2"/>
  <use id="tree.4" data-layer="decorations" height="66" href="#rm-tree-bare-1" width="40.5" x="802.6" y="893.8" transform="translate(1644,0) scale(-1,1)"/>
  <use id="tree.5" data-layer="decorations" height="59.9" href="#rm-tree-bare-2" width="36.8" x="744.7" y="899.3"/>
  <use id="tree.6" data-layer="decorations" height="60.4" href="#rm-tree-bare-2" width="37.1" x="1029.5" y="733.7" transform="translate(2094,0) scale(-1,1)"/>
 -<use id="tree.7" data-layer="decorations" height="66" href="#rm-tree-bare-1" width="40.5" x="1196.6" y="759.7"/>
-+<use id="tree.7" data-layer="decorations" height="56.2" href="#rm-tree" width="47.5" x="1195.2" y="766"/>
++<use id="tree.7" data-layer="decorations" height="61.6" href="#rm-tree-bare-2" width="37.8" x="1201.2" y="760.6"/>
  <use id="tree.8" data-layer="decorations" height="59.9" href="#rm-tree-bare-2" width="36.8" x="1273.7" y="811.2" transform="translate(2582,0) scale(-1,1)"/>
  <use id="tree.9" data-layer="decorations" height="69" href="#rm-tree-bare-1" width="42.3" x="975.7" y="827.8"/>
  <use id="tree.10" data-layer="decorations" height="59.9" href="#rm-tree-bare-2" width="36.8" x="1026.7" y="877.2" transform="translate(2088,0) scale(-1,1)"/>
@@ -714,19 +714,11 @@ labels.json   from d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae
  <path id="arbor.trunk" data-layer="landmarks" class="rm-f-ink_deco" d="
  M555,686
  L567,681
-@@ -391,7 +375,22 @@ <path id="arbor.branches" data-layer="landmarks" class="rm-s-decoration" d="
+@@ -391,7 +375,14 @@ <path id="arbor.branches" data-layer="landmarks" class="rm-s-decoration" d="
  M588,664
  L594,673
  "/>
 -<use id="banner" data-layer="decorations" height="386" href="#rm-banner-jeuno" width="440" x="88" y="1219"/>
-+<path id="arrow.z2cc.shaft" data-layer="decorations" class="rm-s-leader" d="M995,957 L986.5,965.5"/>
-+<path id="arrow.z2cc.head" data-layer="decorations" class="rm-f-label" d="
-+M976.6,975.4
-+L986.2,955.2
-+L987.2,964.8
-+L996.8,965.8
-+Z
-+"/>
 +<path id="arrow.z2c8.shaft" data-layer="decorations" class="rm-s-leader" d="M1187,1449 L1173,1443.3"/>
 +<path id="arrow.z2c8.head" data-layer="decorations" class="rm-f-label" d="
 +M1160,1438
@@ -738,7 +730,7 @@ labels.json   from d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae
  </g>
  <g id="island" data-name="Island">
  </g>
-@@ -414,20 +413,6 @@ <path id="gatehouse.bolieevre.east" data-layer="landmarks" class="rm-f-paper rm-
+@@ -414,20 +405,6 @@ <path id="gatehouse.bolieevre.east" data-layer="landmarks" class="rm-f-paper rm-
  "/>
  </g>
  <g id="jeuno-road" data-name="Jeuno Road">
@@ -759,7 +751,7 @@ labels.json   from d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae
  </g>
  <g id="beaucedine-tunnel" data-name="Beaucedine Tunnel">
  </g>
-@@ -442,6 +427,13 @@ <g id="ledges" data-name="Ledges">
+@@ -442,6 +419,13 @@ <g id="ledges" data-name="Ledges">
  <g id="ledges" data-name="Ledges">
  </g>
  <g id="ruins" data-name="Ruins">
@@ -773,7 +765,7 @@ labels.json   from d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae
  </g>
  <g id="coast" data-name="Coast">
  <path id="water.sea" data-layer="water" class="rm-f-water" fill-rule="evenodd" d="
-@@ -498,7 +490,10 @@ <path id="water.sea" data-layer="water" class="rm-f-water" fill-rule="evenodd" d
+@@ -498,7 +482,10 @@ <path id="water.sea" data-layer="water" class="rm-f-water" fill-rule="evenodd" d
  L1536,1010
  L1556,1024
  L1552,1043

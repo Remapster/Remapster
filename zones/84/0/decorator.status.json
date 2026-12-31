@@ -43,12 +43,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d3941ef1d9c4ad7a25ca90c85df1000ba4e0aa4c",
+    "drawing.svg": "7598fcb15787e7b6bea46b90b050d76c8cafd7c2",
+    "edges.geojson": "ab0f69cc824d18710086715f8449af52f8a21d80",
+    "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+    "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "2bb4dbe995f8ab02c14f479c438b04defb70b92e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "artisan-bridge-gone",
-   "text": "Row 2: the name Artisan Bridge, its two gatehouse blocks and the arrow to Upper Jeuno are taken out, though the game map still prints the name: the way is closed in this zone (E-11).",
    "applies_to": {
     "box": [
      1504,
@@ -57,6 +74,8 @@
      1215
     ]
    },
+   "id": "artisan-bridge-gone",
+   "text": "Row 2: the name Artisan Bridge, its two gatehouse blocks and the arrow to Upper Jeuno are taken out, though the game map still prints the name: the way is closed in this zone (E-11).",
    "for": [
     "reviewer"
    ],
@@ -65,8 +84,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "eldieme-labels",
-   "text": "Eleven exits lead out, eight of them (seven mounds and the island) to The Eldieme Necropolis [S], with six labels for these eight. z2cg and z2cc share one, z2c6 and z2c8 share one; z2cc and z2c8 point to theirs with a short arrow in decor.svg. z2ce is 167 px from z2cc and compose draws its label from exits.json, so it has its own, to the north. The long leaders of z2ci, z2ce and z2ca are there because no label fits on the downs. The leader of z2ca goes through the gate _2c4, so it crosses only one wall, and runs over the road there.",
    "applies_to": {
     "box": [
      360,
@@ -75,16 +92,52 @@
      1465
     ]
    },
+   "id": "necropolis-signs",
+   "text": "By the remark necropolis-hills the mounds' doors are the signs of the seven ways into The Eldieme Necropolis [S], with the island's exit as the eighth. The six exit labels of these eight ways stay in labels.json as they were, with their leaders, and are not to be shown on the finished map. The preview in this sandbox still draws them, without numbers over the doors and without the box, so the signs could not be checked here: look at them in the finished map. What svgq.py labels and leaders report about z2ci, z2ce, z2ca, z2cc, z2c6 and z2ck concerns only these labels. The small arrow at the far side of the mound in H-7 (z2cc) is out of decor.svg; the island's arrow (z2c8) stays.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "trees-moved",
-   "text": "Three trees of the original stood on or against the new walls and are moved clear of them: tree.1 from (792,672) to (846,692), between the two trees the game map draws there, tree.3 by (-16,-14), tree.7 by (3,-4). The rest stand as on the original.",
+   "id": "z2ci-leader-not-redrawn",
+   "applies_to": {
+    "box": [
+     700,
+     425,
+     835,
+     690
+    ]
+   },
+   "text": "The remark z2ci-leader-slanted asks for a slanted leader at the mound in F-5. The editors' later remark necropolis-hills says no leader and no name there, and that the exit labels stay as they are. An editor's remark goes before Bev's, so the leader is not redrawn. If the finished map does show this label, the slanted line is still wanted.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "j7-number-under-wall",
+   "applies_to": {
+    "box": [
+     1140,
+     795,
+     1195,
+     840
+    ]
+   },
+   "text": "Check the number over the door at (1160,835): the fort wall at y 799 runs only about 17 px above the top of the door, so a number of usual size may touch it. The door stands at its px by the remark necropolis-hills, so the decorator cannot make room.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      690,
@@ -93,16 +146,16 @@
      825
     ]
    },
+   "id": "trees-bare-feet",
+   "text": "By the remark trees-bare the last three leafy trees are bare now: tree.1 (F-5, 62 px), tree.3 (F-6, 60 px), tree.7 (J-6, 62 px). tree.3 and tree.7 keep their feet. The foot of tree.1 went 1 px east, to (847,692), to clear the end of the ramp wall at (827,650). These three stand a little off the original's places because of this zone's new fort walls.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "road-ends-at-fort",
-   "text": "Row 4: the road ends at about (1335,1037), before the new fort wall, as the texture shows. On the original it runs on to (1395,1070).",
    "applies_to": {
     "box": [
      1320,
@@ -111,6 +164,8 @@
      1080
     ]
    },
+   "id": "road-ends-at-fort",
+   "text": "Row 4: the road ends at about (1335,1037), before the new fort wall, as the texture shows. On the original it runs on to (1395,1070).",
    "for": [
     "reviewer"
    ],
@@ -119,8 +174,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "j7-tower-paper",
-   "text": "The closed fort in J-7 is filled with the paper colour, so that it does not read as floor. It has no name: neither the game map nor the data names it, only a marker for the campaign fort stands there.",
    "applies_to": {
     "box": [
      1256,
@@ -129,6 +182,8 @@
      953
     ]
    },
+   "id": "j7-tower-paper",
+   "text": "The closed fort in J-7 is filled with the paper colour, so that it does not read as floor. It has no name: neither the game map nor the data names it, only a marker for the campaign fort stands there.",
    "for": [
     "reviewer"
    ],
@@ -137,8 +192,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "sea-follows-coast",
-   "text": "The water follows the new coast line where the bridge began, x 1543 to 1554.",
    "applies_to": {
     "box": [
      1543,
@@ -147,6 +200,8 @@
      1102
     ]
    },
+   "id": "sea-follows-coast",
+   "text": "The water follows the new coast line where the bridge began, x 1543 to 1554.",
    "for": [
     "reviewer"
    ],
@@ -155,26 +210,24 @@
    "at": "2026-12-28"
   },
   {
-   "id": "coveffe-close",
-   "text": "Coveffe Barrows stands 0.7 px from the road and 1.2 px from the wall, as on the original, where nothing under it changed. Left as approved.",
    "applies_to": {
     "box": [
-     757,
-     963,
-     865,
-     1031
+     742,
+     961,
+     850,
+     1029
     ]
    },
+   "id": "coveffe-close",
+   "text": "Coveffe Barrows stands about 15 px further west by the remark necropolis-hills, already so on master, clear of the entrance at (874,1027). There its box touches the soft edge of the road, and is 0.8 px from the free wall wall-136 and about 2 px from the feet of tree.4 and tree.5. In the preview no letter touches a wall or a tree. Left where it is.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "small-ruins-left-out",
-   "text": "The bits of brick wall on some mounds, the bridges and stones of rows 10 to 18 and the ramps in F-5, F-6, K-8 and K-9 get no decor: the first are too small to draw, and the ramps show no steps.",
    "applies_to": {
     "box": [
      640,
@@ -183,6 +236,8 @@
      1300
     ]
    },
+   "id": "small-ruins-left-out",
+   "text": "The bits of brick wall on some mounds, the bridges and stones of rows 10 to 18 and the ramps in F-5, F-6, K-8 and K-9 get no decor: the first are too small to draw, and the ramps show no steps.",
    "for": [
     "reviewer"
    ],
@@ -241,6 +296,24 @@
    },
    "outputs": {
     "decor.svg": "8221c0f571cc4fe27eb1fca64772d95036a5d4bf",
+    "labels.json": "4ad9f312909583990a62fec40d19faa9c39baff7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d3941ef1d9c4ad7a25ca90c85df1000ba4e0aa4c",
+    "drawing.svg": "7598fcb15787e7b6bea46b90b050d76c8cafd7c2",
+    "edges.geojson": "ab0f69cc824d18710086715f8449af52f8a21d80",
+    "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+    "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "2bb4dbe995f8ab02c14f479c438b04defb70b92e"
+   },
+   "outputs": {
+    "decor.svg": "0c635c46b9125daee316f8eca4a3b31ef5ffea9b",
     "labels.json": "4ad9f312909583990a62fec40d19faa9c39baff7"
    }
   }

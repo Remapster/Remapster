@@ -1,21 +1,18 @@
-# Decorator, 84/0 Batallia Downs [S], round r0
+# Decorator, 84/0 Batallia Downs [S], round r0 (regeneration)
 
-No remarks and no findings this round. The map is an alternate, so only the listed places and the exits changed.
+## Remarks
 
-- **Gone:** the name Artisan Bridge, its gatehouse blocks, and two arrows of the original's exits.
-- **Road:** ends before the new fort in K-8, as in the texture.
-- **Trees:** three moved off the new walls (F-5, F-6, J-6).
-- **Fort in J-7:** paper colour inside, no name.
-- **Sea:** follows the new coast in L-8.
-- **Exits:** eleven exits have nine labels; those to The Eldieme Necropolis [S] stand outside the downs, on leaders. Two pairs share a label.
+- **necropolis-hills, done:** all fifteen hills and doors were in the file from master. I compared each with the remark: px, direction, size and order all match. I took out the last small arrow at the far side of a mound (z2cc, H-7). The island keeps its arrow. Coveffe Barrows already stood about 15 px further west. The exit labels stay in the file as they were.
+- **trees-bare, done:** the last three leafy trees (F-5, F-6, J-6) are bare trees of 60 to 62 px. The other eight were bare already. The feet stay, but for the tree in F-5: 1 px east, clear of the end of a ramp wall. The Aged Arbor is unchanged.
+- **z2ci-leader-slanted, not done:** the editors' later remark necropolis-hills wants no leader and no name at the mounds, and goes before it.
 
-Unsure of:
+## Reasons of the ticket
 
-- The leaders of the mounds in F-5, G-6 and I-6 are long (about 230 to 280 px). Nearer places are taken by walls, mountains or other names.
-- The leader from I-6 runs a few px along the road in the gate _2c4.
-- The Lord Bolicevre Bridge name is spelt as the game map prints it; ids in the files say "bolieevre".
+- **Second line with the map's number (#92):** only names of The Eldieme Necropolis [S] have one here, and the finished map shows none of these. No name was moved. The names to Jugner Forest [S], Beaucedine Glacier [S] and Rolanberry Fields [S] have no second line.
+- **Entrance signs (#910):** the doors of the mounds are the signs. They stand at their px.
 
-## Round r1
+## Unsure of
 
-- **F001, fixed:** the label for the mound in D-6 has a leader into its covered way in place of the arrow.
-- **F002, fixed:** the arrow to Jugner Forest [S] starts at the end of the drawn road; its label moved with it.
+- The preview here draws no signs: it still shows the necropolis names and leaders, and no numbers or box. The signs have to be looked at in the finished map.
+- The number over the door in I-6, at (1160,835), may touch the fort wall about 17 px above that door.
+- Coveffe Barrows touches the soft edge of the road and is close to a free wall and two trees. No letter touches a wall or a tree.
