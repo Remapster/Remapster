@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1705e29cb92b3cbd1e465e4cc992007cfe20ccf3",
+    "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+    "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+    "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+    "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+    "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -230,14 +248,14 @@
   },
   {
    "id": "rocks",
-   "text": "Solid rock nobody walks on, left as paper with an outline, tan on the game map: about (570,1288), (595,1307), (671,1278), (769,788), (792,768), (842,760), (964,801), (949,833), (1018,1159), (1012,1197), and the tips of rock between two shores at (660,686), (852,815), (1108,1198), (1260,1106), (1388,1234), (532,1362), (1328,1517). Rock, so no water in them.",
+   "text": "Solid rock nobody walks on, left as paper with an outline, tan on the game map: about (570,1288), (595,1307), (671,1278) from shore to shore, (684,1023) the whole tail of the western isle, (769,788), (792,768), (842,760), (964,801), (949,833), (1018,1159), (1012,1197), and the tips of rock between two shores at (660,686), (852,815), (1108,1198), (1260,1106), (1388,1234), (532,1362), (1328,1517). Rock, so no water in them. The foot of the rock arch at (1005,800) is part of the long rock behind it, also paper.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "small-reefs",
@@ -463,6 +481,22 @@
    },
    "outputs": {
     "drawing.svg": "14f6e00c29ba9a281e6b8feabe7bcc32534b56c9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1705e29cb92b3cbd1e465e4cc992007cfe20ccf3",
+    "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+    "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+    "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+    "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+    "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+   },
+   "outputs": {
+    "drawing.svg": "b64fdd8c2ff6e93236f592a1a603b8207c478c85"
    }
   }
  ]

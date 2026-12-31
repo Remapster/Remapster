@@ -1,5 +1,13 @@
 # Report, map 54/10 (Arrapago Reef)
 
+## Run of 2026-12-31, round r1
+- F009: the tail of the western isle is rock, paper inside, with a line across its north side. The small outline in it is gone.
+- F011: the rock in the neck at (671,1278) reaches both shores. The floor ends at its north and south lines.
+- F010: the wall goes round the foot of the rock arch at (1005,800).
+- Each was checked first in the height map, and F009 and F011 in 3D too. For F010 the 3D views were less clear; the reachable floor and the game map both go round the foot.
+- The handoff entry `rocks` names these places. Nothing else was changed.
+- The points under "Unsure" of round r0 still hold.
+
 ## Run of 2026-12-31, round r0 (regeneration ticket)
 - south-west-cave-ledge: drawn as ledge-175 along the points of the remark. It fits the height map. The floor south of the rock is open.
 - neighbour-caves-south: floor-51 to floor-54 are out. In their place are floor-61 and floor-62 in `context` and five paler lines, wall-170 to wall-174, along the points of the remark. Each line starts on the end of this map's wall. Seen from above in 3D, the shapes fit the caves of 54/5. The openings and the frames at _1ia are as they were.
