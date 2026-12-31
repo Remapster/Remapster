@@ -44,7 +44,7 @@ from .bundle import Bundle
 FROM = 4                             # so many ways of one map into the same zone get signs: the one place that says it (Spalose and Akaden, 2026-12-30)
 # Maps whose own landmarks at the ways are the signs, so that only a number stands over each: {zone: (what the names of these stencils begin with,
 # px from their foot up to the number)}. The mounds of Batallia Downs (Akaden and Spalose, 2026-12-30); the towers of Beaucedine Glacier (Spalose, 2026-12-30)
-DOORS = {105: ('burrow-door-', 27), 84: ('burrow-door-', 27), 111: ('tower-beaucedine', 52)}
+DOORS = {105: ('burrow-door-', 32), 84: ('burrow-door-', 32), 111: ('tower-beaucedine', 52)}
 
 FILE = 'signs.json'
 FORMAT = 'remapster-signs/1'
@@ -57,6 +57,7 @@ REACH = 160                          # a zone line belongs to the way past an ex
 SIDES = 28                           # so far round the end of a way its sides say how it runs
 DOOR = 60                            # a door that far from a zone line is still its own
 WIDE = 15, 72                        # between the arms: the least, as the file has it, and the most
+NUMBER_ASIDE = 21                    # beside a sign, how far its middle stands from the arm
 NUMBER, OUT = 30, 24                 # the size of a number, and how far its middle stands from the end of the way
 LETTERS, LINE, ROW, PAD, SAMPLE, GAP = 34, 36, 42, 14, 70, 26           # the legend: its letters, from line to line, a row, the edge, the way in it, to the name
 NOTCH, INNER = 14, 6                 # its cut-in corners, and how far inside the second line runs
@@ -64,6 +65,10 @@ SIZES = 1, 0.85, 0.7
 CORNERS = 'top right', 'bottom right', 'bottom left', 'top left'      # where the legend looks: the first, else the one with the most room
 ASIDE, BELOW = 64, 256               # px: so far from a corner it is still in it. Beside the title there is not always room, below it there is
 CLEAR = 4                            # round a name at a mark
+BACK = 24                            # so far from the end of its way a sign goes back towards the exit, off a line, a wall or a shore
+LIGHT = 1.5                          # map units: so far round a bracket no line runs, for its light
+PAST = 9                             # where a way is not faded, its sign stands so far past the zone line
+OWN = 34                             # so near to a number no other number stands
 FAR = 40                             # a name that lies farther from its mark has a leader (style guide N-10)
 CELL = 4
 
@@ -163,8 +168,9 @@ def lengths(way, floor, near):
     return far, win
 
 
-def end_of(way, floor, near, fade):
-    """(x, y, turn, width between the arms), in px, of a sign at the end of a way: where compose has it fade out, `fade`."""
+def end_of(way, floor, near, fade, back=0):
+    """(x, y, turn, width between the arms), in px, of a sign at the end of a way: where compose has it fade out, `fade`, or that far `back`
+    along it."""
     from . import compose as C
     far, win = lengths(way, floor, near)
     if far is None:
@@ -173,7 +179,9 @@ def end_of(way, floor, near, fade):
     gone = ok & (fade[1] == 0)
     if not gone.any():
         return None
-    end = far[gone].min()
+    end = far[gone].min() - back / k
+    if back and end < 20 / k:
+        return None
     at = lambda m: (np.argwhere(m).mean(0) + 0.5 + (win[0].start, win[1].start))[::-1] * k
     last, before = ok & (far > end - 4 / k) & (far <= end + 2 / k), ok & (far > end - 24 / k) & (far <= end - 14 / k)
     if not last.any() or not before.any():
@@ -193,6 +201,28 @@ def end_of(way, floor, near, fade):
     return x, y, turn, wide
 
 
+def beyond(context, floor, at, near):
+    """(x, y, turn, width between the arms), in px, of a sign just past a zone line at `at`, for a way that compose leaves as it is: too short
+    to fade, or with floor of the map under it farther on. It counts from the floor at the zone line alone. None without such a way."""
+    from . import compose as C
+    for way in sorted((w for w in context if w.distance(at) <= 4 * near), key=lambda w: w.distance(at)):
+        own = min(C.polygons(floor.intersection(way.buffer(near))), key=at.distance, default=None)
+        if own is None or own.distance(at) > 4 * near:
+            continue
+        far, win = lengths(way, own, near)
+        if far is None:
+            continue
+        ok, k = np.isfinite(far), 2048 / C.WAY_GRID
+        here = ok & (abs(far - PAST / k) <= 2 / k)
+        if not here.any():
+            continue
+        x, y = (np.argwhere(here).mean(0) + 0.5 + (win[0].start, win[1].start))[::-1] * k
+        turn = along_sides(way, x, y, math.degrees(math.atan2(y - at.y * 4, x - at.x * 4)))
+        across = np.argwhere(here)[:, ::-1] @ (-math.sin(math.radians(turn)), math.cos(math.radians(turn))) * k
+        return x, y, turn, min(max(across.max() - across.min() - 2, WIDE[0]), WIDE[1])
+    return None
+
+
 def along_sides(way, x, y, turn):
     """The direction, near `turn`, in which the sides of a way run near its end at x, y (px): the end itself often lies askew."""
     here = Point(x / 4, y / 4).buffer(SIDES / 4)
@@ -209,8 +239,9 @@ def along_sides(way, x, y, turn):
     return turn + (math.degrees(math.atan2(s, c)) / 2 - turn + 90) % 180 - 90
 
 
-def end_ways(signs, found, fades, floor, near):
-    """The fades of the ways (compose.ways) with those that have a sign ending there, whole up to it and with nothing behind it. A sign
+def end_ways(signs, found, fades, floor, near, walls=()):
+    """The fades of the ways (compose.ways) with those that have a sign ending there, whole up to it and with nothing behind it but
+    those of the `walls` that run on there. A sign
     that an editor put beside its way leaves that as it was."""
     from . import compose as C
     out = list(fades)
@@ -229,7 +260,10 @@ def end_ways(signs, found, fades, floor, near):
         past = (rim | ok) & (away > stop + 4 * k)                       # under the bar of the bracket
         faded = rim | ok
         whole = (was == 255) & (away > far[ok].max() - 1)               # the wall of a hall behind the way
-        out[i] = win, np.where(past & ~whole, 0, np.where(faded, 255, was)).astype(np.uint8)
+        grey = np.where(past & ~whole, 0, np.where(faded, 255, was)).astype(np.uint8)
+        for ln in C.walls_past(way, walls, away, win, stop):
+            grey[C.poly_part(ln.buffer(0.4), C.WAY_GRID, win)[1]] = 255
+        out[i] = win, grey
     return out
 
 
@@ -240,6 +274,7 @@ def ink(bundle, repo='.', without=()):
     of labels that make way."""
     from . import compose as C
     from . import draw as D
+    from . import woods
     from .gone import _stencil_sizes
     at = lambda n: os.path.join(bundle.zone, n)
     sizes, anchors = _stencil_sizes(repo), SR.stencil_anchors(repo)
@@ -254,7 +289,7 @@ def ink(bundle, repo='.', without=()):
                 else:
                     name = (e.get('href') or e.get(SR.XLINK) or '').removeprefix('#rm-')
                     solid.append(SR.use_point(e, anchors.get(name, (0, 0))).buffer(sizes.get(name, 40) / 8))
-            elif tag in SR.SHAPES:
+            elif tag in SR.SHAPES and not woods.is_wood(e):                # its trees keep clear of the signs by themselves
                 out += [ln.buffer(0.4) for ln in SR.lines_of(SR.element_rings(e))]
     frame, tokens, name = bundle.frame(), C.load_tokens(repo), C.zone_namer(repo)
     path = at('labels.json')
@@ -263,6 +298,14 @@ def ink(bundle, repo='.', without=()):
             solid.append(text)
             out += [*(g.buffer(0.4) for g in T._shapes(C.fragment(D.label_svg(o, frame, tokens, name)), sizes, anchors))]
     return [[shapely.make_valid(g) for g in some if not g.is_empty] for some in (out, solid)]
+
+
+def lines_of_map(drawing, decor):
+    """The lines that no sign may lie on, in map units: the walls, but for the sides of covered ways, and the shores."""
+    from . import compose as C
+    walls = [e for top in drawing.groups.get('walls', []) for e in top.iter() if isinstance(e.tag, str) and C.WAY_SIDE not in (e.get('class') or '').split()]
+    water = [e for top in decor.get('water', []) for e in top.iter() if isinstance(e.tag, str)]
+    return [ln.buffer(.6) for e in walls + water if etree.QName(e).localname in SR.SHAPES for ln in SR.lines_of(SR.element_rings(e))]
 
 
 def covers(raster, b):
@@ -278,19 +321,56 @@ def raster_of(shapes):
     return poly_mask(shapely.union_all(shapes) if shapes else box(0, 0, 0, 0), 2048 // CELL)
 
 
+def fine(shapes):
+    """As raster_of, but px by px: a number is small."""
+    from .compose import poly_mask
+    return poly_mask(shapely.union_all(shapes) if shapes else box(0, 0, 0, 0), 2048)
+
+
+def under(mask, x, y, n=0):
+    """How much of `fine` a number `n` with its middle at x, y (px) lies on, in squares of CELL; one that leaves the map wholly."""
+    wide = 13 if n < 10 else 19
+    x0, y0, x1, y1 = (round(v) for v in (x - wide, y - 14, x + wide, y + 14))
+    if min(x0, y0) < T.FIELD[0] or max(x1, y1) > T.FIELD[1]:
+        return (x1 - x0) * (y1 - y0) / CELL ** 2
+    return mask[y0:y1, x0:x1].sum() / CELL ** 2
+
+
 def side_step(turn, by, along=0):
     """The px from the end of a way: `along` it and `by` to the side."""
     c, s = math.cos(math.radians(turn)), math.sin(math.radians(turn))
     return along * c - by * s, along * s + by * c
 
 
-def number_place(sign, raster):
-    """The middle of a sign's number: behind the bracket where that is free, else beside it, else where it covers least."""
-    half = sign['width'] / 2 + 26
-    tries = [side_step(sign['turn'], b, a) for a, b in ((OUT, 0), (OUT, 14), (OUT, -14), (OUT + 8, 0), (OUT, 26), (OUT, -26), (4, half), (4, -half), (OUT + 20, 0))]
-    boxes = [(x := sign['at'][0] + dx, y := sign['at'][1] + dy, (x - 10, y - 13, x + 10, y + 13)) for dx, dy in tries]
-    x, y, _ = min(boxes, key=lambda t: covers(raster, t[2]))
-    return [round(x), round(y)]
+def number_place(sign, taken, others=()):
+    """The middle of a sign's number: level with its sign, behind the bracket or beside it, and off that only as far as it must for a place
+    where it covers nothing; where there is none, where it covers least. `others`: the other signs, whose numbers it keeps away from."""
+    half, own, best = sign['width'] / 2 + NUMBER_ASIDE, sign['at'], None
+    for a in range(-24, 53, 4):
+        for b in range(-round(half) - 16, round(half) + 17):
+            behind, beside = a - OUT, abs(b) - half
+            if behind < 0 and beside < 0 or b % 4 and beside:
+                continue
+            cost = min(behind * .6 + abs(b) * .5 if behind >= 0 else 99, 6 + abs(a - 4) * .5 + beside * .6 if beside >= 0 else 99)
+            if best is not None and cost >= best[0]:
+                continue
+            dx, dy = side_step(sign['turn'], b, a)
+            x, y = own[0] + dx, own[1] + dy
+            cost += 8 * under(taken, x, y, sign.get('n') or 0)
+            for o in others:
+                cost += 40 * (math.dist((x, y), o['at']) < math.hypot(dx, dy) + 4) + 40 * ('number_at' in o and math.dist((x, y), o['number_at']) < OWN)
+            if best is None or cost < best[0]:
+                best = cost, x, y
+    return [round(best[1]), round(best[2])]
+
+
+def number_over(foot, over, aside, taken, n=0):
+    """The middle of the number `over` px above the foot of a door, a little higher or to a side where a line runs there."""
+    def cost(t):
+        x, y = foot[0] + aside + t[0], foot[1] - over - t[1]
+        return 4 * under(taken, x, y, n) + abs(t[0]) * .5 + t[1] * .5
+    dx, up = min(((dx, up) for dx in range(-28, 29, 4) for up in range(0, 13, 4)), key=cost)
+    return [foot[0] + aside + dx, foot[1] - over - up]
 
 
 def bracket_box(sign, shape):
@@ -522,16 +602,16 @@ def work_out(bundle, repo='.', hand=None, legend=True):
     here += solid
     shape = Sign(repo)
     if zones:
-        got['signs'], doubts = place_signs(bundle, zones, solid, shape, repo) if doors is None else number_doors(bundle, zones, doors, repo)
+        numbers = {i: n for lines, _, n, _ in MN.of_map(bundle.map, repo) for i in (MN.EXIT + ln for ln in lines)}
+        got['signs'], doubts = place_signs(bundle, zones, solid, shape, repo, hand.get('signs') or {}) if doors is None else number_doors(bundle, zones, doors, repo, here, numbers)
         told += doubts
         got['zones'] = {str(z): {'colour': c} for z, c in coloured(zones).items()} if doors is None else {str(z): {} for z in zones}
         brackets = [shapely.affinity.scale(bracket_box(s, shape), .25, .25, origin=(0, 0)) for s in got['signs'].values()]
-        raster = raster_of([*here, *brackets])
-        numbers = {i: n for lines, _, n, _ in MN.of_map(bundle.map, repo) for i in (MN.EXIT + ln for ln in lines)}
+        full = fine([*here, *brackets])
         for i, s in got['signs'].items():
             if i in numbers:
                 s['n'] = numbers[i]
-                s['number_at'] = s.get('number_at') or number_place(s, raster)
+                s['number_at'] = s.get('number_at') or number_place(s, full, [o for o in got['signs'].values() if o is not s])
         solid += [*brackets, *(Point(s['number_at'][0] / 4, s['number_at'][1] / 4).buffer(4) for s in got['signs'].values() if 'number_at' in s)]
     title = T.standing(bundle, repo)
     others = [box(*(v / 4 for v in b)) for b in (title and title[0].box_at(*title[1:]), compass_box(compass, bundle, repo)) if b]
@@ -597,9 +677,9 @@ def seen_door(doors):
     return min((name for name, _, _ in doors or ()), key=lambda n: 'north' in n, default=None)
 
 
-def number_doors(bundle, zones, doors, repo='.'):
+def number_doors(bundle, zones, doors, repo='.', taken=(), numbers={}):
     """As place_signs, on a map whose doors are the signs: {id: {kind, at, turn, number_at}}. The door nearest to a zone line is its own, `kind`
-    door, with the number over it. A zone line with no door near keeps the arrow of its label, `kind` arrow."""
+    door, with the number over it, off what is `taken`. A zone line with no door near keeps the arrow of its label, `kind` arrow."""
     from . import frame as F
     frame, out, over = bundle.frame(), {}, DOORS[_zone(bundle)[0]][1]
     lines = {i: [float(v) * 4 for v in F.project(frame, *at)] for some, _ in zones.values() for i, at in some.items()}
@@ -608,15 +688,18 @@ def number_doors(bundle, zones, doors, repo='.'):
         if d <= DOOR and i not in out and n not in held:
             held.add(n)
             name, x, y = doors[n]
-            out[i] = {'kind': 'door', 'at': [round(x), round(y)], 'number_at': [round(x) + 2 * name.endswith('east') - 2 * name.endswith('west'), round(y) - over]}
+            beside = fine([g for g in taken if g.distance(Point(x / 4, y / 4)) > 1])          # but the door itself and its mound
+            out[i] = {'kind': 'door', 'at': [round(x), round(y)],
+                      'number_at': number_over((round(x), round(y)), over, 2 * name.endswith('east') - 2 * name.endswith('west'), beside, numbers.get(i, 0))}
     for i, at in lines.items():
         out.setdefault(i, {'kind': 'arrow', 'at': [round(v) for v in at], 'turn': -90, 'width': WIDE[0]})
     return {i: {'zone': z, **out[i]} for z, (some, _) in zones.items() for i in some}, []
 
 
-def place_signs(bundle, zones, taken, shape, repo='.'):
-    """({id: {at, turn, width}}, [what somebody should look at]): each zone line's sign at the end of the way past that exit. One without
-    a way of its own stands where the exit's label has its place and arrow, else at the zone line itself."""
+def place_signs(bundle, zones, taken, shape, repo='.', hand={}):
+    """({id: {at, turn, width}}, [what somebody should look at]): each zone line's sign at the end of the way past that exit, or a little
+    before it where a line, a wall or a shore runs there. One without a way of its own stands where the exit's label has its place and arrow, else at the zone line itself. `hand`: the
+    signs by hand; none lies on a number put there."""
     from . import compose as C
     from . import frame as F
     frame, tokens = bundle.frame(), C.load_tokens(repo)
@@ -633,12 +716,44 @@ def place_signs(bundle, zones, taken, shape, repo='.'):
     spots = {i: [Point(at), *([Point(labels[i]['anchor']['map'])] if 'map' in (labels.get(i, {}).get('anchor') or {}) else [])] for i, at in lines.items()}
     pairs = sorted((sum(way.distance(p) for p in ps) / len(ps), i, n) for i, ps in spots.items() for n, (way, _) in enumerate(found) if ends[n])
     out, held, doubts = {}, set(), []
+    lying = lines_of_map(drawing, C.read_decor(os.path.join(bundle.zone, 'decor.svg'), repo))
+    numbers = [box((x - 8) / 4, (y - 10) / 4, (x + 8) / 4, (y + 10) / 4) for x, y in (s['number_at'] for s in hand.values() if 'number_at' in s)]
+
+    def put(i, *end):
+        x, y, turn, width = end
+        out[i] = {'at': [round(x), round(y)], 'turn': (round(turn) + 179) % 360 - 179, 'width': round(width)}
+        return out[i]
+
+    def off_lines(i, n):
+        """The sign at the end of way `n`, or the best place a little before it where a line runs there: near the end, and turned as there."""
+        way, best = found[n][0], None
+        clear = [g.difference(way.buffer(1)) for g in lying if g.distance(way) < 16]            # not the sides of the way itself
+        ground = shapely.union_all([way, *(g for g in C.polygons(floor) if g.distance(way) <= near)])
+        for back in range(0, BACK + 1, 2):
+            if (end := end_of(way, floor, near, fades[n], back)) is None:            # the way is that short: straight on, over the floor it goes on from
+                x, y, *rest = end = last
+                dx, dy = side_step(rest[0], 0, -2)
+                end = x + dx, y + dy, *rest
+                if not ground.covers(Point(end[0] / 4, end[1] / 4)):
+                    break
+            last = end
+            bare = shapely.affinity.scale(bracket_box(put(i, *end), shape), .25, .25, origin=(0, 0))
+            shown = bare.buffer(LIGHT)
+            cost = sum(g.intersection(shown).area for g in clear) + sum(g.intersection(bare).area for g in numbers) + back / 40 + abs((end[2] - ends[n][2] + 180) % 360 - 180) / 20
+            if best is None or cost < best[0]:
+                best = cost, end
+        put(i, *best[1])
+
     for d, i, n in pairs:
         if d * 4 <= REACH and i not in out and n not in held:
             held.add(n)
-            x, y, turn, width = ends[n]
-            out[i] = {'at': [round(x), round(y)], 'turn': (round(turn) + 179) % 360 - 179, 'width': round(width)}
+            off_lines(i, n)
+    context = C.polygons(shapely.union_all([SR.area_of([r for r in SR.element_rings(e) if r[1]], True) for top in drawing.groups.get('context', [])
+                                            for e in top.iter() if isinstance(e.tag, str) and etree.QName(e).localname in SR.SHAPES]))
+    context = [w for w in context if not any(w.equals(found[n][0]) for n in held)]          # what no sign ends yet
     for i, at in lines.items():
+        if i not in out and (end := beyond(context, floor, Point(at), near)):
+            put(i, *end)
         if i in out:
             continue
         lab = labels.get(i, {})

@@ -120,6 +120,95 @@ class Step(Case):
         self.assertAlmostEqual(S.along_sides(way, 180, 10, 25), 0, delta=3)
         self.assertAlmostEqual(S.along_sides(way, 180, 10, -160), -180, delta=3)
 
+    def draw(self, context='', walls='', floor='', decor=None):
+        """The drawing with something more in it."""
+        doc = DRAWING.replace('</g><g id="walls">', f'{context}</g><g id="walls">').replace('</g><g id="context">', f'{floor}</g><g id="context">')
+        with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
+            fh.write(doc.replace('</g></svg>', walls + '</g></svg>'))
+        if decor:
+            with open(os.path.join(self.b.zone, 'decor.svg'), 'w') as fh:
+                fh.write(HEAD + decor + '</svg>')
+
+    def test_a_sign_goes_back_along_its_way_off_a_line(self):
+        """51/0, 61/0: the end of a way lies on a shore or a wall. The sign stands before it, turned as it was, its number with it."""
+        free = self.step()['generated']['signs'][SIGN('a')]
+        x = free['at'][0] / 4 + 3
+        self.draw(walls=f'<path id="wall.near" class="rm-m-wall" d="M{x},5 L{x},50"/>')
+        s = self.step()['generated']['signs'][SIGN('a')]
+        self.assertTrue(4 <= free['at'][0] - s['at'][0] <= S.BACK, (free, s))
+        self.assertEqual((s['at'][1], s['turn']), (free['at'][1], free['turn']))
+        line = compose.LineString([(x, 5), (x, 50)]).buffer(.6)
+        shown = compose.shapely.affinity.scale(S.bracket_box(s, S.Sign(self.repo.root)), .25, .25, origin=(0, 0))
+        self.assertFalse(shown.intersects(line))
+        self.draw(walls=f'<path id="trail.near" class="rm-m-trail" d="M{x},5 L{x},50"/>')                   # the side of a covered way is no wall
+        self.assertEqual(self.step()['generated']['signs'][SIGN('a')]['at'], free['at'])
+
+    def test_a_way_with_floor_of_the_map_under_its_end_opens_towards_its_exit(self):
+        """51/0 z1f8: behind the zone line a covered way goes on over the floor of another hall. compose fades nothing there; the sign stood on
+        the zone line and looked back in."""
+        for name, more in (('floor', '<path id="floor.hall" class="rm-f-floor_built" d="M45,212 L80,212 L80,240 L45,240 Z"/>'), ('short', '')):
+            tail = 'M55,200 L65,200 L65,216 L55,216 Z' if more else 'M55,200 L65,200 L65,205 L55,205 Z'
+            doc = re.sub(r'<path id="way.d"[^>]*/>', f'<path id="way.d" class="rm-f-floor_built" d="{tail}"/>', DRAWING)
+            doc = doc.replace('</g><g id="context">', f'<path id="floor.d" class="rm-f-floor_built" d="M55,120 L65,120 L65,200 L55,200 Z"/>{more}</g><g id="context">')
+            with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
+                fh.write(doc)
+            s = self.step()['generated']['signs'][SIGN('d')]
+            self.assertAlmostEqual(s['turn'], 90, delta=3, msg=name)
+            self.assertTrue(abs(s['at'][0] - 240) <= 3 and 800 < s['at'][1] <= 820, (name, s))
+            self.assertNotIn('d has no way', self.line)
+
+    def test_a_number_stands_level_with_its_own_sign_and_on_no_line(self):
+        sign = {'at': [400, 400], 'turn': 0, 'width': 15}
+        nothing = S.fine([])
+        self.assertEqual(S.number_place(sign, nothing), [400 + S.OUT, 400])
+        # a closed line, thin as walls are
+        ring = compose.Polygon([(106, 80), (140, 80), (140, 120), (106, 120)]).exterior.buffer(.4)
+        x, y = S.number_place(sign, S.fine([ring]))
+        self.assertEqual(S.under(S.fine([ring]), x, y), 0)
+        self.assertLess(np.hypot(x - 400, y - 400), 50)
+        # another sign under it: not between the two, nor beside the other's number (79/2)
+        other = {'at': [430, 440], 'turn': 0, 'width': 15, 'number_at': [430, 405]}
+        x, y = S.number_place(sign, nothing, [other])
+        self.assertGreater(np.hypot(x - 430, y - 405), S.OWN - 1)
+        self.assertLess(np.hypot(x - 400, y - 400), np.hypot(x - 430, y - 440))
+
+    def test_what_stands_inside_a_closed_line_is_taken_too(self):
+        """79/2 z27g: the ground inside a line round the bushes took them away, and a number lay on them."""
+        ring, bush = compose.box(20, 20, 200, 200).exterior.buffer(.4), compose.box(100, 95, 112, 105)
+        for some in ([ring, bush], [bush, ring]):
+            self.assertGreater(S.under(S.fine(some), 424, 400), 40)
+        both = compose.shapely.MultiPolygon([bush, ring])
+        self.assertTrue(compose.poly_mask(both, 512)[100, 106])
+        self.assertFalse(compose.poly_mask(both, 512)[60, 60])
+
+    def test_a_sign_keeps_off_a_number_put_by_hand(self):
+        """61/0 z1p6: the number keeps its place, and the sign does not come to lie on it."""
+        free = self.step()['generated']['signs'][SIGN('a')]
+        x, y = free['at']
+        path = os.path.join(self.b.zone, S.FILE)
+        with open(path) as fh:
+            doc = json.load(fh)
+        doc['by_hand'] = {'signs': {SIGN('a'): {'number_at': [x + 10, y]}}}
+        with open(path, 'w') as fh:
+            json.dump(doc, fh)
+        got = self.step()
+        self.assertEqual(got['by_hand'], doc['by_hand'])
+        self.assertLess(got['generated']['signs'][SIGN('a')]['at'][0], x)
+
+    def test_the_outline_of_a_wood_is_no_line(self):
+        """124/0: its trees keep clear of the signs by themselves."""
+        was = self.step()['generated']['signs'][SIGN('a')]['number_at']
+        x, y = (v / 4 for v in was)
+        self.draw(decor=f'<g id="decorations"><path id="wood" class="rm-m-wood" data-tree="canopy" d="M{x},{y - 9} L{x + 20},{y - 9} L{x + 20},{y + 9} L{x},{y + 9} Z"/></g>')
+        self.assertEqual(self.step()['generated']['signs'][SIGN('a')]['number_at'], was)
+
+    def test_the_number_over_a_door_moves_off_a_line(self):
+        self.assertEqual(S.number_over((400, 400), 32, 0, S.fine([])), [400, 368])
+        wall = S.fine([compose.box(103, 60, 104, 100)])                                          # 105/0 z2xa: beside the wall
+        x, y = S.number_over((400, 400), 32, 0, wall)
+        self.assertEqual(S.under(wall, x, y), 0)
+        self.assertTrue(400 > x >= 372 and 356 <= y <= 368, (x, y))
+
     def test_the_box_is_free_of_drawing_title_and_compass(self):
         with mock.patch.object(T, 'taken', wraps=T.taken) as seen:
             T.build(self.b, self.repo.root)
@@ -254,6 +343,10 @@ class Compose(Case):
         (_, grey), = S.end_ways([{'at': [1120, 240]}], [(way, [])], [(win, was)], floor, 1)
         at = lambda x: grey[int(60 * k) - win[0].start, int(x * k) - win[1].start]
         self.assertEqual((at(250), at(275), at(290)), (255, 255, 0))
+        # a wall that runs on across the end stays (61/0), the way's own side does not
+        walls = [compose.LineString([(285, 20), (285, 100)]), compose.LineString([(220, 55), (300, 55)])]
+        (_, grey), = S.end_ways([{'at': [1120, 240]}], [(way, [])], [(win, was)], floor, 1, walls)
+        self.assertEqual((at(285), at(290), grey[int(55 * k) - win[0].start, int(292 * k) - win[1].start]), (255, 0, 0))
         (_, same), = S.end_ways([{'at': [1120, 700]}], [(way, [])], [(win, was)], floor, 1)
         self.assertIs(same, was)
 
