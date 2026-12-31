@@ -1821,7 +1821,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "A sign stands on the bend of its tunnel and opens away from it",
@@ -1840,6 +1840,12 @@
      "by": "reviewer",
      "status": "open",
      "text": "The number 2 has left the dashes, so more of the tunnel shows. But it now lies on the pocket's south wall wall-400 at (1138, 791), and its glow fades about 15 px of that wall. The sign itself is unchanged: it stands on the bend of the tunnel and opens to the south, away from it. Right is still: the sign south of the zone line, at about (1104, 812), open to the north, and the number clear of every wall, for instance at (1078, 808)."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-31T10:22Z",
+     "text": "Moved by hand in signs.json: the sign stands south of the zone line at (1104, 812) and opens to its tunnel, with the 2 beside it at (1131, 814), clear of every wall.",
+     "status": "fixed"
     }
    ]
   },
