@@ -552,7 +552,12 @@ class ComposeTests(unittest.TestCase):
             return int(grey[200 - win[0].start, int(x * 2) - win[1].start])
         got = fade(water, banks)
         self.assertLess(at(got, 101), 40)
-        self.assertEqual(at(got, 150), 255)
+        self.assertEqual(at(got, 109), 255)                                                  # over 30 px, not 64, or its banks end long after it (143/2)
+        self.assertGreater(at(got, 104), 110)
+        win, grey, _ = got
+        self.assertLess(grey[2 * 97 - win[0].start, 2 * 101 - win[1].start], 120)           # a bank that ends with it fades too, by the same mask
+        wide = fade(box(100, 97, 200, 103), [LineString([(100, y), (200, y)]) for y in (97, 103)])
+        self.assertLess(at(wide, 108), 150)                                                  # 24 px wide: over 60 px
         self.assertEqual(at(got, 198), 255)                                                  # against the floor it stays
         short = fade(box(170, 98.5, 200, 101.5), [LineString([(170, y), (200, y)]) for y in (98.5, 101.5)])
         self.assertEqual(at(short, 187), 255)                                                # half of a short one stays (93/11)
