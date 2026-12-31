@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="main-platform" data-name="Main platform">
+<path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="evenodd" d="M1489,675 1489,829 1393,829 1380,819 1374,816 1361,805 1348,803 1345,794 1338,790 1335,778 1335,701 1105,701 1105,767 1109,780 1117,791 1128,799 1141,803 1233,803 1233,899 1230,906 1220,912 1207,912 1194,918 1188,925 1190,938 1182,957 1141,957 1128,962 1115,974 1105,993 1105,1023 1115,1042 1128,1054 1141,1059 1463,1059 1463,1008 1465,993 1469,979 1476,965 1486,954 1497,944 1511,937 1525,933 1540,931 1617,931 1617,1165 1606,1164 1602,1157 1591,1153 1591,1085 1233,1085 1233,1132 1231,1149 1222,1176 1207,1193 1186,1207 1169,1213 1130,1213 1130,1251 1054,1251 1054,1213 1015,1213 998,1207 977,1193 962,1176 953,1149 951,1132 951,1121 946,1109 934,1095 915,1085 881,1085 868,1075 860,1070 849,1061 836,1059 833,1050 826,1046 823,1034 823,982 826,970 825,963 830,944 828,938 830,931 826,925 826,918 823,906 823,803 915,803 928,799 939,791 947,780 951,767 951,701 846,701 846,687 850,683 850,675Z M939,907 989,907 1001,919 1001,969 989,981 939,981 927,969 927,919Z"/>
+<polygon id="floor-2" data-layer="floor-L0" class="rm-f-floor_field" points="823,982 826,970 825,963 830,944 828,938 830,931 826,925 826,918 823,906 829,915 836,919 842,931 836,938 839,956 834,970"/>
+<polygon id="floor-3" data-layer="floor-L0" class="rm-f-floor_field" points="881,1085 868,1075 860,1070 849,1061 836,1059 833,1050 826,1046 823,1034 836,1024 849,1021 856,1014 874,1020 881,1018 888,1021 893,1034 892,1047 887,1060 890,1075"/>
+<polygon id="floor-4" data-layer="floor-L0" class="rm-f-floor_field" points="1233,899 1230,906 1220,912 1207,912 1194,918 1188,925 1190,938 1182,957 1179,951 1172,944 1169,926 1172,908 1182,896 1194,893 1207,892 1220,890 1228,893"/>
+<polyline id="wall-t708ac" data-layer="walls" class="rm-s-wall_built" points="1105,701 1105,767 1109,780 1117,791 1128,799 1141,803 1233,803"/>
+<polyline id="wall-t1c97b" data-layer="walls" class="rm-s-wall_built" points="1233,803 1233,899"/>
+<polyline id="wall-te59cc" data-layer="walls" class="rm-s-wall" points="1233,899 1230,906 1220,912 1207,912 1194,918 1188,925 1190,938 1182,957"/>
+<polyline id="wall-t117dc" data-layer="walls" class="rm-s-wall_built" points="1182,957 1141,957 1128,962 1115,974 1105,993 1105,1023 1115,1042 1128,1054 1141,1059 1463,1059"/>
+<polyline id="wall-t05dc0" data-layer="walls" class="rm-s-wall_built" points="1233,1085 1233,1132"/>
+<polyline id="wall-t1d29d" data-layer="walls" class="rm-s-wall_built" points="1233,1132 1231,1149 1222,1176 1207,1193 1186,1207 1169,1213 1130,1213"/>
+<polyline id="wall-t59366" data-layer="walls" class="rm-s-wall_built" points="1130,1213 1130,1251 1054,1251 1054,1213"/>
+<polyline id="wall-t34545" data-layer="walls" class="rm-s-wall_built" points="1054,1213 1015,1213 998,1207 977,1193 962,1176 953,1149 951,1132"/>
+<polyline id="wall-t67c22" data-layer="walls" class="rm-s-wall_built" points="951,1132 951,1121 946,1109 934,1095 915,1085 881,1085"/>
+<polyline id="wall-t6d91e" data-layer="walls" class="rm-s-wall" points="881,1085 868,1075 860,1070 849,1061 836,1059 833,1050 826,1046 823,1034"/>
+<polyline id="wall-td3373" data-layer="walls" class="rm-s-wall_built" points="823,1034 823,982"/>
+<polyline id="wall-t2d0be" data-layer="walls" class="rm-s-wall" points="823,982 826,970 825,963 830,944 828,938 830,931 826,925 826,918 823,906"/>
+<polyline id="wall-tfa59f" data-layer="walls" class="rm-s-wall_built" points="823,906 823,803 915,803"/>
+<polyline id="wall-t5f603" data-layer="walls" class="rm-s-wall_built" points="915,803 928,799 939,791 947,780 951,767 951,701"/>
+<polygon id="wall-2" data-layer="walls" class="rm-s-wall_built" points="939,907 989,907 1001,919 1001,969 989,981 939,981 927,969 927,919"/>
+</g>
+<g id="west-stair" data-name="West stair">
+<polyline id="wall-t76de0" data-layer="walls" class="rm-s-wall_built" points="951,701 846,701"/>
+<polyline id="wall-tdfee7" data-layer="walls" class="rm-s-wall_built" points="846,701 846,687 850,683 850,675"/>
+</g>
+<g id="north-east-landing" data-name="North-east landing">
+<polygon id="floor-5" data-layer="floor-L0" class="rm-f-floor_field" points="1393,829 1380,819 1374,816 1361,805 1348,803 1345,794 1338,790 1335,778 1348,768 1361,765 1368,758 1386,764 1392,762 1399,765 1405,777 1404,786 1399,803 1402,816"/>
+<polyline id="wall-t9741b" data-layer="walls" class="rm-s-wall_built" points="850,675 1489,675"/>
+<polyline id="wall-t7babd" data-layer="walls" class="rm-s-wall_built" points="1489,675 1489,829 1393,829"/>
+<polyline id="wall-t93005" data-layer="walls" class="rm-s-wall" points="1393,829 1380,819 1374,816 1361,805 1348,803 1345,794 1338,790 1335,778"/>
+<polyline id="wall-t47aae" data-layer="walls" class="rm-s-wall_built" points="1335,778 1335,701 1105,701"/>
+</g>
+<g id="east-landing" data-name="East landing">
+<polyline id="wall-tb764e" data-layer="walls" class="rm-s-wall_built" points="1463,1059 1463,1008 1465,993 1469,979 1476,965 1486,954 1497,944 1511,937 1525,933 1540,931 1617,931"/>
+<polyline id="wall-ta91ad" data-layer="walls" class="rm-s-wall_built" points="1617,931 1617,1165"/>
+<polyline id="wall-1" data-layer="walls" class="rm-s-wall_built" points="1617,1165 1606,1164 1602,1157 1591,1153"/>
+<polyline id="wall-tc8991" data-layer="walls" class="rm-s-wall_built" points="1591,1153 1591,1085 1233,1085"/>
+</g>
+</svg>

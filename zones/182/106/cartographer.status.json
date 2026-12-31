@@ -1,0 +1,196 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1b62b82a36df31d06be3861890a99139d379f49a",
+    "features.geojson": "d0602b114034b76904ad462a3f2a828859cebc74",
+    "frame.json": "41ba12a8a17c0615aa6e3ab1ddd62d036e3feb85",
+    "trim.json": "4f822e4b701e11c6d216f0cf2c31a74b21cb14ca",
+    "walkable.geojson": "7232f667501f641ac3efc397591c6948d1a91479"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "single-arena",
+   "meant": true,
+   "text": "The rim is closed all round, and that is meant: no exit or passage leads out of this map on foot (T-06). The one floor holds the marker verdical_conflux_5 at 1472 696. All of it is reached.",
+   "applies_to": {
+    "box": [
+     820,
+     670,
+     1622,
+     1256
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-at-parapet",
+   "text": "One wall line stands for the parapet, on its inner side, where people stop. The outer side and the pinnacles on it lie outside the line on purpose. Along four stretches the floor data runs on under the parapet (the barriers of the brief at G-6, I-6, G-9 and I-9); there the line follows the parapet in the height map, so some walkable data lies outside it.",
+   "applies_to": {
+    "box": [
+     812,
+     664,
+     1632,
+     1262
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-ways",
+   "text": "Two ways break off over the void and are closed with a wall line (E-01): the stair going up west at 846 688 and the stair going down south at 1604 1160. No exit label or arrow belongs there.",
+   "applies_to": {
+    "box": [
+     840,
+     664,
+     1628,
+     1170
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs to draw, all plain floor now, with steps running north to south unless said otherwise: the west stair, about 846 to 894, between y 675 and 701; the stair up to the north-east landing, about 1162 to 1278, between y 675 and 701; the stair down to the east landing, about 1290 to 1404, between y 1059 and 1085; the broken stair at the south-east, about y 1142 to 1164, between x 1591 and 1617, steps running west to east.",
+   "applies_to": {
+    "box": [
+     840,
+     670,
+     1622,
+     1168
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fountain-basin",
+   "text": "wall-2 is the inner edge of the fountain's basin. The brief lists it under hollows with water, so by W-12 it is one closed line without a mark and the floor is left out of it: fill it as water. The stone rim outside the line (about 917 897 to 1011 991), the four corner posts and the tower in the middle (about 952 926 to 976 962) are yours.",
+   "applies_to": {
+    "box": [
+     917,
+     897,
+     1011,
+     991
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "earth-patches",
+   "text": "Four patches of earth at the broken edges are natural ground with a natural wall. Three more lie inside the laid floor, round 978 813, 876 972 and 1132 932. As natural ground they looked like holes in the preview, so they are plain laid floor; trees or shrubs there would show them.",
+   "applies_to": {
+    "box": [
+     820,
+     755,
+     1410,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platforms-left-out",
+   "text": "The platforms south-east and east, with a second basin, have no floor in the data and no way to them. Their floor and lines are left out (F-04). The small floating rocks are left out too.",
+   "applies_to": {
+    "box": [
+     1252,
+     1200,
+     1928,
+     1528
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tower-on-floor",
+   "text": "In the 3D view the base of a ruined tower, about 60 px wide, stands on the main platform round 1048 1072. The surveyor's trim removes it with its floating island, and the floor data runs on under it with no wall, so it is plain floor here. Question for the editor: do players walk through it in the game, or round it? If round it, it needs a closed outline.",
+   "applies_to": {
+    "box": [
+     1010,
+     1035,
+     1086,
+     1110
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1b62b82a36df31d06be3861890a99139d379f49a",
+    "features.geojson": "d0602b114034b76904ad462a3f2a828859cebc74",
+    "frame.json": "41ba12a8a17c0615aa6e3ab1ddd62d036e3feb85",
+    "trim.json": "4f822e4b701e11c6d216f0cf2c31a74b21cb14ca",
+    "walkable.geojson": "7232f667501f641ac3efc397591c6948d1a91479"
+   },
+   "outputs": {
+    "drawing.svg": "22c5aae29580bd3e49e3cc0e0f087e04f948539c"
+   }
+  }
+ ]
+}
