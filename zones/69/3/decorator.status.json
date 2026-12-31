@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "53b70092b7000d18ddd6e8d98d62134eb23ac048",
+    "drawing.svg": "ce42293a20806e968fb79ce472062a86f3620eb1",
+    "edges.geojson": "5d798d4415d995ddb914c658ac69c49ebdf1d678",
+    "features.geojson": "6fd0c86080d5a332f1d9949152a6af73bc5b4142",
+    "frame.json": "a5771b708a4466a39951a4feb572d1f1328f1384",
+    "trim.json": "ff2db65c4164c532b8f9e03b2fe57c6398c6eae4",
+    "walkable.geojson": "d8295dfc3462b394a5179ca9176a384a79a34831"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "small-one-way-arrows",
-   "text": "The three one-way arrows on the hall ledges have the small size (65 %, L-06), though the halls are wider than the head of the large one. The low part of each hall is only some 60 px deep, so the head of a large arrow would touch the far wall.",
    "applies_to": {
     "box": [
      990,
@@ -34,16 +51,16 @@
      1035
     ]
    },
+   "id": "small-one-way-arrows",
+   "text": "The three one-way arrows on the hall ledges (one-way.north, one-way.west, one-way.east) have the small size (65 %, L-06), though the halls are wider than the head of the large one. The low part of each hall is only some 60 px deep, so the head of a large arrow would touch the far wall.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "tunnel-steps",
-   "text": "The three tunnel bends with steps are stairs on purpose: the texture has lines across the climb and the height map falls there by 4 to 8 yalm. They are rock steps, not laid stone. The game map does not draw them.",
    "applies_to": {
     "box": [
      915,
@@ -52,6 +69,8 @@
      1215
     ]
    },
+   "id": "tunnel-steps",
+   "text": "The three tunnel bends with steps are stairs on purpose: the texture has lines across the climb and the height map falls there by 4 to 8 yalm. They are rock steps, not laid stone. The game map does not draw them.",
    "for": [
     "reviewer"
    ],
@@ -60,22 +79,22 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ice-columns-drawn",
-   "text": "The two outlined shapes at (1104,776) and (1214,886) are ice columns from floor to ceiling. The game map does not draw them; they are added because they stand out in the halls and stand in the way. The floor data runs on under them.",
    "applies_to": {
     "box": [
      1090,
      763,
      1230,
-     902
+     904
     ]
    },
+   "id": "ice-columns-drawn",
+   "text": "The two outlined shapes at (1104,776) and (1215,890) are ice columns from floor to ceiling. The game map does not draw them; they are added because they stand out in the halls and stand in the way. The floor data runs on under them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "id": "no-names",
@@ -86,6 +105,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "arrow-behind-passage-j7",
+   "text": "The small arrow at (1249,822), one-way.passage-j7, stands on the short way past the passage with no ledge under it, on purpose: remark drop-behind-passage-j7 asks for it (E-09). The ledge is on map 69/4, a little farther north; the 3D view of the whole zone shows the drop. It has 40 % of the full size, so that floor stays free on both sides of its head.",
+   "applies_to": {
+    "box": [
+     1236,
+     794,
+     1262,
+     834
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -103,6 +140,24 @@
    },
    "outputs": {
     "decor.svg": "a6d4121944251fa5327c238a13c06aa3c961cb09",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "53b70092b7000d18ddd6e8d98d62134eb23ac048",
+    "drawing.svg": "ce42293a20806e968fb79ce472062a86f3620eb1",
+    "edges.geojson": "5d798d4415d995ddb914c658ac69c49ebdf1d678",
+    "features.geojson": "6fd0c86080d5a332f1d9949152a6af73bc5b4142",
+    "frame.json": "a5771b708a4466a39951a4feb572d1f1328f1384",
+    "trim.json": "ff2db65c4164c532b8f9e03b2fe57c6398c6eae4",
+    "walkable.geojson": "d8295dfc3462b394a5179ca9176a384a79a34831"
+   },
+   "outputs": {
+    "decor.svg": "6b9882c15271cbc08f1311a5c5381396f49a0a06",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

@@ -64,6 +64,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The column is moved 4 px south and 1 px east, same shape and size: its outline now runs from y 879.5 to 900 and x 1205 to 1225, centre near (1215,890). The 1 px east keeps floor open towards the rock corner at (1198,887) too; the ice in the texture is centred on x 1214.5. In the preview floor shows all round it. one-way.east is unchanged: its drawn tail starts at y 911, about 10 px south of the column's line.",
+     "changed": [
+      "ice-column.east"
+     ]
     }
    ]
   }
