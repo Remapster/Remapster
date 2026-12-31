@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "52447ccfa48d8e21164cd0aba0938bbcab0dd124",
+    "features.geojson": "6e49b8825ac82af39a4b78f6a38d413c1efb37da",
+    "frame.json": "6bd51d29015a9aaac95c4fd0f265ce9ad8f4b763",
+    "trim.json": "5e74adf18b2a3a9276800ff0f94edc55518e4fed",
+    "walkable.geojson": "8fde0ec17d2777cd8aae7121a0771fb8419dcd4f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "platform-sides",
-   "text": "The two stone platforms stand 1.0 to 1.1 yalm above the arena floor. People get up only by the steps. Their sides have no line, by W-05: a platform up to about 1.5 yalms has one only where the game map draws one, and this map has no game map. The laid floor colour shows their shape. The drops check lists these four sides for that reason. Editor: if you want the ledges, they are the traced lines wall-t7b847, wall-t9a691 and wall-tfdaab, open at the steps.",
+   "text": "The two stone platforms stand 1.0 to 1.1 yalm above the arena floor. People get up only by the steps. Their sides have no line, by W-05: a platform up to about 1.5 yalms has one only where the game map draws one, and this map has no game map. The laid floor colour shows their shape. The drops check lists these four sides for that reason. Editor: if you want the ledges, they follow the traced lines wall-t7b847, wall-t9a691 and wall-tfdaab in walls.svg, open at the steps (the drawing has only the north part of wall-t7b847).",
    "applies_to": {
     "box": [
      912,
@@ -99,12 +116,12 @@
   },
   {
    "id": "north-door",
-   "text": "The north door _0h0 is open, as wide as the door in the data, with a short way behind it that fades. In the data that way runs on to (1024,464) and stops in empty space, with no exit or passage listed. Question for the editor: do players ever walk through this door, and should the way be shown, or closed with a wall at the door?",
+   "text": "The north door _0h0 is open, as wide as the door in the data. Behind it lie a landing and a straight way that ends at (1024,464) in empty space. No exit or passage is listed there, so it is floor of this map with a wall across its end, and needs no exit arrow or name. Question for the editor: do players ever walk through this door? If not, a wall line at the door takes the place of all of this.",
    "applies_to": {
     "box": [
-     988,
-     620,
-     1060,
+     957,
+     464,
+     1091,
      733
     ]
    },
@@ -170,6 +187,21 @@
    },
    "outputs": {
     "drawing.svg": "2598bd77f688c00c6bf50d08e5a7d9fa401917af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "52447ccfa48d8e21164cd0aba0938bbcab0dd124",
+    "features.geojson": "6e49b8825ac82af39a4b78f6a38d413c1efb37da",
+    "frame.json": "6bd51d29015a9aaac95c4fd0f265ce9ad8f4b763",
+    "trim.json": "5e74adf18b2a3a9276800ff0f94edc55518e4fed",
+    "walkable.geojson": "8fde0ec17d2777cd8aae7121a0771fb8419dcd4f"
+   },
+   "outputs": {
+    "drawing.svg": "36665461e3dc4a0edb01ee4f19a17423e871b542"
    }
   }
  ]
