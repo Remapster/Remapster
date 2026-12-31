@@ -1,21 +1,17 @@
 import json
 p='out/handoff.json'; h=json.load(open(p))
-e=[x for x in h if x['id']=='southwest-way'][0]
-e['meant']=True
-e['text']="Two wooden gates stand shut across the mouth of the southwest way (remark southwest-gate-shut): one straight built line, wall-22, closes it. The way behind is a part nobody can reach (F-03), so its sides, wall-23 and wall-24, are pale, and svgq reach reports it as an island. The brief lists no exit there: it needs no label and no arrow."
-json.dump(h,open(p,'w'),indent=2,ensure_ascii=False); open(p,'a').write('\n')
-p='out/report.md'; s=open(p).read()
-a="- Where the southwest way leads: the brief lists no exit there.\n"; assert a in s
-s=s.replace(a,"")
-s=s.rstrip()+"""
+h.append({"id":"shaft-pit","for":["decorator","reviewer"],"applies_to":{"box":[954,963,1070,1089]},
+"text":"The open shaft inside the ring is a pit (W-12, F007): wall-t2f772 is one closed line round it with data-pit, and compose fills it brown. The bridge seen deep in it belongs to a lower map. Rock on the west side and unseen walls along the stairs and at the south arches keep people out, so it needs no red arrow and nothing drawn in it."})
+json.dump(h,open(p,'w'),indent=2,ensure_ascii=False)
+json.dump([{"id":"F007","reply":"fixed","text":"The shaft is one closed rm-s-wall with data-pit=\"1\" now, wall-t2f772, through the same points as before; wall-2 is part of it and gone as a line of its own. compose fills it brown up to the line. In 3D the ring has a rock face on the west side, and stops.geojson has unseen walls at the stairs and the south ledge and no drop into the shaft. The stairs' floor, wall-te0eca and the dashed way at the foot are unchanged.","changed":["wall-t2f772","wall-2"]}],open('out/replies.json','w'),indent=2)
+open('out/report.md','a').write('''
+# Regeneration run of 2026-12-31, r0
 
-# Regeneration run of 2026-12-30, r0
-
-- Remark southwest-gate-shut, done: a straight built wall line (wall-22) from (939,1094) to (954,1108) closes the southwest way at its shut gate. It joins the ring's walls at both ends. The way's two sides are split off there as wall-23 and wall-24 and marked as unreached, so they are pale. Its floor is unchanged.
-- I looked at the gate in 3D: two shut wooden gates across the whole mouth, as the remark says. The game map has a line there too.
-- Nothing else changed. No findings were open.
+- F007, fixed: the open shaft inside the ring is a brown pit (W-12). The two lines round it, wall-t2f772 and wall-2, are one closed line now, wall-t2f772, with the same points. compose fills it.
+- Remark southwest-gate-shut: done in the last run and still in place (wall-22, wall-23, wall-24). floor-4 is kept as changed on master.
+- N-02 is about names, so it is left to the decorator.
+- Nothing else changed.
 
 ## Unsure
-- Behind the gate the way still fades out with dashed sides, as its floor was to stay as it is. E-01 would close ground that ends without an exit with a wall line; the game map lets it fade.
-"""
-open(p,'w').write(s)
+- That nobody can fall into the shaft rests on the rock face seen in 3D in the west and on the unseen walls in the data. Between those lines, in the southwest and at the foot of the stairs, the data lists neither an unseen wall nor a drop. Nobody tried it in the game.
+''')
