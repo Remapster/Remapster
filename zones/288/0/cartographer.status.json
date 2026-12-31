@@ -19,13 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "ad4a568a401ae3d0456e102b37fb4c283697feaf",
+    "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+    "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+    "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+    "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+    "walkable.geojson": "c5423ccee3f639dc042c8c614e1aa39719e86073"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-exits",
-   "meant": true,
-   "text": "The zone has no exit lines, so svgq.py reach calls the whole floor one island. That is no mistake: all of it is one connected floor.",
    "applies_to": {
     "box": [
      540,
@@ -34,6 +49,9 @@
      1640
     ]
    },
+   "id": "no-exits",
+   "meant": true,
+   "text": "The zone has no exit lines, so svgq.py reach calls the whole floor one island. That is no mistake: all of it is one connected floor.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +60,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "tunnel-north",
-   "text": "A low tunnel into the bank, about 5 px wide, going down to about -7 yalm. The walkable data reaches its end, no exit is listed there and the game map leaves it out. Drawn as a covered way (E-02 page: covered ways), closed at its end; a little wider than in the data so that its two sides can be told apart. No exit label or arrow.",
    "applies_to": {
     "box": [
      1034,
@@ -52,6 +68,8 @@
      923
     ]
    },
+   "id": "tunnel-north",
+   "text": "A low tunnel into the bank, about 5 px wide, going down to about -7 yalm. The walkable data reaches its end, no exit is listed there and the game map leaves it out. Drawn as a covered way (E-02 page: covered ways), closed at its end; a little wider than in the data so that its two sides can be told apart. No exit label or arrow.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "tunnel-southwest",
-   "text": "The same kind of tunnel as tunnel-north, at the end of the southwest glade: a covered way, closed at its end, no exit listed.",
    "applies_to": {
     "box": [
      712,
@@ -71,6 +87,8 @@
      1280
     ]
    },
+   "id": "tunnel-southwest",
+   "text": "The same kind of tunnel as tunnel-north, at the end of the southwest glade: a covered way, closed at its end, no exit listed.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +98,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "pits",
-   "text": "The four small pairs of shapes are deep pits (data-pit), each crossed by a thick root that people can walk over: the light band between the two halves is that root. The narrow halves are drawn a few px wider than they are, so that the fill shows. The brief lists water at -2.2 in them, but none shows: add no water. Boxes: west (646, 1028, 668, 1050), north (903, 1030, 923, 1052), south (902, 1254, 926, 1274), east (1186, 1222, 1210, 1243).",
    "applies_to": {
     "box": [
      646,
@@ -90,17 +106,37 @@
      1274
     ]
    },
+   "id": "ponds",
+   "text": "Remark hollows-with-water: the four pairs of closed lines wall-32 to wall-39 are ponds, no pits. Decorator: fill each of the eight with the pond colour, rm-f-pond (S-03), right up to its line; the floor has a hole in each. The light band between the two halves of a pair is a thick root people walk over: it stays floor, with no water on it. Boxes: west (646, 1028, 668, 1050), north (903, 1030, 923, 1052), south (902, 1254, 926, 1274), east (1186, 1222, 1210, 1243). This takes back every older handoff that calls them dry pits or says to add no water: my own pits, and the surveyor's pit-west, pit-north, pit-south and pit-east. The 3D view shows bare ground there because it does not have this water.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "trunks",
-   "text": "The round bites in the edge, about 18 px wide, and the three closed rings at (1011, 1044), (851, 1324) and (884, 1363) are giant tree trunks. They need trees to make sense: the game map draws one at many of them.",
+   "applies_to": {
+    "box": [
+     700,
+     960,
+     1015,
+     1363
+    ]
+   },
+   "id": "small-ponds",
+   "text": "Three small ponds, new in this run: wall-40 at (715, 974) in F-8, wall-41 at (881, 1163) in G-9, wall-42 at (1006, 1355) in H-11. The remark does not name them; the brief lists them under Hollows with water (deep), so by W-12 they are ponds too. Decorator: fill each with rm-f-pond (S-03). They lie in narrow ways and leave only a thin strip of floor beside them: the way goes on there, on the east side in F-8 and on the south side in G-9 and H-11. Put nothing on those strips. Editor: whether people walk round this water or wade through it in the game is not known.",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      556,
@@ -109,6 +145,8 @@
      1625
     ]
    },
+   "id": "trunks",
+   "text": "The round bites in the edge, about 18 px wide, and the three closed rings at (1011, 1044), (851, 1324) and (884, 1363) are giant tree trunks. They need trees to make sense: the game map draws one at many of them.",
    "for": [
     "decorator",
     "reviewer"
@@ -118,8 +156,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "east-clearing",
-   "text": "The game map does not draw this clearing or the narrow way to it. The walkable data reaches it, so it is on the map. The far larger tree behind its east end could be a landmark.",
    "applies_to": {
     "box": [
      1385,
@@ -128,6 +164,8 @@
      1272
     ]
    },
+   "id": "east-clearing",
+   "text": "The game map does not draw this clearing or the narrow way to it. The walkable data reaches it, so it is on the map. The far larger tree behind its east end could be a landmark.",
    "for": [
     "decorator",
     "reviewer"
@@ -137,16 +175,16 @@
    "at": "2026-12-28"
   },
   {
+   "applies_to": {
+    "box": [
+     540,
+     540,
+     1560,
+     1640
+    ]
+   },
    "id": "wall-on-bank",
    "text": "The ground rises from about 0 at the middle of the ways over a walkable slope to about 2.5 yalm, then steeply to about 6. The wall line stands on that second rise, where the walkable floor ends. The first slope has no line, as people walk up it; most of what svgq.py finish lists as drops are this slope, roots, crystals and arches over the gullies.",
-   "applies_to": {
-    "box": [
-     540,
-     540,
-     1560,
-     1640
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -155,16 +193,16 @@
    "at": "2026-12-28"
   },
   {
+   "applies_to": {
+    "box": [
+     540,
+     540,
+     1560,
+     1640
+    ]
+   },
    "id": "roots-left-out",
    "text": "The small level 1 pieces are arched roots and tops of banks, no storey, so there is no floor-L1 and nothing on walls-hidden. Roots crossing the narrow gullies are left out too.",
-   "applies_to": {
-    "box": [
-     540,
-     540,
-     1560,
-     1640
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -173,8 +211,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "dark-rings",
-   "text": "Dark broken rings about 20 px wide lie flat on the walkable floor, about 1 yalm lower than the ground round them. They look like shallow dark pools in 3D, but the data has no water there and the game map shows none. Nothing is drawn for them. Middles, about: (721, 752), (1008, 1007), (1048, 1039), (815, 1392), (974, 1168), (974, 1423), (1328, 1328), (1358, 1455).",
    "applies_to": {
     "box": [
      700,
@@ -183,6 +219,8 @@
      1475
     ]
    },
+   "id": "dark-rings",
+   "text": "Dark broken rings about 20 px wide lie flat on the walkable floor, about 1 yalm lower than the ground round them. They look like shallow dark pools in 3D, but the data has no water there and the game map shows none. Nothing is drawn for them. Middles, about: (721, 752), (1008, 1007), (1048, 1039), (815, 1392), (974, 1168), (974, 1423), (1328, 1328), (1358, 1455).",
    "for": [
     "decorator"
    ],
@@ -205,6 +243,22 @@
    },
    "outputs": {
     "drawing.svg": "c2577569f00049340c0016d0ab504c0fcd618ea9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "ad4a568a401ae3d0456e102b37fb4c283697feaf",
+    "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+    "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+    "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+    "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+    "walkable.geojson": "c5423ccee3f639dc042c8c614e1aa39719e86073"
+   },
+   "outputs": {
+    "drawing.svg": "006a0b30f3c339e655f6f9527b313399bdf90f91"
    }
   }
  ]
