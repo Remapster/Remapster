@@ -196,6 +196,7 @@
 <circle id="ring-outer" class="rm-m-stair" cx="256" cy="256" r="10.25" data-area="rift-hall"/>
 <path id="ring-inner" class="rm-m-stair" d="M254.25,249 A7.25,7.25,0,1,0,257.75,249" data-area="rift-hall"/>
 <path id="lift-dais" class="rm-m-stair" d="M254.5,251.25 A5,5,0,1,0,257.5,251.25" data-area="rift-hall"/>
+<circle id="lift-plate" class="rm-m-stair" cx="256" cy="256" r="3" data-area="rift-hall"/>
 <path id="stairs-platform" class="rm-m-stair" d="M255,283 L257,283 M255,284.25 L257,284.25 M255,285.5 L257,285.5" data-area="warp-hall"/>
 <path id="stairs-east" class="rm-m-stair" d="M285.25,228 L290.75,228 M285.25,229.25 L290.75,229.25 M285.25,230.5 L290.75,230.5 M285.25,231.75 L290.75,231.75 M285.25,233 L290.75,233 M285.25,234.25 L290.75,234.25 M285.25,235.5 L290.75,235.5 M285.25,236.75 L290.75,236.75 M285.25,238 L290.75,238" data-area="east-hall"/>
 <path id="stairs-east-exit" class="rm-m-stair" d="M285.25,290.75 L290.75,290.75 M285.25,292 L290.75,292 M285.25,293.25 L290.75,293.25 M285.25,294.5 L290.75,294.5" data-area="east-corridor" mask="url(#rm-way-fade)" data-for="png"/>
@@ -215,8 +216,7 @@
 <g id="buildings" inkscape:groupmode="layer" inkscape:label="buildings" clip-path="url(#rm-clip-torn)"><g id="buildings.gen">
 <g id="buildings.gen.blocks"/>
 <g id="buildings.gen.doors"/>
-<g id="buildings.gen.landmarks"><circle id="lift-plate" class="rm-f-paper rm-m-building" cx="256" cy="256" r="3" data-area="rift-hall"/>
-<circle id="pillar-nw" class="rm-f-ink" cx="253" cy="253" r="0.625" data-area="rift-hall"/>
+<g id="buildings.gen.landmarks"><circle id="pillar-nw" class="rm-f-ink" cx="253" cy="253" r="0.625" data-area="rift-hall"/>
 <circle id="pillar-ne" class="rm-f-ink" cx="259" cy="253" r="0.625" data-area="rift-hall"/>
 <circle id="pillar-sw" class="rm-f-ink" cx="253" cy="259" r="0.625" data-area="rift-hall"/>
 <circle id="pillar-se" class="rm-f-ink" cx="259" cy="259" r="0.625" data-area="rift-hall"/>
@@ -231,7 +231,7 @@
 <g id="decorations.art" inkscape:groupmode="layer" inkscape:label="decorations.art"/>
 </g>
 <g id="labels" inkscape:groupmode="layer" inkscape:label="labels"><g id="labels.gen">
-<g id="exit.zone_line:zi9g.arrow" clip-path="url(#rm-clip-torn)"><path class="rm-m-leader" d="M224.00,283.64 L224.00,295.60"/><path class="rm-f-label" d="M224.00,299.64 L221.86,293.64 L224.00,295.35 L226.14,293.64 Z"/></g><g id="exit.zone_line:zi9i.arrow" clip-path="url(#rm-clip-torn)"><path class="rm-m-leader" d="M288.00,296.56 L288.00,308.52"/><path class="rm-f-label" d="M288.00,312.56 L285.86,306.56 L288.00,308.27 L290.14,306.56 Z"/></g><g id="agent:lift.elevator.leader" clip-path="url(#rm-clip-torn)"><path class="rm-m-leader" d="M256.00,256.00 L248.00,238.75 L248.00,238.20"/><circle class="rm-f-label" cx="256.00" cy="256.00" r="0.6"/></g><use id="labels.glow" xlink:href="#labels.text" href="#labels.text" filter="url(#rm-label-glow)" opacity="0.52" style="mix-blend-mode:screen" clip-path="url(#rm-clip-torn)"/><g id="labels.text" clip-path="url(#rm-clip-torn)"><text id="exit.zone_line:zi9g" class="rm-mt-exit" text-anchor="middle"><tspan x="218.50" y="314.54">The Shrouded</tspan><tspan x="218.50" y="325.56">Maw</tspan></text><text id="exit.zone_line:zi9i" class="rm-mt-exit" text-anchor="middle"><tspan x="293.50" y="321.46">The Shrouded</tspan><tspan x="293.50" y="332.48">Maw</tspan></text><text id="agent:lift.elevator" class="rm-mt-door" text-anchor="middle"><tspan x="239.50" y="235.28">Elevator</tspan></text></g></g>
+<g id="exit.zone_line:zi9g.arrow" clip-path="url(#rm-clip-torn)"><path class="rm-m-leader" d="M224.00,283.64 L224.00,295.60"/><path class="rm-f-label" d="M224.00,299.64 L221.86,293.64 L224.00,295.35 L226.14,293.64 Z"/></g><g id="exit.zone_line:zi9i.arrow" clip-path="url(#rm-clip-torn)"><path class="rm-m-leader" d="M288.00,296.56 L288.00,308.52"/><path class="rm-f-label" d="M288.00,312.56 L285.86,306.56 L288.00,308.27 L290.14,306.56 Z"/></g><g id="agent:lift.elevator.leader" clip-path="url(#rm-clip-torn)"><path class="rm-m-leader" d="M256.00,256.00 L248.00,238.20 L248.00,238.20"/><circle class="rm-f-label" cx="256.00" cy="256.00" r="0.6"/></g><use id="labels.glow" xlink:href="#labels.text" href="#labels.text" filter="url(#rm-label-glow)" opacity="0.52" style="mix-blend-mode:screen" clip-path="url(#rm-clip-torn)"/><g id="labels.text" clip-path="url(#rm-clip-torn)"><text id="exit.zone_line:zi9g" class="rm-mt-exit" text-anchor="middle"><tspan x="218.50" y="314.54">The Shrouded</tspan><tspan x="218.50" y="325.56">Maw</tspan></text><text id="exit.zone_line:zi9i" class="rm-mt-exit" text-anchor="middle"><tspan x="293.50" y="321.46">The Shrouded</tspan><tspan x="293.50" y="332.48">Maw</tspan></text><text id="agent:lift.elevator" class="rm-mt-door" text-anchor="middle"><tspan x="239.50" y="235.28">Elevator</tspan></text></g></g>
 <g id="labels.art" inkscape:groupmode="layer" inkscape:label="labels.art" clip-path="url(#rm-clip-torn)"/>
 </g>
 <g id="ornaments" inkscape:groupmode="layer" inkscape:label="ornaments" clip-path="url(#rm-clip-torn)"><g id="ornaments.gen">
