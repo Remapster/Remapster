@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "eab15b1bcf94e1a9dae52a45a31fb693d3dc3a2d",
+    "edges.geojson": "c85078cd94be5463f59b69068e51aa5792672e9f",
+    "features.geojson": "a761c5cc86f1cb1a13682931d0d8d459316c324d",
+    "frame.json": "0e3cad0f0b749c65558fb848cbf6ae1ead6d2e37",
+    "trim.json": "4fc315ffc96a0ae0607fb2450f6b7c514f420a02",
+    "walkable.geojson": "22bae0fc9770274d6eb1846d15b002be02528ba7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-game-map-no-names",
+   "text": "The game has no map here, and the data names no place in the arena and has no exit. So there are no labels, by N-01, N-02 and T-06. The Eschan portal is a marker of the addon and has no model in the 3D views, so nothing is drawn for it.",
+   "applies_to": {
+    "box": [
+     150,
+     376,
+     1590,
+     1722
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo-wood",
+   "text": "The bamboo round the rim is not invented: the 3D views show a dense bamboo wood on every side, right behind the rim. Its outer edge is our choice: in the game the wood runs on farther, and the map stops it to leave paper round it. On the west it is narrow because the frame is near.",
+   "applies_to": {
+    "box": [
+     64,
+     140,
+     1800,
+     1920
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-on-rim",
+   "text": "The mossy rock in the southwest touches the rim. Its outline is left open there and ends on the rim line, which is its east side, so that no two lines run side by side. A few px of the real rock reach over the rim and are left out.",
+   "applies_to": {
+    "box": [
+     268,
+     1620,
+     384,
+     1740
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "eab15b1bcf94e1a9dae52a45a31fb693d3dc3a2d",
+    "edges.geojson": "c85078cd94be5463f59b69068e51aa5792672e9f",
+    "features.geojson": "a761c5cc86f1cb1a13682931d0d8d459316c324d",
+    "frame.json": "0e3cad0f0b749c65558fb848cbf6ae1ead6d2e37",
+    "trim.json": "4fc315ffc96a0ae0607fb2450f6b7c514f420a02",
+    "walkable.geojson": "22bae0fc9770274d6eb1846d15b002be02528ba7"
+   },
+   "outputs": {
+    "decor.svg": "15770ba9b7dcd304832888bad5f6c833a67a41b3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
