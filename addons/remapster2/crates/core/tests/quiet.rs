@@ -4,6 +4,7 @@ mod helpers;
 use helpers::*;
 use rm_core::{
     input::Hits,
+    scale::Scale,
     state::{Action, Crowd, Door, Eye, Hold, Lift, Ship, Snapshot, Someone},
 };
 use rm_core::{theme::Theme, widget::Widget, words::Words};
@@ -292,7 +293,7 @@ fn names_that_were_drawn_once_allocate_nothing() {
         MapId { zone: 1, map: 0 },
         &data,
         &Index::default(),
-        1.0,
+        Scale::new(1080.0, 100.0),
         &Theme::ours(Widget::Fullmap),
         &Words::ours(),
     );

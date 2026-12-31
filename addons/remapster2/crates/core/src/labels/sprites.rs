@@ -25,9 +25,9 @@ impl Labels {
         self.line = sheet.part(LINE_ART);
         for item in &mut self.items {
             item.sprites.clear();
-            item.drawn = item.lay_out(&sheet, self.scale, &self.look).is_some();
+            item.drawn = item.lay_out(&sheet, self.scale.ui(), &self.look).is_some();
             if let Some(arrow) = item.arrow {
-                item.clear = item.clear_of(arrow, self.opening, CLEAR * self.scale);
+                item.clear = item.clear_of(arrow, self.opening, CLEAR * self.scale.ui());
             }
             // The plate of an exit hides what is under it.
             let looks = item.leader.is_some() && item.exit.is_none();

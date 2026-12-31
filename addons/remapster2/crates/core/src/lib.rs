@@ -36,6 +36,7 @@ mod pin_window;
 pub mod pins;
 pub mod read;
 mod ruler;
+pub mod scale;
 pub mod scan;
 pub mod settings;
 pub mod sheet;

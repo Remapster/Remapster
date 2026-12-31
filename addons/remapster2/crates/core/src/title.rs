@@ -156,6 +156,7 @@ impl Title {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::scale::Scale;
     use crate::{
         draw::Tex,
         sheet,
@@ -165,7 +166,7 @@ mod tests {
 
     /// Each letter is as wide as half of its size.
     fn letters(theme: &Theme) -> Sheet {
-        let items = sheet::items(Widget::Fullmap, theme, &Words::ours(), 1.0, &[]);
+        let items = sheet::items(Widget::Fullmap, theme, &Words::ours(), Scale::new(1080.0, 100.0), &[]);
         let place = |art: &Art| match art {
             Art::Text { size, .. } => OnSheet { advance: size / 2.0, ..Default::default() },
             _ => OnSheet::default(),

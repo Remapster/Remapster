@@ -33,11 +33,14 @@ enum Value<'a> {
     Word(Word),
     Text(&'a str),
     Number(u32),
+    Percent(u32),
 }
 
 /// What the panel shows besides the look.
 pub struct PanelState<'a> {
     pub behaviour: &'a Behaviour,
+    /// How large the interface is on this screen, in percent.
+    pub interface: f32,
     /// Of the minimap, with what the player changed.
     pub minimap: &'a Theme,
     /// The width and the height of the compass.
@@ -81,6 +84,8 @@ struct Rows<'a, 'b> {
     pad: f32,
     beside: f32,
     icon: f32,
+    /// From the edge to the ground of the title, which is twice as far from the upper one.
+    side: f32,
     /// From the middle of a row to the base line of its text.
     base: f32,
 }
@@ -124,6 +129,8 @@ impl PanelState<'_> {
                 f(Row::Heading(Word::OnScreen));
                 let shown = [(Word::Minimap, b.minimap, Widget::Minimap), (Word::Compass, b.compass, Widget::Compass)];
                 f(Row::Two(shown.map(|(word, on, widget)| Some((word, on, Action::ToggleWidget(widget))))));
+                let size = Value::Percent(self.interface.round() as u32);
+                f(Row::Choice(Word::InterfaceSize, Icon::RowSize, size, [false, true].map(Action::Interface)));
                 f(Row::Rule);
                 f(Row::One(Word::Paper, Icon::RowPaper, Some(b.paper), Action::TogglePaper));
                 f(Row::One(Word::Cone, Icon::RowCone, Some(b.cone), Action::ToggleCone));
@@ -213,6 +220,14 @@ impl Panel {
         self.at = None;
     }
 
+    /// The interface is `by` times as large as before: what is under the mouse stays there, such as the arrow that did it.
+    pub fn grow(&mut self, by: f32, mouse: Option<[f32; 2]>) {
+        if let Some(at) = &mut self.at {
+            let [x, y] = mouse.filter(|m| Area::of(self.all).has(*m)).unwrap_or(at.middle());
+            *at = Rect { x: x + (at.x - x) * by, y: y + (at.y - y) * by, w: at.w * by, h: at.h * by };
+        }
+    }
+
     /// `over`: what it must not cover when it opens, if there is anything.
     #[allow(clippy::too_many_arguments)]
     pub fn draw(
@@ -291,7 +306,8 @@ impl Panel {
         p.window(Icon::Menu, all, WHITE);
         let base = theme.text.size.menu * scale * 0.35;
         let widest = choice;
-        let mut rows = Rows { p, hits, mouse, theme, all, y: all.y + pad, high, line, widest, pad, beside, icon, base };
+        let (y, side) = (all.y + pad, px(2.0));
+        let mut rows = Rows { p, hits, mouse, theme, all, y, high, line, widest, pad, beside, icon, side, base };
         rows.title();
         rows.tabs(self.tab);
         rows.rule();
@@ -315,11 +331,12 @@ impl Rows<'_, '_> {
     fn title(&mut self) {
         let (y, right) = (self.middle(), self.all.x + self.all.w - self.pad);
         let icon = |x: f32| (x + self.icon / 2.0).round();
+        let side = self.side;
         self.p.title_ground(Rect {
-            x: self.all.x + 2.0,
-            w: self.all.w - 4.0,
-            y: self.all.y + 4.0,
-            h: self.y + self.high - self.all.y - 4.0,
+            x: self.all.x + side,
+            w: self.all.w - 2.0 * side,
+            y: self.all.y + 2.0 * side,
+            h: self.y + self.high - self.all.y - 2.0 * side,
         });
         let [left, close] = [icon(self.all.x + self.pad), icon(right - self.icon)];
         self.button(
@@ -418,17 +435,20 @@ impl Rows<'_, '_> {
             self.p.icon(icon, [(x + self.icon / 2.0).round(), y], 0.0, color);
         }
         let middle = (left + self.icon + right - self.icon) / 2.0;
-        let mut digits = [0; 10];
+        let (mut digits, percent) = ([0; 10], if matches!(value, Value::Percent(_)) { "%" } else { "" });
         let text = match value {
             Value::Word(word) => {
                 self.p.entry(word, [middle - self.p.entry_width(word) / 2.0, y + self.base], WHITE);
                 return;
             }
             Value::Text(text) => text,
-            Value::Number(n) => written(n, &mut digits),
+            Value::Number(n) | Value::Percent(n) => written(n, &mut digits),
         };
         let color = self.theme.colour(Tint::Text).premultiplied();
-        self.p.write(text, [middle - self.p.written(text) / 2.0, y + self.base], color);
+        let [number, sign] = [text, percent].map(|text| self.p.written(text));
+        let start = middle - (number + sign) / 2.0;
+        self.p.write(text, [start, y + self.base], color);
+        self.p.write(percent, [start + number, y + self.base], color);
     }
 }
 

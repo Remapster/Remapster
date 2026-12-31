@@ -12,6 +12,7 @@ use crate::{
     parts::{HEIGHTS, Part, SIZES, Shape, WIDTHS},
     pin_window::{After, Field},
     pins::Pin,
+    scale,
     scan::Ready,
     settings::Settings,
     state::{self, Action, Choose, Hold, Layer},
@@ -119,6 +120,12 @@ impl Core {
             Action::High(larger) => self.change(|own, now| {
                 own.stands[Widget::Compass].high = Some(stepped(now.compass.place.height, 2.0, larger, HEIGHTS));
             }),
+            Action::Interface(larger) => {
+                let least = scale::least(self.screen[1] as f32);
+                let size = stepped(self.size(), scale::STEP, larger, least..=*scale::SIZES.end());
+                self.change(|own, _| own.interface = Some(size));
+            }
+            Action::InterfaceTo(size) => self.interface_to(size.map(f32::from)),
             Action::ToggleShape => self.change(|own, now| {
                 let shape = if now.minimap.place.shape == Shape::Circle { Shape::Square } else { Shape::Circle };
                 own.buttons.entry(now.of).or_default().shape = Some(shape);
@@ -292,6 +299,28 @@ impl Core {
                 } else if let Some(window) = &self.window {
                     self.full.drop(at, window);
                 }
+            }
+        }
+    }
+
+    /// The size that somebody has written, or what there is to say about it.
+    fn interface_to(&mut self, size: Option<f32>) {
+        let (range, least) = (scale::SIZES, scale::least(self.screen[1] as f32));
+        let (from, to) = (range.start(), range.end());
+        match size {
+            Some(size) if range.contains(&size) => {
+                self.change(|own, _| own.interface = Some(size));
+                if size < least {
+                    let says = "On this screen the interface cannot be smaller than";
+                    self.chat = Some(format!("{says} {least}%, as nobody could read it."));
+                }
+            }
+            Some(_) => self.chat = Some(format!("The size of the interface goes from {from} to {to} percent.")),
+            None => {
+                let (now, command) = (self.size(), self.command);
+                self.chat = Some(format!(
+                    "The interface has {now}% of its full size. {command} size {from} to {to} changes that."
+                ));
             }
         }
     }

@@ -46,6 +46,8 @@ impl ConeFrom {
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Behaviour {
+    /// How large the interface is, in percent. See `scale`.
+    pub interface: f32,
     /// Whether they show.
     pub minimap: bool,
     pub compass: bool,
@@ -80,6 +82,7 @@ impl Default for Behaviour {
         use Layer::*;
         let layers = [Travel, Shops, Npcs, Monsters, Party, Pins].into_iter().collect();
         Self {
+            interface: 75.0,
             minimap: true,
             compass: false,
             by_height: true,
