@@ -1,28 +1,27 @@
 import json
-h=[e for e in json.load(open('out/handoff.json')) if e['id'] in('no-names','no-water')]
-h[0]['text']="The game map prints no name except the zone title, and the brief lists no exit to another zone, only passages to maps 1 and 3, which get no label. So labels.json is empty on purpose."
-h+=[{"for":["reviewer"],"id":"climb-arrows","text":"The six ladders between a hall at 0 yalm and a tunnel at 6 now have the red two-way arrow (E-09) across ledge-28 to ledge-33, at size 0.4 because the openings are about 15 px wide. The brown ladder marks there are gone. stops.geojson calls these places drops with no way back; its walker knows no ladders, and the 3D view shows one at each of the six."},
-{"for":["reviewer"],"id":"ladder-marks","text":"Three small brown ladder marks stay, at the end of the narrow stubs at C-8, E-8 and M-8; they are not on the game map. The ladder there goes up a shaft and out of this map, so there is no ledge and no second level here for a two-way arrow to cross. No rule covers this mark."},
-{"for":["reviewer"],"id":"stubs-lead-up","text":"The stubs at E-8 and M-8 are open, as passages to map 27/3. The one at C-8 is closed: the brief lists no way there, and in 3D its shaft has the same ladder but goes up into black, with nothing of the zone above it. Where it leads is not known."},
-{"for":["reviewer"],"id":"arrivals-no-arrow","text":"The brief marks (1026,894) in H-7 and (1280,1150) in J-9 as places where people only arrive from map 27/3, at the foot of a drop. They get no arrow: they lie in the middle of a room with no edge or mouth to cross, and E-09 puts the arrow on the map people leave from."}]
+h=json.load(open('out/handoff.json'))
+i=[e['id'] for e in h].index('no-water')
+h[i:i+1]=[
+{"for":["reviewer","cartographer"],"id":"ponds","text":"The ten hollows of the remark hollows-with-water are filled with the pond colour, rm-f-pond (S-03), up to the middle of their lines: pond-9, pond-20, pond-21, pond-29, pond-40, pond-41, pond-54, pond-55, pond-60 and pond-86, each with the number of its wall line. They have no edge of their own, because the wall line is the edge. The game map shows plain ground there; the floor data has deep water. This takes back the older entry no-water, which called them dry pits."},
+{"for":["reviewer","cartographer"],"id":"sewer-channels-open","text":"The sewer channels, the low part of the crossing and the beds of the four sewer rooms have no water. The brief lists deep water there too, 1.1 yalm down, and the dry look in 3D is no proof against it. But the remark hollows-with-water names only the ten hollows, the game map shows plain ground, and the drawing has floor over the beds, which would hide a fill. Whether they should be water is a question for the editors. If yes, the cartographer has to take the floor out of the beds first, and 27/1 should be drawn alike."}]
 json.dump(h,open('out/handoff.json','w'),indent=1)
 open('out/report.md','w').write('''# Decorator, map 27/2, round r0
 
-There were no findings and no remarks for the decorator. The run follows the cartographer's six new ledge lines and two opened stubs.
+There were no findings and no remarks for the decorator. The cartographer's remark `hollows-with-water` changed the drawing: ten hollows are ponds now, no pits.
 
 **Changed**
-- The six ladders between a hall and a tunnel 6 yalm higher (G-6, I-6, K-5, C-9, G-10, K-10) now have the small red two-way arrow across the new ledge, in place of the brown ladder mark. E-09 asks for it.
+- The ten hollows are filled with the pond colour: D-7, F-7 (two), D-10, F-10 (two), J-7 (two), L-5 and the narrow one in the room at I-5. The wall line round each is its edge. The bridges between two ponds stay floor.
+- The handoff no longer calls these hollows dry.
 
 **Kept**
-- Three short flights at C-8, E-8 and M-8 with their low side walls, and six flights into the channels.
-- The ladder marks in the three narrow stubs. These ladders leave the map, so there is no ledge for an arrow.
+- The six red two-way arrows at the ladders between halls and tunnels, all stairs, and the ladder marks in the three narrow stubs.
 
 **Left out**
 - Labels: the game map prints only the title, and there are no exits to other zones.
-- Water: the channels and pits are dry in 3D and plain ground on the game map.
 - Arrows at the two places where people drop in from map 3 (H-7, J-9).
 
 **Unsure**
+- Whether the sewer channels should be water too. The data has deep water in them, 1.1 yalm down; the game map shows plain ground, and the remark does not name them. The floor lies over them, so the cartographer would have to open it first, here and on 27/1.
 - Whether the editors want the three ladder marks: no rule or stencil covers them.
 - Where the ladder at C-8 leads: its shaft goes up into black in 3D, and the data lists no passage.
 ''')
