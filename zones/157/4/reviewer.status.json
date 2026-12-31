@@ -115,6 +115,93 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #826",
+   "new_remarks": [
+    "cartographer:north-west-barrier",
+    "cartographer:south-room-barrier",
+    "cartographer:east-room-barrier"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "3a2ea5d6bc7c4302f16e37fbf36a4dd79882a628",
+      "drawing.svg": "580a8bfbbe2ab193ecc95b90964b5e1f7008fdac",
+      "labels.json": "d72f155d03ff6e833b64e36e45cf0721e73f698d",
+      "map.svg": "1ed881bf223845283e83bd08ac5293d86b8b92c5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "data",
+       "cell": "J-8/c3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The three platforms have no teleport name"
+      }
+     ],
+     "remarks": {
+      "cartographer:east-room-barrier": "32360c466f47",
+      "cartographer:north-west-barrier": "e1d00d1ff38a",
+      "cartographer:south-room-barrier": "54b9d67f31bd"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:north-west-barrier",
+     "cartographer:south-room-barrier",
+     "cartographer:east-room-barrier"
+    ],
+    "remarks": {
+     "cartographer:north-west-barrier": "e1d00d1ff38a",
+     "cartographer:south-room-barrier": "54b9d67f31bd",
+     "cartographer:east-room-barrier": "32360c466f47"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "02489d3e5420041f7010a35d06aeb4be24d0a04b",
+      "frame.json": "f8985d6f9bb6d90148ac91f70b6345260ba50837",
+      "walkable.geojson": "70e66d2bc4ca671171b5145edf409285f00127d7"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "4f54ebd20e49fdc4b7214a12f318946c671105dd",
+      "edges.geojson": "c0331d77770b36fccafcf21c2b67c93e5004b1fc",
+      "features.geojson": "02489d3e5420041f7010a35d06aeb4be24d0a04b",
+      "frame.json": "f8985d6f9bb6d90148ac91f70b6345260ba50837",
+      "trim.json": "c501ce65b9b5397a19af8d42fd610cafe1a70495",
+      "walkable.geojson": "70e66d2bc4ca671171b5145edf409285f00127d7"
+     },
+     "decorator": {
+      "drawing.svg": "580a8bfbbe2ab193ecc95b90964b5e1f7008fdac",
+      "edges.geojson": "c0331d77770b36fccafcf21c2b67c93e5004b1fc",
+      "features.geojson": "02489d3e5420041f7010a35d06aeb4be24d0a04b",
+      "frame.json": "f8985d6f9bb6d90148ac91f70b6345260ba50837",
+      "trim.json": "c501ce65b9b5397a19af8d42fd610cafe1a70495",
+      "walkable.geojson": "70e66d2bc4ca671171b5145edf409285f00127d7"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -147,6 +234,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #826; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
