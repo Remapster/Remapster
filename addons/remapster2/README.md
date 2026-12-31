@@ -176,6 +176,8 @@ The switches at the left of the full map belong to the full map; `layer` has tho
 
 **The pictures of markers** are those of the old addon, one PNG for each kind, drawn pixel for pixel: `raster/src/marker.rs`. The shop signs (76 to 78 pixels) have half their size below 1620 lines and their own above, all others always their own. The half is made once, with the sheet. `data/markers.toml` says which kind has which picture and which pixel of it stands on the place, and the pack takes that over as a share of the picture's size. A marker whose picture is missing or damaged has that of an exit, and chat says so once. A theme can make all of them larger or smaller, put a plate under them (`[markers]`), and have other pictures in some zones, in folders such as `icons-dynamis`. Only a theme that has such a folder is drawn again when the zone changes.
 
+**The mouse over a marker** says what it is, and over an exit without a name where it leads. The same goes for a number at one of many ways into a zone, whose name is only in a box on the map ([SPEC 57](../../docs/mapgen/SPEC.md)). The name of an exit says it itself.
+
 ## Routes
 
 Two maps have something that Spalose drew by hand for the first addon: Attohwa Chasm its route, and map #4 of Castle Oztroja (151/4) no route but notes, with the passwords of the brass statue. The layer `route` shows both, off at the start: a switch at the left of the full map, below the pins, an entry in the right-click menu, and `rmap layer route` while the full map is open. Only a map that has one has the switch. The minimap never shows it, also when settings from version 0.2.0 have it on there. Abyssea - Attohwa has no route, as its slopes are others.
