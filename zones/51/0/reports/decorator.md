@@ -1,18 +1,22 @@
 # Wajaom Woodlands (51/0), decorator, round r0
 
-A correction of one place. The remark mamook-clearing-drop asks for one arrow and nothing else on the map.
+## The remarks
+- **woods-not-hills**: all hill stencils are gone. 92 clumps of two or three bushes stand at the clusters of the game map, 10 clusters had no room. The mountains of Zfech Rise stay.
+- **watchtowers**: Giwahb, Ghuluf and the eastern watchtower are their stencils, at the places asked for. The names stay, each dot lies inside its tower.
+- **judenah-signal-tower**: the stencil stands with its foot at (1476, 1296), the dot in the foot.
+- **whitegate-exit**: "Aht Urhgan / Whitegate" stands on the sea at (1810, 1024), with a link to zone 50, a leader to the tower and no arrow.
+- **hollow-g9-drops**: two red arrows. The north-east one stands at (870, 1087), about 10 px from the spot asked for, where its head has room. The hills on the hollow are gone, and no bush stands there.
+- **mamook-clearing-drop**: the arrow of the last run is unchanged.
+- **leader-in-tunnel**, **leader-hook** (F015, F016): both leaders are taken out instead of redrawn. The editors' rule E-12 sets a sign at each tunnel to Aydeewa Subterrane and wants no leader, and it ranks above these remarks.
+- **leader-beside-wall** (F017): partly. The leader is slanted now, but it also crosses the hollow's east wall, which is new.
 
-## Changed
-- **mamook-clearing-drop**: a red one-way arrow, `drop.mamook-clearing`, stands across ledge-1 at (705, 1654) and points north, from the clearing down into the hollow. It has 0.6 of the full size, as the hollow is only about 20 px wide there. The handoff `mamook-drop` now says that the drop was tried in the game, and that people cannot get back up.
-
-## Not changed, on purpose
-- **F015, F016, F017** (three leaders to Aydeewa Subterrane tunnels): the findings are right, but the remark says to change nothing else in this correction, and an editors' remark goes before a finding. Each is answered with the question whether it may be fixed in this run.
-- All other decor and every label are as they were.
+## The ticket
+- **Bush, signal tower** (#277): done, see above.
+- **Map numbers** (#92): six names of Aydeewa Subterrane moved, so that each number stands clear and close to its name.
+- **Signs** (#910): the four leaders drawn by hand are out, and the bushes keep clear of the tunnel ends.
+- **Banner** (#411): Aht Urhgan's banner stands in the north-east at 70 %, the largest size with a free place. There was no small label to take out.
 
 ## Unsure of
-- Whether the editors want the three leaders fixed in this run.
-
-## Still true from the last run
-- **Zfech Rise** stands a little south-east of the game map's figure, to leave room for the tunnel and its name.
-- **Judenah Signal Tower** stands at its place in the data, about 70 px west of the game map's figure, and is drawn much smaller than there. It covers part of the dashed tunnel beside it.
-- Five exit names stand wholly or partly on the sea, as the land beside them has no room.
+- **The preview shows no signs**, only the names. I could not check how the signs look. If the finished map has none, the five tunnels round (800, 1300) need leaders again.
+- Whether the north-east arrow of the hollow may stand 10 px from the tested spot.
+- Several exit names and the name of Ghuluf Watchtower stand on the sea, as the land beside them has no room.

@@ -131,8 +131,8 @@
       "label": {
         "align": "center",
         "offset": [
-          -80,
-          82
+          -81,
+          81
         ],
         "text": "Mamook",
         "valign": "middle",
@@ -192,8 +192,8 @@
       "label": {
         "align": "center",
         "offset": [
-          -30,
-          -142
+          -35,
+          -130
         ],
         "text": "Aydeewa Subterrane",
         "valign": "middle",
@@ -208,7 +208,7 @@
       "link": {
         "zone": 68
       },
-      "note": "exits.json: the exit label compose generates (rid:z1f8>z1w9); moved out with a leader: walls stand on all sides of the tunnel, so the name fits nowhere at its end",
+      "note": "exits.json: the exit label compose generates (rid:z1f8>z1w9); moved out with a leader: walls stand on all sides of the tunnel, so the name fits nowhere at its end; moved so that the line with the map numbers stands clear",
       "style": "label.exit",
       "type": "exit"
     },
@@ -216,15 +216,15 @@
       "anchor": {
         "map": [
           848,
-          866
+          873
         ]
       },
       "id": "exit.zone_line:z1fa",
       "label": {
         "align": "center",
         "offset": [
-          130,
-          38
+          146,
+          21
         ],
         "text": "Aydeewa\nSubterrane",
         "valign": "middle",
@@ -239,7 +239,7 @@
       "link": {
         "zone": 68
       },
-      "note": "exits.json: the exit label compose generates (rid:z1fa>z1wb); moved out with a leader: the tunnel lies under the land and ends there",
+      "note": "exits.json: the exit label compose generates (rid:z1fa>z1wb); moved out with a leader: the tunnel lies under the land and ends there; moved so that the line with the map numbers stands clear",
       "style": "label.exit",
       "type": "exit"
     },
@@ -260,7 +260,7 @@
         "align": "right",
         "offset": [
           -122,
-          29
+          14
         ],
         "text": "Aydeewa Subterrane",
         "valign": "middle",
@@ -269,7 +269,7 @@
       "link": {
         "zone": 68
       },
-      "note": "exits.json: the exit label compose generates (rid:z1fc>z1wd)",
+      "note": "exits.json: the exit label compose generates (rid:z1fc>z1wd); moved so that the line with the map numbers stands clear",
       "style": "label.exit",
       "type": "exit"
     },
@@ -284,8 +284,8 @@
       "label": {
         "align": "center",
         "offset": [
-          279,
-          -41
+          291,
+          -22
         ],
         "text": "Aydeewa Subterrane",
         "valign": "middle",
@@ -293,14 +293,19 @@
       },
       "leader": {
         "attach": "left",
-        "points": [],
+        "points": [
+          [
+            95,
+            -35
+          ]
+        ],
         "shape": "straight",
         "start": "dot"
       },
       "link": {
         "zone": 68
       },
-      "note": "exits.json: the exit label compose generates (rid:z1f0>z1w1); moved out with a leader: walls stand on all sides of the tunnel, so the name fits nowhere at its end",
+      "note": "exits.json: the exit label compose generates (rid:z1f0>z1w1); moved out with a leader: walls stand on all sides of the tunnel, so the name fits nowhere at its end; moved so that the line with the map numbers stands clear",
       "style": "label.exit",
       "type": "exit"
     },
@@ -315,12 +320,12 @@
       "label": {
         "align": "center",
         "offset": [
-          183,
-          198
+          255,
+          141
         ],
         "text": "Aydeewa Subterrane",
         "valign": "middle",
-        "wrap": 500
+        "wrap": 320
       },
       "leader": {
         "attach": "top",
@@ -331,7 +336,7 @@
       "link": {
         "zone": 68
       },
-      "note": "exits.json: the exit label compose generates (rid:z1f2>z1w3); moved out with a leader: walls stand on all sides of the tunnel, so the name fits nowhere at its end",
+      "note": "exits.json: the exit label compose generates (rid:z1f2>z1w3); moved out with a leader: walls stand on all sides of the tunnel, so the name fits nowhere at its end; moved so that the line with the map numbers stands clear",
       "style": "label.exit",
       "type": "exit"
     },
@@ -346,28 +351,17 @@
       "label": {
         "align": "center",
         "offset": [
-          -117,
-          -32
+          -123,
+          -17
         ],
         "text": "Aydeewa Subterrane",
         "valign": "middle",
         "wrap": 500
       },
-      "leader": {
-        "attach": "right",
-        "points": [
-          [
-            40,
-            -32
-          ]
-        ],
-        "shape": "straight",
-        "start": "dot"
-      },
       "link": {
         "zone": 68
       },
-      "note": "exits.json: the exit label compose generates (rid:z1f4>z1w5, z1f6>z1w7, z1fe>z1wf, z1fg>z1wh, z1fi>z1wj); moved out with a leader: the type of a building, as the exit size fits nowhere between the five tunnels; the leaders to the other four are leader.* in decor.svg",
+      "note": "exits.json: the exit label compose generates (rid:z1f4>z1w5, z1f6>z1w7, z1fe>z1wf, z1fg>z1wh, z1fi>z1wj); stands between the five tunnels, in the type of a building, as the exit size fits nowhere there; no leader, as mg sets a sign at each tunnel (E-12); moved so that the line with the map numbers stands clear",
       "type": "building"
     },
     {
@@ -413,16 +407,16 @@
     {
       "anchor": {
         "map": [
-          784,
-          580
+          773,
+          604
         ]
       },
       "id": "tower.giwahb-name",
       "label": {
         "align": "center",
         "offset": [
-          -364,
-          38
+          -353,
+          14
         ],
         "text": "Giwahb\nWatchtower",
         "valign": "middle"
@@ -439,16 +433,16 @@
     {
       "anchor": {
         "map": [
-          432,
-          999
+          421,
+          1017
         ]
       },
       "id": "tower.ghuluf-name",
       "label": {
         "align": "center",
         "offset": [
-          -192,
-          -226
+          -181,
+          -244
         ],
         "text": "Ghuluf\nWatchtower",
         "valign": "middle"
@@ -465,16 +459,16 @@
     {
       "anchor": {
         "map": [
-          1402,
-          1210
+          1476,
+          1280
         ]
       },
       "id": "tower.judenah-name",
       "label": {
         "align": "center",
         "offset": [
-          290,
-          72
+          216,
+          2
         ],
         "text": "Judenah\nSignal Tower",
         "valign": "middle"
@@ -527,6 +521,36 @@
       },
       "note": "gamemap: printed at (1380, 1524)",
       "type": "region"
+    },
+    {
+      "id": "exit.aht-urhgan-whitegate",
+      "type": "exit",
+      "style": "label.exit",
+      "anchor": {
+        "map": [
+          1626,
+          953
+        ]
+      },
+      "label": {
+        "text": "Aht Urhgan\nWhitegate",
+        "offset": [
+          184,
+          71
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot",
+        "attach": "left"
+      },
+      "link": {
+        "zone": 50
+      },
+      "note": "feedback: whitegate-exit; brief: the way to Aht Urhgan Whitegate (50), door _1f0"
     }
   ],
   "units": "px"
