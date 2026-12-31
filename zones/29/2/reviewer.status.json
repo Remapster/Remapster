@@ -42,9 +42,14 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #216; first the cartographer"
   }
  ],
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -266,6 +271,24 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #216",
+   "new_remarks": [
+    "cartographer:central-land-hills-apart",
+    "cartographer:southeast-lines-run-out"
+   ],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ]
 }
