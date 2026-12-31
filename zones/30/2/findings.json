@@ -280,6 +280,34 @@
     "M-11": "island closed and filled to its line, clean"
    },
    "summary": "The new drawing by compose is sound: islands dark and closed, central land pale without floor, jump lines and keys readable, and the dark dots where pale lines met are gone. What is missing are the two names the ticket asks for: labels.json is empty, so neither Monarch Linn nor Misareaux Coast is on the map."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T08:07Z",
+   "reviewed": {
+    "decor.svg": "75fd60a1ba23ac28a699fd31c49fd6040851ebad",
+    "drawing.svg": "1504e86f953a74f4b00e7b44eac5cb1444810095",
+    "labels.json": "c6f9e0daef4b9194f5b4c1a65dfe4695b7ec3d4b",
+    "map.svg": "cf4de6f46eaea5aa71391b259e622564266e4f9d"
+   },
+   "coverage": {
+    "C-7": "as before, tip of the island closed",
+    "D-7": "as before, clean",
+    "C-8": "as before, clean",
+    "D-8": "Monarch Linn begins here on free paper, clear of the island and both jump lines",
+    "E-8": "Monarch Linn stands close above its island, whole, between the grid lines and clear of wall-37",
+    "D-9": "as before, clean",
+    "E-9": "as before, clean",
+    "F-8": "as before; the name ends well short of the pale tip of wall-2",
+    "F-9": "as before, clean",
+    "L-8": "as before, pale joins even, jump line clear",
+    "L-9": "as before; the island is named from its east side now",
+    "M-9": "Misareaux Coast stands right of its island, level with the exit, clear of wall-28 and the jump line",
+    "L-10": "as before, clean",
+    "M-10": "as before, small island closed, clean"
+   },
+   "summary": "Both names the ticket asks for are on the map: Monarch Linn above its island at E-8 and Misareaux Coast beside its island at M-9, lettered alike and clear of every line. Nothing else changed, and nothing is left for a role to fix."
   }
  ],
  "findings": [
@@ -733,7 +761,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The way to Monarch Linn has no name",
@@ -755,6 +783,13 @@
      "changed": [
       "door.monarch-linn"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Monarch Linn stands close above the island, small and pale, whole and between the grid lines at y 960 and 1088. It keeps clear of wall-37 and the jump lines, and it is plain which island it names."
     }
    ]
   },
@@ -770,7 +805,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The way to Misareaux Coast has no name",
@@ -792,6 +827,13 @@
      "changed": [
       "door.misareaux-coast"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Misareaux Coast stands right of the island, level with the exit at (1613, 1105), 12 px from wall-28 and clear of the jump line. It is lettered as Monarch Linn is."
     }
    ]
   }
