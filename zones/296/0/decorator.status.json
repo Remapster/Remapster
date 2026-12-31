@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fbf8b5dcd9985b30b248ce707caa45f376d957b1",
+    "edges.geojson": "43db01af884dc6327569695c2e29e30fa6ee8a5d",
+    "features.geojson": "bdef6e14f439f9c25a908b7956ef38120cbe0c70",
+    "frame.json": "e4f68c0253ee240cf6282f0baed8d436ccbe1f83",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -112,6 +130,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "exit-windurst-walls",
+   "text": "The label exit.windurst-walls has an id of my own, as the brief's table of exits gives none, and exits.json is still empty. Compose draws it in the preview; whether the finished map's button to zone 239 needs the data's own id I cannot tell from here. The name stands on water on purpose: the land by the archway has no room, so svgq.py labels reports it as over water.",
+   "applies_to": {
+    "box": [
+     1000,
+     855,
+     1240,
+     1065
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -130,6 +166,23 @@
    "outputs": {
     "decor.svg": "dad653d774fcafe5d1755b3a0ae2c0bc9e941555",
     "labels.json": "f34c3c4c9a44c27888b207f0eb7042abed1b8f2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fbf8b5dcd9985b30b248ce707caa45f376d957b1",
+    "edges.geojson": "43db01af884dc6327569695c2e29e30fa6ee8a5d",
+    "features.geojson": "bdef6e14f439f9c25a908b7956ef38120cbe0c70",
+    "frame.json": "e4f68c0253ee240cf6282f0baed8d436ccbe1f83",
+    "trim.json": "b2a44b8445f2cbac39118c21378d50d00b696c3e",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   },
+   "outputs": {
+    "decor.svg": "dad653d774fcafe5d1755b3a0ae2c0bc9e941555",
+    "labels.json": "4d2c4bc511cf43a2c182655aacd61bc8409af74c"
    }
   }
  ]

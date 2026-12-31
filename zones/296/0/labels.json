@@ -30,6 +30,40 @@
       },
       "note": "gamemap: printed at (1614, 1407), on two lines; placed as feedback labels-dots-inside asks",
       "type": "building"
+    },
+    {
+      "id": "exit.windurst-walls",
+      "type": "exit",
+      "style": "label.exit",
+      "link": 239,
+      "anchor": {
+        "map": [
+          1024,
+          868
+        ]
+      },
+      "label": {
+        "text": "Windurst Walls",
+        "wrap": 215,
+        "offset": [
+          126,
+          144
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            0,
+            144
+          ]
+        ],
+        "shape": "elbow",
+        "start": "arrow",
+        "attach": "left"
+      },
+      "note": "brief: table of exits, Windurst Walls (239) at (1031, 854), set by hand, no id there; in open water beside the archway, on two lines and in the smaller exit class (42 px), as the city class (48 px) fits nowhere near without crossing a wall"
     }
   ],
   "units": "px"
