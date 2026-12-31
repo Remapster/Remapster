@@ -1,0 +1,58 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave on one level: tunnels, the shore of the cove and the side caves",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof over the floor"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:101",
+      "0:103",
+      "0:104",
+      "0:105"
+     ],
+     "why": "rocks standing free in the two side caves; the cut opened them and showed floor inside"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:12",
+      "0:115",
+      "0:116"
+     ],
+     "why": "the island in the pool and two rocks at the far shore, whose tops the cut took off; no walked floor lies under them"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:183",
+      "0:184"
+     ],
+     "why": "wreckage of a ship in the open water; it hides no floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:110",
+      "0:111",
+      "0:112"
+     ],
+     "why": "door _1l0 at F-6: the rock-faced leaf on the cave side and the two iron leaves behind it; the doorway stays open, its frame and sill remain"
+    }
+   ]
+  }
+ ]
+}
