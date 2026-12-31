@@ -54,6 +54,26 @@
     "decorator:arrow-to-map-2": "followed"
    },
    "summary": "The map reads at once and follows the game map; all three passages are open and both new remarks are followed. One thing is missing: the free-standing rock column in the cave way at G-8, which people walk round."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T10:34Z",
+   "reviewed": {
+    "decor.svg": "73db0395db496c40a28d54658e3ad75f2cd1e719",
+    "drawing.svg": "b1adebd77b67b861cee3c861e10d3bd62b352a1a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7c411c9c012c9a9af46546aa49e6bd245f5c06e6"
+   },
+   "coverage": {
+    "F-7": "unchanged: open to 200/2, sides dashed and fading",
+    "F-8": "unchanged: walls join, the junction north is open",
+    "G-7": "unchanged: the dead end is closed all round",
+    "G-8": "the rock column wall-11 is there, closed, thin line, bare paper inside, in its true place; the way is open on both sides of it",
+    "H-7": "unchanged: clean outline, both ways south are open",
+    "H-8": "unchanged: all ways are open; the free end of wall-1 is the rock spur between two ways"
+   },
+   "summary": "The map reads at once and follows the game map. The rock column in G-8 is now drawn in its true place, so F001 is fixed. No findings are open."
   }
  ],
  "findings": [
@@ -72,7 +92,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The free-standing rock column in the cave way is not drawn",
@@ -95,6 +115,13 @@
       "wall-11",
       "floor-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-11 is one closed natural outline on the gap of the height map, x 940 to 954 and y 987 to 994, with bare paper inside; the way stays open north and south of it, and the walls and wall-1 are as they were"
     }
    ]
   }
