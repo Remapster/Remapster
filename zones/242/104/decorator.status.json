@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7a479afcace7db6c6261de0f500314b0798419be",
+    "edges.geojson": "7eeb86c16fbfbf30162ee5406467b3e144a86459",
+    "features.geojson": "bffe616bb590aeff83aa3ac642252de94cfb736a",
+    "frame.json": "7b51a9055d15611fde4a04ff965efab43e36d479",
+    "trim.json": "9c0d24c3a2a6e6de7099cd2d7ad49e153d1e5f3d",
+    "walkable.geojson": "5c82936902ac9fe49be5f7c4a9f261656ba5de92"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "stairs-in-the-well",
-   "text": "The flight from the door _6q2 up to the chamber is in decor.svg as stairs-chamber (treads of about 0.25 yalm, 49 to 60.5 yalm, seen in the height map). compose leaves it out of the finished map, because it lies wholly inside room 428. F-08 asks for it, as it is the only way up between two levels. It would show if the open stairwell were street and not part of the room, or if compose had an exception. I did not work round it.",
+   "text": "The flight from the door _6q2 up to the chamber is in decor.svg as stairs-chamber (treads of about 0.25 yalm, 49 to 60.5 yalm, seen in the height map). compose leaves it out of the finished map, because it lies wholly inside room 428. F-08 asks for it, as it is the only way up between two levels. It would show if the open stairwell were street and not part of the room, or if compose had an exception. I did not work round it. The reviewer has raised it for compose as F003.",
    "applies_to": {
     "box": [
      984,
@@ -81,7 +99,7 @@
   },
   {
    "id": "statues-from-the-front",
-   "text": "The star and the feathered statue are drawn from the front and about 40 px wide, smaller than the real 72 px, so that they stay whole on the arms and clear of their edges. They stand up to 11 px from their true place, over their plinths.",
+   "text": "The star and the feathered statue are drawn from the front and 30 to 40 px wide, smaller than the real 72 px, so that they stay whole on the arms and clear of their edges. The star stands about 18 px west of its true place and the feathered statue about 19 px east of it, over their plinths.",
    "applies_to": {
     "box": [
      700,
@@ -150,6 +168,23 @@
    },
    "outputs": {
     "decor.svg": "656e7edc6e9bdebee253ed8c918beb183f70d7d9",
+    "labels.json": "d8f3a0482a0074c6d0e649437c52c1d526af3542"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7a479afcace7db6c6261de0f500314b0798419be",
+    "edges.geojson": "7eeb86c16fbfbf30162ee5406467b3e144a86459",
+    "features.geojson": "bffe616bb590aeff83aa3ac642252de94cfb736a",
+    "frame.json": "7b51a9055d15611fde4a04ff965efab43e36d479",
+    "trim.json": "9c0d24c3a2a6e6de7099cd2d7ad49e153d1e5f3d",
+    "walkable.geojson": "5c82936902ac9fe49be5f7c4a9f261656ba5de92"
+   },
+   "outputs": {
+    "decor.svg": "8ef4be5d31df164152e11fbbe63841370780798f",
     "labels.json": "d8f3a0482a0074c6d0e649437c52c1d526af3542"
    }
   }

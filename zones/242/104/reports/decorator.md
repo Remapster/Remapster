@@ -1,6 +1,13 @@
-# Heavens Tower, 242/104: decorator, r0
+# Heavens Tower, 242/104: decorator, r1
 
-There were no remarks and no findings. The map has no game map, so shapes come from the texture maps, the height maps and 3D views.
+## This round
+
+- F004: the balcony has no fill any more, and neither has the telescope's stand, which is floor too.
+- F005: the feathered statue moved 8 px east and is about a sixth smaller, clear of the edges of its arm.
+- The star moved 8 px west: its lower right foot touched the edge of its arm in the same way.
+- The cartographer split the southern landing and the curved flight from the walkway. The stairs there still fit and are unchanged.
+
+There are no remarks. The map has no game map, so shapes come from the texture maps, the height maps and 3D views.
 
 ## Drawn
 
@@ -12,7 +19,7 @@ There were no remarks and no findings. The map has no game map, so shapes come f
 
 ## Unsure
 
-- The flight in the chamber's stairwell is in `decor.svg` but not in the finished map: compose leaves out stairs that lie wholly inside a room. The well now looks like a plain opening.
+- The flight in the chamber's stairwell is in `decor.svg` but not in the finished map: compose leaves out stairs that lie wholly inside a room. The well looks like a plain opening. The reviewer has raised it for compose (F003).
 - The step in the chamber (about 1.2 yalm) is a thin line of mine. It may have to be a ledge from the cartographer.
 - A cloth hangs across the foot of both balcony stairs. The data says people get up; I could not confirm it.
 - That the round platform is a lift comes from the brief. The data does not say so in words.
