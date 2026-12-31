@@ -1,4 +1,4 @@
-# Report, 184/2, round r0
+# Report, 184/2, round r1
 
 ## Remarks
 
@@ -8,6 +8,7 @@
 
 - The line across the upper end of that stair is gone. The treads stay as they were: the last one stands just before the open end, and none lies across it.
 - The new wall across the south corridor at y=1215 touches nothing of mine.
+- Round r1: the circles in the middle of both stairs down are now pits (F008), which compose fills brown. The treads end on their rim as before, so I changed nothing in the decor or the labels.
 
 ## Unchanged from the last run
 
