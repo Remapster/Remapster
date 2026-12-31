@@ -1,0 +1,78 @@
+{
+ "format": "remapster-findings/2",
+ "map": "6/104",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:52Z",
+   "reviewed": {
+    "decor.svg": "ddbbd8be7bf8e619b01dd235e2a951e8b522f5e9",
+    "drawing.svg": "3c3cc1209bc6c022db7a40c1b88765f627f48069",
+    "labels.json": "e342e94c82b126f6b236cac78e3e5548746ab0d1",
+    "map.svg": "ea4b030216f2a919b99652801db1ba227f884224"
+   },
+   "coverage": {
+    "F-3": "north rim of the crevasse, on the edge of the black floor in the texture; clean",
+    "F-4": "west end of the crevasse, closed, the rim follows the height map; the small tip at b2 is in the data",
+    "G-3": "crevasse rim right; pale wall-10 joins the pit's line cleanly",
+    "G-4": "crevasse filled to its line and closed; the face in the brief at (860, 460) is its south rim and has its line",
+    "H-3": "only the pale outer wall of the ground nobody reaches, on the edge of the texture; clean",
+    "H-4": "crevasse and the pale ground beside it follow the height map; the pit is filled right up to its line. The missed traced lines lie inside the black and need none",
+    "I-4": "pale wall-10 ends on wall-6 with no gap; wall-5 begins there, dark as the reached side needs",
+    "H-5": "wall-4 follows the rock's foot; pale wall-11 joins it and the pit without a gap",
+    "I-5": "arena open to the tunnel in the south-east; wall-5 lies on the unseen wall of stops.geojson. The steep step along the east side, 1.9 yalm, has no line: raised",
+    "I-6": "west wall on the edge of the texture, no gap; clean",
+    "J-5": "the wall stands at the foot of the dark rock face; the shelf above it is rightly left bare",
+    "J-6": "both walls on the foot of the rock, tunnel open from I-5 to J-7; clean",
+    "I-7": "west wall on the texture's edge, wall-3 joins its two neighbours",
+    "J-7": "tunnel open; the east wall runs in front of the rock shelf at c2 (H about 181 against 178), so the shelf is no floor. The brief's face at (1224, 944) lies at the west wall's foot and is covered by that wall",
+    "I-8": "the bay in the west wall is real floor in the texture; clean",
+    "J-8": "both walls true, tunnel open; the high shelf in the east at d4 lies behind its wall",
+    "J-9": "tunnel open; the west wall runs in front of the shelf at b2, the bay in the east at d3 is real floor; clean",
+    "J-10": "tunnel open; the east wall runs in front of the rock at c1 and c2. The brief's face at (1224, 1232) is covered by the west wall",
+    "H-11": "way open at exit z066 and fades past it; the exit's box spans the whole tunnel, so ending the map there is right. Arrow starts where the way ends. The drop the tool lists at (1006, 1416) to (904, 1446) lies past the exit, in the part left out",
+    "H-12": "south side of the way past the exit fades like the north side; the tunnel's bend to the south is left out for the same reason",
+    "I-11": "north wall on the rock's edge, joins wall-1 cleanly; no bar at the rock lump, as the surveyor asks. The west end of the step without a line at the bend reaches in here at d2 and d3: raised in I-5's finding",
+    "I-12": "south wall runs in front of the rock shelf at b1; its pieces join; clean",
+    "J-11": "wide bend, open both ways; wall-8 and wall-tc4510 at the foot of the rock. The step in front of wall-1, 1.0 to 1.6 yalm, has no line (see the finding in I-5). The bank near (1235, 1470) is a smooth rise and rightly has none; the frost shrub is no landmark",
+    "J-12": "outer side of the bend; wall-9 joins cleanly on both ends"
+   },
+   "summary": "A clear, simple map: one ice tunnel from the exit to Uleguerand Range up to the arena, with the crevasse behind it. Walls, pit, exit, label and arrow are right. Only two steep steps in front of the wall, one in the arena and one in the tunnel's bend, have no ledge line."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-5/c2",
+   "box": [
+    1140,
+    568,
+    1162,
+    632
+   ],
+   "ids": [
+    "wall-6",
+    "wall-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two steep steps in front of the wall have no ledge line",
+   "text": "Handoff soft-banks calls these banks smooth, but the full-size height map shows a flat foot, a steep face and a flat top, too steep to walk up (W-05). 1) Arena, east side: at y 600 the ground is 172.1 yalm at x 1154 and 174.3 at x 1160, about 2 yalm up within 0.7 yalm. The shelf on top is 15 to 20 px wide as far as wall-6, so the exception for a shelf of up to 10 px does not hold. Right: a ledge line along the face, about (1144,570), (1150,577), (1157,586), (1158,612), (1153,627), from wall-5 southwards, ending in the open near y 630. South of that, at y 640 to 650, the rise is a smooth slope and stays open. 2) Also in: J-11, I-11. In the bend, in front of wall-1: 189.0 to 190.6 yalm within about 8 px at (1211,1406), and 188.8 to 190.1 at (1224,1391); the shelf behind it is 14 to 18 px wide. mg view from (1250,1430) to the north-west shows it as an upright step. Right: a line about (1193,1414), (1203,1412), (1211,1406), (1217,1400), (1224,1392), tapering at both ends where the step runs out. Keep the shelves as floor, and keep wall-6 and wall-1 where they are. No red arrow at either: a slope beside each leads up to its shelf. The bank near (1235,1470) rises gently and needs no line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
