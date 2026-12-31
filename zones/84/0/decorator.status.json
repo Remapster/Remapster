@@ -62,6 +62,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d3941ef1d9c4ad7a25ca90c85df1000ba4e0aa4c",
+    "drawing.svg": "7598fcb15787e7b6bea46b90b050d76c8cafd7c2",
+    "edges.geojson": "ab0f69cc824d18710086715f8449af52f8a21d80",
+    "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+    "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "2bb4dbe995f8ab02c14f479c438b04defb70b92e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -244,6 +263,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "maw-name-added",
+   "applies_to": {
+    "box": [
+     950,
+     485,
+     1155,
+     630
+    ]
+   },
+   "text": "New in this round: the name Batallia Downs for the maw at (1049,610), taken over from exits.json as it is given there, small and pale. It stands about 100 px north of the maw, outside the rock wall. In the sandbox's preview it overlaps the name of exit z2ce, which the finished map does not show (remark necropolis-hills), so it was not moved. Should that name ever show, the free paper just east of the maw, centred at about (1152,628), has room.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -315,6 +352,24 @@
    "outputs": {
     "decor.svg": "0c635c46b9125daee316f8eca4a3b31ef5ffea9b",
     "labels.json": "4ad9f312909583990a62fec40d19faa9c39baff7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d3941ef1d9c4ad7a25ca90c85df1000ba4e0aa4c",
+    "drawing.svg": "7598fcb15787e7b6bea46b90b050d76c8cafd7c2",
+    "edges.geojson": "ab0f69cc824d18710086715f8449af52f8a21d80",
+    "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+    "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "2bb4dbe995f8ab02c14f479c438b04defb70b92e"
+   },
+   "outputs": {
+    "decor.svg": "31cac24476fccff20206df930ea56bbeb2455ec2",
+    "labels.json": "c80fe8aea5a7badd748410169715345580a7e94f"
    }
   }
  ]

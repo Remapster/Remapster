@@ -16,3 +16,9 @@
 - The preview here draws no signs: it still shows the necropolis names and leaders, and no numbers or box. The signs have to be looked at in the finished map.
 - The number over the door in I-6, at (1160,835), may touch the fort wall about 17 px above that door.
 - Coveffe Barrows touches the soft edge of the road and is close to a free wall and two trees. No letter touches a wall or a tree.
+
+## Round r1
+
+- **F004, fixed:** the island's exit arrow starts inside the rock, past the end of the covered way, crosses the shore once and points west-south-west, as on the original.
+- **New name:** Batallia Downs at the Cavernous Maw in H-5, which leads there. It came with the new exits.json and stands where that file puts it, about 100 px north of the maw.
+  In the preview here it overlaps the necropolis name of z2ce, which the finished map does not show; so it was left there.
