@@ -1,12 +1,23 @@
-# Review r0 after the zone review, map 275/10
+# Review r0 for the regeneration ticket, map 275/10
 
-F003 is fixed. F002 (low, for compose) is still open. Nothing new.
+All three new remarks are followed. Nothing new is raised. F002 (low, for compose) is still open.
+
+## Routes
+
+- 275/0 (E-10) to the south hall and 275/13 (F-11), by F-10: open all the way, both ends fade.
+- South hall to the north hall, by F-9, F-8, F-7, F-6: open; the north hall is a dead end, a closed room on the game map too.
+- Round the four octagons, by F-7, G-7, G-8, F-8: a full ring.
+- South-east octagon to the middle hall, by G-8, H-8: open. From its south half to 275/13 (H-9): open, fades.
+- Middle hall, south half to north half and 275/11 (H-7), by the gap at door _7m2: narrow, but reads as a doorway.
+- Middle hall to the east hall and 275/12 (K-8), by I-7, I-8, J-8: open, fades at the end.
+- East hall to the lift shaft (J-9): the way ends at a line with the brown pit behind it, and reads as a dead end. Wanted by the remark lift-shaft-pit.
 
 ## What I am unsure of
 
-- **The open end at door _pmh (J-9).** In the first loop I had it closed (F001), as no floor lies behind the door on any map of the zone. The zone review had it opened again (F003), because the same door is open on 275/5, 275/9 and 275/14. I follow that, for one drawing of one kind of door. I cannot see those three maps from here. Where the door leads is not in the data I have; an editor who knows it can settle the matter for all four maps.
+- **The lift shaft's size and place.** I checked them against the remark, not against the data: this map's data shows no floor or height there.
 - **The dark red cross in the east hall** is plain floor on the map, as the data has walkable floor across it. I did not test it in the game.
 
 ## Judged and left as they are
 
-- `finish` is not OK on doors and drops. _pmh and _7mw have no line because both lie in open ways. The drops are the same as before: pillars, door frames, wall slabs, low blocks and the edge of the red cross.
+- `finish` is not OK on doors and drops. _pmh lies at the closed end by the pit, on purpose; _7mw lies in an open way. The drops I looked at in its list are pillars and door frames; `stops.geojson` adds the tops of the hall walls.
+- `walls.svg` was not in the sandbox, so I judged the piers by the walkable floor and its barriers, which show them at the same places.
