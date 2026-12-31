@@ -117,11 +117,20 @@ class ComposeTests(unittest.TestCase):
         root = self.root()
         group = by_id(root, jumps.GROUP)
         group.getparent().remove(group)
-        key = by_id(root, 'rm-key')
-        key.getparent().remove(key)
+        for i in ('rm-key', 'rm-key.light', 'rm-key.fade', 'steps.gen.light'):
+            for e in [e for e in [by_id(root, i)] if e is not None]:
+                e.getparent().remove(e)
         # the torn edge clips a group with something multiplied in it piece by piece (edge.py)
         bare = lambda r: re.sub(r'<rm:mapgen [^>]*>| clip-path="url\(#rm-clip-torn\)"|\s+', '', etree.tostring(r, encoding='unicode'))              # noqa: E731
         self.assertEqual(bare(root), bare(etree.fromstring(self.without.encode())))
+
+    def test_the_glow_of_a_key_is_that_of_the_arrows_and_under_every_line(self):
+        root = self.root()
+        light = [e for e in by_id(root, 'steps.gen.light').iter(f'{SVG}use')]
+        key, = by_id(root, jumps.GROUP).iter(f'{SVG}use')
+        self.assertEqual([(e.get('href'), e.get('x'), e.get('y')) for e in light], [('#rm-key.light', key.get('x'), key.get('y'))])
+        self.assertFalse(any('rm-glow' in (e.get('class') or '') for e in by_id(root, 'rm-key').iter()))
+        self.assertTrue(any('rm-glow' in (e.get('class') or '') for e in by_id(root, 'rm-key.light').iter()))
 
     def test_no_light_lies_on_a_dash(self):
         """The red is multiplied, so it would sink into the light."""

@@ -3726,12 +3726,12 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     standing = W.stand(root, trees, tokens, hidden)
     texts = [e for e in by_id(root, 'labels.gen') if isinstance(e.tag, str) and etree.QName(e).localname == 'text']
     tinted = tinted_labels(root, texts, tokens) if texts else []
+    jumps, bad_jumps = place_jumps(root, bundle, tokens, repo) if with_labels and not (preview and role == 'cartographer') else (0, [])
     settle_glows(root, tokens, kinds)
     halos, symbols = halo(root, tokens, tinted, hidden, not preview, glows)
     glow_labels(root, tokens, tinted, glows)
     light_under(root, tokens, hidden)
     AF.fade(root, tokens, hidden)
-    jumps, bad_jumps = place_jumps(root, bundle, tokens, repo) if with_labels and not (preview and role == 'cartographer') else (0, [])
     place_live(root, live)                        # last: nothing else may know of them
     place_banner(root, banner)
 
