@@ -38,12 +38,53 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "3a47572b8d3676f55631b35f2e1609fa99fe43fd",
+    "drawing.svg": "4beecdf98bd8d7a52ede241b8d03211dde93e370",
+    "edges.geojson": "90f9ce4128aa2b759cee34bac107ea7c4bc0b5d4",
+    "features.geojson": "9be192cab293c4b97b6176505d86d7e541edd830",
+    "frame.json": "d9e7dcf7e8b90548d0dc2158e69764fc7c200687",
+    "trim.json": "62b72861717fe573a7a998cce69e0bac9b5cbe30",
+    "walkable.geojson": "1df586d3347bb5a6f57c609eb3bf247391a48a80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "3a47572b8d3676f55631b35f2e1609fa99fe43fd",
+    "drawing.svg": "2425c1f00c5ab0a7668afd48256a0613a69dc359",
+    "edges.geojson": "90f9ce4128aa2b759cee34bac107ea7c4bc0b5d4",
+    "features.geojson": "9be192cab293c4b97b6176505d86d7e541edd830",
+    "frame.json": "d9e7dcf7e8b90548d0dc2158e69764fc7c200687",
+    "trim.json": "62b72861717fe573a7a998cce69e0bac9b5cbe30",
+    "walkable.geojson": "1df586d3347bb5a6f57c609eb3bf247391a48a80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "natural-steps-drawn",
-   "text": "The two climbs in the bends of the west tunnel have seven stair lines each. The surveyor and the cartographer call them ramps of natural rock shelves. The texture has clear lines across the climb and the 3D view shows separate low steps, so F-08 makes them stairs. The lines are evened out and fanned round the bend; they do not follow each shelf. If only built stairs should count, take out stairs-north-1 to -7 and stairs-south-1 to -7.",
    "applies_to": {
     "box": [
      918,
@@ -52,6 +93,8 @@
      1066
     ]
    },
+   "id": "natural-steps-drawn",
+   "text": "The two climbs in the bends of the west tunnel have seven stair lines each. The surveyor and the cartographer call them ramps of natural rock shelves. The texture has clear lines across the climb and the 3D view shows separate low steps, so F-08 makes them stairs. The lines are evened out and fanned round the bend; they do not follow each shelf. If only built stairs should count, take out stairs-north-1 to -7 and stairs-south-1 to -7.",
    "for": [
     "reviewer"
    ],
@@ -60,26 +103,24 @@
    "at": "2026-12-28"
   },
   {
-   "id": "one-way-big-cave",
-   "text": "The red arrow leads down the rock face of about 4 yalms, west to east. The game map draws neither the face nor an arrow; the height map and the 3D view show it.",
    "applies_to": {
     "box": [
-     1069,
-     990,
-     1181,
-     1030
+     1086,
+     1010,
+     1154,
+     1035
     ]
    },
+   "id": "one-way-big-cave",
+   "text": "The red arrow leads down the rock face of about 4 yalms, west to east. The game map draws neither the face nor an arrow; the height map and the 3D view show it. It has size 0.6 and passes between the rocks wall-7 and wall-9 (F004).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "one-way-east-tunnel",
-   "text": "The red arrow leads down the rock face of about 3.5 yalms, east to west. It has the small size, as the tunnel is narrow, and its anchor stands 5 px east of the edge, so that the head keeps clear of the walls where the tunnel narrows at x 1294.",
    "applies_to": {
     "box": [
      1278,
@@ -88,6 +129,8 @@
      946
     ]
    },
+   "id": "one-way-east-tunnel",
+   "text": "The red arrow leads down the rock face of about 3.5 yalms, east to west. It has the small size, as the tunnel is narrow, and its anchor stands 5 px east of the edge, so that the head keeps clear of the walls where the tunnel narrows at x 1294.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +139,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game map prints only the title, there are no exits, and nothing in the files names a place here. The frozen pool, the ice doors and the stalagmites are not drawn either: the pool is walkable floor, the doors are openings, and the game map shows none of them.",
    "applies_to": {
     "box": [
      660,
@@ -106,6 +147,8 @@
      1255
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only the title, there are no exits, and nothing in the files names a place here. The frozen pool, the ice doors and the stalagmites are not drawn either: the pool is walkable floor, the doors are openings, and the game map shows none of them.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +157,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ice-pillars",
-   "text": "The two ice pillars are landmarks now (F001), drawn along the foot of the ice in the texture, 21 to 22 px wide. They lie over wall-1 and wall-2, which follow the steep flank farther in and stay in the floorplan. The game map does not draw the pillars.",
    "applies_to": {
     "box": [
      755,
@@ -124,6 +165,8 @@
      907
     ]
    },
+   "id": "ice-pillars",
+   "text": "The two ice pillars are landmarks now (F001), drawn along the foot of the ice in the texture, 21 to 22 px wide. They lie over wall-1 and wall-2, which follow the steep flank farther in and stay in the floorplan. The game map does not draw the pillars.",
    "for": [
     "reviewer",
     "cartographer"
@@ -131,6 +174,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "one-way-passage-j9",
+   "text": "The small red arrow at the end of the passage to 69/4 is asked for by the remark drop-behind-passage-j9. The ledge itself is on map 69/4, so this map has no line there. The 3D view of the zone shows the rock face just behind the ice door _1xl. The arrow has size 0.5; its head lies in the wider part, where floor stays free on both sides.",
+   "applies_to": {
+    "box": [
+     1206,
+     1108,
+     1262,
+     1129
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -165,6 +226,60 @@
    },
    "outputs": {
     "decor.svg": "ad410da1ad673f77bee98ce1daf33b6a2eac5518",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "3a47572b8d3676f55631b35f2e1609fa99fe43fd",
+    "drawing.svg": "4beecdf98bd8d7a52ede241b8d03211dde93e370",
+    "edges.geojson": "90f9ce4128aa2b759cee34bac107ea7c4bc0b5d4",
+    "features.geojson": "9be192cab293c4b97b6176505d86d7e541edd830",
+    "frame.json": "d9e7dcf7e8b90548d0dc2158e69764fc7c200687",
+    "trim.json": "62b72861717fe573a7a998cce69e0bac9b5cbe30",
+    "walkable.geojson": "1df586d3347bb5a6f57c609eb3bf247391a48a80"
+   },
+   "outputs": {
+    "decor.svg": "af94e62c7ffcf56a21decd423129bafcdae9067d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "3a47572b8d3676f55631b35f2e1609fa99fe43fd",
+    "drawing.svg": "4beecdf98bd8d7a52ede241b8d03211dde93e370",
+    "edges.geojson": "90f9ce4128aa2b759cee34bac107ea7c4bc0b5d4",
+    "features.geojson": "9be192cab293c4b97b6176505d86d7e541edd830",
+    "frame.json": "d9e7dcf7e8b90548d0dc2158e69764fc7c200687",
+    "trim.json": "62b72861717fe573a7a998cce69e0bac9b5cbe30",
+    "walkable.geojson": "1df586d3347bb5a6f57c609eb3bf247391a48a80"
+   },
+   "outputs": {
+    "decor.svg": "b4acb6a005d32786651b5df37ae24a04d14dcaa2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "3a47572b8d3676f55631b35f2e1609fa99fe43fd",
+    "drawing.svg": "2425c1f00c5ab0a7668afd48256a0613a69dc359",
+    "edges.geojson": "90f9ce4128aa2b759cee34bac107ea7c4bc0b5d4",
+    "features.geojson": "9be192cab293c4b97b6176505d86d7e541edd830",
+    "frame.json": "d9e7dcf7e8b90548d0dc2158e69764fc7c200687",
+    "trim.json": "62b72861717fe573a7a998cce69e0bac9b5cbe30",
+    "walkable.geojson": "1df586d3347bb5a6f57c609eb3bf247391a48a80"
+   },
+   "outputs": {
+    "decor.svg": "ac61cbf51b785c11c44ddffac1291f30f4bd30df",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

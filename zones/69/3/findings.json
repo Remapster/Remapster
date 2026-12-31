@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "69/3",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -34,6 +34,41 @@
     "F-11": "dead end, closed in the data and on the game map"
    },
    "summary": "The map follows the data and the game map closely: every way is open, the three hall drops have their ledges and arrows, and the six passages run on and fade. One blemish: the ice column of the east hall is drawn too far north and nearly touches the wall."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T06:28Z",
+   "reviewed": {
+    "decor.svg": "6b9882c15271cbc08f1311a5c5381396f49a0a06",
+    "drawing.svg": "ce42293a20806e968fb79ce472062a86f3620eb1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c2efd46aa2f8300804543cf1cb086b7e54539764"
+   },
+   "coverage": {
+    "I-5": "passage to 69/4 is open, bends and fades out, but its east side line hooks round the open end, raised; the door flagged there is only the two side walls; behind the ring the way goes down in low rock steps, no single high drop seen, so no arrow asked for",
+    "J-6": "end of the passage with the small red arrow, pointing north along the way, floor free on both sides of its head",
+    "I-6": "hall, ledge from wall to wall, ice column and tunnel to the east follow the data",
+    "H-6": "west part of the north hall; ledge and arrow right, high south to low north, head clear of the ice column",
+    "H-7": "stepped tunnel bend and the way into the west hall are open, clean",
+    "I-7": "tunnel, hall edge and ledge follow the data; ice-column.east now has floor on its west and north side",
+    "G-7": "passage to 69/2 is open and fades out, the wall follows the rock",
+    "G-8": "west end of the hall and the tunnel going south-west are open, clean",
+    "H-8": "ledge from wall to wall, arrow from high south to low north, all three ways out of the hall open",
+    "J-7": "ledge and arrow right, high north to low south; ice-column.east has clear floor on all sides; the passage north is open and its way ends with the small red arrow",
+    "I-8": "south edge of the east hall, rock column and stepped tunnel bend follow the data",
+    "J-8": "passage to 69/4 is open and fades out, clean",
+    "G-9": "the two small halls join through the ice ring, which is drawn open; steps on the bend down to the passage, clean",
+    "H-9": "passage to 69/4 is open and fades out, clean",
+    "F-9": "passage to 69/1 and the fork south are open; the door flagged there is only the two side walls",
+    "G-10": "small hall, loop and tunnel follow the data, clean",
+    "F-10": "both tunnels and the loop follow the data, clean",
+    "F-11": "dead end, closed in the data and on the game map"
+   },
+   "remarks": {
+    "decorator:drop-behind-passage-j7": "followed"
+   },
+   "summary": "The map follows the data and the game map closely: every way is open, the three hall drops have their ledges and arrows, and the passage at J-7 now has the small red arrow the remark asks for. The ice column of the east hall stands clear of the walls. One blemish is left, for compose: one side line of the passage at I-5 hooks round its open end."
   }
  ],
  "findings": [
@@ -52,7 +87,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ice-column.east nearly touches the north wall",
@@ -60,6 +95,53 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The column is moved 4 px south and 1 px east, same shape and size: its outline now runs from y 879.5 to 900 and x 1205 to 1225, centre near (1215,890). The 1 px east keeps floor open towards the rock corner at (1198,887) too; the ice in the texture is centred on x 1214.5. In the preview floor shows all round it. one-way.east is unchanged: its drawn tail starts at y 911, about 10 px south of the column's line.",
+     "changed": [
+      "ice-column.east"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The outline of ice-column.east now runs from y 879.5 to 900 and x 1205 to 1225, on the ice of the texture. Floor shows all round it, also to the north wall and the rock corner at (1198,887), and the tail of one-way.east starts about 10 px south of it."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-5/b3",
+   "box": [
+    1138,
+    658,
+    1149,
+    674
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The side line of the I-5 passage hooks round its open end",
+   "text": "The way past the passage (floor-5) ends open between (1141,654) and (1146,669). Its east side line does not stop at the corner (1146,669): it turns there and runs on north-west along the open end to about (1143,661), fading. The other five passages have two side lines that simply fade out. Right is the same here: the line fades out at the corner and nothing lies across the open end (E-02). It is pale and leaves most of the end open, so nobody is misled.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",

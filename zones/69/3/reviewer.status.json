@@ -61,6 +61,83 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #896",
+   "new_remarks": [
+    "decorator:drop-behind-passage-j7"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "6b9882c15271cbc08f1311a5c5381396f49a0a06",
+      "drawing.svg": "ce42293a20806e968fb79ce472062a86f3620eb1",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "c2efd46aa2f8300804543cf1cb086b7e54539764"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-5/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The side line of the I-5 passage hooks round its open end"
+      }
+     ],
+     "remarks": {
+      "decorator:drop-behind-passage-j7": "8a0ca820b6f8"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:drop-behind-passage-j7"
+    ],
+    "remarks": {
+     "decorator:drop-behind-passage-j7": "8a0ca820b6f8"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6fd0c86080d5a332f1d9949152a6af73bc5b4142",
+      "frame.json": "a5771b708a4466a39951a4feb572d1f1328f1384",
+      "walkable.geojson": "d8295dfc3462b394a5179ca9176a384a79a34831"
+     },
+     "cartographer": {
+      "edges.geojson": "5d798d4415d995ddb914c658ac69c49ebdf1d678",
+      "features.geojson": "6fd0c86080d5a332f1d9949152a6af73bc5b4142",
+      "frame.json": "a5771b708a4466a39951a4feb572d1f1328f1384",
+      "trim.json": "ff2db65c4164c532b8f9e03b2fe57c6398c6eae4",
+      "walkable.geojson": "d8295dfc3462b394a5179ca9176a384a79a34831"
+     },
+     "decorator": {
+      "decorator.feedback.json": "53b70092b7000d18ddd6e8d98d62134eb23ac048",
+      "drawing.svg": "ce42293a20806e968fb79ce472062a86f3620eb1",
+      "edges.geojson": "5d798d4415d995ddb914c658ac69c49ebdf1d678",
+      "features.geojson": "6fd0c86080d5a332f1d9949152a6af73bc5b4142",
+      "frame.json": "a5771b708a4466a39951a4feb572d1f1328f1384",
+      "trim.json": "ff2db65c4164c532b8f9e03b2fe57c6398c6eae4",
+      "walkable.geojson": "d8295dfc3462b394a5179ca9176a384a79a34831"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -78,6 +155,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #896; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

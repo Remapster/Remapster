@@ -38,6 +38,45 @@
     "J-11": "east dead end closed at its true place, pointed on the game map too"
    },
    "summary": "The map is true to the data and the game map: every way is open, all eight passages run on and fade, and both ledges and their one-way arrows stand on real drops. One blemish is left: the south dead end is drawn as a sharp point."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T06:28Z",
+   "reviewed": {
+    "decor.svg": "52f392c773620dc57944497c9be4c124aa590204",
+    "drawing.svg": "6ed0390f3771072b70964cc3fb11abb3761808a1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "dacb3d4d58098d64c5b85c13508888ac362d4169"
+   },
+   "coverage": {
+    "H-4": "T junction open to the west, east and south. The new small red arrow lies in the middle of the west passage at (1010, 545), points west out along the way and leaves floor free on both sides; the passage still fades out behind its head.",
+    "I-4": "The east passage to 69/7 runs on and fades, both sides solid, nothing across.",
+    "H-5": "Tunnel and small chamber join cleanly; the north bend has its faint stair lines; no line across a way.",
+    "G-6": "Both west passages open and fading. ledge-1 joins both walls, its arrow points east onto the low side with floor round it.",
+    "H-6": "The ways from both passages, the chamber and the south branch join; stair lines at the bend are fainter than walls; no gap.",
+    "G-7": "The rounded dead end at (928, 864) is closed, a real end in the rock. Stair lines fan round the bend and stay faint; the way south is open.",
+    "H-7": "Two ways run east and the north branch joins; the ice frame at (1024, 864) is open floor as the handoff says; no line across.",
+    "G-8": "The passage to 69/3 runs south and fades, sides solid.",
+    "H-8": "ledge-2 meets both walls, its arrow points north to the low side; the passage behind it is open. The arrow's head comes near wall-2 but floor stays on both sides.",
+    "I-7": "The way through the ice frame at (1120, 900) is open; the chamber's walls join; the 'wall through' of _1xc is only its two side walls.",
+    "I-8": "The rock pillar wall-6 is a closed small ring with paper inside, floor all round it; the way south through the frame at (1184, 1022) is open.",
+    "H-9": "Only the south end of the passage behind ledge-2: open, sides solid, fades.",
+    "I-9": "The wide U-shaped hall with its rock tongue is closed all round and joins the ways north and south.",
+    "H-10": "The passage to 69/3 runs west and fades; the way south-west from the crossing bends south without a gap.",
+    "I-10": "The crossing chamber: all five ways open, corners join; the lines the drops tool names here are the rock sides.",
+    "F-11": "The passage to 69/3 runs west and fades; the chamber is closed but for its ways. The tall faces listed here are its rock sides and have a wall.",
+    "G-11": "East half of the chamber and the way south join; the loop's north bend has faint stair lines.",
+    "G-12": "The junctions are open. The south dead end is still a sharp point at (865, 1571): F001 stays open, low.",
+    "H-11": "The hall, the way south and the loop's west branch join; the frame at (992, 1406) is open; the loop's inner rock is closed.",
+    "I-11": "The way bends east to the dead end without a gap.",
+    "H-12": "South bend of the loop with faint stair lines between closed walls.",
+    "J-11": "The east dead end is closed and blunt, a real end in the rock."
+   },
+   "remarks": {
+    "decorator:drop-behind-passage-h4": "followed"
+   },
+   "summary": "The map reads well: every way is open, all eight passages run on and fade, and the three one-way arrows point down real drops. The new small arrow in the west passage of H-4 is as the remark asks. One blemish is left: the south dead end in G-12 is still drawn as a sharp point."
   }
  ],
  "findings": [
@@ -69,6 +108,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked again at zoom 8: wall-tdb1c2 still comes to a point at (865, 1571), while the texture and the walkable floor are still about 10 px wide at y 1566 and end blunt. The cartographer did not run in this round. Low, a blemish only."
     }
    ]
   }
