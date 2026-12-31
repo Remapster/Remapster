@@ -118,6 +118,44 @@
     "whole": "Land, water, roads, hills and floor as on the original but for the closed ways, the fort way, the outpost and the banner; game map, texture and walkable floor show no other difference. Two names stand at the one Cavernous Maw, both raised. The arrow to the fort is in line and its name nearest; the one to Windurst Waters [S] is F001."
    },
    "summary": "Land, walls, closed ways, towers, red arrows and banner are as the game and the remarks have them. The names at the Cavernous Maw in H-9 are not: the original's label came along, names this very zone and lies across the name Windurst Waters [S], and the right label, West Sarutabaruta, has a leader straight through the mountains. The arrow to Windurst Waters [S] is still 8 px off its tunnel."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T22:52Z",
+   "reviewed": {
+    "decor.svg": "756aad1168a9d3c445b2c6f20beb21ff1397c68d",
+    "drawing.svg": "dd491def368f74393f580eb139b9b92a86e17f32",
+    "labels.json": "9bfa3c9a9f4622b42c984c47e29571a9c550a3c4",
+    "map.svg": "62f5d331464952a2bc0c4320ab7c2f977db0546b"
+   },
+   "coverage": {
+    "H-10": "The Maw's name now lies along the road between the two mountains; it crosses no wall. Road, hills and walls unchanged and clean.",
+    "I-10": "The wrong name and its leader are gone; pond, stones and the closed nook at the old Port gate as before.",
+    "H-11": "Nothing changed: road, small hills and south wall clean.",
+    "I-11": "Nothing changed: walls meet the shore, pale coast lines as on the original.",
+    "G-8": "The leader and name of the old place are gone, the field's wall is clean again.",
+    "F-9": "Only the closed west end of the tunnel; nothing else drawn, clean.",
+    "G-9": "The leader that crossed the wall and the small hill is gone; ledge with its red arrow and the closed tunnel as before.",
+    "H-8": "Nothing changed: ledge meets the mountain's outline, road and small hills clean.",
+    "I-8": "Nothing changed: road, small hill and tower as before.",
+    "H-9": "The mountains are free of leaders. The Maw's dot stands clear of wall-19 and hill.p6, its short leader goes straight down to the name.",
+    "I-9": "The old leader is gone; walls, small hill and road clean.",
+    "J-8": "Nothing changed: road, tower, small hills and the open mouth of the way to Windurst Waters [S] clean.",
+    "K-8": "Nothing changed: the east wall runs clean.",
+    "J-9": "The arrow now stands at x 1272, in line with the end of the tunnel; F001 is fixed.",
+    "J-10": "Windurst Waters [S] stands alone and reads clearly, between the grid lines and clear of the shore; F002 is fixed.",
+    "J-11": "Nothing changed: the bay's shore is clean.",
+    "K-11": "Nothing changed: the bay's shore is clean.",
+    "F-10": "Nothing changed: wall, road and tower clean.",
+    "G-10": "The name West Sarutabaruta begins here, on the field and the road, clear of wall-40 and the mountains.",
+    "F-11": "Nothing changed: Horutoto tower drawing alone, shore and small hill clean.",
+    "G-11": "Nothing changed: road, small hills and south wall clean.",
+    "F-7": "Nothing changed: the way ends at the wall at y 925, tower circle and road clean.",
+    "G-7": "Nothing changed: wall and tapering ledge clean.",
+    "H-7": "Nothing changed: road, ledge and its red arrow clean."
+   },
+   "summary": "All three findings are settled. The Cavernous Maw has one name, West Sarutabaruta, under it on the field, with a short leader clear of walls and mountains; Windurst Waters [S] reads clearly and its arrow is in line with its tunnel. No new findings. The Maw's name lies along a stretch of the road, which the style guide allows and the decorator gives a good reason for."
   }
  ],
  "findings": [
@@ -136,7 +174,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The arrow to Windurst Waters [S] stands beside the end of its tunnel",
@@ -165,6 +203,13 @@
      "changed": [
       "exit.zone_line:z2n0"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow starts at x 1272, in line with the drawn end of the tunnel, and the name stays centred and clear below it."
     }
    ]
   },
@@ -183,7 +228,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The label West Sarutabaruta [S] names this map itself and covers the name of an exit",
@@ -205,6 +250,13 @@
      "changed": [
       "teleport.maw_present_right:95"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The label that named this map itself is gone with its leader; nothing lies on Windurst Waters [S] any more, and the Maw has one name."
     }
    ]
   },
@@ -223,7 +275,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The leader of West Sarutabaruta runs through the mountains",
@@ -245,6 +297,13 @@
      "changed": [
       "teleport.maw_past_right:115"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The leader is 25 px long and crosses no wall and no mountain. The name lies on the road for about 190 px, but N-09 counts a road among the things a label can lie on, it reads clearly, and the east has no free place beside Windurst Waters [S]. The dot 8 px east is fine, as the brief calls the place not exact."
     }
    ]
   }
