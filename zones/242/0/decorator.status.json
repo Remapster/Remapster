@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b9f076a112c84f172f3624256f60a30d8ad8a49e",
+    "edges.geojson": "92d9f706f6fe1e7719780fa76be7e5519456c937",
+    "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+    "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+    "trim.json": "5aa5f0ea26b8333aec855565861c3ff6688f20a7",
+    "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. This map has no game map, no exits and no named place in the brief or the features; the way to the Ground Floor is a passage, and passages get no label (E-04).",
+   "applies_to": {
+    "box": [
+     560,
+     710,
+     1540,
+     1690
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "passage-mark",
+   "text": "The cartographer asked for an arrow or link at the top of the stairs. E-04 gives passages no label and links are made by mapgen, so I drew none. The treads run right up to the cut at K-10.",
+   "applies_to": {
+    "box": [
+     1370,
+     1190,
+     1490,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stair-lines",
+   "text": "The real steps are 2.25 degrees of the ring wide, about 16 px. The lines stand at a third of that, about 5 px apart, to keep the 4 to 6 px of F-08. So there are three lines per real step, 312 in all. One line per step gave uneven stairs in the preview, as compose adds half steps to some of the gaps and not to others. The points have one decimal, not whole px, so that the spacing stays even.",
+   "applies_to": {
+    "box": [
+     563,
+     840,
+     1486,
+     1690
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "root-overhead",
+   "text": "The thin brown lines between the two feet at J-9 are the fork and trunk of the root, high over the hall. People walk under it, so it has no fill and closes no way. Feet and floor are from the data; the course of the fork overhead is an estimate from several 3D views, not a measured outline.",
+   "applies_to": {
+    "box": [
+     1200,
+     1070,
+     1450,
+     1230
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crop-beds",
+   "text": "Seven planters and three round beds hold vegetables in the 3D view, so they have the green of farms (M-04) on a paper rim. The rule names farms, not planters: a judgement.",
+   "applies_to": {
+    "box": [
+     870,
+     720,
+     1500,
+     1320
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-ponds-kept",
+   "text": "No water is drawn. The three hollows with water in the brief are the inside of the root's east foot and of two closed mounds; I saw no water there in 3D either.",
+   "applies_to": {
+    "box": [
+     660,
+     1130,
+     1450,
+     1510
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-drop-arrows",
+   "text": "No red arrow at the edge of the terrace's round step: the paved way in the same hall leads back up (E-09), and stops.geojson has no drop.",
+   "applies_to": {
+    "box": [
+     915,
+     965,
+     1135,
+     1075
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b9f076a112c84f172f3624256f60a30d8ad8a49e",
+    "edges.geojson": "92d9f706f6fe1e7719780fa76be7e5519456c937",
+    "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+    "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+    "trim.json": "5aa5f0ea26b8333aec855565861c3ff6688f20a7",
+    "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+   },
+   "outputs": {
+    "decor.svg": "4a6d491f6252b1ced4fb8c197038db091333ab15",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
