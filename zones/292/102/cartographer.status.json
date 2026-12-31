@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c85078cd94be5463f59b69068e51aa5792672e9f",
+    "features.geojson": "a761c5cc86f1cb1a13682931d0d8d459316c324d",
+    "frame.json": "0e3cad0f0b749c65558fb848cbf6ae1ead6d2e37",
+    "trim.json": "4fc315ffc96a0ae0607fb2450f6b7c514f420a02",
+    "walkable.geojson": "22bae0fc9770274d6eb1846d15b002be02528ba7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-over-notches",
+   "text": "The rim is one calm line along the outer edge of the floor data, where the front row of bamboo and the unseen walls stand. The deep notches of the floor data on the north, east, south and west sides are drawn as floor on purpose: nothing stands in them, and the unseen wall at L-9 to L-10 runs straight past one. The corners are rounded, so a little floor there lies past the data's.",
+   "applies_to": {
+    "box": [
+     150,
+     376,
+     1590,
+     1722
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-closed",
+   "text": "The data has no exit here, so the rim is closed all round (T-06).",
+   "applies_to": {
+    "box": [
+     150,
+     376,
+     1590,
+     1722
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-southwest",
+   "text": "The mossy rock, about 2 yalms high, stands just outside the rim and touches it. Its traced line wall-t195b0 is left out: the rock is a landmark for the decorator to draw, not a wall.",
+   "applies_to": {
+    "box": [
+     268,
+     1620,
+     384,
+     1736
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo-rim",
+   "text": "In the game a dense bamboo wood stands all round, right behind the rim; its front row is what players see as the edge. The clearing itself is open grass with low flowers and has no steps, ledges or stairs.",
+   "applies_to": {
+    "box": [
+     0,
+     240,
+     1740,
+     1960
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c85078cd94be5463f59b69068e51aa5792672e9f",
+    "features.geojson": "a761c5cc86f1cb1a13682931d0d8d459316c324d",
+    "frame.json": "0e3cad0f0b749c65558fb848cbf6ae1ead6d2e37",
+    "trim.json": "4fc315ffc96a0ae0607fb2450f6b7c514f420a02",
+    "walkable.geojson": "22bae0fc9770274d6eb1846d15b002be02528ba7"
+   },
+   "outputs": {
+    "drawing.svg": "eab15b1bcf94e1a9dae52a45a31fb693d3dc3a2d"
+   }
+  }
+ ]
+}
