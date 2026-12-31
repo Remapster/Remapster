@@ -1,0 +1,131 @@
+{
+ "format": "remapster-findings/2",
+ "map": "77/8",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T18:48Z",
+   "reviewed": {
+    "decor.svg": "3d772d33e258c24709dcce9083086d04de3628dd",
+    "drawing.svg": "d6a19524091af625454ae1529c26106d45bcec5d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "42142469169ab5630b4e685e76696cacfc5cbabb"
+   },
+   "coverage": {
+    "D-6": "North tip of the pale lower hall: arc and side wall meet in one point; the pier and terrace outside are left out, as the floor data ends there. Clean.",
+    "E-6": "Pale north wall of the lower hall with its two bends, joined at the corners. Clean.",
+    "D-7": "Pale arc closes the floor along the piers in one smooth line. Clean.",
+    "E-7": "Lower hall floor, one pale column, the ring's north edge with full line. Clean.",
+    "D-8": "Pale arc runs on without a kink; west side of the raised ring with full line and bare paper, two column feet. Clean.",
+    "E-8": "Brown pit up to its line, deck of floor over it closed at its end (unseen wall both ways), ring as bare paper. The upright piece stands about 3 px from the deck's end line but reads apart. Line of 4.9 yalm face drawn.",
+    "D-9": "Pale arc, southern half, mirrors D-7. Clean.",
+    "E-9": "Ring's south edge, lower hall floor and one pale column. Clean.",
+    "D-10": "South tip of the lower hall: arc and side wall meet in one point, terrace left out. Clean.",
+    "E-10": "Pale south wall of the lower hall with its two bends, corners joined. Clean.",
+    "F-6": "North wall and north-west corner of the great hall joined; the pale wall of the lower hall ends on the edge line; plate, posts and column as in the texture. Clean.",
+    "G-6": "North-east corner of the great hall joined. The round column in the corner at (923, 797), alike to the six drawn ones, is missing (low finding).",
+    "F-7": "The edge to the lower hall has its full line and the shadow on the low side; the disc with four low posts is as in the texture. Clean.",
+    "G-7": "East wall straight, one column free of it. Clean.",
+    "G-8": "Mouth of the west corridor open between two hall columns, corners joined; small jogs (wall-t2f305, wall-t63b81) rightly smoothed. Clean.",
+    "H-8": "West corridor narrows to its 26 px doorway, open: door _k5w (flagged wall through) has its box wider than the frame, the way is open. _k5x lies in the floor and needs no line. Columns as in the texture. Clean.",
+    "F-8": "The deck joins the hall floor without a line across; the edge stops on both sides of it. Clean.",
+    "F-9": "Edge line with its shadow; disc plate with ramp and four large posts as in the texture. Clean.",
+    "G-9": "East wall and one column. Clean.",
+    "F-10": "South-west corner of the great hall joined, pale wall ends on the edge line, plate and column clear of the wall. Clean.",
+    "G-10": "South-east corner joined. The round column in the corner at (923, 1250) is missing, as in G-6 (same low finding).",
+    "H-10": "Shut bay in the south hall's west wall, closed at its end. No door and no exit in the data; see the 3D check in the report.",
+    "I-5": "North wall and north-west corner of the north hall joined; the traced bay lies behind solid wall and a half column in 3D, rightly left out. Clean.",
+    "H-6": "Shut bay in the north hall's west wall, closed at its end; joins the wall on both sides. Clean.",
+    "I-6": "Disc on its plate with four large posts; west wall meets the bay. Clean.",
+    "J-5": "North-east corner of the north hall joined. Clean.",
+    "J-6": "Disc with its ramp to the east; doorway to the north corridor open, 26 px. Clean.",
+    "K-6": "North corridor's walls joined at each corner, doorway from the hall open, columns as in the texture. Clean.",
+    "L-6": "North-east corner of the corridor joined, one column. Clean.",
+    "K-7": "Corridor narrows to the 26 px doorway into the east hall, open; corners joined. Clean.",
+    "L-7": "East side of the same doorway and the east hall's corner joined. Clean.",
+    "I-7": "South wall and corner of the north hall joined; traced bay behind the wall left out, as its pair in the north. Clean.",
+    "J-7": "South-east corner of the north hall joined. Clean.",
+    "I-8": "Middle corridor: doorway from the west open, columns right, stairs begin where the texture has them. Clean.",
+    "J-8": "Stairs of the 3D view in thin faint lines between their borders; doorway _k5v into the east hall open. Clean.",
+    "K-8": "Doorway into the east hall open, disc with low posts, two free columns as in the texture. Clean.",
+    "L-8": "East wall straight; the traced bay lies behind solid wall and a half column in 3D, rightly left out. Clean.",
+    "K-9": "Doorway to the south corridor open, corners joined. Clean.",
+    "L-9": "East side of that doorway: the 4.1 yalm face of the brief has its line, corners joined. Clean.",
+    "I-9": "North wall and corner of the south hall joined, same drawing as the north hall. Clean.",
+    "J-9": "North-east corner of the south hall joined. Clean.",
+    "I-10": "Disc with four large posts, wall meets the shut bay on both sides. Clean.",
+    "J-10": "Ramp of the disc to the east, doorway to the south corridor open. Clean.",
+    "K-10": "South corridor mirrors the north one, doorway from the hall open, columns as in the texture. Clean.",
+    "L-10": "South-east corner of the corridor joined, one column. Clean.",
+    "I-11": "South-west corner of the south hall joined; traced bay behind the wall left out, as in the north hall. Clean.",
+    "J-11": "South-east corner joined. Clean."
+   },
+   "summary": "The map is clean and easy to read: every hall, corridor and doorway is there, all corners join, and each way people walk is open. The lower hall is pale and closed off by its edge line, and the dais reads as a raised ring round a pit. Only two blemishes are left: two corner columns of the great hall are missing, and the foot of the dais ring has no shadow."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "G-6/d3",
+   "box": [
+    914,
+    788,
+    932,
+    806
+   ],
+   "ids": [
+    "column-hall-1",
+    "column-hall-2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two corner columns of the great hall are missing",
+   "text": "Six round columns stand along the walls of the great hall (column-hall-1 to column-hall-6), but the two in its east corners are not drawn: at about (923, 797) and (923, 1250). The texture shows the same round shaft on a round base there as at (923, 896), and the height map has a post standing up from the floor at both spots. Right would be one circle at each spot, like column-hall-2, clear of the corner of the wall. Also in: G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "E-9/b1",
+   "box": [
+    540,
+    942,
+    692,
+    1106
+   ],
+   "ids": [
+    "wall-te1dda"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No shadow at the foot of the dais ring",
+   "text": "The ring of the dais stands about 6 yalms above the lower hall, and wall-te1dda is the line of that drop, but the lower floor round it has no soft shadow. The edge of the great hall beside it, 4.5 yalms high, has one. H-06 asks for a shadow at the foot of every drop. Right would be the same soft shadow on the lower hall's floor all round the ring. If the ring counts as a landmark without a shadow, this can be accepted. Also in: D-8, D-9, E-7, E-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

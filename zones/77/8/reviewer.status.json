@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "3d772d33e258c24709dcce9083086d04de3628dd",
+      "drawing.svg": "d6a19524091af625454ae1529c26106d45bcec5d",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "42142469169ab5630b4e685e76696cacfc5cbabb"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "G-6/d3",
+       "severity": "low",
+       "category": "missing",
+       "title": "Two corner columns of the great hall are missing"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-9/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "No shadow at the foot of the dais ring"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "938be1da31c7485e552f41e6c25f003e02f33674",
+      "frame.json": "98c4048c877bdb2ad54c98fb8c29cf19ab0429f1",
+      "walkable.geojson": "cdfc803c93b0885c2fc72c8abe125348e4389fe0"
+     },
+     "cartographer": {
+      "edges.geojson": "0c98cd6037ade44dbbe33d2d11aa29f143fac1b2",
+      "features.geojson": "938be1da31c7485e552f41e6c25f003e02f33674",
+      "frame.json": "98c4048c877bdb2ad54c98fb8c29cf19ab0429f1",
+      "trim.json": "a540b4e5b9fefbe141c750c85d20d8fc4dc27905",
+      "walkable.geojson": "cdfc803c93b0885c2fc72c8abe125348e4389fe0"
+     },
+     "decorator": {
+      "drawing.svg": "d6a19524091af625454ae1529c26106d45bcec5d",
+      "edges.geojson": "0c98cd6037ade44dbbe33d2d11aa29f143fac1b2",
+      "features.geojson": "938be1da31c7485e552f41e6c25f003e02f33674",
+      "frame.json": "98c4048c877bdb2ad54c98fb8c29cf19ab0429f1",
+      "trim.json": "a540b4e5b9fefbe141c750c85d20d8fc4dc27905",
+      "walkable.geojson": "cdfc803c93b0885c2fc72c8abe125348e4389fe0"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
