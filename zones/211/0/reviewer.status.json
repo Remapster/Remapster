@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d9f2ba047b9b81ed1d6d359ac8a3cccd5c45d5ed",
+      "drawing.svg": "5e53b3327a24ab570ebd6937c5bb35425989d7f9",
+      "labels.json": "22114b57a97e2668cb577208a05f1d4ddeed65c0",
+      "map.svg": "92f65486289f34f2fb2b117e77982c91cc16c8da"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-9",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The bed is dry floor where the data has deep water"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "K-11/b3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The step across the east shelf has no line"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-13/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Both ledges stop short of the end of the way"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}

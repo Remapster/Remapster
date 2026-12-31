@@ -1,0 +1,160 @@
+{
+ "format": "remapster-findings/2",
+ "map": "211/0",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:23Z",
+   "reviewed": {
+    "decor.svg": "d9f2ba047b9b81ed1d6d359ac8a3cccd5c45d5ed",
+    "drawing.svg": "5e53b3327a24ab570ebd6937c5bb35425989d7f9",
+    "labels.json": "22114b57a97e2668cb577208a05f1d4ddeed65c0",
+    "map.svg": "92f65486289f34f2fb2b117e77982c91cc16c8da"
+   },
+   "coverage": {
+    "G-3": "only the top of wall-8 where it meets wall-5, joined; clean",
+    "F-4": "wall-8 follows the foot of the rock slope, no gap; clean",
+    "G-4": "wall-8 runs on the foot of the wall as the height map has it; clean",
+    "H-3": "back wall of the north shelf, wall-5, whole and joined",
+    "H-4": "north shelf: ledge-tc8f37 and wall-5 meet at both ends; its height matches the map; clean",
+    "I-4": "wall-9 on the foot of the slope, small burrow at the top left out (W-07); clean",
+    "F-5": "west shelf: wall-4 and ledge-tc600f meet at both ends, burrow west of (770,590) left out (W-07); lines clean",
+    "G-5": "open bed, no line; the low stone at (948,588) is a mound in 3D and rightly has none; the bed is drawn as dry floor, see the finding on the water",
+    "F-6": "south end of the west shelf joins wall-7; lines clean",
+    "G-6": "open bed, low mound at (884,756) rightly without a line; bed drawn as dry floor, see the finding on the water",
+    "H-5": "open bed; the passage to 211/101 at (984,658) is mid-chamber, so no opening is needed; bed drawn as dry floor, see the finding on the water",
+    "I-5": "wall-9 only in the corner; low mound at (1116,652) rightly without a line; bed: see the finding on the water",
+    "H-6": "open bed, even tone, no line needed; see the finding on the water",
+    "I-6": "open bed, even tone, no line needed; see the finding on the water",
+    "J-5": "wall-9 meets the east shelf (ledge-tcc6f0, wall-6) at one point; clean",
+    "J-6": "east shelf, both lines where the height map has bank and wall; clean",
+    "F-7": "wall-7 on the foot of the slope, no gap; clean",
+    "G-7": "wall-7 closes the rim, burrow near (890,940) left out (W-07); clean",
+    "H-7": "start of the south shelf, ledge-t4f421 joined to wall-7; the protocrystal is a marker and rightly not drawn; bed: see the finding on the water",
+    "I-7": "open bed, no line needed; see the finding on the water",
+    "H-8": "back wall of the south shelf, wall-3, whole; clean",
+    "I-8": "south shelf between wall-3 and ledge-t4f421, as wide as on the height map; clean",
+    "J-7": "east shelf ends in a point at (1308,924), wall-t1ce27 goes on from there; clean",
+    "J-8": "east passage shelf starts at (1309,994), all three lines share the point; clean",
+    "I-9": "south shelf ends at (1204,1152) against the rock spur of the height map; wall-3 joins there; clean",
+    "J-9": "wall-t15a00 and ledge-t76c52 bound the bed; the brief lists deep water at (1247,1118) and none is drawn, see the finding on the water",
+    "I-10": "back of the bend shelf, wall-2, closed at the spur; clean",
+    "J-10": "bend shelf between wall-2 and ledge-1, joined at (1238,1217); clean; bed: see the finding on the water",
+    "K-9": "wall-t4e118 and ledge-t76c52 follow the height map; clean",
+    "K-10": "the shelf goes on past the jut at (1384,1260), as in the data; clean",
+    "J-11": "both shelves meet wall-tf2056 with no gap; clean; bed: see the finding on the water",
+    "J-12": "wide shelf in the inner bend, ledge-te9be3 on the sharp edge of the height map; clean",
+    "K-12": "ledge-t76c52 and wall-t4e118 follow the bank and the wall; clean",
+    "H-12": "wall-1 fades past the exit, side solid as in a cave (E-02); clean",
+    "I-12": "wall-1 on the foot of the wall; clean",
+    "H-13": "exit z5v0 open and named, arrow from the end of the drawn way; both ledges stop at x 1008 though the banks go on, see the finding; bed: see the finding on the water",
+    "I-13": "ledges te9be3 and t47907 on the sharp edges of the height map; clean; bed: see the finding on the water",
+    "H-14": "wall-tef084 fades past the exit; clean",
+    "I-14": "wall-tef084 on the foot of the wall; clean",
+    "K-11": "a step of about 1.1 yalm across the shelf at y 1406 has no line, see the finding; the rest is clean",
+    "J-13": "wall-tff974 joins both ledges; clean; bed: see the finding on the water",
+    "K-13": "east shelf ends in a point at (1344,1648), all lines joined; clean",
+    "J-14": "south shelf closed at (1288,1735); clean"
+   },
+   "summary": "The rim, the shelves and the exit are true to the height map, joined and easy to follow. The bed of the chamber and the passage is drawn as dry floor, though the floor data has deep water on it, so the map lacks its water. Two small blemishes on ledges besides."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-9",
+   "box": [
+    736,
+    430,
+    1412,
+    1760
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "floor-3"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The bed is dry floor where the data has deep water",
+   "text": "floor-1 and floor-2 run over the whole bed of the chamber and the passage, so the map shows a dry cave. The brief lists this bed under \"Hollows with water\": 1167 square yalms, deep, with a point at (1247,1118), 1.2 yalms under the floor beside it. W-12 says such a hollow is a pond also where the 3D view shows bare ground, as the 3D view does not have this water; so the stony bed there says nothing against it, and no sheet of ice or snow lies over it. The floor the data has fits this too: it is the shelves, and the bed is left out. The handoffs bed-is-floor and water-not-drawn are right that the exit z5v0, the arrival point and the protocrystal stand in this water, so people go through it; that is a reason to keep the way open at the exit, not to leave the water out. What right looks like: the floor stays on the shelves, between each ledge and the wall behind it, and comes off the bed; the ledges and the rim, which are right as they are, become the edge of the water. No line runs across the water at the exit, and floor-3 leaves the bed free in the same way, so that the water goes on west with the way. Hand it on to the decorator, who then fills the bed with rm-f-pond (S-03). If an editor's remark says that the bed is dry in the game, that remark goes before this. Also in: F-4, G-4, H-4, I-4, F-5, G-5, H-5, I-5, J-5, F-6, G-6, H-6, I-6, J-6, F-7, G-7, H-7, I-7, J-7, I-8, J-8, I-9, J-10, K-10, J-11, K-11, J-12, K-12, H-13, I-13, J-13.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "K-11/b3",
+   "box": [
+    1376,
+    1396,
+    1411,
+    1430
+   ],
+   "ids": [
+    "ledge-t76c52",
+    "wall-t4e118"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The step across the east shelf has no line",
+   "text": "At y 1400 to 1412 the shelf between ledge-t76c52 and wall-t4e118 rises by about 1.1 yalms within 8 px: -34.6 to -33.5 at x 1388, -34.5 to -33.4 at x 1396. The 3D view from (1310,1390) to the east shows an upright rock face with a sharp edge there, and the data traced it as wall-t8745f, which is not drawn. The map shows one level shelf. A drop of about 1 yalm has its ledge (W-05): a short line from wall-t4e118 near (1411,1406) west to (1386,1408), then south-west along the edge towards (1380,1424), where the rise turns gradual.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-13/b1",
+   "box": [
+    968,
+    1600,
+    1012,
+    1726
+   ],
+   "ids": [
+    "ledge-te9be3",
+    "ledge-t47907"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Both ledges stop short of the end of the way",
+   "text": "ledge-te9be3 ends at (1008,1607) and ledge-t47907 at (1008,1719), each in a point on open floor, while the floor and the outer walls go on west to x 968. It reads as if the banks ran out and people could walk up onto the shelves there. The height map has both banks unchanged from x 1024 to 968: -36.1 to -34.9 in the north, -36.1 to -34.9 in the south, with no slope down. Let both ledges go on level to the end of the drawn way at x 968, or as near as its fade allows.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
