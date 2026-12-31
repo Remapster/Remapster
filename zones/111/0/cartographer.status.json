@@ -54,45 +54,63 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "46b3e451e8f2de99451bf83c5835ed8e2e57e61f",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "tower-rings-gone",
    "applies_to": {
     "box": [
-     740,
+     730,
      880,
-     1248,
-     1328
+     1255,
+     1330
     ]
    },
-   "id": "tower-stairs-covered",
-   "text": "Six towers, all alike: a round room of laid floor with a porch on one side. Opposite the porch the stairs to Pso'Xja start at the room's centre and go down under the open ground. The part outside the round wall, up to the zone line, is drawn as a covered way with dashed sides. Both openings are meant. The stairs inside the room are left as plain floor for the decorator: they run from the centre toward the dashed piece, about 3 px wide. The hood and the buttresses are left out.",
+   "text": "As the remark tower-rings-out asks, nothing of the six towers' plan is drawn any more: no ring, no laid floor, no covered way. The natural ground runs on under each, with no hole and no line. Each needs its tower stencil to make sense (L-01). Middles of the towers: (752,912), (1104,912), (1008,1072), (880,1200), (1232,1040), (1072,1296). Zone lines to Pso'Xja: (752,895), (1104,895), (1008,1055), (863,1200), (1215,1040), (1072,1313), in the same order.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
+   "id": "tower-stairwell-drops",
    "applies_to": {
     "box": [
-     740,
+     730,
      880,
-     1248,
-     1328
+     1255,
+     1330
     ]
    },
-   "id": "tower-ways-no-context",
-   "text": "No way past the six Pso'Xja exits is drawn. It lies under floor people walk on, and a faint piece over that floor would look like a path on the ground.",
+   "text": "The check for drops names drops of 8 to 13 yalms beside the six towers, for instance at (1010,1041) and (1201,1043). They are the stairwells to Pso'Xja, which lie under the ground round the towers. They have no line on purpose, by the remark tower-rings-out. No way past these six exits is drawn either: the tower stands for the door.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -272,6 +290,22 @@
    },
    "outputs": {
     "drawing.svg": "248b5cd01f4679e6e577760f417f4358c8bbb29f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "46b3e451e8f2de99451bf83c5835ed8e2e57e61f",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   },
+   "outputs": {
+    "drawing.svg": "b75d452774474e229ab72633400d5b6b0422aed2"
    }
   }
  ]

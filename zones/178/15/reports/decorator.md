@@ -1,10 +1,10 @@
-# Decorator, 178/15 The Shrine of Ru'Avitau, r4
+# Decorator, 178/15 The Shrine of Ru'Avitau, r0
 
 ## This round
-- **F010**, fixed: the spiral way has stair lines all the way round, from its foot at the west to the line at the north.
-- **F009**, fixed: four stair lines on the way up to each warp platform.
-- My earlier rounds called both plain ramps, because the texture from above shows no treads. Close 3D views do show steps, so that was wrong.
-- There were no remarks.
+- **spiral-goes-on-up**, done: a dashed arc of about 60 degrees goes on from the last step along the inner rim, from (1022, 1069) to (1007, 1078).
+- **Outer rim:** no dashes. For the first 45 degrees or so the outer wall stands there; after that the low way opens, where people walk through.
+- The line at x 1024 stays.
+- Nothing else was changed. There were no findings.
 
 ## Drawn
 - **Water:** the four corner alcoves of the two halls, as ponds, within the cartographer's outlines.
@@ -14,9 +14,9 @@
 
 ## Not drawn
 - **Honeycomb floor** round the platforms: the game map leaves it out.
-- **One-way arrow** at the inner edge of the spiral stairs: nothing in the data says that people can drop down there.
+- **One-way arrow** at the inner edge or the top line of the spiral stairs: the data of the stops lists no drop on this map.
 
 ## Unsure of
+- **Dashed arc:** it is short, about 20 px, so it shows only three dashes and is faint at full map size.
 - **Alcoves:** the data and the game map speak for water, the 3D view shows only a dark floor.
-- **Match with 178/1, 178/3 and 178/4:** I cannot see those maps from here, so the spacing follows the findings' description.
 - **Spiral stairs:** if people can drop from their edge to the low floor, they need the one-way arrow.

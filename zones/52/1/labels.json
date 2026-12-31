@@ -108,17 +108,17 @@
         "valign": "middle",
         "wrap": 320
       },
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      },
       "link": {
         "zone": 68
       },
       "note": "exits.json: the exit label compose generates (rid:z1g2>z1wl); not on the game map; leader in place of an arrow, no room for the name between the ways",
       "style": "label.exit",
-      "type": "exit",
-      "leader": {
-        "points": [],
-        "shape": "straight",
-        "start": "dot"
-      }
+      "type": "exit"
     },
     {
       "anchor": {
@@ -138,12 +138,6 @@
         "valign": "middle",
         "wrap": 320
       },
-      "link": {
-        "zone": 68
-      },
-      "note": "exits.json: the exit label compose generates (rid:z1g4>z1wn); not on the game map; leader in place of an arrow, no room for the name between the ways",
-      "style": "label.exit",
-      "type": "exit",
       "leader": {
         "points": [
           [
@@ -153,37 +147,42 @@
         ],
         "shape": "elbow",
         "start": "dot"
-      }
+      },
+      "link": {
+        "zone": 68
+      },
+      "note": "exits.json: the exit label compose generates (rid:z1g4>z1wn); not on the game map; leader in place of an arrow, no room for the name between the ways",
+      "style": "label.exit",
+      "type": "exit"
     },
     {
       "anchor": {
         "map": [
-          866.4,
-          752
+          816,
+          768
         ]
-      },
-      "arrow": {
-        "angle": -30,
-        "gap": 37,
-        "length": 100
       },
       "id": "exit.zone_line:z1gg",
       "label": {
-        "align": "left",
+        "text": "Alzadaal\nUndersea Ruins",
         "offset": [
-          136,
-          -99
+          -226,
+          0
         ],
-        "text": "Alzadaal Undersea Ruins",
-        "valign": "middle",
-        "wrap": 320
+        "align": "right",
+        "valign": "middle"
       },
       "link": {
         "zone": 72
       },
-      "note": "exits.json: the exit label compose generates (rid:z1gg>z20b); not on the game map; on the sea, no room on the land",
+      "note": "exits.json: the exit label compose generates (rid:z1gg>z20b); not on the game map; placed as feedback alzadaal-name-at-cave-mouth asks",
       "style": "label.exit",
-      "type": "exit"
+      "type": "exit",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
     },
     {
       "anchor": {
@@ -198,8 +197,8 @@
         "text": "Cyan Deep",
         "valign": "middle"
       },
-      "type": "sea",
-      "note": "gamemap: position and line breaks from water-names.json"
+      "note": "gamemap: position and line breaks from water-names.json",
+      "type": "sea"
     },
     {
       "anchor": {
@@ -214,25 +213,24 @@
         "text": "Sicklemoon\nStraits",
         "valign": "middle"
       },
-      "type": "sea",
-      "note": "gamemap: position and line breaks from water-names.json"
+      "note": "gamemap: position and line breaks from water-names.json",
+      "type": "sea"
     },
     {
-      "id": "landmark.ahmibi-watchtower",
-      "type": "building",
       "anchor": {
         "map": [
           782,
           1145
         ]
       },
+      "id": "landmark.ahmibi-watchtower",
       "label": {
-        "text": "Ahmibi\nWatchtower",
+        "align": "right",
         "offset": [
           -170,
           0
         ],
-        "align": "right",
+        "text": "Ahmibi\nWatchtower",
         "valign": "middle"
       },
       "leader": {
@@ -240,22 +238,77 @@
         "shape": "straight",
         "start": "dot"
       },
-      "note": "gamemap: printed at (500, 1220), wrapped as there; moved up between two grid lines, clear of Sicklemoon Straits"
+      "note": "gamemap: printed at (500, 1220), wrapped as there; moved up between two grid lines, clear of Sicklemoon Straits",
+      "type": "building"
     },
     {
-      "id": "landmark.ulhaba-signal-tower",
-      "type": "building",
       "anchor": {
         "map": [
           1144,
-          846
+          840
+        ]
+      },
+      "id": "landmark.ulhaba-signal-tower",
+      "label": {
+        "align": "left",
+        "offset": [
+          168,
+          -85
+        ],
+        "text": "Ulhaba\nSignal Tower",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            85,
+            -85
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (1440, 655), wrapped as there; moved down to keep both lines between two grid lines",
+      "type": "building"
+    },
+    {
+      "anchor": {
+        "map": [
+          785,
+          979
+        ]
+      },
+      "id": "region.cape-mazklah",
+      "label": {
+        "align": "center",
+        "offset": [
+          -6,
+          -1
+        ],
+        "text": "Cape Mazklah",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (680, 960); moved onto the land, as the coast is further east in the data; next smaller type, as the land is narrow there",
+      "type": "door"
+    },
+    {
+      "id": "exit.whitegate",
+      "type": "exit",
+      "style": "label.exit",
+      "link": {
+        "zone": 50
+      },
+      "anchor": {
+        "map": [
+          1264,
+          1136
         ]
       },
       "label": {
-        "text": "Ulhaba\nSignal Tower",
+        "text": "Aht Urhgan\nWhitegate",
         "offset": [
-          168,
-          -91
+          271,
+          -368
         ],
         "align": "left",
         "valign": "middle"
@@ -263,34 +316,22 @@
       "leader": {
         "points": [
           [
-            91,
-            -91
+            76,
+            0
+          ],
+          [
+            251,
+            -175
+          ],
+          [
+            251,
+            -368
           ]
         ],
-        "shape": "elbow",
+        "shape": "straight",
         "start": "dot"
       },
-      "note": "gamemap: printed at (1440, 655), wrapped as there; moved down to keep both lines between two grid lines"
-    },
-    {
-      "id": "region.cape-mazklah",
-      "type": "door",
-      "anchor": {
-        "map": [
-          785,
-          979
-        ]
-      },
-      "label": {
-        "text": "Cape Mazklah",
-        "offset": [
-          -6,
-          -1
-        ],
-        "align": "center",
-        "valign": "middle"
-      },
-      "note": "gamemap: printed at (680, 960); moved onto the land, as the coast is further east in the data; next smaller type, as the land is narrow there"
+      "note": "feedback: whitegate-exit; the way to zone 50 through the door _1g0 of the east watchtower"
     }
   ],
   "units": "px"

@@ -802,6 +802,9 @@ class Drive:
 
     def signs(self):
         b, js = self.b, self.js
+        doc = self.file('61/0', 'signs.json')            # the map has numbers by hand: here nobody has moved any yet
+        with open(os.path.join(self.repo, 'zones/61/0/signs.json'), 'w', encoding='utf-8') as fh:
+            json.dump({**doc, 'by_hand': {}}, fh)
         self.step('61', compose=True)
         self.auto = self.file('61/0', 'signs.json')
         self.open('61', '61/0')

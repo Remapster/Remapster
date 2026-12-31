@@ -1,20 +1,20 @@
-# Decorator's report, map 159/2, round r1
+# Decorator's report, map 159/2, round r0
 
-There were no remarks. One finding, F006: fixed. The cave at J-7 has its own label and arrow.
+A regeneration ticket for the new part of E-09: a one-way drop to another map has the red arrow on the map people leave from too.
 
-**Drawn**
-- Water: the garden pond, with a thin shore line. The game map shows plain ground there; the data has real water.
-- Stairs: all flights the cartographer listed, and the four curved ones of the gallery, fanned at the bends.
-- One-way arrows at the three drops: northern corridor (west), south-western corridor (east), behind the altar (south).
-- Decorations: tables in the kitchen and the big hall, free pillars in the hall and the altar room.
-- The game map has no landmarks on this map.
+**Remark**
+- arrow-to-map-1: done. A red one-way arrow (`one-way-to-map-1`, size 0.7, about 35 px long) at (1360, 1408), pointing right. No ledge, stairs or name there. The three older red arrows are unchanged.
 
-**Labels**
-- The game map prints one name, Yhoator Jungle. It stands where it is printed, on two lines.
-- Den of Rancor (three times) and Sacrificial Chamber come from the exits. They moved, so that each arrow starts where its way ends.
+**Also changed**
+- Garden pond: follows the cartographer's new wall and shore. The shore line runs only round the island, as the bank has its own ledges.
+- Den of Rancor at E-10: the data marks that people only arrive here. By E-09 the brown exit arrow is gone and a small red arrow (`one-way-arrival`, size 0.6) points into the map. The name moved nearer to the cave. No remark asked for this.
+
+Everything else is as in the last run.
 
 **Unsure**
+- E-10 rests on the data's mark alone; it was not tried in the game. The handoff arrival-only-e10 says how to undo it.
+- The tip of the arrow at K-11 reaches about 8 px past the fading end of the way.
 - The upper western passage to map 159/4 has no mark of its own; it lies over the lower corridor.
-- The two eastern caves have the same name twice, close together, as a label holds one arrow only. E-05 would have one name with two arrows.
-- The altar is left out, as the one-way arrow covers it. If the altar matters more, the arrow has to go or be smaller.
+- The two eastern caves have the same name twice, close together, as a label holds one arrow only (F007).
+- The altar is left out, as the one-way arrow covers it.
 - The thick roots in the garden are not drawn as trees.

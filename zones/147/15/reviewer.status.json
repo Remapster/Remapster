@@ -156,6 +156,121 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #863",
+   "new_remarks": [
+    "decorator:burnt-hole",
+    "decorator:one-name-below-hole"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d655f8316ff2d786f1622772a32119e94955d331",
+      "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664",
+      "labels.json": "b4cf07df508c1c59a2d41bfc9d175353bbb61288",
+      "map.svg": "406af079f54f57dceb2d7a95499046f8e6870cee"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "K-8/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The passage people can only leave by has no red one-way arrow"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "M-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The two ways fade out before they reach the burnt hole"
+      }
+     ],
+     "remarks": {
+      "decorator:burnt-hole": "c2dadaef2160",
+      "decorator:one-name-below-hole": "ee74f3986fd0"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "893e14bccd21863982c2dde702329efde75fc776",
+      "drawing.svg": "affdb31648366018acc5a5d50f8fcf68b00bb93c",
+      "labels.json": "b4cf07df508c1c59a2d41bfc9d175353bbb61288",
+      "map.svg": "8edee7ab9f4950b33326ba98e91224fc0c059ad3"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:burnt-hole": "c2dadaef2160",
+      "decorator:one-name-below-hole": "ee74f3986fd0"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "decorator:burnt-hole",
+     "decorator:one-name-below-hole"
+    ],
+    "remarks": {
+     "decorator:burnt-hole": "c2dadaef2160",
+     "decorator:one-name-below-hole": "ee74f3986fd0"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+      "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+      "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+     },
+     "cartographer": {
+      "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+      "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+      "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+      "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+      "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+     },
+     "decorator": {
+      "decorator.feedback.json": "e799348fd592204b5072d69704f05b79b6b5c7fa",
+      "drawing.svg": "affdb31648366018acc5a5d50f8fcf68b00bb93c",
+      "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+      "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+      "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+      "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+      "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -193,6 +308,26 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 2 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #863; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

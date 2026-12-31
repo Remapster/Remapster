@@ -56,6 +56,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dac73e25255b33eac46f1e617c83de38dcc3016d",
+    "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+    "features.geojson": "d6db93c0225033f0e65b763910f9e5e7b47dc4ac",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "trim.json": "c108b9eff36661f6caca1c99c9d192604212e8b8",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -78,7 +96,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "lift-name",
    "applies_to": {
     "box": [
      838,
@@ -87,6 +104,7 @@
      1210
     ]
    },
+   "id": "lift-name",
    "text": "The lifts @097, @098, @099 and @09a are plain floor with the label Elevator (E-10). The two squares and the name Lift of F001 are gone on purpose: they are older than that rule. By F001, maps 9/4, 9/13 and 9/15 said Lift; if they still do, they need the same change, so that the zone has one name (Z-01). The game map draws and names none of the lifts.",
    "for": [
     "reviewer",
@@ -97,7 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "corridor-stairs",
    "applies_to": {
     "box": [
      752,
@@ -106,6 +123,7 @@
      1256
     ]
    },
+   "id": "corridor-stairs",
    "text": "Known difference: the game map draws no stairs in the entrance corridor. The height map and the 3D view show two flights with a landing between them, about y 1200 to 1218, so they are drawn (F-08). The upper flight goes on past the last line, which stops where the way fades out.",
    "for": [
     "reviewer"
@@ -113,6 +131,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "neck-shade",
+   "applies_to": {
+    "box": [
+     838,
+     838,
+     1210,
+     1210
+    ]
+   },
+   "text": "In the preview a soft brown shade lies on the floor at the four closed necks: (864,1024), (1056,896), (1152,1056) and (992,1152), strongest at the north and east one. It is compose's shadow for a drop (shading.gen.drops), not decor. The height map shows the necks and the rooms before them level at 0, so by the data there is no ledge to show there. It lies only at the four gaps closed by the remark elevator-rooms-one-door. Likely cause, not proven: the lift rooms have no floor in the height data, so compose takes another height for them. The wall lines are right and stay; the shade needs a look in compose or in the marks of the drawing.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -165,6 +202,23 @@
    "outputs": {
     "decor.svg": "d9e06cae8c7290f9bf299a34597d6091a9b1ead5",
     "labels.json": "de537770419de701a511be553ddecf841021df03"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dac73e25255b33eac46f1e617c83de38dcc3016d",
+    "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+    "features.geojson": "d6db93c0225033f0e65b763910f9e5e7b47dc4ac",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "trim.json": "c108b9eff36661f6caca1c99c9d192604212e8b8",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   },
+   "outputs": {
+    "decor.svg": "d9e06cae8c7290f9bf299a34597d6091a9b1ead5",
+    "labels.json": "9c7cded04486e78a9fd4ffdb69ee1f20113e16a2"
    }
   }
  ]

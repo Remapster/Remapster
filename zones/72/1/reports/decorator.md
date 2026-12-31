@@ -1,14 +1,16 @@
-# Decorator, map 72/1, round r1
+# Decorator, map 72/1, round r1 (regeneration)
 
 ## Findings
-- F003: the label "Zhayolm Remnants" stands at (1024, 384), where the game map prints it.
-- F004: a red one-way arrow crosses the ledge between the balcony and the east platform. It is slanted, as it fits in no other way at its fixed size.
-- F001: the cartographer has drawn the two terrace pillars as wall outlines (F005), so the decor has no circles there.
+- F007: fixed. The door at (1024, 960) has the exit label Zhayolm Remnants above the stair hall, and a short arrow before the door that points at it. The label at (1024, 384) stays.
 
-## Unchanged from r0
-- North stairs (six treads), three platforms with a disc, four large pillars in the main hall. No water, as neither the game map nor the data shows any.
+## Remarks (r0)
+- platform-stencil: done. The six old shapes are out. The stencil `teleporter-aht-urhgan` stands upright at (982, 1098), (1066, 1098) and (1024, 1125), each 20 px square instead of its own 24 (ids teleporter-west, teleporter-east, teleporter-south).
+- no-drop-low-hall: the arrow one-way-south was already out of the files I was given. No other arrow is drawn, and the ledge line runs on without a gap. The data has an unseen wall along the whole ledge.
+
+## Unchanged
+- North stairs (six treads), four large pillars in the main hall, the label Zhayolm Remnants. No water: neither the game map nor the data shows any.
 
 ## Unsure of
-- The arrow's soft light border pales one terrace pillar and part of the terrace's east wall a little.
-- The arrow follows the finding and the data: I have not seen for myself that people can step over the low kerb.
-- If F002 puts Zhayolm Remnants into the title too, the name would stand there twice.
+- The south terrace is now out of reach but has full lines; F-03 would make them paler. That is the cartographer's, see terrace-out-of-reach in the handoff.
+- The arrow stands wholly before the door, as its head is wider than the opening. See remnants-door-exit in the handoff.
+- Other maps of the zone may have such a door to their Remnants without a name; I see only this map.

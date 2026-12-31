@@ -147,6 +147,48 @@
     "J-8": "unchanged: _23f open, chamber and corridors join"
    },
    "summary": "The map now has what the regeneration ticket asks for: the curved ends of the two north halls, which nobody gets to, have walls at half opacity, while the ledges and halls keep full strength. Every way is open and nothing else changed. One blemish of 2 px at a joint is left, for compose."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T09:36Z",
+   "reviewed": {
+    "decor.svg": "1d30004aae581d5596cea14a73313bba838f55cd",
+    "drawing.svg": "e8830c3c9564799c4477d7cb82695a1f5b9ac585",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f61bc97401ce6c96fbc1f42677179ad21c858019"
+   },
+   "coverage": {
+    "F-6": "Bare paper but for the west tip of the curved end's pale wall, clean",
+    "G-6": "Curved end pale as a part nobody can reach (F-03), ledge dark and joined, shadow on the low side; no arrow, rightly",
+    "F-7": "Corridor with both true doorways open, first stair lines faint, walls join",
+    "G-7": "Hall closed where it should be, open to the west and south; four plinths and column in place. The dark stub of F005 at (843,833) is still there",
+    "H-6": "Bare paper but for the tips of the two pale curved walls at its edges, clean",
+    "I-6": "Curved end pale, ledge dark, shadow on the low side, the mirror of G-6, clean",
+    "J-6": "Bare paper but for the tip of the pale curved wall, clean",
+    "I-7": "Hall open to the east and south, plinths and column in place, walls join. The dark stub of F005 at (1205,833) is still there",
+    "J-7": "Corridor with both true doorways open, first stair lines faint, walls join",
+    "F-8": "Chamber and corridor open at every doorway, last stair lines faint; _23d has its 8 px opening beside the door's middle (one line for a double wall)",
+    "G-8": "Teleporter stencil upright, 20 px, middle at (896,1024), clear of the walls. Doorways of the chamber and corridors open, also _23h",
+    "F-9": "Chamber and corridor join, doorway to the south open, clean",
+    "G-9": "Stairs between the chambers faint and clear, chamber open to the west and south; _23b and _23e have their openings",
+    "H-8": "Ring chamber open to both sides, corridors join, no opening too many",
+    "I-8": "Teleporter stencil upright, 20 px, middle at (1152,1024), clear of the walls. Doorways open, also _23j",
+    "H-9": "South ring chamber open to three sides, first stair lines to the south faint, walls join",
+    "I-9": "Stairs between the chambers faint and clear, chamber open to the east and south; _23c and _23g have their openings",
+    "J-8": "Chamber and corridor open at every doorway, last stair lines faint; _23f has its 8 px opening beside the door's middle",
+    "J-9": "Chamber and corridor join, doorway to the south open, clean",
+    "G-10": "Hall open to the north and south, four plinths and column in place, walls join",
+    "H-10": "Teleporter stencil upright, 20 px, middle at (1024,1280), clear of the walls; stairs faint. The free ends of wall-39 are the sides of the true doorway",
+    "G-11": "Corridor open through _23i and into the chamber; the free ends of wall-27 are the sides of the true doorway",
+    "H-11": "Teleporter stencil upright, 20 px, middle at (960,1408), clear of the walls, chamber closed on this side",
+    "I-10": "Hall open to the north and south, four plinths and column in place, walls join",
+    "I-11": "Teleporter stencil upright, 20 px, middle at (1088,1408), clear of the walls; corridor open through _23k. The free ends of wall-82 are the sides of the true doorway"
+   },
+   "remarks": {
+    "decorator:platform-stencil": "followed"
+   },
+   "summary": "The five teleporter platforms are now the stencil the remark platform-stencil asks for, in the right places and size, and the old drawing is gone. Every hall, chamber, corridor and doorway is open and joined as before, and the curved ends of the north halls stay pale. No new findings; the 2 px stub of F005, for compose, is still there."
   }
  ],
  "findings": [
@@ -425,6 +467,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at again at zoom 10: the pale wall still ends in a full-strength stub about 2 px high at (843,833), and its mirror is at (1205,833). It is for compose; no role has anything to change."
     }
    ]
   }

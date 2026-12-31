@@ -214,7 +214,14 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(by_id(root, compose.BANNER_GROUP)[0][0].get('mask'), 'url(#rm-light.banner)')
 
     def test_the_addon_gets_the_same_files_as_without_it(self):
-        self.assertEqual(addon.build(self.file(self.with_banner)), addon.build(self.file(self.without)))
+        """Of every nation: Tavnazia's holds a picture, its wear, which its glow is seen through too."""
+        without = addon.build(self.file(self.without))
+        for nation in B.SIZE:
+            with self.subTest(nation):
+                text, report = self.made(BANNER.format(id='').replace('bastok', nation))
+                self.assertIn(f'href="#rm-banner-{nation}', re.search(r'<use [^>]*id="glow\.banner\.0"[^>]*>', text)[0])
+                self.assertIsNone(report['addon_problem'])
+                self.assertEqual(addon.build(self.file(text)), without)
 
     def test_title_and_compass_keep_off_it(self):
         middle = box(332, 127, 414, 219)

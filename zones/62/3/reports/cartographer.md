@@ -1,22 +1,23 @@
-# Report, map 62/3, r1
+# Report, map 62/3, r0
 
 ## This round
 
-- F004: both lava lakes and all 19 pools are pits, each one closed line with its floor taken out. Seven large rocks stand in the lakes as closed parts of their own; two more lean on the path.
-- F001: done with F004. The lines run along the banks. The pools are pits, not floor with a ledge.
-- brief.md changed only by my own handoff notes from r0. Those on the lava are replaced now.
+- passage-at-gate-k5: done. The chamber west of the gate at 1376,576, its pool and the tunnel with the closed end are out. A straight way of 32 px goes on west from the gate, open at its end. compose dashes its sides, as it lies behind a door, and fades it out. The door frames stay.
+- The rest of the drawing is as it was. The handoff is brought up to date.
 
-## Changed a little against the picture
+## Checks
 
-- The twin pools and the two pools at the mouth of the east way end on the cave wall, where the picture has a strip of 1 to 4 px.
-- The rock inside the two crescent pools is slimmer than it is, so that the narrow arms stay open.
+- Lint finds nothing, and both doors are open.
+- The drops check lists 36 drops with no line. By their places they are mostly banks of pools and feet of cave walls that have a line close by, and two lie in the part taken out. I did not look at each one again.
 
-## As before
+## Different from the game map, as before
 
-- Straight strokes of the lava sheets are left out; two doorways at their true width; the north chamber, its blind tunnel and the south chamber are drawn although the game map leaves them out.
-- Tone: highest point 42, against patches in the north branch.
+- The small lava pools and the rocks in the lakes are drawn, and the game map has neither.
+- The south chamber is drawn whole, where the game map lets the way fade out near 832,1532.
+- The rock in the two crescent pools is slimmer than it is, and four pools end on the cave wall.
 
 ## Unsure
 
-- The surveyor notes an unseen floor over the lava in the halls, so people can probably walk over the pools. W-12 is for places nobody can walk on. I followed F004.
-- The brief lists no exits, so I could not check how people get onto this map.
+- W-12 has said since 2026-12-29 that a lake of lava is no pit. The two lakes at F-11 and G-11 are pits since F004, to match 62/2. I left them and ask in the handoff (lava-lake-rule).
+- The south chamber behind the door at 832,1504: the data has no passage there, so I kept it on this map.
+- Settled: the surveyor notes that people cannot walk over the pools, tried in the game on 2026-12-27.

@@ -20,12 +20,33 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "614a7a3ca258fe3f5b4e5d408fdec4c83d53915a",
+    "edges.geojson": "b5ed8598101296cdffc2a6c66aca79c14fadb2e8",
+    "features.geojson": "5278c493e7d913b4526aa92b43a9af23cd6ddd71",
+    "frame.json": "19a73b44beb59a5945f032a15f849e40ada83ca8",
+    "trim.json": "ba07fe7c902d2a5c9b59c47a88a200ca1acf9597",
+    "walkable.geojson": "c46c900e4245416ed073c0ab1731d11d0c762258"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-names-foret",
-   "meant": true,
    "applies_to": {
     "box": [
      1484,
@@ -34,6 +55,8 @@
      1170
     ]
    },
+   "id": "exit-names-foret",
+   "meant": true,
    "text": "The game map prints Foret de Hennetiel once, between its two exits at K-6 and K-9. They are about 470 px apart, more than the 160 px of E-05 for a shared name, so each exit has its own.",
    "for": [
     "reviewer"
@@ -43,8 +66,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-cirdas",
-   "meant": true,
    "applies_to": {
     "box": [
      1432,
@@ -53,6 +74,8 @@
      520
     ]
    },
+   "id": "exit-cirdas",
+   "meant": true,
    "text": "The game map draws the way to Cirdas Caverns but prints no name or arrow there. The name is from exits.json. The arrow points east, where the drawn way ends, not north as the zone line does.",
    "for": [
     "reviewer"
@@ -62,7 +85,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "fall-no-arrow",
    "applies_to": {
     "box": [
      966,
@@ -71,17 +93,16 @@
      1216
     ]
    },
-   "text": "The stream falls some 20 yalms over the ledge at H-9 into the lower pool. The data does not say whether people can jump down here, so there is no red one-way arrow (E-09). If they can, it needs one. The waterfall stencil is left out: it is 40 px high, the pool below only about 26, so it would lie on the floor south of it, and the game map draws none.",
+   "id": "fall-no-arrow",
+   "text": "The stream falls some 20 yalms over the ledge at H-9 into the lower pool. stops.geojson lists no drop here, and nothing else in the data says whether people can jump down, so there is no red one-way arrow (E-09). If they can, it needs one. The waterfall stencil is left out: it is 40 px high, the pool below only about 26, so it would lie on the floor south of it, and the game map draws none.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "basin-colour",
-   "meant": true,
    "applies_to": {
     "box": [
      803,
@@ -90,6 +111,8 @@
      1596
     ]
    },
+   "id": "basin-colour",
+   "meant": true,
    "text": "The basin at G-12 has the river colour, the other pools and the stream the greener pond colour: the game map draws the basin blue-grey and all the others green. The brief's table calls the basin plain ground, but the game map shows it as water.",
    "for": [
     "reviewer"
@@ -97,6 +120,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "pool-and-gully",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     966,
+     1166,
+     1046,
+     1214
+    ]
+   },
+   "text": "The pool under the fall and the gully are two waters now, water.lower-pool and water.gully, which meet on wall-110. The gully is green right up to the ledge, as on the game map, so it also covers the mossy rock at its north-west end.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -115,6 +157,40 @@
    "outputs": {
     "decor.svg": "c3d2ae63a17664921a5177d0ef1643139a1cd0e7",
     "labels.json": "df0d8de341ab67aedbf3ab09a86a4bf7b0bb9cff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "92c5e996dde569a7dc0413441f1ae8a2c07e12fe",
+    "edges.geojson": "b5ed8598101296cdffc2a6c66aca79c14fadb2e8",
+    "features.geojson": "5278c493e7d913b4526aa92b43a9af23cd6ddd71",
+    "frame.json": "19a73b44beb59a5945f032a15f849e40ada83ca8",
+    "trim.json": "ba07fe7c902d2a5c9b59c47a88a200ca1acf9597",
+    "walkable.geojson": "c46c900e4245416ed073c0ab1731d11d0c762258"
+   },
+   "outputs": {
+    "decor.svg": "489f6bbb18812588e5c3224995a640bb013506a1",
+    "labels.json": "df0d8de341ab67aedbf3ab09a86a4bf7b0bb9cff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "614a7a3ca258fe3f5b4e5d408fdec4c83d53915a",
+    "edges.geojson": "b5ed8598101296cdffc2a6c66aca79c14fadb2e8",
+    "features.geojson": "5278c493e7d913b4526aa92b43a9af23cd6ddd71",
+    "frame.json": "19a73b44beb59a5945f032a15f849e40ada83ca8",
+    "trim.json": "ba07fe7c902d2a5c9b59c47a88a200ca1acf9597",
+    "walkable.geojson": "c46c900e4245416ed073c0ab1731d11d0c762258"
+   },
+   "outputs": {
+    "decor.svg": "7d4a15202a9e455f963a334ca714afef37078658",
+    "labels.json": "b7e5e803bda276c5dca80d52f1a15f4ad57d0edd"
    }
   }
  ]

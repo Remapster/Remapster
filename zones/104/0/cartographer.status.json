@@ -72,6 +72,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "a7078a30864d9e76e505b3a5011064d9ac948bc8",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -105,13 +123,14 @@
    },
    "id": "lake-north-shore",
    "text": "Nobody reaches the ground north of the lake; the rocks at (1125,638) close it in the east. The game map draws it, so it is drawn with its outer wall at half opacity. The data has hills or no ground behind it: between x 957 and 1036 the outer line is placed by eye.",
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -162,12 +181,13 @@
    },
    "id": "lake-island",
    "text": "The island in the lake is floor with a shore line. Something tall with branches stands in its middle, cut away in the pictures.",
+   "meant": true,
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -217,12 +237,13 @@
    },
    "id": "outpost-house",
    "text": "The outline at (1105,1042) is a wooden house nobody enters. A wooden watchtower stands beside it at (1112,1032), and a fence.",
+   "meant": true,
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -282,65 +303,6 @@
   {
    "applies_to": {
     "box": [
-     938,
-     1030,
-     1140,
-     1172
-    ]
-   },
-   "id": "outpost-plateau-closed",
-   "text": "By the remark outpost-plateau-ledge, ledge-2 now closes the plateau south-west of the Outpost all round. It stays floor at full strength, as the remark asks. Nobody gets up there in the data, so it needs no red arrow.",
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-30"
-  },
-  {
-   "applies_to": {
-    "box": [
-     752,
-     998,
-     797,
-     1072
-    ]
-   },
-   "id": "west-terrace-closed",
-   "text": "By the remark west-terrace-ledge, ledge-301 now closes this terrace. It stays floor, as the remark asks. Nobody gets up there in the data.",
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-30"
-  },
-  {
-   "applies_to": {
-    "box": [
-     780,
-     1160,
-     1045,
-     1245
-    ]
-   },
-   "id": "plateau-ramps",
-   "text": "Four small gaps in the ledges are ramps and meant: (784,1172), (948,1168), (1012,1200) and (1040,1235). Keep them clear of trees and labels. The remarks west-shelf-ledge and south-plateau-ledge name them; the simulated walker of the data does not get up them.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-30"
-  },
-  {
-   "applies_to": {
-    "box": [
      1287,
      1165,
      1361,
@@ -367,14 +329,14 @@
     ]
    },
    "id": "crystal-ridges-rock",
-   "text": "Two more ridges of pale crystal: ledge-6 at (1515,875), and the spike on the hill's south edge at (1277,1285). The strip behind ledge-6 is out of reach, so its outer wall, wall-300, is pale.",
+   "text": "Two more ridges of pale crystal: ledge-6, now one straight line from (1488,909) to (1545,848), and the spike on the hill's south edge at (1277,1285). The chain at L-7 goes exactly over ledge-6 (ridge-ledge-under-chain). The strip behind ledge-6 is out of reach, so its outer wall, wall-300, is pale.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -386,8 +348,8 @@
     ]
    },
    "id": "ridge-strip",
-   "text": "Nobody reaches the strip between ledge-6 and wall-300; it is closed on purpose (ridge-strip-unreached).",
    "meant": true,
+   "text": "Nobody reaches the strip between ledge-6 and wall-300; it is closed on purpose (ridge-strip-unreached).",
    "for": [
     "decorator",
     "reviewer"
@@ -406,14 +368,15 @@
     ]
    },
    "id": "southeast-bank",
-   "text": "ledge-300 is a drop of about 4 yalms, the high ground south of it. The other bank has no line, as the remark southeast-bank-ledge asks.",
+   "text": "ledge-300 is a drop of about 4 yalms, the high ground south of it. The other bank has no line, as the remark southeast-bank-ledge asks. The simulated walker does not reach the high ground west of the river, but the floor data has a narrow crossing to it at about (1265,1452). It stays floor, as the remark asks. For the editor: can people cross there in the game? If not, it is raised ground nobody gets onto, like the four at F-8 to H-10 (F-05).",
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -453,6 +416,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-30"
+  },
+  {
+   "id": "raised-grounds-bare-paper",
+   "applies_to": {
+    "box": [
+     655,
+     996,
+     1145,
+     1335
+    ]
+   },
+   "text": "Four raised grounds are closed all round and have bare paper inside, by the remarks raised-grounds-bare and raised-ground-gaps-closed: the plateau south-west of the Outpost (ledge-2), the one south of it (ledge-t8a06a to ledge-1), the ground west of the road (ledge-ta08ec, ledge-3) and the terrace at F-8 (ledge-301). The missing floor is meant. The hill's own line behind each ledge stays at full strength, with paper on both sides. The trees on them stay. Nobody gets up there, so they need no red arrow, and there are no ramps.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -516,6 +498,22 @@
    },
    "outputs": {
     "drawing.svg": "de49f2105392900d395df8e7e3ee5ec5bb635633"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "a7078a30864d9e76e505b3a5011064d9ac948bc8",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   },
+   "outputs": {
+    "drawing.svg": "651772ca3943a15511c93564a91b4d7c68394f01"
    }
   }
  ]

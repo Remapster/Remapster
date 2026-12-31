@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,36 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2be9b1ef638a02b6522a7e7eeceb3610185de781",
+    "edges.geojson": "66c5e9eaba61107c77d2bc33e13f53767ab69779",
+    "features.geojson": "6b59bf5daec09ecdc5983124b1d9ec35cd5f02f4",
+    "frame.json": "dacb1f0d602db0d2dc1402bee73518a068510254",
+    "trim.json": "ff8a8d7dc9255d62857fb39602464e086687ebc6",
+    "walkable.geojson": "d41eb22b034701f9f832abcc009dbb6afeb043a5"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e6e9e2a04e2b5fba14851fdef37ca44bc91a239f",
+    "edges.geojson": "66c5e9eaba61107c77d2bc33e13f53767ab69779",
+    "features.geojson": "6b59bf5daec09ecdc5983124b1d9ec35cd5f02f4",
+    "frame.json": "dacb1f0d602db0d2dc1402bee73518a068510254",
+    "trim.json": "ff8a8d7dc9255d62857fb39602464e086687ebc6",
+    "walkable.geojson": "d41eb22b034701f9f832abcc009dbb6afeb043a5"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "decor-empty",
-   "text": "decor.svg and labels.json are empty on purpose. The game map prints no name inside the frame but the title, and shows no landmark but the pit, which the cartographer drew and compose fills. The map has no exits, and a passage gets no name (E-04).",
    "applies_to": {
     "box": [
      650,
@@ -34,16 +58,16 @@
      1260
     ]
    },
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. The game map prints no name inside the frame but the title, and shows no landmark but the pit, which the cartographer drew and compose fills. The two free rocks (W-08) are the cartographer's too and need nothing from the decorator. The map has no exits, and a passage gets no name (E-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-water",
-   "text": "The water listed in the brief is not drawn: the texture and the 3D view show a dry sand bowl and a dark shaft there, and the game map shows no water.",
    "applies_to": {
     "box": [
      1137,
@@ -52,6 +76,8 @@
      816
     ]
    },
+   "id": "no-water",
+   "text": "The water listed in the brief is not drawn: the texture and the 3D view show a dry sand bowl and a dark shaft there, and the game map shows no water.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +86,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ramp-north-west",
-   "text": "A ramp, not stairs. Ribs of rock reach in from both sides, about 8 px apart, and can look like treads from above, but the sand climbs evenly from -30 to -22 yalm.",
    "applies_to": {
     "box": [
      1005,
@@ -70,6 +94,8 @@
      805
     ]
    },
+   "id": "ramp-north-west",
+   "text": "A ramp, not stairs. Ribs of rock reach in from both sides, about 8 px apart, and can look like treads from above, but the sand climbs evenly from -30 to -22 yalm.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +104,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ramp-south",
-   "text": "A ramp, not stairs, as at ramp-north-west: an even climb from -29 to -21 yalm between ribs of rock.",
    "applies_to": {
     "box": [
      1035,
@@ -88,6 +112,8 @@
      950
     ]
    },
+   "id": "ramp-south",
+   "text": "A ramp, not stairs, as at ramp-north-west: an even climb from -29 to -21 yalm between ribs of rock.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +122,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ramp-east",
-   "text": "A ramp, not stairs, as at ramp-north-west: an even climb from -30 to -21 yalm between ribs of rock.",
    "applies_to": {
     "box": [
      1165,
@@ -106,6 +130,8 @@
      930
     ]
    },
+   "id": "ramp-east",
+   "text": "A ramp, not stairs, as at ramp-north-west: an even climb from -30 to -21 yalm between ribs of rock.",
    "for": [
     "reviewer"
    ],
@@ -114,40 +140,41 @@
    "at": "2026-12-27"
   },
   {
-   "id": "mound-west",
-   "text": "A rock mound, about 4 yalm high, stands free on the floor. It is left out: the game map does not show it, the data counts it as walked floor, and L-09 keeps stencils of the open land out of dungeons.",
+   "id": "free-rocks-plain",
    "applies_to": {
     "box": [
      1010,
-     1024,
-     1038,
-     1048
+     1000,
+     1230,
+     1047
     ]
    },
+   "text": "The two free rocks at (1025, 1035) and (1216, 1013) have their closed outline with bare paper inside from the cartographer (W-08). They get no stencil and no fill: L-09 keeps stencils of the open land out of dungeons. walkable.geojson counts both as floor, and the west side of the first and the east side of the second climb at only about 35 degrees, so the data does not rule out that people can get onto them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "mound-east",
-   "text": "A second rock mound, about 3 yalm high, left out for the same reasons as mound-west.",
+   "id": "small-free-rocks",
    "applies_to": {
     "box": [
-     1202,
-     998,
-     1230,
-     1022
+     1099,
+     1003,
+     1143,
+     1045
     ]
    },
+   "text": "Two smaller rocks in the same hall have no outline: about (1101, 1024) to (1113, 1043) and (1127, 1005) to (1141, 1024) in the texture, so 12 to 14 px wide and about 19 px long. They stand about 2 yalm over the hall floor, with steep faces on some sides. W-08 asks for an outline from about 10 px across, unless people can walk over the mound; the data counts both as floor. Please check whether they need one.",
    "for": [
+    "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [

@@ -24,7 +24,7 @@ def dist(x,y):
         b=min(b,((x-a-t*dx)**2+(y-c-t*dy)**2)**.5)
     return b
 for l in open('scratch/drops.txt'):
-    m=re.search(r'([\d.]+) yalm down.*?([\d.]+) long\s+\((\d+), (\d+)\) -> \((\d+), (\d+)\)\s+ground',l)
+    m=re.search(r'([\d.]+) yalm down.*?([\d.]+) long\s+\((\d+), (\d+)\) -> \((\d+), (\d+)\)\s+L0',l)
     if not m: continue
     d,L=float(m[1]),float(m[2]); x=(int(m[3])+int(m[5]))/2; y=(int(m[4])+int(m[6]))/2
     if d<1.5 or L<3: continue

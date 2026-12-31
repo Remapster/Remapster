@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275/4",
- "next_id": 6,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -99,6 +99,73 @@
     "G-11": "way south to 275/7 solid and fading, 18 px wide, clean"
    },
    "summary": "The corridors and octagonal halls now have their full width and match the game map in their proportions, and the root stands in its hall. Every way is open and every wall joins. No new findings."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T06:52Z",
+   "reviewed": {
+    "decor.svg": "dcc98a68693156bcb796d58b4d9d4effeca6841f",
+    "drawing.svg": "ee185ed82240f35c5d9a9d29fa4d50d9833513f9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8c20ab416fb79774be1bedbb9355e6f99bdc9804"
+   },
+   "coverage": {
+    "G-5": "way north to 275/1 open, 12 px door with its two jambs, sides solid and fading; corner joins",
+    "H-5": "octagon chamber and corridors clean; the darker tone begins on the ramp down to 150 yalms",
+    "G-6": "corridor bend towards the great hall clean, 18 px wide",
+    "H-6": "octagon chamber and its four corridors open, walls join",
+    "I-5": "low octagon chamber at 150 yalms in the darker tone, closed to the east, open west and south",
+    "I-6": "low chamber open to all its corridors, tone ends on the ramp up to 160 yalms, corner to the south joins",
+    "F-7": "only the hall's northwest corner, joined",
+    "F-8": "chamber and door _7mk clean; platform-top outlines a platform the game map leaves out, raised",
+    "G-7": "north mouth open, slanted corners and pillar closed, both ledge lines there; drop-north raised",
+    "G-8": "west and south mouths open, pillar closed, both ledge lines there; drop-south raised",
+    "H-7": "northeast corner of the great hall and the corridor east join and are open; the arrowhead from G-7 is part of the finding on drop-north",
+    "I-7": "both ways to 275/5 open with door jambs, sides solid and fading",
+    "H-8": "east side of the hall and the corridor mouth open, walls join; the arrowhead from G-8 is part of the same finding",
+    "I-8": "corridor bend joins, door _pm5 to 275/8 open, sides fade",
+    "H-9": "wall-13 is the root as root-outline asks: closed, about 12 px, bare paper inside, floor whole all round; the older shape is gone, chamber otherwise unchanged",
+    "I-9": "way east to 275/8 open with jambs, solid sides fading",
+    "G-9": "corridor from the great hall and the octagon chamber open and joined",
+    "G-10": "octagon chamber clean, corridor north and east open, south door has its jambs",
+    "H-10": "octagon chamber closed south and east, open north and west, walls join",
+    "G-11": "way south to 275/7 open, solid sides that fade out"
+   },
+   "remarks": {
+    "cartographer:root-outline": "followed: wall-13 has the eight points of the remark, is closed, natural, about 12 px across, has bare paper inside and no hole or pit mark; the floor is whole all round it",
+    "decorator:old-root-shape-out": "followed: the shape roots is gone from decor.svg, and no stencil or other shape stands in its place",
+    "reviewer:root-outline": "followed: the outline is as described and is not raised; the other five roots of the zone cannot be seen from this sandbox"
+   },
+   "summary": "The root in H-9 is drawn as the remarks ask, and the older shape is gone. Every way is open and every wall joins. Two marks of the decorator go against rules of 2026-12-30: the red arrows in the great hall, which has a ramp back up, and the outline of the low platform in the west hall."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T06:55Z",
+   "reviewed": {
+    "decor.svg": "58f5f21b039f42b4dd38becde101b946c848b442",
+    "drawing.svg": "ee185ed82240f35c5d9a9d29fa4d50d9833513f9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8ecb702f4671b0e65baeb298139690e1a6bad11a"
+   },
+   "coverage": {
+    "G-6": "unchanged, corridor bend clean",
+    "F-7": "unchanged, only the hall's northwest corner, joined",
+    "G-7": "drop-north is gone, nothing in its place; both ledge lines and the pillar stand whole and join",
+    "H-6": "unchanged, chamber and corridors open, walls join",
+    "I-6": "unchanged, low chamber in the darker tone, open to all its corridors",
+    "H-7": "the arrowhead of drop-north is gone; corner of the hall and corridor east clean",
+    "I-7": "unchanged, both ways to 275/5 open and fading",
+    "F-8": "platform-top is gone, the west hall is plain floor; door _7mk open",
+    "G-8": "drop-south is gone, nothing in its place; ledge line and pillar stand whole, mouths open",
+    "G-9": "unchanged, corridor and chamber open and joined",
+    "H-8": "both arrowheads are gone; east side of the hall and corridor mouth open, walls join",
+    "I-8": "unchanged, corridor bend and door _pm5 open",
+    "H-9": "unchanged, the root's outline wall-13 stands as root-outline asks",
+    "I-9": "unchanged, way east to 275/8 open and fading"
+   },
+   "summary": "Both findings of the last review are fixed: the red arrows in the great hall and the outline of the low platform are gone, and nothing else moved. Every way is open, every wall joins, and the root is drawn as the remarks ask. No new findings."
   }
  ],
  "findings": [
@@ -401,6 +468,102 @@
    "title": "The root in the south ring is missing",
    "text": "A great root breaks through the floor of this chamber (dark spot in the texturemap; plain to see in mg view). The map shows nothing there. The same root is drawn on 275/2 (1089, 897) and 275/8 (865, 1029), so a player takes this chamber for an empty one (Z-01). Right: the root at 1056, 1185, drawn as on 275/8 (path roots: paper fill, rm-s-decoration).",
    "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "G-7/d4",
+   "box": [
+    930,
+    924,
+    970,
+    1052
+   ],
+   "ids": [
+    "drop-north",
+    "drop-south"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "Red arrows in the great hall, though a ramp leads back up",
+   "text": "drop-north and drop-south mark the two terrace edges as one-way drops. In a hall, a ledge people can drop down has no arrow where stairs or a ramp in the same hall lead back up (E-09, decided 2026-12-30, with this zone's 275/5, H-7 as its example). Here the floor between the two pillars is such a ramp: along v 988 the height map falls evenly from 178.1 yalms at u 914 to 170.4 at u 962, about 8 yalms over 30, with no edge. So the arrows tell a player that there is no way back when there is one a few steps away. Right: take out drop-north and drop-south and put nothing in their place. The ledge lines ledge-t4ea1c and ledge-t301e3 and the walls beside them stay as they are. Also in: G-8/d3, H-7/a4, H-8/a2.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "drop-north and drop-south are gone, with nothing in their place. I measured the ramp between the pillars: it falls evenly from 178.1 yalms at u 915 to 170.4 at u 960 along v 988, so there is a way back up in the same hall (E-09). The ledge lines are the cartographer's and stay.",
+     "changed": [
+      "drop-north",
+      "drop-south"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop-north and drop-south are gone with nothing in their place; the ledge lines and walls of both terraces stand whole, and the ramp between the pillars reads as open floor"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "decorator",
+   "cell": "F-8/b1",
+   "box": [
+    726,
+    978,
+    746,
+    998
+   ],
+   "ids": [
+    "platform-top"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The low platform in the west hall has an outline",
+   "text": "platform-top outlines the raised middle of the stepped platform. A platform up to about 1.5 yalms high has a line only where the game map draws one, alike on all maps of the zone (W-05, decided 2026-12-30). The height map has the hall's floor at 190.1 yalms and the platform's top at 191.5, and the game map draws nothing in this hall. F001 left this thin line as a choice before that rule was there; the rule goes before it. Right: take out platform-top, so that the hall is plain floor.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "platform-top is gone, so the west hall is plain floor. I measured the hall's floor at about 190.3 yalms and the platform's top at 191.5, and the game map draws nothing there.",
+     "changed": [
+      "platform-top"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "platform-top is gone and the west hall is plain floor. It is no duplicate of F001: that one was about the paper fill and dark outline that looked like a block, and it allowed this thin line; F007 rests on W-05 as decided on 2026-12-30, after F001 was closed. F001 stays fixed"
+    }
+   ]
   }
  ]
 }

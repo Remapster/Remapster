@@ -1,11 +1,15 @@
-# Meriphataud Mountains [S], round r1
+# Meriphataud Mountains [S], regeneration run, round r0
 
 ## This round
 
-- **F001, fixed:** the lines of the eight ramps are natural walls now, with round turns and ends that run to a point. Nothing else in the drawing changed.
-- `brief.md` changed only by the list of handoffs, which asks nothing new of the drawing.
+- **cartographer:ledge-end-g9-ramp and F004, fixed:** the ledge on the west side of the ramp's opening at G-9 north (`ledge-t329c1`) ends at (888, 1102) in place of (888, 1101). In the preview the end is wide and round, as at G-8. The opening stays: 6.0 px between the end points, 6.1 before. The light between the lines is about 1 px narrower, as the end is no longer thin.
+- Nothing else in the drawing changed, and the handoff holds as it was.
+- Checked: the preview of the spot, of the same openings at G-8 and I-8, and of the whole map at normal size; `reach` is OK. The other places were not compared with the game's data again.
+- `lint`, `doors` and `drops` still list places. The free ends at the ramps and the door reports are explained below and in the handoff. `drops` names 27 beside walked floor with no line, up to 7.1 yalms high; I did not go through them in this run.
 
-## Round r0
+The rest of this report is from the run of 2026-12-28.
+
+## First drawing (2026-12-28)
 
 There were no remarks and no findings. The drawing is that of the original; only the places in the table of changes, and the exits, are different.
 

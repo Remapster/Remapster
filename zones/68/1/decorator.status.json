@@ -38,12 +38,34 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "7ebff3d3bd78a65a43956d3380a63a25300e80e2",
+    "drawing.svg": "48f75bf9b38d89bcd039028d9418dc4c10b5d03f",
+    "edges.geojson": "6021178040815f972db4f5a6b5bafe3c521c333e",
+    "features.geojson": "8f0df66a9e79b86ee94a4bb3378fc88dcd2fdfbe",
+    "frame.json": "b09b510affcf5243dac2c610d754faf71b636602",
+    "trim.json": "c577c697f39fb3e91137bbb0826db6ed38a60c46",
+    "walkable.geojson": "fb4bb58c32556b111c21462f1dd8041a653b60b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "basin-water",
-   "text": "The pit in the stone platform is drawn as a basin with water. The game map does not show it. In the 3D view its bottom looks the same as the west pond (dark, flat, with floating leaves), and the data flags it as water. It is on the landmarks layer, with paper under the wash, because the floor runs on under it and would hide the water layer. If the floor is cut out there, the wash can move to the water layer.",
    "applies_to": {
     "box": [
      1048,
@@ -52,6 +74,8 @@
      1128
     ]
    },
+   "id": "basin-water",
+   "text": "The pit in the stone platform is drawn as a basin with water. The game map does not show it. In the 3D view its bottom looks the same as the west pond (dark, flat, with floating leaves), and the data flags it as water. It is on the landmarks layer, with paper under the wash, because the floor runs on under it and would hide the water layer. If the floor is cut out there, the wash can move to the water layer.",
    "for": [
     "cartographer",
     "reviewer"
@@ -61,8 +85,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pond-west-bank",
-   "text": "The wash of the west pond fills the whole outline the cartographer drew. In the data a strip of steep bank about 10 px wide on its west side, (716, 1040) to (726, 1055), is not water. The game map paints most of that strip green too, and left bare it would look like floor with no way to it.",
    "applies_to": {
     "box": [
      714,
@@ -71,6 +93,8 @@
      1060
     ]
    },
+   "id": "pond-west-bank",
+   "text": "The wash of the west pond fills the whole outline the cartographer drew. In the data a strip of steep bank about 10 px wide on its west side, (716, 1040) to (726, 1055), is not water. The game map paints most of that strip green too, and left bare it would look like floor with no way to it.",
    "for": [
     "reviewer"
    ],
@@ -79,8 +103,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ramps-plain",
-   "text": "The ways that climb between the lower and the upper caves have no stair lines: their texture shows no treads, so they are ramps. The only stairs are the steps on the four sides of the stone platform.",
    "applies_to": {
     "box": [
      790,
@@ -89,6 +111,8 @@
      1280
     ]
    },
+   "id": "ramps-plain",
+   "text": "The ways that climb between the lower and the upper caves have no stair lines: their texture shows no treads, so they are ramps. The only stairs are the steps on the four sides of the stone platform.",
    "for": [
     "reviewer"
    ],
@@ -97,8 +121,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "clutter-left-out",
-   "text": "The thin broken pillars, fallen trunks and shallow hollows in the great cave are not drawn: they are small and the game map shows none. The six large pillars are in the floorplan.",
    "applies_to": {
     "box": [
      925,
@@ -107,6 +129,8 @@
      1196
     ]
    },
+   "id": "clutter-left-out",
+   "text": "The thin broken pillars, fallen trunks and shallow hollows in the great cave are not drawn: they are small and the game map shows none. The six large pillars are in the floorplan.",
    "for": [
     "reviewer"
    ],
@@ -115,8 +139,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-exit-anchor",
-   "text": "The anchor of the east exit label is 18 px north of the zone line on purpose: the drawn way ends at about (1314, 910), and the arrow starts there.",
    "applies_to": {
     "box": [
      1276,
@@ -125,6 +147,8 @@
      936
     ]
    },
+   "id": "east-exit-anchor",
+   "text": "The anchor of the east exit label is 18 px north of the zone line on purpose: the drawn way ends at about (1314, 910), and the arrow starts there.",
    "for": [
     "reviewer"
    ],
@@ -133,8 +157,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "drop-arrows",
-   "text": "The three red arrows are 10 % smaller than the stencil (L-07) and turned alike, so that each head has room before the far wall of the small chambers. Each crosses its ledge near the middle.",
    "applies_to": {
     "box": [
      860,
@@ -143,12 +165,32 @@
      1085
     ]
    },
+   "id": "drop-arrows",
+   "text": "The three large red arrows, at the sills between the halls, are 10 % smaller than the stencil (L-07) and turned alike, so that each head has room before the far wall of the small chambers. Each crosses its ledge near the middle.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramp-foot-arrows-size",
+   "applies_to": {
+    "box": [
+     1036,
+     1000,
+     1146,
+     1136
+    ]
+   },
+   "text": "Remark ramp-foot-arrows: the two red arrows at the feet of the steep ways, on ledge-2 at (1057, 1051) and ledge-3 at (1125, 1120), have K 0.3 as the remark asks, so they are much smaller than the other three. The one at ledge-3 is mirrored, not turned: turned, its tip came within about 1 px of the pillar at (1110, 1117).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -183,6 +225,42 @@
    },
    "outputs": {
     "decor.svg": "712fdab87fb7c1335292843d8ad18b7e5bddb29d",
+    "labels.json": "2ac3ffc55c488855f6085f4eb79963e9129713bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "7ebff3d3bd78a65a43956d3380a63a25300e80e2",
+    "drawing.svg": "aabcd237ca277473f27581db2610504fb4f1bd42",
+    "edges.geojson": "6021178040815f972db4f5a6b5bafe3c521c333e",
+    "features.geojson": "8f0df66a9e79b86ee94a4bb3378fc88dcd2fdfbe",
+    "frame.json": "b09b510affcf5243dac2c610d754faf71b636602",
+    "trim.json": "c577c697f39fb3e91137bbb0826db6ed38a60c46",
+    "walkable.geojson": "fb4bb58c32556b111c21462f1dd8041a653b60b8"
+   },
+   "outputs": {
+    "decor.svg": "1e39cee25c66ac3076e512ff8dee2f2437a46823",
+    "labels.json": "2ac3ffc55c488855f6085f4eb79963e9129713bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "7ebff3d3bd78a65a43956d3380a63a25300e80e2",
+    "drawing.svg": "48f75bf9b38d89bcd039028d9418dc4c10b5d03f",
+    "edges.geojson": "6021178040815f972db4f5a6b5bafe3c521c333e",
+    "features.geojson": "8f0df66a9e79b86ee94a4bb3378fc88dcd2fdfbe",
+    "frame.json": "b09b510affcf5243dac2c610d754faf71b636602",
+    "trim.json": "c577c697f39fb3e91137bbb0826db6ed38a60c46",
+    "walkable.geojson": "fb4bb58c32556b111c21462f1dd8041a653b60b8"
+   },
+   "outputs": {
+    "decor.svg": "74d7a36314e802c95c41d775e167c7eaca28e33e",
     "labels.json": "2ac3ffc55c488855f6085f4eb79963e9129713bc"
    }
   }

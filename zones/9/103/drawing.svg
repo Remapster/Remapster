@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="halls" data-name="Halls and corridors">
+<path id="floor-1" class="rm-f-floor_built" data-layer="floor-L0" fill-rule="evenodd" d="M883,960 L909,960 L909,1139 L1011,1139 L1011,1080 L995,1074 L983,1065 L974,1053 L968,1039 L966,1024 L968,1009 L974,995 L983,983 L995,974 L1011,968 L1011,780 L1004,776 L996,771 L994,767 L996,764 L995,758 L991,755 L987,755 L984,742 L987,729 L991,729 L995,726 L996,720 L994,717 L1004,708 L1017,703 L1018,707 L1021,709 L1027,709 L1030,707 L1031,703 L1044,708 L1054,717 L1052,720 L1053,726 L1057,729 L1061,729 L1064,742 L1061,755 L1057,755 L1053,758 L1052,764 L1054,767 L1052,771 L1044,776 L1037,780 L1037,968 L1053,974 L1065,983 L1074,995 L1080,1009 L1082,1024 L1080,1039 L1074,1053 L1065,1065 L1053,1074 L1037,1080 L1037,1139 L1120,1139 L1120,1120 L1184,1120 L1184,1184 L1120,1184 L1120,1165 L883,1165 Z M1014,742 A10,10 0 0 1 1034,742 L1042,742 A18,18 0 0 1 1006,742 Z M1145,1146 L1145,1138 L1172,1138 L1172,1166 L1145,1166 L1145,1158 Z"/>
+</g>
+<g id="north-hall" data-name="North hall">
+<path id="wall-t4b355" class="rm-s-wall_built" data-layer="walls" d="M1011,780 L1004,776 L996,771 L994,767 L996,764 L995,758 L991,755 L987,755 L984,742 L987,729 L991,729 L995,726 L996,720 L994,717 L1004,708 L1017,703 L1018,707 L1021,709 L1027,709 L1030,707 L1031,703 L1044,708 L1054,717 L1052,720 L1053,726 L1057,729 L1061,729 L1064,742 L1061,755 L1057,755 L1053,758 L1052,764 L1054,767 L1052,771 L1044,776 L1037,780"/>
+<path id="wall-t105c2" class="rm-s-wall_built" data-layer="walls" d="M1014,742 A10,10 0 0 1 1034,742 A10,10 0 0 1 1014,742 Z"/>
+<path id="wall-1" class="rm-s-wall_built" data-layer="walls" d="M1034,742 L1042,742 A18,18 0 0 1 1006,742 L1014,742"/>
+</g>
+<g id="great-hall" data-name="Hall of the lift">
+<path id="wall-t6415c" class="rm-s-wall_built" data-layer="walls" d="M1037,780 L1037,968 L1053,974 L1065,983 L1074,995 L1080,1009 L1082,1024 L1080,1039 L1074,1053 L1065,1065 L1053,1074 L1037,1080 L1037,1139 L1120,1139 L1120,1120 L1184,1120 L1184,1184 L1120,1184 L1120,1165"/>
+<path id="wall-tacdf9" class="rm-s-wall_built" data-layer="walls" d="M909,1047 L909,1139 L1011,1139 L1011,1080 L995,1074 L983,1065 L974,1053 L968,1039 L966,1024 L968,1009 L974,995 L983,983 L995,974 L1011,968 L1011,780"/>
+</g>
+<g id="exit-chamber" data-name="Chamber of the platform">
+<path id="floor-2" class="rm-f-floor_built" data-layer="floor-L1" d="M1145,1146 L1145,1138 L1172,1138 L1172,1166 L1145,1166 L1145,1158 Z"/>
+<path id="ledge-t5fd5a" class="rm-s-wall_built" data-layer="walls" d="M1132,1146 L1145,1146 L1145,1138 L1172,1138 L1172,1166 L1145,1166 L1145,1158 L1132,1158"/>
+</g>
+<g id="west-corridor" data-name="West corridor">
+<path id="wall-ta8943" class="rm-s-wall_built" data-layer="walls" d="M883,1041 L883,1165 L1120,1165"/>
+<path id="wall-2" class="rm-s-wall" data-layer="walls" d="M883,1041 L891,1042 L900,1047 L909,1047"/>
+<path id="wall-t1a8c4" class="rm-s-wall_built" data-layer="walls" data-unreached="1" d="M883,1041 L883,960 L909,960 L909,1047"/>
+</g>
+</svg>

@@ -25,48 +25,65 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the feedback of 2026-12-27 from the tries in the game is carried out by hand, at the request of Akaden"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "ff062f7fe9b28cdfe2024e81d9d8a99acb4d3020",
+    "drawing.svg": "f869d17b6ff9de6aca1b0055379254ba1adcd05d",
+    "edges.geojson": "5daeb436b3e2c9ec9b0dfdbceda4561f6d2f7d1e",
+    "features.geojson": "d9c0cf91d119abb179f32a7c7a99a1af5100dd68",
+    "frame.json": "eb138f63571a08d00ea54940f7c296e45d13de74",
+    "trim.json": "4e7c120ca338f6098673517d0ab4649745840693",
+    "walkable.geojson": "7ffb6cc080f33291af04cb3daf1794157bfc4c2a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "terrace-drop-arrow",
-   "text": "The red arrow shows a one-way drop from the upper terrace (about 20 yalm) to the lower way (about 9 yalm). A low rope fence stands along the edge, but the walkable floor runs on past it to the edge, so it is taken as no hindrance. Nobody has tried the drop in the game. If the fence does stop people, take out drop.terrace.",
+   "id": "terrace-no-drop-arrow",
    "applies_to": {
     "box": [
-     1000,
-     895,
-     1048,
-     1002
+     975,
+     935,
+     1070,
+     1005
     ]
    },
+   "text": "The terrace edge has no red arrow on purpose, as the remark no-drop-terrace asks: the rope fence is a closed wall in the collision, tried in the game on 2026-12-27. The ledge line stays whole. This replaces the handoff terrace-drop-arrow.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "boulders-not-on-game-map",
-   "text": "The three large boulders are in the game's data but not on the game map. They are drawn a little smaller than they are, so that the hall reads as open: people get over between the west and the middle one, near x 1016. The smaller rocks beside them are left out.",
+   "id": "boulder-row-left-bare",
    "applies_to": {
     "box": [
-     988,
-     808,
-     1062,
-     862
+     984,
+     798,
+     1064,
+     864
     ]
    },
+   "text": "The bare paper between the two walls across the north hall is meant. The boulders are taken out and nothing stands in their place, as the remark no-single-boulders asks; the cartographer closes the hall there (boulder-row-closes-hall). The game map draws the hall open. This replaces the handoff boulders-not-on-game-map.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "exit-arrow-east-of-game-map",
-   "text": "The game map ends the tunnel near (1043, 1324) with an arrow straight south. Here the tunnel is drawn on to its true end, which bends east, so the arrow starts there and points south-east, and the name stands about 85 px east of its printed place.",
    "applies_to": {
     "box": [
      1040,
@@ -75,6 +92,8 @@
      1575
     ]
    },
+   "id": "exit-arrow-east-of-game-map",
+   "text": "The game map ends the tunnel near (1043, 1324) with an arrow straight south. Here the tunnel is drawn on to its true end, which bends east, so the arrow starts there and points south-east, and the name stands about 85 px east of its printed place.",
    "for": [
     "reviewer"
    ],
@@ -117,6 +136,24 @@
    "outputs": {
     "decor.svg": "6524b3d6388f650530818095e317e915a9a25d07",
     "labels.json": "1a1e5a22d5f5eb554e8224bb646d09edced51469"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "ff062f7fe9b28cdfe2024e81d9d8a99acb4d3020",
+    "drawing.svg": "f869d17b6ff9de6aca1b0055379254ba1adcd05d",
+    "edges.geojson": "5daeb436b3e2c9ec9b0dfdbceda4561f6d2f7d1e",
+    "features.geojson": "d9c0cf91d119abb179f32a7c7a99a1af5100dd68",
+    "frame.json": "eb138f63571a08d00ea54940f7c296e45d13de74",
+    "trim.json": "4e7c120ca338f6098673517d0ab4649745840693",
+    "walkable.geojson": "7ffb6cc080f33291af04cb3daf1794157bfc4c2a"
+   },
+   "outputs": {
+    "decor.svg": "3c86c1372eb38edf401cb5be8067b50e73ab643e",
+    "labels.json": "5e2867bab66064ea5d32911237c9f342064e541e"
    }
   }
  ]

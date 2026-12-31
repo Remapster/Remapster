@@ -115,6 +115,124 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #898",
+   "new_remarks": [
+    "decorator:drop-behind-passage-j9"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "b4acb6a005d32786651b5df37ae24a04d14dcaa2",
+      "drawing.svg": "4beecdf98bd8d7a52ede241b8d03211dde93e370",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "17dc588c5cf5fceb539a5e04d20cf2204c4639b7"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-8",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Seven solid rocks in the big cave are drawn as open floor"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-8",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The rock spur at the west end of the big cave is cut 15 px short"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "I-8",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The head of the red arrow in the big cave lies on a rock"
+      }
+     ],
+     "remarks": {
+      "decorator:drop-behind-passage-j9": "6f2c02f3929a"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ac61cbf51b785c11c44ddffac1291f30f4bd30df",
+      "drawing.svg": "2425c1f00c5ab0a7668afd48256a0613a69dc359",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "e1cdbcc2740e16bf4a87640d92800e74ffb37af5"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:drop-behind-passage-j9": "6f2c02f3929a"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "decorator:drop-behind-passage-j9"
+    ],
+    "remarks": {
+     "decorator:drop-behind-passage-j9": "6f2c02f3929a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9be192cab293c4b97b6176505d86d7e541edd830",
+      "frame.json": "d9e7dcf7e8b90548d0dc2158e69764fc7c200687",
+      "walkable.geojson": "1df586d3347bb5a6f57c609eb3bf247391a48a80"
+     },
+     "cartographer": {
+      "edges.geojson": "90f9ce4128aa2b759cee34bac107ea7c4bc0b5d4",
+      "features.geojson": "9be192cab293c4b97b6176505d86d7e541edd830",
+      "frame.json": "d9e7dcf7e8b90548d0dc2158e69764fc7c200687",
+      "trim.json": "62b72861717fe573a7a998cce69e0bac9b5cbe30",
+      "walkable.geojson": "1df586d3347bb5a6f57c609eb3bf247391a48a80"
+     },
+     "decorator": {
+      "decorator.feedback.json": "3a47572b8d3676f55631b35f2e1609fa99fe43fd",
+      "drawing.svg": "2425c1f00c5ab0a7668afd48256a0613a69dc359",
+      "edges.geojson": "90f9ce4128aa2b759cee34bac107ea7c4bc0b5d4",
+      "features.geojson": "9be192cab293c4b97b6176505d86d7e541edd830",
+      "frame.json": "d9e7dcf7e8b90548d0dc2158e69764fc7c200687",
+      "trim.json": "62b72861717fe573a7a998cce69e0bac9b5cbe30",
+      "walkable.geojson": "1df586d3347bb5a6f57c609eb3bf247391a48a80"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -147,6 +265,26 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #898; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

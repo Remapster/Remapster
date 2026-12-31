@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "42/2",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -20,7 +20,113 @@
     "whole": "Same as the original but for the four closed tunnels and the exit labels and arrows, which are rightly gone. Game map and texture show no other way, wall, road, water or building that differs. What reach lists (three passage points in the shaft, the lower way as islands), the small drops and the leader of Breakaway Bridge over three walls lie in parts unchanged from the approved original. The channel ends in F-9 and G-9 fade as there, and the brief lists no change at them."
    },
    "summary": "The map follows its approved original, and the four cave tunnels whose exits are gone are closed at their ends, where the data's floor ends. No exit label or arrow is left over. Nothing to change."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T08:41Z",
+   "reviewed": {
+    "decor.svg": "a441e06f0a3b6c2b274fd7c77e1318619784d419",
+    "drawing.svg": "11dbb746420c4051623fac1fbf634996a7a3b8da",
+    "labels.json": "8af98d5354523d2be09fce58868708be910cb037",
+    "map.svg": "d38b34cd7ae8d87982a77805bbcd6f2d52bbdd32"
+   },
+   "coverage": {
+    "S1": "Both west tunnels are closed cleanly at their dark ends (x 861 and 883), and the walls join. But an unseen wall crosses each one near the cave, at (943, 650) and (966, 775): raised as a finding.",
+    "S2": "Both east tunnels are closed cleanly at their ends (x 1201 and 1231), and the walls join. But an unseen wall crosses each one near the cave, at (1105, 663) and (1118, 761): same finding. The sliver of gone ground in I-6 lies on that wall.",
+    "whole": "Beside the original only the four tunnels, the exit labels with their arrows, the title and the zone's colours differ. Game map, texture and walkable floor show no other way, wall, water or building of this zone alone. Low channel, dashed crossings, bridge, pits, altar and both names are as on the original."
+   },
+   "summary": "The map follows its original, and the four cave tunnels whose exits are gone have a wall at their ends and no exit label. But the stops data has an unseen wall across each tunnel near the cave, so the tunnels are open on the map where people coming from the cave are stopped. The rest is as on the original."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T08:45Z",
+   "reviewed": {
+    "decor.svg": "a441e06f0a3b6c2b274fd7c77e1318619784d419",
+    "drawing.svg": "c1a36a56281368879ba13c4728dda820f5580004",
+    "labels.json": "8af98d5354523d2be09fce58868708be910cb037",
+    "map.svg": "1c6710018bffe4679c4882f22711af852a5feff9"
+   },
+   "coverage": {
+    "G-5": "wall-43 closes the north-west tunnel along the unseen wall and joins wall-3 and wall-tf89b1. Nothing is left behind it.",
+    "H-5": "The cave wall runs on cleanly from wall-43; pillars wall-35 and wall-36 stand as before.",
+    "G-6": "The south-west tunnel is gone behind wall-46; only the corner of the closed end reaches in.",
+    "H-6": "wall-46 closes the south-west tunnel along the unseen wall and joins wall-3 and wall-4. Pillars and boulder are as before.",
+    "I-5": "wall-44 closes the north-east tunnel along the unseen wall and joins wall-tf89b1 and wall-1. Nothing is left behind it.",
+    "I-6": "wall-45 closes the south-east tunnel along the unseen wall and joins wall-1 and wall-2. The cave nook below is as before.",
+    "F-7": "Unchanged: upper cave, side niche and pillar as on the original, lines join.",
+    "G-7": "Unchanged: cave end with its niche, open at the mouth.",
+    "G-8": "Unchanged: the passage east is open, the dashed lower way crosses under the walkway as on the original.",
+    "H-7": "The way south from the cave is open; the wall ends at the cave mouth join.",
+    "I-7": "Unchanged: the east side of the way south is clean.",
+    "H-8": "Unchanged: the way south and the north-west passage open into the ring.",
+    "I-8": "Unchanged: open into the ring. The bridge leader crosses wall-t08daf as on the approved original."
+   },
+   "summary": "The four cave tunnels now end in a natural wall where the unseen walls stop people, with nothing drawn behind. The walls join, and the cave reads as closed but for its way south. The rest is as on the original."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-6",
+   "box": [
+    855,
+    610,
+    1240,
+    815
+   ],
+   "ids": [
+    "floor-1",
+    "wall-tf89b1",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The four cave tunnels are open where unseen walls stop people",
+   "text": "The map shows four dead-end tunnels that one can walk into from the cave. stops.geojson has an unseen wall across each of them, close to the cave, and each stops people who come from the cave side: north-west (935, 658) to (950, 642), south-west (960, 767) to (971, 782), north-east (1097, 655) to (1112, 671), south-east (1112, 768) to (1124, 754). They span the floor but for at most about 4 px at one end, and lie inside the brief's boxes of the four gone exits. The sliver of gone ground in I-6 lies on the south-east one. The handoff closed-tunnels says that people still walk to the dark ends and does not mention these walls. reachable.geojson does count the tunnels as reached, so check that first: the south-west wall leaves only 1 to 2 px free at its ends, and no exit or passage is listed in any tunnel. If nothing shows a way past the walls, E-01 and E-11 apply: close each tunnel with a natural wall along its unseen wall, joined to the tunnel's two sides, and take out the floor and the walls behind it. The short piece on the cave side stays. If people do get in, keep the tunnels and say in the handoff how. Also in: G-5, H-5, I-5, G-6, I-6, J-6.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Checked first whether people get in. On the line of each unseen wall, the height map's level floor ends within about 1 px of the wall's two ends. The strips past the ends (up to 4.5 px in walkable.geojson) are the foot of the rock, where the height map rises or has no floor. reachable.geojson does count the tunnels as reached and does not say why; I found no way past the walls. So each tunnel now ends in a natural wall along its unseen wall, joined to both sides (wall-43 to wall-46), and the floor and walls behind are gone. The short piece on the cave side stays. The handoff closed-tunnels is rewritten.",
+     "changed": [
+      "floor-1",
+      "wall-tf89b1",
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "wall-43",
+      "wall-44",
+      "wall-45",
+      "wall-46"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-43 to wall-46 close the four tunnels along their unseen walls and join both sides of each. Floor and walls behind are gone, and the short pieces on the cave side stay. The cartographer checked the ends of the unseen walls against the height map and found no way past."
+    }
+   ]
+  }
+ ]
 }

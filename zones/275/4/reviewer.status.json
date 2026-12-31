@@ -165,6 +165,127 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #941",
+   "new_remarks": [
+    "cartographer:root-outline",
+    "decorator:old-root-shape-out",
+    "reviewer:root-outline"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "dcc98a68693156bcb796d58b4d9d4effeca6841f",
+      "drawing.svg": "ee185ed82240f35c5d9a9d29fa4d50d9833513f9",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8c20ab416fb79774be1bedbb9355e6f99bdc9804"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "G-7/d4",
+       "severity": "medium",
+       "category": "design",
+       "title": "Red arrows in the great hall, though a ramp leads back up"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "F-8/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The low platform in the west hall has an outline"
+      }
+     ],
+     "remarks": {
+      "cartographer:root-outline": "3f0ae1c0e99a",
+      "decorator:old-root-shape-out": "a238ecf138ab",
+      "reviewer:root-outline": "f154cf0f3ca1"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "58f5f21b039f42b4dd38becde101b946c848b442",
+      "drawing.svg": "ee185ed82240f35c5d9a9d29fa4d50d9833513f9",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8ecb702f4671b0e65baeb298139690e1a6bad11a"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:root-outline": "3f0ae1c0e99a",
+      "decorator:old-root-shape-out": "a238ecf138ab",
+      "reviewer:root-outline": "f154cf0f3ca1"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:root-outline",
+     "decorator:old-root-shape-out",
+     "reviewer:root-outline"
+    ],
+    "remarks": {
+     "cartographer:root-outline": "3f0ae1c0e99a",
+     "decorator:old-root-shape-out": "a238ecf138ab",
+     "reviewer:root-outline": "f154cf0f3ca1"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+      "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+      "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "920632a2b672b12aa7dc8ecdf49121b39b8e4c4b",
+      "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+      "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+      "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+      "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+      "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+     },
+     "decorator": {
+      "decorator.feedback.json": "d68f6e158fa479c68d795c7aaf1a2f0337b705d0",
+      "drawing.svg": "ee185ed82240f35c5d9a9d29fa4d50d9833513f9",
+      "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+      "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+      "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+      "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+      "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -202,6 +323,26 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #941; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

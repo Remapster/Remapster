@@ -43,12 +43,31 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the feedback of 2026-12-27 from the tries in the game is carried out by hand, at the request of Akaden"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "37ba2d39294c395049558f929cfad033d4612121",
+    "drawing.svg": "f8a8f0fc06f0e79d47bdf4db6e275ce0b9d9b5b3",
+    "edges.geojson": "5b304f1328c998ae1ff78a18a2a263394544c494",
+    "features.geojson": "19d5ddce158e3cc300b84a4fc1001cfc968597cb",
+    "frame.json": "775c7c0447da1c4d6d2a6c4807ffd9b54609c91a",
+    "trim.json": "7a3037f30cffbe541c2e84b4018e8aafa1bb4b41",
+    "walkable.geojson": "e17773f747e0b7d9bd154ea581bf20cc466805ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "platforms-drawn",
-   "text": "The two platforms with a round blue-green disc are not on the game map; they are added as light decorations, because people find their way by them in the hall. The walkable floor covers both, so the paper fill does not mean that people walk round them. The disc has no water colour: neither the game map nor the data shows water on this map.",
+   "text": "The two teleporter platforms are not on the game map. They have the stencil teleporter-aht-urhgan as the remark platform-stencil asks: upright, 20 px square instead of the stencil's own 24, with their middles at 1066,982 and 1093,1024. The smaller size is meant. The pale blue disc is part of the stencil and is no water.",
    "applies_to": {
     "box": [
      1054,
@@ -62,11 +81,28 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "exit-name-one-line",
-   "text": "The game map prints Bhaflau Thickets in two lines, one on each side of the grid line y 1088. Here it stands in one line above that grid line (N-05), so its arrow slants up a little.",
+   "id": "no-drop-arrow",
+   "text": "No arrow stands at the ledge between the hall and its lower east part, and that is meant (remark no-drop-low-hall): tried in the game, nobody can drop there or climb up. svgq reach still says that people can drop in; the remark goes before it. The ledge line stays whole. The older notes call it unsettled whether players get down there; for this edge it is settled now. If no other way leads into the east part, whether its outer lines should be paler as a part nobody can reach (F-03) is for the cartographer and the reviewer to decide.",
+   "applies_to": {
+    "box": [
+     1034,
+     960,
+     1147,
+     1103
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      400,
@@ -75,24 +111,8 @@
      1090
     ]
    },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "drop-arrow-shifted",
-   "text": "The one-way arrow (F001) crosses the ledge 16 px ahead of the stencil's anchor. With the anchor on the edge its tip would cross the outer arc. In its own size it only just fits between the hall's west wall and the arc.",
-   "applies_to": {
-    "box": [
-     1024,
-     1043,
-     1136,
-     1083
-    ]
-   },
+   "id": "exit-name-one-line",
+   "text": "The game map prints Bhaflau Thickets in two lines, one on each side of the grid line y 1088. Here it stands in one line above that grid line (N-05), so its arrow slants up a little.",
    "for": [
     "reviewer"
    ],
@@ -151,6 +171,24 @@
    },
    "outputs": {
     "decor.svg": "4e683d58fbb764dacefb4e5920165a80497f048c",
+    "labels.json": "3a09c220d718074aac7a033d31e258b397a971fb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "37ba2d39294c395049558f929cfad033d4612121",
+    "drawing.svg": "f8a8f0fc06f0e79d47bdf4db6e275ce0b9d9b5b3",
+    "edges.geojson": "5b304f1328c998ae1ff78a18a2a263394544c494",
+    "features.geojson": "19d5ddce158e3cc300b84a4fc1001cfc968597cb",
+    "frame.json": "775c7c0447da1c4d6d2a6c4807ffd9b54609c91a",
+    "trim.json": "7a3037f30cffbe541c2e84b4018e8aafa1bb4b41",
+    "walkable.geojson": "e17773f747e0b7d9bd154ea581bf20cc466805ec"
+   },
+   "outputs": {
+    "decor.svg": "bb4d279540050bf19daa0bf97a4e31344f32680e",
     "labels.json": "3a09c220d718074aac7a033d31e258b397a971fb"
    }
   }

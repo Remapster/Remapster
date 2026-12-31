@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "205/17",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -39,7 +39,152 @@
     "L-11": "passage to 205/16 is open, floor and walls run on a little and fade, no label needed (E-04)"
    },
    "summary": "The map shows one clear way from the Yuhtunga Jungle exit through the hall with its three pits to the passage in the south-east, with the shapes of the data and the look of the game map. Walls join, both ends are open, and the label and arrow are clear. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T07:24Z",
+   "reviewed": {
+    "decor.svg": "b3314d335426b19030232f5f2687d6988e3943ab",
+    "drawing.svg": "43ff8866975882ef38a8a5aca9fbe4b49beae80d",
+    "labels.json": "2879fb0fe818b8780e7107e932070905a496ce77",
+    "map.svg": "664f09088d0295dfabfca115bcc07f64f29e8d62"
+   },
+   "coverage": {
+    "C-5": "corner of the tunnel, both walls whole, floor even up to the lines",
+    "D-5": "tunnel running east, both walls whole, nothing in the way",
+    "C-6": "way to Yuhtunga Jungle past the zone line, open and fading, sides join the walls without a seam",
+    "E-5": "bend of the tunnel, walls whole, no line across",
+    "E-6": "narrow place and widening, open all through, walls whole",
+    "C-7": "exit arrow starts where the drawn way ends and points south, clear of lines; the bend west past the zone line is left out on purpose (E-02)",
+    "E-7": "tunnel open all through; door _5p3 has no gate in the geometry, so no line is right",
+    "E-8": "bend, walls whole, way open",
+    "F-8": "tunnel opens into the hall, no line across, corner of the wall joined",
+    "F-9": "the west hollow is one closed pit with the brown fill and no floor inside, as west-hollow-pit asks; the hall's wall ends on it on both sides, old ledges gone",
+    "G-8": "north pit closed and filled, wall of the hall whole",
+    "G-9": "middle pit closed and filled, its tongue of floor open to the south-west",
+    "H-8": "north-east corner of the hall, wall whole, floor even",
+    "H-9": "east pit closed and filled, free floor all round it, wall of the hall whole",
+    "G-10": "south-west corner of the hall, wall whole",
+    "H-10": "hall narrows into the east tunnel, open, both walls whole",
+    "I-10": "tunnel widens, open at door _5p2 (no gate in the geometry), walls whole",
+    "J-9": "way open, walls whole; the rock shelf in the inner corner round (1310,1180) has no ledge, see the finding",
+    "J-10": "way open, walls whole; the rock shelf in the inner corner round (1252,1252) has no ledge, see the finding",
+    "K-9": "tunnel open, walls whole, clear",
+    "L-9": "bend, walls whole, way open",
+    "L-11": "passage to 205/16 open, fades out evenly",
+    "L-10": "way to the passage open, walls whole; the floor gets lighter as it climbs (H-02), with small blotches at the change, see the finding"
+   },
+   "remarks": {
+    "cartographer:west-hollow-pit": "followed: wall-1 is one closed pit on the points of the remark, no floor inside, both old ledges gone, the hall's wall ends on it on both sides",
+    "reviewer:west-hollow-pit": "kept to: no way in, ledge or arrow asked for at the hollow"
+   },
+   "summary": "One clear way leads from the Yuhtunga Jungle exit through the hall to the passage in the south-east, and both ends are open. The west hollow is now a closed pit like the three others, as the editors' feedback asks. The rock shelves in the corners of the east tunnel, up to 3 yalm high, have no ledge."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T07:27Z",
+   "reviewed": {
+    "decor.svg": "b3314d335426b19030232f5f2687d6988e3943ab",
+    "drawing.svg": "26a87e050ec95cb3b43eeb0d918444e6ef1c8731",
+    "labels.json": "2879fb0fe818b8780e7107e932070905a496ce77",
+    "map.svg": "1416772d62887a7cf33074d4e537cd960a4f008b"
+   },
+   "coverage": {
+    "J-9": "ledge-4 and ledge-5 lie on the shelf edges of the height map and leave the middle open; their free ends are where the shelf gets narrow or a slope leads up",
+    "K-9": "clear; the end of ledge-4 tapers out just at the cell's edge",
+    "I-10": "unchanged and clear, the way is open at door _5p2, which has no gate in the geometry",
+    "J-10": "ledge-3 and ledge-6 lie on the shelf edges, the middle is open; no red arrow is right, as a smooth slope leads up beside ledge-6",
+    "L-10": "walls whole, way open; the blotches of F002 are still there"
+   },
+   "summary": "The way from the Yuhtunga Jungle exit through the hall to the passage in the south-east is open and easy to follow. The wide rock shelves in the corners of the east tunnel now have their ledges, and the tunnel stays wide open between them. Only small blotches of tone near the passage are left."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-10/b2",
+   "box": [
+    1228,
+    1125,
+    1332,
+    1306
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The wide rock shelves in the corners of the east tunnel have no ledge",
+   "text": "The height map has rock shelves along the walls here that are wider than 10 px, and the map shows plain floor. W-05 leaves out only a shelf up to about 2 yalm high and no more than 10 px wide; a wider one has its ledge. Two are clear. (1) J-10, inner corner: the floor at (1254,1262) is at -40.8 and the shelf at (1254,1259) at -37.7, a step of 3 yalm; the shelf is about 16 px deep there and reachable.geojson has it out of reach. Its foot runs about (1230,1254), (1240,1257), (1249,1260), (1256,1259), then north along x 1255 to 1258, where the shelf narrows to 10 px. (2) J-9, inner corner: at x 1308 the ground goes from -40.7 to -37.9 between y 1169 and 1172, a step of 2.8 yalm, with 17 px of shelf up to the wall; its foot runs about (1330,1177), (1318,1172), (1308,1170), (1303,1172), then south along x 1304. Two outer corners have the same shelf, lower but 15 to 25 px wide: north-west in J-9, foot about (1260,1165), (1274,1149), (1284,1149), step 1.3 to 1.5 yalm; south-east in J-10, foot about (1299,1260), (1298,1270), (1293,1274), (1285,1281), step 1.3 to 1.7 yalm, where stops.geojson has drops too. Right is a natural ledge line along the foot of each wide part, ending on the wall or tapering out where the shelf gets narrower than 10 px or the step fades. Measure the exact points with measure.py line. The straight strips of 10 px between the corners need none. The middle of the tunnel stays open.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Four natural ledges stand along the edges of the wide shelves, on points measured in the height map. ledge-3: J-10 inner corner, step about 3 yalm at x 1254. ledge-4: J-9 inner corner, about 3 yalm at x 1308. ledge-5: J-9 north-west, 1 to 1.5 yalm, from the wall at (1250,1186) to (1284,1143). ledge-6: J-10 south-east, 1.5 yalm and more, from the wall at (1306,1247) to (1276,1287). ledge-3 and ledge-4 taper out on both sides where the shelf is down to about 10 px. ledge-5 and ledge-6 taper out where the height map shows a smooth slope up to the shelf, at (1290,1145) and its mirror spot in the south. At its end ledge-5 follows the upper edge, about 6 px north of the finding's (1284,1149): the lower edge there belongs to a low mound. The straight strips have no line and the middle stays open. The shelves stay floor.",
+     "changed": [
+      "ledge-3",
+      "ledge-4",
+      "ledge-5",
+      "ledge-6"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-3 to ledge-6 follow the shelf edges in the height map. The free ends that lint names are meant: ledge-3 and ledge-4 end where the shelf is down to about 10 px, ledge-5 and ledge-6 beside a slope that I measured as smooth, from (1300,1147) to (1285,1135) and from (1250,1290) to (1275,1296)."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "L-10/b3",
+   "box": [
+    1500,
+    1258,
+    1548,
+    1290
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Small blotches where the floor changes to the lighter tone",
+   "text": "The floor climbs here from about -27 to -22 yalm and gets one shade lighter, which is right (H-02). At the change a few spots of the darker and the lighter tone, about 5 to 12 px across, are left over, such as at (1507,1281), (1525,1280) and (1533,1262). They look like marks on the ground. A patch this small has no tone of its own (H-04); the change should be one clean, soft edge from wall to wall.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The map is unchanged here: the small spots of the other tone at about (1507,1281), (1525,1280) and (1533,1262) are still there. It is for compose and holds nothing up."
+    }
+   ]
+  }
+ ]
 }

@@ -1,24 +1,44 @@
 {
   "labels": [
     {
-      "id": "place.arrapago-remnants",
-      "type": "place",
       "anchor": {
         "map": [
           1024,
           384
         ]
       },
+      "id": "place.arrapago-remnants",
       "label": {
-        "text": "Arrapago Remnants",
+        "align": "center",
         "offset": [
           0,
           0
         ],
-        "align": "center",
+        "text": "Arrapago Remnants",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1025, 386), under the title"
+      "note": "gamemap: printed at (1025, 386), under the title",
+      "type": "place"
+    },
+    {
+      "id": "door.arrapago-remnants",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1028,
+          1098
+        ]
+      },
+      "label": {
+        "text": "Arrapago Remnants",
+        "offset": [
+          18,
+          12
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "note": "brief: exit to Arrapago Remnants (74) at (1028, 1098), behind the south door; small and pale beside it (N-02)"
     }
   ],
   "units": "px"

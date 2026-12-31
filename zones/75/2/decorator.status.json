@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -51,6 +51,25 @@
     "trim.json": "e8dd5328e1557e105cec48e982e0398c9ff58214",
     "walkable.geojson": "b1ac6d3a68b498e9ce6bed6b40ed0a54573bed96"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "ff98ecede6b2aa94b951a25b8673e23101958e7a",
+    "drawing.svg": "e8830c3c9564799c4477d7cb82695a1f5b9ac585",
+    "edges.geojson": "4bec4b67ed357cbfc4423717f419146f1e17fb0b",
+    "features.geojson": "4d4fb596a412e27994cc15ae4e2848472c9f0ab2",
+    "frame.json": "304519760d00ad50f747a01165cc4c87bc462364",
+    "trim.json": "e8dd5328e1557e105cec48e982e0398c9ff58214",
+    "walkable.geojson": "b1ac6d3a68b498e9ce6bed6b40ed0a54573bed96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -82,13 +101,13 @@
     ]
    },
    "id": "teleporters-drawn",
-   "text": "The five teleporters are drawn as a 20 by 20 px square with a disc of radius 6, as F001 asks. The game map does not draw them. They have no label, as nothing here gives a name to print.",
+   "text": "The five teleporter platforms are the stencil teleporter-aht-urhgan, upright, 20 by 20 px instead of its own 24, as the remark platform-stencil asks. This replaces the square with a disc that F001 asked for; the shapes teleporter-*.base and teleporter-*.disc are gone on purpose. The game map does not draw the platforms. They have no label: teleports inside the zone get none (N-02).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -100,8 +119,8 @@
     ]
    },
    "id": "west-terrace-no-arrow",
-   "text": "No one-way arrow at the ledge of the round end, on purpose. The ground at the windows lies about 4.5 yalms below the hall, stops.geojson has an unseen wall along the whole edge that stops people both ways, and reachable.geojson leaves the ground out. The cartographer draws its outer wall at half opacity. The decor has nothing there.",
    "meant": true,
+   "text": "No one-way arrow at the ledge of the round end, on purpose. The ground at the windows lies about 4.5 yalms below the hall, stops.geojson has an unseen wall along the whole edge that stops people both ways, and reachable.geojson leaves the ground out. The cartographer draws its outer wall at half opacity. The decor has nothing there.",
    "for": [
     "reviewer"
    ],
@@ -119,8 +138,8 @@
     ]
    },
    "id": "east-terrace-no-arrow",
-   "text": "No one-way arrow at the ledge of the round end, on purpose. The ground at the windows lies about 4.5 yalms below the hall, stops.geojson has an unseen wall along the whole edge that stops people both ways, and reachable.geojson leaves the ground out. The cartographer draws its outer wall at half opacity. The decor has nothing there.",
    "meant": true,
+   "text": "No one-way arrow at the ledge of the round end, on purpose. The ground at the windows lies about 4.5 yalms below the hall, stops.geojson has an unseen wall along the whole edge that stops people both ways, and reachable.geojson leaves the ground out. The cartographer draws its outer wall at half opacity. The decor has nothing there.",
    "for": [
     "reviewer"
    ],
@@ -179,6 +198,24 @@
    },
    "outputs": {
     "decor.svg": "fab0537ec55a0e4dc3f48c5f8edcd00916db991c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "ff98ecede6b2aa94b951a25b8673e23101958e7a",
+    "drawing.svg": "e8830c3c9564799c4477d7cb82695a1f5b9ac585",
+    "edges.geojson": "4bec4b67ed357cbfc4423717f419146f1e17fb0b",
+    "features.geojson": "4d4fb596a412e27994cc15ae4e2848472c9f0ab2",
+    "frame.json": "304519760d00ad50f747a01165cc4c87bc462364",
+    "trim.json": "e8dd5328e1557e105cec48e982e0398c9ff58214",
+    "walkable.geojson": "b1ac6d3a68b498e9ce6bed6b40ed0a54573bed96"
+   },
+   "outputs": {
+    "decor.svg": "1d30004aae581d5596cea14a73313bba838f55cd",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

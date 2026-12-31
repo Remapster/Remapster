@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "44a098e6eeb7b21efa6c58c1344629fa25dfaff6",
+    "edges.geojson": "f51d8a1a69022bda8192e4fe1b0bcd1131cd3dd6",
+    "features.geojson": "bf2246921e9c1ff4ea7155d1198c74fa443919b2",
+    "frame.json": "818abea61693bcba0854b8b75d656a8d2274199c",
+    "trim.json": "ab902e64b3bbfc48f84c2b0ab1019704e9ae972a",
+    "walkable.geojson": "ed10353c08287bd5479ae5e5984811a62dc2aa6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "one-ring",
-   "text": "The ring is all nine turns of the spiral ramp, drawn once because they lie over each other; the game map draws the same ring. It climbs clockwise from the foot in the east (-19 yalm) to a landing in the north-west (116 yalm). Correction to the last round, which said that the ramp has steps: the heights along the middle of the ramp climb evenly, about 1 yalm in every 4 yalms of the way or less, with no step that stands out, so it is a ramp and stays plain floor (F-08). The foot's dead end in the north-east and the wall behind the top landing in the north-west are left out on purpose: a line there would cross the turns that run through.",
    "applies_to": {
     "box": [
      968,
@@ -50,18 +66,36 @@
      1080
     ]
    },
+   "id": "one-ring",
+   "text": "The ring is the turns of the spiral stairs, drawn once because they lie over each other; the game map draws the same ring. It climbs clockwise to a landing in the north-west (116 yalm). Correction: the last text called it an even ramp without steps. That was wrong: it has real steps of about 0.25 yalm, some 60 a turn, as the decorator measured and the reviewer confirmed (F003). The step lines stay (F-08). The foot's dead end in the north-east and the wall behind the top landing in the north-west are left out on purpose: a line there would cross the turns that run through.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "shaft-hole",
-   "meant": true,
-   "text": "The open shaft is a hole, as on 158/6 (F002). Its bottom is the foot of this map (-19.4 yalm). A low parapet runs along the ramp's inner edge. At the foot alone people walk into the middle from the east and north-east; one drawing cannot show that as well. The surveyor names the two circles on the top floor as the lift; the data names no lift, so check before a label Elevator is set.",
+   "id": "ring-closed",
+   "applies_to": {
+    "box": [
+     1040,
+     1000,
+     1130,
+     1050
+    ]
+   },
+   "text": "The outer wall is closed in the east on purpose, by the remark close-the-ring: the short passage at the foot (-19 yalm) is gone, floor and side walls. walkable.geojson and reachable.geojson still show floor there up to x 1088, and the pictures show a grey strip: that is the foot far below, which players on this map do not reach. No exit, arrow, label or faded way belongs there; anything in the decor that was fitted to the passage or to the gap in the wall goes, and step lines may run on round the east side.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      1003,
@@ -70,17 +104,19 @@
      1045
     ]
    },
+   "id": "shaft-hole",
+   "meant": true,
+   "text": "The open shaft is a hole, as on 158/6 (F002), and stays as it is by close-the-ring. Its bottom is the foot of the stairs (-19.4 yalm), which players on this map do not get down to by that remark. A low parapet runs along the inner edge of the stairs. Question: W-12 now makes a shaft with a rim that keeps people out a pit (its example is 158/2, G-10). Whether this parapet keeps people out is not tried; if it does, the mark is data-pit in place of data-hole, on 158/6 as well. The surveyor names the two circles on the top floor as the lift; the data names no lift, so check before a label Elevator is set.",
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "top-floor-left-out",
-   "text": "The flat floor with the lift circles at 143 to 146 yalm is not drawn. It lies over the whole ramp and would hide it, and it ends straight at the edge of the data. The game map does not show it apart from the ring either.",
    "applies_to": {
     "box": [
      960,
@@ -89,6 +125,8 @@
      1088
     ]
    },
+   "id": "top-floor-left-out",
+   "text": "The flat floor with the lift circles at 143 to 146 yalm is not drawn. It lies over the whole ramp and would hide it, and it ends straight at the edge of the data. The game map does not show it apart from the ring either.",
    "for": [
     "decorator",
     "reviewer"
@@ -98,27 +136,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "foot-passage",
-   "text": "The way out to the east belongs to the foot of the ramp only; the turns above have a wall there. The data ends at x 1088, and nothing in it says where the way leads. The floor past x 1088 is the short faded piece.",
-   "applies_to": {
-    "box": [
-     1076,
-     1008,
-     1126,
-     1040
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "zone-lines-on-ramp",
-   "text": "The exits z4e2 (106 yalm) and z4e4 (42 yalm) lie one above the other across the ramp at its north side, and lead inside this zone. The ramp's floor runs on there, so there is no opening in the wall to look for.",
    "applies_to": {
     "box": [
      1014,
@@ -127,17 +144,17 @@
      1007
     ]
    },
+   "id": "zone-lines-on-ramp",
+   "text": "The exits z4e2 (106 yalm) and z4e4 (42 yalm) lie one above the other across the full width of the stairs at their north side, and lead inside this zone. The floor of the stairs runs on there, so there is no opening in the wall to look for.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "scalloped-outline",
-   "text": "The game map has a large pale scalloped outline round the ring. The data has no floor or wall there, so it is not in the drawing. If it is to stay, it is a faint landmark line, not a wall.",
    "applies_to": {
     "box": [
      496,
@@ -146,6 +163,8 @@
      1560
     ]
    },
+   "id": "scalloped-outline",
+   "text": "The game map has a large pale scalloped outline round the ring. The data has no floor or wall there, so it is not in the drawing. If it is to stay, it is a faint landmark line, not a wall.",
    "for": [
     "decorator",
     "reviewer"
@@ -184,6 +203,22 @@
    },
    "outputs": {
     "drawing.svg": "fe6ac245b5257513217a00f1b415843e1294b736"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "44a098e6eeb7b21efa6c58c1344629fa25dfaff6",
+    "edges.geojson": "f51d8a1a69022bda8192e4fe1b0bcd1131cd3dd6",
+    "features.geojson": "bf2246921e9c1ff4ea7155d1198c74fa443919b2",
+    "frame.json": "818abea61693bcba0854b8b75d656a8d2274199c",
+    "trim.json": "ab902e64b3bbfc48f84c2b0ab1019704e9ae972a",
+    "walkable.geojson": "ed10353c08287bd5479ae5e5984811a62dc2aa6a"
+   },
+   "outputs": {
+    "drawing.svg": "1ba7a2b638ee8138734cc9699924495d332b1fe1"
    }
   }
  ]

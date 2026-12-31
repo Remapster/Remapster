@@ -36,6 +36,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "caafc316a28f4feda485b2f6ee325ffc017bc45a",
+    "edges.geojson": "ec0b0db3ad5fb9643578264e036d12c3a77fd425",
+    "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+    "frame.json": "da902419a00c9ec0db97d5e05b72aa25e88fba38",
+    "trim.json": "ee5ca2d8ee6d965a501284daf2661bff5f1ea413",
+    "walkable.geojson": "1e603cd00a764a48564b752a75cd34306c0e1b1f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -49,33 +67,33 @@
     ]
    },
    "id": "hall-pillars",
-   "text": "The six small closed outlines in the great hall are rock drawn on purpose, no holes or pits: four pillars at (976,1010), (960,1056), (1003,1055), (1036,1030) and two lower rocks at (944,1018), (958,1098), about 3 yalm high. The floor is now left out inside them, so the paper shows there. The game's map leaves them out, but people have to walk round them. The rounded bumps of the hall wall beside the west arch, at (1034,980) and at (1002,1096) are pillars that stand against the wall. The thin fire stands are not drawn.",
+   "text": "The six small closed outlines in the great hall are rock drawn on purpose, no holes or pits: four pillars at (976,1010), (960,1056), (1003,1055), (1036,1030) and two lower rocks at (944,1018), (958,1098), about 3 yalm high. The floor is now left out inside them, so the paper shows there. The game's map leaves them out, but people have to walk round them. The rounded bumps of the hall wall beside the west arch, at (1034,980) and at (1002,1096) are pillars that stand against the wall. The thin fire stands are not drawn. W-08 has a newer line on such rocks (2026-12-30): a closed outline with bare paper inside, from about 10 px across. The outlines fit it, but the rm-f-rock fill that F001 asked for on 2026-12-27 is older than that line: decorator and reviewer, please settle which holds. The pillar at (1036,1030) is only 8 px across and stays, because it is a solid pillar like the others.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
     "box": [
      908,
      1036,
-     940,
+     944,
      1076
     ]
    },
    "id": "statue-platform",
-   "text": "A rock platform with a statue lies just inside the middle west arch, the way in. It rises gently from the arch to 2 yalm over the hall. People can walk down its sides (about 30 to 35 degrees); its front is steeper, 2 yalm down over about 2 yalm. It has no line, because one would look like a wall across the entrance. A landmark for the statue at (930,1056) would explain the place.",
+   "text": "A rock platform about 2 yalm high, with a statue at (930,1056), lies just inside the middle west arch. Its front edge is ledge-1, a natural line from rock bump to rock bump that shuts the arch towards the hall, as the remark statue-rock-ledge asks. An unseen wall runs there; it was tried in the game on 2026-12-30: nobody gets through, from either side, so the way has no gap and needs no one-way arrow. The line is no mistake, though the game's map draws the arch open: people go into the hall by the other arches. The floor on both sides stays.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -134,7 +152,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-stairs",
    "applies_to": {
     "box": [
      1218,
@@ -143,6 +160,7 @@
      1000
     ]
    },
+   "id": "east-stairs",
    "text": "One flight of stairs fills the east corridor from x 1220 to 1272, wall to wall, and climbs east from -0.2 to 7.8 yalm. The floor there is plain, for the decorator to draw the stairs on.",
    "for": [
     "decorator"
@@ -152,7 +170,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "octagon-rooms",
    "applies_to": {
     "box": [
      1036,
@@ -161,6 +178,7 @@
      1204
     ]
    },
+   "id": "octagon-rooms",
    "text": "The three small rooms at (1184,992), (1120,1184) and (1056,1120) are drawn as straight-sided octagons on purpose: square stone rooms with rock columns across the corners. The game's map draws them round.",
    "for": [
     "decorator",
@@ -171,7 +189,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "narrow-door",
    "applies_to": {
     "box": [
      1174,
@@ -180,17 +197,17 @@
      1050
     ]
    },
-   "text": "The wall is drawn in by 2 px on both sides at (1184,1043): the door there is 8 px wide, narrower than the corridor. The trap door just south of it is plain floor (R-07), no hole.",
+   "id": "narrow-door",
+   "text": "The wall steps in by 2 px on both sides at (1184,1042), from y 1040 to 1043: the door there is 8 px wide, narrower than the 12 px corridor (R-06). The step is part of wall-1 and wall-t57526, so compose keeps it (F004). The trap door just south of it is plain floor (R-07), no hole.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "two-grounds",
    "applies_to": {
     "box": [
      908,
@@ -199,6 +216,7 @@
      1140
     ]
    },
+   "id": "two-grounds",
    "text": "The great hall is natural ground, earth with grass between rock walls. The corridors and small rooms are laid floor, because their walls are of set stones. The change of colour at the hall's arches is meant.",
    "for": [
     "decorator",
@@ -238,6 +256,22 @@
    },
    "outputs": {
     "drawing.svg": "34c4c3903c1f5254f1d15154de3782600a89a3f4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "caafc316a28f4feda485b2f6ee325ffc017bc45a",
+    "edges.geojson": "ec0b0db3ad5fb9643578264e036d12c3a77fd425",
+    "features.geojson": "3066da16a19b875421fc7aee6e0ff023e2f4583b",
+    "frame.json": "da902419a00c9ec0db97d5e05b72aa25e88fba38",
+    "trim.json": "ee5ca2d8ee6d965a501284daf2661bff5f1ea413",
+    "walkable.geojson": "1e603cd00a764a48564b752a75cd34306c0e1b1f"
+   },
+   "outputs": {
+    "drawing.svg": "aa0cb6a7f708a922b24f48f43b47e31aec4efe67"
    }
   }
  ]

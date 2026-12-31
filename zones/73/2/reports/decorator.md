@@ -2,11 +2,11 @@
 
 This run is for a regeneration ticket. There were no open findings.
 
-- **Remark no-arrows-north-halls**, done: the red one-way arrows one-way-hall-nw, at (860,836), and one-way-hall-ne, at (1116,836), are out. Nothing takes their place. The remark goes before the earlier finding F002, which had asked for them.
-- **Everything else** is unchanged: the four flights of stairs to the middle room and the stepped platforms in the centre of the halls and of the middle room. There is no water. There are no labels, as the game map prints only the title and there are no exits.
-- **The curved north ends** are the cartographer's. Their paler outer walls show in the preview, and nothing of the decor lies there.
+- **Remark platform-stencil**, done: the five teleporter platforms are now the stencil `teleporter-aht-urhgan`, upright, 20 px square instead of its own 24. Their middles are (896,896), (1152,896), (1152,1152), (896,1152) and (1024,1024). The ten old shapes, a square and a disc for each platform, are out. Over the texture, each of the two I looked at closely (G-7 and H-8) covers the platform and its disc.
+- **Remark no-arrows-north-halls**, still followed: the two red one-way arrows were already out, and nothing takes their place.
+- **Everything else** is unchanged: the four flights of stairs to the middle room. There is no water. There are no labels, as the game map prints only the title and there are no exits.
 
 ## Unsure
 
-- The game map does not draw the platforms in the centres. They help players find the centre; they can go if the editors want the map as plain as the game's.
-- The last run placed its arrows here to match map 73/7. That map is not in this folder, so whether the same unseen wall stands there is not checked.
+- In the four halls a wider gold plate, about 28 px, lies round each platform. The old square followed its edge; the stencil shows only the platform inside it, as the remark's size asks.
+- The pale walls of the north ends still have small dark ends at the ledge in the preview. That is the open finding F003, for compose.

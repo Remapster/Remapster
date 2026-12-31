@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,18 +38,31 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e26dbc9c370b8e30a53dbd1ddcc68774ef217d72",
+    "edges.geojson": "9d57800a5d7271bc9d8032af33039ed440d804ad",
+    "features.geojson": "3b3206fd69259c1f9f080f63d94efc504b3c1a95",
+    "frame.json": "3b89576c754a1c9340c91966575ce82531eba8ef",
+    "trim.json": "8be4252b352f945197cf33a85f782cfd7e153227",
+    "walkable.geojson": "16ac6b2beb2f2021347cf9bd18a193cb4eedf94b"
+   }
   }
  ],
  "handoff": [
   {
    "id": "south-chamber-object",
-   "text": "A tall gold and white object stands at the south side of the round chamber, near 800,1584. The game map does not show the chamber or the object, and no file names it, so it is not drawn.",
+   "text": "A narrow gold and white slab, about 6 px wide on the map, stands on a rock shelf at the south side of the round chamber, near 800,1584. Four small stone posts stand in a row before it at y 1571. The game map shows neither the chamber nor these things, and no file names them, so they are not drawn.",
    "applies_to": {
     "box": [
-     790,
-     1578,
-     810,
-     1590
+     780,
+     1568,
+     820,
+     1594
     ]
    },
    "for": [
@@ -57,11 +70,11 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "decor-empty",
-   "text": "decor.svg and labels.json are empty on purpose. The lava is now the cartographer's pits, and besides it the game map draws no landmark, prints no name but the title, and there are no exits. The texture shows no stairs.",
+   "text": "decor.svg and labels.json are empty on purpose. The lava is the cartographer's pits, and besides it the game map draws no landmark and prints no name but the title. The one way out, the gate at 1376,576, is a passage to 62/1, and passages get no label (E-04). The texture shows no stairs.",
    "applies_to": {
     "box": [
      642,
@@ -75,7 +88,25 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-one-way-arrows",
+   "text": "stops.geojson lists two drops, and neither gets a red arrow. The one at 1142,885 is a bank of 1.8 yalm along the tunnel's wall, with a way back. The one from 672,1312 to 736,1248 runs along the straight edge of a lava sheet under the rock, and nobody is known to reach its top.",
+   "applies_to": {
+    "box": [
+     672,
+     880,
+     1150,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [

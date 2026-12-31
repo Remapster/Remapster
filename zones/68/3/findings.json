@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "68/3",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -96,6 +96,50 @@
     "H-11": "unchanged but for the thinner pillar wall-7, clean"
    },
    "summary": "The map is right and readable. The two banks beside the shrine now have their ledges, the pond has a thin edge toward the floor, and the pillars are round and light. Only the light border of the red arrows is left, which is for compose and the editors."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T07:14Z",
+   "reviewed": {
+    "decor.svg": "232ef9a6cc2a18d69e06899ce4dccd73d0bb3241",
+    "drawing.svg": "c695a35c9cd1399a9ab8cbef1b2c324bb3dd11bb",
+    "labels.json": "808e5e4bb891991745bbd0d9e766cbaa77cb4a3e",
+    "map.svg": "e101de3ef07722bfbd41a6d97273d3ae474ef026"
+   },
+   "coverage": {
+    "G-4": "only the closed north tip of the tunnel, clean",
+    "G-5": "chamber and tunnels closed; ledge-2 runs from wall to wall under one-way.north, which points down to the south-west and leaves the walls in full ink",
+    "H-5": "the passage to 68/5 (floor-7) is open and fades out, no line across",
+    "E-6": "floor-3 runs straight north, ends open at y 806; the arrow starts just past it and goes straight up to Halvung, clear of the name",
+    "E-7": "the exit is open, no line at y 832, the seam to floor-3 does not show",
+    "F-7": "tunnels closed on both sides, junctions open, clean",
+    "G-6": "floor-4 runs level to x 922 and ends open; its arrow starts just past it, level, and stops 10 px before the round hall; the ways are open",
+    "H-6": "round hall closed, passage to 68/5 open behind ledge-t7a2a1, one-way.hall crosses the ledge into the hall with room round it",
+    "G-7": "tunnels and junctions right; a pale square-edged patch lies on the floor of the round chamber, raised for compose",
+    "H-7": "the east part of the same pale patch; the tunnel round the east corner is clean",
+    "F-8": "dead end in the west and the junction as in the data, clean",
+    "G-8": "floor-5 ends open at x 942, its arrow goes level to the west and stops about 9 px before the cave, as the remark and the game map have it; the low bank at the cave's wall needs no line (W-05)",
+    "G-9": "round chamber one plain tone, both mouths open; top of the great chamber closed",
+    "H-8": "the way to the exit bends round and joins floor-5 without a seam, the lighter tone is the higher ground; the ways are open",
+    "I-8": "mirror of H-8: floor-6 joins without a seam, dead end in the west as in the data",
+    "H-9": "ledge-1 crosses the tunnel from wall to wall under one-way.crossing; every other junction is open",
+    "I-9": "ledge-3 takes half the width and ends free where the bank turns into a slope, a way stays beside it; the rest is clean",
+    "J-8": "floor-6 ends open at x 1238 and its arrow goes level to the east; ledge-4 takes half the width with a way beside it",
+    "K-8": "ledge-t1541d crosses the way under one-way.east, the passage to 68/7 is open; the out-of-reach bank at (1370,987) is a low bank at the wall and rightly stays plain floor",
+    "J-9": "loop round the closed rock clean, no stray lines",
+    "K-9": "only the closed south end of the stub, clean",
+    "G-10": "ledge-7 and ledge-8 run inside ledge-5 and ledge-6 as the remark gives them, each from the wall to an open end; stairs, platform and tower join",
+    "H-10": "columns round and clear, pond with its thin edge, tunnels closed",
+    "G-11": "south-west wall of the great chamber closed, clean",
+    "H-11": "wall-7 and the tunnel to the end chamber clean, both mouths open"
+   },
+   "remarks": {
+    "cartographer:exit-roads-shorter": "followed: the four roads end open at x 922, x 942, x 1238 and y 806, with no bend and nothing drawn behind",
+    "cartographer:bank-upper-step": "followed: ledge-7 and ledge-8 run inside the lower ledges, from the wall to an open end; the heights show a step of about 1.5 to 2 yalms under them and a slope past their ends",
+    "decorator:exit-arrows-along-roads": "followed: each arrow starts about 4 px past its road's end and goes straight on; Halvung stands above its arrow and Wajaom Woodlands has its place at the three ways"
+   },
+   "summary": "The map is right and readable. The four roads past the exits run straight and end open with their arrows in line, and both banks beside the shrine have their upper step. Only a pale patch on the floor of the north round chamber is left, which is for compose and the editors."
   }
  ],
  "findings": [
@@ -245,6 +289,13 @@
      "at": "2026-12-28T21:48Z",
      "text": "Settled by the editors' rule of 2026-12-28 (L-06): where its head would be wider than the way, the red arrow is 65 % of its size. Changed by hand here. The light border lies under the lines since the repair of the finishing step, so walls and ledges keep their ink. one-way.hall keeps its size, since its head lies in the open hall.",
      "status": "fixed"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at all four arrows: the walls beside them keep their full ink, the ledge fades only where the arrow crosses it, as E-09 has it, and the three in the tunnels are smaller. one-way.hall keeps its size, with its head in the open hall."
     }
    ]
   },
@@ -412,6 +463,36 @@
    "title": "The pillars look heavier than on the other maps",
    "text": "The five pillars are drawn as rm-s-wall_built, sharp octagons with a thick line that nearly fills them. The same pillars on 68/5 and 68/7 are rm-s-wall: rounder, with a thin line and an open middle (W-01, closed outlines up to 16 px; Z-01). Right: the same outlines as rm-s-wall. Also in: G-10, H-11.",
    "status": "fixed"
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "G-7/d2",
+   "box": [
+    944,
+    864,
+    984,
+    900
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "A pale, square-edged patch on the floor of the north round chamber",
+   "text": "On the floor of the round chamber lies a lighter patch with straight edges and steps, about (944,864) to (984,900), as if a platform stood there. The drawing has one plain floor and the decor nothing at this place. The ground is level: about -8.7 yalms at the rim and -8.3 in the middle (handoff round-chambers). The height map has no value in the middle of the chamber, and three bits of root at about +5 yalms near (946,868), (963,871) and (979,882); the patch lies round these three, so the shading probably takes their height for the empty floor beside them. Right: one even tone from wall to wall (H-01, H-04), as in the south round chamber at (896,1088). Also in: H-7.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

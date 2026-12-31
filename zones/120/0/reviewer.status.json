@@ -165,6 +165,141 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #260",
+   "new_remarks": [
+    "cartographer:terrace-cliffs-unbroken",
+    "cartographer:crystal-chain-walls",
+    "decorator:garlaige-shelf-one-way",
+    "decorator:crystal-ridges-as-chains"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "72ec9fd06938e36d0954a0b46129d89b8fa0bf57",
+      "drawing.svg": "4bf74a4b215d29a0c9157dacfde046fabe034d38",
+      "labels.json": "43b397375036ecd37ba9283b1c6956b78d3411e6",
+      "map.svg": "5188649fd5ddf9baa95147256f8668f1883c6088"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The beaches end in straight darker edges"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "K-9/d3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The leader of Sauromugue Champaign [S] cuts through a fort and four more lines"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "01f338e5344c",
+      "cartographer:terrace-cliffs-unbroken": "b66be6a11589",
+      "decorator:crystal-ridges-as-chains": "1a6995c36d60",
+      "decorator:garlaige-shelf-one-way": "864a5be89db9"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "72ec9fd06938e36d0954a0b46129d89b8fa0bf57",
+      "drawing.svg": "4bf74a4b215d29a0c9157dacfde046fabe034d38",
+      "labels.json": "707f9aad49566c4127c4995bb9b7bac9a04b5dcd",
+      "map.svg": "4b1cb33189b8c7e1c9afe2a252e5638ef2b2aee4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The beaches end in straight darker edges"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "01f338e5344c",
+      "cartographer:terrace-cliffs-unbroken": "b66be6a11589",
+      "decorator:crystal-ridges-as-chains": "1a6995c36d60",
+      "decorator:garlaige-shelf-one-way": "864a5be89db9"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:terrace-cliffs-unbroken",
+     "cartographer:crystal-chain-walls",
+     "decorator:garlaige-shelf-one-way",
+     "decorator:crystal-ridges-as-chains"
+    ],
+    "remarks": {
+     "cartographer:terrace-cliffs-unbroken": "b66be6a11589",
+     "cartographer:crystal-chain-walls": "01f338e5344c",
+     "decorator:garlaige-shelf-one-way": "864a5be89db9",
+     "decorator:crystal-ridges-as-chains": "1a6995c36d60"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+      "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+      "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "9e29cc235a4e55cabde5bf5b7c0caecf0c5ad3b3",
+      "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+      "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+      "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+      "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+      "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+     },
+     "decorator": {
+      "decorator.feedback.json": "443a28e45d9310737e7591d5305b923528875cc8",
+      "drawing.svg": "4bf74a4b215d29a0c9157dacfde046fabe034d38",
+      "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+      "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+      "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+      "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+      "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -192,6 +327,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r2: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #260; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

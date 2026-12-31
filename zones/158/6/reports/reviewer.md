@@ -1,18 +1,22 @@
-# Review r0 after the second zone review, map 158/6, Upper Delkfutt's Tower
+# Review r0 for the regeneration ticket, map 158/6, Upper Delkfutt's Tower
 
-F006 is fixed: the ring has its step lines. F005 (low, for compose) is still open. No new finding. All 5 cells of this review were looked at.
+No new finding. The three remarks (hall-behind-exit, exit-lower-delkfutts, close-tower-outline) are followed. F005 is closed: the wall ends it was about went out with the hall. All 3 cells of this review were looked at.
 
-In my first review I let the note stand that the ring is a plain ramp, although it named the low rises. That was a miss: the data has 64 steps in each full turn.
+## Routes
+
+- From the exit to Lower Delkfutt's Tower (J-8) west through the doorway, along the corridor and its steps (I-8), into the ring of stairs round the shaft (H-8): open all the way, nothing raised.
+- From the ring (H-8) back east to the exit: the fading way, the arrow and the name make clear where it leads. Nothing raised.
+- Up the ring to the passage z4e6 (H-8): the picture shows no end there. The handoff way-up-passage settles it: the stairs go on, and a passage gets no label (E-04).
 
 ## What I am unsure of
 
-- **Square wall ends (F005).** W-10 has walls that end in the open taper, but lets both sides of an opening in a built wall keep their full width. The editors may need to say which holds where a map ends with the data.
-- **Spacing of the ring's step lines.** They are 3.3 px apart at the shaft and 8.9 px at the wall; F-08 asks for 4 to 6 px. Lines that fan out cannot keep to that along their whole length, so I accepted it.
-- **The other maps.** I cannot see 158/5 from here, so I could not compare its step lines with these.
-- **Hole or pit (H-8).** The shaft is filled as a hole (W-11), since floor people walk lies at its bottom. The curb round it is about 1.1 to 1.4 yalm high, over the 1.0 yalm climb, so people probably cannot drop in. Neither W-11 nor W-12 fits this case exactly.
-- **One tone for the whole climb.** Its eight turns lie over each other, so H-02 (shade by shade) cannot be shown on a single ring. I accepted the even shade.
+- **The exit itself.** The data has no zone line at the door _4e1. That it leads to Lower Delkfutt's Tower rests on Bev's remarks, which cite guides to the game. I could not check it from here.
+- **Pit or hole (H-8).** The shaft is now a pit. W-12 names this same tower as its example, so I accepted it. By the cartographer's measures the curb is mostly 0.9 to 1.6 yalm high, at a few spots 0.7 to 0.8, so by height alone people might get over it. Only a try in the game would tell.
+- **One tone for the whole climb.** The eight turns lie over each other, so H-02 (shade by shade) cannot be shown on one ring. I accepted the even shade, as before.
 
 ## Looked at and left
 
-- lint's 10 loose ends are the five corridors, which end open with the data (E-01, F-04). Its two stubs are the jambs of the doorway.
-- The drops listed are the same as before: the rock's shelves, the ceilings in the turn trims, the seam between two turns and the rock over the corridor's mouth.
+- The 18 drops with no line are all in the hall, which is no longer on this map. The 9 near a drawn line are the seam between two turns (handoff seam-north), the edge where the first way up is cut off in the data (first-way-up) and the rock over the corridor's mouth (tower-mouth-open).
+- lint's two stubs are the jambs of the doorway.
+- The label check reports the grid line at y 1088. The letters end about 5 px above it.
+- The game map's fork past x 1258 is left out: it is the start of the hall.

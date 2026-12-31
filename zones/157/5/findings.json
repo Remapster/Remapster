@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "157/5",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -38,6 +38,47 @@
     "I-10": "mirror of G-10, walls joined and treads turning with the bend; clean"
    },
    "summary": "A clear map that a player who knows the game map reads at once: all chambers, corridors and the three arms are there, every way is open, and the two stairways are easy to see. Three blemishes are left: a shadow on the wrong side of the spiral, the lowest treads of the north flight missing, and the top tread of the spiral a little short."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T07:40Z",
+   "reviewed": {
+    "decor.svg": "1ed868cebd634c38cca7acd57cb27e0d79529fbe",
+    "drawing.svg": "13f7b5b69272c479d01618113932d7034c4e4827",
+    "labels.json": "bba9623113753af83b7df976675903de053a5a4e",
+    "map.svg": "fce591d59423d7783c8d981d58d0ff83d47e5dcb"
+   },
+   "coverage": {
+    "F-6": "north-west chamber, west half: one round built wall, closed, floor plain; clean",
+    "G-6": "north-west chamber, east half: round wall whole; the face the brief lists here is the half pillars, left out rightly (W-07)",
+    "F-7": "both sides of the west corridor join the chamber and leave it open; clean",
+    "G-7": "chamber opens to the north corridor at its true width, corners meet; clean",
+    "H-6": "round north chamber with the hole people drop through: marked, filled to its line, no arrow, as W-11 has it; clean",
+    "H-7": "way north to the chamber and the corridor are open, corners meet; clean",
+    "I-6": "wall of the spiral chamber whole; the shadow on the higher side of wall-12 is still there (F001)",
+    "I-7": "stair-spiral-1 now starts on the line of the core and ends on the kerb (F002); corridor opens into the hall; F001 shows here too",
+    "J-6": "round wall whole, treads follow the curl of the game map; the free end of wall-12 at (1235,823) ends so on the game map; no dashes along the inner rim past it (new finding, E-03)",
+    "J-7": "treads run from the core to the kerb; ledge-13 ends free at the top step as on the game map; hall wall whole; F001 shows at the core",
+    "F-8": "west corridor opens into the south-west chamber, walls join; clean",
+    "G-8": "arm wall-3 closed, its water fills it to the line; green passes the check of W-12, as the data flags water there and the game map tints it, though the texture looks dry; chamber wall meets it",
+    "F-9": "arm wall-4 closed and filled, chamber wall ends on it on both sides; same doubt on dry or wet as G-8",
+    "G-9": "chamber opens to the way south at its true width, corners meet; clean",
+    "I-8": "west bay of the hall: round built wall, hall open through; clean",
+    "J-8": "east bay of the hall mirrors it, corners meet; clean",
+    "I-9": "hall opens to the way south, wall-15 and wall-16 whole; clean",
+    "J-9": "arm wall-10 closed and filled, hall wall ends on it on both sides; same doubt on dry or wet as G-8",
+    "G-10": "west flight round the bend: treads evenly spaced, from wall to wall, outer wall whole; clean",
+    "H-9": "the way to map 157/6 runs on 32 px and fades, open at its end; clean",
+    "H-10": "wall-17 closes the corridor from wall-15 to wall-16, floor on both sides, no gap; three new treads at the foot of the flight north reach both walls (F003); corridor west of it open",
+    "I-10": "east flight round the bend mirrors the west one, treads from wall to wall, corridor open up to wall-17; clean"
+   },
+   "remarks": {
+    "cartographer:south-corridor-barrier": "followed: wall-17 from (1062,1274) to (1066,1297), joined to both side walls, floor on both sides, no opening or symbol",
+    "decorator:top-tread-to-core": "followed: stair-spiral-1 runs from (1204,847) to (1214,890)",
+    "decorator:north-flight-foot": "followed: stair-north-11, -12 and -13 at y 1267, 1272 and 1276, wider toward the corners; the treads above are unchanged"
+   },
+   "summary": "The map is right in all 22 cells and reads at once. The three changes the feedback asked for are all there: the wall across the south corridor, the first tread of the spiral on the core, and the three treads at the foot of the flight north. Two low blemishes are left at the spiral: the shadow on its higher side, and no dashes to show how the stairs go on to map 157/4."
   }
  ],
  "findings": [
@@ -68,6 +109,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The soft shadow still lies on the chamber floor west and south of wall-12, at about 64 yalms, the higher side; the steps go down to 60. Nothing changed here in this run. It is for compose."
     }
    ]
   },
@@ -86,7 +134,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The top tread stops short of the core",
@@ -98,6 +146,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "stair-spiral-1 now runs from (1204, 847), on the line of the core, to (1214, 890) on the kerb, as decorator:top-tread-to-core asks. In the preview it touches the core like the treads after it.",
+     "changed": [
+      "stair-spiral-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "stair-spiral-1 starts on the line of the core at (1204,847) and ends on the kerb at (1214,890)."
     }
    ]
   },
@@ -116,7 +181,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The flight north begins too far up",
@@ -124,6 +189,56 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Three treads added below stair-north-1, at y 1267, 1272 and 1276, each from wall-14 to wall-15 and wider toward the corners, as decorator:north-flight-foot asks. The height map climbs from there. The treads above are unchanged.",
+     "changed": [
+      "stair-north-11",
+      "stair-north-12",
+      "stair-north-13"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Three treads at y 1267, 1272 and 1276 reach both walls. The height profile climbs from 72 yalms at about y 1276, so the flight now begins where the climb does."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "J-6/a4",
+   "box": [
+    1206,
+    810,
+    1238,
+    826
+   ],
+   "ids": [
+    "stair-spiral-19",
+    "wall-12"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "No dashes show how the spiral goes on",
+   "text": "The spiral stairs go on down to map 157/4, but past the last tread, stair-spiral-19, nothing shows which way. E-03 asks for dashes along the rim there. Right is one rm-s-trail arc on landmarks along the inner rim, about 60 degrees on from the inner end of the last tread, at about (1227,816), counterclockwise round the core's middle at (1217,832), to about (1209,815). It keeps clear of the S-shaped part of wall-12, so end it sooner if it would touch. None is needed along the outer rim, where wall-11 stands. The treads and wall-12 stay as they are, and no line goes across the stairs.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",

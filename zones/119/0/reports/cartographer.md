@@ -1,18 +1,16 @@
 # Meriphataud Mountains, regeneration run, round r0
 
 **Remarks**
-- road-banks-whole: done. The 16 short pieces are gone. `ledge-30` to `ledge-51` follow the upper edge on both sides of the road on the seven stretches, measured in the height map every 2 px. It shows faces of mostly 6 to 9 yalms there, as the remark says. The ends of the stretches and the four rock bridges are open, 8 to 11 px wide.
-- crystal-chain-walls: done, with other ids. mg refuses `chain-wall-1`, so the walls are `wall-301` to `wall-304`. Where a line already ran on the middle of the ridge (`ledge-tea00a` from x 626, `ledge-t27b09` to x 1262) it is that wall, and the new wall joins it.
-
-**Moved**
-- The top of the rock at x 1294 to 1320 went up by 3 px, with the floor's edge, onto the middle of the ridge. Otherwise two lines would run 3 px apart there.
+- road-rock-bridges-edges (new): done, with the points of the remark. Each of the four rock bridges has two solid edges across the road and two faint lines on `walls-hidden` for the road's sides below: `ledge-52` to `ledge-67`, in the group `road-banks`. The way over each bridge from north to south is open. The height map shows the drop at each edge, and the 3D view from the road shows it running on under all four.
+- road-banks-whole: done in the last run, unchanged. The banks end on the points where the bridge edges begin.
+- crystal-chain-walls: done in the last run, unchanged. The walls are `wall-301` to `wall-304`, as mg refuses `chain-wall-1`.
 
 **Left as it was**
-- All the rest of the drawing: outer cliff, rock islands, canyon steps, exits, the outpost's house.
-- The two ledges under the Spine's middle, x 671 to 765 and x 1092 to 1226. The remark wants no wall of the ridge there; these are real cliffs, and F001 placed them there.
+- All the rest of the drawing. No line was moved or taken out in this run.
+- The floor: the bridges have no floor piece of their own, as the remark says that their floor stays.
 
 **Unsure**
-- The stretch at (819, 950): its two lines run on 11 to 14 px past the last point of the remark, so that they end under the bone. If the landmark is drawn narrower, their ends show.
-- At the ends of the stretches the bank falls to 2 or 3 yalms. Some lines stop there a few px before the bank is gone, so that the two ends do not close the road.
-- The soft shadow north of `wall-303` is right: at x 1345 to 1380 the ground south of the ridge is 6 to 7 yalms higher.
-- The four rock bridges have no line along their own sides, where they stand about 12 yalms above the road. The remark wants the crossings open and names no such lines; the tool that lists drops names these places.
+- `svgq reach` calls the road between the bridges at (685, 750) and (846, 687) an island, since it does not follow the road under a bridge. The handoff marks it as meant (road-rock-bridges).
+- At the usual size a bridge is only 8 to 10 px long, so its two edges can look like bars across the road. A road the decorator draws on under the bridges would help.
+- In the height map some edges lie 1 to 2 px beside the drawn line, such as the west edge at (842, 687). The points of the remark were kept.
+- From the last run: the two lines at (819, 950) end under Drogaroga's Spine, and show if the landmark is drawn narrower.

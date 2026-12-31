@@ -53,12 +53,46 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "193e7bc62220c3a241a993f662de6d6334dde2cd",
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "193e7bc62220c3a241a993f662de6d6334dde2cd",
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "stairs-to-draw",
-   "text": "Three spiral stairs are left as plain floor. North-west and south-west: the flight starts at the east end of the curved ledge at 16 yalms and goes down clockwise (north) or anticlockwise (south) to 12 yalms at x=704. It goes on down round the west, on 184/1, and passes under the curved edge of the upper floor. South-east: the flight starts in the east of the ring at y=1216, at 16 yalms, and climbs anticlockwise over north (20) and west (24) to 28 yalms at x=1216 in the south, where this map ends it. The south-east quarter of the ring (x 1216 to 1270, y 1219 to 1270) is plain main floor at 16 yalms: no stair lines there. The treads show players which ring is a stair.",
    "applies_to": {
     "box": [
      1162,
@@ -67,17 +101,17 @@
      1270
     ]
    },
+   "id": "stairs-to-draw",
+   "text": "Three spiral stairs are left as plain floor. North-west and south-west: the flight starts at the east end of the curved ledge at 16 yalms and goes down clockwise (north) or anticlockwise (south) to 12 yalms at x=704. It goes on down round the west, on 184/1, and passes under the curved edge of the upper floor. South-east: the flight starts in the east of the ring at y=1216, at 16 yalms, and climbs anticlockwise over north (20) and west (24) to 28 yalms at x=1216 in the south. There the flight goes on to 184/3 and stays open, with no line across (stairs-up-open). The south-east quarter of the ring (x 1216 to 1270, y 1219 to 1270) is plain main floor at 16 yalms: no stair lines there. The treads show players which ring is a stair.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "stairs-down-ring",
-   "text": "The west quarter of both stairs down (floor-3, floor-4) is floor of 184/1, drawn here as far as the game map draws it. It is on floor-L0 and not in context on purpose: in context compose fades it and the ring's outer wall half way round. It has no open end, as it goes under the edge of the upper floor. South-west box: 650, 1162 to 704, 1216.",
    "applies_to": {
     "box": [
      650,
@@ -86,6 +120,8 @@
      886
     ]
    },
+   "id": "stairs-down-ring",
+   "text": "The west quarter of both stairs down (floor-3, floor-4) is floor of 184/1, drawn here as far as the game map draws it. It is on floor-L0 and not in context on purpose: in context compose fades it and the ring's outer wall half way round. It has no open end, as it goes under the edge of the upper floor. South-west box: 650, 1162 to 704, 1216.",
    "for": [
     "decorator",
     "reviewer"
@@ -95,8 +131,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stair-over-way",
-   "text": "The line across the mouth of the west corridor (ledge-3) is the edge of the stair, about 26 yalms high, over the corridor at 16. People walk under it from the south room to the south-east quarter of the ring and the east corridor. No dashes lie under the stair: the walls of the room below run under the stair's own edge, and between them the room is open.",
    "applies_to": {
     "box": [
      1176,
@@ -105,6 +139,8 @@
      1272
     ]
    },
+   "id": "stair-over-way",
+   "text": "The line across the mouth of the west corridor (ledge-3) is the edge of the stair, about 26 yalms high, over the corridor at 16. People walk under it from the south room to the south-east quarter of the ring and the east corridor. No dashes lie under the stair: the walls of the room below run under the stair's own edge, and between them the room is open.",
    "for": [
     "decorator",
     "reviewer"
@@ -114,8 +150,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stair-top",
-   "text": "The line at x=1216, y 1235 to 1270 (part of ledge-t43ae3), is the end of the upper flight, 12 yalms over the floor east of it. It closes no way: people walk through below it, and the flight goes on above, on 184/3, which draws the rest. Without the line the stair seems to come back to the floor it starts from (F001).",
    "applies_to": {
     "box": [
      1210,
@@ -124,17 +158,36 @@
      1272
     ]
    },
+   "id": "stair-top-open",
+   "text": "The upper end of the south-east stair, at x=1216 from y 1235 to 1270, has no line across: the editors' remark stairs-up-open asks for that, and it goes before F001. The inner rim (ledge-t43ae3) ends free at (1216,1235) on purpose. The end lies 12 yalms over the floor east of it, and people walk through below it from the west corridor to the east one. For the decorator: dashes along the inner rim, on from (1216,1235), show that the steps go on to 184/3. The outer ring has a wall there and needs none. compose draws this free end square, as it does the other end at (1235,1221) (F007).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "third-floor-left-out",
-   "text": "The ring of floor at 31.6 yalms over the south room and the patch over the south-east stair belong to 184/3 and are not drawn, as the surveyor suggested.",
+   "applies_to": {
+    "box": [
+     1004,
+     1200,
+     1044,
+     1230
+    ]
+   },
+   "id": "corridor-barrier",
+   "text": "The line across the south corridor at y=1215 (wall-5) is a wall with a lattice on top that nobody gets through, from either side, as the remark south-corridor-barrier says. The game map leaves it out, and the surveyor's note lattice, which asks for no wall there, no longer holds. No opening and no door symbol. The floor goes on on both sides: people reach the south room by the corridor from the south-east stair.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      964,
@@ -143,6 +196,8 @@
      1336
     ]
    },
+   "id": "third-floor-left-out",
+   "text": "The ring of floor at 31.6 yalms over the south room and the patch over the south-east stair belong to 184/3 and are not drawn, as the surveyor suggested.",
    "for": [
     "decorator",
     "reviewer"
@@ -152,8 +207,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stair-eyes",
-   "text": "The small circles in the middle of both stairs down are openings behind a rim about 1.5 yalms high. The floor seen in them belongs to 184/1. As the rim cannot be stepped over, they are neither floor nor marked as a hole. The same circle on the south-east stair is floor of this map.",
    "applies_to": {
     "box": [
      684,
@@ -162,17 +215,17 @@
      852
     ]
    },
+   "id": "stair-eyes",
+   "text": "The small circles in the middle of both stairs down (wall-3, and wall-4 at 704,1216) are open shafts over floor of 184/1, behind a rim about 1.5 yalms high that keeps people out. They are marked as pits (W-12, F008), and compose fills them brown: nothing to draw in them, and no red arrow. The same circle on the south-east stair is floor of this map.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "plain-walls",
-   "text": "The bulges along the corridor and room walls are left out on purpose, so many traced lines are moved by up to about 6 px. The two corridors at the corner do not join: the band between them is wall, drawn as wide as on the game map, a little wider than in the data.",
    "applies_to": {
     "box": [
      996,
@@ -181,6 +234,8 @@
      796
     ]
    },
+   "id": "plain-walls",
+   "text": "The bulges along the corridor and room walls are left out on purpose, so many traced lines are moved by up to about 6 px. The two corridors at the corner do not join: the band between them is wall, drawn as wide as on the game map, a little wider than in the data.",
    "for": [
     "reviewer"
    ],
@@ -189,8 +244,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "game-map-differences",
-   "text": "The block in the central hall has its true size from the data, larger than the square of the game map. The scalloped outline of the tower round the whole game map has no geometry and is not drawn. The round east room has a small hole down to 184/1, which the game map leaves out.",
    "applies_to": {
     "box": [
      960,
@@ -199,6 +252,8 @@
      1088
     ]
    },
+   "id": "game-map-differences",
+   "text": "The block in the central hall has its true size from the data, larger than the square of the game map. The scalloped outline of the tower round the whole game map has no geometry and is not drawn. The round east room has a small hole down to 184/1, which the game map leaves out.",
    "for": [
     "decorator",
     "reviewer"
@@ -208,8 +263,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "two-parts",
-   "text": "The south-west rooms do not join the rest of this map: people reach them by the stairs from 184/1.",
    "applies_to": {
     "box": [
      584,
@@ -218,6 +271,8 @@
      1400
     ]
    },
+   "id": "two-parts",
+   "text": "The south-west rooms do not join the rest of this map: people reach them by the stairs from 184/1.",
    "for": [
     "decorator",
     "reviewer"
@@ -271,6 +326,38 @@
    },
    "outputs": {
     "drawing.svg": "28206b96627359a953c09dab45b259e6acd72491"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "193e7bc62220c3a241a993f662de6d6334dde2cd",
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   },
+   "outputs": {
+    "drawing.svg": "a80c25406cea501675475a4e3480a7f7067539e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "193e7bc62220c3a241a993f662de6d6334dde2cd",
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   },
+   "outputs": {
+    "drawing.svg": "627265fd92d2865d56a06104a21c94c8b574f24b"
    }
   }
  ]

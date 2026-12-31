@@ -1989,7 +1989,7 @@ function remarkKey(k) {                                  // -> whether the key w
 // attributes, in px of the map; compose decides how they look in the end. What can be edited by nodes is read into pieces, each
 // {c: M L C Q A or Z, p: its end, a, b: its handles, r: the numbers of an arc}, and written back. `tab.nodes` is the id of the shape
 // whose nodes show, `tab.node` the number of the chosen one.
-const LAYERS = ['water', 'stairs', 'landmarks', 'decorations'], ATTRS = new Set(['class', 'd', 'points', 'x', 'y', 'width', 'height', 'rx', 'ry', 'cx', 'cy', 'r', 'x1', 'y1', 'x2', 'y2', 'transform', 'href', 'fill-rule']);
+const LAYERS = ['water', 'stairs', 'landmarks', 'decorations'], ATTRS = new Set(['class', 'd', 'points', 'x', 'y', 'width', 'height', 'rx', 'ry', 'cx', 'cy', 'r', 'x1', 'y1', 'x2', 'y2', 'transform', 'href', 'fill', 'fill-rule']);
 const shaping = t => t?.mode === 'shapes';
 const itemsOf = state => state.decor?.items || [], item = (t, id, state = t.state) => itemsOf(state).find(i => i.id === id);
 const setItems = (state, items, more) => ({ ...state, decor: { ...state.decor, ...more, items } });

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -51,12 +51,34 @@
     "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
     "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "61576dae0c3c38bdad7ef18b048934aa45971ceb",
+    "drawing.svg": "5beef943a3bdafd94b5ee739633c8fb2c7a2e03f",
+    "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "one-way-size",
-   "text": "The two red arrows have the stencil's own size, 112 px long with a head about 29 px wide, in tunnels only 10 to 14 px wide. So each head lies over the tunnel walls on both sides, and the bowed shaft over parts of the wall on its east side (F001). They point straight south, along the tunnels, so that tail and tip stay on the floor; square to the ledges (southeast and southwest) both ends would lie on rock.",
    "applies_to": {
     "box": [
      974,
@@ -65,19 +87,21 @@
      990
     ]
    },
+   "id": "one-way-size",
+   "text": "The two red arrows are at 0.55 of the stencil's size and turned square to their ledges, as the remark arrows-across-ledge asks: one-way.west crosses ledge-1 at (992, 927) to the south-east, one-way.east crosses ledge-2 at (1118, 925) to the south-west. Tails lie on the upper floor, whole heads on the lower one. The red shapes keep at least 2 px from every wall line. This replaces what stood here on arrows in full size that point south.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-labels-no-water",
-   "text": "labels.json is empty on purpose: the game map prints no name but the title, and the brief has no exits. There is no water. No stairs are drawn: the slopes show no lines across the climb in the texture map, so they are ramps.",
    "applies_to": {
     "sub_area": "caves"
    },
+   "id": "no-labels-no-water",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, and the brief has no exits. There is no water. No stairs are drawn: the slopes show no lines across the climb in the texture map, so they are ramps.",
    "for": [
     "reviewer"
    ],
@@ -86,8 +110,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "round-chamber-ornament",
-   "text": "The round chamber has a standing white and gold ornament on a low mound at about (623, 1263), with posts and plants round it. The game map does not show this chamber, and no file here names the ornament, so it is not drawn.",
    "applies_to": {
     "box": [
      608,
@@ -96,6 +118,8 @@
      1276
     ]
    },
+   "id": "round-chamber-ornament",
+   "text": "The round chamber has a standing white and gold ornament on a low mound at about (623, 1263), with posts and plants round it. The game map does not show this chamber, and no file here names the ornament, so it is not drawn.",
    "for": [
     "reviewer"
    ],
@@ -136,6 +160,42 @@
    },
    "outputs": {
     "decor.svg": "13cf9deac2ef3fc4f95aee1f7d5dd73dd856b81a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "61576dae0c3c38bdad7ef18b048934aa45971ceb",
+    "drawing.svg": "93380ae2145c0c68742fd77eda1a8f3b0cfc689f",
+    "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   },
+   "outputs": {
+    "decor.svg": "bc4304633fde763ae52f3d7f8cc668667a74a70d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "61576dae0c3c38bdad7ef18b048934aa45971ceb",
+    "drawing.svg": "5beef943a3bdafd94b5ee739633c8fb2c7a2e03f",
+    "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   },
+   "outputs": {
+    "decor.svg": "9ec1247bb8a6d8ad0442c1baba9ecf02542c6ea3",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "647ac482628e6693e95181b634c64a44cf4c4604",
+    "edges.geojson": "dff64e970917fba92f002db5ccfedbd42413dbe4",
+    "features.geojson": "e18700ed8bfd9400f36b562d4e366b2c0f6b9642",
+    "frame.json": "a221e6c7e7fa078456e3a7e08e1638b9d7e9c234",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "af95cfc685bc78cd07fc00da0bbe8e5fa8de8fd4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "island-by-necropolis",
-   "text": "The island at J-11 stands in the sea and is reached only through The Eldieme Necropolis. svgq reach calls its exit cut off from the others: that is so in the game.",
    "applies_to": {
     "box": [
      1184,
@@ -50,7 +66,9 @@
      1470
     ]
    },
+   "id": "island-by-necropolis",
    "meant": true,
+   "text": "The island at J-11 stands in the sea and is reached only through The Eldieme Necropolis. svgq reach calls its exit cut off from the others: that is so in the game.",
    "for": [
     "decorator",
     "reviewer"
@@ -60,19 +78,56 @@
    "at": "2026-12-27"
   },
   {
-   "id": "burrows-dashed",
-   "text": "Under each of the fifteen mounds lies a burrow, drawn as a covered way with dashed sides (E-08). Its narrow passage comes out at the foot of the mound, with an open mouth: that is where people go in. The passages are drawn about 7 px wide, the data has 4. The seven large burrows are also open at the other, wider end, where the exit to The Eldieme Necropolis is. The game map draws none of them. No floor-L1 piece is drawn for the mounds: they are the same ground as the downs around them. No floor is drawn past these exits, as it would lie on the open downs.",
+   "id": "mounds-open-floor",
+   "text": "By the remark burrows-taken-out the fifteen mounds are open floor now: no dashed burrows, no arches, nothing drawn in their place. Each gets its hill and door from the decorator. Measured from the heights and the burrows, in px: middle (544, 832), way in (564, 852), opens south-east, exit z2xm; middle (720, 688), way in (748, 660), opens north-east, exit z2x8; middle (800, 832), way in (780, 852), opens south-west; middle (672, 992), way in (652, 1012), opens south-west; middle (912, 848), way in (884, 820), opens north-west, exit z2xa; middle (928, 928), way in (908, 908), opens north-west; middle (896, 1024), way in (876, 1044), opens south-west, exit z2xg; middle (992, 960), way in (1012, 940), opens north-east, exit z2xe; middle (1024, 1024), way in (1004, 1044), opens south-west; middle (1056, 992), way in (1076, 1012), opens south-east; middle (1072, 720), way in (1100, 748), opens south-east; middle (1136, 848), way in (1164, 820), opens north-east, exit z2xc; middle (1152, 1120), way in (1172, 1140), opens south-east; middle (1248, 992), way in (1268, 972), opens north-east; middle (1200, 1264), way in (1228, 1292), opens south-east, exit z2xi. Each burrow has only this one way in. The seven exits lie at the far, closed end, but people go in at the door, so the names and arrows of these exits belong to the door. Hill and door stay clear of the ruins and ledges beside them. Where your own feedback lists another place, that counts.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "cave-k7",
-   "text": "The cave in the cliff at K-7 is drawn as a covered way, closed at its end. The data names no exit there and I do not know where it leads.",
+   "id": "plateau-one-way",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     480,
+     540,
+     830,
+     795
+    ]
+   },
+   "text": "By the remark plateau-ledge-whole the edge of the north-west plateau (ledge-t40f9c) runs whole from rock wall to rock wall. People can drop down it anywhere and never get up, so it needs a red arrow pointing down across it (E-09), for instance at (746, 750), pointing south. The exits z2x6 (Beaucedine Glacier) and z2x8 (The Eldieme Necropolis) lie on the plateau. svgq reach calls them cut off from the others: that is so in the game, people come up only through those two zones.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "terrace-gaps-closed",
+   "applies_to": {
+    "box": [
+     680,
+     584,
+     890,
+     916
+    ]
+   },
+   "text": "Four more ledge gaps are closed by W-05: in ledge-tffff2 at (715, 621), in ledge-t2d929 at (846, 725), in ledge-ta2d24 at (846, 852) and (779, 909). The heights there are those of the gaps tried out for plateau-ledge-whole, almost number for number, with a sharp edge. Nobody has tried these four in the game. The ledges now run on to where the ground gets smooth. The terrace of ledge-t2d929 and ledge-ta2d24 has its way up between (846, 758) and (847, 809), where the road runs, and round the west end at (744, 910); that of ledge-tffff2 is open north of (751, 586) and west of (682, 622).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      1345,
@@ -81,6 +136,8 @@
      920
     ]
    },
+   "id": "cave-k7",
+   "text": "The cave in the cliff at K-7 is drawn as a covered way, closed at its end. The data names no exit there and I do not know where it leads.",
    "for": [
     "decorator",
     "reviewer"
@@ -90,8 +147,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "bridges-wider",
-   "text": "Both bridges are laid floor with straight sides, pieces of their own (floor-26, floor-27), drawn about 10 px wide, wider than the data (about 4 px), as the game map does, so that they read. They follow the data's direction: the bridge to Rolanberry Fields leans west, where the game map draws it straight south. The curved piece and the second span past the Artisan Bridge are left out.",
    "applies_to": {
     "box": [
      1440,
@@ -100,6 +155,8 @@
      1545
     ]
    },
+   "id": "bridges-wider",
+   "text": "Both bridges are laid floor with straight sides, pieces of their own (floor-26, floor-27), drawn about 10 px wide, wider than the data (about 4 px), as the game map does, so that they read. They follow the data's direction: the bridge to Rolanberry Fields leans west, where the game map draws it straight south. The curved piece and the second span past the Artisan Bridge are left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -109,8 +166,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ruins-single-lines",
-   "text": "The ruined walls on the downs are one straight line each. The game map leaves them out; they are many and change how people walk (W-08). At K-8 and K-9 two of them cross the way to a bridge: the gap in each is the arch or arcade people walk through.",
    "applies_to": {
     "box": [
      730,
@@ -119,6 +174,8 @@
      1200
     ]
    },
+   "id": "ruins-single-lines",
+   "text": "The ruined walls on the downs are one straight line each. The game map leaves them out; they are many and change how people walk (W-08). At K-8 and K-9 two of them cross the way to a bridge: the gap in each is the arch or arcade people walk through.",
    "for": [
     "decorator",
     "reviewer"
@@ -128,8 +185,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "coast-from-game-map",
-   "text": "The coast away from the walked floor, north of (1257, 692), west of (1036, 1260) and at the south-east tip, has no data and is taken from the game map. Near the floor it follows the data, so the land south of J-10 reaches further south than on the game map. Water lies east and south of these lines.",
    "applies_to": {
     "box": [
      430,
@@ -138,6 +193,8 @@
      1955
     ]
    },
+   "id": "coast-from-game-map",
+   "text": "The coast away from the walked floor, north of (1257, 692), west of (1036, 1260) and at the south-east tip, has no data and is taken from the game map. Near the floor it follows the data, so the land south of J-10 reaches further south than on the game map. Water lies east and south of these lines.",
    "for": [
     "decorator",
     "reviewer"
@@ -147,8 +204,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "jugner-end",
-   "text": "Past the exit to Jugner Forest the way ends open at x 699, as on the game map. The data has a closed valley further south that nobody walks to; it is left out.",
    "applies_to": {
     "box": [
      690,
@@ -157,6 +212,8 @@
      1280
     ]
    },
+   "id": "jugner-end",
+   "text": "Past the exit to Jugner Forest the way ends open at x 699, as on the game map. The data has a closed valley further south that nobody walks to; it is left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -167,13 +224,13 @@
   },
   {
    "id": "landmarks-left",
-   "text": "Left for landmarks: the Aged Arbor, a big dead tree at (576, 668); the small stone rings on some mounds; the pale rock band across I-10 and J-10, drawn as two closed outlines with a low ridge in the gap; the square gatehouses at both bridge heads, (1540, 1094) and (1473, 1293).",
+   "text": "Left for landmarks: the Aged Arbor, a big dead tree at (576, 668); the pale rock band across I-10 and J-10, drawn as two closed outlines with a low ridge in the gap; the square gatehouses at both bridge heads, (1540, 1094) and (1473, 1293).",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -205,6 +262,22 @@
    },
    "outputs": {
     "drawing.svg": "39bb955001a404c8a487e179d195f5c972fb76c5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "647ac482628e6693e95181b634c64a44cf4c4604",
+    "edges.geojson": "dff64e970917fba92f002db5ccfedbd42413dbe4",
+    "features.geojson": "e18700ed8bfd9400f36b562d4e366b2c0f6b9642",
+    "frame.json": "a221e6c7e7fa078456e3a7e08e1638b9d7e9c234",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "af95cfc685bc78cd07fc00da0bbe8e5fa8de8fd4"
+   },
+   "outputs": {
+    "drawing.svg": "80c86a0b631bf105360fa668f4bf9a88cdf09078"
    }
   }
  ]

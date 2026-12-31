@@ -1,15 +1,23 @@
 # Dynamis - Valkurm (39/0), decorator, round r0
 
-No remarks and no findings were open. The decor and the labels are unchanged in this run; only the handoff and this report are new.
+## Remarks
+- l6-north-boat: done. The northern of the three wrecked boats at L-6 is taken out. The western and the eastern one stay as they were, in front of the new wall.
 
-## Checked against the game map and the texture
-- L-6 and M-10: the three wrecked boats each, drawn in the last run, still fit the walls, and the gap between them stays open.
-- G-9: the road ends at the shut gate. Nothing of the decor lies behind it, where the floor is now left out.
-- B-8, K-5 and L-11: the exits are gone, and there are no exit labels or arrows.
-- Sea, palms, roads, dunes, outpost and the four labels: as on the original.
+No findings were open.
+
+## Also changed
+- The empty group of the B-8 tunnel is taken out of decor.svg, as the drawing no longer has it. Nothing was drawn in it.
+- The handoff no longer speaks of open gaps between the boats, or of the tunnel at B-8.
+
+The labels and all other decor are unchanged.
+
+## Checked in the preview
+- L-6, M-10 and B-8, beside the texture: nothing of the decor lies behind the new walls.
+- The whole map beside the game map. The game map still shows the ways that are closed here, at L-6, G-9 and M-10.
 
 ## Unsure
-- Sea of Zafmlug: the grid line y=1600 touches the foot of "OF". The position is the original's, so I left it.
+- L-6: the outlines of the two boats touch the side walls. I left them, as the remark keeps both and they close the way there.
 - The boats are 1 to 3 px larger than in the data. At true size their outlines close up into spots.
+- Sea of Zafmlug: the label check reports the grid line y=1600, at the foot of "OF". The position is the original's, so I left it.
 - This zone's own game map prints no place names. The four names come from the original's game map.
 - The checks list two things that the original has too, left alone: the outpost's fill lies on its own wall, and the Outpost leader ends on the outpost, which is not floor.

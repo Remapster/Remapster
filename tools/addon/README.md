@@ -61,6 +61,7 @@ The markers and exits are in `zones/<zone>/`, each with its place in the world a
 
 **Exits**
 - Every label with a `link` is an exit. It replaces the nearest placed zone icon to the same zone, and others within 250 px that lead to the same map, since mapgen gives neighbouring exits one label.
+- Where many ways lead into one zone, the map has a number at each in place of the name (mapgen's SPEC 57). The number is then the exit, with the zone and the place that `generated` in `signs.json` has for it, whatever an editor moved. The names in the box of the signs are plain names, no exits.
 - A label also replaces the icon of a ferry to its zone. An icon beside a label to the same zone is thus always another way there, such as a cavernous maw; the build lists them.
 - All other markers that lead somewhere are exits with an icon (`kind`). Those of the ordinary ways (`zone`, `map_*`, `drop_*`, `land_*`) and the reward chests of Apollyon have no entry in the index's `kinds`; the map has an icon of its own for them. One that is more than a grid cell (32 units) from the drawn floor is left out and listed: an icon may stand at the end of a passage, but not on empty paper.
 - The target map is `map` in the exit's `to`. Without one, it is the only map of the target zone, or the only one with a way back. An exit to an `old_floor` has no target map.

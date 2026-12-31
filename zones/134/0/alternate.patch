@@ -1,7 +1,7 @@
 alternate 134/0 of 111/0, layout 1
-drawing.svg   from 248b5cd01f4679e6e577760f417f4358c8bbb29f gives e20e8b2a4109d66600510030a5420c0f1d308b75
-decor.svg     from 1c75adba11a77ffe6b04be13d76479fe071cc1a7 gives 85dba6d7f499b5e970ff81b1a268053432c04ddb
-labels.json   from 4673f864f849bbacb6e6f31c35fa4be909b6b8e3
+drawing.svg   from b75d452774474e229ab72633400d5b6b0422aed2 gives d10721fdbc5ea7be43b15ce2a60105c26703b356
+decor.svg     from 81c8d3fcad41d401fb3385d7b133568901e0bebe gives 05fb86ffdb2d5231d068adc7528bb736596dff6d
+labels.json   from b7f41f7cb176440cbdd1ed25428f9487f4f9a04d
 --- 111/0/drawing.svg
 +++ 134/0/drawing.svg
 @@ -16,9 +16,7 @@ <style id="rm-tokens">
@@ -312,116 +312,20 @@ labels.json   from 4673f864f849bbacb6e6f31c35fa4be909b6b8e3
  </g>
  <g id="coast" data-name="Coast">
  <path id="wall-6" data-layer="walls" class="rm-s-wall" d="
-@@ -2205,13 +2032,14 @@ <path id="floor-11" data-layer="interiors" class="rm-s-room" data-sub-area="towe
+@@ -2169,4 +1996,16 @@ <path id="wall-7" data-layer="walls" class="rm-s-wall" d="
+ L1446,1456
  "/>
- <path id="floor-12" data-layer="floor-L0" class="rm-f-paper" d="
- M755,903
--L755,895
--L749,895
-+L755,897
-+L749,897
- L749,903
- Z
- "/>
--<path id="wall-8" data-layer="walls" class="rm-s-trail" d="M755,903 L755,895"/>
--<path id="wall-9" data-layer="walls" class="rm-s-trail" d="M749,903 L749,895"/>
-+<path id="wall-8" data-layer="walls" class="rm-s-trail" d="M755,903 L755,897"/>
-+<path id="wall-9" data-layer="walls" class="rm-s-trail" d="M749,903 L749,897"/>
-+<path id="wall-30" data-layer="walls" class="rm-s-wall_built" d="M749,897 L755,897"/>
  </g>
- <g id="tower-north" data-name="Tower north">
- <path id="floor-13" data-layer="floor-L0" class="rm-f-floor_built" d="
-@@ -2249,13 +2077,14 @@ <path id="floor-14" data-layer="interiors" class="rm-s-room" data-sub-area="towe
- "/>
- <path id="floor-15" data-layer="floor-L0" class="rm-f-paper" d="
- M1107,903
--L1107,895
--L1101,895
-+L1107,897
-+L1101,897
- L1101,903
- Z
- "/>
--<path id="wall-10" data-layer="walls" class="rm-s-trail" d="M1107,903 L1107,895"/>
--<path id="wall-11" data-layer="walls" class="rm-s-trail" d="M1101,903 L1101,895"/>
-+<path id="wall-10" data-layer="walls" class="rm-s-trail" d="M1107,903 L1107,897"/>
-+<path id="wall-11" data-layer="walls" class="rm-s-trail" d="M1101,903 L1101,897"/>
-+<path id="wall-31" data-layer="walls" class="rm-s-wall_built" d="M1101,897 L1107,897"/>
- </g>
- <g id="tower-middle" data-name="Tower middle">
- <path id="floor-16" data-layer="floor-L0" class="rm-f-floor_built" d="
-@@ -2293,13 +2122,14 @@ <path id="floor-17" data-layer="interiors" class="rm-s-room" data-sub-area="towe
- "/>
- <path id="floor-18" data-layer="floor-L0" class="rm-f-paper" d="
- M1011,1063
--L1011,1055
--L1005,1055
-+L1011,1057
-+L1005,1057
- L1005,1063
- Z
- "/>
--<path id="wall-12" data-layer="walls" class="rm-s-trail" d="M1011,1063 L1011,1055"/>
--<path id="wall-13" data-layer="walls" class="rm-s-trail" d="M1005,1063 L1005,1055"/>
-+<path id="wall-12" data-layer="walls" class="rm-s-trail" d="M1011,1063 L1011,1057"/>
-+<path id="wall-13" data-layer="walls" class="rm-s-trail" d="M1005,1063 L1005,1057"/>
-+<path id="wall-32" data-layer="walls" class="rm-s-wall_built" d="M1005,1057 L1011,1057"/>
- </g>
- <g id="tower-southwest" data-name="Tower southwest">
- <path id="floor-19" data-layer="floor-L0" class="rm-f-floor_built" d="
-@@ -2337,13 +2167,14 @@ <path id="floor-20" data-layer="interiors" class="rm-s-room" data-sub-area="towe
- "/>
- <path id="floor-21" data-layer="floor-L0" class="rm-f-paper" d="
- M871,1197
--L863,1197
--L863,1203
-+L865,1197
-+L865,1203
- L871,1203
- Z
- "/>
--<path id="wall-14" data-layer="walls" class="rm-s-trail" d="M871,1197 L863,1197"/>
--<path id="wall-15" data-layer="walls" class="rm-s-trail" d="M871,1203 L863,1203"/>
-+<path id="wall-14" data-layer="walls" class="rm-s-trail" d="M871,1197 L865,1197"/>
-+<path id="wall-15" data-layer="walls" class="rm-s-trail" d="M871,1203 L865,1203"/>
-+<path id="wall-33" data-layer="walls" class="rm-s-wall_built" d="M865,1197 L865,1203"/>
- </g>
- <g id="tower-east" data-name="Tower east">
- <path id="floor-22" data-layer="floor-L0" class="rm-f-floor_built" d="
-@@ -2381,13 +2212,14 @@ <path id="floor-23" data-layer="interiors" class="rm-s-room" data-sub-area="towe
- "/>
- <path id="floor-24" data-layer="floor-L0" class="rm-f-paper" d="
- M1223,1037
--L1215,1037
--L1215,1043
-+L1217,1037
-+L1217,1043
- L1223,1043
- Z
- "/>
--<path id="wall-16" data-layer="walls" class="rm-s-trail" d="M1223,1037 L1215,1037"/>
--<path id="wall-17" data-layer="walls" class="rm-s-trail" d="M1223,1043 L1215,1043"/>
-+<path id="wall-16" data-layer="walls" class="rm-s-trail" d="M1223,1037 L1217,1037"/>
-+<path id="wall-17" data-layer="walls" class="rm-s-trail" d="M1223,1043 L1217,1043"/>
-+<path id="wall-34" data-layer="walls" class="rm-s-wall_built" d="M1217,1037 L1217,1043"/>
- </g>
- <g id="tower-south" data-name="Tower south">
- <path id="floor-25" data-layer="floor-L0" class="rm-f-floor_built" d="
-@@ -2425,12 +2257,13 @@ <path id="floor-26" data-layer="interiors" class="rm-s-room" data-sub-area="towe
- "/>
- <path id="floor-27" data-layer="floor-L0" class="rm-f-paper" d="
- M1069,1305
--L1069,1313
--L1075,1313
-+L1069,1311
-+L1075,1311
- L1075,1305
- Z
- "/>
--<path id="wall-18" data-layer="walls" class="rm-s-trail" d="M1069,1305 L1069,1313"/>
--<path id="wall-19" data-layer="walls" class="rm-s-trail" d="M1075,1305 L1075,1313"/>
-+<path id="wall-18" data-layer="walls" class="rm-s-trail" d="M1069,1305 L1069,1311"/>
-+<path id="wall-19" data-layer="walls" class="rm-s-trail" d="M1075,1305 L1075,1311"/>
-+<path id="wall-35" data-layer="walls" class="rm-s-wall_built" d="M1069,1311 L1075,1311"/>
- </g>
++<g id="tower-northwest" data-name="Tower northwest">
++</g>
++<g id="tower-north" data-name="Tower north">
++</g>
++<g id="tower-middle" data-name="Tower middle">
++</g>
++<g id="tower-southwest" data-name="Tower southwest">
++</g>
++<g id="tower-east" data-name="Tower east">
++</g>
++<g id="tower-south" data-name="Tower south">
++</g>
  </svg>

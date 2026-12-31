@@ -1,10 +1,12 @@
 # Decorator, map 76/5, round r1
 
-- **F001, fixed:** the five platforms with their round discs are drawn, each a square of 20 by 20 px with a disc of radius 6, in the measures the finding gives for 76/4. The texture agrees with them.
-- **From r0, unchanged:** five tread lines for the stairs in the middle corridor. No water, exits or names on the game map, so none here.
-- **Left out on purpose:** the debris on the south floor and the pillars round the platforms.
+- **F002, fixed:** my two names `teleport.west` and `teleport.east` are out. compose places "Alzadaal Undersea Ruins" itself from `exits.json`, once for each of the two teleporters; in the new preview each side has it once. `labels.json` is empty again.
+- **platform-stencil, done in r0:** the five teleporter platforms are the stencil `teleporter-aht-urhgan`, upright, 20 by 20 px, their middles at the five points the remark gives. The ten old shapes are out.
+- **Unchanged:** the five tread lines of the stairs in the middle corridor. No water.
+- **Left out on purpose:** the debris on the south floor.
+- **No one-way arrow on the ledge at y 1180:** `stops.geojson` has an unseen wall along it that stops people both ways, so it is no drop.
 
 ## Unsure
 
-- Whether players can step off the platform down to the south floor (y 1180). No railing shows, only a low sill. If they can, a red one-way arrow belongs there.
-- The other maps of the zone are not in this folder, so the likeness to 76/4 rests on the finding's measures.
+- compose's two names stand at y 1112, below the side halls and level with the top of the arena, without a leader. A reader could take them for the arena's two platforms. They lie on nothing, so I left them there.
+- The unseen wall at the ledge comes from a simulated walker; nobody confirmed it in the game.

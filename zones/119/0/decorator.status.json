@@ -52,6 +52,44 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2571ebb38016bc30297c08aaa4b94e6bac245e07",
+    "drawing.svg": "09abf65c168f23393faa9df5995c29d0865b0209",
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2571ebb38016bc30297c08aaa4b94e6bac245e07",
+    "drawing.svg": "09abf65c168f23393faa9df5995c29d0865b0209",
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,13 +99,13 @@
    },
    "id": "road-width",
    "meant": true,
-   "text": "The road is traced from the texture, where it is only 2 to 7 px wide. It is drawn 6.5 to 9 px wide, so that it still shows with its soft edges; the game map draws it about 10 px wide. On the sunken stretches the bank ledges (ledge-30 to ledge-51) lie on its edges, so decor-check names them: that is meant.",
+   "text": "The road is traced from the texture, where it is only 2 to 7 px wide. It is drawn 6.5 to 9 px wide, so that it still shows with its soft edges; the game map draws it about 10 px wide. On the sunken stretches the bank ledges (ledge-30 to ledge-51) lie on its edges, and the edges of the rock bridges (ledge-52 to ledge-65) on its ends, so decor-check names them: that is meant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -101,7 +139,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "spine-label-no-leader",
    "applies_to": {
     "box": [
      1404,
@@ -110,6 +147,7 @@
      1020
     ]
    },
+   "id": "spine-label-no-leader",
    "text": "The remark crystal-ridges-as-chains says that the label Drogaroga's Spine and its leader stay. The label stays where it was, but it has no leader: labels.json had none, and the game map prints none. None was added, as the name is a region and stands about 90 px from the end of the chain. If one is wanted, it can end on the last link, near (1405, 1008).",
    "for": [
     "reviewer"
@@ -119,8 +157,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "chain-shadow-east",
-   "meant": true,
    "applies_to": {
     "box": [
      1320,
@@ -129,6 +165,8 @@
      1004
     ]
    },
+   "id": "chain-shadow-east",
+   "meant": true,
    "text": "The soft shadow north of the east end of the Spine is right: the L0 height map has the ground at 15 to 16.5 yalms north of the ridge and mostly 20 to 25 yalms south of it at x 1360 to 1390, so north is the low side.",
    "for": [
     "reviewer"
@@ -136,6 +174,20 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "road-stops-at-bridges",
+   "meant": true,
+   "applies_to": {
+    "feature": "road"
+   },
+   "text": "The road is one path in seven pieces. It stops at both edges of the four rock bridges, at the x given in the remark road-under-rock-bridges, as it runs under them. The gaps are meant.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -171,6 +223,42 @@
    },
    "outputs": {
     "decor.svg": "e9e765c416a13c4b3c4ae9aade08ddd4f1102c40",
+    "labels.json": "3b4736ee3a59b50c91915d61cc29f2d205b7f6d2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2571ebb38016bc30297c08aaa4b94e6bac245e07",
+    "drawing.svg": "09abf65c168f23393faa9df5995c29d0865b0209",
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   },
+   "outputs": {
+    "decor.svg": "93175f786a9967501ce8139f2e3bf36f1692ff23",
+    "labels.json": "a85516d09eac313212656ca4ba4929bded348b40"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2571ebb38016bc30297c08aaa4b94e6bac245e07",
+    "drawing.svg": "09abf65c168f23393faa9df5995c29d0865b0209",
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   },
+   "outputs": {
+    "decor.svg": "93175f786a9967501ce8139f2e3bf36f1692ff23",
     "labels.json": "3b4736ee3a59b50c91915d61cc29f2d205b7f6d2"
    }
   }

@@ -71,6 +71,29 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "cef5e3f6328c17a1d9924ebd339f9854b1922370",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -1192,15 +1215,26 @@
      756
     ]
    },
-   "id": "passages-g6",
-   "text": "The chamber behind door _1t1 has a tunnel west and one east, both open now: the data is cut there. The brief's table of passages does not list them; only the marker map_d says that the way changes to another map. I do not know which map each leads to, so a label needs checking first.",
+   "id": "g6-closed",
+   "text": "Both short tunnels of the chamber behind door _1t1 end at a wall now, at x 864 and x 928; floor-32 and floor-33 are out. The editors' remark g6-tunnels-end asks for it: tried in the game, nothing happens at either end. No name, no arrow and no sign belongs here, though the brief's table of exits has a line to 65/2 at (902, 745). The change on master to these two floors goes with them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-banks",
+   "text": "The short curved lines in the open at F-8, H-8, I-9, J-9 and J-10 (ledge-165 to ledge-174, and the west end of ledge-65) are the low banks round the feet of the terrace corners, 1.5 to 2.2 yalm high, from the remark low-banks-go-on. The gap of 7 to 10 px in each is the smooth spot where people walk up, and is meant. They take no red arrow.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -1291,6 +1325,38 @@
    },
    "outputs": {
     "drawing.svg": "03f5aa2851ca5e2156bcc57071df3c6842975c06"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "cef5e3f6328c17a1d9924ebd339f9854b1922370",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   },
+   "outputs": {
+    "drawing.svg": "c2b91d0257820195830e23fed36a81585ce5cb0c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "cef5e3f6328c17a1d9924ebd339f9854b1922370",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   },
+   "outputs": {
+    "drawing.svg": "159c9188f8b2d175abc5b9045323936cf2212b38"
    }
   }
  ]

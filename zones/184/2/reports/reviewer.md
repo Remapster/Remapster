@@ -1,16 +1,27 @@
-# Review r0 after the zone review, 184/2, Lower Delkfutt's Tower
+# Review r1 for regeneration ticket #822, 184/2, Lower Delkfutt's Tower
 
-All 44 listed cells were looked at. The three findings of the zone review, F004, F005 and F006, are fixed. There is one new finding, low, for compose: the free end of the stair's rim at (1235, 1221) is cut off square instead of tapering.
+The 21 listed cells were looked at. F008 is fixed: the openings in the middle of both stairs down are brown pits now. It was no duplicate of F002, which is about the ring round them and is still fixed. The three editors' remarks (south-corridor-barrier, stairs-up-open, stairs-up-go-on) are followed. Nothing new was found; F007 (low, compose) is still open.
+
+Only the routes at the two stairs down were walked again; the other lines are from r0.
+
+## Routes
+
+- Stairs down in the north-west (E-7) to the central hall (H-8): by F-7 and G-7, open all the way. The brown pit in the middle of the stairs now reads as an opening, not as a pillar.
+- North-west hall (F-6) to the north-east hall (J-6): by the corridor G-6, H-6, H-5, I-5. The two corridors that pass at H-6 clearly do not join.
+- Central hall to the north-east hall: by H-7, H-6, I-6 and by the short corridor in I-7. Both are open.
+- North-east hall to the stairs up (J-9, J-10): by K-6 or J-7, then K-8, K-9, K-10. The foot of the stairs is open, and the dashes show that they go on.
+- Long east corridor (K-8) to the round east room (J-8): open; the drop hole in its middle is filled.
+- Stairs up to the round south room (H-10): by I-10, under the upper flight, whose edge crosses the corridor's mouth (ledge-3). The remark stairs-up-open keeps that edge.
+- Central hall to the south room: closed by wall-5 at (1024, 1215). The way round is the one by the stairs up.
+- Stairs down in the south-west (E-9) to the round west room (E-8): by F-9 and F-8. This part does not join the rest, as on the game map. The pit in these stairs reads as an opening too.
 
 ## What I am unsure of
 
-- **The stairs up (J-10).** In the last review I asked for the top of the flight to be drawn over the south-east quarter, as the game map has it. The zone review found that this closed the foot of the stairs. The map now shows the floor people walk on, and the flight ends at a line at x=1216. I find this better for a player, but it differs from the closed circle of the game map.
-- **The way under the flight.** From the west corridor people walk under the stairs to the south-east quarter. On the map two lines cross that way, both edges of the upper flight. Nothing dashed shows the way below, as its walls lie under the flight's own edge.
-- **The line style of the outline (F005) and the position of the name (F006)** I compared with what the findings say of the other maps, not with those maps, which are not in this folder.
-- **The lattice** across the corridor at (1024, 1214): the data does not say whether players can pass it. The map shows the way open, as the game map does.
+- **The rims of the two pits.** They are too high to step over by the 1 yalm rule, but nobody has tried them in the game. If people can jump in, they are holes (W-11) and not pits.
+- **The way under the flight (I-10).** The solid edge ledge-3 can look like a closed corridor. The remark says to keep it, so I raised nothing.
 
 ## Flagged by the checks and fine
 
-- The free ends of ledge-1 and ledge-2 lie where the first step is level with the floor. The free end of ledge-t43ae3 is where the rim ends in the data; only its square cut is raised.
-- The drops in the round south room belong to the third floor's ring, which is rightly not drawn.
-- The drop at (1216, 1168 to 1188) shows only in the floor2 trim, where the upper stair is cut away.
+- The free ends of ledge-1 and ledge-2 lie where the first step is level with the floor. Those of ledge-t43ae3 are the rim's real end (its square cut is F007) and the start of the dashes.
+- The drops at the stairs up lie between the flight and the floor below it, or where a trim cuts the flight away. None needs a line of its own.
+- The part of the upper flight that the brief calls out of reach (I-9) is the stairs themselves: people climb them.

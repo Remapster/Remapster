@@ -36,6 +36,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "75dfe6fd7c57cb0b1002ed78efa0aa3434b63f8e",
+    "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+    "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+    "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+    "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+    "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -52,18 +70,16 @@
   },
   {
    "id": "doorways",
-   "text": "Each corridor narrows to 12 px where it meets a hall or a chamber, and at the six passages with a door. The small dark blocks at the chambers are the two sides of such a doorway, not posts. Chamber mouths without a door have the same stone frame, so they are drawn alike. The two passages to map 0 at (832, 875) and (907, 800) have no door in the data and stay 18 px wide.",
+   "text": "Each corridor narrows to 12 px where it meets a hall or a chamber, and at the six passages with a door. The small dark blocks at the chambers are the two sides of such a doorway, not posts. Chamber mouths without a door have the same stone frame, so they are drawn alike.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "square-hall-points",
-   "text": "The point in the middle of each wall of the square hall is meant: a pointed stone pedestal about 3 yalm high juts about 7 yalm into the hall there. The game map leaves the walls straight.",
    "applies_to": {
     "box": [
      1066,
@@ -72,6 +88,8 @@
      950
     ]
    },
+   "id": "square-hall-points",
+   "text": "The point in the middle of each wall of the square hall is meant: a pointed stone pedestal about 3 yalm high juts about 7 yalm into the hall there. The game map leaves the walls straight.",
    "for": [
     "decorator",
     "reviewer"
@@ -81,8 +99,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "slanting-walls",
-   "text": "The low end of the long hall narrows between two slanting walls. The game map draws a plain rectangle. The triangles of floor behind them, in the corners, are sealed and cannot be seen from the hall, so they are left out.",
    "applies_to": {
     "box": [
      874,
@@ -91,6 +107,8 @@
      1092
     ]
    },
+   "id": "slanting-walls",
+   "text": "The low end of the long hall narrows between two slanting walls. The game map draws a plain rectangle. The triangles of floor behind them, in the corners, are sealed and cannot be seen from the hall, so they are left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -100,8 +118,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ramp-edges",
-   "text": "The middle of the long hall is a ramp from 160 to 170, plain floor without steps. The two lines beside it are drops from the side strips at 168; they end in the open at y 1126 because the drop runs out there. The slanting line at the north end of each strip is its edge; the bare wedge north of it is a steep stone face nobody walks on.",
    "applies_to": {
     "box": [
      886,
@@ -110,17 +126,17 @@
      1130
     ]
    },
+   "id": "ramp-edges",
+   "text": "The middle of the long hall is a ramp from 160 to 170, plain floor without steps. The two lines beside it are drops from the side strips at 168; they end in the open at y 1126 because the drop runs out there. The slanting line at the north end of each strip is its edge; the bare wedge north of it is a steep stone face nobody walks on. The south end of each strip is open to the top of the ramp, so the ramp leads back up in the same hall: by E-09 these ledges get no red arrow.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "cut-corners",
-   "text": "The corners of the long hall's high end are cut off at 45 degrees, and its side walls step in north of there. That is the true shape; the game map has square corners.",
    "applies_to": {
     "box": [
      874,
@@ -129,6 +145,8 @@
      1225
     ]
    },
+   "id": "cut-corners",
+   "text": "The corners of the long hall's high end are cut off at 45 degrees, and its side walls step in north of there. That is the true shape; the game map has square corners.",
    "for": [
     "reviewer"
    ],
@@ -137,8 +155,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hall-pedestals",
-   "text": "Two small stone pedestals, each about 4 px across, stand in the square hall at (1101, 896) and (1139, 896). They are too small for a wall line, and the game map does not draw them. No stairs were seen anywhere on this map.",
    "applies_to": {
     "box": [
      1097,
@@ -147,12 +163,33 @@
      900
     ]
    },
+   "id": "hall-pedestals",
+   "text": "Two small stone pedestals, each about 4 px across, stand in the square hall at (1101, 896) and (1139, 896). They are too small for a wall line, and the game map does not draw them. No stairs were seen anywhere on this map.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "lift-shaft",
+   "applies_to": {
+    "box": [
+     747,
+     715,
+     917,
+     885
+    ]
+   },
+   "text": "The brown square is the open lift shaft in the middle of the building, a pit nobody can walk on (remark lift-shaft-pit, W-12). The corridors at (832, 875) and (907, 800) end at its sill, a wall line, and are no passages, though the brief lists them as ways to map 0. No lift, platform, name or arrow there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -184,6 +221,22 @@
    },
    "outputs": {
     "drawing.svg": "e8534b324936c9ad303a5838810bdbf6da5d8a0f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "75dfe6fd7c57cb0b1002ed78efa0aa3434b63f8e",
+    "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+    "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+    "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+    "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+    "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+   },
+   "outputs": {
+    "drawing.svg": "1daa7f8a24543d4443794279000e0f6eb54e2f6f"
    }
   }
  ]

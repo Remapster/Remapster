@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "cartographer",
@@ -48,6 +48,24 @@
     "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
     "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
    }
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6ff79f77be5a5d7eb7cf697f43343aed92a698cc",
+    "edges.geojson": "be752c3e59406637d856ab4f1f2fd670372d99b8",
+    "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+    "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -99,15 +117,14 @@
     ]
    },
    "id": "ravine",
-   "meant": true,
-   "text": "The ravine the game map hatches in brown. Nobody reaches it, so its lines are at half opacity. The broken rope bridge over it, from about (1225,1095) to (1270,1118), is not drawn: it is a landmark for the decorator.",
+   "text": "The ravine is a pit now (ravine-as-pit, F007): wall-61 is one closed line round it, along the valley's edge too, with data-pit, and compose fills it brown. floor-19 and wall-20 are gone. Decorator: take out the hand-made fill ravine-ground, since it would hide the brown. The broken rope bridge, from about (1225,1095) to (1270,1118), stays on top as it is. The line has its full strength, as the pit borders walked floor.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -242,6 +259,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-24"
+  },
+  {
+   "id": "coast-headland-e11",
+   "applies_to": {
+    "box": [
+     676,
+     1340,
+     744,
+     1396
+    ]
+   },
+   "text": "The jog in wall-62 is gone (coast-hook-e11, F008). The coast now runs (737,1356), (720,1356), (704,1355), (690,1356), (684,1362), (684,1371), (688,1380). Decorator: the edge of water.sea takes these points in place of (707,1359), (700,1358), (700,1352), (686,1362). The thin rock spur up to (673,1345) is left out on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "river-crossings",
+   "applies_to": {
+    "box": [
+     845,
+     576,
+     1148,
+     822
+    ]
+   },
+   "text": "People walk through the river here (river-crossing-shores). wall-65 on the north bank, (850,583) to (885,590), and wall-67 on the south bank, (1129,816) to (1146,817), are much lighter shore lines on purpose, not faded or missing wall. Their course is the old one, so the water keeps its edge. Keep both stretches clear of stencils and labels.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -273,6 +328,22 @@
    },
    "outputs": {
     "drawing.svg": "2e69fd8dd441a28d62039b9615c68bd158b0b0ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6ff79f77be5a5d7eb7cf697f43343aed92a698cc",
+    "edges.geojson": "be752c3e59406637d856ab4f1f2fd670372d99b8",
+    "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+    "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+   },
+   "outputs": {
+    "drawing.svg": "250eead0aa2fda3f641980c4f480ccd41689d496"
    }
   }
  ]

@@ -1,15 +1,15 @@
 # Decorator, map 82/0, round r0
 
-For the regeneration ticket. Four remarks were new; no findings were open.
+For the regeneration ticket. One remark was new and one finding was open, both about tree-40.
 
-- palisade-one-way-arrows: done. Red one-way arrows at G-6, I-7, J-8, I-9 and at the ledge in J-11, sized to stay clear of the walls beside them. tree-20 is left out: no spot nearby holds it. wall-62 and wall-64 have no arrow.
-- gone-logs: done. log-8, log-9, log-11 and log-12 are out. The water runs through as two pieces, water.river-11 and water.river-9, each on its shore line. The other logs stay, but for log-10 (next remark).
-- stone-crossings-one-way: done. Small arrows at I-8 (in place of log-10), J-10 and J-11.
-- batallia-line-break: done. The name reads Batallia / Downs [S]; its place and arrow are the same.
+- tree-off-the-gate and F007: done. tree-40 is pine-1, 24 px wide, its foot at (903, 1420), clear of the gate, ledge-324 and the rock wall. No tree has the old stencil conifer any more.
+- palisade-one-way-arrows, gone-logs, stone-crossings-one-way, batallia-line-break: done in the last run, looked at again, unchanged.
 
-Also changed, without a remark: the three crystal chains at L-7, J-9 and J-10 are taken out. They came in with the original's changes, but this game has no crystals there (places 4, 6 and 8 of the brief; 3D views show bare ground or rock).
+Also changed, without a remark:
+- tree-43 (J-10) stood on the new ledge-326, as the cartographer's handoff says. It moved about 35 px north. tree-44 is clear of ledge-327 and stays.
+- Two names had come in from the original and are wrong in this zone. The maw at H-11 leads to Jugner Forest (104), so its name lost the [S] and its link is now 104. The name Abyssea - Vunkerl (J-8) is out: this zone's exits and markers have no such maw.
 
 Unsure of:
-- J-10: the gap between the two ends of the river is only about 6 px wide, so the arrow touches the shore lines on both sides.
-- J-7: the original changed the road (trail-1) near 1260,857. I could not see how, and left ours, which follows the texture.
-- Spore Hollow, from the last run: the name stays out as part of the closed land, though this game map prints it. If the editors read it as the name of the valley of L-6, it can come back there.
+- Abyssea - Vunkerl: this rests on the lists of exits and markers alone. The 3D views show no maws, so they cannot confirm it.
+- Spore Hollow stays out as part of the closed land, though this game map prints it. If the editors read it as the name of the valley of L-6, it can come back there.
+- J-10: the gap between the two ends of the river is only about 6 px wide, so the red arrow touches the shore lines.

@@ -157,6 +157,114 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #255",
+   "new_remarks": [
+    "cartographer:burrows-taken-out",
+    "cartographer:plateau-ledge-whole",
+    "decorator:z2x8-leader-slanted",
+    "decorator:necropolis-hills",
+    "decorator:trees-bare",
+    "decorator:plateau-drop-arrows"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "7febb3baf51ec040f0e93dfc5fa33ce3a2716892",
+      "drawing.svg": "80c86a0b631bf105360fa668f4bf9a88cdf09078",
+      "labels.json": "d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae",
+      "map.svg": "db4288543c7e02b4e3ef6d7224ab70cbe9c3ead6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F011",
+       "role": "compose",
+       "cell": "G-6/b4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The numbers over the mounds' doors sit on the arch, one also on a ruin wall"
+      },
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "H-4/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "Batallia Downs [S] stands far from its Cavernous Maw"
+      }
+     ],
+     "remarks": {
+      "cartographer:burrows-taken-out": "c5d2b4710cb8",
+      "cartographer:plateau-ledge-whole": "37fb3ab94008",
+      "decorator:necropolis-hills": "24f8850cb998",
+      "decorator:plateau-drop-arrows": "4b2cd6d495c4",
+      "decorator:trees-bare": "efafabb873cd",
+      "decorator:z2x8-leader-slanted": "10389394d535"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:burrows-taken-out",
+     "cartographer:plateau-ledge-whole",
+     "decorator:z2x8-leader-slanted",
+     "decorator:necropolis-hills",
+     "decorator:trees-bare",
+     "decorator:plateau-drop-arrows"
+    ],
+    "remarks": {
+     "cartographer:burrows-taken-out": "c5d2b4710cb8",
+     "cartographer:plateau-ledge-whole": "37fb3ab94008",
+     "decorator:z2x8-leader-slanted": "10389394d535",
+     "decorator:necropolis-hills": "24f8850cb998",
+     "decorator:trees-bare": "efafabb873cd",
+     "decorator:plateau-drop-arrows": "4b2cd6d495c4"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e18700ed8bfd9400f36b562d4e366b2c0f6b9642",
+      "frame.json": "a221e6c7e7fa078456e3a7e08e1638b9d7e9c234",
+      "walkable.geojson": "af95cfc685bc78cd07fc00da0bbe8e5fa8de8fd4"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "647ac482628e6693e95181b634c64a44cf4c4604",
+      "edges.geojson": "dff64e970917fba92f002db5ccfedbd42413dbe4",
+      "features.geojson": "e18700ed8bfd9400f36b562d4e366b2c0f6b9642",
+      "frame.json": "a221e6c7e7fa078456e3a7e08e1638b9d7e9c234",
+      "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+      "walkable.geojson": "af95cfc685bc78cd07fc00da0bbe8e5fa8de8fd4"
+     },
+     "decorator": {
+      "decorator.feedback.json": "4ecf1185a0c59008ca5f16b43e781d0e5832eca9",
+      "drawing.svg": "80c86a0b631bf105360fa668f4bf9a88cdf09078",
+      "edges.geojson": "dff64e970917fba92f002db5ccfedbd42413dbe4",
+      "features.geojson": "e18700ed8bfd9400f36b562d4e366b2c0f6b9642",
+      "frame.json": "a221e6c7e7fa078456e3a7e08e1638b9d7e9c234",
+      "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+      "walkable.geojson": "af95cfc685bc78cd07fc00da0bbe8e5fa8de8fd4"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -179,6 +287,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #255; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

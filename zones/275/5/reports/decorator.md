@@ -1,10 +1,11 @@
-# Decorator, map 275/5, round r1
+# Decorator, map 275/5, round r0 (regeneration ticket)
 
-- F004, fixed: a small red one-way arrow crosses each of the two ledges beside the ramp in the large hall, from the raised side to the foot of the ramp. They stand steeply, as the raised sides are narrow and the heads would otherwise meet.
-- The changed floorplan (wider corridors, full octagons, solid ways past) touches nothing of the decor. The preview was compared with the game map again over the whole drawn area.
-- Otherwise nothing is added: the game map shows no names, landmarks or water, and the brief lists no exits to other zones. The slopes are ramps, so there are no stairs.
+- The two red one-way arrows at the ledges of the large hall are taken out. The style guide (E-09) now names this hall: no arrow where a ramp in the same hall leads back up. This takes the place of F004 of the last run.
+- The new floorplan (piers in the west hall, lift shaft as a brown pit) needs no decor. The shaft has no lift, name or arrow, as the remark lift-shaft-pit asks.
+- Otherwise nothing is added: the game map shows no names, landmarks or water, and the brief lists no exits to other zones. The slopes are ramps, so there are no stairs. decor.svg and labels.json are empty on purpose.
+- The preview was compared with the game map over the whole drawn area.
 
 ## Unsure
 
-- That people can drop from the raised sides is taken from F004; the data here does not show it.
+- In the preview the corridor to the lift shaft turns darker at a straight edge at about x 1013, where the floor only slopes. It seems to come from compose, not from the drawing or the decor.
 - The striped bands north of the ramp look a little like steps from above; the height map shows short slopes.

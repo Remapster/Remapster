@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,43 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "1828803639899da0ce74737fb6da3310cedef669",
+    "drawing.svg": "a057e2fe5dccdb26026c9e7036b73739afab2f20",
+    "edges.geojson": "75da4093a05acf9039aa1fbfab72ce7f877a7636",
+    "features.geojson": "8b587e864958e0e2338850aed7595aa078ad8f18",
+    "frame.json": "d4c39e1ca173f441a6edf3ead4f7d4751732bd99",
+    "trim.json": "0130e6e1da1646ac8fd65859570406d570270eb8",
+    "walkable.geojson": "1d026db4fcfac67a3ae42945def5833419c4485b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "1828803639899da0ce74737fb6da3310cedef669",
+    "drawing.svg": "b1adebd77b67b861cee3c861e10d3bd62b352a1a",
+    "edges.geojson": "75da4093a05acf9039aa1fbfab72ce7f877a7636",
+    "features.geojson": "8b587e864958e0e2338850aed7595aa078ad8f18",
+    "frame.json": "d4c39e1ca173f441a6edf3ead4f7d4751732bd99",
+    "trim.json": "0130e6e1da1646ac8fd65859570406d570270eb8",
+    "walkable.geojson": "1d026db4fcfac67a3ae42945def5833419c4485b"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "The map has no labels on purpose: the game map prints no name but the title, and the brief has no exits, only passages to maps of the same zone.",
    "applies_to": {
     "box": [
      664,
@@ -34,16 +65,16 @@
      1084
     ]
    },
+   "id": "no-names",
+   "text": "The map has no labels on purpose: the game map prints no name but the title, and the brief gives no exit to another zone, only passages to maps of the same zone.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "furnace-drawn",
-   "text": "The furnace at (1184, 858) is not on the game map. It is drawn as a small plain circle because people walk round it; the four pillars beside it are too small (2 to 3 px) and left out. If the game map alone is to count, take out the shape furnace.",
    "applies_to": {
     "box": [
      1176,
@@ -52,6 +83,8 @@
      866
     ]
    },
+   "id": "furnace-drawn",
+   "text": "The furnace at (1184, 858) is not on the game map. It is drawn as a small plain circle because people walk round it; the four pillars beside it are too small (2 to 3 px) and left out. If the game map alone is to count, take out the shape furnace.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +93,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-west-end",
-   "text": "The west flight is drawn from x 845 to 880, not to 896 as the cartographer noted: the texture and the height map show level paving from about x 882 on.",
    "applies_to": {
     "box": [
      844,
@@ -70,12 +101,32 @@
      1000
     ]
    },
+   "id": "stairs-west-end",
+   "text": "The west flight is drawn from x 845 to 880, not to 896 as the cartographer noted: the texture and the height map show level paving from about x 882 on.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "arrow-to-map-2",
+   "text": "The red arrow at the west end is there because the remark arrow-to-map-2 asks for it, at its size of 0.4. Its head is 8.4 px wide in 9 px between the wall lines, so only about 0.3 px stays free on each side of the head, less than the 2 px of E-09; beside the tail there is more. At 0.3, the smallest size L-06 allows, about 1.3 px would stay free.",
+   "applies_to": {
+    "box": [
+     660,
+     976,
+     712,
+     1008
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -93,6 +144,24 @@
    },
    "outputs": {
     "decor.svg": "97698e20c63a4032c680a2106ade69c867a8acfd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "1828803639899da0ce74737fb6da3310cedef669",
+    "drawing.svg": "a057e2fe5dccdb26026c9e7036b73739afab2f20",
+    "edges.geojson": "75da4093a05acf9039aa1fbfab72ce7f877a7636",
+    "features.geojson": "8b587e864958e0e2338850aed7595aa078ad8f18",
+    "frame.json": "d4c39e1ca173f441a6edf3ead4f7d4751732bd99",
+    "trim.json": "0130e6e1da1646ac8fd65859570406d570270eb8",
+    "walkable.geojson": "1d026db4fcfac67a3ae42945def5833419c4485b"
+   },
+   "outputs": {
+    "decor.svg": "73db0395db496c40a28d54658e3ad75f2cd1e719",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

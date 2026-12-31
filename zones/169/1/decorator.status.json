@@ -56,12 +56,34 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e7886da87cd62e74f659cb66a2c448adbf6eb7c3",
+    "drawing.svg": "2c434469d983fa6b3b7bec56527963514abf5d68",
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-water",
-   "text": "No water is drawn, on purpose. The game map shows none, and the canal bed is bare, dry stone in the pictures and in 3D. The data flags water only at three small spots under the small bridges, on the same plain bed.",
    "applies_to": {
     "box": [
      840,
@@ -70,6 +92,8 @@
      1202
     ]
    },
+   "id": "no-water",
+   "text": "No water is drawn, on purpose. The game map shows none, and the canal bed is bare, dry stone in the pictures and in 3D. The data flags water only at three small spots under the small bridges, on the same plain bed.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +102,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-names",
-   "text": "The game map names one exit, Horutoto Ruins, with an arrow pointing down. Here the road past z4p0 runs down and then west to (698, 672), so its arrow starts there and points west, and the name is the zone's, Inner Horutoto Ruins. The two exits to Full Moon Fountain are not on the game map. They lie about 280 px apart, so each has its own name.",
    "applies_to": {
     "box": [
      238,
@@ -88,6 +110,8 @@
      960
     ]
    },
+   "id": "exit-names",
+   "text": "The game map names one exit, Horutoto Ruins, with an arrow pointing down. Here the road past z4p0 runs down and then west to (698, 672), so its arrow starts there and points west, and the name is the zone's, Inner Horutoto Ruins. The two exits to Full Moon Fountain are not on the game map. They lie about 280 px apart, so each has its own name.",
    "for": [
     "reviewer"
    ],
@@ -96,26 +120,24 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-way-size",
-   "text": "The red one-way arrow at the drop (779, 672) has the stencil's own size and is wider than the corridor, so its head lies over both walls. The drop is judged from the shapes only.",
    "applies_to": {
     "box": [
-     745,
-     651,
-     857,
-     691
+     757,
+     661,
+     813,
+     681
     ]
    },
+   "id": "one-way-size",
+   "text": "The red one-way arrow at the drop (779, 672) is at half the stencil's size, 56 by 20 px. Its head, about 10 px wide, still nearly fills the corridor of 12 px. I left it as it was, as the remark fountain-arrive-only says that it stays.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "stairs-short",
-   "text": "Many flights in the hall are only 5 to 7 px long and have two treads. The first and last treads of some longer flights are left out, so that compose does not fill the landing between two flights with treads. The steps down to the four low passages have no side walls, as the cartographer left out the low walls there.",
    "applies_to": {
     "box": [
      726,
@@ -124,6 +146,8 @@
      1194
     ]
    },
+   "id": "stairs-short",
+   "text": "Many flights in the hall are only 5 to 7 px long and have two treads. The first and last treads of some longer flights are left out, so that compose does not fill the landing between two flights with treads. The steps down to the four low passages have no side walls, as the cartographer left out the low walls there.",
    "for": [
     "reviewer"
    ],
@@ -132,8 +156,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "fountain-exit-stairs",
-   "text": "New with the changed floorplan: the way past z4p6 has treads on both sides of the crossing, x 746 to 758 and y 682 to 694, as the height map falls there from -12 to -20. None are drawn under the upper way. The tail of the red arrow lies on the first of these flights.",
    "applies_to": {
     "box": [
      730,
@@ -142,6 +164,8 @@
      698
     ]
    },
+   "id": "fountain-exit-stairs",
+   "text": "New with the changed floorplan: the way past z4p6 has treads on both sides of the crossing, x 746 to 758 and y 682 to 694, as the height map falls there from -12 to -20. None are drawn under the upper way. The tail of the red arrow lies on the first of these flights.",
    "for": [
     "reviewer"
    ],
@@ -150,23 +174,22 @@
    "at": "2026-12-27"
   },
   {
-   "id": "seam-south-east",
-   "text": "In the preview a faint band crosses the canal at x 1278 to 1280, where floor-1 meets floor-23 of the passage. It is no step line of mine: decor.svg has only the two at x 1261 and 1265. It looks like a seam in the shading compose adds at the join.",
    "applies_to": {
     "box": [
-     1276,
-     1115,
-     1282,
-     1125
+     724,
+     660,
+     784,
+     830
     ]
    },
+   "id": "fountain-no-arrow",
+   "text": "The northern name Full Moon Fountain (z4p6) has no brown exit arrow, on purpose: remark fountain-arrive-only. People only arrive there, over the drop of 4 yalms at x 779. The name kept its place, about 70 px below the end of the way. The other Full Moon Fountain (z4p4) keeps its arrow.",
    "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -219,6 +242,42 @@
    "outputs": {
     "decor.svg": "d942148ebb19149b005332df497d594451bc5ce7",
     "labels.json": "167ee5f63500ca6369eff8bf40136e147e703d85"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e7886da87cd62e74f659cb66a2c448adbf6eb7c3",
+    "drawing.svg": "2c434469d983fa6b3b7bec56527963514abf5d68",
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+   },
+   "outputs": {
+    "decor.svg": "2ab98540a2ce5ecc9877e288d1408beb31e24323",
+    "labels.json": "167ee5f63500ca6369eff8bf40136e147e703d85"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e7886da87cd62e74f659cb66a2c448adbf6eb7c3",
+    "drawing.svg": "2c434469d983fa6b3b7bec56527963514abf5d68",
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+   },
+   "outputs": {
+    "decor.svg": "2ab98540a2ce5ecc9877e288d1408beb31e24323",
+    "labels.json": "7a08537e3412be9193361e00209608b52365fb7e"
    }
   }
  ]

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "858311db29ed4e3378839ed049945d1758280e70",
+    "edges.geojson": "19203bed2882420d6f9400f197897bdf5c7805b0",
+    "features.geojson": "aeabd18b8742be2bec8eef5f5009f49d6efbe604",
+    "frame.json": "a0785760d77b0f05adf1e4b781723bfe59c9ea21",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c24be0cb117076b129e021388c39eb9aef42bb99"
+   }
   }
  ],
  "handoff": [
   {
    "id": "castle-wall-closed",
-   "text": "Meant difference from the original: the castle wall east of the halls now runs on without gaps from its slanted ends to the middle way by door _3u3. In the original it is open where the two side ways pass; here both are closed at x 1152 (east-alcoves-closed), and the 3D view of the whole zone shows solid wall there. The game map draws the wall line across as well. The brief's table does not list this change.",
    "applies_to": {
     "box": [
      1150,
@@ -34,30 +51,31 @@
      1044
     ]
    },
+   "text": "Meant difference from the original: the castle wall east of the halls runs on without gaps from its slanted ends to the middle way by door _3u3. In the original it is open where the two side ways pass; here both are closed at x 1152 (east-alcoves-closed), and the 3D view of the whole zone, seen from above, shows solid wall there. So castle-wall-mid-n and castle-wall-mid-s of the original, which the brief lists as not carried over, stay out: castle-wall-n and castle-wall-s cover their place. The wall stops on both sides of the middle way and does not cross it, as raised-way-doors-open asks. The brief's table does not list this change.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "table-rows-no-decor",
-   "text": "Rows 1 to 3 of the brief's table (crates and a jar in the two side rooms, a slim pillar in the middle room) change nothing in the decor: all are too small to draw, as the cartographer's handoff says. The game map prints no names, so the exit to Castle Zvahl Keep [S] is the only label.",
    "applies_to": {
     "box": [
      966,
      886,
      1069,
-     1098
+     1010
     ]
    },
+   "text": "Rows 1 and 2 of the brief's table (a slim pillar in the middle room, crates and a jar in the north side room) change nothing in the decor: all are too small to draw, as the cartographer's handoff says. The game map prints no names, so the exit to Castle Zvahl Keep [S] is the only label.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -75,6 +93,23 @@
    },
    "outputs": {
     "decor.svg": "7e11ef29fee4d9f7a61bdac92f0e43f9200fa614",
+    "labels.json": "d6e01bf7d2e2e8d2b88dbac1200b5ee34e3d762e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "858311db29ed4e3378839ed049945d1758280e70",
+    "edges.geojson": "19203bed2882420d6f9400f197897bdf5c7805b0",
+    "features.geojson": "aeabd18b8742be2bec8eef5f5009f49d6efbe604",
+    "frame.json": "a0785760d77b0f05adf1e4b781723bfe59c9ea21",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c24be0cb117076b129e021388c39eb9aef42bb99"
+   },
+   "outputs": {
+    "decor.svg": "7c4cd77679aea05e1c692d5120a29db16e8c1437",
     "labels.json": "d6e01bf7d2e2e8d2b88dbac1200b5ee34e3d762e"
    }
   }

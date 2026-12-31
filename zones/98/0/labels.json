@@ -146,10 +146,10 @@
       },
       "id": "exit.zone_line:z2q4",
       "label": {
-        "align": "center",
+        "align": "right",
         "offset": [
-          0,
-          136
+          -20,
+          109
         ],
         "text": "Garlaige Citadel [S]",
         "valign": "top",
@@ -158,7 +158,7 @@
       "link": {
         "zone": 164
       },
-      "note": "exits.json: rid:z2q4>z4k1; on the sea: no room on the land beside the arrow next to the other Garlaige label",
+      "note": "exits.json: rid:z2q4>z4k1; on the sea, left of its arrow and higher than before, so that its map number is clear of the grid line and of the other Garlaige name (#92)",
       "style": "label.exit",
       "type": "exit"
     },
@@ -172,14 +172,14 @@
       "arrow": {
         "angle": 90.0,
         "gap": 39,
-        "length": 60
+        "length": 146
       },
       "id": "exit.zone_line:z2q6",
       "label": {
-        "align": "right",
+        "align": "center",
         "offset": [
-          -20,
-          13
+          -119,
+          139
         ],
         "text": "Garlaige Citadel [S]",
         "valign": "top",
@@ -188,9 +188,43 @@
       "link": {
         "zone": 164
       },
-      "note": "exits.json: rid:z2q6>z4k3; beside its arrow, on the land",
+      "note": "exits.json: rid:z2q6>z4k3; moved off the land onto the sea for its map number, which the coast line ran through (#92): between the arrow, the pass and the coast the land has no room for three lines. The arrow runs on past the coast to stand beside the name",
       "style": "label.exit",
       "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1352,
+          1205
+        ]
+      },
+      "id": "teleport.maw_past_left:120",
+      "label": {
+        "align": "left",
+        "offset": [
+          166,
+          172
+        ],
+        "text": "Sauromugue\nChampaign",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "left",
+        "points": [
+          [
+            -10,
+            19
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "link": {
+        "zone": 120
+      },
+      "note": "brief: table of exits, the maw here leads to Sauromugue Champaign (120); the label came over from the original with the name of this map. Place and leader are the original's: on the bare land south-east of the field, so that its leader passes no fort and goes round the tail of the red arrow",
+      "type": "door"
     }
   ],
   "units": "px"

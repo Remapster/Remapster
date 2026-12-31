@@ -1,0 +1,58 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the whole floor: the round room, the lift hall, the corridors and the north room, under their ceilings",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and vaults over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      284.9,
+      219.3,
+      291.1,
+      226.5
+     ],
+     "h": [
+      -48.1,
+      -47.85
+     ],
+     "why": "the room floor inside the solid stone block of the stair platform: walled in on all sides, nobody can stand there; the platform top at -45.5 and its stairs are the floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:874",
+      "0:875",
+      "0:2968"
+     ],
+     "why": "the stone door _i95 with its frame and lintel: it opens, and it hides the corridor floor and closes the way with a wall line"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251.5,
+      251.5,
+      260.5,
+      260.5
+     ],
+     "h": [
+      -46.5,
+      -39.5
+     ],
+     "why": "the top of the stone ring that stands on four columns round the lift: a roof ornament nobody gets onto; the lift floor is under it"
+    }
+   ]
+  }
+ ]
+}

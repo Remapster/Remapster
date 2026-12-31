@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -51,48 +51,89 @@
     "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
     "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "443a28e45d9310737e7591d5305b923528875cc8",
+    "drawing.svg": "4bf74a4b215d29a0c9157dacfde046fabe034d38",
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "443a28e45d9310737e7591d5305b923528875cc8",
+    "drawing.svg": "4bf74a4b215d29a0c9157dacfde046fabe034d38",
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "port-jeuno-name",
-   "text": "The game map prints The Grand Duchy of Jeuno at the west exit. The label is the zone's name, Port Jeuno, as E-04 and exits.json have it.",
    "applies_to": {
     "box": [
      128,
-     590,
+     310,
      528,
      780
     ]
    },
+   "id": "port-jeuno-name",
+   "text": "The game map prints The Grand Duchy of Jeuno at the west exit. That name now stands on the nation's banner (N-16) above it; the exit's label is the zone's name, Port Jeuno, as E-04 and exits.json have it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "garlaige-exits",
-   "text": "The game map does not name the two Garlaige Citadel exits. They are 295 px apart, so each has its own label. The land south of them is narrow: the arrows are short and the names stand beside them.",
    "applies_to": {
     "box": [
-     940,
+     820,
      1340,
      1450,
-     1480
+     1570
     ]
    },
+   "id": "garlaige-exits",
+   "text": "The game map does not name the two Garlaige Citadel exits. They lead to different maps and are 295 px apart, so each has its own label with its map number. The land south of the west one is too narrow for name and number, so they stand under the arrow on the sea (N-06). The east name stands beside its arrow: the grid line y 1472 runs between Citadel and Map #2 and touches neither. Higher up it would touch the wall on the right, and on the left the number would touch the coast.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "west-exit-names-on-water",
-   "text": "Port Jeuno, Rolanberry Fields and the two bridge names stand on open sea, as on the game map: there is no land where these ways end.",
    "applies_to": {
     "box": [
      128,
@@ -101,6 +142,8 @@
      1090
     ]
    },
+   "id": "west-exit-names-on-water",
+   "text": "Port Jeuno, Rolanberry Fields and the two bridge names stand on open sea, as on the game map: there is no land where these ways end.",
    "for": [
     "reviewer"
    ],
@@ -109,8 +152,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "craters-open",
-   "text": "The six craters are rings without a fill, as on the game map. People walk through them, so a paper fill would wrongly say no floor.",
    "applies_to": {
     "box": [
      1240,
@@ -119,6 +160,8 @@
      870
     ]
    },
+   "id": "craters-open",
+   "text": "The six craters are rings without a fill, as on the game map. People walk through them, so a paper fill would wrongly say no floor.",
    "for": [
     "reviewer"
    ],
@@ -127,8 +170,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "crystal-ridges-drawn",
-   "text": "Both white crystal ridges are drawn, with paper inside, in the shape the texture shows. The game map marks the south one with a broken line and the north one with a ragged dark line.",
    "applies_to": {
     "box": [
      850,
@@ -137,12 +178,14 @@
      1295
     ]
    },
+   "id": "crystal-ridges-drawn",
+   "text": "Both white crystal ridges are crystal chains, by decorator:crystal-ridges-as-chains: three lines, exactly on the cartographer's walls wall-300 to wall-302. The gap between the first and the second is a way and stays open.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "fort-stairs",
@@ -156,13 +199,31 @@
   },
   {
    "id": "terrace-arrows",
-   "text": "The terrace ledges have no one-way arrows. People can walk round each through the gaps beside it, and an arrow is longer than most of the ledges.",
+   "text": "Only the shelf before Garlaige Citadel has a one-way arrow, by decorator:garlaige-shelf-one-way, which says that one is enough for it. People can walk round the other terrace cliffs. The narrow pocket in I-9 between the cliff at x 1104 and the south crystal chain has none: its way out at (1108, 1166) lies right at the chain, with no room for an arrow, and an arrow in alone would show a trap.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "maw-name-leader",
+   "text": "The leader of Sauromugue Champaign [S] crosses the cliff beside its dot, the road and wall-16, as F007 allows. svgq.py leaders still counts the red arrow too, by its box: the drawn line passes behind the arrow's tail and does not touch it.",
+   "applies_to": {
+    "box": [
+     1335,
+     1195,
+     1690,
+     1415
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -198,6 +259,60 @@
    "outputs": {
     "decor.svg": "08719080d8884c8bb5410a833fb4bc2cf48c97a1",
     "labels.json": "a58fd01077fc35c1cda2aa714c649ff436bc2c8e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "443a28e45d9310737e7591d5305b923528875cc8",
+    "drawing.svg": "8c2af05fdab1d82a33a9f66e64d8768cc59716af",
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   },
+   "outputs": {
+    "decor.svg": "08719080d8884c8bb5410a833fb4bc2cf48c97a1",
+    "labels.json": "1036147d610f35ffe899b56a876bf0bbd02802e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "443a28e45d9310737e7591d5305b923528875cc8",
+    "drawing.svg": "4bf74a4b215d29a0c9157dacfde046fabe034d38",
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   },
+   "outputs": {
+    "decor.svg": "72ec9fd06938e36d0954a0b46129d89b8fa0bf57",
+    "labels.json": "43b397375036ecd37ba9283b1c6956b78d3411e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "443a28e45d9310737e7591d5305b923528875cc8",
+    "drawing.svg": "4bf74a4b215d29a0c9157dacfde046fabe034d38",
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   },
+   "outputs": {
+    "decor.svg": "72ec9fd06938e36d0954a0b46129d89b8fa0bf57",
+    "labels.json": "707f9aad49566c4127c4995bb9b7bac9a04b5dcd"
    }
   }
  ]

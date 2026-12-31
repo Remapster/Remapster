@@ -1,0 +1,109 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "b66cea5b650af862a18f6727ac3341a8dce13a0a",
+      "drawing.svg": "c3528484520e5c371b97ee753bda34da46831dcb",
+      "labels.json": "3095d776ea5087dc1f3817ad7fe49982575b9678",
+      "map.svg": "6a23a98324e6ad27e687be15bef1b7eec4c3b415"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "F-8/b3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The device in the west chamber is drawn as a cut half, and nobody can recognise it"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "072ff8357aa39f6816649a4d1a115730afe204dd",
+      "drawing.svg": "c3528484520e5c371b97ee753bda34da46831dcb",
+      "labels.json": "3095d776ea5087dc1f3817ad7fe49982575b9678",
+      "map.svg": "9f1be4162ce6afb8f3a42031f06455c065f3cd13"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fcc0e8b636360b3444f7fe156e85c2265e2d6c9f",
+      "frame.json": "1bb7127a9a936e3c54ff1de430b6db25e17b7783",
+      "walkable.geojson": "eac58023025adc27af67e5692b0f194e0a8738ea"
+     },
+     "cartographer": {
+      "edges.geojson": "0dded88e5c99d637211bf05314d42fada1c37912",
+      "features.geojson": "fcc0e8b636360b3444f7fe156e85c2265e2d6c9f",
+      "frame.json": "1bb7127a9a936e3c54ff1de430b6db25e17b7783",
+      "trim.json": "3a9b3b625a48e49b58c4ac916aacb02c6f533d44",
+      "walkable.geojson": "eac58023025adc27af67e5692b0f194e0a8738ea"
+     },
+     "decorator": {
+      "drawing.svg": "c3528484520e5c371b97ee753bda34da46831dcb",
+      "edges.geojson": "0dded88e5c99d637211bf05314d42fada1c37912",
+      "features.geojson": "fcc0e8b636360b3444f7fe156e85c2265e2d6c9f",
+      "frame.json": "1bb7127a9a936e3c54ff1de430b6db25e17b7783",
+      "trim.json": "3a9b3b625a48e49b58c4ac916aacb02c6f533d44",
+      "walkable.geojson": "eac58023025adc27af67e5692b0f194e0a8738ea"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

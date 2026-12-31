@@ -43,12 +43,49 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the feedback of 2026-12-27 from the tries in the game is carried out by hand, at the request of Akaden"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "cf81501311146672cd4fbf2c14e12b62b92024a0",
+    "drawing.svg": "e77962b2c226e5d6b09792c3e3e21eb39ebb8a33",
+    "edges.geojson": "f74e4fb0c9017f40a54c8fad4d5683266c2d3bc3",
+    "features.geojson": "10099ebcf105dc9afeb17316c4339f7c47611e86",
+    "frame.json": "cb5607928361c19dc9abe558c4afd70fd4a428d9",
+    "trim.json": "798d47503c0fd66c064fec814f9385a1dda7e1f4",
+    "walkable.geojson": "7234f86e5190ccbecc51ccd27c99cb00eecd2409"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "platforms-drawn",
-   "text": "Two low platforms with a round top and four posts in each hall are drawn as a plain square with a ring. The game map has none of them; they are in the texture and in 3D. The blue-green top is about 0.5 to 1 yalm above the floor and walkable in the data, so it has no pond colour.",
+   "applies_to": {
+    "box": [
+     440,
+     630,
+     740,
+     720
+    ]
+   },
+   "id": "exit-names-one-line",
+   "text": "The game map prints Caedarva Mire on two lines at both exits. Here each is one line; in the north-west the two printed lines stand on either side of the grid line at 704, and the name now stands above it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "teleporters-nw",
+   "text": "The two teleporter platforms of this hall are the stencil teleporter-aht-urhgan, 20 px instead of its own 24, upright: the remark platform-stencil asks for this size and these middles. The game map has none of them; they are in the texture.",
    "applies_to": {
     "box": [
      886,
@@ -62,15 +99,15 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "platforms-drawn-se",
-   "text": "As platforms-drawn, for the south-east hall.",
+   "id": "teleporters-se",
+   "text": "The two teleporter platforms of this hall are the stencil teleporter-aht-urhgan, 20 px instead of its own 24, upright: the remark platform-stencil asks for this size and these middles. The game map has none of them; they are in the texture.",
    "applies_to": {
     "box": [
      1137,
-     1099,
+     1100,
      1184,
      1162
     ]
@@ -80,17 +117,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "exit-names-one-line",
-   "text": "The game map prints Caedarva Mire on two lines at both exits. Here each is one line; in the north-west the two printed lines stand on either side of the grid line at 704, and the name now stands above it.",
+   "id": "no-arrow-nw",
+   "text": "No one-way arrow at the ledge to the low part of the hall, on purpose: the remark no-drop-low-hall says that nobody can drop there, and stops.geojson has an unseen wall along the whole edge, both ways. The ledge line stays without a gap.",
    "applies_to": {
     "box": [
-     440,
-     630,
-     740,
-     720
+     836,
+     888,
+     956,
+     924
     ]
    },
    "for": [
@@ -98,17 +135,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "arrow-slid-back-nw",
-   "text": "The one-way arrow's anchor is not on the ledge but 16 px back in the hall, on purpose: with it on the edge the head would lie on the curved wall. The shaft still crosses the ledge.",
+   "id": "no-arrow-se",
+   "text": "No one-way arrow at the ledge to the low part of the hall, on purpose: the remark no-drop-low-hall says that nobody can drop there, and stops.geojson has an unseen wall along the whole edge, both ways. The ledge line stays without a gap.",
    "applies_to": {
     "box": [
-     845,
-     838,
-     870,
-     938
+     1124,
+     1092,
+     1160,
+     1212
     ]
    },
    "for": [
@@ -116,25 +153,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "arrow-slid-back-se",
-   "text": "The one-way arrow's anchor is not on the ledge but 15 px back in the hall, on purpose: with it on the edge the head would lie on the curved wall. The shaft still crosses the ledge.",
-   "applies_to": {
-    "box": [
-     1110,
-     1179,
-     1209,
-     1203
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -187,6 +206,24 @@
    },
    "outputs": {
     "decor.svg": "469cdb50ac08d09fda31f56da22d883cb3b8e596",
+    "labels.json": "4b31d7538100a4e8a3247d04006bb48e732de4b2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "cf81501311146672cd4fbf2c14e12b62b92024a0",
+    "drawing.svg": "e77962b2c226e5d6b09792c3e3e21eb39ebb8a33",
+    "edges.geojson": "f74e4fb0c9017f40a54c8fad4d5683266c2d3bc3",
+    "features.geojson": "10099ebcf105dc9afeb17316c4339f7c47611e86",
+    "frame.json": "cb5607928361c19dc9abe558c4afd70fd4a428d9",
+    "trim.json": "798d47503c0fd66c064fec814f9385a1dda7e1f4",
+    "walkable.geojson": "7234f86e5190ccbecc51ccd27c99cb00eecd2409"
+   },
+   "outputs": {
+    "decor.svg": "605d59ed8b542933388f4a1dce8e6143f2e0c386",
     "labels.json": "4b31d7538100a4e8a3247d04006bb48e732de4b2"
    }
   }

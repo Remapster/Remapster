@@ -85,6 +85,191 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #762",
+   "new_remarks": [
+    "cartographer:spire-gate-side-walls",
+    "cartographer:close-shut-ruin-door",
+    "cartographer:spire-ground-plain-floor",
+    "decorator:grass-rounded",
+    "decorator:trees-off-the-edge",
+    "decorator:spire-tower-from-front",
+    "decorator:spire-no-exit-arrow",
+    "decorator:grid-signs-at-edges"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "98f2e966c5378b3700df5ef6cdc57f3f4fb029fc",
+      "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+      "labels.json": "478b37643bc1923c11c6b2e1159bc2c32bb28493",
+      "map.svg": "67a20f95d126742fc20e6779605c6e0eda48e4dc"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "G-6/a1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The exit to the Hall of Transferrence has no name"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "E-7/b2",
+       "severity": "low",
+       "category": "missing",
+       "title": "A row of six pillars is missing in the ruin"
+      }
+     ],
+     "remarks": {
+      "cartographer:close-shut-ruin-door": "422c331d655f",
+      "cartographer:spire-gate-side-walls": "06fd2ec99263",
+      "cartographer:spire-ground-plain-floor": "c9247e9d2903",
+      "decorator:grass-rounded": "a0bb9be55712",
+      "decorator:grid-signs-at-edges": "35c6374f0f8f",
+      "decorator:spire-no-exit-arrow": "6a4700b20813",
+      "decorator:spire-tower-from-front": "e0b3c6f5f347",
+      "decorator:trees-off-the-edge": "fd8473ccf5d2"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "dc8a1552e8a2cb5b5b78e5d6f9c1b29df38b56ce",
+      "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+      "labels.json": "7497ca21704146fbae807b155705719cb562ce6f",
+      "map.svg": "7da83f757de4fadbde273de5140973ea8f97d1d1"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "F-6/c1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The name Hall of Transferrence does not show which island it belongs to"
+      }
+     ],
+     "remarks": {
+      "cartographer:close-shut-ruin-door": "422c331d655f",
+      "cartographer:spire-gate-side-walls": "06fd2ec99263",
+      "cartographer:spire-ground-plain-floor": "c9247e9d2903",
+      "decorator:grass-rounded": "a0bb9be55712",
+      "decorator:grid-signs-at-edges": "35c6374f0f8f",
+      "decorator:spire-no-exit-arrow": "6a4700b20813",
+      "decorator:spire-tower-from-front": "e0b3c6f5f347",
+      "decorator:trees-off-the-edge": "fd8473ccf5d2"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "dc8a1552e8a2cb5b5b78e5d6f9c1b29df38b56ce",
+      "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+      "labels.json": "411c332daebb8f230e259dfff93487910907dd08",
+      "map.svg": "713b1aea1bc2916e0594995bc2ed7858a4567ff3"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:close-shut-ruin-door": "422c331d655f",
+      "cartographer:spire-gate-side-walls": "06fd2ec99263",
+      "cartographer:spire-ground-plain-floor": "c9247e9d2903",
+      "decorator:grass-rounded": "a0bb9be55712",
+      "decorator:grid-signs-at-edges": "35c6374f0f8f",
+      "decorator:spire-no-exit-arrow": "6a4700b20813",
+      "decorator:spire-tower-from-front": "e0b3c6f5f347",
+      "decorator:trees-off-the-edge": "fd8473ccf5d2"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r2: no open medium+",
+    "seen": [
+     "cartographer:spire-gate-side-walls",
+     "cartographer:close-shut-ruin-door",
+     "cartographer:spire-ground-plain-floor",
+     "decorator:grass-rounded",
+     "decorator:trees-off-the-edge",
+     "decorator:spire-tower-from-front",
+     "decorator:spire-no-exit-arrow",
+     "decorator:grid-signs-at-edges"
+    ],
+    "remarks": {
+     "cartographer:spire-gate-side-walls": "06fd2ec99263",
+     "cartographer:close-shut-ruin-door": "422c331d655f",
+     "cartographer:spire-ground-plain-floor": "c9247e9d2903",
+     "decorator:grass-rounded": "a0bb9be55712",
+     "decorator:trees-off-the-edge": "fd8473ccf5d2",
+     "decorator:spire-tower-from-front": "e0b3c6f5f347",
+     "decorator:spire-no-exit-arrow": "6a4700b20813",
+     "decorator:grid-signs-at-edges": "35c6374f0f8f"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+      "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+      "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "f419c7f184cc2c9fcdfbcb5e61f79b01561cf4dc",
+      "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+      "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+      "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+      "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+      "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+     },
+     "decorator": {
+      "decorator.feedback.json": "6dcba7c3c9c316071dba73dde6a79b21a1e98024",
+      "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+      "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+      "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+      "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+      "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+      "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -102,6 +287,31 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #762; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r2: no open medium+"
   }
  ]
 }

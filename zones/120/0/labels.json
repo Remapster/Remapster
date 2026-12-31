@@ -1,247 +1,281 @@
 {
- "units": "px",
- "labels": [
-  {
-   "anchor": {
-    "map": [
-     424,
-     973
-    ]
-   },
-   "arrow": {
-    "angle": 151,
-    "gap": 8,
-    "length": 84
-   },
-   "id": "exit.zone_line:z3c2",
-   "label": {
-    "align": "center",
-    "offset": [
-     -134,
-     82
-    ],
-    "text": "Rolanberry Fields",
-    "valign": "middle",
-    "wrap": 400
-   },
-   "link": {
-    "zone": 110
-   },
-   "note": "exits: the zone name from exits.json. Arrow from the end of the bridge along it; name under its head",
-   "style": "label.exit",
-   "type": "exit"
-  },
-  {
-   "anchor": {
-    "map": [
-     1437,
-     1512
-    ]
-   },
-   "arrow": {
-    "angle": 90,
-    "gap": 8,
-    "length": 80
-   },
-   "id": "exit.zone_line:z3c0",
-   "label": {
-    "align": "center",
-    "offset": [
-     36,
-     112
-    ],
-    "text": "Meriphataud Mountains",
-    "valign": "top",
-    "wrap": 250
-   },
-   "link": {
-    "zone": 119
-   },
-   "note": "exits: the zone name from exits.json. Arrow from the end of the way, name below it as on the game map",
-   "style": "label.exit",
-   "type": "exit"
-  },
-  {
-   "anchor": {
-    "map": [
-     973,
-     1400
-    ]
-   },
-   "arrow": {
-    "angle": 90,
-    "gap": 4,
-    "length": 40
-   },
-   "id": "exit.zone_line:z3c6",
-   "label": {
-    "align": "left",
-    "offset": [
-     30,
-     -10
-    ],
-    "text": "Garlaige Citadel",
-    "valign": "middle",
-    "wrap": 170
-   },
-   "link": {
-    "zone": 200
-   },
-   "note": "exits: the zone name from exits.json. Short arrow and name beside it, so that both stay on the land",
-   "style": "label.exit",
-   "type": "exit"
-  },
-  {
-   "anchor": {
-    "map": [
-     1267,
-     1370
-    ]
-   },
-   "arrow": {
-    "angle": 90,
-    "gap": 4,
-    "length": 44
-   },
-   "id": "exit.zone_line:z3c8",
-   "label": {
-    "align": "left",
-    "offset": [
-     14,
-     53
-    ],
-    "text": "Garlaige Citadel",
-    "valign": "middle",
-    "wrap": 170
-   },
-   "link": {
-    "zone": 200
-   },
-   "note": "exits: the zone name from exits.json. Short arrow and name beside it, so that both stay on the land",
-   "style": "label.exit",
-   "type": "exit"
-  },
-  {
-   "anchor": {
-    "map": [
-     448,
-     704
-    ]
-   },
-   "arrow": {
-    "angle": 180,
-    "gap": 8,
-    "length": 84
-   },
-   "id": "exit.zone_line:z3c4",
-   "label": {
-    "align": "center",
-    "offset": [
-     -96,
-     -36
-    ],
-    "text": "Port Jeuno",
-    "valign": "middle",
-    "wrap": 320
-   },
-   "link": {
-    "zone": 246
-   },
-   "note": "exits: the zone name from exits.json. Arrow from the end of the bridge; name above it, as the game map prints it, clear of the grid line",
-   "style": "label.exit",
-   "type": "exit"
-  },
-  {
-   "anchor": {
-    "map": [
-     1044,
-     220
-    ]
-   },
-   "id": "water.sea-of-shumeyo",
-   "label": {
-    "align": "center",
-    "text": "Sea of Shu'Meyo",
-    "valign": "middle"
-   },
-   "type": "sea",
-   "note": "zone: water-names.json, given position"
-  },
-  {
-   "anchor": {
-    "map": [
-     460,
-     1474
-    ]
-   },
-   "id": "water.bastore-sea",
-   "label": {
-    "align": "center",
-    "text": "Bastore\nSea",
-    "valign": "middle"
-   },
-   "type": "sea",
-   "note": "zone: water-names.json, given position"
-  },
-  {
-   "id": "bridge.harbor",
-   "type": "place",
-   "anchor": {
-    "map": [
-     372,
-     740
-    ]
-   },
-   "label": {
-    "text": "Harbor Bridge",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (372, 740)"
-  },
-  {
-   "id": "bridge.great-jeuno",
-   "type": "place",
-   "anchor": {
-    "map": [
-     320,
-     908
-    ]
-   },
-   "label": {
-    "text": "Great Jeuno Bridge",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (388, 940), there across the bridge; moved beside it"
-  },
-  {
-   "id": "mountains.gausebit",
-   "type": "relief_name",
-   "anchor": {
-    "map": [
-     1168,
-     1024
-    ]
-   },
-   "label": {
-    "text": "Gausebit\nMountains",
-    "offset": [
-     0,
-     0
-    ],
-    "align": "center",
-    "valign": "middle"
-   },
-   "note": "gamemap: printed at (1170, 1020)"
-  }
- ]
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          424,
+          973
+        ]
+      },
+      "arrow": {
+        "angle": 151,
+        "gap": 8,
+        "length": 84
+      },
+      "id": "exit.zone_line:z3c2",
+      "label": {
+        "align": "center",
+        "offset": [
+          -134,
+          82
+        ],
+        "text": "Rolanberry Fields",
+        "valign": "middle",
+        "wrap": 400
+      },
+      "link": {
+        "zone": 110
+      },
+      "note": "exits: the zone name from exits.json. Arrow from the end of the bridge along it; name under its head",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1437,
+          1512
+        ]
+      },
+      "arrow": {
+        "angle": 90,
+        "gap": 8,
+        "length": 80
+      },
+      "id": "exit.zone_line:z3c0",
+      "label": {
+        "align": "center",
+        "offset": [
+          36,
+          112
+        ],
+        "text": "Meriphataud Mountains",
+        "valign": "top",
+        "wrap": 250
+      },
+      "link": {
+        "zone": 119
+      },
+      "note": "exits: the zone name from exits.json. Arrow from the end of the way, name below it as on the game map",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          973,
+          1400
+        ]
+      },
+      "arrow": {
+        "angle": 90,
+        "gap": 4,
+        "length": 40
+      },
+      "id": "exit.zone_line:z3c6",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          84
+        ],
+        "text": "Garlaige Citadel",
+        "valign": "top",
+        "wrap": 400
+      },
+      "link": {
+        "zone": 200
+      },
+      "note": "exits: the zone name from exits.json. On one line under the arrow, on the sea, as the land there is too narrow for the name with Map #1 under it",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1267,
+          1370
+        ]
+      },
+      "arrow": {
+        "angle": 90,
+        "gap": 4,
+        "length": 44
+      },
+      "id": "exit.zone_line:z3c8",
+      "label": {
+        "align": "center",
+        "offset": [
+          87,
+          54
+        ],
+        "text": "Garlaige Citadel",
+        "valign": "middle",
+        "wrap": 170
+      },
+      "link": {
+        "zone": 200
+      },
+      "note": "exits: the zone name from exits.json. Beside the arrow head, a little lower than before, so that the name and Map #2 keep clear of the coast and the way to Meriphataud Mountains; the grid line y 1472 runs between two text lines",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          448,
+          704
+        ]
+      },
+      "arrow": {
+        "angle": 180,
+        "gap": 8,
+        "length": 84
+      },
+      "id": "exit.zone_line:z3c4",
+      "label": {
+        "align": "center",
+        "offset": [
+          -96,
+          -36
+        ],
+        "text": "Port Jeuno",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 246
+      },
+      "note": "exits: the zone name from exits.json. Arrow from the end of the bridge; name above it, as the game map prints it, clear of the grid line",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1044,
+          220
+        ]
+      },
+      "id": "water.sea-of-shumeyo",
+      "label": {
+        "align": "center",
+        "text": "Sea of Shu'Meyo",
+        "valign": "middle"
+      },
+      "note": "zone: water-names.json, given position",
+      "type": "sea"
+    },
+    {
+      "anchor": {
+        "map": [
+          460,
+          1474
+        ]
+      },
+      "id": "water.bastore-sea",
+      "label": {
+        "align": "center",
+        "text": "Bastore\nSea",
+        "valign": "middle"
+      },
+      "note": "zone: water-names.json, given position",
+      "type": "sea"
+    },
+    {
+      "anchor": {
+        "map": [
+          372,
+          740
+        ]
+      },
+      "id": "bridge.harbor",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Harbor Bridge",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (372, 740)",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          320,
+          908
+        ]
+      },
+      "id": "bridge.great-jeuno",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Great Jeuno Bridge",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (388, 940), there across the bridge; moved beside it",
+      "type": "place"
+    },
+    {
+      "anchor": {
+        "map": [
+          1168,
+          1024
+        ]
+      },
+      "id": "mountains.gausebit",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Gausebit\nMountains",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1170, 1020)",
+      "type": "relief_name"
+    },
+    {
+      "anchor": {
+        "map": [
+          1352,
+          1205
+        ]
+      },
+      "id": "teleport.maw_present_left:98",
+      "label": {
+        "text": "Sauromugue\nChampaign [S]",
+        "align": "left",
+        "valign": "middle",
+        "offset": [
+          166,
+          172
+        ]
+      },
+      "leader": {
+        "attach": "left",
+        "points": [
+          [
+            -10,
+            19
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "link": {
+        "zone": 98
+      },
+      "note": "exits: exits.json, the zone that the maw present left here leads to. Moved to the bare land south-east of the field, in two lines, so that its leader passes no fort and goes round the tail of the red arrow (F007)",
+      "type": "door"
+    }
+  ],
+  "units": "px"
 }

@@ -1,19 +1,19 @@
 # Decorator, map 187/0 (Dynamis - Windurst), round r0
 
-There were no remarks and no findings. I did what the regeneration ticket (#350) asks of the decorator, and left the rest as it was.
+One remark was new, and there were no findings. The rest of the map stays as the last run left it.
 
-## Changed
+## Remarks
 
-- **Gate at B-13 (row 7):** the eight stair lines behind the closed wall are gone (E-11). The last run had only made them paler. The three steps in front of the gate stay.
-- **Names of buildings nobody can enter here (rows 1 to 6, N-15):** House of the Hero, Yoran-Oran's Manor, Koru-Moru's Manor, Zonpa-Zippa's Manor, Consulate of Jeuno and Shantotto's Manor are gone, with their leaders. The gold shapes stay.
+- **heavens-tower-no-name:** done. The name "Heavens Tower" at H-6 is gone, and nothing takes its place. The building keeps its shape, its gold and its outline. "North Auction House" stays.
 
 ## Looked at and left as it was
 
-- **Closed ways at C-7, H-4 and K-14 (rows 8 to 10):** there is no decor, name or arrow behind the walls.
-- **The two mounds beside the gate at B-13:** they reach past the wall, but the game map still draws them.
-- **North Auction House:** its floor can still be reached, so it keeps its name.
+- I compared the whole preview with the game map. The gold buildings, the water, the islets and the two mounds beside the gate at B-13 are all there.
+- **Closed ways (C-7, H-4, K-14, B-13):** no stairs, name or arrow stands behind the walls. The game map still draws the roads at C-7 and K-14 and the stairs at B-13; they are left out on purpose (E-11).
+- **The six other buildings nobody can enter here** lost their names in the last run (N-15). They stay without.
+
+The checks of labels, leaders and decor pass. The leader of North Auction House crosses two lines, as in the approved original.
 
 ## Unsure
 
-- **Heavens Tower** keeps its name, as a landmark with no room of its own on this map. Its door is shut in 3D. If N-15 is meant for it too, the name has to go.
-- The game map of this event prints no names of buildings. The two names left come from the original, and I could not check them here.
+- The game map of this event prints no names of buildings. "North Auction House" comes from the original, and I could not check it here.

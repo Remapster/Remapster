@@ -75,6 +75,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1243bed8b94e36f790a0bb6c5389057c4187d446",
+    "edges.geojson": "06f8fd587c37b51543ba2ac121902effa63e1fe3",
+    "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+    "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+    "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
+    "walkable.geojson": "be2f6e4ace9a04ae6211753be93317d29b340ec4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -107,14 +125,14 @@
     ]
    },
    "id": "open-pits",
-   "text": "The four open drops are marked as holes (W-11) and compose fills them: north hall, west hall, the room at (1056,864) and the room at (864,1056). In 3D each has a low parapet and, below, the laid floor of a room of another map of the zone. That people walk that floor is my reading of the picture; this folder has no walkable data of the other maps. If they do not, the mark is data-pit. The outer line is the far wall, as on the game map. Ways to other maps that the reach check names inside them are floor of those maps.",
+   "text": "The four open drops are marked as holes (W-11) and compose fills them: north hall, west hall, the room at (1056,864) and the room at (864,1056). In 3D each has a low parapet and, below, the laid floor of a room of another map of the zone. That people walk that floor is my reading of the picture; this folder has no walkable data of the other maps. If they do not, the mark is data-pit. The outer line is the far wall, as on the game map. Ways to other maps that the reach check names inside them are floor of those maps. Checked on 2026-12-31 against the newer part of W-12 (a rim that keeps people out makes a pit): the parapets are only 0.5 to 1 yalm high, which people can walk up, so the hole mark stays. stops.geojson names a drop only at the hole of the room at (864,1056), none at the other three.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -145,15 +163,15 @@
     ]
    },
    "id": "lift-circle",
-   "text": "The circle is the shaft of lift @093, marked as a pit (W-12, which names this shaft), so compose fills it brown. At this level only a balcony stands in it, along the south wall, reached from the south room; its north edge is the parapet. The game map fills the whole circle. The ways to 9/0, 9/5 and 9/7 the reach check names inside it are the lift and floor of the other maps. No platform is drawn: no picture shows one at this level. The label \"Elevator\" (E-10) is the decorator's to place.",
    "meant": true,
+   "text": "The circle is the shaft of lift @093, marked as a pit (W-12, which names this shaft), so compose fills it brown. At this level only a balcony stands in it, along the south wall, reached from the south room; its north edge is the parapet. The game map fills the whole circle. The ways to 9/0, 9/5 and 9/7 the reach check names inside it are the lift and floor of the other maps. No platform is drawn: no picture shows one at this level. The label \"Elevator\" is the decorator's; by E-10 it stands beside the shaft with a thin line, never on the dark.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -165,8 +183,8 @@
     ]
    },
    "id": "north-west-room-closed",
-   "text": "The brief lists a way to 9/7 at (960,864). Seen in 3D from both sides, an unbroken wall stands there: on the far side is a door frame with the wall behind it. The game map draws it closed too. So the wall is closed, and the strip of floor behind it is left out.",
    "meant": true,
+   "text": "The brief lists a way to 9/7 at (960,864). Seen in 3D from both sides, an unbroken wall stands there: on the far side is a door frame with the wall behind it. The game map draws it closed too. So the wall is closed, and the strip of floor behind it is left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -223,13 +241,13 @@
     ]
    },
    "id": "doorways-narrow",
-   "text": "Doorways are drawn 10 px wide, as in the data. The game's map draws the whole alcove open.",
+   "text": "Doorways are drawn 10 px wide, as in the data. The game's map draws the whole alcove open. Three are closed, see false-doors.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -251,7 +269,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-seen",
    "applies_to": {
     "box": [
      851,
@@ -260,6 +277,7 @@
      1165
     ]
    },
+   "id": "stairs-seen",
    "text": "Steps for the decorator (F-08): the staircase of the east hall, lower flight about (1113..1130, 1016..1032) climbing west, then the upper flight north along the west wall (1094..1108, 979..1002) and east (1108..1132, 965..979). The brief also calls two passages stepped: the north-west one, about (851..877, 900..950), climbing north, and the way to Beaucedine Glacier, about x 1229 to 1350, climbing east. The floor there is plain.",
    "for": [
     "decorator"
@@ -269,8 +287,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hole-north-hall",
-   "meant": true,
    "applies_to": {
     "box": [
      965,
@@ -279,6 +295,8 @@
      953
     ]
    },
+   "id": "hole-north-hall",
+   "meant": true,
    "text": "One of the four large holes, see open-pits: no floor of this map here, on purpose.",
    "for": [
     "decorator",
@@ -289,8 +307,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hole-west-hall",
-   "meant": true,
    "applies_to": {
     "box": [
      919,
@@ -299,6 +315,8 @@
      1083
     ]
    },
+   "id": "hole-west-hall",
+   "meant": true,
    "text": "One of the four large holes, see open-pits: no floor of this map here, on purpose.",
    "for": [
     "decorator",
@@ -309,8 +327,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hole-north-room",
-   "meant": true,
    "applies_to": {
     "box": [
      1030,
@@ -319,6 +335,8 @@
      874
     ]
    },
+   "id": "hole-north-room",
+   "meant": true,
    "text": "One of the four large holes, see open-pits: no floor of this map here, on purpose.",
    "for": [
     "decorator",
@@ -329,8 +347,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hole-west-room",
-   "meant": true,
    "applies_to": {
     "box": [
      838,
@@ -339,6 +355,8 @@
      1083
     ]
    },
+   "id": "hole-west-room",
+   "meant": true,
    "text": "One of the four large holes, see open-pits: no floor of this map here, on purpose.",
    "for": [
     "decorator",
@@ -347,6 +365,45 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "false-doors",
+   "applies_to": {
+    "box": [
+     830,
+     966,
+     1030,
+     1214
+    ]
+   },
+   "text": "Closed on purpose, by remark false-doors-closed: the wall runs straight across (891,992), (891,1056) and (992,1157). The game map and the texture show doorways there, but the stone door in each is a fixed wall. The short necks beside them stay as floor and are dead ends. The doors stop people from both sides, so no red bar and no arrow. The data has no door at any of the three.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-room-tiles",
+   "applies_to": {
+    "box": [
+     875,
+     1028,
+     893,
+     1085
+    ]
+   },
+   "text": "The strip of floor on the east side of the west room, about (877..891, 1030..1083), is where _i9x lies, flat in the floor. Remark false-doors-closed speaks of tiles in the west room that appear for a short time; by its place and size this is probably them, but no picture shows it. If so, it is the only way on this map between the north and the south part of that room, now that the doorway at (891,1056) is closed. It is drawn as plain open floor. For the editor: should it get a marker?",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -423,6 +480,22 @@
    },
    "outputs": {
     "drawing.svg": "ee8750d33f577ecc7db046f69ab099d3bd3a18a3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1243bed8b94e36f790a0bb6c5389057c4187d446",
+    "edges.geojson": "06f8fd587c37b51543ba2ac121902effa63e1fe3",
+    "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+    "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+    "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
+    "walkable.geojson": "be2f6e4ace9a04ae6211753be93317d29b340ec4"
+   },
+   "outputs": {
+    "drawing.svg": "f5a6183822a4d648b77440cb881675224a63ab3c"
    }
   }
  ]

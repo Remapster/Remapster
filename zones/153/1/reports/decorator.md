@@ -1,15 +1,18 @@
-# Report of the decorator, 153/1, round r0
+# Report of the decorator, 153/1, regeneration run, rounds r0 and r1
 
-No remarks and no findings were open.
+## Remarks and findings
+- arrivals-from-map-2: done. A red one-way arrow, 0.65 of the full size, stands across the steep part of each of the two ways from 153/2: at D-6 pointing north, at G-9 pointing east. Both are turned 5 degrees, and the one at G-9 stands 3 px north of the spot named, to keep floor free on both sides.
+- west-pool-mouth-edge: the edge line and the water are done. The line is calm from (501,781) to (535,780).
+- F001: settled. The cartographer has moved the floor's edge, and no bare pieces are left at the mouth.
 
-## Drawn
-- Water: the stream and pool of the west hall and of the south hall, as ponds with a thin edge. The edge is left out where the bank of an island already has a line.
-- Landmarks: a great tree on each of the two islands, inside the outline of its trunk.
-- One-way arrows at the drops between the middle and south halls (to the north-west) and at the north crossing (to the south-east).
-- Labels: the two exits to The Sanctuary of Zi'Tah. The game map prints no other name but the title, and no landmark.
-- No stairs: the three climbs to map 153/2 are ramps.
+## Round r1
+- No open findings. The decor needed no change: the new floor edge fits the pool's edge line, and nothing of the decor lies in the chamber in F-4 that is now shut by its root bars.
+
+## Unchanged from the last run
+- The two ponds, the great trees, the arrows at the two drops inside the map, and both exit labels.
+- The new gap at K-10 and the floor along the island banks touch none of the decor.
 
 ## Unsure
-- The game map shows no water. I followed the data and the texture map.
+- The game map shows no water. The ponds follow the data and the texture map.
 - The arrow at the north crossing points nearly east, not square to the ledge, for want of room.
 - The giant mushrooms, small trees and flowers of the halls are left out: no stencil fits the mushrooms, and the game map draws none of them.

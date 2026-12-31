@@ -167,6 +167,101 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #911",
+   "new_remarks": [
+    "cartographer:hall-raised-ground-paper",
+    "cartographer:north-ways-bend",
+    "cartographer:bridge-out-of-reach"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d4c022082d470b33d7bf9d7e0815df0941176a58",
+      "drawing.svg": "06854778ef15c0c854d9df4531bec7916dcd3d6f",
+      "labels.json": "8341fcb0cc1543cf621e5e9cb7ea2ba0a5e6db09",
+      "map.svg": "5c9ce998553caa5b5bebf6a6aae71cb6dc309da5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-6/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "the three ways under the north deck show as strips on it and end hard"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "H-7/a3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "faint lighter patches on the hall floor at the foot of both terraces"
+      }
+     ],
+     "remarks": {
+      "cartographer:bridge-out-of-reach": "443c831d8610",
+      "cartographer:hall-raised-ground-paper": "981ff0ad623c",
+      "cartographer:north-ways-bend": "9f44900c06dd"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:hall-raised-ground-paper",
+     "cartographer:north-ways-bend",
+     "cartographer:bridge-out-of-reach"
+    ],
+    "remarks": {
+     "cartographer:hall-raised-ground-paper": "981ff0ad623c",
+     "cartographer:north-ways-bend": "9f44900c06dd",
+     "cartographer:bridge-out-of-reach": "443c831d8610"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+      "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+      "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "1fda2773942491924f03fa49a3206928178cc5ca",
+      "edges.geojson": "21ce27eb5d2ac96cc8f4eb49576ed47016cc122d",
+      "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+      "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+      "trim.json": "942bc7bd8c198fd4f8da2410ddbfc63d906050e4",
+      "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+     },
+     "decorator": {
+      "drawing.svg": "06854778ef15c0c854d9df4531bec7916dcd3d6f",
+      "edges.geojson": "21ce27eb5d2ac96cc8f4eb49576ed47016cc122d",
+      "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+      "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+      "trim.json": "942bc7bd8c198fd4f8da2410ddbfc63d906050e4",
+      "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -199,6 +294,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #911; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

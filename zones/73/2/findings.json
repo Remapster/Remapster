@@ -87,6 +87,37 @@
     "decorator:no-arrows-north-halls": "followed"
    },
    "summary": "The curved lower ends of both north halls now read as out of reach: pale outer walls, the ledge at full strength with its shadow, and no red arrows. The doorways have about their true width. Halls, corridors and middle room match the data and the game map; only four tiny dark ends on the pale walls are left, for compose."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T09:19Z",
+   "reviewed": {
+    "decor.svg": "1dff57fa224ed43b1b178778a05677a5ad8c8d9f",
+    "drawing.svg": "29ab239bf0f1d1509139fe2cd3639639756dc622",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "1e32e6122de0a66abee8513eb66eb82f689e70cb"
+   },
+   "coverage": {
+    "F-6": "bare paper, as on the game map",
+    "G-6": "curved end out of reach: pale outer wall, ledge at full strength with its shadow; wall-18 still has the short dark stub at both ends (F003)",
+    "G-7": "hall closed but for the corridor in the east; teleporter-nw upright, 20 px, centred on (896, 896), old square and ring gone; no red arrow",
+    "H-6": "bare paper, as on the game map",
+    "H-7": "corridor from the northwest hall to the stairs, both doorways open and centred; doors says no line at _217 only because its gap is 9.6 px between the end points, about 7 px clear, open as meant",
+    "I-6": "curved end out of reach, the same as G-6: pale outer wall, ledge with shadow; wall-20 has the same dark stubs (F003)",
+    "J-6": "bare paper, as on the game map",
+    "I-7": "hall closed but for the corridor in the south; teleporter-ne upright, 20 px, centred on (1152, 896), old square and ring gone; no red arrow",
+    "G-8": "corridor from the southwest hall to the middle room, both doorways open; doors says no line at _218 only because its gap is 9.6 px between the end points, about 7 px clear, open as meant",
+    "G-9": "hall closed but for the corridor in the north; teleporter-sw upright, 20 px, centred on (896, 1152), old square and ring gone",
+    "H-8": "middle room with its four doorways open and four flights of pale stairs; teleporter-middle upright, 20 px, centred on (1024, 1024), with floor free all round it",
+    "H-9": "corridor from the middle room to the southeast hall, both doorways open; doors says no line at _215 for the same wide gap, open as meant",
+    "I-8": "corridor from the northeast hall to the middle room, both doorways open; doors says no line at _216 only because its gap is 9.6 px between the end points, about 7 px clear, open as meant",
+    "I-9": "hall closed but for the corridor in the west; teleporter-se upright, 20 px, centred on (1152, 1152), old square and ring gone"
+   },
+   "remarks": {
+    "decorator:platform-stencil": "followed"
+   },
+   "summary": "All five teleporter platforms now have the stencil teleporter-aht-urhgan, upright, 20 px and on their true middles, and the old squares and rings are gone. Halls, corridors, stairs and middle room match the data and the game map, and the earlier remarks still hold. Only the four tiny dark ends on the pale walls (F003, compose) are left."
   }
  ],
  "findings": [
@@ -264,6 +295,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at (843, 833) at zoom 16: the last 1.7 px of wall-18 above the ledge are still at full strength, and small dark dots show at all four ends at zoom 1. compose ran again, but the stubs are as before. It stays a blemish."
     }
    ]
   }

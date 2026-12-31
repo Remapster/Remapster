@@ -103,6 +103,28 @@
     "M-8": "paper only, but for the square wall ends at the west edge, see F005"
    },
    "summary": "The ring round the shaft now has thin step lines all round, so it reads as turning stairs; they are even, faint and end on the walls. Nothing else changed. The only finding still open is a blemish for compose: the open ends of the corridor walls are cut off square."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T07:00Z",
+   "reviewed": {
+    "decor.svg": "0de07e0956f42ed8a2c9f42e6e6fa59100714e9e",
+    "drawing.svg": "455cfa11edc49ca2c97b8f6b6c120ba7f5f118b9",
+    "labels.json": "ac760768919e5a4f372dbe8f69fe96c1fa01fe57",
+    "map.svg": "140d14e15aaa1d39e68081657cb7fe0caa93e2ad"
+   },
+   "coverage": {
+    "H-8": "ring and shaft clean: wall-1 is one even circle, open to the corridor; 36 faint step lines end on the walls; the shaft is brown up to its line, a pit by W-12, which names this tower",
+    "I-8": "corridor straight and open, its 11 step lines faint and even from wall to wall, nothing across the way",
+    "J-8": "doorway with two short jambs, 18 px open; the stubs lint names are these jambs and are meant. The way on is dashed behind the door and fades out, the arrow starts just past it. The label's letters end about 5 px above the grid line at y 1088; only the empty space under them reaches it"
+   },
+   "remarks": {
+    "cartographer:hall-behind-exit": "followed: no floor or wall of the hall is left; floor-3 goes on from x 1216 to 1258 between y 1010 and 1038 and fades out, the corridor's walls end at the door, and both jambs stand with the way open between them",
+    "decorator:exit-lower-delkfutts": "followed: a brown arrow points east along y 1024 from x 1264 to about 1316, and the name stands right of it in three lines, inside the outline and clear of the grid lines; no map number, door symbol or red arrow",
+    "decorator:close-tower-outline": "followed: tower-outline is one closed pale line, smooth where the two gaps were, and the rest of it has the game map's shape"
+   },
+   "summary": "The map now ends at the door in J-8: the ring of stairs round its shaft, the straight corridor with its steps, and past the doorway a short way that fades out, with an arrow and the name Lower Delkfutt's Tower. The hall and its corridors are gone and the tower's pale outline is closed all round. All three remarks are followed and nothing is left to change."
   }
  ],
  "findings": [
@@ -372,7 +394,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Open wall ends of the corridors are cut off square",
@@ -391,6 +413,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "unchanged: the ten open wall ends still stop square at full width, for instance at (1600, 1010) and (1600, 1038)"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the ten wall ends belonged to the hall's corridors, which are taken out by the remark hall-behind-exit; none of them is on the map any more. The corridor's own walls end at the doorway and go on as fading dashes"
     }
    ]
   },

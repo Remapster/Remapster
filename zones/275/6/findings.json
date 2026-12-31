@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275/6",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -108,6 +108,50 @@
     "J-10": "last hall is a full octagon, doorway open, bend closed"
    },
    "summary": "The corridors are now 18 px wide and the round halls full octagons, with doorways that keep the width of the doors. The two roots and the one-way arrow in the great hall are drawn. The map is clean, all doors and passages are open, and nothing is open for the roles."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T06:30Z",
+   "reviewed": {
+    "decor.svg": "2065d3185ea438a139775b36172afd2df16d32d5",
+    "drawing.svg": "ebf974f2ac04b9cf0e369ebbb58d27fef15aaf99",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b4f2c3c7f5cd94d2d32e72a9a425d57d5ad0945d"
+   },
+   "coverage": {
+    "G-6": "Passage to 275/9 is open and fades out; hall walls join, and wall-97 (the root) stands clear of them.",
+    "H-6": "wall-97 is one closed outline at the place the remark gives, floor on all sides; corridor and doorways are open, no old shape left.",
+    "I-6": "Hall walls join; the passage east to 275/0 is open and fades out, corridor south is open.",
+    "F-7": "Only the faded end of the passage north from F-8 comes near; nothing else is here.",
+    "G-7": "West half of the dead-end hall, closed all round but for the corridor north; clean.",
+    "F-8": "Hall with the passage north to 275/9 open and fading, doorways east and south open; joints closed.",
+    "G-8": "wall-98 is one closed outline with bare paper inside, at the place the remark gives and clear of the walls; no old shape left.",
+    "H-7": "Hall and corridors join, doorways open; the tone step halfway along the corridor is where it climbs between the two halls.",
+    "I-7": "Bend from the hall to the next one is closed at its corners and open at the doorways; clean.",
+    "H-8": "Only the long corridor to the great hall, unbroken on both sides.",
+    "I-8": "Hall and both corridors down to the great hall join and are open; ledge-t651b4 starts on wall-85. The tone in the east corridor is ragged near 1210,1034 (raised for compose).",
+    "J-7": "Only the corner of the corridor east of the hall, closed.",
+    "J-8": "East side of the corridor and the north door of the great hall, open and joined. The ragged tone at 1222,1036 belongs to the same finding.",
+    "E-9": "Corridor goes on past the door to 275/8 and fades out; the door stays open.",
+    "E-10": "South side of the same passage, solid and fading at the end; clean.",
+    "F-9": "Hall has open doorways north, east and south; the corridor bends west without a gap.",
+    "F-10": "Only the outer corner of the corridor, closed.",
+    "G-9": "Hall with three open doorways, walls join; corridor to the middle hall is open.",
+    "H-9": "Corridor to the west door of the great hall is open, ledge meets wall-88; the height tone has ragged corners near 1032,1211 (raised for compose).",
+    "G-10": "West half of the middle hall, closed; clean.",
+    "H-10": "South side of the hall and corridor join the great hall at its open west door.",
+    "I-9": "Ledge joins both walls, the arrow crosses it from the high to the low floor with room round it; the north-west door is open.",
+    "J-9": "East wall of the great hall is whole and its east door is open to the corridor.",
+    "I-10": "South wall of the great hall follows the shape of the game map, no gap.",
+    "J-10": "Corridor bends down to the last hall, whose one doorway is open; it is a dead end on the game map too."
+   },
+   "remarks": {
+    "cartographer:root-outline": "followed: wall-97 and wall-98 have the points of the remark, bare paper inside, no hole or pit mark, and floor all round",
+    "decorator:old-root-shape-out": "followed: the decor has neither the old shapes nor the stencil great-root; only the one-way arrow is left",
+    "reviewer:root-outline": "followed: the outlines are taken as wanted and not raised"
+   },
+   "summary": "The two great roots are drawn as closed outlines with bare paper inside, at the places the remark gives, and the old shapes are gone. The rest of the map is as it was: halls, corridors, doors and passages are open and easy to follow. Only a faint ragged edge of the height tone in two corridors is raised, for compose."
   }
  ],
  "findings": [
@@ -479,6 +523,37 @@
    "title": "The roots in two chambers are missing",
    "text": "A great root breaks through the floor of this chamber (dark spot in the texturemap; plain to see in mg view). The map shows nothing there. The same root is drawn on 275/2 (1089, 897) and 275/8 (865, 1029), so a player takes this chamber for an empty one (Z-01). Right: the root at 896, 1030, drawn as on 275/8 (path roots: paper fill, rm-s-decoration). Also in: H-6, a second one at 960, 770.",
    "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "H-9/c4",
+   "box": [
+    1022,
+    1208,
+    1050,
+    1224
+   ],
+   "ids": [
+    "floor-81",
+    "floor-72"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Ragged edge of the height tone in two corridors",
+   "text": "In the corridor to the west door of the great hall (floor-81) the tone changes in notches and not straight across: a darker corner of about 6 by 3 px stays at the north wall near 1032,1211, and light strips run along both walls from x 1036 while the middle turns light only at about x 1048. The floor there is a smooth ramp of even height from wall to wall (heightmap, 185 to 190 yalms). The notches lie beside the small wall ornaments, which the height map shows as specks near the walls at x 1013 to 1036. It is faint, but looks like a scan (M-02). Right would be steps of tone that run straight across the corridor (H-02). Also in: I-8, J-8, in the corridor to the north door (floor-72), near 1210,1034 and 1222,1036.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

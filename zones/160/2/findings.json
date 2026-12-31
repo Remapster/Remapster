@@ -94,6 +94,67 @@
     "L-13": "pillars and chamber edge unchanged"
    },
    "summary": "The map stays good: walls whole, every way open, ledges and gate right. The red arrow of the south tunnel now has room round its head, and the lantern pillar is one circle as on 160/1. Only the hard-cut north end of the unreached chamber is left, a blemish."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T08:38Z",
+   "reviewed": {
+    "decor.svg": "c2a1bfb17c9667e609b64101f7194dc6a321aad2",
+    "drawing.svg": "6ef8b620f5d140895b363be36a13087b330cd54f",
+    "labels.json": "9309ebb85ee9d59315890a92e0b751a6b5661aeb",
+    "map.svg": "54449183972319e2761a217cec12cd514efae10d"
+   },
+   "coverage": {
+    "D-4": "The chamber behind the exit is gone; the way runs on from the zone line at x 496 to x 464 and fades with solid sides, no seam. The brown arrow starts at its end.",
+    "E-4": "The bend of the tunnel follows the rock, both sides whole, down to the gate.",
+    "D-5": "The west nook of the gate hall is closed all round and fits height and game map.",
+    "E-5": "The gate _4g0 is open at its true width between two stone blocks; four lantern posts south of it are the doors _4g3 to _4g6, no way through a wall. Walls join.",
+    "F-5": "The east nook of the gate hall is closed all round, its outline simple and as on the game map.",
+    "E-6": "The gate hall narrows into the tunnel with whole walls; no line crosses the way.",
+    "I-5": "The passage to 160/1 runs on past the cut and fades out with solid sides, as the game map lets it.",
+    "H-6": "The tunnel opens into the north hall; walls join at the corner, no line across.",
+    "I-6": "The tunnel to 160/1 has both walls whole through the bend; open to the north.",
+    "F-6": "Tunnel from the gate hall, a smooth ramp by the heights, both walls whole.",
+    "G-6": "The north hall's northwest corner, closed and as on the game map.",
+    "F-7": "The tunnel widens into the north hall; the walls meet at the two corners and the way is open.",
+    "G-7": "West side of the north hall whole; the standing stones are landmarks in the open floor.",
+    "G-8": "Southwest corner of the north hall whole; two single standing stones on open floor.",
+    "H-7": "The hall's east wall is one uneven line without a gap; the stones stand clear of it.",
+    "H-8": "East wall whole and natural, the hall open beside it.",
+    "F-8": "Southwest corner of the north hall closed; the two stones touch each other as the texture has them.",
+    "F-9": "The west loop's round end and both tunnel arms are open and their walls whole.",
+    "G-9": "The west loop opens into the hall between the two corners; the listed height step at (882, 1153) is a timber frame over the way, no ledge.",
+    "H-9": "East wall of the hall whole.",
+    "I-9": "The passage to 160/6 runs on past the cut and fades out, sides solid.",
+    "H-10": "The hall widens to the east; its wall runs on whole into the ledge line.",
+    "I-10": "Ledge across the mouth of the high tunnel, wall to wall, and a red arrow from the tunnel down into the hall with room round its head.",
+    "F-10": "The south arm of the west loop opens into the south hall; walls whole, the free rock between closed.",
+    "G-10": "South side of the free rock closed with paper inside; the hall is open.",
+    "F-11": "Ledge across the mouth of the tunnel to 160/4 and a red arrow into the hall, clear of the walls.",
+    "G-11": "The hall's west wall is whole; the stone group stands free.",
+    "H-11": "Open floor of the south hall with stone groups at its west edge; nothing crosses it.",
+    "I-11": "East wall whole; the four stones stand clear of it, the tallest listed drop is the side of one of them.",
+    "H-12": "South wall of the hall whole and uneven.",
+    "I-12": "The wall turns south without a gap; the hall narrows as on the game map.",
+    "J-11": "The hall's northeast corner, one whole wall.",
+    "J-12": "East wall whole down to the narrowing; the stone pair stands free.",
+    "F-12": "The passage to 160/4 fades out past the cut, sides solid.",
+    "G-12": "Ledge across the mouth of the tunnel to 160/3; the red arrow keeps clear of the hall's west wall, as F002 asked. The height step at y 1596 is a timber frame overhead.",
+    "G-13": "The passage to 160/3 fades out past the cut.",
+    "I-13": "The south end of the hall is closed and leads on into the tunnel.",
+    "J-13": "The southeast tunnel starts open between two whole walls.",
+    "K-12": "West side of the southeast chamber whole; the rock pillars are closed outlines with paper inside. The gaps between them stay open: reachable.geojson has the floor behind as reached, and the 3D view shows it running on past the posts.",
+    "K-13": "The tunnel opens into the chamber, both walls whole. Two short unseen walls stand beside the pillars at the mouth, but reachable.geojson has the floor behind as reached, so no line is asked. Door _4gc is at the lantern tower, not in a wall.",
+    "L-12": "Northeast side of the chamber closed; pillars free, the lantern tower one circle in the middle, as F003 asked.",
+    "L-13": "Southeast side of the chamber closed, pillars clear of the wall.",
+    "N-13": "Rightly empty: the game map has only its compass there, and the data has no floor. mapgen places our compass bottom left."
+   },
+   "remarks": {
+    "cartographer:chamber-behind-exit-out": "followed",
+    "decorator:chamber-exit-arrow": "followed"
+   },
+   "summary": "The map is in good order and both new remarks are followed: the chamber behind the exit to the Sacrificial Chamber is gone, the way fades out at x 464 and the brown arrow starts there. Walls are whole, every way is open, and the three ledges with their red arrows are right. Nothing new to raise."
   }
  ],
  "findings": [
@@ -114,7 +175,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The unreached chamber's north end is cut off hard",
@@ -133,6 +194,26 @@
      "by": "reviewer",
      "status": "open",
      "text": "The end at y 448 is still one hard, straight edge; the cartographer has not run since. It stays a blemish only."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The hard end at y 448 is gone with the whole chamber: remark chamber-behind-exit-out asks for its floor and walls to be taken out. Instead the way runs on from the zone line at x 496 to x 464 in context (floor-9), and compose fades its floor and sides there.",
+     "changed": [
+      "floor-1",
+      "floor-9",
+      "wall-tcd937",
+      "wall-t81565"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The hard end at y 448 is gone with the whole chamber, as remark chamber-behind-exit-out asks. At the spot there is only paper and the exit's name; the way now ends at x 464 and fades out softly."
     }
    ]
   },

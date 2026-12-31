@@ -1,10 +1,25 @@
 # Review r0 of map 259/9
 
-All 33 cells looked at. One finding, low: the short strips of waterway beside the way at each crossing between two basins are left out. Nothing sends the map back.
+All 33 cells looked at. No new finding. F001 is fixed, and the remark channels-run-on-beside-the-ways is followed at all 15 places: both strips are open, with water in them.
 
-What I am unsure of:
+## Routes
 
-- The strips: both roles left them out on purpose. The data and the game map show them, and they are a little over the size W-07 lets go. I measured the one at (1024, 768) closely; the other places I read from the texture at a small scale.
-- The storage platforms in the hall in H-8 and the landing in J-10 are 1.1 to 1.3 yalms high and have no line. W-05 asks for one at "about 1 yalm". I let it pass: they stand along the walls under racks and the game map does not draw them.
-- The halls lie up to 5 yalms below the ways, yet all floor has nearly one tone. That is the usual setting for a map with little height, so it is no finding. An editor who wants to see the levels can set the three heights.
-- The gates are two pieces with the way open between them, where the game map draws one bar. That follows E-01. The two east gates stand about 5 px further east than on the game map.
+- Passage to 259/11 (J-6) to the square landing in E-7, by I-6, H-6, G-6, F-6: open all the way, nothing raised.
+- Hall in I-6 to the passage to 259/4 (J-10), by J-7, the octagonal landing in I-8/J-8, J-9: open. From J-10 a player sees that the way goes on through the gate.
+- Hall in G-6 to the passage to 259/3 (G-11/H-11), west way by G-7, G-8, the hall in F-8, G-9, G-10: open, also at the door _p7d.
+- Hall in G-6 to the passage to 259/3, east way by H-7, the hall in H-8, I-9, H-10: open, also at the door _p7e.
+- The square landing in E-7 is a dead end, as on the game map.
+
+## Checks
+
+- doors: _77b is listed with no line. It is the gate at the passage to 259/11, where the way is open on purpose.
+- drops: the 14 listed are the wooden platforms and storage racks in the hall in H-8 and the landing in J-10. By W-05 a platform up to about 1.5 yalms has a line only where the game map draws one, and it draws none.
+- decor-check: the six gate pieces lie on the end walls on purpose.
+- stops: the one unseen wall, in the hall in H-8, stands at crates and closes no way.
+
+## What I am unsure of
+
+- The strips show only about 4 px of water between the two lines. That is their true width, but at zoom 1 they are easy to miss.
+- The game map draws a wall across each strip. The texture shows the channel going on, and the remark asks for it.
+- The halls lie up to 5 yalms below the ways, yet all floor has one tone. That is the usual setting for a map with little height; an editor who wants to see the levels can set the three heights.
+- The gates are two pieces with the way open between them, where the game map draws one bar. That follows E-01.

@@ -115,6 +115,106 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #820",
+   "new_remarks": [
+    "decorator:platform-stencil"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "353e832641dd783d31e893be2d548a9588140116",
+      "drawing.svg": "54541834349e4aa37a0630cdcf220a13260bb03e",
+      "labels.json": "4f5a2fdd397f4eec98d29bd078823664dcb10b85",
+      "map.svg": "4511ba79f2993302ad901742fec83f6c9b102c24"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "G-8/d3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The name Alzadaal Undersea Ruins stands twice beside each side hall"
+      }
+     ],
+     "remarks": {
+      "decorator:platform-stencil": "3eb9b6fa906f"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "353e832641dd783d31e893be2d548a9588140116",
+      "drawing.svg": "54541834349e4aa37a0630cdcf220a13260bb03e",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9bfff77e69deb9dfb747a5a296d9bf444fa42cb7"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:platform-stencil": "3eb9b6fa906f"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "decorator:platform-stencil"
+    ],
+    "remarks": {
+     "decorator:platform-stencil": "3eb9b6fa906f"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "57a73024bae8c823217ea49c0017b3b75329daf8",
+      "frame.json": "81b209319e4907d3098ede93147aad5f8c2ff3a5",
+      "walkable.geojson": "6253dfb41823e74840873c54e61816086e7416a3"
+     },
+     "cartographer": {
+      "edges.geojson": "cfcff1843a55a88a988ea13dbb777b8151d4e08c",
+      "features.geojson": "57a73024bae8c823217ea49c0017b3b75329daf8",
+      "frame.json": "81b209319e4907d3098ede93147aad5f8c2ff3a5",
+      "trim.json": "fc04013b7c4a1da27584b7fdf96d7505a51e5fb2",
+      "walkable.geojson": "6253dfb41823e74840873c54e61816086e7416a3"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c64d55dbb9604b99ffea980ee8e6306edc585d88",
+      "drawing.svg": "54541834349e4aa37a0630cdcf220a13260bb03e",
+      "edges.geojson": "cfcff1843a55a88a988ea13dbb777b8151d4e08c",
+      "features.geojson": "57a73024bae8c823217ea49c0017b3b75329daf8",
+      "frame.json": "81b209319e4907d3098ede93147aad5f8c2ff3a5",
+      "trim.json": "fc04013b7c4a1da27584b7fdf96d7505a51e5fb2",
+      "walkable.geojson": "6253dfb41823e74840873c54e61816086e7416a3"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -147,6 +247,26 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #820; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

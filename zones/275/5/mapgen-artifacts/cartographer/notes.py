@@ -1,31 +1,34 @@
 import json
-def e(i,f,t,b): return {"id":i,"for":f,"text":t,"applies_to":{"box":b}}
-R=["reviewer"];D=["decorator","reviewer"]
-json.dump([
-e("inner-wall-line",D,"The corridors and round chambers are drawn on the foot of the visible wall, 8 yalms between the walls, as wide as the doors. The texture map and the walkable floor show 1 to 2.5 yalms more on each side: that strip lies behind the wall. The game map draws the corridors wider.",[916,690,1156,1252]),
-e("ramp-ledges",D,"In the large hall a ramp climbs north from the floor at 160 to the floor at 170. The two lines beside it are the drops from the terraces at 168; their north ends stop free where the ramp meets the terrace height. The game map has no such lines. No stairs: a ramp is plain floor.",[1012,850,1092,892]),
-e("corner-blocks",D,"The bare corners at the foot of the ramp are solid blocks nobody can stand on, so the hall narrows there. The game map draws the hall as a plain rectangle; the texture map shows floor inside the blocks because the trim cuts them open.",[1000,884,1104,920]),
-e("open-ways",D,"Seven ways lead on to other maps of the zone and are open here, though the game map closes them: (956,757), (1148,692), (1084,948), (828,1028), (804,1116), (916,1244), (1073,1180).",[768,656,1156,1252]),
-e("east-gate",R,"The way at (1073,1180) is open because the brief lists a passage to 275/0 there. In 3D a shut gate fills its end and the zone's geometry has nothing behind it. If it never opens, take out its context floor and draw a wall across x 1073.",[1060,1170,1112,1190]),
-e("wall-feet",R,"Left out on purpose: the ends of the plinths past the hall corners, the small diamonds and buttress feet along the hall walls, and the low feet in the corners of the round chambers. The drops report still names some.",[772,740,1116,1210]),
-],open('out/handoff.json','w'),indent=1)
-open('out/report.md','w').write("""# Outer Ra'Kaznar [U1], 275/5: cartographer, r0
+p='out/handoff.json'; h=[e for e in json.load(open(p)) if e['id']!='east-gate']
+for e in h:
+    if e['id']=='open-ways':
+        e['text']="Six ways lead on to other maps of the zone and are open here, though the game map closes them: (956,757), (1148,692), (1084,948), (828,1028), (804,1116), (916,1244). All six have solid sides, data-covered no (F005). The brief and the surveyor's open-ends also list (1073,1180) to 275/0: that is no way on, see lift-shaft."
+    if e['id']=='wall-feet':
+        e['text']="Left out on purpose: the ends of the plinths past the hall corners, the small diamonds and buttress feet along the walls of the large hall, and the low feet round the walls of the chambers. The west hall's four piers are drawn, see hall-piers. The drops report still names some feet, and low feet inside the west hall's piers."
+h+=[
+{"id":"lift-shaft","for":["decorator","reviewer"],"applies_to":{"box":[1063,1095,1233,1265]},"text":"The brown square is the open lift shaft in the middle of the building, a pit nobody can walk on, as remark lift-shaft-pit asks. The corridor from the west ends at its edge, at x 1073, with the wall line across; the floor past it is taken out. No lift, platform, name or arrow belongs there. The game map does not draw the shaft, and this map's pictures show nothing there."},
+{"id":"hall-piers","for":["decorator","reviewer"],"applies_to":{"box":[808,1032,912,1137]},"text":"The four points in the walls of the west hall are solid piers, as remark wall-blocks-in-halls asks. The game map draws the hall as a plain rectangle; the texture map shows floor round their feet because the trim cuts them open."},
+{"id":"ramp-arrows","for":["decorator","reviewer"],"applies_to":{"box":[1012,850,1092,893]},"text":"The style guide now names this hall (275/5, H-7): a ledge people can drop down has no arrow where a ramp in the same hall leads back up (Akaden and Spalose, 2026-12-30). The arrows set for F004 of the last run, oneway-east-ledge and oneway-west-ledge, should go. The ledge lines stay."}]
+json.dump(h,open(p,'w'),indent=2)
+open('out/report.md','w').write("""# Outer Ra'Kaznar [U1], 275/5: cartographer, r0 (regeneration)
 
-First drawing. There were no remarks and no findings.
+## Remarks
+- wall-blocks-in-halls, done: four points in the walls of the west hall, 32 px wide at the wall, tips at (860,1047), (860,1122), (823,1084) and (898,1084). The floor follows. All doorways are as they were. The height map has the piers' feet within 2 px of these tips.
+- lift-shaft-pit, done: one closed square, x 1073 to 1223, y 1105 to 1255, marked as a pit; compose fills it brown. Its west edge closes the corridor. floor-20 is taken out, and the handoff east-gate with it. In 3D the corridor ends at a low sill with a wall far behind, as the remark says. What the last report called a shut gate is that far wall.
 
-## Drawn
-- Two halls, two round chambers and their corridors, all on floor-L0 with built walls. There are no rooms.
-- Seven ways to other maps, all open, each with a short piece of floor past the end.
-- The large hall in its true shape: cut corners, the narrower middle, the ramp between two terraces, and the slanting blocks at its foot. The game map has a plain rectangle.
+Nothing else in the drawing has changed.
 
-## Moved or left out on purpose
-- Corridor walls stand on the foot of the visible wall, 8 yalms apart. Some traced lines ran 1 to 2 yalms further out, behind the wall.
-- The west corner block had no traced line on its slanting face; it is drawn as the mirror of the east one.
-- Left out: plinth ends behind the halls, wall ornaments, buttress feet and the low feet in the chamber corners.
+## For the decorator
+- The style guide now says that the ledges beside the ramp in the large hall (H-7) have no red arrows. The last run set two; the handoff ramp-arrows says so.
+
+## As before
+- The large hall has its true shape: cut corners, a ramp between two terraces, solid blocks at its foot. The game map has a plain rectangle.
+- Left out: plinth ends behind the halls, wall ornaments and the low feet round the chambers' walls.
 - The heights for the floor tone are not set; mapgen's own are in use.
+- `svgq.py finish` still names two loose ends, the north ends of the ramp's ledges, which stop free on purpose, and a few low feet of walls.
 
 ## Unsure
-- The way at (1073,1180): a shut gate in 3D with nothing behind it, but the brief lists a passage to 275/0. Drawn open.
-- The corridors are narrower than on the game map.
-- The free north ends of the two ramp ledges look cut off square in the preview, where W-10 asks for a point.
+- The size of the shaft comes from the remark alone: this map's pictures show nothing past x 1073.
+- The brief still lists a passage to 275/0 at (1073,1180). The remark goes before it.
+- In 3D the visible foot of the corridor walls stands about 2 px further in than the walkable floor's edge.
 """)

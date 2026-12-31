@@ -1,36 +1,37 @@
-# Cartographer's report, map 29/1, round r2
+# Cartographer's report, map 29/1, round r1 of the regeneration run
 
 ## This round
-- F004, fixed: the sixteen small islands are now pale outlines without floor, because this map's data has none on them and the zone review places that floor on map 29/2. Nothing else in the drawing changed.
+- F006, fixed: the eight gaps in the coast that coast-notches does not list are drawn as small rounded bends, without floor and without the loose rocks.
+- Two more gaps of the same kind, which neither the remark nor the finding names, are drawn as well: G-9 (936,1194) and L-9 (1484,1110). Each is one bend with the gap beside it.
+- Left as they are: bends of about 3 to 4 px at (917,1032), (1194,1013) and (1458,1067).
+- Nothing else in the drawing changed.
 
-## Earlier rounds
-- F001: the open cleft round the central plateau has its outer line and is marked as a pit (W-12).
-- F002: the shelf in the north-east bay has one closed pale outline.
+## Round r0
+- north-hill-meets-edge, done: the northern hill meets the outer edge at the places given, and no floor runs round it. The two shelves behind it keep their floor as pieces of their own, with pale outer edges. The outer edge is now two lines, one on each side of the hill.
+- hills-meet-edge, done: the hills at (1330,1022), (1420,1105) and (1454,1184) share one line with the edge at the places given. Their other sides are open as before.
+- coast-notches, done: all eighteen places are small rounded notches, without floor and without the loose rocks.
+- two-islands-size, done: the islands at J-6 and K-7 have the size and shape given. The texture map shows their land up to about 10 px wider; the remark was followed.
+- Everything else in the drawing is as it was. Nothing in this drawing depends on jumps.json, which is not in my folder.
 
 ## What is drawn
-- The main island: its outer edge from the walkable data, simplified, and five hills as closed ledges along their foot.
-- The central plateau with its lower step on the west side, as raised floor on level 1, standing free in an open cleft.
-- The southern heights: foot of the cliff, then the top, three peaks and the outer coast in paler lines, because nobody reaches them. They fade out in the south, where the terrain has square gaps.
-- Two short caves, drawn as covered ways. The game map does not have them.
-- Twelve small islands from the height map, and four western islands from the game map, all as pale outlines without floor.
+- The main island with its outer edge and five hills, four of which meet the edge.
+- The central plateau with its lower step on the west side, on level 1, in an open cleft marked as a pit.
+- The southern heights: the foot of the cliff dark, the top, three peaks and the outer coast pale. They fade out in the south, where the terrain has square gaps.
+- Two short caves as covered ways, which the game map does not have.
+- Sixteen small islands as pale outlines without floor (F004): twelve first drawn from the height map, two of them now at the size a remark gives, and four in the west from the game map.
 
-All lines are drawn new from measured heights and the walkable data, so they carry no ids of traced lines.
-
-## Left out or moved on purpose
-- The parts the brief lists as level 1 along the island's edge are plain ground, not bridges. The sheet at -7.95 yalms is not drawn. This follows the surveyor.
-- The floating rocks, an island at about (1040,750) and the high rocks at about (560-740,1090-1450): the game map draws none of them.
-- The small ring the game map draws on the southern heights at about (1231,1200): a low hump there, and the west cave ends beside it.
-- The floor closes at (945,1256) and (1525,1265), where a ledge of 3 to 4 yalms meets the outer edge. The walkable data has a narrow strip past each.
-- A few passages between a hill and the edge or a cliff are drawn a few px wider than the foot of the slope, so that they read as open.
-- The main floor for the height tone is set to 0 yalm, the height of the main island's ground.
+## Left out on purpose
+- The level 1 parts the brief lists along the island's edge are plain ground, and the sheet at -7.95 yalms is no ground.
+- The floating rocks, an island at about (1040,750), the high rocks at about (560-740,1090-1450), and the small ring of the game map at about (1231,1200).
+- The narrow floor strips past the ledges at (945,1256) and (1525,1265).
 
 ## Unsure
-- The four western islands have no geometry here. Their shape and place are only as good as the game map, a few px. An editor should decide, or the data be mended.
-- Whether players can get on the central plateau. The data has floor on it, but I found no way up.
-- Whether the brown fill of the cleft is wanted: the bay beside the island opens on the same empty air and stays plain, because it is not inside the floor.
-- The home point (672,1036) and the geomagnetic fount (428,1328) lie on two of the small islands, which now have no floor, though the brief asks for floor under both. The two markers named zone, at (655,1097) and (1764,1105), lie over empty air. Somebody should check whether all four belong to map 29/2.
+- The four western islands have no geometry here; they are only as good as the game map.
+- Whether players can get on the central plateau: I know of no way up.
+- The home point (672,1036), the geomagnetic fount (428,1328) and the two zone markers lie on no drawn floor. They may belong to map 29/2.
+- My folder has no walls.svg, and its trims are named L0 to L2 where the brief speaks of islands and caves. I worked from L0 and L1.
 
 ## Checks
-- reach and doors are clean; the main island and the plateau, which stand alone, are marked as meant in the handoff.
-- lint lists 15 loose ends. All are pale lines on the southern heights that fade out on purpose.
-- drops still lists many places. I looked at the tallest in the list only: they lie at the outer edge, the plateau's rim and the hills, a few yalms beside a drawn line.
+- reach and doors are clean; the pieces that stand alone are marked as meant.
+- lint lists 15 loose ends, all on pale lines in the southern heights that fade out on purpose.
+- drops lists 95 places without a line. I read the tallest ones: they are loose rocks inside the bays now drawn, and the rim of the plateau.

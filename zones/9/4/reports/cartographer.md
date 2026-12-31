@@ -1,24 +1,28 @@
 # Pso'Xja 9/4, cartographer, round r0 (regeneration)
 
-The ticket asks for the style guide of today. No remarks and no findings to answer.
+One remark to carry out, elevator-rooms-one-door. No open findings.
 
-Changed, all in the round hall:
+## elevator-rooms-one-door: done
 
-- Holes and pits (W-12): the open shaft round the lift is now a pit, one closed wall line along the hall wall, the four ledges, the bridge and the platform. Before, its foot at -32 yalms was drawn as lower floor; that floor is taken out.
-- Lift (E-10): the platform is plain. The second circle inside it is taken out.
+Three doorways are closed with the wall line of the room, straight across the gap:
 
-Checked against the guide and left as it was:
+- (890, 1056), east side of the west elevator room: wall-ta59f2 now runs through; wall-7 is joined into it.
+- (1184, 1030), north side of the east one: wall-t4307d now runs through; wall-t139bf is joined into it.
+- (992, 1158), north side of the south one: wall-t2fb46 now runs through; wall-6 is joined into it.
 
-- Walls: all built and straight, as all ground here is laid stone (W-01, W-02). Doorways have their true width, 10 px (R-06).
-- Floors: laid floor everywhere (F-01). The squares are floor with walls, not rooms (R-02).
-- Exits: the map has no exit to another zone. The five lifts are the ways to maps 9/0 and 9/3; no way runs on past the edge, so `context` is empty. The other ways to 9/3 in the brief lie 12 to 16 yalms higher or are doors of that map.
-- Labels are the decorator's. The handoff says what E-10 asks for at the lifts.
+The short neck in front of each stays as floor. Still open, 10 px wide: (864, 1030), (1158, 1056), (1018, 1184), and both doorways of the north elevator room, (1030, 864) and (1056, 890).
 
-Left out on purpose: the shaft's wall under the ledges, the short strokes at the pillars, the bare wedges behind the hall wall, the shaft bottoms under the four lift cages.
+I looked at the three in 3D from the neck and from inside the room: each is walled up on both sides. The west room's other doorway, (864, 1030), seen from its neck, has a door leaf.
 
-`svgq.py finish`: all four checks clear.
+## Left as it was
 
-Unsure:
+Everything else, the round hall with its pit too. The handoff on the lift rooms is brought up to date, and a new entry names the three closed doorways, as the game map draws those ways open.
 
-- Pit or hole. The data has floor at the foot of the shaft, but no doorway leads out of it, and a floor nobody sees at -16.8 yalms seems to stop a fall. If players can drop in and walk there, change `data-pit` to `data-hole` on wall-te09d0.
-- Whether both doorways of each lift room are open at this level at the same time. Both are drawn open.
+## Checks
+
+`svgq.py finish`: lint, reach and doors are clear, all 6 doors open. Drops names four steps of 1.1 yalm at -19 to -20 yalms, one in each lift room: those are the shaft bottoms under the cages, which are not drawn (lift-rooms in the handoff).
+
+## Unsure
+
+- In the preview compose lays a faint drop shadow inside the three rooms along the newly closed walls, seemingly because the height map shows the shaft bottoms there and not the cage floor at -16 yalms. There is no drop. I found no way to switch it off in the drawing; the handoff names it for the reviewer (lift-rooms-false-shadow).
+- Pit or hole, as in the last run: the data has floor at the foot of the round hall's shaft, but no doorway was seen there, and a floor nobody sees at -16.8 yalms seems to stop a fall. If players can drop in and walk there, change `data-pit` to `data-hole` on wall-te09d0.

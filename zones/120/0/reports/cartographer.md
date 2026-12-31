@@ -1,36 +1,27 @@
-# Sauromugue Champaign, 120/0, rounds r0 to r2
+# Sauromugue Champaign, 120/0, round r0 of the regeneration run
 
-## Round r2
-- F006: the way between the northern rock in G-5 and the cliff is open to the eye. A check of the whole field for other ways drawn too narrow found none of this kind.
+## Remarks
+- **cartographer:terrace-cliffs-unbroken**: done. Each of the 19 cliffs is one unbroken line from end to end. The old pieces keep their ids and their shape. 61 new pieces, ledge-300 to ledge-360, fill the gaps and add the missing sides, such as the north sides in K-8, K-9 and L-8. All of them were compared with the cracks in the height map.
+- **cartographer:crystal-chain-walls**: done, but for the ids. compose refuses `chain-wall-1` as the id of a wall, so that is the id of its group, and the walls are wall-300, wall-301 and wall-302. The gap between the first and the second ridge is open.
 
-## Round r1
-- F001: the way between the rock in L-7 and the cliff is open to the eye again.
-- F002: the ledge goes all round the hollow in J-10.
-- F003: six terrace ledges run on to the end of their drop, and two more with the same fault, in F-6 and L-8.
-- F004: the south coast runs on to (1346,1625) and stops above the exit name.
+## Small departures from the remarks' points
+- Cliff 1 runs on by 5 px to end on the first ridge, at (909,885). Its piece above the old wall in G-6 lies 1 px further north, as compose joined the two otherwise.
+- Cliff 13 ends at the rock, at (1052,976), not inside it at (1058,975).
+- Cliffs 15 and 16 are cut where they meet the south ridge and go on behind it.
+- Where the remark's points and an old piece differ by a few px, the old piece stays.
 
-There were no remarks. The rest of the drawing is as in r0.
+## The ticket's reasons
+- The exit names (#92) and the banner (#411) are the decorator's. Nothing in the drawing was changed for them.
 
-## What is drawn
-- The field's edge follows the walkable floor, smoothed, with the three rock masses inside it.
-- Terrace ledges come from the traced lines, joined where they nearly meet.
-- Twenty ruined forts, six towers, ten free-standing walls and the two western ramparts are built walls.
-- The coast is traced from the game map.
-- Ways past the exits: both bridges, the way to Meriphataud Mountains, and two covered ways to Garlaige Citadel. The side cave in L-10 is a covered way.
-
-## Moved or left out on purpose
-- The cliff top between the two bridges, though the data counts it as floor.
-- Single ledges under 14 px, fallen logs, small wall stubs and the upper walks inside the forts.
-- The two bridge arms nobody reaches, and the distant rock bands.
-- The Garlaige tunnels are drawn 20 px longer than the data, to reach a readable length.
-- Fort gates are drawn about 1 px narrower than they are, because compose thins the walls beside wider ones.
+## Closed off now, on purpose
+- The shelf before the eastern way to Garlaige Citadel (exit z3c8): reached only through the Citadel, as the remark says.
+- A pocket in I-9 between a cliff and the south ridge: people can drop in and out.
+- The terrace in I-10 east of the south ridge: nobody gets onto it.
 
 ## Unsure
-- The coast's position: it is read by eye, and the game map may sit off the data.
-- The width of the open arches in the south rampart.
-- Whether the terrace ledges are too many beside the game map, which shows none.
-- The two beaches: floor here, although they lie past the zone lines.
+- Whether the terrace in I-10 should be floor or bare paper (F-05). It stays floor; the handoff asks the editor.
+- From earlier runs, not looked at again: the coast's position, read by eye from the game map, and the width of the arches in the south rampart.
 
 ## Checks
-- `reach`: all 5 exits reachable, no island. `lint` lists many free ends: ledges, free-standing walls, fort gates and the coast end in the open on purpose.
-- `drops` still lists many places without a line. The tall ones looked at are fort upper walks and wall tops; those under about 3 yalm were not each checked.
+- `lint` lists free ends: cliffs that run out into a slope, ridges, old walls, fort gates and the coast.
+- `drops`, in the box of the terrace remark: the drops of 2 yalms and more still without a line are fort walks, wall tops, crystal and loose rocks or logs. No cliff is among them.

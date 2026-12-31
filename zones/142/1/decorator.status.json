@@ -56,6 +56,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5a8bcdae0e3b24620a4bbde7b32d1306b1fe629b",
+    "drawing.svg": "c5f9b1833b34ad7d7ccdc4434f417b6ba81ea1ed",
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -142,17 +161,15 @@
     ]
    },
    "id": "rocks-filled",
-   "text": "All twenty rocks with a closed ledge are filled with rm-f-rock, as on map 142/2 (F003): the twelve of F002 and, new in this run, ledge-12 to ledge-19 (rock-12 to rock-19). The game map leaves these rocks out. Each fill lies about 1.5 px inside its ledge, because compose lays it over the line: when a ledge moves, its fill has to follow. The rock pillars stay without fill.",
+   "text": "All twenty rocks with a closed ledge (rock-1 to rock-19 and rock-long) are filled with the paper colour, rm-f-paper, as the remark free-rocks-bare-paper asks (W-08). This replaces the rm-f-rock of F003, so map 142/2 may still show its rocks in the old grey-brown; I could not see that map from here. The game map leaves these rocks out. Each fill lies about 1.5 px inside its ledge, because compose lays it over the line: when a ledge moves, its fill has to follow. The rock pillars have no floor and no fill, so they show paper too.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "ramps-no-stairs",
-   "text": "The two steep tunnels between the caves, here and near (1410, 835), climb without treads in the texture map, so they are ramps and stay plain floor (F-08). The one light line across the tunnel near (1091, 1024) is a seam in the texture.",
    "applies_to": {
     "box": [
      1080,
@@ -161,6 +178,8 @@
      1045
     ]
    },
+   "id": "ramps-no-stairs",
+   "text": "The two steep tunnels between the caves, here and near (1410, 835), climb without treads in the texture map, so they are ramps and stay plain floor (F-08). The one light line across the tunnel near (1091, 1024) is a seam in the texture.",
    "for": [
     "reviewer"
    ],
@@ -218,6 +237,24 @@
    },
    "outputs": {
     "decor.svg": "11e7effa5ad2ba60f5b7be8bc14bc98cf1f14c58",
+    "labels.json": "c47a77279b65a3dffc794dcb3b1862d28c42514c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "5a8bcdae0e3b24620a4bbde7b32d1306b1fe629b",
+    "drawing.svg": "c5f9b1833b34ad7d7ccdc4434f417b6ba81ea1ed",
+    "edges.geojson": "05fcf9bb2d7b9ed3f98bbbf854d927c0144f39a7",
+    "features.geojson": "ed8c50d6d4a127c9267fdf12b57cacc9cb1053b3",
+    "frame.json": "e211ef51ebf9601dee498b1569b7c84ef2de0ce6",
+    "trim.json": "2705d332bc0d64abdee35dba6e63bb193c9ff9f0",
+    "walkable.geojson": "975d4957ec0349d30ba9a98e92756ae35004bbfd"
+   },
+   "outputs": {
+    "decor.svg": "71c8e0ef4ab8018d0195c78287714a9031a03b9d",
     "labels.json": "c47a77279b65a3dffc794dcb3b1862d28c42514c"
    }
   }

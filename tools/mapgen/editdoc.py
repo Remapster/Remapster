@@ -244,7 +244,7 @@ class Signs(Ornament):
         return super().save(bundle, data, {**state, **({self.key: _said(hand)} if hand is not None else {})})
 
     def automatic(self, bundle, doc, hand):
-        """The step writes a box by hand into `generated` too. The signs there are always its own."""
+        """The step writes the size and lines of a box by hand into `generated` too, and until 2026-12-31 its place. The signs there are always its own."""
         was, now, got = doc.get('by_hand', {}).get('box') or {}, hand.get('box') or {}, doc.get('generated', {})
         if any(k in was and k not in now and (got.get('box') or {}).get(k) == was[k] for k in ('at', 'size', 'lines')):
             return {**got, 'box': S.work_out(bundle, bundle.repo, hand=hand)[0]['generated'].get('box', got['box'])}
