@@ -1,18 +1,22 @@
 # Review r0, map 289/0
 
-No new finding. F001 (for compose) stays open, but only a small part of it is left. All 23 closed ways are right.
+One new finding, medium, for the decorator: 58 of the original's 60 ponds are missing. All 23 closed ways are right.
+
+## The ponds
+
+The original has green water in the basins of the islands and forecourts. Here only the two small ponds at H-9 are drawn. The brief lists deep water in the same basins of this zone, and no listed change of the game takes it away. The decorator's handoff `decor-as-original` (2026-12-28) says the decor is the original's, unchanged; for the water that no longer holds.
 
 ## F001, the floor's tone
 
-- Put right: the four outer islands are lighter than the land, and the courts at 24 yalm under the side terraces that I measured are darker than the terraces.
-- Left: the middle courts at E-9 and K-9 (2.45 yalm) and the south courts at G-10 and I-10 (24 to 25 yalm) have the colour of the terraces at 40 yalm. In the original they are darker. The north-east middle court, at 2.45 yalm too, is dark here as it should be.
+Settled by the editors on 2026-12-30: the courts at E-9, K-9, G-10 and I-10 keep their tone. Not raised again.
 
 ## Routes
 
-This map has no exits. People get from island to island by portals, which the map does not mark.
+This map has no exits on foot. People get from island to island by portals, which the map does not mark, and leave by the confluence on the south landing.
 
+- South landing (H-11): the confluence has the name Misareaux Coast under it, clear of lines.
 - South front (H-11) by the great bridge (H-10) to the shrine's door (H-8): open to the door, which is shut by wall-344.
-- South front to the forecourts (G-9, I-9): open; the ways beside their stairs are closed.
+- South front to the forecourts (G-9, I-9): open; the ways beside their stairs are closed. The long basins at H-9 look like gaps in the floor without their water.
 - South front to the south terraces (G-10, I-10): open; the two covered ways are closed.
 - Along the north-east islands (I-5 to J-6): open from end to end by the outer walkway; the way to the spoke is closed at I-6.
 - Along the north-west islands (G-5 to F-6): the outer walkway is broken, as in the data and the original; the inner one runs through. The way to the spoke is closed at G-6.
@@ -21,8 +25,8 @@ This map has no exits. People get from island to island by portals, which the ma
 
 ## Unsure of
 
-- F001 is marked open in findings.json, while the message says no finding is open. I answered it as open.
-- The north-west middle court (F-5) is plain in the original too, though it lies as low as the others. The editors may want to look at both maps there.
+- Why the ponds are missing: START.md says the original's changes are in this map already, but these are not. Two of the 60 did come over. Somebody may want to look at how mg carries them.
+- The game map shows the basins as filled shapes, not clearly as water. I went by the data, W-12 and the approved original.
 - The four spokes stay behind closed ways. E-11 leaves out what lies behind a closing, but this zone's game map draws them and the original has them as unreached parts, so I accept it.
-- Of the eight alcoves I looked at four in 3D in this review (E-8, G-5, J-9, K-8): each is a shallow recess with a blank back. The earlier run saw F-9. I take F-6, I-5 and J-6 as the same.
-- The loose ends that lint lists and the drops without a line I did not check one by one: they are at walls that did not change from the approved original.
+- I did not look at the alcoves or doors in 3D this time; earlier reviews saw five of the eight alcoves and the shrine door. Their walls are drawn shut in the pictures of this review.
+- `finish` still lists 70 loose ends, 33 places cut off and 309 drops without a line. I did not check the loose ends and drops one by one: changes.md lists no change of the walls away from the closed ways. The cut-off islands are explained by the handoffs `islands-by-teleport` and `spokes-stay`.
