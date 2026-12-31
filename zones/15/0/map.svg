@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster" width="2048" height="2048" viewBox="0 0 512 512">
-<metadata><rm:mapgen map="15/0" zone="15" map_id="0" file_id="53548" off_x="-256" off_y="-264" scale="1" theme="abyssea" vectors="1" tool="tools/mapgen compose" drawing="be08588320b9eade" tokens="30c7104faafd18bf" level="none" edge="torn"/></metadata>
+<metadata><rm:mapgen map="15/0" zone="15" map_id="0" file_id="53548" off_x="-256" off_y="-264" scale="1" theme="abyssea" vectors="1" tool="tools/mapgen compose" drawing="be08588320b9eade" tokens="7bd3bd0e937d16cc" level="none" edge="torn"/></metadata>
 <defs><style id="rm-tokens">/* Generated from assets/style/tokens.json by tools/style/build.py. Change the tokens, not this block. */
 /* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
 .rm-s-wall{fill:none;stroke:#301e39;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -14,6 +14,7 @@
 .rm-s-detail{fill:none;stroke:#6a4450;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-slope{fill:none;stroke:#301e39;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-s-wood{fill:none;stroke:#6a4450;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-jump{fill:none;stroke:#87284d;stroke-width:6;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:12.6 6.9}
 .rm-s-room_below{fill:none;stroke:#301e39;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
 .rm-s-grid{fill:none;stroke:#d6d1d6;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-ruler{fill:none;stroke:#aa8ab9;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
@@ -33,6 +34,7 @@
 .rm-m-detail{fill:none;stroke:#6a4450;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round}
 .rm-m-slope{fill:none;stroke:#301e39;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-m-wood{fill:none;stroke:#6a4450;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-m-jump{fill:none;stroke:#87284d;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:3.15 1.725}
 .rm-m-room_below{fill:none;stroke:#301e39;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:1.25 0.75}
 .rm-m-grid{fill:none;stroke:#d6d1d6;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-ruler{fill:none;stroke:#aa8ab9;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
@@ -76,6 +78,10 @@
 .rm-f-label_light{fill:#826465}
 .rm-f-label_exit_field{fill:#873f54}
 .rm-f-label_residential{fill:#4a4579}
+.rm-f-wave_red{fill:#ab4f61}
+.rm-f-wave_green{fill:#719b73}
+.rm-f-wave_blue{fill:#335da0}
+.rm-f-wave_purple{fill:#855b95}
 .rm-f-one_way{fill:#87284d}
 .rm-f-one_way_light{fill:#e6c4ab}
 .rm-c-paper{stroke:#d5a886}
@@ -113,6 +119,10 @@
 .rm-c-label_light{stroke:#826465}
 .rm-c-label_exit_field{stroke:#873f54}
 .rm-c-label_residential{stroke:#4a4579}
+.rm-c-wave_red{stroke:#ab4f61}
+.rm-c-wave_green{stroke:#719b73}
+.rm-c-wave_blue{stroke:#335da0}
+.rm-c-wave_purple{stroke:#855b95}
 .rm-c-one_way{stroke:#87284d}
 .rm-c-one_way_light{stroke:#e6c4ab}
 /* Labels in px at 2048: rm-t-NAME */
@@ -243,7 +253,7 @@
 <g id="decorations.art" inkscape:groupmode="layer" inkscape:label="decorations.art"/>
 </g>
 <g id="labels" inkscape:groupmode="layer" inkscape:label="labels"><g id="labels.gen">
-<use id="labels.glow" xlink:href="#labels.text" href="#labels.text" filter="url(#rm-label-glow)" opacity="0.52" style="mix-blend-mode:screen" clip-path="url(#rm-clip-torn)"/><g id="labels.text" clip-path="url(#rm-clip-torn)"><text id="agent:region.aulgung-pass" class="rm-mt-region" text-anchor="middle"><tspan x="278.75" y="286.80">Aulgung</tspan><tspan x="278.75" y="295.20">Pass</tspan></text></g></g>
+<use id="labels.glow" xlink:href="#labels.text" href="#labels.text" filter="url(#rm-label-glow)" opacity="0.52" style="mix-blend-mode:screen" clip-path="url(#rm-clip-torn)"/><g id="labels.text" clip-path="url(#rm-clip-torn)"><text id="agent:region.aulgung-pass" class="rm-mt-region" text-anchor="middle"><tspan x="278.75" y="286.80">Aulgung</tspan><tspan x="278.75" y="295.20">Pass</tspan></text><text id="teleport.maw_abyssea_left:108" class="rm-mt-door" text-anchor="start"><tspan x="301.00" y="426.27">Konschtat Highlands</tspan></text></g></g>
 <g id="labels.art" inkscape:groupmode="layer" inkscape:label="labels.art" clip-path="url(#rm-clip-torn)"/>
 </g>
 <g id="ornaments" inkscape:groupmode="layer" inkscape:label="ornaments" clip-path="url(#rm-clip-torn)"><g id="ornaments.gen">
