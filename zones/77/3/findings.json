@@ -1,0 +1,117 @@
+{
+ "format": "remapster-findings/2",
+ "map": "77/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T18:48Z",
+   "reviewed": {
+    "decor.svg": "c12e7e7666e17163e461d40ba92e2c5a95b108cb",
+    "drawing.svg": "38eb2377688e6ecfd184e9851f869c0406786195",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a11284dba0eab8e47cdc9f861c3ebecdbc81d14a"
+   },
+   "coverage": {
+    "E-4": "Only the west side of the corner corridor; closed and square, clean.",
+    "F-4": "Corner corridor joins the north hall by a doorway 16 px wide, open as in the texture; walls meet.",
+    "E-5": "Doorway down to the hall at 704,704 open; partition wall-t445c0 ends free at a pillar as the handoff says.",
+    "F-5": "Corner corridor closed on its inner side; panel wall-tdaccd joins the hall's east wall, looked at in 3D for the walk.",
+    "G-4": "North hall closed on its north side, doorway to the corner corridor open; clean.",
+    "H-4": "Corner corridor square and closed, walls meet.",
+    "G-5": "Two halls with plain wall between, as handoff walled-gaps says; two lines 16 px apart; round base begins here.",
+    "H-5": "Doorway _25r at 1024,624 open; partition corner at 988,668 joins.",
+    "H-6": "Partitions as in the data, doorway _25p at 1024,784 open; walls join.",
+    "I-5": "Only the hall's east wall; stub of floor behind it left off, right.",
+    "I-6": "Two halls apart, each closed; clean.",
+    "E-6": "Hall and corner corridor joined by an open doorway at 704,784; partition ends free at a pillar.",
+    "F-6": "Partition wall-t965fe and the hall's walls join; doorway at 784,704 open.",
+    "E-7": "Corner corridor closed on its outer side; clean.",
+    "F-7": "Doorway _25o at 784,864 open, full width; walls join.",
+    "G-6": "Round base whole and round, no gap to walls; doorways open; two halls closed towards each other.",
+    "G-7": "South wall closed, doorway to the hall at 1024,864 open; clean.",
+    "H-7": "Partitions as in the data, middle one joins the south wall; no way to the hall below, right.",
+    "I-7": "Doorway _25q at 1104,864 open; no line towards the hall below but plain wall, right.",
+    "J-6": "Only the corner of a hall; clean.",
+    "J-7": "Corner corridor joins hall and doorway at 1264,864; inner corner square; clean.",
+    "K-7": "Outer wall of the corner corridor whole, doorway _25n at 1344,944 open.",
+    "J-8": "Partition corner joins, doorway _25m at 1264,1024 open; clean.",
+    "K-8": "Middle partition joins the east wall; free ends at pillars as the handoff says.",
+    "G-8": "Gate recess at 944,1024 drawn shut; the 3D view shows shut door leaves there, no floor behind; reason holds.",
+    "H-8": "Empty hall, closed north and south; the 3D view shows brick wall with a pillar; right.",
+    "G-9": "Doorway _25j at 944,1184 open; clean.",
+    "H-9": "Middle partition joins the north wall; the two others end free at pillars.",
+    "I-8": "Round base like the two others, clear of the walls; doorways east and west open.",
+    "I-9": "Doorway _25l at 1104,1184 open; wall to the hall above closed, right.",
+    "J-9": "Corner corridor joins both doorways; inner corner square.",
+    "K-9": "Doorway at 1344,1104 open; outer wall of the corner corridor whole.",
+    "E-9": "North-west corner of the corner corridor; clean.",
+    "F-9": "Doorway at 784,1184 open, walls join.",
+    "E-10": "Doorway at 704,1264 open; partition wall-tc99c3 ends free at a pillar.",
+    "F-10": "Gate line wall-1 begins at the doorway's end and joins it; the hall is closed to the east as the handoff says.",
+    "G-10": "Round base clear of the walls; halls closed towards each other as the 3D view shows for such pairs.",
+    "H-10": "Extra panel wall-taf039 joins the south wall, confirmed in 3D; doorway _25k at 1024,1264 open.",
+    "G-11": "Doorway at 944,1344 open; south wall closed.",
+    "H-11": "Doorway at 1024,1424 open to the corner corridor; partitions as in the data.",
+    "I-10": "South wall of the hall whole; stub of floor behind it left off, right.",
+    "J-10": "Only the south-east corner of a hall; closed.",
+    "I-11": "Only the east wall of the hall at 1024,1344; closed.",
+    "E-11": "Doorway at 704,1424 open to the corner corridor; walls join.",
+    "F-11": "Gate at 784,1344 is a line from wall end to wall end; shut door leaves seen in 3D; both halls reached by other ways.",
+    "E-12": "South-west corner of the corner corridor; clean.",
+    "F-12": "Doorway at 784,1504 open; walls join.",
+    "G-12": "South hall closed on its south side, doorway _25i at 944,1504 open.",
+    "H-12": "South-east corner corridor closed outside; clean."
+   },
+   "summary": "A clean, square map of 25 halls and corner corridors. All ways are open where the data has a doorway, all walls join, and the partitions of the seven halls match the 3D view. The only fault is that the free ends of the partitions are cut off square instead of narrowing."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-5/d3",
+   "box": [
+    984,
+    664,
+    1064,
+    744
+   ],
+   "ids": [
+    "wall-t9d47d",
+    "wall-t99c59",
+    "wall-te33f4",
+    "wall-tc2eaf",
+    "wall-t445c0",
+    "wall-t965fe",
+    "wall-t090dd",
+    "wall-tf3010",
+    "wall-t609b4",
+    "wall-tce8ef",
+    "wall-t6c78b",
+    "wall-te677d",
+    "wall-tc99c3",
+    "wall-tc9bf1",
+    "wall-t6dd5a",
+    "wall-t20747"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Free ends of the partitions are cut off square",
+   "text": "The partitions end in the open at 21 places, for instance wall-t9d47d at 1060,668 and 1060,740 and wall-t99c59 at 1024,704. There the line keeps its full 3 px to a square end. By W-10 a short built wall that ends in the open narrows to half its width over its last quarter. The lines in drawing.svg are plain, as the guide asks, so the narrowing is missing in map.svg. Right: each free end narrows; the ends that meet a wall or another partition stay as they are. Also in: E-5, F-5, E-6, F-6, H-6, H-7, J-8, K-8, H-9, E-10, F-10, H-10, E-11, F-11, H-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
