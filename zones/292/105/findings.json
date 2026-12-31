@@ -1,0 +1,55 @@
+{
+ "format": "remapster-findings/2",
+ "map": "292/105",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:03Z",
+   "reviewed": {
+    "decor.svg": "911f59b07e764515a4bd5b4e15fac320729f4243",
+    "drawing.svg": "afe71ffafab056d03894fa158ad1fc566da74859",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "aace9f398aa69e84e6d090f0da5875027a8dfb68"
+   },
+   "coverage": {
+    "G-3": "north-west corner of the rim: closed, joins cleanly, follows the edge of the walkable floor",
+    "H-3": "north rim closed, almost straight as in the floor data; clean",
+    "G-4": "west rim closed; the saw tooth of the floor data at y 500 is smoothed out (W-07); clean",
+    "H-4": "plain grass floor, nothing on it in the texture or 3D view; clean",
+    "I-3": "north-east corner of the rim closed, cut slantwise as in the floor data; clean",
+    "I-4": "east rim closed; the drop listed at (1136, 544) is a bush at the rim, not a step in the ground; clean",
+    "G-5": "west rim closed, small teeth of the floor data left out (W-07); clean",
+    "H-5": "plain floor, even tone; clean",
+    "G-6": "west rim closed, bends in to x 895 at y 815 with the walkable edge; clean",
+    "H-6": "plain floor, even tone; clean",
+    "I-5": "east rim closed, one tooth of the floor data at y 628 smoothed out (W-07); clean",
+    "I-6": "east rim closed, within a few px of the walkable edge; clean",
+    "G-7": "west rim closed; the bay at y 935 is in the walkable floor too and wide enough to stay (W-07)",
+    "H-7": "plain floor, even tone; clean",
+    "G-8": "west rim closed, on the unseen wall of stops.geojson at x 887 to 896; clean",
+    "H-8": "plain floor; 3D view shows only grass here, the bamboo begins at the rim; clean",
+    "I-7": "east rim closed, follows the walkable edge inwards to y 960; clean",
+    "I-8": "east rim closed, small bump at y 1080 as in the floor data; clean",
+    "G-9": "west rim closed, smooth line along the walkable edge; clean",
+    "H-9": "plain floor, even tone; clean",
+    "H-10": "plain floor, even tone; clean",
+    "G-10": "west rim closed; the drops listed at (914, 1320) are a flowering bush in the 3D view, the grass under it is smooth",
+    "I-9": "east rim closed; the drop listed at (1134, 1132) lies in the row of bushes at the rim, no step; clean",
+    "I-10": "east rim closed, steps out to x 1166 at y 1234 with the walkable edge; the drops listed at y 1236 to 1340 are bushes on smooth grass in the 3D view",
+    "I-11": "east rim closed, the bend in at y 1398 is in the walkable floor too; the drops listed at y 1350 are bushes; clean",
+    "H-11": "plain floor, even tone; clean",
+    "G-11": "west rim closed, follows the walkable edge in to x 896 at y 1480; clean",
+    "G-12": "west rim closed, nearly straight as in the floor data; clean",
+    "H-12": "plain floor, even tone; clean",
+    "G-13": "south-west corner of the rim closed and slanted, as the walkable edge is there; clean",
+    "H-13": "south rim closed; the drop listed just off it at (1068, 1660) lies in plants at the foot of the bank; clean",
+    "I-12": "east rim closed; the drop listed at (1142, 1542) is a bush at the rim in the 3D view, the grass is smooth; clean",
+    "I-13": "south-east corner of the rim closed and slanted as the walkable edge; the bank outside is steep grass nobody gets to and rightly has no floor"
+   },
+   "summary": "One long grass arena with a closed rim and nothing on its floor. The rim follows the edge of the walkable floor closely, and there is no exit, water or named place to miss. No findings; whether the bamboo grove round the arena is to be drawn is a question for the editors."
+  }
+ ],
+ "findings": []
+}
