@@ -124,6 +124,48 @@
     "whole": "Beside the original only the listed changes show: three gated ways, two caves, two closed ways, ramps, tower and rings. Roads, hills and both crystal chains match; J-8, not carried over by mg, looks the same on both. Each arrow points along its way and has its own name nearest."
    },
    "summary": "The changes of this zone are all there and in the right place, and what came over from the original sits well with them: no way is shut and all six exits can be reached. Two small blemishes are left: two loose dashes north of Drogaroga's Spine at I-8, whose other half the new crystal chain hides, and one ledge end at the ramp of G-9 that runs to a point where the opening begins."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T09:16Z",
+   "reviewed": {
+    "decor.svg": "d4be7b7c73ada69d630d2da0dc77f195ac0a3769",
+    "drawing.svg": "4730005ddfc8d43bb3bedc888f38c39525a9ab84",
+    "labels.json": "8a20d9185ac5be2637db8d5f07f2743c546af6bc",
+    "map.svg": "666c9f7649ee320ed40399eddad02973a75ec1c9"
+   },
+   "coverage": {
+    "S1": "gate walls wall-97 and wall-98 leave the door open, the way north fades out under its arrow; only rocks differ at place 18",
+    "S2": "the camp has posts only, too small to draw; the edge of the floor is whole",
+    "S3": "the valley ends at a drawn wall with nothing behind it, no name or arrow; the watchtower stands clear on the floor",
+    "S4": "the Yagudo tower stands in the guard house's place without a name, the four platforms stand clear of road and ledges",
+    "S5": "new ground at 20, 24, 26, 35 and 40 is level with the floor round it; road and ledges run on as on the original",
+    "S6": "both gates leave their door's width open, the ways run into their signs for Fort Karugo-Narugo [S]",
+    "S7": "gates and necks at C-7 and C-8 are open, the cave from D-7 to D-8 has two open mouths and dashed sides, the signs stand at the ends of the ways",
+    "S8": "one rock stands in for another, nothing to draw; the chain begins on the wall as on the original",
+    "S9": "platform and watchtower stand clear of the road, the rock and the ledge",
+    "S10": "the ledge end at the northern ramp of G-9 is wide now, like the one at G-8; the four ramps are open from top to foot",
+    "S11": "three new rings, all clear of the road; road and ledges as on the original",
+    "S12": "the two loose dashes north of the Spine are gone, chain and ramp are whole; rings and the new ground at 55 and 61 raise nothing",
+    "S13": "two platforms on open floor, clear of the walls",
+    "S14": "the way to Castle Oztroja [S] is open and dashed under its gate; the five rings leave the way to it free",
+    "S15": "platform clear of the ledges; new ground at 38, 54 and 59 changes no edge, road and ledges as on the original",
+    "S16": "the watchtower stands close beside the ledge but clear of it and of the road; nothing to draw at 41 and 60",
+    "S17": "the ramp at F-10 is open from the ledge to its foot, the platform stands clear of the rock",
+    "S18": "two watchtowers on open floor, clear of ledge and rock",
+    "S19": "both ramps at I-10 and J-9 are open and their free ends taper, the platform is clear; nothing to draw at 57",
+    "S20": "the gate at C-11 leaves its door's width open and the way runs into its sign",
+    "S21": "wall-99 closes the way at the palisade over its whole width, nothing is drawn behind it, no name or arrow",
+    "S22": "one watchtower on open floor",
+    "S23": "the cave leaves K-11 by an open mouth and ends in its sign for Fort Karugo-Narugo [S], dashed all along",
+    "whole": "no way, wall, road or building of this zone is missing beside the original; the closed ways, the two caves and the three gated ways match the walkable floor; both exit arrows point the right way with their own name nearest, and the four ways to Fort Karugo-Narugo [S] have signs and one box"
+   },
+   "remarks": {
+    "cartographer:ledge-end-g9-ramp": "followed",
+    "decorator:spine-way-ticks-out": "followed"
+   },
+   "summary": "The map is sound. The two small blemishes of the last review are put right: the loose dashes north of Drogaroga's Spine at I-8 are gone, and the ledge end at the northern ramp of G-9 is wide. All six exits can be reached, and there is nothing new to raise."
   }
  ],
  "findings": [
@@ -275,7 +317,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Two dashes of the way under the Spine lie in the open",
@@ -305,6 +347,13 @@
       "spine.way.west",
       "spine.way.east"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both dashed lines are gone and the ground north of the Spine is plain; the chain and the ramp's two lines are whole."
     }
    ]
   },
@@ -323,7 +372,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The ledge end at the ramp of G-9 north runs to a point",
@@ -345,6 +394,13 @@
      "changed": [
       "ledge-t329c1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-t329c1 now ends wide and round at (888, 1102), like the same end at G-8, and the opening to ledge-20 is still clear."
     }
    ]
   }
