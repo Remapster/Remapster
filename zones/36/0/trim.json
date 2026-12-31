@@ -1,0 +1,25 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the one floor of the map: the ring, its inner platform, the causeway and the south platform",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "vaults, ceilings and upper walls over the only floor"
+    }
+   ],
+   "tracing": {
+    "city_deepest_line_yalm": 5
+   }
+  }
+ ]
+}

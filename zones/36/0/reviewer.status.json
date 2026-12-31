@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "e1432a62eb0963c5a1a03354ab2c9d6fcc636f38",
+      "drawing.svg": "718c15254f14caa73588a23391276e5c51f9cd8c",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "e45c5f4c2fd0b285c16b1904fc6bfc5afd5a8bbf"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The title's second line says Map #1 - Entrance on an arena without an entrance"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "83cd25c8836707322309854c56730db1b5868a3a",
+      "frame.json": "9c9d672214a4c7cf777e9cf616e25db942cacf1b",
+      "walkable.geojson": "5b7959236da96348914fed2832fc7347998c93b1"
+     },
+     "cartographer": {
+      "edges.geojson": "5b18f2a4dba72b401528c476884c4a627d680e92",
+      "features.geojson": "83cd25c8836707322309854c56730db1b5868a3a",
+      "frame.json": "9c9d672214a4c7cf777e9cf616e25db942cacf1b",
+      "trim.json": "3180dca5338b4a7873c488d75330f59aa8c9bd02",
+      "walkable.geojson": "5b7959236da96348914fed2832fc7347998c93b1"
+     },
+     "decorator": {
+      "drawing.svg": "718c15254f14caa73588a23391276e5c51f9cd8c",
+      "edges.geojson": "5b18f2a4dba72b401528c476884c4a627d680e92",
+      "features.geojson": "83cd25c8836707322309854c56730db1b5868a3a",
+      "frame.json": "9c9d672214a4c7cf777e9cf616e25db942cacf1b",
+      "trim.json": "3180dca5338b4a7873c488d75330f59aa8c9bd02",
+      "walkable.geojson": "5b7959236da96348914fed2832fc7347998c93b1"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
