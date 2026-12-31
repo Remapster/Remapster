@@ -1,0 +1,296 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9191299121417dec1932c44459da4733d5787728",
+    "features.geojson": "6e51625360b18416d4c8e3c95b6e5e0faac4cd52",
+    "frame.json": "6881576c40073e8f4a02bc4d7b3f6d6ffed5978f",
+    "trim.json": "8a60086c27730ed7b1d00a44a7d049c373ae15b7",
+    "walkable.geojson": "846863f9e509a53b1e9a13e1fd968fcdfc766376"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arena-closed",
+   "text": "No exit in the data, so the rim is closed all round (T-06). The floor is one island on purpose.",
+   "applies_to": {
+    "box": [
+     562,
+     388,
+     1487,
+     1664
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-nw",
+   "text": "North-west shelf, 1 to 2 yalms over the ice behind a closed ledge. No way up was found: the bank is steep all along, and the crack behind the ice spikes at (900, 650) is steep rock. Drawn as a part nobody can reach (F-03): floor with pale walls. Please confirm in the game; if nobody can get up, F-05 (bare paper) is the other reading.",
+   "applies_to": {
+    "box": [
+     560,
+     558,
+     914,
+     860
+    ]
+   },
+   "meant": true,
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-ne",
+   "text": "North-east shelf: as shelf-nw, no way up found, pale walls.",
+   "applies_to": {
+    "box": [
+     1136,
+     642,
+     1448,
+     975
+    ]
+   },
+   "meant": true,
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-se",
+   "text": "South-east shelf, with its arm to I-10: as shelf-nw, no way up found, pale walls.",
+   "applies_to": {
+    "box": [
+     1088,
+     950,
+     1487,
+     1330
+    ]
+   },
+   "meant": true,
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-sw-way-up",
+   "text": "The data calls the south-west shelf out of reach, but the drawing opens it: its walls have full strength. The walker itself gets from the south tunnel up the short steep slope at (960, 1240) onto the strip along the wall, and stops at x 882, where the height map shows level floor about 1 to 2 yalms wide between the ice spike and the wall. The slope measures about 45 to 50 degrees. Please try it in the game. If it is shut, close the ledge at (965, 1241) and make this shelf pale like the others.",
+   "applies_to": {
+    "box": [
+     850,
+     1130,
+     975,
+     1275
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sw-alcove",
+   "text": "High alcove behind the ledge at x 770, about 2 yalms over the shelf. No way up found, so its walls are pale.",
+   "applies_to": {
+    "box": [
+     668,
+     1020,
+     780,
+     1172
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ledges-down",
+   "text": "People can drop from the south-west shelf to the ice, and the way back up is in the same cave (G-9): no red arrow is needed. The pale shelves have none either, as nobody is known to get onto them.",
+   "applies_to": {
+    "box": [
+     714,
+     850,
+     970,
+     1235
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ice",
+   "text": "The clear ice and the snow patches on it are one level floor at about -0.7 yalm. The traced lines round the patches and the drops listed there belong to the bed under the ice and are left out on purpose. The map would gain from something that shows the ice.",
+   "applies_to": {
+    "box": [
+     728,
+     664,
+     1320,
+     1228
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pit",
+   "text": "A shaft about 7 yalms deep, black at the bottom, with unseen walls on its north and south-west sides. Its bottom is closed in, no way leads on and the data has no exit there, so it is a pit (W-12), not a hole. The west side has no unseen wall in the data. Does anything happen to people who drop in?",
+   "applies_to": {
+    "box": [
+     1304,
+     1450,
+     1395,
+     1542
+    ]
+   },
+   "for": [
+    "decorator",
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pit-strip",
+   "text": "The raised strip south-east of the pit lies behind an unseen wall that stops people both ways. It is left out, and the wall is drawn in its place.",
+   "applies_to": {
+    "box": [
+     1306,
+     1528,
+     1390,
+     1582
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-062",
+   "text": "Door _062 stands across the north tunnel with no wall or room at it. The 3D view shows no gate there, only a black tunnel end. The way is left open and the floor behind it is drawn as cave. It may be a gate that opens and shuts, or the point where people start.",
+   "applies_to": {
+    "box": [
+     1105,
+     376,
+     1155,
+     476
+    ]
+   },
+   "for": [
+    "decorator",
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillar-way",
+   "text": "The narrow way round the small pillar is 2 to 3.5 yalms high. The data has its opening on the east side only, at (1158, 1441); the west side is a ledge.",
+   "applies_to": {
+    "box": [
+     1062,
+     1366,
+     1180,
+     1484
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ice-spikes",
+   "text": "The small closed outlines are groups of ice spikes. Smaller ones have none, at (1130, 1117), (1195, 1075), (760, 1080) and (1288, 737); a stencil could show them.",
+   "applies_to": {
+    "box": [
+     740,
+     680,
+     1300,
+     1470
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9191299121417dec1932c44459da4733d5787728",
+    "features.geojson": "6e51625360b18416d4c8e3c95b6e5e0faac4cd52",
+    "frame.json": "6881576c40073e8f4a02bc4d7b3f6d6ffed5978f",
+    "trim.json": "8a60086c27730ed7b1d00a44a7d049c373ae15b7",
+    "walkable.geojson": "846863f9e509a53b1e9a13e1fd968fcdfc766376"
+   },
+   "outputs": {
+    "drawing.svg": "8780eba9c118657a84d4fed38a9484ccbe020308"
+   }
+  }
+ ]
+}
