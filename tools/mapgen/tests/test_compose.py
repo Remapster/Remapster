@@ -1556,6 +1556,18 @@ class ComposeTests(unittest.TestCase):
         root = parse(compose.build(b, self.repo.root))
         self.assertIsNone(by_id(root, 'wide'))
 
+    def test_stairs_between_two_levels_are_drawn_in_a_room_too(self):
+        """F-08 (242/104, the way up into the chamber): a flight wholly inside a room stays where it joins the floors of two
+        drawn levels, not where both ends are on one."""
+        room = '<g id="interiors"><path id="hall" class="rm-m-room" d="M110,60 L100,60 L100,30 L150,30 L150,60 L120,60"/></g>'
+        upper = '<g id="floor-L1"><path id="chamber" class="rm-f-floor_built" d="M130,31 L149,31 L149,43 L130,43 Z"/></g>'
+        lines = lambda x, y: ' '.join(f'M{x},{y + 2 * i} L{x + 6},{y + 2 * i}' for i in range(4))
+        text = f'<path id="up" class="rm-m-stair" d="{lines(136, 44)}"/><path id="in" class="rm-m-stair" d="{lines(104, 35)}"/>'
+        b = self.repo.bundle(PLAIN.replace('<g id="walls">', upper + room + '<g id="walls">'), {0: street(lambda x, y: 0 * x)}, decor=decor(text))
+        root = parse(compose.build(b, self.repo.root))
+        self.assertIsNone(by_id(root, 'in'))
+        self.assertEqual(len(SR.element_rings(by_id(root, 'up'))), 4)
+
     def test_an_arrow_ends_at_the_outer_line_of_the_grid(self):
         """SPEC 44: shortened, with a whole head, by hand or not. One inside the grid stays as it is."""
         from lxml import etree
@@ -1720,6 +1732,21 @@ class ComposeTests(unittest.TestCase):
                 self.assertAlmostEqual(top, low, delta=8, msg=(bool(more), x))
             self.assertLess(grey_at(fade, 228.5, 78.5), 5)
         self.assertEqual([grey_at(fade, x, 80) for x in (222, 225.5, 228.5)], [255] * 3)       # the wall goes on
+
+    def test_a_way_fades_along_its_walls_where_a_hall_lies_behind_one(self):
+        """242/0: the stairs run along the wall of a hall. The fade counted from their cut left out a strip beside that wall."""
+        way = '<g id="context"><path id="way" class="rm-f-floor_built" d="M220,60 L250,60 L250,68 L220,68 Z"/></g>'
+        hall = '<path id="hall" class="rm-f-floor_built" d="M220,68 L260,68 L260,110 L220,110 Z"/>'
+        wall = '<path id="between" class="rm-m-wall_built" d="M220,68 L260,68"/>'
+        draw = PLAIN.replace('<g id="walls">', way + '<g id="walls">').replace('</g>\n</svg>', wall + '</g>\n</svg>').replace(FLOOR, FLOOR + hall)
+        draw = draw.replace(RING, '<path id="wall.out" class="rm-m-wall_built" d="M220,60 L220,20 L20,20 L20,120 L220,120 L220,68"/>')
+        b = self.repo.bundle(draw, {0: street(lambda x, y: 0 * x)})
+        b.write_json({**b.read_json('frame.json'), 's': 4.0}, 'frame.json')      # that map's scale, about: 2 map units are half a yalm
+        fade = by_id(parse(compose.build(b, self.repo.root)), 'rm-way-fade').find(f'{{{compose.NS["svg"]}}}image')
+        for x in (242, 248):
+            self.assertAlmostEqual(grey_at(fade, x, 64), grey_at(fade, x, 67), delta=25, msg=x)
+        self.assertLess(grey_at(fade, 248, 67), 30)
+        self.assertEqual(grey_at(fade, 248, 68), 255)                            # the wall goes on
 
     def test_a_room_has_a_floor(self):
         """R-01, F-02: the cartographer draws only its outline, open at its doors; compose lays the floor under all drawn
@@ -2709,7 +2736,11 @@ class DrawTests(unittest.TestCase):
 
 
 class UnderUpperTests(unittest.TestCase):
-    """Heights.under_upper (243's plaza over its sunk rooms, 2026-12-21)."""
+    """Heights.under_upper (243's plaza over its sunk rooms, 2026-12-21), beyond and joined."""
+
+    def setUp(self):
+        self.repo = TempRepo().__enter__()
+        self.addCleanup(self.repo.__exit__)
 
     def heights(self, own, upper, rest=0.0):
         l0 = np.full((512, 512), rest, float)
@@ -2820,6 +2851,67 @@ class UnderUpperTests(unittest.TestCase):
         self.assertAlmostEqual(self.patch(h), 20.0, delta=0.1)
         self.assertTrue(np.isnan(h.h[0][301, 200]))
         self.assertEqual(h.h[0][150, 150], 0.0)
+
+    def test_a_drawn_level_that_the_data_has_none_of(self):
+        """206/101's stands: nobody gets up to them, so only heightmap.unreached has their height."""
+        h = self.heights(0.0, np.nan)
+        del h.h[1]
+        h.most, own = None, np.full((512, 512), np.nan, np.float32)
+        own[200:260, 200:260] = 14.0
+        d = type('Drawn', (), {'floors': {0: box(100, 100, 400, 400), 1: box(200, 200, 260, 260)}})()
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(h.beyond(folder, d, 1.0), 0)
+            self.assertNotIn(1, h.h)
+            imgio.write_height(folder, 'heightmap.unreached', own, {'level': None})
+            self.assertEqual(h.beyond(folder, d, 1.0), 60 * 60)
+        self.assertAlmostEqual(float(h.h[1][230, 230]), 14.0, delta=0.1)
+        self.assertTrue(np.isnan(h.h[1][150, 150]))
+        self.assertEqual(self.patch(h), 0.0)
+
+    def falls(self, l0, wall='M200,260 L260,260', h1=None):
+        """Heights with a piece drawn on level 1, x and y 200 to 260, that joins the floor north of it; level 0 is `l0`."""
+        h = compose.Heights.__new__(compose.Heights)
+        h.h, h.size, h.ref = {0: l0, **({} if h1 is None else {1: h1})}, 512, 0.0
+        floor = lambda k, d: f'<g id="floor-L{k}"><path class="rm-f-floor_field" d="{d}"/></g>'
+        b = self.repo.bundle(HEAD + floor(0, 'M100,100 L400,100 L400,200 L100,200 Z M100,260 L400,260 L400,400 L100,400 Z')
+                             + floor(1, 'M200,200 L260,200 L260,260 L200,260 Z')
+                             + f'<g id="walls"><path id="edge" class="rm-m-wall" d="{wall}"/></g></svg>', {0: l0}, theme='field')
+        return h, h.joined(compose.Drawing(os.path.join(b.zone, 'drawing.svg')), 1.0)
+
+    def test_a_piece_without_heights_goes_on_from_the_floor_it_joins(self):
+        """5/0, 253/0: the falls down a ridge are too steep to walk on, so the data has no height for them. The heights of the level
+        under them, of the ridge above and the snow below, met halfway down in a hard edge."""
+        l0 = np.full((512, 512), 50.0)
+        l0[:230] = 170.0
+        l0[202:258, 202:258] = np.nan
+        for h1 in (None, np.full((512, 512), np.nan)):
+            h, got = self.falls(l0, h1=h1)
+            self.assertGreaterEqual(got, 60 * 60)
+            self.assertEqual(np.unique(h.h[1][200:260, 200:260]).tolist(), [170.0])
+            self.assertTrue(np.isnan(h.h[1][150, 150]))
+        h1 = np.full((512, 512), np.nan)
+        h1[200:260, 200:220] = 9.0                                             # a third of it has its own heights
+        self.assertEqual(self.falls(l0, h1=h1)[1], 0)
+
+    def test_a_piece_whose_heights_the_data_has_a_level_lower(self):
+        """242/104: the walkway up to the chamber is drawn on level 1; level 0 has all its heights, 47 to 49, the chamber is at 62."""
+        l0 = np.full((512, 512), 47.0)
+        l0[:200] = 62.0
+        self.assertEqual(self.falls(l0)[1], 0)
+
+    def test_a_few_heights_beside_a_piece_are_no_floor_to_go_by(self):
+        """28/2: a way over another, whose own floor has no heights, took those of the one 16 yalm under it, and lost its shadow."""
+        l0 = np.full((512, 512), np.nan)
+        l0[190:200, 200:210] = -8.0
+        self.assertEqual(self.falls(l0)[1], 0)
+
+    def test_a_piece_between_two_heights_takes_neither(self):
+        """No wall at either end: which of the two it goes on from, nobody can tell."""
+        l0 = np.full((512, 512), 50.0)
+        l0[:230] = 170.0
+        l0[202:258, 202:258] = np.nan
+        l0[:, :202] = 110.0
+        self.assertEqual(self.falls(l0, wall='M100,260 L120,260')[1], 0)
 
     def test_an_upper_level_far_from_the_floor_round_it_is_not_taken(self):
         h = self.heights(-9.0, 6.0)

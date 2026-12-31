@@ -5,8 +5,10 @@ import subprocess
 import unittest
 
 import numpy as np
+import shapely
 from lxml import etree
 from PIL import Image
+from shapely.geometry import LineString, box
 
 from tools.mapgen import compose, draw as D, passage as P
 from tools.mapgen.ximap_repo import maker_of
@@ -129,6 +131,62 @@ class PassageTests(unittest.TestCase):
         self.assertGreater(im[240 - 2:240 + 3, 420].min(), 150)
         k = 4
         self.assertGreater(im[int(80 * k), int(150 * k)], im[int(20 * k), int(120 * k)] + 60)
+
+
+class CarryOnTests(unittest.TestCase):
+    """A way east out of a floor, its seam at x = 100, y 100 to 110."""
+    WAY = box(99.5, 100, 130, 110)
+
+    def picture(self, *parts):
+        """The floor's picture: white, with these boxes in a grey each."""
+        k = P.GRID / 512
+        got = np.full((P.GRID, P.GRID, 3), 250, np.uint8)
+        for (x0, y0, x1, y1), v in parts:
+            got[int(y0 * k):int(y1 * k), int(x0 * k):int(x1 * k)] = v
+        return got
+
+    def colours(self, floor, picture, walls=(), way=WAY):
+        lines = shapely.union_all([LineString(w) for w in walls]).buffer(P.NEAR) if walls else None
+        win, rgb, on = P.colours(way, floor, 2.0, [picture], np.zeros((P.GRID, P.GRID)), lines)
+        k = P.GRID / 512
+        def at(x, y):
+            r, c = int(y * k) - win[0], int(x * k) - win[1]
+            self.assertTrue(on[r, c])
+            return float(rgb[r, c].mean())
+        return at
+
+    def test_a_hall_behind_the_wall_lends_the_way_no_tone(self):
+        """242/0, 242/103: the stairs run along the wall of a hall 26 yalm below. At their cut they had the hall's grey."""
+        floor = box(60, 100, 100, 110).union(box(60, 110, 140, 150))
+        picture = self.picture(((60, 110, 140, 150), 90))
+        wall = [(60, 110), (140, 110)]
+        at = self.colours(floor, picture, [wall])
+        for x in (104, 115, 128):
+            for y in (101, 105, 109):
+                self.assertAlmostEqual(at(x, y), 250, delta=3, msg=(x, y))
+
+    def test_a_way_with_walls_all_round_takes_the_floor_s_shade_as_before(self):
+        """A seam with a wall drawn across it: better the floor's shade than none."""
+        floor = box(60, 100, 100, 110)
+        at = self.colours(floor, self.picture(((60, 90, 100, 120), 90)), [[(100, 90), (100, 120)]])
+        self.assertAlmostEqual(at(115, 105), 90, delta=3)
+
+    def test_the_shade_along_a_wall_runs_straight_on(self):
+        """242/102: the far edge of the way counted as part of its sides, and the shade along the wall slanted away from it."""
+        floor = box(60, 100, 100, 110)
+        at = self.colours(floor, self.picture(((60, 100, 100, 103), 90)))
+        for x in (103, 112, 121, 128):
+            self.assertLess(at(x, 101.5), 120, x)
+            self.assertGreater(at(x, 105.5), 230, x)
+
+    def test_the_sides_of_a_way_leave_out_its_far_edge(self):
+        a, b = P.two_sides(self.WAY, box(60, 90, 100, 120))
+        self.assertAlmostEqual(a.length, 30, delta=0.5)
+        self.assertAlmostEqual(b.length, 30, delta=0.5)
+        self.assertAlmostEqual(a.distance(b), 10, delta=0.1)
+        a, b = P.two_sides(box(99.5, 100, 102, 140), box(60, 90, 100, 150))   # wide and short: hardly any sides
+        self.assertAlmostEqual(a.distance(b), 0, delta=0.1)
+        self.assertIsNone(P.two_sides(self.WAY, box(200, 200, 210, 210)))
 
 
 class ArrowTests(unittest.TestCase):
