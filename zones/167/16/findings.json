@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "167/16",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -147,6 +147,51 @@
     "F-10": "brown arrow and corridor corner unchanged, clear of each other"
    },
    "summary": "The map is complete and every way is open. The exit to West Ronfaure now has its red one-way arrow at the mouth, small but clear, so the map has what the ticket asks for. Nothing is left to fix."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T22:19Z",
+   "reviewed": {
+    "decor.svg": "0ee1d9626a8debf0646c304329b35aa27b98d35e",
+    "drawing.svg": "07326c88accf54c4d1d2319c399995a3940c8059",
+    "labels.json": "e956efbee35cb8f3ebc00450f4e8b07690a32c7c",
+    "map.svg": "1586c0a2774356e9c92b37c1b7da6d7728fbf1ee"
+   },
+   "coverage": {
+    "I-6": "square room closed all round, open south into its corridor; the arrival spot from above lies inside, no edge to cross",
+    "H-7": "hall open end to end; its four small ponds are green up to their lines, footbridges between each pair open, doorways at wall-26 to wall-33 open",
+    "I-7": "corridor open past wall-34 and wall-35, joins the hall's east end cleanly",
+    "G-7": "west end of the upper hall and the short way south are open, corners join",
+    "F-8": "lower hall's west end and the corridor south are open past wall-36 and wall-37",
+    "G-8": "two ponds filled up to their lines with an open footbridge between; doorways at wall-22 to wall-25 open; corridor corner in d3 joins",
+    "J-7": "the oval's west pond and the west part of its east pond are green up to their lines, the walkway between them stays floor; south-west mouth open between its frames",
+    "K-7": "east pond filled to its line; north-east mouth and the corridor to the east chamber open",
+    "J-8": "both corridors open, corners join, doorways at wall-42 and wall-43 open",
+    "L-7": "east chamber closed and whole, flat floor and no basin in it, as in the data",
+    "H-8": "corridors and the square room open, doorways at wall-46 and wall-47 open; the room's narrow gutter with water is not drawn: new low finding",
+    "I-8": "dead-end corridor and the west square room match the game map and are open; the room's gutter with water is not drawn, same finding as H-8",
+    "H-9": "corridors open past wall-48 and wall-49; north-east mouth of the round chamber open between its frames, its pond green up to the line",
+    "I-9": "dead end closed as in the data and on the game map; corridor open past wall-52 and wall-53",
+    "D-9": "stairs up run between both side walls, corner joins",
+    "E-9": "corridor open past wall-38 and wall-39, corners join",
+    "D-10": "stairs turn the corner and lead on east, walls closed round them",
+    "E-10": "way to West Ronfaure open and fading at its end; the red one-way arrow points out between the walls, the brown arrow follows it",
+    "F-9": "crossing room's three ponds green up to their lines, the walkways between them open on all four sides",
+    "G-9": "stairs down to the next map open and fading at the end; corridor open past wall-40 and wall-41",
+    "F-10": "brown exit arrow clear of the corridor beside it; corridor corner joins",
+    "G-10": "corridor to the round chamber open past wall-50 and wall-51",
+    "J-9": "all four corridor junctions open, corners join",
+    "J-10": "south-east chamber's pond green up to its line, the ring round it open; mouth open between its frames",
+    "H-10": "round chamber's south half: pond green up to its line, both south mouths open between their frames, corridors join",
+    "I-10": "corridor open past wall-44 and wall-45, corner joins",
+    "H-11": "corridor to the south square room open, corner joins",
+    "I-11": "south square room closed all round, open west into its corridor"
+   },
+   "remarks": {
+    "cartographer:hollows-with-water": "followed"
+   },
+   "summary": "The map is complete and every way is open. All 13 basins are now ponds, green right up to their lines, with the walkways and footbridges between them left as floor, so the change the ticket asks for is there. One blemish is left: the two narrow gutters with shallow water in the square rooms at H-8 and I-8 are plain floor."
   }
  ],
  "findings": [
@@ -356,6 +401,37 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "one-way.west-ronfaure stands at the mouth, from about x 635 to 650, points east the way people leave, and touches neither wall line. It is as small as L-06 allows, so slightly less than 2 px stays free beside the head; the way is too narrow for more. The brown arrow and the name are unchanged."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "H-8/d4",
+   "box": [
+    1050,
+    1040,
+    1070,
+    1073
+   ],
+   "ids": [
+    "wall-tc6207",
+    "wall-te31d5"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The gutters with water in two square rooms are drawn as plain floor",
+   "text": "The brief's table of hollows with water lists a gutter in the square room at H-8, about (1050, 1049) to (1069, 1072), and one in the square room at I-8, about (1178, 1046) to (1194, 1062): shallow water 2 yalm under the floor. The height map shows both, mg view shows a walled trench, and stops.geojson has unseen walls along both, so people walk round them and cross only at the slabs. W-12 asks for each hollow of that table to be a pond; the map shows open floor from wall to wall. hollows-with-water names only the 13 deep basins and does not speak of these two. The handoff gutters-left-out leaves them out because they are only 3 px wide and two wall lines would close up over them, and asks the editor. That reason is fair at true width. If the editor wants them, right would be one closed line round each, about 6 px wide like the ponds in the halls at H-7, with no floor inside, the slabs beside its ends left open, and the pond colour from the decorator. Until the editor answers, leaving them out is acceptable. Not meant: the gutters of the corridors, about 1 yalm deep and walked through, and the short ends outside the rooms' walls. Also in: I-8.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
