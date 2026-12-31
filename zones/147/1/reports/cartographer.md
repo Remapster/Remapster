@@ -1,24 +1,20 @@
-# Beadeaux, map 147/1, round r1
+# Beadeaux, map 147/1, round r0 of the regeneration run
 
 ## This round
-- F001, fixed: the islet at 825,1143 is open to its ramp, and the ramp is drawn.
-- F002, partly: the ways past the four stairways have paper colour and dashed sides, and follow their true bend on map 147/15. They still do not fade out; that part is compose's.
-- F003, fixed: six more small islets have a line.
+- Remark ramps-to-plateau, done: the bank is open at the four stone ramps (two in J-7, one in K-7, one in E-10), at the coordinates given. Each ramp is plain floor with two side edges, and no line crosses its top or foot. The rest of the bank is closed as before. In the height map all four rise evenly from -1 to about 2 yalm, and the game map has its notches at the same places.
+- The handoff said that there is no ramp. That was wrong, and is corrected. It now also says that the green of the mud leaves the four ramps free.
+- Added without a remark: a ledge line across the covered stairway in L-8, as W-05 in the style guide names this place. The ground drops 1.7 yalm there on the way from map 147/15. The handoff asks the decorator for the red arrow.
+- Nothing else in the drawing was changed.
 
-## Drawn
-- The plateau with the rock face round it, the three systems of mud ways, and the eight bridges with the banks dashed under them.
-- The 16 rooms under the ground, each open at its door.
-- The four covered stairways down to map 147/15, and the way to Pashhow Marshlands.
+## Looked for and not found
+- More ramps: I searched the height map of all the mud ways for gentle slopes up to the grass. It shows these four, and the ramp to the islet in F-9 that was already drawn.
 
-The banks and the rock face come from the height maps, smoothed. Traced ids are kept only where a line still fits its traced line.
-
-## Moved or left out on purpose
+## Moved or left out on purpose, as before
 - Three boulders that touch the rock face are left out of its line.
 - The chamber behind door _43e is slightly smaller and further south, to stay clear of the bank north of it.
-- Huts, boulders and the flat reed patches have no outline. The drops report still lists them, with the lips over the stairways' mouths.
+- Huts, boulders and the flat reed patches have no outline. The drops report still lists some of them, with the lips over the stairways' mouths.
 - The map ends just before the zone line in the west; the flat land beyond it is only hinted at.
 
 ## Unsure
-- How players get onto the plateau: the height map shows no ramp from the mud ways. Reach was not computed for this map.
+- The ramps are small: between their two side edges about 3 px of floor stay free. They look like the ramp in F-9.
 - The way past the four stairways' ends does not fade out in the preview (E-03). Its dashed sides are drawn by hand, as compose adds none.
-- In the preview the mud way's tone changes slightly at x 614, where the context floor starts.
