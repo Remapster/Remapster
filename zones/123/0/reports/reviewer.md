@@ -1,14 +1,12 @@
-# Review r0 of Yuhtunga Jungle (123/0)
+# Review r1 of Yuhtunga Jungle (123/0)
 
-The ticket asks for entrance signs. They are there: each of the four ways into Yhoator Jungle ends at a blue sign, set square on the end of its way, and one box top right names the zone. I looked at all 44 cells.
+The map has its entrance signs: each of the four ways into Yhoator Jungle ends at a blue sign, and one box top right names the zone. I looked at all 44 cells again, as compose placed the trees anew. No finding is open.
 
-What is left:
+Fixed since r0:
 
-- **Medium, decorator:** two arrows of the old labels still stand beside the second and the fourth sign and point at empty paper. They are shapes in `decor.svg` and have to come out.
-- **Low, decorator (F006):** the middle of the wood south of Hidden Valley is still bare, and the leader of Hidden Valley runs close beside a pool's edge.
-- **Low, decorator (F008):** the small wood south of the maze (G-10, H-10) still holds no tree.
-
-Settled: the cliff below the terrace at Gemini Falls has its shadow now (F007). The two tunnel ends there are dead ends, as Remy found in the game (F009).
+- **F010:** the two old arrows beside the signs are gone.
+- **F006:** the wood south of Hidden Valley has trees in its middle, and the leader keeps clear of the pool.
+- **F008:** two single trees stand south of the maze, as on the game map.
 
 ## Routes
 
@@ -18,9 +16,9 @@ Settled: the cliff below the terrace at Gemini Falls has its shadow now (F007). 
 - F-10 to Hidden Valley: down the ramp and the tunnel, out through the open mouth in the cliff at (751, 1327). Clear.
 - Hidden Valley to Sea Serpent Grotto: F-11, E-11. Clear.
 - Outpost valley to Hidden Valley: G-11, by the holes, the cave and the red arrow. Reads as down only.
-- Maze to the outpost valley: G-10, H-10, G-11. Clear; the empty wood stays open as F008.
-- Maze to the two northern ways to Yhoator Jungle: H-8, I-8, J-8. The signs are clear; the old arrow at the lower one raised.
-- Outpost valley to the two southern ways to Yhoator Jungle: H-11, H-12, I-11, I-10, J-10. The signs are clear; the old arrow at the lower one raised. The sign at J-10 is turned, because the way bends north at its end; the texture shows the same bend.
+- Maze to the outpost valley: G-10, H-10, G-11. Clear; the two new trees keep off the ways.
+- Maze to the two northern ways to Yhoator Jungle: H-8, I-8, J-8. The signs are clear, the old arrow is gone.
+- Outpost valley to the two southern ways to Yhoator Jungle: H-11, H-12, I-11, I-10, J-10. The signs are clear, the old arrow is gone. The sign at J-10 is turned, because the way bends north at its end; the texture shows the same bend.
 - Maze to Gemini Falls: I-7, J-7. reach calls it cut off, but the dashes lead from the basin under the wall.
 - Gemini Falls to Ifrit's Cauldron: J-7, the tunnel at K-7 with its open mouth, K-6. Clear.
 

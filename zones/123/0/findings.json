@@ -303,6 +303,64 @@
     "I-12": "the maze's pointed east end is closed, way up to the fourth sign open; clean"
    },
    "summary": "All four ways into Yhoator Jungle now end at a sign, and one box top right names the zone, as the ticket asks. Two arrows of the old labels were left standing beside two of the signs and point at empty paper. The ways, walls and other names read well, and the shadow below the terrace is there now; two thin spots in the woods remain."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T08:18Z",
+   "reviewed": {
+    "decor.svg": "7094b11d90910e310b0429db646cb1ba800d8c93",
+    "drawing.svg": "156da91866d96e32e9785ae0124e312d98f8afab",
+    "labels.json": "8c6828aada90459c5ca102fb19de5f760f31a3a8",
+    "map.svg": "ec1c50828d8f344df137d3c3ce8a68b4ecda409e"
+   },
+   "coverage": {
+    "F-5": "the wood's trees moved, still clear of the pale dead-end way; clean",
+    "G-5": "way to Kazham open and fading, trees keep off it; clean",
+    "G-6": "valley walls as before, the pale way west shut at the wall, trees clear; clean",
+    "I-5": "trees moved, the nearest still clear of the dead-end way's dashes; clean",
+    "J-5": "foot of the mountain and the dead-end way free of trees; clean",
+    "I-6": "glade and both mouths unchanged, trees clear of its wall; clean",
+    "H-6": "hole, tunnel dashes and valley wall unchanged, trees clear of the way in the east; clean",
+    "G-7": "way south free, trees between the valley and the glade keep off both; clean",
+    "H-7": "two trees stand east of the glade now, clear of its wall and the way below; holes filled; clean",
+    "K-6": "trees moved, still clear of the way to Ifrit's Cauldron; clean",
+    "J-7": "trees above the valley keep off wall-47, ledge and mouth unchanged; clean",
+    "K-7": "pools, falls, ledge and tunnel mouth unchanged; clean",
+    "E-7": "wood keeps clear of the maze walls, all mouths open; clean",
+    "F-7": "a tree stands close above the dead-end way in c3 but clear of its dashes; clean",
+    "E-8": "trees east of the way are clear of dashes and wall; clean",
+    "F-8": "wood between the ways is well filled, covered way free; clean",
+    "I-7": "basin, bridge and way to Gemini Falls unchanged, trees clear of the dashes; clean",
+    "I-8": "both ways run into their signs; the roots of a tree end just above the first sign's glow and hide nothing; clean",
+    "J-8": "the old arrow is gone (F010), both signs stand alone and clear on their ways; clean",
+    "L-7": "river, leader and tunnel unchanged, trees clear of the dashes; clean",
+    "K-8": "the shadow below the terrace holds (F007), trees stay off the pale outline; clean",
+    "L-8": "trees moved, clear of terrace, pool and tunnel mouth; clean",
+    "D-8": "dense wood, clear of the valley wall; clean",
+    "D-9": "dense wood ends short of wall-11, looser at its edge; clean",
+    "E-9": "valley floor, holes and tunnels unchanged, no tree on the floor; clean",
+    "G-8": "maze walls, basin and ways unchanged, no tree in the way; clean",
+    "H-8": "three trees above the pale maze corner, clear of it and of the ways; clean",
+    "G-9": "unchanged, walls join and mouths are open; clean",
+    "H-9": "gully and mouths unchanged, trees in the north-east clear of the dashes; clean",
+    "F-9": "four trees between the valley and F-10, clear of ways and walls; clean",
+    "E-10": "trees keep off the stream and the way to F-10; clean",
+    "F-10": "ramp, tunnel mouth and ledge unchanged, tree roots clear of wall-32; clean",
+    "G-10": "the first of two single trees stands south of the maze as on the game map, clear of both walls and the way (F008); clean",
+    "H-10": "the second tree stands beside it, clear of wall-36 and the way at x 1005 (F008); clean",
+    "G-11": "cave, arrow, holes and outpost unchanged; clean",
+    "H-11": "trees in the north-east clear of the ways and the south maze; clean",
+    "I-10": "way to the third sign free of trees; clean",
+    "I-11": "the wood ends above the fourth way, its sign stands clear and no arrow is left beside it; clean",
+    "E-11": "one tree between the streams, clear of the way to Sea Serpent Grotto; clean",
+    "F-11": "the leader stands well clear of the pool now and crosses only wall-33; clean",
+    "E-12": "trees of the wood clear of the winding way; clean",
+    "F-12": "three trees fill the middle of the wood, leader and dead-end way keep their distance (F006); clean",
+    "H-12": "south maze and way unchanged, wood below clear of both; clean",
+    "I-12": "the wood closes up below the fourth way and keeps off it; clean"
+   },
+   "summary": "All four ways into Yhoator Jungle end at a sign that stands alone, and one box top right names the zone, as the ticket asks. The two old arrows are gone, and the woods south of the maze and south of Hidden Valley have trees where the game map draws them. The ways, walls and names read well; nothing is left open."
   }
  ],
  "findings": [
@@ -581,7 +639,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The wood south of Hidden Valley is almost bare",
@@ -640,6 +698,13 @@
      "changed": [
       "hidden-valley"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the leader stands at x 760 now, about 28 px clear of water.hidden-south, and three trees fill the middle of the wood from about x 682 to 750; the narrow strips that stay bare have no room for a tree"
     }
    ]
   },
@@ -709,7 +774,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The wood south of the maze has no tree",
@@ -740,6 +805,13 @@
       "tree.maze-gap-2",
       "wood.maze-gap"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "two single trees stand between wall-20 and wall-36, about where the game map draws them, clear of both walls and of the dashed ways; the empty outline is gone"
     }
    ]
   },
@@ -798,7 +870,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "Two old exit arrows stand beside the new signs and point at nothing",
@@ -824,6 +896,13 @@
       "arrow.yhoator-4.head",
       "wood.south-east"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both arrows and their heads are gone from the finished map; the second and the fourth sign stand alone on the ends of their ways"
     }
    ]
   }
