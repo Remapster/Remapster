@@ -546,21 +546,21 @@ class Legend:
         return f'<g id="{BOX}"><g transform="matrix({k:g} 0 0 {k:g} {x:.6g} {y:.6g})">{frame}</g>{texts}</g>'
 
 
-def place_legend(boxes, mask, right=T.FIELD[1]):
+def place_legend(boxes, mask, end=(T.FIELD[1], T.FIELD[1])):
     """{at, size, lines} of the first size of `boxes` ({(size, lines): Legend}) that is free somewhere; {'why'} when none is. It stands top right
-    where there is room (Spalose, 2026-12-30), else in the corner with the most room, else as near a corner as it can be. `right`: the px
-    where the field ends on that side."""
+    where there is room (Spalose, 2026-12-30), else in the corner with the most room, else as near a corner as it can be. `end`: the px
+    where the field ends at the right and at the bottom."""
     total = np.pad(mask.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
-    lo, hi, east = T.FIELD[0] // T.CELL, T.FIELD[1] // T.CELL, min(right, T.FIELD[1]) // T.CELL
+    lo, (east, south) = T.FIELD[0] // T.CELL, (min(v, T.FIELD[1]) // T.CELL for v in end)
     for size in dict.fromkeys(s for s, _ in boxes):
         found = {}                              # {corner: (how far from it, lines, left, top, wide, high)}, in squares, the nearest
         for lines, b in ((n, b) for (s, n), b in boxes.items() if s == size):
             x0, y0, x1, y1 = b.box_at((0, 0))
             w, h = -(-(x1 - x0) // T.CELL) + 1, -(-(y1 - y0) // T.CELL) + 1
             held = total[h:, w:] - total[:-h, w:] - total[h:, :-w] + total[:-h, :-w]
-            r, c = np.nonzero(held[lo:hi - h + 1, lo:east - w + 1] == 0)
+            r, c = np.nonzero(held[lo:south - h + 1, lo:east - w + 1] == 0)
             for corner in CORNERS if len(r) else ():
-                side, down = c if 'left' in corner else east - w - lo - c, r if 'top' in corner else hi - h - lo - r
+                side, down = c if 'left' in corner else east - w - lo - c, r if 'top' in corner else south - h - lo - r
                 n = np.argmin(side + down)
                 near = side[n] * T.CELL <= ASIDE and down[n] * T.CELL <= BELOW
                 found[corner] = min(found.get(corner, (True, np.inf)), (not near, side[n] + down[n], lines, c[n] + lo, r[n] + lo, w, h))
@@ -582,22 +582,24 @@ def room(mask, x, y, w, h):
     return next(n for n in range(hi) if n == hi - 1 or mask[max(y - n - 1, lo):min(y + h + n + 1, hi), max(x - n - 1, lo):min(x + w + n + 1, hi)].any())
 
 
-def move_box(root, bundle, right, also=(), repo='.'):
-    """Moves the box in a map.svg (`root`) so that it ends left of `right` px, where place_legend finds room for it as it is: for a target whose
-    window covers that edge. `also`: more boxes to keep off, in map units. Returns what is wrong, None when nothing is."""
+def move_box(root, bundle, end, also=(), repo='.'):
+    """Moves the box in a map.svg (`root`) when it reaches past the right one of the px `end` (right, bottom), to where place_legend finds room
+    for it as it is before both: for a target whose window covers what is past them. `also`: more boxes to keep off, in map units. Returns what is wrong, None when nothing is."""
     stand = standing(bundle, repo)
     el = next((e for e in root.iter() if e.get('id') == BOX), None)
-    if el is None or not stand or not stand.box or stand.box[0].box_at(stand.box[1])[2] <= right:
+    if el is None or not stand or not stand.box:
+        return None
+    legend, at = stand.box
+    if legend.box_at(at)[2] <= end[0]:
         return None
     alternate.ready(bundle)
-    legend, at = stand.box
     clip = next(e for e in root.iter() if e.get('id') == CLIP)[0]
     if clip.get('d') != hole(legend.box_at(at)):
         return f'the box of the exits stays where it is: map.svg is older than {FILE}'
     mask = T.taken(shapely.union_all([T.obstacles(bundle, repo), *ornaments_of(bundle, repo), *(box(*b) for b in also)]))
-    to = place_legend({(legend.size, legend.lines): legend}, mask, right).get('at')
+    to = place_legend({(legend.size, legend.lines): legend}, mask, end).get('at')
     if not to:
-        return f'the box of the exits stays at {at}: nowhere left of {right} is room for it'
+        return f'the box of the exits stays at {at}: there is no room for it that ends before {end}'
     dx, dy = ((b - a) / 4 for a, b in zip(at, to))
     inner = etree.Element(f'{T.SVG}g', transform=f'translate({dx:g} {dy:g})')        # inside: a clip on the box itself stays where it is
     inner.extend(list(el))

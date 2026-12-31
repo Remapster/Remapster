@@ -128,11 +128,11 @@ def compose(path, target, icons, atlas, repo):
     at = addon.projection(root, path)
     addon.leave_out(root, target['leave_out'])
     n = add_markers(root, at['zone'], atlas.maps[at['map']].markers, icons)
-    if right := target.get('box_right'):
+    if end := target.get('box_end'):
         from . import signs
         from .bundle import Bundle
         drawn = [[float(e.get(k)) for k in ('x', 'y', 'width', 'height')] for e in addon.by_id(root, 'markers')]
-        if wrong := signs.move_box(root, Bundle(at['map']), right, [(x, y, x + w, y + h) for x, y, w, h in drawn], repo):
+        if wrong := signs.move_box(root, Bundle(at['map']), end, [(x, y, x + w, y + h) for x, y, w, h in drawn], repo):
             print(f'{at["map"]}: {wrong}', flush=True)
     return at, n, OUTPUTS[target['output']](root, repo)
 

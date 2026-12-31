@@ -1,9 +1,9 @@
 {
   "format": 1,
-  "about": "The game's own map window: a PNG in all its colours, and the DAT that is made from it. The map window shows it as bright as the PNG, as mapdat writes the DAT that way; maps that nobody replaced stay at half of that. Markers as on our DAT packs of 2022, with smaller signs. The menu beside the map covers its right edge, so the box that says where numbered exits lead ends at `box_right`.",
+  "about": "The game's own map window: a PNG in all its colours, and the DAT that is made from it. The map window shows it as bright as the PNG, as mapdat writes the DAT that way; maps that nobody replaced stay at half of that. Markers as on our DAT packs of 2022, with smaller signs. The game's menu covers the map at its right edge and the chat log at its bottom, so the box that says where numbered exits lead goes from the right edge to a place before `box_end`.",
   "output": "dat",
   "leave_out": [],
-  "box_right": 1895,
+  "box_end": [1895, 1871],
   "markers": ["layer:travel", "layer:shops"],
   "icon_size": {
     "layer:travel": 1.5, "layer:shops": 1,
