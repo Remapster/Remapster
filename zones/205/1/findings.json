@@ -121,6 +121,31 @@
     "reviewer:tunnel-drop-h7": "followed"
    },
    "summary": "The ledge across the tunnel at H-7 and its red arrow are in place as asked, and every way, passage, pit and the exit are open and clear. One thing is missing: the west chamber has raised shelves along its four walls, about 3.5 yalm above its floor, and the map shows no ledge there."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T07:28Z",
+   "reviewed": {
+    "decor.svg": "45f8f937571f7bf690cecfaeb58072b616aad6d9",
+    "drawing.svg": "2e0071967924ded897bb36ec3dbd92b588fa9751",
+    "labels.json": "a85dc736bf16505b5326b45f5549a6cabddef1cc",
+    "map.svg": "467f1b76523dd7394286fd93fed2d01623da1288"
+   },
+   "coverage": {
+    "E-8": "Passage to 205/2 unchanged, fades out, sides solid. Clean.",
+    "F-8": "ledge-9, ledge-10 and ledge-11 stand along the drops of the north and west shelves; the way in from the passage stays open between them. Free ends lie at slopes.",
+    "F-9": "ledge-11 and ledge-13 stand along the drops of the west and south shelves, ledge-13 joined to the wall; the south-west corner is open.",
+    "G-7": "Unchanged: pit ledge-1 joined, the tunnel past it open. Clean.",
+    "H-7": "ledge-8 and its red arrow to the east still in place, clear of the pit. Clean.",
+    "G-8": "ledge-9 follows the drop of the north shelf and joins the wall at 876,1022; ledge-12 begins where the slope at the east shelf ends. The north-east corner is open.",
+    "H-8": "Unchanged, tunnel open, walls joined. Clean.",
+    "G-9": "ledge-12 and ledge-13 follow the drops of the east and south shelves and end free at slopes; the mouth of the tunnel east is open between them.",
+    "H-9": "Unchanged, tunnel bends south, walls whole. Clean.",
+    "G-10": "Unchanged: the closed tunnel, pale and shut at both ends. Clean.",
+    "H-10": "Unchanged: pit ledge-2 joined, the way past it open. Clean."
+   },
+   "summary": "The west chamber now has a ledge along the drop of each of its four shelves, and the ways through it stay open. The ledge and red arrow at H-7 are still in place. No new finding; nothing is open."
   }
  ],
  "findings": [
@@ -323,7 +348,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The shelves along the walls of the west chamber have no ledge",
@@ -351,6 +376,13 @@
       "floor-1",
       "wall-t09e9d"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-9 to ledge-13 follow the drops of the four shelves on the height map and join the wall where the drop runs into it. I measured each open end: the ground slopes there without a sheer edge (about 40 to 50 degrees at the steepest). The two banks left without a line are narrow and stepped, each step about 2 yalm, as W-05 allows. Passage, both corners and the tunnel east are open. No duplicate of F002: that one is about the nine sunken pits in the tunnels, this one about raised shelves in a chamber that has no pit; only its box overlaps."
     }
    ]
   }
