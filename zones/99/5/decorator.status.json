@@ -56,6 +56,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5890f1125d7819460cc391f59536653ac7d05103",
+    "drawing.svg": "9d6cea297e7e8e29b11c0b1bef6d3915843451a5",
+    "edges.geojson": "027d763a25f9c6fcafee159800084a4ad2ee0eb5",
+    "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+    "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+    "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2",
+    "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -168,7 +187,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "one-palm",
    "applies_to": {
     "box": [
      1056,
@@ -177,13 +195,32 @@
      1081
     ]
    },
-   "text": "The garden has one palm in the decor, as it came to me in this run. The last run's report counts seven, and the texture map still shows seven here. I take the change to be master's, made on the original, and left it as the message asks. I could not see the original's own file to confirm it.",
+   "id": "one-palm",
+   "text": "The garden has one palm in the decor, as it came from master in the run of 2026-12-27; the review of that run accepted it. The texture map shows seven. I left it as it is.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "spur-arrows",
+   "text": "Three small red one-way arrows (K 0.3) stand across the end lines of the platform's north, south and east spurs, as the remark deck-spur-arrows asks. stops.geojson has a drop of 21 yalms with no way back at each of the three. The end lines stay, and the bridge to the west gallery has no arrow. The heads of the south and east arrows cross the pool's edge, because the shore lies only a few px past those spurs.",
+   "applies_to": {
+    "box": [
+     1036,
+     934,
+     1112,
+     1052
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -235,6 +272,24 @@
    },
    "outputs": {
     "decor.svg": "776a877d5d6ca46158118cc7ec343a92f96e36bf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "5890f1125d7819460cc391f59536653ac7d05103",
+    "drawing.svg": "9d6cea297e7e8e29b11c0b1bef6d3915843451a5",
+    "edges.geojson": "027d763a25f9c6fcafee159800084a4ad2ee0eb5",
+    "features.geojson": "a1eb35b981152a54e7946058e9b6758e0d120989",
+    "frame.json": "8acec564055e8075f0d3c77e1e02330e58614052",
+    "trim.json": "8a23ad1998a8e5b7ba9ca4f1e34f97aaaacb15b2",
+    "walkable.geojson": "8b288b9e5d13c918bb779f0ca0967361353d76af"
+   },
+   "outputs": {
+    "decor.svg": "143f6272ba458e33eb1d3d78ecc3749d805724e2",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
