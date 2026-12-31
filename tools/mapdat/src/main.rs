@@ -3,9 +3,10 @@ use mapdat::chunk;
 use mapdat::map::{LARGEST, MapDat};
 use mapdat::picture::Picture;
 use mapdat::texture::{Header, Kind};
+use std::ffi::{OsStr, OsString};
 use std::fs::{self, File};
-use std::io::{BufReader, BufWriter, Write};
-use std::path::{Path, PathBuf};
+use std::io::{self, BufReader, BufWriter, ErrorKind, Write};
+use std::path::{Component, Path, PathBuf};
 use std::process::ExitCode;
 
 const HELP: &str = "\
@@ -26,28 +27,53 @@ replace never changes the original, and does not write into the game's folder. I
 const TOO_FAR: f64 = 8.;
 
 fn main() -> ExitCode {
-    let args: Vec<String> = std::env::args().skip(1).collect();
-    match run(&args.iter().map(String::as_str).collect::<Vec<_>>()) {
-        Ok(said) => {
-            print!("{said}");
-            ExitCode::SUCCESS
-        }
+    let args: Vec<OsString> = std::env::args_os().skip(1).collect();
+    match run(&args) {
+        Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
-            eprintln!("mapdat: {e}");
+            complain(&e);
             ExitCode::FAILURE
         }
     }
 }
 
-fn run(args: &[&str]) -> Result<String> {
-    match args {
-        [] | ["help" | "-h" | "--help"] => Ok(HELP.into()),
-        ["-V" | "--version"] => Ok(format!("mapdat {}\n", env!("CARGO_PKG_VERSION"))),
-        ["info", dats @ ..] if !dats.is_empty() => dats.iter().map(|d| info(Path::new(d))).collect(),
-        ["extract", dat, png] => extract(Path::new(dat), Path::new(png)),
-        ["replace", rest @ ..] => replace(rest),
+fn run(args: &[OsString]) -> Result<()> {
+    let (command, rest) = args.split_first().map_or(("help", args), |(c, rest)| (c.to_str().unwrap_or("?"), rest));
+    match (command, rest) {
+        ("help" | "-h" | "--help", []) => say(HELP),
+        ("-V" | "--version", []) => say(&format!("mapdat {}\n", env!("CARGO_PKG_VERSION"))),
+        ("info", [dat]) => say(&info(Path::new(dat))?),
+        ("info", [_, ..]) => {
+            // one bad file does not hide the others
+            let mut bad = 0;
+            for dat in rest {
+                match info(Path::new(dat)) {
+                    Ok(said) => say(&said)?,
+                    Err(e) => {
+                        bad += 1;
+                        complain(&e);
+                    }
+                }
+            }
+            if bad > 0 { Err(format!("{bad} of {} files could not be read", rest.len())) } else { Ok(()) }
+        }
+        ("extract", [dat, png]) => say(&extract(Path::new(dat), Path::new(png))?),
+        ("replace", _) => say(&replace(rest)?),
         _ => Err("this is not how it is called. mapdat --help shows how".into()),
     }
+}
+
+/// Prints. When nobody reads any more, as after `| head`, it ends without a word.
+fn say(text: &str) -> Result<()> {
+    let mut out = io::stdout();
+    match out.write_all(text.as_bytes()).and_then(|()| out.flush()) {
+        Err(e) if e.kind() == ErrorKind::BrokenPipe => std::process::exit(0),
+        done => done.map_err(|e| e.to_string()),
+    }
+}
+
+fn complain(e: &str) {
+    let _ = writeln!(io::stderr(), "mapdat: {e}");
 }
 
 fn at<T>(path: &Path, r: std::result::Result<T, impl ToString>) -> Result<T> {
@@ -95,19 +121,19 @@ fn extract(dat: &Path, png: &Path) -> Result<String> {
     let d = load(dat)?;
     let mut data = Vec::new();
     at(dat, d.picture())?.write(&mut data)?;
-    put(png, &data, &[dat])?;
+    put(png, &data, &[dat], |_| Ok(()))?;
     Ok(format!("{}: {} px, from {}\n", png.display(), d.size, d.kind.name()))
 }
 
-fn replace(args: &[&str]) -> Result<String> {
+fn replace(args: &[OsString]) -> Result<String> {
     let (mut files, mut size, mut kind, mut start) = (Vec::new(), None, Kind::Dxt3, None);
     let mut rest = args.iter();
-    while let Some(&a) = rest.next() {
-        if !a.starts_with("--") {
-            files.push(Path::new(a));
+    while let Some(arg) = rest.next() {
+        let Some(a) = arg.to_str().filter(|a| a.starts_with("--")) else {
+            files.push(Path::new(arg));
             continue;
-        }
-        let v = *rest.next().ok_or(format!("{a} needs a value"))?;
+        };
+        let v = rest.next().and_then(|v| v.to_str()).ok_or(format!("{a} needs a value"))?;
         match a {
             "--size" => {
                 size = Some(
@@ -146,23 +172,24 @@ fn replace(args: &[&str]) -> Result<String> {
         return Err(format!("--start lies outside the picture of {size} px"));
     }
     let new = old.with(&picture, kind, start)?;
-    put(out, new.bytes(), &[original, png])?;
-
-    // what the file holds now, not what it should hold
-    let written = load(out)?;
-    let apart = at(out, written.picture())?.apart(&picture);
-    if apart.mean > TOO_FAR || written.bytes() != new.bytes() {
-        return Err(format!(
-            "{}: read back, it is not your picture (off by {:.1} of 255 on average). Do not use it",
-            out.display(),
-            apart.mean
-        ));
-    }
+    let apart = put(out, new.bytes(), &[original, png], |file| {
+        // what the file holds now, not what it should hold
+        let written = load(file)?;
+        let apart = written.picture()?.apart(&picture);
+        if apart.mean > TOO_FAR || written.bytes() != new.bytes() {
+            return Err(format!(
+                "{}: not written. Read back, it is not your picture: off by {:.1} of 255 on average",
+                out.display(),
+                apart.mean
+            ));
+        }
+        Ok(apart)
+    })?;
     let less = if from == size { String::new() } else { format!(", made smaller from {from}") };
     Ok(format!(
         "{}: {}, {size} px{less}, {}. Read back: off by {:.2} of 255 on average, {} at most\n",
         out.display(),
-        written.name,
+        new.name,
         kind.name(),
         apart.mean,
         apart.most
@@ -173,39 +200,63 @@ fn sizes() -> impl Iterator<Item = u32> {
     (9..=LARGEST.ilog2()).map(|n| 1 << n)
 }
 
-/// Writes a file, but none that was read, and none in the game's folder. It is there whole or not at all.
-fn put(path: &Path, data: &[u8], read: &[&Path]) -> Result<()> {
+/// Writes a file, but none that was read, and none in the game's folder. `check` sees it under another name first, and only a file that
+/// passes takes the place of an older one. After a failure all is as it was.
+fn put<T>(path: &Path, data: &[u8], read: &[&Path], check: impl FnOnce(&Path) -> Result<T>) -> Result<T> {
+    let name = path.file_name().ok_or(format!("{}: no name of a file", path.display()))?;
     let folder = match path.parent() {
         Some(p) if !p.as_os_str().is_empty() => p,
         _ => Path::new("."),
     };
-    let name = path.file_name().ok_or(format!("{}: no name of a file", path.display()))?;
     // before the folders are made: nothing new inside the game's either
     let there = folder.ancestors().find(|f| f.exists()).unwrap_or(Path::new("."));
-    if let Some(game) = at(there, there.canonicalize())?
-        .ancestors()
-        .find(|f| f.join("VTABLE.DAT").exists() && f.join("FTABLE.DAT").exists())
-    {
+    let missing = folder.strip_prefix(there).unwrap_or(folder);
+    if missing.components().any(|c| c == Component::ParentDir) {
+        return Err(format!("{}: it goes back with .. from a folder that does not exist", path.display()));
+    }
+    let real = at(there, there.canonicalize())?;
+    if let Some(game) = real.ancestors().find(|f| f.join("VTABLE.DAT").exists() && f.join("FTABLE.DAT").exists()) {
         return Err(format!(
             "{}: {} is the game's folder. Write the file elsewhere, and load it with XIPivot",
             path.display(),
             game.display()
         ));
     }
-    at(folder, fs::create_dir_all(folder))?;
     if let Ok(target) = path.canonicalize()
         && let Some(same) = read.iter().find(|r| r.canonicalize().is_ok_and(|r| r == target))
     {
         return Err(format!("{}: that is the file it reads. Give the new one another name", same.display()));
     }
-    let mut part: PathBuf = folder.join(name);
-    part.as_mut_os_string().push(".part");
-    let mut to = BufWriter::new(at(&part, File::create(&part))?);
-    let done = to.write_all(data).and_then(|()| to.flush());
-    drop(to);
-    let done = done.and_then(|()| fs::rename(&part, path));
+
+    let folder = real.join(missing);
+    let new: Vec<&Path> = folder.ancestors().take_while(|f| !f.exists()).collect();
+    let done = at(path, fs::create_dir_all(&folder)).and_then(|()| {
+        let (part, mut to) = at(path, beside(&folder, name))?;
+        let done = at(path, to.write_all(data).and_then(|()| to.flush()));
+        drop(to);
+        let done =
+            done.and_then(|()| check(&part)).and_then(|v| at(path, fs::rename(&part, folder.join(name))).map(|()| v));
+        if done.is_err() {
+            let _ = fs::remove_file(&part);
+        }
+        done
+    });
     if done.is_err() {
-        let _ = fs::remove_file(&part);
+        new.iter().for_each(|f| drop(fs::remove_dir(f))); // only empty ones go
     }
-    at(path, done)
+    done
+}
+
+/// A new file beside the one called `name`. It takes no name that is there already, be it a file or a link.
+fn beside(folder: &Path, name: &OsStr) -> io::Result<(PathBuf, BufWriter<File>)> {
+    let mut n = 0;
+    loop {
+        let mut own = name.to_os_string();
+        own.push(format!(".{}-{n}.part", std::process::id()));
+        let part = folder.join(own);
+        match File::create_new(&part) {
+            Err(e) if e.kind() == ErrorKind::AlreadyExists && n < 100 => n += 1,
+            file => return Ok((part, BufWriter::new(file?))),
+        }
+    }
 }

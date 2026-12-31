@@ -17,7 +17,7 @@ mapdat replace ROM/17/24.DAT my-map.png out/ROM/17/24.DAT
 3. **Make the new file** with `replace`. It reads what it wrote and says how far that is from your PNG: 1 to 2 of 255 on average is usual.
 4. **Load it with [XIPivot](https://github.com/HealsCodes/XIPivot),** which gives the game your file in place of its own, in Windower and Ashita. Put it into XIPivot's folder as `data/DATs/<a name>/ROM/17/24.DAT`. The game's folder stays as it is.
 
-mapdat never writes over a file that it reads, nor into the game's folder. It does replace a file that it made before.
+mapdat never writes over a file that it reads, nor into the game's folder. It does replace a file that it made before, once it has read the new one back and found your picture in it.
 
 | option of `replace` | without it |
 |---|---|
