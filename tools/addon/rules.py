@@ -122,12 +122,14 @@ class Atlas:
                 self.maps[m.key] = m
         self.listed = zonedata.world_zones(repo)
         self.hand = {z: zonedata.placed(z, repo) for z in zonedata.zones(repo)}
+        self.found = {z: zonedata.generated(z, repo) for z in self.hand}
         self.notes = defaultdict(list)          # {what happened: [where]}, for the summary
         self._check()
         for m in self.maps.values():
             m.frame = frame_of(m)
         for m in self.maps.values():
             self.frame_on(m)
+        self._share()
         for zone in sorted(self.hand):
             self._place(zone)
 
@@ -155,6 +157,21 @@ class Atlas:
             for i in {d['map'] for d in self.zones[ship]['decks']} if ship not in (None, zone) else ():
                 if f'{zone}/{i}' not in self.maps or self.maps[f'{zone}/{i}'].entry.get('same_as') != f'{ship}/{i}':
                     raise Stop(f'zone {zone}: has the decks of zone {ship}, but no map {i} that is the same_as {ship}/{i}')
+
+    def _share(self):
+        """A zone that zones/world.json has as the `same_as` of another has the markers and exits of that one, and its exits within that zone stay
+        in this one. Only where the drawings are of a third zone: else a map shows those of the zone that it is drawn in anyway."""
+        for zone in set(self.zones) - {z for z in self.hand if self.hand[z] or self.found[z]}:
+            of = self.listed.get(zone, {}).get('same_as')
+            if of not in self.hand or not any(m.zone == zone and m.home and self.maps[m.home].zone not in (zone, of) for m in self.maps.values()):
+                continue
+            here = lambda a: {**a, 'to': {**a['to'], 'zone': zone}} if is_exit(a) and a['to']['zone'] == of else a
+            self.hand[zone], self.found[zone] = [here(a) for a in self.hand[of]], [here(a) for a in self.found[of]]
+
+    def has_own(self, m):
+        """Whether a map shows the drawing of a map of another zone, but the exits and markers of its own zone: where that has any at all. A copy
+        of a room has none: it is the same map as another one of its zone."""
+        return bool(m.home and self.maps[m.home].zone != m.zone and not self.is_copy(m) and (self.hand.get(m.zone) or self.found.get(m.zone)))
 
     def is_copy(self, m):
         """Whether a map is a copy of a drawn room at another place of the world, such as an arena that a zone has three times."""
@@ -203,7 +220,7 @@ class Atlas:
                 without += 1
                 continue
             m = self.maps.get(f'{zone}/{a["map"]}')
-            if not m or m.home:
+            if not m or m.home and not self.has_own(m):
                 raise Stop(f'zone {zone}: {a["marker"]} is on map {a["map"]}, which the zone does not have, or not drawn there')
             if m.entry.get('empty'):
                 empty += 1
@@ -213,15 +230,16 @@ class Atlas:
         if empty:
             self.notes['markers on a map that nobody draws, as it is empty'].append(f'zone {zone}: {empty}')
         made = defaultdict(list)
-        for g in zonedata.generated(zone, self.repo):
+        for g in self.found[zone]:
             made[g['map']].append(g)
         for m in self.maps.values():
-            if m.zone != zone or not m.frame:
+            frame = m.zone == zone and (self.frame_on(m) if self.has_own(m) else m.frame)
+            if not frame:
                 continue
-            pixel = lambda i, x, y: [PX * v for v in m.frame.units(x, y)]
+            pixel = lambda i, x, y: [PX * v for v in frame.units(x, y)]
             pairs = report.compare_zone(zone, on[m.id], made[m.id], pixel, {g['marker'] for g in made[m.id]}, MATCHED, PAIRED)
             for a in on[m.id] + [p.gen for p in pairs if p.status == 'new']:
-                x, y = m.frame.units(a['x'], a['y'])
+                x, y = frame.units(a['x'], a['y'])
                 if not (0 <= x <= UNITS and 0 <= y <= UNITS):
                     raise Stop(f'{m.key}: {a["marker"]} at {a["x"]}, {a["y"]} is off the map, at {x:.1f}, {y:.1f} units')
                 m.markers.append(Placed(a, x, y))
@@ -236,11 +254,11 @@ class Atlas:
         there = to['zone']
         if 'old_floor' in to or there not in self.zones:
             return None
-        # the ways back from there to here; a map that shows the drawing of another has the exits of that one
+        # the ways back from there to here; a map that shows the drawing of another has the exits of that one, unless its zone has its own
         back = set()
         for entry in self.zones[there]['maps']:
             m = self.maps[f'{there}/{entry["id"]}']
-            home = self.maps[m.home] if m.home else m
+            home = self.maps[m.home] if m.home and not self.has_own(m) else m
             if any(is_exit(b) and b['to'] is not to and b['map'] == home.id and b['to']['zone'] == zone and b['to'].get('map') in (None, i)
                    for b in self.hand.get(home.zone, ())):
                 back.add(m.id)

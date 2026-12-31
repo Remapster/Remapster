@@ -1377,6 +1377,7 @@ A tool that needs Remapster's number as a place in a list takes it from here (`z
   - `scale` is that of the drawn map. A copy that lies `dx` yalms east and `dn` north of the drawn one has `off_x` + scale / 5 * dx and `off_y` - scale / 5 * dn. Here the numbers need not be whole.
   - `decks` has a box round each copy, on the sheet with its margin. The pack stops for a copy without one, for one that is off the sheet and for another scale.
   - The addon shows the drawing with the player at the right place of it, and lists the copies as one map, with the name of the drawn one. For everything else each is a map of its own: nobody in another copy shows, and a pin stays in the copy where it was set.
+  - The drawn map can be one of another zone, such as an arena that six Cloisters share. The addon then shows the exits and markers of the player's zone on it, if that has any, and those of a copy are those of the zone's first map with that drawing.
   - Mapgen draws none of them and opens no ticket for one, as for any `same_as`. Only a room that is the same in every wall can be a copy, and not one that is turned.
 - A zone with no door and no exit (1, 3, 223) needs a start point for the flood: `seeds` in the map's `settings.json`.
 - The zone's name is a route ("Ship bound for Selbina"). The neutral title, "Ferry", is `by_hand` in `title.json`, with an empty line on map 0: its name "Main Deck" is for the addon's list of maps.

@@ -1,5 +1,6 @@
 """Builds the map pack of addons/remapster2 (README.md) from what git has. The format is crates/core/src/pack.rs."""
 import argparse
+import dataclasses
 import glob
 import hashlib
 import json
@@ -36,6 +37,8 @@ WALLS_NEAR = 90
 # The arrow at an exit, as compose draws it: a line and a head, whose first point is the tip.
 ARROW = re.compile(r'<path class="rm-m-leader stroke-\w+" d="M([\d.]+),([\d.]+) [^"]*"/><path class="rm-f-label fill-\w+" d="M([\d.]+),([\d.]+) ')
 ARROW_NEAR = 40               # how far a tip can be from the name it belongs to, in map units
+# All that the drawing has of an exit besides its name: the arrow, or the way there.
+WAY_OUT = re.compile(r'<path class="[^"]*\b(?:stroke|fill)-way_out"[^>]*/>')
 # How many numbers each command of a path takes.
 PATH = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6, 'Q': 4, 'A': 7, 'Z': 0}
 # The label that stays when two overlap: ways out first, since a click on them leads somewhere, then what covers more ground.
@@ -146,11 +149,24 @@ def check_theme(atlas, m, home):
         raise Stop(f'{m.key}: the theme of its zone is {theme}, but {home.key} is drawn in the colours of {drawn}: run `mg compose {home.key}`')
 
 
+def without_exits(m, svg, composed):
+    """(svg, composed) of a drawing for a zone that has its own exits (Atlas.has_own): without the exits of the zone it was drawn in, their names
+    and their arrows. The names of places stay."""
+    if signs_of(m):
+        raise Stop(f'{m.key}: has signs with numbers at its ways out, so its drawing cannot show the exits of another zone')
+    ways = {a['id'] for a in m.read('labels.json')['labels'] if a.get('link')}
+    gone = {a['id'] for a in composed['labels'] if a['id'].removeprefix('agent:') in ways or a['class'].startswith('rm-mt-exit')}
+    keep = lambda key, field: [a for a in composed[key] if a[field] not in gone]
+    return WAY_OUT.sub('', svg), {**composed, 'labels': keep('labels', 'id'), 'leaders': keep('leaders', 'label')}
+
+
 def map_data(atlas, m, svg, composed, kinds):
     """MapData of a map."""
     committed = m.read('labels.json')
     if committed['units'] != 'px':
         raise Stop(f'{m.key}: labels.json is in {committed["units"]}, not px')
+    if m.home:              # the exits of the zone it was drawn in, see without_exits
+        committed['labels'] = [a for a in committed['labels'] if not a.get('link')]
     ids, signs = {a['id'] for a in committed['labels']}, signs_of(m)
     numbers = {f'sign.{i}.number': i for i in signs}
     shown, labels, strange = {}, [], 0
@@ -285,21 +301,36 @@ def build(atlas, folder):
                 files |= route(atlas.repo, name)
         except (Exception, Stop) as e:           # all of them at once, each with its map
             wrong.append(str(e) if isinstance(e, Stop) else f'{m.key}: {type(e).__name__}: {e}')
+    apart = {}              # {(zone, the map whose drawing it shows): the first map of the zone that does, with its name in the pack and its data}
+    for m in in_order(atlas):
+        if not atlas.has_own(m) or m.home not in drawn or (m.zone, m.home) in apart:
+            continue
+        home = atlas.maps[m.home]
+        try:
+            svg, composed = without_exits(home, *read_composed(folder, home))
+            data = map_data(atlas, dataclasses.replace(m, folder=home.folder, frame=atlas.frame_on(m)), svg, composed, kinds)
+        except (Exception, Stop) as e:
+            wrong.append(str(e) if isinstance(e, Stop) else f'{m.key}: {type(e).__name__}: {e}')
+            continue
+        # Most arenas have nothing of the kind, so the two are the same
+        name = drawn[m.home][0] if (svg.encode(), data) == (files[f'{drawn[m.home][0]}.svg'], drawn[m.home][1]) else f'{m.zone}-{m.id}'
+        files |= {f'{name}.svg': svg.encode(), f'{name}.json': text(data)}
+        apart[m.zone, m.home] = m, name, data
     if wrong:
         raise Stop('\n'.join(wrong))
     for m in in_order(atlas):
         home = atlas.maps[m.home] if m.home else m
         if home.key not in drawn:
             continue
-        name, data = drawn[home.key]
-        if home.zone != m.zone and any(e['zone'] == home.zone for e in data['exits']):
+        first, name, data = apart.get((m.zone, m.home)) or (home, *drawn[home.key])
+        if first is home and home.zone != m.zone and any(e['zone'] == home.zone for e in data['exits']):
             raise Stop(f'{m.key} shows the drawing of {home.key}, whose exits within zone {home.zone} would leave zone {m.zone}')
         check_theme(atlas, m, home)
         ship = atlas.ship(m.zone)
         decks = {'decks': atlas.zones[ship]['decks']} if ship is not None else {}
         zone = zones.setdefault(m.zone, {'type': atlas.zones[m.zone]['type'], 'maps': {}, **decks})
         # The decks have the names of the ship that this one looks like. A copy has that of its original: the addon lists the two as one
-        named = home if atlas.is_copy(m) or ship not in (None, m.zone) and home.zone == ship else m
+        named = first if atlas.is_copy(m) else home if ship not in (None, m.zone) and home.zone == ship else m
         # zone.json gives the only map of a zone the zone's name, and that one the launcher knows
         own = named.entry['name'] if named.entry['name'] != atlas.zones[named.zone]['name'] else None
         line = title_line(home)
@@ -456,7 +487,7 @@ def summary(atlas, files, sizes):
         yield f'{count} travel markers are on the floor of their map, the farthest {worst[0]:.1f} px off it ({worst[2]} on {worst[1]})'
     maps = json.loads(files['index.json'])['zones']
     entries = [x['file'] for z in maps.values() for x in z['maps'].values()]
-    without = sum(1 for m in atlas.maps.values() if m.frame) - len(set(entries))
+    without = sum(1 for m in atlas.maps.values() if m.frame and f'{m.zone}-{m.id}.svg' not in files)
     yield (f'{len(set(entries))} maps for {len(entries)} of the game\'s {len(atlas.maps)}, in {len(maps)} zones; '
            f'{without} finished maps without composed files are left out')
     yield f'{sum(sizes.values()) / 1e6:.1f} MB, {sum(map(len, files.values())) / 1e6:.1f} MB unpacked'
