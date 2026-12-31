@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -114,7 +114,43 @@
     "decorator:bushes-not-trees",
     "decorator:watchtowers"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "e2733a03608b5cec6538178c9d5ccc9e3206db2b",
+      "drawing.svg": "6d8882aa1fb83e49eb2872c7a8b3abdb3ad51f1a",
+      "labels.json": "524b07ea05faf7ab6c69d722e1b74f84caaba50f",
+      "map.svg": "7593779be6db3f1ad416b1ed78abd0493dac7d39"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "I-8/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The open way to the east watchtower is drawn as a tunnel"
+      }
+     ],
+     "remarks": {
+      "cartographer:al-zahbi-road-width": "3d30cd8f0849",
+      "decorator:alzadaal-name-at-cave-mouth": "442c86a8bb02",
+      "decorator:bushes-not-trees": "9873cdebb06d",
+      "decorator:ulhaba-signal-tower": "8f552d40fd4c",
+      "decorator:watchtowers": "77b12e0818a7",
+      "decorator:whitegate-exit": "131d4465d3df"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -153,6 +189,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #264; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
