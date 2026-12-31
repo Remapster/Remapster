@@ -1,0 +1,178 @@
+{
+ "format": "remapster-findings/2",
+ "map": "60/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:41Z",
+   "reviewed": {
+    "decor.svg": "b0cbd5d3d0dae5be8ec7c0889cbd626fb756255c",
+    "drawing.svg": "cf47d0a1451b2a173cab89b6c9508707b5c813ac",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "736eb773d4a3aba8528e2ea5bac499d3b567b9ed"
+   },
+   "coverage": {
+    "H-5": "bowsprit and hull prow in place; bow-head closes the prow, the bow wall is open only under the spar, where wall-t19853 runs on",
+    "G-6": "rim and pale hull follow the height map, cannon in place",
+    "H-6": "bow platform ledge, two cannons and gratings sit right; tone of the platform to be compared with the foredeck",
+    "G-7": "foredeck wing closed at y 951, wall-1 beside the stairs",
+    "H-7": "deckhouse closed round the fore mast, stairs on both sides open at top",
+    "I-6": "mirror of the west side, rim and hull follow the height map",
+    "I-7": "foredeck wing closed at y 951; the strip of hull shelf beyond it stays bare",
+    "G-8": "wall-1 runs on the bulwark, pale hull right",
+    "H-8": "stairs end on the main deck, ledges beside them right, gratings in place",
+    "G-9": "both side-deck fences are the same low gate in 3D; the west one has no door in the data, planks before it: closed and paler beyond is right",
+    "H-9": "hold entrance _1o0 open, main mast at the stern wall, first flight and landing right, alcove dashed",
+    "I-8": "bulwark wall-2 right, the shelf beyond is outside the ship",
+    "I-9": "bulwark runs on unbroken at _1o3 in 3D, closed is right; fence gate _1o2 open",
+    "G-10": "west side deck pale as an unreached part; the bulwark has a short break at y 1248 to 1274 over the hull edge, closed is right there",
+    "H-10": "hold floor, four flights, ledges, girders and grating match both trims; the hold has the same tone as the deck 8 yalms above",
+    "G-11": "west side deck goes on, pale lines, nothing else",
+    "H-11": "south landing with its ledge, door _1o1 open into the corridor, steps up to the cabin right",
+    "I-10": "east side deck between its two walls, side bay of the hold with crate and barrel in place",
+    "I-11": "east side deck goes on; what rises at its aft end at (1115, 1465) is looked at in I-12",
+    "G-12": "west side deck ends at its bulwark; hull narrows to the stern as in the height map",
+    "H-12": "cabin outline, steps round the dais and the table sit on the texture; captain table reads as furniture",
+    "G-13": "stern corner of hull meets the cabin wall",
+    "H-13": "stern wall closed, dais ends at it; rudder below the stern left out, fine",
+    "I-12": "east side deck ends at its bulwark, the leaning planks there are clutter; hull right",
+    "I-13": "stern corner of hull meets the cabin wall"
+   },
+   "summary": "The ship reads well: rim, decks, stairs, hold and cabin follow the height map, and every deck people walk is joined to the next. The floor tones do not show the levels: only the small bow platform is lighter, while the foredeck, main deck and hold, about 8 yalms apart each, share one tone."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T20:46Z",
+   "reviewed": {
+    "decor.svg": "d05e6da35accd20d735ce22a0fd9bc7a354dbb7f",
+    "drawing.svg": "f3350e89973c9196a504c2963aa378488dce4525",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4759b851054518c18150427f73c7adadd5d97d36"
+   },
+   "coverage": {
+    "H-5": "bowsprit runs on over the bow wall, platform and foredeck now close in tone",
+    "G-6": "foredeck lighter than before, rim unchanged",
+    "H-6": "bowsprit reaches its foot at y 763 inside the platform's ledge; platform hardly lighter than the foredeck",
+    "I-6": "foredeck lighter, rim and hull unchanged",
+    "G-7": "foredeck wing has the foredeck's tone, closed at y 951",
+    "H-7": "foredeck lighter, the tone changes along both flights, no seam",
+    "I-7": "foredeck wing has the foredeck's tone, closed at y 951",
+    "G-8": "unchanged, bulwark right",
+    "H-8": "foot of the stairs has the main deck's tone, no seam",
+    "I-8": "unchanged, bulwark right",
+    "G-9": "unchanged, west fence closed",
+    "H-9": "unchanged, hold entrance open",
+    "I-9": "unchanged, gate _1o2 open, bulwark closed at _1o3 as 3D shows it",
+    "G-10": "unchanged, west side deck pale",
+    "H-10": "hold keeps the main deck's tone; ledges, shadows and flights show that it is lower",
+    "I-10": "unchanged, east side deck and bay of the hold right",
+    "G-11": "unchanged",
+    "H-11": "unchanged, landing, door _1o1 and steps right",
+    "I-11": "unchanged"
+   },
+   "summary": "The foredeck is now lighter than the main deck, with the change on the stairs, and the bow platform no longer stands out. The bowsprit has its full length. The hold keeps the main deck's tone, which the scale's minimum width does not let anybody change without losing the foredeck's."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    939,
+    663,
+    1109,
+    1386
+   ],
+   "ids": [
+    "floor-1",
+    "floor-4",
+    "floor-8",
+    "floor-13"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "accepted",
+   "loop": 1,
+   "raised": 0,
+   "title": "Decks 8 yalms apart have one tone, a 1.4 yalm platform has its own",
+   "text": "The height map has the hold's floor at 14.5 yalm, the main deck at 22, the cabin at 26, the foredeck at 31 and the bow platform (998,663 to 1050,772) at about 32.5. On the finished map the first four all have the plain colour #f1daa4, and only the bow platform is lighter (#f5e5bf). So the platform looks like the one high place on the ship, and nothing but the stairs says that the foredeck lies above the main deck and the hold below it (H-01, H-02). No heights are set: mg tone runs the scale from -37.4 to 82.6 yalm, far wider than the ship's 14.5 to 32.5. Set the three heights with mg tone to fit the ship, the main floor staying at the main deck. Right looks like this: hold darker than the main deck, foredeck lighter, and the bow platform in the foredeck's tone or hardly lighter. Look at a preview, as the foredeck joins the main deck by stairs. Also in: H-5, H-6, H-9, H-10, H-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "Set with mg tone: lowest -68, main floor 22, highest 52. In the preview the foredeck is now lighter (#f5e5bf) than the main deck (#f1daa4), with the change on the stairs, and the bow platform is hardly lighter than the foredeck (#f7e9c8). Not done: the hold still has the main deck's tone. mg keeps the scale at least 120 yalm wide, with 30 on each side of the main floor, so 14.5 / 22 / 32.5 is refused. A deck changes tone only when it is a whole step (a quarter of its side of the scale) from the main floor. The steps below and above then add up to 30 yalm, but hold and foredeck are only 16.5 apart: only one of the two can get a tone. I tried 45 settings, and none gave both. The other choice, -7 / 23 / 113, makes the hold darker (#e4cb97) and leaves foredeck and bow platform plain. I took the foredeck, because the hold already has its ledges and their shadows to show that it is lower. To have both, the minimum of the scale in mapgen would have to be smaller for this map.",
+     "changed": [
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The foredeck is lighter, the change lies on the stairs, and the bow platform is hardly lighter than the foredeck. The hold stays plain. The reason holds: with a scale of at least 120 yalm, one step below and one above add up to 30 yalm, and hold and foredeck are 16.5 apart, so only one of them can have a tone. Ledges, their shadows and four flights show the hold as lower. The handoff tone puts the other choice to the editors."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-6/c1",
+   "box": [
+    1006,
+    700,
+    1042,
+    766
+   ],
+   "ids": [
+    "bowsprit"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The bowsprit ends about 50 px short",
+   "text": "The bowsprit is drawn from y 422 to y 712. The data's piece for the spar runs from y 421 to y 766, and mg view from the west (from 700,640, yaw 90) shows its foot at about y 763, over the south end of the bow platform. Let it run on to there; the ledge round the platform stays as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The bowsprit now runs from y 422 to its foot at y 763, over the south end of the bow platform. The ledge round the platform is unchanged.",
+     "changed": [
+      "bowsprit"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The bowsprit runs to y 763, its foot in the 3D view, and ends inside the platform's ledge, which is unchanged."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+import json
+T="mg keeps the scale at least 120 yalm wide, with 30 on each side of the main floor, so 14.5 / 22 / 32.5 is refused. A deck changes tone only when it is a whole step (a quarter of its side of the scale) from the main floor. The steps below and above then add up to 30 yalm, but hold and foredeck are only 16.5 apart: only one of the two can get a tone."
+json.dump([{"id":"F001","reply":"partly","text":"Set with mg tone: lowest -68, main floor 22, highest 52. In the preview the foredeck is now lighter (#f5e5bf) than the main deck (#f1daa4), with the change on the stairs, and the bow platform is hardly lighter than the foredeck (#f7e9c8). Not done: the hold still has the main deck's tone. "+T+" I tried 45 settings, and none gave both. The other choice, -7 / 23 / 113, makes the hold darker (#e4cb97) and leaves foredeck and bow platform plain. I took the foredeck, because the hold already has its ledges and their shadows to show that it is lower. To have both, the minimum of the scale in mapgen would have to be smaller for this map.","changed":["floor-1"]}],open('out/replies.json','w'),indent=1)
+h=[x for x in json.load(open('out/handoff.json')) if x['id']!='tone']
+h.append({"id":"tone","for":["editor","reviewer"],"text":"Heights set for the tone: -68, 22, 52, so that the foredeck is lighter than the main deck. The hold at 14.5 yalm stays plain. "+T+" An editor may prefer the hold dark instead (-7, 23, 113), or a smaller minimum for this map.","applies_to":{"box":[939,663,1109,1386]}})
+json.dump(h,open('out/handoff.json','w'),indent=1)
+p='out/report.md';s=open(p).read().split('\n# Round r1')[0]
+s+=f"\n# Round r1\n\n- F001, partly: the heights for the tone are set to -68, 22 and 52. The foredeck is lighter than the main deck, the bow platform hardly lighter than the foredeck. The hold stays plain. {T} The other choice is -7, 23, 113: hold darker, foredeck plain.\n- No line or floor was moved.\n"
+open(p,'w').write(s)

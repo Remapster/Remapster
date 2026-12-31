@@ -1,0 +1,124 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "decks",
+   "why": "all the decks, the stern cabin and the hold with its landings and gallery, as a player meets them from above",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      239.5,
+      298,
+      247.5,
+      338
+     ],
+     "h": [
+      14,
+      22
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "masts, sails, rigging, roofs and the upper decks nobody reaches, over the walked floor"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:253",
+      "0:254"
+     ],
+     "why": "the side decks beside the hold (ship_deck02): the cut follows the low hold floor and tore holes in them"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:244"
+     ],
+     "why": "the gallery along the west wall of the hold (so_hashi00), between the two landings"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:0",
+      "0:1",
+      "0:2",
+      "0:262"
+     ],
+     "why": "the rail and the deck planks of the side decks beside the hold, which the cut tore open as well"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:218"
+     ],
+     "why": "the girders and railing of the gallery along the west wall of the hold"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:4"
+     ],
+     "why": "the back edge of the foredeck beside the stairs (ship_deck04), which the cut tore open on the east side"
+    }
+   ]
+  },
+  {
+   "name": "hold",
+   "why": "the hold's floor and stairs, also where they run on under the landings and the gallery",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      239.5,
+      295,
+      275,
+      346
+     ],
+     "h": [
+      14,
+      21.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 17.5,
+     "box": [
+      239.5,
+      333.6,
+      247.4,
+      338
+     ],
+     "why": "the low ceiling of the alcove under the south landing"
+    },
+    {
+     "op": "cut",
+     "h": 17.5,
+     "box": [
+      239.5,
+      298,
+      247.4,
+      302
+     ],
+     "why": "the low ceiling of the alcove under the north landing"
+    },
+    {
+     "op": "cut",
+     "h": 21.8,
+     "why": "the landings, the gallery and all decks above the hold"
+    }
+   ]
+  }
+ ]
+}
