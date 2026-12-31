@@ -68,7 +68,7 @@ def contents(launcher, version, dll, maps, data, legal, install, lua):
     if launcher == 'windower':
         files[f'{folder}/remapster2.dll'] = dll
         # Lua and the DLL have to be of the same package: after an update without a restart they are not, and then it says so.
-        marked, n = re.subn(r"(?m)^_addon\.version = '[\d.]+'.*$", f"_addon.version = '{version}'", lua.decode())
+        marked, n = re.subn(rf"(?m)^_addon\.version = '{leaks.NUMBER}'.*$", f"_addon.version = '{version}'", lua.decode())
         if n != 1:
             raise Stop('remapster2.lua has no line with its version')
         files[f'{folder}/remapster2.lua'] = marked.encode()
@@ -98,7 +98,7 @@ def main(argv=None):
     out = os.path.realpath(p.parse_args(argv).out)
     commit = clean_commit()
     with open(os.path.join(WORKSPACE, 'Cargo.toml'), encoding='utf-8') as fh:
-        number = re.search(r'(?m)^version = "([\d.]+)"', fh.read())[1]
+        number = re.search(rf'(?m)^version = "({leaks.NUMBER})"', fh.read())[1]
     version = f'{number}+{commit[:9]}'
     when = time.gmtime(int(git('show', '-s', '--format=%ct', commit)))[:6]
 

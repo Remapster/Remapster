@@ -26,6 +26,7 @@ from .rules import Stop
 
 REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SOURCE = 'addons/remapster2'
+NUMBER = r'\d+\.\d+\.\d+(?:-beta\.\d+)?'   # of a version, which has the commit behind it
 # {what a package has: the kind of it}. FOLDER is where all but the DLL is.
 WINDOWER, ASHITA = 'addons/remapster2', 'resources/remapster2'
 KINDS = [
@@ -297,7 +298,7 @@ def check(path, version, known, find, sheets):
 def main(paths):
     commit = None
     for path in paths:
-        found = re.fullmatch(r'remapster2-([\d.]+)-([0-9a-f]{9})-(windower|ashita)\.zip', os.path.basename(path))
+        found = re.fullmatch(rf'remapster2-({NUMBER})-([0-9a-f]{{9}})-(windower|ashita)\.zip', os.path.basename(path))
         if not found:
             raise Stop(f'{path}: not the name of a package')
         commit = found[2]
