@@ -53,12 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "fc644946d0ea0606c5ac93db5b83c4fac608149f",
+    "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+    "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+    "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+    "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+    "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "caves-below-drawn",
-   "text": "The caves under the plateau are covered ways: paper floor, dashed sides. The plateau is on floor-L1 so that it lies over them. Mouths: west (928,932), north (1004,796), east (1120,864). The game map leaves them out.",
    "applies_to": {
     "box": [
      928,
@@ -67,6 +83,8 @@
      952
     ]
    },
+   "id": "caves-below-drawn",
+   "text": "The caves under the plateau are covered ways: paper floor, dashed sides. The plateau is on floor-L1 so that it lies over them. Mouths: west (928,932), north (1004,796), east (1120,864). The game map leaves them out.",
    "for": [
     "decorator",
     "reviewer"
@@ -76,8 +94,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "north-tunnel-drawn",
-   "text": "The tunnel to the round basin runs under the high path. The game map shows neither; people reach both. The way is open: the high path crosses above on floor-L1, and svgq reach takes its edge lines for walls across the tunnel.",
    "applies_to": {
     "box": [
      1088,
@@ -86,7 +102,9 @@
      724
     ]
    },
+   "id": "north-tunnel-drawn",
    "meant": true,
+   "text": "The tunnel to the round basin runs under the high path. The game map shows neither; people reach both. The way is open: the high path crosses above on floor-L1, and svgq reach takes its edge lines for walls across the tunnel.",
    "for": [
     "decorator",
     "reviewer"
@@ -96,8 +114,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "side-caves-drawn",
-   "text": "The short dashed stubs off the valleys are dead-end side caves, 11 in all, each open at its mouth. The game map leaves them out.",
    "applies_to": {
     "box": [
      794,
@@ -106,6 +122,8 @@
      1410
     ]
    },
+   "id": "side-caves-drawn",
+   "text": "The short dashed stubs off the valleys are dead-end side caves, 11 in all, each open at its mouth. The game map leaves them out.",
    "for": [
     "decorator",
     "reviewer"
@@ -115,8 +133,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "hut-tunnel-end",
-   "text": "The tunnel from the plateau hut ends high in the hill side over the valley. Only stumps of a rope bridge are left there, so no bridge is drawn. The tunnel beyond, to (1408,1056), is left out: no picture shows it and nobody reaches it.",
    "applies_to": {
     "box": [
      1048,
@@ -125,57 +141,55 @@
      1072
     ]
    },
+   "id": "hut-tunnel-end",
+   "text": "The tunnel from the plateau hut ends about 20 yalms up in the hill side over the valley floor, so a ledge line (ledge-91) runs across its mouth at (1212,1055), as the remark tunnel-mouth-ledge-j8 asks. It is no wall. Whether people can jump down is not known: no red arrow. Only stumps of a rope bridge are left there, so no bridge is drawn. The tunnel beyond, to (1408,1056), is left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     1236,
+     1372,
+     1266,
+     1392
+    ]
+   },
    "id": "palisade-east",
-   "text": "A palisade shuts the tunnel at (1249,1382). The way behind it is drawn at half opacity, open where the data ends.",
-   "applies_to": {
-    "box": [
-     1238,
-     1378,
-     1276,
-     1540
-    ]
-   },
-   "meant": true,
+   "text": "The way ends at the palisade at (1250,1382), one wall line. The tunnel behind it is taken out on purpose, as the remark behind-palisades-out asks: draw nothing there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-31"
   },
   {
-   "id": "palisade-west",
-   "text": "A palisade shuts the tunnel at (1112,1442). The way behind it is drawn at half opacity, open where the data ends.",
    "applies_to": {
     "box": [
-     956,
+     1102,
      1428,
-     1114,
-     1468
+     1122,
+     1456
     ]
    },
-   "meant": true,
+   "id": "palisade-west",
+   "text": "The way ends at the palisade at (1112,1442), one wall line. The tunnel behind it is taken out on purpose, as the remark behind-palisades-out asks: draw nothing there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-31"
   },
   {
-   "id": "river-banks",
-   "text": "Low banks between the river and the cliffs, west of the earth bridge and beside it. Nobody reaches the part west of (724,980), so its outer lines are at half opacity.",
    "applies_to": {
     "box": [
      552,
@@ -184,7 +198,9 @@
      1012
     ]
    },
+   "id": "river-banks",
    "meant": true,
+   "text": "Low banks between the river and the cliffs, west of the earth bridge and beside it. Nobody reaches the part west of (724,980), so its outer lines are at half opacity.",
    "for": [
     "decorator",
     "reviewer"
@@ -194,8 +210,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "river-bank-terrace",
-   "text": "Rock slope and low bank under the terrace, beside the river: the line above it is the ledge, about 9 yalms high.",
    "applies_to": {
     "box": [
      744,
@@ -204,7 +218,9 @@
      992
     ]
    },
+   "id": "river-bank-terrace",
    "meant": true,
+   "text": "Rock slope and low bank under the terrace, beside the river: the line above it is the ledge, about 9 yalms high.",
    "for": [
     "decorator",
     "reviewer"
@@ -214,8 +230,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "narrow-banks",
-   "text": "Bank strips under about 6 px wide are left out along the south and west side of the river: the line there is the outer rock edge, a few px past the water.",
    "applies_to": {
     "box": [
      740,
@@ -224,6 +238,8 @@
      1126
     ]
    },
+   "id": "narrow-banks",
+   "text": "Bank strips under about 6 px wide are left out along the south and west side of the river: the line there is the outer rock edge, a few px past the water.",
    "for": [
     "decorator",
     "reviewer"
@@ -233,8 +249,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "river-water",
-   "text": "The river is open between its two lines all the way from (556,992) to the north end (1180,576) and the east end (1472,1250); the land beside it past the floor is scenery and is not drawn. The ponds at (809,680) and (744,1302) are cut out of the floor without a line.",
    "applies_to": {
     "box": [
      552,
@@ -243,6 +257,8 @@
      1320
     ]
    },
+   "id": "river-water",
+   "text": "The river is open between its two lines all the way from (556,992) to the north end (1180,576) and the east end (1472,1250); the land beside it past the floor is scenery and is not drawn. The ponds at (809,680) and (744,1302) are cut out of the floor without a line.",
    "for": [
     "decorator"
    ],
@@ -251,8 +267,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "huts",
-   "text": "Two round huts, drawn as rooms open at both doors; people walk through each. The game map draws neither. The line from the valley hut to the rock is a fence, open at the gate _171.",
    "applies_to": {
     "box": [
      784,
@@ -261,6 +275,8 @@
      1268
     ]
    },
+   "id": "huts",
+   "text": "Two round huts, drawn as rooms open at both doors; people walk through each. The game map draws neither. The line from the valley hut to the rock is a fence, open at the gate _171.",
    "for": [
     "decorator",
     "reviewer"
@@ -270,8 +286,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "rocks",
-   "text": "The game map draws rings at (850,1206), (907,1275) and (1267,1211): humps 3 to 5 yalms high on the floor. Only the first has a hillock arch; rocks for the others are yours.",
    "applies_to": {
     "box": [
      838,
@@ -280,6 +294,8 @@
      1282
     ]
    },
+   "id": "rocks",
+   "text": "The game map draws rings at (850,1206), (907,1275) and (1267,1211): humps 3 to 5 yalms high on the floor. Only the first has a hillock arch; rocks for the others are yours.",
    "for": [
     "decorator"
    ],
@@ -288,8 +304,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "rock-faces",
-   "text": "Bare paper between two lines east and west of the plateau is the rock face, as on the game map: the inner line is the plateau, about 32 yalms, the outer one the foot of the rock in the valley. Nobody walks there. The dashed cave mouth at (930,934) opens at the foot and runs under the rock.",
    "applies_to": {
     "box": [
      926,
@@ -298,6 +312,8 @@
      1012
     ]
    },
+   "id": "rock-faces",
+   "text": "Bare paper between two lines east and west of the plateau is the rock face, as on the game map: the inner line is the plateau, about 32 yalms, the outer one the foot of the rock in the valley. Nobody walks there. The dashed cave mouth at (930,934) opens at the foot and runs under the rock.",
    "for": [
     "decorator",
     "reviewer"
@@ -351,6 +367,22 @@
    },
    "outputs": {
     "drawing.svg": "107bf02dfa5e35eb82aa9b7df325a3787fe23f67"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "fc644946d0ea0606c5ac93db5b83c4fac608149f",
+    "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+    "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+    "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+    "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+    "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+   },
+   "outputs": {
+    "drawing.svg": "e30bedcb3b1962c056364f40107fda521d160e93"
    }
   }
  ]
