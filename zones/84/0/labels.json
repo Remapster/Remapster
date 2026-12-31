@@ -39,8 +39,8 @@
     {
       "anchor": {
         "map": [
-          811,
-          994
+          796,
+          992
         ]
       },
       "id": "place.coveffe-barrows",
@@ -53,7 +53,7 @@
         "text": "Coveffe\nBarrows",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1020, 992), spread across the downs. Wrapped and moved west to clear the barrows, walls and mountains",
+      "note": "gamemap: printed at (1020, 992), spread across the downs. Wrapped and moved west to clear the barrows, walls and mountains; 15 px further west by the remark necropolis-hills, 2 px up to keep 3 px from the rock wall",
       "type": "region"
     },
     {
@@ -184,12 +184,6 @@
         "valign": "bottom",
         "wrap": 320
       },
-      "link": {
-        "zone": 175
-      },
-      "note": "exits.json: the exit label compose generates (rid:z2ci>z4vd). Moved out north with a leader, as on the original",
-      "style": "label.exit",
-      "type": "exit",
       "leader": {
         "points": [
           [
@@ -202,7 +196,13 @@
           ]
         ],
         "shape": "straight"
-      }
+      },
+      "link": {
+        "zone": 175
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2ci>z4vd). Moved out north with a leader, as on the original",
+      "style": "label.exit",
+      "type": "exit"
     },
     {
       "anchor": {
@@ -222,12 +222,6 @@
         "valign": "bottom",
         "wrap": 320
       },
-      "link": {
-        "zone": 175
-      },
-      "note": "exits.json: the exit label compose generates (rid:z2ce>z4v9). No room on the downs: moved out north with a leader",
-      "style": "label.exit",
-      "type": "exit",
       "leader": {
         "points": [
           [
@@ -248,7 +242,13 @@
           ]
         ],
         "shape": "straight"
-      }
+      },
+      "link": {
+        "zone": 175
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2ce>z4v9). No room on the downs: moved out north with a leader",
+      "style": "label.exit",
+      "type": "exit"
     },
     {
       "anchor": {
@@ -268,12 +268,6 @@
         "valign": "middle",
         "wrap": 320
       },
-      "link": {
-        "zone": 175
-      },
-      "note": "exits.json: the exit label compose generates (rid:z2ca>z4v5). Moved out to the sea, as on the original; the leader goes through the gate _2c4",
-      "style": "label.exit",
-      "type": "exit",
       "leader": {
         "points": [
           [
@@ -290,7 +284,13 @@
           ]
         ],
         "shape": "straight"
-      }
+      },
+      "link": {
+        "zone": 175
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2ca>z4v5). Moved out to the sea, as on the original; the leader goes through the gate _2c4",
+      "style": "label.exit",
+      "type": "exit"
     },
     {
       "anchor": {
@@ -310,12 +310,6 @@
         "valign": "top",
         "wrap": 320
       },
-      "link": {
-        "zone": 175
-      },
-      "note": "exits.json: the exit label compose generates (rid:z2cc>z4v7, z2cg>z4vb). One label for z2cg and z2cc, as on the original; the arrow of z2cc is in decor.svg",
-      "style": "label.exit",
-      "type": "exit",
       "leader": {
         "points": [
           [
@@ -328,7 +322,13 @@
           ]
         ],
         "shape": "straight"
-      }
+      },
+      "link": {
+        "zone": 175
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2cc>z4v7, z2cg>z4vb). One label for z2cg and z2cc, as on the original; the arrow of z2cc is in decor.svg",
+      "style": "label.exit",
+      "type": "exit"
     },
     {
       "anchor": {
@@ -348,16 +348,16 @@
         "valign": "top",
         "wrap": 320
       },
+      "leader": {
+        "points": [],
+        "shape": "straight"
+      },
       "link": {
         "zone": 175
       },
       "note": "exits.json: the exit label compose generates (rid:z2c6>z4v1, z2c8>z4v3). One label for z2c6 and z2c8, on the sea as on the original; the arrow of z2c8 is in decor.svg",
       "style": "label.exit",
-      "type": "exit",
-      "leader": {
-        "points": [],
-        "shape": "straight"
-      }
+      "type": "exit"
     },
     {
       "anchor": {
@@ -377,12 +377,6 @@
         "valign": "middle",
         "wrap": 320
       },
-      "link": {
-        "zone": 175
-      },
-      "note": "exits.json: the exit label compose generates (rid:z2ck>z4vf). West of the mound, clear of Aged Arbor, with a leader into the covered way (F001)",
-      "style": "label.exit",
-      "type": "exit",
       "leader": {
         "points": [
           [
@@ -395,7 +389,36 @@
           ]
         ],
         "shape": "straight"
-      }
+      },
+      "link": {
+        "zone": 175
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2ck>z4vf). West of the mound, clear of Aged Arbor, with a leader into the covered way (F001)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1049.02,
+          610.45
+        ]
+      },
+      "id": "teleport.maw_past_right:105",
+      "label": {
+        "align": "center",
+        "offset": [
+          3,
+          -104
+        ],
+        "text": "Batallia Downs",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 105
+      },
+      "note": "exits.json: the zone that the maw past right here leads to",
+      "type": "door"
     }
   ],
   "units": "px"
