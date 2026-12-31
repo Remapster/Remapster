@@ -1,5 +1,16 @@
 # Rolanberry Fields (110/0), cartographer
 
+## Run of 2026-12-31, round r0
+The ticket asks for the nation's banner, which is the decorator's. For me there were two new remarks and no findings.
+- **partings-ledge-closed, done**: ledge-tf6445 goes on from (580, 1297) by (574, 1296) and (570, 1292) to the west wall at (565, 1289). It has no gap now. The height map shows the steep strip without a break, and the stops data has the whole ledge as a drop out of the basin. This replaces the fix of F001 below. The decorator is told that a red arrow belongs there.
+- **crystal-chain-walls, done with other ids**: the four middle lines are wall-13 to wall-16, from north to south. compose refuses the ids chain-wall-1 to chain-wall-4. Ends in or at rock stop on the wall line.
+- **Other ledge gaps**: W-05 is newer than the last run, so I looked at every gap in the height map again. All are smooth ramps and stay open.
+- Six points were added to walls and floor where the new lines meet them; nothing there moves by more than half a px.
+- **Checks**: the floor is now three pieces: the fields, the basin of Fountain of Partings, and the ground behind wall-16 in K-10 and K-11. `reach` names the last two; both follow from the remarks. `lint` names 33 loose ends, all meant: three are the free ends of the ridges. `drops` lists 146; I did not go through them again.
+- **Unsure**: whether people can get behind wall-16. The remark closes it; the reachable data counts it as reached, and the game map colours it as floor. I left its walls at full strength and ask an editor in the handoff.
+
+The rest of this report is from the earlier runs. Where it says that the floor is one piece or that all 6 exits can be reached, the above counts.
+
 ## Run of 2026-12-27, round r0
 The ticket asks that the sea goes on to the edge of the map, under its names. No findings and no feedback were open for me.
 - **Coast ends**: the coast stopped 8 px short of the frame in the west and 34 px short in the south, so the sea had no clean end there. wall-9 and wall-12 now run to the edge of the canvas. The last piece in the south, from about (1314, 1910), is redrawn closer to the game map.
