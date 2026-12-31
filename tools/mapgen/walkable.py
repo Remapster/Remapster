@@ -12,6 +12,8 @@
    Floor the trim's `notfloor` ops or the editors' `exclude` remarks mark (notfloor.py) counts as not reached
    throughout, and summary.json's `notfloor` lists it.
 3. Water triangles are kept if their water spans touch reached floor in 3D (within NEAR), or are reached (`wade`).
+   The water at the bottom of a hollow touches no floor people reach. Where it lies open below the floor beside it, it is
+   kept as `water_bed` (water_beds): neither floor nor `water`, and only the brief reads it.
 4. Hidden edges: level-0 outline and inner edges under level-1+ pieces.
 5. Edges: piece outlines with a `side` from what lies beyond, and inner edges from the span grid (unlinked
    neighbours more than climb apart; walls between floors at one height). Outline stretches along an inner edge
@@ -38,7 +40,7 @@ from . import reach as R
 from . import zonecut
 from .bundle import feature, polygons, stable_id
 from .frame import project
-from .params import NEAR, floor_cos
+from .params import NEAR, floor_cos, over
 from .raster import cover
 
 
@@ -508,6 +510,113 @@ def unique_id(seen, fid):
     return f'{fid}.{k}'
 
 
+SHALLOW = 8             # the terrain of shallow water; `water_terrain` is deep water
+RIM = 12.0              # yalm: how far the floor people reach may be from the water of a hollow, over its side
+BED_MIN = 2.0           # yalm²: a smaller patch is no bed
+BED_MOST = 3000.0       # yalm²: a larger sheet of water is a lake, a river or the sea ...
+BED_FAR = 6.0           # yalm: ... and sheets this near count as one
+BED_GAP = 2.0           # yalm: patches of water this near are one hollow, such as on both sides of a root over it
+
+
+def on_terrain(s, cols, tris, idx, climb):
+    """The spans under the given triangles, as a mask."""
+    out = np.zeros(len(s['y']), bool)
+    if len(idx):
+        t3 = tri3d_of(tris, idx)
+        t, r, c, z = cover(t3[:, :, :2], t3[:, :, 2], (s['height'], s['width']), (s['bmin'][0], s['bmin'][2]), s['cs'], centroids=True)
+        sp = nearest_in_columns(s, cols, c, r, z, np.ones(len(out), bool), climb)
+        out[sp[sp >= 0]] = True
+    return out
+
+
+def open_above(s, tris, cells, low, high):
+    """Which of the cells (span indices) have nothing of the collision between the heights `low` and `high` over their middle."""
+    w = s['width']
+    key = s['j'][cells].astype(np.int64) * w + s['i'][cells]
+    keys, at = np.unique(key, return_inverse=True)
+    x, n = R.centres({**s, 'i': s['i'][cells], 'j': s['j'][cells]})
+    xy = np.stack([tris[k][:, :2] for k in 'abc'], axis=1)
+    lo, hi = xy.min(axis=1), xy.max(axis=1)
+    top = np.max([tris[k][:, 2] for k in 'abc'], axis=0)
+    near = np.flatnonzero((hi[:, 0] >= x.min()) & (lo[:, 0] <= x.max()) & (hi[:, 1] >= n.min()) & (lo[:, 1] <= n.max()) & (top > low.min()))
+    shut = np.zeros(len(cells), bool)
+    order = np.argsort(at, kind='stable')
+    first = np.searchsorted(at[order], np.arange(len(keys) + 1))
+    for a in range(0, len(near), ASSIGN_TRIS):
+        t3 = tri3d_of(tris, near[a:a + ASSIGN_TRIS])
+        _, r, c, z = cover(t3[:, :, :2], t3[:, :, 2], (s['height'], w), (s['bmin'][0], s['bmin'][2]), s['cs'], centroids=False)
+        k = r.astype(np.int64) * w + c
+        p = np.minimum(np.searchsorted(keys, k), len(keys) - 1)
+        hit = keys[p] == k
+        p, z = p[hit], z[hit]
+        for off in range(int(np.diff(first).max(initial=0))):          # cells one over the other: seldom more than one
+            q = first[p] + off
+            some = q < first[p + 1]
+            q, zz = order[q[some]], z[some]
+            shut[q[(zz > low[q]) & (zz < high[q])]] = True
+    return ~shut
+
+
+def water_beds(s, tris, idx, rc, reached_dry, frame, cols):
+    """[(cells, terrain, height of the floor beside it, height of the water)] of the water at the bottom of hollows, each a patch that
+    joins in plan (over BED_GAP): deep water, and shallow water (SHALLOW) that nobody reaches, in sheets of at most BED_MOST (joined over BED_FAR); a
+    larger one is a lake, a river or the sea. Every cell lies more than a step under the nearest higher floor that people reach, which
+    is at most RIM away, and nothing lies over it up to that floor: the data's water often runs on under the ground round a hollow. With reach off all dry
+    floor counts as reached, so there a piece of floor that is mostly shallow water, and nobody steps to from other floor, is a bed too."""
+    from scipy.spatial import cKDTree
+    params = frame['params']
+    fh, step, terrain, cell = cols.fh, over(params), tris['terrain'][idx], s['cs'] ** 2
+    deep = s['area'] == B.AREA_WATER
+    if deep.any():
+        dry = np.ones((s['height'], s['width']), bool)
+        dry[s['j'][deep], s['i'][deep]] = False
+        sheets = ndimage.label(ndimage.distance_transform_edt(dry) * s['cs'] <= BED_FAR / 2, np.ones((3, 3)))[0]
+        area = np.bincount(sheets[~dry]) * cell
+        deep &= area[sheets[s['j'], s['i']]] <= BED_MOST if len(area) else False
+    shallow = on_terrain(s, cols, tris, idx[(terrain == SHALLOW) & (tris['source'][idx] == 0)], params['climb']) & (s['area'] == B.AREA_FLOOR)
+    if params['reach'] == 'off' and shallow.any():
+        joined, size = R.components(s, reached_dry)
+        wet = np.bincount(joined[shallow & (joined >= 0)], minlength=len(size)) >= 0.5 * np.maximum(size, 1)
+        shallow &= (joined < 0) | wet[joined]
+        reached_dry = reached_dry & ~shallow
+    else:
+        shallow &= ~reached_dry
+    if shallow.any():
+        joined, size = R.components(s, shallow)
+        shallow &= size[joined] * cell <= BED_MOST
+    at, ground = np.flatnonzero(deep | shallow), np.flatnonzero(reached_dry)
+    if not len(at) or not len(ground):
+        return []
+    # the nearest floor in plan that is higher by more than a step, among the nearest few: a floor may run under the hollow too
+    x, n = R.centres(s)
+    dist, k = cKDTree(np.c_[x[ground], n[ground]]).query(np.c_[x[at], n[at]], k=min(8, len(ground)), distance_upper_bound=RIM)
+    dist, k = dist.reshape(len(at), -1), k.reshape(len(at), -1)
+    rise = np.where(np.isfinite(dist), fh[ground[np.minimum(k, len(ground) - 1)]] - fh[at][:, None], -np.inf)
+    higher = rise > step
+    some, col = higher.any(axis=1), higher.argmax(axis=1)
+    at, rim = at[some], (fh[at] + rise[np.arange(len(at)), col])[some]
+    if not len(at):
+        return []
+    clear = open_above(s, tris, at, fh[at] + step, rim + s['ch'])
+    at, rim = at[clear], rim[clear]
+    # one water over the other, as in sheets that make a hole look deep: the uppermost of each cell
+    order = np.lexsort((-fh[at], R.cell_key(s, s['i'][at], s['j'][at])))
+    first = np.r_[True, np.diff(R.cell_key(s, s['i'][at], s['j'][at])[order]) != 0][:len(order)]
+    at, rim = at[order][first], rim[order][first]
+    if not len(at):
+        return []
+    wide = int(round(BED_GAP / s['cs'] / 2))
+    i, j = s['i'][at] - s['i'][at].min() + wide, s['j'][at] - s['j'][at].min() + wide
+    grid = np.ones((int(j.max()) + 1 + wide, int(i.max()) + 1 + wide), bool)
+    grid[j, i] = False
+    patch = ndimage.label(ndimage.distance_transform_edt(grid) <= wide, np.ones((3, 3)))[0][j, i]
+    out = []
+    for c in np.flatnonzero(np.bincount(patch) * cell >= BED_MIN):
+        q = patch == c
+        out.append((at[q], params['water_terrain'] if deep[at[q]].mean() >= 0.5 else SHALLOW, float(np.median(rim[q])), float(np.median(fh[at[q]]))))
+    return out
+
+
 def tri3d_of(tris, idx):
     return np.stack([tris['a'][idx], tris['b'][idx], tris['c'][idx]], axis=1)
 
@@ -730,6 +839,14 @@ def build(bundle):
                 for part in poly.geoms:
                     fid = unique_id(seen, stable_id('water', 0, part))
                     feats.append(feature(fid, 'water', part, level=0, component=c, h=hs))
+
+    # the water at the bottom of hollows, a kind of its own: nothing that asks for floor or for water gets it
+    for c, (cells, code, rim, level) in enumerate(sorted(water_beds(main, tris, idx, rc, reached_dry, frame, cols), key=lambda b: -len(b[0]))):
+        poly = clean_polygons(cf.mask_polygon(main['i'][cells], main['j'][cells]).simplify(cf.mu), 0)
+        hs = [round(float(fh[cells].min()), 2), round(float(fh[cells].max()), 2)]
+        for part in poly.geoms:
+            fid = unique_id(seen, stable_id('water_bed', 0, part))
+            feats.append(feature(fid, 'water_bed', part, level=0, component=c, h=hs, terrain=code, rim=round(rim, 2), water=round(level, 2)))
 
     # interiors, one bake per sub-area
     for sa in sorted(set(source[source > 0].tolist())):

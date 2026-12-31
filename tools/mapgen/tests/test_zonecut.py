@@ -466,6 +466,40 @@ class Files(unittest.TestCase):
             Z.main(['9', 'move', '0:1', '--to', '3'])
             self.assertEqual(patch.call_args.args[:2], (9, ['move', '0:1', '--to', '3']))
 
+    def test_a_zone_the_game_has_no_map_of(self):
+        """Its maps are those with a frame in zone.json and those of the patch; a number that is none of theirs counts as 0."""
+        self.client.ids = ()
+
+        def zone(*ids):
+            self.m.ids = list(ids)
+            with open(os.path.join(self.repo, 'zones', '9', 'zone.json'), 'w') as fh:
+                json.dump({'zone': 9, 'maps': [{'id': i, 'frame': {'scale': 4, 'off_x': -256, 'off_y': -200}} for i in ids]}, fh)
+
+        with self.assertRaises(SystemExit):
+            Z.ensure(9, self.client, self.repo)
+        zone(0)
+        self.assertEqual(Z.part(self.bundle('9/0'), self.client)['visible'], ['0:0', '0:1'])
+        self.assertEqual((F.find_record(self.client, 9, 0, self.repo).off_y, F.n_maps(self.client, 9, self.repo)), (-200, 1))
+        zone(0, 2)
+        self.assertEqual([Z.part(self.bundle(m), self.client)['visible'] for m in ('9/0', '9/2')], [['0:0'], ['0:1']])
+        zone(0)
+        self.cut_cmd('map', '101', '--name', 'Lift', '--scale', '5', '--off', '-256', '-256', '--box', '45', '55', '-5', '5', '-5', '5')
+        self.assertEqual([Z.part(self.bundle(m), self.client)['visible'] for m in ('9/0', '9/101')], [['0:0'], ['0:1']])
+        self.assertEqual(F.n_maps(self.client, 9, self.repo), 2)
+
+    def test_a_copy_of_a_room_is_on_no_drawn_sheet(self):
+        """A copy (`same_as`, with a frame) is no record. Its box in the patch takes its objects away from map 0, and it does not count as a map to draw."""
+        self.client.ids, self.m.ids = (), [0]
+        frame = {'scale': 5, 'off_x': -256, 'off_y': -256}
+        with open(os.path.join(self.repo, 'zones', '9', 'zone.json'), 'w') as fh:
+            json.dump({'zone': 9, 'maps': [{'id': 0, 'frame': frame}, {'id': 102, 'same_as': '9/0', 'frame': {**frame, 'off_x': -206}}]}, fh)
+        self.assertEqual([r.map_id for r in F.records(self.client, 9, self.repo)], [0])
+        self.cut_cmd('map', '102', '--scale', '5', '--off', '-206', '-256', '--box', '45', '55', '-5', '5', '-5', '5')
+        self.assertEqual([Z.part(self.bundle(m), self.client)['visible'] for m in ('9/0', '9/102')], [['0:0'], ['0:1']])
+        self.assertEqual(F.n_maps(self.client, 9, self.repo), 1)
+        self.assertEqual({k: zonefile.load(9, self.repo)['maps'][1][k] for k in ('same_as', 'frame')},
+                         {'same_as': '9/0', 'frame': {**frame, 'off_x': -206}})
+
     def test_a_map_of_our_own(self):
         hashes = [f'{k:016x}' for k in range(4)]
         for (_, o), h in zip(self.m.c + self.m.v, hashes):
