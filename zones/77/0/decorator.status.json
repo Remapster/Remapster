@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0e1b15e83cb797bed2dc99188df75f5c98b38a39",
+    "edges.geojson": "379efadc2fdfedeaf0c0d2dbde46180bda8ab732",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "53ad3cc3e684709b3f600f5bd319accd1bf4227f",
+    "trim.json": "2bb1d4fa3c7201348956bb65ded4703a15534994",
+    "walkable.geojson": "52b1f82e0e22145001f97db5cfe1961485c45766"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "empty-on-purpose",
+   "text": "decor.svg and labels.json hold no shapes and no labels on purpose. A single arena shows its rim and the scenery the game map draws, nothing invented (T-06). This map has no game map, exit, water, room or stairs, and the brief gives no name for a place in it. The 3D views north and south from the middle show nothing standing on the floor.",
+   "applies_to": {
+    "box": [
+     518,
+     518,
+     1530,
+     1530
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-pattern-left-out",
+   "text": "The round medallions, bands and tiles of the floor are left out. They are flat (at most 0.05 yalm), and as lines they could be read as steps or ledges. If an editor wants the hall less bare, the nine whole medallions could be added as thin rings on decorations.",
+   "applies_to": {
+    "box": [
+     563,
+     563,
+     1485,
+     1485
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0e1b15e83cb797bed2dc99188df75f5c98b38a39",
+    "edges.geojson": "379efadc2fdfedeaf0c0d2dbde46180bda8ab732",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "53ad3cc3e684709b3f600f5bd319accd1bf4227f",
+    "trim.json": "2bb1d4fa3c7201348956bb65ded4703a15534994",
+    "walkable.geojson": "52b1f82e0e22145001f97db5cfe1961485c45766"
+   },
+   "outputs": {
+    "decor.svg": "c77557551569c024279d5582bcf822cdfcc27d1d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

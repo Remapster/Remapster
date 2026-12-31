@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "hall", "why": "the one square hall with its door recesses; nothing walkable lies over it",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "above": 3, "why": "the ceiling at 15 yalm, the cornices at 9 and 14 yalm and the upper walls, which hide the edge of the floor"},
+           {"op": "notfloor", "box": [120, 120, 392, 392], "h": [3.5, 14.5], "why": "tops of the wall cornice (9 yalm), door frames (4 yalm) and door arches (11 to 12 yalm): ornament with no stairs or way up from the floor at 0"}]}]}
