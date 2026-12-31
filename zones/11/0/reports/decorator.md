@@ -1,21 +1,21 @@
-# Report, decorator, map 11/0, round r0
+# Report, decorator, map 11/0, regeneration run, round r0
 
-No remarks and no findings this round.
+## Remarks
 
-- **Water**: the green cave (H-10, H-11) is filled as a pond, as the game map colours it. Nothing else on the map is water.
-- **Stairs**: nine flights, at the two landings, in the east cave, in the timber hall and on the south-east arm of the green cave. Gentle slopes and slopes with boards along the climb stay plain.
-- **Landmarks**: the game map draws none beyond the walls, so none are added. The scaffolds and drums it leaves out are left out here too.
-- **Labels**: the exits only. The game map prints no other name but North Gustaberg. Every arrow starts at the end of its drawn road.
+- **hall-drop-k10**: done. The red one-way arrow drop-e crosses the new ledge at (1427, 1311) in the timber hall and points east, with the size and place the remark gives. The arrows drop-nw and drop-sw are unchanged.
+
+There were no open findings.
+
+## The rest
+
+The other decor and all labels are as in the last run. I looked at the whole map in the preview, and at the hall close up: the changed drawing touches nothing else of mine. The checks of the decor, labels and leaders come out clean.
+
+- **Water**: the green cave (H-10, H-11), filled as a pond.
+- **Stairs**: the flights of the last run, unchanged.
+- **Labels**: the exits only. The game map prints no other name but North Gustaberg.
 
 ## Unsure
 
-- Whether the green is meant as water. The data only has a plane 60 yalm down.
-- Stairs or ramps: the heights rise evenly everywhere, so the choice rests on the boards in the texture.
-- The game map prints North Gustaberg once, between its two exits. They are 255 px apart, so each has its own name here.
-- The second arrow at the shared Newton Movalpolos name is a label entry with an empty text. It draws well in the preview.
-
-## Round r1
-
-- **F002**: fixed. Two red one-way arrows in the timber hall, at the drops from the north and south walks. They are drawn at 44 % and 34 % of the stencil's size, so that their heads stay on the lower decks.
-- **New drawing**: the stair lines stair-ed-1 to 3 in the east cave end 1 px earlier, to fit the moved wall. The other changes touch nothing of mine.
-- **Unsure**: whether the editors accept one-way arrows smaller than the stencil.
+- **Is the drop in the hall really one-way?** The remark says it was tried in the game and nobody gets back up. The height map and the 3D view show a ramp from the lower hall north to a deck, and a second one from there to the platform. I have not tried them in the game. If they can be walked, the arrow should go (E-09). See hall-drop-way-back in the handoff.
+- `svgq.py reach` names exit z0b8 as not reachable. From its walk people can only drop into the hall, which drop-nw shows, so I take it for right.
+- From the last run: whether the green is meant as water, as the data only has a plane 60 yalm down; and stairs or ramps, where the choice rests on the boards in the texture.
