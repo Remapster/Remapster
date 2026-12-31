@@ -323,6 +323,28 @@
     "decorator:road-under-rock-bridges": "followed"
    },
    "summary": "Both changed remarks are followed: the four rock bridges have solid edges, two faint lines for the road below and no road on top, and the banks beside them are as they were. The rest follows the data and the game map, and every exit can be reached. One thing is wrong: the name Meriphataud Mountains [S] stands twice beside the Cavernous Maw."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T06:22Z",
+   "reviewed": {
+    "decor.svg": "93175f786a9967501ce8139f2e3bf36f1692ff23",
+    "drawing.svg": "09abf65c168f23393faa9df5995c29d0865b0209",
+    "labels.json": "3b4736ee3a59b50c91915d61cc29f2d205b7f6d2",
+    "map.svg": "670358b3a538ecd94179a93dbbcbc1d34a6a2be7"
+   },
+   "coverage": {
+    "J-5": "as before, way open; clean",
+    "K-5": "as before, way west of the island open; clean",
+    "L-5": "as before, outer wall whole; clean",
+    "G-6": "faint shadow still on the high ground west of ledge-39 (F004); the rest clean",
+    "J-6": "as before, way to the north-east open; clean",
+    "K-6": "the name Meriphataud Mountains [S] stands once, clear of the wall and between two horizontal grid lines; clean",
+    "J-7": "as before, bank ends open, island closed; clean",
+    "K-7": "as before, way east of the island open; clean"
+   },
+   "summary": "The doubled name is gone: Meriphataud Mountains [S] stands once beside the Cavernous Maw, and nothing else on the map changed. The map follows the data and the game map, and every exit can be reached. Only the faint shadows of F004 are left, low, for compose."
   }
  ],
  "findings": [
@@ -494,6 +516,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "looked at again in close crops: the faint dark patches still lie on the high ground at (538, 1180) beside ledge-44, (934, 793) beside ledge-39 and (1016, 952) beside ledge-50; low, for compose"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "nothing changed there: the faint dark patch still lies on the high ground at (934, 793) beside ledge-39; low, for compose"
     }
    ]
   },
@@ -513,7 +542,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The name Meriphataud Mountains [S] stands twice beside the Cavernous Maw",
@@ -535,6 +564,13 @@
      "changed": [
       "teleport.maw"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "teleport.maw is gone from the map; only teleport.maw_present_left:97 is left, at its place, clear of the wall and between two horizontal grid lines"
     }
    ]
   }
