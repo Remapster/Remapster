@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "aee5d560533d75242119b0f529a490ec1c138822",
+    "walkable.geojson": "7cb0788cda7f003428165b5a2cd46a0fcc7b8ce3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "unseen-rim",
+   "text": "The wall preview has no line at all, also with reach_yalm 8, waist_yalm 0.4 or cliff_drop_yalm 0.5. The clearing ends at an unseen wall on a gentle slope: no rock, bank or drop stands there, and the same ground goes on up behind it to about 389 yalm. The rim has to be drawn by hand from the edge of the reached floor. Its corners, read off the cover picture, so good to 1 or 2 map units: (123,134) (186,153) (195,149) (258,151) (279,147) (323,123) (349,107) (395,148) (384,182) (372,222) (366,229) (365,374) (206,368) (192,352) (142,316) (143,229) (138,218) (128,204) (112,187). It is closed: the data has no exit.",
+   "applies_to": {
+    "box": [
+     110,
+     105,
+     398,
+     376
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "walkable-teeth",
+   "text": "walkable.geojson has notches along the west, east and south edges, such as at 147,232 and 147,262. The two on the west that were probed are not in the ground: it runs on level there, and the cover data says players reach it. The others look the same but were not probed one by one. Do not copy the notches into the rim.",
+   "applies_to": {
+    "box": [
+     138,
+     218,
+     372,
+     372
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "outer-ground",
+   "text": "The trim shows the ground on all sides, out to a square edge at about 14 and 494. Only the clearing in the middle is reached. The square edge is where the terrain model ends, not a wall or a cliff. The ground outside the rim was kept so that the slope shows in the heights.",
+   "applies_to": {
+    "box": [
+     14,
+     14,
+     494,
+     494
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo",
+   "text": "Removed: the bamboo that stands round the clearing on all sides, its crowns and all of the stems but their lowest 3 yalms. The crowns hung over 27% of the reached floor. What is left as dark green patches is low undergrowth along the rim, no wall and no water. The scraps outside the terrain at the east and north edge are leaves of the bamboo.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     512,
+     512
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-rock",
+   "text": "A grey rock with a sloping top, about 376 to 377 yalm. Its south and east faces stand about 2 yalm over the ground; on the north and west its top is about level with the ground. The data counts the top as reached floor, so the trim shows it as floor. It is the only rock in the clearing.",
+   "applies_to": {
+    "box": [
+     137,
+     138,
+     154,
+     153
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-gamemap",
+   "text": "There is no game map for this map, so no shape it draws was removed. The trim was judged by the 3D views and the floor data alone.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     512,
+     512
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "aee5d560533d75242119b0f529a490ec1c138822",
+    "walkable.geojson": "7cb0788cda7f003428165b5a2cd46a0fcc7b8ce3"
+   },
+   "outputs": {
+    "trim.json": "345b0d54de42172f5a270b1258cb84771374ea2a"
+   }
+  }
+ ]
+}
