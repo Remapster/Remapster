@@ -69,6 +69,25 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f15167769ed1e68275b2b1b4be1831be8a91f26e",
+    "drawing.svg": "b8650b3fe17540f48b8ee9c1ecd4c2aef23cb86e",
+    "edges.geojson": "ed54fa03d244b07d1fde5320984acc752e2cbb74",
+    "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+    "frame.json": "24ef241da656f0690d15b1f7daeb2bbb287d478e",
+    "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+    "walkable.geojson": "1ff79f68b3045509c355ea9e3a10f9e97bcac857"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -111,24 +130,6 @@
   {
    "applies_to": {
     "box": [
-     968,
-     968,
-     1084,
-     1080
-    ]
-   },
-   "id": "spiral-treads",
-   "text": "The treads of the spiral stairs start at the foot in the south-east and go clockwise to the ledge at y 1024. The gap in the east is the flat way in; the flat floor under the top turn has no treads of its own.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
      696,
      1000,
      792,
@@ -145,7 +146,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gate-543-no-treads",
    "applies_to": {
     "box": [
      560,
@@ -154,6 +154,7 @@
      930
     ]
    },
+   "id": "gate-543-no-treads",
    "text": "No treads behind the gate _543, on purpose: the remarks behind-gate-543-corridor and behind-gate-543-stairs leave out everything there. The flights at H-6 to G-6, F-7 and I-7 are gone with their floor. The texture still shows them.",
    "for": [
     "reviewer"
@@ -161,6 +162,42 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "west-door-exit-label",
+   "applies_to": {
+    "box": [
+     920,
+     940,
+     1232,
+     1090
+    ]
+   },
+   "text": "The exit to Upper Delkfutt's Tower is set by hand after the remark exit-upper-delkfutts; the data has no zone line for it. The name is centred at y 1016, 8 px lower than the remark's about 1008, so that the letters stand between the grid lines y 960 and 1088. svgq labels still reports the line y 960, because its text box for three lines is 132 px high and the cell 128; the letters themselves are clear.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-door-no-treads",
+   "applies_to": {
+    "box": [
+     960,
+     960,
+     1216,
+     1090
+    ]
+   },
+   "text": "No treads west of the door at x 1216, on purpose: the remark west-stairs-steps-out takes out the flight at I-8 and the spiral stairs at H-8. The texture and the game map still show them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -213,6 +250,24 @@
    "outputs": {
     "decor.svg": "a0620da345280a3eb20be0745c47bf1e03443770",
     "labels.json": "226eef9faf248fd1de2785648cab9676ee96acef"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f15167769ed1e68275b2b1b4be1831be8a91f26e",
+    "drawing.svg": "b8650b3fe17540f48b8ee9c1ecd4c2aef23cb86e",
+    "edges.geojson": "ed54fa03d244b07d1fde5320984acc752e2cbb74",
+    "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+    "frame.json": "24ef241da656f0690d15b1f7daeb2bbb287d478e",
+    "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+    "walkable.geojson": "1ff79f68b3045509c355ea9e3a10f9e97bcac857"
+   },
+   "outputs": {
+    "decor.svg": "0f2531914773bd0cbeaefd44e3657783de1c0d69",
+    "labels.json": "388b2346e2aa4aab262fe16f436116dc71397599"
    }
   }
  ]
