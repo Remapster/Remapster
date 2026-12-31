@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,11 +38,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1ce31ac26ddd611e2c8711abfdc0b2212b3f8b9d",
+    "edges.geojson": "22020c87c8f647759f8703b03218ab4afa0c9fe6",
+    "features.geojson": "7ce50fa738b07d0f97bca3a26b2a7053097fd4e1",
+    "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+    "trim.json": "2ba4a148fa1f101dd9f69f129c0ddbabd29ea6a5",
+    "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "bearclaw-signs",
    "applies_to": {
     "box": [
      950,
@@ -51,7 +63,8 @@
      1182
     ]
    },
-   "text": "F001, open with compose. In round r1 the decorator's preview still draws no signs at the six ways to Bearclaw Pinnacle, and the five labels are untouched at their starting places, as E-12 asks. z05c (1168, 959) shares the label of z058 and needs a sign of its own. If mapgen cannot make the signs, send the map back to the decorator with leave to place the labels by hand.",
+   "id": "bearclaw-signs",
+   "text": "F001, open with compose. In this run's round r0 the decorator's preview still draws no signs at the six ways to Bearclaw Pinnacle, and the five labels are untouched at their starting places, as E-12 asks. They lie over tunnels, red arrows and each other. z05c (1168, 959) shares the label of z058 and needs a sign of its own. If mapgen cannot make the signs, send the map back to the decorator with leave to place the labels by hand.",
    "for": [
     "reviewer"
    ],
@@ -60,7 +73,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "xarcabard-label",
    "applies_to": {
     "box": [
      685,
@@ -69,7 +81,8 @@
      1785
     ]
    },
-   "text": "F002, open with data. The label of exit z050, Xarcabard, does not belong on this map: the exit is on the surface, on map 5/0, and no floor of this map is near it (E-04; surface-exit-z050 of the cartographer). The decorator took it out of labels.json, but compose puts it back from exits.json, and the decorator has no way to stop that. It has to be left out in the data or by compose, or taken off by an editor.",
+   "id": "xarcabard-label",
+   "text": "F002: the label Xarcabard of exit z050 no longer shows in the decorator's preview. It is in the list removed of labels.json, and compose keeps it off now. That is right: the exit is on the surface, on map 5/0 (E-04, surface-exit-z050 of the cartographer). The finding can be closed if the finished map shows the same.",
    "for": [
     "reviewer"
    ],
@@ -88,7 +101,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "no-arrow-shaft",
    "applies_to": {
     "box": [
      1216,
@@ -97,8 +109,28 @@
      672
     ]
    },
+   "id": "no-arrow-shaft",
    "text": "stops.geojson has a drop of 32 yalms at (1231, 654). It is the shaft from the surface into the north cave, a hole seen from above, so it has no arrow (E-09). People come down it from map 5/0.",
    "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-out-tone",
+   "applies_to": {
+    "box": [
+     872,
+     1062,
+     890,
+     1104
+    ]
+   },
+   "text": "The remark way-out-in-low-tunnel asks for the dark tone of the lowest tunnel on the way past exit z05a. In the decorator's preview that way is still pale: about #f1dcb0 at (880, 1085), nearly the same as the high tunnel at (870, 1104), #f2ddb2, while the low tunnel at (848, 1125) is #d5ae6a. The wall at (880, 1102) is closed, as asked. The decorator cannot change the tone; it comes from the drawing or from compose.",
+   "for": [
+    "cartographer",
     "reviewer"
    ],
    "units": "px",
