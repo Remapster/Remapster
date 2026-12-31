@@ -1,0 +1,41 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the arena, the corridor that leads to it and its entrance",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceiling over the arena and the corridor"
+    },
+    {
+     "op": "cut",
+     "h": 28,
+     "why": "scraps of the upper wall behind the three pillars, at 28 to 31.4 yalm; all floor people use is under 25"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      205,
+      90,
+      308,
+      176
+     ],
+     "h": [
+      29.11,
+      29.51
+     ],
+     "why": "tops of the wall behind the three pillars (N, SW, SE), 7 yalms over the arena and outside its wall: nobody can stand there"
+    }
+   ]
+  }
+ ]
+}

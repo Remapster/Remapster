@@ -1,0 +1,148 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); marked not floor, in none of these shares: 75 m.u.² of reached floor: arena.ops[2] 75 (tops of the wall behind the three pillars (N, SW, SE), 7 yalms over the arena and outside its wall: nobody can stand there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4bb53acc4334036b6ca46809b35fe6a9da105115",
+    "frame.json": "5be64312068191ce20dd1b7304ba44bdd0aed203",
+    "walkable.geojson": "e95f00f1cef4c4b928b3d154c61faedbad80ff57"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pillars",
+   "text": "Three round pillars stand in the arena's wall at N, SW and SE. They are hollow, and the wall behind them is open in the data. The wall line runs round the front of each pillar and joins the arena's wall on both sides. The pale floor inside the pillar and the bare gap behind it are outside the room: no floor, no opening, no way on.",
+   "applies_to": {
+    "box": [
+     211,
+     95,
+     302,
+     172
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillar-wall-tops",
+   "text": "The trim removes the scraps of upper wall behind the three pillars (above 28 yalm) and marks the wall tops there at 29.3 yalm as no floor. This is also the whole of level 1, piece P16 in the brief: it is no bridge and needs no floor-L1. The data calls it reached, but it lies 7 yalms over the arena, outside its wall.",
+   "applies_to": {
+    "box": [
+     211,
+     95,
+     302,
+     172
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-ledges",
+   "text": "The long thin strips of floor in the data on both sides of the corridor (x 241 to 243 and 270 to 272, 25.6 to 27.7 yalm) are the top of a moulding in the wall, over 3 yalms above the corridor. Nobody walks there. The corridor's walls are the inner pair of lines, near x 247 and 267 (249 and 265 at the arches). The outer lines near x 244 and 269 follow the moulding: leave them out.",
+   "applies_to": {
+    "box": [
+     241,
+     183,
+     273,
+     413
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-steps",
+   "text": "Two flights of three low steps cross the corridor, at y 304 to 314 and y 326 to 335. They rise to the south from 22.3 over 23.1 to 23.8 yalm. People walk them, so no wall crosses there. The preview has no inner wall lines from y 304 to 335: the walls run on, with the arch between the flights at y 318 to 326.",
+   "applies_to": {
+    "box": [
+     246,
+     303,
+     268,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-disc",
+   "text": "The round middle of the arena is about 0.4 yalm higher than the ring round it. A short slope with a low kerb on each side leads down from it to the south. All of it can be walked over: no walls.",
+   "applies_to": {
+    "box": [
+     233,
+     117,
+     281,
+     175
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-door",
+   "text": "A double door closes the south end of the corridor. It is the exit z504 to Ru'Aun Gardens. The preview draws a wall line across it at y 413 to 414: leave the wall open there.",
+   "applies_to": {
+    "box": [
+     248,
+     409,
+     266,
+     416
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4bb53acc4334036b6ca46809b35fe6a9da105115",
+    "frame.json": "5be64312068191ce20dd1b7304ba44bdd0aed203",
+    "walkable.geojson": "e95f00f1cef4c4b928b3d154c61faedbad80ff57"
+   },
+   "outputs": {
+    "trim.json": "1440f001dc192f97151e722a3e97a0f83c11b50c"
+   }
+  }
+ ]
+}
