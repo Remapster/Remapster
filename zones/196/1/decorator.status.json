@@ -38,30 +38,46 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "06854778ef15c0c854d9df4531bec7916dcd3d6f",
+    "edges.geojson": "21ce27eb5d2ac96cc8f4eb49576ed47016cc122d",
+    "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+    "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+    "trim.json": "942bc7bd8c198fd4f8da2410ddbfc63d906050e4",
+    "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "north-door-passages",
-   "text": "The three ways to map 196/15 run on dashed under the north deck and have no arrow or name. The cartographer asked for a passage arrow or link at each. The style guide has none for a passage, and E-04 says that nothing on a map says which map a passage leads to. The game map marks nothing there either.",
    "applies_to": {
     "box": [
-     944,
-     774,
-     1040,
+     914,
+     752,
+     1072,
      816
     ]
    },
+   "id": "north-door-passages",
+   "text": "The three ways to map 196/15 run on dashed under the north deck and past its north wall, the outer two turning outwards, and have no arrow or name from me. The cartographer asked for a passage arrow or link at each. The style guide has none for a passage: E-04 gives passages no label. The game map marks nothing there either.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "oldton-name",
-   "text": "The game map prints no name for the exit to Oldton Movalpolos and draws its way shut. The exit is in the data, so it has its name and arrow. The name stands below grid line 1344: higher up it would touch the entrance tunnel or lie on that line.",
    "applies_to": {
     "box": [
      1010,
@@ -70,6 +86,8 @@
      1445
     ]
    },
+   "id": "oldton-name",
+   "text": "The game map prints no name for the exit to Oldton Movalpolos and draws its way shut. The exit is in the data, so it has its name and arrow. The name stands below grid line 1344: higher up it would touch the entrance tunnel or lie on that line.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "mine-things-left-out",
-   "text": "Rails, carts, the shed roof at (960, 888) and the lookout at (998, 890) are not drawn. The game map shows none of them. The shed roof looks like fanned stairs from above, but is a roof on posts.",
    "applies_to": {
     "box": [
      940,
@@ -88,6 +104,8 @@
      900
     ]
    },
+   "id": "mine-things-left-out",
+   "text": "Rails, carts, the shed roof at (960, 888) and the lookout at (998, 890) are not drawn. The game map shows none of them. The shed roof looks like fanned stairs from above, but is a roof on posts.",
    "for": [
     "reviewer"
    ],
@@ -129,6 +147,23 @@
    "outputs": {
     "decor.svg": "d4c022082d470b33d7bf9d7e0815df0941176a58",
     "labels.json": "4fa827486e01cc6b3286f99bfebe506266b12310"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "06854778ef15c0c854d9df4531bec7916dcd3d6f",
+    "edges.geojson": "21ce27eb5d2ac96cc8f4eb49576ed47016cc122d",
+    "features.geojson": "854db3916d5a5305dd42b0b1d26d13c484aefdab",
+    "frame.json": "58acc236897100344111faf3846dd544dfaccf51",
+    "trim.json": "942bc7bd8c198fd4f8da2410ddbfc63d906050e4",
+    "walkable.geojson": "e15f71845e966f8ac058b28533f90652e90d52d3"
+   },
+   "outputs": {
+    "decor.svg": "d4c022082d470b33d7bf9d7e0815df0941176a58",
+    "labels.json": "8341fcb0cc1543cf621e5e9cb7ea2ba0a5e6db09"
    }
   }
  ]
