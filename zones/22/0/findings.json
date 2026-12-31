@@ -205,6 +205,38 @@
     "decorator:grid-signs-at-edges": "followed"
    },
    "summary": "The seven changed remarks are all followed: the two ruined walls are closed, the Spire is a tower on plain floor with full lines and no arrow, the rock symbols are gone and all 41 grid pieces stand where they were asked. The five grounds, pits and doors are right. One thing is missing: the way out to Pso'Xja on the southern ground has no name."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T08:37Z",
+   "reviewed": {
+    "decor.svg": "dd2801adfe50b45c23d616f1f537f8ee5482b4e4",
+    "drawing.svg": "ab153e84cbadbdb30d775eaa21f12caf33b1932c",
+    "labels.json": "9a4d56ae9c33c2305d59a259cbc8d6928ebedeae",
+    "map.svg": "2cc15ae3b41c88293279453d33e6beb923102a42"
+   },
+   "coverage": {
+    "G-8": "unchanged: edge closed, grid-29 clear of the gate",
+    "H-8": "unchanged: edges closed, grid-30 off the floor",
+    "G-9": "unchanged: east lobe of the Spire's ground closed, full lines",
+    "H-9": "the name Pso'Xja stands on the lobe's floor beside the exit, small and pale; it runs on into I-9",
+    "I-8": "unchanged: north lobe closed, grid-9 and grid-16 off the floor",
+    "J-8": "unchanged: door _0mc open, platform with kiosk closed round",
+    "I-9": "end of the name Pso'Xja, about 9 px clear of the east edge; grid-17 off the floor",
+    "J-9": "unchanged: west edge closed, filled rock wall-tc2c52 as asked",
+    "K-8": "unchanged: north edge closed, grid-10 off the floor",
+    "L-8": "unchanged: north edge closed",
+    "K-9": "wall-28 is a rounded, uneven rock now, same place and size, bare paper inside; pit and filled rocks as before",
+    "L-9": "unchanged: small rocks wall-31 and wall-32, filled rock wall-tbe3cd",
+    "G-10": "unchanged: edge closed, grid-19 off the floor",
+    "H-10": "unchanged: west edge closed, grid-39 off the floor",
+    "I-10": "unchanged: north edge closed, conifers on snow",
+    "J-10": "unchanged: both edges closed, grid-31 off the floor",
+    "K-10": "unchanged: edge closed, rocks wall-27 and wall-29 with bare paper",
+    "L-10": "unchanged: small rock wall-26 and filled rock wall-td6e45"
+   },
+   "summary": "Both findings of the last review are fixed: the way out to Pso'Xja has its name, and the rock wall-28 looks like a rock. Nothing else changed on the map, and nothing new is raised. The map is sound."
   }
  ],
  "findings": [
@@ -320,7 +352,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "the way out to Pso'Xja has no name",
@@ -342,6 +374,13 @@
      "changed": [
       "teleport-out.psoxja"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Pso'Xja stands beside the exit at (1023, 1152), small and pale, with no arrow and no leader. It lies on the lobe's floor, not on the paper I had named: the decorator is right that the gap there is too narrow. The picture at zoom 8 shows it clear of every wall, about 9 px from the east edge. It is no duplicate of F001: that one is about the rocks, and only its box is so wide that it takes in this spot."
     }
    ]
   },
@@ -360,7 +399,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "the rock wall-28 looks like a square box",
@@ -383,6 +422,13 @@
       "wall-28",
       "floor-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-28 is now a rounded, uneven outline of the same size at the same place, with bare paper inside, and reads as a rock like those beside it."
     }
    ]
   }
