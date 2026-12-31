@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -177,7 +177,48 @@
     "decorator:garlaige-shelf-one-way",
     "decorator:crystal-ridges-as-chains"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "72ec9fd06938e36d0954a0b46129d89b8fa0bf57",
+      "drawing.svg": "4bf74a4b215d29a0c9157dacfde046fabe034d38",
+      "labels.json": "43b397375036ecd37ba9283b1c6956b78d3411e6",
+      "map.svg": "5188649fd5ddf9baa95147256f8668f1883c6088"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The beaches end in straight darker edges"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "K-9/d3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The leader of Sauromugue Champaign [S] cuts through a fort and four more lines"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "01f338e5344c",
+      "cartographer:terrace-cliffs-unbroken": "b66be6a11589",
+      "decorator:crystal-ridges-as-chains": "1a6995c36d60",
+      "decorator:garlaige-shelf-one-way": "864a5be89db9"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -221,6 +262,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #260; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
