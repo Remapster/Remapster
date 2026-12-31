@@ -18,9 +18,9 @@ FILE = 'assets/edge/torn.svg'
 LAYER = 'edge'
 OUTLINE, CLIP = 'rm-torn', 'rm-clip-torn'
 # Straight and torn against the type in zone.json, as the hand-drawn maps are (docs/ornaments/survey.md): Outer Ra'Kaznar [U1], and zones
-# that have no zone.json, Heavens Tower and the Dynamis [D] towns; ships, the ferries' and airships' ways, and Leafallia are no towns.
+# that have no zone.json, the Dynamis [D] towns; ships, the ferries' and airships' ways, and Leafallia are no towns.
 # Mog Garden (280) has no zone.json either and is torn, since the survey does not name it.
-STRAIGHT = {242, 275, 294, 295, 296, 297}
+STRAIGHT = {275, 294, 295, 296, 297}
 TORN = {1, 3, 46, 47, 58, 59, 220, 221, 223, 224, 225, 226, 227, 228, 281}
 SVG = '{http://www.w3.org/2000/svg}'
 INK = '{http://www.inkscape.org/namespaces/inkscape}'
