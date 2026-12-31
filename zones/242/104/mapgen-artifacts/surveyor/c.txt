@@ -1,0 +1,48 @@
+trim: out/trim.json
+Floor no picture shows: 25 places of 20 m.u.² or more, 2685.7 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+25 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1026,1227 px (box [978, 1182, 1070, 1275]): 442.9 m.u.², height 41.8 to 42.1, under it nothing; the data says players reach it
+  at 1099,578 px (box [1083, 552, 1118, 600]): 98.6 m.u.², height 65.1 to 66, under it other floor at 61; the data says players reach it
+  at 1026,1326 px (box [1003, 1294, 1045, 1352]): 93.4 m.u.², height 42.4 to 44.1, under it nothing; the data says players reach it
+  at 1026,1128 px (box [1006, 1102, 1042, 1157]): 81.9 m.u.², height 42.5 to 44.1, under it nothing; the data says players reach it
+  at 949,613 px (box [930, 594, 968, 635]): 62.7 m.u.², height 69.2, under it other floor at 61.5; the data says players reach it
+  at 1093,370 px (box [1090, 306, 1093, 434]): 52.5 m.u.², height 66.2, under it other floor at 61.5; the data says players reach it
+  at 1026,501 px (box [1013, 491, 1035, 510]): 23 m.u.², height 70.4 to 70.7, under it other floor at 57.4; the data says players reach it
+  at 1022,718 px (box [987, 715, 1061, 718]): 20.5 m.u.², height 45 to 45.5, under it nothing; the data says players reach it
+  at 875,504 px (box [872, 325, 1176, 680]): 400.6 m.u.², height 71.6 to 72.1, under it other floor at 61.7; the data says players reach it; marked as not floor
+  at 872,635 px (box [837, 587, 907, 683]): 158.1 m.u.², height 68 to 68.5, under it nothing; the data says players reach it; marked as not floor
+  and 15 smaller, 1251.5 m.u.² in all
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+main | 29460.5 | 401.9 | 0.9640 | 0.0347 | 0.0013 | 0.0000 | 928.0
+balcony | 1474.6 | 1.9 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 846.7
+passage | 1465.6 | 0.0 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 574.7
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 31269.1 m.u.² (bare 403.8 left out), visible in a layer 0.9667, in no trim's target 0.0001; by bake {'main': 0.962, 'sa427': 1.0, 'sa428': 0.9991}; unreached floor visible in a trim 0.4882
+
+main: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  427:0 wi_t_dai 442.9 [244.4, 295.6, 267.6, 318.8] floor [41.8, 42.1] surface [47.0, 47.0]
+  0:22 wi_rof2f3 49.9 [132.4, 183.6, 246.0, 299.6] floor [45.0, 45.0] surface [47.4, 49.2]
+  0:74 wi_t_arm02 46.1 [254.0, 323.6, 258.0, 332.4] floor [42.4, 43.2] surface [47.0, 47.0]
+  0:20 wi_rof2f01 44.8 [132.4, 314.8, 255.6, 430.8] floor [45.0, 45.0] surface [47.4, 47.7]
+  0:21 wi_rof2f2 44.8 [256.4, 314.8, 379.6, 430.8] floor [45.0, 45.0] surface [47.4, 47.7]
+  0:76 wi_t_arm03 38.4 [254.0, 282.0, 258.0, 289.2] floor [42.5, 43.1] surface [47.0, 47.0]
+  0:23 wi_rof2f4 35.2 [266.8, 183.6, 378.0, 286.0] floor [45.0, 45.0] surface [47.4, 48.6]
+  0:23 wi_rof2f4 34.6 [278.0, 185.2, 379.6, 298.8] floor [45.0, 45.0] surface [47.4, 47.7]
+  0:21 wi_rof2f2 33.9 [294.8, 346.8, 373.2, 424.4] floor [45.0, 45.0] surface [47.4, 47.7]
+  0:74 wi_t_arm02 32.0 [251.6, 334.8, 260.4, 338.0] floor [43.5, 44.1] surface [47.0, 47.0]
+  0:20 wi_rof2f01 30.1 [138.8, 346.8, 235.6, 429.2] floor [45.0, 45.0] surface [47.4, 47.7]
+  0:76 wi_t_arm03 28.2 [252.4, 275.6, 259.6, 279.6] floor [43.4, 44.1] surface [47.0, 47.0]
+  0:22 wi_rof2f3 22.4 [138.8, 197.2, 198.8, 267.6] floor [45.0, 45.0] surface [47.4, 47.7]
+  0:84 wi_t_miko01 20.5 [301.2, 84.4, 303.6, 90.0] floor [61.5, 61.5] surface [64.0, 64.5]
+  0:89 wi_t_miko02 19.2 [311.6, 82.0, 340.4, 91.6] floor [61.5, 61.6] surface [66.8, 67.0]
+
+rooms (the reached floor of each): visible in some trim, lowest first; 0 under 95% (FLAG, report only: say why in handoff.json). Per trim: share of the room shown there. `extract rooms` has more.
+  sa428 0.999: main 0.564, balcony 0.435
+  sa427 1.000 not floor: main 1.000
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  main.ops[2] | box [128, 60, 384, 440] h [20, 40] | 791.7 | floor of the map below (242/103) at 26 and 33 yalm, inside the lift room's data; nothing of it is drawn here
+  main.ops[3] | ids ["0:87", "0:88"] | 1210.2 | roof, cornice and window sills of the chamber and the side room
+passed (each layer and all floor at least 0.98): False
+cover run 2 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 2` brings it back); this text is in scratch/cover-history/002/cover.txt: read or grep it there rather than run cover again
