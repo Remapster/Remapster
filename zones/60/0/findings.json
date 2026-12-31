@@ -41,6 +41,39 @@
     "I-13": "stern corner of hull meets the cabin wall"
    },
    "summary": "The ship reads well: rim, decks, stairs, hold and cabin follow the height map, and every deck people walk is joined to the next. The floor tones do not show the levels: only the small bow platform is lighter, while the foredeck, main deck and hold, about 8 yalms apart each, share one tone."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T20:46Z",
+   "reviewed": {
+    "decor.svg": "d05e6da35accd20d735ce22a0fd9bc7a354dbb7f",
+    "drawing.svg": "f3350e89973c9196a504c2963aa378488dce4525",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4759b851054518c18150427f73c7adadd5d97d36"
+   },
+   "coverage": {
+    "H-5": "bowsprit runs on over the bow wall, platform and foredeck now close in tone",
+    "G-6": "foredeck lighter than before, rim unchanged",
+    "H-6": "bowsprit reaches its foot at y 763 inside the platform's ledge; platform hardly lighter than the foredeck",
+    "I-6": "foredeck lighter, rim and hull unchanged",
+    "G-7": "foredeck wing has the foredeck's tone, closed at y 951",
+    "H-7": "foredeck lighter, the tone changes along both flights, no seam",
+    "I-7": "foredeck wing has the foredeck's tone, closed at y 951",
+    "G-8": "unchanged, bulwark right",
+    "H-8": "foot of the stairs has the main deck's tone, no seam",
+    "I-8": "unchanged, bulwark right",
+    "G-9": "unchanged, west fence closed",
+    "H-9": "unchanged, hold entrance open",
+    "I-9": "unchanged, gate _1o2 open, bulwark closed at _1o3 as 3D shows it",
+    "G-10": "unchanged, west side deck pale",
+    "H-10": "hold keeps the main deck's tone; ledges, shadows and flights show that it is lower",
+    "I-10": "unchanged, east side deck and bay of the hold right",
+    "G-11": "unchanged",
+    "H-11": "unchanged, landing, door _1o1 and steps right",
+    "I-11": "unchanged"
+   },
+   "summary": "The foredeck is now lighter than the main deck, with the change on the stairs, and the bow platform no longer stands out. The bowsprit has its full length. The hold keeps the main deck's tone, which the scale's minimum width does not let anybody change without losing the foredeck's."
   }
  ],
  "findings": [
@@ -62,7 +95,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "Decks 8 yalms apart have one tone, a 1.4 yalm platform has its own",
@@ -84,6 +117,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The foredeck is lighter, the change lies on the stairs, and the bow platform is hardly lighter than the foredeck. The hold stays plain. The reason holds: with a scale of at least 120 yalm, one step below and one above add up to 30 yalm, and hold and foredeck are 16.5 apart, so only one of them can have a tone. Ledges, their shadows and four flights show the hold as lower. The handoff tone puts the other choice to the editors."
     }
    ]
   },
@@ -102,7 +142,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The bowsprit ends about 50 px short",
@@ -124,6 +164,13 @@
      "changed": [
       "bowsprit"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The bowsprit runs to y 763, its foot in the 3D view, and ends inside the platform's ledge, which is unchanged."
     }
    ]
   }
