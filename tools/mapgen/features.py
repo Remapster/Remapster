@@ -424,9 +424,13 @@ def save_ornaments(bundle, frame, gen, client_date, repo='.', write_repo=True):
             doc = json.load(fh)
     else:
         r = frame['record']
+        try:
+            style = zone_doc(frame['zone'], repo).get('style')
+        except FileNotFoundError:                        # the old addon never had the zone (201, say)
+            style = None
         doc = {'format': 'remapster-ornaments/1', 'zone': frame['zone'], 'map': frame['remapster_map'],
                'map_id': frame['map_id'], 'projection': {'scale': r['scale'], 'off_x': r['off_x'], 'off_y': r['off_y']},
-               'theme': zone_doc(frame['zone'], repo).get('style') or 'default',
+               'theme': style or 'default',
                'generator': {}, 'generated': [], 'manual': [], 'overrides': {}}
     ids = {o['id'] for o in gen}
     doc['generator'] = {'tool': 'tools/mapgen (build step 4)', 'version': '4',
