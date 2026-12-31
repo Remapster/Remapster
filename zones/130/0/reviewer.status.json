@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -232,7 +232,32 @@
    "new_remarks": [
     "cartographer:hollows-with-water"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4caa76d9497fe5226fa0f850e5b302e05fc43072",
+      "drawing.svg": "5ebf4d6b200b10bebceae0af1d2236e40d1ba936",
+      "labels.json": "0d16698bcac38757b50e851cfdc407676bb692a3",
+      "map.svg": "b27536e29d9db0aa314d381a7c47ea9ffb489144"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "I-5/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Signs to Ve'Lugannon Palace lie on plinths"
+      }
+     ],
+     "remarks": {
+      "cartographer:hollows-with-water": "c3fb26afb918"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -243,7 +268,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:hollows-with-water"
+    ],
+    "remarks": {
+     "cartographer:hollows-with-water": "c3fb26afb918"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3edc0d60b2cc1f9b1bdb5bd66d11675e7982d492",
+      "frame.json": "5802e1bbb719fcfb1b05b66fdf2680b55ff7a214",
+      "walkable.geojson": "3417844f10342eee2587176bd56aedaf5dd2ca9f"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "6ca7faeb7329c45ca8dc1559fcbd771869c9aefa",
+      "edges.geojson": "0cda1797cbc7fffb609d7d0463d33941e9f9bfe1",
+      "features.geojson": "3edc0d60b2cc1f9b1bdb5bd66d11675e7982d492",
+      "frame.json": "5802e1bbb719fcfb1b05b66fdf2680b55ff7a214",
+      "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+      "walkable.geojson": "3417844f10342eee2587176bd56aedaf5dd2ca9f"
+     },
+     "decorator": {
+      "drawing.svg": "5ebf4d6b200b10bebceae0af1d2236e40d1ba936",
+      "edges.geojson": "0cda1797cbc7fffb609d7d0463d33941e9f9bfe1",
+      "features.geojson": "3edc0d60b2cc1f9b1bdb5bd66d11675e7982d492",
+      "frame.json": "5802e1bbb719fcfb1b05b66fdf2680b55ff7a214",
+      "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+      "walkable.geojson": "3417844f10342eee2587176bd56aedaf5dd2ca9f"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -286,6 +344,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1395; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
