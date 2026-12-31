@@ -1,0 +1,230 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "616f64dfcf4ee7e8948fe8df0b6d62753bf20945",
+    "features.geojson": "e6209b844a952b65fec19faf5f9948e21c3df6c2",
+    "frame.json": "f9c21c8f4fcd6c057b615f0f03e0fecf9fd59c6b",
+    "trim.json": "d4cc520163d85060b1fc4405cfd120d33ae4a054",
+    "walkable.geojson": "056969f4991a9a4433b569db576100467135691e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-closed-way",
+   "text": "The whole floor is one closed way with no opening. The data has no exit or passage here: people come and go by an event at the conflux (1224, 1436). What reach calls an island is this whole map.",
+   "applies_to": {
+    "box": [
+     630,
+     670,
+     1412,
+     1480
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "scenery-left-out",
+   "text": "Left out on purpose: the platform with its stairs in the north, the broken stair west of the top arena and the low platform south of the fountain arena. The data has no floor on them (F-04). An editor may want them pale; then all of them alike, with the two higher ones the surveyor names.",
+   "applies_to": {
+    "box": [
+     652,
+     408,
+     1028,
+     1196
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-on-parapet",
+   "text": "The wall is the inner side of the low parapet. The strip outside it, which walkable.geojson has as floor in places, is the broken rim and is left out.",
+   "applies_to": {
+    "box": [
+     630,
+     670,
+     1412,
+     1480
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-stairs",
+   "text": "Five stairs break off in the void: top arena west and east, fountain arena north and south, garden arena east. A wall closes each end; no arrow and no exit there.",
+   "applies_to": {
+    "box": [
+     630,
+     670,
+     1412,
+     1220
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen, plain floor in the drawing. Four long flights between the arenas, all climbing along x, about x 975 to 1091: at y 807-833, 935-961, 1191-1217 and 1319-1345. Short flights at the broken ends: x 1064-1087 and 1358-1406 at y 679-705; y 702-750 and 1015-1043 at x 635-661; x 1357-1406 at y 1191-1217. Take the exact ends from the texture map.",
+   "applies_to": {
+    "box": [
+     630,
+     670,
+     1412,
+     1350
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "basin",
+   "text": "wall-2 is the edge of the water in the basin: fill it with water. The fountain stands in its middle at about (776, 884). The stone rim outside the line is about 8 px wide, with a short buttress at each corner.",
+   "applies_to": {
+    "box": [
+     728,
+     836,
+     824,
+     932
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The four small squares are large pillars, about 3 yalms wide, that people walk round. No holes, no fill.",
+   "applies_to": {
+    "box": [
+     705,
+     877,
+     847,
+     1275
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock",
+   "text": "The closed ring is a tall free rock with bare paper inside. The floor data runs under it; the 3D view shows solid rock.",
+   "applies_to": {
+    "box": [
+     1250,
+     1424,
+     1270,
+     1446
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sand",
+   "text": "Five patches of sand with plants are natural floor on the paving, level with it and walked. The one in the middle of the garden arena has nearly the colour of the land outside and could be read as a hole: a few plants on it would help. The drops measured there are the plants.",
+   "applies_to": {
+    "box": [
+     1228,
+     1017,
+     1311,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "spires",
+   "text": "Five pointed spires stand on the rim of the conflux arena, outside the wall: about (1224, 1306), (1134, 1396), (1314, 1396), (1162, 1457) and (1286, 1457). Landmarks if you want them.",
+   "applies_to": {
+    "box": [
+     1120,
+     1290,
+     1328,
+     1500
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "616f64dfcf4ee7e8948fe8df0b6d62753bf20945",
+    "features.geojson": "e6209b844a952b65fec19faf5f9948e21c3df6c2",
+    "frame.json": "f9c21c8f4fcd6c057b615f0f03e0fecf9fd59c6b",
+    "trim.json": "d4cc520163d85060b1fc4405cfd120d33ae4a054",
+    "walkable.geojson": "056969f4991a9a4433b569db576100467135691e"
+   },
+   "outputs": {
+    "drawing.svg": "9bb16d102ab74f4564738c898518834a128b1b31"
+   }
+  }
+ ]
+}
