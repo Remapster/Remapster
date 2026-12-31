@@ -166,7 +166,7 @@ dialog.tall .acts { flex-direction: column; } dialog.tall .acts button { text-al
 .chooser input { width: 100%; font-size: 15px; padding: 8px 11px; margin-bottom: 8px; }
 .chooser .filter { margin-bottom: 8px; } .chooser .seg button { padding: 4px 8px; } .chooser .together { margin-top: 8px; min-height: 32px; }
 dialog.send { width: 620px; } dialog.send .maps { max-height: min(400px, 45vh); margin-bottom: 12px; align-content: start; } dialog.send .maps button:disabled { opacity: .6; }
-dialog.send .wrong { color: var(--bad); white-space: pre-line; } dialog.send code { user-select: all; } dialog.send a { overflow-wrap: anywhere; color: var(--accent); }
+dialog.send .wrong { color: var(--bad); white-space: pre-line; } dialog.send code { user-select: all; white-space: nowrap; } dialog.send a { overflow-wrap: anywhere; color: var(--accent); }
 dialog.choose { width: 620px; } dialog.choose .maps { height: min(480px, 60vh); align-content: start; }
 #empty .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
 #empty .maps { height: calc(100vh - 290px); align-content: start; }
