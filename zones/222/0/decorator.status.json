@@ -1,0 +1,102 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "73039bf10a7d31360955298ed7d3ec380c21858b",
+    "edges.geojson": "49960f105c8bde875167656ac23098578de64e54",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "3c3032475b7f2fe812302a0f4eee8ca19a093be6",
+    "trim.json": "d0ebae86ec8972fb0b885ee2b47d1a9506515016",
+    "walkable.geojson": "9749da2d77748779aea432d1d1a5b7255099e523"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wood",
+   "text": "decorator:wood-round-the-arena: no wood stands round this arena. The texture map and 3D views in eight directions from the middle show bare rock, floating rocks and crystals, and no tree. People are stopped by an unseen wall. By the remark's last sentence there is nothing to do.",
+   "applies_to": {
+    "box": [
+     376,
+     372,
+     1672,
+     1672
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "empty-decor",
+   "text": "decor.svg and labels.json are empty on purpose. The map has no game map, no exit, no water, no stairs, no named place in the data and no landmark on the floor (T-06, N-01). The blue mass in the northeast is crystal, not water.",
+   "applies_to": {
+    "box": [
+     560,
+     460,
+     1580,
+     1490
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-crystals",
+   "text": "Two small crystal clusters stand on the raised northeast shelf, at about (1071, 515) and (1433, 834). They are left out, as T-06 allows only the scenery a game map draws, and there is none. If they are wanted, the stencil crystal-cluster fits there.",
+   "applies_to": {
+    "box": [
+     1040,
+     490,
+     1460,
+     860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "73039bf10a7d31360955298ed7d3ec380c21858b",
+    "edges.geojson": "49960f105c8bde875167656ac23098578de64e54",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "3c3032475b7f2fe812302a0f4eee8ca19a093be6",
+    "trim.json": "d0ebae86ec8972fb0b885ee2b47d1a9506515016",
+    "walkable.geojson": "9749da2d77748779aea432d1d1a5b7255099e523"
+   },
+   "outputs": {
+    "decor.svg": "7635b61fd0969147549ba59eb78f3760a38c6159",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
