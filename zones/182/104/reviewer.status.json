@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "f0bdf9e9f7fa59952b07005aef47c1772d507cd3",
+      "drawing.svg": "9bb16d102ab74f4564738c898518834a128b1b31",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "161f6828f62fc294f5bc7c69a6c676e92f42b54c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "F-7",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The rim of the basin looks like land nobody walks on"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "J-11",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Tree and bush of the conflux arena stand beside their sand"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e6209b844a952b65fec19faf5f9948e21c3df6c2",
+      "frame.json": "f9c21c8f4fcd6c057b615f0f03e0fecf9fd59c6b",
+      "walkable.geojson": "056969f4991a9a4433b569db576100467135691e"
+     },
+     "cartographer": {
+      "edges.geojson": "616f64dfcf4ee7e8948fe8df0b6d62753bf20945",
+      "features.geojson": "e6209b844a952b65fec19faf5f9948e21c3df6c2",
+      "frame.json": "f9c21c8f4fcd6c057b615f0f03e0fecf9fd59c6b",
+      "trim.json": "d4cc520163d85060b1fc4405cfd120d33ae4a054",
+      "walkable.geojson": "056969f4991a9a4433b569db576100467135691e"
+     },
+     "decorator": {
+      "drawing.svg": "9bb16d102ab74f4564738c898518834a128b1b31",
+      "edges.geojson": "616f64dfcf4ee7e8948fe8df0b6d62753bf20945",
+      "features.geojson": "e6209b844a952b65fec19faf5f9948e21c3df6c2",
+      "frame.json": "f9c21c8f4fcd6c057b615f0f03e0fecf9fd59c6b",
+      "trim.json": "d4cc520163d85060b1fc4405cfd120d33ae4a054",
+      "walkable.geojson": "056969f4991a9a4433b569db576100467135691e"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

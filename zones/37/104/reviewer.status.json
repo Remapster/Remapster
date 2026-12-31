@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "7616e3ca600455057e12d7a33eb77acd59e8858a",
+      "drawing.svg": "74d5faa5d7f9519af3188a403fd2219ff15070df",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "fb01bcc1828df9e17b8e7c56919e0500d47515e5"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-10/a1",
+       "severity": "high",
+       "category": "wrong",
+       "title": "the three arms round each disc are drawn as floor, but they are beams people cannot cross"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-10/c1",
+       "severity": "medium",
+       "category": "design",
+       "title": "the west, east and south shelves have full lines, though no way leads to them"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-9/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "the open ends of the four rails are cut square"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "7616e3ca600455057e12d7a33eb77acd59e8858a",
+      "drawing.svg": "710d300e34deb7ba0e40650bddcaff8661636963",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "04395606e65e9926002bb86d4f6df6c80c2a7aea"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-9/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "the open ends of the four rails are cut square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "caea4900c943f20efba383e3ee3af9d7e44d936c",
+      "frame.json": "35725c8efe30f3cb00efc7fee0dec7d9c87f5e1d",
+      "walkable.geojson": "c89dd767834e24f7dbf9b5b4ffad1e6e102727af"
+     },
+     "cartographer": {
+      "edges.geojson": "9023100d1d6a808a09ef4a69c9a8f9b6a57aef70",
+      "features.geojson": "caea4900c943f20efba383e3ee3af9d7e44d936c",
+      "frame.json": "35725c8efe30f3cb00efc7fee0dec7d9c87f5e1d",
+      "trim.json": "2623fe0bb1dd653f9f54edd003d9a8e12b617550",
+      "walkable.geojson": "c89dd767834e24f7dbf9b5b4ffad1e6e102727af"
+     },
+     "decorator": {
+      "drawing.svg": "710d300e34deb7ba0e40650bddcaff8661636963",
+      "edges.geojson": "9023100d1d6a808a09ef4a69c9a8f9b6a57aef70",
+      "features.geojson": "caea4900c943f20efba383e3ee3af9d7e44d936c",
+      "frame.json": "35725c8efe30f3cb00efc7fee0dec7d9c87f5e1d",
+      "trim.json": "2623fe0bb1dd653f9f54edd003d9a8e12b617550",
+      "walkable.geojson": "c89dd767834e24f7dbf9b5b4ffad1e6e102727af"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 high, 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

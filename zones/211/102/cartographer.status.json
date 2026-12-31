@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "37d92ef8c95894da2e1cdf398bf4ab6452bc2cc1",
+    "features.geojson": "a0424baa2232b041f73e4fd2318fbc265af1e3b5",
+    "frame.json": "b9e3d46720c1650740705efda21850eadccc2b50",
+    "trim.json": "609826979e0a781be0f691a44863ed4547169847",
+    "walkable.geojson": "4398fb49db3009616095ff3f87cf2654f4b8e404"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wall-at-floor-edge",
+   "text": "The cave wall is drawn by hand at the foot of the steep rock, along the edge of the walkable floor. It lies up to about 25 px inside the rim that the texture map shows. That is on purpose: the dark band outside it is too steep to walk.",
+   "applies_to": {
+    "box": [
+     620,
+     340,
+     1580,
+     1664
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-north",
+   "text": "The only opening, exit z5v2 to Den of Rancor. The way past it is 48 px long, to y 352; the narrow tongue farther north in the pictures comes from the cut and is left out.",
+   "applies_to": {
+    "box": [
+     620,
+     344,
+     810,
+     424
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "mound-no-outline",
+   "text": "The low six-sided mound has no outline. Its top is about 1 yalm over the floor on the west and south, but only about 0.4 yalm on the north and east, so by the heights people can step up there. The floor data has a ring without floor round its top and says otherwise. Nobody tried it in the game. If people cannot get up, it needs a closed outline with bare paper inside.",
+   "applies_to": {
+    "box": [
+     788,
+     652,
+     860,
+     724
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-low-steps",
+   "text": "The rock steps across the arena measure about 0.6 to 0.7 yalm each where I measured them, in the south-west, and the low mound in the west about 0.7. All are under the 1 yalm of a ledge and open at their ends, so they are plain floor.",
+   "applies_to": {
+    "box": [
+     1150,
+     1140,
+     1540,
+     1640
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-ledges",
+   "text": "Ledge of about 1.3 yalm. People walk round both of its ends, so the gaps to the wall are meant and it needs no red arrow.",
+   "applies_to": {
+    "box": [
+     640,
+     545,
+     710,
+     700
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-shelf-ledge",
+   "text": "Ledge of about 1 to 1.3 yalm in front of a shelf at the wall. The shelf joins the floor at its west end, so the gap there is meant and it needs no red arrow.",
+   "applies_to": {
+    "box": [
+     930,
+     700,
+     1024,
+     740
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-shelves",
+   "text": "Two rock shelves lie outside the wall on purpose: the one in the outer corner of the bend, which no path reaches, and the one at x 856 to 985, about 1.3 yalm over the floor. The floor data joins the second to the floor at its east end, but the height map shows a steep step there.",
+   "applies_to": {
+    "box": [
+     690,
+     792,
+     996,
+     880
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "37d92ef8c95894da2e1cdf398bf4ab6452bc2cc1",
+    "features.geojson": "a0424baa2232b041f73e4fd2318fbc265af1e3b5",
+    "frame.json": "b9e3d46720c1650740705efda21850eadccc2b50",
+    "trim.json": "609826979e0a781be0f691a44863ed4547169847",
+    "walkable.geojson": "4398fb49db3009616095ff3f87cf2654f4b8e404"
+   },
+   "outputs": {
+    "drawing.svg": "508a9d03fca6293dafc07a0c311402f3aff2c707"
+   }
+  }
+ ]
+}

@@ -1,0 +1,230 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b0e5930869471304e688bd81da9e7f1c55fccb84",
+    "features.geojson": "bfb3c733aeeecfdec2481db35a3245d8ae4d8c96",
+    "frame.json": "c0499e948dda44a659612b8ecad4f6f0b861a8ae",
+    "trim.json": "32094f672c3bc5d78c4b0973bf9b094ad96271bd",
+    "walkable.geojson": "2ada98be9562ead018bf982ef1df2453b4b2d457"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b0e5930869471304e688bd81da9e7f1c55fccb84",
+    "features.geojson": "bfb3c733aeeecfdec2481db35a3245d8ae4d8c96",
+    "frame.json": "c0499e948dda44a659612b8ecad4f6f0b861a8ae",
+    "trim.json": "32094f672c3bc5d78c4b0973bf9b094ad96271bd",
+    "walkable.geojson": "2ada98be9562ead018bf982ef1df2453b4b2d457"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-across-stairs",
+   "text": "The zone line z0a2 to Pso'Xja lies across the whole width of the south stairs (y 1506 to 1526) and is left by going north, up the stairs. People arrive at z0a3, just south of it. So the exit is this line in the corridor, not an opening in a wall, and the arrow north is right. No wall is opened and no context floor is drawn, as the map's own floor goes on north. The label must not cover the corridor walls.",
+   "applies_to": {
+    "box": [
+     1186,
+     1490,
+     1302,
+     1580
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-of-exit",
+   "text": "Question: do players ever walk north of the zone line on the south stairs (corridor, hall, north stairs)? The line spans the way, so from the arrival point they would leave the zone before they get there. The floor data counts it as reached, so it is drawn at full strength. If nobody gets there, F-03 wants its lines paler, or an editor may want it left out.",
+   "applies_to": {
+    "box": [
+     1048,
+     408,
+     1324,
+     1506
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-end-closed",
+   "text": "The north arm ends at x 1052 in an arch with nothing behind it, and the data has no exit there. The ground ends, so a wall line closes it (E-01, finding F001). It gets no exit label and no arrow.",
+   "applies_to": {
+    "box": [
+     1048,
+     408,
+     1072,
+     488
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "veiled-doorway",
+   "text": "The opening 28 px wide between hall and south corridor is a doorway with a pale veil in it. From the hall the same place looks like solid wall, so it may let people through from one side only. Drawn open; a one-way sign needs an editor's word. The wall there is 7 px thick and drawn as one line along its middle (y 816).",
+   "applies_to": {
+    "box": [
+     1224,
+     804,
+     1268,
+     836
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-door",
+   "text": "The west arm ends at a large carved double door, shut in the 3D model. The floor ends at it and the data has neither a door nor an exit there, so the wall line runs across (E-01). It is probably the way to the arenas. Question: should it be drawn open?",
+   "applies_to": {
+    "box": [
+     724,
+     1400,
+     804,
+     1420
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "half-pillars",
+   "text": "The half pillars along the corridor walls (about 9 px deep, 20 px wide) are left out on purpose, W-07: they are under 1.5 yalms deep. The walls run straight. The traced lines that turn into the way at y 1389 and y 1427, and the square corners behind the two round ones, are left out too.",
+   "applies_to": {
+    "box": [
+     724,
+     408,
+     1324,
+     1640
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen, all over the full width of the way: north arm from about x 1052 to 1206; from about y 477 to 621 down to the hall; south corridor from about y 1242 to 1389 and from about y 1427 to 1562; south arm from about x 1071 to 1215. The ends are read from the pictures; check them on the height map.",
+   "applies_to": {
+    "box": [
+     1052,
+     410,
+     1282,
+     1638
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arenas-not-on-map",
+   "text": "mg view of the whole zone shows large halls with corridors round them north and east of this map, and a separate corridor west of it. They look like the arenas and are on no picture or floor data given here. Should they be on this map or have one of their own?",
+   "applies_to": {
+    "box": [
+     724,
+     408,
+     1324,
+     1640
+    ]
+   },
+   "for": [
+    "surveyor",
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b0e5930869471304e688bd81da9e7f1c55fccb84",
+    "features.geojson": "bfb3c733aeeecfdec2481db35a3245d8ae4d8c96",
+    "frame.json": "c0499e948dda44a659612b8ecad4f6f0b861a8ae",
+    "trim.json": "32094f672c3bc5d78c4b0973bf9b094ad96271bd",
+    "walkable.geojson": "2ada98be9562ead018bf982ef1df2453b4b2d457"
+   },
+   "outputs": {
+    "drawing.svg": "32daa77c45009fd99d2537ea6d8eac597813f365"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b0e5930869471304e688bd81da9e7f1c55fccb84",
+    "features.geojson": "bfb3c733aeeecfdec2481db35a3245d8ae4d8c96",
+    "frame.json": "c0499e948dda44a659612b8ecad4f6f0b861a8ae",
+    "trim.json": "32094f672c3bc5d78c4b0973bf9b094ad96271bd",
+    "walkable.geojson": "2ada98be9562ead018bf982ef1df2453b4b2d457"
+   },
+   "outputs": {
+    "drawing.svg": "ed3e7d5822260acd475f5aad63fc37d19d319e38"
+   }
+  }
+ ]
+}

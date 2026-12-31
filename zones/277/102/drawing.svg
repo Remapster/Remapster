@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="hall" data-name="Hall">
+<path id="floor-1" class="rm-f-floor_built" data-layer="floor-L0" d="M1024,601 L931,694 L931,739 L866,804 L804,804 L804,866 L739,931 L683,931 L662,952 L605,952 L533,1024 L605,1096 L662,1096 L683,1117 L739,1117 L804,1182 L804,1244 L866,1244 L931,1309 L931,1354 L1024,1447 L1117,1354 L1117,1309 L1182,1244 L1244,1244 L1244,1182 L1309,1117 L1365,1117 L1386,1096 L1443,1096 L1515,1024 L1443,952 L1386,952 L1365,931 L1309,931 L1244,866 L1244,804 L1182,804 L1117,739 L1117,694 Z"/>
+<path id="ledge-1" class="rm-s-wall_built" data-layer="walls" d="M1024,601 L931,694 L931,739 L866,804 L804,804 L804,866 L739,931 L683,931 L662,952 L605,952 L533,1024 L605,1096 L662,1096 L683,1117 L739,1117 L804,1182 L804,1244 L866,1244 L931,1309 L931,1354 L1024,1447 L1117,1354 L1117,1309 L1182,1244 L1244,1244 L1244,1182 L1309,1117 L1365,1117 L1386,1096 L1443,1096 L1515,1024 L1443,952 L1386,952 L1365,931 L1309,931 L1244,866 L1244,804 L1182,804 L1117,739 L1117,694 Z"/>
+</g>
+<g id="east-platform" data-name="East platform">
+<path id="floor-2" class="rm-f-floor_built" data-layer="floor-L0" d="M1703,1024 L1775,952 L1970,952 L1826,808 L1971,663 L1984,676 L1984,1372 L1971,1385 L1826,1240 L1970,1096 L1775,1096 Z"/>
+<path id="ledge-2" class="rm-s-wall_built" data-layer="walls" data-unreached="1" d="M1984,1372 L1971,1385 L1826,1240 L1970,1096 L1775,1096 L1703,1024 L1775,952 L1970,952 L1826,808 L1971,663 L1984,676"/>
+</g>
+</svg>

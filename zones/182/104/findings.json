@@ -1,0 +1,130 @@
+{
+ "format": "remapster-findings/2",
+ "map": "182/104",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:49Z",
+   "reviewed": {
+    "decor.svg": "f0bdf9e9f7fa59952b07005aef47c1772d507cd3",
+    "drawing.svg": "9bb16d102ab74f4564738c898518834a128b1b31",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "161f6828f62fc294f5bc7c69a6c676e92f42b54c"
+   },
+   "coverage": {
+    "E-5": "only the broken top of the north stair; wall-t02ebe closes it, joins on both sides",
+    "E-6": "stair of the fountain arena, both walls join, stair lines faint and across the climb",
+    "F-6": "north bay closed and square; two towers stand on its outer corners, bay wall stays visible; the corner fills meet the wall only where they stand on it",
+    "H-5": "wall-1 closes the broken west stair of the top arena along its real break; joins both sides",
+    "I-5": "top wall runs straight and unbroken, floor even",
+    "H-6": "north wall of the first long flight, stair lines even and faint",
+    "I-6": "west wall of the top arena square and joined; the way in from the flight is open",
+    "J-5": "top wall straight on, floor even to the east stair",
+    "K-5": "broken east stair closed by wall-te76a9, joined on both sides, stair lines faint",
+    "J-6": "round south-east side of the top arena in a clean arc, no gap",
+    "K-6": "only the south wall of the east stair, ends on the closing line",
+    "E-7": "west wall straight and whole, floor even",
+    "F-7": "water, fountain and pillar in place; basin.rim covers the outer half of wall-2, which leaves the thin edge S-04 asks for; the walkable rim is filled like bare land (raised)",
+    "G-6": "north wall of the way to the first flight, straight and unbroken",
+    "G-7": "end wall of the fountain arena between the two ways, joined at both corners; pillar square clear",
+    "H-7": "second long flight between two straight walls, stair lines faint, tone goes up along it",
+    "G-8": "only the south wall of the arena at the top edge; the platform far below has no floor in the data and is rightly left out",
+    "H-8": "south wall of the second flight, unbroken; nothing below",
+    "I-7": "way into the garden arena, north wall straight and joined",
+    "J-7": "broken corner with an uneven line beside the sand, as the ground asks; joins the built wall",
+    "I-8": "west side and west bay square and joined, tower stands on the outer corner",
+    "J-8": "sand patches with trees and bush read as planted ground; east bay open to the arena; the drops listed here are the shrubs, not ledges",
+    "E-8": "broken south stair closed along its slanted break, both sides joined",
+    "F-8": "south bay closed, towers on its corners alike with the north ones",
+    "E-9": "only the north-west shoulder of the west arena, uneven beside sand, joins the straight wall",
+    "F-9": "north wall with the dip where the parapet is broken, strip of sand along it; joins on both sides",
+    "G-9": "north wall of the west arena, straight; nothing drawn on the scenery platform north of it; the flat sheets far below have no surface in the pictures and nobody reaches them",
+    "H-9": "third long flight, walls straight, stair lines and shades step along it",
+    "G-10": "end wall joined at both corners, pillar square clear, both ways open",
+    "H-10": "fourth long flight under a straight wall, faint stair lines",
+    "I-9": "south-west side of the garden arena square, west tower on its corner, way south open",
+    "J-9": "south part of the garden arena open, sand level with the paving, east side joined",
+    "I-10": "wall between the two southern ways straight, floor below even",
+    "J-10": "north spire stands outside the wall, which stays whole; broken corner begins cleanly",
+    "K-9": "broken east stair closed by wall-t502ba, joined; tower on the bay's corner",
+    "K-10": "only the south wall of that stair, ends on the closing line",
+    "E-10": "round west side in a clean arc, uneven only beside the sand; tree and bush clear of the wall; the drops listed here are the shrubs",
+    "F-10": "open middle of the west arena, pillar square clear, no stray tone",
+    "E-11": "almost empty, only the arc's foot at the top edge",
+    "F-11": "south bay closed and square, towers alike with the other bays",
+    "G-11": "only the south wall at the top edge, straight and whole; the strip outside it is the broken rim beyond the parapet, rightly left out",
+    "H-11": "south wall of the fourth flight, whole; nothing below",
+    "I-11": "round west side whole, west and south-west spires outside the wall, which stays unbroken",
+    "I-12": "empty but for the left half of the south spire at its edge",
+    "J-12": "south spire stands outside the wall, clear and whole",
+    "J-11": "arc whole, free rock ringed, rock.edge meets the wall on both sides so no gap shows; spires outside the wall; tree and bush stand beside the sand (raised); the drops listed here are plants and rock"
+   },
+   "summary": "A clean, readable map: one winding way of five arenas joined by four long flights of stairs, closed all round, as the data has no exit. Every wall joins, every way is open and the broken stairs are shut at their breaks. Two blemishes are left for the decorator, the rim of the basin and the plants of the conflux arena."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "F-7",
+   "box": [
+    725,
+    833,
+    827,
+    935
+   ],
+   "ids": [
+    "basin.rim"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rim of the basin looks like land nobody walks on",
+   "text": "basin.rim fills the stone rim, 8 to 13 px wide, with the colour of the land outside. The rim is two low steps of 0.4 yalm each (-53.9, -53.5, -53.1 yalm at x 776, y 918 to 928), and both walkable.geojson and reachable.geojson have it as floor right up to the water. Only a gold building hides floor (L-01, F-02). Right: the floor shows on the rim, with basin.rim-edge kept as its outline; the water, wall-2 and the fountain stay as they are. If wall-2 then looks too heavy for a basin's edge, tell the cartographer.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "J-11",
+   "box": [
+    1210,
+    1334,
+    1275,
+    1401
+   ],
+   "ids": [
+    "tree.conflux",
+    "bush.conflux"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Tree and bush of the conflux arena stand beside their sand",
+   "text": "The foot of tree.conflux is at about (1230, 1381) and bush.conflux lies at about (1260, 1390), both on the paving. The sand, floor-6, ends at y 1382 and begins at about x 1244 there. In the texture map the shrubs grow at about (1243, 1360), (1258, 1370) and (1242, 1380), on the sand and at its edge. On the other patches the plants stand on their sand. Right: the bush on the sand at about (1256, 1370), and the tree with its foot on or at the edge of the sand, both clear of the wall and of rock.edge; if there is no room for both, the bush alone is enough.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

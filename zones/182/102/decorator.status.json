@@ -1,0 +1,110 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "44409115a20b380c88c254b41ff31111a10bcc39",
+    "edges.geojson": "5b4ec1a7af68b684239bd60b2a96d43b696a45b8",
+    "features.geojson": "b32af19c6cf4485be101a9036425a055401d827c",
+    "frame.json": "bb5234e1f06ce811a44c0058b5d007c03817553d",
+    "trim.json": "e1b1b20348d35c6b63d5e77e2794dc9bdc44a988",
+    "walkable.geojson": "e9f6d38575cb39083c2f828116baec3274f53950"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. There is no game map, exits.json is empty, and the data names no place. The brief's one exit, at (968, 632), is set by hand, leads to the same zone and lies on the Veridical Conflux marker. The group names Main Hall, North Hall and Round Chamber are working names, not names from the game.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "obelisks",
+   "text": "The six kites on the rim of the round chamber are the tall pointed stones that stand there in the game's data, traced from the texture map. Their inner side lies on the wall line, so decor-check lists all six; that is meant.",
+   "applies_to": {
+    "box": [
+     1048,
+     1224,
+     1256,
+     1432
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trees-in-halls",
+   "text": "Trees and bushes really grow on the bare earth in the halls (L-09 allows them then). The large trees are all there, some moved by up to about 40 px so that the upright stencil stays clear of walls; of the bushes only some are drawn.",
+   "applies_to": {
+    "box": [
+     780,
+     610,
+     1230,
+     1405
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-stairs",
+   "text": "The two short flights that end at a wall line, near (1171, 752) and (750, 1008), are real stairs that break off in the air. They lead nowhere, so they have no arrow.",
+   "applies_to": {
+    "box": [
+     736,
+     736,
+     1184,
+     1024
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "44409115a20b380c88c254b41ff31111a10bcc39",
+    "edges.geojson": "5b4ec1a7af68b684239bd60b2a96d43b696a45b8",
+    "features.geojson": "b32af19c6cf4485be101a9036425a055401d827c",
+    "frame.json": "bb5234e1f06ce811a44c0058b5d007c03817553d",
+    "trim.json": "e1b1b20348d35c6b63d5e77e2794dc9bdc44a988",
+    "walkable.geojson": "e9f6d38575cb39083c2f828116baec3274f53950"
+   },
+   "outputs": {
+    "decor.svg": "b320da3cfaddb75a4afa1da40988e5ea67c479f3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

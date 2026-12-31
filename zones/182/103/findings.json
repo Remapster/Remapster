@@ -1,0 +1,82 @@
+{
+ "format": "remapster-findings/2",
+ "map": "182/103",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:50Z",
+   "reviewed": {
+    "decor.svg": "24c081b3e99d77649b5384488a66987b192a3f5d",
+    "drawing.svg": "2cd64eeb6c29bd6fda3e793857d2d7166d298b9b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7fdee6071c9cb29132ea34613140fd0d4702c46b"
+   },
+   "coverage": {
+    "G-6": "The top of the round platform's rim and spike-n sit on the stone of the texture; clean.",
+    "F-7": "West rim of the round platform with spike-w and spike-nw at their stones; the rim follows the inner edge of the parapet; clean.",
+    "G-7": "Round platform, plain and closed; the rim follows the light parapet ring, spike-ne and spike-e at their stones; clean.",
+    "F-8": "Only spike-sw, at its stone; clean.",
+    "G-8": "The platform opens into the walkway with both walls joined; spike-s is right; the stairs begin where the heights start to climb; clean.",
+    "G-9": "Walkway down to the round platform: the stairs lie where the heights fall (y 1037-1150), and it opens onto the terrace with clean corners.",
+    "H-9": "North edge of the large terrace, on the inner edge of the parapet; joins the natural edge; clean.",
+    "G-10": "Natural north-west edge, trees and brazier at their places. The free patch of soil under tree-north is drawn as paving.",
+    "H-10": "Natural north-east edge and its soil are right. The free patch of soil under tree-east is drawn as paving.",
+    "E-10": "Only the corner of the west stairway's closed end; clean.",
+    "F-10": "West wall, walkway and stairs match the parapet and the heights; the natural corner with its tuft is right.",
+    "E-11": "The west stairway breaks off in the air at 8 yalm and a wall closes it; right.",
+    "F-11": "Walkway mouth open, slanted wall on the parapet; clean.",
+    "I-10": "North wall of the east walkway, on the parapet; clean.",
+    "I-11": "The stairs lie where the heights fall from 0 to -18 yalm; south wall right; clean.",
+    "J-10": "North wall of the walkway runs on to the east terrace without a break; clean.",
+    "J-11": "The walkway opens into the east terrace; the built wall meets the natural edge at (1315,1442); clean.",
+    "K-10": "The north-east stairway breaks off in the air and a wall closes it; stairs where the heights climb; clean.",
+    "K-11": "East terrace whole, the conflux at (1456,1352) stands on open floor. The free patch of soil under tree-east-terrace is drawn as paving.",
+    "G-11": "The fountain with pond, rim, arms and tower lies on its stone; the arms cross the basin's line in the texture too; braziers right; clean.",
+    "G-12": "South wall and the bay follow the inner edge of the parapet, corners joined; clean.",
+    "H-11": "East half of the fountain and the walkway mouth, open. The south tip of the soil patch of H-10 ends here.",
+    "H-12": "East side of the bay and the south wall, corners joined; clean.",
+    "K-12": "South rim of the east terrace; the built arc meets the natural edge where the stone breaks off at (1379,1493); clean.",
+    "E-12": "The south-west round's west side and natural edge follow the stone; tuft on the soil; clean.",
+    "F-12": "Round floor and soil are right. tree-south-west stands about 30 px off its trunk, beside the soil, to clear the wall: fine as the decorator says.",
+    "E-13": "A corner of the round rim only; clean.",
+    "F-13": "South arc of the rim on the inner edge of the parapet; the barrier of the brief here is this parapet; clean."
+   },
+   "summary": "The map is right and easy to read: the large terrace with its fountain, the round platform, the east terrace and the walkways lie on the stone of the data, every way is open and the rim is closed as it should be. One blemish: three free patches of soil are drawn as paving."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-10/c4",
+   "box": [
+    1014,
+    1300,
+    1056,
+    1359
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Three free patches of soil have the colour of paving",
+   "text": "The texture map shows bare soil inside the paving at three places: about (1014-1056, 1300-1359) under tree-east, about (893-924, 1246-1281) under tree-north, and about (1399-1433, 1415-1447) near tree-east-terrace. It is the same soil as at the broken rims, which has the natural colour in floor-4 to floor-7, but here floor-2 and floor-3 run over it as laid floor. The floor colour follows the ground (F-01), and as it is the trees seem to grow out of the paving. Right: one simple shape of rm-f-floor_field on each patch, along the soil's edge in the texture (--filter dark shows it), with no line round it, as people walk over it. Also in: G-10, H-11, K-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

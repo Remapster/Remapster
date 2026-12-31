@@ -1,0 +1,43 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "corridor",
+   "why": "the one level of the map: entrance hall, stairs and corridors, without their ceilings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "ceilings, arches and upper wall parts over the hall and corridors"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "lamp_dai"
+     ],
+     "why": "tops of the lamp stands beside the pillars, about 3 yalms over the floor: nobody stands there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      291,
+      164,
+      293,
+      204
+     ],
+     "h": [
+      20,
+      26
+     ],
+     "why": "top of the west wall of the hall, 16 yalms over its floor"
+    }
+   ]
+  }
+ ]
+}

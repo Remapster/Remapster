@@ -52,7 +52,7 @@ FIELDS = {'bridge': ({'door', 'move', 'size', 'under', 'seconds'}, PLACE), 'gate
 GATE_SECONDS = 0.5
 SHIPS = {'airship', 'ferry', 'manaclipper'}      # crates/core/src/pack.rs
 BOX = re.compile(r'legend\.\d+')         # a name in the box of the signs, tools/mapgen/signs.py: it stands for all ways into its zone, so it leads nowhere
-NUMBER = re.compile(r'Map #(\d+)')     # how the title of a map begins that has a number, tools/mapgen/title.py
+NUMBER = re.compile(r'Map #(\d+)')     # how the second line of a title begins that has a number, tools/mapgen/title.py
 MANY, SECONDS = 200, 60        # as many on a map, and as long, as the addon takes (crates/core/src/pack.rs)
 
 
@@ -150,12 +150,17 @@ def check_theme(atlas, m, home):
         raise Stop(f'{m.key}: the theme of its zone is {theme}, but {home.key} is drawn in the colours of {drawn}: run `mg compose {home.key}`')
 
 
+def leads_away(label):
+    """Whether a name of labels.json is that of a way out, not of a place. That of a conflux or a teleporter often has no link, only its id says it."""
+    return bool(label.get('link')) or label['id'].startswith('teleport.')
+
+
 def without_exits(m, svg, composed):
     """(svg, composed) of a drawing for a zone that has its own exits (Atlas.has_own): without the exits of the zone it was drawn in, their names
     and their arrows. The names of places stay."""
     if signs_of(m):
         raise Stop(f'{m.key}: has signs with numbers at its ways out, so its drawing cannot show the exits of another zone')
-    ways = {a['id'] for a in m.read('labels.json')['labels'] if a.get('link')}
+    ways = {a['id'] for a in m.read('labels.json')['labels'] if leads_away(a)}
     gone = {a['id'] for a in composed['labels'] if a['id'].removeprefix('agent:') in ways or a['class'].startswith('rm-mt-exit')}
     keep = lambda key, field: [a for a in composed[key] if a[field] not in gone]
     return WAY_OUT.sub('', svg), {**composed, 'labels': keep('labels', 'id'), 'leaders': keep('leaders', 'label')}
@@ -167,7 +172,7 @@ def map_data(atlas, m, svg, composed, kinds):
     if committed['units'] != 'px':
         raise Stop(f'{m.key}: labels.json is in {committed["units"]}, not px')
     if m.home:              # the exits of the zone it was drawn in, see without_exits
-        committed['labels'] = [a for a in committed['labels'] if not a.get('link')]
+        committed['labels'] = [a for a in committed['labels'] if not leads_away(a)]
     ids, signs = {a['id'] for a in committed['labels']}, signs_of(m)
     numbers = {f'sign.{i}.number': i for i in signs}
     shown, labels, strange = {}, [], 0
@@ -266,7 +271,7 @@ def ships(atlas, m):
 def drawn_part(m, data):
     """[left, top, right, bottom] of what a map shows: its floor, the names and the exits, in map units."""
     if m.floor().is_empty:
-        raise Stop(f'{m.key}: its map.svg has no floor')
+        raise Stop(f'{m.key}: its map.svg has neither floor nor water')
     left, top, right, bottom = m.floor().bounds
     places = [(p['x'], p['y']) for p in [*data['exits'], *(line for a in data['labels'] for line in a['lines'])]]
     xs, ys = zip((left, top), (right, bottom), *places)
@@ -334,10 +339,10 @@ def build(atlas, folder):
         named = first if atlas.is_copy(m) else home if ship not in (None, m.zone) and home.zone == ship else m
         # zone.json gives the only map of a zone the zone's name, and that one the launcher knows
         own = named.entry['name'] if named.entry['name'] != atlas.zones[named.zone]['name'] else None
-        line = title_line(home)
-        numbers[m.key] = int(said[1]) if (said := NUMBER.match(line)) else None
+        line = line_by_hand(home) or ''
+        numbers[m.key] = number_of(m, home)
         frame = atlas.frame_on(m)
-        zone['maps'][m.id] = {'file': name, 'name': own or (None if numbers[m.key] else line or None), 'scale': frame.scale, 'off_x': frame.off_x, 'off_y': frame.off_y,
+        zone['maps'][m.id] = {'file': name, 'name': own or (None if NUMBER.match(line) else line or None), 'scale': frame.scale, 'off_x': frame.off_x, 'off_y': frame.off_y,
                               'box': drawn_part(home, data), **({'route': True} if route(atlas.repo, name) else {})}
     if not drawn:
         raise Stop('no composed map, so no pack')
@@ -382,16 +387,26 @@ def names(atlas, drawn):
     return {z: n for z, n in found.items() if n}
 
 
-def title_line(m):
-    """The second line of the title on the finished map, such as "Map #4". Empty when it has none."""
+def line_by_hand(m):
+    """The second line that an editor gave the title on the finished map, None when that is not by hand."""
     if not os.path.exists(os.path.join(m.folder, 'title.json')):
-        return ''
-    title = m.read('title.json')
-    return {**(title.get('generated') or {}), **(title.get('by_hand') or {})}.get('line') or ''
+        return None
+    return (m.read('title.json').get('by_hand') or {}).get('line')
+
+
+def number_of(m, home):
+    """The number that players know a map by, None without one: that of its own zone, which has other numbers than the zone of a shared drawing.
+    zone.json has it, and compose takes it from there too: `generated` in title.json is only what the title's place was found for."""
+    line = line_by_hand(home)
+    if line is not None and (home.zone == m.zone or not NUMBER.match(line)):
+        return int(said[1]) if (said := NUMBER.match(line)) else None
+    if m.entry.get('part_of'):            # a piece of that map, on the same picture
+        return home.entry.get('visual_id')
+    return m.entry.get('visual_id') or (home.entry.get('visual_id') if home.zone == m.zone else None)
 
 
 def add_numbers(atlas, zone, maps, numbers):
-    """Gives each map without a name the number in its title. One whose title has none gets the next number that is free in the zone,
+    """Gives each map without a name the number that players know it by, see number_of. One that has none gets the next number that is free in the zone,
     as the game's own number could be that of another map. The only map of a zone needs none."""
     if len({about['file'] for about in maps.values()}) == 1:
         return
@@ -402,10 +417,10 @@ def add_numbers(atlas, zone, maps, numbers):
         number = numbers[f'{zone}/{i}']
         if not number:
             # Two that show the same drawing are one map
-            number = next((other['number'] for other in maps.values() if other['file'] == about['file'] and 'number' in other), None)
+            number = next((n for j, other in maps.items() if other['file'] == about['file'] and (n := other.get('number') or numbers[f'{zone}/{j}'])), None)
         if not number:
             number = last = last + 1
-            atlas.notes['maps with a number that their title does not say'].append(f'{zone}/{i}: Map {number}')
+            atlas.notes['maps with a number that zone.json does not say'].append(f'{zone}/{i}: Map {number}')
         about['number'] = number
     said = [(a['file'], a['number']) for a in maps.values() if 'number' in a]
     if twice := sorted({n for file, n in said if any(n == other and file != its for its, other in said)}):

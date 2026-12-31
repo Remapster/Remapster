@@ -1,0 +1,122 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14f6dabb91f572770efd6f59a48e6b0204714cf3",
+    "walkable.geojson": "4e8ae3bfaa0a3be9e43c297cb59fc4cfab7dcde1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "open-middle",
+   "text": "The white middle of the texture map is floor. The walkable data has one unbroken floor there at 30.35 yalm, 0.2 under the stone ring at 30.55, and says players reach it; the game's geometry has nothing drawn on it, only the open shaft below. Draw the whole circle as one floor, with no hole and no wall round the middle. The cover counts it as bare (24455 of 44638 square map units).",
+   "applies_to": {
+    "box": [
+     159,
+     159,
+     353,
+     353
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "inner-edge-lines",
+   "text": "The wall lines round the inside of the stone ring (16 recesses at 28.5 yalm between 16 brackets) are no walls: the walkable floor at 30.35 runs over them. They do not stop anyone. Take them out as walls; whether the ring's inner edge is worth a faint line is for the cartographer and the reviewer.",
+   "applies_to": {
+    "box": [
+     157,
+     157,
+     355,
+     355
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim",
+   "text": "The outer rim is a drop into nothing, with 16 column bases (31.75 yalm, about 1.2 over the floor) standing on it. The bases stop people. The low slabs behind them (30.75) are no floor the data lets anyone reach, though those beside the two short ways are only 0.25 over them.",
+   "applies_to": {
+    "box": [
+     118,
+     103,
+     394,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-exits",
+   "text": "The data has no exit or passage. The short ways north and south end at a broken edge over the drop, so the wall line closes both ends.",
+   "applies_to": {
+    "box": [
+     234,
+     103,
+     278,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "There is no game map to compare with. Removed: the columns and the broken ring on them (over the floor; nobody gets up there, the tops at 39 to 45 yalm are in the cover's list of floor no picture shows), the black disc round the arena, and the broken rings in the shaft below. The column bases stay.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14f6dabb91f572770efd6f59a48e6b0204714cf3",
+    "walkable.geojson": "4e8ae3bfaa0a3be9e43c297cb59fc4cfab7dcde1"
+   },
+   "outputs": {
+    "trim.json": "2f9e5f39b5f3a0201ea468cbceec3545b3a4f99a"
+   }
+  }
+ ]
+}

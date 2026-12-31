@@ -1,0 +1,193 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (cave 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ac4d46d2486534e38ebf3151e451f03bb3e78c14",
+    "frame.json": "6ec3055039385428323dc9f11cdfd9432d1817ff",
+    "walkable.geojson": "d002bb02c5d245822a7c1d44e103cfa5463fdd52"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-pools",
+   "text": "The bright orange is lava: a flat sheet 4 yalm under each chamber floor. It is real only where the floor has a hole: in H-7 a large pool at (252, 222) with a rock in its middle and two small ones at (244, 208) and (251, 209); in the south chamber a large one at (231, 305) with a rock and two small ones at (245, 297) and (244, 304). The orange squares outside the chamber walls are the same sheet running on under the rock: not part of the map. Nobody walks on the lava. The two thin slits at (240, 222) and (231, 293) are gaps between floor pieces, not pools.",
+   "applies_to": {
+    "box": [
+     214,
+     193,
+     260,
+     313
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "false-straight-lines",
+   "text": "The straight wall lines across the chambers and tunnel mouths (x 236 and 260, y 193 in the north; y 289 and 313, x 260 in the south) follow the edges of the lava sheet under the floor. No wall stands there; cut them. At x 260, y 301 there is a real door wall as well, see door-wall.",
+   "applies_to": {
+    "box": [
+     214,
+     190,
+     262,
+     316
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-wall",
+   "text": "A masonry wall with a double stone door closes the tunnel from side to side at (260, 301). The cut takes its upper part, so the picture hardly shows it. Draw the wall with an opening as wide as the door (6 yalm, about 14 px).",
+   "applies_to": {
+    "box": [
+     258,
+     296,
+     263,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "step-I7",
+   "text": "At x 299 a rock face of about 4 yalm crosses the east tunnel. The tunnel goes on above it, then down to an open end at (320, 241), where the data stops and has no exit. The data finds no way for people onto the upper part; from above one could drop down the face. The trim shows it so that it can be drawn as a part nobody reaches (F-03). The wall preview has no lines for it: take them from the texture and height maps.",
+   "applies_to": {
+    "box": [
+     296,
+     218,
+     325,
+     242
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "step-G8",
+   "text": "Rock face of about 4.5 yalm across the tunnel, high side north, seen in 3D: people can drop south, and the data shows no way back up. The wall preview draws a pointed corner out to (211, 251) here; the true edge is the round bay in the texture.",
+   "applies_to": {
+    "box": [
+     213,
+     246,
+     229,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-ways",
+   "text": "Exits at (224, 167) north and (224, 363) south. Past each the trim shows a short piece of the tunnel (to y 154 and y 372) for the way past the exit; its straight end is our cut, not a wall. The tunnels go on from there in the data and are removed on purpose.",
+   "applies_to": {
+    "box": [
+     205,
+     150,
+     240,
+     376
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-east-end",
+   "text": "The south-east tunnel is reached floor and stops at x 308 where the data ends. The data has no exit there. The picture's straight end is the end of the data, not a cut.",
+   "applies_to": {
+    "box": [
+     296,
+     320,
+     309,
+     333
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars-and-frames",
+   "text": "Carved pillars stand in the chambers, among them a pair before the north tunnel and a pair before the door. Frames of posts with a bar overhead stand in the tunnels, at (236, 181) and (236, 349) and above the step in G-8. The cut takes their upper parts, so the picture shows at most their feet. People walk between the posts.",
+   "applies_to": {
+    "box": [
+     214,
+     176,
+     325,
+     353
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "There is no game map to compare with. Removed: the rock ceiling everywhere, the upper parts of walls, pillars, frames and the door, and the tunnels further on past the two exits.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ac4d46d2486534e38ebf3151e451f03bb3e78c14",
+    "frame.json": "6ec3055039385428323dc9f11cdfd9432d1817ff",
+    "walkable.geojson": "d002bb02c5d245822a7c1d44e103cfa5463fdd52"
+   },
+   "outputs": {
+    "trim.json": "7b221039e1aff86d36b269581012763add435db8"
+   }
+  }
+ ]
+}

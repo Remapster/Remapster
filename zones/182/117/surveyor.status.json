@@ -1,0 +1,200 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "218739143ac969e69579fcc6abe74a94a9446253",
+    "frame.json": "4bce3b1f34318a9a98e7bc2f716f8a21d4ab0217",
+    "walkable.geojson": "d01a5cbd9c593f376d5f6f17d1a8df9ab341f7ed"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-openings",
+   "text": "The data has no exits here. The hall behind the door ends in a solid wall at the north. The west, east and south ways of the lower court break off in the air: close each with a line along the broken edge.",
+   "applies_to": {
+    "box": [
+     198,
+     184,
+     312,
+     378
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-521",
+   "text": "Door _521 stands in the gate between the terrace and the north hall: leave an opening as wide as the door. The wall preview has a stray line across it. The data lets people through with every door open; whether the door ever opens in the game is not known.",
+   "applies_to": {
+    "box": [
+     249,
+     223,
+     261,
+     242
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "parapets",
+   "text": "A low parapet runs along the terrace, the stairway and the lower court. People walk only inside it. Its top and the rough rock outside it show in the texture, and the data counts part of them as reached floor; in the 3D views they are only the wall and its outer face. The preview draws both edges in places, and lines across the head and foot of the stairway: the way there is open.",
+   "applies_to": {
+    "box": [
+     198,
+     240,
+     312,
+     378
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sandy-corners",
+   "text": "Two corners of the lower court are broken away and covered with sand: natural ground, with no parapet at the outer edge. The trim removes five bushes (west 231-236,344-353 and 222-231,341-347; east 273-280,340-347) because reached floor lies under them, and the crowns of the trees there.",
+   "applies_to": {
+    "box": [
+     219,
+     336,
+     291,
+     357
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "Four free pillars that people walk round, cut 3 yalms over the floor, so that only their feet show: two on the terrace near 244,252 and 266,252, two in the lower court near 239,337 and 271,337.",
+   "applies_to": {
+    "box": [
+     236,
+     249,
+     274,
+     340
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "far-below",
+   "text": "Not part of this arena, though the pictures show it: the stair pieces at the west and east edge (174-189 and 320-335, 315-327), the walkway in the south (from 235,378) and the wooded rock at 326,357. They lie about 15 to 85 yalms under the court with no way to them; seen with the whole zone, the stairs and the walkway go on into other places. Draw none of them.",
+   "applies_to": {
+    "box": [
+     174,
+     314,
+     346,
+     391
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "long-walls",
+   "text": "The two long walls at v 229 and v 241 are the high facade beside the gate. They run on past the terrace on both sides with no floor along them there.",
+   "applies_to": {
+    "box": [
+     174,
+     226,
+     336,
+     243
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "There is no game map to compare with. The trim removes: the floating rock and a boulder high over the terrace (253-305,240-282 and 241-248,247-253), the roof of the north hall and gate, everything else more than 3 yalms over the floor, such as pillar tops, arches and tree crowns, the two hollow towers at 195,203 and 315,203, small floating rocks east of the terrace, and the five bushes. No floor people reach is lost.",
+   "applies_to": {
+    "box": [
+     174,
+     184,
+     346,
+     391
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "planes-below",
+   "text": "The cover lists large floors at -22.3 and -32.3 yalms that nobody reaches. At the points probed no surface is drawn at those heights: they are flat planes in the data under the arena, not a cave or a room. They have no trim.",
+   "applies_to": {
+    "box": [
+     174,
+     240,
+     336,
+     402
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "218739143ac969e69579fcc6abe74a94a9446253",
+    "frame.json": "4bce3b1f34318a9a98e7bc2f716f8a21d4ab0217",
+    "walkable.geojson": "d01a5cbd9c593f376d5f6f17d1a8df9ab341f7ed"
+   },
+   "outputs": {
+    "trim.json": "9fed8dd81eed3efe353b1a01a762862c48f03623"
+   }
+  }
+ ]
+}

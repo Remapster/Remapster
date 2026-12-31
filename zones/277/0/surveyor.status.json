@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (tower 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a09917f173f1962a4004079ceab691eaa843d1b9",
+    "frame.json": "9e2ae7ab101e28ef58077d971fd2881326d9c178",
+    "walkable.geojson": "bd57191854c2bd192784fbd852ed8617228a003f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pit-round-chamber",
+   "text": "Beside the central platform and its footbridge there is a deep pit: the drawn ground lies about 3 to 28 yalms under the platform (at -40.3), as far down as -69. The floor data has a flat surface at -40.7 across it that nobody reaches; it is no platform to draw as floor. The brief calls four hollows here deep water (I-9, I-7, G-7, G-9). No picture or 3D view shows any water, so look at that with care: I could not settle whether it is water or a pit.",
+   "applies_to": {
+    "box": [
+     230,
+     219,
+     290,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-leaves-removed",
+   "text": "The two leaves of the door _7p1 are removed (0:778, 0:779). The way from the entrance hall to the ramps is open here. The wall lines still have one line across it near x 154, and two short ones along the way just west of it: leave the way open, as wide as the door (10 yalm).",
+   "applies_to": {
+    "box": [
+     146,
+     246,
+     160,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-entrance",
+   "text": "The pointed platform at the west end is the mesh me1_elv01 and the brief's door _7p0, 16 by 12 yalm: by its name a lift, probably the way to Ra'Kaznar Inner Court. Its low rim stands up to 4 yalms over its floor and is no floor people walk on. The line across its east side near x 138 is the edge of the platform, level with the hall floor: people walk over it.",
+   "applies_to": {
+    "box": [
+     112,
+     236,
+     143,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shell-in-the-west",
+   "text": "The large dark cross with red bands west of the hall, and the dark ground under the ramps, are the shell of the tower far below. This map has no floor there. Leave out their lines, also those round the white diamond.",
+   "applies_to": {
+    "box": [
+     0,
+     150,
+     144,
+     360
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-ledges",
+   "text": "The trim cuts away two slopes beside the middle way, at -28.3 to -24.4, about 10 yalms higher than its floor. They are parts of the vault and nobody reaches them. The two slabs at 28.2 beside the hall, about 1.8 yalms under its floor, still show and are out of reach too.",
+   "applies_to": {
+    "box": [
+     134,
+     226,
+     314,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a09917f173f1962a4004079ceab691eaa843d1b9",
+    "frame.json": "9e2ae7ab101e28ef58077d971fd2881326d9c178",
+    "walkable.geojson": "bd57191854c2bd192784fbd852ed8617228a003f"
+   },
+   "outputs": {
+    "trim.json": "0b9ca425321fa976654f67460c09c7b080849b3a"
+   }
+  }
+ ]
+}

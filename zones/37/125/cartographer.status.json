@@ -1,0 +1,233 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c01bf22f61d7207d95ad53d9655b82a690a7ffef",
+    "features.geojson": "121c576fc3d537d23d5442163c76bd54f683d4c8",
+    "frame.json": "202e1a23b9653a924e4ceb2542eb29bbb7fca58a",
+    "trim.json": "675d139ca138170bca835a4e55c0318784b9fc9d",
+    "walkable.geojson": "5fa26a958693aa9318cb115e0b61e56a3eb07664"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exit",
+   "text": "The data has no exit on this map, so the whole floor is one island and no wall opens to the outside. People only arrive, at the east portal (1122,1591).",
+   "applies_to": {
+    "box": [
+     640,
+     400,
+     1408,
+     1645
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-doors",
+   "text": "Doors that never open stand in shallow niches along the corridors and halls, 7 px (1.5 yalm) deep. The niches are left out and the wall runs straight. The west and east ends of the south corridor (x 832 and 1216) are such doors too, drawn as walls.",
+   "applies_to": {
+    "box": [
+     832,
+     700,
+     1216,
+     1450
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "doorways",
+   "text": "Doorways between halls are 24 px wide, the width of the collision walls at the necks; the visible arches look narrower, about 16 px. The two doors at y 1472 are 28 px wide: the west one is door _11p, 27.6 px in the data, and the east one, which has no door in the data, was given the same width because it has the same shape.",
+   "applies_to": {
+    "box": [
+     717,
+     700,
+     1331,
+     1476
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "portals",
+   "text": "Both portals: the walkway between the two rails and the disc in the ring are floor (level 1, unseen plate in the data). The dark shaft round them is one pit (data-pit), closed along the walkway. The ring and its three struts are left to the decorator; the struts cross the pit but nobody walks them. The gaps between the six slanted plates round the shaft are closed to one hexagon. Door _j1e is the point in the middle of the west disc and has no wall.",
+   "applies_to": {
+    "box": [
+     872,
+     1518,
+     1176,
+     1640
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramps",
+   "text": "Ledges end in the open where a ramp comes level with the floor. Ramps without steps: both sides of the north hall, two in each corner hall, four in each square hall round its middle platform, and one from each cross hall up to the great hall or the square halls. None has steps in the pictures.",
+   "applies_to": {
+    "box": [
+     650,
+     590,
+     1398,
+     1350
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "square-halls",
+   "text": "The two square halls are not mirror images: the east one repeats the west one 192 px further east, as in the height map.",
+   "applies_to": {
+    "box": [
+     842,
+     1088,
+     1206,
+     1280
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "under-balconies",
+   "text": "Dashed lines: the wall that stands back under the west and east balconies, and under the four upper corners of the square halls, where the low floor runs on about 10 px.",
+   "applies_to": {
+    "box": [
+     698,
+     954,
+     1350,
+     1222
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-hall-floor",
+   "text": "The middle of the north hall is a floor 1 yalm lower, with a ledge on each side and a ramp at each corner. There is no game map to say if so low a step should have a line; it is drawn because people cannot walk up it.",
+   "applies_to": {
+    "box": [
+     966,
+     454,
+     1082,
+     570
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-rooms",
+   "text": "The four small stepped rooms open only to the room between them. Towards the west and east halls they have windows over a sill of 1 yalm, not ways.",
+   "applies_to": {
+    "box": [
+     763,
+     900,
+     1285,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "marker-off-map",
+   "text": "The marker map_to_a at (1122,1850) lies about 210 px south of the last floor. It was set by hand; no floor was drawn for it.",
+   "applies_to": {
+    "box": [
+     1100,
+     1830,
+     1144,
+     1870
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c01bf22f61d7207d95ad53d9655b82a690a7ffef",
+    "features.geojson": "121c576fc3d537d23d5442163c76bd54f683d4c8",
+    "frame.json": "202e1a23b9653a924e4ceb2542eb29bbb7fca58a",
+    "trim.json": "675d139ca138170bca835a4e55c0318784b9fc9d",
+    "walkable.geojson": "5fa26a958693aa9318cb115e0b61e56a3eb07664"
+   },
+   "outputs": {
+    "drawing.svg": "52f8ab4879075061381b99a65d2a841295224d12"
+   }
+  }
+ ]
+}

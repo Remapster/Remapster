@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "052c4adcd2285748211bc8337eaca9eb52c6921b",
+    "features.geojson": "26294be355bb3d2a960ffb4d49d2ad95e2c2ad83",
+    "frame.json": "7fe4461c2f0909d097f9d123673bf3339c210aab",
+    "trim.json": "ace92f02815951229bfc78bed5c951f6c41576a9",
+    "walkable.geojson": "0d7e922e9b48597ee84cff5ca54a5c9a924ec826"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-opening",
+   "text": "The outline is closed on purpose. The one exit in the brief is the Veridical Conflux on the floor at (986,1499), with no opening in the wall (T-06). The whole map is one connected floor.",
+   "applies_to": {
+    "box": [
+     640,
+     590,
+     1420,
+     1626
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "halls-left-out",
+   "text": "Five halls nobody can reach (H-5, K-6, E-8, F-11, J-10), the loose piece at G-13 and the floating islands are left out: the floor data has no floor there (F-04), and T-06 invents nothing round an arena. F-03 would draw the halls with paler lines. An editor may decide otherwise.",
+   "applies_to": {
+    "box": [
+     460,
+     560,
+     1460,
+     1660
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "parapets",
+   "text": "The line runs along the inner side of the low parapet all round. The floor data at F-8/F-9 and H-8 also has the top of the parapet as floor; that strip is left out on purpose.",
+   "applies_to": {
+    "box": [
+     760,
+     960,
+     1048,
+     1160
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-edges",
+   "text": "The hall has broken away here, at E-6 and at I-9: no parapet, only a fall. The uneven line is meant. The bare earth beside it, and two small patches in the hall at I-8, are plain laid floor: tried in the natural colour, they read as hollows.",
+   "applies_to": {
+    "box": [
+     640,
+     672,
+     1192,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-ends",
+   "text": "Four walkways end broken off in the air, at H-7, K-5, I-12 and G-13. No exit or passage is there, so a line closes each (E-01): no arrow and no exit label.",
+   "applies_to": {
+    "box": [
+     890,
+     590,
+     1420,
+     1626
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs lie on the walkways F-7, G-10, H-10 and I-7, and at the broken ends at H-7, K-5 and G-13, as the texture map shows. They are plain floor in the drawing.",
+   "applies_to": {
+    "box": [
+     766,
+     590,
+     1420,
+     1626
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "Single pillars stand at (976,1440) and (1104,1056), each under 9 square yalms, so no wall (W-08). A pair of pillars with an arch stands at each mouth between hall and walkway; they narrow it by about 1 yalm a side, which is left out (W-07). The ways are open.",
+   "applies_to": {
+    "box": [
+     766,
+     590,
+     1320,
+     1525
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "052c4adcd2285748211bc8337eaca9eb52c6921b",
+    "features.geojson": "26294be355bb3d2a960ffb4d49d2ad95e2c2ad83",
+    "frame.json": "7fe4461c2f0909d097f9d123673bf3339c210aab",
+    "trim.json": "ace92f02815951229bfc78bed5c951f6c41576a9",
+    "walkable.geojson": "0d7e922e9b48597ee84cff5ca54a5c9a924ec826"
+   },
+   "outputs": {
+    "drawing.svg": "ba7ca0862ee84596a0a86be48203bbea5740d246"
+   }
+  }
+ ]
+}

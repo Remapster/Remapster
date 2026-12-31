@@ -1,0 +1,69 @@
+{
+ "format": "remapster-findings/2",
+ "map": "182/117",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:46Z",
+   "reviewed": {
+    "decor.svg": "c68311f8f89a3d40b5b0fc3a7db4c130589ca2b5",
+    "drawing.svg": "4c46ccd891c061d33b2426b14c05ebbd49521dcb",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f3209e1a0603a0c2e53f914dbf5191951e188a3c"
+   },
+   "coverage": {
+    "H-6": "the north hall: straight built walls on the edge of the floor data, closed at the north end as the data has it; clean",
+    "H-7": "hall and gate: the wall is open at door _521, the jambs join; the low ribs are rightly left out (W-07)",
+    "G-8": "terrace, west half: the rim follows the inner face of the parapet, the two bumps are the carved pillars' feet; walls join",
+    "H-8": "terrace: gate and stair head open, two pillars and four braziers at their places; brazier-3 and brazier-4 nearly touch the rim",
+    "I-8": "terrace, east half: mirrors the west, rim on the inner face of the parapet, closed; clean",
+    "H-9": "stairway: both sides on the parapet's inner face, stairs where the texture has them, shade falls with the height; clean",
+    "F-10": "the west way breaks off in the air; closed along the broken edge with its stairs, right by E-01",
+    "G-10": "court, north-west: parapet line straight and joined; the tree stands on the sand as in the 3D view",
+    "H-10": "foot of the stairway opens onto the court at full width; braziers at their places; clean",
+    "G-11": "sand corner with an uneven edge, two bushes, pillar on its foot; edge follows the data; clean",
+    "H-11": "court, south side: the south way opens at full width, corners join; clean",
+    "I-10": "court, north-east: parapet line joined, tree clear of the wall; clean",
+    "J-10": "the east way breaks off in the air; closed along the broken edge, stairs drawn, right by E-01",
+    "I-11": "east sand corner: uneven edge as in the data, both trees stand on the sand; the low bushes left out for room, fine",
+    "H-12": "the south way breaks off in the air; closed along the broken edge with its stairs, right by E-01"
+   },
+   "summary": "A small closed arena, drawn cleanly: hall, terrace, stairway and court follow the floor data, every way between them is open and the rim is closed. Only a blemish at two braziers. Whether door _521 ever opens is a question for the editors."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-8/b4",
+   "box": [
+    996,
+    1054,
+    1044,
+    1067
+   ],
+   "ids": [
+    "brazier-3",
+    "brazier-4"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two braziers nearly touch the terrace rim",
+   "text": "brazier-3 and brazier-4 end at about y 1063, and the rim's line begins at about y 1063.5, so at normal size ring and wall run together. In the texture they stand free of the parapet, at about y 1060. A px or two farther north, or a slightly smaller ring, leaves light between ring and wall. brazier-1, 2, 5 and 6 are fine.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

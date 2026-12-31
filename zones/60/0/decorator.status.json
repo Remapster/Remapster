@@ -1,0 +1,171 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cf47d0a1451b2a173cab89b6c9508707b5c813ac",
+    "edges.geojson": "5e86cfd1d3501a70d5f0b4d8270764f929aca8a9",
+    "features.geojson": "eb0e55ccf46a8c0f1cd294e74d971fdf85c57fac",
+    "frame.json": "e9ece7021b9aa8a40de646e8463488d3a8523d82",
+    "trim.json": "ac715e9a44efeeab5e74d31d1eca7da5786eb70e",
+    "walkable.geojson": "cbdedfd45e506118e2f1ecdf906df5965ba59ab7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f3350e89973c9196a504c2963aa378488dce4525",
+    "edges.geojson": "5e86cfd1d3501a70d5f0b4d8270764f929aca8a9",
+    "features.geojson": "eb0e55ccf46a8c0f1cd294e74d971fdf85c57fac",
+    "frame.json": "e9ece7021b9aa8a40de646e8463488d3a8523d82",
+    "trim.json": "ac715e9a44efeeab5e74d31d1eca7da5786eb70e",
+    "walkable.geojson": "cbdedfd45e506118e2f1ecdf906df5965ba59ab7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: there is no game map, no exit, and neither the brief nor the data names a part of the ship. The group names in the drawing are not names from the game.",
+   "applies_to": {
+    "box": [
+     884,
+     420,
+     1164,
+     1640
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bowsprit-over-bow",
+   "text": "The bowsprit runs over the bow wall at y 663 on purpose: it is a spar above it, from its foot on the bow platform (y 763) up to y 421. The trims cut it away; mg view shows it.",
+   "applies_to": {
+    "box": [
+     1016,
+     420,
+     1032,
+     765
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "main-mast-place",
+   "text": "The main mast stands at about (1024, 1157), where the deckhouse meets the stern wall, and not in the middle of the deckhouse. Measured in side views, to within a few px.",
+   "applies_to": {
+    "box": [
+     1012,
+     1145,
+     1036,
+     1169
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrows",
+   "text": "No red arrows. The drops of stops.geojson are the ends of the broken gallery; stairs in the same hall lead back up (E-09). At the drop the brief lists at (1130, 1118) the bulwark, 2 yalms high, stands between two decks of the same height.",
+   "applies_to": {
+    "box": [
+     957,
+     1110,
+     1140,
+     1363
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-water",
+   "text": "No water is drawn: the data has none round the ship, and T-06 invents nothing round an arena.",
+   "applies_to": {
+    "box": [
+     884,
+     420,
+     1164,
+     1640
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cf47d0a1451b2a173cab89b6c9508707b5c813ac",
+    "edges.geojson": "5e86cfd1d3501a70d5f0b4d8270764f929aca8a9",
+    "features.geojson": "eb0e55ccf46a8c0f1cd294e74d971fdf85c57fac",
+    "frame.json": "e9ece7021b9aa8a40de646e8463488d3a8523d82",
+    "trim.json": "ac715e9a44efeeab5e74d31d1eca7da5786eb70e",
+    "walkable.geojson": "cbdedfd45e506118e2f1ecdf906df5965ba59ab7"
+   },
+   "outputs": {
+    "decor.svg": "b0cbd5d3d0dae5be8ec7c0889cbd626fb756255c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f3350e89973c9196a504c2963aa378488dce4525",
+    "edges.geojson": "5e86cfd1d3501a70d5f0b4d8270764f929aca8a9",
+    "features.geojson": "eb0e55ccf46a8c0f1cd294e74d971fdf85c57fac",
+    "frame.json": "e9ece7021b9aa8a40de646e8463488d3a8523d82",
+    "trim.json": "ac715e9a44efeeab5e74d31d1eca7da5786eb70e",
+    "walkable.geojson": "cbdedfd45e506118e2f1ecdf906df5965ba59ab7"
+   },
+   "outputs": {
+    "decor.svg": "d05e6da35accd20d735ce22a0fd9bc7a354dbb7f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

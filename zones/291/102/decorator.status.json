@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "b684a2a262daf7cee607cbf461ce195f765f0f5c",
+    "edges.geojson": "82479b89163be4456ac7b71da010c50f911b6093",
+    "features.geojson": "7cb040936d6023bab9d71b26304892938e7e3874",
+    "frame.json": "3420c946723435be9f7ac5f1f9b1a31241971ba4",
+    "trim.json": "fba859a3fb747efc9a7ca21b39c9f9046b357f52",
+    "walkable.geojson": "717795b69db499c2eb252323d797a311531471ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "slab-on-its-ledge",
+   "text": "The fill of slab-carved meets the wall ledge-1 on purpose: the south and east sides of the carved slab are that ledge. decor-check names it; it is no mistake.",
+   "applies_to": {
+    "box": [
+     552,
+     600,
+     620,
+     668
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wood-is-a-belt",
+   "text": "The bamboo is drawn as a closed belt round the whole rim, as wood-round-the-arena asks. In the 3D view it stands on over the hillside, nearly to the edge of the map; the outer edge of the belt is chosen, not measured, and leaves paper for title and compass.",
+   "applies_to": {
+    "feature": "wood-bamboo-rim"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-names",
+   "text": "The map has no labels on purpose: there is no game map, no exit and no named place in the data. The portal eschan_portal_7 is a marker and has no name on the map (N-02).",
+   "applies_to": {
+    "feature": "marker.hand.eschan_portal_7.0"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "b684a2a262daf7cee607cbf461ce195f765f0f5c",
+    "edges.geojson": "82479b89163be4456ac7b71da010c50f911b6093",
+    "features.geojson": "7cb040936d6023bab9d71b26304892938e7e3874",
+    "frame.json": "3420c946723435be9f7ac5f1f9b1a31241971ba4",
+    "trim.json": "fba859a3fb747efc9a7ca21b39c9f9046b357f52",
+    "walkable.geojson": "717795b69db499c2eb252323d797a311531471ea"
+   },
+   "outputs": {
+    "decor.svg": "39e17feead8477ebe6628adeced5f3bad37d0b63",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

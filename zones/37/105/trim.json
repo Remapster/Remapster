@@ -1,0 +1,640 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the two halls, their side rooms, the corridors south and the round platforms with their ramps in the two towers",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "h": [
+      -82.5,
+      -70
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "ceilings, vaults, leaning walls and gate tops over the floor of the halls"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1006",
+      "0:1007",
+      "0:1008",
+      "0:1035",
+      "0:1036",
+      "0:1037"
+     ],
+     "why": "the upper halves of the dark pylons (si_wp_sn01) round both platforms: they hide the platforms' edge, and both towers then look the same"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      284,
+      300,
+      308,
+      322
+     ],
+     "h": [
+      -73,
+      -72
+     ],
+     "why": "tips of the three dark pylons round the east platform (si_wp_sn01), ornaments over 4 yalm above it"
+    }
+   ]
+  },
+  {
+   "name": "shafts",
+   "why": "the open shaft of the two towers, under the platforms and ramps: ground plane at -84 in the west, -100 in the east",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      210.8,
+      293,
+      221.2,
+      297
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      208.4,
+      296,
+      223.6,
+      321.9
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      205.7,
+      298.2,
+      226.3,
+      316.6
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      204.9,
+      300,
+      227.1,
+      303.5
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      202.6,
+      303.4,
+      229.4,
+      310.6
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      201.3,
+      305.4,
+      230.7,
+      308.9
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      204.4,
+      310.4,
+      227.6,
+      313.2
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      207,
+      316,
+      225,
+      319.4
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      210,
+      321,
+      214.5,
+      323
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      217.5,
+      321,
+      222,
+      323
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      290.8,
+      293,
+      301.2,
+      297
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      288.4,
+      296,
+      303.6,
+      321.9
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      285.7,
+      298.2,
+      306.3,
+      316.6
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      284.9,
+      300,
+      307.1,
+      303.5
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      282.6,
+      303.4,
+      309.4,
+      310.6
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      281.3,
+      305.4,
+      310.7,
+      308.9
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      284.4,
+      310.4,
+      307.6,
+      313.2
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      287,
+      316,
+      305,
+      319.4
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      290,
+      321,
+      294.5,
+      323
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      297.5,
+      321,
+      302,
+      323
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -82,
+     "why": "the halls, platforms and ramps above the west shaft's ground at -84"
+    },
+    {
+     "op": "cut",
+     "h": -98,
+     "box": [
+      272,
+      260,
+      320,
+      332
+     ],
+     "why": "the storey of another map in the east tower, above the shaft's ground at -100"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200.5,
+      293,
+      204.3,
+      302.5
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ],
+     "why": "west tower, north-west corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      227.7,
+      293,
+      231.5,
+      302.5
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ],
+     "why": "west tower, north-east corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      204.3,
+      293,
+      207.6,
+      297
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ],
+     "why": "west tower, north-west corner, inner part: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224.4,
+      293,
+      227.7,
+      297
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ],
+     "why": "west tower, north-east corner, inner part: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200.5,
+      318.5,
+      208.0,
+      323.5
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ],
+     "why": "west tower, south-west corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224.0,
+      318.5,
+      231.5,
+      323.5
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ],
+     "why": "west tower, south-east corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200.5,
+      310.5,
+      202.8,
+      318.5
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ],
+     "why": "west tower, west side, by the pillar: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      229.2,
+      310.5,
+      231.5,
+      318.5
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ],
+     "why": "west tower, east side, by the pillar: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280.5,
+      293,
+      284.3,
+      302.5
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ],
+     "why": "east tower, north-west corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      307.7,
+      293,
+      311.5,
+      302.5
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ],
+     "why": "east tower, north-east corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      284.3,
+      293,
+      287.6,
+      297
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ],
+     "why": "east tower, north-west corner, inner part: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      304.4,
+      293,
+      307.7,
+      297
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ],
+     "why": "east tower, north-east corner, inner part: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280.5,
+      318.5,
+      288.0,
+      323.5
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ],
+     "why": "east tower, south-west corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      304.0,
+      318.5,
+      311.5,
+      323.5
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ],
+     "why": "east tower, south-east corner: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280.5,
+      310.5,
+      282.8,
+      318.5
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ],
+     "why": "east tower, west side, by the pillar: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      309.2,
+      310.5,
+      311.5,
+      318.5
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ],
+     "why": "east tower, east side, by the pillar: the data's square ground plane runs on behind the drawn shaft wall, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      207.6,
+      293,
+      210,
+      295
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ],
+     "why": "west tower, north-west corner, last step along the slanting shaft wall: the data's square ground plane runs on behind it, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222,
+      293,
+      224.4,
+      295
+     ],
+     "h": [
+      -84.5,
+      -83.5
+     ],
+     "why": "west tower, north-east corner, last step along the slanting shaft wall: the data's square ground plane runs on behind it, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      287.6,
+      293,
+      290,
+      295
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ],
+     "why": "east tower, north-west corner, last step along the slanting shaft wall: the data's square ground plane runs on behind it, inside the masonry; nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      302,
+      293,
+      304.4,
+      295
+     ],
+     "h": [
+      -100.5,
+      -99.5
+     ],
+     "why": "east tower, north-east corner, last step along the slanting shaft wall: the data's square ground plane runs on behind it, inside the masonry; nothing is drawn there"
+    }
+   ]
+  }
+ ]
+}

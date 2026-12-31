@@ -1,0 +1,7 @@
+{"format":"remapster-trim/2","trims":[
+{"name":"arena","why":"the whole map: the arena, its two corridors and the round platforms at their ends",
+ "target":[{"source":"main"}],
+ "ops":[{"op":"cut","above":3,"why":"ceilings over the arena, the corridors and the round chambers"},
+ {"op":"notfloor","box":[200,314,232,346],"h":[-84.3,-83.7],"why":"west chamber: an undrawn square plane at -84 under the platform; it runs on behind the chamber's walls, and the ground drawn there is a dark funnel 7 yalm deeper"},
+ {"op":"notfloor","box":[280,314,312,346],"h":[-100.3,-99.7],"why":"east chamber: the same undrawn square plane, at -100, under the platform and the storey below"},
+ {"op":"notfloor","box":[284,323,308,343],"h":[-72.7,-72.2],"why":"east chamber: the tips of the three dark blade ornaments (si_wp_sn01) on the platform's rim, under 3 square yalms each, 5 yalm over it"}]}]}

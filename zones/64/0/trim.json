@@ -1,0 +1,149 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the two chambers, their lava pools and the tunnels, all on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      180,
+      168,
+      299.5,
+      361
+     ],
+     "why": "the rock ceiling over the chambers and tunnels"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      299.5,
+      250,
+      330,
+      361
+     ],
+     "why": "the rock ceiling over the end of the south-east tunnel"
+    },
+    {
+     "op": "cut",
+     "h": 12.5,
+     "box": [
+      299.5,
+      215,
+      313,
+      250
+     ],
+     "why": "ceiling over the tunnel on top of the 4 yalm rock step at I-7: floor 8 to 11.6, ceiling 15.8 and up"
+    },
+    {
+     "op": "cut",
+     "h": 9,
+     "box": [
+      313,
+      215,
+      330,
+      234
+     ],
+     "why": "the same tunnel going down: floor under 8, ceiling 10.6 and up"
+    },
+    {
+     "op": "cut",
+     "h": 5.5,
+     "box": [
+      313,
+      234,
+      330,
+      250
+     ],
+     "why": "the same tunnel at its open end: floor 3 to 0, ceiling 6.2 and up"
+    },
+    {
+     "op": "cut",
+     "h": 24.5,
+     "box": [
+      210,
+      163,
+      240,
+      168
+     ],
+     "why": "ceiling at the north exit: floor 20 to 22, ceiling 26 and up"
+    },
+    {
+     "op": "cut",
+     "h": 28.5,
+     "box": [
+      210,
+      154,
+      240,
+      163
+     ],
+     "why": "ceiling over the short way past the north exit: floor 22 to 27, ceiling 31 and up"
+    },
+    {
+     "op": "cut",
+     "h": 15,
+     "box": [
+      180,
+      120,
+      245,
+      154
+     ],
+     "why": "the tunnel further on, past the short way beyond the north exit"
+    },
+    {
+     "op": "cut",
+     "h": 14.5,
+     "box": [
+      205,
+      361,
+      235,
+      366.5
+     ],
+     "why": "ceiling at the south exit: floor 10 to 12, ceiling 16 and up"
+    },
+    {
+     "op": "cut",
+     "h": 18,
+     "box": [
+      205,
+      366.5,
+      235,
+      372
+     ],
+     "why": "ceiling over the short way past the south exit: floor 12 to 16, ceiling 19 and up"
+    },
+    {
+     "op": "cut",
+     "h": 5,
+     "box": [
+      180,
+      372,
+      235,
+      390
+     ],
+     "why": "the tunnel further on, past the short way beyond the south exit"
+    },
+    {
+     "op": "cut",
+     "h": 5,
+     "box": [
+      180,
+      361,
+      205,
+      372
+     ],
+     "why": "the rest of that tunnel, whose edge reaches north of the box before"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e7d7d46950d8c719e86decf3fe85e1dbad577696",
+    "edges.geojson": "c8cb33753e27609b4b7af4012976b13287b0570b",
+    "features.geojson": "624aff68726c0268ac663d53ddcc807b5f2c6f8c",
+    "frame.json": "70a59ede2479a586f7e71364eb518fecee86b32b",
+    "trim.json": "323f77d6b9ffd3053f8c6e3fe616196c7197e913",
+    "walkable.geojson": "b23fb773e73739abdc131fac400ddc1362f4ae85"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bare-arena",
+   "text": "decor.svg is empty on purpose. The texture map, the height map and the 3D views show only a bare cave floor and natural rock: no water, stairs, free-standing rock or landmark. There is no game map, and T-06 asks to invent nothing. The arena has no name in the data, so the exit is the only label.",
+   "applies_to": {
+    "box": [
+     744,
+     560,
+     1344,
+     1472
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-two-way",
+   "text": "The brief marks z402 as 'people only leave here'. I read that as the departure line of a pair: z403 is the arrival line just inside, and the marker zone_from_2 is for arrivals from zone 143. So it has the usual brown exit arrow and no red one-way arrow (E-09). This is read from the data, not confirmed in the game.",
+   "applies_to": {
+    "box": [
+     888,
+     330,
+     1190,
+     670
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-north-sides",
+   "text": "The cartographer's handoff way-north keeps the sides of the short way past the exit solid because it is a rock tunnel, citing E-02. E-02 asks for dashed sides where rock lies over the way past an exit. The arena is roofed by the same rock, so solid may still be right. Please decide; nothing in the decor depends on it.",
+   "applies_to": {
+    "box": [
+     888,
+     480,
+     1160,
+     562
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e7d7d46950d8c719e86decf3fe85e1dbad577696",
+    "edges.geojson": "c8cb33753e27609b4b7af4012976b13287b0570b",
+    "features.geojson": "624aff68726c0268ac663d53ddcc807b5f2c6f8c",
+    "frame.json": "70a59ede2479a586f7e71364eb518fecee86b32b",
+    "trim.json": "323f77d6b9ffd3053f8c6e3fe616196c7197e913",
+    "walkable.geojson": "b23fb773e73739abdc131fac400ddc1362f4ae85"
+   },
+   "outputs": {
+    "decor.svg": "64f27077478974ed2608d68f54b59c9c30d714c1",
+    "labels.json": "676ca910368b3dd812d32f84420801187c891d27"
+   }
+  }
+ ]
+}

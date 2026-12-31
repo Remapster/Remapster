@@ -1,0 +1,218 @@
+{
+ "format": "remapster-findings/2",
+ "map": "8/0",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:46Z",
+   "reviewed": {
+    "decor.svg": "04549d2842979a91bcc03b0bd271bdadce833248",
+    "drawing.svg": "33b40debcb72484f7115f368e2c660ce1b740365",
+    "labels.json": "9aa301a38238f110ac1dc0c4abb813978d579017",
+    "map.svg": "d8fdfd4c3c340d25878913e42508b671e7c803c6"
+   },
+   "coverage": {
+    "H-5": "wall follows the arena's north edge on the height map; the rock of the arch's north leg is left out rightly; trees stand on the cliff as in the texture",
+    "I-5": "north-east bay closed along the foot of the cliff; tree.7 on the cliff, clean",
+    "H-6": "west wall fits the height map; the arch's lines do not read as a rock overhead, see the finding",
+    "I-6": "east wall fits the height map; same finding on the arch lines as H-6; its south leg's rock is steep all round, 4 to 11 yalms up, rightly closed",
+    "G-6": "nothing but cliff and two trees; no floor in the pictures either",
+    "G-7": "both sides of the way west follow the cliff feet, the way stays open",
+    "H-7": "south wall fits the height map; the terrace ledge ends in the open rightly: south of it the ground falls 1.4 yalms over 6 px, under 45 degrees, so people walk up; lint's loose end is this",
+    "F-8": "the bay closes along the cliff feet, open to the north-east and south-east as the ground is",
+    "G-8": "narrow way open past the crack; measured, 5 to 7 yalms wide at door _081, so the walls the door check names are its two sides; crack flat in the texture",
+    "I-7": "open floor between the south leg's rock and both walls; rock foot fits the heights",
+    "J-7": "east wall at the cliff's foot, shelves above it left out rightly",
+    "I-8": "south-west wall follows the steps of the cliff foot; way south open",
+    "J-8": "way narrows to J-9 as in the height map, open all along",
+    "J-9": "narrow way open and as wide as in the heights, 4 to 6 yalms; the crack lies flat in the texture; west basin opens south-east",
+    "G-9": "way south clean, both walls at the cliffs' feet",
+    "H-9": "stepped wall fits the height map",
+    "G-10": "tunnel mouth open and as wide as in the texture; walls meet the dashes",
+    "H-10": "bones and plants looked at in 3D; no wall touched",
+    "I-10": "east wall fits the height map, nothing else here",
+    "H-11": "south basin closed; skeleton lies where the texture has it, plants clear of it",
+    "I-11": "wall round the two small bays as in the heights",
+    "E-10": "tunnel sides dashed and true to the texture; exit z080 open with name and arrow past the fading end",
+    "F-10": "tunnel's north side as in the texture, clean",
+    "E-11": "tunnel's outer bend, clean",
+    "F-11": "tunnel's south side, clean",
+    "G-11": "tunnel's hairpin has its true shape; the land in the bend is hill",
+    "K-9": "basin fits the heights; wall-3 is a steep rock, 3 to 4 yalms on its uphill side; the rock shelf along the north wall at x 1388 to 1422 is about 10 px deep, so W-05 gives it no line of its own",
+    "L-9": "east wall at the cliff foot, clean",
+    "K-10": "west wall steps as the cliff does; south end closed",
+    "L-10": "tunnel mouth open, sides dashed, as wide as in the texture",
+    "L-11": "tunnel ends open at the edge of the data with no exit; closed by wall-5, see the finding"
+   },
+   "summary": "The walls, the two tunnels and the narrow ways fit the measured heights, and the way from Attohwa Chasm to both ends of the gully can be followed. The one thing a player cannot read is the great rock arch at H-6 and I-6: its four thin lines look like low ledges or paths on the floor. The rest is two low points."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T20:50Z",
+   "reviewed": {
+    "decor.svg": "30cb267cff2546e08aac7a3742d175088b750e8d",
+    "drawing.svg": "1155772f6e2c698b762baac9902e6cb1bb191050",
+    "labels.json": "9aa301a38238f110ac1dc0c4abb813978d579017",
+    "map.svg": "402b963c03b827d1b8ad73413a5ff7bc38260fdc"
+   },
+   "coverage": {
+    "H-5": "north leg of the arch now a light piece that ends on the cliff; wall unchanged and clean",
+    "I-5": "arch edge wall-7 meets the wall; the bay beside it stays open floor",
+    "H-6": "arch reads as one light body over the arena, edges paler than the cliffs, no doubled lines left",
+    "I-6": "east leg ends on the cliff, south leg on the rock foot wall-t93c13; arena floor runs on under it",
+    "G-6": "unchanged: cliff and trees, no floor",
+    "G-7": "unchanged, way west open",
+    "H-7": "arch edge wall-9 ends on the rock foot; terrace ledge as before, its open end is the slope",
+    "G-8": "unchanged: narrow way open over the crack and past door _081; the walls the door check names are the way's two sides",
+    "I-7": "unchanged: rock foot closed, open floor on both sides of it",
+    "J-7": "unchanged, wall at the cliff's foot",
+    "I-8": "unchanged, way south open",
+    "K-10": "unchanged, south end closed",
+    "L-10": "unchanged, tunnel mouth open",
+    "L-11": "tunnel end closed by a solid wall line that meets both dashed sides",
+    "H-2": "the line under the title still says West Entrance, F003 stays open for the editors"
+   },
+   "summary": "The rock arch now reads as one light body over the arena, and the south-east tunnel has a clear end. The ways, walls and tunnels are as before and can be followed from Attohwa Chasm to both ends of the gully. Only the name under the title is left, a question for the editors."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-6/d3",
+   "box": [
+    993,
+    680,
+    1143,
+    839
+   ],
+   "ids": [
+    "arch.north-west",
+    "arch.north-east",
+    "arch.south-east",
+    "arch.south-west"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rock arch overhead reads as ledges or paths on the floor",
+   "text": "Four thin brown lines run from wall to wall and cut the arena into four pockets. They have the line of the ground cracks at G-8 and J-9 and the same floor on both sides, so with only the map in hand they look like low ledges, cracks or the edges of crossing paths. Nothing says that a rock stands overhead. In 3D (mg view from 1020,720, yaw 135) it is one great arch on four legs, 15 yalms and more up, with open floor under all of it. The four lines are in the right place: seen straight down they lie on the arch's edges. What is missing is that the body between them is one thing above the floor. Right would be the way F-06 and F-07 show a bridge nobody reaches: the body between the four lines as one piece on floor-L1, lighter than the arena because it is higher, with its edges as walls marked data-unreached=\"1\" (F-03) so that they stay paler than the cliffs, and the arena's floor going on under it. Its ends lie at the cliff in the north, west and east and on the rock foot wall-t93c13 in the south. Any wall it covers goes in walls-hidden. Do not close the arena's floor under it, and do not fill it as solid rock: people walk under it everywhere. The four arch lines of the decorator are then doubled and go once the piece is there; name that in the handoff. If the preview looks more like a wall across the arena than the lines do now, refuse this and say so. Also in: I-6, H-5, I-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The arch is one piece on floor-L1 (floor-5) with its four edges as walls with data-unreached (wall-6 to wall-9), measured from a view straight down against the trimmed picture. It ends at the cliffs and on wall-t93c13, the arena's floor goes on under it, and it covers no wall, so nothing is on walls-hidden. One departure from F-01: in the class for natural ground the piece came out the same colour as the arena, because compose gives it no height tone, and the four pockets stayed. It therefore has rm-f-floor_built, which is lighter, though it is rock. In the preview it reads as one body over the arena and not as a wall. If the class is not acceptable, compose needs a way to give this piece its height. The decorator's four arch lines are named for removal in the handoff.",
+     "changed": [
+      "floor-5",
+      "wall-6",
+      "wall-7",
+      "wall-8",
+      "wall-9"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arch is one light piece from cliff to cliff and down to the rock foot, with edges paler than the walls; the arena's floor goes on under it and the four old lines are gone. Its outline lies on the arch's edges seen straight down from 200 yalms. The laid-floor class on rock departs from F-01, but it only stands in for the height tone compose cannot give here, and without it the arch does not show; accepted."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "L-11/b3",
+   "box": [
+    1499,
+    1405,
+    1532,
+    1416
+   ],
+   "ids": [
+    "wall-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The closed end of the south-east tunnel is dashed like its sides",
+   "text": "wall-5 closes the tunnel where the data's ground ends, with neither an exit nor a passage there. That it is closed is right (E-01), but E-01 asks for a wall line, and the dashes of rm-s-trail are for the two sides of a covered way (E-08). Dashed on, the end looks like one more bend of the side. Right: wall-5 as rm-s-wall from (1499,1411) to (1532,1411), the two sides dashed as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-5 is now rm-s-wall from (1499,1411) to (1532,1411); the two sides stay dashed.",
+     "changed": [
+      "wall-5"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-5 is a solid wall line and meets both dashed sides at their ends."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "data",
+   "cell": "H-2/a1",
+   "box": [
+    830,
+    195,
+    1220,
+    235
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The line under the title calls the whole gully West Entrance",
+   "text": "The title has \"Map #1 - West Entrance\" under it. This map shows the whole gully with the west tunnel, the arena and the south-east tunnel, not only its west entrance, and the brief knows no Remapster map for it. Please check the name in zone.json.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The title line is unchanged. It comes from zone.json, so the editors decide."
+    }
+   ]
+  }
+ ]
+}

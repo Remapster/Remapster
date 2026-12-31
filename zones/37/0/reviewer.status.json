@@ -1,0 +1,111 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2fe1ff962d0e3fa6a985acf4192cfae49d2254a5",
+      "drawing.svg": "cfd266f36f2c8d3df0cf18a43032d357843d60b4",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "e4f484463361fc712aafe019d56159b147c7d8fe"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-11/a4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The supports that close the rim round both shafts are not drawn"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ab2ccf21a39d4a3b5b89b8326f0d49e1c15be860",
+      "drawing.svg": "b5f950be69625c4f8b2507f4a155a8e6ba463955",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8ea12b4cb1a4bf986ab3a38e3a2a99327af63ca7"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "308a8ce2d70d51b806f9d044e19b314bcbcd560f",
+      "frame.json": "bd19be06f17216ba14ae4ab49788ff2b0281c665",
+      "walkable.geojson": "a025a89124006d97cc14a1f72ceede432743b8af"
+     },
+     "cartographer": {
+      "edges.geojson": "ed6da345a45aa97883b44d5dd51bcefcb8c48d0f",
+      "features.geojson": "308a8ce2d70d51b806f9d044e19b314bcbcd560f",
+      "frame.json": "bd19be06f17216ba14ae4ab49788ff2b0281c665",
+      "trim.json": "745b1f3693f8c741fb2aeb6efa5f966651d42888",
+      "walkable.geojson": "a025a89124006d97cc14a1f72ceede432743b8af"
+     },
+     "decorator": {
+      "drawing.svg": "b5f950be69625c4f8b2507f4a155a8e6ba463955",
+      "edges.geojson": "ed6da345a45aa97883b44d5dd51bcefcb8c48d0f",
+      "features.geojson": "308a8ce2d70d51b806f9d044e19b314bcbcd560f",
+      "frame.json": "bd19be06f17216ba14ae4ab49788ff2b0281c665",
+      "trim.json": "745b1f3693f8c741fb2aeb6efa5f966651d42888",
+      "walkable.geojson": "a025a89124006d97cc14a1f72ceede432743b8af"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

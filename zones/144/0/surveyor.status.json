@@ -1,0 +1,140 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (shrine 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "298c5b4574faa1c912152c710576366e266908b6",
+    "frame.json": "1fd3f608cbf2490f50448062c27efbe415e882b5",
+    "walkable.geojson": "0315617d0d066aa018252d5326648950991a2603"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-rim-not-traced",
+   "text": "The wall lines miss most of the hall's rock rim: only two short pieces, on the north and south side, are traced, and none on the east. The rock is there, about 1 map unit inside the edge of the texture. Draw the rim from the texture and height maps. The natural-wall tracer adds no line on this map: turning it off, or changing its settings, gives the same 14 lines.",
+   "applies_to": {
+    "box": [
+     215,
+     185,
+     380,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fence",
+   "text": "A plank fence with posts and lanterns stands round the hall, a little inside the rock, and along both sides of the way in from x 158 to 223. In the hall the walked floor ends about at the fence; the strip between it and the rock is ground nobody reaches. The trim keeps the lower part of the fence, so it shows as thin lines. The rock behind it is the wall of the cave.",
+   "applies_to": {
+    "box": [
+     158,
+     196,
+     356,
+     323
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dark-disc",
+   "text": "The dark round shape in the hall is a low disc of dark stone (object boss_warp), not a hole and not water. Its top is flat, about 0.5 yalm over the floor, and the data has walkable floor on it. It is the landmark of the hall.",
+   "applies_to": {
+    "box": [
+     265,
+     234,
+     314,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "four-rocks",
+   "text": "Four rocks lie round the disc, about 0.7 to 0.9 yalm high: at map units 260,229, 324,231, 256,290 and 318,288. They look like free rocks (closed outline, bare paper), but the data has walkable floor on their tops, with only their steep sides left out. The trim keeps them and counts them as floor; judge whether they are rocks people walk round.",
+   "applies_to": {
+    "box": [
+     247,
+     221,
+     335,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "past-exit",
+   "text": "West of x 132 the cave belongs to the way on to Palborough Mines. The bend down to the south-west shows without its roof; it is only for the short piece past the exit. The separate tunnel in the north-west (x 0 to 98, y 128 to 275) still has its roof, and its lines are no walls of this map: cut them.",
+   "applies_to": {
+    "box": [
+     0,
+     128,
+     132,
+     376
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "There is no game map to compare with. The trim removes the cave roof, and the upper parts of the rock, fence and lantern ropes more than 3 yalms over the floor. No floor people reach lies in what is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "298c5b4574faa1c912152c710576366e266908b6",
+    "frame.json": "1fd3f608cbf2490f50448062c27efbe415e882b5",
+    "walkable.geojson": "0315617d0d066aa018252d5326648950991a2603"
+   },
+   "outputs": {
+    "trim.json": "7f4b41d5133a42ec38a0d7362c34d7119bfef696"
+   }
+  }
+ ]
+}

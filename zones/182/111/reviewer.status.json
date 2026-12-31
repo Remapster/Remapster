@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ac8aa3a7d5e3463edad9cf607dd3c2b3fba224c3",
+      "drawing.svg": "617ff9a715f355502511071d8d43cfebe730092e",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "3e9283466ade7a7bb2c0548772a5ccdc44f2c9cb"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "F-5/d3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The eight tall spires at the corners of the four bays are not drawn"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "bd9bd071cb53bdf43542b12939f67425606f56ea",
+      "frame.json": "fa6afaed25ab0895e46edfad1b686af2158d6eb3",
+      "walkable.geojson": "08263582999c031884a51858a5049a69ec24fe6f"
+     },
+     "cartographer": {
+      "edges.geojson": "d29cb546e90285c02989deb291ebb2610b271529",
+      "features.geojson": "bd9bd071cb53bdf43542b12939f67425606f56ea",
+      "frame.json": "fa6afaed25ab0895e46edfad1b686af2158d6eb3",
+      "trim.json": "a76e8ac860aa7d1857ff743d8851d360a0c6db89",
+      "walkable.geojson": "08263582999c031884a51858a5049a69ec24fe6f"
+     },
+     "decorator": {
+      "drawing.svg": "617ff9a715f355502511071d8d43cfebe730092e",
+      "edges.geojson": "d29cb546e90285c02989deb291ebb2610b271529",
+      "features.geojson": "bd9bd071cb53bdf43542b12939f67425606f56ea",
+      "frame.json": "fa6afaed25ab0895e46edfad1b686af2158d6eb3",
+      "trim.json": "a76e8ac860aa7d1857ff743d8851d360a0c6db89",
+      "walkable.geojson": "08263582999c031884a51858a5049a69ec24fe6f"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

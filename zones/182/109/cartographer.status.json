@@ -1,0 +1,240 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "18a7a4072f64a238635ca6465aa014bd735b30e1",
+    "features.geojson": "2b38ce2baf76150f3df76b4505776f3bbb171f80",
+    "frame.json": "94433344888e93690a405d388ebe60d1a60eb8df",
+    "trim.json": "0338936ec845b6a1cd1ffbefaf1d142f74bdf742",
+    "walkable.geojson": "4c262d0b36ef5374deefb00aae36133e03b2daa4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-rim",
+   "meant": true,
+   "text": "The rim has no opening on purpose (T-06). The one exit of the brief is set by hand at the conflux, inside the arena, and no way leads out on foot. The arena is therefore an island for svgq.py reach.",
+   "applies_to": {
+    "box": [
+     660,
+     590,
+     1290,
+     1372
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "parapet-inner-face",
+   "text": "The wall line runs along the inner face of the parapet. The narrow rock rim outside it is left out all round, also along the west stair and the south-west hall, where walkable.geojson counts it as floor. No way over the parapet was found. The spires on the rim lie outside the line.",
+   "applies_to": {
+    "box": [
+     660,
+     590,
+     1290,
+     1372
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-ends",
+   "text": "The north arm, the west arm and the north-east arm of the south-east hall break off in the air. Each is closed with an uneven line, as neither an exit nor a passage is there (E-01).",
+   "applies_to": {
+    "box": [
+     660,
+     590,
+     1290,
+     1245
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "earth-patches",
+   "text": "Five patches of earth with shrubs and trees are natural floor on the paving: middles about (1020,824), (1090,768), (1210,932), (1250,864) and (1172,1335). They are walkable and have no line but at the broken edges. In this map's colours they come out close to the bare paper, so the three inside could be taken for holes until plants stand on them.",
+   "applies_to": {
+    "box": [
+     966,
+     748,
+     1284,
+     1369
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The small square in the middle of each south hall is a tall carved pillar, about 3 yalms wide. It has a closed outline and no floor inside. It is no pit.",
+   "applies_to": {
+    "box": [
+     819,
+     1287,
+     1213,
+     1297
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-west",
+   "text": "Stairs, 18 yalms down to the south, steps from about y 1043 to 1158. The same flight stands on the east side, x 1131 to 1157.",
+   "applies_to": {
+    "box": [
+     875,
+     1043,
+     901,
+     1158
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-east",
+   "text": "Stairs, 18 yalms down to the south, the twin of the west flight.",
+   "applies_to": {
+    "box": [
+     1131,
+     1043,
+     1157,
+     1158
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-broken-west",
+   "text": "Top of a broken stair going down to the west, steps from about x 687 to the broken end.",
+   "applies_to": {
+    "box": [
+     667,
+     1215,
+     687,
+     1241
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-broken-east",
+   "text": "Top of a broken stair going down to the north, steps from about y 1157 to the broken end.",
+   "applies_to": {
+    "box": [
+     1259,
+     1134,
+     1285,
+     1157
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramps",
+   "text": "The ways from the terrace down to both wings and up the north arm are smooth paved ramps without steps. An arch stands over the north arm at about y 646.",
+   "applies_to": {
+    "box": [
+     840,
+     590,
+     1194,
+     896
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "scenery-left-out",
+   "text": "The ruins to the west and east, the grass islands and the loose rocks hang in the air and nobody reaches them. They are left out, with all their traced lines (T-06: nothing round the arena). The corner of the grass island that sticks through the west wing's paving is left out too, as the surveyor asked.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "18a7a4072f64a238635ca6465aa014bd735b30e1",
+    "features.geojson": "2b38ce2baf76150f3df76b4505776f3bbb171f80",
+    "frame.json": "94433344888e93690a405d388ebe60d1a60eb8df",
+    "trim.json": "0338936ec845b6a1cd1ffbefaf1d142f74bdf742",
+    "walkable.geojson": "4c262d0b36ef5374deefb00aae36133e03b2daa4"
+   },
+   "outputs": {
+    "drawing.svg": "25a408eb1c632d11ef6f34ff22a2933264b428bf"
+   }
+  }
+ ]
+}

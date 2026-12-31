@@ -90,32 +90,56 @@ class Pack(unittest.TestCase):
         shown = {m.key for m in pack.Atlas(pack.REPO).maps.values() if (m.home or m.key) in ways}
         self.assertEqual(shown, ways)
 
-    def test_the_number_of_a_map_is_that_in_its_title(self):
+    def test_a_map_without_a_number_gets_the_next_free_one(self):
         def numbers(*lines, names=()):
             maps = {i: {'file': f'7-{i}', 'name': dict(names).get(i)} for i in range(len(lines))}
             atlas = self.repo.atlas()
             pack.add_numbers(atlas, 7, maps, {f'7/{i}': n for i, n in enumerate(lines)})
             return [a.get('number') for a in maps.values()], dict(atlas.notes)
-        free, twice = 'maps with a number that their title does not say', 'numbers that two maps of a zone have'
+        free, twice = 'maps with a number that zone.json does not say', 'numbers that two maps of a zone have'
         self.assertEqual(numbers(3, 1, 2), ([3, 1, 2], {}))
         self.assertEqual(numbers(None, 4, None), ([5, 4, 6], {free: ['7/0: Map 5', '7/2: Map 6']}))
         self.assertEqual(numbers(2, 2), ([2, 2], {twice: ['7: 2']}))
         self.assertEqual(numbers(None, 1, names=[(0, 'Main Deck')]), ([None, 1], {}))
         self.assertEqual(numbers(None), ([None], {}))
 
-    def test_the_line_of_a_title(self):
-        self.repo.zone(7, m1={}, m3={})
+    def named(self, zone, title=None):
+        """The name and the number of each map of a zone in the pack, with this title.json on 7/1."""
         self.repo.drawn(7, 3, square(0, 0, 100, 100))
         self.repo.put('composed/7-3.json', {'format': 2, 'map': '7/3', 'scale': 0.8, 'off_x': 0, 'off_y': 0, 'labels': [], 'leaders': []})
         self.repo.text('composed/7-3.svg', SVG)
+        self.repo.put('zones/7/1/title.json', title or {})
+        return {i: (m['name'], m.get('number')) for i, m in json.loads(self.build()['index.json'])['zones'][str(zone)]['maps'].items()}
 
-        def map_of(title):
-            self.repo.put('zones/7/1/title.json', title)
-            of = json.loads(self.build()['index.json'])['zones']['7']['maps']['1']
-            return of['name'], of.get('number')
-        self.assertEqual(map_of({'generated': {'line': 'Map #4'}}), (None, 4))
-        self.assertEqual(map_of({'generated': {'line': 'Map #4'}, 'by_hand': {'line': 'Map #6 - North'}}), (None, 6))
-        self.assertEqual(map_of({'generated': None, 'by_hand': {'line': 'Upper Level'}}), ('Upper Level', None))
+    def test_the_line_of_a_title(self):
+        self.repo.zone(7, m1={'visual_id': 4}, m2={'part_of': '7/1'}, m3={'visual_id': 5})
+        # What the title's place was found for can be old. The finished map has the number of zone.json, or the line by hand
+        self.assertEqual(self.named(7, {'generated': {'line': 'Map #2'}}), {'1': (None, 4), '2': (None, 4), '3': (None, 5)})
+        self.assertEqual(self.named(7, {'generated': {'line': 'Map #4'}, 'by_hand': {'line': 'Map #6 - North'}})['1'], (None, 6))
+        self.assertEqual(self.named(7, {'generated': None, 'by_hand': {'line': 'Upper Level'}})['1'], ('Upper Level', None))
+        self.assertEqual(self.named(7, {'by_hand': {'line': ''}})['1'], (None, 6))      # none on the picture, so the next free one
+
+    def test_a_drawing_that_zones_share_has_the_number_of_each(self):
+        self.repo.zone(7, m1={'visual_id': 7}, m3={'visual_id': 1})
+        self.repo.zone(9, m1={'same_as': '7/1', 'visual_id': 1}, m3={'same_as': '7/3', 'visual_id': 2})
+        self.assertEqual(self.named(7), {'1': (None, 7), '3': (None, 1)})
+        self.assertEqual(self.named(9), {'1': (None, 1), '3': (None, 2)})
+        # A number by hand is that of its own zone, a name by hand goes for the drawing
+        self.assertEqual(self.named(9, {'by_hand': {'line': 'Map #8'}})['1'], (None, 1))
+        self.assertEqual(self.named(9, {'by_hand': {'line': 'Upper Level'}})['1'], ('Upper Level', None))
+        # The number of the other zone is never a stand-in: this one gets the next that is free here
+        self.repo.zone(9, m1={'same_as': '7/1'}, m3={'same_as': '7/3', 'visual_id': 2})
+        self.assertEqual(self.named(9), {'1': (None, 3), '3': (None, 2)})
+        self.assertEqual(self.named(9, {'by_hand': {'line': 'Map #8'}})['1'], (None, 3))
+        # The only map of its zone needs none
+        self.repo.zone(9, m1={'same_as': '7/1', 'visual_id': 2})
+        self.assertEqual(self.named(9), {'1': (None, None)})
+
+    def test_copies_of_one_drawing_have_one_number(self):
+        self.repo.zone(7, m1={'visual_id': 7}, m3={'visual_id': 1}, m4={'same_as': '7/1'})
+        self.repo.zone(9, m1={'same_as': '7/1'}, m2={'same_as': '7/1', 'visual_id': 2}, m3={'same_as': '7/3', 'visual_id': 1})
+        self.assertEqual(self.named(7), {'1': (None, 7), '3': (None, 1), '4': (None, 7)})
+        self.assertEqual(self.named(9), {'1': (None, 2), '2': (None, 2), '3': (None, 1)})
 
     def test_the_regions(self):
         def leaf(zone, **more):
@@ -261,8 +285,20 @@ class Pack(unittest.TestCase):
         box = json.loads(self.build()['index.json'])['zones']['9']['maps']['1']['box']
         self.assertEqual(box, [0, 25, 110, 130.6])
         self.repo.drawn(7, 1, '<svg/>', off=(-3, 4), labels=[label('exit', 440, 400, 8)])
-        with self.assertRaisesRegex(Stop, 'no floor'):
+        with self.assertRaisesRegex(Stop, '7/1: its map.svg has neither floor nor water'):
             self.build()
+
+    def test_a_map_that_is_only_a_pond(self):
+        """291/104. Where there is a floor, the water beside it does not count."""
+        def box(floor):
+            pond = '<g id="water.gen"><g id="water.gen.fill"><path d="M20,30 L90,30 L90,110 L20,110 Z"/></g></g></svg>'
+            self.repo.drawn(7, 1, floor.replace('</svg>', pond), off=(-3, 4))
+            return json.loads(self.build()['index.json'])['zones']['9']['maps']['1']['box']
+        self.compose([])
+        self.repo.hand(7)
+        floor = square(40, 50, 60, 70)
+        self.assertEqual(box(floor), [40, 50, 60, 70])
+        self.assertEqual(box(floor.replace('<path d="M40,50 L60,50 L60,70 L40,70 Z"/>', '')), [20, 30, 90, 110])
 
     def decks(self, *decks, **maps):
         """The zones of the index when zone 7 has these decks, and zone 9 shows its maps."""
@@ -373,6 +409,16 @@ class Pack(unittest.TestCase):
         self.repo.put('zones/world.json', {'regions': [{'group': 'a', 'label': 'A', 'children': [{'zone': 10, 'name': 'Z', 'same_as': 9}]}], 'other': []})
         files = self.build()
         self.assertEqual([[(e['zone'], e['map']) for e in json.loads(files[f'{z}-1.json'])['exits']] for z in (9, 10)], [[(9, 1), (5, None)], [(10, 1), (5, None)]])
+
+    def test_the_name_of_a_teleport_is_that_of_a_way_out(self):
+        """"Xarcabard [S]" at a conflux of 182/0 has no link, and 279 has no way there."""
+        names = [{'id': i, 'type': 'door', 'anchor': {'map': [440, 400]}} for i in ('teleport.x', 'teleporter-room')]
+        self.repo.drawn(7, 1, square(0, 0, 100, 100), off=(-3, 4), labels=names)
+        self.compose([text(f'agent:{a["id"]}', 'rm-mt-door') for a in names])
+        self.repo.hand(9, mark('ferry', 50, 60, 5, off=(-3, 4)))
+        files = self.build()
+        self.assertEqual([[a['id'] for a in json.loads(files[f'{z}-1.json'])['labels']] for z in (7, 9)],
+                         [['agent:teleport.x', 'agent:teleporter-room'], ['agent:teleporter-room']])
 
     def test_signs_with_numbers_cannot_be_those_of_another_zone(self):
         self.repo.hand(9, mark('ferry', 50, 60, 5, off=(-3, 4)))

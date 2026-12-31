@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-jump{fill:none;stroke:#9c2f2a;stroke-width:6;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:12.6 6.9}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-margin{fill:#541f07}
+.rm-f-ruler{fill:#b4a38f}
+.rm-f-ruler_line{fill:#b0888a}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-margin{stroke:#541f07}
+.rm-c-ruler{stroke:#b4a38f}
+.rm-c-ruler_line{stroke:#b0888a}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="arena" data-name="Arena">
+<path id="water.pond" class="rm-f-pond" data-layer="water" d="M1258,995 L1310,995 L1321,1006 L1321,1058 L1310,1069 L1258,1069 L1247,1058 L1247,1006 Z"/>
+<path id="stairs.north" class="rm-s-stair" data-layer="stairs" d="M1101,700 L1101,724 M1106,700 L1106,724 M1111,700 L1111,724 M1116,700 L1116,724 M1121,700 L1121,724 M1126,700 L1126,724 M1131,700 L1131,724 M1136,700 L1136,724 M1141,700 L1141,724 M1146,700 L1146,724 M1151,700 L1151,724 M1156,700 L1156,724 M1161,700 L1161,724 M1166,700 L1166,724 M1171,700 L1171,724 M1176,700 L1176,724 M1181,700 L1181,724 M1186,700 L1186,724 M1191,700 L1191,724 M1196,700 L1196,724 M1201,700 L1201,724 M1206,700 L1206,724 M1211,700 L1211,724"/>
+<path id="stairs.south" class="rm-s-stair" data-layer="stairs" d="M973,1340 L973,1364 M978,1340 L978,1364 M983,1340 L983,1364 M988,1340 L988,1364 M993,1340 L993,1364 M998,1340 L998,1364 M1003,1340 L1003,1364 M1008,1340 L1008,1364 M1013,1340 L1013,1364 M1018,1340 L1018,1364 M1023,1340 L1023,1364 M1028,1340 L1028,1364 M1033,1340 L1033,1364 M1038,1340 L1038,1364 M1043,1340 L1043,1364 M1048,1340 L1048,1364 M1053,1340 L1053,1364 M1058,1340 L1058,1364 M1063,1340 L1063,1364 M1068,1340 L1068,1364 M1073,1340 L1073,1364 M1078,1340 L1078,1364 M1083,1340 L1083,1364"/>
+<path id="stairs.west" class="rm-s-stair" data-layer="stairs" d="M785,1093 L785,1108 M790,1087 L790,1108 M795,1084 L795,1108 M800,1084 L800,1108 M805,1084 L805,1108 M810,1084 L810,1108 M815,1084 L815,1108 M820,1084 L820,1108 M825,1084 L825,1108"/>
+<path id="stairs.south-west" class="rm-s-stair" data-layer="stairs" d="M760,1425 L784,1425 M760,1430 L784,1430 M767,1435 L784,1435 M772,1440 L784,1440"/>
+<path id="fountain.statue" class="rm-f-paper rm-s-building" data-layer="landmarks" d="M1273,1021 L1277,1021 L1279,1014 L1281,1025 L1287,1025 L1289,1014 L1291,1021 L1295,1021 L1295,1043 L1291,1043 L1289,1050 L1287,1039 L1281,1039 L1279,1050 L1277,1043 L1273,1043 Z"/>
+<path id="fountain.brace-nw" class="rm-s-decoration" data-layer="landmarks" d="M1241,989 L1257,1005"/>
+<path id="fountain.pillar-nw" class="rm-f-paper rm-s-decoration" data-layer="landmarks" d="M1241,984 L1246,989 L1241,994 L1236,989 Z"/>
+<path id="fountain.brace-ne" class="rm-s-decoration" data-layer="landmarks" d="M1327,989 L1311,1005"/>
+<path id="fountain.pillar-ne" class="rm-f-paper rm-s-decoration" data-layer="landmarks" d="M1327,984 L1332,989 L1327,994 L1322,989 Z"/>
+<path id="fountain.brace-se" class="rm-s-decoration" data-layer="landmarks" d="M1327,1075 L1311,1059"/>
+<path id="fountain.pillar-se" class="rm-f-paper rm-s-decoration" data-layer="landmarks" d="M1327,1070 L1332,1075 L1327,1080 L1322,1075 Z"/>
+<path id="fountain.brace-sw" class="rm-s-decoration" data-layer="landmarks" d="M1241,1075 L1257,1059"/>
+<path id="fountain.pillar-sw" class="rm-f-paper rm-s-decoration" data-layer="landmarks" d="M1241,1070 L1246,1075 L1241,1080 L1236,1075 Z"/>
+<rect id="pillar.g6" class="rm-f-paper rm-s-decoration" data-layer="landmarks" x="959" y="771" width="10" height="10"/>
+<rect id="pillar.i7" class="rm-f-paper rm-s-decoration" data-layer="landmarks" x="1087" y="899" width="10" height="10"/>
+<rect id="pillar.g8" class="rm-f-paper rm-s-decoration" data-layer="landmarks" x="959" y="1027" width="10" height="10"/>
+<rect id="pillar.j10" class="rm-f-paper rm-s-decoration" data-layer="landmarks" x="1215" y="1283" width="10" height="10"/>
+<use id="plant.1" data-layer="decorations" href="#rm-tree" x="931.1" y="707.5" width="41.8" height="49.4"/>
+<use id="plant.2" data-layer="decorations" href="#rm-bush-3" x="898.0" y="751.0" width="32.0" height="25.0"/>
+<use id="plant.3" data-layer="decorations" href="#rm-tree" x="1373.9" y="1004.5" width="46.2" height="54.6"/>
+<use id="plant.4" data-layer="decorations" href="#rm-bush-3" x="1346.0" y="1054.0" width="32.0" height="25.0"/>
+<use id="plant.5" data-layer="decorations" href="#rm-bush-3" x="1365.3" y="1076.8" width="29.4" height="23.0"/>
+<use id="plant.6" data-layer="decorations" href="#rm-bush-3" x="1277.3" y="1076.8" width="29.4" height="23.0"/>
+<use id="plant.7" data-layer="decorations" href="#rm-tree" x="1019.1" y="1135.5" width="41.8" height="49.4"/>
+<use id="plant.8" data-layer="decorations" href="#rm-tree" x="1056.8" y="1162.0" width="40.5" height="47.8"/>
+<use id="plant.9" data-layer="decorations" href="#rm-tree" x="911.1" y="1029.5" width="41.8" height="49.4"/>
+<use id="plant.10" data-layer="decorations" href="#rm-bush-3" x="938.3" y="1074.8" width="29.4" height="23.0"/>
+<use id="plant.11" data-layer="decorations" href="#rm-tree" x="1071.8" y="1092.0" width="40.5" height="47.8"/>
+<use id="plant.12" data-layer="decorations" href="#rm-tree" x="1149.1" y="1266.5" width="41.8" height="49.4"/>
+</g>
+</svg>

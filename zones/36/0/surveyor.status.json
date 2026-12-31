@@ -1,0 +1,186 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "83cd25c8836707322309854c56730db1b5868a3a",
+    "frame.json": "9c9d672214a4c7cf777e9cf616e25db942cacf1b",
+    "walkable.geojson": "5b7959236da96348914fed2832fc7347998c93b1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, 'arena', shows the whole map: a ring hall in the north, a corridor and a broken hall in the south, all on one level. Everything more than 3 yalms over the floor is cut away: vaults, upper walls, door leaves, column shafts, and the storeys of the shaft over the ring. There is no game map to compare with. The data has no exits and no passages.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "unseen-platform",
+   "text": "The round platform (centre 256,144, about 9 map units radius, height 1.8) and its bridge from the ring's south side (between the two parapets, about x 251 to 261, y 153 to 168, rising to 1.8) are walkable floor in the data, but the drawn geometry has no surface there. The texture shows the pit's bottom at -97 through them, so they look like pit. Draw them as floor: take the outline from walkable.geojson, the parapets and the round rim from the texture map. The ring's edge line at y 167 must stay open where the bridge leaves it.",
+   "applies_to": {
+    "box": [
+     246,
+     134,
+     267,
+     175
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pit",
+   "text": "Between ring and platform lies an open shaft about 97 yalms deep, with no floor. The pale marbled ground in the texture is its bottom. The dark net of polygons in its north half hangs about 18 yalms under the floor: no floor and no wall.",
+   "applies_to": {
+    "box": [
+     226,
+     115,
+     286,
+     173
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-inner-line",
+   "text": "The preview draws a second closed line on the ring, about 222,110 to 290,178, between the outer wall and the pit's edge. The floor is flat there: it is no wall. The pit's real edge is the notched line inside it.",
+   "applies_to": {
+    "box": [
+     221,
+     110,
+     291,
+     178
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-corners",
+   "text": "The outer wall of the ring has no line at its four slanted corners. The wall is there: close it along the edge of the texture.",
+   "applies_to": {
+    "box": [
+     207,
+     96,
+     305,
+     192
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "open-arches",
+   "text": "The two arches at the ends of the corridor (y 196 and y 299) are open and walked through. The preview has lines across them and the texture a dark bar: leave the way open, about x 251 to 261. The other doors, at the ring's north, west and east and at the south hall's west and east, are shut and have no exit in the data: closed wall.",
+   "applies_to": {
+    "box": [
+     246,
+     193,
+     266,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-end",
+   "text": "The south hall is broken off: its floor ends at y 404 with no wall behind it, so the preview has no line there. In front of the edge a net of polygons and upright crystals stand across the hall in a rough arc from about y 356 at the sides to y 393 in the middle. They seem to be what stops people: the walkable data ends there in a ragged edge, and it calls the floor behind it out of reach. That edge is no wall of the hall. The small dark specks in the texture are bits of these.",
+   "applies_to": {
+    "box": [
+     218,
+     354,
+     294,
+     410
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "columns",
+   "text": "Six columns stand in the south hall, at about x 243 and 269, y 336, 368 and 388. Cut at 3 yalms they are hollow, so the texture shows only two thin dark slivers for each, and they have no wall line. In the ring four round columns stand at the pit's corners.",
+   "applies_to": {
+    "box": [
+     240,
+     334,
+     272,
+     391
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "With no game map, no shape it draws can be missing. The cover lists floor that no picture shows: at height 16 to 16.4 and 6 to 10 in the south hall, and 17.7 over the platform. The data calls all of it out of reach; by height it is beams, vaults and ornaments, not looked at one by one. The two reached patches in that list (px 1023,575 and 1026,643) are the platform and its bridge: see unseen-platform.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "83cd25c8836707322309854c56730db1b5868a3a",
+    "frame.json": "9c9d672214a4c7cf777e9cf616e25db942cacf1b",
+    "walkable.geojson": "5b7959236da96348914fed2832fc7347998c93b1"
+   },
+   "outputs": {
+    "trim.json": "3180dca5338b4a7873c488d75330f59aa8c9bd02"
+   }
+  }
+ ]
+}

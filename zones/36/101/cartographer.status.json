@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f7946bab0afe9254b839b29ceb90086abbba5081",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "740b1795da9282c06174894188d6e1705a803029",
+    "trim.json": "7045691b2dd94772bf7b06c1be646d6459026840",
+    "walkable.geojson": "326f3e3c33078017d145b345980806a1b42850e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-is-unseen-wall",
+   "text": "The rim is the unseen wall of stops.geojson, a closed circle round 1024,1024 with a radius of 480 px. The reached floor ends about 4 px inside it (476 px); the drawn floor runs up to the line on purpose. The steps and notches in walkable.geojson are left out. The data has no exit or passage, so the rim has no opening (T-06). svgq.py reach calls the arena an island only because there is no exit.",
+   "applies_to": {
+    "box": [
+     544,
+     544,
+     1504,
+     1504
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "backdrop-not-drawn",
+   "text": "The coasts, clouds, islands and water in the texture map are a picture of the planet far below the arena, no part of the map. Draw none of them: no water, no shore, no landmark. The arena itself has nothing on it in the data, so an empty floor is right.",
+   "applies_to": {
+    "box": [
+     544,
+     544,
+     1504,
+     1504
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-left-out",
+   "text": "The brief lists a flat ring outside the rim, out to about 640 px from the middle, that nobody reaches. It is left out on purpose: T-06, on the battlefield page, draws the arena, its rim and nothing round it, and the pictures show no ground there. F-03 would draw it with paler lines; the reviewer decides.",
+   "applies_to": {
+    "box": [
+     380,
+     380,
+     1668,
+     1668
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ground-kind",
+   "text": "The data shows no ground on the arena, only a flat floor for walking. It is drawn as laid floor with a built rim, because it is perfectly flat and round. Which does it look like in the game, laid floor or natural ground?",
+   "applies_to": {
+    "box": [
+     544,
+     544,
+     1504,
+     1504
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f7946bab0afe9254b839b29ceb90086abbba5081",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "740b1795da9282c06174894188d6e1705a803029",
+    "trim.json": "7045691b2dd94772bf7b06c1be646d6459026840",
+    "walkable.geojson": "326f3e3c33078017d145b345980806a1b42850e6"
+   },
+   "outputs": {
+    "drawing.svg": "3710359693babf98e217cd62adf6ee87688dc313"
+   }
+  }
+ ]
+}

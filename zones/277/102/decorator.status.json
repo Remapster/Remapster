@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "50cb79c1cc446b4e2862c0e435203d1651d4a2db",
+    "edges.geojson": "9544ac74475d8bbf9f8c07276d4fa2c3936e42d9",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "de9890cb54c47ed3396f749456071d0797be8392",
+    "trim.json": "003fd7a921210847968225496e667d4f1abab7d0",
+    "walkable.geojson": "1fa328b7a63d561555ac40b1be52e6ac1a3696d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "centre-diamond-is-floor",
+   "meant": true,
+   "text": "The two thin diamond lines in the middle of the hall are a decoration on level floor that people walk across. They are no wall, ledge or pit, so they have no fill and no arrow.",
+   "applies_to": {
+    "box": [
+     855,
+     855,
+     1193,
+     1193
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "The map has no labels on purpose: there is no game map, the brief lists no exit, and no file here gives a name for a place on it.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "50cb79c1cc446b4e2862c0e435203d1651d4a2db",
+    "edges.geojson": "9544ac74475d8bbf9f8c07276d4fa2c3936e42d9",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "de9890cb54c47ed3396f749456071d0797be8392",
+    "trim.json": "003fd7a921210847968225496e667d4f1abab7d0",
+    "walkable.geojson": "1fa328b7a63d561555ac40b1be52e6ac1a3696d6"
+   },
+   "outputs": {
+    "decor.svg": "62c82abcb1a9180c03325c34f1f342a4c41e4f76",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

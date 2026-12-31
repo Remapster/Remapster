@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2980d44d83833c709ba6c9d85692478cd9226d27",
+      "drawing.svg": "f97f98187e988a082e5d4ab6e5e475f7a64386e2",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "dc47de037124e043607b62baae0531b519d16a23"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-12/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The pits cover sloping floor beside the rails"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-5/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "Ledge ends at one ramp differ: a point and a square end"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2980d44d83833c709ba6c9d85692478cd9226d27",
+      "drawing.svg": "211323e00571efcfe2777f6b07f05077d2038178",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "23cacfd101bf35685f10efc0f031b5913fe7dff9"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-5/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "Ledge ends at one ramp differ: a point and a square end"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "445069a48185332187ad8340c1dc2e4b5f276240",
+      "frame.json": "f8b459ef571581a089a21ae7239aa7d58a2c055e",
+      "walkable.geojson": "62c3585f47c1e8e0994263af5f1b369800e43a49"
+     },
+     "cartographer": {
+      "edges.geojson": "5a93488afaabcc71991fe1551c11148e0fb8477f",
+      "features.geojson": "445069a48185332187ad8340c1dc2e4b5f276240",
+      "frame.json": "f8b459ef571581a089a21ae7239aa7d58a2c055e",
+      "trim.json": "9f40db94c1f0b38a0c514cb1238260c08eac5bc4",
+      "walkable.geojson": "62c3585f47c1e8e0994263af5f1b369800e43a49"
+     },
+     "decorator": {
+      "drawing.svg": "211323e00571efcfe2777f6b07f05077d2038178",
+      "edges.geojson": "5a93488afaabcc71991fe1551c11148e0fb8477f",
+      "features.geojson": "445069a48185332187ad8340c1dc2e4b5f276240",
+      "frame.json": "f8b459ef571581a089a21ae7239aa7d58a2c055e",
+      "trim.json": "9f40db94c1f0b38a0c514cb1238260c08eac5bc4",
+      "walkable.geojson": "62c3585f47c1e8e0994263af5f1b369800e43a49"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

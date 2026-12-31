@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "hall",
+   "why": "the arena hall and the corridor to it, the only level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceiling of the hall (ro_ten), vault over the stairs and corridor (ro_kaidan), pillar tops and the lintel of the doorway"
+    }
+   ]
+  }
+ ]
+}

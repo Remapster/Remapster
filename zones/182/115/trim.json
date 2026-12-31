@@ -1,0 +1,71 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ruins",
+   "why": "the one walkable floor: the ruined halls and the walkways between them, going down from north-west to north-east",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "ids": [
+      "0:5298",
+      "0:5216",
+      "0:5221",
+      "0:5316"
+     ],
+     "why": "floating islands and the beams between them, 50 to 90 yalms over the hall at H-11, the walkway at H-9 and the edge of the hall at F-11"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:5495",
+      "0:8699",
+      "0:5493",
+      "0:5492",
+      "0:5494"
+     ],
+     "why": "trees and creepers over the south-west side of the round hall at E-6"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:5501",
+      "0:5502",
+      "0:5496",
+      "0:8695",
+      "0:5503",
+      "0:5499",
+      "0:5497",
+      "0:5500"
+     ],
+     "why": "trees, bushes and creepers over the hall at I-8, at H-8 and I-9 too"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1355",
+      "0:1356",
+      "0:5476"
+     ],
+     "box": [
+      313,
+      177.5,
+      327.8,
+      189.5
+     ],
+     "h": [
+      -70.5,
+      -50
+     ],
+     "why": "corner of the hall at K-6 with its underside and bush, which nobody reaches and which hangs 18 yalms over the south-east side of the round hall at J-5"
+    }
+   ]
+  }
+ ]
+}

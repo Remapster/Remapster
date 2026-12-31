@@ -1,0 +1,121 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (hall 1.000; all floor 1.000); marked not floor, in none of these shares: 6528 m.u.² of reached floor: hall.ops[1] 6528 (tops of the wall cornice (9 yalm), door frames (4 yalm) and door arches (11 to 12 yalm): ornament with no stairs or way up from the floor at 0); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "53ad3cc3e684709b3f600f5bd319accd1bf4227f",
+    "walkable.geojson": "52b1f82e0e22145001f97db5cfe1961485c45766"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-recess",
+   "text": "The floor south of the hall, with a door at its far end, lies behind the solid south wall: seen from the hall there is a plain wall with a half column at its middle, and no opening. The floor data shows it joined to the hall, but it is sealed. Do not open the south wall there. The trim still shows the floor, as it is in the data; as a part nobody can reach it falls under F-03 (paler lines), or it is left out if the reviewer prefers T-06.",
+   "applies_to": {
+    "box": [
+     240,
+     371,
+     272,
+     388
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-doors",
+   "text": "The north, west and east recesses are open to the hall and end at a closed double door, about 128 (north, west) and 384 (east) in map units. The data has no exit on this map, so the wall runs across at the door. The strip of 1 to 4 map units behind each door is only the door's own sill, not a way on.",
+   "applies_to": {
+    "box": [
+     124,
+     124,
+     388,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cornice",
+   "text": "Level 1 in the data is no floor: the cornice round the hall at 9 yalm, the door frames at 4 yalm and the door arches at 11 to 12 yalm. No stairs or way lead up from the floor at 0. The brief's upper pieces that cross the floor are these: draw no floor-L1 and no dashed walls for them.",
+   "applies_to": {
+    "box": [
+     120,
+     120,
+     392,
+     392
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "columns",
+   "text": "The trim cuts the half columns, corner pillars and the ceiling at 3 yalm, so the picture shows floor where they stand. Half columns: two on each of the north, west and east walls, three on the south wall. Their outlines are in the wall lines. The large rings in the floor are flat patterns, not steps or pits.",
+   "applies_to": {
+    "box": [
+     138,
+     138,
+     374,
+     374
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-game-map",
+   "text": "This map has no game map, so no shape of one is removed. The trims take away the ceiling, the cornices and the upper walls only.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "53ad3cc3e684709b3f600f5bd319accd1bf4227f",
+    "walkable.geojson": "52b1f82e0e22145001f97db5cfe1961485c45766"
+   },
+   "outputs": {
+    "trim.json": "2bb1d4fa3c7201348956bb65ded4703a15534994"
+   }
+  }
+ ]
+}

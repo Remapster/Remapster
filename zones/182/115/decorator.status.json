@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ba7ca0862ee84596a0a86be48203bbea5740d246",
+    "edges.geojson": "052c4adcd2285748211bc8337eaca9eb52c6921b",
+    "features.geojson": "26294be355bb3d2a960ffb4d49d2ad95e2c2ad83",
+    "frame.json": "7fe4461c2f0909d097f9d123673bf3339c210aab",
+    "trim.json": "ace92f02815951229bfc78bed5c951f6c41576a9",
+    "walkable.geojson": "0d7e922e9b48597ee84cff5ca54a5c9a924ec826"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. There is no game map, and the brief names no area of this map. The only exit entry is the Veridical Conflux at (986,1499), a way inside the zone that is a marker in Remapster, so it has no label here (N-01, N-02, T-06).",
+   "applies_to": {
+    "box": [
+     640,
+     590,
+     1420,
+     1626
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trees-in-halls",
+   "text": "The trim takes the trees away, so the texture map shows only bare earth. The 3D view has two trees in the hall at E-5 and three in the hall at I-8, on that earth. They are drawn with the stencil tree, moved up to about 15 px so that no crown crosses a wall. Bushes and grass are left out.",
+   "applies_to": {
+    "box": [
+     640,
+     630,
+     1182,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "drops-without-arrow",
+   "text": "The four drops in stops.geojson run along the edges of large invisible planes that nobody is known to reach. None lies at a ledge people jump from, so there is no one-way arrow.",
+   "applies_to": {
+    "box": [
+     720,
+     800,
+     1232,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "scenery-left-out",
+   "text": "The halls nobody reaches (H-5, K-6, E-8, F-11, J-10) and the floating islands are not in the floorplan, and no decor stands in for them (T-06). If the editors want them, the cartographer draws them first.",
+   "applies_to": {
+    "box": [
+     460,
+     460,
+     1460,
+     1840
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ba7ca0862ee84596a0a86be48203bbea5740d246",
+    "edges.geojson": "052c4adcd2285748211bc8337eaca9eb52c6921b",
+    "features.geojson": "26294be355bb3d2a960ffb4d49d2ad95e2c2ad83",
+    "frame.json": "7fe4461c2f0909d097f9d123673bf3339c210aab",
+    "trim.json": "ace92f02815951229bfc78bed5c951f6c41576a9",
+    "walkable.geojson": "0d7e922e9b48597ee84cff5ca54a5c9a924ec826"
+   },
+   "outputs": {
+    "decor.svg": "cf3ee0c23b70b32855dac3d976a6359010d5a63e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

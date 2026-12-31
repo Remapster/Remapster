@@ -1,0 +1,248 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ed6da345a45aa97883b44d5dd51bcefcb8c48d0f",
+    "features.geojson": "308a8ce2d70d51b806f9d044e19b314bcbcd560f",
+    "frame.json": "bd19be06f17216ba14ae4ab49788ff2b0281c665",
+    "trim.json": "745b1f3693f8c741fb2aeb6efa5f966651d42888",
+    "walkable.geojson": "a025a89124006d97cc14a1f72ceede432743b8af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ed6da345a45aa97883b44d5dd51bcefcb8c48d0f",
+    "features.geojson": "308a8ce2d70d51b806f9d044e19b314bcbcd560f",
+    "frame.json": "bd19be06f17216ba14ae4ab49788ff2b0281c665",
+    "trim.json": "745b1f3693f8c741fb2aeb6efa5f966651d42888",
+    "walkable.geojson": "a025a89124006d97cc14a1f72ceede432743b8af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-zone-line",
+   "meant": true,
+   "text": "The halls and corridors are one piece with no exit in the wall. The brief has no zone line here: people arrive at and leave from the round platforms by teleport. No opening in the outer wall is missing.",
+   "applies_to": {
+    "box": [
+     700,
+     560,
+     1350,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-pits",
+   "text": "The dark part of both shafts is a pit (W-12): no drawn floor below on this map, only the invisible squares the surveyor marked as no floor. In the 3D view the west shaft is black at its bottom; the east one is lighter, with stonework further down. I did not look at the other maps of the zone. If people can drop in and walk on below in either, it is a hole (data-hole) instead.",
+   "applies_to": {
+    "box": [
+     770,
+     1320,
+     1280,
+     1480
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-rim",
+   "text": "Five supports close the rim round each pit, so its four lower pieces are cut off: floor, with data-unreached on their walls (F-03). The two upper pieces, beside the rails, join the corridor floor with no step and stay reached. The line of the pit is one closed line and keeps full strength all round. One doubt: the walkable and reachable data runs on under the three beams (middles (797,1357), (931,1357), (864,1465), and 320 px further east). By the 3D view and height map the beam's underside is at about -72.9 there and its foot rises about 0.5 yalm over the rim, which leaves 2 yalms of headroom only on a strip under 1 yalm wide at the pit's lip. Drawn closed; not tried in the game.",
+   "applies_to": {
+    "box": [
+     770,
+     1355,
+     1280,
+     1480
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-supports",
+   "text": "The five supports of each shaft are closed outlines across the rim with bare paper inside. From three of them a beam runs on over the pit to the ring, at about 210, 330 and 90 degrees from the ring (0 east, clockwise). The beams are not drawn; the decorator may show them.",
+   "applies_to": {
+    "box": [
+     770,
+     1320,
+     1280,
+     1480
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "round-platforms",
+   "text": "The ring round each platform (outer radius 32 px, inner about 24, middles (864,1395) and (1184,1395)) is an ornament: inside it is level floor. The brief has teleporter_b at the west one and map_to_a and the arrival at the east one. The lines from y 1280 on are rails; the way between them climbs from -73 to -71.6 as a ramp, without steps.",
+   "applies_to": {
+    "box": [
+     830,
+     1280,
+     1220,
+     1430
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "outer-gates",
+   "text": "The shallow bays in the outer walls, and the straight ends at (1184,566), (1342,724) and (706,1044), are gates with a door panel, and the data has no door, exit or passage there. They are drawn shut (E-01), after the surveyor's reading. Not checked in the game.",
+   "applies_to": {
+    "box": [
+     700,
+     560,
+     1350,
+     1170
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "inner-gates",
+   "text": "Seven gateways join the halls and corridors. Each is open 24 px (3 yalms), the clear width of the arch in the 3D view. The door box of _110 at (864,1204) is 46 px, but its ends stand inside the pillars, so the doors report calls it narrow. Its panel is the only one standing in the 3D data; it opens, so it is drawn open.",
+   "applies_to": {
+    "box": [
+     832,
+     700,
+     1216,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-11q",
+   "text": "_11q is a point 1 yalm wide and without height in the middle of the west platform, so probably the teleporter and no door. No wall belongs there.",
+   "applies_to": {
+    "box": [
+     856,
+     1388,
+     872,
+     1404
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ledges-no-arrow",
+   "text": "The seven ledges in the three halls each have a ramp back up in the same hall, so no red arrow (E-09). The data has unseen walls along them, stopping people both ways. All the ramps are smooth: no stairs on this map.",
+   "applies_to": {
+    "box": [
+     720,
+     580,
+     1220,
+     1016
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ed6da345a45aa97883b44d5dd51bcefcb8c48d0f",
+    "features.geojson": "308a8ce2d70d51b806f9d044e19b314bcbcd560f",
+    "frame.json": "bd19be06f17216ba14ae4ab49788ff2b0281c665",
+    "trim.json": "745b1f3693f8c741fb2aeb6efa5f966651d42888",
+    "walkable.geojson": "a025a89124006d97cc14a1f72ceede432743b8af"
+   },
+   "outputs": {
+    "drawing.svg": "cfd266f36f2c8d3df0cf18a43032d357843d60b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ed6da345a45aa97883b44d5dd51bcefcb8c48d0f",
+    "features.geojson": "308a8ce2d70d51b806f9d044e19b314bcbcd560f",
+    "frame.json": "bd19be06f17216ba14ae4ab49788ff2b0281c665",
+    "trim.json": "745b1f3693f8c741fb2aeb6efa5f966651d42888",
+    "walkable.geojson": "a025a89124006d97cc14a1f72ceede432743b8af"
+   },
+   "outputs": {
+    "drawing.svg": "b5f950be69625c4f8b2507f4a155a8e6ba463955"
+   }
+  }
+ ]
+}

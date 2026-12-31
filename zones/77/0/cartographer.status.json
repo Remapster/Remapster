@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "379efadc2fdfedeaf0c0d2dbde46180bda8ab732",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "53ad3cc3e684709b3f600f5bd319accd1bf4227f",
+    "trim.json": "2bb1d4fa3c7201348956bb65ded4703a15534994",
+    "walkable.geojson": "52b1f82e0e22145001f97db5cfe1961485c45766"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-rim",
+   "text": "The hall is a single arena and the data has no exit, so the rim is closed all round (T-06). The north, west and east recesses end at a wall line on their closed double doors: no exit label, arrow or way past them.",
+   "applies_to": {
+    "box": [
+     499,
+     499,
+     1549,
+     1549
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-recess",
+   "text": "Sealed behind the solid south wall: from the hall there is only a plain wall and a half column. Drawn as a part nobody can reach, with paler lines (F-03), and the south wall runs on across it, also behind the column. If the reviewer prefers T-06, delete the group south-recess whole; the hall stays closed without it.",
+   "applies_to": {
+    "box": [
+     960,
+     1459,
+     1088,
+     1552
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "simple-rim",
+   "text": "Left out on purpose (W-07): the panels half a yalm deep beside the north, west and east doors and the pilasters next to them. Kept, though W-07 would let them go: the nine half columns and four corner pillars, each 1 yalm deep, as they stand solid in the hall and are the only shapes in it.",
+   "applies_to": {
+    "box": [
+     550,
+     550,
+     1498,
+     1498
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-rings",
+   "text": "The rings, bands and tiles in the floor are a flat pattern (at most 0.05 yalm): no steps, holes or ledges. There are no stairs.",
+   "applies_to": {
+    "box": [
+     563,
+     563,
+     1485,
+     1485
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "379efadc2fdfedeaf0c0d2dbde46180bda8ab732",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "53ad3cc3e684709b3f600f5bd319accd1bf4227f",
+    "trim.json": "2bb1d4fa3c7201348956bb65ded4703a15534994",
+    "walkable.geojson": "52b1f82e0e22145001f97db5cfe1961485c45766"
+   },
+   "outputs": {
+    "drawing.svg": "0e1b15e83cb797bed2dc99188df75f5c98b38a39"
+   }
+  }
+ ]
+}

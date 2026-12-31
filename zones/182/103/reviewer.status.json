@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "24c081b3e99d77649b5384488a66987b192a3f5d",
+      "drawing.svg": "2cd64eeb6c29bd6fda3e793857d2d7166d298b9b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "7fdee6071c9cb29132ea34613140fd0d4702c46b"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-10/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "Three free patches of soil have the colour of paving"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6cba73c5a146fabb12b905c17d61513a16446289",
+      "frame.json": "760abf994d5476be3a2a4329a7e2b042f17c6a13",
+      "walkable.geojson": "90de7e7966d607039d9baa7a043e3e0b63f2a90d"
+     },
+     "cartographer": {
+      "edges.geojson": "b6023b497103e5f692f5208c40049df46629e0f5",
+      "features.geojson": "6cba73c5a146fabb12b905c17d61513a16446289",
+      "frame.json": "760abf994d5476be3a2a4329a7e2b042f17c6a13",
+      "trim.json": "f5c691fc64c6eef3ef172993b9d8a2f7d98c160e",
+      "walkable.geojson": "90de7e7966d607039d9baa7a043e3e0b63f2a90d"
+     },
+     "decorator": {
+      "drawing.svg": "2cd64eeb6c29bd6fda3e793857d2d7166d298b9b",
+      "edges.geojson": "b6023b497103e5f692f5208c40049df46629e0f5",
+      "features.geojson": "6cba73c5a146fabb12b905c17d61513a16446289",
+      "frame.json": "760abf994d5476be3a2a4329a7e2b042f17c6a13",
+      "trim.json": "f5c691fc64c6eef3ef172993b9d8a2f7d98c160e",
+      "walkable.geojson": "90de7e7966d607039d9baa7a043e3e0b63f2a90d"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

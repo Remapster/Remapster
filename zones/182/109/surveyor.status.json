@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.994; all floor 0.994); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2b38ce2baf76150f3df76b4505776f3bbb171f80",
+    "frame.json": "94433344888e93690a405d388ebe60d1a60eb8df",
+    "walkable.geojson": "4c262d0b36ef5374deefb00aae36133e03b2daa4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "only-the-arena",
+   "text": "Only the one connected piece of floor in the middle is the map. The ruins to the west (about 150,260) and east (about 370,290), and the grass islands and loose rocks around, are scenery that hangs in the air. Probes on the ruins found no floor at their height, except on the broken stair at 328,275, which nobody reaches. The wall preview draws lines on them all: leave those lines out.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-above",
+   "text": "The cut takes away what stands more than 3 yalms over the arena floor: the large floating island over the east wing (about 55 yalms up), the treetops, the upper parts of spires, columns and ruined walls, and two buildings high up, at 256,350 (9 to 12 yalms) and 340,170 (about 39 yalms). Probes on both buildings found no floor in the data. There is no game map to compare with.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-in-west-wing",
+   "text": "In the game the corner of a grass island sticks through the paving here, 2 to 4 yalms high. The data has the paving going on under it as reached floor, so the trim removes the island (0:8740) and its shrub (0:6890). Draw plain floor and the straight parapet.",
+   "applies_to": {
+    "box": [
+     206,
+     192,
+     220,
+     213
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "parapet-is-the-edge",
+   "text": "A parapet about 1 yalm high runs along the edges of halls, wings and stairs. Outside it lies a narrow uneven rim of rock. On the west stair and the south-west hall walkable.geojson counts that rim as reached floor (x 226 to 228, and y 342 to 345); on the matching east side it does not. I take the parapet as the edge on both sides, and found no way over it. The rim still counts as floor in the cover.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stair-wall-gaps",
+   "text": "The wall preview has gaps in the parapets of both long stairs, about y 256 to 268 and 290 to 303. The 3D view of the west stair shows its parapets running on without a break, and the top view shows the same on the east stair.",
+   "applies_to": {
+    "box": [
+     216,
+     246,
+     292,
+     304
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-edges",
+   "text": "Two places have no parapet, because the paving is broken off and earth lies there: the north-east of the east wing (306,208 to 321,221) and the south-west corner of the south-east hall (about 283,330 to 297,342). The floor ends in an uneven edge over a drop.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-stairs",
+   "text": "The short stairs at 166-186,304-311 and 316-323,284-302 break off in the air, and the data has no exit or passage there. The north arm at 256,150 also ends in the air, behind an arch. The one exit of the brief is set by hand at the conflux (254,172), inside the arena, so none of these ends is an exit.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "earth-patches",
+   "text": "The pale patches at 255,206, 272,192, 301,234, 312,215 and 293,331 are earth with shrubs and trees on the paving. They are walkable floor. The low shrubs stay in the pictures and hide about 0.6 % of the floor.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2b38ce2baf76150f3df76b4505776f3bbb171f80",
+    "frame.json": "94433344888e93690a405d388ebe60d1a60eb8df",
+    "walkable.geojson": "4c262d0b36ef5374deefb00aae36133e03b2daa4"
+   },
+   "outputs": {
+    "trim.json": "0338936ec845b6a1cd1ffbefaf1d142f74bdf742"
+   }
+  }
+ ]
+}

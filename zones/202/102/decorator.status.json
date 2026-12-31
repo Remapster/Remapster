@@ -1,0 +1,75 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "963e44d0d0ef85e1ef34cf3c577b842ff5bd6d89",
+    "edges.geojson": "e9cb2a1ca5bb3d7587fb3a7329a92b16c2e6312a",
+    "features.geojson": "d9df2ce7279ce333b7287de564e7c1a24f8553e7",
+    "frame.json": "4c5592c4269cc9201984a91364432247ea782584",
+    "trim.json": "4a58edbdbf90a77bcc666a17243e8133247052e6",
+    "walkable.geojson": "d067ae6100fcf87884f3ac2ffb60127237d1ae22"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg has no shapes on purpose. There is no game map, and the texture map, the height map and 3D views from six spots show only mossy rock and ground: no water, stairs, free-standing rock or crystal. If the game shows a crystal in the arena, it is not in the map's geometry. The pale stones east of the arena and of the way in are part of the cave wall.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-shelf-left-out",
+   "text": "The shelf south of the arena is walkable and reached in the data, about 1 yalm up at its lowest place near x 1190, but the floorplan leaves it outside the rim. In 3D it looks like a mossy ledge in the cave wall. Whether people get onto it is not certain. If it is drawn as floor, the decorator may have to add an arrow at its edge.",
+   "applies_to": {
+    "box": [
+     1000,
+     1504,
+     1232,
+     1616
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "963e44d0d0ef85e1ef34cf3c577b842ff5bd6d89",
+    "edges.geojson": "e9cb2a1ca5bb3d7587fb3a7329a92b16c2e6312a",
+    "features.geojson": "d9df2ce7279ce333b7287de564e7c1a24f8553e7",
+    "frame.json": "4c5592c4269cc9201984a91364432247ea782584",
+    "trim.json": "4a58edbdbf90a77bcc666a17243e8133247052e6",
+    "walkable.geojson": "d067ae6100fcf87884f3ac2ffb60127237d1ae22"
+   },
+   "outputs": {
+    "decor.svg": "b677554b9398b3abdfd6c280a1d2a32d72459e90",
+    "labels.json": "bdaec8ae341a2d204e796fa6a0603d726a2b34d3"
+   }
+  }
+ ]
+}

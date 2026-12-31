@@ -1,0 +1,195 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "95a716948da9a93f6b3c9d98b9cb336fb8e5f05a",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "42ed8581089a483df967c92bd06e5f56cab5db9b",
+    "trim.json": "e08ca1f07cde0771644741993bad9866af7cf411",
+    "walkable.geojson": "aede0fa5df0c4a90dd5db6ce8bc65f7118f706bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exit",
+   "meant": true,
+   "text": "The data has no exit here, so the rim is closed all round (T-06). The whole map is one closed piece of floor: that is meant.",
+   "applies_to": {
+    "box": [
+     894,
+     477,
+     1182,
+     1600
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crystal-front",
+   "text": "The hall ends at the foot of a huge crystal that fills it from wall to wall and up to the ceiling. Its front is the uneven natural line; the rest of the hall is built. The crystal needs a landmark north of this line, or the uneven end makes no sense. The paving behind it (floor.0.1fc571e7) is left out on purpose: it is sealed behind the crystal and nobody sees it.",
+   "applies_to": {
+    "box": [
+     864,
+     424,
+     1136,
+     520
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "12 round pillars from floor to ceiling, about 19 px across, stand in two rows: x 913 and 1087, y 510, 606, 702, 798, 894 and 990. They have no wall line and the floor runs on under them, as each is under 9 square yalms (W-08). They are the main thing one sees in the hall: please draw them as landmarks. The two northmost stand right at the crystal.",
+   "applies_to": {
+    "box": [
+     900,
+     498,
+     1100,
+     1004
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-stairs",
+   "text": "Stairs lead from the hall up to the doorway, between x 981 and 1019, y 1048 to 1077, climbing south by about 3 yalms.",
+   "applies_to": {
+    "box": [
+     981,
+     1048,
+     1019,
+     1077
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stair-blocks",
+   "text": "The two closed shapes beside the stairs are solid blocks, 3 to 4 yalms high. Nobody gets onto them, so they are bare paper inside (F-05).",
+   "applies_to": {
+    "box": [
+     962,
+     1038,
+     1038,
+     1077
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-steps",
+   "text": "The corridor climbs from the hall to the stone door, about 7.5 yalms in all, by single low steps about 19 px apart, not by a flight. The floor is plain there.",
+   "applies_to": {
+    "box": [
+     971,
+     1115,
+     1182,
+     1600
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-door",
+   "text": "A carved stone door shuts the south end of the corridor. The data has neither an exit nor a door there, so it is a wall line (E-01). The floor behind it (floor.0.8d418740) is the back of the door frame and is left out. If players come in or leave through it in the game, an editor may want it open.",
+   "applies_to": {
+    "box": [
+     1116,
+     1590,
+     1188,
+     1644
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-ledges",
+   "text": "The dark strips along both long sides of the hall are ledges on the wall, 3 to 4 yalms up, that nobody gets onto. They are left out: the wall drawn is the one people walk along. The low step of about half a yalm along the middle of the hall has no line, as people walk up it.",
+   "applies_to": {
+    "box": [
+     864,
+     477,
+     1136,
+     1077
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "95a716948da9a93f6b3c9d98b9cb336fb8e5f05a",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "42ed8581089a483df967c92bd06e5f56cab5db9b",
+    "trim.json": "e08ca1f07cde0771644741993bad9866af7cf411",
+    "walkable.geojson": "aede0fa5df0c4a90dd5db6ce8bc65f7118f706bf"
+   },
+   "outputs": {
+    "drawing.svg": "b3e44e1dcb5c573c1a1534c439e6796b244c03b5"
+   }
+  }
+ ]
+}

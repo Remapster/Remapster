@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9f117148dad00de0a3d08251d8b12f718fb23388",
+    "edges.geojson": "c03fd87b6fe95fe8ced450f7500fc360dffcb35a",
+    "features.geojson": "581152efeffd77a630737586334da82eabe52121",
+    "frame.json": "4071c402bb60224a7ce08ec7158496d7950a1dd4",
+    "trim.json": "621c32a99386ab06979a67e6b62763d5434a26cd",
+    "walkable.geojson": "87607cd1b5d6dc6ee284fc1e4e17421734ac5185"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cage-towers",
+   "text": "Meant: the 22 small squares are the wooden cage towers, one on each raised rock step and in each bay of the last chamber (18 and 4). They are seen from above at their true place, simplified to a square; the game has no map here to copy.",
+   "applies_to": {
+    "box": [
+     440,
+     620,
+     1600,
+     1420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-steps",
+   "text": "The four faint lines in the bend beyond each of the nine lower gates (_261 to _269) are the real edges of four rounded rock steps, about 8 yalms down in all at the bend measured (J-7). They are drawn as stairs by F-08. The floor data has a way back up there, so they have no red arrow. The bend of the entrance tunnel shows no such edges and has no lines.",
+   "applies_to": {
+    "box": [
+     440,
+     620,
+     1600,
+     1420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "drop-arrows",
+   "text": "The ten red arrows are at 0.35 of the stencil's size, as the tunnels are about 8 px wide. Each is turned towards the open floor of the chamber, so its angle can differ from that of the tunnel.",
+   "applies_to": {
+    "box": [
+     440,
+     620,
+     1600,
+     1420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gates-direction",
+   "text": "The ten gates have no mark. Nothing in the data says whether one works one way only; if an editor knows that it does, it needs the red bar and arrow of E-09.",
+   "applies_to": {
+    "box": [
+     440,
+     620,
+     1600,
+     1420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-chamber-names",
+   "text": "The only label is the exit to Caedarva Mire. There is no game map, and the files here name no chamber, so none has a name (N-01).",
+   "applies_to": {
+    "box": [
+     440,
+     620,
+     1600,
+     1420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9f117148dad00de0a3d08251d8b12f718fb23388",
+    "edges.geojson": "c03fd87b6fe95fe8ced450f7500fc360dffcb35a",
+    "features.geojson": "581152efeffd77a630737586334da82eabe52121",
+    "frame.json": "4071c402bb60224a7ce08ec7158496d7950a1dd4",
+    "trim.json": "621c32a99386ab06979a67e6b62763d5434a26cd",
+    "walkable.geojson": "87607cd1b5d6dc6ee284fc1e4e17421734ac5185"
+   },
+   "outputs": {
+    "decor.svg": "9131815781aaa7b8a97bdf673a4c614751fc23f7",
+    "labels.json": "f17b41fd12011dbcf46e3bc0e2930b05e948ddae"
+   }
+  }
+ ]
+}

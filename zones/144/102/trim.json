@@ -1,0 +1,33 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the one arena, one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof over the arena and its way in"
+    },
+    {
+     "op": "cut",
+     "h": 116.5,
+     "box": [
+      215,
+      0,
+      295,
+      66
+     ],
+     "why": "the tunnel roof past the exit to Palborough Mines: the floor there is lower (111 to 114), so the first cut leaves the roof on"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "47e90e29151550e816ddeadeead9722c177d8963",
+    "features.geojson": "77df4b1a5e4908c790af2a2cea7c8886182bb54b",
+    "frame.json": "a4680a1676843e5922c07914377ab3021a6aef18",
+    "trim.json": "72edf8823a5c1515504c964cf43418a213c42f3a",
+    "walkable.geojson": "199bde4e7aa7813a06d265f45feb0c364a152433"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-clearing",
+   "meant": true,
+   "text": "The clearing is closed all round on purpose. The data has no exit, passage or door here, and the ring of bamboo has no gap in the data. That svgq reach calls it an island is no mistake.",
+   "applies_to": {
+    "box": [
+     820,
+     820,
+     1225,
+     1225
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "edge-by-hand",
+   "text": "wall-1 is drawn by hand; there is no traced line. It follows the square edge of the reached floor (px 834 to 1213 east, 832 to 1211 south) to within about 9 px, with uneven sides and cut corners, as the ground is grass and what stops people is the innermost bamboo. It is no cliff: the ground runs on past it without a step.",
+   "applies_to": {
+    "feature": "wall-1"
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "outer-hill-left-out",
+   "text": "The brief's piece floor.0.7e20a35c (box 614 614 1421 1427, 546.6 square yalms) is left as bare land on purpose, though its table says to draw it as floor. It is the hillside under and behind the bamboo. The height map falls smoothly through its outer edge, so any line there would show an edge that the game does not have. The rim of the hill is left out too: it is the end of the model, far from the floor.",
+   "applies_to": {
+    "box": [
+     614,
+     614,
+     1421,
+     1427
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo-needed",
+   "text": "The map needs the bamboo to make sense: without it nothing says why the edge is there. The stems stand all round, just outside wall-1 and up to about 13 yalms out, with low green plants between them and brown bushes north-east, south-west and south. Please keep the floor clear for the portal at 1044, 972. There are no stairs, arrows or water.",
+   "applies_to": {
+    "box": [
+     492,
+     404,
+     1480,
+     1488
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-on-sheet",
+   "text": "The floor is about 380 px wide on the 2048 px map, as the frame takes in the whole hill. If the clearing should fill more of the sheet, the surveyor's frame has to change, not the drawing.",
+   "applies_to": {
+    "box": [
+     820,
+     820,
+     1225,
+     1225
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "47e90e29151550e816ddeadeead9722c177d8963",
+    "features.geojson": "77df4b1a5e4908c790af2a2cea7c8886182bb54b",
+    "frame.json": "a4680a1676843e5922c07914377ab3021a6aef18",
+    "trim.json": "72edf8823a5c1515504c964cf43418a213c42f3a",
+    "walkable.geojson": "199bde4e7aa7813a06d265f45feb0c364a152433"
+   },
+   "outputs": {
+    "drawing.svg": "9a92204626b44cf5f098fc8065760ee9bde0a223"
+   }
+  }
+ ]
+}

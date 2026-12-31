@@ -1,0 +1,123 @@
+{
+ "format": "remapster-findings/2",
+ "map": "182/108",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:48Z",
+   "reviewed": {
+    "decor.svg": "93a2e0a043edbbf3d35a337bd4e378ab1406504f",
+    "drawing.svg": "24f7ee8ad256ddc104ae70bcaa83c93a9d0065ee",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "67a0b110abb2ab93bff0b05a429e19799bd9460f"
+   },
+   "coverage": {
+    "G-6": "round west side of the north hall, wall-t2d490 follows the parapet; clean",
+    "H-6": "north hall and the start of the north corridor; walls on the parapet, corners joined",
+    "G-7": "south-west round of the north hall; clean, no drop to walk down",
+    "H-7": "hall opens into the corridor east at full width; walls on the parapet; clean",
+    "I-6": "north corridor climbs by steps and breaks off in the air; closed by wall-t2d490 as no exit is there (E-01); stairs right",
+    "I-7": "long flight, about 18 yalms down to the east hall; stairs inside both walls, clean",
+    "J-7": "corridor opens into the east hall; corner at (1259,905) joined; tree-west clear of the wall",
+    "K-7": "broken corner natural and uneven, soil bed floor-2 follows the texture; tree on it clear of the wall; drops listed there are bushes",
+    "D-8": "west corridor climbs by steps and breaks off; closed by wall-t2d1ae as no exit is there (E-01); stairs right",
+    "E-8": "west hall north-west corner and corridor mouth; walls on the parapet, pillar wall-t7aeb9 at its place",
+    "E-9": "west hall and the start of the south-west corridor; walls on the parapet, clean",
+    "F-8": "west hall narrows into the corridor east; corner at (773,1033) joined, clean",
+    "G-8": "long flight of about 17 yalms down to the conflux hall; stairs inside both walls, clean",
+    "F-9": "smooth slope of about 8 yalms from west to south hall, no steps in the texture, so plain floor (F-08); diagonal walls right",
+    "G-9": "round north-east side of the south hall follows the parapet; clean",
+    "H-8": "corridor opens into the conflux hall at full width; wall thin at spire-north and spire-west, raised",
+    "I-8": "round north-east side of the conflux hall; spires at their true place; wall thin at spire-north-east and spire-east, raised",
+    "H-9": "round south-west side of the conflux hall, closed as people leave by the conflux; wall thin at spire-south and spire-south-west, raised",
+    "I-9": "conflux at (1104,1108) lies on open floor, no sign for it yet (P-01); wall thin at spire-south-east, raised; drops there are spire feet",
+    "J-8": "north crack is a closed pit with fill (W-12), its lip rises about 5 yalms to the south; bed under tree-west lacks its soil colour, raised; drops listed there are bushes",
+    "K-8": "way round the east end of the north crack is open, about 38 px wide; bed under tree-middle raised; the ground there is an even ramp of 5 yalms",
+    "J-9": "way round the west end of the south crack is open, about 38 px wide; pillar wall-td28af right, an even ramp of 5 yalms",
+    "K-9": "south crack closed at the outer wall, fill reaches its line; bed under the two south trees raised; drops listed there are bushes",
+    "E-10": "south-west corridor goes down by steps and breaks off; closed by a line as no exit is there (E-01); stairs right",
+    "F-10": "round south-west side of the south hall follows the parapet; clean",
+    "G-10": "south hall opens into the corridor east; corner at (901,1263) joined, clean",
+    "H-10": "lower flight of the south corridor and the landing before the second; stairs at the place of the texture",
+    "I-10": "upper flight of the south corridor up to the east hall; stairs inside both walls, clean",
+    "J-10": "corridor opens into the east hall; corner at (1259,1263) joined, clean",
+    "K-10": "east hall narrows into the south-east corridor; corner at (1387,1289) joined, clean",
+    "K-11": "south-east corridor climbs by steps and breaks off; closed by wall-t7fbba as no exit is there (E-01); stairs right"
+   },
+   "summary": "The map reads well: five halls, their corridors and stairs are all joined, the walls follow the parapet, and the two cracks are clear pits with a way round each. Only two blemishes: three soil beds of the east hall lack the natural floor colour the fourth has, and the wall of the conflux hall is thinner where the spires meet it."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "K-8/a4",
+   "box": [
+    1259,
+    960,
+    1400,
+    1230
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Three of the four soil beds have the colour of laid floor",
+   "text": "The east hall has four beds of the same bare soil, but only the north-east one (floor-2) is natural ground on the map. The texture and the 3D view show the same soil, with a clear edge against the paving, at three more places: about x 1259 to 1279, y 962 to 1007 (J-8); x 1336 to 1367, y 1068 to 1102 (J-8, K-8, J-9, K-9); and x 1354 to 1398, y 1168 to about 1224 (K-9, K-10). By F-01 the floor colour follows the ground. Right: one simple rm-f-floor_field shape for each of the three, along its edge in the texture, like floor-2, with no wall line, as people walk over them. Leave floor-2 as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-9/d3",
+   "box": [
+    976,
+    979,
+    1184,
+    1189
+   ],
+   "ids": [
+    "spire-north",
+    "spire-north-east",
+    "spire-east",
+    "spire-south-east",
+    "spire-south",
+    "spire-south-west",
+    "spire-west",
+    "wall-t1ec66",
+    "wall-t2d1ae"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Paper fill of the spires covers half the wall line",
+   "text": "At the base of each of the seven spires the wall of the conflux hall is only about half as wide as beside it, for example at (1080,1161) and (1157,1084). In decor.svg the open bases end about 2 px outside the wall; in map.svg their ends are moved onto the wall's middle line, and the paper fill lies over the outer half of the wall. Right: the wall keeps its full 3 px past each spire and lies on top (W-04). Also in: H-8, I-8, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "de28bd4ba92e51deef9a48e3181ac347eb979f84",
+    "features.geojson": "73e1e6b09050779079f7753203464fe19373da24",
+    "frame.json": "c62ad7af3e1814ebd759fe7c6201f3e980507d53",
+    "trim.json": "6836a4c6462eb734158e9fc6afa8183141f196f5",
+    "walkable.geojson": "cd2336bd82897d8ec11ee782136b65ca1c7cd51d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pond-is-water",
+   "text": "The drawing has no floor on purpose. The pond and stream are deep water in the data (terrain 9), so by W-12 they are water. wall-1, wall-2 and wall-3 together are the shore: fill the pond and the stream between them with water, down to the south edge of the map. The large rock (wall-2) stays paper. For the editor: the portal and the three geas_fete_pop markers stand on the bed, so people probably arrive in the pond and wade there. That is not proven. If you want the bed to show as floor, its outline is the same shore.",
+   "applies_to": {
+    "box": [
+     545,
+     434,
+     1470,
+     1615
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "markers-on-water",
+   "text": "eschan_portal_9 (1144, 1040) and geas_fete_pop (1116, 924), (1036, 928), (1040, 992) lie on the water. That is their real place, not a mistake.",
+   "applies_to": {
+    "box": [
+     1010,
+     900,
+     1170,
+     1065
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shore-is-a-wall",
+   "text": "The shore is a full wall line, not the light line of S-04: it rises about 0.9 yalm, more than the 0.5 people can climb, and the bank behind it stands at about 45 degrees and soon steeper. The line runs at the top of that rise, so it lies about 5 px outside the traced lines, which follow its foot; their pieces are joined into one line.",
+   "applies_to": {
+    "box": [
+     545,
+     434,
+     1470,
+     1615
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bank-sliver",
+   "text": "The two pieces of walkable floor in the data are not drawn: a strip of about 7 square yalms on the steep east bank, and the top of a small rock at (1389, 1588), about 1 square yalm. The first is cut off from the pond by the rise of the shore, and drawn alone it would look like a mistake.",
+   "applies_to": {
+    "box": [
+     1375,
+     1120,
+     1495,
+     1605
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-rocks",
+   "text": "Two small rocks stand in the water at the mouth of the stream and have no outline: one of about 28 px round (1390, 1588), one of about 40 px against the east bank round (1432, 1584). Draw them as rocks, with the large one, if you want the narrows to show. Irises and water plants stand in the water at the north-west shore, about (560, 460) to (850, 720).",
+   "applies_to": {
+    "box": [
+     1375,
+     1550,
+     1450,
+     1612
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stream-open-south",
+   "text": "The stream runs on past the south edge of the map, so wall-1 and wall-3 end open there; lint names both ends. The data has no exit or passage here, so it gets no arrow and no label. Whether people can get past the rocks into the stream is not known: beside the large rock about 1.4 yalms stay free, between the smaller rocks less.",
+   "applies_to": {
+    "box": [
+     880,
+     1600,
+     1450,
+     2048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "land-outside",
+   "text": "The land round the pond is steep bank and bamboo slope that nobody is known to reach. It stays paper, and the straight ends of the terrain are not drawn.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     2048,
+     2048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "de28bd4ba92e51deef9a48e3181ac347eb979f84",
+    "features.geojson": "73e1e6b09050779079f7753203464fe19373da24",
+    "frame.json": "c62ad7af3e1814ebd759fe7c6201f3e980507d53",
+    "trim.json": "6836a4c6462eb734158e9fc6afa8183141f196f5",
+    "walkable.geojson": "cd2336bd82897d8ec11ee782136b65ca1c7cd51d"
+   },
+   "outputs": {
+    "drawing.svg": "bd248ffc0b1d722d381b6ddc0cfe6ca4f2fdd6bd"
+   }
+  }
+ ]
+}

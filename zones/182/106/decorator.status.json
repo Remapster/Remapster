@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "22c5aae29580bd3e49e3cc0e0f087e04f948539c",
+    "edges.geojson": "1b62b82a36df31d06be3861890a99139d379f49a",
+    "features.geojson": "d0602b114034b76904ad462a3f2a828859cebc74",
+    "frame.json": "41ba12a8a17c0615aa6e3ab1ddd62d036e3feb85",
+    "trim.json": "4f822e4b701e11c6d216f0cf2c31a74b21cb14ca",
+    "walkable.geojson": "7232f667501f641ac3efc397591c6948d1a91479"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-not-drawn",
+   "text": "The ruined tower that the 3D view shows on the main platform round 1048 1072, about 60 px wide, is not drawn: the floor data runs on under it with no wall, so I left the floor plain. Still open, as the cartographer asked: do players walk through it in the game, or round it? If round it, it needs a closed wall outline with the floor left out (W-08); I would then add nothing but what stands inside.",
+   "applies_to": {
+    "box": [
+     1010,
+     1035,
+     1086,
+     1110
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fountain-rim-on-wall",
+   "text": "decor-check reports the fountain's rim and its four corner beams on wall-2. That is meant: the rim's inner edge is wall-2 itself, and the beams reach from the rim over the water, as in the texture map.",
+   "applies_to": {
+    "box": [
+     913,
+     892,
+     1015,
+     996
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the map has no game map, no exit label and no named area in the data. verdical_conflux_5 at 1472 696 is a marker and stands on free floor.",
+   "applies_to": {
+    "box": [
+     820,
+     670,
+     1622,
+     1256
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "scenery-left-out",
+   "text": "Left out on purpose (T-06): the floating islands, the arches and pillars at the stairs, the ruined wall on the north edge, and the pinnacles outside the rim. No red arrows either: every drop in stops.geojson lies on ground below the platforms or on the closed broken edge, and its top is not reached.",
+   "applies_to": {
+    "box": [
+     812,
+     656,
+     1632,
+     1262
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "22c5aae29580bd3e49e3cc0e0f087e04f948539c",
+    "edges.geojson": "1b62b82a36df31d06be3861890a99139d379f49a",
+    "features.geojson": "d0602b114034b76904ad462a3f2a828859cebc74",
+    "frame.json": "41ba12a8a17c0615aa6e3ab1ddd62d036e3feb85",
+    "trim.json": "4f822e4b701e11c6d216f0cf2c31a74b21cb14ca",
+    "walkable.geojson": "7232f667501f641ac3efc397591c6948d1a91479"
+   },
+   "outputs": {
+    "decor.svg": "dbe0aab8bf877d928873fce75735b7be6de166cf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

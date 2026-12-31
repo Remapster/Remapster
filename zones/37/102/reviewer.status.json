@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "648911a1420ff90625e9168b0da943ee57205411",
+      "drawing.svg": "bbe25afb0796462af320cba520d8f1bbf4c45a70",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "b54d7d2d6b46b08059d4f383e80035f931c88941"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-12/c2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Two solid piers across the walkway of each teleporter chamber are missing"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-12/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The shafts may be holes, not pits"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-6/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the ledges are cut off square"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "648911a1420ff90625e9168b0da943ee57205411",
+      "drawing.svg": "e1034f56ea7a41270cc696b390abac98888b673c",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "625a0547aadc0427cd138be63f339171c1e3c412"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-6/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the ledges are cut off square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "849dc1342def0e2c583645f49e53af5531f2fccb",
+      "frame.json": "7f0ec8f8a92fcb49c64be711d03fd0d33ec27f4d",
+      "walkable.geojson": "375917453ed2d580ddef6b03f585552dc8667f72"
+     },
+     "cartographer": {
+      "edges.geojson": "55274b42278faf59d0c194a4e349f976075e06a4",
+      "features.geojson": "849dc1342def0e2c583645f49e53af5531f2fccb",
+      "frame.json": "7f0ec8f8a92fcb49c64be711d03fd0d33ec27f4d",
+      "trim.json": "55384f0b8d11cfd6e913e937b4e92aab5b621890",
+      "walkable.geojson": "375917453ed2d580ddef6b03f585552dc8667f72"
+     },
+     "decorator": {
+      "drawing.svg": "e1034f56ea7a41270cc696b390abac98888b673c",
+      "edges.geojson": "55274b42278faf59d0c194a4e349f976075e06a4",
+      "features.geojson": "849dc1342def0e2c583645f49e53af5531f2fccb",
+      "frame.json": "7f0ec8f8a92fcb49c64be711d03fd0d33ec27f4d",
+      "trim.json": "55384f0b8d11cfd6e913e937b4e92aab5b621890",
+      "walkable.geojson": "375917453ed2d580ddef6b03f585552dc8667f72"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

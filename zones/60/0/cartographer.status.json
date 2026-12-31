@@ -1,0 +1,325 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5e86cfd1d3501a70d5f0b4d8270764f929aca8a9",
+    "features.geojson": "eb0e55ccf46a8c0f1cd294e74d971fdf85c57fac",
+    "frame.json": "e9ece7021b9aa8a40de646e8463488d3a8523d82",
+    "trim.json": "ac715e9a44efeeab5e74d31d1eca7da5786eb70e",
+    "walkable.geojson": "cbdedfd45e506118e2f1ecdf906df5965ba59ab7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5e86cfd1d3501a70d5f0b4d8270764f929aca8a9",
+    "features.geojson": "eb0e55ccf46a8c0f1cd294e74d971fdf85c57fac",
+    "frame.json": "e9ece7021b9aa8a40de646e8463488d3a8523d82",
+    "trim.json": "ac715e9a44efeeab5e74d31d1eca7da5786eb70e",
+    "walkable.geojson": "cbdedfd45e506118e2f1ecdf906df5965ba59ab7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ship-closed",
+   "text": "A single arena without exits: the ship's rim is closed all round, and the whole reached floor counts as one island. The data has no exit here.",
+   "applies_to": {
+    "box": [
+     905,
+     655,
+     1143,
+     1635
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "boarding-gate-1o3",
+   "text": "Door _1o3 (I-9) stands in the bulwark of the east side deck. The height map shows the bulwark, about 2 yalms high, running on under it, and only the hull shelf lies outside. The rim is drawn closed. Not known: whether this gate ever opens in the game. If it does, the wall needs a gap from y 1118 to 1148.",
+   "applies_to": {
+    "box": [
+     1132,
+     1114,
+     1146,
+     1152
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-deck-fences",
+   "text": "A fence crosses each side deck at y 1168. The east one is open at the gate _1o2; the west one has no door in the data and is heaped with planks, so it is closed. South of it the west deck is drawn as a part nobody reaches, with paler lines.",
+   "applies_to": {
+    "box": [
+     905,
+     1160,
+     949,
+     1480
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-side-deck",
+   "text": "The floor data of the east side deck stops at about y 1259. The pictures show the same open deck on to the bulwark at y 1476, so it is drawn to there, as street and not as a room, though the brief suggests a room.",
+   "applies_to": {
+    "box": [
+     1101,
+     1168,
+     1141,
+     1478
+    ]
+   },
+   "for": [
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "mast-houses",
+   "text": "The two closed shapes on the middle line are the deckhouses round the masts: solid, no floor, no hole. The brief lists 1003,850 to 1046,901 as floor nobody walks; the 3D view shows it lies inside the closed house, so it is left out. They need a landmark (mast) to be understood.",
+   "applies_to": {
+    "box": [
+     994,
+     846,
+     1054,
+     1160
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bow-platform",
+   "text": "The platform at the bow, with the bow gun on it, is higher than the foredeck and nobody is known to get onto it. It is floor inside a ledge.",
+   "applies_to": {
+    "box": [
+     998,
+     660,
+     1050,
+     775
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-gallery",
+   "text": "The gallery along the west wall of the hold is broken: only the short ends at both landings are floor, and people can fall from them. Between y 1221 and 1322 only two girders are left (x about 966 and 984); they are not drawn as floor. The decorator may show them. The dashed lines are the low alcoves under the landings.",
+   "applies_to": {
+    "box": [
+     957,
+     1192,
+     991,
+     1350
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs, left as plain floor. Foredeck (up) to main deck: x 966 to 992 and 1056 to 1082, y 890 to 1002. Low steps before the stern wall: x 960 to 992 and 1056 to 1088, y 1121 to 1133. Hold, north: from the landing down east x 987 to 1028, y 1182 to 1208, then down west x 1033 to 992, y 1208 to 1233. Hold, south: the same, y 1335 to 1361 and 1309 to 1335. Up to the cabin: x 1011 to 1037, y 1424 to 1460. Two curved flights on both sides of the cabin's dais.",
+   "applies_to": {
+    "box": [
+     950,
+     885,
+     1098,
+     1605
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hold-drops",
+   "text": "The ledges in the hold stand between flights side by side. Stairs in the same hall lead back up, so they need no arrow.",
+   "applies_to": {
+    "box": [
+     957,
+     1180,
+     1064,
+     1363
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-stern-door",
+   "text": "A second double door is modelled in the stern wall at 1064 to 1086, 1157. The data has no door there, and planks lie before it, so the wall is closed.",
+   "applies_to": {
+    "box": [
+     1052,
+     1140,
+     1103,
+     1160
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cabin-dais",
+   "text": "The dais and the raised sides of the cabin are only 1 yalm high and have steps: no line.",
+   "applies_to": {
+    "box": [
+     952,
+     1570,
+     1096,
+     1632
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hull",
+   "text": "The hull outside the bulwarks (x 884 to 1164, y 643 to 1637), the bowsprit and the sloping shelf are not floor and are not drawn. A pale hull outline as a landmark would make the ship easier to recognise.",
+   "applies_to": {
+    "box": [
+     884,
+     600,
+     1164,
+     1690
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tone",
+   "text": "Heights set for the tone: -68, 22, 52, so that the foredeck is lighter than the main deck. The hold at 14.5 yalm stays plain. mg keeps the scale at least 120 yalm wide, with 30 on each side of the main floor, so 14.5 / 22 / 32.5 is refused. A deck changes tone only when it is a whole step (a quarter of its side of the scale) from the main floor. The steps below and above then add up to 30 yalm, but hold and foredeck are only 16.5 apart: only one of the two can get a tone. An editor may prefer the hold dark instead (-7, 23, 113), or a smaller minimum for this map.",
+   "applies_to": {
+    "box": [
+     939,
+     663,
+     1109,
+     1386
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5e86cfd1d3501a70d5f0b4d8270764f929aca8a9",
+    "features.geojson": "eb0e55ccf46a8c0f1cd294e74d971fdf85c57fac",
+    "frame.json": "e9ece7021b9aa8a40de646e8463488d3a8523d82",
+    "trim.json": "ac715e9a44efeeab5e74d31d1eca7da5786eb70e",
+    "walkable.geojson": "cbdedfd45e506118e2f1ecdf906df5965ba59ab7"
+   },
+   "outputs": {
+    "drawing.svg": "cf47d0a1451b2a173cab89b6c9508707b5c813ac"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5e86cfd1d3501a70d5f0b4d8270764f929aca8a9",
+    "features.geojson": "eb0e55ccf46a8c0f1cd294e74d971fdf85c57fac",
+    "frame.json": "e9ece7021b9aa8a40de646e8463488d3a8523d82",
+    "trim.json": "ac715e9a44efeeab5e74d31d1eca7da5786eb70e",
+    "walkable.geojson": "cbdedfd45e506118e2f1ecdf906df5965ba59ab7"
+   },
+   "outputs": {
+    "drawing.svg": "f3350e89973c9196a504c2963aa378488dce4525"
+   }
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9340598e6add0fb8814f9a8fd02a2476e0b2de88",
+    "features.geojson": "680d2f03a552e00b60bad385bc7a415725dcd512",
+    "frame.json": "9a781dcaeaef41eed3b7f2b534515e8e747fde7b",
+    "trim.json": "5b00c0d280451d576864af70649673b40dffc9a4",
+    "walkable.geojson": "80130e6e3aa778e51619e1327e1e6a272ba755c8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-rim",
+   "text": "The rim is closed all round and has no opening. The exit in the data at (1302, 467) is the Veridical Conflux in the middle of the first platform (J-4), not a way through the rim, so nothing is drawn in context. The one island that svgq reach reports is the whole map.",
+   "applies_to": {
+    "box": [
+     550,
+     415,
+     1360,
+     1730
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-line",
+   "text": "The rim follows the inner face of the parapet, where people stop. The platforms' outer stone edge lies 6 to 9 px further out, with buttresses and corner posts on it; these are left out.",
+   "applies_to": {
+    "box": [
+     550,
+     415,
+     1360,
+     1730
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stubs",
+   "text": "Five ways end broken off over the void and are closed by a wall line at the break: (1088, 838), (842, 944), (1066, 1200), (1077, 1328) and (789, 1710). They need no exit label and no arrow.",
+   "applies_to": {
+    "box": [
+     785,
+     830,
+     1110,
+     1730
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pockets",
+   "text": "The narrow pockets beside the raised stubs at H-7 to I-7 and G-9 to H-9 are real floor at court level. The strip about 12 px wide between a pocket and the stub is the thick side wall of the ramp, so two lines stand there with paper between.",
+   "applies_to": {
+    "box": [
+     973,
+     830,
+     1130,
+     1240
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "basin",
+   "text": "The basin at F-9 to G-9 is a pond: closed line without a mark, no floor inside. The decorator fills it and draws the fountain at (832, 1136) on top. The four small diagonal posts at its corners are not drawn.",
+   "applies_to": {
+    "box": [
+     780,
+     1085,
+     880,
+     1185
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs, left as plain floor. North stairs: x 1203 to 1229, steps from about y 626 to y 873, going up to the south. South stairs: x 691 to 717, steps from about y 1266 to y 1513, going up to the south. Steps also lie on the broken stubs: x 842 to 890 at y 931 to 957 (up to the west), x 1028 to 1077 at y 1315 to 1341 (up to the east), x 772 to 797 at y 1699 to 1725 (up to the east). The raised stubs at (1088, 880) and (1030, 1200) are ramps without steps.",
+   "applies_to": {
+    "box": [
+     691,
+     573,
+     1229,
+     1725
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "earth",
+   "text": "Where the parapet is broken away the rim is a natural line: G-10, (819, 1290) to (873, 1341), and H-8 to I-8, (1050, 1085) to (1114, 1083). The large earth patch at G-10 is natural floor; the smaller ones at (1012, 1048), (925, 1332) and along the edge at (1080, 1075) are left as laid floor.",
+   "applies_to": {
+    "box": [
+     815,
+     1030,
+     1120,
+     1345
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "backdrop",
+   "text": "The other platforms and islands in the pictures are backdrop across the void with no floor in the data. Nothing is drawn of them, and their traced lines are left out on purpose (F-04, T-06).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The two small squares at (1024, 1008) and (1152, 1008) are tall free-standing pillars about 3 yalms wide, with paper inside. They are no holes.",
+   "applies_to": {
+    "box": [
+     1015,
+     998,
+     1162,
+     1018
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9340598e6add0fb8814f9a8fd02a2476e0b2de88",
+    "features.geojson": "680d2f03a552e00b60bad385bc7a415725dcd512",
+    "frame.json": "9a781dcaeaef41eed3b7f2b534515e8e747fde7b",
+    "trim.json": "5b00c0d280451d576864af70649673b40dffc9a4",
+    "walkable.geojson": "80130e6e3aa778e51619e1327e1e6a272ba755c8"
+   },
+   "outputs": {
+    "drawing.svg": "7a63a890e4a41b7c02ddb8e8bc7be0fec61b1da4"
+   }
+  }
+ ]
+}

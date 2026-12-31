@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole map in one storey: the passage from the Den of Rancor and the chamber of the protocrystal",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -32.0,
+     "why": "the cave roof: -22 over the chamber, about -29 to -31 over the passage; bed at -37 to -36, ledges up to -32.5"
+    }
+   ]
+  }
+ ]
+}

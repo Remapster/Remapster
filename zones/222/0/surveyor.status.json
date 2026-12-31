@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "3c3032475b7f2fe812302a0f4eee8ca19a093be6",
+    "walkable.geojson": "9749da2d77748779aea432d1d1a5b7255099e523"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "unseen-wall-rim",
+   "text": "The arena's rim has no line in the wall preview, and no tracing setting gives one. People are stopped by an unseen wall: the collision data has a surface at 113.4 yalm, about 5 yalm over the floor, at points all round the floor's edge, and nothing is drawn there. Take the rim from the edge of floor-L0 (walkable.geojson), one closed line without an opening, as the map has no exit.",
+   "applies_to": {
+    "box": [
+     142,
+     137,
+     375,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-inside-rock",
+   "text": "The magenta lines round the arena are short pieces of lower ledges and loose rocks on the outer flank, at 95 to 106 yalm, plus two short pieces at the foot of the northeast shelf. The outline of the rock seen from above lies up to about 45 map units outside the floor. Neither is the rim.",
+   "applies_to": {
+    "box": [
+     94,
+     93,
+     418,
+     418
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "northeast-shelf",
+   "text": "North and east of the floor the rock goes on as a shelf at 108.2 to 110.4 yalm, 417 square yalm in the data. In places it rises gently enough to walk, but the unseen wall closes it off, so it is not in the trim's target. It shows in the picture. It is raised ground nobody gets onto (F-05).",
+   "applies_to": {
+    "box": [
+     226,
+     118,
+     394,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "far-rocks",
+   "text": "The floating rocks, the larger rock masses at the map's edges and the blue crystal fall in the northeast are scenery out of reach. The blue is crystal or ice, not water. The trim leaves them in because they hide no floor; T-06 says nothing is invented round an arena, and there is no game map that draws them.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "nothing-removed",
+   "text": "The trim removes nothing: no shape is taken away and all the floor people reach shows. The 23 places in 'Floor no picture shows' are ledges on the outer flank, 80 to 101 yalm high and so 7 yalm or more under the arena, below overhanging loose rocks. They get no trim.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "3c3032475b7f2fe812302a0f4eee8ca19a093be6",
+    "walkable.geojson": "9749da2d77748779aea432d1d1a5b7255099e523"
+   },
+   "outputs": {
+    "trim.json": "d0ebae86ec8972fb0b885ee2b47d1a9506515016"
+   }
+  }
+ ]
+}

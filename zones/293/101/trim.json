@@ -1,0 +1,8 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "arena", "why": "the one round arena and its two short ways north and south; there is no other floor people get to",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+    {"op": "cut", "above": 3, "why": "the columns, the beams on them and the broken stone ring at 38 to 45 yalm, over the arena floor at 30.5; the column bases stay"},
+    {"op": "drop", "names": ["col_sta2a"], "why": "the plain black disc round the arena (4 meshes): it starts just under the floor's rim, falls away outwards and has no floor people get to; with it the rim shows no drop"},
+    {"op": "drop", "box": [0, 0, 512, 512], "h": [-100, 24], "why": "the broken rings and hanging columns in the shaft under the arena, their tops at about 4 yalm and lower: nobody gets there, and they show past the rim once the disc is gone"}
+   ]}]}

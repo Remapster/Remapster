@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "hall",
+   "why": "the arena hall and the corridor to it, the only level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 4.5,
+     "why": "ceiling of the hall (ro_ten), vault over the corridor (ro_kaidan), lintel of the doorway, tops of the pillars and of the crystal; 4.5 and not 3, so that the ledges along the hall (4 yalm up) and the blocks beside the stairs stay whole"
+    }
+   ]
+  }
+ ]
+}

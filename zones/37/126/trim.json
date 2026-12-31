@@ -1,0 +1,463 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "all halls and corridors, and the two six-sided chambers at the south end with their ring platform at 2.4 yalm",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      204,
+      340,
+      308,
+      400
+     ],
+     "h": [
+      -3,
+      3
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      204,
+      364,
+      308,
+      400
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "ceilings and the leaning upper walls; 2 yalm, as at 3 the walls still lie over the edge of the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      222,
+      320,
+      270
+     ],
+     "h": [
+      6,
+      14.2
+     ],
+     "why": "tops of the arches, beams and hanging lamps between the columns of the central hall, over 6 yalm up: ornaments nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      128,
+      150,
+      384,
+      192
+     ],
+     "h": [
+      13,
+      14.2
+     ],
+     "why": "tops of the window frames high on the walls of the two corner halls: ornaments nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      204,
+      364,
+      308,
+      400
+     ],
+     "h": [
+      3,
+      10
+     ],
+     "why": "tops of the lamps and their arms round the two ring platforms, 4 and 7.5 yalm up: ornaments nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      128,
+      313,
+      131.5,
+      316.6
+     ],
+     "h": [
+      3.2,
+      4.7
+     ],
+     "why": "top of a gate frame beside the passage, over 3 yalm up: an ornament nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      188.6,
+      313,
+      191.8,
+      316.6
+     ],
+     "h": [
+      3.2,
+      4.7
+     ],
+     "why": "top of a gate frame beside the passage, over 3 yalm up: an ornament nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      380.6,
+      313,
+      383.8,
+      316.6
+     ],
+     "h": [
+      3.2,
+      4.7
+     ],
+     "why": "top of a gate frame beside the passage, over 3 yalm up: an ornament nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      142.6,
+      252.2,
+      146.2,
+      256.2
+     ],
+     "h": [
+      3,
+      8.1
+     ],
+     "why": "top of a wall post in a side chamber, 3 yalm over its floor: an ornament nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      270.6,
+      316.2,
+      274.2,
+      320.2
+     ],
+     "h": [
+      3,
+      8.1
+     ],
+     "why": "top of a wall post in a side chamber, 3 yalm over its floor: an ornament nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      166.2,
+      355.8,
+      170.2,
+      359.4
+     ],
+     "h": [
+      9,
+      14.1
+     ],
+     "why": "top of a wall post in a side chamber, 3 yalm over its floor: an ornament nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      238,
+      222,
+      274,
+      224.4
+     ],
+     "h": [
+      2.2,
+      3.6
+     ],
+     "why": "tops of the wall posts of the central hall: ornaments nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      238,
+      267.8,
+      274,
+      270
+     ],
+     "h": [
+      2.2,
+      3.6
+     ],
+     "why": "tops of the wall posts of the central hall: ornaments nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      150,
+      224,
+      152,
+      229
+     ],
+     "h": [
+      6.9,
+      7.8
+     ],
+     "why": "top of the false door in the wall, 7 yalm up: nobody can reach it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      278,
+      288,
+      280,
+      293
+     ],
+     "h": [
+      6.9,
+      7.8
+     ],
+     "why": "top of the false door in the wall, 7 yalm up: nobody can reach it"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "si_wallbox"
+     ],
+     "why": "closed boxes behind the false doors of the side chambers, 7 yalm up: no floor in or under them, and they look like small rooms"
+    }
+   ]
+  },
+  {
+   "name": "shafts",
+   "why": "what lies under the ring platforms: the pit of each shaft. The data has a flat floor at -4 (west) and -20 yalm (east) with nothing drawn at that height; the target is its part inside the shaft opening, the rest lies behind the chamber walls where no trim can show it",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      220,
+      368.2,
+      228,
+      370.9
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      216.4,
+      370.9,
+      231.6,
+      373
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      215.3,
+      373,
+      232.7,
+      376
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      213.6,
+      376,
+      234.4,
+      381
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      215,
+      381,
+      233,
+      384
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      217,
+      384,
+      231,
+      387.5
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      219,
+      387.5,
+      229,
+      391.4
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      284,
+      368.2,
+      292,
+      370.9
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      280.4,
+      370.9,
+      295.6,
+      373
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      279.3,
+      373,
+      296.7,
+      376
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      277.6,
+      376,
+      298.4,
+      381
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      279,
+      381,
+      297,
+      384
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      281,
+      384,
+      295,
+      387.5
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      283,
+      387.5,
+      293,
+      391.4
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "ring platforms, beams and chamber walls over the shafts"
+    },
+    {
+     "op": "drop",
+     "box": [
+      120,
+      100,
+      392,
+      341
+     ],
+     "h": [
+      -40,
+      40
+     ],
+     "why": "the halls north of the two shafts, which the cut leaves in pieces: this trim shows the shafts only"
+    }
+   ]
+  }
+ ]
+}

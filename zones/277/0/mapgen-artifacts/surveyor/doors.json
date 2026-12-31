@@ -1,0 +1,30 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tower",
+   "why": "the entrance hall, the ring of ramps going down and the chamber in the middle: all one floor, nothing walkable lies over it",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and vaults over the halls and ramps"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:778",
+      "0:779"
+     ],
+     "why": "the two leaves of the door _7p1: they stand shut across the way, over walkable floor"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d8a063f71e0e87456683ef93b69ee044edb30af1",
+      "drawing.svg": "8acf02c4794bc63077f6f5f10d86eb66d97f8fb1",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "c91553dbcc5df3dffc8e86c9f57f80b9b7c17594"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-7/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The earth patches end in straight, angular edges on the paving"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d5d20149ad1ecc3011a69e63f63163d17a1c2956",
+      "frame.json": "add2d07cbeea8df4297b435015015deebcea503e",
+      "walkable.geojson": "e5c0d80da3fc988b6e273d169eb71fe4d64985db"
+     },
+     "cartographer": {
+      "edges.geojson": "7f0dbb9c9244560e62d92d4122d17962cde83ebb",
+      "features.geojson": "d5d20149ad1ecc3011a69e63f63163d17a1c2956",
+      "frame.json": "add2d07cbeea8df4297b435015015deebcea503e",
+      "trim.json": "cecce5a6dba11a374bd9a2a3c5a4bb94c9dd671e",
+      "walkable.geojson": "e5c0d80da3fc988b6e273d169eb71fe4d64985db"
+     },
+     "decorator": {
+      "drawing.svg": "8acf02c4794bc63077f6f5f10d86eb66d97f8fb1",
+      "edges.geojson": "7f0dbb9c9244560e62d92d4122d17962cde83ebb",
+      "features.geojson": "d5d20149ad1ecc3011a69e63f63163d17a1c2956",
+      "frame.json": "add2d07cbeea8df4297b435015015deebcea503e",
+      "trim.json": "cecce5a6dba11a374bd9a2a3c5a4bb94c9dd671e",
+      "walkable.geojson": "e5c0d80da3fc988b6e273d169eb71fe4d64985db"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

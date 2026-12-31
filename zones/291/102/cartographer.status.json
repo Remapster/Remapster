@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "82479b89163be4456ac7b71da010c50f911b6093",
+    "features.geojson": "7cb040936d6023bab9d71b26304892938e7e3874",
+    "frame.json": "3420c946723435be9f7ac5f1f9b1a31241971ba4",
+    "trim.json": "fba859a3fb747efc9a7ca21b39c9f9046b357f52",
+    "walkable.geojson": "717795b69db499c2eb252323d797a311531471ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "clearing-edge",
+   "text": "The edge of the clearing is drawn by hand: no wall line was traced, and the game has neither a rock face nor a drop there. The line follows the outer ends of the reached floor and leaves out its triangular teeth and notches (surveyor's note floor-edge). It is no cliff: the grass bank runs on outside under the bamboo. Bamboo along the outside of the line would explain it.",
+   "applies_to": {
+    "box": [
+     440,
+     488,
+     1606,
+     1564
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-exit",
+   "text": "The clearing is closed all round on purpose. The data has no exit and no passage here; the only marker is eschan_portal_7 at 1092, 872.",
+   "applies_to": {
+    "box": [
+     440,
+     488,
+     1606,
+     1564
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bank-outside",
+   "text": "The brief lists three pieces under 'Floor nobody walks' (floor.0.59abc88b, floor.0.33a6d444, floor.0.c52e3701) as floor to draw. They are a belt of the bank round the reached floor and have no outer edge of their own. The parts inside the plain edge, between the teeth, are floor in the drawing; the rest is left out as hillside, as the surveyor's note ground-outside asks.",
+   "applies_to": {
+    "box": [
+     408,
+     432,
+     1656,
+     1612
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "unseen-wall-nw",
+   "text": "The edge follows the unseen wall unseen.0.7cedafa9, from 487, 619 to 570, 602. So the floor goes round the carved slab here, although walkable.geojson has a gap between the slab and the main floor: the ground there is a grass bank under low plants.",
+   "applies_to": {
+    "box": [
+     484,
+     586,
+     642,
+     684
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "carved-slab",
+   "text": "The angled line is the ledge of the carved stone slab, half sunk in the bank: its south and east sides stand 1 to 3 yalms over the grass. It is open to the west and north, where its top meets the bank. The slab is the only built thing here and needs a landmark, or the line makes no sense. Its outline seen from above is about 558,658 - 562,636 - 582,622 - 588,606 - 606,614 - 614,636 - 614,661. No arrow is drawn; people can walk round from the top to the foot, as far as the data tells.",
+   "applies_to": {
+    "box": [
+     552,
+     600,
+     620,
+     668
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "82479b89163be4456ac7b71da010c50f911b6093",
+    "features.geojson": "7cb040936d6023bab9d71b26304892938e7e3874",
+    "frame.json": "3420c946723435be9f7ac5f1f9b1a31241971ba4",
+    "trim.json": "fba859a3fb747efc9a7ca21b39c9f9046b357f52",
+    "walkable.geojson": "717795b69db499c2eb252323d797a311531471ea"
+   },
+   "outputs": {
+    "drawing.svg": "b684a2a262daf7cee607cbf461ce195f765f0f5c"
+   }
+  }
+ ]
+}

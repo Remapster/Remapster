@@ -1,0 +1,44 @@
+{
+ "format": "remapster-findings/2",
+ "map": "64/101",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:27Z",
+   "reviewed": {
+    "decor.svg": "27468620df403e0e1ef1daa240abc561553d14ab",
+    "drawing.svg": "23cf36d68498e0bcdda2b89cbd4f8747152e37c3",
+    "labels.json": "ba4601337dfd0d75a133a4288de52b2e81b8a79a",
+    "map.svg": "e743f259b01df8f3af5930302a085276b20dd705"
+   },
+   "coverage": {
+    "D-6": "only the line of wall-8 on its south edge, which closes the tunnel's end; clean",
+    "D-7": "both tunnel sides follow the height map; wall-8 closes the end as E-01 asks, since the data has no exit there (question to the editors in tunnel-end)",
+    "E-7": "both sides fit the rock; the bank along the north side is about 2 yalm high and 10 px wide, so no line (W-05)",
+    "F-6": "only the west tip of the north low way's pale end line; clean",
+    "G-6": "north low way in pale lines (F-03), sides as in the height map; it runs under the cave's rock wall at c4/d4, which the map leaves out (handoffs low-ways, cave-lava)",
+    "F-7": "tunnel bend: both walls follow the rock, the small burrow on the east side is left out (W-07); clean",
+    "G-7": "south side of the north low way, pale; the cave's rock wall and the spike in the lava are left out on purpose (T-06)",
+    "H-6": "tower-n-aw stands on its ring in the data; the low way's rim follows the rock, pale (F-03); clean",
+    "I-6": "north platform with its paved ring at its true size (12.4 yalm high over the island); tower-n-ae right. The leader crosses ring-n, the platform's edge and the pale rim of the island: every way out does, and the dot lies free in the middle, so it is fine",
+    "H-7": "low way's south rim, tower-n-bw and the top of tower-nw fit the data; clean",
+    "I-7": "north ramp and narrow bridge open from the arena to the platform, sides on the rock's edge. Door _1s5 (y 892) and the gate at y 951 are moving things or unknown: drawn open (E-01), with the question in north-gate and north-barrier",
+    "F-8": "tunnel to the stone frame of door _1s2: wall-4 and wall-6 leave its true opening of about 20 px, and all lines meet; clean",
+    "G-8": "bridge hall: rim along the rock's edge in the height map, its north and south bays right, hall-post-1 and -2 on the rings of the texture; clean",
+    "G-9": "only the pale start of the south low way at d4; the cave's rock wall is left out on purpose (T-06)",
+    "H-8": "bridge and west half of the arena follow the rock's edge; posts 3, 5, 6, 7 on the rings of the texture, tower-nw and tower-sw in place; the bridge opens into the arena; clean",
+    "I-8": "arena rim, posts, floor pattern and gong stand where texture and heights have them. Door _1s8 is the gong and leads nowhere, so its missing opening is right (handoff gong); the north ramp is open, the south one shut one cell on",
+    "H-9": "tower-sw, tower-s-aw and the pale rim of the south low way fit the data; clean",
+    "I-9": "wall-t50bb0 closes the south ramp at its gate (E-01: no door or exit in the data); ramp, bridge and platform behind it are pale (F-03) and have their true shape; clean",
+    "F-10": "only the west tip of the south low way's pale end line; the cave's far rock wall is left out on purpose (T-06)",
+    "G-10": "south low way, pale, both sides as in the height map; clean",
+    "H-10": "south low way's rim, pale, and tower-s-bw fit the data; clean",
+    "I-10": "south platform and ring-s, pale, and tower-s-be in place; the rock spikes on the island's rim are left out on purpose (handoff lava-plain); clean"
+   },
+   "summary": "The map reads clearly: one tunnel leads through a door frame and the bridge hall into the arena, and on over the north ramp to the platform with the exit to Mount Zhayolm. Lines, posts, towers and gong stand where the heights and the texture have them, and no fault was found. Open are only the questions the roles already put to the editors: the tunnel's closed end, the gates and the low ways."
+  }
+ ],
+ "findings": []
+}

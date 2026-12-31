@@ -1,0 +1,259 @@
+{
+ "format": "remapster-findings/2",
+ "map": "37/104",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:43Z",
+   "reviewed": {
+    "decor.svg": "7616e3ca600455057e12d7a33eb77acd59e8858a",
+    "drawing.svg": "74d5faa5d7f9519af3188a403fd2219ff15070df",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "fb01bcc1828df9e17b8e7c56919e0500d47515e5"
+   },
+   "coverage": {
+    "F-6": "north-west corner of the hall: wall-te2c74 joined, floor flush",
+    "G-6": "north-west gate recess: closed at its end, corners joined",
+    "F-7": "west wall whole; two pillars drawn, two half pillars under 1.5 yalm left out",
+    "G-7": "open hall floor with two pillars, clean",
+    "H-6": "straight north wall, clean; the small post at x 944 is rightly left out",
+    "I-6": "north-east gate recess: closed at its end, corners joined",
+    "H-7": "middle of the hall, four pillars, clean",
+    "I-7": "hall floor with pillars, clean",
+    "J-6": "north-east corner mirrors F-6, joined",
+    "J-7": "east wall whole across the shut gate, two pillars, clean",
+    "H-8": "straight south wall wall-1, clean",
+    "G-8": "south-west gate: 24 px opening is clear, walls join at both jambs",
+    "F-8": "south-west corner of the hall joined, clean",
+    "G-9": "ramp and rails right; rail tops cut square (compose), the north-east arm drawn as floor, raised",
+    "F-9": "west side of the tower: the arm across the shelf at 796,1194 to 826,1214 is a beam at 84 yalm and shuts the way, raised",
+    "F-10": "west shelf looks joined to the chamber past the arm, raised; its outline fits",
+    "G-10": "disc, ring and pits fit; the south arm and the openings of the disc to the arms are wrong, raised",
+    "I-8": "south-east gate, door _113: open 24 px, the clear width between the jambs; doors calls it narrow only because the leaf runs on behind them",
+    "J-8": "south-east corner of the hall joined, clean",
+    "I-9": "ramp and rails right, rail tops cut square (compose); north-west arm of the east tower drawn as floor, raised",
+    "J-9": "east shelf runs on past the arm as open floor, raised",
+    "I-10": "disc, ring and pits fit; the arms open the disc to the shelves, raised; _11t is a trigger on the disc and needs no opening",
+    "J-10": "outline of the east shelf fits; it is cut off by the arm, raised"
+   },
+   "summary": "The hall, its two south gates, the ramps and the discs are right, clean and easy to read, and the shut gates are closed. In both towers the three arms round the disc are drawn as floor, though they are high beams nobody can walk onto or across, so the map shows ways from the disc to the shelves and round the shaft that do not exist."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T19:49Z",
+   "reviewed": {
+    "decor.svg": "7616e3ca600455057e12d7a33eb77acd59e8858a",
+    "drawing.svg": "710d300e34deb7ba0e40650bddcaff8661636963",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "04395606e65e9926002bb86d4f6df6c80c2a7aea"
+   },
+   "coverage": {
+    "F-9": "north-west beam closed from the disc to the outer wall, paper inside; the north shelf ends at it",
+    "G-9": "ramp and disc unchanged, north-east beam closed; rail tops still square (F003)",
+    "F-10": "west shelf now cut off, its outer line paler, pit outline full",
+    "G-10": "disc closed at the three beams, south shelf parted in two with paler lines, joins clean",
+    "I-9": "north-west beam of the east tower closed, ramp and rails as before",
+    "J-9": "north-east beam closed, the north shelf ends at it",
+    "I-10": "disc closed at the beams, west and south shelves paler, pits full; _11t is a trigger and needs no opening",
+    "J-10": "east shelf cut off with a paler outline, joins clean",
+    "F-8": "south-west corner of the hall unchanged, clean",
+    "G-8": "south-west gate unchanged, open 24 px",
+    "H-8": "straight south wall unchanged, clean",
+    "I-8": "south-east gate unchanged, open 24 px, the clear width between the jambs",
+    "J-8": "south-east corner of the hall unchanged, clean"
+   },
+   "summary": "The map is right and easy to read. In both towers the three beams are now closed outlines with bare paper inside, and the shelves nobody reaches step back with paler lines. Only the square ends of the rails are left, for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-10/a1",
+   "box": [
+    784,
+    1186,
+    944,
+    1318
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3",
+    "floor-4",
+    "floor-5",
+    "floor-6",
+    "floor-7"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "the three arms round each disc are drawn as floor, but they are beams people cannot cross",
+   "text": "The map shows three openings from the disc to the shelves, and open floor from the north shelf past the arm to the west and east shelf. In the collision data (the heights `mg view` prints) each arm is a beam about 6 to 8 px wide with its top at 84.0 yalm, from the fin to the outer wall: 84.03 at 826,1214, at 811,1203, at 806,1200, and at 864,1280 to 864,1302. The disc is at 82.4 and the foot of the fin at 82.5, so the beam is a step up of 1.5 yalm; the shelves beside it are at 78.7 to 79.8, so it stands 4 to 5 yalm over them. The climb is 0.5 yalm. A fin up to 87.5 yalm also stands on the inner end. The walkable data gives 81.1 to 82.7 there, so it does not hold the real top. The height map shows the beam lower, at about 81.8, but that is over 2 yalm above the shelf too. Right: take the floor out of the three arms and draw each as a narrow closed outline with bare paper inside (F-05), about 12 px wide as its sides beside the pits are now, from the edge of the disc to the outer wall. That closes the disc at the root of each arm and ends the north shelf at the two northern arms; the southern arm then parts the south shelf in two. Ramp, disc and pits stay as they are. The same in the east tower, 320 px further east. Also in: F-9, G-9, F-10, I-9, J-9, I-10, J-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "mg view gives the same heights here: beam 84.03 at 826,1214, 806,1200, 864,1280 and 864,1300, disc 82.4. The arms are out of the floor in both towers. Each is a closed outline 12 px wide with bare paper inside, from the edge of the disc to the outer wall. It is made of several lines that share end points with the pits and the outer wall, not one path, so that no line lies double. The north shelf ends at the northern arms and the southern arm parts the south shelf in two. Ramp, disc and pits are unchanged.",
+     "changed": [
+      "floor-2",
+      "floor-3",
+      "floor-4",
+      "floor-20",
+      "floor-21",
+      "floor-22",
+      "floor-5",
+      "floor-6",
+      "floor-7",
+      "floor-50",
+      "floor-51",
+      "floor-52",
+      "wall-31",
+      "wall-32",
+      "wall-33",
+      "wall-34",
+      "wall-35",
+      "wall-36",
+      "wall-37",
+      "wall-38",
+      "wall-39",
+      "wall-41",
+      "wall-61",
+      "wall-62",
+      "wall-63",
+      "wall-64",
+      "wall-65",
+      "wall-66",
+      "wall-67",
+      "wall-68",
+      "wall-69",
+      "wall-71"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "In both towers the three arms have no floor any more. Each is a closed outline with bare paper from the disc to the outer wall; the disc is closed at their roots and the north shelf ends at the northern beams. The short lines lint calls stubs are the ends of these outlines."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "F-10/c1",
+   "box": [
+    774,
+    1200,
+    954,
+    1318
+   ],
+   "ids": [
+    "wall-20",
+    "wall-21",
+    "wall-22",
+    "wall-50",
+    "wall-51",
+    "wall-52"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "the west, east and south shelves have full lines, though no way leads to them",
+   "text": "With the arms taken out of `reachable.geojson`, the west, east and south shelves are no longer joined to the chamber or the disc in it: the only link was over the arms, which are 84 yalm high beams. Between the disc and these shelves lies the open shaft, about 3 yalm wide. So they are a part that people cannot reach, and their outer lines step back (F-03). Right: split wall-20 and wall-21 where the northern arms meet them (near 795,1192 and 933,1192), and put `data-unreached=\"1\"` on the pieces south of there and on wall-22; the floor stays. The outline of the pits stays full. The same in the east tower with wall-50, wall-51 and wall-52. The north shelves join the chamber floor by a smooth slope and keep full lines. Your question to the editor in tower-shelves is good: keep it, as only a try in the game shows whether somebody can drop from the disc beside a fin. Also in: G-10, I-10, J-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-20, wall-21, wall-50 and wall-51 are split at the outer side of the northern arms (790,1200 and 938,1200; 320 px further east in the east tower), so that the arm's end stays full. The pieces south of there and the south shelves' walls have data-unreached. The south wall is now two pieces with the full end of the southern arm between them. The floor and the full outline of the pits stay. The question in tower-shelves is kept and narrowed to the drop beside a fin.",
+     "changed": [
+      "wall-20",
+      "wall-21",
+      "wall-22",
+      "wall-29",
+      "wall-30",
+      "wall-40",
+      "wall-50",
+      "wall-51",
+      "wall-52",
+      "wall-59",
+      "wall-60",
+      "wall-70"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The outer lines of the west, east and south shelves are paler in both towers, the outline of the pits and the ends of the beams stay full, and the north shelves keep full lines."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "G-9/a2",
+   "box": [
+    842,
+    1116,
+    886,
+    1136
+   ],
+   "ids": [
+    "wall-23",
+    "wall-24",
+    "wall-53",
+    "wall-54"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the open ends of the four rails are cut square",
+   "text": "The north ends of the rails at 846,1120 and 882,1120 stand free on the floor and end square at full width. W-10 has a short built wall narrow to half its width over a quarter of its length, here about 15 px. In map.svg these lines are one plain stroke with a butt end. The same in the east tower at 1166,1120 and 1202,1120. Also in: I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The north ends of wall-23, wall-24, wall-53 and wall-54 are still cut square at full width in the finished map."
+    }
+   ]
+  }
+ ]
+}

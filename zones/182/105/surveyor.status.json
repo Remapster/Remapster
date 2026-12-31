@@ -1,0 +1,180 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (platforms 0.993; all floor 0.993); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9272a26a66c3cb75cc193dcaa17030a703949f07",
+    "frame.json": "52a27147e38fe0362dd551320e94a1304f5b207b",
+    "walkable.geojson": "8cae617d196c5cd0093b98cbba0032df40b8e0d7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "removed-islands",
+   "text": "The trim removes scenery islands on which the data has no floor: the broken island in the north-west with its bridge (height -36), two islands at about height 0 (one in the middle of the ring, one in the east), the platform at height 18 over the south wall, the stump of an island in the north-east, the tree islands far below, all floating rocks and the moon model. There is no game map to say otherwise. Draw none of them.",
+   "applies_to": {
+    "box": [
+     20,
+     85,
+     375,
+     445
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "mound-removed",
+   "text": "In the 3D view a floating rock with a grassy top pokes up to about 3 yalms through the south-west platform. The data has flat floor under it, so it is removed and the paving shows. If the reviewer wants it seen, it is a thing standing on the floor, not a wall.",
+   "applies_to": {
+    "box": [
+     163,
+     308,
+     185,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-ends",
+   "text": "Five walkways break off in the air, at map units (128,160), (332,128), (216,257), (340,289) and (212,320). None is an exit or a passage in the brief: the floor ends there, and the wall lines are open at some of them.",
+   "applies_to": {
+    "box": [
+     126,
+     122,
+     342,
+     327
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "parapet",
+   "text": "A low stone parapet runs along the platforms. The wall lines often show two lines for it, its inner side and the outer edge of the stone; the walkable floor ends at the inner one. In the east, the south and the south-west the parapet is broken away and the edge is ragged, with sand on the paving: there the edge is the broken stone.",
+   "applies_to": {
+    "box": [
+     126,
+     122,
+     342,
+     327
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "barriers-north",
+   "text": "The two red barriers of the brief are this same parapet: the straight edge at (128 to 173, 148 to 161) and the round corner at (273 to 315, 124 to 158). The floor data runs past them over the outer edge. The floor ends at the parapet. Three leaning stone spikes stand outside the round corner.",
+   "applies_to": {
+    "box": [
+     126,
+     122,
+     316,
+     162
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The five small squares in the floor, near (166,176), (198,176), (166,208), (294,241) and (262,273), are free-standing pillars. The trim cuts them at 3 yalms. The arches over the walkways are cut too: they only span the way.",
+   "applies_to": {
+    "box": [
+     160,
+     170,
+     300,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bushes",
+   "text": "The dark round patches on the sand are the lower parts of bushes and trees. The floor goes on under them; they hide 0.7 % of it.",
+   "applies_to": {
+    "box": [
+     142,
+     155,
+     308,
+     322
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-planes",
+   "text": "The cover lists large floor nobody reaches at heights -31.9, -49.9 and -67.9. These are flat planes in the data below the platforms with nothing drawn on them in the places probed, so no trim shows them.",
+   "applies_to": {
+    "box": [
+     100,
+     110,
+     360,
+     340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9272a26a66c3cb75cc193dcaa17030a703949f07",
+    "frame.json": "52a27147e38fe0362dd551320e94a1304f5b207b",
+    "walkable.geojson": "8cae617d196c5cd0093b98cbba0032df40b8e0d7"
+   },
+   "outputs": {
+    "trim.json": "f5e5ebbb6dae1be664aee37dbfed87d3e9215141"
+   }
+  }
+ ]
+}

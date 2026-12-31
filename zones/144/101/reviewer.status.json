@@ -1,0 +1,107 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "48ebee6b78c928f51712c6d0e9f318f563e841d5",
+      "drawing.svg": "db91196fdff16b753bdd6346bdaa407177cfa649",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "ef4c4f3d41b043df077bf4ba8f2b28f67c6fac48"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "L-6/c2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Short seams double an outline or poke past it"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "J-10/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Spike and star pillar drawn as one rock"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-7/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Reached floor north of the tunnel mouth drawn as rock"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "C-8/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "Cave wall behind the fence as strong as the fence"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "a1adec4ead0477ed46c1c909fc718d6ab4aa1e0e",
+      "walkable.geojson": "45bba4a9686480aa0b10de1a1b0959cb7cd1d022"
+     },
+     "cartographer": {
+      "edges.geojson": "5fcd644d3c1db2496304dfdbbf2fa138fbb14ee6",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "a1adec4ead0477ed46c1c909fc718d6ab4aa1e0e",
+      "trim.json": "236766343372dd4a1eb72bdd77ab3c3398b7486c",
+      "walkable.geojson": "45bba4a9686480aa0b10de1a1b0959cb7cd1d022"
+     },
+     "decorator": {
+      "drawing.svg": "db91196fdff16b753bdd6346bdaa407177cfa649",
+      "edges.geojson": "5fcd644d3c1db2496304dfdbbf2fa138fbb14ee6",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "a1adec4ead0477ed46c1c909fc718d6ab4aa1e0e",
+      "trim.json": "236766343372dd4a1eb72bdd77ab3c3398b7486c",
+      "walkable.geojson": "45bba4a9686480aa0b10de1a1b0959cb7cd1d022"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 4 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

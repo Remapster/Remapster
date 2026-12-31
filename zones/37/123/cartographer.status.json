@@ -1,0 +1,235 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b911e63e29dc753706765cf0c9d5668b121accd4",
+    "features.geojson": "426b3ff5bc24d43341a7285003a95c0bd9f20020",
+    "frame.json": "41d23241f8cf028f1697cb08311e4e547bc9c015",
+    "trim.json": "695923381d815f666118dcf89c6276e7e5cce83f",
+    "walkable.geojson": "f7a68c0f5e24ca2cfceb0042595a6cea2b7ce7b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "text": "This map has no exit or passage that people walk through, so no wall opens to the outside and nothing is in context. svgq reach has no exit to start from and calls the whole floor an island: that is expected.",
+   "applies_to": {
+    "box": [
+     500,
+     500,
+     1548,
+     1296
+    ]
+   },
+   "meant": true,
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "blind-doors",
+   "text": "The two north corridor ends and the side niches of the corridors have door leaves with nothing behind them, and neither a door nor an exit in the data. The two north ends (896,530) and (1152,530) are closed with a wall. The niches, about 8 px (1.3 yalm) deep, are left out along with the small bumps of the outer walls, so the walls run straight (W-07). Traced lines differ there on purpose.",
+   "applies_to": {
+    "box": [
+     514,
+     526,
+     1534,
+     1296
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gates",
+   "text": "All gates between the halls stand as open arches in the 3D view and are drawn open. The game may close some of them during the event; the data here does not say. Gates at (640,790), (896,790), (768,656), (1024,656), (714,877), (662,912), (764,912) and their mirror images, and (1152,1296). Should any be marked? The door _11n at (896,1296) is shut in the 3D view, is a door in the data, and is drawn open to its width.",
+   "applies_to": {
+    "box": [
+     614,
+     630,
+     1434,
+     1306
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "windows",
+   "text": "The small rooms at height 6 look out over the west and east halls (height 0) through windows at (678,835), (678,989), (1370,835), (1370,989). The sill is about 1 yalm high and more than people can walk up, so the wall is closed there, although walkable.geojson runs through. No way down, no arrow.",
+   "applies_to": {
+    "box": [
+     660,
+     797,
+     768,
+     1027
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "balconies",
+   "text": "The two balconies are at height 6 over halls at 0. An unseen wall follows their rim, so nobody drops off: no red arrow. The dashed line is the foot of the wall under the overhang.",
+   "applies_to": {
+    "box": [
+     584,
+     856,
+     664,
+     968
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ledges-no-arrow",
+   "text": "Unseen walls stand along the ledges of the four corner halls (0 to -2), so people take the short slopes between the ledge ends. The ramps in the four ramp halls rise from 0 to 6; their lower ends are open on purpose. Ledges are open-ended there. No arrows: a ramp in the same hall leads back up (E-09). I saw slopes only, no stairs.",
+   "applies_to": {
+    "box": [
+     522,
+     538,
+     1526,
+     1286
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-west",
+   "text": "Shaft chamber. The platform in the middle and the way to it are floor in the data only (height 1 to 2.7), nothing is drawn there in the 3D view but a ring and two rails; I take it for a lift or carrier the game adds, and _j1d at its middle for its trigger. Drawn as platform and bridge on floor-L1. The shaft round it is dark, with only a flat catching plane at -4 in the data, so it is a pit. Is it a lift, and does it need the label Elevator (E-10)?",
+   "applies_to": {
+    "box": [
+     822,
+     1388,
+     970,
+     1517
+    ]
+   },
+   "meant": true,
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-east",
+   "text": "Same shape as the west chamber, same drawing (T-07); catching plane at -20. People arrive here from map 37/127 and the data says arriving only. There is no walked way out of the chamber to that map, so there is no opening. An arrival needs no brown arrow (E-09).",
+   "applies_to": {
+    "box": [
+     1078,
+     1388,
+     1226,
+     1517
+    ]
+   },
+   "meant": true,
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-pillars",
+   "text": "The five short lines in each shaft chamber are the pillars between the outer wall and the shaft, 3 to 4 yalms high. They cut the sloping rim into pieces; only the two beside the corridor join it on foot. The other pieces are floor, not raised ground, so they stay floor with full lines; the marker map_to_a (1137,1500) stands on one of them.",
+   "applies_to": {
+    "box": [
+     822,
+     1388,
+     1226,
+     1517
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "Leaning pillars stand in two rows in the middle hall, at about y 880 and y 944. Their feet are too small for walls and are left out. Look with mg view at 960,980, yaw 0, height 9 if you want them as decoration.",
+   "applies_to": {
+    "box": [
+     770,
+     870,
+     1278,
+     950
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b911e63e29dc753706765cf0c9d5668b121accd4",
+    "features.geojson": "426b3ff5bc24d43341a7285003a95c0bd9f20020",
+    "frame.json": "41d23241f8cf028f1697cb08311e4e547bc9c015",
+    "trim.json": "695923381d815f666118dcf89c6276e7e5cce83f",
+    "walkable.geojson": "f7a68c0f5e24ca2cfceb0042595a6cea2b7ce7b4"
+   },
+   "outputs": {
+    "drawing.svg": "71ef76c6b780704a4dd3d6c957839e7ee148f78a"
+   }
+  }
+ ]
+}

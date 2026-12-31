@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5e53b3327a24ab570ebd6937c5bb35425989d7f9",
+    "edges.geojson": "0af6a66dbda113b2dc0463db9c68ba833e633c15",
+    "features.geojson": "464ce4924d7c78fa7133dd9d821087c79b61756a",
+    "frame.json": "ea9863418ce269bbec239b2d66c756f58cd4ed23",
+    "trim.json": "023acc94a9109c0ee42434448b1f0b3d3e92a974",
+    "walkable.geojson": "1c0fc710e553ff492a2a01c251dbae113211da61"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a6d98dc15f066c88669daaa16ee48c1246f583f5",
+    "edges.geojson": "0af6a66dbda113b2dc0463db9c68ba833e633c15",
+    "features.geojson": "464ce4924d7c78fa7133dd9d821087c79b61756a",
+    "frame.json": "ea9863418ce269bbec239b2d66c756f58cd4ed23",
+    "trim.json": "023acc94a9109c0ee42434448b1f0b3d3e92a974",
+    "walkable.geojson": "1c0fc710e553ff492a2a01c251dbae113211da61"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bed-filled-as-pond",
+   "text": "The bed is filled as one pond (water.bed, rm-f-pond), from ledge to ledge and up to the rim, as the cartographer asked (W-12, S-03). It has no edge line of its own: the ledges and walls are its shore. No line closes it at the exit z5v0, on purpose. It ends at x 982, not 968: up to 968 pale square corners of it showed past the faded banks. How the water looks in the game, and how deep it is, is not proved; an editor who knows the place should confirm it.",
+   "applies_to": {
+    "box": [
+     736,
+     430,
+     1412,
+     1760
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arrow-starts-from-water",
+   "text": "The label check says that the arrow of Den of Rancor starts 55 px beside its road. That is meant: the way out is the water between the two banks, and the arrow starts in line with its middle.",
+   "applies_to": {
+    "box": [
+     600,
+     1600,
+     1008,
+     1728
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stones-in-the-water",
+   "text": "The data has no water, but small pieces of floor, on the three stones at (884,756), (948,588) and (1116,652), each some 16 to 20 px across. With the bed as water they may stand out of it as islets. The floorplan leaves them out, so the pond runs over them. Decide whether they should be drawn; if so, I cut the water round them. They rise only about 0.6 yalm over the bed.",
+   "applies_to": {
+    "box": [
+     872,
+     576,
+     1128,
+     764
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "protocrystal-not-drawn",
+   "text": "The protocrystal is a marker of Remapster and has no shape in the 3D view, so nothing is drawn for it. Its marker (1028,908) lies in the water, about 20 px from the ledge at the south rim and not in the middle of the chamber. It was set by hand: worth a check.",
+   "applies_to": {
+    "box": [
+     996,
+     876,
+     1060,
+     940
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5e53b3327a24ab570ebd6937c5bb35425989d7f9",
+    "edges.geojson": "0af6a66dbda113b2dc0463db9c68ba833e633c15",
+    "features.geojson": "464ce4924d7c78fa7133dd9d821087c79b61756a",
+    "frame.json": "ea9863418ce269bbec239b2d66c756f58cd4ed23",
+    "trim.json": "023acc94a9109c0ee42434448b1f0b3d3e92a974",
+    "walkable.geojson": "1c0fc710e553ff492a2a01c251dbae113211da61"
+   },
+   "outputs": {
+    "decor.svg": "d9f2ba047b9b81ed1d6d359ac8a3cccd5c45d5ed",
+    "labels.json": "22114b57a97e2668cb577208a05f1d4ddeed65c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a6d98dc15f066c88669daaa16ee48c1246f583f5",
+    "edges.geojson": "0af6a66dbda113b2dc0463db9c68ba833e633c15",
+    "features.geojson": "464ce4924d7c78fa7133dd9d821087c79b61756a",
+    "frame.json": "ea9863418ce269bbec239b2d66c756f58cd4ed23",
+    "trim.json": "023acc94a9109c0ee42434448b1f0b3d3e92a974",
+    "walkable.geojson": "1c0fc710e553ff492a2a01c251dbae113211da61"
+   },
+   "outputs": {
+    "decor.svg": "2eb8e455b653bdf2632940441edc280d13bef21a",
+    "labels.json": "22114b57a97e2668cb577208a05f1d4ddeed65c0"
+   }
+  }
+ ]
+}

@@ -1,0 +1,258 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "27f7f6d3c33a60c9de172f423a1a091005d0d96a",
+    "features.geojson": "e012a9b7b66f7e142f800693001875c48ee65e66",
+    "frame.json": "12e199a15e46d778d4d9b1daf797daaf6a19db8d",
+    "trim.json": "f558bff6991b3b0e006d864e3edf3ebe5984fa44",
+    "walkable.geojson": "7add5b89b4de6ee481c354f2ccddff0a9e602428"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnel-end",
+   "text": "The tunnel's north-west end is closed with a wall line (E-01): the 3D shape stops there, with only empty background behind it, and the data has no exit or passage there. If people do come in here, open it (wall-8) and add a short way past it.",
+   "applies_to": {
+    "box": [
+     464,
+     824,
+     512,
+     840
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-gate",
+   "text": "A shut metal gate with two leaves stands across the north ramp at the arena's edge (px 1111-1134, 951). It is no door in the data. The way is drawn open, because the only exit, z1s6, lies on the platform behind it. Does this gate open, and when? It could become a marker.",
+   "applies_to": {
+    "box": [
+     1104,
+     944,
+     1140,
+     960
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-barrier",
+   "text": "Door _1s5 of the data is the metal piece at the foot of the north ramp, where the narrow bridge starts. No picture shows whether it moves. The way is left open there; it could become a marker.",
+   "applies_to": {
+    "box": [
+     1108,
+     880,
+     1136,
+     900
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-gate",
+   "text": "The same kind of gate closes the south ramp (px 1110-1134, 1096). The data has neither a door nor an exit there, so it is a wall line (E-01).",
+   "applies_to": {
+    "box": [
+     1104,
+     1088,
+     1140,
+     1104
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-part",
+   "text": "South ramp, bridge and platform: nobody reaches them in the data, so their lines are pale (F-03). The north side has the same shape but full lines, as the exit is there. The difference is meant.",
+   "applies_to": {
+    "box": [
+     1096,
+     1097,
+     1150,
+     1245
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-ways",
+   "text": "The two low rock islands with their ways west lie at lava level, more than 10 yalm below the arena, and nobody reaches them. They are drawn as floor with pale lines (F-03). There is no game map to say whether they should show at all. At x 919-936 the north one runs under the cave's rock wall.",
+   "applies_to": {
+    "box": [
+     828,
+     780,
+     1178,
+     1266
+    ]
+   },
+   "meant": true,
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-place",
+   "text": "Exit z1s6 lies on the north round platform, and no way goes on beyond it: only lava. So there is no floor in context and the rim is closed. Its default arrow points east over the lava; place it so that it does not promise a way there.",
+   "applies_to": {
+    "box": [
+     1096,
+     806,
+     1148,
+     858
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cave-lava",
+   "text": "Not drawn: the cave's far rock walls and the edge of the lava. The square edges of the lava are only the end of its surface. The twelve round towers and the rock spikes in the lava are left to the decorator as landmarks.",
+   "applies_to": {
+    "box": [
+     680,
+     750,
+     1400,
+     1300
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gong",
+   "text": "Door _1s8 is the gong under its arch at the arena's east side and leads nowhere, so no opening is drawn. The unseen wall 6 to 10 px inside the east rim has no line of its own. The posts and the gong are the decorator's.",
+   "applies_to": {
+    "box": [
+     1148,
+     1000,
+     1188,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rims",
+   "text": "The lines of the bridge hall and the arena follow the real edge of the rock. Unseen walls stop people a few px inside it; a second line that close would be hard to read.",
+   "applies_to": {
+    "box": [
+     880,
+     950,
+     1190,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-bank",
+   "text": "The rock bank along the north side of the tunnel at E-7 is about 2 yalm high and at most about 10 px wide, so it has no line (W-05).",
+   "applies_to": {
+    "box": [
+     592,
+     880,
+     640,
+     897
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "27f7f6d3c33a60c9de172f423a1a091005d0d96a",
+    "features.geojson": "e012a9b7b66f7e142f800693001875c48ee65e66",
+    "frame.json": "12e199a15e46d778d4d9b1daf797daaf6a19db8d",
+    "trim.json": "f558bff6991b3b0e006d864e3edf3ebe5984fa44",
+    "walkable.geojson": "7add5b89b4de6ee481c354f2ccddff0a9e602428"
+   },
+   "outputs": {
+    "drawing.svg": "23cf36d68498e0bcdda2b89cbd4f8747152e37c3"
+   }
+  }
+ ]
+}

@@ -1,0 +1,343 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "edcb685df78a6c7ba19207ed3fc3b807fcdbc6a8",
+    "features.geojson": "7da607d4069bf0fb92ef3a21e76e516f3b6484f8",
+    "frame.json": "d7ddb6476d93389f4577865f1888861b19b4d07d",
+    "trim.json": "f1793c1f8668d39955cdb694c9c79e02ecd1f31b",
+    "walkable.geojson": "85c0774d5f7e55e57f1ddbb0e0050ae49184be48"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "edcb685df78a6c7ba19207ed3fc3b807fcdbc6a8",
+    "features.geojson": "7da607d4069bf0fb92ef3a21e76e516f3b6484f8",
+    "frame.json": "d7ddb6476d93389f4577865f1888861b19b4d07d",
+    "trim.json": "f1793c1f8668d39955cdb694c9c79e02ecd1f31b",
+    "walkable.geojson": "85c0774d5f7e55e57f1ddbb0e0050ae49184be48"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "storeys",
+   "text": "Four storeys lie over each other in the great hall. Drawn: the upper one (+8) with its three arms and terrace, and the arena (-8) under the ends of the arms. The storey at -24 has the same outline as the arena, its way south and its terrace, so it is wholly hidden and has no lines of its own; people who fall through the trap floors land there and walk south under the upper terrace into the entrance hall. The way south and terrace at -8 are hidden in the same way.",
+   "applies_to": {
+    "box": [
+     869,
+     742,
+     1179,
+     1270
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-bottom",
+   "text": "The bottom of the great hall at -40 is drawn as a pit (W-12): dark, empty, no way back up. The data counts it as reached by a fall over the arena's rim. If players can really fall there and walk on, data-pit on the five wall lines should become data-hole. Please decide.",
+   "applies_to": {
+    "box": [
+     690,
+     566,
+     1358,
+     1234
+    ]
+   },
+   "meant": true,
+   "for": [
+    "editor",
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "upper-doors",
+   "text": "In the upper storey (+8) the frame at (936, 1252) is open and the one at (1112, 1252) is filled by a door leaf, seen in the 3D view. The data has no door there, so the east one is a wall line (E-01). If it opens in the game, the line becomes a gap like the west one.",
+   "applies_to": {
+    "box": [
+     1070,
+     1240,
+     1155,
+     1264
+    ]
+   },
+   "meant": true,
+   "for": [
+    "editor",
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-parts-unreached",
+   "text": "The data gives no way on foot to the upper terrace, its south arm, the south-west antechamber and the south-east passage. There is no game map to compare with and players may be placed there by the battle, so they have full lines (F-03 leaves this to an editor). For paler lines, data-unreached goes on their walls.",
+   "applies_to": {
+    "box": [
+     408,
+     918,
+     1587,
+     1516
+    ]
+   },
+   "meant": true,
+   "for": [
+    "editor",
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "se-passage-end",
+   "text": "The south-east passage climbs stairs to +16 and ends in the open with no exit in the data; a wall line closes it (E-01). Its outer corner is a curved wall.",
+   "applies_to": {
+    "box": [
+     1517,
+     1252,
+     1587,
+     1463
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "short-ends-at-minus-8",
+   "text": "The two passages at -8 stop at x 813 and x 1235, exactly under the upper passages. Their end walls are left out: a dash across the passage above would read as a barrier.",
+   "applies_to": {
+    "box": [
+     813,
+     1393,
+     1235,
+     1463
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "channels",
+   "text": "Two raised channels, 1.5 yalm wide, run north from the arena to the round opening in the hall's north wall. They are drawn as far as that wall; their pieces beyond it (to y 460) hang in the open and are left out. Players probably never step on them.",
+   "applies_to": {
+    "box": [
+     975,
+     460,
+     1073,
+     742
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trap-floor",
+   "text": "The 5 by 5 panels of the arena are trap floors and plain floor (R-07). The rectangles among the traced lines, and the eight doors in the data, are missing panels, no walls. The rim round the panels is half a yalm higher, too low for a ledge.",
+   "applies_to": {
+    "box": [
+     936,
+     777,
+     1112,
+     953
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "unseen-walls",
+   "text": "The data has two unseen walls at the arena's height, at y 777 (x 985 to 1046) and y 953 (x 1000 to 1062). The first runs along the low step of the rim and has no line; the second is hidden under the upper south arm.",
+   "applies_to": {
+    "box": [
+     985,
+     770,
+     1062,
+     960
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "parapets",
+   "text": "The arms, side platforms and upper terrace have a stone parapet, 1 yalm high and about 14 px wide. One line stands for it, at the edge of the drop; the traced inner line is left out on purpose. Pilasters of 1 yalm along the walls are left out too (W-07).",
+   "applies_to": {
+    "box": [
+     690,
+     586,
+     1358,
+     1234
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs: north side of the dais (x 1007 to 1041, y 1448 to 1479); both long ramps, about y 750 to 880, 924 to 1058 and 1100 to 1234, and across x 520 to 654 (west) and 1394 to 1528 (east) on y 1305 to 1375; the south-east passage from about x 1394 to 1526 and y 1393 up to 1252. Check their extent on the texture maps upper and lower.",
+   "applies_to": {
+    "box": [
+     373,
+     742,
+     1675,
+     1479
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dais",
+   "text": "The dais in the entrance hall (the mesh is named warp) is 2.4 yalm high, so it has a floor of its own on floor-L1 and a ledge, open at its stair in the north. The two side lines of the stair end there on purpose.",
+   "applies_to": {
+    "box": [
+     986,
+     1448,
+     1062,
+     1556
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramps-islands",
+   "text": "The map has no exits, so every part counts as an island. The ramps join the side platforms at +8 and the entrance hall through its two side doors.",
+   "applies_to": {
+    "box": [
+     373,
+     601,
+     1675,
+     1586
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "one-south-wall",
+   "text": "wall-t1a78b is one line round both upper passages, the south-west antechamber and the terrace's south side; it takes in the former wall-tfb7dd, so that no two ends meet at a corner there.",
+   "applies_to": {
+    "feature": "wall-t1a78b"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "edcb685df78a6c7ba19207ed3fc3b807fcdbc6a8",
+    "features.geojson": "7da607d4069bf0fb92ef3a21e76e516f3b6484f8",
+    "frame.json": "d7ddb6476d93389f4577865f1888861b19b4d07d",
+    "trim.json": "f1793c1f8668d39955cdb694c9c79e02ecd1f31b",
+    "walkable.geojson": "85c0774d5f7e55e57f1ddbb0e0050ae49184be48"
+   },
+   "outputs": {
+    "drawing.svg": "da4cc81ae0e0de875eafce52390e6c4b9795193b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "edcb685df78a6c7ba19207ed3fc3b807fcdbc6a8",
+    "features.geojson": "7da607d4069bf0fb92ef3a21e76e516f3b6484f8",
+    "frame.json": "d7ddb6476d93389f4577865f1888861b19b4d07d",
+    "trim.json": "f1793c1f8668d39955cdb694c9c79e02ecd1f31b",
+    "walkable.geojson": "85c0774d5f7e55e57f1ddbb0e0050ae49184be48"
+   },
+   "outputs": {
+    "drawing.svg": "b77db538c028485d409be8c80f780a7164333da4"
+   }
+  }
+ ]
+}

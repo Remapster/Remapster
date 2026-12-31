@@ -1,0 +1,30 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the arena, its three side ways and the raised hall in the north that nobody reaches: none lies over another, so one trim shows all",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 26.8,
+     "why": "the arches, vaults, towers and upper walls: just over the highest floor, the hall in the north (25.2 to 26.7 yalm), and under the lintels of the three doorways (26.9 yalm)"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:8527",
+      "0:7167"
+     ],
+     "why": "two floating islands (atm_ukishima04) in the northwest, about 9 yalm and more below the arena, with no walkable floor and no way to them: backdrop"
+    }
+   ]
+  }
+ ]
+}

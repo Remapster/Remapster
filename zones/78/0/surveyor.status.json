@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (caves 0.995; all floor 0.995); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "581152efeffd77a630737586334da82eabe52121",
+    "frame.json": "4071c402bb60224a7ce08ec7158496d7950a1dd4",
+    "walkable.geojson": "87607cd1b5d6dc6ee284fc1e4e17421734ac5185"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "One trim shows everything: a single chain of ten chambers and tunnels, and no floor lies over other floor. The way goes down from the exit at L-9 (about 270 yalm) to the last chamber at G-8 (about -34). The game has no map here, so there was nothing to compare with.",
+   "applies_to": {
+    "box": [
+     110,
+     155,
+     400,
+     355
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-drops",
+   "text": "Each chamber is entered from a tunnel that ends about 6 yalm above its floor, at a corner: a rock face, one way down as far as the data shows. The ten places are under Drops in brief.md. The floor data runs across the face. From above the lip is only a thin dark band; hairline gaps in the picture there are where the ceiling is cut, not a gap in the way.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gates",
+   "text": "Ten gates (doors _260 to _269) stand across the way, each with a small cross-shaped chamber beside it. People walk through them to get on, so the floor on both sides is way and not a room, against the warnings in brief.md. The cut takes the upper part of each gate. White specks beside a gate are behind its frame and are no opening.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cage-steps",
+   "text": "In the nine upper chambers, each of the two notches in the floor data along the walls is a raised rock step with a wooden cage tower on it. The data gives no way up. The cut leaves the base of the tower, the pale square in the picture; the traced square corners there are the tower, not a wall.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "last-chamber-bays",
+   "text": "The last chamber has four round bays, north, east, south and west, about 2 yalm above its floor, each with a cage tower. The walkable floor stops at their front edge and the data gives no way up. The traced lines run along that edge; the outer wall of the bays has no traced line, but it shows in the picture.",
+   "applies_to": {
+    "box": [
+     186,
+     240,
+     226,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-tunnel-lines",
+   "text": "The outer end of the exit tunnel has no traced wall lines, or only short ones. Its sides show in the picture. The walkable floor ends at about x 393.6, y 274, at the exit to Caedarva Mire; the rock tunnel goes on to x 398, y 280, with no walkable floor.",
+   "applies_to": {
+    "box": [
+     376,
+     252,
+     399,
+     282
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed by the cut: rock ceilings, hanging lamps, and the upper parts of the gates and cage towers. No whole floor or bridge is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "581152efeffd77a630737586334da82eabe52121",
+    "frame.json": "4071c402bb60224a7ce08ec7158496d7950a1dd4",
+    "walkable.geojson": "87607cd1b5d6dc6ee284fc1e4e17421734ac5185"
+   },
+   "outputs": {
+    "trim.json": "621c32a99386ab06979a67e6b62763d5434a26cd"
+   }
+  }
+ ]
+}

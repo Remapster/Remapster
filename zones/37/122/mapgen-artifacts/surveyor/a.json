@@ -1,0 +1,378 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "all chambers and corridors, and the two teleporter halls at the height people walk in from, with the ring and its rails over the shaft",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      157.5,
+      168
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 5,
+     "why": "ceilings, vaults and the upper part of the walls over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      120,
+      155,
+      392,
+      355
+     ],
+     "h": [
+      168,
+      200
+     ],
+     "why": "tops of walls and gate frames and the sills of the high windows, 2 to 20 yalms over the floor beside them: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      211,
+      322,
+      301,
+      342
+     ],
+     "h": [
+      167.3,
+      167.8
+     ],
+     "why": "tips of the six upright fins round the teleporter rings, 5 yalms over the ring"
+    }
+   ]
+  },
+  {
+   "name": "shafts",
+   "why": "the bottoms of the two shafts under the teleporter rings: the data has a flat floor at 140 (west) and 156 (east). The boxes follow the inside of the shaft; the corners of that flat floor lie outside its walls, where nothing is drawn",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      139,
+      141
+     ],
+     "box": [
+      220.3,
+      317.8,
+      227.7,
+      319.3
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      139,
+      141
+     ],
+     "box": [
+      218.6,
+      319.3,
+      229.4,
+      320.8
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      139,
+      141
+     ],
+     "box": [
+      216.4,
+      320.8,
+      231.6,
+      323
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      139,
+      141
+     ],
+     "box": [
+      215.2,
+      323,
+      232.8,
+      325
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      139,
+      141
+     ],
+     "box": [
+      214.2,
+      325,
+      233.8,
+      327
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      139,
+      141
+     ],
+     "box": [
+      212.5,
+      327,
+      235.5,
+      330.5
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      139,
+      141
+     ],
+     "box": [
+      214.0,
+      330.5,
+      234.0,
+      332.5
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      139,
+      141
+     ],
+     "box": [
+      215.2,
+      332.5,
+      232.8,
+      334.5
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      139,
+      141
+     ],
+     "box": [
+      216.3,
+      334.5,
+      231.7,
+      336.5
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      139,
+      141
+     ],
+     "box": [
+      217.5,
+      336.5,
+      230.5,
+      338.5
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      139,
+      141
+     ],
+     "box": [
+      218.5,
+      338.5,
+      229.5,
+      340
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      139,
+      141
+     ],
+     "box": [
+      219.3,
+      340,
+      228.7,
+      341.5
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      155,
+      157
+     ],
+     "box": [
+      284.3,
+      317.8,
+      291.7,
+      319.3
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      155,
+      157
+     ],
+     "box": [
+      282.6,
+      319.3,
+      293.4,
+      320.8
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      155,
+      157
+     ],
+     "box": [
+      280.4,
+      320.8,
+      295.6,
+      323
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      155,
+      157
+     ],
+     "box": [
+      279.2,
+      323,
+      296.8,
+      325
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      155,
+      157
+     ],
+     "box": [
+      278.1,
+      325,
+      297.9,
+      327
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      155,
+      157
+     ],
+     "box": [
+      276.5,
+      327,
+      299.5,
+      330.5
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      155,
+      157
+     ],
+     "box": [
+      278.0,
+      330.5,
+      298.0,
+      332.5
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      155,
+      157
+     ],
+     "box": [
+      279.2,
+      332.5,
+      296.8,
+      334.5
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      155,
+      157
+     ],
+     "box": [
+      280.3,
+      334.5,
+      295.7,
+      336.5
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      155,
+      157
+     ],
+     "box": [
+      281.5,
+      336.5,
+      294.5,
+      338.5
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      155,
+      157
+     ],
+     "box": [
+      282.5,
+      338.5,
+      293.5,
+      340
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      155,
+      157
+     ],
+     "box": [
+      283.3,
+      340,
+      292.7,
+      341.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the teleporter ring, its rails and the hall round it, over the shaft bottom"
+    }
+   ]
+  }
+ ]
+}

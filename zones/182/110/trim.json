@@ -1,0 +1,49 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "platform",
+   "why": "the one connected platform of the map: round west end, halls, stub bridges",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "atm_ukishima02",
+      "atm_ukishima07",
+      "_atm_ukishima07b",
+      "atm_ukishima08",
+      "_atm_ukishima08b",
+      "atm_iwa01",
+      "atm_iwa02",
+      "atm_iwa03",
+      "atm_iwa04",
+      "atm_iwa05",
+      "atm_iwa06"
+     ],
+     "why": "islands and rocks that float in the sky, over the platforms; nobody gets onto them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:6744",
+      "0:6535",
+      "0:6538",
+      "0:6530",
+      "0:6531",
+      "0:6536",
+      "0:6537",
+      "0:6743",
+      "0:6533"
+     ],
+     "why": "trees and undergrowth on the platform, which hide the floor under them"
+    }
+   ]
+  }
+ ]
+}

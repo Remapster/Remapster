@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "e3ce313338604788d02de7f6b23c739d435e6e7b",
+      "drawing.svg": "d875fcf5ace0dcfd493a91020f373558cc83ae5f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "d3958e93806c30509f8b08aac2bad1e40d7d4091"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-7/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "Open ends of the ramp sides and rails are cut off square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b24f078eb4100c6ba5ca9e6589a23b34376c2798",
+      "frame.json": "81eba5b00d9d9c920ed35935c70a701b0b9699b1",
+      "walkable.geojson": "b27497137fa135da49889bb5e3d87bc88eec3aba"
+     },
+     "cartographer": {
+      "edges.geojson": "848dc460cc5f5493c33cb1490a5a93b362fc5507",
+      "features.geojson": "b24f078eb4100c6ba5ca9e6589a23b34376c2798",
+      "frame.json": "81eba5b00d9d9c920ed35935c70a701b0b9699b1",
+      "trim.json": "b0fa55bd54d51ae6855f22e02690dc2486ba7549",
+      "walkable.geojson": "b27497137fa135da49889bb5e3d87bc88eec3aba"
+     },
+     "decorator": {
+      "drawing.svg": "d875fcf5ace0dcfd493a91020f373558cc83ae5f",
+      "edges.geojson": "848dc460cc5f5493c33cb1490a5a93b362fc5507",
+      "features.geojson": "b24f078eb4100c6ba5ca9e6589a23b34376c2798",
+      "frame.json": "81eba5b00d9d9c920ed35935c70a701b0b9699b1",
+      "trim.json": "b0fa55bd54d51ae6855f22e02690dc2486ba7549",
+      "walkable.geojson": "b27497137fa135da49889bb5e3d87bc88eec3aba"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "718c15254f14caa73588a23391276e5c51f9cd8c",
+    "edges.geojson": "5b18f2a4dba72b401528c476884c4a627d680e92",
+    "features.geojson": "83cd25c8836707322309854c56730db1b5868a3a",
+    "frame.json": "9c9d672214a4c7cf777e9cf616e25db942cacf1b",
+    "trim.json": "3180dca5338b4a7873c488d75330f59aa8c9bd02",
+    "walkable.geojson": "5b7959236da96348914fed2832fc7347998c93b1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "The map has no labels on purpose: there is no game map, no exit and no place name in the data. The event marker on the round platform is no place (N-02).",
+   "applies_to": {
+    "box": [
+     820,
+     370,
+     1228,
+     1620
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "columns-on-walls",
+   "text": "decor-check lists six columns that lie on a wall line. That is meant: the four of the ring stand on the slanted corners of the pit, and the two southern ones of the hall in the crystal barrier wall-1. Their paper fill hides the line under them.",
+   "applies_to": {
+    "box": [
+     908,
+     460,
+     1140,
+     1572
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-column-size",
+   "text": "The six columns of the south hall are round and about 14 px across at the foot, measured in the 3D pictures and the holes of walkable.geojson. The cartographer's handoff gives 26 by 20 px. They are drawn 16 px across.",
+   "applies_to": {
+    "box": [
+     960,
+     1336,
+     1088,
+     1564
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "barrier-crystals",
+   "text": "Nine crystal stencils stand at the larger upright blocks of the height map, moved by a few px to keep clear of walls. The many small splinters and the net of polygons are left out. One stencil stands for one block or a close pair.",
+   "applies_to": {
+    "box": [
+     878,
+     1430,
+     1170,
+     1616
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "parapet-ends",
+   "text": "The two parapets of the bridge run on over the ring's floor from the pit's edge at y 670 to about y 700, at x 999 to 1003 and 1045 to 1049, 0.3 to 1.1 yalms high. The drawing ends them at y 670. walkable.geojson has a hole along the western one, x 998 to 1004, y 680 to 699. Two short wall lines would show them; not drawn in the decor.",
+   "applies_to": {
+    "box": [
+     994,
+     664,
+     1054,
+     704
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "718c15254f14caa73588a23391276e5c51f9cd8c",
+    "edges.geojson": "5b18f2a4dba72b401528c476884c4a627d680e92",
+    "features.geojson": "83cd25c8836707322309854c56730db1b5868a3a",
+    "frame.json": "9c9d672214a4c7cf777e9cf616e25db942cacf1b",
+    "trim.json": "3180dca5338b4a7873c488d75330f59aa8c9bd02",
+    "walkable.geojson": "5b7959236da96348914fed2832fc7347998c93b1"
+   },
+   "outputs": {
+    "decor.svg": "e1432a62eb0963c5a1a03354ab2c9d6fcc636f38",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

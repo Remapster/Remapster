@@ -1,0 +1,172 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d96fe28c1315d9c54374120b01a28f7749bebbe1",
+    "frame.json": "d93ecc9b2a81785355ae951c92e2b850b19415da",
+    "walkable.geojson": "153b721d350b39e633d66e11ef351b5a8deaf71b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, arena, shows all walkable floor: a low terrace in the south-west (-12 yalms), a middle one with the fountain (-6) and a high one in the north-east (0), joined by two diagonal ramps. No level lies over another.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "neighbour-terraces",
+   "text": "Removed: five other ruined terraces that float round the arena (north-west, north, west, south, south-east). The data has no floor on them, and empty air lies between them and the arena. They are backdrop: draw nothing there.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "islands",
+   "text": "Removed: the islands and loose rocks floating in the air, most far over the terraces. Nobody gets onto them. The three square sheets of floor at -32, -38 and -44 yalms, listed in the cover as floor nobody reaches, have nothing drawn on them in the game: no floor to draw.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim",
+   "text": "The rim is a low parapet of about 1 yalm with empty air behind it. The preview often has two lines, the parapet's inner foot and its broken outer edge; the inner one is where people stop. The four faces in the brief (J-8, K-7, E-10, H-9) are this parapet, with walkable data on its top.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-tops",
+   "text": "Pillars, arches and spikes on the rim are cut 3 yalms over the floor. The square blocks at the corners of the bays and the four pointed ones round the north-east curve are their feet, outside the walked floor.",
+   "applies_to": {
+    "box": [
+     172,
+     198,
+     356,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-stairs",
+   "text": "Four stairways end broken in the air: north of the high terrace, north and south of the middle one, and south of the low one. None leads on to walkable floor. The wall closes their ends; the steps are real and may be drawn.",
+   "applies_to": {
+    "box": [
+     148,
+     197,
+     289,
+     342
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "conflux",
+   "text": "The one exit in the brief, at 156,321, is Veridical Conflux 12, a teleporter on the way to the south-west stairs, and no opening in the rim. For a single arena (T-06) the rim stays closed there.",
+   "applies_to": {
+    "box": [
+     148,
+     312,
+     161,
+     342
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fountain",
+   "text": "The fountain is kept whole. Its basin holds the map's only water; the figure in the middle stands in it and hides no floor.",
+   "applies_to": {
+    "box": [
+     238,
+     258,
+     262,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "planted-ground",
+   "text": "Five pale patches are bare earth on the stone floor and are walkable: natural ground in F-01. Trees and shrubs stand on them and were removed: trees at 178,294 and 319,254 and 340,246 with shrubs round them, small trees at 188,283 and 187,319 and 207,314 and 213,306 and 315,255. The south-east edge of the low terrace has broken away beside its patch, without a parapet; so has the east end of the high terrace.",
+   "applies_to": {
+    "box": [
+     172,
+     240,
+     350,
+     323
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d96fe28c1315d9c54374120b01a28f7749bebbe1",
+    "frame.json": "d93ecc9b2a81785355ae951c92e2b850b19415da",
+    "walkable.geojson": "153b721d350b39e633d66e11ef351b5a8deaf71b"
+   },
+   "outputs": {
+    "trim.json": "86a987ffa1b0590e6ef70d1e06ca3b47feab7fbe"
+   }
+  }
+ ]
+}

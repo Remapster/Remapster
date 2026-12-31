@@ -1,0 +1,87 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "floor",
+   "why": "the one floor of the map, from the north walkway to the south arena",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the floating islands, trees and the gate over the floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "atm_ukishima01",
+      "atm_ukishima02",
+      "atm_ukishima03",
+      "atm_ukishima04",
+      "atm_ukishima05",
+      "atm_ukishima06",
+      "_atm_ukishima01",
+      "_atm_ukishima03"
+     ],
+     "why": "floating islands high over the map and their undersides; nobody walks on them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_tu_w08_h",
+      "_tu_w08b_h",
+      "_bk_ha_st4",
+      "_bk_ha_st3"
+     ],
+     "why": "bushes and shrubs whose stumps, left by the cut, hide floor people walk on"
+    },
+    {
+     "op": "drop",
+     "box": [
+      398,
+      -200,
+      760,
+      146
+     ],
+     "h": [
+      -200,
+      200
+     ],
+     "why": "rock, ruins and islets of the far background north-east, apart from the walked floor and without floor of this map"
+    },
+    {
+     "op": "drop",
+     "box": [
+      -250,
+      -200,
+      235,
+      50
+     ],
+     "h": [
+      -200,
+      200
+     ],
+     "why": "rock and islets of the far background north-west, without floor of this map"
+    },
+    {
+     "op": "drop",
+     "box": [
+      -250,
+      50,
+      138,
+      262
+     ],
+     "h": [
+      -200,
+      200
+     ],
+     "why": "loose floating rocks west of the walkways, without floor of this map"
+    }
+   ]
+  }
+ ]
+}

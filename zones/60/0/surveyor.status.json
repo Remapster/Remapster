@@ -1,0 +1,163 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (decks 0.999, hold 1.000; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "eb0e55ccf46a8c0f1cd294e74d971fdf85c57fac",
+    "frame.json": "e9ece7021b9aa8a40de646e8463488d3a8523d82",
+    "walkable.geojson": "cbdedfd45e506118e2f1ecdf906df5965ba59ab7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "Two trims. `decks` is the whole ship: foredeck (31 yalm), stairs, main deck (22), the hold with its landings and gallery, the stairs aft and the stern cabin (26). `hold` shows only the hold's floor (14.5) and stairs, also where they run on under the landings and the gallery. Use it for what lies under them; the hull and the four blocks at the bow in it are not floor, nor are the wall lines traced on them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hold-gallery",
+   "text": "Along the west wall of the hold a gallery at 22.5 yalm joins the north and the south landing, over the floor at 14.5. Its planks are broken: only the girders, the railing and some boards at both ends are there, so the hold's floor shows through it. The data has floor on its two ends only and gives no way across.",
+   "applies_to": {
+    "box": [
+     239.5,
+     298,
+     247.5,
+     338
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "landing-alcoves",
+   "text": "Under each landing the hold's floor goes on into a low alcove with crates, 3 to 4 map units deep. Only the trim `hold` shows them.",
+   "applies_to": {
+    "box": [
+     239.5,
+     298,
+     247.5,
+     338
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-decks",
+   "text": "The side decks at 22 yalm run beside the hold on both sides down to about y 372. The walker reaches the north end of the west one from the main deck, and the east one only as far as the data's floor goes (about y 311) by the doors _1o2 and _1o3. The rest of both is the same open deck in the pictures, and the data has little or no floor on it. They are kept in `decks` as part of the ship.",
+   "applies_to": {
+    "box": [
+     224,
+     278,
+     288,
+     372
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "mast-houses",
+   "text": "The two empty shapes on the ship's middle line are the closed deckhouses round the masts, cut open at their walls: (250, 212, 262, 249) between the stairs, with its roof at 34 to 35 yalm, and (249, 273, 263, 289) before the hold. Nobody gets in; they are solid things standing on the deck, not holes in it.",
+   "applies_to": {
+    "box": [
+     249,
+     212,
+     263,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "between-rooms",
+   "text": "The empty strips between the hold, the stairs aft, the stern cabin and the side decks are the thickness of the ship's walls: nothing is drawn there at the height of the floor.",
+   "applies_to": {
+    "box": [
+     236,
+     288,
+     276,
+     373
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map to compare with. The trims remove the masts, yards, sails, rigging, most of the bowsprit, the upper deck and roofs over the stern half, and the lift platform that hangs at 25.9 yalm over the grating of the hold (mesh so_rifuto00, box 249.8, 314.2 to 255.8, 321.4): it covers walked floor and the data has no floor on it.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ceilings",
+   "text": "The large places in `Floor no picture shows` at 30 to 33.7 yalm over the hold and the stern cabin are the upper sides of their ceilings, in a hollow space no door leads to. The strips at 36 to 40.5 yalm are the tops of rails and walls. None is a deck people see as floor, so no trim shows them.",
+   "applies_to": {
+    "box": [
+     238,
+     295,
+     275,
+     408
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "eb0e55ccf46a8c0f1cd294e74d971fdf85c57fac",
+    "frame.json": "e9ece7021b9aa8a40de646e8463488d3a8523d82",
+    "walkable.geojson": "cbdedfd45e506118e2f1ecdf906df5965ba59ab7"
+   },
+   "outputs": {
+    "trim.json": "ac715e9a44efeeab5e74d31d1eca7da5786eb70e"
+   }
+  }
+ ]
+}
