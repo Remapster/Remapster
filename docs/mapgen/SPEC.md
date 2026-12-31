@@ -106,7 +106,7 @@ zones/
       frame.json                   the map's frame: record, transform, bounds, grids, levels, tiers
       heightmap.L0.webp .json      8-bit height per level (height grid), that level's min and max in the sidecar
       heightmap.L1.webp .json
-      walkable.geojson             pieces, interiors, water and unreached components per level, in map units
+      walkable.geojson             pieces, interiors, water, water beds (section 52) and unreached components per level, in map units
       edges.geojson                outline and inner edges with their side (rise, drop, water, void)
       features.geojson             doors, zone lines (exits), lifts, sub-area boxes, markers
       stops.geojson                unseen walls and drops (section 53)
@@ -1357,7 +1357,7 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 | `maps[].linked_by` | what ties the two: the `id` there, its picture's DAT, or both having one map | computed |
 | `maps[].level` | the storey of the zone the map lies on, 0 the lowest (section 43) | computed from the height maps by `mg levels` and a title's step; an editor's where `"level_by_hand": true` stands beside it |
 | `maps[].same_as`, `part_of`, `empty` | drawn once, as that map; drawn as part of that map; no geometry of its own | people |
-| `maps[].frame` | where the map lies and how large it is, in place of the game's record: `{"scale": 32, "off_x": -254, "off_y": -291}` (below) | people |
+| `maps[].frame` | where the map lies and how large it is, in place of the game's record: `{"scale": 32, "off_x": -254, "off_y": -291}` (below). Beside `same_as`: where a copy of that map lies (below) | people |
 | `maps[].alternate_of` | nearly that map, and stored as its differences from it (section 46) | people |
 | `decks` | for the addon: which map the player is on, on floors where the game's number is not right, such as the decks of a ship (below) | people |
 | `remapster_only` | Remapster's maps the game has no map for | computed |
@@ -1373,6 +1373,11 @@ A tool that needs Remapster's number as a place in a list takes it from here (`z
 - Setup reads it. A map that is drawn already lies in its old frame: change it with `mg fresh`. An alternate needs the same `frame` as its original (`same_sheet`).
 - **A lower deck of its own.** The ferries (220, 46, 58) and the airship (223) have a map 101, "Lower Deck", in `geometry_patch.json`, in the frame of map 0. That is enough because the game keeps each room below as an object of its own; only the hull spans the decks, and it stays with map 0. On the ferries the box ends just under the middle of the upper stairs, so the stairs change maps at their landing. On the airship they belong to the lower deck up to the main deck's floor. The game says map 0 on every deck, so `decks` (below) tells them apart.
 - **Which deck the player is on**, or which other floor where the game's number is not right. `decks` of the zone is a list of boxes, `{"map": 101, "x": [-10, 10], "n": [-24, 21], "h": [0, 6.9]}`: x east, n north, h up, in yalms in the zone's coordinates, which on a ship are counted from the ship, at the character's feet. An end that is `null` is open. The first box that holds the place gives the map, whatever the game says (Akaden, 2026-12-30). So a box belongs only where the game's number is wrong or missing, or where it cuts a piece out of another box, as the stairs of the ferries are cut out of their lower deck, and it must not reach into a floor whose number is right. In no box the number counts when the zone has a map with it. Else it is map 0, as at one step of the ferries' bow, where the game says 6. In a zone without a map 0 it is then what the game says, and its 0 keeps the map that is shown. A zone without the key goes by the game's number. A map with `same_as` is in a zone without a list: that of the original holds there. The boxes follow the seam of the cut, so a change of the patch may need a change here. Mapgen does not read them.
+- **A room that a zone has several times** (added 2026-12-31). The arena of most battlefields is there three times or more, the same room at other places of the zone, and a fight can be in any of them. It is drawn once. Each other copy is an entry in `maps` with a number of its own from 101 up, `same_as` and a `frame`: `{"id": 102, "name": null, "remapster": null, "same_as": "201/101", "frame": {"scale": 5, "off_x": 400, "off_y": -120}}`.
+  - `scale` is that of the drawn map. A copy that lies `dx` yalms east and `dn` north of the drawn one has `off_x` + scale / 5 * dx and `off_y` - scale / 5 * dn. Here the numbers need not be whole.
+  - `decks` has a box round each copy, on the sheet with its margin. The pack stops for a copy without one, for one that is off the sheet and for another scale.
+  - The addon shows the drawing with the player at the right place of it, and lists the copies as one map, with the name of the drawn one. For everything else each is a map of its own: nobody in another copy shows, and a pin stays in the copy where it was set.
+  - Mapgen draws none of them and opens no ticket for one, as for any `same_as`. Only a room that is the same in every wall can be a copy, and not one that is turned.
 - A zone with no door and no exit (1, 3, 223) needs a start point for the flood: `seeds` in the map's `settings.json`.
 - The zone's name is a route ("Ship bound for Selbina"). The neutral title, "Ferry", is `by_hand` in `title.json`, with an empty line on map 0: its name "Main Deck" is for the addon's list of maps.
 
@@ -2140,6 +2145,12 @@ Added 2026-12-29. A check of 100 zones found 65 rock faces on 10 maps that read 
 - The brief has "Barriers the floor hides", the 25 longest and highest with cell, px, kind, length and height. Every sandbox has `barriers.geojson`, and `walkable.floor-L<k>.png` and `ximap --maps walkable` show all of them in red.
 
 Measured on 2026-12-29 against the faults known by eye. All 67 rock faces tried have barriers along them, on average along 96% of their length and never under 67%; so have the bamboo rows of 291/1, the palisades of 82/0 and the edge of the wood of 51/0. Of what the list has without a drawn line within 8 px: 0 to 5 on each of the cities and dungeons 230, 236, 245, 259/1, 75/1, 140/1, 5 and 197/15 to 17; more on fields (141 of 440 on 119/0), where the long ones we looked at are cliffs that the map lacks, and the short ones partly rough ground.
+
+**Hollows with water** (2026-12-31, `walkable.water_beds`). The floor data tells water from ground by its terrain: 9 is deep water, 8 shallow. The 3D view does not have this water, so roles saw bare ground at the bottom of a hollow and called it a pit, and `walkable.geojson` left the water out, as it touches no floor people reach. Now it has it as features of a kind of their own, `water_bed`, with the height of the water (`water`; `h`: its lowest and highest), of the floor beside it (`rim`) and the `terrain`. The kinds `walkable`, `interior` and `water` stay as they were, and everything that reads the file asks for its kinds by name, so no cover, ledge or reach check counts a bed.
+- A bed is deep water, or shallow water nobody reaches, more than a step under the floor beside it, which is at most 12 yalms away. People may wade into it: such water is there as `water` too. What lies under the ground round the hollow is cut off: the water of the data is often one flat sheet that runs on there. Of sheets over each other, which make a hole look deep, the uppermost counts, and patches up to 2 yalms apart are one.
+- Sheets of water up to 6 yalms apart that have more than 3,000 yalm² together are a lake, a river or the sea, and no bed. Under 2 yalm² is none either.
+- With `reach` off all dry floor counts as reached. There shallow water is a bed when it is most of its piece of floor; the piece stays in `walkable` too.
+- The brief has "Hollows with water": cell, a point in px, size, depth and deep or shallow. Nothing refuses a role's work for it.
 
 **Ground wrongly out of reach.** The flood of the walkable floor starts at doors, lifts, rooms and events. On 125/0 all of these are in the ruin in the middle, so 1.9 million yalm² of open desert counted as reached by no path. Now a zone line starts the flood too when there is floor within 4 yalms of its box and none of it is reached (`reach.shut_out`): on the largest piece of floor there, when that has 1,000 yalm² or more. The box still stops the flood, so what lies past an exit stays out.
 
