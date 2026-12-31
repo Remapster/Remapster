@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "38/103",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -60,6 +60,55 @@
     "decorator:wood-round-the-arena": "followed"
    },
    "summary": "The five floating grounds are true in shape, closed all round and easy to tell apart; walls, fences and both openings match the data. The five small ruins are drawn shut although people walk into them, and the tall columns of the south-east ground are nearly all missing."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T20:45Z",
+   "reviewed": {
+    "decor.svg": "8317788f5a6275b3ef4301fe74d77e0477f246ce",
+    "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d980c10537d0ba8585603e2d11102df9428c2839"
+   },
+   "coverage": {
+    "I-3": "unchanged: the rim of the tip, closed",
+    "J-3": "unchanged: rim and two tree crowns, clean",
+    "I-4": "small-ruin-north-east is now four corner pillars with their diagonal walls, open on all four sides, ground colour inside",
+    "J-4": "unchanged: rim, trees, graves and two columns are right",
+    "E-5": "unchanged: the west tip, closed",
+    "F-4": "unchanged: rim and two trees, clean",
+    "F-5": "small-ruin-north-west is open on all four sides now; rim and notch as before",
+    "G-4": "unchanged: the north bay and its neck are right",
+    "G-5": "unchanged: the gap is closed with paper inside, trees as before",
+    "I-5": "unchanged: the spur is closed, one tree on it",
+    "J-5": "unchanged: the graveyard fences and graves are right",
+    "H-5": "unchanged: the east edge and tail, closed",
+    "G-6": "unchanged: the south tail with one tree, closed",
+    "K-6": "unchanged: only the tip of the tail, closed",
+    "F-7": "small-ruin-west is open on all four sides now; rim as before",
+    "G-7": "unchanged: rim, notch and trees are right",
+    "F-8": "unchanged: only the western edge",
+    "G-8": "unchanged: the tree group stands as in the data",
+    "H-8": "unchanged: the east bay with two trees, closed",
+    "I-7": "unchanged: spur and shoulder, closed",
+    "J-7": "small-ruin-south-east is open on all four sides now, so the way back inside it can be seen to be reached",
+    "I-8": "pillar-13, 14 and 15 stand at the rings of the height map; pillar-9 is a tall column too, seen in 3D",
+    "J-8": "pillar-20, 21, 22, 24 and 25 stand at the rings; the south end of wall-9 no longer tapers now that pillar-24 stands 8 px below it, too small to raise",
+    "K-8": "unchanged: only the east edge, closed",
+    "I-9": "pillar-16 stands at its ring in the height map; rim as before",
+    "J-9": "pillar-17, 18, 19 and 23 stand at their rings; pillar-10 is a tall column too, seen in 3D",
+    "I-10": "unchanged: the lowest edge of the spur, closed",
+    "J-10": "unchanged: a corner of the rim",
+    "G-10": "unchanged: the tip of the south ground, closed",
+    "H-10": "unchanged: rim of the spur",
+    "G-11": "unchanged: the west edge of the spur",
+    "H-11": "small-ruin-south is open on all four sides now; walls and rim as before",
+    "I-11": "unchanged: walls, pillars and rim are right; two tall columns in the east lobe are missing (new finding)",
+    "H-12": "unchanged: west edge, notch and wall-13 are right; the column at 1046,1542 is missing (new finding at I-11)",
+    "I-12": "unchanged: arcade, brick corner and rim are right; the column at 1123,1517 is missing (new finding at I-11)"
+   },
+   "summary": "The five floating grounds are true in shape and closed all round. The small ruins now read as open, and the south-east ground shows its columns. Only a few columns on the south ground are still missing."
   }
  ],
  "findings": [
@@ -82,7 +131,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The five small ruins are drawn as closed boxes, but all four sides are open",
@@ -113,6 +162,13 @@
       "small-ruin-south",
       "small-ruin-south-walls"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five small ruins are four corner pillars with their diagonal walls, open on all four sides, with the ground's colour inside, and all alike."
     }
    ]
   },
@@ -132,7 +188,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The tall columns of the south-east ground are missing",
@@ -166,6 +222,43 @@
       "pillar-24",
       "pillar-25"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 13 columns are drawn at the rings of the height map, as pillar-13 to pillar-25. pillar-9 and pillar-10 rightly stay: seen in 3D, a tall column stands at each, so my text was wrong on those two."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "I-11/c3",
+   "box": [
+    1040,
+    1420,
+    1190,
+    1625
+   ],
+   "ids": [
+    "pillar-8"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Five tall columns of the south ground are missing",
+   "text": "The answer to your handoff south-columns: yes, draw them, so that one kind of thing looks alike on all grounds (Z-01). All five stand as tall columns in the 3D view: (1162,1427) and (1181,1427), seen from 1172,1450 looking north; (1123,1517), seen from 1085,1560; (1046,1542) and (1066,1619), seen from 1050,1645. Right would be the same small square as pillar-8 and pillar-13 at each. Also in: H-12, I-12, H-13.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

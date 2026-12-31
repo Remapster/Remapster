@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -51,8 +51,65 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "8317788f5a6275b3ef4301fe74d77e0477f246ce",
+      "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "d980c10537d0ba8585603e2d11102df9428c2839"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-11/c3",
+       "severity": "low",
+       "category": "missing",
+       "title": "Five tall columns of the south ground are missing"
+      }
+     ],
+     "remarks": {
+      "decorator:wood-round-the-arena": "e98bf21fb6e0"
+     }
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "decorator:wood-round-the-arena"
+    ],
+    "remarks": {
+     "decorator:wood-round-the-arena": "e98bf21fb6e0"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4e04df8438d91d06ade4c61cc68dc1ce58326091",
+      "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+      "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+     },
+     "cartographer": {
+      "edges.geojson": "8efd2d4c86de50529e9e62309f19228d3ec1dcba",
+      "features.geojson": "4e04df8438d91d06ade4c61cc68dc1ce58326091",
+      "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+      "trim.json": "3c399da7d5d0146a8e50e57614ad14bfa4beff34",
+      "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+     },
+     "decorator": {
+      "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+      "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+      "edges.geojson": "8efd2d4c86de50529e9e62309f19228d3ec1dcba",
+      "features.geojson": "4e04df8438d91d06ade4c61cc68dc1ce58326091",
+      "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+      "trim.json": "3c399da7d5d0146a8e50e57614ad14bfa4beff34",
+      "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -65,6 +122,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
