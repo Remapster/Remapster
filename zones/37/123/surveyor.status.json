@@ -1,0 +1,215 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (halls 0.995, below 0.986; all floor 0.986); marked not floor, in none of these shares: 879.5 m.u.² of reached floor: halls.ops[1] 879.5 (window sills, beams, pillar heads and wall ledges, all above the highest walked floor (6.6)); below.ops[1] 879.5 (window sills, beams, pillar heads and wall ledges, all above the highest walked floor (6.6)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "426b3ff5bc24d43341a7285003a95c0bd9f20020",
+    "frame.json": "41d23241f8cf028f1697cb08311e4e547bc9c015",
+    "walkable.geojson": "f7a68c0f5e24ca2cfceb0042595a6cea2b7ce7b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chamber-west",
+   "text": "Round chamber with an open shaft in the middle. Two rails lead from the corridor (height 0) up to a ring at about 2.5. The data has floor at 1 to 2.7 between the rails and inside the ring, but nothing is drawn there: probably a lift or carrier platform that the game adds. I could not confirm that. The pictures show the dark shaft through it. The simulated walker calls this chamber out of reach, behind the door _j1d.",
+   "applies_to": {
+    "box": [
+     208,
+     336,
+     240,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-lines-west",
+   "text": "The wall line preview has no line along the outer wall of this chamber, and other tracing values do not bring one. Take the outer wall (six-sided, with gaps at the pillars) and the rim of the shaft from the texture map of the halls trim. The five side pieces of the floor slope down towards the shaft.",
+   "applies_to": {
+    "box": [
+     208,
+     336,
+     240,
+     382
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-bottom-west",
+   "text": "The data has a flat square of floor at -4 in the shaft, 23.6 map units wide. It runs through the chamber walls and nothing is drawn at its height, so it looks like a plane that catches people who fall, not a floor. It is still in the count of the trim below, so that an editor can decide. I would not draw it as a square.",
+   "applies_to": {
+    "box": [
+     208,
+     336,
+     240,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-east",
+   "text": "Round chamber with an open shaft in the middle. Two rails lead from the corridor (height 0) up to a ring at about 2.5. The data has floor at 1 to 2.7 between the rails and inside the ring, but nothing is drawn there: probably a lift or carrier platform that the game adds. I could not confirm that. The pictures show the dark shaft through it. The data marks an exit from map 37/127 here, for arriving only.",
+   "applies_to": {
+    "box": [
+     272,
+     336,
+     304,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-lines-east",
+   "text": "The wall line preview has no line along the outer wall of this chamber, and other tracing values do not bring one. Take the outer wall (six-sided, with gaps at the pillars) and the rim of the shaft from the texture map of the halls trim. The five side pieces of the floor slope down towards the shaft.",
+   "applies_to": {
+    "box": [
+     272,
+     336,
+     304,
+     382
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-bottom-east",
+   "text": "The data has a flat square of floor at -20 in the shaft, 23.6 map units wide. It runs through the chamber walls and nothing is drawn at its height, so it looks like a plane that catches people who fall, not a floor. It is still in the count of the trim below, so that an editor can decide. I would not draw it as a square.",
+   "applies_to": {
+    "box": [
+     272,
+     336,
+     304,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "balcony-west",
+   "text": "Balcony at height 6, reached from the middle hall, over a hall at 0.1. Its rim leans out over the lower floor. The halls trim shows the balcony whole, the trim below shows the foot of the wall under it, which stands further in.",
+   "applies_to": {
+    "box": [
+     146,
+     214,
+     166,
+     242
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "balcony-east",
+   "text": "Balcony at height 6, reached from the middle hall, over a hall at 0.1. Its rim leans out over the lower floor. The halls trim shows the balcony whole, the trim below shows the foot of the wall under it, which stands further in.",
+   "applies_to": {
+    "box": [
+     346,
+     214,
+     366,
+     242
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-game-map",
+   "text": "There is no game map for this map, so no shape of one was removed. The cut takes away the ceilings, the beams and upper parts of the pillars in the middle hall, the upper parts of doors and arches, and the window sills.",
+   "applies_to": {
+    "box": [
+     128,
+     128,
+     384,
+     384
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-cut",
+   "text": "Everything over 2.3 yalm is cut, because the walls lean in over the edge of the floor from 2.6 yalm up. The black bars across the ways and in the niches are what is left of door frames and gates. The pictures do not tell which of them open; the brief lists two doors.",
+   "applies_to": {
+    "box": [
+     128,
+     128,
+     384,
+     324
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "426b3ff5bc24d43341a7285003a95c0bd9f20020",
+    "frame.json": "41d23241f8cf028f1697cb08311e4e547bc9c015",
+    "walkable.geojson": "f7a68c0f5e24ca2cfceb0042595a6cea2b7ce7b4"
+   },
+   "outputs": {
+    "trim.json": "695923381d815f666118dcf89c6276e7e5cce83f"
+   }
+  }
+ ]
+}
