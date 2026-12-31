@@ -1,0 +1,81 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4c95fd62fe4fbba372ba54e2505059caea25a833",
+      "drawing.svg": "296a40ade4b99940c17debf72e1efbab928edbf4",
+      "labels.json": "e9492ad22af0831a874acb7c0306c7f5d4d2d1c8",
+      "map.svg": "af8c0bff3234a2578abf3587ba4c1d791f9568fa"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-8",
+       "severity": "critical",
+       "category": "wrong",
+       "title": "The hall behind the exit is drawn; the corridor and round chamber people walk in are missing"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "F-8/d3",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The arrow to Fei'Yin points into the arena instead of out of it"
+      },
+      {
+       "id": "F003",
+       "role": "surveyor",
+       "cell": "F-8",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The handoff beyond-gate calls the arena's own floor ground past the exit"
+      },
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "F-8",
+       "severity": "critical",
+       "category": "wrong",
+       "title": "The reach data starts on the wrong side of zone line z5q0"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "surveyor",
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 critical, 1 high, 1 medium, sent back from the surveyor"
+  }
+ ]
+}
