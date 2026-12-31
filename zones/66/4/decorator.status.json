@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,12 +38,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7f7c2c5a7efdb58e38baaaf7d48fe6399c50d509",
+    "edges.geojson": "6c841e45658f0eefe206acc0ef613faebb1df948",
+    "features.geojson": "25e98ecba3ecd3adbffe52315905b28445bd66bc",
+    "frame.json": "e7d151e22c75a9cee4afc42d29f063b57e5dbb52",
+    "trim.json": "de27e902ce710cd8a3e6f18c16c195d49a2e3b83",
+    "walkable.geojson": "5d99a3ef0d79a4605320d6a4df0bc2869c9f298b"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-labels-meant",
-   "text": "labels.json has no labels, on purpose. The game map prints no name but the title, and the brief lists no exits. There is no water, and no steps are seen in the texture or the heights.",
    "applies_to": {
     "box": [
      780,
@@ -52,6 +63,8 @@
      1290
     ]
    },
+   "id": "no-labels-meant",
+   "text": "labels.json has no labels, on purpose. The game map prints no name but the title, and the brief lists no exits. There is no water, and no steps are seen in the texture or the heights.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +73,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "camp-trees-moved",
-   "text": "The five conifers (F005) stand 12 to 19 px from their trunks, to keep clear of ledges, bridges and the south rock hill. The trunks are at (958, 896), (1088, 896), (1007, 937), (895, 960) and (978, 1040). The game map has no trees.",
    "applies_to": {
     "box": [
      878,
@@ -70,6 +81,8 @@
      1052
     ]
    },
+   "id": "camp-trees-moved",
+   "text": "The five conifers (F005) stand 12 to 19 px from their trunks, to keep clear of ledges, bridges and the south rock hill. The trunks are at (958, 896), (1088, 896), (1007, 937), (895, 960) and (978, 1040). The game map has no trees.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +91,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cave-tank-left-out",
-   "text": "A tank on legs and jars stand in this cave. The game map does not draw them and nothing names them, so they are left out.",
    "applies_to": {
     "box": [
      1096,
@@ -88,12 +99,33 @@
      1072
     ]
    },
+   "id": "cave-tank-left-out",
+   "text": "A tank on legs and jars stand in this cave. The game map does not draw them and nothing names them, so they are left out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "ways-solid-again",
+   "text": "F004 was settled with dashed sides on all six ways past the passages. In the drawing I got, floor-2 (to 66/3), floor-3 (to 66/6) and floor-4 (to 66/5) have data-covered=\"no\", so their sides are solid; the other three are dashed. I cannot tell from here whether this is one of the changes made on master, which stay, or a slip. Please check.",
+   "applies_to": {
+    "box": [
+     856,
+     732,
+     1256,
+     962
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
