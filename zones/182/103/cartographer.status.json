@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b6023b497103e5f692f5208c40049df46629e0f5",
+    "features.geojson": "6cba73c5a146fabb12b905c17d61513a16446289",
+    "frame.json": "760abf994d5476be3a2a4329a7e2b042f17c6a13",
+    "trim.json": "f5c691fc64c6eef3ef172993b9d8a2f7d98c160e",
+    "walkable.geojson": "90de7e7966d607039d9baa7a043e3e0b63f2a90d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-rim",
+   "text": "The rim is closed all round on purpose: the only exit, at (1456, 1352), is a conflux on the open floor, set by hand and not exact. There is no way through the rim, so no opening, no context floor and no arrow.",
+   "applies_to": {
+    "box": [
+     675,
+     827,
+     1469,
+     1621
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-inner-edge",
+   "text": "The walls run along the inner edge of the low parapet, where the floor ends. The traced lines on the outer edge of the stone, 5 to 12 px further out, are left out on purpose, so the drawing is smaller than the stone in the texture map.",
+   "applies_to": {
+    "box": [
+     675,
+     827,
+     1469,
+     1621
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-stairways",
+   "text": "Two stairways climb and break off in the air: west (698-747, 1339-1365) and north-east (1443-1469, 1234-1280). A wall closes each end. No exit or passage lies there.",
+   "applies_to": {
+    "box": [
+     698,
+     1234,
+     1469,
+     1365
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen; I left plain floor. North walkway: x 931-957, y about 1037-1150, down to the north. East walkway: x about 1142-1258, y 1339-1365, down to the east. West stairway: x 698 to about 740, y 1339-1365, up to the west. North-east stairway: x 1443-1469, y 1234 to about 1280, up to the north.",
+   "applies_to": {
+    "box": [
+     698,
+     1037,
+     1469,
+     1365
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fountain-basin",
+   "text": "The closed line wall-1 is the inner edge of the fountain's basin, with water in it (deep in the data), so the floor is left out of it: a pond, no hole or pit. Not drawn, for the decorator: the stone rim about 8 px wide round it, the four diagonal arms with posts at the corners, and the stone tower at (944, 1352).",
+   "applies_to": {
+    "box": [
+     896,
+     1304,
+     992,
+     1400
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "soil-rims",
+   "text": "At four places the parapet is broken away and the ground is bare soil with plants. The edge there is a natural line and the floor has the natural colour, with no line towards the paving: people walk over it. Two free patches of soil on the large terrace, at (907, 1263) and (1036, 1330), and one on the east terrace, at (1416, 1431), are left as plain floor.",
+   "applies_to": {
+    "box": [
+     675,
+     1211,
+     1382,
+     1534
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-spikes",
+   "text": "Seven curved stone spikes stand on the outside of the round platform's rim, evenly round it but for the south-east. They are not in the drawing.",
+   "applies_to": {
+    "box": [
+     776,
+     800,
+     984,
+     1008
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b6023b497103e5f692f5208c40049df46629e0f5",
+    "features.geojson": "6cba73c5a146fabb12b905c17d61513a16446289",
+    "frame.json": "760abf994d5476be3a2a4329a7e2b042f17c6a13",
+    "trim.json": "f5c691fc64c6eef3ef172993b9d8a2f7d98c160e",
+    "walkable.geojson": "90de7e7966d607039d9baa7a043e3e0b63f2a90d"
+   },
+   "outputs": {
+    "drawing.svg": "2cd64eeb6c29bd6fda3e793857d2d7166d298b9b"
+   }
+  }
+ ]
+}
