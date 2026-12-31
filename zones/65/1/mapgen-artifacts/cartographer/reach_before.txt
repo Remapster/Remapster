@@ -1,5 +1,4 @@
-reach: OK: nothing but 36 places a handoff says are meant
-  meant: exit z1t2 not reachable (meant: one-way-z1t2)
+reach: OK: nothing but 35 places a handoff says are meant
   meant: exit z1t8 not reachable (meant: one-way-z1t8)
   meant: island 187.1 yalm² at I-7/a3 (meant: shelf-1)
   meant: island 185.4 yalm² at K-9/b2 (meant: shelf-2)
@@ -36,8 +35,7 @@ reach: OK: nothing but 36 places a handoff says are meant
   meant: island 97.0 yalm² at J-10/a3 (meant: shelf-33)
   meant: island 95.7 yalm² at K-9/b3 (meant: shelf-34)
 out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
-  exit z1t2 to zone 51: NOT reachable: its floor (86284 px²) is walled off from the other exits; ledge-t62a83.1 shuts it (people can only drop into it there, 4.1 yalm, not get back); ledge-158 shuts it (people can only drop out of it there, 3.5 yalm, not get in); ledge-4 shuts it (people can only drop into it there, 3.8 yalm, not get back); ledge-156 shuts it (people can only drop out of it there, 2.6 yalm, not get in); ledge-157 shuts it (people can only drop into it there, 2.9 yalm, not get back)  at 1344,894.4 K-7/a2
-  exit z1t8 to zone 52: NOT reachable: its floor (3156 px²) is walled off from the other exits  at 256,448 B-3/b4
+  exit z1t8 to zone 52: NOT reachable: its floor (3156 px²) is walled off from the other exits; ledge-5 shuts it (people can only drop out of it there, 3.9 yalm, not get in)  at 256,448 B-3/b4
   way to 65/3: drawn  at 576,1216 E-10/a1
   way to 65/3: drawn  at 608,1184 E-9/b4
   way to 65/3: drawn  at 1216,1474 J-12/a1
@@ -76,6 +74,7 @@ out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
   island 97.0 yalm² at D-7/c3, box 509 907.5 536 929.5, cells D-7; walls round it: ledge-2, ledge-31, ledge-32, ledge-84; ledge-31 shuts it (people can only drop out of it there, 4.3 yalm, not get in); ledge-32 shuts it (people can only drop into it there, 4.1 yalm, not get back)
   island 97.0 yalm² at J-10/a3, box 1213 1291.5 1240 1313.5, cells I-10 J-10; walls round it: ledge-104, ledge-41, ledge-42, ledge-43; ledge-42 shuts it (people can only drop out of it there, 4.3 yalm, not get in); ledge-43 shuts it (people can only drop into it there, 4.1 yalm, not get back)
   island 95.7 yalm² at K-9/b3, box 1387.5 1160 1409.5 1187.5, cells K-9; walls round it: ledge-103, ledge-94, ledge-95; ledge-94 shuts it (people can only drop out of it there, 4.3 yalm, not get in); ledge-95 shuts it (people can only drop into it there, 4.1 yalm, not get back)
+  exit z1t2 to zone 51: reachable  at 1344,894.4 K-7/a2
   exit z1t0 to zone 51: reachable  at 1632,1120 M-9/b2
   exit z1t4 to zone 51: reachable  at 1504,1312 L-10/a4
   exit z1t6 to zone 52: reachable  at 800,1248 F-10/d1
@@ -90,4 +89,4 @@ out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
   not a split: wall-98, the edge of an upper floor drawn over lower floor
   not a split: wall-101, the edge of an upper floor drawn over lower floor
   not a split: wall-102, the edge of an upper floor drawn over lower floor
-  5 exits, 2 not reachable; 34 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 9 lines of another level split nothing
+  5 exits, 1 not reachable; 34 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 9 lines of another level split nothing

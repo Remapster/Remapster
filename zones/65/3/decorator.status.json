@@ -74,12 +74,34 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f19b3fcef3d727898c582dcf3ae4689d6ec447c3",
+    "drawing.svg": "7726271c1f23a70510be86346d0fd4373381886b",
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose: the game map prints only its title, and the brief has no exits, only passages, which get no name (E-04).",
    "applies_to": {
     "box": [
      596,
@@ -88,6 +110,8 @@
      1200
     ]
    },
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints only its title, and the brief has no exits, only passages, which get no name (E-04).",
    "for": [
     "reviewer"
    ],
@@ -96,9 +120,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rock-on-wall",
-   "meant": true,
-   "text": "rock-hilltop has its own outline along wall-tf2465, so that no gap shows at its edge. decor-check reports that: it is meant.",
    "applies_to": {
     "box": [
      1142,
@@ -107,35 +128,17 @@
      1069
     ]
    },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "bank-arrow",
-   "text": "The arrow at the bank is longer than the chamber and pales the walls beside it: see F001. That people cannot climb back is measured from the heights, not tried in the game.",
-   "applies_to": {
-    "box": [
-     1328,
-     1088,
-     1362,
-     1190
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "closed-houses",
+   "id": "rock-on-wall",
    "meant": true,
-   "text": "The four stilt houses, which nobody enters, are drawn as on 65/1, after F008: round side into the hill, shallow front to the court. They cover the bulge of the court wall, and the court wall reaches each of them on both sides. decor-check reports their fill on those walls: that is meant.",
+   "text": "rock-hilltop has its own outline along wall-tf2465, so that no gap shows at its edge. decor-check reports that: it is meant.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
    "applies_to": {
     "box": [
      877,
@@ -144,6 +147,9 @@
      1156
     ]
    },
+   "id": "closed-houses",
+   "meant": true,
+   "text": "The four stilt houses, which nobody enters, are drawn as on 65/1, after F008: round side into the hill, shallow front to the court. They cover the bulge of the court wall, and the court wall reaches each of them on both sides. decor-check reports their fill on those walls: that is meant.",
    "for": [
     "reviewer",
     "cartographer"
@@ -153,22 +159,41 @@
    "at": "2026-12-27"
   },
   {
-   "id": "house-fronts-doubled",
-   "text": "Each house now draws its own front, so the short front walls wall-36, wall-37, wall-53 and wall-54 lie about 1 px beside it and make the front look thicker than the rest. They can go, if nothing else needs them.",
+   "id": "bank-arrow",
    "applies_to": {
     "box": [
-     883,
-     910,
-     1165,
-     1138
+     1322,
+     1100,
+     1366,
+     1148
     ]
    },
+   "text": "The arrow at the bank follows remark arrow-starts-above: turned to the south-west, square across the ledge, in the same size (0.55). The chamber is only a little longer than the arrow, so its anchor is at (1346.4,1121.6), which leaves about 2 px free at the tail and at the tip. That people cannot climb back is measured from the heights, not tried in the game.",
    "for": [
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arrow-to-map-1",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     688,
+     780,
+     720,
+     824
+    ]
+   },
+   "text": "The small arrow at the end of the two north-west tunnels follows remark arrow-to-map-1. There is no ledge here on purpose: the drop and its ledge are on 65/1. Its anchor is at (703,796.5), about 1 px left of and above the place in the remark, so that its head keeps clear of the fading wall of the tunnel from the east.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -237,6 +262,42 @@
    },
    "outputs": {
     "decor.svg": "0105bbf7280f1f3f7e0ce218a932054ba4a48af0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f19b3fcef3d727898c582dcf3ae4689d6ec447c3",
+    "drawing.svg": "b1eace638964d0617891b2d0ae6318ccc430064f",
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   },
+   "outputs": {
+    "decor.svg": "0eca51f08419ee32612c4a2412084a96469e15fb",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f19b3fcef3d727898c582dcf3ae4689d6ec447c3",
+    "drawing.svg": "7726271c1f23a70510be86346d0fd4373381886b",
+    "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+    "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+    "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+    "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+    "walkable.geojson": "6591317e2805af4ad0f59edfa4cf9370ff5216cd"
+   },
+   "outputs": {
+    "decor.svg": "5e4a904adeae92efb62e3219594ea9bbbbc19689",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
