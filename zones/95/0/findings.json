@@ -155,6 +155,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked at the spot again: the tunnel's drawn end is at about x 1272, the arrow still starts at x 1280. On the original it stands at x 1272."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow stands at x 1272, in line with the end of the tunnel. The name moved the same 8 px west and stays centred and clear below it.",
+     "changed": [
+      "exit.zone_line:z2n0"
+     ]
     }
    ]
   },
@@ -185,6 +195,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "teleport.maw_present_right:95 is out of labels.json, with its leader. The Cavernous Maw has one name, West Sarutabaruta, and nothing lies on Windurst Waters [S] any more.",
+     "changed": [
+      "teleport.maw_present_right:95"
+     ]
     }
    ]
   },
@@ -215,6 +235,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label now has its own place in labels.json: directly under the Maw, on the field between the two mountains, box (894, 1220) to (1090, 1248), with a straight leader of 25 px that crosses no wall and no mountain. The east was tried first: beside and under Windurst Waters [S] no box of this size is free of the walls, that name, its arrow and the sea. The cost: the name lies on the road for about 190 px, so svgq labels reports it as touching road. The dot moved 8 px east, to (1032, 1190), to stand clear of hill.p6 and wall-19 (N-11).",
+     "changed": [
+      "teleport.maw_past_right:115"
+     ]
     }
    ]
   }

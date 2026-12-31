@@ -54,6 +54,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "7daf312af8df4784e2ead444c9f655708e7b53b8",
+    "drawing.svg": "dd491def368f74393f580eb139b9b92a86e17f32",
+    "edges.geojson": "3bf4e32711468baf55ae94acb0cfe31864b2c713",
+    "features.geojson": "98323b23f5c388a017393d450620e12d73b9ba32",
+    "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+    "trim.json": "e1aaac4dc17c904bfeb322ab3298c8ee9822f7d9",
+    "walkable.geojson": "b37767059774a12750f8bc17c1de7fcb3180f452"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -168,7 +187,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-way-arrows-measured",
    "applies_to": {
     "box": [
      785,
@@ -177,6 +195,7 @@
      1195
     ]
    },
+   "id": "one-way-arrows-measured",
    "text": "Remark one-way-arrows-from-115: all four arrows stay. The height map and stops.geojson have a drop of 6 to 9 yalms at each, toward the side the arrow points to, and people reach the ground on both sides: one-way.west-valley (813, 684), one-way.west-terrace (975, 930), one-way.starfall-ledge (1185, 943), one-way.south-pass (886, 1166). There is a way back up elsewhere (way_back is true), but not at the ledge. The figures are in the report.",
    "for": [
     "reviewer"
@@ -186,7 +205,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "balga-tunnel-no-arrow-kept",
    "applies_to": {
     "box": [
      822,
@@ -195,6 +213,7 @@
      1215
     ]
    },
+   "id": "balga-tunnel-no-arrow-kept",
    "text": "Remark balga-tunnel-no-arrow: the ledge at the mouth of the tunnel has no red arrow, and that is meant, though people inside could drop out.",
    "for": [
     "reviewer",
@@ -205,7 +224,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "banner-full-size",
    "applies_to": {
     "box": [
      1472,
@@ -214,6 +232,7 @@
      1455
     ]
    },
+   "id": "banner-full-size",
    "text": "Remark banner-windurst: the banner was here at 80 % and is now at full size, as N-16 asks where that fits. svgq banner names a place nearer to the gate, at (1408, 963), but that lies partly north of L-9 to O-12, the place the remark names, so the banner stands at the west edge of that place.",
    "for": [
     "reviewer"
@@ -221,6 +240,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "maw-name-on-road",
+   "text": "West Sarutabaruta, the name at the Cavernous Maw, stands on the field and over a stretch of the road, and svgq labels reports that. It is meant: the east has no free place beside Windurst Waters [S], and here the leader is short and crosses no wall or mountain. Its dot is 8 px east of the place in exits.json, which the brief calls not exact, to stay clear of the mountain.",
+   "applies_to": {
+    "box": [
+     890,
+     1184,
+     1094,
+     1252
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -311,6 +348,24 @@
    "outputs": {
     "decor.svg": "756aad1168a9d3c445b2c6f20beb21ff1397c68d",
     "labels.json": "3b703f77503a8ad5f24236d986156a903b9fdbb6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "7daf312af8df4784e2ead444c9f655708e7b53b8",
+    "drawing.svg": "dd491def368f74393f580eb139b9b92a86e17f32",
+    "edges.geojson": "3bf4e32711468baf55ae94acb0cfe31864b2c713",
+    "features.geojson": "98323b23f5c388a017393d450620e12d73b9ba32",
+    "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+    "trim.json": "e1aaac4dc17c904bfeb322ab3298c8ee9822f7d9",
+    "walkable.geojson": "b37767059774a12750f8bc17c1de7fcb3180f452"
+   },
+   "outputs": {
+    "decor.svg": "756aad1168a9d3c445b2c6f20beb21ff1397c68d",
+    "labels.json": "9bfa3c9a9f4622b42c984c47e29571a9c550a3c4"
    }
   }
  ]
