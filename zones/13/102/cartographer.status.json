@@ -1,0 +1,179 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "42c933d514055153579497c1638a0025f2cd1523",
+    "features.geojson": "a8e0512b4c932311e2e2ea9f74fa7442806517ce",
+    "frame.json": "8b38db166d652562e5818c6bbc94064df4b85a74",
+    "trim.json": "f3c34fc2bcda5e6e308da1bd178114ac1f0e4272",
+    "walkable.geojson": "12f9893168d1332351533ddeb9d8f88fa8646cb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-west",
+   "text": "The exit z0d0 to Newton Movalpolos lies in the middle of the west tunnel at (800, 1144). The map ends there: a short way past it is in context. The 340 px of tunnel the data has farther west, to (460, 1256), are left out on purpose, as they lie beyond the exit.",
+   "applies_to": {
+    "box": [
+     730,
+     1110,
+     812,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-end",
+   "text": "The north-east tunnel is cut off in the data at y 808, with no exit and no passage there. It is closed with a wall line (E-01). If the tunnel should run on instead, an editor must say so.",
+   "applies_to": {
+    "box": [
+     1555,
+     798,
+     1615,
+     850
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "deck-gate",
+   "text": "A palisade of planks with a double gate (_0d0) crosses the deck at x 1166, y 899 to 941. The gate opens and shuts, so the way is open here; it may need a marker. The palisade is the west wall of the wide deck: the 8 px strip of deck on its west side, beside the narrow deck, is left out.",
+   "applies_to": {
+    "box": [
+     1150,
+     875,
+     1182,
+     965
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "deck-pit",
+   "text": "The deck stands over a deep dark pit that surrounds it. Its edges are full wall lines, as ropes and unseen walls keep people on it. The pit has no outline or fill, as it lies outside the floor and the data gives it no rim; the backdrop sheets are no floor. Question for the editor: should the pit be shown?",
+   "applies_to": {
+    "box": [
+     925,
+     875,
+     1340,
+     965
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-columns",
+   "text": "The three rock columns beside the deck are not drawn: nobody reaches them, and nothing in walls or floor depends on them.",
+   "applies_to": {
+    "box": [
+     945,
+     730,
+     1318,
+     1135
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "things-on-floor",
+   "text": "Traced boxes on the deck are metal plates, crates and a table, so they are left out and the floor runs on under them.",
+   "applies_to": {
+    "box": [
+     1160,
+     880,
+     1337,
+     960
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "carts",
+   "text": "The barrier in the brief at (1564, 888) is two overturned mine carts beside the rails, not rock. The floor runs on under them. Rails run along both tunnels.",
+   "applies_to": {
+    "box": [
+     1545,
+     872,
+     1585,
+     918
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "42c933d514055153579497c1638a0025f2cd1523",
+    "features.geojson": "a8e0512b4c932311e2e2ea9f74fa7442806517ce",
+    "frame.json": "8b38db166d652562e5818c6bbc94064df4b85a74",
+    "trim.json": "f3c34fc2bcda5e6e308da1bd178114ac1f0e4272",
+    "walkable.geojson": "12f9893168d1332351533ddeb9d8f88fa8646cb8"
+   },
+   "outputs": {
+    "drawing.svg": "ed1f50cd9aecda011269ebdcaa4c161d7fca9891"
+   }
+  }
+ ]
+}
