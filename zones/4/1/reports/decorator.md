@@ -1,5 +1,16 @@
 # Report, map 4/1
 
+## Regeneration run of 2026-12-31, round r0
+
+- Remark ships: the Manaclipper was there already, and it is unchanged: the stencil with its mark, its middle at 1065.4,922.1, turned 270 degrees, with no gangway or outline of mine. The pier is open toward it.
+- The two tunnel ends that are now closed (F-6 and F-10) touch no decor and no label. They get no name and no arrow.
+- New: a small red arrow on the terrace ledge in G-6, at about 915,791. People can drop about 4.6 yalms to the east there, and the map did not say so.
+- The rest of the decor and the labels are as they were.
+
+Unsure of: whether the arrow is wanted, as people can walk back up close by, round the end of the ledge. The rule leaves the arrow out for that only in halls. The two open borders of the sea are still a guess.
+
+The sections below are from earlier runs.
+
 ## By hand, 2026-12-27
 
 The Manaclipper lies at its dock, as Akaden asked: a stencil with the mark `data-live="ship"`, in its true size, at the place and in the direction that the game gives. The addon leaves it out of its map and shows the ship live. It takes the place of the drawing that was taken out earlier this day. What the sections below say of the ferry and its gangway no longer holds.
