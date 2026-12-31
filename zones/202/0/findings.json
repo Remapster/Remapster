@@ -1,0 +1,122 @@
+{
+ "format": "remapster-findings/2",
+ "map": "202/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:19Z",
+   "reviewed": {
+    "decor.svg": "e984c7ee9d84d226c460d0a6f35d14600774b6a3",
+    "drawing.svg": "139fdf34ae254d841f7ed30aa9fc904f329014f6",
+    "labels.json": "2d8973bf47a5652395e0cae7e6fedaee8cda48c2",
+    "map.svg": "9efc27265b58c1f43a24748c55a77535edf8b7bb"
+   },
+   "coverage": {
+    "D-3": "north side of the way past the exit fades out, clean",
+    "E-3": "north wall runs on without a gap, clean",
+    "D-4": "way past the exit fades out, arrow starts at its end, clean",
+    "E-4": "exit open from wall to wall, south wall clean",
+    "F-3": "the notch in c3 follows a rock bulge but goes about 15 px deeper than the heights show it; the rest is clean",
+    "G-3": "wall lies at the foot of the high rock, the point in c2 is the real hollow in the heights",
+    "F-4": "south wall at the foot of the rock, clean",
+    "G-4": "wall goes round the rock spur as the heights show it, clean",
+    "H-3": "wall lies on the traced foot of the rock, clean",
+    "H-4": "both walls close the way cleanly, open at both ends",
+    "I-4": "bend of the way, north wall clean, inner corner rounded and joined",
+    "J-4": "east bay closed all round, a hollow at way level in the heights",
+    "J-5": "wall follows the rock bulge, joined, clean",
+    "D-5": "only the faded end of the exit's south side, clean",
+    "H-5": "wall just touches the corner, clean",
+    "I-5": "west wall follows the two rock bulges of the heights, clean",
+    "H-6": "west wall at the foot of the rock; the floor past the data is level ground, rightly drawn",
+    "I-6": "east bulge of 1 to 2 yalm rightly outside the wall, clean",
+    "H-7": "west wall at the foot of the rock, clean",
+    "I-7": "open way, both walls right, clean",
+    "H-8": "wall runs down to the arena at the foot of the rock; the protocrystal marker lies outside it, raised for data",
+    "I-8": "narrow neck is open, about 75 to 100 px wide, both sides follow the heights",
+    "J-7": "wall edge only, at the foot of the rising rock",
+    "J-8": "wall edge only; the hollow behind it lies above a face of about 64 degrees, rightly left out",
+    "G-9": "arena rim at the foot of the rock, clean",
+    "G-10": "rim follows the foot of the high rock, clean",
+    "H-9": "rim on the traced foot of the rock, clean",
+    "I-9": "arena opens to the way without a line across, clean",
+    "H-10": "plain arena floor, nothing missing",
+    "I-10": "plain arena floor, nothing missing",
+    "J-9": "rim at the foot of the raised shelf, which no path reaches; clean",
+    "J-10": "rim goes round the rock, clean",
+    "K-10": "east bay closed at the foot of the high rock, clean",
+    "G-11": "rim at the foot of the rock, clean",
+    "H-11": "plain floor over the passage to 202/101, which lies inside the arena and gets no sign (E-04); likely place of the protocrystal, raised under H-8",
+    "I-11": "plain arena floor, clean",
+    "J-11": "east rim closed, clean",
+    "K-11": "corner of the rim joined, clean",
+    "H-12": "rim at the foot of the south shelf; every way up crosses about 63 degrees, so the shelf is rightly left out",
+    "I-12": "same shelf, the point at 1094,1531 is the real hollow of the floor",
+    "J-12": "south-east rim closed at the foot of the bank, clean"
+   },
+   "summary": "The map shows one cave way from The Boyahda Tree to the arena, open all the way, with walls at the foot of the rock as the heights have it. Exit, name and arrow are right. One small notch in F-3 is drawn too deep, and the protocrystal marker lies outside the arena, which the editors must settle."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-3/c3",
+   "box": [
+    755,
+    388,
+    806,
+    416
+   ],
+   "ids": [
+    "wall-1",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The notch in the north wall is drawn too deep",
+   "text": "wall-1 and the edge of floor-1 dip to (783, 414). In the height map the rock there ends at y 396 on x 783 and at y 399 on x 770 (it falls from about 18.4 to 17.2 yalm there); south of that is level way. So the point stands about 15 px out on open floor and reads as a spike. Right would be a shallower, rounder bulge whose tip lies near (775, 400), or no bulge at all, as it is under 1.5 yalm deep (W-07). Move both shapes alike.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "H-8/c4",
+   "box": [
+    1024,
+    1048,
+    1080,
+    1104
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The protocrystal marker lies outside the arena",
+   "text": "The marker, set by hand at (1048, 1072), lies on rock at 16.3 yalm, about 15 px outside the rim, so its icon would stand on bare paper beyond the wall. The rim itself is right by the heights. The likely place is (1036, 1412) in H-11: the walkable floor has a square hole of about 2 yalm there, and the passage to 202/101 is set at its middle. That is inferred, as the 3D view shows only bare ground; please check it in the game and move the marker.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
