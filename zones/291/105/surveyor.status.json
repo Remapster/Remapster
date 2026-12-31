@@ -1,0 +1,114 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (clearing 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ed185365f9a9ccf4b9bdd2843d173a5a5e00c450",
+    "frame.json": "d8a0f009c705d0f016aa05862b6db6e4023d4683",
+    "walkable.geojson": "8c8597ef06b9b37252d50217e4ff56d06ea37aa2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "edge-is-bamboo",
+   "text": "On the north, west and south the walked floor ends inside a stand of bamboo, on open ground: no wall, bank or cliff stands there in the data, so the wall lines have none and no tracing setting I tried gives one (waist_yalm 0.4, 0.5 and 0.6; reach_yalm 4). Take that edge from walkable.geojson, where it runs within about 3 yalms of the first bamboo stems; I take it for an unseen wall. The straight runs and spikes of that outline come from the data, not from anything one sees. The ground beyond it is grass at the same height that players do not reach.",
+   "applies_to": {
+    "box": [
+     95,
+     84,
+     406,
+     428
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-wall-east",
+   "text": "The east edge is a stone wall without a gap, about 3 to 4 yalms high (top at 443.6, and 444.2 north of v 338). Only its west face, at u 404 to 408, bounds the walked floor. What lies behind it (its second face, the two walled courts, the lines at u 420 to 510) is out of reach.",
+   "applies_to": {
+    "box": [
+     404,
+     252,
+     512,
+     457
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo-leaves-removed",
+   "text": "The trim removes the bamboo leaves, which start about 5 yalms up and hid a third of the floor. This map has no game map, so no shape of one is lost. The stems, the low bushes and the flowers stay in the pictures: they are plants, not walls or holes in the floor. A top view of the clearing with its leaves is the untrimmed view.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     512,
+     512
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "portal-only-way",
+   "text": "The data has no exit and no passage here. The only marker is eschan_portal_10 at px 952,972 (map units 238,243), on the floor near its north-west edge. The portal itself is not in the 3D shapes, so the pictures show plain grass there.",
+   "applies_to": {
+    "box": [
+     230,
+     235,
+     246,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ed185365f9a9ccf4b9bdd2843d173a5a5e00c450",
+    "frame.json": "d8a0f009c705d0f016aa05862b6db6e4023d4683",
+    "walkable.geojson": "8c8597ef06b9b37252d50217e4ff56d06ea37aa2"
+   },
+   "outputs": {
+    "trim.json": "9fad884a70f505e833a43eecf1c831158f0ad733"
+   }
+  }
+ ]
+}
