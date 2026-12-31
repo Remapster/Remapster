@@ -1,0 +1,64 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the one floor of the map, the floating ground at height 0, without the ruined beams over it",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the stone beams at 7 and 12 yalms that run over the ground from post to post"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      96,
+      112,
+      416,
+      400
+     ],
+     "h": [
+      5.5,
+      13
+     ],
+     "why": "tops of the beams and posts, 7 and 12 yalms up, under 1.5 yalms wide, no stairs or ramp to them: nobody gets onto them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      156,
+      176,
+      200,
+      198
+     ],
+     "h": [
+      5.5,
+      30
+     ],
+     "why": "loose beam ends past the north-west edge, over the void, left by the cut as there is no floor under them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      355,
+      200,
+      374,
+      219
+     ],
+     "h": [
+      5.5,
+      30
+     ],
+     "why": "loose beam ends past the north-east edge, over the void, left by the cut as there is no floor under them"
+    }
+   ]
+  }
+ ]
+}

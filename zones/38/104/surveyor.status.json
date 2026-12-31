@@ -1,0 +1,269 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (field 0.997; all floor 0.996); marked not floor, in none of these shares: 88 m.u.² of reached floor: field.ops[1] 88 (tops of the ruin's walls, of the five pavilions and of single rocks, 6 to 14 yalms up with no way onto them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "916b4c39f39acd98881af548fa12b0df17578822",
+    "frame.json": "b3802b4747c2f57942cb7d0ca682075f3ece4892",
+    "walkable.geojson": "974ca0831d31d63afb6ffdee1fadc7ac7e3dfc87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "five-areas",
+   "text": "Five separate areas of natural ground, all at about height 0, one trim. No floor joins them in the data. Their edge is a drop into the open: no rock wall stands round them. The narrow tips are dead ends in the data; whether players are carried on from there is not in it.",
+   "applies_to": {
+    "box": [
+     165,
+     95,
+     345,
+     415
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "inner-lines-not-walls",
+   "text": "The traced lines inside the areas on snow patches and paving are no walls: at the points I checked they follow the rim of the patch, where the ground steps less than 0.5 yalm. No tracing setting takes them out. Cut them. The outlines of the areas are right. Small closed lines on the snow are single snow mounds.",
+   "applies_to": {
+    "box": [
+     176,
+     130,
+     316,
+     280
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ruin-walls",
+   "text": "The ruin's real walls are thin and were NOT traced; the lines there follow the paving. Take the walls from the texturemap: from (238.4,355) south to (238.4,361) and west to (232,361); from (243.2,354) south to (243.2,361) and east to (251,361), with an arch between about 244.6 and 246.6; along x 245.6 from y 365 to 377; and in the south-west along x 231.2 from y 382 to 389. The small squares are free-standing pillars, open between them. People walk through between the walls. Map units.",
+   "applies_to": {
+    "box": [
+     230,
+     352,
+     252,
+     391
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ruin-upper-parts",
+   "text": "The cut takes the ruin's walls down to about 3 yalms and removes the beams and arches over its pillars: they hide the ground, and nobody gets onto their tops (7 to 11 yalms).",
+   "applies_to": {
+    "box": [
+     230,
+     352,
+     252,
+     391
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pavilion-1",
+   "text": "A small square stone ruin: a low paved step with four corner pillars and broken walls set diagonally. Its beams (top at 5.9 yalms) are cut away. The same thing stands once in each of the five areas: draw all five alike. It is no room.",
+   "applies_to": {
+    "box": [
+     213,
+     113,
+     219,
+     119
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pavilion-2",
+   "text": "A small square stone ruin: a low paved step with four corner pillars and broken walls set diagonally. Its beams (top at 5.9 yalms) are cut away. The same thing stands once in each of the five areas: draw all five alike. It is no room.",
+   "applies_to": {
+    "box": [
+     325,
+     161,
+     331,
+     167
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pavilion-3",
+   "text": "A small square stone ruin: a low paved step with four corner pillars and broken walls set diagonally. Its beams (top at 5.9 yalms) are cut away. The same thing stands once in each of the five areas: draw all five alike. It is no room.",
+   "applies_to": {
+    "box": [
+     197,
+     225,
+     203,
+     231
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pavilion-4",
+   "text": "A small square stone ruin: a low paved step with four corner pillars and broken walls set diagonally. Its beams (top at 5.9 yalms) are cut away. The same thing stands once in each of the five areas: draw all five alike. It is no room.",
+   "applies_to": {
+    "box": [
+     309,
+     225,
+     315,
+     231
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pavilion-5",
+   "text": "A small square stone ruin: a low paved step with four corner pillars and broken walls set diagonally. Its beams (top at 5.9 yalms) are cut away. The same thing stands once in each of the five areas: draw all five alike. It is no room.",
+   "applies_to": {
+    "box": [
+     261,
+     337,
+     267,
+     343
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rocks-and-snow",
+   "text": "Grey rocks 7 to 9 yalms high stand on the ground in several areas; the cut leaves them as thin rings, such as at (293,176), (294,183) and (298,284). On the pale snow patches stand snow mounds, snowy firs and bare trunks, also cut. Their tops are marked as no floor.",
+   "applies_to": {
+    "box": [
+     176,
+     130,
+     316,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "level-1-is-no-floor",
+   "text": "All 16 pieces of level 1 (floor-L1) are tops of walls, beams and rocks with no way up. None is a bridge, also not P178, which the brief lists as crossing the floor. Draw no upper floor.",
+   "applies_to": {
+    "box": [
+     165,
+     95,
+     345,
+     415
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platforms-removed",
+   "text": "The trim removes bare platforms with pale blue pools at 20 and 40 yalms under the areas, and links at 8 yalms under. They have no floor data and hide nothing, but beside the areas they read as more ground. Those above the areas go with the cut. The land outside is empty.",
+   "applies_to": {
+    "box": [
+     128,
+     76,
+     384,
+     428
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hole-west-area",
+   "text": "The hole in the middle of this area is a real hole with a drop, its notch in the south-west too.",
+   "applies_to": {
+    "box": [
+     188,
+     250,
+     212,
+     272
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "916b4c39f39acd98881af548fa12b0df17578822",
+    "frame.json": "b3802b4747c2f57942cb7d0ca682075f3ece4892",
+    "walkable.geojson": "974ca0831d31d63afb6ffdee1fadc7ac7e3dfc87"
+   },
+   "outputs": {
+    "trim.json": "d485da5a13ba2418593902591c483ba39cc654f0"
+   }
+  }
+ ]
+}

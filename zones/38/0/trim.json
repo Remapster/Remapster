@@ -1,0 +1,8 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "island", "why": "the one floor of this map, a flat island at height 0, with its two built structures",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+    {"op": "cut", "h": 2.5, "why": "the islands floating 20 and 40 yalms overhead, and the tops of the two built structures; the walked floor ends at about 1.1"},
+    {"op": "drop", "box": [-60, -60, 572, 572], "h": [-200, -10], "why": "the islands 20 and 40 yalms below, not on this map: of the same colour, they blur the island's rim"},
+    {"op": "notfloor", "box": [190, 169, 230, 209], "h": [2.5, 20], "why": "the tops of the structure at G-6, over 5 yalms up: no stairs, nobody gets there"},
+    {"op": "notfloor", "box": [286, 265, 326, 305], "h": [2.5, 20], "why": "the tops of the structure at J-9, over 8 yalms up: no stairs, nobody gets there"}]}]}

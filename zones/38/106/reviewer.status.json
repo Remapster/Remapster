@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [
+    "decorator:wood-round-the-arena"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "a8a6bdd96a64366b12384bedc091c9bcaac60c59",
+      "drawing.svg": "e982db0566eefaaa6cc6d9dad5a8c0c393beefed",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "7d0a2d0e82db069e2f469e35cc859f2a8d47d9be"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "K-8/b1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The north-west windmill's upper arm joins the rim and reads as a wall"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "F-9/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "One tree hides the rim, the next one runs into a rock"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-5/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The four low platforms have an outline"
+      }
+     ],
+     "remarks": {
+      "decorator:wood-round-the-arena": "e98bf21fb6e0"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "658e486918670c4e6adaf548a619f107dc5668a0",
+      "drawing.svg": "e982db0566eefaaa6cc6d9dad5a8c0c393beefed",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a6d921cbc2925f36a6f674f64a6cab2e1d522b5a"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:wood-round-the-arena": "e98bf21fb6e0"
+     }
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "decorator:wood-round-the-arena"
+    ],
+    "remarks": {
+     "decorator:wood-round-the-arena": "e98bf21fb6e0"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "bdbb530ca5ae8ef22a8927492b2535a88ff57e67",
+      "frame.json": "3f8a847463172d86adba6b59b36a98335b463986",
+      "walkable.geojson": "76908cbd7f6a13d4464fd2bcdb1cf546e4ba1160"
+     },
+     "cartographer": {
+      "edges.geojson": "b2e615cc3ae75f7c451c4e4f1c98a80d02adbbb4",
+      "features.geojson": "bdbb530ca5ae8ef22a8927492b2535a88ff57e67",
+      "frame.json": "3f8a847463172d86adba6b59b36a98335b463986",
+      "trim.json": "521a1cd15e431f2119ee24948da25e8e4b8339a6",
+      "walkable.geojson": "76908cbd7f6a13d4464fd2bcdb1cf546e4ba1160"
+     },
+     "decorator": {
+      "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+      "drawing.svg": "e982db0566eefaaa6cc6d9dad5a8c0c393beefed",
+      "edges.geojson": "b2e615cc3ae75f7c451c4e4f1c98a80d02adbbb4",
+      "features.geojson": "bdbb530ca5ae8ef22a8927492b2535a88ff57e67",
+      "frame.json": "3f8a847463172d86adba6b59b36a98335b463986",
+      "trim.json": "521a1cd15e431f2119ee24948da25e8e4b8339a6",
+      "walkable.geojson": "76908cbd7f6a13d4464fd2bcdb1cf546e4ba1160"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

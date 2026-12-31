@@ -1,0 +1,49 @@
+{
+  "format": "remapster-ornaments/1",
+  "zone": 38,
+  "map": 2,
+  "map_id": 102,
+  "projection": {
+    "scale": 12,
+    "off_x": -1742,
+    "off_y": 1251
+  },
+  "theme": "default",
+  "generator": {
+    "tool": "tools/mapgen (build step 4)",
+    "version": "4",
+    "rules": "docs/ornaments/ornament-rules.yaml",
+    "client": "2026-11-27",
+    "date": "2026-12-31",
+    "orphans": []
+  },
+  "generated": [
+    {
+      "id": "agent:teleport.altaieu",
+      "type": "door",
+      "anchor": {
+        "map": [
+          206,
+          285
+        ]
+      },
+      "label": {
+        "text": "Al'Taieu",
+        "offset": [
+          -18.5,
+          0
+        ],
+        "align": "right",
+        "valign": "middle"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "teleport.altaieu",
+        "confidence": "medium"
+      }
+    }
+  ],
+  "manual": [],
+  "overrides": {}
+}

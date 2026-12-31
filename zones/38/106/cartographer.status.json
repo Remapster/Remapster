@@ -1,0 +1,269 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b2e615cc3ae75f7c451c4e4f1c98a80d02adbbb4",
+    "features.geojson": "bdbb530ca5ae8ef22a8927492b2535a88ff57e67",
+    "frame.json": "3f8a847463172d86adba6b59b36a98335b463986",
+    "trim.json": "521a1cd15e431f2119ee24948da25e8e4b8339a6",
+    "walkable.geojson": "76908cbd7f6a13d4464fd2bcdb1cf546e4ba1160"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "island-west",
+   "text": "One of four separate pieces of ground hanging in the open. No floor joins them and no exit is drawn, so its rim is closed all round on purpose. The ground beside it in the picture is scenery at other heights and is not drawn.",
+   "applies_to": {
+    "box": [
+     355,
+     643,
+     729,
+     1017
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-north",
+   "text": "One of four separate pieces of ground hanging in the open. No floor joins them and no exit is drawn, so its rim is closed all round on purpose. The ground beside it in the picture is scenery at other heights and is not drawn.",
+   "applies_to": {
+    "box": [
+     839,
+     545,
+     1305,
+     927
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-south",
+   "text": "One of four separate pieces of ground hanging in the open. No floor joins them and no exit is drawn, so its rim is closed all round on purpose. The ground beside it in the picture is scenery at other heights and is not drawn.",
+   "applies_to": {
+    "box": [
+     643,
+     1121,
+     1119,
+     1503
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-east",
+   "text": "One of four separate pieces of ground hanging in the open. No floor joins them and no exit is drawn, so its rim is closed all round on purpose. The ground beside it in the picture is scenery at other heights and is not drawn.",
+   "applies_to": {
+    "box": [
+     1313,
+     935,
+     1695,
+     1498
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hole-k8",
+   "text": "The gap in the ground at K-8 has a closed outline and no fill (W-12). The 3D view shows only its empty background there, over scenery far below. Question for the editor: does one see sky or dark in the game? If dark, it needs data-pit on wall-tcf41d.",
+   "applies_to": {
+    "box": [
+     1424,
+     1044,
+     1488,
+     1100
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-gap",
+   "text": "A gap of about 4 by 2 yalms stays plain floor (W-12, small gaps).",
+   "applies_to": {
+    "box": [
+     1414,
+     1090,
+     1434,
+     1102
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-west",
+   "text": "Stone platform half a yalm high, with four broken pillars at its corners. It is a square of laid floor with no line (W-05). It needs a landmark to be understood. The brief's way out, 'Collect reward and return to', stands here; it opens no wall.",
+   "applies_to": {
+    "box": [
+     626,
+     722,
+     654,
+     750
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-north",
+   "text": "Stone platform half a yalm high, with four broken pillars at its corners. It is a square of laid floor with no line (W-05). It needs a landmark to be understood.",
+   "applies_to": {
+    "box": [
+     1202,
+     626,
+     1230,
+     654
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-south",
+   "text": "Stone platform half a yalm high, with four broken pillars at its corners. It is a square of laid floor with no line (W-05). It needs a landmark to be understood.",
+   "applies_to": {
+    "box": [
+     914,
+     1202,
+     942,
+     1230
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-east",
+   "text": "Stone platform half a yalm high, with four broken pillars at its corners. It is a square of laid floor with no line (W-05). It needs a landmark to be understood.",
+   "applies_to": {
+    "box": [
+     1586,
+     1010,
+     1614,
+     1038
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "towers",
+   "text": "Not drawn by me: windmills at (1398,1030), (1535,1094), (556,800); round towers at about (429,908), (822,1300), (846,1326), (1006,1416), (1473,1310). They are solid, on plain floor, and are landmarks for the decorator.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rocks",
+   "text": "Rocks up to 3.5 yalms high stand on the floor. The brief wants no outline for them, so their traced lines are left out. The larger ones suit a rock stencil: (1448,1006), (1604,1224), (1387,1405), (758,1204), (1617,1086), (1453,1282), (648,824), (946,1318), (1571,1202), (1440,1031).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "leaf-patches",
+   "text": "The stepped traced lines inside the west and east areas are edges of leaves on flat ground; left out on purpose.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b2e615cc3ae75f7c451c4e4f1c98a80d02adbbb4",
+    "features.geojson": "bdbb530ca5ae8ef22a8927492b2535a88ff57e67",
+    "frame.json": "3f8a847463172d86adba6b59b36a98335b463986",
+    "trim.json": "521a1cd15e431f2119ee24948da25e8e4b8339a6",
+    "walkable.geojson": "76908cbd7f6a13d4464fd2bcdb1cf546e4ba1160"
+   },
+   "outputs": {
+    "drawing.svg": "e982db0566eefaaa6cc6d9dad5a8c0c393beefed"
+   }
+  }
+ ]
+}

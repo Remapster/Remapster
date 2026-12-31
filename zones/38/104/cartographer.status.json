@@ -1,0 +1,332 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "487d6cc1a71cd0b14605b0ff4db6114eaf5af721",
+    "features.geojson": "916b4c39f39acd98881af548fa12b0df17578822",
+    "frame.json": "b3802b4747c2f57942cb7d0ca682075f3ece4892",
+    "trim.json": "d485da5a13ba2418593902591c483ba39cc654f0",
+    "walkable.geojson": "974ca0831d31d63afb6ffdee1fadc7ac7e3dfc87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "487d6cc1a71cd0b14605b0ff4db6114eaf5af721",
+    "features.geojson": "916b4c39f39acd98881af548fa12b0df17578822",
+    "frame.json": "b3802b4747c2f57942cb7d0ca682075f3ece4892",
+    "trim.json": "d485da5a13ba2418593902591c483ba39cc654f0",
+    "walkable.geojson": "974ca0831d31d63afb6ffdee1fadc7ac7e3dfc87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "markers-off-floor",
+   "text": "The five hand-set markers lie off the floor. They were placed at 2 px per yalm, while this map has 1.6: divided back, each falls within about 4 px of the middle of one of the five pavilions. Memory receptacles: (897,302) belongs at (864,464), (1457,542) at (1312,656), (1373,864) at (1248,912), (1136,1427) at (1056,1360). The chest (816,864) belongs at (800,912). This is worked out from the numbers, not seen in the game. The floor is right as drawn: no floor was added to hold the old points.",
+   "applies_to": {
+    "box": [
+     800,
+     302,
+     1457,
+     1427
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-north-west",
+   "text": "One of five separate areas. No floor joins them and the data has no exit at their tips, so the outline is closed all round (T-06). Its edge is a drop into the open.",
+   "applies_to": {
+    "box": [
+     681,
+     404,
+     920,
+     717
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-north-east",
+   "text": "One of five separate areas. No floor joins them and the data has no exit at their tips, so the outline is closed all round (T-06). Its edge is a drop into the open.",
+   "applies_to": {
+    "box": [
+     1065,
+     500,
+     1368,
+     781
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-west",
+   "text": "One of five separate areas. No floor joins them and the data has no exit at their tips, so the outline is closed all round (T-06). Its edge is a drop into the open.",
+   "applies_to": {
+    "box": [
+     701,
+     852,
+     900,
+     1224
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-east",
+   "text": "One of five separate areas. No floor joins them and the data has no exit at their tips, so the outline is closed all round (T-06). Its edge is a drop into the open.",
+   "applies_to": {
+    "box": [
+     1021,
+     852,
+     1304,
+     1224
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-south",
+   "text": "One of five separate areas. No floor joins them and the data has no exit at their tips, so the outline is closed all round (T-06). Its edge is a drop into the open.",
+   "applies_to": {
+    "box": [
+     836,
+     1300,
+     1112,
+     1646
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-out",
+   "text": "The one exit in the brief, to Apollyon (38/102), stands in the middle of the western area's pavilion, by the chest. It is no opening in the edge, so the outline stays closed. How people get from one area to the next is not in the data; if players are carried between them, that is for the editor to say.",
+   "applies_to": {
+    "box": [
+     792,
+     904,
+     808,
+     920
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hole-west",
+   "text": "Question for the editor (W-12): what does one see in this opening in the game, sky or dark? The 3D view shows bare platforms far below, with no floor data, and nothing else. Until that is known it has an outline, no fill and no mark.",
+   "applies_to": {
+    "box": [
+     753,
+     1005,
+     835,
+     1088
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pavilions",
+   "text": "The same small stone ruin stands once in each area, at (864,464), (1312,656), (800,912), (1248,912) and (1056,1360): laid floor 16 px wide with four short diagonal walls, open on all four sides. Drawn alike on purpose; no rooms. The step is too low for a line.",
+   "applies_to": {
+    "box": [
+     792,
+     456,
+     1320,
+     1368
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ruin-south",
+   "text": "Thin walls of a ruin, taken from the height map as the tracer missed them. Their free ends are meant: people walk between them. The gap between the two northern corners (x 954 to 973) is open, and the small square pillars are left as floor. The arch the surveyor names at about (982,1443) is a closed double door in the wall, seen from both sides in the 3D view; the brief lists no door there, so the wall runs on across it. The eastern wall stops at its break, y 1507: the short stub south of it, y 1511 to 1523, has no line (W-08). The traced lines here follow the paving and were cut.",
+   "applies_to": {
+    "box": [
+     925,
+     1415,
+     1004,
+     1555
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "snow-and-rocks",
+   "text": "The small closed outlines are tall rocks people walk round. Snowy firs, bare trunks and snow mounds have no line: the drops that finish lists on the snow are fir branches and these mounds. The traced rims of the snow patches were cut, as the ground steps under half a yalm there. Trees may stand at the firs, such as (795,563), (788,571), (804,577), (1197,597), (1201,630), (1224,633).",
+   "applies_to": {
+    "box": [
+     704,
+     520,
+     1264,
+     1162
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-stubs",
+   "text": "Scattered stubs of ruin walls, each about 5 to 14 px long, stand round the hole. They are small and far apart, so they have no line (W-08).",
+   "applies_to": {
+    "box": [
+     720,
+     935,
+     880,
+     1125
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ruin-open-door",
+   "text": "Doorway in the ruin's eastern wall, about (982,1469): a double door whose two leaves stand open in the 3D view. The data lists no door there. The way is left open, drawn 8 px wide where the real opening is about 4, so that it can be seen. For the editor: whether this door ever shuts in the game is not known.",
+   "applies_to": {
+    "box": [
+     978,
+     1465,
+     986,
+     1473
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "487d6cc1a71cd0b14605b0ff4db6114eaf5af721",
+    "features.geojson": "916b4c39f39acd98881af548fa12b0df17578822",
+    "frame.json": "b3802b4747c2f57942cb7d0ca682075f3ece4892",
+    "trim.json": "d485da5a13ba2418593902591c483ba39cc654f0",
+    "walkable.geojson": "974ca0831d31d63afb6ffdee1fadc7ac7e3dfc87"
+   },
+   "outputs": {
+    "drawing.svg": "3318009f1a43ccdd1ae4d9a262771626fdef2042"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "487d6cc1a71cd0b14605b0ff4db6114eaf5af721",
+    "features.geojson": "916b4c39f39acd98881af548fa12b0df17578822",
+    "frame.json": "b3802b4747c2f57942cb7d0ca682075f3ece4892",
+    "trim.json": "d485da5a13ba2418593902591c483ba39cc654f0",
+    "walkable.geojson": "974ca0831d31d63afb6ffdee1fadc7ac7e3dfc87"
+   },
+   "outputs": {
+    "drawing.svg": "5297b31f4749be44f63e09b91e142830de609dc8"
+   }
+  }
+ ]
+}
