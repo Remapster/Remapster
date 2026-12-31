@@ -1,192 +1,212 @@
 {
- "units": "px",
- "labels": [
-  {
-   "anchor": {
-    "map": [
-     648,
-     778
-    ]
-   },
-   "arrow": {
-    "angle": 180,
-    "gap": 8,
-    "length": 84
-   },
-   "id": "exit.zone_line:z0o0",
-   "label": {
-    "align": "right",
-    "offset": [
-     -110,
-     -8
-    ],
-    "text": "Misareaux\nCoast",
-    "valign": "middle"
-   },
-   "link": {
-    "zone": 25
-   },
-   "style": "label.exit",
-   "type": "exit",
-   "note": "gamemap: printed at (435, 770). exits.json: rid:z0o0>z0p1; the arrow starts where the drawn road ends"
-  },
-  {
-   "anchor": {
-    "map": [
-     580,
-     1124
-    ]
-   },
-   "arrow": {
-    "angle": 180,
-    "gap": 10,
-    "length": 84
-   },
-   "id": "exit.zone_line:z0o2",
-   "label": {
-    "align": "right",
-    "offset": [
-     -110,
-     28
-    ],
-    "text": "Tavnazian\nSafehold",
-    "valign": "middle"
-   },
-   "link": {
-    "zone": 26
-   },
-   "style": "label.exit",
-   "type": "exit",
-   "note": "exits: rid:z0o2>z0q1; the game map does not name it. Two lines, to stay between two grid lines"
-  },
-  {
-   "anchor": {
-    "map": [
-     741,
-     1176
-    ]
-   },
-   "arrow": {
-    "angle": 135,
-    "gap": 6,
-    "length": 84
-   },
-   "id": "exit.zone_line:z0o4",
-   "label": {
-    "align": "right",
-    "offset": [
-     -89,
-     104
-    ],
-    "text": "Tavnazian\nSafehold",
-    "valign": "middle"
-   },
-   "link": {
-    "zone": 26
-   },
-   "style": "label.exit",
-   "type": "exit",
-   "note": "exits: rid:z0o4>z0q3; the game map does not name it. South-west of the way, clear of the other exit"
-  },
-  {
-   "anchor": {
-    "map": [
-     1154,
-     1700
-    ]
-   },
-   "id": "water.sea-of-zafmlug",
-   "label": {
-    "align": "center",
-    "text": "Sea\nof\nZafmlug",
-    "valign": "middle",
-    "offset": [
-     0,
-     0
-    ]
-   },
-   "type": "sea",
-   "note": "given: water-names.json; also printed on the game map (gamemap:)"
-  },
-  {
-   "anchor": {
-    "map": [
-     1644,
-     807
-    ]
-   },
-   "id": "water.oceaneade",
-   "label": {
-    "align": "center",
-    "text": "Oceaneade",
-    "valign": "middle",
-    "offset": [
-     0,
-     0
-    ]
-   },
-   "type": "water_name",
-   "note": "given: water-names.json; also printed on the game map (gamemap:)"
-  },
-  {
-   "anchor": {
-    "map": [
-     1116,
-     830
-    ]
-   },
-   "id": "water.leremieu-lagoon",
-   "label": {
-    "align": "center",
-    "text": "Leremieu\nLagoon",
-    "valign": "middle",
-    "offset": [
-     0,
-     0
-    ]
-   },
-   "type": "water_name",
-   "note": "given: water-names.json; also printed on the game map (gamemap:); 6 px north, so that the grid line runs between its two lines"
-  },
-  {
-   "anchor": {
-    "map": [
-     308,
-     924
-    ]
-   },
-   "id": "water.rafeloux-river",
-   "label": {
-    "align": "center",
-    "text": "Rafeloux\nRiver",
-    "valign": "middle",
-    "offset": [
-     0,
-     0
-    ]
-   },
-   "type": "water_name",
-   "note": "given: water-names.json; also printed on the game map (gamemap:); 22 px north, clear of the grid line"
-  },
-  {
-   "id": "area.blueblade-fell",
-   "type": "relief_name",
-   "anchor": {
-    "map": [
-     1244,
-     640
-    ]
-   },
-   "label": {
-    "text": "Blueblade\nFell",
-    "align": "center",
-    "valign": "middle",
-    "offset": [
-     0,
-     0
-    ]
-   },
-   "note": "gamemap: printed at (1244, 640)"
-  }
- ]
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          648,
+          778
+        ]
+      },
+      "arrow": {
+        "angle": 180,
+        "gap": 8,
+        "length": 84
+      },
+      "id": "exit.zone_line:z0o0",
+      "label": {
+        "align": "right",
+        "offset": [
+          -110,
+          -8
+        ],
+        "text": "Misareaux\nCoast",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 25
+      },
+      "note": "gamemap: printed at (435, 770). exits.json: rid:z0o0>z0p1; the arrow starts where the drawn road ends",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          580,
+          1124
+        ]
+      },
+      "arrow": {
+        "angle": 180,
+        "gap": 10,
+        "length": 84
+      },
+      "id": "exit.zone_line:z0o2",
+      "label": {
+        "align": "right",
+        "offset": [
+          -110,
+          28
+        ],
+        "text": "Tavnazian\nSafehold",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 26
+      },
+      "note": "exits: rid:z0o2>z0q1; the game map does not name it. Two lines, to stay between two grid lines",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          741,
+          1176
+        ]
+      },
+      "arrow": {
+        "angle": 135,
+        "gap": 6,
+        "length": 84
+      },
+      "id": "exit.zone_line:z0o4",
+      "label": {
+        "align": "right",
+        "offset": [
+          -89,
+          104
+        ],
+        "text": "Tavnazian\nSafehold",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 26
+      },
+      "note": "exits: rid:z0o4>z0q3; the game map does not name it. South-west of the way, clear of the other exit",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1154,
+          1700
+        ]
+      },
+      "id": "water.sea-of-zafmlug",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Sea\nof\nZafmlug",
+        "valign": "middle"
+      },
+      "note": "given: water-names.json; also printed on the game map (gamemap:)",
+      "type": "sea"
+    },
+    {
+      "anchor": {
+        "map": [
+          1644,
+          807
+        ]
+      },
+      "id": "water.oceaneade",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Oceaneade",
+        "valign": "middle"
+      },
+      "note": "given: water-names.json; also printed on the game map (gamemap:)",
+      "type": "water_name"
+    },
+    {
+      "anchor": {
+        "map": [
+          1116,
+          830
+        ]
+      },
+      "id": "water.leremieu-lagoon",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Leremieu\nLagoon",
+        "valign": "middle"
+      },
+      "note": "given: water-names.json; also printed on the game map (gamemap:); 6 px north, so that the grid line runs between its two lines",
+      "type": "water_name"
+    },
+    {
+      "anchor": {
+        "map": [
+          586,
+          1026
+        ]
+      },
+      "id": "water.rafeloux-river",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Rafeloux\nRiver",
+        "valign": "middle"
+      },
+      "note": "given: water-names.json; also printed on the game map (gamemap:); moved by the remark river-name-beside-river, on the land just south of the river",
+      "type": "water_name"
+    },
+    {
+      "anchor": {
+        "map": [
+          1244,
+          640
+        ]
+      },
+      "id": "area.blueblade-fell",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Blueblade\nFell",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1244, 640)",
+      "type": "relief_name"
+    },
+    {
+      "id": "teleport.valkurm-dunes",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1439,
+          1034
+        ]
+      },
+      "label": {
+        "text": "Valkurm\nDunes",
+        "offset": [
+          32,
+          -7
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "note": "brief: exit \"Teleport to\" Valkurm Dunes (103), the swirling vortex; beside it as N-02 asks. Two lines, to keep clear of the hills"
+    }
+  ],
+  "units": "px"
 }

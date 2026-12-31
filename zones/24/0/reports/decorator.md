@@ -18,3 +18,17 @@ There were no remarks or findings.
 # Round r1
 
 - F001: tree-4 moved west, off the ramp to the river valley. tree-15 had the same fault at the ramp near (1230, 1137) and moved west too. Nothing else changed.
+
+# Regeneration run, round r0
+
+- **river-name-beside-river**: done. Rafeloux River stands at (586, 1026), two centred lines, same type, no leader. It is 9 px clear of the nearest wall.
+- **Round hills (#277)**: every hill and mountain stencil is now a `high-hill`, its three variants mixed and placed anew from the game map. There are 85, clear of walls, floor, covered ways, water and names.
+- **Banner (#411)**: the banner of Tavnazia stands at (264, 323), full size, the free place nearest to the exits to Tavnazian Safehold. No label had to go.
+- **Vortex**: added the name Valkurm Dunes beside the swirling vortex in K-8, small and pale (N-02). No remark asked for it; the style guide does.
+- Water, trees, lookouts and the other names are unchanged.
+
+## Unsure
+
+- Six hills of the game map are left out, because the stencil does not fit between the ways there. Two pockets beside the ways in K-7 are now empty. A seventh, at the vortex, made way for its name.
+- The vortex's position is not exact in the data, so its name may stand a little off.
+- This replaces what the first report says about hills and about the place of Rafeloux River.
