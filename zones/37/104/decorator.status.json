@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "710d300e34deb7ba0e40650bddcaff8661636963",
+    "edges.geojson": "9023100d1d6a808a09ef4a69c9a8f9b6a57aef70",
+    "features.geojson": "caea4900c943f20efba383e3ee3af9d7e44d936c",
+    "frame.json": "35725c8efe30f3cb00efc7fee0dec7d9c87f5e1d",
+    "trim.json": "2623fe0bb1dd653f9f54edd003d9a8e12b617550",
+    "walkable.geojson": "c89dd767834e24f7dbf9b5b4ffad1e6e102727af"
+   }
   }
  ],
  "handoff": [
@@ -43,7 +56,7 @@
   },
   {
    "id": "ring-inner-rim",
-   "text": "The circle in each tower is the inner rim of the teleporter ring. It has no fill, because people walk on the disc inside it. The outer rim is the floorplan's pit edge.",
+   "text": "The circle in each tower is the inner rim of the teleporter ring. It has no fill, because people walk on the disc inside it. The outer rim is the floorplan's pit edges and the inner ends of the three beams. The dark fins on the beams are not drawn: the cartographer's beam outlines already show that nobody crosses there.",
    "applies_to": {
     "box": [
      832,
@@ -61,7 +74,7 @@
   },
   {
    "id": "pillars-drawn",
-   "text": "The twelve free pillars of the hall are drawn as small circles with paper inside. Left out as too small: the half pillars at the west and east walls, the four posts at the north and south walls, and the dark fins on the narrow arms round each ring. The pale lines inlaid in the floor are left out, as they would read as walls.",
+   "text": "The twelve free pillars of the hall are drawn as small circles with paper inside. Left out as too small: the half pillars at the west and east walls and the four posts at the north and south walls. The pale lines inlaid in the floor are left out, as they would read as walls.",
    "applies_to": {
     "box": [
      704,
