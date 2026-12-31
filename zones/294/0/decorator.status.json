@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "85232083acba001edea711f96d9a8da8a008b877",
+    "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+    "features.geojson": "f1dd9db2ba2461285889ac83526d077b182c0557",
+    "frame.json": "eadfb8c860b2bc67dfc96a201b83f8321bf63b94",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "names-gone",
+   "text": "Eight names of the original are out with their leaders, as nobody can enter these buildings here (N-15): Count Caffaule's Manor, Lion Springs Tavern, Helbort's Blades, Rosel's Armour Shop, Raimbroy's Grocery, Tanners' Guild, Taumila's Sundries and Chocobo Stables. The stables' double door is shut in 3D and room 328 behind it is gone; the gold shape and the outline behind it stay as on the original.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "auction-name-kept",
+   "text": "South Auction House keeps its name, stairs and counter: on the original too it is a landmark with a counter in the open, not a room, and the table of differences lists nothing there. The data calls the counter's platform out of reach; the 3D view shows ordinary stairs up to it.",
+   "applies_to": {
+    "box": [
+     1066,
+     1160,
+     1238,
+     1218
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "threshold-no-label",
+   "text": "The way out to Southern San d'Oria at (1458, 1271) has no name on the map: it has no zone line, exits.json has no label for it, and its place is set by hand and not exact. It lies on the floor of Eastgate with the wall closed beside it. If N-02 (a teleport to another zone has that zone's name) is meant to count here, a small label of type door is missing.",
+   "applies_to": {
+    "box": [
+     1445,
+     1255,
+     1488,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tanners-stairs-kept",
+   "text": "D-8: the two flights and the landing behind the arch are still there and in reach, so their stair lines stay, and so do the three gold strips of the guild's front.",
+   "applies_to": {
+    "box": [
+     500,
+     960,
+     610,
+     1050
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "differences-unchanged",
+   "text": "The differences 1 to 17 are interiors behind shut doors: their groups in decor.svg were empty when I got it, so only names went. Number 18 is two small objects by the stables, too small to draw. The four gone exits (19 to 22) have no decor, label or arrow left. The small water on the monument in Lion Square (L-6) stays undrawn, as on the original.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "85232083acba001edea711f96d9a8da8a008b877",
+    "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+    "features.geojson": "f1dd9db2ba2461285889ac83526d077b182c0557",
+    "frame.json": "eadfb8c860b2bc67dfc96a201b83f8321bf63b94",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+   },
+   "outputs": {
+    "decor.svg": "2e750a10de4e9de942f119adb18ba34486f47f90",
+    "labels.json": "e68aee3e2232b8a9ade5ce8dd586227852072443"
+   }
+  }
+ ]
+}

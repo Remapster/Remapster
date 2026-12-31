@@ -1,0 +1,66 @@
+{
+ "format": "remapster-findings/2",
+ "map": "294/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:57Z",
+   "reviewed": {
+    "decor.svg": "2e750a10de4e9de942f119adb18ba34486f47f90",
+    "drawing.svg": "85232083acba001edea711f96d9a8da8a008b877",
+    "labels.json": "e68aee3e2232b8a9ade5ce8dd586227852072443",
+    "map.svg": "1e7a093f67a33e7166a354d77ce0638fb4d6433e"
+   },
+   "coverage": {
+    "S1": "Manor room, name and leader gone; wall-17 closes the path at the shut double door (seen in 3D). Its two free ends meet the lawn's edges, as on the original.",
+    "S2": "Room gone; wall-t75d5f runs straight behind the balcony, no gap at the old door.",
+    "S3": "Three rooms gone; the outer wall is closed and unbroken along all three balconies, which stand in the height map.",
+    "S4": "Tavern and its name gone; wall-45 closes the balcony's back and joins at both ends. The balcony is still in the height map.",
+    "S5": "Residential exit closed in one line with the gate's sides, no arrow or name left. The game's unseen wall is about 5 px further out, too shallow a nook to draw (W-07).",
+    "S6": "Room gone; the wall is straight and closed behind the balcony.",
+    "S7": "Guild and Sundries gone with their names. The landing, stairs and arch still stand in 3D; its south corner is closed by wall-t6e882. wall-16's free end is the wall between two flights, as on the original.",
+    "S8": "Grocery and the house at F-9 gone; street walls closed behind both balconies, the covered stair at E-8 untouched.",
+    "S9": "Chateau way closed by wall-48 at y 935, where the unseen wall stands; nothing drawn north of it. The two raised corners are closed as on the original, so reach's two islands are right.",
+    "S10": "Both shops and names gone; the wall is one straight closed line behind the balcony.",
+    "S11": "Room gone; wall-5 runs on closed and meets wall-t1370b.",
+    "S12": "Both houses gone; wall-tba93c closed, balcony edge unchanged.",
+    "S13": "West Ronfaure gate closed between its two piers, beside the unseen wall; curved way, arrow and name gone.",
+    "S14": "East Ronfaure gate closed the same way; curved way, arrow and name gone.",
+    "S15": "Stables' name and leader gone, gold shape kept (N-15). The new floor is inside the house behind a shut door, so rightly not drawn; the two objects of place 18 are too small to draw.",
+    "whole": "Same ways, walls, lawns, stairs and landmarks as the original; the texture shows no new road, building or barrier. Floor of the data past the four gates is behind unseen walls and rightly left out. No exit arrows here. The labels the tools flag stand where the original has them. The drops they list are 187: I read the list and looked at the tallest and longest, which are tree crowns, arches over the street, a low wall along the houses at M-5 and the pedestals and counter at I-9; none is a missing ledge, and none is at a listed place."
+   },
+   "summary": "The map is the approved original without what this zone lacks: the 16 rooms, their names and the four exits are gone, and the walls run on closed where they were. Nothing else moved, and every way still joins. One low question for the editors: the way out to Southern San d'Oria in Eastgate has no name."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "K-10/d2",
+   "box": [
+    1445,
+    1255,
+    1488,
+    1290
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way out to Southern San d'Oria has no name",
+   "text": "brief.md lists one exit of this zone: to Southern San d'Oria (230), at about (1458, 1271) in Eastgate, set by hand, with the marker dynamis_threshold at (1466, 1271). The map shows nothing there, and exits.json has no label for it. N-02 gives a teleport to another zone that zone's name, small and pale (type door), and names the brief's table of exits as the source; the battlefield page leaves starting points unnamed, and this spot may be one. For the editors to decide: if N-02 counts for a Dynamis threshold, the data needs a label here, clear of the word Eastgate. If not, the map is right as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

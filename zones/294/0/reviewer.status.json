@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2e750a10de4e9de942f119adb18ba34486f47f90",
+      "drawing.svg": "85232083acba001edea711f96d9a8da8a008b877",
+      "labels.json": "e68aee3e2232b8a9ade5ce8dd586227852072443",
+      "map.svg": "1e7a093f67a33e7166a354d77ce0638fb4d6433e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "K-10/d2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The way out to Southern San d'Oria has no name"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f1dd9db2ba2461285889ac83526d077b182c0557",
+      "frame.json": "eadfb8c860b2bc67dfc96a201b83f8321bf63b94",
+      "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+     },
+     "cartographer": {
+      "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+      "features.geojson": "f1dd9db2ba2461285889ac83526d077b182c0557",
+      "frame.json": "eadfb8c860b2bc67dfc96a201b83f8321bf63b94",
+      "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+      "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+     },
+     "decorator": {
+      "drawing.svg": "85232083acba001edea711f96d9a8da8a008b877",
+      "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+      "features.geojson": "f1dd9db2ba2461285889ac83526d077b182c0557",
+      "frame.json": "eadfb8c860b2bc67dfc96a201b83f8321bf63b94",
+      "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+      "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

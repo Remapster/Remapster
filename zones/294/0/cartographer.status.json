@@ -1,0 +1,217 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+    "features.geojson": "f1dd9db2ba2461285889ac83526d077b182c0557",
+    "frame.json": "eadfb8c860b2bc67dfc96a201b83f8321bf63b94",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rooms-gone",
+   "text": "All 16 rooms of the original are gone here: the geometry behind the doors is missing and every house door I looked at in 3D is shut. Their outlines are out and the street walls run on across the doors. No names, counters or stairs belong there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-westgate",
+   "text": "Gone exit in Westgate (F-10): walled across the gate, beside the unseen wall. The curved way behind it is out; no label, arrow or stairs behind the wall.",
+   "applies_to": {
+    "box": [
+     740,
+     1235,
+     820,
+     1305
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-eastgate",
+   "text": "Gone exit in Eastgate (L-10): walled across the gate, beside the unseen wall. The curved way behind it is out; no label, arrow or stairs behind the wall.",
+   "applies_to": {
+    "box": [
+     1484,
+     1235,
+     1564,
+     1305
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-chateau",
+   "text": "Gone exit to the Chateau (I-7): walled at y 935, at the unseen wall. The way north of it is out.",
+   "applies_to": {
+    "box": [
+     1126,
+     866,
+     1178,
+     940
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-residential",
+   "text": "Gone exit to the Residential Area (M-4): walled in one line with the gate's two sides. The unseen wall stands about 5 px further out; a nook that shallow is left out on purpose.",
+   "applies_to": {
+    "box": [
+     1655,
+     548,
+     1692,
+     586
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "threshold",
+   "text": "The way out to Southern San d'Oria has no opening in a wall: the brief sets it by hand at (1458, 1271), and the dynamis_threshold marker at (1466, 1271) lies on the drawn floor of Eastgate. The wall beside it is closed on purpose.",
+   "applies_to": {
+    "box": [
+     1445,
+     1255,
+     1488,
+     1290
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "guild-landing",
+   "text": "D-8: the Tanners' Guild is gone, its stairs and upper landing are still there. The wall round the landing's south corner is new, where the room's outline used to close it.",
+   "applies_to": {
+    "box": [
+     500,
+     985,
+     566,
+     1042
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "balconies",
+   "text": "The balconies at D-7, E-9/F-9, F-6/G-7, K-7/K-8 and the tavern's at K-6 are kept as in the original, as they still stand over the street. I saw no stairs from the street up to them in the pictures I took, and the houses that may have led up are gone. The data calls nearly all of the tavern's balcony out of reach, but the greater part of the others reached. Should balconies nobody can get onto in Dynamis stay (F-06), or go (E-11)?",
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stable",
+   "text": "I-11: the data has new floor inside the stable house, box (1094, 1382) to (1176, 1471), out of reach behind a shut door. It is not drawn. The house itself stays plain floor of the square, as in the approved original, though nobody can enter it.",
+   "applies_to": {
+    "box": [
+     1090,
+     1380,
+     1178,
+     1472
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chateau-sides",
+   "meant": true,
+   "text": "The two raised corners beside the Chateau gate are closed off as in the original.",
+   "applies_to": {
+    "box": [
+     1075,
+     926,
+     1229,
+     962
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+    "features.geojson": "f1dd9db2ba2461285889ac83526d077b182c0557",
+    "frame.json": "eadfb8c860b2bc67dfc96a201b83f8321bf63b94",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+   },
+   "outputs": {
+    "drawing.svg": "85232083acba001edea711f96d9a8da8a008b877"
+   }
+  }
+ ]
+}
