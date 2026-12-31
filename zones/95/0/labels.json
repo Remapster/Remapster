@@ -111,6 +111,40 @@
       "note": "exits: one line between two grid lines, the arrow from the end of the drawn way",
       "style": "label.exit",
       "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1024.3,
+          1188.33
+        ]
+      },
+      "id": "teleport.maw_present_right:95",
+      "label": {
+        "align": "left",
+        "offset": [
+          157,
+          72
+        ],
+        "text": "West Sarutabaruta [S]",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "left",
+        "points": [
+          [
+            62,
+            72
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "link": {
+        "zone": 95
+      },
+      "note": "exits.json: the zone that the maw present right here leads to; 24 px lower, with a bend in its leader, so that this passes south of the pond and the stone tables",
+      "type": "door"
     }
   ],
   "units": "px"
