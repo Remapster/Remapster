@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -57,6 +57,20 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "b746d0c6f52e28da0e2eda40066755707221b4f0",
+    "drawing.svg": "0efcadd769123eaf485e6b3bea0ccdbc3674f388",
+    "edges.geojson": "14c85f53aed18f8403cb9ede76440a1cb4f1e943",
+    "features.geojson": "eede12d102f49281702cded303b2231b4aa63834",
+    "frame.json": "1f771e882d8fb9f693f1c00be15341bf089a6553",
+    "trim.json": "034770d49ea524519e188b16b6082dcdc9ec43cc",
+    "walkable.geojson": "fa404b6bcde60372a2bad9244c54a1163a1d39ae"
+   }
   }
  ],
  "handoff": [
@@ -70,13 +84,13 @@
     ]
    },
    "id": "pond-not-on-game-map",
-   "text": "The pond and its four streams are drawn although the game map shows plain ground: texture, heights and 3D all show dark water there. The water goes on past the ends of the water data to the lips of the north, west and east passages, as the cartographer asked, and has no line across there, as those ways are open.",
+   "text": "The pond and its four streams are drawn although the game map shows plain ground: texture, heights and 3D all show dark water there. The water goes on past the ends of the water data to the lips of the north, west and east passages, as the cartographer asked, and has no shore line across there, as people go on that way; the ledge lines just past it are the cartographer's (F004).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -113,25 +127,6 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
-  },
-  {
-   "id": "falls-ledge-line",
-   "applies_to": {
-    "box": [
-     704,
-     704,
-     1344,
-     1042
-    ]
-   },
-   "text": "The north, west and east ways now have a red one-way arrow each, as falls-one-way asks. They cross the steep part (north about y 730 to 742, west about x 730 to 742, east about x 1306 to 1318). The drawing has no ledge line there. F001 says that a one-way fall needs one at its top (W-05); the remark asks for the arrows only. Reviewer, please decide if the cartographer should add it. The two level passages at F-6 and G-10 have no arrow on purpose.",
-   "for": [
-    "reviewer",
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
   }
  ],
  "pending": [
