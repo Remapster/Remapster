@@ -51,3 +51,32 @@ The chains, water and labels are unchanged. The label and decor checks are clear
 ### Unsure
 
 - People can jump down some of these banks into the trail. If the editors want arrows there, the drops in stops.geojson give the places.
+
+# Run of 2026-12-31, round r0
+
+**Remark pine-stencil: done.** All 56 trees are pines now, 28 pine-1 and 28 pine-2, with their ids and `data-tree="pine"`. They are 22 to 26 px wide, 24 on average, and 28 are mirrored. Every foot is on its old px, but for the four with a new one: tree-11 (1214,819), tree-40 (903,1424), tree-41 (989,1460) and tree-island (1055,681), which is 22 px wide. No two neighbours have the same stencil facing the same way.
+
+The outlines of all pines were measured against walls, ledges, trail, water, names, hills and each other: each keeps at least 2.5 px. I looked at every tree in the finished picture too. The one exception is tree-island, whose tip reaches the islet's shore line.
+
+**Remark crystal-ridges-as-chains: done in the last run, unchanged.** The cartographer has since put ledge-6 under the middle of the chain at L-7.
+
+Water, trail, landmarks and labels are unchanged. The label and decor checks are clear.
+
+## Unsure
+
+- tree-island: its tip lies on the north shore line of the islet. The foot and the width are the remark's.
+- Lake Mechieume, Maiden's Spring and Tisaret River stay where they were, not on the middles that water-names.json suggests. There the smaller names would come away from the place where the game map starts them (N-08).
+- Of the older points above, these are settled: the piece of ledge-6 beside the chain, and the ramps, which are closed now.
+
+## Round r1 (2026-12-31)
+
+exits.json now brings two names of its own, Abyssea - Vunkerl and Jugner Forest [S]. Both had a leader in a bad place. They are in labels.json now, with their ids, dots and links.
+
+- **F009, fixed:** the leader of Abyssea - Vunkerl runs over the floor north of the tunnel to Carpenters' Landing. It crosses one wall and leaves the mouth open.
+- **F010, fixed:** Jugner Forest [S] stands east of Vadout Brook in two lines. Its leader crosses the brook and one wall, and the way to Davoi is free.
+
+Nothing else changed. The label check is clear for all 14 names.
+
+### Unsure
+
+- The tail of the J in Jugner comes within about 2 px of the end of its leader.

@@ -258,6 +258,172 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #850",
+   "new_remarks": [
+    "cartographer:raised-ground-gaps-closed",
+    "cartographer:raised-grounds-bare",
+    "cartographer:ridge-ledge-under-chain",
+    "decorator:pine-stencil"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "73574c426f2955352d75f8833cfa2f360a2439bb",
+      "drawing.svg": "651772ca3943a15511c93564a91b4d7c68394f01",
+      "labels.json": "c06448a9786e938e865b95bbfe17fa2115e8e592",
+      "map.svg": "636c7cf6f10b58b29a8ee15d64db476bfe45454c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "J-8/d2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The leader of Abyssea - Vunkerl shuts the mouth of the tunnel to Carpenters' Landing"
+      },
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "G-11/c4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The leader of Jugner Forest [S] runs across the way to Davoi"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "ea61de5e62a6",
+      "cartographer:la-theine-road-open": "3c2dd267b8d3",
+      "cartographer:outpost-plateau-ledge": "300c9f65d8d4",
+      "cartographer:raised-ground-gaps-closed": "7e77596d049d",
+      "cartographer:raised-grounds-bare": "d730969ab2f9",
+      "cartographer:ridge-ledge-under-chain": "688f515e5274",
+      "cartographer:ridge-strip-unreached": "b48aa323ce03",
+      "cartographer:south-plateau-ledge": "306381d91f46",
+      "cartographer:southeast-bank-ledge": "0cdecad534db",
+      "cartographer:spring-cave-covered": "91b94beeb584",
+      "cartographer:west-shelf-ledge": "4196c3faec40",
+      "cartographer:west-terrace-ledge": "261e103b0a5f",
+      "decorator:crystal-ridges-as-chains": "c046d01bf97a",
+      "decorator:pine-stencil": "d1d0f9eee7cb"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "73574c426f2955352d75f8833cfa2f360a2439bb",
+      "drawing.svg": "651772ca3943a15511c93564a91b4d7c68394f01",
+      "labels.json": "0fd7cc1dc780ed5dbd42d77a39b65afb2eb8be1d",
+      "map.svg": "0d4ea0e0aa0e0871ca5afdba4363cf454e05269c"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "ea61de5e62a6",
+      "cartographer:la-theine-road-open": "3c2dd267b8d3",
+      "cartographer:outpost-plateau-ledge": "300c9f65d8d4",
+      "cartographer:raised-ground-gaps-closed": "7e77596d049d",
+      "cartographer:raised-grounds-bare": "d730969ab2f9",
+      "cartographer:ridge-ledge-under-chain": "688f515e5274",
+      "cartographer:ridge-strip-unreached": "b48aa323ce03",
+      "cartographer:south-plateau-ledge": "306381d91f46",
+      "cartographer:southeast-bank-ledge": "0cdecad534db",
+      "cartographer:spring-cave-covered": "91b94beeb584",
+      "cartographer:west-shelf-ledge": "4196c3faec40",
+      "cartographer:west-terrace-ledge": "261e103b0a5f",
+      "decorator:crystal-ridges-as-chains": "c046d01bf97a",
+      "decorator:pine-stencil": "d1d0f9eee7cb"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:spring-cave-covered",
+     "cartographer:la-theine-road-open",
+     "cartographer:outpost-plateau-ledge",
+     "cartographer:west-shelf-ledge",
+     "cartographer:south-plateau-ledge",
+     "cartographer:west-terrace-ledge",
+     "cartographer:ridge-strip-unreached",
+     "cartographer:southeast-bank-ledge",
+     "cartographer:crystal-chain-walls",
+     "cartographer:raised-ground-gaps-closed",
+     "cartographer:raised-grounds-bare",
+     "cartographer:ridge-ledge-under-chain",
+     "decorator:crystal-ridges-as-chains",
+     "decorator:pine-stencil"
+    ],
+    "remarks": {
+     "cartographer:spring-cave-covered": "91b94beeb584",
+     "cartographer:la-theine-road-open": "3c2dd267b8d3",
+     "cartographer:outpost-plateau-ledge": "300c9f65d8d4",
+     "cartographer:west-shelf-ledge": "4196c3faec40",
+     "cartographer:south-plateau-ledge": "306381d91f46",
+     "cartographer:west-terrace-ledge": "261e103b0a5f",
+     "cartographer:ridge-strip-unreached": "b48aa323ce03",
+     "cartographer:southeast-bank-ledge": "0cdecad534db",
+     "cartographer:crystal-chain-walls": "ea61de5e62a6",
+     "cartographer:raised-ground-gaps-closed": "7e77596d049d",
+     "cartographer:raised-grounds-bare": "d730969ab2f9",
+     "cartographer:ridge-ledge-under-chain": "688f515e5274",
+     "decorator:crystal-ridges-as-chains": "c046d01bf97a",
+     "decorator:pine-stencil": "d1d0f9eee7cb"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+      "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+      "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "a7078a30864d9e76e505b3a5011064d9ac948bc8",
+      "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+      "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+      "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+      "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+      "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+     },
+     "decorator": {
+      "decorator.feedback.json": "4ec63c1810272215115bdb0b7c1e652ecb9a0110",
+      "drawing.svg": "651772ca3943a15511c93564a91b4d7c68394f01",
+      "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+      "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+      "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+      "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+      "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -300,6 +466,26 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 3 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #850; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 2 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }
