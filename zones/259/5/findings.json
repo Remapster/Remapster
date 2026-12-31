@@ -121,7 +121,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south room is in no map's data",
@@ -140,6 +140,12 @@
      "by": "reviewer",
      "status": "open",
      "text": "The data has not changed: this map's texture, heights and walkable floor still stop at y 1112, so the south room is drawn without measured floor. Its way's north side is now ledge-21, which belongs to this finding too. It needs a new cut of the zone."
+    },
+    {
+     "by": "Bev",
+     "at": "2026-12-31T00:57Z",
+     "text": "Akaden decided on 2026-12-30 that the south room belongs to this map. The cut now gives it 259/5, with its way north and its way east. The next run of the map checks the outline, the stairs and the gate on the new data.",
+     "status": "fixed"
     }
    ]
   },
