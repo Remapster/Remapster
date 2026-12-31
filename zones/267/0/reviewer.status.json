@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -164,7 +164,48 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #852",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "b87d50d42c0a5b174090eef7f9ae04dccc291ecb",
+      "drawing.svg": "d81cec0beac98a93308c52f603410bbe4adaccd5",
+      "labels.json": "e104f62cad0346c2a7ead0b3612786d55dea3a06",
+      "map.svg": "5beae77eddce00f08691ea338c8b5189af4d5737"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "F-11/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The arrow to Leafallia starts beside its road, not at its end"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "H-11/c1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No ledge line across the eleven cave mouths that end in a drop"
+      }
+     ],
+     "remarks": {
+      "cartographer:snow-bank-closed": "ae1a5cb62952",
+      "cartographer:west-cave-closed": "d3f74ae912c2",
+      "decorator:cave-drops-one-way": "351677ab5d82"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -209,6 +250,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #852; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   }
  ]
 }
