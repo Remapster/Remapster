@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "66b5cfea86e58062f9d480aa59ea600593aaf01f",
+    "edges.geojson": "f3cab54aed11e51f7a72df4968e93cca3d6fcc3a",
+    "features.geojson": "81c0c4bd49dc72ecfee5575bcf4d0b55b0b5da37",
+    "frame.json": "62e09c67909f5ec14be89f954710a0f8f88fd1ee",
+    "trim.json": "9fd3e6e80b930f47aacf431d16f0dabc660a52d6",
+    "walkable.geojson": "754383f45c524bed9cd2d759e5f6cfa44624d218"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "corridor-width",
-   "text": "The corridors are 18 px wide, on the edge of the walkable floor, as on the other maps of the zone. Each narrows to the door's 12 px at its ends, for 5 px where it meets a hall or a round chamber. These small steps in the walls are the doorways and are meant.",
    "applies_to": {
     "box": [
      763,
@@ -50,6 +66,8 @@
      1286
     ]
    },
+   "id": "corridor-width",
+   "text": "The corridors are 18 px wide, on the edge of the walkable floor, as on the other maps of the zone. Each narrows to the door's 12 px at its ends, for 5 px where it meets a hall or a round chamber. These small steps in the walls are the doorways and are meant.",
    "for": [
     "reviewer"
    ],
@@ -58,8 +76,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ramp-ledges",
-   "text": "Both ramps lie between ledges. The north-west hall falls from 168 to 160 going east; its two ledges start free where the ramp begins to fall, so their open ends are meant. The south hall rises from 170 to 178 going south. Ramps have no steps, so no stairs belong there. The game map draws both halls as plain rectangles.",
    "applies_to": {
     "box": [
      835,
@@ -68,6 +84,8 @@
      787
     ]
    },
+   "id": "ramp-ledges",
+   "text": "Both ramps lie between ledges. The north-west hall falls from 168 to 160 going east; its two ledges start free where the ramp begins to fall, so their open ends are meant. The south hall rises from 170 to 178 going south. Ramps have no steps, so no stairs belong there. The game map draws both halls as plain rectangles.",
    "for": [
     "decorator",
     "reviewer"
@@ -77,8 +95,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "south-ramp",
-   "text": "The slanted walls of the south ramp end at two solid pillars, drawn as closed diamonds with no floor inside. The game map has neither. Short walls at y 1184 close the raised floor behind the ramp.",
    "applies_to": {
     "box": [
      1101,
@@ -87,6 +103,8 @@
      1244
     ]
    },
+   "id": "south-ramp",
+   "text": "The slanted walls of the south ramp end at two solid pillars, drawn as closed diamonds with no floor inside. The game map has neither. Short walls at y 1184 close the raised floor behind the ramp.",
    "for": [
     "decorator",
     "reviewer"
@@ -96,8 +114,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "middle-hall-bulges",
-   "text": "The four small V shapes are the hall's walls bulging inward, about 6 yalm deep, seen in the 3D view. The game map leaves them out.",
    "applies_to": {
     "box": [
      1037,
@@ -106,6 +122,8 @@
      979
     ]
    },
+   "id": "middle-hall-bulges",
+   "text": "The four small V shapes are the hall's walls bulging inward, about 6 yalm deep, seen in the 3D view. The game map leaves them out.",
    "for": [
     "reviewer"
    ],
@@ -114,27 +132,25 @@
    "at": "2026-12-28"
   },
   {
-   "id": "roots",
-   "text": "Big yellow roots stand here from floor to ceiling, in broken floor. The gap is filled by the roots, so it is drawn as plain floor and not as a pit. A landmark would explain the spot; the game map draws none.",
    "applies_to": {
     "box": [
-     852,
+     850,
      1016,
-     876,
-     1040
+     878,
+     1044
     ]
    },
+   "id": "roots",
+   "text": "The great root is a solid thing that people walk round, drawn by the remark root-outline: one closed natural outline (wall-1), about 12 px across, with bare paper inside. It is no hole and no pit, so it has no mark and no fill. The floor goes on all round it. It needs no landmark or stencil on top. The game map draws none; five other maps of the zone have the same root.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "low-benches",
-   "text": "Low sloped benches 1 to 1.6 yalm high along the hall walls, the two low plinths by the south niche and the strips of floor behind the hall walls have no line. The game map has none either.",
    "applies_to": {
     "box": [
      744,
@@ -143,6 +159,8 @@
      1336
     ]
    },
+   "id": "low-benches",
+   "text": "Low sloped benches 1 to 1.6 yalm high along the hall walls, the two low plinths by the south niche and the strips of floor behind the hall walls have no line. The game map has none either.",
    "for": [
     "reviewer"
    ],
@@ -151,8 +169,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "south-niche",
-   "text": "The niche in the south wall holds a pointed shrine. No way leads on.",
    "applies_to": {
     "box": [
      1168,
@@ -161,6 +177,8 @@
      1330
     ]
    },
+   "id": "south-niche",
+   "text": "The niche in the south wall holds a pointed shrine. No way leads on.",
    "for": [
     "decorator",
     "reviewer"
@@ -199,6 +217,22 @@
    },
    "outputs": {
     "drawing.svg": "8a6fc0e6f00f5d59172df020344f789cca3f42d9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "66b5cfea86e58062f9d480aa59ea600593aaf01f",
+    "edges.geojson": "f3cab54aed11e51f7a72df4968e93cca3d6fcc3a",
+    "features.geojson": "81c0c4bd49dc72ecfee5575bcf4d0b55b0b5da37",
+    "frame.json": "62e09c67909f5ec14be89f954710a0f8f88fd1ee",
+    "trim.json": "9fd3e6e80b930f47aacf431d16f0dabc660a52d6",
+    "walkable.geojson": "754383f45c524bed9cd2d759e5f6cfa44624d218"
+   },
+   "outputs": {
+    "drawing.svg": "dfb51d5382eb917b670cd6f182f2a9d9826661f7"
    }
   }
  ]
