@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8d5b6225da1d492ff7d7c9284addfad0bac3d06a",
+    "edges.geojson": "36f52ce62251b3e339337fe6d8bbc5bd26f51867",
+    "features.geojson": "3177f271a01b2e1ea2e5483942f0c991c5e101b3",
+    "frame.json": "85a90c09ff13a208a28effd2658997a8dda765a5",
+    "trim.json": "ea6c39ae93977252cac66930448d542ac770a7e9",
+    "walkable.geojson": "db63879c7712112aa7aa1ebeff020b25a9575456"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "palm-ring",
+   "text": "The closed ring at (860, 676) is the trunk of the big palm, 48 px wide at the foot, which people walk round. It is no pit. The palm stencil in it says what it is; its crown lies over the ring's top on purpose.",
+   "applies_to": {
+    "box": [
+     830,
+     634,
+     890,
+     704
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trees-fewer",
+   "text": "The shelf has three small trees, grass and a standing rock. Two palm stencils stand for the trees, as the shelf is too small for more. The grass is thinned out as well.",
+   "applies_to": {
+    "box": [
+     632,
+     634,
+     720,
+     726
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-place",
+   "text": "The exit arrow and West Sarutabaruta stand where the cartographer ends the canyon, south of z422. The surveyor doubts the place of this exit. If the rest of the canyon is drawn after all, the arrow and the name must move.",
+   "applies_to": {
+    "box": [
+     1120,
+     976,
+     1360,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8d5b6225da1d492ff7d7c9284addfad0bac3d06a",
+    "edges.geojson": "36f52ce62251b3e339337fe6d8bbc5bd26f51867",
+    "features.geojson": "3177f271a01b2e1ea2e5483942f0c991c5e101b3",
+    "frame.json": "85a90c09ff13a208a28effd2658997a8dda765a5",
+    "trim.json": "ea6c39ae93977252cac66930448d542ac770a7e9",
+    "walkable.geojson": "db63879c7712112aa7aa1ebeff020b25a9575456"
+   },
+   "outputs": {
+    "decor.svg": "0f8ec611a01a8cb899b64a43d2e8fadac6960540",
+    "labels.json": "ffe47a83c71069b098b1bbf144c195144ae2b370"
+   }
+  }
+ ]
+}

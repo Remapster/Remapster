@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6e51625360b18416d4c8e3c95b6e5e0faac4cd52",
+    "frame.json": "6881576c40073e8f4a02bc4d7b3f6d6ffed5978f",
+    "walkable.geojson": "846863f9e509a53b1e9a13e1fd968fcdfc766376"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ice-is-floor",
+   "applies_to": {
+    "box": [
+     182,
+     166,
+     330,
+     307
+    ]
+   },
+   "text": "The green ground in the middle is a sheet of clear ice at about -0.7 yalm, and people walk on it. The white shapes in it are snow-covered patches of the same ice at the same height, no islands. The texture and height maps show the bed under the clear ice instead, down to about -10 yalm in places, because mg does not count a see-through surface as the top. Take the floor and its height from walkable.geojson here. The cover lists three patches of this ice as shown by no picture for the same reason.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ice-stray-lines",
+   "applies_to": {
+    "box": [
+     203,
+     195,
+     313,
+     282
+    ]
+   },
+   "text": "The wall lines round the white ice patches, and the one at -10 yalm near (251, 268), follow the bed under the ice. Nothing stands there: they are no walls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-without-lines",
+   "text": "The preview has wall lines on only a small part of the cave's rim. The settings for natural lines that were tried changed nothing, and all lines came as built ones although this is rock. Draw the rim and the closed outlines of the pillars from the edge of walkable.geojson and the height map, as natural walls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lake-bank",
+   "text": "The ground round the ice is a shelf about 1.5 to 2.5 yalm higher. brief.md calls four parts of the map out of reach (J-9, J-6, F-8, G-6) and lists rock faces at F-5, F-6, I-8 and J-9. In 3D the shelf at G-6 and I-8 has a low rounded bank to the ice. Whether people can climb it is not settled; they can drop from it. All of it shows in the trim.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pit",
+   "applies_to": {
+    "box": [
+     326,
+     363,
+     350,
+     385
+    ]
+   },
+   "text": "A pit with steep sides in the south-east cave: its floor is at about -8.6 yalm, the ground beside it at -1 to 3. The thin blank crescents along its edge are where the cut took the upper part of its sides, not floor that is missing. The data has no exit in it, and what it is for is not known.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillar-way",
+   "applies_to": {
+    "box": [
+     266,
+     342,
+     294,
+     363
+    ]
+   },
+   "text": "A narrow way at 2 to 3.5 yalm runs round the small pillar through two low openings in the rock. It is floor; the pillar is a closed outline. The larger pillar south of it stands free too.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stalagmites",
+   "applies_to": {
+    "box": [
+     291,
+     170,
+     308,
+     189
+    ]
+   },
+   "text": "A group of ice spikes (boss_part01), cut off at the top. The level 1 piece P30 of 3 square yalm lies on their flank: it is no bridge and no upper floor. A few more spikes stand on the shelf round the ice.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes the cave roof with its icicles and the pillars and rock from 2 yalm over the floor. There is no game map of this map to compare with.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6e51625360b18416d4c8e3c95b6e5e0faac4cd52",
+    "frame.json": "6881576c40073e8f4a02bc4d7b3f6d6ffed5978f",
+    "walkable.geojson": "846863f9e509a53b1e9a13e1fd968fcdfc766376"
+   },
+   "outputs": {
+    "trim.json": "8a60086c27730ed7b1d00a44a7d049c373ae15b7"
+   }
+  }
+ ]
+}

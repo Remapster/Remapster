@@ -1,0 +1,39 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the fountain cave, its upper terrace and the two tunnels, without the rock ceiling",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the cave and the tunnels"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:85",
+      "0:86",
+      "0:87"
+     ],
+     "why": "the tops of the three closed stone domes, 4 to 5 yalms high with no way up and no opening; the domes themselves stay in the picture"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:85",
+      "0:86",
+      "0:87"
+     ],
+     "why": "the three stone domes stand closed; without this the ceiling cut slices their tops off"
+    }
+   ]
+  }
+ ]
+}

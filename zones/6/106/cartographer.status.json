@@ -1,0 +1,171 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c10fa9db2d2dfdffb4ff590590270c378c18c88a",
+    "features.geojson": "1dc70d8b1fb6ab5456b2273514a6b28870fc0680",
+    "frame.json": "b8d8e8717aa59faeb3272688a7c4db6b8964bce5",
+    "trim.json": "a41b350c3ac713a16d4ea8b3669c2f108cd28610",
+    "walkable.geojson": "6c97b671756aedc7454d70ff95b01185b1bb73ab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c10fa9db2d2dfdffb4ff590590270c378c18c88a",
+    "features.geojson": "1dc70d8b1fb6ab5456b2273514a6b28870fc0680",
+    "frame.json": "b8d8e8717aa59faeb3272688a7c4db6b8964bce5",
+    "trim.json": "a41b350c3ac713a16d4ea8b3669c2f108cd28610",
+    "walkable.geojson": "6c97b671756aedc7454d70ff95b01185b1bb73ab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ice-behind-unseen-wall",
+   "text": "The line across the ice from (1066,626) to (1156,566) is an unseen wall of the game. The stops data has it to (1133,570); I ran the last 23 px on to the ledge, as nothing else closes that gap. The strip of ice behind it is drawn as ground nobody reaches, with paler lines. The data stops people from the south-east only.",
+   "applies_to": {
+    "box": [
+     1060,
+     515,
+     1160,
+     632
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crevasse-pit",
+   "text": "The crevasse is a pit (data-pit), not floor: it is black, 5 to 7 yalm below the ice, and the unseen wall keeps people away from its rim. The floor data has ground at its bottom and calls parts of it reached. Not tried in the game. It gets no red arrow.",
+   "applies_to": {
+    "box": [
+     716,
+     400,
+     1104,
+     604
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelves-left-out",
+   "text": "Left out, as nobody gets onto them: the pale ice shelves north and south of the crevasse, and the rock blocks along the cave wall at (1240,710), (1210,785), (1285,883), (1305,1065), (1245,1135), (1290,1245), (1136,1492) and (880,1585). The cave wall runs along their foot. The floor data has ground on them and joins some to the floor, across faces too steep to climb.",
+   "applies_to": {
+    "box": [
+     865,
+     430,
+     1320,
+     1625
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-ledges",
+   "text": "Two lines inside the floor are ledges: ledge-931, a rock shelf about 1.5 yalm high at (965,1515), and ledge-936, an ice step about 2 yalm high at (1155,600). Each runs out where its shelf slopes down to the floor, so one end is open on purpose. No stairs, and no red arrow needed.",
+   "applies_to": {
+    "box": [
+     950,
+     560,
+     1165,
+     1550
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-line-mid-cave",
+   "text": "Exit z068 is a line across the whole width of the cave at x 1057 (y 1411 to 1516), leading west; people arrive just east of it, at (1088,1464). So the cave west and south of it, down to its open mouth at (908,1640), is most likely never walked. I kept it, with full lines, as the data has it as floor, and left the mouth open with a short way on. For the editor: keep this stretch, or end the map a short way past x 1057? For the decorator: the exit label starts at x 1057; judge whether it belongs there or at the mouth.",
+   "applies_to": {
+    "box": [
+     865,
+     1405,
+     1070,
+     1690
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c10fa9db2d2dfdffb4ff590590270c378c18c88a",
+    "features.geojson": "1dc70d8b1fb6ab5456b2273514a6b28870fc0680",
+    "frame.json": "b8d8e8717aa59faeb3272688a7c4db6b8964bce5",
+    "trim.json": "a41b350c3ac713a16d4ea8b3669c2f108cd28610",
+    "walkable.geojson": "6c97b671756aedc7454d70ff95b01185b1bb73ab"
+   },
+   "outputs": {
+    "drawing.svg": "c2fb84a493a1242c7cc5b1d3ec2ee2bcc2e6d458"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c10fa9db2d2dfdffb4ff590590270c378c18c88a",
+    "features.geojson": "1dc70d8b1fb6ab5456b2273514a6b28870fc0680",
+    "frame.json": "b8d8e8717aa59faeb3272688a7c4db6b8964bce5",
+    "trim.json": "a41b350c3ac713a16d4ea8b3669c2f108cd28610",
+    "walkable.geojson": "6c97b671756aedc7454d70ff95b01185b1bb73ab"
+   },
+   "outputs": {
+    "drawing.svg": "09ef1a2add6ae3d739da15e251926a7d73f0e418"
+   }
+  }
+ ]
+}

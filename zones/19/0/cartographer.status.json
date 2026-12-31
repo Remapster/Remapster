@@ -1,0 +1,179 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "52de0a77f4c198a78f1c00819c8bac0d790608fc",
+    "features.geojson": "431418405a81d2194d985ef8ad792ef62e3fe15c",
+    "frame.json": "f7183588837403a7a20460f90193a42d09ad9459",
+    "trim.json": "61ebb3669848863efb18eb70889718e98883e96a",
+    "walkable.geojson": "5d7ef133934464d434b01ecaa9b26a118747c8d0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs",
+   "text": "Each platform has one flight of steps in the middle, its only way up or down on foot: x 989 to 1059, y 870 to 883 in the north and y 1165 to 1178 in the south. The steps run east and west, their low side towards the middle of the map. The floor is plain there. Without the stairs the open gap in the ledge is hard to read.",
+   "applies_to": {
+    "box": [
+     989,
+     865,
+     1059,
+     1183
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-ledges",
+   "text": "The platforms stand about 1.1 yalm above the ground, with upright faces, and people step up 0.5 yalm at most, so their edges have a ledge line (W-05). The later part of W-05 gives a platform under 1.5 yalms a line only where the game map draws one; there is no game map here. An editor may prefer them without the line. People can jump down and walk back up the steps, so no red arrow is meant.",
+   "applies_to": {
+    "box": [
+     936,
+     797,
+     1112,
+     1251
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-door",
+   "text": "The data has a door (_0j0) in the south gate, at 1024, 1253, 57 px wide. The way is drawn open from pillar to pillar, 88 px, because only branches fill the rest. I could not find out what opens it, nor whether people ever walk through it: is it perhaps where the battle is entered? If so it may want a marker.",
+   "applies_to": {
+    "box": [
+     980,
+     1244,
+     1068,
+     1262
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-bridge-end",
+   "text": "The south bridge ends over nothing at y 1464, and the data has no exit there, so a wall line closes it (E-01). The surveyor calls this side the way in; the data has the only exit, and the point where people arrive, at the north gate.",
+   "applies_to": {
+    "box": [
+     1006,
+     1288,
+     1042,
+     1464
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-gate-beyond",
+   "text": "Everything north of the pillars lies past the exit to Promyvion - Dem and is in context: the forecourt and a piece of the bridge, which really runs on to y 584. The sides of the forecourt are drawn walls (wall-td98fd, wall-tbaaf8); those of the bridge are left to compose, which fades them.",
+   "applies_to": {
+    "box": [
+     954,
+     690,
+     1094,
+     797
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim",
+   "text": "The uneven rim is drawn by hand along the visible edge of the ground, without its fine spikes. Unseen walls stop people up to about 35 px inside it in places; that strip is floor all the same (F-02).",
+   "applies_to": {
+    "box": [
+     868,
+     797,
+     1180,
+     1251
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "scenery-off-island",
+   "text": "The slanting walls, the rows running east and west and the outer pillars stand off the island over empty space. They are left out as scenery, as is the flat unseen floor round the island.",
+   "applies_to": {
+    "box": [
+     390,
+     780,
+     1659,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "52de0a77f4c198a78f1c00819c8bac0d790608fc",
+    "features.geojson": "431418405a81d2194d985ef8ad792ef62e3fe15c",
+    "frame.json": "f7183588837403a7a20460f90193a42d09ad9459",
+    "trim.json": "61ebb3669848863efb18eb70889718e98883e96a",
+    "walkable.geojson": "5d7ef133934464d434b01ecaa9b26a118747c8d0"
+   },
+   "outputs": {
+    "drawing.svg": "86e38317e88f0b1dec744de4332ae07ea004aa8d"
+   }
+  }
+ ]
+}

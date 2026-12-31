@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a1450f2653e5833fa2d5e3704d936ebc00ba6404",
+    "edges.geojson": "a30a6174ee8a874143ef999014c16317d6e58f37",
+    "features.geojson": "d1602279b305d8b40264e8128b69a0a7ddd3972c",
+    "frame.json": "e2f26c83518964864fee633859fe50eefa3e6f1f",
+    "trim.json": "a1d5a3230785623be646ee3f2c9551b0ad75c1bb",
+    "walkable.geojson": "567dcb5fdb4cc43dd8babcb362ba803abfe5e55b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-fountain-in-data",
+   "text": "No fountain is drawn, although the zone is named after one: the texture and height maps and the 3D views show only the bare stone platform, and the data has no water. There is no game map to compare with.",
+   "applies_to": {
+    "box": [
+     676,
+     464,
+     864,
+     600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-no-arrows",
+   "text": "The drops on the north, west and south sides of the platform have no red arrow on purpose: its stairs lead back up in the same cave (E-09).",
+   "applies_to": {
+    "box": [
+     676,
+     464,
+     864,
+     600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a1450f2653e5833fa2d5e3704d936ebc00ba6404",
+    "edges.geojson": "a30a6174ee8a874143ef999014c16317d6e58f37",
+    "features.geojson": "d1602279b305d8b40264e8128b69a0a7ddd3972c",
+    "frame.json": "e2f26c83518964864fee633859fe50eefa3e6f1f",
+    "trim.json": "a1d5a3230785623be646ee3f2c9551b0ad75c1bb",
+    "walkable.geojson": "567dcb5fdb4cc43dd8babcb362ba803abfe5e55b"
+   },
+   "outputs": {
+    "decor.svg": "a674b18975ed9b90cda2c6d48358ea00a8165e1a",
+    "labels.json": "c1d13cb4967988c39403596f4b08db5ec8b47b99"
+   }
+  }
+ ]
+}

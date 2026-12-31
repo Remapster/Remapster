@@ -1,0 +1,110 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "20808ebc30e2e20de1b5e3542e0b86b1c51a4bf3",
+    "edges.geojson": "8acbc7f776559fd85c485507d04ed818e9223f69",
+    "features.geojson": "a28c445bc00e945efb5d2cf1907700c5398778bc",
+    "frame.json": "02c404e0a8c59d877343147d65832af6abf0184b",
+    "trim.json": "3b45da6172f350084bf7b334050a1d8b8af4ceb4",
+    "walkable.geojson": "cc202416dc264e24e1546003389dd7b6e13aca0c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg has no shapes on purpose. This map has no game map to follow, no water, no stairs and no known drop, and T-06 says that nothing is invented round an arena. The west tunnel climbs about 11 yalms to the exit as a smooth slope without lines across it, so it is a ramp and stays plain floor (F-08).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "props-left-out",
+   "text": "Left out: the leaning logs and lanterns on the rock piles beside door _4j1. They are small props against the wall and no landmark.",
+   "applies_to": {
+    "box": [
+     928,
+     544,
+     1024,
+     676
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hangings-left-out",
+   "text": "Left out: the pole with cloth that hangs across the tunnel about 5 yalms up. People walk under it; a line there would read as a wall or a step.",
+   "applies_to": {
+    "box": [
+     772,
+     784,
+     892,
+     816
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "only-one-name",
+   "text": "The only label is the exit to Temple of Uggalepih. No file here names the chamber, the tunnel or the door, so they have none (N-01). The closed end in the south-east is no exit and has no label or arrow.",
+   "applies_to": {
+    "box": [
+     1540,
+     1090,
+     1660,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "20808ebc30e2e20de1b5e3542e0b86b1c51a4bf3",
+    "edges.geojson": "8acbc7f776559fd85c485507d04ed818e9223f69",
+    "features.geojson": "a28c445bc00e945efb5d2cf1907700c5398778bc",
+    "frame.json": "02c404e0a8c59d877343147d65832af6abf0184b",
+    "trim.json": "3b45da6172f350084bf7b334050a1d8b8af4ceb4",
+    "walkable.geojson": "cc202416dc264e24e1546003389dd7b6e13aca0c"
+   },
+   "outputs": {
+    "decor.svg": "e6f99ff5f252288c404321090fc4c15727838151",
+    "labels.json": "04c4c846bc1b97c786e18bce63c5ca68edae156c"
+   }
+  }
+ ]
+}

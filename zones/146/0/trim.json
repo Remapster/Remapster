@@ -1,0 +1,78 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ground",
+   "why": "the canyon way and the arena, with the ground round the foot of the monument",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 126.2,
+     "box": [
+      133,
+      330,
+      165,
+      361
+     ],
+     "why": "the black stone monument flares out from a narrow foot over the ground round it; its top is 10 yalms up, nobody gets there. The foot stays"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:7"
+     ],
+     "why": "the cliffs and ground of the arena, behind the monument"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      157,
+      282,
+      180,
+      308
+     ],
+     "why": "crown of the east palm over the arena floor; the trunk stays"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      121,
+      284,
+      145,
+      307
+     ],
+     "why": "crown of the west palm over the arena floor; the trunk stays"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:123"
+     ],
+     "why": "top of the black stone monument: an ornament 10 yalms over the arena with sheer, overhanging sides, nobody gets onto it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      95,
+      135,
+      415,
+      375
+     ],
+     "h": [
+      126.3,
+      142
+     ],
+     "why": "cliff ledges and clifftops round the canyon: the floor people walk on ends at 126.2, and the narrow gaps up to each ledge are rock faces of 69 degrees and more; nobody gets there"
+    }
+   ]
+  }
+ ]
+}

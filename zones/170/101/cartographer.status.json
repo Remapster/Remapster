@@ -1,0 +1,213 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "debb2a61b4fa7a955e78ed3664f6fcf50678dc1f",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "74b039e0e866b4c92f3f4edad52d1485780b98e2",
+    "trim.json": "08f6e575ac325ed9959502e2e7dc336d101747d3",
+    "walkable.geojson": "6a227491d022202c1395e8ac07e79abc0ae8e83c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "islands",
+   "text": "The hall north of the pool, the hall south of it and the lower north tunnel are parted by ledges people can only drop down. They are meant to be closed off from each other. The drop lets people get down from north to south only.",
+   "applies_to": {
+    "box": [
+     752,
+     690,
+     1272,
+     1000
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lower-north-tunnel",
+   "text": "The lower part of the north tunnel lies north of the ledge near y 700. Its closed shape is meant.",
+   "applies_to": {
+    "box": [
+     957,
+     417,
+     1125,
+     704
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-part",
+   "text": "The hall south of the pool, the south tunnel and the warp chamber are one closed area: the arena has no exit.",
+   "applies_to": {
+    "box": [
+     749,
+     985,
+     1314,
+     1636
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-part-reach",
+   "text": "Nobody can walk up from the south hall to the ground north of the pool by the data: the ledges beside the pool are over 1 yalm high. The data has it reached by a drop only and its north-east part out of reach, though the pictures show open ground with no step there. I drew it all as floor with full lines. If players never get north of the pool, those lines should be paler (F-03).",
+   "applies_to": {
+    "box": [
+     797,
+     417,
+     1236,
+     987
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-tunnel-end",
+   "text": "The north tunnel stops at a straight cut where the data ends, with no exit in the data. I closed it with a wall line, as an arena without an exit has no opening (E-01 and the battlefield page).",
+   "applies_to": {
+    "box": [
+     1080,
+     417,
+     1126,
+     476
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "one-way-ledges",
+   "text": "Three ledges with a drop one way: on both sides of the pool at (816, 986) and (1208, 986), down to the south, and across the north tunnel at (1012, 699), down to the north. No way leads back up at any of them. They need the red arrow (E-09).",
+   "applies_to": {
+    "box": [
+     788,
+     694,
+     1236,
+     988
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "domes",
+   "text": "The three stone domes are closed outlines with bare paper inside: solid, about 5 yalm high, and people walk round them. Draw any detail inside these outlines and no second outline.",
+   "applies_to": {
+    "box": [
+     844,
+     830,
+     1180,
+     1176
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pool",
+   "text": "The closed line is the edge of the pool, with no floor inside and no mark, as it is water and no pit (W-12). Fill it up to the line. The dark shaft in its middle is part of the pool and has no outline.",
+   "applies_to": {
+    "box": [
+     844,
+     925,
+     1180,
+     1124
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform",
+   "text": "The stone platform is 2.5 yalm high, solid, and no bridge: nothing runs under it. The steps go up on its west side, from x 1204 to 1230 between y 1557 and 1578; I left plain floor for them. The two free line ends beside the steps are meant. The two small round posts at its west corners are left out.",
+   "applies_to": {
+    "box": [
+     1204,
+     1541,
+     1279,
+     1594
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "debb2a61b4fa7a955e78ed3664f6fcf50678dc1f",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "74b039e0e866b4c92f3f4edad52d1485780b98e2",
+    "trim.json": "08f6e575ac325ed9959502e2e7dc336d101747d3",
+    "walkable.geojson": "6a227491d022202c1395e8ac07e79abc0ae8e83c"
+   },
+   "outputs": {
+    "drawing.svg": "4733a909d1e27bb0aba51117e599b65d6f7d8b7f"
+   }
+  }
+ ]
+}

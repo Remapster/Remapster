@@ -1,0 +1,70 @@
+{
+ "format": "remapster-findings/2",
+ "map": "146/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:40Z",
+   "reviewed": {
+    "decor.svg": "aad11bd367f55bef5ea0ca17f4ab0e47c4fc09ce",
+    "drawing.svg": "e8ff8a2eeb70db58708632197fa48b0cb5f1b4b0",
+    "labels.json": "b7ce92ebc5ed1cbc185ee90beb84f2bc772db640",
+    "map.svg": "29165ea8f28577ceae27516091f4c390a0351dda"
+   },
+   "coverage": {
+    "E-6": "the bend's rim follows the foot of the rock, lamps and tufts clear of it",
+    "D-7": "the west rim is closed and follows the rock, lamp-9 stands clear",
+    "E-7": "both sides of the canyon joined, lamps stand on the floor",
+    "F-6": "north rim whole, floor open and even towards the exit",
+    "G-6": "exit open; the zone line spans y 654 to 954, so it covers the whole canyon; short way fades out past it, as E-02 asks",
+    "F-7": "south rim joined and on the rock's foot, nothing else here",
+    "G-7": "south side of the way past the exit goes on and fades out",
+    "D-8": "west rim joined; the ledge west of it is a rock face and rightly bare",
+    "E-8": "east rim joined, lamps and tufts clear of the line",
+    "D-9": "rim turns into the arena on the rock's foot; the palm stands on its trunk ring, true place",
+    "E-9": "the canyon opens into the arena without a line across; second palm on its ring",
+    "F-9": "east rim joined, tuft-2 clear of it",
+    "F-10": "east rim turns in without a gap, bare rock beyond",
+    "D-10": "rim joined; the disc is low floor, so its outline without a fill is right; tree-1 stands where the branching plants are",
+    "E-10": "rim joined, tree-2 and lamps clear of it; the slope at the north-east end of the shelf is 42 to 50 degrees, so the line stays",
+    "D-11": "south-west corner closed on the rock's foot; a sliver of floor shows inside the monument, raised",
+    "E-11": "monument at its true foot, floor sliver inside it raised; the shelf with the free rock is 1.5 yalm up behind a steep face and stays bare (F-05)"
+   },
+   "summary": "The canyon and arena read at once: one closed rim on the rock's foot, one open way out to Giddeus, and the monument, disc, palms and lamps where the data has them. Only a small blemish at the foot of the monument is left to mend. Whether people can climb the low shelf in E-11 needs a try in the game."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "E-11/a2",
+   "box": [
+    565,
+    1380,
+    634,
+    1403
+   ],
+   "ids": [
+    "monument-fill"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A sliver of floor shows inside the monument",
+   "text": "monument-fill stops 3 to 6 px short of wall-2 along the bottom and the lower left, so a thin strip of floor tone runs between the paper fill and the wall, inside the closed shape. Nobody can stand there: it is the inside of the stone, as the surveyor's handoff monument says. The left end shows at zoom 3 as a darker wedge near (572,1388). Right would be paper right up to the wall line (L-01): let the lower edge of monument-fill follow the points of wall-2, (565,1384), (583,1402), (631,1401), (634,1396). Keep the outline and the inner arc as they are. Also in: D-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

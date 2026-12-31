@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (pinnacle 0.998; all floor 0.998); marked not floor, in none of these shares: 53.8 m.u.² of reached floor: pinnacle.ops[1] 30.6 (flat top of a rock lump high on the tunnel wall, over 5 yalm above the floor, with icicles hanging from it; no way up); pinnacle.ops[2] 23.3 (flat top of a rock lump high on the tunnel wall, 8 yalm above the floor, with icicles hanging from it; no way up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ffccda4ab398ef59e2552e759b399500d1795457",
+    "frame.json": "8a660e82e39705787ceabec7fc594367fe818753",
+    "walkable.geojson": "c1e80204e0f2a928f99f0e666c4e282ea24d3f7b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "walls-are-rock",
+   "text": "The wall lines of this map are a rough, incomplete start. All 14 come from the city-wall-tracer and are classed wall_built, though everything here is natural rock and ice. The natural tracer gave no line, and none of its settings I tried changed that. The tunnel has gaps in both walls, most of all at its two bends, and the arena and the crevasse have almost no lines. Take those edges from the texturemap, heightmap and walkable floor, and draw all as natural walls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dark-crevasse",
+   "text": "The black shape north-west of the arena is no hole in the picture: it is the bottom of a crevasse, painted black in the game, at about 162 to 166 yalm. The arena floor beside it is at about 171. The edge between them is a drop of about 5 to 7 yalm and needs a ledge. I found no way back up. The data counts the bottom as reached floor, so the trim keeps it; whether players can really get down there is not proven.",
+   "applies_to": {
+    "box": [
+     179,
+     100,
+     274,
+     148
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crevasse-overhang",
+   "text": "The terrace north of the crevasse (about 171 yalm) leans over it: a strip of the crevasse floor, about 5 square map units, is hidden under its edge. The upper edge is the one to draw.",
+   "applies_to": {
+    "box": [
+     242,
+     119,
+     259,
+     125
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-lumps",
+   "text": "The two pieces of level 1 in the brief, P16 and P15, are no bridges, though the brief says they cross the floor. They are the flat tops of rock lumps high on the tunnel wall, over 5 and about 8 yalm above the floor, with icicles under them. The trim marks them as not floor and cuts them away. Draw no bar and no dashed walls there; the tunnel floor runs on below.",
+   "applies_to": {
+    "box": [
+     221,
+     355,
+     290,
+     379
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-end",
+   "text": "The tunnel's floor and rock stop at a straight edge in the south, y 410, with only sky behind. The data has no exit there: both of its exits, z066 to Uleguerand Range and z067, lie in the middle of the tunnel near (264, 366) and (271, 366), where 3D views show open tunnel and no door or side way. So do not open a wall at those two points. By the style guide, ground that ends without an exit is closed with a wall line; whether this end is the way players come in is for the reviewer to decide.",
+   "applies_to": {
+    "box": [
+     217,
+     360,
+     273,
+     411
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-game-map",
+   "text": "There is no game map for this map, so no drawn shape can be compared. The trim removes only the roof and upper walls, the icicles and the two rock lumps.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ffccda4ab398ef59e2552e759b399500d1795457",
+    "frame.json": "8a660e82e39705787ceabec7fc594367fe818753",
+    "walkable.geojson": "c1e80204e0f2a928f99f0e666c4e282ea24d3f7b"
+   },
+   "outputs": {
+    "trim.json": "d85f231908e688c0608203747dc993fc3537907e"
+   }
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a8fd2297af3288803c9b5cea68a03859b71af7b9",
+    "edges.geojson": "54276ad8cc58b4e2b98738eccd433c62e4716e93",
+    "features.geojson": "79243aead8324a1458c67787f91211e470099492",
+    "frame.json": "b2f5381eccb7e62bb4354c7ea03d746106148fab",
+    "trim.json": "af959e2a51d7e1509ae07e021d027e1c54b3d663",
+    "walkable.geojson": "04ff8807936c7180d1d21820ad2df14728aada09"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg has no shapes on purpose. There is no game map, no water, no stairs and no landmark here, and T-06 says nothing is invented round an arena. The tunnel climbs as a plain ramp, so it has no stair lines (F-08).",
+   "applies_to": {
+    "box": [
+     700,
+     560,
+     1600,
+     1670
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ice-plants-left-out",
+   "text": "Small pale-blue plants, less than a yalm wide, stand along both sides of the tunnel, for example at (1002, 594), (1002, 706) and (1053, 710). They are left out: no game map draws them, L-09 keeps stencils of the open land out of a dungeon, and no stencil shows such a plant.",
+   "applies_to": {
+    "box": [
+     740,
+     580,
+     1360,
+     720
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-drop-arrows",
+   "text": "No red arrow at ledge-1, which people can walk round at its north end, and none at the crevasse, which is a pit behind an unseen wall (E-09).",
+   "applies_to": {
+    "box": [
+     1240,
+     1340,
+     1430,
+     1440
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a8fd2297af3288803c9b5cea68a03859b71af7b9",
+    "edges.geojson": "54276ad8cc58b4e2b98738eccd433c62e4716e93",
+    "features.geojson": "79243aead8324a1458c67787f91211e470099492",
+    "frame.json": "b2f5381eccb7e62bb4354c7ea03d746106148fab",
+    "trim.json": "af959e2a51d7e1509ae07e021d027e1c54b3d663",
+    "walkable.geojson": "04ff8807936c7180d1d21820ad2df14728aada09"
+   },
+   "outputs": {
+    "decor.svg": "aa46ffc174aed17e4ff5abf24c18c4411b2c3c81",
+    "labels.json": "32d192b3072d701643153987c0a52a6f98ad7e2b"
+   }
+  }
+ ]
+}

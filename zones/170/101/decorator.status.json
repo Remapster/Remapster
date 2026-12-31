@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4733a909d1e27bb0aba51117e599b65d6f7d8b7f",
+    "edges.geojson": "debb2a61b4fa7a955e78ed3664f6fcf50678dc1f",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "74b039e0e866b4c92f3f4edad52d1485780b98e2",
+    "trim.json": "08f6e575ac325ed9959502e2e7dc336d101747d3",
+    "walkable.geojson": "6a227491d022202c1395e8ac07e79abc0ae8e83c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "There are no labels on purpose. The map has no exits, no game map and no names in its data, so any name would come from memory (N-01, T-06).",
+   "applies_to": {
+    "box": [
+     740,
+     400,
+     1330,
+     1650
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pool-shaft",
+   "text": "The dark shaft in the middle of the pool is water like the rest and has no line of its own. The small round shapes on the pool are the larger of its lily pads, placed from the texture map; the tall flowers are left out.",
+   "applies_to": {
+    "box": [
+     844,
+     925,
+     1180,
+     1124
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hanging-ornament",
+   "text": "The carved stone ornament over the pool hangs about 20 yalm above it from the roof. It is left out: it is not on the ground, and no game map shows it.",
+   "applies_to": {
+    "box": [
+     972,
+     972,
+     1052,
+     1044
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "one-way-drops",
+   "text": "Three drops have a red arrow: down to the south on both sides of the pool, and down to the north in the north tunnel. The walker found no way back up at any of them. How people get onto the ground north of the pool is not known.",
+   "applies_to": {
+    "box": [
+     788,
+     660,
+     1236,
+     1020
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4733a909d1e27bb0aba51117e599b65d6f7d8b7f",
+    "edges.geojson": "debb2a61b4fa7a955e78ed3664f6fcf50678dc1f",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "74b039e0e866b4c92f3f4edad52d1485780b98e2",
+    "trim.json": "08f6e575ac325ed9959502e2e7dc336d101747d3",
+    "walkable.geojson": "6a227491d022202c1395e8ac07e79abc0ae8e83c"
+   },
+   "outputs": {
+    "decor.svg": "07a3beafcfbda367249e19ed5a85b5dea69a241b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

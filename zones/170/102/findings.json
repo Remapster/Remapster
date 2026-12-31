@@ -1,0 +1,89 @@
+{
+ "format": "remapster-findings/2",
+ "map": "170/102",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:35Z",
+   "reviewed": {
+    "decor.svg": "ec6e141d06fde370adb0e8ccf706bf3b166d9300",
+    "drawing.svg": "54121dfcdfeeae37dda81bbb6ef6fc30ea8a8e6d",
+    "labels.json": "9342695a5d6ee4338519e7aa0b7c12b0cd7ec9ca",
+    "map.svg": "5575a557d3b5f99179565e79d339a9ac3aceaf0a"
+   },
+   "coverage": {
+    "G-4": "bend of the north tunnel, both walls follow the floor, clean",
+    "H-4": "north tunnel, both walls closed and even, no drop on the way",
+    "G-5": "tunnel down to the terrace, open from side to side; the side walls are clean",
+    "H-5": "only the east wall of the tunnel at its west edge, clean",
+    "I-4": "tunnel slopes up evenly to the east, no step; the bump north at b1 and the pinch at d2 are in the texture map; clean",
+    "J-4": "the exit is open from wall to wall at x 1318, the walls meet the brick corridor, no line across",
+    "K-4": "short way past the exit fades out, the arrow starts at its end and points at the name; the bend north is left out, as E-02 asks for a short piece only",
+    "G-6": "ledge-t78384 joins both walls and has its shadow on the low tunnel side; the way ends there (meant, see the walk). The two short drops at (858,744) and (858,762) lie on the rock shelf outside the wall, out of reach, so they need no line",
+    "F-7": "terrace wall follows the texture map; the bays are wide enough to keep; clean",
+    "G-7": "terrace and the first dome: outline, paper fill and collar match the height and texture maps; clean",
+    "H-6": "east wall of the tunnel; ledge-t78384 meets it cleanly",
+    "H-7": "east side of the terrace, wall follows the texture map, clean",
+    "I-7": "corner of the terrace wall only, clean",
+    "E-8": "only the outer wall at its east edge, clean",
+    "F-8": "ledge-tfefaf runs from the wall to the pond: 1.4 yalm at the pond, 3 yalms by the wall, steep all along (heights every 4 px), so no gap; its shadow is on the low south side",
+    "E-9": "west bay of the south part, wall at the foot of the steep rock, clean",
+    "F-9": "the second dome sits on its place in the texture map, floor open all round; the pond's edge is one closed line",
+    "G-8": "pond filled green right up to its line, the black hole in it too (W-12), the steps of the bed rightly have no lines",
+    "H-8": "pond, shore matches the texture map; water in the data, so no pit; clean",
+    "G-9": "tongue of floor between the two south arms of the pond is there, as in the texture map; clean",
+    "H-9": "pond's south-east shore and the third dome, both in place; floor open round the dome",
+    "I-8": "ledge-t6fe27 joins the wall and the pond, the mirror of the west one: 1.6 to 3 yalms, steep all along, shadow on the low south side",
+    "I-9": "east bay of the south part, wall at the foot of the steep rock, clean",
+    "E-10": "south-west lobe, wall follows the steep rock's foot, clean",
+    "F-11": "wall down to the south neck, clean",
+    "G-10": "open floor, nothing drawn and nothing missing",
+    "H-10": "open floor and the third dome's arm; the wall at the east edge belongs to I-10",
+    "G-11": "the cave narrows to the south tunnel, open from side to side, clean",
+    "H-11": "east side of the neck, wall follows the texture map, clean",
+    "F-10": "second dome's arm is right; at b2 and b3 wall-6 runs about 14 px behind the foot of a steep rock bank, raised as low",
+    "I-10": "south-east lobe; at a2, a3 and b3 wall-6 has the same bank inside as in F-10, named in that finding",
+    "I-11": "only the wall's bend at the west edge, clean",
+    "G-12": "south tunnel, open from side to side, both walls even, clean",
+    "H-12": "inner side of the bend, clean",
+    "G-13": "outer side of the bend, wall follows the texture map",
+    "H-13": "the tunnel is closed with a wall at x 1040, where the geometry stops and the data has no exit (E-01)"
+   },
+   "summary": "A clean, readable cave: the exit is open, named and has its arrow, the pond, the three domes and the three ledges are in place and match the height and texture maps. One blemish: wall-6 runs a little behind the foot of the rock at two mirrored corners. Whether people start or land on the North Terrace, and with it red arrows or paler lines, stays with the editors, as the handoffs north-part-unreached and no-drop-arrows say."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-10/b2",
+   "box": [
+    724,
+    1266,
+    772,
+    1296
+   ],
+   "ids": [
+    "wall-6"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-6 runs behind the foot of the rock bank",
+   "text": "Between x 728 and 772 wall-6 lies at y 1282 to 1297, but the rock begins at about y 1268: there the height map goes up 1.5 yalms at once (-10.1 to -8.5) and on to -6.6 at the drawn line. So a strip of steep rock up to 14 px wide and 3.5 yalms high shows as floor. That is wider and higher than the bank that W-05 lets go without a line. Right would be wall-6 along the foot of the rock, about (728,1277), (737,1273), (748,1267), (759,1267), (770,1277), then back to its own line; the traced wall-t326d4 shows the foot. No second line. Also in: I-10, H-10, the mirror of it, between x 1086 and 1132, where wall-tc5781 shows the foot.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

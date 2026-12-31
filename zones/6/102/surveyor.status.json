@@ -1,0 +1,148 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (pinnacle 0.997; all floor 0.997); marked not floor, in none of these shares: 63.4 m.u.² of reached floor: pinnacle.ops[1] 44.4 (top of an ice shelf with icicles under the roof, 7 to 8 yalm over the tunnel floor, no way up); pinnacle.ops[2] 19 (top of a small ice shelf with icicles, 5 yalm over the tunnel floor, no way up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "858248b3ab9a5a57af77475e1895ae3b6c817ef0",
+    "frame.json": "3e727ff63c371f7c2b170fd3e6060d169f43968a",
+    "walkable.geojson": "25e114285878376e28eb15ce44a1629fabf274c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wall-lines-missing",
+   "text": "The traced lines are incomplete. All 15 come from the tracer for built walls; the one for natural walls gave none here, whatever its settings. Missing are most of the rim of the ice hall (F-6 to H-8), nearly all of the chasm's rim (C-5 to F-6) and the outer or inner side of the tunnel bends. Draw these from the texturemap and heightmap. The whole map is natural ice and rock, so the lines' built class is wrong for it.",
+   "applies_to": {
+    "box": [
+     97,
+     137,
+     414,
+     368
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chasm",
+   "text": "The black area is no hole in the data and no water: it is the bottom of a chasm in the ice, at 38 to 40 yalm, painted black in the game. The ice hall in front of it lies at about 48 yalm, so there is a drop of about 8 yalm at its south-east end (near 207,190). The data has floor on the bottom and counts it as reached. I saw no way back up, so it looks like a one-way drop; I could not confirm that players can go down in the game.",
+   "applies_to": {
+    "box": [
+     97,
+     145,
+     210,
+     200
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chasm-shelves",
+   "text": "The pale ice on both sides of the chasm (north side 164,152 to 206,182; south side 180,189 to 196,204) is sloping shelves at 47 to 52 yalm, 8 yalm or more over the bottom. The data has patches of floor on them. Barrier-1 of the brief is the face between the north shelf and the bottom: it needs a line.",
+   "applies_to": {
+    "box": [
+     160,
+     150,
+     210,
+     206
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-slivers",
+   "text": "The narrow strips of floor beside the hall and the tunnel are the flatter tops of rock along the wall, not ways of their own.",
+   "applies_to": {
+    "box": [
+     205,
+     200,
+     268,
+     266
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ice-shelves-removed",
+   "text": "Two small ice shelves with icicles hang from the tunnel wall 5 to 8 yalm over the floor, near 371,281 and 360,258. They are pieces P12 and P17 of the brief, called a crossing there. They are no bridge and no way leads up: the trim removes them, and floor-L1 needs nothing for them.",
+   "applies_to": {
+    "box": [
+     357,
+     254,
+     376,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-in-tunnel",
+   "text": "The exit z062 to Uleguerand Range is in the middle of the tunnel (362,298), not at an open end. The tunnel goes on north and east past it for about 80 map units to an open end at 414,237 to 414,260, where the model stops and only sky shows. No exit or passage is given at that end. The trim shows all of it, as the data has floor there. Whether that part is the way past the exit or map of its own is not settled by the data.",
+   "applies_to": {
+    "box": [
+     350,
+     234,
+     414,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "858248b3ab9a5a57af77475e1895ae3b6c817ef0",
+    "frame.json": "3e727ff63c371f7c2b170fd3e6060d169f43968a",
+    "walkable.geojson": "25e114285878376e28eb15ce44a1629fabf274c0"
+   },
+   "outputs": {
+    "trim.json": "f9b13f7de8e6a48d36990b339106c3d7892fcf62"
+   }
+  }
+ ]
+}

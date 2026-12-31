@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "27be920bd3da7057f22c797e84e0cb6888279a40",
+    "edges.geojson": "b1123a8a96aeaed2922e808ac59e9cb61bc5dbcb",
+    "features.geojson": "4fa4aa53d9ce9bbdb7d40fa25618cec6df637d4a",
+    "frame.json": "c2b152d379a56d518bfe394a3067bf9dbc22e776",
+    "trim.json": "d799c32cd5f1c4d70169323e383e2f37a357b0da",
+    "walkable.geojson": "b3fd3057654d1495ef78859af27359099750b918"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: there is no game map, no exit and no passage, and the data names no place here. The names of the areas (North stage and so on) are the cartographer's own, so they are not on the map (N-01, N-02).",
+   "applies_to": {
+    "box": [
+     660,
+     380,
+     1390,
+     1515
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-steps",
+   "text": "The low steps before the four stages have three real edges, 13 px apart. One line stands halfway on each tread, so that the lines are 6 to 7 px apart and read as stairs (F-08). In the game a tread stops one step short, or sticks out one step, at some corners; the lines follow the cartographer's floor there, up to 13 px (1 yalm) off. At the west end of the south steps there is only one tread, so fewer lines.",
+   "applies_to": {
+    "box": [
+     819,
+     947,
+     1229,
+     1357
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "walkway-drop",
+   "text": "No red arrow at the two drops beside the walkway. stops.geojson says way_back false for both, but the flight in the same hall leads back up: the height map has eight steps of about 0.27 yalm, under the 0.5 people can climb (E-09, hall ledge).",
+   "applies_to": {
+    "box": [
+     990,
+     794,
+     1058,
+     896
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "middle-mark",
+   "text": "The dark round mark in the middle of the arena, about 86 px in radius with a ring of 38 px inside, is only painted on the flat floor and has no edge. It is left out, as no game map draws it and nothing is to be invented (T-06). If the editors want it, two thin rings round 1024,1152 would show it.",
+   "applies_to": {
+    "box": [
+     938,
+     1066,
+     1110,
+     1238
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "27be920bd3da7057f22c797e84e0cb6888279a40",
+    "edges.geojson": "b1123a8a96aeaed2922e808ac59e9cb61bc5dbcb",
+    "features.geojson": "4fa4aa53d9ce9bbdb7d40fa25618cec6df637d4a",
+    "frame.json": "c2b152d379a56d518bfe394a3067bf9dbc22e776",
+    "trim.json": "d799c32cd5f1c4d70169323e383e2f37a357b0da",
+    "walkable.geojson": "b3fd3057654d1495ef78859af27359099750b918"
+   },
+   "outputs": {
+    "decor.svg": "333458140ef35e5a8256264d94f9b85497ead136",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

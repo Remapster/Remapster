@@ -1,0 +1,82 @@
+{
+  "format": "remapster-ornaments/1",
+  "zone": 170,
+  "map": null,
+  "map_id": 102,
+  "projection": {
+    "scale": 7,
+    "off_x": 244,
+    "off_y": -714
+  },
+  "theme": "default",
+  "generator": {
+    "tool": "tools/mapgen (build step 4)",
+    "version": "4",
+    "rules": "docs/ornaments/ornament-rules.yaml",
+    "client": "2026-11-27",
+    "date": "2026-12-31",
+    "orphans": []
+  },
+  "generated": [
+    {
+      "id": "exit.zone_line:z4q2",
+      "type": "exit",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.zone_line",
+        "key": "rid:z4q2>z4p7",
+        "confidence": "high"
+      },
+      "anchor": {
+        "world": {
+          "x": 409.77,
+          "y": 419.94,
+          "z": 0.7
+        }
+      },
+      "link": {
+        "zone": 169
+      },
+      "label": {
+        "text": {
+          "key": "zone.name",
+          "args": {
+            "zone": 169
+          }
+        },
+        "offset": [
+          48.0,
+          0.0
+        ],
+        "align": "left",
+        "valign": "middle",
+        "wrap": 80.0
+      },
+      "arrow": {
+        "angle": 0.0,
+        "length": 21.0,
+        "gap": 23.0
+      },
+      "style": "label.exit"
+    },
+    {
+      "id": "exit.passage_stub:z4q2",
+      "type": "passage_stub",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.passage_stub",
+        "key": "rid:z4q2"
+      },
+      "anchor": {
+        "world": {
+          "x": 409.77,
+          "y": 419.94,
+          "z": 0.7
+        }
+      },
+      "angle": 0.0
+    }
+  ],
+  "manual": [],
+  "overrides": {}
+}

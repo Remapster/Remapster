@@ -1,0 +1,21 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the whole battlefield: one floor in the open, with its ways in to the north and south",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the cave roof and the upper rock walls over the floor"
+    }
+   ]
+  }
+ ]
+}

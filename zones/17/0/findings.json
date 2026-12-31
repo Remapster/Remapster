@@ -1,0 +1,118 @@
+{
+ "format": "remapster-findings/2",
+ "map": "17/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:57Z",
+   "reviewed": {
+    "decor.svg": "c8b0e5d43ae005f7cce3626d3b02f360a0bb3c0b",
+    "drawing.svg": "2598bd77f688c00c6bf50d08e5a7d9fa401917af",
+    "labels.json": "f4de7d9506fb1a890dca54e8db6746005c517c7e",
+    "map.svg": "f6c586e6497ca974d570ca9e439b9dfee81e4fca"
+   },
+   "coverage": {
+    "H-5": "floor-4 fades out like an exit, but the way is a dead end to y 464: raised",
+    "G-6": "north end wall, pillar and rim join; platform side without a line is right by W-05",
+    "H-6": "door as wide as in the data, stairs right; the landing behind the door is narrower than its floor: raised with H-5",
+    "F-7": "bare paper, only the rim's westernmost point touches it",
+    "G-7": "rim closed and uneven, natural floor, clean",
+    "H-7": "four stair lines reach both cheeks, waist open, clean",
+    "I-6": "end wall meets pillar and rim, clean",
+    "I-7": "rim closed and uneven, clean",
+    "J-7": "bare paper beside the rim, nothing missing",
+    "H-8": "waist open from north to south, both rims whole",
+    "I-8": "rim of the waist, clean",
+    "G-8": "rim of the waist, clean",
+    "G-9": "rim closed and uneven, clean",
+    "H-9": "stairs of the south platform reach both cheeks, clean",
+    "I-9": "rim closed and uneven, clean",
+    "J-9": "bare paper beside the rim, nothing missing",
+    "I-10": "end wall meets pillar and rim, clean",
+    "J-10": "bare paper beside the rim, nothing missing",
+    "G-10": "end wall, pillar and rim join, clean",
+    "H-10": "exit open between the pillars, as wide as the way",
+    "H-11": "way past the exit fades, arrow starts at its end, clean"
+   },
+   "summary": "The arena, its rim, the two platforms, the pillars and the south exit are right and easy to read. One thing misleads: the way behind the north door fades out like a second exit, though the data has none there."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T22:00Z",
+   "reviewed": {
+    "decor.svg": "c8b0e5d43ae005f7cce3626d3b02f360a0bb3c0b",
+    "drawing.svg": "36665461e3dc4a0edb01ee4f19a17423e871b542",
+    "labels.json": "f4de7d9506fb1a890dca54e8db6746005c517c7e",
+    "map.svg": "2da80d7c9e8bddf1f75485912d44af782d40081d"
+   },
+   "coverage": {
+    "H-4": "the way ends at y 464 with a wall across, corners joined",
+    "H-5": "both sides solid and straight, landing as wide as its floor, no fade any more",
+    "I-5": "east corner of the landing joins, clean",
+    "G-5": "west corner of the landing joins, clean",
+    "G-6": "landing wall and end wall both end in the pillar, no gap",
+    "H-6": "door open x 988 to 1060 between full-width wall ends, landing behind it whole",
+    "F-7": "bare paper, as before",
+    "G-7": "rim as before, clean",
+    "I-6": "landing wall and end wall both end in the pillar, no gap",
+    "H-7": "stairs as before, clean",
+    "I-7": "rim as before, clean",
+    "J-7": "bare paper beside the rim, as before"
+   },
+   "summary": "The way behind the north door is now a plain dead end with a wall across it, so only the south exit reads as an exit. The rest of the map is as before and clean."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-5/c3",
+   "box": [
+    988,
+    464,
+    1060,
+    733
+   ],
+   "ids": [
+    "floor-4"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The north way fades out like an exit, but it is a dead end",
+   "text": "floor-4 lies on context, so the way behind the north door _0h0 fades out at about y 640, just like the south exit, but has no name. A player would take it for a second exit. The data has no exit or passage there. walkable.geojson and reachable.geojson have the way as floor of this map: it runs on straight, x 1002 to 1046, to y 464, where the ground ends (the height and texture maps show the same). By E-01 a wall line closes a way where the ground ends without an exit or passage, and by F-02 floor people can walk on shows. Right: draw it as laid floor of this map (floor-L0) with built walls on both sides, down its whole length to y 464, and a wall line across that end. The door stays open, as wide as now (x 988 to 1060). Behind it the landing, y 688 to 733, is wider than drawn: the walkable floor there runs from about x 958 to 1090. Whether players ever pass the door stays the open question to the editor in the handoff north-door; if the answer is no, a wall line at the door replaces all of this. Also in: H-6, and H-4 where the way goes on.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The north way is now laid floor of this map on floor-L0, x 1002 to 1046, down its whole length to y 464, with built walls on both sides and a wall across the end. The landing behind the door is as wide as its walkable floor, x 957 to 1091. The door is open as before, x 988 to 1060. The question to the editor stays in the handoff north-door.",
+     "changed": [
+      "floor-4",
+      "wall-t7b847"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-4 is laid floor on floor-L0 down to y 464, with solid walls on both sides and across the end. The landing is x 957 to 1091, the door open from x 988 to 1060, and nothing fades there any more."
+    }
+   ]
+  }
+ ]
+}

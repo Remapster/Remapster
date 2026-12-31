@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8a6a03f2d84274a31a684027f54913d55a4d33de",
+    "edges.geojson": "1c72f77702d274533d8670fd709ad40488ee5945",
+    "features.geojson": "015b89c00bdef6633458ccd2ac69d02b3b36ae21",
+    "frame.json": "b1ea6ec741c20f5657c7bb11cb29c203678959dc",
+    "trim.json": "21d7fd6b1e9373fde565a849bbaee0c8a1529820",
+    "walkable.geojson": "c9edbca90f6c41da39fb5864614ee802c270a439"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg has no shapes and labels.json no labels, on purpose. The map has no game map, no water, no exits and no names in the data, and the battlefield page wants nothing invented round a single arena. The rock pillars, the two lamp columns and the raised edge are already in the floorplan. The cloths, sacks and logs hang or lean over the floor and are left out.",
+   "applies_to": {
+    "box": [
+     510,
+     380,
+     1540,
+     1670
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrow-at-stage",
+   "text": "No red arrow at ledge-1. It is about 0.7 yalm high, stops.geojson has no drop there, and in the 3D pictures the ground runs on up to the raised floor behind the pillars at both ends, under the logs. reachable.geojson calls the raised floor out of reach, and nobody has tried the way in the game. If it is closed there, the arrow is still open to question.",
+   "applies_to": {
+    "box": [
+     743,
+     419,
+     1011,
+     660
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8a6a03f2d84274a31a684027f54913d55a4d33de",
+    "edges.geojson": "1c72f77702d274533d8670fd709ad40488ee5945",
+    "features.geojson": "015b89c00bdef6633458ccd2ac69d02b3b36ae21",
+    "frame.json": "b1ea6ec741c20f5657c7bb11cb29c203678959dc",
+    "trim.json": "21d7fd6b1e9373fde565a849bbaee0c8a1529820",
+    "walkable.geojson": "c9edbca90f6c41da39fb5864614ee802c270a439"
+   },
+   "outputs": {
+    "decor.svg": "6f02e0fab07c65bb5c27e478c7e1ade31f06a3f2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

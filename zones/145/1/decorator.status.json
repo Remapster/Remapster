@@ -74,11 +74,46 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "68cee9e07a127223489d894f3d4234b490acee0a",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "3c2c2f857ddb4ba4c286804f46a6d224cef1ec53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "669d6188667a1c9b67688e3c68d893176fa8fb37",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "3c2c2f857ddb4ba4c286804f46a6d224cef1ec53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "gate-huts-open",
    "applies_to": {
     "box": [
      900,
@@ -87,6 +122,7 @@
      1514
     ]
    },
+   "id": "gate-huts-open",
    "text": "The two domed huts at the ways south, here and at (1190,1494), are landmark lines, open at their two doorways, with no fill: the way runs through. The game map draws them closed; the doorways are from the height map and the 3D view (F004).",
    "for": [
     "reviewer"
@@ -96,7 +132,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "den-pool-west-not-on-game-map",
    "applies_to": {
     "box": [
      674,
@@ -105,52 +140,16 @@
      1513
     ]
    },
-   "text": "The game map does not colour this pool. The data has water here, of the same shape and depth as the east pool, which it does colour, and the floorplan leaves the floor open for it. So both are ponds with the thin edge of S-04.",
+   "id": "den-pool-west-not-on-game-map",
+   "text": "The game map does not colour this pool. The floor data has deep water here, as in the east pool, which the game map does colour. So both are ponds with one fill (W-12, L-01). Their edges are the floorplan's, wall-22 and wall-23; the thin edges of S-04 that I drew before are gone, or there would be two.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "central-pit-no-water",
-   "applies_to": {
-    "box": [
-     902,
-     1288,
-     952,
-     1343
-    ]
-   },
-   "text": "The pond that lay on the central pit is gone: compose fills the pit brown (W-11, W-12). The rock beside it has no fill of its own now: the floor is cut out there and the paper shows (L-01).",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "waded-channels-plain",
-   "applies_to": {
-    "box": [
-     796,
-     540,
-     1022,
-     868
-    ]
-   },
-   "text": "The dark channels in the three north camps, the one under the stone bridge and the small puddles are left without water: people wade them, the floorplan has floor there and the game map shows plain ground.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "palms-added",
    "applies_to": {
     "box": [
      976,
@@ -159,6 +158,7 @@
      1814
     ]
    },
+   "id": "palms-added",
    "text": "The three palms are not on the game map. Palms grow in these camps in the game, seen in 3D (L-09 allows them then). They stand for the many there; their spots are near real ones, not exact.",
    "for": [
     "reviewer"
@@ -168,7 +168,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-way-arrows",
    "applies_to": {
     "box": [
      880,
@@ -177,6 +176,7 @@
      1320
     ]
    },
+   "id": "one-way-arrows",
    "text": "Two arrows on this ledge, one for each side of its corner, west and south; one on the ledge in the east camp, at (1254,1447). The first is turned to 145 and the east one to 42 degrees instead of square to the edge, so that the heads keep clear of the walls, the bridge and the tower hut.",
    "for": [
     "reviewer"
@@ -184,6 +184,60 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "central-pond",
+   "text": "This hollow holds water, so it is a pond and no pit (hollows-with-water, W-12). It is filled with the pond colour, rm-f-pond, up to wall-10, which is its edge, so it has no thin edge of its own. The game map and the 3D view show no water here. This takes back central-pit-no-water, my older note about a dry pit. The rock beside it, south-west, stays bare paper.",
+   "applies_to": {
+    "box": [
+     902,
+     1288,
+     952,
+     1343
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-ledges-no-arrow",
+   "text": "The two short ledges in the tunnels, here and at (974,998), have no red arrow: people walk up beside each at its open end (tunnel-hollow-ledges), so they are no one-way drops.",
+   "applies_to": {
+    "box": [
+     1090,
+     911,
+     1122,
+     933
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "channels-pond",
+   "text": "The four sunken channels, three in the north camps and the one under the stone bridge at (849,1280), are filled with the pond colour, rm-f-pond, up to the floorplan's shores and the cave walls (F006, W-12). They have no edge of their own from me: the shores are the floorplan's, light on purpose. The game map shows plain ground there. The small puddles stay plain floor. This takes back waded-channels-plain, my older note. For the editor: whether people can wade through is not proved.",
+   "applies_to": {
+    "box": [
+     796,
+     538,
+     1020,
+     868
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -253,6 +307,40 @@
    "outputs": {
     "decor.svg": "a5be7f46e3cfe7faaf3864dac61acb6728dffeed",
     "labels.json": "6a364f22c094b866951d9586029c57d016c8fd2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "68cee9e07a127223489d894f3d4234b490acee0a",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "3c2c2f857ddb4ba4c286804f46a6d224cef1ec53"
+   },
+   "outputs": {
+    "decor.svg": "4b32ea39ba424a89d25d3f7fde7cd9b0eb3063ac",
+    "labels.json": "a084bc7d48ac9f3fd96074d86dda40f1835cb1c6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "669d6188667a1c9b67688e3c68d893176fa8fb37",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "3c2c2f857ddb4ba4c286804f46a6d224cef1ec53"
+   },
+   "outputs": {
+    "decor.svg": "2ef330c74cf891079983a6766fb9a37154ad61d1",
+    "labels.json": "a084bc7d48ac9f3fd96074d86dda40f1835cb1c6"
    }
   }
  ]
