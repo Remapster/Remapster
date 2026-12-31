@@ -1,0 +1,212 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0d50310cd2c6cf9657ba42976c3fbddf1f77a9e3",
+    "features.geojson": "6fe8e1deb291a8f669912dc1e8ace03ce9194480",
+    "frame.json": "b7dbb003181da9e0151c2000065afee799c38ad4",
+    "trim.json": "7d59ccde41c4dd089c71011caf8d8575f5b74f21",
+    "walkable.geojson": "2368205ea9e1583a1dd0e7cd30535e06c79c6305"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "text": "The map has no zone line and no passage people walk through. People only arrive, from map 37/127, by the teleporter in the east teleporter hall. So the outer wall is closed all round, there is nothing in context, and svgq reach calls the whole floor one island.",
+   "applies_to": {
+    "box": [
+     512,
+     656,
+     1536,
+     1392
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-gates",
+   "text": "Two gateways between the north halls and the central chambers, at (896,912) and (1152,912), are filled by a door leaf in the 3D view, from both sides, and the data has no door there. By E-01 each is a wall line. Nothing is cut off: every hall is reached another way. If they open in the game, take that line out.",
+   "applies_to": {
+    "box": [
+     866,
+     900,
+     1182,
+     930
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gate-width",
+   "text": "The openings at the gateways are 20 px wide, the clear width of the arch in the 3D view. The box of door _11m is 37 px wide because its leaf runs into the frame, so svgq doors calls it narrow. It is right.",
+   "applies_to": {
+    "box": [
+     1130,
+     1160,
+     1174,
+     1176
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-j1c",
+   "text": "_j1c has no height and lies in the middle of the east ring, with the event area e11m round it. I take it for the teleporter, not a door in a wall, so it has no line.",
+   "applies_to": {
+    "box": [
+     1140,
+     1308,
+     1164,
+     1336
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "teleporter-shaft",
+   "text": "The dark shaft round each teleporter ring is marked as a pit (W-12). The data has a flat floor in it, at 140 yalms in the west and 156 in the east, with nothing drawn at that height, and no way on from there was found. The data does not say what happens to someone who falls in. If people can drop in and go on, it should be a hole (data-hole) instead.",
+   "applies_to": {
+    "box": [
+     846,
+     1268,
+     1202,
+     1370
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "teleporter-ring",
+   "text": "The way onto each ring, and the disc inside the ring, are floor in the data but nothing is drawn there in the game: the pictures show the shaft. They are drawn as an upper-level bridge and disc. What one sees is a ring, outer radius 25 px and inner about 19, round (896,1322) and (1152,1322), held by three arms with upright fins at north-west, north-east and south, and two rails from y 1229. The ring is a landmark for the decorator; the inner circle is not in the drawing.",
+   "applies_to": {
+    "box": [
+     866,
+     1225,
+     1182,
+     1360
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-teleporter-reach",
+   "text": "reachable.geojson leaves out the outer floor of the west teleporter hall and has the same floor in the east, reached by a drop. Both halls have the same shape and the west gateway is open, so both are drawn alike, with full lines.",
+   "applies_to": {
+    "box": [
+     820,
+     1255,
+     972,
+     1390
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "blind-arches",
+   "text": "The shallow bays with a blind arch along the corridors, up to 8 px deep, and the wavy bulges of 3 px in the corner halls are left out on purpose (W-07). The four dark niches beside the central chambers have no floor data and are left out too.",
+   "applies_to": {
+    "box": [
+     512,
+     656,
+     1536,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramps",
+   "text": "The ways down from the corner halls to the cross halls (6 yalms), and the short ones inside the corner halls (2 yalms), are smooth ramps without steps: no stairs.",
+   "applies_to": {
+    "box": [
+     512,
+     700,
+     1536,
+     1020
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0d50310cd2c6cf9657ba42976c3fbddf1f77a9e3",
+    "features.geojson": "6fe8e1deb291a8f669912dc1e8ace03ce9194480",
+    "frame.json": "b7dbb003181da9e0151c2000065afee799c38ad4",
+    "trim.json": "7d59ccde41c4dd089c71011caf8d8575f5b74f21",
+    "walkable.geojson": "2368205ea9e1583a1dd0e7cd30535e06c79c6305"
+   },
+   "outputs": {
+    "drawing.svg": "dcd9293b8cd91407210f973f8a5bd9c60c67bd2e"
+   }
+  }
+ ]
+}
