@@ -57,6 +57,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "cb937758c74b7e8d5652eb55a19b0ff04f48ae1c",
+    "drawing.svg": "8f5bdb9e66f7533276acf683d7abc686e07a9353",
+    "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -146,7 +165,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-way-h8",
    "applies_to": {
     "box": [
      1068,
@@ -155,13 +173,27 @@
      1066
     ]
    },
-   "text": "passage-mouth-arrows names three arrows; the fourth, one-way-h8 at (1083, 1055) pointing east, is mine, by E-09. The cartographer drew ledge-6 there, and stops.geojson has the same drop as at the other three (1.9 yalm, down to the east). It differs in one point: there the simulated walker finds some way back up (way_back true), however long. Nobody tried this step in the game. If the editors want only their three, take out this one shape.",
+   "id": "one-way-h8",
+   "text": "passage-mouth-arrows names three arrows; the fourth, one-way-h8 at (1083, 1055) pointing east, is mine, by E-09. The cartographer drew ledge-6 there, and stops.geojson has the same drop as at the other three (1.9 yalm, down to the east). The simulated walker finds some way back up there (way_back true), but E-09 gives a one-way drop in a tunnel its arrow also where another way leads back round. Nobody tried this step in the game.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-out-arrows",
+   "applies_to": {
+    "feature": "one-way-f9"
+   },
+   "text": "way-to-map-3-arrow and way-to-map-2-arrow are both drawn, in the size and turn they ask for, but moved a little. At the exact spots the red of one touched the west wall of the way and the tip of the other touched the fading east wall, and both remarks say that it touches neither. one-way-f9 stands at (827, 1127) in place of (825, 1126), one-way-j8 at (1282, 993) in place of (1285, 992). No ledge lies under either on purpose: it stands on map 3 and on map 2.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -214,6 +246,24 @@
    },
    "outputs": {
     "decor.svg": "3168928e87c6aa37062d86d16de9575260fbff56",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "cb937758c74b7e8d5652eb55a19b0ff04f48ae1c",
+    "drawing.svg": "8f5bdb9e66f7533276acf683d7abc686e07a9353",
+    "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   },
+   "outputs": {
+    "decor.svg": "b35282322cd438e62c837a5556d646c012fc33bc",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
