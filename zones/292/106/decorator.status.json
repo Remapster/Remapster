@@ -1,0 +1,146 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "52574b235ef2e65adb90dd989cd7728f6b0abe14",
+    "edges.geojson": "6e5d7023228b1bbae93a182a05a804c764f3de15",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "42fee5de92104e5973ede034ccb85dcb7437841a",
+    "trim.json": "2fc1dc988cc4b728759610bb38389c17a038e220",
+    "walkable.geojson": "db1193f5d96e4fc81811bd9931e727ad6133fdfc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "There are no labels on purpose: the map has no exit, no game map and no named place in the data (N-01, T-06). The title comes from compose.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo-woods",
+   "text": "With no game map, the bamboo comes from the 3D data (M-03): a dense wood covers the mound and stands all round the rim. Only its inner belt, about 130 px wide, is drawn; in the game it goes on outward. It explains why people cannot walk on there (L-03). If T-06 is read more strictly, take out wood.rim alone.",
+   "applies_to": {
+    "box": [
+     350,
+     370,
+     1720,
+     1684
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-gate-place",
+   "text": "The gate at the west rim stands about 17 px east of its place in the data (x 501), so that the upright stencil clears the rim. No way leads through it: the rim is closed.",
+   "applies_to": {
+    "box": [
+     490,
+     995,
+     548,
+     1045
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "mound-gates",
+   "text": "Five gates climb the mound and three stand on its top, as in the data. The five are at 0.6 of the size, as they stand about 40 px apart; the lowest are moved east by up to 7 px, clear of the mound's line. Nobody gets up there.",
+   "applies_to": {
+    "box": [
+     810,
+     930,
+     1128,
+     1096
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "outer-gates-left-out",
+   "text": "The six gates and the second carved stone west of the rim are left out: they are out of reach, and a row of gates there would look like a way in (T-06).",
+   "applies_to": {
+    "box": [
+     96,
+     930,
+     440,
+     1060
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "leaning-stone-upright",
+   "text": "The carved leaning stone is drawn upright, as seen from the south, not as its plan. It is about as tall as in the game and reaches some 10 px past its plan to the east.",
+   "applies_to": {
+    "box": [
+     1300,
+     905,
+     1350,
+     974
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "52574b235ef2e65adb90dd989cd7728f6b0abe14",
+    "edges.geojson": "6e5d7023228b1bbae93a182a05a804c764f3de15",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "42fee5de92104e5973ede034ccb85dcb7437841a",
+    "trim.json": "2fc1dc988cc4b728759610bb38389c17a038e220",
+    "walkable.geojson": "db1193f5d96e4fc81811bd9931e727ad6133fdfc"
+   },
+   "outputs": {
+    "decor.svg": "74500021b86e6bd85c5972ead012e17b00cd3722",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
