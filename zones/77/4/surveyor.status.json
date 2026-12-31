@@ -1,0 +1,178 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (halls 1.000; all floor 0.999); marked not floor, in none of these shares: 3093.7 m.u.² of reached floor: halls.ops[1] 3093.7 (cornices round the walls at 9 and 15 yalm, tops of the 6.6 yalm partitions and door frames at 4: ornament, no stairs or ramp leads up; all real floor lies between -0.2 and 1.5); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8ebc0535952cf0401b9a3a60b1749b2554fd9357",
+    "frame.json": "bbe94a99f931bb55829582581bf65d629af02b08",
+    "walkable.geojson": "34fbe755791d884737dc4116698e3b87b25ad832"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "false-passages",
+   "text": "No way leads between the halls G-4 and G-5 at px (904,624), nor between G-11 and G-12 at px (904,1424). The floor data runs through there, but seen from inside a solid wall with a pillar stands on both sides, and there is no door frame. Close the walls of both halls there.",
+   "applies_to": {
+    "box": [
+     223,
+     152,
+     229,
+     160
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "false-passage-south",
+   "text": "The second place of false-passages: solid wall between the halls G-11 and G-12.",
+   "applies_to": {
+    "box": [
+     223,
+     352,
+     229,
+     360
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "blind-slabs",
+   "text": "Small slabs of floor, about 4 by 2 yalm, stick out behind the solid walls of the halls, where another layout of the tower would have a door. Nobody gets there: draw the hall's wall straight across and leave them out. Middles in px: (664,704), (904,464), (904,784), (1064,784), (1224,944), (1144,1024), (1304,1024), (1464,1024), (1224,1104), (664,1344), (904,1264), (1064,1264), (904,1584). Those at (1224,944), (664,1344) and (1064,1264) were not looked at from inside; they lack a door frame like the others.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-without-data",
+   "text": "The doorway between the halls F-5/F-6 and G-5/G-6 at px (824,704) has a closed door in the 3D scene, but it is the only one of the 11 such doors that is not in the list of doors in brief.md, and the floor data has a thin gap at it. It may be a door that never opens. The trim shows its floor. Unsure: open like the others, or a wall line at the door.",
+   "applies_to": {
+    "box": [
+     204,
+     173,
+     208,
+     179
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "doorways",
+   "text": "27 doorways have a door frame, 4 yalm wide, and are the only ways between halls and corridors. Ten have the doors of brief.md, one is door-without-data, and the other 16 stand open. The frames' tops at 4 yalm are cut away.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions",
+   "text": "Six halls (F-5/F-6, H-5/H-6, I-6/J-7, I-9/J-9, F-10/F-11, H-10/H-11) have real, visible partitions about 6.6 yalm high between their pillars. Nobody walks through them. The trim cuts them at 3 yalm, and its picture does not show them from above: go by the wall lines, which have them, and by barriers.geojson. Keep those lines, though the floor picture looks open there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The trim cuts pillars open at 3 yalm, so they show only as rings or round bases, and most have no wall line. Great hall: one round pillar in the middle, px (744,1024), which has a line, and four low three-cornered bases with three pillars each, about px (696,984), (792,984), (696,1064), (792,1064). The bases are low steps on the floor. The other halls have free pillars at the corners of their middle square, 9 yalm from the hall's middle, but three halls have none: G-5/G-6 about px (904,704), G-10/G-11 about px (904,1344), and H-8, which has round-base instead. In the halls with partitions more pillars stand along these.",
+   "applies_to": {
+    "box": [
+     148,
+     217,
+     225,
+     295
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "round-base",
+   "text": "In the middle of the hall H-8, px (1064,1024), stands a round base about 8 yalm across, up to 1.4 yalm high, with a thick pillar on it and three slim supports round it, all up to the ceiling. It has no wall line. The base stays in the trim, the pillar is cut at about 3 yalm.",
+   "applies_to": {
+    "box": [
+     260,
+     250,
+     272,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cornices-removed",
+   "text": "Level 1 and level 2 of brief.md are no floor. The pieces at 9 and 15 yalm are cornices round the walls, those at 6.7 the tops of the partitions, those at 4.1 the top of a door frame. No stairs or ramp leads up. brief.md says of many that they cross the floor: they do not, so draw no bars for them, and nothing in walls-hidden. The trim removes them with the ceilings and marks them as not floor. The cover then counts them as unreached floor (2988 square yalms): that is no other floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-game-map",
+   "text": "This map has no game map, so no shape of one is removed. It has no exits in the data either.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8ebc0535952cf0401b9a3a60b1749b2554fd9357",
+    "frame.json": "bbe94a99f931bb55829582581bf65d629af02b08",
+    "walkable.geojson": "34fbe755791d884737dc4116698e3b87b25ad832"
+   },
+   "outputs": {
+    "trim.json": "05fca24c088eb48e70ed0783f2409f84f0b9eef3"
+   }
+  }
+ ]
+}

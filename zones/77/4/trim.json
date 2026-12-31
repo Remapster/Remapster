@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the one storey of halls and corridors, all at height 0",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, upper walls and door lintels over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      140,
+      110,
+      372,
+      402
+     ],
+     "h": [
+      3,
+      17
+     ],
+     "why": "cornices round the walls at 9 and 15 yalm, tops of the 6.6 yalm partitions and door frames at 4: ornament, no stairs or ramp leads up; all real floor lies between -0.2 and 1.5"
+    }
+   ]
+  }
+ ]
+}
