@@ -1,0 +1,19 @@
+{
+ "format": "remapster-zone/1",
+ "zone": 36,
+ "name": "Empyreal Paradox",
+ "type": "battlefield",
+ "look": "dungeon",
+ "wade": false,
+ "maps": [
+  {"id": 0, "level": 0, "level_by_hand": true, "visual_id": 1, "name": "Entrance", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 13, "off_x": 1148, "off_y": 1156}},
+  {"id": 101, "level": 0, "level_by_hand": true, "visual_id": 2, "name": "Arena", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 20, "off_x": 1824, "off_y": -2336}},
+  {"id": 102, "name": "Arena 2", "remapster": null, "image": null, "linked_by": null, "same_as": "36/101", "frame": {"scale": 20, "off_x": -2336, "off_y": 1824}},
+  {"id": 103, "name": "Arena 3", "remapster": null, "image": null, "linked_by": null, "same_as": "36/101", "frame": {"scale": 20, "off_x": -2336, "off_y": -2336}}
+ ],
+ "decks": [
+  {"map": 101, "x": [276.0, 764.0], "n": [276.0, 764.0], "h": [null, null]},
+  {"map": 102, "x": [-764.0, -276.0], "n": [-764.0, -276.0], "h": [null, null]},
+  {"map": 103, "x": [-764.0, -276.0], "n": [276.0, 764.0], "h": [null, null]}
+ ]
+}
