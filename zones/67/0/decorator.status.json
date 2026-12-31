@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "80e453e9fdfacf95949fbb8c4531b3b67f63131d",
+    "edges.geojson": "0ba95bef129f67bbbc852a867a70485e6c9f09f2",
+    "features.geojson": "922fbe354325297559d37e0a557dabce2823969a",
+    "frame.json": "0356d1e80637b1e0ff8de7566f2d31b15566f730",
+    "trim.json": "f01e03d3f9a517786d56a972133f8d98353f3b63",
+    "walkable.geojson": "033dca2fd587476068bbb375331d0dc22afa3c78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg has no shapes, on purpose. The data shows no water and no stairs, and there is no game map whose landmarks could be followed. A single arena shows only the scenery the game map draws (battlefield page), and a dungeon has no trees (L-09).",
+   "applies_to": {
+    "box": [
+     690,
+     420,
+     1364,
+     1630
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-posts",
+   "text": "The 3D pictures show carved posts with jade tops, hanging banners, bushes and a dark ring of soil in the arena. They are left out: no game map draws them, nobody reaches the arena in the data, and its north-east quarter is missing. For the editor: should the posts be small circles once the arena's shape is decided?",
+   "applies_to": {
+    "box": [
+     1000,
+     1268,
+     1184,
+     1452
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ledges-no-arrow",
+   "text": "No red arrow at the three ledges: each is a grassy bank with a slope round its end in the same hall, so people get back up (E-09). stops.geojson lists no drop.",
+   "applies_to": {
+    "box": [
+     690,
+     596,
+     1044,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "80e453e9fdfacf95949fbb8c4531b3b67f63131d",
+    "edges.geojson": "0ba95bef129f67bbbc852a867a70485e6c9f09f2",
+    "features.geojson": "922fbe354325297559d37e0a557dabce2823969a",
+    "frame.json": "0356d1e80637b1e0ff8de7566f2d31b15566f730",
+    "trim.json": "f01e03d3f9a517786d56a972133f8d98353f3b63",
+    "walkable.geojson": "033dca2fd587476068bbb375331d0dc22afa3c78"
+   },
+   "outputs": {
+    "decor.svg": "56818187c1d3f920f7a5d55bab24d34ddddffa89",
+    "labels.json": "8cfd5f3ffdbd99b7939a1912ad8241ca49390382"
+   }
+  }
+ ]
+}
