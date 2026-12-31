@@ -65,6 +65,35 @@
     "I-11": "south pier from the outer wall to the shaft is missing here too, part of the finding at G-10; the rest clean"
    },
    "summary": "The halls, chambers, gateways, ramps and ledges are right and easy to read, and west and east mirror each other. One fault: in both teleporter halls the floor round the shaft is drawn as an open walk all the way round, while five piers cut it into separate parts."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T19:54Z",
+   "reviewed": {
+    "decor.svg": "7771c52e614eb4516b673a31f14f737c63bc198b",
+    "drawing.svg": "0219e82786a2f7da1714f3d016c80405bebb9821",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "97df1397fb66c71f0c7ba7ec8a11565feb0edb36"
+   },
+   "coverage": {
+    "F-10": "tip of the west cut-off part, pale line, right",
+    "G-10": "four of the five piers drawn on the gaps of the heights, lines join the shaft's edge; cut-off parts pale by F-03",
+    "G-11": "south pier and the two southern parts right, pale lines meet the pit's edge",
+    "H-10": "the tips of the two cut-off parts, both pale, right",
+    "I-10": "same piers and pale parts as in the west hall, joins clean; door _j1c is the teleporter in the ring",
+    "I-11": "south pier and southern parts right, the marker at 1139,1383 is on floor-56",
+    "G-9": "gateway at 1168 still open 20 px after wall-tbb809 was split, clean",
+    "I-9": "gateway at 1168 (door _11m) still open 20 px, the arch's clear width, right",
+    "J-9": "unchanged, clean",
+    "J-10": "tip of the east cut-off part, pale line, right",
+    "E-9": "unchanged, gateway open, clean",
+    "F-9": "unchanged, clean",
+    "E-10": "unchanged, south chamber closed, clean",
+    "K-9": "unchanged, gateway open, clean",
+    "K-10": "unchanged, south chamber closed, clean"
+   },
+   "summary": "The five piers round each teleporter shaft are drawn now, on the gaps the height map shows and alike in both halls. The four parts of floor behind them have paler lines and read as out of reach. Nothing else changed, and nothing new is wrong."
   }
  ],
  "findings": [
@@ -88,7 +117,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The five piers across the floor round each teleporter shaft are missing",
@@ -131,6 +160,13 @@
       "wall-118",
       "wall-119"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five piers stand in both halls, 10 px wide, from the outer wall to the shaft's edge, without floor between their lines; they lie on the gaps of height:halls and line up with the ring's arms. The cut-off parts are paler by F-03, and the handoff west-teleporter-reach says why."
     }
    ]
   }

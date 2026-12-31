@@ -1,11 +1,11 @@
-# Review r0, map 37/122 (Temenos)
+# Review r1, map 37/122 (Temenos)
 
-All 49 cells looked at. One finding (medium, cartographer): the piers round both teleporter shafts are missing.
+r0 looked at all 49 cells and raised F001, the missing piers round both teleporter shafts. r1 looked at the 15 cells near the change: F001 is fixed, nothing new. The routes by the teleporter halls were walked again, the others are those of r0.
 
 ## Routes
 
 - East teleporter ring (arrival) to the east central chamber, by I-10, I-9: clear. The gateway at (1152,1168) is door _11m and is open on the map.
-- Round the shaft in the east teleporter hall, I-10, I-11: looks open all round, but five piers cut it. Raised.
+- Round the shaft in the east teleporter hall, I-10, I-11: the way ends at the first pier on both sides, and the pale parts behind read as out of reach. F001 fixed.
 - East central chamber to its inner chamber, I-8, H-8: clear, a dead end with a closed wall.
 - East central chamber to the north hall, I-7: closed by wall-14. The 3D view shows a solid leaf from both sides. Right.
 - East central chamber to the east hall and the south chamber, J-8, K-8, K-9, K-10: clear.
@@ -13,7 +13,7 @@ All 49 cells looked at. One finding (medium, cartographer): the piers round both
 - North-east corner hall to the north halls and the north-west corner hall, J-6, I-6, H-6, G-6, F-6, E-6: clear.
 - North-west corner hall to the west hall and its south chamber, E-7, E-8, E-9, E-10: clear.
 - West hall to the west central chamber and its inner chamber, F-8, G-8, H-8: clear. wall-13 to the north hall is a shut gate, seen from both sides.
-- West central chamber to the west teleporter hall, G-9, G-10, G-11: clear to the ring; the same five piers are missing.
+- West central chamber to the west teleporter hall, G-9, G-10, G-11: clear to the ring; the same piers and pale parts as in the east. F001 fixed.
 
 ## Checks
 
@@ -27,4 +27,4 @@ All 49 cells looked at. One finding (medium, cartographer): the piers round both
 
 - Whether the two shut gates at (896,912) and (1152,912) open during the event. The data has no door there. For the editors.
 - What happens to somebody who falls into a shaft: pit or hole. For the editors.
-- Whether people ever stand on the four parts of floor behind the piers. The simulated walker gets there in the east only, by the shaft's floor.
+- Whether people ever stand on the four parts of floor behind the piers. The simulated walker gets there in the east only, by the shaft's floor. If they do, those lines should be full (F-03). For the editors.
