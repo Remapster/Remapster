@@ -1,0 +1,122 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "5ca851a0211e87ea2f68d18ac3e8756487f40ce5",
+    "edges.geojson": "d80e558ebf694b769786f05bb1fd0ed0be307e74",
+    "features.geojson": "72d2cfe51630379b2e9527eaa02f530ba4e0dc79",
+    "frame.json": "1d47e8cd223df892dea0202ffe97ff3cb3092fd1",
+    "trim.json": "9aa94ba2fd6589875fc4e5b46dcd2d2bb9068aa7",
+    "walkable.geojson": "4f82e6c626e24a6d52f2a4f6befc6886949414e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wood-here",
+   "text": "Remark wood-round-the-arena: the data shows no wood. The rim is flat grass tufts over the void, seen in 3D from the middle and at the north, south-west, east and south rim. So none is drawn, and nothing stands round the rim.",
+   "applies_to": {
+    "box": [
+     384,
+     448,
+     1664,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "seven-more-posts",
+   "text": "32 posts are drawn, not the 25 the surveyor lists. Seven pale ones have no dark stain at the foot, so the texture map hides them; they show in the height map and stand on the floor in 3D: px 1064,768; 1064,864; 1256,960; 872,1280; 872,864; 1160,960; 1160,1280. The first five are broken stumps, the last two tall.",
+   "applies_to": {
+    "box": [
+     640,
+     544,
+     1408,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "left-out-round-the-arena",
+   "text": "The ruined beams over the posts are no floor and are not drawn. The large ruined tower and the pillars south of the arena stand apart across the void, off its floor; they are left out, as nothing is drawn round a single arena (T-06).",
+   "applies_to": {
+    "box": [
+     384,
+     448,
+     1664,
+     2048
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty: there is no game map, no exit and no named place in the data.",
+   "applies_to": {
+    "box": [
+     384,
+     448,
+     1664,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "5ca851a0211e87ea2f68d18ac3e8756487f40ce5",
+    "edges.geojson": "d80e558ebf694b769786f05bb1fd0ed0be307e74",
+    "features.geojson": "72d2cfe51630379b2e9527eaa02f530ba4e0dc79",
+    "frame.json": "1d47e8cd223df892dea0202ffe97ff3cb3092fd1",
+    "trim.json": "9aa94ba2fd6589875fc4e5b46dcd2d2bb9068aa7",
+    "walkable.geojson": "4f82e6c626e24a6d52f2a4f6befc6886949414e6"
+   },
+   "outputs": {
+    "decor.svg": "ef57ac5f0ea8055f729ad73ffd09b7e2a60244a5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
