@@ -47,6 +47,25 @@
     "J-13": "rounded outer corner in few points, floor follows it; the square corner behind is rightly left out"
    },
    "summary": "A plain, clean map: walls join, the stairs read as stairs, and the exit to Pso'Xja is clear. One fault: the north arm ends open though there is no exit. Three questions wait for an editor: the doorway with the veil, the shut double door, and whether people ever get north of the exit line."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T20:59Z",
+   "reviewed": {
+    "decor.svg": "5c26d5dd11dd04e619de929f4e92514e534db738",
+    "drawing.svg": "ed3e7d5822260acd475f5aad63fc37d19d319e38",
+    "labels.json": "fbbabfffeb3e18305450dd75ffb7501f569a02c4",
+    "map.svg": "c8c7b2340f3229ccbe2db4be67da60ae63e2e7be"
+   },
+   "coverage": {
+    "H-3": "the new end wall meets the north wall at 1052,410 in a clean corner, clear of the first stair line",
+    "I-3": "unchanged: north wall straight, stair lines even",
+    "H-4": "the arm is closed at x 1052, corner at 1052,486 joined, nothing pokes out",
+    "I-4": "unchanged: inner corner at 1206,486 joins, both flights stop at the landing",
+    "I-5": "unchanged: corridor opens into the hall, corners join"
+   },
+   "summary": "The north arm is closed at its end now, and nothing else changed. The map is clean: walls join, the stairs read as stairs, and the exit to Pso'Xja is clear. The questions for an editor stay: the doorway with the veil, the shut double door, and whether people ever get north of the exit line."
   }
  ],
  "findings": [
@@ -66,7 +85,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The north arm ends open, though no exit is there",
@@ -88,6 +107,13 @@
      "changed": [
       "wall-tc6c9d"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "a built wall line runs across the end of the floor at x 1052 and joins both walls; the floor did not change"
     }
    ]
   }
