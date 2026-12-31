@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -198,7 +198,49 @@
     "cartographer:road-rock-bridges-edges",
     "decorator:road-under-rock-bridges"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "93175f786a9967501ce8139f2e3bf36f1692ff23",
+      "drawing.svg": "09abf65c168f23393faa9df5995c29d0865b0209",
+      "labels.json": "a85516d09eac313212656ca4ba4929bded348b40",
+      "map.svg": "dd49ef1a351496137e270dcfdef91714fa4203fc"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-6/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Faint shadows lie on the high ground beside the ends of the road banks"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "K-6/d3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The name Meriphataud Mountains [S] stands twice beside the Cavernous Maw"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "87dcdfca5f5c",
+      "cartographer:road-banks-whole": "636a218b0a31",
+      "cartographer:road-rock-bridges-edges": "ba935d707fc9",
+      "decorator:crystal-ridges-as-chains": "cda20ff2c1cc",
+      "decorator:road-under-rock-bridges": "d4dd05a8de6f"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -252,6 +294,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #921; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
