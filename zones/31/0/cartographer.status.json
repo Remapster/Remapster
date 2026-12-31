@@ -1,0 +1,198 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d49ce03b25d7af0ddc330f5eaff746bc62eb44b5",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "aa83af08c3c0d6e427f7392c2e46ff4f5a3fdf4d",
+    "trim.json": "eca8327dd2b12d9d0cf96acbcc848556d0fb15c9",
+    "walkable.geojson": "bfdc783c6a7c40ec2f23c3f2dd900d87281d7a24"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "east-drop",
+   "text": "The arena floor falls about 4 yalms here to the east ledge. An unseen wall along x 1112 stops people who come from the west, a few px before the drop, so the drop is the arena's rim: a ledge at full strength, and no red arrow (E-09). For the editor: whether the game really holds people back here has not been tried. If they can drop down, the lines of the east ledge need full strength and the drop its arrow.",
+   "applies_to": {
+    "box": [
+     1105,
+     980,
+     1135,
+     1078
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-ledge",
+   "meant": true,
+   "text": "Nobody gets onto the lower ledge and its two clefts by the data, so they are drawn with pale lines (F-03). An island on purpose.",
+   "applies_to": {
+    "box": [
+     1115,
+     900,
+     1295,
+     1195
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-brink",
+   "text": "The ledge ends at open air. Its last 40 px slope down at about 45 degrees, so walkable.geojson stops short of the line; the line is drawn where the rock itself ends. The way is closed there, as it is no exit (E-01).",
+   "applies_to": {
+    "box": [
+     1240,
+     960,
+     1292,
+     1112
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-exit",
+   "meant": true,
+   "text": "A single arena with no exit in the data: the rim is closed all round, and what reach calls an island is the whole walked ground (T-06).",
+   "applies_to": {
+    "box": [
+     410,
+     895,
+     1135,
+     1160
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hidden-floor-south",
+   "text": "walkable.geojson and the pictures have floor up to 25 px behind the rock wall, south and south-east of the arena, west of it by the hall's mouth, and south of the west cave. In 3D the wall is a closed sheer face there, so the line follows the wall and that floor is left out.",
+   "applies_to": {
+    "box": [
+     730,
+     1085,
+     1050,
+     1176
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-bench",
+   "text": "A rock bench 1.4 to 2 yalms high along the wall. Its line stops 12 px before the wall at its east end on purpose: there the height map shows a slope from its top to the floor. No red arrow.",
+   "applies_to": {
+    "box": [
+     574,
+     1052,
+     700,
+     1112
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "boulder",
+   "text": "The closed outline is the foot of the leaning boulder, 11.7 yalms high. Its top hangs over to the south, to about y 1016, and people can walk under that, so the floor there is right. It is the one landmark in the arena and could have a rock on it. The other rocks on the floor are under 2.5 yalms high and have no line; the largest is at (942, 1064).",
+   "applies_to": {
+    "box": [
+     804,
+     956,
+     842,
+     1018
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floating-islands",
+   "text": "The floating islands east of the ledge are left out: there is no game map that draws them, and nothing is invented round an arena. Their traced lines are left out for that reason. For the editor: say so if you want them as scenery.",
+   "applies_to": {
+    "box": [
+     1276,
+     860,
+     1580,
+     1168
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d49ce03b25d7af0ddc330f5eaff746bc62eb44b5",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "aa83af08c3c0d6e427f7392c2e46ff4f5a3fdf4d",
+    "trim.json": "eca8327dd2b12d9d0cf96acbcc848556d0fb15c9",
+    "walkable.geojson": "bfdc783c6a7c40ec2f23c3f2dd900d87281d7a24"
+   },
+   "outputs": {
+    "drawing.svg": "2d74aca2b62230df430d916193338856b4cce5f7"
+   }
+  }
+ ]
+}
