@@ -32,7 +32,7 @@ A zone without a map to draw has only these files, and no `zone.json`. A zone th
 | `calculated` | it comes from a pixel on the old picture, so it is where somebody put the icon. Nobody knows the height | `x`, `y` |
 | `not converted` | no map of the game answers to the old floor, or it is not clear which of two does. `map` is `null` | `old_floor`, and `old_x` and `old_y` in px of the old 2048 px picture |
 
-The entries with `"source": "community"` in `markers.json` come from a community mapping effort of about ten years ago, by way of an import tool that averaged spots closer than 10 px. In the old files they are comments beside the markers.
+The entries with `"source": "community"` in `markers.json` come from the community mapping effort for the first Remapster, about ten years ago, by way of an import tool that averaged spots closer than 10 px. In the old files they are comments beside the markers.
 
 When you place a marker from a position you read in the game, write `exact` with all three values. When you measure it on a map, write `calculated` and leave `z` out.
 
