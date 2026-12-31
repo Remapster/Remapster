@@ -27,6 +27,17 @@
     "frame.json": "95ca386277026205e85b594705e2cb128a272a23",
     "walkable.geojson": "4ffd2cfaf47f329f3995ae7abb6beb6bc6777f73"
    }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (pass 0.998; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+    "frame.json": "3e70911b41fba710bbd089589a8c36600b88a30d",
+    "surveyor.feedback.json": "593b6d5779e955a8a703b36f4543fffb6b95d77b",
+    "walkable.geojson": "5910878c76f679dc10fe6bb0736f07d4ec92f796"
+   }
   }
  ],
  "handoff": [
@@ -72,32 +83,69 @@
     ]
    },
    "id": "north-west-hole",
-   "text": "An open pit in the north-west corner of the north-west chamber (D-5). Nobody can walk in: tried in the game, says the regeneration ticket, which asks for the pit fill of W-12 here. The data agrees: its bottom counts as unreached floor. It goes down in steps to about 37 yalms, where the chamber floor is at about 46. Its edge towards the chamber runs, in px, about (566,612), (568,622), (562,630), (557,631), (548,629); on the other sides it ends at the chamber's rock wall, and its outermost points are about (543,605) and (543,620). The rings of wall lines inside are its steps and sides: one edge is enough. The data flags it as water, but the 3D view shows dry rock and the game map draws neither water nor pit.",
+   "text": "The hollow in the north-west corner of the north-west chamber (D-5) holds water: a pond, no dry pit. This takes back what this handoff said before; the editors looked in the game (cartographer's remark hollows-with-water), and the floor data has deep water at the bottom. The pictures and the 3D view do not show the water, only bare rock going down in steps to about 37 yalms, where the chamber floor is at about 46. Nobody walks in it. Its edge towards the chamber runs, at px, about x 566 y 612, x 568 y 622, x 562 y 630, x 557 y 631, x 548 y 629; on the other sides it ends at the chamber's rock wall, and its outermost points are about x 543 y 605 and x 543 y 620. The rings of wall lines inside are its steps and sides: one edge is enough.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "id": "north-way-to-chamber",
    "applies_to": {
     "box": [
-     147,
-     143,
-     156,
+     144,
+     110,
+     160,
      157
     ]
    },
-   "id": "north-way-beyond-cut",
-   "text": "The tunnel north of the north-west chamber ends straight at y 144 because the data of this map is cut there, not at a wall: leave it open. In the zone's data it runs on to a door (_4m6, px 608,534) and a round pale chamber that is on no map. The game map does not draw this tunnel at all.",
+   "text": "The way north of the north-west chamber is on this map now, to its end; this replaces north-way-beyond-cut. The pass trim shows all of it. In px: the tunnel is rock, about 14 to 17 wide, from its mouth at (600,622) to the door _4m6 at (608,534). Behind the door is laid floor: a small anteroom, y 512 to 533 and x about 599 to 617, then the opening into the round chamber at y 504 to 508, x 604 to 612 (the walked floor). The mouth is no wall: the rock face across it (mesh kri_robtua_coi1) is only a picture that people walk through. The trim cuts it off; a pale crease from about (588,616) to (602,626) is left on the ground there, and no wall line crosses it. The foot of the open door's leaves shows at y 534: no wall either.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-26"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "round-chamber-wall",
+   "applies_to": {
+    "box": [
+     144,
+     112,
+     160,
+     127
+    ]
+   },
+   "text": "The wall lines of the round chamber are only a few short pieces: do not trace them. Its middle is at px (608,480). Pillars stand round it, with shallow niches between them. The walked floor ends about 24 px from the middle at the pillars and about 27 px in the niches; the picture shows the foot of the niche walls out to about 30 px. The white notches in the picture are the pillars, not openings. The chamber is open only to the south.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-machine",
+   "applies_to": {
+    "box": [
+     149,
+     117,
+     155,
+     122
+    ]
+   },
+   "text": "The shape in the middle of the round chamber is a tall machine (mesh dupricater), solid, and people walk round it. The trim cuts it 3 yalms over the floor, so the picture shows its lower part only: a body about px (602,467) to (614,487), with an arm on each side, in all x 599 to 617. The three wall lines round it are the machine, no wall of the map. Its front faces south, to the door.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -113,12 +161,12 @@
   },
   {
    "id": "removed-shapes",
-   "text": "Nothing the game map draws is removed. The one cut takes only the rock and stone ceilings and the upper parts of the walls, more than 3 yalms over the floor.",
+   "text": "Nothing the game map draws is removed. The one cut takes only the rock and stone ceilings and the upper parts of the walls, more than 3 yalms over the floor. The game map does not draw the tunnel, the door and the round chamber in the north-west; there the cut takes the ceilings, the rock face at the tunnel's mouth and the top of the machine.",
    "for": [
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-26"
+   "at": "2026-12-31"
   }
  ],
  "pending": [

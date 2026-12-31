@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "166/0",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -131,6 +131,65 @@
     "G-12": "the way to East Ronfaure bends south, open and fading; the arrow starts past its end"
    },
    "summary": "The map has what the regeneration ticket asks for: the hollow at D-5 is a closed pit with the brown fill of W-12, in its true place. The rest matches the game map, with whole walls and every way open. Two low blemishes stay for compose: the red arrow's light border fades the walls, and high ground is no lighter than the main floor."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T18:48Z",
+   "reviewed": {
+    "decor.svg": "6df47443e0e22e1abadf014d588da61873bcf673",
+    "drawing.svg": "15f1ebcbc34f9ff34039c8a4fb9429c2d06177fe",
+    "labels.json": "4f6033091243b0afa911eccb94b76111563bd248",
+    "map.svg": "8cdd5850981d2231733e505ab40649f6fdf95efe"
+   },
+   "coverage": {
+    "C-2": "empty and right: what the game map draws here is only the left end of its title banner, which mapgen sets elsewhere (N-12)",
+    "E-4": "round chamber with one smooth wall, open only to the south, anteroom and door _4m6 as a plain gap of its true width; laid floor, machine whole with paper inside and floor free all round; no name, bar or arrow, as asked. The drops listed round (608,478) are the machine",
+    "K-4": "way whole, ground now clearly lighter than the main floor (H-01)",
+    "L-4": "way fades out open past the exit, solid sides as in a cave (E-02), arrow starts beyond its end, name above it as on the game map",
+    "D-5": "the hollow is a pond: green up to wall-2, no brown, no arrow, edge in its old place along the rim of the walked floor; chamber wall joins it on both sides",
+    "E-5": "covered way open at both ends, dashed sides start at the chamber's wall ends, no line across the mouth; the 2.3 yalm drop listed there is the rock face people walk through",
+    "E-6": "both walls whole, the fork is open; the tone changes one shade at the chamber's mouth, as the ground falls (H-02)",
+    "F-5": "way whole and open, bump at d3 as in the data; one step of tone at d4 on the climb (H-02)",
+    "G-5": "both walls whole, no gap; one soft step of tone at c2 on the slope",
+    "F-6": "chamber and its way north-east are open, walls meet; no water drawn, as the handoff dark-sheets-no-water says",
+    "H-5": "round chamber's north half, ways west and south-east open, walls whole",
+    "H-6": "both ways clean and apart from each other; the small spike at d3 is rightly left out (W-07)",
+    "I-6": "the fork is open on all three sides, the spur between the ways has its true shape, no gap",
+    "J-5": "way whole; one soft step of tone at c4 on the climb (H-02), spike of the data at d4 left out (W-07)",
+    "K-5": "way whole and even in width, gets lighter as it climbs",
+    "J-6": "both walls run through, clean",
+    "E-7": "south wall of the chamber whole, open to the way south-east",
+    "F-7": "way whole; the tone goes softly from light to plain as the ground falls (H-02)",
+    "F-8": "north wall of the next chamber, whole; rest of the cell rightly empty",
+    "G-7": "junction open to all three ways, spur at b4 as on the game map, walls whole",
+    "H-7": "way whole, soft change of tone on the slope at a3; spike of the data left out (W-07)",
+    "G-8": "bend and fork open, walls meet at d2, nothing across a way",
+    "I-8": "way into the north-east chamber is open, walls whole",
+    "J-8": "dead-end chamber closed all round as on the game map; the 1.7 yalm drop of stops.geojson at (1289,1067) is a 2.5 yalm long corner at its wall, no way",
+    "D-9": "way north of the west hall whole and open",
+    "E-9": "junction open on all sides, spur at c4 true to the data; small spike left out (W-07)",
+    "D-10": "loop leads to the west hall's door, wall ends meet the door posts",
+    "F-9": "chamber and east hall's north door open; wall ends meet the door posts",
+    "G-9": "both ways pass clear of each other, walls whole",
+    "F-10": "east hall is laid floor, open at both doors in their true width; doors _4m2 to _4m5 are tiny boxes of 0.1 yalm in the middle of the hall, no wall there, so no opening is due",
+    "E-10": "west hall laid floor, both short ends open at true width; ledge-tfe22d and its red arrow point down the drop, the walls are no longer faded; the arrow's head touches the west wall",
+    "H-9": "way whole, one soft step of tone at b3 as it goes down",
+    "I-10": "way into the south-east chamber open, walls whole",
+    "I-9": "junction open on all three sides; the two barriers of the brief here are low shelves within 10 px of the wall's foot, so no line (W-05); tone step at c1 on the climb",
+    "J-10": "dead-end chamber closed as on the game map, darker as the lowest ground; the listed hollow at (1262,1305) is 3 yalm² at the wall's foot, too small to draw",
+    "E-11": "way whole and open under the arrow, walls keep their full strength",
+    "F-11": "fork and narrow spur open and true to the data; small steps listed near (790,1326) and (813,1337) lie inside unbroken walked floor or at the wall, no line due",
+    "F-12": "way goes on past the exit without a seam or line across",
+    "G-12": "way bends south and fades out open, no line across; the arrow starts below its end (E-02, E-05)"
+   },
+   "remarks": {
+    "surveyor:chamber-in-data": "followed: the pass trim shows the floor from the mouth to the back of the chamber, with no rock over it and the machine standing in the middle",
+    "cartographer:way-to-the-round-chamber": "followed: covered way open at both ends, no fade; door _4m6 a plain gap of 10 px for 9.3 px in the data; anteroom and chamber are laid floor with built walls, one smooth round line open only to the south",
+    "cartographer:hollows-with-water": "followed: wall-2 is a closed line in its old place, without the pit mark and with no floor inside; its handoff takes back the dry pit",
+    "decorator:machine-in-the-chamber": "followed: the shape of its foot with paper inside, floor free all round, no name, no arrow at the door"
+   },
+   "summary": "The map has what the ticket asks for: the covered way north of D-5, its open door, the anteroom and the round chamber at E-4 with the machine, and the hollow at D-5 is now a pond. The rest matches the game map, with whole walls and every way open; high ground is now lighter. One low blemish is left: the head of the red arrow at E-10 touches the tunnel's west wall."
   }
  ],
  "findings": [
@@ -199,7 +258,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The red arrow's light border washes out the walls and the ledge",
@@ -225,6 +284,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked again on the new map: the light border still fades wall-te2e15, wall-t54790 and ledge-tfe22d to a pale brown. It is for compose."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at zoom 12: wall-te2e15 and wall-t54790 now keep their full colour beside the arrow. Only ledge-tfe22d fades where the arrow crosses it, as E-09 asks. The size of the head is a new finding for the decorator."
     }
    ]
   },
@@ -244,7 +310,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "High ground is no lighter than the main floor",
@@ -270,6 +336,43 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked again on the new map: the ground at the Beaucedine Glacier end and in the north-west chamber is still #eac883, the same as near the main floor, and map.svg has no tone above the main floor. It is for compose."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ground at the Beaucedine Glacier end and in the north-west chamber is now clearly lighter than the main floor, and the tone goes up in soft steps along the climb."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "E-10/d4",
+   "box": [
+    664,
+    1306,
+    678,
+    1334
+   ],
+   "ids": [
+    "one-way.ledge-south-west"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The red arrow's head touches the tunnel's west wall",
+   "text": "At half size the head is about 10.5 px wide, and between the wall lines there are only about 10 px free at y 1320. Its west wing lies on wall-te2e15 at about (665.5,1320), its east wing ends at wall-t54790 at about (676,1320), so no floor stays free on either side. E-09 asks for about 2 px on both sides, and L-06 allows a size down to 0.3. Right: a size of 0.3 to 0.35 (34 to 39 px wide by 12 to 14), still across ledge-tfe22d and pointing south, with the head in the middle between the two walls, about x 671. The place, the direction and the ledge are right; the walls and the ledge stay as they are.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
