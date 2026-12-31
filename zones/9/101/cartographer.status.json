@@ -1,0 +1,197 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0dded88e5c99d637211bf05314d42fada1c37912",
+    "features.geojson": "fcc0e8b636360b3444f7fe156e85c2265e2d6c9f",
+    "frame.json": "1bb7127a9a936e3c54ff1de430b6db25e17b7783",
+    "trim.json": "3a9b3b625a48e49b58c4ac916aacb02c6f533d44",
+    "walkable.geojson": "eac58023025adc27af67e5692b0f194e0a8738ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rockfall",
+   "text": "Fallen masonry fills the south corridor from about x 1012 to x 1050. The uneven line at x 1050 is its east face and closes the way; the data has neither a door nor an exit there. A few rocks drawn west of the line, x 1012 to 1050, would explain it.",
+   "applies_to": {
+    "box": [
+     1008,
+     1136,
+     1056,
+     1168
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "behind-rockfall",
+   "meant": true,
+   "text": "The corridor west of the rockfall is real floor nobody reaches: its walls are marked data-unreached, so they are paler. It is closed at x 960, where the geometry of the zone ends in black with no exit or passage.",
+   "applies_to": {
+    "box": [
+     956,
+     1136,
+     1052,
+     1168
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "device",
+   "text": "The domed device with the crystal in the west chamber is an object. The floor runs on under it, also under its west half, which the data does not have. It needs its landmark, about 742,1024. The traced octagon there is left out on purpose.",
+   "applies_to": {
+    "box": [
+     728,
+     1002,
+     762,
+     1046
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift",
+   "text": "The lift to map 9/1 stands in the middle of the lift hall, about 8 yalm wide, between four pillars. It is plain floor with no wall round it, so the way is open. The rings on the floor are low steps under half a yalm and have no line.",
+   "applies_to": {
+    "box": [
+     1004,
+     1004,
+     1044,
+     1044
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-gate",
+   "text": "The data has a door _i9b, 8 yalm wide, on the west side of the lift at 1011,1024. The 3D view shows nothing standing there. It is probably the gate of the lift, which opens and shuts; that is not confirmed. The way is left open. Should it have a marker?",
+   "applies_to": {
+    "box": [
+     1004,
+     1008,
+     1016,
+     1040
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dais-stairs",
+   "text": "Stairs lead from the chamber up to the dais (2.5 yalm), between the two short ends of its ledge. The teleport to Beaucedine Glacier is on the dais, at about 1152,890; people only leave by it.",
+   "applies_to": {
+    "box": [
+     1146,
+     903,
+     1158,
+     918
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corner-stairs",
+   "text": "Stairs go down south from about y 1094 to y 1136 (-32 to -36), then west from about x 1136 to x 1092 (-36 to -40). The corner between them is flat. The walls there are drawn straight on by hand, as the tracer missed them.",
+   "applies_to": {
+    "box": [
+     1088,
+     1088,
+     1168,
+     1168
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-09g",
+   "text": "Door _09g closes the west corridor at x 960. It is an opening as wide as the door, with a stub of 2 px on each side, as the corridor is hardly wider. The traced line across it is left out on purpose.",
+   "applies_to": {
+    "box": [
+     952,
+     1008,
+     968,
+     1040
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0dded88e5c99d637211bf05314d42fada1c37912",
+    "features.geojson": "fcc0e8b636360b3444f7fe156e85c2265e2d6c9f",
+    "frame.json": "1bb7127a9a936e3c54ff1de430b6db25e17b7783",
+    "trim.json": "3a9b3b625a48e49b58c4ac916aacb02c6f533d44",
+    "walkable.geojson": "eac58023025adc27af67e5692b0f194e0a8738ea"
+   },
+   "outputs": {
+    "drawing.svg": "c3528484520e5c371b97ee753bda34da46831dcb"
+   }
+  }
+ ]
+}

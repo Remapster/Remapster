@@ -1,0 +1,95 @@
+{
+ "labels": [
+  {
+   "anchor": {
+    "map": [
+     896,
+     1084.56
+    ]
+   },
+   "arrow": {
+    "angle": 90.0,
+    "gap": 50,
+    "length": 56
+   },
+   "id": "exit.zone_line:zi9g",
+   "label": {
+    "align": "center",
+    "offset": [
+     -22,
+     140
+    ],
+    "text": "The Shrouded Maw",
+    "valign": "top",
+    "wrap": 280
+   },
+   "link": {
+    "zone": 10
+   },
+   "note": "exits.json: the exit label compose generates (rid:zi9g>z0a1)",
+   "style": "label.exit",
+   "type": "exit"
+  },
+  {
+   "anchor": {
+    "map": [
+     1152,
+     1136.24
+    ]
+   },
+   "arrow": {
+    "angle": 90.0,
+    "gap": 50,
+    "length": 56
+   },
+   "id": "exit.zone_line:zi9i",
+   "label": {
+    "align": "center",
+    "offset": [
+     22,
+     116
+    ],
+    "text": "The Shrouded Maw",
+    "valign": "top",
+    "wrap": 280
+   },
+   "link": {
+    "zone": 10
+   },
+   "note": "exits.json: the exit label compose generates (rid:zi9i>z0a3)",
+   "style": "label.exit",
+   "type": "exit"
+  },
+  {
+   "id": "lift.elevator",
+   "type": "door",
+   "anchor": {
+    "map": [
+     1024,
+     1024
+    ]
+   },
+   "label": {
+    "text": "Elevator",
+    "offset": [
+     -66,
+     -92
+    ],
+    "align": "center"
+   },
+   "leader": {
+    "points": [
+     [
+      -32,
+      -71.2
+     ]
+    ],
+    "shape": "straight",
+    "attach": "bottom",
+    "start": "dot"
+   },
+   "note": "brief: lift @094 at (1024, 1024), passage to 9/16; beside the hall, as no room is free of lines inside it"
+  }
+ ],
+ "units": "px"
+}

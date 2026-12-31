@@ -1,13 +1,11 @@
 # Pso'Xja, map 9/12, round r0 of the regeneration
 
-- No feedback on this map. Finding F003: fixed, both lift names stand about 9 px clear of the round walls.
-- Labels: the lifts are named Elevator in place of Lift (E-10). The exit name stays where the game's map prints it; its arrow is 6 px shorter, so that the head no longer touches the grid line.
-- Stairs, new (F-08): two flights with a landing between them on the west and the east stairs, and two in the entrance corridor, up to the zone line. The ends come from the height map and the texture.
-- Holes and pits: nothing of the decor lies on them; compose fills them (W-11, W-12).
-- Landmarks: the two lift platforms, as they were (F002). Water: none on this map.
+- Remark one-way-doorways: done. A red bar, 3 by 7 px, fills the gap at (966, 992), (1082, 992) and (1056, 965), with a small red arrow into the square room: east, west and south. Places and sizes are those of the remark. The walls and the other doorways are unchanged.
+- Labels: both Elevator names now have a thin line to their lift, as E-10 has asked since 2026-12-29 for a lift in a dark shaft. The names did not move.
+- Everything else is as it was: the stairs, the lift platforms, the exit name and its arrow. Water: none on this map.
+- No open findings.
 
 ## Unsure
 
+- The lines of the lifts cross the round wall and the rings round the lift. The leader check counts the rings as the lift's own lines and passes them.
 - 9/4, 9/13 and 9/15 say Lift according to F002. Their drawings are not in the sandbox. The zone should have one name (Z-01).
-- The lift names are over 40 px from the platforms and have no leader (N-10): it would cross too many lines (N-11). They read as the names of the round rooms.
-- The openings of the East Room at (1056, 965) and (1082, 992) show a solid wall in 3D and are closed on the game's map. If they are shut, players cannot get to the east stairs from there. See handoff.json.

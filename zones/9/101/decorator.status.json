@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c3528484520e5c371b97ee753bda34da46831dcb",
+    "edges.geojson": "0dded88e5c99d637211bf05314d42fada1c37912",
+    "features.geojson": "fcc0e8b636360b3444f7fe156e85c2265e2d6c9f",
+    "frame.json": "1bb7127a9a936e3c54ff1de430b6db25e17b7783",
+    "trim.json": "3a9b3b625a48e49b58c4ac916aacb02c6f533d44",
+    "walkable.geojson": "eac58023025adc27af67e5692b0f194e0a8738ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c3528484520e5c371b97ee753bda34da46831dcb",
+    "edges.geojson": "0dded88e5c99d637211bf05314d42fada1c37912",
+    "features.geojson": "fcc0e8b636360b3444f7fe156e85c2265e2d6c9f",
+    "frame.json": "1bb7127a9a936e3c54ff1de430b6db25e17b7783",
+    "trim.json": "3a9b3b625a48e49b58c4ac916aacb02c6f533d44",
+    "walkable.geojson": "eac58023025adc27af67e5692b0f194e0a8738ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "device-half",
+   "text": "The domed device in the west chamber is drawn as one closed round shape about 742,1024. Only its east half is measured: the data has no dome west of x 742. The west half is inferred, mirrored from the east, because the gap in the floor and the ribs of the dome share that centre. Question to the editor: what stands on the west side in the game, the other half of the dome, an opening, or something else?",
+   "applies_to": {
+    "box": [
+     730,
+     1002,
+     763,
+     1046
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-platform",
+   "text": "The circle in the lift hall is the lift's round platform with its four pillars. It has no fill, as people walk on it. Door _i9b at its west side has no mark: the 3D view shows nothing there, and doors have no symbols (R-03).",
+   "applies_to": {
+    "box": [
+     1008,
+     1008,
+     1040,
+     1040
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "behind-rockfall",
+   "text": "The corridor west of the rockfall is real floor that nobody reaches; its walls are pale on purpose. The rocks explain the closed way.",
+   "applies_to": {
+    "box": [
+     956,
+     1136,
+     1052,
+     1168
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c3528484520e5c371b97ee753bda34da46831dcb",
+    "edges.geojson": "0dded88e5c99d637211bf05314d42fada1c37912",
+    "features.geojson": "fcc0e8b636360b3444f7fe156e85c2265e2d6c9f",
+    "frame.json": "1bb7127a9a936e3c54ff1de430b6db25e17b7783",
+    "trim.json": "3a9b3b625a48e49b58c4ac916aacb02c6f533d44",
+    "walkable.geojson": "eac58023025adc27af67e5692b0f194e0a8738ea"
+   },
+   "outputs": {
+    "decor.svg": "b66cea5b650af862a18f6727ac3341a8dce13a0a",
+    "labels.json": "3095d776ea5087dc1f3817ad7fe49982575b9678"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c3528484520e5c371b97ee753bda34da46831dcb",
+    "edges.geojson": "0dded88e5c99d637211bf05314d42fada1c37912",
+    "features.geojson": "fcc0e8b636360b3444f7fe156e85c2265e2d6c9f",
+    "frame.json": "1bb7127a9a936e3c54ff1de430b6db25e17b7783",
+    "trim.json": "3a9b3b625a48e49b58c4ac916aacb02c6f533d44",
+    "walkable.geojson": "eac58023025adc27af67e5692b0f194e0a8738ea"
+   },
+   "outputs": {
+    "decor.svg": "072ff8357aa39f6816649a4d1a115730afe204dd",
+    "labels.json": "3095d776ea5087dc1f3817ad7fe49982575b9678"
+   }
+  }
+ ]
+}

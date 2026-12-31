@@ -1,0 +1,148 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (halls 0.991; all floor 0.991); marked not floor, in none of these shares: 58.4 m.u.² of reached floor: halls.ops[1] 39.6 (the room floor inside the solid stone block of the stair platform: walled in on all sides, nobody can stand there; the platform top at -45.5 and its stairs are the floor); halls.ops[3] 18.8 (the top of the stone ring that stands on four columns round the lift: a roof ornament nobody gets onto; the lift floor is under it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a9c262c343d641f6476e8db448bba97cee8babec",
+    "frame.json": "0591e9dbb5f86229e2d2a34a0cc416565154f02e",
+    "walkable.geojson": "7d8641a9adf7b9eccb95256b6c0adcf74e82e71d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stair-platform",
+   "text": "In the north room a solid stone block stands in the middle, its top at -45.5, 2.5 yalm over the floor, with a flight of steps on its south side. Top and steps are floor. Nothing lies under it: the piece P3 that brief.md calls a bridge is this block's top, so draw no dashed walls under it. The brief puts the exit to Beaucedine Glacier here, set by hand.",
+   "applies_to": {
+    "box": [
+     284,
+     218.9,
+     292,
+     229.7
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-ring",
+   "text": "Removed by the cut: the stone ring on four columns that stands over the lift (piece P13 in brief.md, no floor). The four columns stand on the hall floor at the diagonals of the lift; only scraps of them show in the picture. The hall's rings are steps of under 0.5 yalm, no walls.",
+   "applies_to": {
+    "box": [
+     251.8,
+     251.8,
+     260.2,
+     260.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shrine",
+   "text": "In the west room stands a domed shrine, 4 yalm high. The data holds only its east half; west of it the floor has a half-round hole with nothing under it, also with the whole zone shown. It is no way down in this data, though steps are modelled inside the dome. Nobody walks on the dome: the walkable data on its slopes is no way. The wall lines give a hexagon that follows neither the dome nor the hole. Four short hollow posts stand round it.",
+   "applies_to": {
+    "box": [
+     183,
+     251.2,
+     190,
+     260.8
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-i95",
+   "text": "Removed: the two leaves of the stone door _i95 with its frame and lintel. The corridor is open here; the opening is 6.8 yalm.",
+   "applies_to": {
+    "box": [
+     239,
+     252.8,
+     241,
+     259.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rubble",
+   "text": "Fallen blocks fill the south corridor from wall to wall. The floor west of them is real but out of reach, by the simulated walker. The corridor ends at x 240 in a black opening, with no geometry of any map of the zone behind it and no exit or passage in the data. The rubble hides small bits of floor under its blocks.",
+   "applies_to": {
+    "box": [
+     240,
+     284,
+     266,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "missing-side-walls",
+   "text": "The traced wall lines leave out the side walls along the two flights of steps: the east corridor from y 272 to 284 and the south corridor from x 270 to 284. Real walls stand there on both sides. The outer corner at the south-east is a rounded wall, as the traced line has it; the picture from above shows it square, because the floor runs on a little behind that wall.",
+   "applies_to": {
+    "box": [
+     270,
+     270,
+     292,
+     292
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a9c262c343d641f6476e8db448bba97cee8babec",
+    "frame.json": "0591e9dbb5f86229e2d2a34a0cc416565154f02e",
+    "walkable.geojson": "7d8641a9adf7b9eccb95256b6c0adcf74e82e71d"
+   },
+   "outputs": {
+    "trim.json": "c740bbd9c6260679e043811a6a8a8c835f8d5aae"
+   }
+  }
+ ]
+}

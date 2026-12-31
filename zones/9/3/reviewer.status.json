@@ -178,6 +178,93 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #877",
+   "new_remarks": [
+    "cartographer:elevator-rooms-one-door"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d9e06cae8c7290f9bf299a34597d6091a9b1ead5",
+      "drawing.svg": "dac73e25255b33eac46f1e617c83de38dcc3016d",
+      "labels.json": "9c7cded04486e78a9fd4ffdb69ee1f20113e16a2",
+      "map.svg": "456ec474f89500fa38859f077b7a6b8a091a63f4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/d3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Drop shadow on level floor in the four closed necks"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "H-8/d2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The round drop in the hall has no red arrow"
+      }
+     ],
+     "remarks": {
+      "cartographer:elevator-rooms-one-door": "c4d65081800b"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:elevator-rooms-one-door"
+    ],
+    "remarks": {
+     "cartographer:elevator-rooms-one-door": "c4d65081800b"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d6db93c0225033f0e65b763910f9e5e7b47dc4ac",
+      "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+      "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "c8fc0d072f7c213d96c2557188b674cd67e149d7",
+      "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+      "features.geojson": "d6db93c0225033f0e65b763910f9e5e7b47dc4ac",
+      "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+      "trim.json": "c108b9eff36661f6caca1c99c9d192604212e8b8",
+      "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+     },
+     "decorator": {
+      "drawing.svg": "dac73e25255b33eac46f1e617c83de38dcc3016d",
+      "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+      "features.geojson": "d6db93c0225033f0e65b763910f9e5e7b47dc4ac",
+      "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+      "trim.json": "c108b9eff36661f6caca1c99c9d192604212e8b8",
+      "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -225,6 +312,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #877; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

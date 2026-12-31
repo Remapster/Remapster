@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "345ee56d8306c29bde0792239300cd04d908378b",
+    "edges.geojson": "6b78c9075b7f61a4663e85ee80544ecca948ff43",
+    "features.geojson": "cc601d947838d5228b5e6d0c20bc658426e805da",
+    "frame.json": "f81a73e75fb1807fb086c1e64757bb769ebfdb8d",
+    "trim.json": "524256431659ea84b75132017fa80daca84aff2c",
+    "walkable.geojson": "5aab3a78c87a02b825d9adf2823c16429974f706"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "345ee56d8306c29bde0792239300cd04d908378b",
+    "edges.geojson": "6b78c9075b7f61a4663e85ee80544ecca948ff43",
+    "features.geojson": "cc601d947838d5228b5e6d0c20bc658426e805da",
+    "frame.json": "f81a73e75fb1807fb086c1e64757bb769ebfdb8d",
+    "trim.json": "524256431659ea84b75132017fa80daca84aff2c",
+    "walkable.geojson": "5aab3a78c87a02b825d9adf2823c16429974f706"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "elevator",
+   "text": "The round plate in the middle of the rift hall is drawn as the lift @094 and named Elevator (E-10). The lift's box is 8 yalm wide, as the plate, and the door _i9j at its edge stands at -32.5, the height of this floor, so the lift seems to come down here. Nobody confirmed it in the game. If it does not, only the name and its leader go; plate and pillars stay.",
+   "applies_to": {
+    "box": [
+     1004,
+     1004,
+     1044,
+     1044
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-rings",
+   "text": "The three pale rings are the low steps round the lift, each open or closed as the texture and height maps show; people walk over them. The Elevator leader has to cross them and the hall's wall, as no free place for the name exists inside the hall. Known and meant.",
+   "applies_to": {
+    "box": [
+     980,
+     952,
+     1066,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-at-exits",
+   "text": "The stair lines beyond both exits to The Shrouded Maw are the first treads of the flights there. They lie on the fading piece of the way and fade with it.",
+   "applies_to": {
+    "box": [
+     883,
+     1097,
+     1165,
+     1184
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-door-jambs",
+   "text": "The door _i97 is 6.8 yalm (22 px) wide in a corridor of 26 px: 3D and texture show a frame of about 2 px on both sides at y 1008. The floorplan has no jambs there. Small; decide by R-07 whether they are worth drawing.",
+   "applies_to": {
+    "box": [
+     883,
+     1003,
+     909,
+     1013
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "345ee56d8306c29bde0792239300cd04d908378b",
+    "edges.geojson": "6b78c9075b7f61a4663e85ee80544ecca948ff43",
+    "features.geojson": "cc601d947838d5228b5e6d0c20bc658426e805da",
+    "frame.json": "f81a73e75fb1807fb086c1e64757bb769ebfdb8d",
+    "trim.json": "524256431659ea84b75132017fa80daca84aff2c",
+    "walkable.geojson": "5aab3a78c87a02b825d9adf2823c16429974f706"
+   },
+   "outputs": {
+    "decor.svg": "65d90c724d1d06d9e977c67fd9d95cb7aba74a00",
+    "labels.json": "2d8efd595cd0429b68175375209f2b90e54b14b6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "345ee56d8306c29bde0792239300cd04d908378b",
+    "edges.geojson": "6b78c9075b7f61a4663e85ee80544ecca948ff43",
+    "features.geojson": "cc601d947838d5228b5e6d0c20bc658426e805da",
+    "frame.json": "f81a73e75fb1807fb086c1e64757bb769ebfdb8d",
+    "trim.json": "524256431659ea84b75132017fa80daca84aff2c",
+    "walkable.geojson": "5aab3a78c87a02b825d9adf2823c16429974f706"
+   },
+   "outputs": {
+    "decor.svg": "94b8bde189ae67f590ead95586d9b4317dd9eee0",
+    "labels.json": "0745f4c5f48cccbbe19479d32eef46e0b1df6b79"
+   }
+  }
+ ]
+}

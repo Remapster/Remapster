@@ -1,0 +1,90 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "The whole map in one trim: the round lift hall, the corridors, the west chamber and the northeast chamber with its dais. No walked floor lies over other walked floor.",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      284.4,
+      218.7,
+      291.7,
+      227.4
+     ],
+     "h": [
+      -29.9,
+      -29.2
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, the dome and the arches over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241.4,
+      241.4,
+      270.6,
+      270.6
+     ],
+     "h": [
+      -30.2,
+      3.0
+     ],
+     "why": "round lift hall, everything over 2 yalm above its floor: pillar ledges, cornice of the dome (-22), and the tops of the ring frames in the lift shaft (-24, -16) with the scraps above them; none has a way onto it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      285.0,
+      219.3,
+      291.0,
+      226.4
+     ],
+     "h": [
+      -32.3,
+      -31.7
+     ],
+     "why": "chamber floor buried inside the solid dais (mesh warp); people walk on its top at -29.5, which is in the target"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "lamp_dai"
+     ],
+     "why": "lamp brackets on the walls, 3 yalm up"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "syo_souti00b",
+      "syo_souti00d",
+      "syo_panel_main"
+     ],
+     "why": "west chamber: top of the domed device with the crystal, an object and no floor"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "syo_souti00b",
+      "syo_souti00d",
+      "syo_panel_main",
+      "syo_panel_cry"
+     ],
+     "why": "the device is the landmark of the west chamber; the cut would slice its top off"
+    }
+   ]
+  }
+ ]
+}

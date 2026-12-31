@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/2",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -80,6 +80,36 @@
     "I-9": "corridor corner joins, two thin flights; the lower bent passage reaches its room, darker at the foot of the upper one"
    },
    "summary": "The map now follows the style guide: straight built walls, a fading exit, filled holes without arrows, the shaft as a brown pit with its platform and bridge light, thin stairs, and Elevator as the lift's name. Every way is open and every room, corridor and name of the game map is there. One blemish is left, for compose: the outer ring of the shaft has corners."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T06:49Z",
+   "reviewed": {
+    "decor.svg": "a35db6960e1ff6e66b9f8676733f1260caf9b736",
+    "drawing.svg": "c4e7e72cdd83d1817bcfd69c504ab9516e5795af",
+    "labels.json": "83f04e115e1bb4037014bbc7cab0d20de15ea57e",
+    "map.svg": "bce367165009d998ce7bf9422a2ef8c2f4343239"
+   },
+   "coverage": {
+    "G-7": "corner corridor with its two flights and the bent lower passage: walls join, both ends open, nothing on the floor but stairs",
+    "H-7": "bars north-1 (west), north-2 (south) and north-3 (east) fill their gaps, arrows on the right side; the other doorways are open",
+    "J-6": "the entrance way fades out open past the zone line, the arrow stands on from its end, stairs stop before the fade",
+    "I-7": "corner corridor open with two flights; the Elevator leader crosses its two walls on the way to the word, see H-8",
+    "J-7": "entrance corridor with its long flight, both walls whole, open at both ends",
+    "G-8": "bars west-1 and west-2 (east) and west-3 (south) fill their gaps; the head of west-1 stops short of the hole; the doorway at (928, 961) is open; the dashed lower room keeps its door to the bent passage",
+    "H-8": "no doorway bar here; pit, platform, bridge and stairs are right. The solid ring over the north and south ways is the edge of the stairs above (F-07). The leader of Elevator crosses five lines, accepted in F001; its dot stands free. The outer ring is slightly pointed on four sides, see the finding",
+    "G-9": "corner corridor with two flights, walls join, both ends open",
+    "H-9": "bars south-1 and south-3 (west) and south-2 (south) fill their gaps, the other doorways are open",
+    "I-8": "bars east-1 (east), east-2 (west), east-3 and east-4 (north) fill their gaps; the head of east-2 stops short of the hole; the doorway at (1120, 1087) is open",
+    "J-8": "the entrance corridor turns into the east room, open there, walls join",
+    "I-9": "corner corridor with two flights and the bent passage to the lower room, all open"
+   },
+   "remarks": {
+    "decorator:one-way-doorways": "followed",
+    "reviewer:one-way-doorways": "followed"
+   },
+   "summary": "All 13 one-way doorways have their red bar and small red arrow, in the right place and direction, and each bar is as thick as its wall and joins it without a gap. Every other way is open, and every room, corridor and name of the game map is there. One blemish is left: the outer ring of the shaft comes to a slight point on its four sides."
   }
  ],
  "findings": [
@@ -253,7 +283,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 3,
    "raised": 0,
    "title": "the outer ring of the shaft has corners",
@@ -261,6 +291,46 @@
    "history": [
     {
      "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "The role was wrong: map.svg follows the arcs of drawing.svg in pieces of about 3 px, and the points that are still seen at the top, bottom, west and east come from the rounded arc ends in drawing.svg. Raised anew for the cartographer in this review."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    964,
+    964,
+    1084,
+    1084
+   ],
+   "ids": [
+    "wall-tf6cb2",
+    "wall-t3d584",
+    "wall-44",
+    "wall-45"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "the outer ring of the shaft is slightly pointed on four sides",
+   "text": "The ring comes to a slight point at the top (1024, 966), bottom (1024, 1082), west (966, 1024) and east (1082, 1024), beside the smooth circle of wall-td5423. The cause is in drawing.svg: each wall is a chain of short arcs of radius 58 whose end points are rounded to whole px, so neighbouring arcs meet at an angle, about 5 degrees at those four points. The game map draws a smooth circle. Right: each of the four walls is one arc of radius 58 between its two present ends, for example wall-tf6cb2 from (983, 983) to (1065, 983), without the points between. The lines that meet the ring there stay joined to it. This takes the place of F004, which named compose.",
+   "history": [
+    {
+     "loop": 4,
      "round": 0,
      "by": "reviewer",
      "status": "open",

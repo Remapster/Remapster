@@ -1,0 +1,259 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "83db5e29d9f7bf1320b9eac0774b589e599c47dc",
+    "features.geojson": "11a308431c01429c8a1c8c19b4cfb95394098396",
+    "frame.json": "8dc585b2fcfc36b72624eaaeeb934a32d14fc76a",
+    "trim.json": "ec6f087d29de627cadf4eb823da3d08118825899",
+    "walkable.geojson": "71c4424bb739f2a7a5a15bde1efc03d57f2d3386"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "83db5e29d9f7bf1320b9eac0774b589e599c47dc",
+    "features.geojson": "11a308431c01429c8a1c8c19b4cfb95394098396",
+    "frame.json": "8dc585b2fcfc36b72624eaaeeb934a32d14fc76a",
+    "trim.json": "ec6f087d29de627cadf4eb823da3d08118825899",
+    "walkable.geojson": "71c4424bb739f2a7a5a15bde1efc03d57f2d3386"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platform-steps",
+   "text": "Square room: raised stone platform, top 2.5 yalm over the room. Steps go down on its east side, x 903 to 918 between the two short lines, y 890 to 902; please draw them. The ledge is closed on the other sides. The exit to Beaucedine Glacier is a teleport on this platform, so no wall is open for it.",
+   "applies_to": {
+    "box": [
+     876,
+     880,
+     920,
+     912
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-stairs",
+   "text": "Two flights in the east corridor, plain floor in my drawing: one going down east from about x 1094 to 1130 (y 883 to 909), then one going down south from about y 910 to 954 (x 1139 to 1165). The floor falls from -48 to -52 and on to -56.",
+   "applies_to": {
+    "box": [
+     1092,
+     880,
+     1168,
+     956
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rubble",
+   "text": "Fallen blocks and a column fill the corridor from side to side, y 1000 to 1036, up to about 3 yalm high. E-01: one uneven wall line at their north foot. The corridor south of it is drawn as a part nobody can reach (F-03), with pale walls. There is air over the heap, so whether people can get over it is untried in the game. A few drawn rocks on y 1008 to 1034 would explain the line.",
+   "applies_to": {
+    "box": [
+     1136,
+     994,
+     1168,
+     1040
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-end",
+   "text": "The corridor south of the rubble ends in plain black at y 1088, with no exit or passage in the data and no floor behind it in the zone, so a wall line closes it (E-01). Nobody reaches it; it is no exit.",
+   "applies_to": {
+    "box": [
+     1136,
+     1040,
+     1168,
+     1092
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shrine",
+   "text": "South room: a domed shrine with a crystal in a niche on its north side, about x 1006 to 1042, y 1289 to 1306. People walk round it. Plain floor lies under it for the landmark (F-02). The data has only its north half; its straight side lies on y 1306. South of that is a half-round opening in the floor, to y 1316, with nothing below in the whole zone. It has an outline and no fill, and no mark as a hole or pit, until an editor has answered (W-12, F001). The fan inside the dome looks like winding steps, at -46.8, 2 yalm over the room's floor. Editor: what does one see there in the game: the south half of the shrine, a dark opening, or a stair?",
+   "applies_to": {
+    "box": [
+     1004,
+     1286,
+     1044,
+     1318
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift",
+   "text": "The patterned disc in the middle of the round hall, about 12 px in radius round (1024, 1024), is the lift up to map 9/2: a platform with the label Elevator (E-10). Four pillars stand round it at about (1012, 1012), (1036, 1012), (1012, 1036) and (1036, 1036), each about 5 px across; too small for a wall line (W-08). The rings in the floor round it are steps of about half a yalm, so they have no line.",
+   "applies_to": {
+    "box": [
+     994,
+     994,
+     1054,
+     1054
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-door",
+   "text": "The data has a door _i9d, 8 yalm wide, on the south edge of the lift at (1024, 1037), between two pillars, with no wall beside it and nothing to see in the 3D pictures. It is probably what keeps people off the lift while it is away; I could not confirm that. The way is drawn open. It may need a marker.",
+   "applies_to": {
+    "box": [
+     1010,
+     1032,
+     1038,
+     1042
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-09h",
+   "text": "Door _09h crosses the corridor at y 1088. It is open in the drawing. Its frame narrows the 26 px corridor by only about 2 px on each side, so no stubs are drawn. The corridor and room behind it are floor with walls (R-02): the data lists no room.",
+   "applies_to": {
+    "box": [
+     1008,
+     1082,
+     1040,
+     1094
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-room-steps",
+   "text": "The floor of the south room sinks in two ring steps of about 0.8 and 0.5 yalm, with a ramp at the north entrance and a few steps at x 1017 to 1031, y 1326 to 1334. All are under 1 yalm, so they have no line (W-05). The four dark spots are hollow stone stumps on the floor, no pits.",
+   "applies_to": {
+    "box": [
+     984,
+     1266,
+     1064,
+     1346
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "half-pillars",
+   "text": "The half-round pillars along the walls of the corridors and the square room, about 1 yalm deep, are left out on purpose (W-07). The five in the south room are 2 to 2.5 yalm deep and are drawn (F002).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "83db5e29d9f7bf1320b9eac0774b589e599c47dc",
+    "features.geojson": "11a308431c01429c8a1c8c19b4cfb95394098396",
+    "frame.json": "8dc585b2fcfc36b72624eaaeeb934a32d14fc76a",
+    "trim.json": "ec6f087d29de627cadf4eb823da3d08118825899",
+    "walkable.geojson": "71c4424bb739f2a7a5a15bde1efc03d57f2d3386"
+   },
+   "outputs": {
+    "drawing.svg": "35d0fac93aa0e365376dcd44ae688cf96fe3dccb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "83db5e29d9f7bf1320b9eac0774b589e599c47dc",
+    "features.geojson": "11a308431c01429c8a1c8c19b4cfb95394098396",
+    "frame.json": "8dc585b2fcfc36b72624eaaeeb934a32d14fc76a",
+    "trim.json": "ec6f087d29de627cadf4eb823da3d08118825899",
+    "walkable.geojson": "71c4424bb739f2a7a5a15bde1efc03d57f2d3386"
+   },
+   "outputs": {
+    "drawing.svg": "4c415d50e49d04adf87406b613b864940acd6582"
+   }
+  }
+ ]
+}

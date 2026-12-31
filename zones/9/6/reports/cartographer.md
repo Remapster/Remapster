@@ -1,5 +1,20 @@
 # Pso'Xja 9/6
 
+# Run of 2026-12-31, round 0 (regeneration ticket)
+
+One remark, no findings.
+- `false-doors-closed`, done: the wall line runs straight across the doorways at (891,992), (891,1056) and (992,1157). The necks stay as floor. All six doors of the data are open as before. `wall-1`, `wall-2` and `wall-7` were the short pieces beside the gaps and are now part of `wall-tba1e2`, `wall-t9b189` and `wall-tdc1ec`.
+
+Checked:
+- The data has no door at any of the three. In 3D a stone door fills each, but the real doors look the same, so the pictures alone do not tell them apart: that these never open rests on the remark.
+- The four large drops stay holes under the newer part of W-12: their parapets are 0.5 to 1 yalm high, no bar to people.
+
+Nothing else in the drawing changed.
+
+Unsure:
+- The strip `_i9x` in the west room is probably the tiles that appear for a short time. It is drawn as open floor; the handoff `west-room-tiles` asks the editor about a marker.
+- `stops.geojson` names a drop at only one of the four large holes, the one in the room at (864,1056).
+
 # Run of 2026-12-27, round 0 (style guide of today)
 
 No remarks and no findings. Changed for the ticket:

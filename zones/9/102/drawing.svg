@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="halls" data-name="Halls and corridors">
+<path id="floor-1" class="rm-f-floor_built" data-layer="floor-L0" d="M928,883 L928,864 L864,864 L864,928 L928,928 L928,909 L1011,909 L1011,968 L995,974 L983,983 L974,995 L968,1009 L966,1024 L968,1039 L974,1053 L983,1065 L995,1074 L1011,1080 L1011,1268 L1004,1271 L996,1278 L994,1280 L995,1283 L995,1288 L992,1291 L987,1291 L985,1296 L984,1306 L985,1316 L987,1320 L992,1320 L995,1323 L995,1328 L994,1331 L996,1334 L1004,1341 L1017,1345 L1019,1341 L1022,1339 L1026,1339 L1029,1341 L1031,1345 L1044,1341 L1052,1334 L1054,1331 L1053,1328 L1053,1323 L1056,1320 L1061,1320 L1063,1316 L1064,1306 L1063,1296 L1061,1291 L1056,1291 L1053,1288 L1053,1283 L1054,1280 L1052,1278 L1044,1271 L1037,1268 L1037,1080 L1053,1074 L1065,1065 L1074,1053 L1080,1039 L1082,1024 L1080,1009 L1074,995 L1065,983 L1053,974 L1037,968 L1037,909 L1139,909 L1139,1088 L1165,1088 L1165,906 L1165,896 L1163,890 L1158,885 L1152,883 L1139,883 Z M1014,1306 L1034,1306 L1033,1310 L1029,1315 L1024,1316 L1019,1315 L1015,1310 Z"/>
+</g>
+<g id="square-room" data-name="Square room">
+<path id="floor-2" class="rm-f-floor_built" data-layer="floor-L1" d="M876,882 L903,882 L903,910 L876,910 Z"/>
+<path id="wall-t456aa" class="rm-s-wall_built" data-layer="walls" d="M1139,883 L928,883 L928,864 L864,864 L864,928 L928,928 L928,909 L1011,909 L1011,968"/>
+<path id="ledge-t05667" class="rm-s-wall_built" data-layer="walls" d="M914,890 L903,890 L903,882 L876,882 L876,910 L903,910 L903,902 L914,902"/>
+</g>
+<g id="round-hall" data-name="Round hall">
+<path id="wall-t456aa.1" class="rm-s-wall_built" data-layer="walls" d="M1011,968 L995,974 L983,983 L974,995 L968,1009 L966,1024 L968,1039 L974,1053 L983,1065 L995,1074 L1011,1080 L1011,1268"/>
+<path id="wall-t816fc" class="rm-s-wall_built" data-layer="walls" d="M1139,1000 L1139,909 L1037,909 L1037,968 L1053,974 L1065,983 L1074,995 L1080,1009 L1082,1024 L1080,1039 L1074,1053 L1065,1065 L1053,1074 L1037,1080 L1037,1268"/>
+</g>
+<g id="south-room" data-name="South room">
+<path id="wall-tefab0" class="rm-s-wall_built" data-layer="walls" d="M1037,1268 L1044,1271 L1052,1278 L1054,1280 L1053,1283 L1053,1288 L1056,1291 L1061,1291 L1063,1296 L1064,1306 L1063,1316 L1061,1320 L1056,1320 L1053,1323 L1053,1328 L1054,1331 L1052,1334 L1044,1341 L1031,1345 L1029,1341 L1026,1339 L1022,1339 L1019,1341 L1017,1345 L1004,1341 L996,1334 L994,1331 L995,1328 L995,1323 L992,1320 L987,1320 L985,1316 L984,1306 L985,1296 L987,1291 L992,1291 L995,1288 L995,1283 L994,1280 L996,1278 L1004,1271 L1011,1268"/>
+<path id="wall-tb55d7" class="rm-s-wall_built" data-layer="walls" d="M1014,1306 L1034,1306 L1033,1310 L1029,1315 L1024,1316 L1019,1315 L1015,1310 Z"/>
+</g>
+<g id="east-corridor" data-name="East corridor">
+<path id="wall-tdfcf1" class="rm-s-wall_built" data-layer="walls" d="M1139,883 L1152,883 L1158,885 L1163,890 L1165,896 L1165,906"/>
+<path id="wall-td755e" class="rm-s-wall_built" data-layer="walls" d="M1165,906 L1165,1006"/>
+<path id="wall-1" class="rm-s-wall" data-layer="walls" d="M1139,1000 L1152,1005 L1158,1010 L1165,1006"/>
+<path id="wall-t703d0" class="rm-s-wall_built" data-layer="walls" data-unreached="1" d="M1139,1000 L1139,1088 L1165,1088 L1165,1006"/>
+</g>
+</svg>

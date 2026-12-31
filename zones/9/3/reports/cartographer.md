@@ -1,22 +1,22 @@
 # Report, map 9/3, round r0
 
-For the regeneration ticket: the drawing brought to the style guide of today. There were no remarks and no open findings.
+For the regeneration ticket: one new remark, no open findings.
 
-Changed:
-- Holes (W-11): the shaft of the round hall and the square openings in three rooms are closed lines with the hole mark, and compose fills them. In 3D, floor of map 9/4 lies below each.
-- The three square holes are drawn at the lip of the opening, 20 px, not round the low rim, 26 px. The rim is a step of 0.5 yalm and is now floor.
-- Exit to Beaucedine Glacier (E-02): the way past the zone line ends at y 1270 in place of 1293, as on the game map. Its sides are set to solid.
-- Walls (W-04): pieces that met at a corner are now one line, so that nothing pokes out there. The corridor's walls are therefore part of the first west room's lines.
-- The hall's outer wall is made of shorter arcs, because compose turned the long ones into a few straight pieces.
-- The styles in the file are those of today's tokens.
+elevator-rooms-one-door: done.
+- The four doorways at (864, 1030), (1056, 890), (1158, 1056) and (992, 1158) are closed with the wall line of the room, straight across. The two lines on either side of each gap are now one (wall-14, wall-28, wall-58, wall-74; wall-15, wall-29, wall-59 and wall-75 are gone).
+- The necks in front stay as floor, and the other doorway of each lift room stays open.
+- Looked at in 3D: a stone wall fills each of the four, from both sides. The other four have a door leaf. The collision data itself was not looked at.
 
-Kept: the places of the walls, all ten doorways, laid floor and built walls everywhere, chambers as floor with walls. The heights for the tone stay as mapgen works them out.
+Nothing else in the drawing changed. The five openings round the hall were looked at in 3D too: they are open.
 
-Left out on purpose: the corridor's pillars, cornices, the bend past the zone line, and two scraps of level 1 floor (3.4 square yalms at -12), which belong to the map below.
+Checks: lint, reach and drops find nothing. doors names _i9u, _i9v and _i9w, which lie flat in the floor and need no opening.
 
 Unsure:
-- What the flat doors _i9u, _i9v and _i9w do. They may close the square holes at times. The style guide names these holes as its example, so they are drawn open.
-- The shaft of the hall as a hole, not a pit. The data has an unseen plate at -0.8 yalm over it, which may stop people from dropping in. If it does, the mark should be data-pit.
+- compose shades the four necks as if the new walls stood on a drop, though the floor is level. It shows most at the north and the east lift room. Two ways of drawing the floor did not change it. See neck-shadow in the handoff.
+- The shaft of the round hall is drawn as a hole. If the unseen plate over it stops people from dropping in, it is a pit (W-12). That needs a try in the game.
+- What the flat doors _i9u, _i9v and _i9w do. They may close the square holes at times; the style guide names these holes as its example, so they stay open.
 - The lifts have floor here, though the data shows none.
+
+The sandbox had no walls.svg this time, so the drawing was not compared with the traced lines again.
 
 For the decorator: the label "Elevator" on the four lifts (E-10), and the stairs of the corridor (F-08).

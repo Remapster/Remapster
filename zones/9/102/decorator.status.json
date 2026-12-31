@@ -1,0 +1,172 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "35d0fac93aa0e365376dcd44ae688cf96fe3dccb",
+    "edges.geojson": "83db5e29d9f7bf1320b9eac0774b589e599c47dc",
+    "features.geojson": "11a308431c01429c8a1c8c19b4cfb95394098396",
+    "frame.json": "8dc585b2fcfc36b72624eaaeeb934a32d14fc76a",
+    "trim.json": "ec6f087d29de627cadf4eb823da3d08118825899",
+    "walkable.geojson": "71c4424bb739f2a7a5a15bde1efc03d57f2d3386"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4c415d50e49d04adf87406b613b864940acd6582",
+    "edges.geojson": "83db5e29d9f7bf1320b9eac0774b589e599c47dc",
+    "features.geojson": "11a308431c01429c8a1c8c19b4cfb95394098396",
+    "frame.json": "8dc585b2fcfc36b72624eaaeeb934a32d14fc76a",
+    "trim.json": "ec6f087d29de627cadf4eb823da3d08118825899",
+    "walkable.geojson": "71c4424bb739f2a7a5a15bde1efc03d57f2d3386"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shrine-half",
+   "text": "The shrine is drawn as the data has it: the north half. Its straight side lies on y 1306, on the straight side of the cartographer's wall-tb55d7, so the two share one line; decor-check names this and it is meant. Nothing is drawn in the half-round opening south of it until an editor has answered: what does one see there in the game?",
+   "applies_to": {
+    "box": [
+     1004,
+     1286,
+     1044,
+     1318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-ring",
+   "text": "The lift is a ring without a fill, as people stand on it. The four small circles round it are the pillars, which the trim cuts away; they show in the 3D picture. The steps of half a yalm round them are left out.",
+   "applies_to": {
+    "box": [
+     1006,
+     1006,
+     1042,
+     1042
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "teleport-name",
+   "text": "Beaucedine Glacier is a teleport on the platform with no zone line, so its name is small and pale and has no exit arrow (N-02). The brief marks it as leaving only.",
+   "applies_to": {
+    "box": [
+     736,
+     868,
+     912,
+     928
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rubble-blocks",
+   "text": "Three plain blocks stand for the fallen column and slabs, simplified. They lie south of the wall line, in the part nobody can reach. Whether people can get over the heap is untried in the game.",
+   "applies_to": {
+    "box": [
+     1139,
+     1000,
+     1165,
+     1036
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-room-treads",
+   "text": "Three real steps lie south of the shrine, over about 1.3 yalm in all. The ring steps beside them are under 1 yalm and have no line, so the treads stand free on the floor.",
+   "applies_to": {
+    "box": [
+     1015,
+     1324,
+     1033,
+     1336
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "35d0fac93aa0e365376dcd44ae688cf96fe3dccb",
+    "edges.geojson": "83db5e29d9f7bf1320b9eac0774b589e599c47dc",
+    "features.geojson": "11a308431c01429c8a1c8c19b4cfb95394098396",
+    "frame.json": "8dc585b2fcfc36b72624eaaeeb934a32d14fc76a",
+    "trim.json": "ec6f087d29de627cadf4eb823da3d08118825899",
+    "walkable.geojson": "71c4424bb739f2a7a5a15bde1efc03d57f2d3386"
+   },
+   "outputs": {
+    "decor.svg": "cdaa903a6b4776dba6ce630acbed085730460b2d",
+    "labels.json": "18227b63dd00aff5b5f81aff7aaa07e12e23c8d2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4c415d50e49d04adf87406b613b864940acd6582",
+    "edges.geojson": "83db5e29d9f7bf1320b9eac0774b589e599c47dc",
+    "features.geojson": "11a308431c01429c8a1c8c19b4cfb95394098396",
+    "frame.json": "8dc585b2fcfc36b72624eaaeeb934a32d14fc76a",
+    "trim.json": "ec6f087d29de627cadf4eb823da3d08118825899",
+    "walkable.geojson": "71c4424bb739f2a7a5a15bde1efc03d57f2d3386"
+   },
+   "outputs": {
+    "decor.svg": "5f22b73739d4d8abc8881bb8b76d838458b6edab",
+    "labels.json": "18227b63dd00aff5b5f81aff7aaa07e12e23c8d2"
+   }
+  }
+ ]
+}

@@ -74,12 +74,34 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a4cd5582483298e9be7400fc0c72c629280292a3",
+    "drawing.svg": "f5a6183822a4d648b77440cb881675224a63ab3c",
+    "edges.geojson": "06f8fd587c37b51543ba2ac121902effa63e1fe3",
+    "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+    "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+    "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
+    "walkable.geojson": "be2f6e4ace9a04ae6211753be93317d29b340ec4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-water-or-landmarks",
-   "text": "The game's map shows no water, no landmarks and no room names here, so none are drawn. The stairs and the label Elevator are the additions.",
    "applies_to": {
     "box": [
      836,
@@ -88,34 +110,34 @@
      1212
     ]
    },
+   "id": "no-water-or-landmarks",
+   "text": "The game's map shows no water, no landmarks and no room names here, so none are drawn. The additions are the stairs, the label Elevator and the two one-way doorways.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "lift-label",
-   "text": "The label Elevator (E-10) is not on the game's map. It stands in the open shaft, as no platform shows at this level, and has the size of type door because the larger types do not fit in the circle.",
    "applies_to": {
     "box": [
      967,
      967,
      1081,
-     1081
+     1140
     ]
    },
+   "id": "lift-label",
+   "text": "The label Elevator (E-10) is not on the game's map. It stands in the hall south of the shaft, with a line to the shaft, as E-10 asks for a lift in a dark shaft. The leader check reports that the line ends on no floor and crosses three lines (the edges of the balcony and the wall of the hall). That cannot be avoided from this hall.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "stairs-drawn",
-   "text": "The game's map draws no stairs. Texture, heights and 3D show steps in the east hall, in the north-west passage and in two flights on the way to Beaucedine Glacier. The second of these goes on past the zone line at x 1360; its lines stop where the way starts to fade.",
    "applies_to": {
     "box": [
      851,
@@ -124,12 +146,50 @@
      1165
     ]
    },
+   "id": "stairs-drawn",
+   "text": "The game's map draws no stairs. Texture, heights and 3D show steps in the east hall, in the north-west passage and in two flights on the way to Beaucedine Glacier. The second of these goes on past the zone line at x 1360; its lines stop where the way starts to fade.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-north-bar-on-wall",
+   "text": "The red bar at (965,864) lies on a closed wall line, and decor-check reports it. Remark one-way-north-room asks for exactly that: the wall has no gap there, and people only come in through it, from 9/7. The game's map shows no doorway.",
+   "applies_to": {
+    "box": [
+     956,
+     844,
+     1008,
+     884
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "one-way-south-bar",
+   "text": "The doorway at (1030,1184) has a red bar and a small arrow pointing east, by remark one-way-south-rooms. The wall keeps its gap under the bar. The arrow belongs to the doorway, not to the square hole east of it, which has none (W-11).",
+   "applies_to": {
+    "box": [
+     1000,
+     1160,
+     1064,
+     1208
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -199,6 +259,42 @@
    "outputs": {
     "decor.svg": "b9426c3b158125062363938f9fecf781da874f96",
     "labels.json": "40b525ea85a71a096a9c239ffa6314c48cf75046"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a4cd5582483298e9be7400fc0c72c629280292a3",
+    "drawing.svg": "ee8750d33f577ecc7db046f69ab099d3bd3a18a3",
+    "edges.geojson": "06f8fd587c37b51543ba2ac121902effa63e1fe3",
+    "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+    "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+    "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
+    "walkable.geojson": "be2f6e4ace9a04ae6211753be93317d29b340ec4"
+   },
+   "outputs": {
+    "decor.svg": "b9426c3b158125062363938f9fecf781da874f96",
+    "labels.json": "f37e2213273f0a72ce5e41052f6fcda09a10592d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a4cd5582483298e9be7400fc0c72c629280292a3",
+    "drawing.svg": "f5a6183822a4d648b77440cb881675224a63ab3c",
+    "edges.geojson": "06f8fd587c37b51543ba2ac121902effa63e1fe3",
+    "features.geojson": "2b9939bb6f06e474403c5646f9d4cb7c60ca4d7f",
+    "frame.json": "3f23bc2f61bcd6fe4724ec9e7dded5ef92b0db44",
+    "trim.json": "c3478141e11c5a8e1ac7ea2e3bb72ad6733e8c40",
+    "walkable.geojson": "be2f6e4ace9a04ae6211753be93317d29b340ec4"
+   },
+   "outputs": {
+    "decor.svg": "4f1855b8ef2645c4ccd7ac44f5532bac9c9ed690",
+    "labels.json": "1c2d0d6098fe82606d884bf4b1b10e1039d76e43"
    }
   }
  ]

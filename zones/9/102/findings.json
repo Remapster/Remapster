@@ -1,0 +1,146 @@
+{
+ "format": "remapster-findings/2",
+ "map": "9/102",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T06:58Z",
+   "reviewed": {
+    "decor.svg": "cdaa903a6b4776dba6ce630acbed085730460b2d",
+    "drawing.svg": "35d0fac93aa0e365376dcd44ae688cf96fe3dccb",
+    "labels.json": "18227b63dd00aff5b5f81aff7aaa07e12e23c8d2",
+    "map.svg": "76d27b6b28fef0de4fb427be1fd47d6c8e46e58c"
+   },
+   "coverage": {
+    "G-7": "Square room closed but for the corridor. The platform has its ledge; the two loose ends lint names (914,890 and 914,902) are the sides of its steps, which slope to the floor there, so they are right. The teleport's name stands close by, small and pale.",
+    "H-7": "Corridor and its branch south are open and joined, nothing lies across the way.",
+    "I-7": "Both flights of stairs are where the heights fall. The rounded outer corner is right: the 3D picture shows a curved wall, though the texture runs on into the corner.",
+    "H-8": "Round hall, lift, four pillars and Elevator with its leader are right. Door _i9d has no wall beside it in the data or the 3D pictures, so the open floor is right; the handoff lift-door names it for a marker. The rings are steps of half a yalm and need no line.",
+    "I-8": "The heap fills the corridor in the 3D pictures from both sides, so the line across it is right. The part behind it, 175 square yalms, is out of reach in the data and has paler walls (F-03); its end is closed. The drops listed at y 1012 to 1030 are the heap itself.",
+    "H-9": "Straight corridor, open at door _09h; the frame takes only about 2 px on each side, too little for stubs.",
+    "I-9": "Only the closed end of the corridor from I-8 touches this cell, clean.",
+    "H-10": "The opening south of the shrine is drawn as floor, and the five half-round pillars are missing. Shrine, stumps and the three steps are in their places; the drops listed there are the shrine's and the stumps' own sides.",
+    "H-11": "Only the south end of the round wall, closed; the pillar on it is in the finding for H-10."
+   },
+   "summary": "The halls, corridors, stairs and names are right and easy to follow, and every way that people walk is open. In the south room the round opening beside the shrine is drawn as plain floor, which has to change. The big half-round pillars of that room are missing too, a blemish."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T07:00Z",
+   "reviewed": {
+    "decor.svg": "5f22b73739d4d8abc8881bb8b76d838458b6edab",
+    "drawing.svg": "4c415d50e49d04adf87406b613b864940acd6582",
+    "labels.json": "18227b63dd00aff5b5f81aff7aaa07e12e23c8d2",
+    "map.svg": "375529ef345322e2af72c009ee420083f325e2e2"
+   },
+   "coverage": {
+    "H-9": "Unchanged: straight corridor, open at door _09h and into the south room.",
+    "I-9": "Unchanged: only the closed end of the corridor from I-8 touches it.",
+    "H-10": "The opening is out of the floor and outlined, the four side pillars follow the heights within 1 px. People can still walk all round the shrine. The stumps moved 1 px and are still in place. The shrine's straight side lies on that of wall-tb55d7, which decor-check names: it shows as one clean line, as meant.",
+    "H-11": "The south pillar bends into the wall as the heights show; the wall is closed on both sides of it."
+   },
+   "summary": "Both findings in the south room are fixed: the opening south of the shrine has its outline and no floor, and the five large pillars stand in the wall. The map is right and easy to follow. What one sees in that opening is still a question for an editor."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-10/c3",
+   "box": [
+    1014,
+    1306,
+    1034,
+    1316
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The opening south of the shrine is drawn as plain floor",
+   "text": "South of the shrine's straight side the map shows plain floor where the data has none. Texture, heights and the walkable floor all stop at a half-round opening, x 1014 to 1034, y 1306 to 1316, about 15 square yalms. The 3D picture of the whole zone shows the same opening with nothing below it. A player would think they can walk up to the shrine's south side. F-04 draws no floor where the data has none, and W-12 says what to do while nobody knows what one sees in it: an outline without a fill, and the question to the editor. Right would be: take this half-round out of floor-1 and close it with one built wall line, about 1014,1306 - 1017,1313 - 1024,1316 - 1031,1313 - 1034,1306 and back along y 1306, where the shrine's straight side lies on it. The south half of the traced line wall-tb55d7 in walls.svg has this shape. Give it neither data-hole nor data-pit until an editor has answered. Keep the question of your handoff shrine, and add that the fan inside the dome looks like winding steps, at -46.8, 2 yalm over the room's floor. The floor under the shrine itself stays (F-02).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The half-round is out of floor-1 and has one closed built wall line, wall-tb55d7, with its straight side on y 1306. It has neither data-hole nor data-pit. The handoff shrine keeps the question to the editor and now names the fan that looks like winding steps. The floor under the shrine stays.",
+     "changed": [
+      "floor-1",
+      "wall-tb55d7"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The half-round is out of floor-1 and closed by wall-tb55d7, in the shape of the texture and the heights, with no fill and no hole or pit mark. The handoff shrine asks the editor what one sees there."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-10/d4",
+   "box": [
+    986,
+    1280,
+    1062,
+    1346
+   ],
+   "ids": [
+    "wall-tefab0"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Five large half-round pillars are missing from the south room's wall",
+   "text": "The handoff half-pillars leaves out all half-round pillars as about 1 yalm deep. That holds for the corridors, but not for the five in the south room: they stand 2 to 2.5 yalm out from the wall and are about 4 yalm wide, over the limits of W-07 (1.5 deep, 2 wide). The heights and the 3D picture show them as solid columns up the wall. Four have a traced line in walls.svg: wall-t4bf38 (north-west), wall-tc1837 (north-east), wall-t25b94 (south-west) and wall-te30c8 (south-east). The fifth stands at the south end, x 1018 to 1030, its face at y 1339; part of it is in H-11. Right would be: wall-tefab0 and the edge of floor-1 bend round each of the five in a few straight pieces. Leave the pillars of the corridors and the square room out as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right: the height map has their faces 2 to 2.5 yalm out from the wall. wall-tefab0 and the edge of floor-1 now bend round all five in a few straight pieces. The pillars of the corridors and the square room stay out, and the handoff half-pillars says so.",
+     "changed": [
+      "wall-tefab0",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tefab0 and the edge of floor-1 bend round all five pillars, on the faces the height map shows. The wall has no gap."
+    }
+   ]
+  }
+ ]
+}
