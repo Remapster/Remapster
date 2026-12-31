@@ -1,0 +1,78 @@
+{
+ "format": "remapster-findings/2",
+ "map": "182/102",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:50Z",
+   "reviewed": {
+    "decor.svg": "b320da3cfaddb75a4afa1da40988e5ea67c479f3",
+    "drawing.svg": "44409115a20b380c88c254b41ff31111a10bcc39",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8e7e4b607ddeedfdc3441bfba74ca0bd7db3a365"
+   },
+   "coverage": {
+    "G-5": "wall-1 on the inner foot of the parapet, corner closed",
+    "H-5": "north wall right; natural line where the paving breaks off to earth; tree.2 clear of it",
+    "G-6": "wall-1 runs on into wall-7 without a gap or bump (looked at zoom 6)",
+    "H-6": "corner at (973,765) closed, corridor open to the hall, tree.1 on its patch of earth",
+    "I-5": "natural edge meets the straight east wall; bush-3.1 just clear of it",
+    "I-6": "broken stairs closed by a line where the unseen wall stops people, four stair lines, tone right; nothing beyond has floor in the data",
+    "G-7": "long flight drawn where the height map climbs, y 823 to 937; wall-7 unbroken",
+    "H-7": "wall-3 unbroken; the east hall below has no floor in the data and is left out rightly",
+    "H-8": "wall-3 on the parapet foot; the fountain hall far below is scenery, left out",
+    "F-8": "broken stairs closed where the unseen wall stops people, four stair lines; corner of wall-7 clean",
+    "G-8": "tree.3 near its patch of earth, moved up a little; pillar closed; bush-3.2 stands where three bushes grow on the paving in the 3D view",
+    "F-9": "the alcove has its true width and corners; tree.4 on its patch",
+    "G-9": "pillar closed, trees and bush clear of it",
+    "H-9": "bridge stub closed at its end where the unseen wall stops people; corners clean",
+    "F-10": "wall-7 meets the natural edge at (819,1226), no gap",
+    "G-10": "natural edge follows the broken paving and joins wall-6; trees 5, 6 and 7 clear of the lines",
+    "H-10": "corridor open at both ends, walls 3, 5 and 6 join; obelisk-w on the rim as in the 3D view",
+    "I-10": "rim follows the inner curve of the parapet; obelisk-n and -ne end on it, which is meant",
+    "H-11": "rim closed; the floating island outside it is left out rightly",
+    "I-11": "natural edge where the paving breaks off, joins the rim at (1178,1405); tree and bushes clear of it; the earth there has the laid floor's colour, raised",
+    "J-10": "rim and natural edge right; obelisk-e and -ne where the stones stand",
+    "J-11": "the rim passes into the natural edge at (1230,1349) without a gap"
+   },
+   "summary": "The map is a closed piece that is easy to follow: the north hall, the long stairs, the main hall and the round chamber. Walls, stairs, tones, trees and pointed stones agree with the data and the 3D view, and nothing blocks a way. One small point is left: bare earth at the edge has the colour of the laid floor."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-11/d1",
+   "box": [
+    1155,
+    1335,
+    1230,
+    1405
+   ],
+   "ids": [
+    "floor-1",
+    "wall-ta13bb",
+    "wall-2",
+    "wall-t5aed4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Bare earth at the broken edges has the laid floor's colour",
+   "text": "Where the paving has broken away to bare earth, the edge is drawn as natural (wall-ta13bb, wall-2, wall-t5aed4), but floor-1 beside it is laid floor throughout. F-01 has the floor colour follow the ground, and the texture map shows pale earth there: about 70 by 70 px at wall-ta13bb, and similar pieces at wall-2 (about 1045,611 to 1101,680) and wall-t5aed4 (about 820,1205 to 885,1277). Right would be a simple piece of rm-f-floor_field at each of these three edges, cut out of floor-1, with no line between the two. The small patches inside the halls, away from the edge, can stay as they are. Also in: H-5, I-5, I-10, J-11, F-10, G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "b320da3cfaddb75a4afa1da40988e5ea67c479f3",
+      "drawing.svg": "44409115a20b380c88c254b41ff31111a10bcc39",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8e7e4b607ddeedfdc3441bfba74ca0bd7db3a365"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-11/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "Bare earth at the broken edges has the laid floor's colour"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b32af19c6cf4485be101a9036425a055401d827c",
+      "frame.json": "bb5234e1f06ce811a44c0058b5d007c03817553d",
+      "walkable.geojson": "e9f6d38575cb39083c2f828116baec3274f53950"
+     },
+     "cartographer": {
+      "edges.geojson": "5b4ec1a7af68b684239bd60b2a96d43b696a45b8",
+      "features.geojson": "b32af19c6cf4485be101a9036425a055401d827c",
+      "frame.json": "bb5234e1f06ce811a44c0058b5d007c03817553d",
+      "trim.json": "e1b1b20348d35c6b63d5e77e2794dc9bdc44a988",
+      "walkable.geojson": "e9f6d38575cb39083c2f828116baec3274f53950"
+     },
+     "decorator": {
+      "drawing.svg": "44409115a20b380c88c254b41ff31111a10bcc39",
+      "edges.geojson": "5b4ec1a7af68b684239bd60b2a96d43b696a45b8",
+      "features.geojson": "b32af19c6cf4485be101a9036425a055401d827c",
+      "frame.json": "bb5234e1f06ce811a44c0058b5d007c03817553d",
+      "trim.json": "e1b1b20348d35c6b63d5e77e2794dc9bdc44a988",
+      "walkable.geojson": "e9f6d38575cb39083c2f828116baec3274f53950"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
