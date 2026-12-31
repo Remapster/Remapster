@@ -127,6 +127,28 @@
     "decorator:one-name-below-hole": "followed: one name in one line below the hole, a slanted leader that stops just before the way in L-8 and an upright one with its dot in the middle of the way from the east; the upper name and the brown arrow are gone. The name is 3 px east and 4 px down, to stay clear of the rim, which is fine"
    },
    "summary": "Two groups of tunnels and chambers, true to the data and as the game map composes them, with all ways open. The burnt hole and the one shared name with its two leaders are drawn as the remarks ask, and nothing of the ticket is lost. One red arrow is missing, at the passage to 147/1 that people can only leave by; the ways that run into the hole also fade out just before it."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T07:42Z",
+   "reviewed": {
+    "decor.svg": "893e14bccd21863982c2dde702329efde75fc776",
+    "drawing.svg": "affdb31648366018acc5a5d50f8fcf68b00bb93c",
+    "labels.json": "b4cf07df508c1c59a2d41bfc9d175353bbb61288",
+    "map.svg": "8edee7ab9f4950b33326ba98e91224fc0c059ad3"
+   },
+   "coverage": {
+    "K-7": "chamber and both tunnels as before, open; the hole's rim stays clear of them",
+    "L-7": "the way under the hole (floor-9) is wholly covered and nothing of it shows; hole and rim are as asked",
+    "K-8": "the red arrow stands in the mouth of the passage and points out along the way, clear of both walls",
+    "L-8": "the way now runs into the hole at full strength; red arrow, leader and name are as before",
+    "M-7": "crossing and chambers as before, all doors open; the hole stays clear of them",
+    "N-7": "chamber and bend are whole and open; clean",
+    "M-8": "both walls of the way now reach the hole's rim; dot, red arrow and hole keep clear of each other. svgq's leader flag is expected, the leader is one straight line",
+    "N-8": "the bend goes on to the exit way without a gap; clean"
+   },
+   "summary": "Two groups of tunnels and chambers, true to the data and as the game map composes them, with all ways open. The burnt hole and the one shared name are as the remarks ask, both ways now run into the hole, and all three one-way mouths have their red arrow. Nothing is left open."
   }
  ],
  "findings": [
@@ -277,7 +299,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The passage people can only leave by has no red one-way arrow",
@@ -299,6 +321,13 @@
      "changed": [
       "one-way-to-147-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "a small red arrow stands in the mouth of the passage to 147/1 and points out along the way, clear of both walls. It is no duplicate of F002: that one is about exit z434 in L-8 with its brown arrow, this one about the passage at the other end of the tunnel, and F002 is still fixed"
     }
    ]
   },
@@ -318,7 +347,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The two ways fade out before they reach the burnt hole",
@@ -341,6 +370,13 @@
       "floor-7",
       "floor-9"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both ways now run into the burnt hole; only a trace of the fade shows in the last few px at the rim in M-8, and nothing of the longer floors shows beyond the hole"
     }
    ]
   }
