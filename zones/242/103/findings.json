@@ -1,0 +1,134 @@
+{
+ "format": "remapster-findings/2",
+ "map": "242/103",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:57Z",
+   "reviewed": {
+    "decor.svg": "62ff6189d74e2df7099b5e92444d0ce470b7cc6f",
+    "drawing.svg": "b5f73bc107776dea2533ad7aa038c5e0516a696a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9a668eee4c1703d694611e74e753249373431576"
+   },
+   "coverage": {
+    "F-6": "only the outer wall's corner; the 242/102 roof north of it is rightly left out",
+    "G-6": "outer wall runs clean, stair lines reach it",
+    "H-6": "outer wall and the open top step at x 1024 are right; the north door belongs to 242/104",
+    "I-6": "outer wall runs clean",
+    "J-6": "only the outer wall, runs clean",
+    "E-7": "outer wall and treads of the west ramp, clean",
+    "F-7": "ramp, treads and both walls right; the two frames in the outer wall are rightly left out",
+    "E-8": "ramp climbs and gets lighter, walls clean",
+    "F-8": "the bridge ends at the closed half dome and the ramp's wall passes it unbroken; basins closed",
+    "G-7": "ramp wall and basin edge are one line, treads clean",
+    "H-7": "short wall past the basin ends at the open top step, as in the texture",
+    "G-8": "basin corners join, floor between them open",
+    "H-8": "basin closed, wide way north to the ramp open",
+    "I-7": "low alcove wall follows the heights; its open end to the outer wall is a real gap",
+    "J-7": "three beds at their places, clear of the outer wall",
+    "I-8": "gap in the alcove wall is where the heights have it; round table right",
+    "J-8": "alcove wall and bed as in the heights",
+    "K-7": "outer wall clean, bed clear of it",
+    "K-8": "alcove wall ends short of the outer wall, as in the heights and the 3D view",
+    "D-9": "outer wall only, clean",
+    "D-10": "outer wall only, clean",
+    "E-9": "ramp and treads clean, bridge ends at the closed half dome",
+    "E-10": "ramp wall runs on past the half dome, basin joins",
+    "F-9": "basin closed, bridge open, lamp at its place",
+    "F-10": "basin closed, corner joins",
+    "G-9": "floor pattern as in the texture, walkway round it free",
+    "G-10": "floor pattern as in the texture",
+    "H-9": "floor pattern and round tables at their places, the tables hide the pattern's lines under them",
+    "H-10": "pedestal in the middle with its urn, clear of the pattern",
+    "I-9": "floor pattern as in the texture, way to the alcove free",
+    "I-10": "floor pattern clean, way east free",
+    "J-9": "hall floor free from the alcove to the basin",
+    "K-9": "outer wall clean, hall open to the ramp",
+    "J-10": "basin closed, lamp at its place",
+    "K-10": "ramp opens at the top step, short wall beside it as in the texture",
+    "L-9": "outer wall only, clean",
+    "L-10": "outer wall only, clean",
+    "E-11": "ramp walls and treads clean, no treads missing",
+    "F-11": "basins and the south-west bridge end at the closed half dome",
+    "E-12": "outer wall runs on into the way to 242/104",
+    "F-12": "way on to 242/104 fades unevenly and wears the basin's wall, see finding",
+    "G-11": "basins closed, bridge open, lamp at its place",
+    "H-11": "way from the hall to the south bridge free",
+    "G-12": "basin's outer wall clean; the 242/102 roof is rightly left out",
+    "H-12": "south bridge ends at the closed half dome, walls join",
+    "I-11": "basin corners join, bridge open between them",
+    "J-11": "south-east bridge ends at the parapet, a line closes it from the ramp",
+    "I-12": "basin's outer wall clean",
+    "J-12": "inner side of the way to 242/102 hooks off the basin corner as a loose dashed stub, see finding",
+    "K-11": "ramp, treads and outer wall clean",
+    "K-12": "ramp's outer wall runs on into the way to 242/102"
+   },
+   "summary": "The round hall, its six basins, five bridges, the alcove and both stepped ramps stand where the heights and the 3D view have them, and every way reads clearly. Only the two short ways past the cut ramp ends are untidy on their inner side."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-12/b1",
+   "box": [
+    1238,
+    1474,
+    1280,
+    1524
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way down to 242/102 has a loose dashed stub instead of its inner side",
+   "text": "The inner edge of floor-3 leaves the ramp's wall at (1273,1477) and cuts across to (1243,1519). So a wedge of bare paper lies between the ramp and its wall, from (1273,1477) to (1252,1494), and compose hangs a short bent dashed line on the corner of the basin at (1252,1494), down to about (1243,1518). It reads as a stray mark, not as the side of the way. In the heights and the 3D view the way keeps the curve of the ramp, with the parapet along its inner side. Right: the floor lies against wall-t2088a up to (1252,1494) with no paper between, and past it the inner side goes on in the curve of the ramp, or the way ends there. The handoff east-ramp-side says that floor laid right along the basin lets the fade wipe out the basin's edge, so a shorter way, cut square to the ramp at about (1252,1494), is worth a try. The dashes on the outer side are right: a wall on an arch crosses over the way there. Also in: J-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "F-12/c2",
+   "box": [
+    752,
+    1476,
+    830,
+    1590
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way up to 242/104 fades sideways and wears the basin's wall",
+   "text": "On floor-2 the light floor stops at an upright, curved edge at about x 780, from (782,1488) to (782,1540), while on the outer side it runs on to about (740,1580). So the ramp looks bitten off beside the half dome, and its fade does not run along the ramp. The same fade frays the line of wall-4 between about (815,1510) and (826,1518). In the 3D view the steps go on up at full width, with a parapet on the inner side. Right: the floor keeps its full width between wall-t2088a and the outer wall and fades evenly along the ramp, square to it, and the wall of the basin stays whole. A shorter way that ends before (796,1494), where the basin begins, may do it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

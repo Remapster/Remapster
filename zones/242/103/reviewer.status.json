@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "62ff6189d74e2df7099b5e92444d0ce470b7cc6f",
+      "drawing.svg": "b5f73bc107776dea2533ad7aa038c5e0516a696a",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9a668eee4c1703d694611e74e753249373431576"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-12/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The way down to 242/102 has a loose dashed stub instead of its inner side"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-12/c2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The way up to 242/104 fades sideways and wears the basin's wall"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 2 medium, sent back from the cartographer"
+  }
+ ]
+}
