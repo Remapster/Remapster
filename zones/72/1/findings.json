@@ -78,6 +78,30 @@
     "decorator:platform-stencil": "followed"
    },
    "summary": "The map matches the data and the game map: walls join, every doorway is open, and the ledge has its line and shadow without an arrow. The three teleporter platforms have their stencil, as asked. One thing is missing: the door to Zhayolm Remnants, the only exit, has no name. Whether the low terrace nobody can reach should have paler lines is for the editors."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T09:30Z",
+   "reviewed": {
+    "decor.svg": "9da0d75b761e7f6e1ee01b1f14c6e1d0736df2c6",
+    "drawing.svg": "8b90ff9dc5466e26fc6d29d8ae9b7f6d96f86ae5",
+    "labels.json": "70d1b67f59105f762add84452f02e292811c19d0",
+    "map.svg": "a3be7f059f1e2b24703cfc2edd24e8a142283830"
+   },
+   "coverage": {
+    "F-7": "Unchanged: west half of the northwest chamber, closed at its corners, doorway open.",
+    "G-7": "The new exit name begins here at about (853,864), 12 px above the northwest chamber's wall and clear of the grid lines; chamber unchanged.",
+    "F-8": "Unchanged: the northwest corridor's bend, walls joined, way open.",
+    "G-8": "Unchanged: west chamber and corridor, three doorways open. The name above does not reach in.",
+    "H-7": "The exit name stands centred above the stair hall and clear of it; stairs and walls unchanged. The name runs on a little into I-7, over free paper.",
+    "H-8": "New arrow in the north corridor, 27 px, pointing at the door, with clear floor on both sides. Hall, pillars and the open door unchanged; _20p and _20v are that door and its trap door.",
+    "G-9": "Unchanged: bare paper but for the tip of the terrace's west corner.",
+    "H-9": "Unchanged: three platform stencils in place, the ledge without gap or red arrow. The terrace's full lines wait for the editors (F008).",
+    "I-8": "Unchanged: east chamber and corridor, both doorways open. The exit name ends about 75 px above the chamber and reads as the north way's, not the chamber's.",
+    "I-9": "Unchanged: bare paper but for the tip of the terrace's east corner."
+   },
+   "summary": "The map is right and reads well: walls join, every doorway is open, the platforms and the ledge are as the editors asked. The door to Zhayolm Remnants now has its name and an arrow, clear of all lines. One low question is left for the editors: paler lines round the low terrace or not."
   }
  ],
  "findings": [
@@ -371,7 +395,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The door to Zhayolm Remnants has no name",
@@ -393,6 +417,13 @@
      "changed": [
       "exit.zhayolm-remnants"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Zhayolm Remnants stands as an exit label centred above the stair hall, between two grid lines and 10 px clear of its wall; the arrow stands in the corridor before the door and points at it, touching no line, as the picture of E-04 has it"
     }
    ]
   },
@@ -425,6 +456,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged on the map; it waits for the editors' decision and asks nothing of a role until then"
     }
    ]
   }
