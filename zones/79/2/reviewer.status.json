@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -527,14 +527,83 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #1364",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "0b1c513c402c3d04b2317c584109d06d489c03d2",
+      "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+      "labels.json": "b365b438482c002199d18cf23f9a8ac9ea3a868d",
+      "map.svg": "3e96877e3850a1e094973867848a8b313c7ce364"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "O-1/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The coast wall-2 fades away with the water"
+      },
+      {
+       "id": "F016",
+       "role": "decorator",
+       "cell": "F-8/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "bush-23 touches the coast since it moved"
+      }
+     ],
+     "remarks": {
+      "decorator:bushes-not-hills": "755ac1f444a7",
+      "decorator:g9-drop-arrow": "deea6347c938"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
    ],
    "done": [
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:g9-drop-arrow",
+     "decorator:bushes-not-hills"
+    ],
+    "remarks": {
+     "decorator:g9-drop-arrow": "deea6347c938",
+     "decorator:bushes-not-hills": "755ac1f444a7"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "walkable.geojson": "807135bc37e4412711c7a7c7916c6567f386b0d4"
+     },
+     "cartographer": {
+      "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+      "walkable.geojson": "807135bc37e4412711c7a7c7916c6567f386b0d4"
+     },
+     "decorator": {
+      "decorator.feedback.json": "57118f287a7a01bf70237a1afa819fc1bdd6654f",
+      "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+      "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+      "walkable.geojson": "807135bc37e4412711c7a7c7916c6567f386b0d4"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -622,6 +691,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 6 started: regeneration ticket #1364; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 6 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 6 completed: r0: no open medium+"
   }
  ]
 }
