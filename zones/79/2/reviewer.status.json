@@ -355,6 +355,171 @@
      }
     }
    }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1051",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "39775658fc434ad659579e045497cd9d6dd6fc7f",
+      "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+      "labels.json": "11a11f0325f0f9ce00fbe4e35fca35be2f816821",
+      "map.svg": "ff5d5dde741af0c84c0506c393fab98341b5467d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "O-1/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The coast wall-2 fades away with the water"
+      },
+      {
+       "id": "F012",
+       "role": "decorator",
+       "cell": "G-8/b3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The hand-drawn arrow of z27c still stands beside its new sign"
+      },
+      {
+       "id": "F013",
+       "role": "decorator",
+       "cell": "H-8/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Bushes run under the number 9 and touch three signs"
+      },
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "G-6/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The sign 3 stands on the bend of its way, turned away from it"
+      },
+      {
+       "id": "F015",
+       "role": "decorator",
+       "cell": "I-9/d1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The runic portal to Aht Urhgan Whitegate has no name"
+      }
+     ],
+     "remarks": {
+      "decorator:bushes-not-hills": "755ac1f444a7",
+      "decorator:g9-drop-arrow": "deea6347c938"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "0b1c513c402c3d04b2317c584109d06d489c03d2",
+      "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+      "labels.json": "b365b438482c002199d18cf23f9a8ac9ea3a868d",
+      "map.svg": "6cb76f94bf9150acc58ccaf0bf90cbe3a493c9f5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "O-1/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The coast wall-2 fades away with the water"
+      },
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "G-6/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The sign 3 stands on the bend of its way, turned away from it"
+      },
+      {
+       "id": "F016",
+       "role": "decorator",
+       "cell": "F-8/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "bush-23 touches the coast since it moved"
+      },
+      {
+       "id": "F017",
+       "role": "compose",
+       "cell": "G-8/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The two numbers 5 stand one above the other between their signs"
+      }
+     ],
+     "remarks": {
+      "decorator:bushes-not-hills": "755ac1f444a7",
+      "decorator:g9-drop-arrow": "deea6347c938"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "decorator:g9-drop-arrow",
+     "decorator:bushes-not-hills"
+    ],
+    "remarks": {
+     "decorator:g9-drop-arrow": "deea6347c938",
+     "decorator:bushes-not-hills": "755ac1f444a7"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+     },
+     "cartographer": {
+      "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+      "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+     },
+     "decorator": {
+      "decorator.feedback.json": "57118f287a7a01bf70237a1afa819fc1bdd6654f",
+      "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+      "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+      "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -417,6 +582,26 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 5 started: regeneration ticket #1051; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r0: open for the roles: 2 medium, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 completed: r1: no open medium+"
   }
  ]
 }
