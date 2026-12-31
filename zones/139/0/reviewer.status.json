@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ca2e9acaa2c0e74d925ed2d13181ccd8d0fbe922",
+      "drawing.svg": "826f56a8b9b38173b1135bc129a6ae1ec33aa52d",
+      "labels.json": "d2d6e03cf68b89e5a9e396f91ec6a4e4a57d4a03",
+      "map.svg": "2e8780260f0537c717dc81a910ad89c2ee98936f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-13/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The strip behind the south wall is bare paper, but its ground is not raised above the floor beside it"
+      },
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "H-1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Subtitle \"Map #1 - East Entrance\" has no source in the files of this review"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3f826c2f50cf049ab96c647a3abfa460c120d55b",
+      "frame.json": "327d935843c27c35103372c2d065b15116fe5173",
+      "walkable.geojson": "db7a547f798aab492152bf5486e7806d5843f4f0"
+     },
+     "cartographer": {
+      "edges.geojson": "ccf5bfbccf88d8d216c71d742a49d99078b975c5",
+      "features.geojson": "3f826c2f50cf049ab96c647a3abfa460c120d55b",
+      "frame.json": "327d935843c27c35103372c2d065b15116fe5173",
+      "trim.json": "4ea449e920b519d8170f1f7658d72bddda8bc4bd",
+      "walkable.geojson": "db7a547f798aab492152bf5486e7806d5843f4f0"
+     },
+     "decorator": {
+      "drawing.svg": "826f56a8b9b38173b1135bc129a6ae1ec33aa52d",
+      "edges.geojson": "ccf5bfbccf88d8d216c71d742a49d99078b975c5",
+      "features.geojson": "3f826c2f50cf049ab96c647a3abfa460c120d55b",
+      "frame.json": "327d935843c27c35103372c2d065b15116fe5173",
+      "trim.json": "4ea449e920b519d8170f1f7658d72bddda8bc4bd",
+      "walkable.geojson": "db7a547f798aab492152bf5486e7806d5843f4f0"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
