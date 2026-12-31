@@ -1,0 +1,125 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (field 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "7cb040936d6023bab9d71b26304892938e7e3874",
+    "frame.json": "3420c946723435be9f7ac5f1f9b1a31241971ba4",
+    "walkable.geojson": "717795b69db499c2eb252323d797a311531471ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wall-lines",
+   "text": "The trim gives no wall lines at all, and no tracing setting tried changes that (waist_yalm 0.5, cliff_drop_yalm 0.5, reach_yalm 6 and 8). The floor does not end at a rock face or a drop: the grass runs on up a gentle bank into the bamboo, and the reached floor just stops there. I take that for an unseen wall; no data here names it (barriers.geojson is empty). The edge has to be drawn by hand, as a natural edge.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-edge",
+   "text": "Two outlines of the reached floor differ. walkable.geojson has triangular teeth on the west, east and south sides and notches in the north: they look like the ground's triangles, nothing in the pictures stands there. The cover counts a plain outline without teeth as reached floor, roughly through these map units: 125,147 - 188,165 - 270,163 - 350,120 - 397,161 - 367,240 - 366,386 - 208,380 - 144,327 - 144,240 - 113,200 (read off the cover picture, good to about 3). The undergrowth belts lie along it. I suggest following the plain outline and not drawing the teeth.",
+   "applies_to": {
+    "box": [
+     110,
+     118,
+     400,
+     390
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ground-outside",
+   "text": "The grass outside the edge, up to the straight ends of the ground at about 15, 27, 495, 507, is hillside under the bamboo that nobody reaches. It is kept in the picture only because cutting it left a false edge like a shore. It is not floor to draw.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo-removed",
+   "text": "Removed: the tall bamboo and all tree crowns, which ring the clearing on every side and hid a quarter of its floor. There is no game map to compare with. What stays of them is the dark undergrowth on the ground and the stumps of the stems. The untrimmed view shows where the bamboo stands: all round, none in the middle of the clearing.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "carved-stone",
+   "text": "The grey thing in the north-west is a carved stone slab, tilted and half sunk in the bank. Its top (8 square yalms) is level with the bank on its west side, and counts as reached floor; its south-east corner stands about 3 yalms over the grass. It is the only built object here, so it may serve as a landmark. It is too small for a height tone of its own (H-04).",
+   "applies_to": {
+    "box": [
+     138,
+     150,
+     155,
+     167
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "portal",
+   "text": "The marker eschan_portal_7 at 273, 218 stands on open grass. The zone's geometry has no object there, so the picture shows none.",
+   "applies_to": {
+    "box": [
+     269,
+     214,
+     277,
+     222
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "7cb040936d6023bab9d71b26304892938e7e3874",
+    "frame.json": "3420c946723435be9f7ac5f1f9b1a31241971ba4",
+    "walkable.geojson": "717795b69db499c2eb252323d797a311531471ea"
+   },
+   "outputs": {
+    "trim.json": "fba859a3fb747efc9a7ca21b39c9f9046b357f52"
+   }
+  }
+ ]
+}

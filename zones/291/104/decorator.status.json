@@ -1,0 +1,123 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "bd248ffc0b1d722d381b6ddc0cfe6ca4f2fdd6bd",
+    "edges.geojson": "de28bd4ba92e51deef9a48e3181ac347eb979f84",
+    "features.geojson": "73e1e6b09050779079f7753203464fe19373da24",
+    "frame.json": "c62ad7af3e1814ebd759fe7c6201f3e980507d53",
+    "trim.json": "6836a4c6462eb734158e9fc6afa8183141f196f5",
+    "walkable.geojson": "cd2336bd82897d8ec11ee782136b65ca1c7cd51d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bamboo-all-round",
+   "text": "Drawn for the remark wood-round-the-arena. In the 3D pictures bamboo stands on all sides, on the slope above the shore, and its crowns cover the land behind. The shore itself, about 0.9 yalm high, is what stops people first; the wood stands behind it. The paper strip between shore and wood is the open bank. Its width, about 120 px, is read from the pictures by eye.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "title-and-compass-room",
+   "text": "The wood fills the land out to the frame, and the decorator's preview shows neither title nor compass, also without the wood. Check on the finished map that both find a place. If not, the wood can be cut back in a corner, best the north-east or the south-west.",
+   "applies_to": {
+    "feature": "wood.bamboo"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "one-water-colour",
+   "text": "Pond and stream are one sheet of water in the data and have one fill, the green of ponds (S-03), so that no seam shows at the rocks. The three rocks stay paper.",
+   "applies_to": {
+    "feature": "water.pond"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-east-on-shore",
+   "text": "decor-check names rock-east on wall-1. That is meant: the rock leans against the east bank and its fill ends on the shore line.",
+   "applies_to": {
+    "feature": "rock-east"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: there is no game map, no exit, and no source here names the pond or the stream.",
+   "applies_to": {
+    "box": [
+     545,
+     434,
+     1470,
+     2048
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "bd248ffc0b1d722d381b6ddc0cfe6ca4f2fdd6bd",
+    "edges.geojson": "de28bd4ba92e51deef9a48e3181ac347eb979f84",
+    "features.geojson": "73e1e6b09050779079f7753203464fe19373da24",
+    "frame.json": "c62ad7af3e1814ebd759fe7c6201f3e980507d53",
+    "trim.json": "6836a4c6462eb734158e9fc6afa8183141f196f5",
+    "walkable.geojson": "cd2336bd82897d8ec11ee782136b65ca1c7cd51d"
+   },
+   "outputs": {
+    "decor.svg": "6ed99cae7b33897e87520ca6bdb78f0ac5407652",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

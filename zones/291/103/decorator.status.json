@@ -1,0 +1,102 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "9a92204626b44cf5f098fc8065760ee9bde0a223",
+    "edges.geojson": "47e90e29151550e816ddeadeead9722c177d8963",
+    "features.geojson": "77df4b1a5e4908c790af2a2cea7c8886182bb54b",
+    "frame.json": "a4680a1676843e5922c07914377ab3021a6aef18",
+    "trim.json": "72edf8823a5c1515504c964cf43418a213c42f3a",
+    "walkable.geojson": "199bde4e7aa7813a06d265f45feb0c364a152433"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bamboo-ring-drawn",
+   "text": "Remark decorator:wood-round-the-arena: the data shows bamboo all round the clearing, so it is drawn all round the rim. The bushes north-east, south-west and south are areas of their own, cut out of the bamboo. In the game some bamboo stems also stand among those bushes. Drawn over each other, the two were hard to read.",
+   "applies_to": {
+    "box": [
+     483,
+     410,
+     1483,
+     1488
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-names-no-exits",
+   "text": "labels.json is empty on purpose: there is no game map, and the brief lists no exit and no named place. The Eschan portal at 1044, 972 is a marker, so its place is left clear and nothing is drawn there.",
+   "applies_to": {
+    "box": [
+     820,
+     820,
+     1225,
+     1225
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hill-rim-left-out",
+   "text": "The rim of the hill far outside the bamboo is not drawn. By the surveyor's note hill-outside it is where the model ends, not a cliff.",
+   "applies_to": {
+    "box": [
+     76,
+     72,
+     1972,
+     1972
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "9a92204626b44cf5f098fc8065760ee9bde0a223",
+    "edges.geojson": "47e90e29151550e816ddeadeead9722c177d8963",
+    "features.geojson": "77df4b1a5e4908c790af2a2cea7c8886182bb54b",
+    "frame.json": "a4680a1676843e5922c07914377ab3021a6aef18",
+    "trim.json": "72edf8823a5c1515504c964cf43418a213c42f3a",
+    "walkable.geojson": "199bde4e7aa7813a06d265f45feb0c364a152433"
+   },
+   "outputs": {
+    "decor.svg": "05d0277df1e14d573c1c716a2edcc1568d58acce",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (clearing 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "77df4b1a5e4908c790af2a2cea7c8886182bb54b",
+    "frame.json": "a4680a1676843e5922c07914377ab3021a6aef18",
+    "walkable.geojson": "199bde4e7aa7813a06d265f45feb0c364a152433"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "floor-edge-unseen",
+   "text": "The wall preview gives no line at all, also with waist_yalm 0.3, reach_yalm 8 and shortest_line_yalm 4. The reached floor is a square of about 14.8 by 14.8 yalm (px 834 to 1213 east, 832 to 1211 south) in the middle of one smooth hilltop. The ground runs on past it without a step, so the edge looks like an unseen wall. What a player sees there is the ring of bamboo: its innermost stems stand along the edge of the square. The edge must be drawn by hand from walkable.geojson and the bamboo.",
+   "applies_to": {
+    "box": [
+     208,
+     207,
+     304,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hill-outside",
+   "text": "All ground outside the square is the same hill, falling from about 113 yalm at the square to about 87 at its rim, with no path up or down in the data. walkable.geojson leaves it out. The rim, a rounded square, is where the model of the hill ends, not a cliff drawn in the game.",
+   "applies_to": {
+    "box": [
+     19,
+     18,
+     493,
+     493
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo-ring",
+   "text": "The thin pale strokes in the pictures are the leaning stems of tall bamboo, seen from above, not walls. The ring reaches at most about 13 yalm out from the floor and has no way through it in the data. Between the stems stand low green plants, and brown bushes in three groups: north-east, south-west and south. They are kept in the trim so that their places show.",
+   "applies_to": {
+    "box": [
+     123,
+     101,
+     370,
+     372
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tree-removed",
+   "text": "The trim removes one tree, 0:4591, that stands below the hill. Only its crown reached into the north-west corner of the frame. There is no reached floor under it; it hid the rim of the hill. There is no game map to compare with.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     187,
+     167
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-exit",
+   "text": "The data has no exit or passage here. The one marker is eschan_portal_8 at px 1044,972, on the floor. No opening in the edge is known.",
+   "applies_to": {
+    "box": [
+     208,
+     207,
+     304,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "77df4b1a5e4908c790af2a2cea7c8886182bb54b",
+    "frame.json": "a4680a1676843e5922c07914377ab3021a6aef18",
+    "walkable.geojson": "199bde4e7aa7813a06d265f45feb0c364a152433"
+   },
+   "outputs": {
+    "trim.json": "72edf8823a5c1515504c964cf43418a213c42f3a"
+   }
+  }
+ ]
+}

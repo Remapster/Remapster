@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (pond 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "73e1e6b09050779079f7753203464fe19373da24",
+    "frame.json": "c62ad7af3e1814ebd759fe7c6201f3e980507d53",
+    "walkable.geojson": "cd2336bd82897d8ec11ee782136b65ca1c7cd51d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "floor-data-misses-pond",
+   "text": "The floor data looks wrong here. walkable.geojson holds only two slivers, 8.4 square yalms in all: a strip of the east bank and the top of a small rock at the stream's mouth. The portal eschan_portal_9 and the three geas_fete_pop markers all stand on the bed of the pond, flat ground at 417.4 yalms, about 1 yalm under the shore. The data has floor there but calls it unreached, and the brief calls it water. My reading, from the markers, is that people arrive by the portal and walk in the shallow pond, so the pond and the start of the stream are the real floor of this map. That is not proven. The cover's pass counts the two slivers only and says nothing about the pond, though the pond is in full view in the trim. Settle whether the pond is drawn as floor, water or both before drawing.",
+   "applies_to": {
+    "box": [
+     138,
+     108,
+     368,
+     402
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shore-line-gaps",
+   "text": "The wall lines follow the shore only in pieces, with gaps at the north-west, north-east, south-west and east, and on the west bank from the pond to the stream. The shore itself runs on without a break: take it from the texture and height pictures. waist_yalm 0.6 and 0.4 and shortest_line_yalm 5 changed no line.",
+   "applies_to": {
+    "box": [
+     136,
+     106,
+     370,
+     512
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stream-south",
+   "text": "The stream bed, also at 417.4 yalms, runs on from the pond past three rocks to the south edge of the picture. The data lists no exit and no passage there. The large rock (top 419.8) stands against the west bank and leaves a narrow gap to the east; I have not established whether people can get past it.",
+   "applies_to": {
+    "box": [
+     204,
+     390,
+     368,
+     512
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo-removed",
+   "text": "The trim removes the bamboo, its crowns and the bamboo grass, which hid the banks all round the pond. No game map exists to say what it would draw. The bamboo stands on the slopes above the shore on all sides; the untrimmed picture shows it. The water plants and irises at the north-west shore and the grass on the banks stay.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     512,
+     512
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ground-ends-square",
+   "text": "The ground stops in straight edges at the west, east and north-east, where the picture is blank. That is where this map's geometry ends, not a cliff.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     512,
+     512
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "73e1e6b09050779079f7753203464fe19373da24",
+    "frame.json": "c62ad7af3e1814ebd759fe7c6201f3e980507d53",
+    "walkable.geojson": "cd2336bd82897d8ec11ee782136b65ca1c7cd51d"
+   },
+   "outputs": {
+    "trim.json": "6836a4c6462eb734158e9fc6afa8183141f196f5"
+   }
+  }
+ ]
+}

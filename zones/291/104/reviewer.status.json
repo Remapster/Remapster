@@ -1,0 +1,108 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [
+    "decorator:wood-round-the-arena"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "6ed99cae7b33897e87520ca6bdb78f0ac5407652",
+      "drawing.svg": "bd248ffc0b1d722d381b6ddc0cfe6ca4f2fdd6bd",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "30ee18a99294abb612d4527a1299c6fc3efb1f96"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "K-12/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "rock-east covers the shore line"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "J-15/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "the stream's water runs on under the ruler"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "O-1",
+       "severity": "low",
+       "category": "missing",
+       "title": "no title and no compass on the map"
+      }
+     ],
+     "remarks": {
+      "decorator:wood-round-the-arena": "e98bf21fb6e0"
+     }
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:wood-round-the-arena"
+    ],
+    "remarks": {
+     "decorator:wood-round-the-arena": "e98bf21fb6e0"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "73e1e6b09050779079f7753203464fe19373da24",
+      "frame.json": "c62ad7af3e1814ebd759fe7c6201f3e980507d53",
+      "walkable.geojson": "cd2336bd82897d8ec11ee782136b65ca1c7cd51d"
+     },
+     "cartographer": {
+      "edges.geojson": "de28bd4ba92e51deef9a48e3181ac347eb979f84",
+      "features.geojson": "73e1e6b09050779079f7753203464fe19373da24",
+      "frame.json": "c62ad7af3e1814ebd759fe7c6201f3e980507d53",
+      "trim.json": "6836a4c6462eb734158e9fc6afa8183141f196f5",
+      "walkable.geojson": "cd2336bd82897d8ec11ee782136b65ca1c7cd51d"
+     },
+     "decorator": {
+      "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+      "drawing.svg": "bd248ffc0b1d722d381b6ddc0cfe6ca4f2fdd6bd",
+      "edges.geojson": "de28bd4ba92e51deef9a48e3181ac347eb979f84",
+      "features.geojson": "73e1e6b09050779079f7753203464fe19373da24",
+      "frame.json": "c62ad7af3e1814ebd759fe7c6201f3e980507d53",
+      "trim.json": "6836a4c6462eb734158e9fc6afa8183141f196f5",
+      "walkable.geojson": "cd2336bd82897d8ec11ee782136b65ca1c7cd51d"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "format": "remapster-findings/2",
+ "map": "291/103",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:14Z",
+   "reviewed": {
+    "decor.svg": "05d0277df1e14d573c1c716a2edcc1568d58acce",
+    "drawing.svg": "9a92204626b44cf5f098fc8065760ee9bde0a223",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4aa680d6bae54fe85a27dadaf18daa59a66a4a41"
+   },
+   "coverage": {
+    "G-6": "wall-1 runs along the north edge of the clearing in one uneven line; bamboo stands clear of it",
+    "F-7": "bamboo fills the land west of the clearing, no gap that reads as a way",
+    "G-7": "north-west corner of the clearing: wall-1 closed, floor meets the line, no bamboo on the floor",
+    "H-6": "north edge: wall-1 unbroken, bamboo and its leaves stay above the line",
+    "I-6": "north edge up to the north-east corner: wall-1 unbroken, bamboo clear of it; at its east side the data has bushes, see the finding at J-6",
+    "H-7": "plain floor with the soft darker edge along the north wall, clean",
+    "I-7": "north-east corner of the clearing: wall-1 turns the corner without a gap, floor meets it",
+    "J-7": "bamboo thick outside the east wall, no gap; in the data the bushes reach into the north of this cell, see the finding at J-6",
+    "F-8": "bamboo along the west wall, close and without a gap",
+    "G-8": "plain floor, wall-1 uneven but whole on its west side",
+    "F-9": "bamboo beside the wall, no opening; in the data the south-west bushes reach on to the clearing's corner here, see the finding at J-6",
+    "G-9": "south-west corner of the clearing: wall-1 closed, floor meets it",
+    "H-8": "plain, even floor in the middle; the portal's place at 1044, 972 is clear",
+    "I-8": "floor and east wall whole, soft edge along it",
+    "H-9": "south edge: wall-1 unbroken, floor meets it",
+    "I-9": "south-east corner of the clearing: closed, floor meets the line",
+    "J-8": "wall-1 bulges a few px in at the west edge and is whole; bamboo close behind it, clear of the line",
+    "J-9": "bamboo outside the east wall, thick and without a gap; wall-1 whole where it touches the cell",
+    "G-10": "two loose rows of bamboo below the south wall, then the southern bushes; no gap that reads as a way",
+    "H-10": "thinnest part of the ring: two rows of bamboo, then bushes, as in the texture; still closed to the eye",
+    "I-10": "bamboo thickens again toward the south-east, bushes end at its west side; no gap"
+   },
+   "remarks": {
+    "decorator:wood-round-the-arena": "followed"
+   },
+   "summary": "One closed clearing of grass, about 15 by 15 yalms, with bamboo and three groups of bushes all round it. It reads at once: floor, a whole natural edge, and a wood that says why nobody gets on. The only fault is a blemish: two of the bush groups reach nearer to the clearing in the data than on the map."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "J-6/b3",
+   "box": [
+    1160,
+    713,
+    1340,
+    873
+   ],
+   "ids": [
+    "wood-bush-north-east",
+    "wood-bush-south-west",
+    "wood-bamboo"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two bush groups stop short of the clearing",
+   "text": "In the texture and the height map the brown bushes north-east of the clearing reach in to about px 1160 to 1340 east, 713 to 873 south, and those south-west of it to about px 740 to 840 east, 1140 to 1267 south, near the clearing's corner. The map has only bamboo at both places, as the inner sides of wood-bush-north-east and wood-bush-south-west lie too far out. Bamboo stems do stand among these bushes, so the map misleads nobody. Right would be: the inner side of both outlines moved in toward the clearing, and that of wood-bamboo with them, with one or two rows of bamboo left along wall-1, as at the south side (H-10). The ring must stay closed. Also in: I-6, J-7, F-9, F-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
