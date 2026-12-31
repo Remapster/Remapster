@@ -6,30 +6,36 @@ One trim, `fort`, unchanged from the last run. The map lies in the open and has 
 
 | operation | why |
 |---|---|
-| drop the trees, bushes and grass, by name | they hid about a tenth of the floor |
+| drop the trees, bushes and grass, by name | they hide floor |
 | cut 3 yalms over the floor | eaves and shed roofs, overhanging river banks |
 | keep walls and main roof of Bellenorgue Abbey | the game map draws it as a gold building; its porch, lean-to and towers stay cut, they hide floor |
 
-Cover, run again: 99.8% of the floor shows. It passes. "Floor no picture shows" names two patches, at 774,897 px and 1340,1219 px. The last run found both to be plank roofs of sheds; I did not look at them in 3D again.
+Cover, run again with the west cave in the data: 99.8% of the floor shows. It passes. "Floor no picture shows" names one patch, at 1340,1219 px, which is the plank roof of an open shed (seen in 3D again this round).
 
-The wall lines were previewed with the default settings: 109 lines. No setting is saved.
+The wall lines were previewed with the default settings: 108 lines. No setting is saved.
 
 ## The ticket
 
-I read today's style guide pages in this folder against the trim. Nothing in them asks for other geometry to be removed or kept. What changed is the handoff:
+The west cave at D-9 to F-10 (#950) is in this map's data now. The trim needed no change for it: its same operations take away the trees, the roof of the house and the roof of the well there. I laid the wall lines over the picture: they go round the yard, along the way east and round the dead end south, and leave the way north open to the river and the way east open through its gate.
 
-- `dark-hollows`: the four pits now have the extent of their mouths, for the rules on holes and pits. It also warns of a black strip outside each rim, which the cut lays bare and which is no part of the hole.
-- `ledge-south-of-pond`: a fence closes the top of the drop, so it does not look like a one-way drop.
+The handoff changed:
+
+- `west-part-other-map`, which said the branch belongs to 85/0, is gone. `west-cave` takes its place, with the three ways and the two gates.
+- `west-cave-house` and `west-cave-well` are new.
+- `dark-hollows` now says ponds and no pits, by the editors' remark `hollows-with-water` to the cartographer.
+- `huts` names one shed roof, as the cover does now.
+
+The cartographer's older handoffs `way-to-85-0` and `river-ends` speak of the west too. The first no longer holds: the way south at (543, 1088) px stays on this map.
 
 ## Remarks and findings
 
-None for this role. F002 (Devil's Finger) and F006 (a line in the river's bend) are open for others.
+None for this role.
 
 ## Unsure
 
-- South of the pond, near (312, 264) in map units, a cliff of about 7 yalms has no wall line. The cartographer must draw it. That the fence stops people is my reading of the 3D view, not tested in the data.
+- Maison de Beaulaurand is probably the large house in the west yard, where the label's leader ends. No data names it.
+- South of the pond, near (312, 264) in map units, a cliff of about 7 yalms has no wall line. The cartographer must draw it. That the fence stops people is an earlier reading of the 3D view, not tested in the data.
 - The rock pillar at the pond, (313, 261), is probably the Devil's Finger of the game map. No data names it.
-- The north pit, at about (282, 184), and its dead end are not on the game map.
+- The north hollow, at about (282, 184), and its dead end are not on the game map.
 - The abbey's roof has small holes where the towers and the porch were.
-- The west of the game map (Maison de Beaulaurand) is not in this map's data; it belongs to map 85/0.
 - The wall lines along the river are doubled and stepped in places, from the banks.
