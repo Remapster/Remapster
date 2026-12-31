@@ -1,0 +1,60 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [
+    "decorator:wood-round-the-arena"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4fc6ec69916d3018fe3e2772f0ebb6f6b3703501",
+      "drawing.svg": "b98ed6d24e3d461a4b385e11f898d63583b5bcb9",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "b5d2fd2c9b2477fe98d145dfe26220fc6744476a"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-9/c1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "ledge-2 and ledge-3 are open hooks, not rocks"
+      }
+     ],
+     "remarks": {
+      "decorator:wood-round-the-arena": "e98bf21fb6e0"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "format": "remapster-findings/2",
+ "map": "282/101",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T22:00Z",
+   "reviewed": {
+    "decor.svg": "4fc6ec69916d3018fe3e2772f0ebb6f6b3703501",
+    "drawing.svg": "b98ed6d24e3d461a4b385e11f898d63583b5bcb9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b5d2fd2c9b2477fe98d145dfe26220fc6744476a"
+   },
+   "coverage": {
+    "D-5": "rim corner closed, joins cleanly; paper outside",
+    "E-5": "rim wall-ta3587 runs into wall-1, joined, small kink kept",
+    "F-4": "wall-1 closed along the north rim, one plain line",
+    "G-4": "wall-1 goes on without a gap",
+    "F-5": "large rock wall-tfdbf0 closed, paper inside; rim joins wall-ta3587",
+    "G-5": "rim bends down cleanly; rock corner closed, narrow gap to wall-3 begins",
+    "H-4": "wall-1 matches the cliff foot in the view of the whole zone",
+    "I-4": "wall-1's two bays match the cliff foot in the view of the whole zone",
+    "H-5": "spur of the rim at (1035,610) is in the zone's geometry; rocks closed",
+    "I-5": "wall-5 closed, joint of two touching rocks shows as a notch, fine",
+    "J-4": "rim closed, soft bends",
+    "J-5": "wall-1 meets wall-t98b9d, no gap; way between rim and wall-5 open",
+    "K-5": "rim wall-t98b9d follows the cliff foot",
+    "D-6": "west rim closed, wall-ta3587 joins wall-t768af",
+    "D-7": "corner of wall-t768af and wall-t0f573 meets; passage to the rock about 2.5 yalm, open",
+    "E-6": "open floor; wall-t476b8 closed",
+    "E-7": "two rocks closed with paper inside, clear way between",
+    "F-6": "both rocks closed, floor between them clear",
+    "F-7": "rock wall-4 closed, soft shadow south of it, rest open floor",
+    "G-7": "open floor, start of the island's bank ledge-1",
+    "H-6": "open floor, rocks closed",
+    "I-6": "wall-tfbc20 closed; ways between it, wall-5 and wall-t9a67a stay open",
+    "H-7": "low rock as stencil; pale shore wall-8 and slope line ledge-4 begin at the island's north",
+    "I-7": "rock wall-t9a67a closed, rest open floor",
+    "G-6": "gap between wall-tfdbf0 and wall-3 is real: lake floor at -1.4 yalm runs through it; rocks closed",
+    "K-6": "wall-7 closed",
+    "J-7": "foot of wall-5 closed, open floor south",
+    "K-7": "open floor, nothing missing",
+    "L-6": "east rim closed on the cliff foot",
+    "L-7": "wall-t98b9d meets wall-t2e59d, no gap",
+    "J-6": "two rocks of wall-5 touch in the height map, neck drawn right",
+    "D-8": "west rim closed",
+    "E-8": "rock wall-ta963e closed, open floor north of it",
+    "D-9": "strip between rim and rock stays open; rim joins wall-tc7c44",
+    "E-9": "wall-ta963e is two touching rocks, notches right",
+    "F-8": "open floor",
+    "G-8": "low rock as stencil, wall-6 closed, island bank ledge-1 a plain ledge; strip between wall-6 and bank open",
+    "F-9": "tip of wall-ta963e closed",
+    "G-9": "open floor",
+    "I-8": "pale shore line wall-8 round the island's east, walked across",
+    "I-9": "open floor",
+    "H-8": "island: shore and bank right; ledge-2 is an open hook round a rock that other cells draw closed, raised",
+    "H-9": "ledge-3 and ledge-2 read as torn cliff pieces, raised; low rock stencil fine",
+    "J-8": "open lake floor, nothing in the data",
+    "K-8": "open floor",
+    "J-9": "open floor",
+    "K-9": "rock wall-t8316a closed, soft shadow",
+    "L-8": "east rim closed on the cliff foot",
+    "L-9": "wall-t76660 and wall-t8316a closed, ways round them clear, rim closed",
+    "D-10": "west rim closed",
+    "D-11": "rim bends east, closed",
+    "E-10": "rock wall-t4e16d closed, floor clear",
+    "E-11": "south-west rim on the cliff foot",
+    "F-10": "open floor",
+    "G-10": "open floor",
+    "F-11": "wall-tc7c44 meets wall-2 at the corner, no gap",
+    "G-11": "tip of the spur between the two south coves, right",
+    "H-10": "open floor",
+    "I-10": "open floor",
+    "H-11": "wall-2 rounds the cove's east side on the cliff foot",
+    "I-11": "south rim closed",
+    "J-10": "open floor",
+    "K-10": "rim spur at (1450,1256) joined, right",
+    "J-11": "wall-2 closed along the south-east cliff",
+    "K-11": "wall-2 meets wall-t2e59d, no gap",
+    "L-10": "rim closed; steps higher up the snow slope rightly left out",
+    "F-12": "west cove closed on the cliff foot",
+    "G-12": "wall-2 round both coves, spur between them right",
+    "H-12": "east end of the small cove closed; steps up the slope left out, right"
+   },
+   "remarks": {
+    "decorator:wood-round-the-arena": "followed: there is no wood. Views from the island to the north, east, south and west, with the geometry of the whole zone, show bare rock and snow all round, so by its own condition nothing is drawn."
+   },
+   "summary": "The arena reads well: its rim is closed all round and lies on the foot of the cliffs, also in the north, where the cliff belongs to map 282/0. The rocks are closed, the island has its bank and shore. One fault: two rocks south of the island are open hooks instead of rocks."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-9/c1",
+   "box": [
+    1010,
+    1070,
+    1064,
+    1193
+   ],
+   "ids": [
+    "ledge-2",
+    "ledge-3"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-2 and ledge-3 are open hooks, not rocks",
+   "text": "South of the island two short bent strokes stand on open floor, at (1045,1093) and (1030,1168). They read as torn pieces of a cliff; nobody can tell that they are rocks. Also in: H-8. Each is a single rock about 2 to 2.6 yalm high, of the same kind as those round it. Your handoff rocks-by-island leaves them open because one flank can be walked up. But wall-7 and wall-t9a67a have such a flank too (wall-7 rises about 2.7 yalm over 45 px from the east) and are closed, so that all these rocks look the same, as your handoff closed-rocks says. One kind of thing needs one look (Z-01, F-05). Right: a closed outline with paper inside and no floor for both, like wall-6 beside the island. The foot of the first runs about (1029,1092) (1031,1076) (1038,1072) (1062,1094) (1043,1114) (1032,1106); of the second about (1012,1152) (1049,1142) (1055,1157) (1051,1168) (1030,1191) (1020,1191). Take the exact foot from the arena height map, and keep the gap to the stencil rock-south at (1076,1108).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
