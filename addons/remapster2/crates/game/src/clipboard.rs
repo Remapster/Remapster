@@ -36,7 +36,7 @@ fn aside(work: impl FnOnce() + Send + 'static) {
     if BUSY.swap(true, SeqCst) {
         return;
     }
-    let works = std::thread::Builder::new().name("remapster2 clipboard".into()).spawn(move || {
+    let works = std::thread::Builder::new().name("remapster clipboard".into()).spawn(move || {
         work();
         BUSY.store(false, SeqCst);
     });

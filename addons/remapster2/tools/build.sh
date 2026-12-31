@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the addon's DLL for Windower 4 and Ashita v4.
 #
-#   tools/build.sh           the DLL, in build/remapster2.dll. With REMAPSTER_VERSION that is its version, as package.sh does it
+#   tools/build.sh           the DLL, in build/remapster.dll. With REMAPSTER_VERSION that is its version, as package.sh does it
 #   tools/build.sh test      the tests that need no Windows
 #   tools/build.sh standin   builds the stand-in game of tests/standin and runs the DLL in it, under Wine
 #
@@ -31,21 +31,21 @@ dll() {
   flags+=" -Cstrip=symbols -Clink-arg=/DEBUG:NONE -Clink-arg=/Brepro"
   CARGO_TARGET_I686_PC_WINDOWS_MSVC_LINKER=lld-link CARGO_TARGET_I686_PC_WINDOWS_MSVC_RUSTFLAGS="$flags" \
     cargo build --release --target "$triple" --target-dir "$folder" -p rm-game "$@" >&2
-  echo "$folder/$triple/release/remapster2.dll"
+  echo "$folder/$triple/release/remapster.dll"
 }
 
 # One release has one version: the Lua file asks the DLL for the same one.
 version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
-grep -q "^_addon.version = '$version'" windower/remapster2.lua || {
-  echo "windower/remapster2.lua does not have version $version of Cargo.toml" >&2
+grep -q "^_addon.version = '$version'" windower/remapster.lua || {
+  echo "windower/remapster.lua does not have version $version of Cargo.toml" >&2
   exit 1
 }
 
 case "${1:-}" in
   "")
     built="$(dll "$target")"
-    install -Dm644 "$built" build/remapster2.dll
-    echo "build/remapster2.dll $version, $(($(stat -c %s build/remapster2.dll) / 1024)) KB"
+    install -Dm644 "$built" build/remapster.dll
+    echo "build/remapster.dll $version, $(($(stat -c %s build/remapster.dll) / 1024)) KB"
     ;;
   test)
     cargo test --workspace

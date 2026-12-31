@@ -1,6 +1,6 @@
--- Remapster 2 for Windower 4. The map is drawn by remapster2.dll, next to this file. This side only hands over what the
+-- Remapster for Windower 4. The map is drawn by remapster.dll, next to this file. This side only hands over what the
 -- game's state is, the mouse and commands, binds the map's keys, and prints what the DLL has to say.
-_addon.name = 'remapster2'
+_addon.name = 'remapster'
 _addon.author = 'Akaden'
 _addon.version = '0.7.0' -- of the code. A package has the commit behind it, as the DLL
 _addon.commands = { 'rmap' }
@@ -13,10 +13,10 @@ local function say(line)
     windower.add_to_chat(207, '[Remapster] ' .. line)
 end
 
-local open, problem = package.loadlib(windower.addon_path .. 'remapster2.dll', 'luaopen_remapster2')
+local open, problem = package.loadlib(windower.addon_path .. 'remapster.dll', 'luaopen_remapster')
 local native = open and open()
 if not native then
-    say('remapster2.dll does not load: ' .. tostring(problem or 'it does not fit this Windower.'))
+    say('remapster.dll does not load: ' .. tostring(problem or 'it does not fit this Windower.'))
     return
 end
 -- A loaded DLL stays until the game closes, so after an update the old one is still there.

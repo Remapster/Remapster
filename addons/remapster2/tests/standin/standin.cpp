@@ -153,7 +153,7 @@ struct Windower : Launcher {
     FakeLua lua;
     bool settled = false;
     HMODULE core = LoadLibraryA("LuaCore.dll");
-    const char* path() override { return "windower\\remapster2.dll"; }
+    const char* path() override { return "windower\\remapster.dll"; }
     const char* log_path() override { return "windower\\settings\\error.log"; }
     LuaFunction function(const char* name) {
         for (int i = 0; i < lua.count; ++i)
@@ -169,7 +169,7 @@ struct Windower : Launcher {
     static Value number(double n) { Value v; v.kind = Value::Number; v.number = n; return v; }
     static Value text(const char* t) { Value v; v.kind = Value::Text; v.length = strlen(t); strcpy_s(v.text, t); return v; }
     static Value truth(bool b) { Value v; v.kind = Value::Bool; v.number = b; return v; }
-    int open_module() { lua.top = lua.count = 0; return get<LuaFunction>("luaopen_remapster2")(&lua); }
+    int open_module() { lua.top = lua.count = 0; return get<LuaFunction>("luaopen_remapster")(&lua); }
     void load() override { open(); open_module(); settled = false; }
     void unload() override { call("stop"); lua.count = 0; FreeLibrary(dll); }
     void frame() override {
@@ -245,8 +245,8 @@ struct Ashita_ : Launcher {
     bool no_pads = false; // Ashita has no object for them
     static Ashita_* self;
     static const uint32_t ME = 1024;
-    const char* path() override { return "ashita\\plugins\\remapster2.dll"; }
-    const char* log_path() override { return "ashita\\config\\remapster2\\error.log"; }
+    const char* path() override { return "ashita\\plugins\\remapster.dll"; }
+    const char* log_path() override { return "ashita\\config\\remapster\\error.log"; }
     Ashita_() {
         self = this;
         core.set(&IAshitaCore::GetProperties, []() { return &self->properties; });
@@ -261,7 +261,7 @@ struct Ashita_ : Launcher {
         player.set(&IPlayer::GetSubJobLevel, []() { return uint8_t(jobs.sub_level); });
         properties.set(&IProperties::GetFinalFantasyHwnd, []() { return window; });
         log.set(&ILogManager::Log, [](uint32_t level, const char* source, const char* s) {
-            CHECK(level == uint32_t(Ashita::LogLevel::Error) && !strcmp(source, "remapster2"), "a line of Ashita's log says whose it is");
+            CHECK(level == uint32_t(Ashita::LogLevel::Error) && !strcmp(source, "remapster"), "a line of Ashita's log says whose it is");
             self->console.push_back(s);
             return true;
         });
@@ -304,7 +304,7 @@ struct Ashita_ : Launcher {
         plugin = get<IPlugin*(__stdcall*)(const char*)>("expCreatePlugin")("");
         if (!plugin) return;
         const auto flags = uint32_t(Ashita::PluginFlags::UseCommands | Ashita::PluginFlags::UsePackets | Ashita::PluginFlags::UseDirect3D);
-        CHECK(!strcmp(plugin->GetName(), "remapster2") && plugin->GetVersion() == 0.7 && plugin->GetFlags() == flags &&
+        CHECK(!strcmp(plugin->GetName(), "remapster") && plugin->GetVersion() == 0.7 && plugin->GetFlags() == flags &&
                   plugin->GetInterfaceVersion() == ASHITA_INTERFACE_VERSION && plugin->GetPriority() == 0,
               "the plugin's table fits Ashita.h");
         plugin->Initialize((IAshitaCore*)&core, (ILogManager*)&log, 1);
@@ -2245,7 +2245,7 @@ static void test_unload() {
     front_table[15] = (void*)foreign;
     launcher->unload();
     CHECK(map_gone(5) && seen == 5, "unloaded under somebody else's hook: the game goes on");
-    CHECK(GetModuleHandleA("remapster2.dll") != nullptr, "the DLL stays");
+    CHECK(GetModuleHandleA("remapster.dll") != nullptr, "the DLL stays");
     CHECK(soon([] { return threads() == 0; }), "its thread ends");
     HRESULT hr = reset(1024, 768);
     CHECK(SUCCEEDED(hr), "nothing of ours is left on the device: reset gives %08lx", hr);

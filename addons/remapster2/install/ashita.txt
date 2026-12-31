@@ -10,14 +10,14 @@ Square Enix. Use it at your own risk.
 INSTALL
 1. Close the game.
 2. Unpack this zip into your Ashita folder, the one with Ashita-cli.exe in it. Afterwards there
-   is a file plugins\remapster2.dll in it, and a folder resources\remapster2.
+   is a file plugins\remapster.dll in it, and a folder resources\remapster.
 3. Start the game with Ashita and log in.
-4. Type into the chat:  /load remapster2
+4. Type into the chat:  /load remapster
    The minimap appears at the top right. If it does not, go to a city such as Port Bastok: a few
    small places have no map.
 
 To load it at each start, open scripts\default.txt in your Ashita folder with a text editor and add
-this line at the end:  /load remapster2
+this line at the end:  /load remapster
 If you start Ashita with a script of another name, add it there.
 
 
@@ -40,13 +40,13 @@ Alt+M             opens and closes the full map, Escape closes it
 /rmap             lists all commands
 A right click on the full map opens a menu. There you can add pins of your own: a symbol, a colour, a
 number and a name. They are the same for all your characters, and /rmap reset keeps them. The file is
-config\remapster2\pins.toml
+config\remapster\pins.toml
 The radar at the left of the full map is the button of the game's Wide Scan. A click on
 somebody that it found tracks them, another click stops that. The map sends nothing to the server but these
 clicks. With "Stop tracking when in sight" in the settings it also ends tracking by itself.
-Themes that others made: put the zip into config\remapster2\themes, and choose it in the settings.
+Themes that others made: put the zip into config\remapster\themes, and choose it in the settings.
 You do not have to unpack it or restart the game. How to make your own:
-resources\remapster2\data\themes\GUIDE.md
+resources\remapster\data\themes\GUIDE.md
 
 
 UPDATE
@@ -57,12 +57,15 @@ game can crash when its files change while it runs.
 3. Start the game.
 Your settings, your pins and the folder themes stay. Only our own themes in it, paper.zip,
 midnight.zip, blueprint.zip, dark-clean.zip and game.zip, become the new ones, each only if you did not change it.
+The test versions before this one had the name remapster2. To go on from one of them, give the folder
+config\remapster2 the name config\remapster, and delete the file plugins\remapster2.dll and the folder
+resources\remapster2. In scripts\default.txt write remapster in place of remapster2.
 
 
 REMOVE
 1. Close the game.
-2. Delete the file plugins\remapster2.dll, the folders resources\remapster2 and config\remapster2,
-   and the file remapster2-install.txt. Your settings, pins and themes
+2. Delete the file plugins\remapster.dll, the folders resources\remapster and config\remapster,
+   and the file remapster-install.txt. Your settings, pins and themes
    go with them.
 3. If you added the line to scripts\default.txt, take it out again.
 
@@ -83,11 +86,11 @@ WHEN SOMETHING GOES WRONG
 Open an issue at https://github.com/Remapster/downloads/issues with:
 - what you did, and what happened. A screenshot helps
 - what the chat says after  /rmap version
-- the file config\remapster2\error.log, if there is one. It has no names of characters
+- the file config\remapster\error.log, if there is one. It has no names of characters
   and no chat in it
 - the newest file in the folder logs of Ashita, if a theme does not work. Look into it before you send it:
   other addons write into it too
-If the map is in your way, /unload remapster2 takes it off the screen.
+If the map is in your way, /unload remapster takes it off the screen.
 
 
 LICENCES
@@ -104,4 +107,4 @@ The code is under the Apache License 2.0, and so are the pictures of ships. A ch
 addon may not have our maps, markers, paper, themes or map data in it without our permission. Only a
 theme made from midnight, blueprint, dark-clean or game may be in it without, if it names us and has
 no pieces of paper in it.
-All licences are in resources\remapster2\licences
+All licences are in resources\remapster\licences

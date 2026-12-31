@@ -1,4 +1,4 @@
-"""Collects the licences of everything that is built into remapster2.dll: the Rust crates, from their own files, and Rust's standard
+"""Collects the licences of everything that is built into remapster.dll: the Rust crates, from their own files, and Rust's standard
 library. Stops at a crate without a licence that fits an open source release, or without the text of it."""
 import json
 import os

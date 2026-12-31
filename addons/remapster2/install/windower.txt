@@ -9,17 +9,18 @@ Square Enix. Use it at your own risk.
 
 INSTALL
 1. Close the game.
-2. Unpack this zip into your Windower folder, the one with Windower.exe in it. Afterwards there is
-   a folder addons\remapster2 in it.
-3. Start the game with Windower and log in.
-4. If the old Remapster runs, turn it off first:  //lua unload remapster
-   If your scripts\init.txt has a line that loads it, take that line out.
-5. Type into the chat:  //lua load remapster2
+2. If you have the first Remapster, delete its folder addons\Remapster: this one has the same name, and
+   Windows makes no difference between the two. The line that loads it in scripts\init.txt fits this one
+   too.
+3. Unpack this zip into your Windower folder, the one with Windower.exe in it. Afterwards there is
+   a folder addons\remapster in it.
+4. Start the game with Windower and log in.
+5. Type into the chat:  //lua load remapster
    The minimap appears at the top right. If it does not, go to a city such as Port Bastok: a few
    small places have no map.
 
 To load it at each start, open scripts\init.txt in your Windower folder with a text editor and add
-this line at the end:  lua load remapster2
+this line at the end:  lua load remapster
 
 
 FIRST STEPS
@@ -41,13 +42,13 @@ Alt+M             opens and closes the full map, Escape closes it
 //rmap            lists all commands
 A right click on the full map opens a menu. There you can add pins of your own: a symbol, a colour, a
 number and a name. They are the same for all your characters, and //rmap reset keeps them. The file is
-addons\remapster2\settings\pins.toml
+addons\remapster\settings\pins.toml
 The radar at the left of the full map is the button of the game's Wide Scan. A click on
 somebody that it found tracks them, another click stops that. The map sends nothing to the server but these
 clicks. With "Stop tracking when in sight" in the settings it also ends tracking by itself.
-Themes that others made: put the zip into addons\remapster2\themes, and choose it in the settings.
+Themes that others made: put the zip into addons\remapster\themes, and choose it in the settings.
 You do not have to unpack it or restart the game. How to make your own:
-addons\remapster2\data\themes\GUIDE.md
+addons\remapster\data\themes\GUIDE.md
 
 
 UPDATE
@@ -58,11 +59,14 @@ game can crash when its files change while it runs.
 3. Start the game.
 Your settings, your pins and the folder themes stay. Only our own themes in it, paper.zip,
 midnight.zip, blueprint.zip, dark-clean.zip and game.zip, become the new ones, each only if you did not change it.
+The test versions before this one had the name remapster2. To go on from one of them, move its folders
+settings and themes from addons\remapster2 into addons\remapster and delete addons\remapster2. In
+scripts\init.txt write remapster in place of remapster2.
 
 
 REMOVE
 1. Close the game.
-2. Delete the folder addons\remapster2 and the file remapster2-install.txt. Your settings, pins and
+2. Delete the folder addons\remapster and the file remapster-install.txt. Your settings, pins and
    themes go with it.
 3. If you added the line to scripts\init.txt, take it out again.
 
@@ -84,10 +88,10 @@ WHEN SOMETHING GOES WRONG
 Open an issue at https://github.com/Remapster/downloads/issues with:
 - what you did, and what happened. A screenshot helps
 - what the chat says after  //rmap version
-- the file addons\remapster2\settings\error.log, if there is one. It has no names of characters
+- the file addons\remapster\settings\error.log, if there is one. It has no names of characters
   and no chat in it
 - what the console of Windower says about themes, if it says something (the key Insert opens it)
-If the map is in your way, //lua unload remapster2 takes it off the screen.
+If the map is in your way, //lua unload remapster takes it off the screen.
 
 
 LICENCES
@@ -104,4 +108,4 @@ The code is under the Apache License 2.0, and so are the pictures of ships. A ch
 addon may not have our maps, markers, paper, themes or map data in it without our permission. Only a
 theme made from midnight, blueprint, dark-clean or game may be in it without, if it names us and has
 no pieces of paper in it.
-All licences are in addons\remapster2\licences
+All licences are in addons\remapster\licences

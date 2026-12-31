@@ -9,7 +9,7 @@ dll="$1" work="$2"
 
 # Laid out as in the launchers' folders.
 rm -rf "$work/run"
-mkdir -p "$work/run/windower/data" "$work/run/ashita/plugins" "$work/run/ashita/resources/remapster2/data" "$work/obj"
+mkdir -p "$work/run/windower/data" "$work/run/ashita/plugins" "$work/run/ashita/resources/remapster/data" "$work/obj"
 cp "$dll" "$work/run/windower/"
 cp "$dll" "$work/run/ashita/plugins/"
 
@@ -37,7 +37,7 @@ for run in windower ashita "windower unknown" "ashita unknown"; do
   }
 done
 # Where the players' settings are, and that the tile thread's last step has run.
-for settings in windower/settings ashita/config/remapster2; do
+for settings in windower/settings ashita/config/remapster; do
   [ -e "$settings/finished" ] || { echo "FAIL  the last step left nothing in $settings"; failed=1; }
 done
 exit $failed
