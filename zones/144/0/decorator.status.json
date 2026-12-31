@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "566db791501ceaca38522d2341bc4c9a04415f2b",
+    "edges.geojson": "8c9d7b1aa7aa80addc64b5e8c8741fcafa1912b4",
+    "features.geojson": "298c5b4574faa1c912152c710576366e266908b6",
+    "frame.json": "1fd3f608cbf2490f50448062c27efbe415e882b5",
+    "trim.json": "7f4b41d5133a42ec38a0d7362c34d7119bfef696",
+    "walkable.geojson": "0315617d0d066aa018252d5326648950991a2603"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "fence-gaps",
+   "text": "The plank fence stands in separate panels, as in the texture map. The gaps between them are about 7 to 20 px (up to 0.8 yalm) and are no ways: the walker gets to no ground behind them. The two at the mouth of the way in, near 888,942 and 898,1120, are the widest.",
+   "applies_to": {
+    "box": [
+     632,
+     784,
+     1430,
+     1296
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dark-disc-paper",
+   "text": "The low dark stone disc is drawn as a landmark: outline, inner line where its sloping rim ends, paper colour inside (L-01). The floor data runs over its top, about 0.5 yalm up. It has no name in the data, so it has no label.",
+   "applies_to": {
+    "box": [
+     1060,
+     934,
+     1260,
+     1132
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "566db791501ceaca38522d2341bc4c9a04415f2b",
+    "edges.geojson": "8c9d7b1aa7aa80addc64b5e8c8741fcafa1912b4",
+    "features.geojson": "298c5b4574faa1c912152c710576366e266908b6",
+    "frame.json": "1fd3f608cbf2490f50448062c27efbe415e882b5",
+    "trim.json": "7f4b41d5133a42ec38a0d7362c34d7119bfef696",
+    "walkable.geojson": "0315617d0d066aa018252d5326648950991a2603"
+   },
+   "outputs": {
+    "decor.svg": "1df60122cefedc95d057fa72c485444622932c25",
+    "labels.json": "f44ca706e3a9dc8430df64be601e97872a89a20e"
+   }
+  }
+ ]
+}
