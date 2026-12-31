@@ -15,3 +15,7 @@ Unsure:
 - Whether the editors want names for the halls. If so, somebody has to supply them.
 - Whether the inlaid lines of the central hall should be shown.
 - Whether players can drop into the shafts (the cartographer's question).
+
+# Round r1
+
+The floorplan changed only in the two six-sided chambers: the slopes round the shafts are now floor, and the pit is smaller. Nothing drawn in the decor touches a change, so `decor.svg` and `labels.json` stay as they were. In `handoff.json` the entry on the shafts now cites the cartographer's new entry, shaft-is-pit.

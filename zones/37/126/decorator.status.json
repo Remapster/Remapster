@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "211323e00571efcfe2777f6b07f05077d2038178",
+    "edges.geojson": "5a93488afaabcc71991fe1551c11148e0fb8477f",
+    "features.geojson": "445069a48185332187ad8340c1dc2e4b5f276240",
+    "frame.json": "f8b459ef571581a089a21ae7239aa7d58a2c055e",
+    "trim.json": "9f40db94c1f0b38a0c514cb1238260c08eac5bc4",
+    "walkable.geojson": "62c3585f47c1e8e0994263af5f1b369800e43a49"
+   }
   }
  ],
  "handoff": [
@@ -83,13 +96,13 @@
   },
   {
    "id": "shaft-question",
-   "text": "The open question of the cartographer in shafts-as-pits still stands: whether players can drop into the shafts and walk on. Nothing in the decor depends on it.",
+   "text": "The open question of the cartographer in shaft-is-pit still stands: whether players can drop into the shafts and walk on. Nothing in the decor depends on it.",
    "applies_to": {
     "box": [
-     820,
-     1458,
-     1228,
-     1592
+     848,
+     1470,
+     1200,
+     1568
     ]
    },
    "for": [
