@@ -1,0 +1,109 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "37c87c580841cd358dc8754f1710b5d5fb2d9f56",
+      "drawing.svg": "593959a95d9ff1605ee4bd6e355a281f42374ddc",
+      "labels.json": "7f249177156162dadb2895fa2bc669bc551006b8",
+      "map.svg": "917949da318a8434eab6497998344e29dee667bd"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "F-9",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The only exit, to Ru'Lude Gardens, has no name"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "37c87c580841cd358dc8754f1710b5d5fb2d9f56",
+      "drawing.svg": "593959a95d9ff1605ee4bd6e355a281f42374ddc",
+      "labels.json": "85fc84fc7c27a93a5867c12780ecb3492a5b7b9f",
+      "map.svg": "2f32c64c8dd819b9f84ba6a05eb3a6a8b362d8da"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4c33017a6ef4401b01cafa91ff622c1406164022",
+      "frame.json": "eee88f228a227072ff50a66b76f5fa3617b53fd4",
+      "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+     },
+     "cartographer": {
+      "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+      "features.geojson": "4c33017a6ef4401b01cafa91ff622c1406164022",
+      "frame.json": "eee88f228a227072ff50a66b76f5fa3617b53fd4",
+      "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+      "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+     },
+     "decorator": {
+      "drawing.svg": "593959a95d9ff1605ee4bd6e355a281f42374ddc",
+      "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+      "features.geojson": "4c33017a6ef4401b01cafa91ff622c1406164022",
+      "frame.json": "eee88f228a227072ff50a66b76f5fa3617b53fd4",
+      "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+      "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

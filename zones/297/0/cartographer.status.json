@@ -1,0 +1,194 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "4c33017a6ef4401b01cafa91ff622c1406164022",
+    "frame.json": "eee88f228a227072ff50a66b76f5fa3617b53fd4",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "palace-closed",
+   "text": "The palace building still stands and its front door is shut, but the rooms behind it are gone from the data, so the floor behind the front wall is taken out. A landmark of the building can stay on the bare land; no name or leader should promise a way in.",
+   "applies_to": {
+    "box": [
+     949,
+     552,
+     1099,
+     615
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "upper-corridor-gone",
+   "text": "The hall's upper corridor and the room it led to are gone. The gallery ends at a shut door at y 798. The lower corridor under it now lies open to view, so its walls are solid instead of dashed. Take out anything the original drew on the upper corridor.",
+   "applies_to": {
+    "box": [
+     1002,
+     707,
+     1046,
+     806
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-side-rooms-gone",
+   "text": "The rooms west and east of the hall are gone; the two small vestibules end at shut doors. Take out what the original drew in the rooms.",
+   "applies_to": {
+    "box": [
+     902,
+     790,
+     1146,
+     845
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "embassies-gone",
+   "text": "The embassy rooms and the back passages between them are gone. Each of the three porches in the lower court now ends at its shut door, drawn as a closed dashed line under the balcony. The embassies' names, leaders and furniture have to go.",
+   "applies_to": {
+    "box": [
+     892,
+     1056,
+     1158,
+     1296
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-exit-gone",
+   "text": "The exit to the south is gone. An unseen wall closes the gate at y 1365, so the floor ends there with a wall, though a 3D view shows some corridor behind it. The gate tower's outline (wall-16) still stands in the data and stays. No exit name or arrow.",
+   "applies_to": {
+    "box": [
+     990,
+     1338,
+     1058,
+     1426
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-exit-gone",
+   "text": "The Residential Area exit at the lifts is gone. People can still step into the two alcoves, which have solid back walls. They are drawn as one closed recess, as the pillar between them is only about 4 px wide. No exit name or arrow.",
+   "applies_to": {
+    "box": [
+     1155,
+     1229,
+     1206,
+     1280
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dynamis-exit",
+   "text": "The only exit, to Ru'Lude Gardens, is set by hand in the middle of the lower floor by the auction house. No way leads out through a wall there, so no wall is opened. The marker at 810,1126 stands on drawn floor.",
+   "applies_to": {
+    "box": [
+     797,
+     1104,
+     858,
+     1141
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-plaza-ground",
+   "text": "The brief lists new and gone ground here. It belongs to the embassy rooms below the plaza; the plaza itself is as in the original, so its walls and floor stay.",
+   "applies_to": {
+    "box": [
+     884,
+     1156,
+     944,
+     1268
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "4c33017a6ef4401b01cafa91ff622c1406164022",
+    "frame.json": "eee88f228a227072ff50a66b76f5fa3617b53fd4",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   },
+   "outputs": {
+    "drawing.svg": "593959a95d9ff1605ee4bd6e355a281f42374ddc"
+   }
+  }
+ ]
+}
