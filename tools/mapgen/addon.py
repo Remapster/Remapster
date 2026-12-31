@@ -155,19 +155,24 @@ def one_version(root):
         drop(m)
 
 
-def trimmed(root):
-    """Drops metadata, comments, the marks of the editors' programs, and definitions, groups, rules and ids nothing uses."""
-    for e in elements(root):
-        if not e.tag.startswith(SVG) or etree.QName(e).localname in ('metadata', 'title', 'desc'):
-            drop(e)
+def without_idle(root):
+    """Drops the definitions and the empty groups that nothing uses, and then those that only they used. Returns the ids in use."""
     while True:
         used = {i for e in elements(root) for i in points_at(e)}
         idle = [e for d in root.iter(f'{SVG}defs') for e in d if isinstance(e.tag, str) and e.tag != f'{SVG}style' and e.get('id') not in used]
         idle += [g for g in root.iter(f'{SVG}g') if not len(g) and g.get('id') not in used]
         if not idle:
-            break
+            return used
         for e in idle:
             drop(e)
+
+
+def trimmed(root):
+    """Drops metadata, comments, the marks of the editors' programs, and definitions, groups, rules and ids nothing uses."""
+    for e in elements(root):
+        if not e.tag.startswith(SVG) or etree.QName(e).localname in ('metadata', 'title', 'desc'):
+            drop(e)
+    used = without_idle(root)
     all_ = elements(root)
     names = {f'.{c}' for e in all_ for c in (e.get('class') or '').split()} | {f'#{e.get("id")}' for e in all_ if e.get('id')}
     for style in root.iter(f'{SVG}style'):
@@ -216,6 +221,7 @@ def built(path):
     one_version(root)
     data['labels'] = labels(root)
     data['leaders'] = leaders(root, {t['id'] for t in data['labels']})
+    without_idle(root)                                # such as those of a banner: the wear of Tavnazia's is a picture
     check(root, path)                                 # before the ids go, so that it can say where
     with open(TOKENS, encoding='utf-8') as tokens, open(path, encoding='utf-8') as head:
         look = json.load(tokens), paper.drawn(head.read(1 << 16))
