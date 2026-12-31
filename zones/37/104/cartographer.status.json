@@ -19,13 +19,30 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9023100d1d6a808a09ef4a69c9a8f9b6a57aef70",
+    "features.geojson": "caea4900c943f20efba383e3ee3af9d7e44d936c",
+    "frame.json": "35725c8efe30f3cb00efc7fee0dec7d9c87f5e1d",
+    "trim.json": "2623fe0bb1dd653f9f54edd003d9a8e12b617550",
+    "walkable.geojson": "c89dd767834e24f7dbf9b5b4ffad1e6e102727af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "closed-arena",
    "meant": true,
-   "text": "The map has no opening to the outside: people arrive and leave by the teleporters in the two towers, which lie inside the drawn floor. The four other gates (two north, one west, one east) are shut in 3D and have no exit in the data, so the wall runs across them. svgq reach reports the whole floor as an island for that reason.",
+   "text": "The map has no opening to the outside: people arrive and leave by the teleporters in the two towers, which lie inside the drawn floor. The four other gates (two north, one west, one east) are shut in 3D and have no exit in the data, so the wall runs across them. svgq reach reports the whole floor as an island for that reason. The islands it reports inside the towers are the west, east and south shelves, which nobody reaches on foot (tower-shelves).",
    "applies_to": {
     "box": [
      700,
@@ -63,7 +80,7 @@
   },
   {
    "id": "tower-shafts-drawn",
-   "text": "In each tower a ramp (between two rails) climbs south to the teleporter ring, drawn as a full disc, about 82.4 yalm. The pictures show a dark shaft there, but people walk on it. The four brown parts round it are the open shaft, marked as pits. Three narrow arms join the disc to the shelves: floor in the data, with a dark fin standing on each. The ring itself needs a landmark to read as a teleporter.",
+   "text": "In each tower a ramp (between two rails) climbs south to the teleporter ring, drawn as a full disc, about 82.4 yalm. The pictures show a dark shaft there, but people walk on it. The four brown parts round it are the open shaft, marked as pits. The ring needs a landmark to read as a teleporter.",
    "applies_to": {
     "box": [
      772,
@@ -82,7 +99,7 @@
   },
   {
    "id": "tower-shelves",
-   "text": "The pale shelves round both shafts are drawn as floor with full lines. They slope from about 80 yalm at the wall to 78.1 at the rim, walkable.geojson and reachable.geojson both have them, and both hand-set markers lie on them. In 3D they look like the curved top of the shaft wall, and the southern ones are joined to the rest only by the arms, past the fins. Please check in the game: can people walk on the shelves and over the arms? If not, they are to become part of the shaft wall.",
+   "text": "The west, east and south shelves round each shaft are drawn as floor with paler lines (data-unreached): the data has floor there, sloping from about 80 yalm at the wall to 78.1 at the rim, but no way on foot leads to it. The hand-set markers map_to_d (915,1273) and teleporter_e (1139,1278) lie on these shelves. The north shelves join the chamber floor by a smooth slope and keep full lines. Please check in the game: can somebody drop from the disc onto a shelf beside a fin? If so, the shelves are reached and get full lines.",
    "applies_to": {
     "box": [
      772,
@@ -92,6 +109,7 @@
     ]
    },
    "for": [
+    "decorator",
     "reviewer",
     "editor"
    ],
@@ -137,14 +155,14 @@
    "at": "2026-12-31"
   },
   {
-   "id": "arm-steps",
-   "text": "Where the two northern arms lie on the shelves, a beam about 10 px wide stands 1.5 to 2.6 yalm over them. It has no line, as two lines so close would be hard to read. It may need no arrow.",
+   "id": "tower-arms",
+   "text": "The three narrow outlines with bare paper round each disc are beams with their top at 84.0 yalm, 1.5 yalm over the disc, with a dark fin on the inner end. Nobody crosses them, so they are no floor and need no arrow. The beam is 6 to 8 px wide; it is drawn 12 px wide so that the paper shows. The short lines at the disc, which svgq lint calls stubs, close the outlines on purpose.",
    "applies_to": {
     "box": [
-     796,
+     772,
      1186,
-     1252,
-     1220
+     1276,
+     1320
     ]
    },
    "for": [
@@ -170,6 +188,21 @@
    },
    "outputs": {
     "drawing.svg": "74d5faa5d7f9519af3188a403fd2219ff15070df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9023100d1d6a808a09ef4a69c9a8f9b6a57aef70",
+    "features.geojson": "caea4900c943f20efba383e3ee3af9d7e44d936c",
+    "frame.json": "35725c8efe30f3cb00efc7fee0dec7d9c87f5e1d",
+    "trim.json": "2623fe0bb1dd653f9f54edd003d9a8e12b617550",
+    "walkable.geojson": "c89dd767834e24f7dbf9b5b4ffad1e6e102727af"
+   },
+   "outputs": {
+    "drawing.svg": "710d300e34deb7ba0e40650bddcaff8661636963"
    }
   }
  ]

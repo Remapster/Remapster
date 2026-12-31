@@ -1,8 +1,12 @@
-# Report: 37/104, round r0
+# Report: 37/104, round r1
 
-There were no remarks and no findings.
+There were no remarks. Both findings are fixed.
 
-**Drawn**
+**Changed in this round, alike in both towers**
+- F001: the three arms round each disc are no floor any more. They are beams 1.5 yalm over the disc, drawn as narrow outlines with bare paper inside.
+- F002: the west, east and south shelves have paler lines, as no way on foot leads to them. The north shelves keep full lines.
+
+**Drawn before and kept**
 - The hall, closed all round except for its two south gates.
 - Two towers with the same shape, 320 px apart: chamber, ramp with its rails, teleporter disc, shelves, and the open shaft as four pits each.
 
@@ -11,8 +15,8 @@ There were no remarks and no findings.
 - The west chamber's side walls stand at x 827 and 901. The traced lines there (x 832 and 896) belong to a wall lower down.
 - The traced lines inside the rings are pillars deep in the shaft and are not used.
 - The twelve hall pillars are too small for walls.
-- The small gaps in the hexagon where the arms meet the wall are closed. The two larger ones per tower, at the wall pillars, are kept.
+- The arms are 12 px wide, the real beams 6 to 8 px, so that the paper inside shows.
 
 **Unsure**
-- Whether people can walk on the shelves round the shafts, and over the three arms. The floor data says yes, the 3D view suggests not.
+- Whether somebody can drop from the disc onto a shelf beside a fin. If so, the shelves need full lines.
 - Whether the shafts look dark in the game, and so should be brown.
