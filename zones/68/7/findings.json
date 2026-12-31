@@ -97,6 +97,45 @@
     "F-11": "unchanged, dead end closed"
    },
    "summary": "The sill into the round north-east hall now has its ledge and red arrow, and the banks in the big hall and the drop by the way to 68/2 have their lines. All ways are open and joined. What is left is for compose: one tone for the whole floor, and the arrow's light border that pales the lines beside it."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T07:12Z",
+   "reviewed": {
+    "decor.svg": "8a90655d614830d5ed2d82d5e64d14516c1fcd57",
+    "drawing.svg": "c70e1864c175c757cd177db6cedfcbd644b53ff7",
+    "labels.json": "0c30ade0ac018df091115d28dc1af1532f1b45ec",
+    "map.svg": "a7a322226cc832686b191eb8bcfff0e30b8aa98c"
+   },
+   "coverage": {
+    "K-5": "only the top of the round north-east cave's wall reaches in; clean",
+    "L-5": "the way to 68/6 runs on and fades, its small red arrow points east out of the map, clear of both walls",
+    "K-6": "ledge-1 closes the sill from wall to wall, the smaller red arrow crosses it north-east; column ring and hall wall clean",
+    "L-6": "round cave and its tunnel follow the data, open to the east; clean",
+    "J-6": "ledge-5 stands inside ledge-2, from the wall into the open, as the remark places it; hall wall clean",
+    "J-7": "ledge-2's foot, two column rings and the hall's south wall right; clean",
+    "K-7": "ledge-3 and ledge-6 end open where the bank turns gentle; rock block closed, ways round it open",
+    "I-6": "way to 68/2 runs on and fades, small red arrow points north clear of both walls; ledge-4 tapers where the ramp is",
+    "I-7": "both tunnels and their crossing in the north are open, walls join; clean",
+    "H-7": "the west-east tunnel's west end is closed as in the data; clean",
+    "H-8": "walls right, tone changes on the slope; the shelf needs no line: where its front falls about 2 yalm it is under 10 px wide (W-05), in the middle it has two steps of about 1 yalm",
+    "I-8": "the west-east tunnel's east end closed as in the data; clean",
+    "G-8": "tunnel west follows the data; clean",
+    "G-9": "way to 68/3 open, fades, small red arrow points west clear of both walls; tunnel south clean",
+    "H-9": "bends and joins of the tunnel right, light tone fits its height; clean",
+    "F-9": "the exit's name is clear of walls and grid lines",
+    "F-10": "exit way open and fading, arrow straight up to its name; round cave is plain ground as on the game map",
+    "G-10": "the loop round the closed rock is open on all sides; clean",
+    "E-10": "steep tunnel to the exit gets lighter in steps as it climbs; walls clean",
+    "E-11": "bend of the steep tunnel right, soft change of tone on the slope as H-02 wants; clean",
+    "F-11": "dead end in the south closed as in the data; clean"
+   },
+   "remarks": {
+    "cartographer:bank-upper-step": "followed",
+    "decorator:way-out-arrows": "followed"
+   },
+   "summary": "The map is sound and ready. Both new remarks are followed: the raised banks in the big hall have their upper ledge, and the three ways to the other maps have their small red arrows. The floor now gets lighter as it climbs towards Wajaom Woodlands, and the one-way arrow no longer pales the walls beside it."
   }
  ],
  "findings": [
@@ -257,7 +296,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Connected floor gets one tone, though it climbs from -34 to 16 yalm",
@@ -276,6 +315,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still so: the hall and the exit tunnel, 50 yalm apart in height, have the same colour in map.svg, and there is one tone shape. It waits for compose."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "map.svg now has four tone shapes, tone.L0.b0 to b3: the big hall is plain, the tunnel by the way to 68/3 and the round cave are lighter, the exit tunnel is lightest, and the tone changes on the slopes in H-8, E-11 and E-10 with no line across the way."
     }
    ]
   },
@@ -452,7 +498,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The one-way arrow's light border pales the ledge and the walls beside it",
@@ -464,6 +510,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 16 the walls on both sides of the neck have their full colour. Only ledge-1 fades, just where the smaller arrow crosses it, as E-09 has it."
     }
    ]
   }
