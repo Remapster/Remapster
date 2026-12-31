@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "121/0",
- "next_id": 18,
+ "next_id": 19,
  "rounds": [
   {
    "loop": 1,
@@ -429,6 +429,43 @@
     "cartographer:hollows-with-water": "followed: wall-4 to wall-7 have no pit mark and keep their place, pond-1 to pond-4 fill them with rm-f-pond up to the line, no floor lies inside, the ways past are open, and the ground under the trunk in E-8 is floor"
    },
    "summary": "The four hollows of hollows-with-water are ponds now, green right up to their lines, with the ways past them open, and nothing of the earlier work got lost. Two things differ from the style guide, both for the cartographer: three small pools that fill narrow ways are drawn as plain floor, and the low, narrow shelves in the northern arm have lines of their own."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T22:24Z",
+   "reviewed": {
+    "decor.svg": "5a20e1df08d05c28c59601593a2a78ca56a85742",
+    "drawing.svg": "da86424c030918fd197e13148c90e23c5f69aa75",
+    "labels.json": "184b484784860bd748b50a8050528ad0c8781735",
+    "map.svg": "7fc92815be583dc614ec6b0b4dd1695ff5ae8d00"
+   },
+   "coverage": {
+    "F-4": "exit to Ro'Maeve open and fading, arrow from the road's end; the ends of the two inner lines are gone",
+    "F-5": "the arm is one broad way between its outer walls, the shelf lines are gone; crystal-1 is larger and clear of the wall",
+    "E-6": "west wall whole, tree-3 on the land",
+    "F-6": "ledge-2 is gone under tree-2, the way south beside the tree is open, crystal-2 leaves room",
+    "F-7": "both ways open, walls whole",
+    "D-7": "west loop open between whole walls",
+    "E-7": "way open, crystal-3 and trunk-1 close nothing",
+    "D-8": "only the corner of the west wall, joined",
+    "E-8": "pond-1 green up to its line and the way past it open; the west tip of pool-1 lies behind tree-6",
+    "F-8": "pool-1 is water from wall to wall between two pale shores, the way reads as open; junction and glade open",
+    "E-9": "way open beside tree-7 and crystal-6",
+    "F-9": "ways open, trunks 4 and 7 close nothing",
+    "G-8": "pond-2 green up to its line, the way south of it open",
+    "H-8": "glade open, the ring round trunk-10 has no fill, crystal-7 clear",
+    "G-9": "pool-2 is water from wall to wall between two pale shores, the way reads as open; the other way to the Outpost open",
+    "H-9": "Outpost has its house and a leader over one wall, crystals 8 and 9 leave floor",
+    "F-10": "covered dead end dashed and closed, its mouth open",
+    "G-10": "pond-3 green up to its line, the way east of it open; the ring round trunk-19 has no fill",
+    "H-10": "trees 15 and 16 on the land, the name Dragon's Aery clear of the walls",
+    "G-11": "ways round the inner land open, the ring round trunk-20 has no fill",
+    "H-11": "pool-3 is water from wall to wall, largely behind tree-15; the narrow way shows on both sides of the trees, the southern way is open",
+    "I-10": "pond-4 green up to its line, both red arrows clear, the ways past open",
+    "I-11": "southern way open beside tree-17"
+   },
+   "summary": "Both findings of the last review are fixed: the three small pools show as water with the ways through them open, and the arm to Ro'Maeve is one broad way without inner lines. The ponds, exits, trees and names are as before. One blemish is left: the end of a pale shore line shows about 1 px past its wall."
   }
  ],
  "findings": [
@@ -1215,7 +1252,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "Three small pools in the narrow ways are drawn as dry floor",
@@ -1249,6 +1286,13 @@
       "wall-te834e",
       "wall-t0d922"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "pool-1, pool-2 and pool-3 fill the three hollows from wall to wall in the pond colour, with no floor over them and a pale shore on each side, so the ways read as open. That pool-1 is up to 18 px wide follows the nook of the drawn way, and tree-15 covers a good part of pool-3, as expected."
     }
    ]
   },
@@ -1268,7 +1312,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The narrow shelves in the northern arm have lines of their own",
@@ -1291,6 +1335,43 @@
       "ledge-1",
       "ledge-2"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 and ledge-2 are gone, the floor runs out to the outer walls, and the arm reads as one way. ledge-3 is still there."
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "role": "cartographer",
+   "cell": "F-8/a1",
+   "box": [
+    717,
+    970,
+    721,
+    974
+   ],
+   "ids": [
+    "wall-11"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 4,
+   "raised": 1,
+   "title": "The east end of the shore wall-11 pokes out behind the wall",
+   "text": "At zoom 12 the pale shore line wall-11 shows about 1 px on the land side of wall-tce387, at about (719.5, 972). W-04 asks that nothing pokes out on the far side. The wall bends there, and compose rounds it to the west of its point at (719, 972). End wall-11 about 1 px further west, at (718, 972), so that its end lies under the wall. wall-12 to wall-14 end cleanly; the ends at tree-15 are hidden.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

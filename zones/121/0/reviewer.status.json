@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 2,
@@ -317,6 +317,35 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "5a20e1df08d05c28c59601593a2a78ca56a85742",
+      "drawing.svg": "da86424c030918fd197e13148c90e23c5f69aa75",
+      "labels.json": "184b484784860bd748b50a8050528ad0c8781735",
+      "map.svg": "7fc92815be583dc614ec6b0b4dd1695ff5ae8d00"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F018",
+       "role": "cartographer",
+       "cell": "F-8/a1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The east end of the shore wall-11 pokes out behind the wall"
+      }
+     ],
+     "remarks": {
+      "cartographer:close-dead-ends": "f4e7634804c8",
+      "cartographer:hollows-with-water": "a40eda7a645d",
+      "decorator:boyahda-north-arrow": "59e980b0b1dc",
+      "decorator:crystals-in-the-ways": "83d63e22b329",
+      "decorator:giant-trees": "3bb86763a6aa",
+      "decorator:trunk-2-shorter": "15f3ced936aa"
+     }
     }
    ],
    "ticket": true,
@@ -329,7 +358,51 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:close-dead-ends",
+     "cartographer:hollows-with-water",
+     "decorator:boyahda-north-arrow",
+     "decorator:trunk-2-shorter",
+     "decorator:crystals-in-the-ways",
+     "decorator:giant-trees"
+    ],
+    "remarks": {
+     "cartographer:close-dead-ends": "f4e7634804c8",
+     "cartographer:hollows-with-water": "a40eda7a645d",
+     "decorator:boyahda-north-arrow": "59e980b0b1dc",
+     "decorator:trunk-2-shorter": "15f3ced936aa",
+     "decorator:crystals-in-the-ways": "83d63e22b329",
+     "decorator:giant-trees": "3bb86763a6aa"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+      "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+      "walkable.geojson": "fb97f3a1e1e214582484a5b6a6bc7335a1aef419"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "9c99ec88afab9166cc9d636df5aece7fa8913fcb",
+      "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+      "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+      "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+      "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+      "walkable.geojson": "fb97f3a1e1e214582484a5b6a6bc7335a1aef419"
+     },
+     "decorator": {
+      "decorator.feedback.json": "6262c1db49b2b09fb965d837dd86883b3a32e839",
+      "drawing.svg": "da86424c030918fd197e13148c90e23c5f69aa75",
+      "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+      "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+      "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+      "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+      "walkable.geojson": "fb97f3a1e1e214582484a5b6a6bc7335a1aef419"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -382,6 +455,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 4 r0: open for the roles: 2 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }
