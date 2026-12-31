@@ -1,0 +1,139 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "418554c66d8c7823c8836ed0d37f7f15bfffd39c",
+    "features.geojson": "2d13db4c6f0fcc8195b9706a2d1f946bc5565b24",
+    "frame.json": "1b740ba406511837ec273d0c5d4a5ccc89b758e2",
+    "trim.json": "b78488623794fd1cda1741a8e74c29652d6a3b72",
+    "walkable.geojson": "bcda9ba834504d89ab15efa07ec7383f2ed7d6e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-by-hand",
+   "text": "The rim and the tunnel walls are drawn by hand along the edge of the walkable floor, as natural rock. The texture picture reaches up to 2 yalms further out: that is the sloping foot of the rock. Thin notches in the floor data are left out, and three corners of the arena are rounded by under 1 yalm.",
+   "applies_to": {
+    "box": [
+     600,
+     388,
+     1410,
+     1680
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "three-rocks",
+   "text": "The three closed outlines are free-standing pointed rocks about 1.9 yalms high with glowing cracks, which people walk round. They are no pits: bare paper inside, no mark. There is none in the south-east.",
+   "applies_to": {
+    "box": [
+     732,
+     520,
+     1036,
+     824
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "middle-passage",
+   "text": "The passage to 207/101 is set by hand at 844,632, in the open middle of the arena. The ground there is flat and the 3D view shows nothing on it, so it is plain floor with no opening. How people get from here to 207/101 is not in the data I have.",
+   "applies_to": {
+    "box": [
+     808,
+     608,
+     868,
+     656
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-past-exit",
+   "text": "No game map, so only a short way (64 px) is drawn past exit z5r0. In the game the cave widens to the west from about y 1720. The west side is drawn a little narrower there on purpose: with the true width compose took the open end for a side and drew a wall across the exit. The preview has a gap of about 40 px between the faded end and the exit arrow.",
+   "applies_to": {
+    "box": [
+     1230,
+     1676,
+     1410,
+     1770
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-spur",
+   "text": "The bite in the west wall beside the exit is a real spur of rock, 4 to 6 yalms over the floor, which nobody gets onto. The wall runs round it.",
+   "applies_to": {
+    "box": [
+     1168,
+     1588,
+     1272,
+     1724
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "418554c66d8c7823c8836ed0d37f7f15bfffd39c",
+    "features.geojson": "2d13db4c6f0fcc8195b9706a2d1f946bc5565b24",
+    "frame.json": "1b740ba406511837ec273d0c5d4a5ccc89b758e2",
+    "trim.json": "b78488623794fd1cda1741a8e74c29652d6a3b72",
+    "walkable.geojson": "bcda9ba834504d89ab15efa07ec7383f2ed7d6e2"
+   },
+   "outputs": {
+    "drawing.svg": "5af1253a8384babd5bbd2ac31411fed4107f855d"
+   }
+  }
+ ]
+}

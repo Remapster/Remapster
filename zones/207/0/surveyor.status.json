@@ -1,0 +1,121 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (cave 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2d13db4c6f0fcc8195b9706a2d1f946bc5565b24",
+    "frame.json": "1b740ba406511837ec273d0c5d4a5ccc89b758e2",
+    "walkable.geojson": "bcda9ba834504d89ab15efa07ec7383f2ed7d6e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-natural-wall-lines",
+   "text": "The wall lines are nearly empty: no line round the arena or along the tunnel on this map. The only two lines lie past exit z5r0 (px 1308-1361, 1792-1912). Other values for waist, reach, gap, jump, shortest line, cliff drop and the cut height did not bring the rock wall. Draw it by hand, as natural rock: the edge of walkable.geojson is where people stop, the edge of the texture picture is the rock about 3 yalms above the floor, a little further out.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-spur-west",
+   "text": "The bite in the west side of the picture is real rock: a spur from the tunnel wall, its top 4 to 6 yalms over the floor. The cut takes its top off, so nothing is drawn there. Nobody gets onto it: the wall runs round it, bare paper inside. The floor patch the cover lists at px 1222,1675 is its top.",
+   "applies_to": {
+    "box": [
+     292,
+     406,
+     312,
+     430
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "three-mounds",
+   "text": "Three pointed rock cones with glowing cracks stand free in the arena, at px 764,552, 1004,552 and 764,792: about 57 px across, 1.9 yalms high. The floor data has a ring-shaped hole at each and a scrap of floor on top. They are rocks people walk round, not pits. There is none in the south-east, where the tunnel opens.",
+   "applies_to": {
+    "box": [
+     183,
+     130,
+     259,
+     206
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "flat-hole-in-the-middle",
+   "text": "The hole in the floor data near the middle of the arena (px 812-861, 613-651) is flat ground at height 0 with nothing on it in the 3D data. Draw it as plain floor. The hand-set passage to 207/101 is at this spot.",
+   "applies_to": {
+    "box": [
+     202,
+     152,
+     217,
+     164
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "past-the-exit",
+   "text": "The zone line z5r0 is at about px y 1676; the comb-shaped south end of the floor data is only where the data was split, not a wall. The tunnel goes on south in the pictures to the edge of the frame. The patch the cover lists at px 1127,1945 is a rock shelf over that part, 4.6 to 5.9 yalms high, and is no way.",
+   "applies_to": {
+    "box": [
+     268,
+     400,
+     356,
+     512
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2d13db4c6f0fcc8195b9706a2d1f946bc5565b24",
+    "frame.json": "1b740ba406511837ec273d0c5d4a5ccc89b758e2",
+    "walkable.geojson": "bcda9ba834504d89ab15efa07ec7383f2ed7d6e2"
+   },
+   "outputs": {
+    "trim.json": "b78488623794fd1cda1741a8e74c29652d6a3b72"
+   }
+  }
+ ]
+}
