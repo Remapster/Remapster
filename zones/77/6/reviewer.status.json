@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "0e152064562f7acc298046f8290ec36e9ce7dc2f",
+      "drawing.svg": "8ab4ac76f7d12ce4cc6ef1def54e086064d11b9f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "728a9fa8bac1c5b4bd563147c1a87765c1a7bb4a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "I-5/b2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The four round pillars of five rooms are not drawn"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-5/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The free ends of the partition walls are cut off square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "cfdf7685d651556555d573f10d6dbd8ff79904b3",
+      "frame.json": "4863e589d9316837bfbc15a5b0d9b48534108c5a",
+      "walkable.geojson": "fdd9ea8acdb64df0e90acf240d26e243bfeb547b"
+     },
+     "cartographer": {
+      "edges.geojson": "2be1cb55492cefb3f1998a619d795c762c54b21f",
+      "features.geojson": "cfdf7685d651556555d573f10d6dbd8ff79904b3",
+      "frame.json": "4863e589d9316837bfbc15a5b0d9b48534108c5a",
+      "trim.json": "549d3cf512855d33619ada12f67f218c03685592",
+      "walkable.geojson": "fdd9ea8acdb64df0e90acf240d26e243bfeb547b"
+     },
+     "decorator": {
+      "drawing.svg": "8ab4ac76f7d12ce4cc6ef1def54e086064d11b9f",
+      "edges.geojson": "2be1cb55492cefb3f1998a619d795c762c54b21f",
+      "features.geojson": "cfdf7685d651556555d573f10d6dbd8ff79904b3",
+      "frame.json": "4863e589d9316837bfbc15a5b0d9b48534108c5a",
+      "trim.json": "549d3cf512855d33619ada12f67f218c03685592",
+      "walkable.geojson": "fdd9ea8acdb64df0e90acf240d26e243bfeb547b"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
