@@ -1,0 +1,25 @@
+{
+ "format": "remapster-zone/1",
+ "zone": 19,
+ "name": "Spire of Dem",
+ "type": "battlefield",
+ "look": "dungeon",
+ "wade": false,
+ "maps": [
+  {"id": 0, "level": 0, "level_by_hand": true, "visual_id": 1, "name": "Entrance", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 11, "off_x": -256, "off_y": -850}},
+  {"id": 101, "level": 0, "level_by_hand": true, "visual_id": 2, "name": "Arena", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 16, "off_x": -256, "off_y": -288}},
+  {"id": 102, "name": "Arena 2", "remapster": null, "image": null, "linked_by": null, "same_as": "19/101", "frame": {"scale": 16, "off_x": -1024, "off_y": -288}},
+  {"id": 103, "name": "Arena 3", "remapster": null, "image": null, "linked_by": null, "same_as": "19/101", "frame": {"scale": 16, "off_x": 512, "off_y": -288}},
+  {"id": 104, "name": "Arena 4", "remapster": null, "image": null, "linked_by": null, "same_as": "19/101", "frame": {"scale": 16, "off_x": -256, "off_y": 864}},
+  {"id": 105, "name": "Arena 5", "remapster": null, "image": null, "linked_by": null, "same_as": "19/101", "frame": {"scale": 16, "off_x": 512, "off_y": 864}},
+  {"id": 106, "name": "Entrance 2", "remapster": null, "image": null, "linked_by": null, "same_as": "19/0", "frame": {"scale": 11, "off_x": 272, "off_y": 294}}
+ ],
+ "decks": [
+  {"map": 101, "x": [-46.0, 46.0], "n": [-46.0, 65.0], "h": [null, null]},
+  {"map": 102, "x": [-286.0, -194.0], "n": [-46.0, 65.0], "h": [null, null]},
+  {"map": 103, "x": [194.0, 286.0], "n": [-46.0, 65.0], "h": [null, null]},
+  {"map": 104, "x": [-46.0, 46.0], "n": [-406.0, -296.0], "h": [null, null]},
+  {"map": 105, "x": [198.0, 282.0], "n": [-402.0, -300.0], "h": [null, null]},
+  {"map": 106, "x": [168.0, 312.0], "n": [-300.0, -200.0], "h": [null, null]}
+ ]
+}

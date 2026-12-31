@@ -1,0 +1,19 @@
+{
+ "format": "remapster-zone/1",
+ "zone": 67,
+ "name": "Jade Sepulcher",
+ "type": "battlefield",
+ "look": "dungeon",
+ "wade": false,
+ "maps": [
+  {"id": 0, "level": 0, "level_by_hand": true, "visual_id": 1, "name": "Entrance", "remapster": 1, "image": "67.png", "linked_by": null, "frame": {"scale": 7, "off_x": 175, "off_y": 52}},
+  {"id": 101, "level": 0, "level_by_hand": true, "visual_id": 2, "name": "Arena", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 12, "off_x": -278, "off_y": -298}},
+  {"id": 102, "name": "Arena 2", "remapster": null, "image": null, "linked_by": null, "same_as": "67/101", "frame": {"scale": 12, "off_x": -854, "off_y": 278}},
+  {"id": 103, "name": "Arena 3", "remapster": null, "image": null, "linked_by": null, "same_as": "67/101", "frame": {"scale": 12, "off_x": 298, "off_y": -874}}
+ ],
+ "decks": [
+  {"map": 101, "x": [-70.0, 87.0], "n": [-111.0, 86.0], "h": [null, null]},
+  {"map": 102, "x": [-310.0, -153.0], "n": [-351.0, -154.0], "h": [null, null]},
+  {"map": 103, "x": [170.0, 327.0], "n": [129.0, 326.0], "h": [null, null]}
+ ]
+}
