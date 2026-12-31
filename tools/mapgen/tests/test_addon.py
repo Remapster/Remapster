@@ -84,6 +84,17 @@ class AddonTests(unittest.TestCase):
         self.assertLess((off[~sea] > 8).mean(), 0.0005)
         self.assertLess(off[~sea].max(), 60)          # a line that is missing is far more
 
+    def test_a_closed_wall_that_a_fade_cuts_stays_open_inside(self):
+        """26/2: the shafts beside a way past an exit were full of ink."""
+        with TempRepo() as repo:
+            ring = '<path id="ring" class="rm-m-wall" d="M262,82 L302,82 L302,112 L262,112 Z"/>'
+            path = compose.build(repo.bundle(DRAWING.replace('</g></svg>', ring + '</g></svg>'), {0: street(lambda x, y: (x - 20) / 20)}, theme='field'), repo.root)
+            root = parse(path)
+            self.assertEqual(by_id(root, 'ring').get('data-for'), 'png')                  # it was cut
+            shown, there = pixels(etree.fromstring(addon.build(path)[0].encode())), pixels(root)
+            self.assertLess(np.abs(shown - there)[2 * 88:2 * 106, 2 * 268:2 * 296].max(), 9)
+            self.assertGreater(np.abs(there[2 * 97, 2 * 282] - there[2 * 97, 2 * 302]).max(), 60)
+
     def test_what_an_editor_hid_is_in_neither(self):
         """A wall that fades out past an exit is cut into shapes, and one that is hidden must not come back with them."""
         self.assertIsNone(by_id(parse(self.path), 'wall.far.vec'))

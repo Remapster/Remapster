@@ -140,14 +140,30 @@ def element_rings(el, curve_steps=8):
 
 
 def area_of(rings, evenodd=True):
-    """A polygon from closed rings: even-odd (symmetric difference) or nonzero approximated as a union."""
+    """A polygon from closed rings, by either of SVG's fill rules: even-odd (symmetric difference), or nonzero (`wound`)."""
+    if not evenodd:
+        return shapely.make_valid(wound([pts for pts, _ in rings if len(pts) > 2]))
     geom = Polygon()
     for pts, _ in rings:
-        if len(pts) < 3:
-            continue
-        p = shapely.make_valid(Polygon(pts))
-        geom = geom.symmetric_difference(p) if evenodd else geom.union(p)
+        if len(pts) > 2:
+            geom = geom.symmetric_difference(shapely.make_valid(Polygon(pts)))
     return shapely.make_valid(geom)
+
+
+def wound(rings):
+    """What rings cover by the nonzero rule: every place they wind round, on balance. A ring inside another is a hole when it runs the other
+    way round, such as the inner edge of a closed wall, and changes nothing when it runs the same way."""
+    lines = [shapely.LinearRing(pts) for pts in rings]
+    if all(ln.is_simple for ln in lines) and len({ln.is_ccw for ln in lines}) < 2:
+        return shapely.union_all([Polygon(ln) for ln in lines])
+    faces = shapely.get_parts(shapely.polygonize([shapely.union_all(lines)]))
+    x, y = shapely.get_coordinates(shapely.point_on_surface(faces)).T.reshape(2, -1, 1)
+    turns = np.zeros(len(faces), int)
+    for ln in lines:                              # how often each goes past a place on its right, up less down
+        (x0, y0), (x1, y1) = ln.coords.xy, np.roll(ln.coords.xy, -1, axis=1)
+        side = (x1 - x0) * (y - y0) - (x - x0) * (y1 - y0)
+        turns += ((y0 <= y) & (y1 > y) & (side > 0)).sum(1) - ((y0 > y) & (y1 <= y) & (side < 0)).sum(1)
+    return shapely.union_all(faces[turns != 0])
 
 
 def lines_of(rings):
