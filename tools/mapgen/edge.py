@@ -19,9 +19,9 @@ LAYER = 'edge'
 OUTLINE, CLIP = 'rm-torn', 'rm-clip-torn'
 # Straight and torn against the type in zone.json, as the hand-drawn maps are (docs/ornaments/survey.md): Outer Ra'Kaznar [U1], and zones
 # that have no zone.json, Heavens Tower; ships, the ferries' and airships' ways, and Leafallia are no towns.
-# Mog Garden (280) has no zone.json either and is torn, since the survey does not name it.
+# Mog Garden (280) and Celennia Memorial Library (284) are torn too, since the survey does not name them.
 STRAIGHT = {242, 275}
-TORN = {1, 3, 46, 47, 58, 59, 60, 220, 221, 223, 224, 225, 226, 227, 228, 281}
+TORN = {1, 3, 46, 47, 58, 59, 60, 220, 221, 223, 224, 225, 226, 227, 228, 280, 281, 284}
 SVG = '{http://www.w3.org/2000/svg}'
 INK = '{http://www.inkscape.org/namespaces/inkscape}'
 MAPGEN = '{urn:remapster}mapgen'
