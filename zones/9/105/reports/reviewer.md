@@ -1,10 +1,10 @@
-# Review r0 of 9/105 (Pso'Xja)
+# Review r1 of 9/105 (Pso'Xja)
 
-One medium and one low finding, both for the decorator. The map has no game map, so shapes were compared with the texture, the heights, the walkable floor and the 3D view only.
+F001 and F002 are fixed, and there is no new finding. The map has no game map, so shapes were compared with the texture, the heights, the walkable floor and the 3D view only.
 
 ## Routes
 
-- West exit (The Shrouded Maw) to the rift hall: G-9, G-8, G-7, H-7, H-8. Open all the way; door _i97 is an opening. Raised: the lift looks like no floor.
+- West exit (The Shrouded Maw) to the rift hall: G-9, G-8, G-7, H-7, H-8. Open all the way; door _i97 is an opening. The lift now reads as floor (F001, fixed); walked again in r1.
 - Rift hall to the warp platform: H-8, H-9. Open; the stairs from the north show the way up. Its ledge needs no red arrow, as the stairs are in the same hall (E-09).
 - Rift hall to the east hall: H-8, H-7, I-7, I-8. Open; the hall is a dead end on this map.
 - East exit (The Shrouded Maw) north: I-9, I-8. Ends at the wall of the east hall. See below.

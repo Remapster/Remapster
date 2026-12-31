@@ -25,6 +25,29 @@
     "I-9": "way past the exit fades over its first treads, arrow follows on from it, name below clear; clean"
    },
    "summary": "A small, clean map: walls, stairs, both exits and the warp platform match the data and the ways can be followed. The lift in the rift hall is drawn like a thing people cannot walk on, and its leader has a small kink. Whether the wall south of the east hall opens is a question for the editors."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T06:51Z",
+   "reviewed": {
+    "decor.svg": "94b8bde189ae67f590ead95586d9b4317dd9eee0",
+    "drawing.svg": "345ee56d8306c29bde0792239300cd04d908378b",
+    "labels.json": "0745f4c5f48cccbbe19479d32eef46e0b1df6b79",
+    "map.svg": "738b67e951aad3850bedc956260a74a17af882f0"
+   },
+   "coverage": {
+    "G-7": "unchanged but for the leader's record; corner, stairs and walls clean",
+    "H-7": "leader ends straight under the name, no hook; corridors open, clean",
+    "G-8": "unchanged; corridor open, the 2 px frame of door _i97 is small enough to leave out by W-07",
+    "H-8": "lift is hall floor in a light ring, pillars and rings kept; the leader crosses one wall and the pale steps, fine; _i9j stands in the open hall, no wall to open",
+    "I-7": "unchanged; corner and both flights of stairs clean",
+    "I-8": "unchanged; south wall of the east hall shut, right until an editor knows of a door there (handoff doorway-east-hall)",
+    "G-9": "unchanged; way past the exit fades over its treads, arrow clear",
+    "H-9": "unchanged; platform, ledge and stairs clean, the two free ends are the sides of the stairs",
+    "I-9": "unchanged; way past the exit fades, arrow follows on from it, clean"
+   },
+   "summary": "The lift is now plain floor inside a light ring, and its leader is one straight line. The rest of the map is as before and clean. Whether the wall south of the east hall opens stays a question for the editors."
   }
  ],
  "findings": [
@@ -43,7 +66,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The lift reads as a thing people cannot walk on",
@@ -65,6 +88,13 @@
      "changed": [
       "lift-plate"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the lift has the hall's floor colour and a light ring, so it reads as floor people walk on"
     }
    ]
   },
@@ -83,7 +113,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Kink at the top of the Elevator leader",
@@ -105,6 +135,13 @@
      "changed": [
       "lift.elevator"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the leader is one straight slanted line that ends under the name"
     }
    ]
   }
