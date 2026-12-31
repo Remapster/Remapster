@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -69,28 +69,27 @@
     "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
     "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9d382570cbd71177fa40e44d5cba29025c1bb824",
+    "edges.geojson": "1e3f2bdeac07b889b9dded710074a7dcae46567c",
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "ca2fe454b95f3fad003376e55fd507f460b2d254",
+    "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+    "walkable.geojson": "7a9161671c3934db5d8a8a71a00777f38ad380d0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "applies_to": {
-    "box": [
-     472,
-     1072,
-     788,
-     1328
-    ]
-   },
-   "id": "maison-left-out",
-   "text": "The game map also names Maison de Beaulaurand, west of the gate at (776, 1120). That place and its floor belong to map 85/0, so it has no label here. It needs its label on 85/0.",
-   "for": [
-    "reviewer",
-    "editor"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
   {
    "applies_to": {
     "box": [
@@ -139,24 +138,6 @@
    },
    "id": "long-leader-abbey",
    "text": "The leader of Bellenorgue Abbey crosses three lines besides the river's edges, against N-11: the pit wall-72, and both sides of a way, wall-tf2901 and wall-tff94f.1. The tool also reports it along wall-72 for 16.3 px, where it goes straight across that narrow pit. The label stands where the game map prints it, and the game map's own leader crosses the same ways. labelspot finds no better spot within 420 px.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     587,
-     716,
-     1595,
-     1250
-    ]
-   },
-   "id": "pits",
-   "text": "The gold fills and outlines of the three pits and the thin outline of the fourth are gone from the decor: compose fills all pits (W-11, W-12). So the gold spots of the game map show as brown pits here. That is meant.",
    "for": [
     "reviewer"
    ],
@@ -219,7 +200,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "abbey-porch-steps",
    "applies_to": {
     "box": [
      1034,
@@ -228,6 +208,7 @@
      1044
     ]
    },
+   "id": "abbey-porch-steps",
    "text": "The abbey has five low steps before its north door, about 5 px deep in all. At 4 to 6 px between lines only one line would fit, right beside the building's outline, so they are left out. The flight on the bent bridge at (1083, 1031) is drawn.",
    "for": [
     "reviewer"
@@ -235,6 +216,60 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "hollows-are-ponds",
+   "applies_to": {
+    "box": [
+     587,
+     716,
+     1595,
+     1250
+    ]
+   },
+   "text": "The four hollows at (605, 1003), (1130, 739), (995, 1238) and (1579, 1123) hold water: each is filled with the pond colour, inside the cartographer's closed line (remark hollows-with-water, W-12, S-03). This takes back the older entry that called them pits. The game map has gold at three of them and does not draw the north one: that difference is meant. The three pits of the abbey's ditch stay pits.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "maison-label",
+   "applies_to": {
+    "box": [
+     240,
+     1130,
+     530,
+     1466
+    ]
+   },
+   "text": "Maison de Beaulaurand is named on this map now (#950); the older entry that left it to 85/0 is taken back. The label stands where the game map prints it, in two lines as there, so it keeps the type building. Its leader ends in the middle of the house wall-t3b4d9 and crosses that house's outline and the yard's wall, which N-11 allows. The tool reports two lines and no floor at its end, as it does not know the rectangle for the label's own building. That this house is the Maison is a reading: the game map's leader ends beside it, no data names it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-cave-plain",
+   "applies_to": {
+    "box": [
+     476,
+     1048,
+     788,
+     1320
+    ]
+   },
+   "text": "Nothing else is drawn in the west cave: the well at (606, 1302), the posts, the trees and the porch steps of the house are left out, as the game map draws none of them and the other yards show no such things either.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -287,6 +322,23 @@
    "outputs": {
     "decor.svg": "84e1dff86720d2d9fabafcc16b3f592bd3d74a18",
     "labels.json": "0272c734552d6e4508cbf51ef79adb9fa91a2cca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9d382570cbd71177fa40e44d5cba29025c1bb824",
+    "edges.geojson": "1e3f2bdeac07b889b9dded710074a7dcae46567c",
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "ca2fe454b95f3fad003376e55fd507f460b2d254",
+    "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+    "walkable.geojson": "7a9161671c3934db5d8a8a71a00777f38ad380d0"
+   },
+   "outputs": {
+    "decor.svg": "d226ab04dc2b3c1145f0477d5f27b2105cf2a61d",
+    "labels.json": "18eaadcb34a4e291cacf623ee9bcacf777a3717f"
    }
   }
  ]
