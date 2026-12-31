@@ -353,7 +353,8 @@ class DecorTests(unittest.TestCase):
     def test_what_compose_does_not_draw_is_refused(self):
         use = {'tag': 'use', 'layer': 'decorations'}
         size = {'x': '1', 'y': '1', 'width': '9', 'height': '9'}
-        for bad, said in (({'tag': 'image'}, 'no image'), ({'layer': 'walls'}, 'layer walls'), ({'attrs': {'class': 'rm-f-floor_built', 'd': 'M1,1 L2,2'}}, 'no class'),
+        for bad, said in (({'tag': 'image'}, 'no image'), ({'layer': 'walls'}, 'layer walls'), ({'attrs': {'class': 'rm-f-gold', 'd': 'M1,1 L2,2'}}, 'no class rm-f-gold'), ({'attrs': {'class': 'rm-m-wall', 'd': 'M1,1 L2,2'}}, 'no class rm-m-wall'),
+                          ({'attrs': {'fill': 'red', 'd': 'M1,1 L2,2'}}, 'fill may only be none'),
                           ({'attrs': {'style': 'fill:red', 'd': 'M1,1 L2,2'}}, 'may not have style'), ({'attrs': {'onclick': 'x()', 'd': 'M1,1 L2,2'}}, 'onclick'),
                           ({'attrs': {'d': 'M1,1 Lx,2'}}, 'no number'), ({'attrs': {'d': ''}}, 'point'), ({'attrs': {'d': 'M1,1 L99999,2'}}, 'outside'),
                           ({'attrs': {'class': 'rm-s-stair', 'd': 'M1,1 L2,2'}}, 'treads'), ({'attrs': {'class': 'rm-s-wood', 'd': 'M1,1 L2,2'}}, 'wood'),
@@ -367,6 +368,23 @@ class DecorTests(unittest.TestCase):
                           ({'id': 'water.docks'}, 'Two shapes')):
             with self.subTest(said), self.assertRaisesRegex(editdoc.Wrong, said):
                 self.save(lambda items, _: items.append({**copy.deepcopy(POND), **bad}))
+
+    def test_what_the_tokens_have_may_be_drawn_and_moved(self):
+        """The bar of a one-way door (9/1), an islet with the line of a wall (30/1) and a ring with fill="none" (9/103)."""
+        for text in ('<rect id="new" class="rm-f-one_way" data-layer="decorations" x="988.5" y="888.5" width="7" height="3"/>',
+                     '<path id="new" class="rm-s-wall" data-layer="decorations" data-unreached="1" d="M414,942 L470,959 L430,984 Z"/>',
+                     '<circle id="new" class="rm-s-building" data-layer="landmarks" cx="1024" cy="1024" fill="none" r="12"/>'):
+            with self.subTest(text):
+                self.put('decor.svg', DECOR.replace('<use id="tree-1"', text + '\n<use id="tree-1"'))
+                self.assertEqual(self.save(lambda *_: None), [])
+
+                def move(items, _):
+                    a = next(i for i in items if i['id'] == 'new')['attrs']
+                    a.update({'x': '990.5'} if 'x' in a else {'cx': '1026'} if 'cx' in a else {'d': 'M416,942 L470,959 L430,984 Z'})
+                out, new = self.save(move)
+                self.assertEqual(out, '- ' + text)
+                was, now = etree.fromstring(text).attrib, etree.fromstring(new[2:]).attrib
+                self.assertEqual({k for k in now if now[k] != was.get(k)}, {'data-by-hand', *({'x', 'cx', 'd'} & {*was})})
 
     def test_a_ship_keeps_its_mark_when_it_is_moved_and_turned(self):
         """`data-live`: the addon shows it where it is, and its map leaves it out (style guide L-10)."""
