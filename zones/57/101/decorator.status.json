@@ -1,0 +1,146 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cbf94eb1c961eabcb5b2b862a46148aa51fcd5bc",
+    "edges.geojson": "ed3ded56c2fe1ffb3bb9ea12146eab737a8b4a4f",
+    "features.geojson": "b3bb15229a4304f320ecd554fe23499d5febe2fc",
+    "frame.json": "8f855550e4e5fa7b741bafe13bdcf5de541ec63e",
+    "trim.json": "2411f6d0cd64f72f8ae49fb216abf63725e92b11",
+    "walkable.geojson": "dab14b5a9c1653e9b9110992be38d2b3f91c3cb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "barred-fences",
+   "applies_to": {
+    "box": [
+     1080,
+     540,
+     1212,
+     600
+    ]
+   },
+   "text": "A tall fence of wooden bars with iron beams crosses the north cave and is not in the floorplan. It runs along y 594 from the west wall at about x 1085 to x 1152. walkable.geojson has narrow slots along that line, so it seems to stop people. Its gate stands open east of it, from about x 1152 to 1205; the open leaf lies along (1201,543) to (1207,582). See mg view at 1170,650 yaw 0. Please check whether it should be a thin built wall with an opening.",
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "barred-fence-east",
+   "applies_to": {
+    "box": [
+     1392,
+     780,
+     1452,
+     910
+    ]
+   },
+   "text": "The same fence crosses the east cave along x 1397, from y 842 to about y 907 at the south wall, with slots in walkable.geojson. Its gate stands open north of it, from about y 785 to 842; the open leaf lies along (1411,785) to (1450,790). See mg view at 1365,800 yaw 110 and at 1440,820 yaw 240.",
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: there is no game map, no exit and no place name in the data. The names of the drawing's groups are only working names.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "jetty-drops",
+   "applies_to": {
+    "box": [
+     955,
+     680,
+     1060,
+     770
+    ]
+   },
+   "text": "The two drops of stops.geojson at the jetty lead down into the pool, which is water and no floor of this map, and walls close the jetty there. So they have no red arrow. This was not tried in the game.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bank-drops",
+   "applies_to": {
+    "box": [
+     1050,
+     600,
+     1395,
+     945
+    ]
+   },
+   "text": "No arrows at the banks ledge-3 and ledge-4: a slope in the same cave leads back up beside each.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crates",
+   "applies_to": {
+    "box": [
+     1050,
+     520,
+     1500,
+     915
+    ]
+   },
+   "text": "The small paper squares are crates and chests, thinned out from the texture map. In the caves and on the dock they stand where walkable.geojson has a gap, to show why nobody walks there. The three on the large island are scenery.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cbf94eb1c961eabcb5b2b862a46148aa51fcd5bc",
+    "edges.geojson": "ed3ded56c2fe1ffb3bb9ea12146eab737a8b4a4f",
+    "features.geojson": "b3bb15229a4304f320ecd554fe23499d5febe2fc",
+    "frame.json": "8f855550e4e5fa7b741bafe13bdcf5de541ec63e",
+    "trim.json": "2411f6d0cd64f72f8ae49fb216abf63725e92b11",
+    "walkable.geojson": "dab14b5a9c1653e9b9110992be38d2b3f91c3cb8"
+   },
+   "outputs": {
+    "decor.svg": "5c3b83fedf87fc72f4f98d5e53e7e621a3ae3bcd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
