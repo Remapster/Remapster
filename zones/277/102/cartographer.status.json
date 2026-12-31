@@ -1,0 +1,141 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9544ac74475d8bbf9f8c07276d4fa2c3936e42d9",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "de9890cb54c47ed3396f749456071d0797be8392",
+    "trim.json": "003fd7a921210847968225496e667d4f1abab7d0",
+    "walkable.geojson": "1fa328b7a63d561555ac40b1be52e6ac1a3696d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-one-floor",
+   "meant": true,
+   "text": "The hall is one unbroken floor. The pictures show an open ring and an open diamond in the middle, and sunken diamonds north and south, but the data has level floor over all of them at about -394.4 and people walk across. Their rims have no ledge and no hole or pit mark on purpose; the drops the tools list there are these rims. The hall has no exit in the data, so its outline is closed all round.",
+   "applies_to": {
+    "box": [
+     533,
+     601,
+     1515,
+     1447
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "centre-diamond",
+   "text": "The diamond ring in the middle of the hall is what people know the place by. If you draw it, keep it thin and light, so that it does not read as a wall or a drop. Its outer rim runs through 1024,861 / 1187,1024 / 1024,1187 / 861,1024 and its inner one through 1024,904 / 1144,1024 / 1024,1144 / 904,1024.",
+   "applies_to": {
+    "box": [
+     829,
+     829,
+     1219,
+     1219
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-platform-unreached",
+   "meant": true,
+   "text": "The platform before the east door has floor in the data, but a gap of about 188 px parts it from the hall and no way leads across. It is drawn as a part nobody reaches, with pale lines (F-03). Its floor goes on past the frame of the grid, to the east door; the drawing ends at the frame, x 1984, and is open there. The foot of the door wall, two small corners at the frame, is left out. The slopes between its walkway and its two wings are steep ground below and stay bare.",
+   "applies_to": {
+    "box": [
+     1703,
+     663,
+     1984,
+     1385
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-platform-left-out",
+   "text": "West of the hall, at x 0 to 455 and y 730 to 1320, the pictures show a platform with broad steps up to a red door. The data has no walkable floor on it, only patches under the steps, and no way from the hall, so no floor is drawn (F-04). Question for the editor: should it show all the same, as a pale part or a landmark, to match the east side?",
+   "applies_to": {
+    "box": [
+     0,
+     730,
+     455,
+     1320
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "raised-bridge",
+   "text": "A bridge hangs about 27 yalms over the gap between the hall and the east platform. It fits the gap, so it may come down in the game; the data has it only raised. It is not drawn, and the hall's edge is closed there. Question for the editor: does it come down, and do people cross it?",
+   "applies_to": {
+    "box": [
+     1452,
+     952,
+     1728,
+     1096
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9544ac74475d8bbf9f8c07276d4fa2c3936e42d9",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "de9890cb54c47ed3396f749456071d0797be8392",
+    "trim.json": "003fd7a921210847968225496e667d4f1abab7d0",
+    "walkable.geojson": "1fa328b7a63d561555ac40b1be52e6ac1a3696d6"
+   },
+   "outputs": {
+    "drawing.svg": "50cb79c1cc446b4e2862c0e435203d1651d4a2db"
+   }
+  }
+ ]
+}
