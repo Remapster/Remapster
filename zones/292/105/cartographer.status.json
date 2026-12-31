@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5a9ea42c223601a11928ef8adbf4cb0d54173c01",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "319a8e7168a9462583cbc0a1f84bd2075aba7ef1",
+    "trim.json": "dbb525a9024b75122a9c8257788c546a43a99fb2",
+    "walkable.geojson": "14ed663fc1b96636cd072ded845464beda2fb295"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-is-unseen-wall",
+   "text": "The rim is an unseen wall at the foot of a grass bank. Nothing is drawn along it in the game, so the line follows the edge of the walkable floor. It is one closed line on purpose: a single arena without exits (T-06). The saw teeth of the floor data, up to about 15 px, are smoothed out (W-07).",
+   "applies_to": {
+    "box": [
+     872,
+     360,
+     1176,
+     1690
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bank-is-no-floor",
+   "text": "The brief lists a strip round the arena as floor nobody walks (floor.0.9e565a12). It is left out on purpose: it is the lower part of the bank, which rises steadily from the rim and lies behind the unseen wall. As floor it would make the arena look about 6 to 9 yalms wider on each side than it is.",
+   "applies_to": {
+    "box": [
+     830,
+     318,
+     1208,
+     1717
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo-grove",
+   "text": "In the 3D view a bamboo grove with bushes at its foot stands on the bank all round the arena, just outside the rim. It is all there is to see here. There is no game map to say whether it is to be drawn, and T-06 says nothing is invented round an arena: an editor may want to decide.",
+   "applies_to": {
+    "box": [
+     672,
+     152,
+     1376,
+     1896
+    ]
+   },
+   "for": [
+    "decorator",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5a9ea42c223601a11928ef8adbf4cb0d54173c01",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "319a8e7168a9462583cbc0a1f84bd2075aba7ef1",
+    "trim.json": "dbb525a9024b75122a9c8257788c546a43a99fb2",
+    "walkable.geojson": "14ed663fc1b96636cd072ded845464beda2fb295"
+   },
+   "outputs": {
+    "drawing.svg": "afe71ffafab056d03894fa158ad1fc566da74859"
+   }
+  }
+ ]
+}
