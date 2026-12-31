@@ -1,0 +1,140 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "20787487d8929cdcb7156bbcfb0ef99d12baa297",
+    "features.geojson": "858248b3ab9a5a57af77475e1895ae3b6c817ef0",
+    "frame.json": "3e727ff63c371f7c2b170fd3e6060d169f43968a",
+    "trim.json": "f9b13f7de8e6a48d36990b339106c3d7892fcf62",
+    "walkable.geojson": "25e114285878376e28eb15ce44a1629fabf274c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasm-pit",
+   "text": "The black chasm is drawn as a pit (W-12), not as a hole. stops.geojson has an unseen wall across the hall just before its edge, which stops people coming from the hall, so by the data nobody gets down, although reachable.geojson has part of the bottom as reached. No red arrow belongs here. Not tried in the game. If people can drop in, it becomes a ledge with an arrow or a hole.",
+   "applies_to": {
+    "box": [
+     388,
+     576,
+     848,
+     814
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "unseen-wall-hall",
+   "text": "The unseen wall runs from 803,837 to 882,771, some 3 yalms before the edge of the chasm. It has no line of its own: the ice runs on without a mark, and the line of the pit just behind it already closes the way. So the strip along the edge and the north corner of the hall (845,714 to 909,767) are drawn as floor, though people are probably stopped before them.",
+   "applies_to": {
+    "box": [
+     800,
+     712,
+     912,
+     840
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chasm-shelves-left-out",
+   "text": "The pale ice shelves north and south of the chasm are steep, and nobody gets onto them. They are left as bare land with no outline of their own; the pit's line is their edge.",
+   "applies_to": {
+    "box": [
+     640,
+     604,
+     846,
+     824
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-past-exit",
+   "text": "The map ends at the zone line z062, which leads north. People arrive south of it, at 1449,1230. Only a short way past it is drawn, on context. The tunnel's model goes on to 1656,1000, and that part is left out on purpose. floor-2 is this way on.",
+   "applies_to": {
+    "box": [
+     1400,
+     936,
+     1660,
+     1194
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bend-shelves",
+   "text": "The low rock shelves in the bends have no line: they slope down at their ends and people can walk onto them, or they are only about 1 yalm high along the foot of the wall. The higher rock tops behind the traced lines are left outside the walls.",
+   "applies_to": {
+    "box": [
+     984,
+     1290,
+     1504,
+     1466
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "20787487d8929cdcb7156bbcfb0ef99d12baa297",
+    "features.geojson": "858248b3ab9a5a57af77475e1895ae3b6c817ef0",
+    "frame.json": "3e727ff63c371f7c2b170fd3e6060d169f43968a",
+    "trim.json": "f9b13f7de8e6a48d36990b339106c3d7892fcf62",
+    "walkable.geojson": "25e114285878376e28eb15ce44a1629fabf274c0"
+   },
+   "outputs": {
+    "drawing.svg": "b6d0d140a91d66478e0e41f8eb5d59b71861f6bc"
+   }
+  }
+ ]
+}
