@@ -76,12 +76,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c64d55dbb9604b99ffea980ee8e6306edc585d88",
+    "drawing.svg": "e7b80821779b8e4aa06fe1a7ed6fc4d67d39e0d5",
+    "edges.geojson": "cfcff1843a55a88a988ea13dbb777b8151d4e08c",
+    "features.geojson": "57a73024bae8c823217ea49c0017b3b75329daf8",
+    "frame.json": "81b209319e4907d3098ede93147aad5f8c2ff3a5",
+    "trim.json": "fc04013b7c4a1da27584b7fdf96d7505a51e5fb2",
+    "walkable.geojson": "6253dfb41823e74840873c54e61816086e7416a3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-one-way-at-ledge",
-   "text": "The ledge between the platform (4 to 4.5 yalms) and the south floor (-0.5) has no red one-way arrow on purpose: stops.geojson has an unseen wall along it that stops people both ways (unseen.0.0db3ed6a), and the brief lists the south floor as out of reach. This comes from a simulated walker; nobody confirmed it in the game.",
    "applies_to": {
     "box": [
      971,
@@ -90,6 +107,8 @@
      1190
     ]
    },
+   "id": "no-one-way-at-ledge",
+   "text": "The ledge at y 1180 between the platform (4 to 4.5 yalms) and the terrace round the pit (-0.5) has no red one-way arrow on purpose: the cartographer's remark terrace-unreached says it was tried in the game, and nobody gets down to the terrace or up from it. stops.geojson agrees: an unseen wall along the ledge stops people both ways (unseen.0.0db3ed6a).",
    "for": [
     "reviewer"
    ],
@@ -98,8 +117,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "platforms-as-stencil",
-   "text": "The five teleporter platforms are the stencil teleporter-aht-urhgan at 20 by 20 px instead of its own 24, as platform-stencil asks. The game map draws none of them.",
    "applies_to": {
     "box": [
      946,
@@ -108,6 +125,8 @@
      1176
     ]
    },
+   "id": "platforms-as-stencil",
+   "text": "The five teleporter platforms are the stencil teleporter-aht-urhgan at 20 by 20 px instead of its own 24, as platform-stencil asks. The game map draws none of them.",
    "for": [
     "reviewer"
    ],
@@ -116,8 +135,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "debris-left-out",
-   "text": "The debris on the south floor is left out on purpose; the game map draws none.",
    "applies_to": {
     "box": [
      960,
@@ -126,6 +143,8 @@
      1244
     ]
    },
+   "id": "debris-left-out",
+   "text": "The debris on the terrace round the pit is left out on purpose: the game map draws none, and nobody can reach the terrace.",
    "for": [
     "reviewer"
    ],
@@ -134,16 +153,16 @@
    "at": "2026-12-31"
   },
   {
-   "id": "labels-empty",
-   "text": "labels.json is empty on purpose: the game map prints no name here, and compose places the names of the two teleporters to Alzadaal Undersea Ruins from exits.json. They are left where compose puts them, at y 1112 below the side halls. They belong to the platforms in the west and east halls, not to the two in the arena.",
    "applies_to": {
     "box": [
-     680,
-     1090,
+     671,
+     1052,
      1384,
-     1136
+     1080
     ]
    },
+   "id": "teleporter-names",
+   "text": "The only labels are the two names Alzadaal Undersea Ruins, placed by mg from exits.json beside the west and the east hall, one for each teleporter that leads there. The game map prints no name. The platforms in the north hall and in the arena have no name on purpose: exits.json has no way to another zone there.",
    "for": [
     "reviewer"
    ],
@@ -221,6 +240,24 @@
    "outputs": {
     "decor.svg": "353e832641dd783d31e893be2d548a9588140116",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c64d55dbb9604b99ffea980ee8e6306edc585d88",
+    "drawing.svg": "e7b80821779b8e4aa06fe1a7ed6fc4d67d39e0d5",
+    "edges.geojson": "cfcff1843a55a88a988ea13dbb777b8151d4e08c",
+    "features.geojson": "57a73024bae8c823217ea49c0017b3b75329daf8",
+    "frame.json": "81b209319e4907d3098ede93147aad5f8c2ff3a5",
+    "trim.json": "fc04013b7c4a1da27584b7fdf96d7505a51e5fb2",
+    "walkable.geojson": "6253dfb41823e74840873c54e61816086e7416a3"
+   },
+   "outputs": {
+    "decor.svg": "353e832641dd783d31e893be2d548a9588140116",
+    "labels.json": "24a1f52594e1431884279e2fddd993a1d2b45787"
    }
   }
  ]

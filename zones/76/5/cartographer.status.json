@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "616d401cd54d3978fa7118908b626145d0f77db8",
+    "edges.geojson": "cfcff1843a55a88a988ea13dbb777b8151d4e08c",
+    "features.geojson": "57a73024bae8c823217ea49c0017b3b75329daf8",
+    "frame.json": "81b209319e4907d3098ede93147aad5f8c2ff3a5",
+    "trim.json": "fc04013b7c4a1da27584b7fdf96d7505a51e5fb2",
+    "walkable.geojson": "6253dfb41823e74840873c54e61816086e7416a3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-exits",
-   "meant": true,
    "applies_to": {
     "box": [
      928,
@@ -33,18 +49,18 @@
      1184
     ]
    },
-   "text": "The brief lists no exit, so the outline is closed all round and no way leads past it. The halls, the corridors and the platform are one connected floor.",
+   "id": "no-exits",
+   "meant": true,
+   "text": "No way leads out through a wall, so the outline is closed all round. The brief's exits are points inside the halls: a teleporter in each side hall, at (962, 1068) and (1092, 1068), to Alzadaal Undersea Ruins, and the place in the north hall, (1030, 1003), where people arrive from map 76/4. The halls, the corridors and the platform are one connected floor.",
    "for": [
     "reviewer",
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "south-floor",
-   "meant": true,
    "applies_to": {
     "box": [
      960,
@@ -53,17 +69,18 @@
      1244
     ]
    },
-   "text": "The south floor of the arena lies about 4.5 yalms under the platform. The ledge at y 1180 is drawn from wall to wall, broken only where the platform joins the ring. The game map draws no line there. No stairs or ramp down were found; whether players can get down is not known, so the floor has its usual full lines and is not marked as unreached.",
+   "id": "south-floor",
+   "meant": true,
+   "text": "Remark terrace-unreached: the terrace round the pit lies about 4.5 yalms under the platform and nobody gets down to it or up from it. It is a part nobody can reach (F-03): its outer walls, wall-3, wall-4 and wall-1, are marked data-unreached and come out at half opacity, and its floor stays. The ledge at y 1180, the round rim, the pit and the jetty keep full strength on purpose. The ledge needs no red arrow, as nobody drops down there; stops.geojson has an unseen wall along it that stops people both ways. The game map draws no line there.",
    "for": [
     "reviewer",
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "ring-and-pit",
    "applies_to": {
     "box": [
      1003,
@@ -72,17 +89,17 @@
      1223
     ]
    },
-   "text": "The game map draws none of this. The outer circle is the wall of the ring (top at 6 yalms), the inner one the rim of the pit (bottom at -6), marked as a pit (W-12): its bottom is a closed wheel well with no way on. The data does count that small bottom as floor of level 0. The traced ring is ragged; it is drawn as true circles without its four bulges. A solid block joins the platform to the ring, so the ledge turns into the ring there. The jetty is the light bar that ends over the pit; the short faint line across it is the rim running on underneath, not a barrier.",
+   "id": "ring-and-pit",
+   "text": "The game map draws none of this. The outer circle is the wall of the ring (top at 6 yalms), the inner one the rim of the pit (bottom at -6), marked as a pit (W-12): its bottom is a closed wheel well with no way on. The data does count that small bottom as floor of level 0. The traced ring is ragged; it is drawn as true circles without its four bulges. A solid block joins the platform to the ring, so the ledge turns into the ring there. The jetty is the light bar that ends over the pit; the short faint line across it is the rim running on underneath, not a barrier. The unseen wall of stops.geojson runs round the jetty too, so nobody can fall in.",
    "for": [
     "reviewer",
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "doorways",
    "applies_to": {
     "box": [
      928,
@@ -91,6 +108,7 @@
      1092
     ]
    },
+   "id": "doorways",
    "text": "The game map draws the ways between halls and corridors as wide as the corridors. They are narrow doorways, drawn 8 px wide with the 5 px deep wall round them. The niches in the hall walls, and the door shapes in the south walls of the two side halls, lead nowhere and are closed.",
    "for": [
     "reviewer",
@@ -101,7 +119,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "south-curve",
    "applies_to": {
     "box": [
      928,
@@ -110,6 +127,7 @@
      1272
     ]
    },
+   "id": "south-curve",
    "text": "The map ends at the row of window arches, as on the game map. The terrace and the stone rim outside are scenery and are left out, with their traced lines.",
    "for": [
     "reviewer",
@@ -120,7 +138,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "stairs",
    "applies_to": {
     "box": [
      1018,
@@ -129,6 +146,7 @@
      1067
     ]
    },
+   "id": "stairs",
    "text": "One flight of stairs, plain floor in the drawing: it climbs from 0 in the north to 4 yalms in the south, treads between x 1018 and 1030.",
    "for": [
     "decorator"
@@ -138,7 +156,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "blue-discs",
    "applies_to": {
     "box": [
      950,
@@ -147,6 +164,7 @@
      1174
     ]
    },
+   "id": "blue-discs",
    "text": "Five blue discs on low bases, not water, are left as plain floor: (1024, 992), (960, 1056), (1088, 1056), (982, 1162) and (1066, 1162). The game map draws none.",
    "for": [
     "decorator"
@@ -170,6 +188,22 @@
    },
    "outputs": {
     "drawing.svg": "54541834349e4aa37a0630cdcf220a13260bb03e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "616d401cd54d3978fa7118908b626145d0f77db8",
+    "edges.geojson": "cfcff1843a55a88a988ea13dbb777b8151d4e08c",
+    "features.geojson": "57a73024bae8c823217ea49c0017b3b75329daf8",
+    "frame.json": "81b209319e4907d3098ede93147aad5f8c2ff3a5",
+    "trim.json": "fc04013b7c4a1da27584b7fdf96d7505a51e5fb2",
+    "walkable.geojson": "6253dfb41823e74840873c54e61816086e7416a3"
+   },
+   "outputs": {
+    "drawing.svg": "e7b80821779b8e4aa06fe1a7ed6fc4d67d39e0d5"
    }
   }
  ]
