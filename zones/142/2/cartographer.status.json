@@ -36,6 +36,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "a7e2813de13c86e30eedd428ce6c14f48c2df1f7",
+    "edges.geojson": "4854172b790bf5405b2ac26114b67c2c02284df0",
+    "features.geojson": "43df9ac40f8e59f8329f1c137f843a0cdda417ca",
+    "frame.json": "94ae0ee32401aa6a9d2a11a033f3345a5b316dd8",
+    "trim.json": "09afcd0784b0015639e17111ce3ea3775d4925e1",
+    "walkable.geojson": "9401a32d5adcb832470dcfc3298fa2f6b937ea57"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -49,14 +67,14 @@
     ]
    },
    "id": "exit-ways",
-   "text": "The walls stop at the zone lines of the three exits. Past them there is floor in context only, as far as the game map draws the way; compose dashes its sides, as rock lies over it. The data has floor beyond: the west tunnel to x 640, the north-east tunnel to x 1420, and the straight tunnel and green chamber in the south-east. It is left out on purpose, because the game map draws none of it. What svgq drops lists past the exits is this.",
+   "text": "The walls stop at the zone lines of the three exits. Past them there is floor in context only, as far as the game map draws the way; compose lets its sides go on solid and fade, as this is a cave (E-02). The data has floor beyond: the west tunnel to x 640, the north-east tunnel to x 1420, and the straight tunnel and green chamber in the south-east. It is left out on purpose, because the game map draws none of it. What svgq drops lists past the exits is this.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -87,16 +105,17 @@
     ]
    },
    "id": "rocks-and-pillars",
-   "text": "No hole or pit is on this map, so no outline has data-hole or data-pit. Two rock pillars, (876,921) and (1127,980), are gaps in the floor inside a wall line. Four low rocks nobody can climb, about 2 yalms high, are floor inside a ledge: (1040,744), (1129,930), (1044,1002) and (1239,1043); a rock drawn there would explain them. Two pillars of about 5 square yalms, (920,871) and (1064,921), have no line, by W-08; the hump at (1004,816) has none either. The game map draws none of the nine.",
+   "text": "No hole or pit is on this map, so no outline has data-hole or data-pit. Six rocks people walk round have a closed outline with bare paper inside, by W-08 of 2026-12-30: the pillars (876,921) and (1127,980), as before, and now also the four low rocks nobody can climb, about 2 yalms high: (1040,744), (1129,930), (1044,1002) and (1239,1043). The floor used to run on inside those four; it is cut out along their lines, so a fill that covers it is no longer needed (see F002). Two pillars, (920,871) and (1064,921), and the hump at (1004,816) are under 10 px across and have no line. The game map draws none of the nine.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "id": "burrows-gone",
    "applies_to": {
     "box": [
      934,
@@ -105,115 +124,14 @@
      1096
     ]
    },
-   "id": "side-tunnels-closed",
-   "text": "Five side tunnels that no path reaches are floor behind the cave's wall line, which runs on across each mouth where the ground rises 1 to 2 yalms: round (968,700), (1168,824), (1008,950), (1274,956) and (956,1080). Their own walls are marked data-unreached, so they come out paler (F-03). The game map leaves them out.",
+   "text": "The five burrows nobody can enter are taken out, floor and walls (burrows-out, W-07): round (968,700), (1168,824), (1008,950), (1274,956) and (956,1080). The cave wall runs on closed past each. The texture map still shows them; that is no gap in the drawing. Anything the decorator placed in them would now stand on the land outside.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "closed-north",
-   "meant": true,
-   "text": "A side tunnel no path reaches: an island on purpose, see side-tunnels-closed.",
-   "applies_to": {
-    "box": [
-     953,
-     678,
-     982,
-     724
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "closed-centre",
-   "meant": true,
-   "text": "A side tunnel no path reaches: an island on purpose, see side-tunnels-closed.",
-   "applies_to": {
-    "box": [
-     1152,
-     809,
-     1188,
-     840
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "closed-centre-west",
-   "meant": true,
-   "text": "A side tunnel no path reaches: an island on purpose, see side-tunnels-closed.",
-   "applies_to": {
-    "box": [
-     987,
-     937,
-     1024,
-     966
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "closed-east",
-   "meant": true,
-   "text": "A side tunnel no path reaches: an island on purpose, see side-tunnels-closed.",
-   "applies_to": {
-    "box": [
-     1258,
-     934,
-     1287,
-     980
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "closed-south-west",
-   "meant": true,
-   "text": "A side tunnel no path reaches: an island on purpose, see side-tunnels-closed.",
-   "applies_to": {
-    "box": [
-     934,
-     1066,
-     978,
-     1096
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -245,6 +163,22 @@
    },
    "outputs": {
     "drawing.svg": "c093e3cde26548f9b02fcd89e6a033df325c711c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "a7e2813de13c86e30eedd428ce6c14f48c2df1f7",
+    "edges.geojson": "4854172b790bf5405b2ac26114b67c2c02284df0",
+    "features.geojson": "43df9ac40f8e59f8329f1c137f843a0cdda417ca",
+    "frame.json": "94ae0ee32401aa6a9d2a11a033f3345a5b316dd8",
+    "trim.json": "09afcd0784b0015639e17111ce3ea3775d4925e1",
+    "walkable.geojson": "9401a32d5adcb832470dcfc3298fa2f6b937ea57"
+   },
+   "outputs": {
+    "drawing.svg": "46a88782aaa50db9970a91faf2cdb383f5908bbd"
    }
   }
  ]
