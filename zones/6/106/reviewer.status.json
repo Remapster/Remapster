@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "3ca32970a34fc6697728123838b2120d94c89f23",
+      "drawing.svg": "c2fb84a493a1242c7cc5b1d3ec2ee2bcc2e6d458",
+      "labels.json": "c96c01a0ba3ab5960ec8c4b872ca07e89003957d",
+      "map.svg": "954f3983f105118fb31ed8b75081682dc03bcdac"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-7/c2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Five rock blocks nobody can get onto are drawn as floor"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-13/b1",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "ledge-td6fc9 stops short of the wall, as if there were a way up"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-5/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "wall-910 is not pale behind the unseen wall"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 2 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
