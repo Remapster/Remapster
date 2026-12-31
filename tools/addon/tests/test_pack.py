@@ -398,6 +398,16 @@ class Pack(unittest.TestCase):
         files = self.build()
         self.assertEqual([[(e['zone'], e['map']) for e in json.loads(files[f'{z}-1.json'])['exits']] for z in (9, 10)], [[(9, 1), (5, None)], [(10, 1), (5, None)]])
 
+    def test_the_name_of_a_teleport_is_that_of_a_way_out(self):
+        """"Xarcabard [S]" at a conflux of 182/0 has no link, and 279 has no way there."""
+        names = [{'id': i, 'type': 'door', 'anchor': {'map': [440, 400]}} for i in ('teleport.x', 'teleporter-room')]
+        self.repo.drawn(7, 1, square(0, 0, 100, 100), off=(-3, 4), labels=names)
+        self.compose([text(f'agent:{a["id"]}', 'rm-mt-door') for a in names])
+        self.repo.hand(9, mark('ferry', 50, 60, 5, off=(-3, 4)))
+        files = self.build()
+        self.assertEqual([[a['id'] for a in json.loads(files[f'{z}-1.json'])['labels']] for z in (7, 9)],
+                         [['agent:teleport.x', 'agent:teleporter-room'], ['agent:teleporter-room']])
+
     def test_signs_with_numbers_cannot_be_those_of_another_zone(self):
         self.repo.hand(9, mark('ferry', 50, 60, 5, off=(-3, 4)))
         self.repo.put('zones/7/1/signs.json', {'generated': {'signs': {'exit': {'zone': 8, 'n': 1, 'at': [440, 400], 'kind': 'arrow'}}}})
