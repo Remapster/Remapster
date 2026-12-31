@@ -1,4 +1,11 @@
-# Decorator, map 20/0 Promyvion - Mea, round r0
+# Decorator, map 20/0 Promyvion - Mea, round r1
+
+## Round r1
+- **F005**: done. The teleport to the Hall of Transferrence (G-6) has its name, small and pale, on the bare paper west of the arm, with no arrow and no leader.
+- **F006**: done. The row of pillars east of wall-8 is drawn. It has eight pillars, not six: the 3D view shows two more, at y 937 and 947. Two single pillars at (646, 918) and (665, 950) were missing too and are drawn.
+- Unsure: the foot of the pillar at (665, 950) is half faded in the 3D view, so it is the least certain of the ten.
+
+## Round r0
 
 A run for a regeneration ticket: five new remarks and two open findings. Everything else stays as it was.
 
@@ -14,7 +21,7 @@ A run for a regeneration ticket: five new remarks and two open findings. Everyth
 
 ## Checked
 - decor-check and the label check are clear. No piece of grid touches a tree, a name or another piece.
-- The game map prints only its title and marks only the spire, so no name or landmark is missing.
+- The game map prints only its title and marks only the spire, so no name or landmark of it is missing.
 
 ## Unsure
 - On slanted edges the straight foot of a grid piece cannot follow the line: one bar meets it and the other stops a few px short, plainest at grid-9 (H-9), grid-32 (L-11) and grid-33 (K-12).

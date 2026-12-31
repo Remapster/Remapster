@@ -39,6 +39,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6dcba7c3c9c316071dba73dde6a79b21a1e98024",
+    "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+    "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+    "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+    "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+    "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+    "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -125,13 +144,31 @@
     ]
    },
    "id": "ruin-pillars",
-   "text": "The small brown squares are the pillars of the ruin, on the floor. The beams they carry are left out, as people walk under them.",
+   "text": "The small brown squares are the pillars of the ruin, on the floor. The beams they carry are left out, as people walk under them. The row at x 627 has eight, not six: those at y 937 and 947 stand on lighter ground in the texture, but the 3D view shows their feet on the floor.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "name-hall-of-transferrence",
+   "applies_to": {
+    "box": [
+     585,
+     690,
+     846,
+     742
+    ]
+   },
+   "text": "The name belongs to the round platform at 832,704, a teleport to zone 14. It has no arrow and no leader: its end is about 30 px from the platform's middle, with only the island's outline between.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -168,6 +205,24 @@
    "outputs": {
     "decor.svg": "98f2e966c5378b3700df5ef6cdc57f3f4fb029fc",
     "labels.json": "478b37643bc1923c11c6b2e1159bc2c32bb28493"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6dcba7c3c9c316071dba73dde6a79b21a1e98024",
+    "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+    "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+    "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+    "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+    "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+    "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+   },
+   "outputs": {
+    "decor.svg": "dc8a1552e8a2cb5b5b78e5d6f9c1b29df38b56ce",
+    "labels.json": "7497ca21704146fbae807b155705719cb562ce6f"
    }
   }
  ]
