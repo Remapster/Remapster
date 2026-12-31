@@ -754,6 +754,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The five drop arrows you name, and drop.i10, are now 0.55 of the stencil's size and cross the middle of their ledge about square, as arrows-clear-of-ledge asks. The red of each head is over 2 px clear of the ledge and the walls, and each tail ends about 7 px past the ledge on the high side. arrive.b4 is not moved but taken out: b4-exit-arrow-back makes B-4 an ordinary exit again, with a brown arrow.",
+     "changed": [
+      "drop.c4",
+      "drop.e9",
+      "drop.g9-north",
+      "drop.g9-south",
+      "drop.k11",
+      "drop.i10",
+      "arrive.b4",
+      "exit.zone_line:z1t8"
+     ]
     }
    ]
   }
