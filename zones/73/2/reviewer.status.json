@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -226,7 +226,34 @@
    "new_remarks": [
     "decorator:platform-stencil"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "1dff57fa224ed43b1b178778a05677a5ad8c8d9f",
+      "drawing.svg": "29ab239bf0f1d1509139fe2cd3639639756dc622",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "1e32e6122de0a66abee8513eb66eb82f689e70cb"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-6/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The pale walls end in a dark stub at the ledge"
+      }
+     ],
+     "remarks": {
+      "cartographer:lower-ends-unreached": "6a00aaf266a0",
+      "decorator:no-arrows-north-halls": "26c981f3c248",
+      "decorator:platform-stencil": "4acbc441bf6d"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -235,7 +262,45 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:lower-ends-unreached",
+     "decorator:no-arrows-north-halls",
+     "decorator:platform-stencil"
+    ],
+    "remarks": {
+     "cartographer:lower-ends-unreached": "6a00aaf266a0",
+     "decorator:no-arrows-north-halls": "26c981f3c248",
+     "decorator:platform-stencil": "4acbc441bf6d"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "453ab751ecfb4805a565b6ffc6e4e66b36a827b8",
+      "frame.json": "e878d259404e41db40ff00f874455c026e2b76ce",
+      "walkable.geojson": "a40e56419d76801025aa217a63bd8997c77116ed"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "e7b3a8b6475d9304b262796bf6630b16f374ffb3",
+      "edges.geojson": "1155eda3bf43ffd7642a987cda5eff0232ff661c",
+      "features.geojson": "453ab751ecfb4805a565b6ffc6e4e66b36a827b8",
+      "frame.json": "e878d259404e41db40ff00f874455c026e2b76ce",
+      "trim.json": "e9ec32a2bcdeb7cb63a8266f34f6ae79134896fa",
+      "walkable.geojson": "a40e56419d76801025aa217a63bd8997c77116ed"
+     },
+     "decorator": {
+      "decorator.feedback.json": "58889b546855dacae8506aba4f5007abb8526d5f",
+      "drawing.svg": "29ab239bf0f1d1509139fe2cd3639639756dc622",
+      "edges.geojson": "1155eda3bf43ffd7642a987cda5eff0232ff661c",
+      "features.geojson": "453ab751ecfb4805a565b6ffc6e4e66b36a827b8",
+      "frame.json": "e878d259404e41db40ff00f874455c026e2b76ce",
+      "trim.json": "e9ec32a2bcdeb7cb63a8266f34f6ae79134896fa",
+      "walkable.geojson": "a40e56419d76801025aa217a63bd8997c77116ed"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -288,6 +353,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #798; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
