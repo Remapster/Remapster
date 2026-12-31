@@ -70,6 +70,37 @@
     "whole": "Beside the original, the game map and the texture: no way, wall, road, water or building differs that no spot covers. The sides past three passages are dashed here and solid in the original, which F001 settled. The arrow points west out of the exit road, and its name is the nearest one to the tip."
    },
    "summary": "The map follows its changed original and keeps what this zone has otherwise: the gate in the west corridor, the hall without its gone pillars, and the pit and tunnel under the trap room. The stairs on the way east came in cleanly. Nothing new is wrong; the statue question and the faint seam at the south passage are still there, both low."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T18:52Z",
+   "reviewed": {
+    "decor.svg": "dd14ff6a38b7364445e6d3695519b1d3caa341f5",
+    "drawing.svg": "32a465411f3861d2d3789199c7816734bca17079",
+    "labels.json": "26f45ed785c66bdb1fda2172591c7c5212fa009a",
+    "map.svg": "9e3077d61cb1af7776cd8783e2e85f3959f567fc"
+   },
+   "coverage": {
+    "S1": "gate wall-t5a587 and wall-t7d070 stand where the height map has the gate, with an opening between them; the exit way is open, solid and fades; the new torches and wall pieces are too small to draw",
+    "S2": "north-west corridor closed all round, its ways into the hall open; clean",
+    "S3": "middle arch open, no ledge or statue; gone pillars are plain floor in texture and heights too; the two rocks stand; tall posts near (947, 1072) are thin fire stands in 3D, too small for a line",
+    "S4": "corridor to 99/6 open, sides past G-7 solid and fading; clean but for a very faint tone step at x 898, noted under F005",
+    "S5": "hall outline and its openings are right; fire-stand is a plain circle in the round room, as the remark asks; no statue",
+    "S6": "trap room solid, pit and tunnel end dashed under it, tunnel a covered way with its stairs; trap door and lid are plain floor (R-07); door _2ry is the small object in the fire stand",
+    "S7": "sides past J-8 solid and fading, stairs east in place, door _2r0 open into the trap room; clean",
+    "S8": "south-west corridor closed all round, its ways into the hall open; clean",
+    "S9": "south corridor and the way to the small chamber join without gaps; clean",
+    "S10": "sides past I-10 solid and fading, short of the tunnel; tunnel dashed as a covered way and fading at I-11; the darker band of F005 is still there",
+    "whole": "same plan as the original but for the listed places; walkable floor holds nothing the map lacks except the bend beyond the exit, which the original leaves out too; the exit arrow points west to its name"
+   },
+   "remarks": {
+    "cartographer:middle-arch-open": "followed: no line crosses the arch, ledge-1 is gone, and the two wall bumps at (918, 1032) and (918, 1079) stand",
+    "decorator:hall-no-statue": "followed: both shapes at (930, 1056) are gone, plain floor, nothing in their place",
+    "decorator:round-room-fire-stand": "followed: one plain circle fire-stand at (1056, 1120), radius 5, paper fill, no dot and no label; the statue shapes are gone",
+    "reviewer:no-statues-here": "followed: neither statue is drawn, and I raise nothing about them, the unlabelled circle or the small fire stands and banners"
+   },
+   "summary": "The map follows its original and shows what this zone has otherwise: the open middle arch, the hall without the gone pillars, the gate, the fire stand, and the pit and tunnel under the trap room. The ways past G-7, J-8 and I-10 have solid sides that fade, as E-02 now asks. No new findings; only the faint tone band for compose stays open."
   }
  ],
  "findings": [
@@ -140,7 +171,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two statues of the original are not in this zone's data",
@@ -166,6 +197,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The four statue shapes are still drawn at (930, 1056) and (1056, 1124), and the texture and height map show no statue at either. Only an editor who knows the zone in play can settle it."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Settled by the remarks hall-no-statue and round-room-fire-stand: neither statue stands in this zone. All statue shapes are gone, and the plain circle fire-stand is at (1056, 1120)."
     }
    ]
   },
@@ -325,6 +363,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked at again at zoom 8: the darker band still starts with a straight edge at x 1140 and runs along the middle of floor-5 to the fade."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at again at zoom 8: on floor-5 the darker band still begins with a straight edge at x 1140 and runs along the middle to the fade. The ways past G-7 and J-8 have a much fainter, even step in tone, at about x 898 and x 1278. For compose; low."
     }
    ]
   }
