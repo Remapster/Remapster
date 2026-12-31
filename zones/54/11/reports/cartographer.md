@@ -1,15 +1,25 @@
 # Cartographer, 54/11 Arrapago Reef, round r0 of the regeneration run
 
-No findings were open. One remark was new: **neck-steps**, done.
+## Remarks
 
-- J-5: `ledge-21` runs from wall-t13adb at 1281,692 to wall-tf47cf at 1285,714, by the points of the remark.
-- J-9: `ledge-22` runs from wall-12 at 1207,1098 to wall-t9603a at 1228,1091, by the points of the remark.
-- The height map and the drops in the data agree with both lines: the ground falls by about 2 yalms, to the west in J-5 and to the south in J-9. The handoff asks the decorator for a one-way arrow at each.
-- Nothing else in the drawing changed. What follows is from the last run, with new points under Unsure.
+- **landing-hollow**: done. The shore (wall-t6fefa) runs round the hollow by the points of the remark and ends on the hull at 973,1220. The east corner of the landing's planks (floor-20) lay up to 5 px beyond the new bank, so it is cut back to it. The rest of the landing, ledge-6 and the floor to the south are unchanged.
+- **neighbour-caves-west-south**: done. (A) is floor-29 with wall-65 to wall-67, (B) is floor-30 with wall-68 to wall-70. Line ends were moved by 1 or 2 px onto the ends of this map's walls. Line 2 is drawn in two pieces, as in one piece it would close the opening at 832,1056. floor-21 to floor-25 are taken out.
+- **north-east-land-unreached**: done. The two walls are split at ledge-21, and the pieces above it have the ids wall-t13adb.1 and wall-tf47cf.1. They and the five other lines named are pale.
+- **neck-steps**: done in the last run and unchanged.
+
+## A conflict to decide: floor-25
+
+This run asks to keep floor-25 as changed on master (solid sides). The remark neighbour-caves-west-south names it among the pieces to take out. I tried both. With floor-25 left in, the west half of the new way fades out and a line closes the tunnel's end. I followed the remark, so floor-25 is gone. The sides at that opening are solid lines still, but pale. The change itself is not turned back to dashes.
+
+## Finding
+
+- **F012**: fixed. Both corners of floor-26 end under the shore line.
+
+What follows is from the last runs, with new points under Unsure.
 
 ## How it was drawn
 
-- The floor's edge comes from the walkable floor data, simplified, with shapes placed by hand for rock, wrecks, planks and floating wood. Walls that run along a traced line keep its id. The script is `scratch/build.py`, its shapes `scratch/data.py`.
+- The floor's edge comes from the walkable floor data, simplified, with shapes placed by hand for rock, wrecks, planks and floating wood. Walls that run along a traced line keep its id. 
 - All ground is natural, except the three wrecks and their planks.
 - The coast east of this map's data was read by eye from pictures of the whole zone.
 
@@ -25,9 +35,10 @@ The shrine chamber with its caves, the cave at 936,860, the tunnel under the rid
 
 ## Unsure
 
-- The northeast land (J-4 to K-5) now has no drawn way in. The data calls it out of reach, the game map draws it as floor. I kept its lines at full strength; an editor has to decide whether they should be pale (F-03). The wreck of map 54/10 ends close to its southeast shore, at about 1395,700; I cannot tell whether people can jump across from it.
-- On that same land the data has two more drops, of 2 and 3 yalms, at about 1301,571, where planks lie between its northwest arm and the rest. They are not drawn and nobody has tried them in the game.
-- The ways past the five tunnel mouths are drawn straight. The tunnel at 1056,1293 really bends west after about 20 px, and the one at 832,1056 splits round a rock at about x 805.
+- floor-25, see above: whether its change on master was meant to outlive the remark.
+- The remark's lines for the neighbouring caves were taken as given. This folder has no data of maps 54/7 and 54/8, and I did not compare the lines with a 3D view of the zone.
+- At each opening to those caves a strip of 5 px without floor shows faintly when enlarged. The remark asks for that distance.
+- On the northeast land (J-4 to K-6) the data has two more drops, of 2 and 3 yalms, at about 1301,571, where planks lie between its northwest arm and the rest. They are not drawn and nobody has tried them in the game.
 - North reef, x 1100 to 1147: the game map draws it as open floor. I found no way in and drew it with pale lines.
 - The island at 864,1250: whether anyone can get there.
 - East coast: true to a few px only.
