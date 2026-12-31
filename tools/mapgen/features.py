@@ -27,7 +27,7 @@ from tools.gatherers.gatherers import RidLinks
 
 from . import collision, zonefile
 from .bundle import feature, zone_dir
-from .frame import project, remapster_entry, zone_doc
+from .frame import n_maps, project, remapster_entry, zone_doc
 from .imgio import atomic_write
 from .params import settings_path
 
@@ -234,7 +234,7 @@ def build(bundle, client, repo='.', write_repo=True):
     t0 = time.time()
     frame = bundle.frame()
     tris = floor = None
-    multi = len(client.map_records().get(frame['zone'], [])) > 1
+    multi = n_maps(client, frame['zone'], repo) > 1
     if multi and bundle.exists('collision.npz'):
         from .walkable import floor_mask
         tris = collision.load(bundle.path('collision.npz'))
