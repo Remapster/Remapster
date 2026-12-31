@@ -1,0 +1,114 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1e6ef3a4bc0f0eef3bf276fc99e62c95ce34aea8",
+    "features.geojson": "ed185365f9a9ccf4b9bdd2843d173a5a5e00c450",
+    "frame.json": "d8a0f009c705d0f016aa05862b6db6e4023d4683",
+    "trim.json": "9fad884a70f505e833a43eecf1c831158f0ad733",
+    "walkable.geojson": "8c8597ef06b9b37252d50217e4ff56d06ea37aa2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-way-out",
+   "meant": true,
+   "text": "The clearing is closed all round on purpose: the data has no exit and no passage here. eschan_portal_10 at 952,972 is the only marker, and nothing else shows how people come and go.",
+   "applies_to": {
+    "box": [
+     380,
+     330,
+     1630,
+     1712
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo-edge",
+   "text": "wall-1, the north, west and south edge, is no wall or bank one can see: the walked floor ends among bamboo stems on open grass. It needs bamboo along its outer side (L-07) to make sense. The low bushes are on both sides of it.",
+   "applies_to": {
+    "feature": "wall-1"
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "spikes-smoothed",
+   "text": "The floor data has narrow spikes in this edge, up to about 5 yalms deep, at (1455,1011), (1467,806), (1459,600), (1459,498), (1348,396), (627,1208), (622,1526) and (1246,1635). Nothing in the pictures stands there, so they are drawn as shallow bays, and the floor covers a little ground there that the data leaves out.",
+   "applies_to": {
+    "box": [
+     380,
+     330,
+     1630,
+     1712
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-wall-pale",
+   "text": "The stone wall keeps its full strength only where it bounds the walked floor (wall-t174ff). Its two ends, its second face and the two walled courts behind it are out of reach and pale (F-03). They have no floor colour, like all the grass outside the clearing: the brief lists that grass as floor nobody walks, but as floor it would hide the shape of the clearing. The lines that end at x 2048 run on past the edge of the map.",
+   "applies_to": {
+    "box": [
+     1616,
+     1016,
+     2048,
+     1828
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1e6ef3a4bc0f0eef3bf276fc99e62c95ce34aea8",
+    "features.geojson": "ed185365f9a9ccf4b9bdd2843d173a5a5e00c450",
+    "frame.json": "d8a0f009c705d0f016aa05862b6db6e4023d4683",
+    "trim.json": "9fad884a70f505e833a43eecf1c831158f0ad733",
+    "walkable.geojson": "8c8597ef06b9b37252d50217e4ff56d06ea37aa2"
+   },
+   "outputs": {
+    "drawing.svg": "f2e1163c20768994c6cc8dd9a55dcbc7c5b88222"
+   }
+  }
+ ]
+}
