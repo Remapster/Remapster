@@ -1,18 +1,17 @@
-# Cloister of Tides, 211/0: cartographer, r0
+# Cloister of Tides, 211/0: cartographer, r1
 
-There were no remarks and no findings. There is no game map, so shapes come from the height and texture maps.
+There is no game map and there are no remarks, so shapes come from the height and texture maps.
 
-**Drawn**
-- The chamber and the passage as natural floor, with one closed rim, open only at the exit to the Den of Rancor.
-- A ledge along each of the eight rock shelves, and the wall behind it. Where there is no shelf, one line stands at the foot of the wall.
-- A short piece of the way on past the exit, 40 px.
+**This round**
+- F001: the bed of the chamber and the passage is water by the data, so its floor is gone. Floor is left on the rock shelves and the two banks past the exit. The decorator fills the bed; until then it is bare paper.
+- F002: the step on the east shelf has its ledge. It goes on to the wall, further than the finding asked, as the edge stays steep.
+- F003: both ledges run to the end of the way past the exit.
 
-**Moved or left out on purpose**
-- The traced lines were broken. I joined and extended them along the heights; ten lines are my own.
-- The traced lines west of the exit are left out: they belong to the hall of the Den of Rancor.
-- The burrows high in the chamber's wall are left out (W-07). The three low stones on the bed have no line.
-- The passage to 211/101 lies in the middle of the chamber, so the rim has no opening for it.
+**Left out on purpose, as before**
+- The traced lines west of the exit, which belong to the hall of the Den of Rancor.
+- The burrows high in the chamber's wall (W-07), and the three low stones on the bed.
+- An opening for the passage to 211/101: it lies in the middle of the chamber.
 
 **Unsure**
-- The bed: the floor data calls it deep water, and by W-12 that would be a pond with no floor. I drew it as floor, because the exit, the arrival point and the protocrystal stand on it. Whether water shows there in the game is a question for the editor.
-- The shelves: I found no smooth way up from the bed, yet the data calls those along the passage reached. All are drawn as floor. If nobody can get onto them, F-05 would leave them bare paper.
+- How the water looks in the game, and how deep it is. The exit, the arrival point and the protocrystal stand in it, so people go through it. If an editor says the bed is dry, it becomes floor again.
+- The shelves: I found no smooth way up from the bed, yet the data calls those along the passage reached. All are drawn as floor.

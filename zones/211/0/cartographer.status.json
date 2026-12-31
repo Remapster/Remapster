@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0af6a66dbda113b2dc0463db9c68ba833e633c15",
+    "features.geojson": "464ce4924d7c78fa7133dd9d821087c79b61756a",
+    "frame.json": "ea9863418ce269bbec239b2d66c756f58cd4ed23",
+    "trim.json": "023acc94a9109c0ee42434448b1f0b3d3e92a974",
+    "walkable.geojson": "1c0fc710e553ff492a2a01c251dbae113211da61"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "bed-is-floor",
-   "text": "The bed of the chamber and the passage is drawn as floor, though the floor data calls it deep water and the brief lists it as a hollow with water (J-9). The exit z5v0, the arrival point z5v1 and the protocrystal all stand on this bed, and there is no other way from the exit to the crystal, so people must walk or wade on it; as a pond, the map would have no floor. The 3D view shows stony ground and no water. Not proved: whether water stands on the bed, and how deep. Do not cover it with opaque water. Editor: does it look like water in the game, and should the map show that?",
+   "id": "bed-is-water",
+   "text": "The bed of the chamber and the passage is water by the floor data (deep, W-12), so it has no floor. Decorator: fill it with rm-f-pond (S-03), from ledge to ledge and up to the rim, and west along the way past the exit to x 968, where it should fade with the way. No line closes the water at the exit, on purpose: people come in there and go through the water to the protocrystal, as the exit z5v0, the arrival point z5v1 and the crystal all stand in it. The three low stones on the bed (948,588), (1116,652) and (884,756) are not drawn. Editor: how the water looks in the game, and how deep it is, is not proved; if the bed is dry there, a remark would turn it back into floor.",
    "applies_to": {
     "box": [
      736,
@@ -44,7 +61,7 @@
   },
   {
    "id": "shelves-with-ledges",
-   "text": "Rock shelves about 1 to 2 yalms over the bed run along parts of the wall, most 25 to 50 px wide, wider in the inner bend at J-12. Each has its ledge at the bed and the wall behind it. All are drawn as floor, alike: the data calls the ones along the passage reached, and those in the chamber are the same rock at the same height. I found no smooth slope from the bed up to any of them. People can drop off them, but nothing shows they get up, so I ask for no red arrow. Where there is no shelf, the one line stands at the foot of the wall.",
+   "text": "Rock shelves about 1 to 2 yalms over the bed run along parts of the wall, most 25 to 50 px wide, wider in the inner bend at J-12. Each has its ledge at the water and the wall behind it. They are the only floor drawn, all alike: the data calls the ones along the passage reached, and those in the chamber are the same rock at the same height. I found no smooth slope from the bed up to any of them. People can drop off them, but nothing shows they get up, so I ask for no red arrow. Where there is no shelf, the one line stands at the foot of the wall.",
    "applies_to": {
     "box": [
      736,
@@ -196,7 +213,7 @@
   },
   {
    "id": "way-on-is-short",
-   "text": "Past the exit z5v0 only a short piece of the way is drawn; the hall to the west belongs to the Den of Rancor. The traced lines there are left out on purpose. The ledges end at the exit, the floor and the outer walls go on.",
+   "text": "Past the exit z5v0 only a short piece of the way is drawn; the hall to the west belongs to the Den of Rancor. The traced lines there are left out on purpose. The two banks go on to x 968 with their ledges and walls, and the water lies between them.",
    "applies_to": {
     "box": [
      968,
@@ -231,6 +248,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "upper-shelf",
+   "text": "On the east shelf of the passage ledge-t8745f bounds a higher part, about 1 yalm over the rest. It runs down to the wall, as the height map shows the edge steep all the way.",
+   "applies_to": {
+    "box": [
+     1374,
+     1404,
+     1413,
+     1490
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "upper-shelf-closed",
+   "meant": true,
+   "text": "Closed in by its ledge, see upper-shelf.",
+   "applies_to": {
+    "box": [
+     1374,
+     1404,
+     1413,
+     1490
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -247,6 +302,21 @@
    },
    "outputs": {
     "drawing.svg": "5e53b3327a24ab570ebd6937c5bb35425989d7f9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0af6a66dbda113b2dc0463db9c68ba833e633c15",
+    "features.geojson": "464ce4924d7c78fa7133dd9d821087c79b61756a",
+    "frame.json": "ea9863418ce269bbec239b2d66c756f58cd4ed23",
+    "trim.json": "023acc94a9109c0ee42434448b1f0b3d3e92a974",
+    "walkable.geojson": "1c0fc710e553ff492a2a01c251dbae113211da61"
+   },
+   "outputs": {
+    "drawing.svg": "a6d98dc15f066c88669daaa16ee48c1246f583f5"
    }
   }
  ]
