@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -317,6 +317,32 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "80d117bbaa090251c11a851b088df955a995b52b",
+      "drawing.svg": "0df07619134ef873d5222e5adad0e5c93308a00a",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "438a1e1c6b50c99dce6ef2888163f1ae4354377b"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-8/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "Dark spots where the pale lines of the south part join"
+      }
+     ],
+     "remarks": {
+      "cartographer:south-part-unreached": "b12777d879fd",
+      "decorator:no-drop-arrows": "bf72e4286251",
+      "decorator:platform-stencil": "87f80c54ad5c"
+     }
     }
    ],
    "ticket": true,
@@ -327,7 +353,45 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:south-part-unreached",
+     "decorator:no-drop-arrows",
+     "decorator:platform-stencil"
+    ],
+    "remarks": {
+     "cartographer:south-part-unreached": "b12777d879fd",
+     "decorator:no-drop-arrows": "bf72e4286251",
+     "decorator:platform-stencil": "87f80c54ad5c"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+      "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+      "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "d28056825b9d0f494cf96f46e0a926bc931ccfcf",
+      "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+      "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+      "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+      "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+      "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+     },
+     "decorator": {
+      "decorator.feedback.json": "41a79c38bc3b45a67201e7b7691b933b5c67c2fb",
+      "drawing.svg": "0df07619134ef873d5222e5adad0e5c93308a00a",
+      "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+      "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+      "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+      "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+      "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -400,6 +464,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 5 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 completed: r1: no open medium+"
   }
  ]
 }

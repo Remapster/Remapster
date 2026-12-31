@@ -111,6 +111,26 @@
     "decorator:platform-stencil": "followed"
    },
    "summary": "Remark platform-stencil is followed: all five platforms are the new stencil, 20 px square, at the places it names, and the old drawing is gone. One fault: the name Alzadaal Undersea Ruins stands twice beside each side chamber, once from labels.json and once placed by mapgen. Walls, floors and doorways are as in the last review and agree with the texture and the game map."
+  },
+  {
+   "loop": 5,
+   "round": 1,
+   "at": "2026-12-31T10:11Z",
+   "reviewed": {
+    "decor.svg": "80d117bbaa090251c11a851b088df955a995b52b",
+    "drawing.svg": "0df07619134ef873d5222e5adad0e5c93308a00a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "438a1e1c6b50c99dce6ef2888163f1ae4354377b"
+   },
+   "coverage": {
+    "G-7": "one name beside the west chamber, level with its platform, about 6 px clear of wall-t8040e; the second one is gone from G-8; clean",
+    "H-7": "north chamber, necks, stairs and platforms as before; clean",
+    "I-7": "one name beside the east chamber, clear of wall-t6785c; the second one is gone from I-8; clean",
+    "H-8": "unchanged: hall platforms in place, ledge closed but for the ramp; the dark stubs under the ledge are F003; _22i is a lid in the floor; the drops listed without a line are inside the pit, fallen pieces and posts",
+    "H-9": "unchanged: one even pale curve, the ring closes; clean",
+    "I-9": "empty paper only; clean"
+   },
+   "summary": "Each of the two side teleporters now has its name once, beside its chamber, and all five platforms are the new stencil as remark platform-stencil asks. Walls, floors and decor are the same files as in the last review. Only the low finding F003 for compose is left."
   }
  ],
  "findings": [
@@ -318,6 +338,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Half of it is gone: the pale lines now share one opacity, and the corners at (962, 1088) and (1086, 1088) are even; what is darker there is only the grid line over them. The dark stubs about 2 px long below the ledge at (971, 1054) and (1077, 1054) are still there. Low, for compose."
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the corners at (962, 1088) and (1086, 1088) are even, but the dark stubs about 2 px long below the ledge at (971, 1054) and (1077, 1054) are still there. Low, for compose."
     }
    ]
   },
@@ -337,7 +364,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 5,
    "raised": 0,
    "title": "The name of each side teleporter stands twice",
@@ -360,6 +387,13 @@
       "teleport.west",
       "teleport.east"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "map.svg has the name twice now, once for each teleporter. With the decorator's two labels gone, mapgen set its own beside the chambers at about y 942, clear of the walls and the grid lines."
     }
    ]
   }

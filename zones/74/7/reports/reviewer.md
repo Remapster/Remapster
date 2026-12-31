@@ -1,17 +1,17 @@
-# Review r0 after remark platform-stencil, 74/7, Arrapago Remnants
+# Review r1 after remark platform-stencil, 74/7, Arrapago Remnants
 
-The remark is followed: five platforms with the stencil teleporter-aht-urhgan, 20 px square, upright, at the places it names; the old drawing is gone. One new finding, medium, for the decorator: the name Alzadaal Undersea Ruins stands twice at each side chamber. F003 (compose, low) is half gone and stays open for the dark stubs under the ledge.
+F004 is fixed: the name Alzadaal Undersea Ruins stands once at each side teleporter. The remark stays followed: five platforms with the stencil teleporter-aht-urhgan, 20 px square, at the places it names. Nothing new. F003 (compose, low) stays open for the dark stubs under the ledge.
 
 ## Routes
 
-- North chamber to the west teleporter, H-7, G-7: open through both necks. The name at the end stands twice: raised.
-- North chamber to the east teleporter, H-7, I-7: the same on the east side: raised.
+- North chamber to the west teleporter, H-7, G-7: open through both necks. The name stood twice (F004); now once, beside the chamber.
+- North chamber to the east teleporter, H-7, I-7: the same on the east side.
 - North chamber to the great hall, H-7, H-8: open, stairs in the middle corridor. The two platforms in the hall have no name, as the data gives no other zone for them.
 - Great hall to the machine's ring, H-8, H-9: the ramp is open and ends over the pit. The ledge beside it is closed; the pale part below reads as out of reach.
 
 ## Unsure
 
-- **Where mapgen puts the two names (G-8, I-8), for the editors.** Once the decorator's labels are out, mapgen's names stay at y 990, below the side chambers and level with the great hall. The west one ends about as far from the hall's west platform as from the teleporter it names. The decorator's place beside the chambers was clearer, but the guide has mapgen's names stay unless they lie on something.
+- **The handoff teleport-names is a little out of date.** It says mapgen's names stand below the chambers, at y 960 to 1000. Since the decorator's labels went out, mapgen puts them beside the chambers, at about y 942. The map is right, so this was not raised.
 - **Four pillars on every platform.** The texture shows posts at three of the five. The remark asks for one stencil on all, so this was not raised.
 - **The pit in the machine (H-8/c4).** Drawn as a pit (W-12), as before: the data shows no way on from its bottom.
 
