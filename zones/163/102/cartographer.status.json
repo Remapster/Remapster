@@ -1,0 +1,140 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "33aba80ef58af81a7ab2c17c29bb43e1dcd9ecd2",
+    "features.geojson": "530bd78b597c0aaa03055a6d7c36569b284ba0fe",
+    "frame.json": "959c49f948a820ea7e99445d391b9c59c35c5096",
+    "trim.json": "5b1f77e76be03713682c8ac84f29b29ad560b1fb",
+    "walkable.geojson": "baf97104b7aecb07e9320aa7230e18d1a3d7f191"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnel-past-exit",
+   "text": "The drawing ends on purpose at the zone line z4j2 (x 1084). Its box covers the east tunnel from side to side, and people arrive just west of it, so nobody walks the rest of the tunnel, about 580 px more to the south-east. Only a short way on is in context. If an editor wants the whole tunnel shown, it can be drawn from the texture map. The drops the checks list there belong to this left-out part.",
+   "applies_to": {
+    "box": [
+     1084,
+     1256,
+     1668,
+     1500
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-west-end",
+   "text": "The north-west tunnel stops at an open end in the 3D shapes with nothing behind it. The data has no exit or passage there, so a wall closes it (E-01). No arrow and no label.",
+   "applies_to": {
+    "box": [
+     372,
+     550,
+     440,
+     664
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gate",
+   "text": "Door _4j0: two wooden leaves between rock stacks. The opening is 35 px, the width between the stacks, not the 53 px of the door's box in the data, whose ends lie in the rock. The pockets behind the stacks, with slanted props in them, are left out, so the wall runs along the front of the stacks.",
+   "applies_to": {
+    "box": [
+     840,
+     1136,
+     980,
+     1228
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "Eight rock pillars people walk round. All have the same outline, that of the two traced ones, turned and mirrored round the chamber's middle (732, 784). They are no holes: bare paper inside. The stone ring on top of them is not drawn.",
+   "applies_to": {
+    "box": [
+     600,
+     652,
+     864,
+     916
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-mound",
+   "text": "A low rock mound, about 0.9 yalm high, lies in the hall. It is under the height that gets a ledge, so it is plain floor.",
+   "applies_to": {
+    "box": [
+     940,
+     1328,
+     980,
+     1368
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "33aba80ef58af81a7ab2c17c29bb43e1dcd9ecd2",
+    "features.geojson": "530bd78b597c0aaa03055a6d7c36569b284ba0fe",
+    "frame.json": "959c49f948a820ea7e99445d391b9c59c35c5096",
+    "trim.json": "5b1f77e76be03713682c8ac84f29b29ad560b1fb",
+    "walkable.geojson": "baf97104b7aecb07e9320aa7230e18d1a3d7f191"
+   },
+   "outputs": {
+    "drawing.svg": "1933da8251b6344238044e63348b1e7c9a048126"
+   }
+  }
+ ]
+}
