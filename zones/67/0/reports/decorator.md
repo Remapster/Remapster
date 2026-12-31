@@ -1,13 +1,12 @@
 # Decorator, map 67/0 (Jade Sepulcher), r0
 
-There were no remarks and no findings.
+There were no remarks for the decorator and no open findings for it.
 
-- **Water, stairs:** none in the data, none drawn.
-- **Landmarks, decorations:** none drawn. There is no game map to follow, and nothing is to be invented round an arena.
+- **The arena is gone from the floorplan** (remark no-torn-arena): the two empty groups for it and the west tunnel are out of decor.svg, and the note about the arena's posts is out of the handoff. Nothing is drawn or named south of the gates at y 1136.
+- **Water, stairs, landmarks, decorations:** none drawn. The pictures show grassy halls with slopes, no water, no treads and no free rocks, and there is no game map to follow.
 - **Ledges:** no red arrows. People walk round each of the three in the same hall.
-- **Exit label:** Bhaflau Thickets moved up 24 px, off the grid line at y 960. Its arrow now starts just past the end of the way.
+- **Exit label:** Bhaflau Thickets keeps its place. Its arrow is 16 px shorter, so that its head no longer lies on the grid line at y 832.
 
 ## Unsure
 
-- The arena has carved posts with jade tops, banners and bushes in the 3D pictures. They are left out. An editor may want the posts as small circles once it is decided what to do with the missing quarter.
-- No area has a name on the map: no file here gives one.
+- The two shut gates have no name or sign, so the map does not say that the fight is on map 67/101. No file here gives a name for them.
