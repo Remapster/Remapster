@@ -420,6 +420,50 @@
     "decorator:pine-stencil": "followed"
    },
    "summary": "All four changed remarks are in the finished map: the four raised grounds are closed all round and bare inside, ledge-6 lies hidden under its crystal chain, and the 56 pines stand clear of lines, trail and names. The way can be followed to every exit, and all are named. Two leaders are wrong: the one of Abyssea - Vunkerl runs across the mouth of the tunnel to Carpenters' Landing, and the one of Jugner Forest [S] across the way to Davoi."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T08:24Z",
+   "reviewed": {
+    "decor.svg": "73574c426f2955352d75f8833cfa2f360a2439bb",
+    "drawing.svg": "651772ca3943a15511c93564a91b4d7c68394f01",
+    "labels.json": "0fd7cc1dc780ed5dbd42d77a39b65afb2eb8be1d",
+    "map.svg": "0d4ea0e0aa0e0871ca5afdba4363cf454e05269c"
+   },
+   "coverage": {
+    "J-6": "as before, trail between its banks, pines clear",
+    "I-7": "as before, logs and hill clean",
+    "J-7": "as before, trail and fork free",
+    "K-6": "as before, hollow and its name clean",
+    "L-6": "as before, dead end closed",
+    "K-7": "the name below has moved out of the cell; walls and trail end clean",
+    "L-7": "chain hides ledge-6 as before; the name below has moved out of the cell",
+    "I-8": "as before, Outpost and trail banks clean",
+    "J-8": "leader now bends over the floor north of the tunnel; its mouth is free and only wall-tefd77 is crossed (F009)",
+    "I-9": "as before, river and logs clean",
+    "J-9": "as before, pond and chain clean",
+    "K-8": "Abyssea - Vunkerl stands just above Carpenters Landing, both easy to read; its leader keeps clear of the wall",
+    "K-9": "as before, bay and pine clean",
+    "L-9": "as before, wall whole",
+    "E-10": "as before, raised ground closed and bare",
+    "D-11": "as before, open way with fading sides",
+    "E-11": "the old name Jugner Forest [S] is gone from here; bay clean",
+    "F-10": "as before, trail between its banks",
+    "G-10": "as before, plateau end closed",
+    "F-11": "the name is gone from here, bay clean",
+    "G-11": "no leader over the way to Davoi any more, it is open from wall to wall (F010)",
+    "H-10": "as before, plateau and crossings clean",
+    "I-10": "as before, hill closed",
+    "H-11": "leader of Jugner Forest [S] passes over tree-41, the brook and one wall to its name; reads well (F010)",
+    "I-11": "the name stands on bare paper between the rivers, clear of every wall",
+    "J-10": "as before, chain and pines clean",
+    "J-11": "as before, ledge-300 and logs clean; the new name stays west of the wall",
+    "G-12": "as before, way to Davoi open between the posts",
+    "H-12": "as before, dead-end tunnel and brook clean",
+    "J-12": "as before, river ends in its pool, name clear"
+   },
+   "summary": "Both findings of r0 are fixed: the leader of Abyssea - Vunkerl leaves the mouth of the tunnel to Carpenters' Landing free, and Jugner Forest [S] stands east of Vadout Brook, so nothing lies across the way to Davoi. Only these two names changed. Every exit is open and named, and nothing new is wrong."
   }
  ],
  "findings": [
@@ -818,7 +862,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The leader of Abyssea - Vunkerl shuts the mouth of the tunnel to Carpenters' Landing",
@@ -840,6 +884,13 @@
      "changed": [
       "teleport.maw_abyssea_left:217"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The leader bends at 1273,984 and runs level over the floor to the name. It crosses only wall-tefd77 at 1325,984, some 11 px north of the tunnel's mouth, which is open now. The name is clear of Carpenters' Landing below it."
     }
    ]
   },
@@ -858,7 +909,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The leader of Jugner Forest [S] runs across the way to Davoi",
@@ -880,6 +931,13 @@
      "changed": [
       "teleport.maw_present_right:82"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The name stands in two lines on bare paper between the rivers. Its leader crosses the brook and one wall, wall-tf8aef, and passes clear over tree-41. The way to Davoi is free from wall to wall."
     }
    ]
   }
