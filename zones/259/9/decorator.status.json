@@ -20,12 +20,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "458ae73d2b829ecf199b89147879436b3b45900a",
+    "edges.geojson": "5cc79f24013a4c46530dd267f87054601cb29992",
+    "features.geojson": "727cb6e4a2182589e53dabf5a96e367a7fe2fa80",
+    "frame.json": "f1e4308d2c2ce6cda9eb7c21802ae5c761c3a005",
+    "trim.json": "283f9a54aff037b32210a5126824f92d57273884",
+    "walkable.geojson": "bc4f7ace610c66afd1ad6f6bb21f1a4d79b2e86a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "waterway-by-game-map",
-   "text": "All 15 basins of the waterway are filled as water, up to the outer walls, with the eight openings in the halls of I-6 and F-8. The data flags hardly any water there; the game map fills all of it green. The colour is the one of rivers (S-03), not the greener one of ponds.",
    "applies_to": {
     "box": [
      640,
@@ -34,16 +50,16 @@
      1416
     ]
    },
+   "id": "waterway-by-game-map",
+   "text": "The 15 basins of the waterway are filled as one body of water, water-channel, up to the outer walls, with the eight openings in the halls of I-6 and F-8. It runs through the strips on both sides of the way at all 15 crossings between two basins, as the remark channels-run-on-beside-the-ways asks. The game map draws walls across these strips and leaves them without green; the ground texture shows the channel going on, and the remark goes before the game map. The data flags hardly any water; the game map fills the basins green. The colour is the one of rivers (S-03), not the greener one of ponds.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "great-gates-open",
-   "text": "The game map draws each of the three great gates as one bar right across the way. Here each is two pieces, one on either side, so that the passage stays open (E-01, R-03). The gates at 259/11 and 259/4 are in J-6 and J-10, the one at 259/3 in H-11. decor-check lists their six fills on a wall: each has one long side on the end wall of the waterway, on purpose.",
    "applies_to": {
     "box": [
      904,
@@ -52,6 +68,8 @@
      1424
     ]
    },
+   "id": "great-gates-open",
+   "text": "The game map draws each of the three great gates as one bar right across the way. Here each is two pieces, one on either side, so that the passage stays open (E-01, R-03). The gates at 259/11 and 259/4 are in J-6 and J-10, the one at 259/3 in H-11. decor-check lists their six fills on a wall: each has one long side on the end wall of the waterway, on purpose.",
    "for": [
     "reviewer",
     "cartographer"
@@ -61,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief has no exit to another zone, and passages get no label (E-04).",
    "applies_to": {
     "box": [
      640,
@@ -71,27 +87,10 @@
      1416
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief has no exit to another zone, and passages get no label (E-04).",
    "for": [
     "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "wall-necks",
-   "text": "Where a way goes through the wall between two basins, the game map shows small stepped necks beside it, and the texture a narrow slot of the same dark ground. The drawing has only the side walls of the way there, and I added nothing. An example is at the box; the other wall crossings are alike.",
-   "applies_to": {
-    "box": [
-     1008,
-     744,
-     1040,
-     792
-    ]
-   },
-   "for": [
-    "reviewer",
-    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -113,6 +112,23 @@
    },
    "outputs": {
     "decor.svg": "6e65ab43100e822c097b96c35c9917f2119958ed",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "458ae73d2b829ecf199b89147879436b3b45900a",
+    "edges.geojson": "5cc79f24013a4c46530dd267f87054601cb29992",
+    "features.geojson": "727cb6e4a2182589e53dabf5a96e367a7fe2fa80",
+    "frame.json": "f1e4308d2c2ce6cda9eb7c21802ae5c761c3a005",
+    "trim.json": "283f9a54aff037b32210a5126824f92d57273884",
+    "walkable.geojson": "bc4f7ace610c66afd1ad6f6bb21f1a4d79b2e86a"
+   },
+   "outputs": {
+    "decor.svg": "8ef6892f5e658145351590f0cef0fd4b86c66c78",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
