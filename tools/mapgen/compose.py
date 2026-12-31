@@ -1690,6 +1690,17 @@ def fade_tints(decorations, ways):
                 el.set('mask', 'url(#rm-way-fade)')
 
 
+def fade_treads(stairs, ways, floor, near):
+    """The treads that lie on the `ways` past the exits fade out with them (245): the mask of the ways on each such shape. Not those
+    of a stairwell, a way with the floor along all of its outline (223/0, down through the deck): it leads nowhere past the floor,
+    and the mask, which leaves the floor's rim as it is, would take the middle out of each tread."""
+    ground = floor.buffer(near)
+    out = shapely.union_all([w for w in ways if w.boundary.difference(ground).length > 2 * near]).difference(floor)
+    for el, ln in tread_lines({'stairs': list(stairs)}):
+        if ln.intersection(out).length > ln.length / 2:
+            el.set('mask', 'url(#rm-way-fade)')
+
+
 def picture(root, parts, size):
     """The elements `parts` of the map `root` alone, drawn `size` px wide, as RGBA."""
     alone = etree.Element(f'{SVG}svg', viewBox='0 0 512 512', nsmap=root.nsmap)
@@ -3657,9 +3668,9 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             f'fill="{colour_of(tokens, tokens["shading"]["drops"]["colour"])}" mask="url(#rm-drops)" clip-path="url(#rm-clip-floor)"/>')
     if way_fade:
         outside = shapely.union_all([way for way, _ in exits]).difference(floor_all)
-        on_way = any(ln.intersection(outside).length > ln.length / 2 for _, ln in tread_lines(decor))     # 245's ways to Upper and Port Jeuno
-        for gid in ('terrain.gen.context', 'walls.gen', *(['steps.gen.stairs'] if on_way else [])):
+        for gid in ('terrain.gen.context', 'walls.gen'):
             by_id(root, gid).set('mask', 'url(#rm-way-fade)')
+        fade_treads(by_id(root, DECOR_MAP['stairs']), [way for way, _ in exits], floor_all, way_near(frame))
         fade_tints(by_id(root, DECOR_MAP['decorations']), outside)
     if tone_paths:
         add('shading.gen.tone', f'<g id="tone" opacity="{sh["opacity"]}" clip-path="url(#{clip})">'
