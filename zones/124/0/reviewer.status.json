@@ -503,6 +503,129 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1394",
+   "new_remarks": [
+    "cartographer:tunnels-dashed",
+    "cartographer:hollows-with-water"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "242dae3837912e6efd9d4ca590b51c9e5a5d905f",
+      "drawing.svg": "692ad6e812e7a047e79e9974203a027d391be178",
+      "labels.json": "00d65c55ac2458a100c97e3045c0411d6fc998a0",
+      "map.svg": "8e3a6b5cd3d44e31bead3ed13819ba767487cd5c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "J-11/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The bridge's sides taper at the temple entrance"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "G-10/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "Small and narrow woods hold only one tree or one column of trees"
+      },
+      {
+       "id": "F011",
+       "role": "compose",
+       "cell": "E-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "A tree of the wood stands under the lower Yuhtunga Jungle sign"
+      },
+      {
+       "id": "F012",
+       "role": "cartographer",
+       "cell": "F-8/b2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Old end walls lie under the edge of six ponds and make it thick on one side"
+      }
+     ],
+     "remarks": {
+      "cartographer:h8-clearing-sides": "ead7d3916e73",
+      "cartographer:hollows-with-water": "769b99a7cc8a",
+      "cartographer:temple-broken-stairs": "4d7f79fe0d79",
+      "cartographer:tunnels-dashed": "820991483edf",
+      "decorator:jungle-trees": "9f81b35af955",
+      "decorator:second-yuhtunga-arrow": "956e7896ab3c",
+      "decorator:temple-one-way": "5d872ef5dff3"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:tunnels-dashed",
+     "cartographer:temple-broken-stairs",
+     "cartographer:h8-clearing-sides",
+     "cartographer:hollows-with-water",
+     "decorator:temple-one-way",
+     "decorator:second-yuhtunga-arrow",
+     "decorator:jungle-trees"
+    ],
+    "remarks": {
+     "cartographer:tunnels-dashed": "820991483edf",
+     "cartographer:temple-broken-stairs": "4d7f79fe0d79",
+     "cartographer:h8-clearing-sides": "ead7d3916e73",
+     "cartographer:hollows-with-water": "769b99a7cc8a",
+     "decorator:temple-one-way": "5d872ef5dff3",
+     "decorator:second-yuhtunga-arrow": "956e7896ab3c",
+     "decorator:jungle-trees": "9f81b35af955"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+      "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+      "walkable.geojson": "6fac40a2c29f3a69c47d98ab4f36ecc9aa436bf8"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "f7d36b752251aafec0769ddb248d13fef2918f4a",
+      "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+      "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+      "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+      "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+      "walkable.geojson": "6fac40a2c29f3a69c47d98ab4f36ecc9aa436bf8"
+     },
+     "decorator": {
+      "decorator.feedback.json": "9dfe18bbf82e34ce3ebfff1e2aec86374c8ea563",
+      "drawing.svg": "692ad6e812e7a047e79e9974203a027d391be178",
+      "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+      "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+      "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+      "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+      "walkable.geojson": "6fac40a2c29f3a69c47d98ab4f36ecc9aa436bf8"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -565,6 +688,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 3 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #1394; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

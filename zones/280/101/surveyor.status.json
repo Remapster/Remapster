@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (garden 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14d5a53d278f20b6ad3c6b06bc774fe8a51e6863",
+    "walkable.geojson": "119a5b6320a79f9e5024a7c6652d0a756bcfed6e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-foot",
+   "applies_to": {
+    "box": [
+     125,
+     100,
+     400,
+     270
+    ]
+   },
+   "text": "Few wall lines come out along the cliff that closes in the garden, and most of those lie on the back of the rock, up to 20 map units outside the floor. The tracing settings I tried changed nothing. Draw the wall along the foot of the rock, where the dark rock meets grass or sand in the garden trim. It is natural rock, uneven, though the map's type is city.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-east-way",
+   "applies_to": {
+    "box": [
+     325,
+     40,
+     505,
+     190
+    ]
+   },
+   "text": "The walkable data ends on two straight lines, x 360 and y 148 (map units), in the middle of a grassy hollow. There is no wall there: the grass goes on at the same height, through a second rock arch, to a sandy place at about 450, 70. The data has no floor there, no exit and no passage. I found nothing that says whether players get past the lines. The trim shows this ground, but it is not in the target.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-arch",
+   "applies_to": {
+    "box": [
+     310,
+     165,
+     345,
+     200
+    ]
+   },
+   "text": "The way from the garden to the north-east hollow runs under rock, a natural arch. The cut takes the rock over it away, so the picture shows the way open.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "far-land",
+   "applies_to": {
+    "box": [
+     0,
+     200,
+     512,
+     512
+    ]
+   },
+   "text": "The coast round the bay and the second beach in the south-east are not part of the floor people reach. The cut goes through their hills too, so their shore shows where the rock stands at the water, further out than the overhanging cliff tops. The broken rings at about 445, 480 and 405, 510 are rocks cut open, no walls. The square of water at 480 to 507, 358 to 385 and the straight edges at the rim are only the end of the data.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "applies_to": {
+    "box": [
+     125,
+     145,
+     380,
+     270
+    ]
+   },
+   "text": "Removed: everything more than 3 yalms over the floor, which is cliff tops, palms, ferns and hanging plants, as they lean over floor; and four shrubs (two at 227, 196; one at 194, 218; one at 186, 257), as they hide ground and the foot of the rock. There is no game map to compare with. The floor data left at height 13 to 16 is cliff top and plants, no floor.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "objects",
+   "applies_to": {
+    "box": [
+     184,
+     180,
+     325,
+     222
+    ]
+   },
+   "text": "Things that stand on the floor, no walls. At the north cliff, west to east: a heap of straw (253, 190), a large feeding trough in a wooden frame (263, 189), sacks (276, 184) and crates (289, 186). At the east rock: a round hut of patched hide on a low wooden platform (320, 208), with barrels and a crate; it and the trough are kept whole. One shrub (189, 215) is left in the west corner.",
+   "for": [
+    "decorator",
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-shelf",
+   "applies_to": {
+    "box": [
+     314,
+     210,
+     332,
+     232
+    ]
+   },
+   "text": "South of the hut a shelf of rock stands above the grass, under the overhang, with a rope fence, posts, chests and a barrel on it. The data has some floor on it that nobody reaches, so it is no target. The wall runs along the front of the shelf, about x 317, not along its back.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rocks-in-water",
+   "applies_to": {
+    "box": [
+     138,
+     284,
+     290,
+     328
+    ]
+   },
+   "text": "The large rock (155, 306) and the islets (212, 298; 230, 295; 229, 306; 287, 290) stand in the water and nobody gets onto them. The first three are kept whole, the last two are low and were never cut.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14d5a53d278f20b6ad3c6b06bc774fe8a51e6863",
+    "walkable.geojson": "119a5b6320a79f9e5024a7c6652d0a756bcfed6e"
+   },
+   "outputs": {
+    "trim.json": "32724bc4b3fb0d71dd6ed97c17dbdf31cd9a0d3d"
+   }
+  }
+ ]
+}

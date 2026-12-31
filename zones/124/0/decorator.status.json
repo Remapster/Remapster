@@ -114,11 +114,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9dfe18bbf82e34ce3ebfff1e2aec86374c8ea563",
+    "drawing.svg": "692ad6e812e7a047e79e9974203a027d391be178",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "6fac40a2c29f3a69c47d98ab4f36ecc9aa436bf8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "signs-second-arrow",
    "applies_to": {
     "box": [
      536,
@@ -127,6 +145,7 @@
      950
     ]
    },
+   "id": "signs-second-arrow",
    "text": "The hand-drawn arrow of second-yuhtunga-arrow at (540 to 600, 914) is taken out on purpose. Four ways lead to Yuhtunga Jungle, so each ends at a sign and has no arrow (E-12, Akaden and Spalose, 2026-12-30, later than the remark). The review of F002 confirms that each of these ways has its sign.",
    "for": [
     "reviewer"
@@ -146,7 +165,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "signs-tree-9",
    "applies_to": {
     "box": [
      1315,
@@ -155,6 +173,7 @@
      1246
     ]
    },
+   "id": "signs-tree-9",
    "text": "tree-9 made way for the sign at (1334, 1172) (E-12, F009): 17 px down and 8 px right of its old place, so jungle-trees' \"places stay\" no longer holds for this one tree. Its trunk is hidden behind tree-10.",
    "for": [
     "reviewer"
@@ -254,6 +273,16 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "hollow-ponds",
+   "text": "The ten hollows with water (hollows-with-water, W-12) are filled with the pond colour, rm-f-pond, each up to the cartographer's outline: wall-76 to wall-81, wall-240, wall-242, wall-245 and wall-246. They have no arrow. They are no pits, and the 3D view does not show their water. The four small round holes beside the caves, wall-65 to wall-68, stay unfilled by me.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -360,6 +389,24 @@
    },
    "outputs": {
     "decor.svg": "6911e3272d5c8004df21a9f24f4ead6311f9ad2f",
+    "labels.json": "00d65c55ac2458a100c97e3045c0411d6fc998a0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9dfe18bbf82e34ce3ebfff1e2aec86374c8ea563",
+    "drawing.svg": "692ad6e812e7a047e79e9974203a027d391be178",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "6fac40a2c29f3a69c47d98ab4f36ecc9aa436bf8"
+   },
+   "outputs": {
+    "decor.svg": "242dae3837912e6efd9d4ca590b51c9e5a5d905f",
     "labels.json": "00d65c55ac2458a100c97e3045c0411d6fc998a0"
    }
   }

@@ -1,0 +1,25 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the one floor of the Spire: the way in from the south, the two chambers and the neck between them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_bos_mh_00",
+      "_bos_mh_01"
+     ],
+     "why": "broken pillar tops with crossed beams that hang in the air: every part of the eight over the floor is more than 3 yalm above it, and no shaft comes down; they hide strips of the floor. The others of the same two meshes hang outside it"
+    }
+   ]
+  }
+ ]
+}

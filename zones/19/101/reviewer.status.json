@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "333458140ef35e5a8256264d94f9b85497ead136",
+      "drawing.svg": "27be920bd3da7057f22c797e84e0cb6888279a40",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f7af2fef87116165cae356e8ef6729b6af0968e9"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-7/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "Open wall ends are cut square, with no taper"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4fa4aa53d9ce9bbdb7d40fa25618cec6df637d4a",
+      "frame.json": "c2b152d379a56d518bfe394a3067bf9dbc22e776",
+      "walkable.geojson": "b3fd3057654d1495ef78859af27359099750b918"
+     },
+     "cartographer": {
+      "edges.geojson": "b1123a8a96aeaed2922e808ac59e9cb61bc5dbcb",
+      "features.geojson": "4fa4aa53d9ce9bbdb7d40fa25618cec6df637d4a",
+      "frame.json": "c2b152d379a56d518bfe394a3067bf9dbc22e776",
+      "trim.json": "d799c32cd5f1c4d70169323e383e2f37a357b0da",
+      "walkable.geojson": "b3fd3057654d1495ef78859af27359099750b918"
+     },
+     "decorator": {
+      "drawing.svg": "27be920bd3da7057f22c797e84e0cb6888279a40",
+      "edges.geojson": "b1123a8a96aeaed2922e808ac59e9cb61bc5dbcb",
+      "features.geojson": "4fa4aa53d9ce9bbdb7d40fa25618cec6df637d4a",
+      "frame.json": "c2b152d379a56d518bfe394a3067bf9dbc22e776",
+      "trim.json": "d799c32cd5f1c4d70169323e383e2f37a357b0da",
+      "walkable.geojson": "b3fd3057654d1495ef78859af27359099750b918"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e19e1683b1dc27f1a5194e2fe8c36fa247b06033",
+    "edges.geojson": "a7ee074395664f66afd9adeb4d40624f2ec48cac",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14d5a53d278f20b6ad3c6b06bc774fe8a51e6863",
+    "trim.json": "32724bc4b3fb0d71dd6ed97c17dbdf31cd9a0d3d",
+    "walkable.geojson": "119a5b6320a79f9e5024a7c6652d0a756bcfed6e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "69b4473b8490d3494869a8e1b22b661b09b2613f",
+    "edges.geojson": "a7ee074395664f66afd9adeb4d40624f2ec48cac",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14d5a53d278f20b6ad3c6b06bc774fe8a51e6863",
+    "trim.json": "32724bc4b3fb0d71dd6ed97c17dbdf31cd9a0d3d",
+    "walkable.geojson": "119a5b6320a79f9e5024a7c6652d0a756bcfed6e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. There is no game map, and the brief, exits and other files here give no name for any place in the zone. The names of the area groups in the drawing are working names, so they are not on the map.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "things-on-the-wall-line",
+   "text": "decor-check names the straw heap and the hut, as their fill covers a few px of the wall line. That is meant: in the texture both stand across the foot of the rock.",
+   "applies_to": {
+    "box": [
+     996,
+     744,
+     1292,
+     844
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "heights-scrub",
+   "text": "The bushes and palms outside the walls stand for shrubs and tree ferns on the cliff tops, seen in the 3D view from above. Positions are rough, from that view, and only some of the plants are drawn. The palm stencil stands for the tree ferns, as there is no fern stencil.",
+   "applies_to": {
+    "box": [
+     180,
+     430,
+     1740,
+     1800
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e19e1683b1dc27f1a5194e2fe8c36fa247b06033",
+    "edges.geojson": "a7ee074395664f66afd9adeb4d40624f2ec48cac",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14d5a53d278f20b6ad3c6b06bc774fe8a51e6863",
+    "trim.json": "32724bc4b3fb0d71dd6ed97c17dbdf31cd9a0d3d",
+    "walkable.geojson": "119a5b6320a79f9e5024a7c6652d0a756bcfed6e"
+   },
+   "outputs": {
+    "decor.svg": "0aa3b44ff517fd73f35c6ef58b27bfd51da91e12",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "69b4473b8490d3494869a8e1b22b661b09b2613f",
+    "edges.geojson": "a7ee074395664f66afd9adeb4d40624f2ec48cac",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14d5a53d278f20b6ad3c6b06bc774fe8a51e6863",
+    "trim.json": "32724bc4b3fb0d71dd6ed97c17dbdf31cd9a0d3d",
+    "walkable.geojson": "119a5b6320a79f9e5024a7c6652d0a756bcfed6e"
+   },
+   "outputs": {
+    "decor.svg": "184a40092cfd8875a2dc3443d81d028a3a1bd3e3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

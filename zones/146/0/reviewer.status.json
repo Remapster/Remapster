@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "aad11bd367f55bef5ea0ca17f4ab0e47c4fc09ce",
+      "drawing.svg": "e8ff8a2eeb70db58708632197fa48b0cb5f1b4b0",
+      "labels.json": "b7ce92ebc5ed1cbc185ee90beb84f2bc772db640",
+      "map.svg": "29165ea8f28577ceae27516091f4c390a0351dda"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "E-11/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "A sliver of floor shows inside the monument"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e376acf7a9d932823338508b3c83a80fd232b423",
+      "frame.json": "2d3688e9056489a16caedba65db02dd3368f80ed",
+      "walkable.geojson": "62f9079ee8dd1369c47f23813c787681cf03fa14"
+     },
+     "cartographer": {
+      "edges.geojson": "9c5bcee3aba3f427cbc05b8c139914f1d74550bc",
+      "features.geojson": "e376acf7a9d932823338508b3c83a80fd232b423",
+      "frame.json": "2d3688e9056489a16caedba65db02dd3368f80ed",
+      "trim.json": "929128aa932fa9eaf572de3651595f4b4f01b3f1",
+      "walkable.geojson": "62f9079ee8dd1369c47f23813c787681cf03fa14"
+     },
+     "decorator": {
+      "drawing.svg": "e8ff8a2eeb70db58708632197fa48b0cb5f1b4b0",
+      "edges.geojson": "9c5bcee3aba3f427cbc05b8c139914f1d74550bc",
+      "features.geojson": "e376acf7a9d932823338508b3c83a80fd232b423",
+      "frame.json": "2d3688e9056489a16caedba65db02dd3368f80ed",
+      "trim.json": "929128aa932fa9eaf572de3651595f4b4f01b3f1",
+      "walkable.geojson": "62f9079ee8dd1369c47f23813c787681cf03fa14"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

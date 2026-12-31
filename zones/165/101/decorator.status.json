@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3833205aa8fb50f3e8bbdc3b7463a84bbd44df88",
+    "edges.geojson": "07201281079587c9a6147f13804745cca75d1ca6",
+    "features.geojson": "e5b1b9014fe165db97582dd6f1a0a69003034c02",
+    "frame.json": "303a71bd45410221d1da0c637f3527f9684bc363",
+    "trim.json": "dd6b430db6c8886013bddd4f0bfe6c93b6539dea",
+    "walkable.geojson": "d8e2657385c245a3f20d01b975fa6e5da9957a61"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: there is no game map, and neither the brief nor the data names an area or an exit (N-01, N-02, T-06).",
+   "applies_to": {
+    "box": [
+     368,
+     848,
+     1676,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "emblem",
+   "text": "The curved figure with two rings is the red emblem in the floor of the throne room, simplified from the texture map. It lies flat, people walk over it: thin detail lines and no fill, no ledge.",
+   "applies_to": {
+    "box": [
+     731,
+     911,
+     942,
+     1135
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-cheeks",
+   "text": "The thin lines beside the hall stairs are the inner edges of their two sloping side walls, about 8 px thick; the ledges at y 989 and y 1059 are the outer edges. The treads bend east at both ends, as in the texture map.",
+   "applies_to": {
+    "box": [
+     608,
+     986,
+     704,
+     1062
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "towers-left-out",
+   "text": "The two towers north and south of the east end and the spikes on the parapet are not drawn: they stand outside the floor on bare paper, and nothing is invented round an arena (T-06). The red ornament on the west wall hangs above the floor and is left out too.",
+   "applies_to": {
+    "box": [
+     1180,
+     704,
+     1676,
+     1342
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3833205aa8fb50f3e8bbdc3b7463a84bbd44df88",
+    "edges.geojson": "07201281079587c9a6147f13804745cca75d1ca6",
+    "features.geojson": "e5b1b9014fe165db97582dd6f1a0a69003034c02",
+    "frame.json": "303a71bd45410221d1da0c637f3527f9684bc363",
+    "trim.json": "dd6b430db6c8886013bddd4f0bfe6c93b6539dea",
+    "walkable.geojson": "d8e2657385c245a3f20d01b975fa6e5da9957a61"
+   },
+   "outputs": {
+    "decor.svg": "876f878449fed69a15a4cf346064633de3409b59",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

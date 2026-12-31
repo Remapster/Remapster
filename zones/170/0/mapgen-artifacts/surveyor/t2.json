@@ -1,0 +1,10 @@
+{"format": "remapster-trim/2", "trims": [
+ {"name": "street", "why": "the whole walk: the stone passage, the tunnel, the cave and the stone platform in it",
+  "target": [{"source": "main", "level": 0}, {"source": "main", "level": 1}],
+  "exclude": [{"source": "main", "level": 0, "box": [168, 116, 216, 150], "h": [-12.3, -11.3]}],
+  "ops": [{"op": "cut", "above": 2, "why": "x"}]},
+ {"name": "under-platform", "why": "the cave ground under the stone platform, which hides it in the street trim",
+  "target": [{"source": "main", "level": 0, "box": [147, 92, 262, 168]}],
+  "ops": [{"op": "cut", "above": 3, "why": "the ceiling of the cave"},
+          {"op": "drop", "ids": ["0:44", "0:45"], "why": "the two halves of the stone platform and its stairs, over the cave ground"}]}
+]}

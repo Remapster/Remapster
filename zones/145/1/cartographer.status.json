@@ -53,6 +53,42 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "5666d1ea300ceee6785053c3e11adccd2e038d19",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "3c2c2f857ddb4ba4c286804f46a6d224cef1ec53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "5666d1ea300ceee6785053c3e11adccd2e038d19",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "3c2c2f857ddb4ba4c286804f46a6d224cef1ec53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -160,14 +196,15 @@
     ]
    },
    "id": "bridge",
-   "text": "A stone bridge the game map does not draw. Its ramps are open: south at the west end, north at the east end. The two thin lines are the sides of the sunken channel; people can wade it.",
+   "text": "A stone bridge the game map does not draw. Its ramps are open: south at the west end, north at the east end. The sunken channel under it holds deep water by the floor data (F006, W-12), so its floor is cut out, under the bridge too. Decorator: fill it with rm-f-pond (S-03) from wall to wall, between wall-13 and wall-16 north of the bridge and between wall-15 and wall-18 south of it; compose keeps the bridge floor on top. Its shores are there and light on purpose (data-landing, S-04): draw no second edge. This takes back the older notes that it is plain floor. For the editor: can people wade through? Nothing proves it. The reachable floor has the ground on both sides, and stops.geojson has no unseen wall along the banks, which speaks for it.",
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -178,15 +215,15 @@
      1343
     ]
    },
-   "id": "central-pit",
-   "text": "North-east part (wall-10): a pit about 3 yalm deep, marked data-pit, so compose fills it brown; draw no water in it. South-west part: a rock about 8 yalm high, no floor. Unsure: the data flags the bottom of the pit as water. The game map shows plain ground and the 3D view no water surface, but that view shows none in the pool at (1451,1562) either. If it is water, take off the mark and give it to the decorator as a pond.",
+   "id": "central-pond",
+   "text": "Pond, no pit (hollows-with-water, W-12): wall-10 is its closed edge, now without a mark, and there is no floor inside. Decorator: fill it with the pond colour, rm-f-pond (S-03); wall-10 is its edge, so it needs no second one. This takes back what older handoffs (central-pit) say about a dry pit and about drawing no water here. South-west of it, inside wall-t2baf1, stands a rock about 8 yalm high: no floor and no water.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -198,14 +235,14 @@
     ]
    },
    "id": "den-pools",
-   "text": "Pool in the dead end. The floor is cut out and has no edge line now: pond edges inside the floor are the decorator's (S-04). Without water drawn here a pale gap stays. The game map colours only the east pool, at (1451,1562); this one has the same shape, depth and water flag.",
+   "text": "Pond in the dead end, deep water by the floor data, 2.4 yalm under the floor (W-12). Its edge towards the floor is back, as wall-22; the cave wall closes it on the east side. Decorator: fill it with rm-f-pond (S-03) up to these lines and leave out a thin edge of your own, or there are two. This takes back the older note that the edge is yours. The game map shows no water here.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -217,33 +254,34 @@
     ]
    },
    "id": "den-pool-east",
-   "text": "The pool the game map colours green. The floor is cut out and has no edge line now: the water and its edge are the decorator's (S-04).",
+   "text": "The pond the game map colours green, 2.3 yalm under the floor. As at den-pools: its edge towards the floor is wall-23, the cave wall closes the rest. Fill it with rm-f-pond, no second edge.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "id": "north-channels",
+   "text": "Three channels in the north camps hold water (F006, W-12): between wall-24 and wall-25 near (820,575), between wall-26 and wall-27 near (820,830), and between wall-28 and wall-29 near (1012,830). Their floor is cut out from cave wall to cave wall. Decorator: fill each with rm-f-pond (S-03) up to these lines and the cave wall. The shores are light on purpose (data-landing, S-04): draw no second edge. This takes back the older note plain-channels. The small puddles in the camps stay plain floor, as on the game map. For the editor: can people wade through? Nothing proves it. The reachable floor has the ground on both sides, and stops.geojson has no unseen wall along the banks, which speaks for it.",
    "applies_to": {
     "box": [
      796,
-     540,
-     1022,
+     538,
+     1020,
      868
     ]
    },
-   "id": "plain-channels",
-   "text": "The dark channels in the three north camps, near (816,575), (816,830) and (1008,830), are under about 1 yalm deep and people wade them. The game map shows plain ground, so they are plain floor. The small puddles in the camps too.",
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -283,8 +321,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tunnels-open",
-   "text": "The ways between the north and south canyons run through rock, but the game map draws them as openly as the canyon. So by E-08 they are no covered ways: they have natural floor and solid walls now. In the last run they had the colour of the land and thin sides.",
    "applies_to": {
     "box": [
      736,
@@ -293,6 +329,8 @@
      1186
     ]
    },
+   "id": "tunnels-open",
+   "text": "The ways between the north and south canyons run through rock, but the game map draws them as openly as the canyon. So by E-08 they are no covered ways: they have natural floor and solid walls now. In the last run they had the colour of the land and thin sides.",
    "for": [
     "decorator",
     "reviewer"
@@ -302,8 +340,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "drop-holes",
-   "text": "Three small holes, (992,928), (864,992) and (1120,1056), one in each round chamber, by the markers drop_d, drop_e and drop_f. People fall through them to 145/15. The walked floor has a gap of 3.7 yalm there; the 3D view of 145/15 shows a shaft reaching up at each, and the ground below. Grass hides them in the ground picture, and the game map does not draw them. They are drawn at their true size. No red arrow (W-11).",
    "applies_to": {
     "box": [
      838,
@@ -312,6 +348,8 @@
      1088
     ]
    },
+   "id": "drop-holes",
+   "text": "Three small holes, (992,928), (864,992) and (1120,1056), one in each round chamber, by the markers drop_d, drop_e and drop_f. People fall through them to 145/15. The walked floor has a gap of 3.7 yalm there; the 3D view of 145/15 shows a shaft reaching up at each, and the ground below. Grass hides them in the ground picture, and the game map does not draw them. They are drawn at their true size. No red arrow (W-11).",
    "for": [
     "decorator",
     "reviewer"
@@ -321,8 +359,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-a",
-   "text": "Closed on purpose, nobody gets in: see huts.",
    "applies_to": {
     "box": [
      882,
@@ -331,7 +367,9 @@
      1367
     ]
    },
+   "id": "closed-a",
    "meant": true,
+   "text": "Closed on purpose, nobody gets in: see huts.",
    "for": [
     "reviewer"
    ],
@@ -340,8 +378,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-b",
-   "text": "Closed on purpose, nobody gets in: see huts.",
    "applies_to": {
     "box": [
      1227,
@@ -350,7 +386,9 @@
      1267
     ]
    },
+   "id": "closed-b",
    "meant": true,
+   "text": "Closed on purpose, nobody gets in: see huts.",
    "for": [
     "reviewer"
    ],
@@ -359,8 +397,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-c",
-   "text": "Closed on purpose, nobody gets in: see huts.",
    "applies_to": {
     "box": [
      1286,
@@ -369,7 +405,9 @@
      1453
     ]
    },
+   "id": "closed-c",
    "meant": true,
+   "text": "Closed on purpose, nobody gets in: see huts.",
    "for": [
     "reviewer"
    ],
@@ -378,8 +416,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-d",
-   "text": "Closed on purpose, nobody gets in: see huts.",
    "applies_to": {
     "box": [
      1380,
@@ -388,7 +424,9 @@
      1452
     ]
    },
+   "id": "closed-d",
    "meant": true,
+   "text": "Closed on purpose, nobody gets in: see huts.",
    "for": [
     "reviewer"
    ],
@@ -397,8 +435,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-e",
-   "text": "Closed on purpose, nobody gets in: see huts.",
    "applies_to": {
     "box": [
      852,
@@ -407,7 +443,9 @@
      1465
     ]
    },
+   "id": "closed-e",
    "meant": true,
+   "text": "Closed on purpose, nobody gets in: see huts.",
    "for": [
     "reviewer"
    ],
@@ -416,8 +454,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-f",
-   "text": "Closed on purpose, nobody gets in: see huts.",
    "applies_to": {
     "box": [
      1066,
@@ -426,13 +462,93 @@
      1766
     ]
    },
+   "id": "closed-f",
    "meant": true,
+   "text": "Closed on purpose, nobody gets in: see huts.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-ledge-east",
+   "text": "ledge-5 is a short ledge on purpose (tunnel-hollow-ledges), about 2.3 yalm high: the north-east side is high, the sunk hollow south-west of it low. Both ends are free and it is no stray: people walk up beside its south-east end, by (1114,930). Do not join it to the wall.",
+   "applies_to": {
+    "box": [
+     1090,
+     911,
+     1122,
+     933
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-ledge-west",
+   "text": "ledge-6, the same as tunnel-ledge-east: the south-east side is high, the hollow north-west of it low. People walk up beside its north-east end, by (985,985). Both ends are free on purpose.",
+   "applies_to": {
+    "box": [
+     962,
+     976,
+     995,
+     1008
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "strip-west",
+   "meant": true,
+   "text": "Floor behind the water, cut off on the map only by the light shore wall-26 and the channel (see north-channels). The reachable floor has it, so it keeps its full colour and lines.",
+   "applies_to": {
+    "box": [
+     796,
+     797,
+     817,
+     850
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "strip-east",
+   "meant": true,
+   "text": "Floor behind the water, cut off on the map only by the light shore wall-28 and the channel (see north-channels). The reachable floor has it, so it keeps its full colour and lines.",
+   "applies_to": {
+    "box": [
+     988,
+     815,
+     1010,
+     868
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -479,6 +595,38 @@
    },
    "outputs": {
     "drawing.svg": "ac3bb73c6f07094782f7da9df3265245a9552a90"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "5666d1ea300ceee6785053c3e11adccd2e038d19",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "3c2c2f857ddb4ba4c286804f46a6d224cef1ec53"
+   },
+   "outputs": {
+    "drawing.svg": "68cee9e07a127223489d894f3d4234b490acee0a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "5666d1ea300ceee6785053c3e11adccd2e038d19",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "3c2c2f857ddb4ba4c286804f46a6d224cef1ec53"
+   },
+   "outputs": {
+    "drawing.svg": "669d6188667a1c9b67688e3c68d893176fa8fb37"
    }
   }
  ]

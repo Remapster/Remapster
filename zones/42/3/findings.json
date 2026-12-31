@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "42/3",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -41,6 +41,27 @@
     "cartographer:north-gate-closed": "followed: wall-9 is one straight built wall from (1104, 877) to (1124, 877) and joins wall-3 and wall-t9c31f; the floor and walls north of it are gone. In 3D a barred wooden gate fills the whole arch."
    },
    "summary": "The north tunnel now ends at its shut gate, as the remark asks, and the south tunnel at the end of its floor; nothing is drawn behind either. The way at H-8/a4 has solid sides again, as on the original, and the rest matches the approved original. One low question for the editors is left: an unseen wall that may make the south tunnel one-way."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T21:46Z",
+   "reviewed": {
+    "decor.svg": "662445b22750c89746f7a0ed299f8340f535fdd5",
+    "drawing.svg": "299d1fe9f63c53576e9231eb6d07239a38d7fd22",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0593bb6a608a83c5bc861618aa5ca141369545b8"
+   },
+   "coverage": {
+    "S1": "wall-9 closes the north tunnel at the gate and joins wall-3 and wall-t9c31f; nothing is drawn north of it, as north-gate-closed asks. The floor in the data there is left out on purpose (E-11).",
+    "S2": "wall-10 closes the south tunnel at y 1099 from side to side, with both corners joined and no floor past the line. The data and the game map show floor farther south; it is left out on purpose (south-tunnel-closed, E-11). The marker south of the wall is raised for the editors.",
+    "S3": "Empty paper: the end of the south tunnel, its exit name and its arrow are gone, right behind a closed way (E-11).",
+    "whole": "Beside the original only the two closed tunnels and their exit names and arrows differ. Hall, ledges, west ramp, three rocks and the way at H-8/a4 are alike, floor-3 keeps its solid sides from master. Game map and texture show no other way, road, water or building. No exit is left, so there is no arrow or name to check."
+   },
+   "remarks": {
+    "cartographer:south-tunnel-closed": "followed: wall-10 is one natural wall from (1012, 1099) to (1037, 1099) and joins wall-6 and wall-t61a68, which end there; wall-8 and all floor south of it are gone, and the tunnel north of it is kept."
+   },
+   "summary": "The south tunnel now ends at a wall at y 1099, as the remark asks, and the north tunnel still ends at its shut gate; nothing is drawn behind either. The hall, ramp, rocks and the way at H-8/a4 are as on the approved original. One low question for the editors is left: a marker set by hand now lies outside the drawn floor."
   }
  ],
  "findings": [
@@ -93,7 +114,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The south tunnel may be one-way at y 1099",
@@ -101,6 +122,43 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The remark south-tunnel-closed settles it: tried in the game, people are stopped at y 1099. wall-10 now closes the tunnel there, so no one-way sign is needed."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "data",
+   "cell": "H-9/c1",
+   "box": [
+    1025,
+    1103,
+    1045,
+    1123
+   ],
+   "ids": [
+    "marker.hand.dynamis_threshold.0"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The marker dynamis_threshold lies outside the drawn floor",
+   "text": "features.geojson has the marker dynamis_threshold, set by hand at (1035, 1113), and the brief's table of exits has a way to Tavnazian Safehold at the same place. Since south-tunnel-closed the floor ends at y 1099, so the marker is 14 px south of the wall, on bare paper. The drawing is right and stays. The marker's data names zone 26, the original. An editor should decide whether it is left out on this map or moved north of the wall. The cartographer asks the same in the handoff threshold-marker-outside.",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",

@@ -1,0 +1,76 @@
+{
+ "format": "remapster-findings/2",
+ "map": "146/102",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:37Z",
+   "reviewed": {
+    "decor.svg": "0f8ec611a01a8cb899b64a43d2e8fadac6960540",
+    "drawing.svg": "8d5b6225da1d492ff7d7c9284addfad0bac3d06a",
+    "labels.json": "ffe47a83c71069b098b1bbf144c195144ae2b370",
+    "map.svg": "6bbadb3da2df70b6076c79a6446027506e574ace"
+   },
+   "coverage": {
+    "E-4": "rim of the hollow closed, wall-2, wall-tc9c4f and wall-1 join; clean",
+    "F-4": "north rim closed, two tufts stand on the grass of the texture; clean",
+    "E-5": "wall-1, wall-5 and ledge-1 meet in one point; shelf bare with two palms; clean",
+    "F-5": "open floor of the hollow, ledge-1 closes the shelf; clean",
+    "G-4": "wall-3 and wall-t3b464 join, the way into the canyon is open; clean",
+    "H-4": "north wall whole; the pink traced lines lie on the cliff over it and are rightly left out; clean",
+    "H-5": "canyon open from wall to wall, two tufts by the south wall; clean",
+    "I-4": "north wall of the bend whole; clean",
+    "J-4": "only the top of wall-9, the outer edge of the bare shelf; clean",
+    "I-5": "bend open, wall-tdf5a7, wall-8 and wall-td27a8 join; clean",
+    "J-5": "wall-6, ledge-tdbeae, wall-7 and wall-9 meet; the shelf is bare behind a steep face in the 3D view, so it is rightly closed (F-05)",
+    "E-6": "foot of the shelf's outline wall-5, closed; traced lines on the cliff rightly left out; clean",
+    "F-6": "wall-4 runs along the foot of the south cliff and meets wall-5 and ledge-1; clean",
+    "G-5": "palm-trunk is an exact circle with the crown of palm-big across its line and tuft-6 against it: raised, low; the way round the trunk is open on all sides",
+    "G-6": "south rim closed, tufts clear of it; traced lines on the cliff rightly left out; clean",
+    "I-6": "west wall of the canyon whole; traced line on the cliff rightly left out; clean",
+    "J-6": "east wall follows the foot of the rock, canyon open; clean",
+    "I-7": "west wall goes on past the exit without a seam and fades; clean",
+    "J-7": "z422 lies across the whole canyon, the way is open there, runs on about 80 px and fades (E-02); clean",
+    "I-8": "empty paper; the canyon behind the exit is rightly not drawn (E-02, F-04); clean",
+    "J-8": "the exit's arrow starts just past the faded end and points south, nothing near it; clean"
+   },
+   "summary": "The hollow, the canyon and the exit to West Sarutabaruta are right and easy to read. Walls join, the two raised shelves are closed as the data has them, and the way out is open where the data's exit lies. One blemish is left at the big palm."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "G-5/a4",
+   "box": [
+    833,
+    635,
+    906,
+    701
+   ],
+   "ids": [
+    "palm-trunk",
+    "palm-big",
+    "tuft-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The big palm's trunk is an exact circle with the crown across its line",
+   "text": "palm-trunk is an exact circle of 48 px in the building style, so it looks like a built ring or a well beside the uneven rock lines. The crown of palm-big lies across its top line, and tuft-6 stands right against its east side. Place and size are right: the 3D view shows a trunk about 4 yalm wide there, which people walk round. Right would be a slightly uneven closed outline of the same size and place (W-01 has natural lines round a trunk, M-02 a drawn look), with the palm standing inside it as the tree in the picture of L-03, and a few px of floor between the outline and tuft-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

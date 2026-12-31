@@ -1,0 +1,23 @@
+{
+ "format": "remapster-findings/2",
+ "map": "290/101",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T22:17Z",
+   "reviewed": {
+    "decor.svg": "904c9a980e4b31df68867a5eda51ed79734b7b2b",
+    "drawing.svg": "7dab247a8b4f7f2a690fccf1341418c266a26b02",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "639c0fab38f20e9a039ed92f0945a6eea00b4cb3"
+   },
+   "coverage": {
+    "whole": "Floor-1 and wall-1 are the same shapes as on the original. The rim is closed and lies within a few px of the one unseen wall in stops.geojson. The notches in the walkable floor's edge are rightly left out. No exit, door, water, stairs, drop or name in the data, so none is missing. The floor data beyond the rim is out of reach and the rocks at the map's edges float in the void: both rightly left out, as on the original. The only drop not on the original's list, 1.1 yalm near 890,87, is on such a rock."
+   },
+   "summary": "A single round arena with a closed rim and plain floor, drawn as its approved original 255/101. The game does not differ between the two zones, and the map changes nothing. No faults found."
+  }
+ ],
+ "findings": []
+}

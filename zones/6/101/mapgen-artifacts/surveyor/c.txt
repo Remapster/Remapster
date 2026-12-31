@@ -1,0 +1,23 @@
+trim: out/trim.json
+Floor no picture shows: 3 places of 20 m.u.² or more, 1752.1 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+3 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1009,849 px (box [863, 760, 1244, 1041]): 1398.2 m.u.², height -0.8 to -0.4, under it nothing; the data says players reach it
+  at 990,1068 px (box [908, 1015, 1028, 1123]): 189 m.u.², height -0.7, under it nothing; the data says players reach it
+  at 824,868 px (box [800, 828, 870, 945]): 164.9 m.u.², height -0.7 to -0.5, under it nothing; the data says players reach it
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+arena | 33666.8 | 36.0 | 0.9992 | 0.0008 | 0.0000 | 0.0000 | 0.0
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 33630.8 m.u.² (bare 36.0 left out), visible in a layer 0.9992, in no trim's target 0.0000; by bake {'main': 0.9992}; unreached floor visible in a trim 0.0000
+
+arena: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:356 boss_part01 15.5 [295.5, 175.1, 301.5, 184.1] floor [1.3, 1.7] surface [3.5, 4.7]
+  0:92 boss_in 10.8 [273.9, 349.7, 332.7, 380.3] floor [-7.4, 3.3] surface [-4.6, 5.4]
+passed (each layer and all floor at least 0.98): True
+cover run 3 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 3` brings it back); this text is in scratch/cover-history/003/cover.txt: read or grep it there rather than run cover again
+change since cover run 2 (now - then)
+trim | visible | hidden | empty | target m.u.²
+arena | +0.0031 | -0.0031 | +0.0000 | +0.0
+all floor | +0.0031 | untargeted +0.0000
+no room changed by 0.5% or more

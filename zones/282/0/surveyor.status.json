@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (field 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "cce8a513d169a760e74a9addde974bb2f480b2b8",
+    "walkable.geojson": "2e6b685e40758617f08d620bd887f80d296a27cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-natural-lines",
+   "text": "The wall preview has no natural line at all: all 56 lines are of the built sort, although every edge here is rock. Seven of the settings for natural lines were tried and changed nothing, and it is the same with nothing removed, so the trim is not the cause. Most edges of the walked floor have no line: the west side of the gorge, most of its east side, the south side of the south field, and the west and south sides of the north field. Draw them from the texture and height pictures and walkable.geojson. Many of the lines that are there lie at the bottom, at height -16, up to 16 yalms under the floor: do not take them for edges of the floor.",
+   "applies_to": {
+    "box": [
+     205,
+     138,
+     390,
+     412
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gorge-walls-cut",
+   "text": "The way south and east from the south field is a gorge whose rock walls lean over it, up to about 34 yalms high. The trim cuts all of object 0:5 at 3 yalms over the floor; before that a seventh of the walked floor was hidden. So the high rock beside the gorge and south of the field is gone from the pictures, and the bottom at -16 shows there instead: it is high rock, not water or a drop. The cut ends of the far cliffs, straight at x 218 and round x 330 to 340, come from this too and are no real edges.",
+   "applies_to": {
+    "box": [
+     218,
+     312,
+     390,
+     412
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-behind-rock",
+   "text": "The gorge ends in the east at a closed rock wall, at about x 385, and the data has no exit there. The flat ground with straight sides that shows round it, to x 397, is the same ground plate running on behind the rock. Nobody reaches it: it is no floor to draw, and its straight edges are no walls.",
+   "applies_to": {
+    "box": [
+     326,
+     378,
+     398,
+     407
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "two-fields",
+   "text": "The walked floor is two pieces, the north field and the south field, with a gap down to the bottom at -16 between them, about 4 to 10 map units wide. No bridge or ledge joins them in the 3D data, and the data names no way across. Keep the gap.",
+   "applies_to": {
+    "box": [
+     215,
+     252,
+     290,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "islands-and-far-cliffs",
+   "text": "The rock islands round the two fields and the cliffs far outside hide no walked floor, so they are kept whole. Nobody gets onto them. The dark ground between is a bottom at about -16.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     512,
+     418
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "cce8a513d169a760e74a9addde974bb2f480b2b8",
+    "walkable.geojson": "2e6b685e40758617f08d620bd887f80d296a27cd"
+   },
+   "outputs": {
+    "trim.json": "6ad7922cb085f6885912603f525cde9abe6eae5d"
+   }
+  }
+ ]
+}

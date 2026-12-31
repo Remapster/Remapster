@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.998, lakebed 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1291340fc20fda5beb453d0da0ef31364f39c4a",
+    "walkable.geojson": "b14678fb2f5138be7cd87715b1997f4ed4bb7184"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-cliff-missing",
+   "text": "The cliff that closes the arena on the north is not in this map's geometry: the cut gives its two objects (0:20 eka1_sum02, 0:21 eka1_sum01) to map 282/0, and no trim can bring them back. The pictures therefore show bare lake up to a straight edge there. The rim is closed in the game. See it with --of zone on mg extract view and mg view. Read by eye from that picture, the foot of the cliff runs about through these map units: (164,154) (190,141) (230,140) (242,148) (258,150) (260,138) (269,134) (280,141) (295,134) (334,146). The better mend is in the cut: give both objects to 282/101 and run the survey again.",
+   "applies_to": {
+    "box": [
+     164,
+     112,
+     340,
+     156
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "square-is-no-rim",
+   "text": "The floor data is a flat square, 112 to 400 both ways, that runs on under and behind the cliffs. Its straight sides are the end of the data, not walls: do not draw them, nor the only line of the lakebed trim, which follows them. The rim is where the cliffs meet the lake in the arena trim. The lake corners behind the cliffs at the north-west and south-west lie outside the rim.",
+   "applies_to": {
+    "box": [
+     112,
+     112,
+     400,
+     400
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-gaps",
+   "text": "In the arena trim the wall lines miss the foot of the cliff along the south, from about (176,356) through both coves to (340,350); the line traced there runs higher up the cliff. Take the edge from the picture. Other tracing settings changed nothing. Lines far out on the snow slopes are the ends of the terrain.",
+   "applies_to": {
+    "box": [
+     176,
+     345,
+     345,
+     398
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lakebed-for-the-record",
+   "text": "The lakebed trim removes the cliffs (0:9 to 0:19), the large rocks (0:95 to 0:97) and four pairs of small rocks (0:98, 0:204 to 0:206) only because the floor data runs on under them. All of them stay in the arena trim, and the drawing should keep them: raised ground nobody gets onto, F-05.",
+   "applies_to": {
+    "box": [
+     112,
+     112,
+     400,
+     400
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lake-is-floor",
+   "text": "The black and dark green ground round the island is the lake. The data marks no water surface, and the walkable floor is this flat ground at -1.4 yalm; the island in the middle rises to about 5 and is walkable too. Whether the lake is drawn as water or as floor is open: the data says floor. Use --filter dark to see the shallows round the island.",
+   "applies_to": {
+    "box": [
+     112,
+     134,
+     398,
+     390
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1291340fc20fda5beb453d0da0ef31364f39c4a",
+    "walkable.geojson": "b14678fb2f5138be7cd87715b1997f4ed4bb7184"
+   },
+   "outputs": {
+    "trim.json": "a70e49c115822d57096c681213649e68a39550aa"
+   }
+  }
+ ]
+}

@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c727fb243f71e987d855724a77b047934e26bb9e",
+    "edges.geojson": "48233a34dc6d320cfd8118c2733f4b54f672a4b6",
+    "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+    "frame.json": "4d66155c0d953c52e759ad2a0b26a9ebd41827f9",
+    "trim.json": "5a73e097891c7f79bd40418116351cbbc66b6f61",
+    "walkable.geojson": "d067c7f5e310ee169c306955791bff51ee231d04"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -104,15 +122,15 @@
      1365
     ]
    },
-   "id": "ice-cracks",
-   "text": "Eight narrow pits in the two low western fields are cracks in the ice, about 4 yalms deep, with no walkable floor in the data.",
+   "id": "small-hollows-out",
+   "text": "The eight small hollows in the two low western fields (wall-25 to wall-32) are left out on purpose, by remark small-hollows-out. The floor runs on over them. They are not missing: draw nothing there. The eleven round holes of the ice tunnels stay.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -310,6 +328,22 @@
    },
    "outputs": {
     "drawing.svg": "e0da914598f9ecfb07e0d893fb85d0b070035173"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c727fb243f71e987d855724a77b047934e26bb9e",
+    "edges.geojson": "48233a34dc6d320cfd8118c2733f4b54f672a4b6",
+    "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+    "frame.json": "4d66155c0d953c52e759ad2a0b26a9ebd41827f9",
+    "trim.json": "5a73e097891c7f79bd40418116351cbbc66b6f61",
+    "walkable.geojson": "d067c7f5e310ee169c306955791bff51ee231d04"
+   },
+   "outputs": {
+    "drawing.svg": "09550da4b32cf152c8c8fb5cafcb6d269ff19500"
    }
   }
  ]

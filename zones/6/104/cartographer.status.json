@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "913e9bd54e4c89f6e8a394a7bacb6b1588e9ca72",
+    "features.geojson": "ffccda4ab398ef59e2552e759b399500d1795457",
+    "frame.json": "8a660e82e39705787ceabec7fc594367fe818753",
+    "trim.json": "d85f231908e688c0608203747dc993fc3537907e",
+    "walkable.geojson": "c1e80204e0f2a928f99f0e666c4e282ea24d3f7b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "913e9bd54e4c89f6e8a394a7bacb6b1588e9ca72",
+    "features.geojson": "ffccda4ab398ef59e2552e759b399500d1795457",
+    "frame.json": "8a660e82e39705787ceabec7fc594367fe818753",
+    "trim.json": "d85f231908e688c0608203747dc993fc3537907e",
+    "walkable.geojson": "c1e80204e0f2a928f99f0e666c4e282ea24d3f7b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-in-tunnel",
+   "text": "The map ends at the exit z066 (x 1057), and the tunnel west and south of it is left out on purpose, but for a short fading way. This differs from the surveyor's note south-end. The exit's box reaches across the whole width of the tunnel (y 1411 to 1516, floor y 1428 to 1499) and leads west, and people arrive at z067 just east of it. So whoever walks west leaves the zone there, and the straight south end at y 1640 is never reached. This comes from the data; nobody tried it in the game.",
+   "applies_to": {
+    "box": [
+     860,
+     1410,
+     1066,
+     1644
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "unseen-wall-arena",
+   "text": "The line across the north of the arena (wall-5) is an unseen wall: the data stops people who come from the south-east, on flat ice where no picture shows anything. The data's line ends at 1133,570; I ran it on about 24 px to the rock, as the ground rises there and the gap looks like a slip in the data. Nobody tried it in the game. The wall stops people from one side only, but no way is known onto the ground behind it, so it needs no arrow.",
+   "applies_to": {
+    "box": [
+     1055,
+     560,
+     1165,
+     632
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ground-behind-arena",
+   "meant": true,
+   "text": "The ice north of the unseen wall is an island on purpose: nobody gets there, so its lines are pale (F-03). reachable.geojson counts some of it as reached, only through the small gap at the east end of the unseen wall.",
+   "applies_to": {
+    "box": [
+     930,
+     430,
+     1160,
+     625
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crevasse-pit",
+   "text": "The crevasse is drawn as a pit (W-12), brown and with a pale line: its bottom is painted black in the game, 5 to 9 yalm under the ice, and lies behind the unseen wall. The data has floor at the bottom, but no known way leads there. No red arrow. If players can drop in after all, it is a ledge with floor below instead.",
+   "applies_to": {
+    "box": [
+     716,
+     406,
+     1100,
+     600
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-steps",
+   "text": "Two shelves in front of the wall have a ledge line since F001: at the arena's east side (ledge-1) and in the tunnel's bend (ledge-2). The lines end in the open on purpose: a slope beside each leads up to its shelf, so neither needs a red arrow. The bank near 1235,1470 rises gently and has no line. Other rock shelves with a steep face have one line in front and no floor on top.",
+   "applies_to": {
+    "box": [
+     1130,
+     560,
+     1300,
+     1500
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "913e9bd54e4c89f6e8a394a7bacb6b1588e9ca72",
+    "features.geojson": "ffccda4ab398ef59e2552e759b399500d1795457",
+    "frame.json": "8a660e82e39705787ceabec7fc594367fe818753",
+    "trim.json": "d85f231908e688c0608203747dc993fc3537907e",
+    "walkable.geojson": "c1e80204e0f2a928f99f0e666c4e282ea24d3f7b"
+   },
+   "outputs": {
+    "drawing.svg": "3c3cc1209bc6c022db7a40c1b88765f627f48069"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "913e9bd54e4c89f6e8a394a7bacb6b1588e9ca72",
+    "features.geojson": "ffccda4ab398ef59e2552e759b399500d1795457",
+    "frame.json": "8a660e82e39705787ceabec7fc594367fe818753",
+    "trim.json": "d85f231908e688c0608203747dc993fc3537907e",
+    "walkable.geojson": "c1e80204e0f2a928f99f0e666c4e282ea24d3f7b"
+   },
+   "outputs": {
+    "drawing.svg": "4f74d9cf7249f48faf29e2de61e2a951d17ae8fc"
+   }
+  }
+ ]
+}

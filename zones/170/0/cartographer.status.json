@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a30a6174ee8a874143ef999014c16317d6e58f37",
+    "features.geojson": "d1602279b305d8b40264e8128b69a0a7ddd3972c",
+    "frame.json": "e2f26c83518964864fee633859fe50eefa3e6f1f",
+    "trim.json": "a1d5a3230785623be646ee3f2c9551b0ad75c1bb",
+    "walkable.geojson": "567dcb5fdb4cc43dd8babcb362ba803abfe5e55b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platform-stairs",
+   "text": "The stone platform is a solid block 2.5 yalms high. Its only way up is the flight of stairs on the east side, x 796 to 860, y 505 to 559, climbing west. The floor there is plain: please draw the stairs. The side lines of the flight stop at x 846 on purpose, where the drop falls under half a yalm. Nothing runs under the platform, so there are no hidden walls. The bulges at its two east corners are round pillars.",
+   "applies_to": {
+    "box": [
+     676,
+     464,
+     864,
+     600
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-way",
+   "text": "The stone passage lies wholly past the exit line to Toraimarai Canal. Only a short way of 64 px is drawn; its bend to the west, its open west end and its wall pillars are left out on purpose.",
+   "applies_to": {
+    "box": [
+     1052,
+     1470,
+     1384,
+     1676
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-outcrops",
+   "text": "Two rock outcrops on the east side of the tunnel, 2 yalms and higher, stand outside the wall line, although the floor data has some ground on top of them. The line follows their foot. The data gives no sign that they are places to go.",
+   "applies_to": {
+    "box": [
+     1340,
+     985,
+     1465,
+     1250
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-mounds",
+   "text": "Low mounds and shelves with no line on purpose, as they rise by about 1 to 1.5 yalms on slopes or in steps under 1 yalm: near 1240,610, near 1300,890, near 1160,485, and on both sides of the arch at 1265,1430 and 1387,1430. The traced lines wall-te9e57, wall-tc7fa2, wall-te7c33 and wall-t9b4e5 lie on such slopes and are left out.",
+   "applies_to": {
+    "box": [
+     1130,
+     455,
+     1400,
+     1470
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a30a6174ee8a874143ef999014c16317d6e58f37",
+    "features.geojson": "d1602279b305d8b40264e8128b69a0a7ddd3972c",
+    "frame.json": "e2f26c83518964864fee633859fe50eefa3e6f1f",
+    "trim.json": "a1d5a3230785623be646ee3f2c9551b0ad75c1bb",
+    "walkable.geojson": "567dcb5fdb4cc43dd8babcb362ba803abfe5e55b"
+   },
+   "outputs": {
+    "drawing.svg": "a1450f2653e5833fa2d5e3704d936ebc00ba6404"
+   }
+  }
+ ]
+}

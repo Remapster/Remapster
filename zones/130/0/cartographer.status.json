@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6ca7faeb7329c45ca8dc1559fcbd771869c9aefa",
+    "edges.geojson": "0cda1797cbc7fffb609d7d0463d33941e9f9bfe1",
+    "features.geojson": "3edc0d60b2cc1f9b1bdb5bd66d11675e7982d492",
+    "frame.json": "5802e1bbb719fcfb1b05b66fdf2680b55ff7a214",
+    "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+    "walkable.geojson": "3417844f10342eee2587176bd56aedaf5dd2ca9f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "dome",
-   "text": "The shrine's dome is a landmark and is not in my drawing: a circle round 1024,992 with radius 94, with ribs as on the game map. My ring, the four short spokes and the entrance at 1024,1081 end on that circle; without the dome they stand open.",
    "applies_to": {
     "box": [
      930,
@@ -50,6 +66,8 @@
      1086
     ]
    },
+   "id": "dome",
+   "text": "The shrine's dome is a landmark and is not in my drawing: a circle round 1024,992 with radius 94, with ribs as on the game map. My ring, the four short spokes and the entrance at 1024,1081 end on that circle; without the dome they stand open.",
    "for": [
     "decorator",
     "reviewer"
@@ -59,8 +77,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tower-north",
-   "text": "This teleport tower, an egg-shaped head with a neck, is a landmark and is not in my drawing; I drew only its landing, the floor people walk. Outline from the picture, px: 1024,450 1044,457 1057,471 1063,486 1065,503 1064,519 1059,532 1050,543 1043,560 1041,580 1039,592 1036,609 1012,609 1009,592 1007,580 1005,560 998,543 989,532 984,519 983,503 985,486 991,471 1004,457. The landing must stay visible on top of the neck.",
    "applies_to": {
     "box": [
      983,
@@ -69,6 +85,8 @@
      609
     ]
    },
+   "id": "tower-north",
+   "text": "This teleport tower, an egg-shaped head with a neck, is a landmark and is not in my drawing; I drew only its landing, the floor people walk. Outline from the picture, px: 1024,450 1044,457 1057,471 1063,486 1065,503 1064,519 1059,532 1050,543 1043,560 1041,580 1039,592 1036,609 1012,609 1009,592 1007,580 1005,560 998,543 989,532 984,519 983,503 985,486 991,471 1004,457. The landing must stay visible on top of the neck.",
    "for": [
     "decorator",
     "reviewer"
@@ -78,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tower-north-east",
-   "text": "This teleport tower, an egg-shaped head with a neck, is a landmark and is not in my drawing; I drew only its landing, the floor people walk. Outline from the picture, px: 1539,824 1539,845 1529,862 1517,872 1501,880 1486,884 1472,883 1459,878 1440,876 1421,881 1409,882 1392,885 1384,862 1399,854 1410,848 1429,840 1443,828 1450,816 1461,808 1476,802 1493,798 1509,799 1526,807. The landing must stay visible on top of the neck.",
    "applies_to": {
     "box": [
      1384,
@@ -88,6 +104,8 @@
      885
     ]
    },
+   "id": "tower-north-east",
+   "text": "This teleport tower, an egg-shaped head with a neck, is a landmark and is not in my drawing; I drew only its landing, the floor people walk. Outline from the picture, px: 1539,824 1539,845 1529,862 1517,872 1501,880 1486,884 1472,883 1459,878 1440,876 1421,881 1409,882 1392,885 1384,862 1399,854 1410,848 1429,840 1443,828 1450,816 1461,808 1476,802 1493,798 1509,799 1526,807. The landing must stay visible on top of the neck.",
    "for": [
     "decorator",
     "reviewer"
@@ -97,8 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tower-south-east",
-   "text": "This teleport tower, an egg-shaped head with a neck, is a landmark and is not in my drawing; I drew only its landing, the floor people walk. Outline from the picture, px: 1342,1430 1322,1436 1303,1432 1290,1424 1278,1411 1269,1397 1266,1384 1267,1370 1262,1352 1252,1335 1247,1324 1239,1308 1259,1294 1271,1306 1280,1315 1293,1330 1309,1339 1322,1343 1334,1350 1344,1363 1353,1378 1357,1393 1354,1412. The landing must stay visible on top of the neck.",
    "applies_to": {
     "box": [
      1239,
@@ -107,6 +123,8 @@
      1436
     ]
    },
+   "id": "tower-south-east",
+   "text": "This teleport tower, an egg-shaped head with a neck, is a landmark and is not in my drawing; I drew only its landing, the floor people walk. Outline from the picture, px: 1342,1430 1322,1436 1303,1432 1290,1424 1278,1411 1269,1397 1266,1384 1267,1370 1262,1352 1252,1335 1247,1324 1239,1308 1259,1294 1271,1306 1280,1315 1293,1330 1309,1339 1322,1343 1334,1350 1344,1363 1353,1378 1357,1393 1354,1412. The landing must stay visible on top of the neck.",
    "for": [
     "decorator",
     "reviewer"
@@ -116,8 +134,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tower-south-west",
-   "text": "This teleport tower, an egg-shaped head with a neck, is a landmark and is not in my drawing; I drew only its landing, the floor people walk. Outline from the picture, px: 706,1430 694,1412 691,1393 695,1378 704,1363 714,1350 726,1343 739,1339 755,1330 768,1315 777,1306 789,1294 809,1308 801,1324 796,1335 786,1352 781,1370 782,1384 779,1397 770,1411 758,1424 745,1432 726,1436. The landing must stay visible on top of the neck.",
    "applies_to": {
     "box": [
      691,
@@ -126,6 +142,8 @@
      1436
     ]
    },
+   "id": "tower-south-west",
+   "text": "This teleport tower, an egg-shaped head with a neck, is a landmark and is not in my drawing; I drew only its landing, the floor people walk. Outline from the picture, px: 706,1430 694,1412 691,1393 695,1378 704,1363 714,1350 726,1343 739,1339 755,1330 768,1315 777,1306 789,1294 809,1308 801,1324 796,1335 786,1352 781,1370 782,1384 779,1397 770,1411 758,1424 745,1432 726,1436. The landing must stay visible on top of the neck.",
    "for": [
     "decorator",
     "reviewer"
@@ -135,8 +153,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tower-north-west",
-   "text": "This teleport tower, an egg-shaped head with a neck, is a landmark and is not in my drawing; I drew only its landing, the floor people walk. Outline from the picture, px: 509,824 522,807 539,799 555,798 572,802 587,808 598,816 605,828 619,840 638,848 649,854 664,862 656,885 639,882 627,881 608,876 589,878 576,883 562,884 547,880 531,872 519,862 509,845. The landing must stay visible on top of the neck.",
    "applies_to": {
     "box": [
      509,
@@ -145,6 +161,8 @@
      885
     ]
    },
+   "id": "tower-north-west",
+   "text": "This teleport tower, an egg-shaped head with a neck, is a landmark and is not in my drawing; I drew only its landing, the floor people walk. Outline from the picture, px: 509,824 522,807 539,799 555,798 572,802 587,808 598,816 605,828 619,840 638,848 649,854 664,862 656,885 639,882 627,881 608,876 589,878 576,883 562,884 547,880 531,872 519,862 509,845. The landing must stay visible on top of the neck.",
    "for": [
     "decorator",
     "reviewer"
@@ -154,8 +172,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall",
-   "text": "The building of the Hall of the Gods, south of its landing, is a landmark and is not in my drawing. Outline from the picture, px: 1000,1503 1008,1500 1040,1500 1048,1503 1049,1538 1055,1551 1056,1600 1055,1616 1050,1628 1040,1633 1008,1633 998,1628 993,1616 992,1600 993,1551 999,1538.",
    "applies_to": {
     "box": [
      992,
@@ -164,6 +180,8 @@
      1633
     ]
    },
+   "id": "hall",
+   "text": "The building of the Hall of the Gods, south of its landing, is a landmark and is not in my drawing. Outline from the picture, px: 1000,1503 1008,1500 1040,1500 1048,1503 1049,1538 1055,1551 1056,1600 1055,1616 1050,1628 1040,1633 1008,1633 998,1628 993,1616 992,1600 993,1551 999,1538.",
    "for": [
     "decorator",
     "reviewer"
@@ -173,8 +191,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "basins",
-   "text": "The dark basins in the courts are drawn as pits: nobody walks in them, and the game map shows filled shapes, not water. The data flags them as water. Add no water there unless the reviewer decides otherwise.",
    "applies_to": {
     "box": [
      656,
@@ -183,17 +199,17 @@
      1351
     ]
    },
+   "id": "basins",
+   "text": "All 60 basins are ponds, not pits (remark hollows-with-water, W-12): the floor data has deep water at the bottom of each. Decorator: fill each one with the pond colour, rm-f-pond (S-03), right up to its line, in the shape of these closed lines: wall-8 to wall-13, wall-32 to wall-37, wall-80 to wall-85, wall-104 to wall-109, wall-152 to wall-157, wall-176 to wall-181, wall-227 to wall-232, wall-251 to wall-256, wall-348, wall-349, wall-362, wall-363, wall-390 to wall-393, wall-414 to wall-417. Until then they show the bare paper colour; no floor lies in them. The lines are the edges and stay as they are; the footbridges between the basins are floor and stay clear of the water. This takes back what this entry said before (pits, add no water) and goes before the surveyor's black-pits, which says the game map shows no water there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "widened",
-   "text": "Footbridges, the basins' crossings and the thin necks of the outer islands are 1 to 3 px wider than in the data, so that floor shows between their two lines.",
    "applies_to": {
     "box": [
      561,
@@ -202,6 +218,8 @@
      1387
     ]
    },
+   "id": "widened",
+   "text": "Footbridges, the basins' crossings and the thin necks of the outer islands are 1 to 3 px wider than in the data, so that floor shows between their two lines.",
    "for": [
     "decorator",
     "reviewer"
@@ -211,8 +229,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "broken-walkway",
-   "text": "The outer walkway of the north-west group is broken on both sides of the middle island, as in the data; the game map draws it whole. The other three groups have it whole.",
    "applies_to": {
     "box": [
      776,
@@ -221,6 +237,8 @@
      746
     ]
    },
+   "id": "broken-walkway",
+   "text": "The outer walkway of the north-west group is broken on both sides of the middle island, as in the data; the game map draws it whole. The other three groups have it whole.",
    "for": [
     "decorator",
     "reviewer"
@@ -230,8 +248,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "teleporters",
-   "text": "Doors _3m2 to _3mb are pincerstones in open courts, not doors in walls, so no wall is opened for them. The courts are street, with no room outline.",
    "applies_to": {
     "box": [
      733,
@@ -240,6 +256,8 @@
      1290
     ]
    },
+   "id": "teleporters",
+   "text": "Doors _3m2 to _3mb are pincerstones in open courts, not doors in walls, so no wall is opened for them. The courts are street, with no room outline.",
    "for": [
     "decorator",
     "reviewer"
@@ -249,8 +267,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ring",
-   "text": "Nobody walks on the ring, the short spokes, the long pipes to the ring or the two pipes in the south. The game map draws them, so they are there with paler lines (F-03).",
    "applies_to": {
     "box": [
      830,
@@ -259,7 +275,9 @@
      1284
     ]
    },
+   "id": "ring",
    "meant": true,
+   "text": "Nobody walks on the ring, the short spokes, the long pipes to the ring or the two pipes in the south. The game map draws them, so they are there with paler lines (F-03).",
    "for": [
     "decorator",
     "reviewer"
@@ -269,8 +287,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "floating",
-   "text": "All islands float; people cross by teleporter. Exits in different groups are therefore not joined by floor.",
    "applies_to": {
     "box": [
      549,
@@ -279,7 +295,9 @@
      1534
     ]
    },
+   "id": "floating",
    "meant": true,
+   "text": "All islands float; people cross by teleporter. Exits in different groups are therefore not joined by floor.",
    "for": [
     "decorator",
     "reviewer"
@@ -289,8 +307,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "under-terraces",
-   "text": "Short faint lines behind openings in the terrace walls are ways under the terrace to the exits: at 1371,1004 and its seven copies, at 1100,1108 and 948,1108, and at 1097,1339 and 951,1339. Set each exit's arrow at such an opening.",
    "applies_to": {
     "box": [
      677,
@@ -299,6 +315,8 @@
      1339
     ]
    },
+   "id": "under-terraces",
+   "text": "Short faint lines behind openings in the terrace walls are ways under the terrace to the exits: at 1371,1004 and its seven copies, at 1100,1108 and 948,1108, and at 1097,1339 and 951,1339. Set each exit's arrow at such an opening.",
    "for": [
     "decorator",
     "reviewer"
@@ -319,8 +337,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-porch",
-   "text": "The canopy over the way into the shrine, the fins beside the forecourt and the slabs at the great bridge's gates are left out: free-standing ornaments, not walls people walk round.",
    "applies_to": {
     "box": [
      1006,
@@ -329,6 +345,8 @@
      1303
     ]
    },
+   "id": "no-porch",
+   "text": "The canopy over the way into the shrine, the fins beside the forecourt and the slabs at the great bridge's gates are left out: free-standing ornaments, not walls people walk round.",
    "for": [
     "decorator",
     "reviewer"
@@ -367,6 +385,22 @@
    },
    "outputs": {
     "drawing.svg": "e448fdd4e7aa6de52d025f350b0952a8f357e123"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6ca7faeb7329c45ca8dc1559fcbd771869c9aefa",
+    "edges.geojson": "0cda1797cbc7fffb609d7d0463d33941e9f9bfe1",
+    "features.geojson": "3edc0d60b2cc1f9b1bdb5bd66d11675e7982d492",
+    "frame.json": "5802e1bbb719fcfb1b05b66fdf2680b55ff7a214",
+    "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+    "walkable.geojson": "3417844f10342eee2587176bd56aedaf5dd2ca9f"
+   },
+   "outputs": {
+    "drawing.svg": "5ebf4d6b200b10bebceae0af1d2236e40d1ba936"
    }
   }
  ]

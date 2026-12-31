@@ -1,0 +1,170 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (cave 0.983; all floor 0.983); marked not floor, in none of these shares: 255.2 m.u.² of reached floor: cave.ops[1] 255.2 (the tops of the three closed stone domes, 4 to 5 yalms high with no way up and no opening; the domes themselves stay in the picture); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "68796aea156941aa89c5fe01ffd624b1b66a7422",
+    "frame.json": "a76e05ca54d605186caac3ded5f9362685b1b2df",
+    "walkable.geojson": "fec9dfbdb2353898366406466589f0176847626f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cave-wall-lines-missing",
+   "text": "The wall lines hold only the built walls at the Toraimarai Canal exit, the three domes and a few short strokes. Most of the natural rock wall round the cave and along both tunnels has no line. No tracing setting tried repaired it, so the defaults stand. Draw the rock wall by hand along the edge of the floor in the texture and height maps; both show it whole.",
+   "applies_to": {
+    "box": [
+     160,
+     98,
+     304,
+     416
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-domes",
+   "text": "Three closed stone domes with a short, low arm stand on the cave floor, 4 to 5 yalms high; no opening was seen in the 3D view. People walk round them. They are kept in the picture and their tops are marked as not floor: the brief's pieces P6, P7 and P8 are these tops, no bridges, so draw no bars and no dashed walls there. The floor data runs on under them, about 76 square map units each, and that floor is hidden on purpose. The other two are at (191, 294, 205, 308) and (259, 294, 273, 308).",
+   "applies_to": {
+    "box": [
+     227,
+     222,
+     237,
+     240
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-ledge",
+   "text": "A rock ledge crosses the north tunnel from wall to wall at about y 188. The tunnel floor north of it is about 2.5 yalms lower (-14.6 against -12.1) in the middle; no ramp was seen. The wall lines have only a short stroke here.",
+   "applies_to": {
+    "box": [
+     216,
+     185,
+     246,
+     191
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "terrace-ledges",
+   "text": "On both sides of the pond a rock ledge about 2.5 to 3 yalms high runs from the cave wall to the water at about y 260: the north part of the cave stands over the south part there. The brief lists only the west one (F-8); the east one, box (276, 258, 288, 262), is the same. With the ledge in the north tunnel they close off the north part, which the data calls out of reach (G-7). People could drop from it to either side; no way up was found.",
+   "applies_to": {
+    "box": [
+     177,
+     258,
+     196,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-hole",
+   "text": "The pond's bed goes down in steps to a deep black hole in its middle, about -36 yalms, which the texture map shows as black. The data has water over all of it: it is pond, no floor. Wall lines inside the pond are steps of its bed, not walls.",
+   "applies_to": {
+    "box": [
+     189,
+     245,
+     275,
+     295
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ceiling-spout",
+   "text": "The ceiling cut removes a carved stone spout (mesh kyuin) that hangs from the ceiling over the pond, box (222, 258, 242, 274). It hides no floor, but hangs far above the cut and would cover the pond's middle. It may be what the map is named after, so it could be a landmark.",
+   "applies_to": {
+    "box": [
+     222,
+     258,
+     242,
+     274
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "The south tunnel ends open and square at x 259, y 398 to 414, where the geometry stops. The brief lists no exit or passage there. The built corridor at the Toraimarai Canal exit turns north and also stops open, at y 98; the exit itself is at its west doorway, about (330, 126).",
+   "applies_to": {
+    "box": [
+     250,
+     397,
+     260,
+     415
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "68796aea156941aa89c5fe01ffd624b1b66a7422",
+    "frame.json": "a76e05ca54d605186caac3ded5f9362685b1b2df",
+    "walkable.geojson": "fec9dfbdb2353898366406466589f0176847626f"
+   },
+   "outputs": {
+    "trim.json": "679d901d0c73bed14dcf9f86bd3a2df00643d8a2"
+   }
+  }
+ ]
+}

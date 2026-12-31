@@ -1,0 +1,114 @@
+{
+ "format": "remapster-findings/2",
+ "map": "163/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:59Z",
+   "reviewed": {
+    "decor.svg": "e6f99ff5f252288c404321090fc4c15727838151",
+    "drawing.svg": "20808ebc30e2e20de1b5e3542e0b86b1c51a4bf3",
+    "labels.json": "04c4c846bc1b97c786e18bce63c5ca68edae156c",
+    "map.svg": "db4d77b36e1ae50e9dee19dac00305df8370e27a"
+   },
+   "coverage": {
+    "F-4": "wall-2 follows the foot of the rock bank round the antechamber, no gap",
+    "G-4": "wall-2 meets wall-t9beab without a gap; the corner by the door is the rock pile and logs, left out as props",
+    "F-5": "west side of the antechamber closed along the rock foot; the low mound at c3 is walkable and rightly has no line",
+    "G-5": "the way to door _4j1 is open, the rock piles beside it are wall; the floor is clean",
+    "H-4": "wall-3 runs along the rock foot and joins wall-t9beab at the rock pile; the drops listed at 964,552 and 986,554 are props behind the piles, outside the drawn wall",
+    "I-4": "wall-3 on the foot of the bank, clean",
+    "H-5": "door _4j1 stays open, 42 px between the rock piles as in the heights; the doors tool calls it wall through only because its box is wider than the way. The drop at 958,654 is in the props outside the wall",
+    "I-5": "both corridor walls follow the rock foot, the way is open",
+    "J-5": "the corridor opens into the chamber without a line across; wall-3 matches the rock edge",
+    "K-5": "wall-14 and wall-t5d23b outline two free pillars, paper inside, at the foot in the heights; way behind them open",
+    "J-6": "wall-9 and wall-8 meet at the corner; pillar wall-13 closed, floor on all its sides",
+    "K-6": "even open floor of the chamber, nothing missing",
+    "L-5": "wall-4 lies on the bank a little inside the texture's edge, where the slope gets steep; clean",
+    "L-6": "pillar wall-12 closed; the way between it and wall-4 stays open as in the heights",
+    "F-6": "both wall lines on the rock foot; the hanging cloth and its pole are rightly left out",
+    "G-6": "wall-10 matches the heights, joins wall-t4f54e at the corner",
+    "F-7": "the way climbs as a smooth slope without a step, plain floor is right; the barrier along its east side has wall-t68ef7",
+    "G-7": "wall-t9ed4c turns in along the foot of the bank that rises about 3 yalms, so the jog is real",
+    "J-7": "pillar wall-15 closed; wall-8 follows the steep foot of the bank and leaves the way round open",
+    "K-7": "pillars wall-t0ba2f and wall-17 closed, paper inside, places as in the heights",
+    "E-7": "wall-1 and wall-tfb4b1 meet, both on the rock foot",
+    "E-8": "the tunnel climbs smoothly, no step in the heights, so no line across; wall-11 clean",
+    "F-8": "wall-11 goes round the bank at b1 to c1, which stands about 4 yalms over the floor; right to leave it outside",
+    "K-8": "wall-8 closes the south rim of the chamber along the rock foot",
+    "L-7": "pillar wall-16 closed; the mouth of the south-east corridor is open, wall-4 and wall-5 meet",
+    "L-8": "wall-7 and wall-8 meet at the corner, corridor open and flat",
+    "D-8": "the way past exit z4j0 stays open and fades out with solid sides as in a cave (E-02); the arrow starts where the floor has faded; the drops at 530,994 and 448,1068 are the bank outside the wall and past the cut",
+    "D-9": "only the faded end of the way past the exit; the tunnel farther south is behind the zone line and rightly left out",
+    "M-8": "wall-5 on the rock foot, corridor open",
+    "L-9": "wall-6 closes the corridor where the ground ends, right by E-01, but as a straight line with square corners (low finding); wall-7 clean",
+    "M-9": "wall-5 and wall-6 meet; no exit or floor in the data behind the end. The straight end is the low finding of L-9"
+   },
+   "summary": "The map is clear and true to the data: one way leads from the exit through the antechamber and the open door to the chamber with its eight pillars. Walls join, no way is shut by mistake and the exit has its name and arrow. Two low points are left: the second line of the title, and the ruler-straight end of the south-east corridor."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-2",
+   "box": [
+    835,
+    190,
+    1215,
+    235
+   ],
+   "ids": [
+    "title.line"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The title's second line says Map #1 - West Entrance",
+   "text": "The line under the title reads 'Map #1 - West Entrance'. The brief knows one map of this zone (the game's map 0, 'Remapster map none'), and no file given to me has the name West Entrance. A number and an entrance make a player look for a second map, and the map shows the whole way from the exit to the chamber, not only an entrance. I cannot see zone.json, so please check there whether the line is meant. If the zone has only this map, the title needs no second line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "L-9/d3",
+   "box": [
+    1553,
+    1176,
+    1648,
+    1192
+   ],
+   "ids": [
+    "wall-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-6 ends the rock corridor with a straight line",
+   "text": "wall-6 closes the south-east corridor in the right place, but as one straight stroke of 95 px with two square corners. Ground and sides are rock there, so by W-01 the line is uneven, and the style guide's picture for E-01 shows such an end uneven too. As it is, it looks like a built wall or a cut-off picture. Right would be one or two points between the ends, a few px off the straight line and inside the floor's edge at y 1184, with floor-1 following the same points. The way stays closed. Also in: M-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

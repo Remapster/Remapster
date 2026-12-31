@@ -1,0 +1,164 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (cave 0.998; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8053c31a1755f1d09ebc1e5cdd184cf8e0b09681",
+    "frame.json": "b3805d72f2464a149a3422c856876060eef36995",
+    "walkable.geojson": "6b63e668404b733409a2d73bae2c282f16011106"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pit-h5",
+   "text": "The black patch at the north end is no gap in the picture: it is the floor of a pit at 110 to 111 yalm, about 6 yalm under the tunnel floor beside it (117). It is a drop, and no way back up was found. The drop runs along the south and east rim of the black patch; the wall lines have no line there, so it must be drawn. Shelves of ice at 119 to 121 yalm stand west and east of the pit.",
+   "applies_to": {
+    "box": [
+     253,
+     134,
+     282,
+     160
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-east-of-pit",
+   "text": "The ice wall leans over the outer edge of the shelf east of the pit and hides a strip of it (about 22 square map units with the smaller spots round the pit, nearly all the floor the trim still hides). The shelf reaches a little further out under the pale wall than the picture shows.",
+   "applies_to": {
+    "box": [
+     272,
+     137,
+     282,
+     153
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lines-missing-in-bends",
+   "text": "The wall lines have long gaps on both sides of the four bends of the tunnels, at about (365,150), (360,245), (260,345) and (155,365) in map units. The rock runs on there without an opening: follow the rim in the texture and height maps. All 15 lines come from the tracer for built walls and carry its class, though all of this cave is natural rock and ice. No tracing setting for natural lines changed anything.",
+   "applies_to": {
+    "box": [
+     142,
+     134,
+     418,
+     408
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-shelves",
+   "text": "Rock shelves along the tunnel walls lie 2.2 to 2.6 yalm over the floor beside them, at about (374,214), (270,188), (252,212), (271,318), (192,348) and (398,140) in map units. The floor data counts their tops as floor, but the step is too high to walk up. The wall lines run along their inner edge, which is where people are stopped.",
+   "applies_to": {
+    "box": [
+     185,
+     134,
+     400,
+     352
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "passage-m5",
+   "text": "The tunnel goes on east to map 6/0 at the straight edge at x 417 (134.5 yalm). The wall line across it, at x 422 from y 136 to 158, is only the edge of the data: leave the way open.",
+   "applies_to": {
+    "box": [
+     412,
+     134,
+     423,
+     160
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-f11",
+   "text": "The exit to Uleguerand Range, z06a, lies in the middle of the tunnel at (201,355) in map units, not at its end. The tunnel goes on west and south past it for about 90 map units and stops at y 407, with nothing behind. The trim shows all of it, as the floor data has it. Whether people ever walk that last part is not known from here.",
+   "applies_to": {
+    "box": [
+     142,
+     340,
+     212,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "There is no game map of this map. The trim removes only the rock roof of the tunnels, with the icicles under it and the lid over the crossing at H-8. No floor lies on any of them.",
+   "applies_to": {
+    "box": [
+     142,
+     134,
+     418,
+     408
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8053c31a1755f1d09ebc1e5cdd184cf8e0b09681",
+    "frame.json": "b3805d72f2464a149a3422c856876060eef36995",
+    "walkable.geojson": "6b63e668404b733409a2d73bae2c282f16011106"
+   },
+   "outputs": {
+    "trim.json": "52eaa041ee20e0d8cfb3f0ce223bcebe6c8f4e46"
+   }
+  }
+ ]
+}

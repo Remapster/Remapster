@@ -1,0 +1,42 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the whole walked floor of the mountain, the north field and the south field with its way east",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "0:5, the gorge walls and the cliff south of the field: they lean over the way and hide a seventh of the floor"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "eka1_ba01",
+      "eka1_ba02",
+      "eka1_ba03",
+      "eka1_ba04",
+      "eka1_ba05",
+      "eka1_ba06",
+      "eka1_ba07",
+      "eka1_ba08",
+      "eka1_ba09",
+      "eka1_ro00",
+      "eka1_ro03e",
+      "eka1_ro03f",
+      "eka1_ro03g",
+      "eka1_ro04"
+     ],
+     "why": "the far cliffs and the ice islands round the field: they lie over no walked floor"
+    }
+   ]
+  }
+ ]
+}

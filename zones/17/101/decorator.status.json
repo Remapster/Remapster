@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f08fd68044620467d226ad72b016255b6633a6d0",
+    "edges.geojson": "88b9cb8bb3b370b3344308bb4faa4982cf4e30f8",
+    "features.geojson": "2ff08d7ead9f3e5b5025e2d5c18dad976a6e2d5f",
+    "frame.json": "e988bbcdc1c676d446cca9cec58ca8e34bfa67cb",
+    "trim.json": "8617f8cc0d34b007e286714d9b1bf9eacac98fdb",
+    "walkable.geojson": "3b8535aa275b199cf7f60ea8ee299746c103db80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-piers",
+   "text": "Eight large piers stand against the rim, two at the outer end of each platform. Their inner part, about 26 by 12 px, lies over the drawn floor and nobody can walk there. They are drawn as landmarks with paper inside, open towards the rim, which closes them. The rim itself needs no change.",
+   "applies_to": {
+    "box": [
+     664,
+     536,
+     1384,
+     1256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "uneven-steps",
+   "text": "The lowest step of each platform is shifted to one side and the corners of the steps differ. This is so in the texture map and the height map, and is no slip.",
+   "applies_to": {
+    "box": [
+     819,
+     691,
+     1229,
+     1101
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-drop-arrows",
+   "text": "No red arrow at the two sides of the bridge: people drop up to 2 yalms to the south platform and the steps beside it lead back up (E-09). None at the drop the brief lists at F-6 either: it lies at the uneven corner where nobody walks, and stops.geojson has no drop there.",
+   "applies_to": {
+    "box": [
+     737,
+     538,
+     1058,
+     1254
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "The map has no labels: there is no game map, no exit, and neither the brief nor the data names a place in the arena.",
+   "applies_to": {
+    "box": [
+     664,
+     536,
+     1384,
+     1664
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f08fd68044620467d226ad72b016255b6633a6d0",
+    "edges.geojson": "88b9cb8bb3b370b3344308bb4faa4982cf4e30f8",
+    "features.geojson": "2ff08d7ead9f3e5b5025e2d5c18dad976a6e2d5f",
+    "frame.json": "e988bbcdc1c676d446cca9cec58ca8e34bfa67cb",
+    "trim.json": "8617f8cc0d34b007e286714d9b1bf9eacac98fdb",
+    "walkable.geojson": "3b8535aa275b199cf7f60ea8ee299746c103db80"
+   },
+   "outputs": {
+    "decor.svg": "0365b6290cc07aa03d34130c5e662407b5526bea",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (cave 0.998; all floor 0.998); marked not floor, in none of these shares: 30.6 m.u.² of reached floor: cave.ops[1] 30.6 (the outer side of the cave roof, about 6 yalm over the walked floor and with nothing over it (P15): it lies outside the cave, nobody gets onto it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "1dc70d8b1fb6ab5456b2273514a6b28870fc0680",
+    "frame.json": "b8d8e8717aa59faeb3272688a7c4db6b8964bce5",
+    "walkable.geojson": "6c97b671756aedc7454d70ff95b01185b1bb73ab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crevasse",
+   "text": "The black area at the north end is not a hole in the data: it is the floor of a crevasse, coloured black in the game, at -34 to -30 yalm. The ice at its rim is at about -25, so the drop there is 5 to 7 yalm. I saw no ramp back up in the pictures. Whether players can really drop in is not proven: the brief counts the floor as reached, but an unseen wall at the rim is not ruled out.",
+   "applies_to": {
+    "box": [
+     179,
+     100,
+     274,
+     150
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crevasse-lines",
+   "text": "The wall lines have only short pieces at the crevasse. Take its rim and sides from the heightmap. Small white gaps between the black floor and the ice, near (250, 123) and (260, 145), come from the cut through overhanging ice and are no openings.",
+   "applies_to": {
+    "box": [
+     179,
+     100,
+     274,
+     150
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ice-shelves",
+   "text": "Pale patches beside the crevasse at about -25 to -20 yalm, and at (255, 145), are ice shelves in its sides that the data counts as floor. Several are cut off from the main floor. The trim shows them; judge each by F-05.",
+   "applies_to": {
+    "box": [
+     228,
+     105,
+     275,
+     153
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "line-gaps",
+   "text": "The wall lines have gaps, chiefly in the bends near (300, 350), (325, 345) and (243, 380), and on the east side of the ice at (285, 135). The cave wall goes on there without an opening: close them along the floor's edge.",
+   "applies_to": {
+    "box": [
+     215,
+     125,
+     335,
+     412
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exits-inside",
+   "text": "The brief puts exits z068 and z069 at (264, 366) and (272, 366), in the middle of the cave, where the 3D view shows plain cave and no doorway. The only open mouth is the south end, at v 410, where the floor stops at the data's edge and the cave opens to the sky. Do not open a wall at the two given points; which spot the label belongs to is not settled.",
+   "applies_to": {
+    "box": [
+     215,
+     355,
+     280,
+     412
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "roof-patch",
+   "text": "P15, the level 1 piece the brief calls a bar across the floor, is the outer side of the cave roof about 6 yalm over the walked floor. It is marked as not floor and removed by the cut: draw no bridge and nothing for it on floor-L1. The cover calls it reached; the pictures and heights show no way up.",
+   "applies_to": {
+    "box": [
+     221,
+     370,
+     228,
+     379
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes the cave roof and what hangs from it (icicles, hanging ice growths). This map has no game map, so no shape drawn there is lost.",
+   "applies_to": {
+    "box": [
+     179,
+     90,
+     335,
+     412
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "1dc70d8b1fb6ab5456b2273514a6b28870fc0680",
+    "frame.json": "b8d8e8717aa59faeb3272688a7c4db6b8964bce5",
+    "walkable.geojson": "6c97b671756aedc7454d70ff95b01185b1bb73ab"
+   },
+   "outputs": {
+    "trim.json": "a41b350c3ac713a16d4ea8b3669c2f108cd28610"
+   }
+  }
+ ]
+}
