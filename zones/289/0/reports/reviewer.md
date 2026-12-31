@@ -1,10 +1,10 @@
-# Review r0, map 289/0
+# Review r1, map 289/0
 
-One new finding, medium, for the decorator: 58 of the original's 60 ponds are missing. All 23 closed ways are right.
+F002 is fixed: the 58 missing ponds are back. No new finding, and none is open. All 23 closed ways are right.
 
-## The ponds
+## The ponds (F002)
 
-The original has green water in the basins of the islands and forecourts. Here only the two small ponds at H-9 are drawn. The brief lists deep water in the same basins of this zone, and no listed change of the game takes it away. The decorator's handoff `decor-as-original` (2026-12-28) says the decor is the original's, unchanged; for the water that no longer holds.
+Review r0 found only two of the original's 60 ponds. All 60 are drawn now. Compared by id with original.svg, every shape is the same, point for point, though the decorator made them from the basin walls. The two long rings at the south edge stay dry, as in the original and in the data.
 
 ## F001, the floor's tone
 
@@ -16,7 +16,7 @@ This map has no exits on foot. People get from island to island by portals, whic
 
 - South landing (H-11): the confluence has the name Misareaux Coast under it, clear of lines.
 - South front (H-11) by the great bridge (H-10) to the shrine's door (H-8): open to the door, which is shut by wall-344.
-- South front to the forecourts (G-9, I-9): open; the ways beside their stairs are closed. The long basins at H-9 look like gaps in the floor without their water.
+- South front to the forecourts (G-9, I-9): open; the ways beside their stairs are closed. The long basins at H-9 now have their water and read as ponds.
 - South front to the south terraces (G-10, I-10): open; the two covered ways are closed.
 - Along the north-east islands (I-5 to J-6): open from end to end by the outer walkway; the way to the spoke is closed at I-6.
 - Along the north-west islands (G-5 to F-6): the outer walkway is broken, as in the data and the original; the inner one runs through. The way to the spoke is closed at G-6.
@@ -25,7 +25,8 @@ This map has no exits on foot. People get from island to island by portals, whic
 
 ## Unsure of
 
-- Why the ponds are missing: START.md says the original's changes are in this map already, but these are not. Two of the 60 did come over. Somebody may want to look at how mg carries them.
+- Why the ponds were missing in r0: START.md says the original's changes are in this map already, but only two of the 60 ponds had come over. Somebody may want to look at how mg carries them.
+- The ponds are greyer here than on the original, as all colours of this zone are, so they stand out less.
 - The game map shows the basins as filled shapes, not clearly as water. I went by the data, W-12 and the approved original.
 - The four spokes stay behind closed ways. E-11 leaves out what lies behind a closing, but this zone's game map draws them and the original has them as unreached parts, so I accept it.
 - I did not look at the alcoves or doors in 3D this time; earlier reviews saw five of the eight alcoves and the shrine door. Their walls are drawn shut in the pictures of this review.

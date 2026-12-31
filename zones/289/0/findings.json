@@ -91,6 +91,72 @@
     "whole": "Same islands, ring, spokes, towers and hall as the original and the game map. No exit signs or list are left. Misareaux Coast stands under the south landing, 36 px from the confluence it names, clear of lines. The one difference without a reason is the water: 58 of the original's 60 ponds are missing."
    },
    "summary": "All 23 ways of the original whose exits are gone here end at a wall, with no floor, arrow or name left behind them, and the walls and landmarks agree with the original and the game map. The one fault is the water: the original now has 60 ponds in the basins of the islands, this zone's data has the same water, and only two of them are drawn here."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T22:53Z",
+   "reviewed": {
+    "decor.svg": "2279f79e2e2e50ca89d2de19d6f573d737e98c02",
+    "drawing.svg": "f49a943c90306c988147e50c117e03bb9b3eefe5",
+    "labels.json": "5a5879263e4ea706efbe7fbf6ec86c33b83fcb2a",
+    "map.svg": "75f9e1f9384af2ca7a37f24f53d9bbee2be31eb8"
+   },
+   "coverage": {
+    "H-4": "north tower as before; wall-307 shuts the landing at its foot",
+    "G-5": "six ponds fill their basins to the walls; floor, alcove and stairs as before",
+    "H-5": "tower landing and the ends of both terraces clean; no basin of its own",
+    "I-4": "west end of the outer island, closed outline, unchanged",
+    "J-4": "north edge of the outer island, unchanged",
+    "I-5": "six ponds fill their basins to the walls; walkway and alcove as before",
+    "J-5": "outer island with its ledge wall-299 and the middle court, unchanged",
+    "E-6": "corner of pond-north-west-6 fills its basin; outer island and tower line unchanged",
+    "F-6": "six ponds fill their basins to the walls; the broken outer walkway is as in the data",
+    "E-7": "tower landing shut by wall-319; ponds 11 and 12 of the west island begin at the south edge, inside their walls",
+    "F-7": "courts, plinths and stairs unchanged, clean",
+    "G-6": "wall-206 shuts the way before the pale spoke; no basin here, unchanged",
+    "H-6": "ring's north knob, pale as in the original",
+    "G-7": "ring and inner spoke, pale as in the original",
+    "H-7": "ring and the dome's north half, unchanged",
+    "I-6": "wall-139 shuts the way before the pale spoke; no basin here, unchanged",
+    "J-6": "six ponds fill their basins to the walls; walkways, alcove and stairs as before",
+    "I-7": "ring and inner spoke, pale as in the original",
+    "J-7": "courts and stairs unchanged, clean",
+    "K-6": "corner of pond-north-east-12 fills its basin; tower line unchanged",
+    "K-7": "tower landing shut by wall-310; ponds 1, 5 and 6 of the east island begin at the south edge, inside their walls",
+    "E-8": "ponds of the west island fill their basins at the east edge; alcove shut by wall-766, terrace and walkway as before",
+    "D-9": "north end of the outer island, unchanged",
+    "E-9": "outer island with its ledge wall-305 and the middle court, unchanged; the court's tone is settled in F001",
+    "F-8": "ponds 9 and 10 fill their basins at the west edge; wall-286 shuts the way before the pale spoke",
+    "G-8": "ring's south-west end and inner spoke, pale as in the original",
+    "F-9": "ponds 1 to 5 of the west island fill their basins to the walls; alcove shut by wall-742, stairs clear",
+    "G-9": "forecourt unchanged; wall-364 closes the way beside the stairs",
+    "H-8": "dome unchanged; wall-344 shuts the shrine door",
+    "I-8": "ring's south-east end and inner spoke, pale as in the original",
+    "H-9": "the two long ponds are back beside pond-room-526-2 and -4, all four fill their basins; the way to the bridge stays open",
+    "I-9": "forecourt unchanged; wall-350 closes the way beside the stairs",
+    "J-8": "wall-68 shuts the way before the pale spoke; courts and stairs unchanged",
+    "K-8": "ponds 1 to 6 of the east island fill their basins; alcove shut by wall-523, walkway as before",
+    "J-9": "ponds 7 to 11 fill their basins to the walls; alcove shut by wall-547, stairs clear",
+    "K-9": "middle court and walkway unchanged; the court's tone is settled in F001",
+    "L-8": "outer island and the start of its ledge wall-296, unchanged",
+    "L-9": "south end of the outer island, unchanged",
+    "E-10": "south end of the outer island, unchanged",
+    "F-10": "pond-west-6 and the ends of 1 and 5 fill their basins; tower landing unchanged",
+    "F-11": "tower landing shut by wall-316, nothing behind it",
+    "G-10": "ponds 5 to 7 of the south group fill their basins; covered way shut by wall-421, stairs clear",
+    "H-10": "great bridge and the two stairs unchanged, open to the south front",
+    "G-11": "pond-south-8 fills its small basin; south edge unchanged",
+    "H-11": "Misareaux Coast stands clear of lines under the confluence; the two long rings are dry, as in the original and the data",
+    "I-10": "ponds 1 to 3 of the south group fill their basins; covered way shut by wall-397, stairs clear",
+    "J-10": "pond-east-12 and the ends of 7 and 11 fill their basins; tower landing unchanged",
+    "I-11": "pond-south-4 fills its small basin; the end of the name is clear of lines",
+    "J-11": "tower landing shut by wall-313, nothing behind it",
+    "H-12": "Hall of the Gods landing shut by wall-322, unchanged",
+    "E-5": "west part of the outer island, closed outline, unchanged",
+    "F-5": "outer island with its ledge wall-302 and the middle court, unchanged; no basin here"
+   },
+   "summary": "The 58 ponds are back: all 60 are drawn, with the shapes and ids of the original, and each fills its basin to the walls. Nothing else in the drawing changed, all 23 closed ways still end at a wall, and no finding is open."
   }
  ],
  "findings": [
@@ -213,7 +279,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "58 of the 60 ponds of the original are missing",
@@ -292,6 +358,13 @@
       "pond-south-7",
       "pond-south-8"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 60 ponds are in map.svg. Compared by id with original.svg, every shape is the same, point for point, so the numbers agree too. In the pictures each fills its basin up to the wall and covers no floor. The two long rings at the south edge stay dry, as in the original."
     }
    ]
   }
