@@ -230,6 +230,55 @@
     "decorator:drop-arrow-f6": "followed: drop-islet-west crosses ledge-38 at (728,734), points west, size 0.5; drop-islet stayed"
    },
    "summary": "The changes of this run are all on the map: bushes in place of the trees, the new ledge on Tandjana Islet with its red arrow, and paler coasts on the two bare islets. The ways, exits and names read well. The islet's exit to Mamook works one way by the data and has no red arrow, and one bush runs into a mountain."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T08:56Z",
+   "reviewed": {
+    "decor.svg": "e469613e766fa9e499a3768d2c6e7a4d896185f1",
+    "drawing.svg": "cc6e44a7d080bf8d7da6d9f87df4bb4b06d0a35f",
+    "labels.json": "03dc13da3caccccc750dd1f1eb1c4bf87a3b00a4",
+    "map.svg": "9579d4f84fc92347e949a28ed19c97f4d0ec6294"
+   },
+   "coverage": {
+    "F-6": "both ledges and their red arrows unchanged; bushes shifted, clear of the walls",
+    "G-6": "one-way-mamook crosses the tunnel mouth and points east into it, readable at its small size; bushes clear of the way",
+    "F-7": "sea only, unchanged",
+    "G-7": "bush of thicket-m-1 moved, clear of the coast; brown arrow to Mamook as before",
+    "I-8": "bush of thicket-m-5 is smaller and stands clear between the arrow and mountain-1; name and tunnel as before",
+    "I-9": "bush of thicket-m-9 is larger now, stands in front of the thin foot of mountain-2 and only meets its tip, which reads well; way to Mamook clear",
+    "G-8": "coast unchanged",
+    "H-8": "bushes of thicket-m-2, m-3 and m-4 scattered anew, one or more in each, clear of coast, name and valley",
+    "G-9": "bush clump moved a little, clear of the coast",
+    "H-9": "valley unchanged and open, bush of thicket-m-8 clear of wall-26",
+    "H-10": "narrow way south and camp unchanged and open; bushes clear of the walls",
+    "I-10": "bushes of thicket-m-13 to m-16 scattered anew, near their groups and clear of each other",
+    "H-11": "dashed way open and clear of the bushes on both sides, name clear",
+    "G-10": "bush clump farther from the coast now, clean",
+    "F-11": "coast unchanged",
+    "G-11": "bushes of thicket-m-21 and m-23 near their groups, clear of the coast",
+    "F-4": "islet's north bush clear of the coast, name unchanged",
+    "F-5": "both bush clumps clear of the walls and the dashed ways, way to Halvung open",
+    "G-5": "tunnel and arrow to Alzadaal Undersea Ruins unchanged",
+    "E-4": "coast and name unchanged",
+    "D-5": "sea, pale tip of the western islet unchanged",
+    "E-5": "west bush and north bush clear of the coast",
+    "D-6": "sea even, unchanged",
+    "E-6": "bushes of thicket-i-3 and i-6 clear of coast and wall-10",
+    "H-7": "bush of thicket-m-1 larger, clear of the coast on both sides",
+    "I-7": "coast unchanged",
+    "J-7": "one bush of thicket-m-6 in place of two, clear of coast and name",
+    "K-7": "coast unchanged",
+    "L-7": "bay coast unchanged",
+    "F-12": "bushes of thicket-m-24 scattered anew, inland of the coast",
+    "F-13": "coast unchanged",
+    "G-13": "bare land, unchanged",
+    "J-12": "coast unchanged",
+    "I-13": "coast unchanged",
+    "K-12": "coast unchanged"
+   },
+   "summary": "The map is ready for the editors: no finding is left open. The islet's exit to Mamook has its red arrow, and the bush by the northern mountain stands clear of it. The bushes were scattered anew in this round and touch no wall, way or name. Only a try in the game can settle which way the islet's Mamook exit works."
   }
  ],
  "findings": [
@@ -503,7 +552,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The islet's one-way exit to Mamook has no red arrow",
@@ -525,6 +574,13 @@
      "changed": [
       "one-way-mamook"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way-mamook crosses the tunnel's mouth at about (893,784) and points east into the tunnel, as the brief's table says. It is small but readable, and the way stays legible. Not a duplicate of F002, which was about hills in place of woods. The direction itself is not proved; it is in the report for the editors."
     }
    ]
   },
@@ -544,7 +600,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "A bush runs into the northern mountain",
@@ -567,6 +623,13 @@
       "thicket-m-5",
       "thicket-m-2"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The bush of thicket-m-5 is smaller and stands between the arrow to Jade Sepulcher and mountain-1, clear of both. Not a duplicate of F002: that one was about the kind of symbol, this one about the place of a single bush."
     }
    ]
   }
