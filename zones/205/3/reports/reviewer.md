@@ -1,19 +1,37 @@
-# Review of 205/3, Ifrit's Cauldron, after the zone review
+# Review of 205/3, Ifrit's Cauldron, regeneration ticket #1055, r1
 
-All 30 cells of this review looked at. F001 is fixed. No new findings.
+r1: all 29 listed cells looked at. F002 (missing free-standing rock) and F003 (ledges that stopped short) are fixed. No new finding, none open. In r0 I looked at all 32 cells.
 
-In my first review I accepted the shelf fronts without a line. That was wrong: they are drops of 3 to 4 yalm, and W-05 asks for a ledge.
+F002 and F003 lie on F001 but are other points, so I did not mark them as duplicates.
+
+## The change asked for
+
+tunnel-drop-g7 is followed. ledge-17 crosses the tunnel from wall to wall, and the small red arrow points west across it, clear of the pit. The height map falls there from about 1.1 to -0.9.
+
+## Routes
+
+- Passage to map 15 (K-7) to the north chamber, by J-7, J-6, I-7: open. Cleared up: nothing on the way is a drop.
+- North chamber to the small chamber, by H-7, G-7: open, then the one-way drop. The arrow says which way it goes.
+- Small chamber to the south chamber, by F-8, G-8, G-9: open; people walk round the pit.
+- South chamber to the passage to map 16, by G-9, H-9: open.
+- South chamber to the south passage to map 2, by G-9, G-10, H-10: open.
+- South chamber to the south-west passage to map 2, by F-10, F-11, E-11: open.
+- Back from the south chamber to the north chamber: not possible on this map, because of the drop at G-7. The arrow shows it.
+- Round the north chamber: raised the rock near (1047, 828) in r0; wall-18 now shows it, and people can walk round it.
+- Along the shelves of both chambers: raised the short ends of ledge-7, ledge-8, ledge-9 and ledge-10 in r0; walked again in r1, they reach the ends of their drops and leave each tunnel mouth open.
 
 ## Checks
 
-- Ledges: I measured the height across every ledge. They stand on the drop. Five of the stretches left open, measured too, are slopes or, near (826, 1236), too close to the wall to show.
-- lint: 14 loose ends, all of them ledge ends that run to a point where the front eases into a slope. They are meant.
-- reach: all four passages are reached. The two closed shelves, at (965, 770) and (710, 1155), are steep along their whole front, so closed is right.
+- lint: 14 loose ends; all open ledge ends. They are meant: see the handoff shelf-ledges.
+- reach: nothing cut off but the two closed shelves, which the handoffs explain.
 - doors: `_5p4` lies about 60 yalm under this map. Nothing is missing.
-- drops: 48 beside walked floor still have no line. The tallest are the edges of the hollows in the floor. I did not look at each one singly.
+- drops: 44 beside walked floor have no line. I looked at the tallest and at the ledge ends, not at each one.
+- labels, leaders, decor-check: clean; the map has no labels.
 
 ## What I am unsure of
 
-- **Map 5.** F001 asks for ledges as on map 5. That map is not in this folder, so the zone review has to compare the two.
-- **Hollows in the floor.** The height map shows drops of 2 to 3 yalm at their edges, and they have no line. I left it so because the game map draws none and the cartographer found the walked floor there only about 1 yalm lower. As I misjudged the shelves on similar grounds, an editor or the zone review should look at this too. The largest is at (806, 1180), about 9 by 6 yalm. Compare with map 5 here as well.
-- **No red arrows.** The two closed shelves can only be dropped off. Nobody gets up there from this map, so I agree that an arrow would help no one. If map 5 has arrows at its ledges, this map should match.
+- **Correction to my last report.** It accepted the open ledge ends as slopes. Measured every 3 to 4 px, four of them were not. They are drawn on now.
+- **Hollows in the floor.** stops.geojson has unseen walls round three, near (1179, 804), (804, 1126) and (805, 1181). If people are stopped there in the game they may be pits (W-12). Nobody has tried it; the cartographer's handoff small-hollows asks the editors.
+- **The crack at (1056, 814) to (1075, 831).** It is about 3 yalm deep and 4 px wide. The game map leaves it out and stops.geojson has nothing there, so I did not raise it. An editor could try whether people can cross it.
+- **Ways up onto the shelves.** 14 shelves are open at an end, so the map suggests people can get up there. With the ledges longer, those openings are smaller. Nobody has tried them in the game; if people can only drop off, the decorator's reason for no arrows (no-arrows-shelf-ledges) needs another look.
+- **Map 5** is not in this folder, so I did not compare its ledges with these.

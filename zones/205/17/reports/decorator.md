@@ -1,15 +1,17 @@
-# Decorator, 205/17, round r0
+# Decorator, 205/17, round r1
 
-No remarks and no findings were open. The message names `decorator.feedback.json`, but the folder has no such file; I took it as no feedback.
+No findings were open and there was no feedback for me. The labels and the decor are as the last run left them; only the handoff and this report changed.
 
-## Done
+## Checked
 
-- **Exit label "Yuhtunga Jungle"**: wrapped to two lines, as the game map prints it, and set between the grid lines y 960 and 1088. At its first place a grid line ran through it. The arrow is as it was. It is the only name on the game map besides the title.
-- **Decor**: nothing added. The game map shows no water, buildings or landmarks other than the three pits, and compose fills those. The 3D views of the hall and tunnels show bare rock and no treads, so there are no stairs.
+- **The four new ledges in the east tunnel** (ledge-3 to ledge-6): they touch nothing of mine. They have no red arrow. The data lists one-way drops only at the south-east shelf, and there the height map shows a slope back up beside the ledge.
+- **The new pit in the west of the hall** (remark west-hollow-pit, round r0): compose fills it like the other three, and a pit has no arrow.
+- **Exit label "Yuhtunga Jungle"**: unchanged, clear of all lines. It stands on two lines as on the game map, a little higher, so that no grid line runs through it. It is the only name on the game map besides the title.
+- **Decor**: still nothing to draw. The game map shows no water, buildings or landmarks besides its three pits, and the slopes have no treads.
 
-`svgq.py labels`, `decor-check` and `reach` report no problems. I looked at the preview of the whole way beside the game map.
+`svgq.py labels`, `decor-check` and `reach` report no problems. I looked at the preview of the whole way again.
 
 ## Unsure
 
-- **Hollow in the west of the hall**: its two ledges drop 2 to 3 yalm. I left out the red arrows, because the brief says the ground slopes down between them. I did not test in the game whether people can walk back up there.
+- **South-east shelf in J-10**: the simulated walker finds no way back up, while the height map shows a slope people should be able to walk. I went by the height map; nobody tried it in the game.
 - **Lava cracks**: they run through floor and walls alike. The game map leaves them out, and so did I.

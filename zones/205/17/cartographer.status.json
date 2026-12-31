@@ -19,12 +19,46 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6c3f181cf4d7061325c778a9ce46732775430e93",
+    "edges.geojson": "ed4856dc86a6a86b16dbd26417dd9e23909d06d0",
+    "features.geojson": "4554b5bebd6cfbd7f62da37ff476c26de0fb21fd",
+    "frame.json": "c1d4bee9b07d53d1231325b4ffa2d8d9557deb43",
+    "trim.json": "4f5ad2f9660d3fb243d7b80e6cb6dfcf28cdedf8",
+    "walkable.geojson": "53a1ba2c6bd0ead586bd592a033a76d12912d0c6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6c3f181cf4d7061325c778a9ce46732775430e93",
+    "edges.geojson": "ed4856dc86a6a86b16dbd26417dd9e23909d06d0",
+    "features.geojson": "4554b5bebd6cfbd7f62da37ff476c26de0fb21fd",
+    "frame.json": "c1d4bee9b07d53d1231325b4ffa2d8d9557deb43",
+    "trim.json": "4f5ad2f9660d3fb243d7b80e6cb6dfcf28cdedf8",
+    "walkable.geojson": "53a1ba2c6bd0ead586bd592a033a76d12912d0c6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-ends-at-zone-line",
-   "text": "The way to Yuhtunga Jungle is drawn as on the game map: floor to just past the zone line z5p6 (386,743), then a fading piece going south to y 840. The data has a tunnel that goes on, bends west at (380,900) and ends at x 192. It lies behind the zone line, so I took it as out of reach and left it out on purpose, and with it the traced line wall-tad343. Arrow and label go below, over that empty land.",
    "applies_to": {
     "box": [
      192,
@@ -33,6 +67,8 @@
      928
     ]
    },
+   "id": "exit-ends-at-zone-line",
+   "text": "The way to Yuhtunga Jungle is drawn as on the game map: floor to just past the zone line z5p6 (386,743), then a fading piece going south to y 840. The data has a tunnel that goes on, bends west at (380,900) and ends at x 192. It lies behind the zone line, so I took it as out of reach and left it out on purpose, and with it the traced line wall-tad343. Arrow and label go below, over that empty land.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pits",
-   "text": "The three dark shapes of the game map are pits (data-pit), about 4 yalm deep, with lava cracks. The data has a flat plate at about -43 across each, which the brief says players reach; it leads nowhere, so they are pits and not holes. The rock knobs in the middle of the north and east pits are left out, as on the game map. The tongue of floor in the middle pit is open to the south-west and is walked.",
    "applies_to": {
     "box": [
      844,
@@ -52,36 +86,37 @@
      1176
     ]
    },
+   "id": "pits",
+   "text": "The three dark shapes in the middle and east of the hall of the game map are pits (data-pit), about 4 yalm deep, with lava cracks. The data has a flat plate at about -43 across each, and an unseen wall runs round each; the plate leads nowhere, so they are pits and not holes. The rock knobs in the middle of the north and east pits are left out, as on the game map. The tongue of floor in the middle pit is open to the south-west and is walked.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "west-hollow-ledges",
-   "text": "Two short ledges stand at the hollow in the west of the hall, where its rim drops 2 to 3 yalm. The game map has none. Between them, at about (806,1124), the ground slopes down: that is the way in. Keep it free.",
    "applies_to": {
     "box": [
-     762,
+     760,
      1108,
-     816,
-     1158
+     812,
+     1160
     ]
    },
+   "id": "west-hollow-pit-drawn",
+   "text": "The hollow in the west of the hall is a pit now (wall-1, data-pit), as the remark west-hollow-pit asks: nobody gets in or out. The game map shows plain floor there; the difference is meant. The two ledges and the way in at (806,1124) are gone. This replaces the earlier handoffs west-hollow-ledges and west-hollow. It needs no arrow. The pit takes the place of the hall's wall in the west: the wall ends on it at (770,1114) and (794,1142).",
    "for": [
+    "surveyor",
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "open-gates",
-   "text": "Doors _5p2 and _5p3 stand across the open tunnel with no gate in the geometry, and _5p4 is far off the floor. The tunnel runs through; svgq doors names all three, and nothing is to be cut.",
    "applies_to": {
     "box": [
      600,
@@ -90,6 +125,8 @@
      1320
     ]
    },
+   "id": "open-gates",
+   "text": "Doors _5p2 and _5p3 stand across the open tunnel with no gate in the geometry, and _5p4 is far off the floor. The tunnel runs through; svgq doors names all three, and nothing is to be cut.",
    "for": [
     "decorator",
     "reviewer"
@@ -97,6 +134,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "east-tunnel-shelves",
+   "applies_to": {
+    "box": [
+     1220,
+     1140,
+     1346,
+     1290
+    ]
+   },
+   "text": "Four ledges (ledge-3 to ledge-6) mark rock shelves in the corners of the tunnel; the shelf is on the wall's side, 1 to 3 yalm above the tunnel floor. The game map has none; they are there for W-05 (F001). Their open ends are meant: there the shelf narrows to about 10 px, or a smooth slope leads up to it at about (1290,1145) and (1270,1286). For the decorator: stops.geojson has one-way drops at the south-east shelf (ledge-6), but the slope beside it leads back up, so I see no need for a red arrow. The shelf inside ledge-3 is out of reach in the data; it stays floor.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -113,6 +169,38 @@
    },
    "outputs": {
     "drawing.svg": "dfa04603979760b052716a71cc2e93c7f37a8fe0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6c3f181cf4d7061325c778a9ce46732775430e93",
+    "edges.geojson": "ed4856dc86a6a86b16dbd26417dd9e23909d06d0",
+    "features.geojson": "4554b5bebd6cfbd7f62da37ff476c26de0fb21fd",
+    "frame.json": "c1d4bee9b07d53d1231325b4ffa2d8d9557deb43",
+    "trim.json": "4f5ad2f9660d3fb243d7b80e6cb6dfcf28cdedf8",
+    "walkable.geojson": "53a1ba2c6bd0ead586bd592a033a76d12912d0c6"
+   },
+   "outputs": {
+    "drawing.svg": "43ff8866975882ef38a8a5aca9fbe4b49beae80d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6c3f181cf4d7061325c778a9ce46732775430e93",
+    "edges.geojson": "ed4856dc86a6a86b16dbd26417dd9e23909d06d0",
+    "features.geojson": "4554b5bebd6cfbd7f62da37ff476c26de0fb21fd",
+    "frame.json": "c1d4bee9b07d53d1231325b4ffa2d8d9557deb43",
+    "trim.json": "4f5ad2f9660d3fb243d7b80e6cb6dfcf28cdedf8",
+    "walkable.geojson": "53a1ba2c6bd0ead586bd592a033a76d12912d0c6"
+   },
+   "outputs": {
+    "drawing.svg": "26a87e050ec95cb3b43eeb0d918444e6ef1c8731"
    }
   }
  ]

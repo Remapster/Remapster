@@ -33,12 +33,43 @@
     "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
     "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9c5ce826eb250ef2653e4c18e339de2bf359147f",
+    "drawing.svg": "20953bf2e44691a67e5dd3d712b30226223c43a0",
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9c5ce826eb250ef2653e4c18e339de2bf359147f",
+    "drawing.svg": "55b18d9fc7c429ae15997c4f3f7c2c000ad5a542",
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "decor-empty",
-   "text": "decor.svg and labels.json are empty on purpose. The game map draws no water, landmark, wood, building or name on this map, only the cave and two brown patches, which the cartographer drew as pits and compose fills. The brief lists no exits and no water. The four ways out are passages to other maps of the zone, so they have no label (E-04).",
    "applies_to": {
     "box": [
      640,
@@ -47,16 +78,16 @@
      1460
     ]
    },
+   "id": "decor-one-arrow",
+   "text": "decor.svg holds only the one-way arrow of tunnel-drop-g7, and labels.json is empty, both on purpose. The game map draws no water, landmark, wood, building or name on this map, only the cave and two brown patches, which the cartographer drew as pits and compose fills. The brief lists no exits and no water. The four ways out are passages to other maps of the zone, so they have no label (E-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-stairs-south-passage",
-   "text": "The brief calls the passage to 205/2 at (960, 1280) stairs. In the texture map and in 3D it is a slope of bare rock without steps, so it is plain floor (F-08).",
    "applies_to": {
     "box": [
      934,
@@ -65,6 +96,8 @@
      1322
     ]
    },
+   "id": "no-stairs-south-passage",
+   "text": "The brief calls the passage to 205/2 at (960, 1280) stairs. In the texture map and in 3D it is a slope of bare rock without steps, so it is plain floor (F-08).",
    "for": [
     "reviewer"
    ],
@@ -73,8 +106,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-lava",
-   "text": "The red cracks in the rock are part of its texture, on walls and floor alike. In 3D neither pit showed a pool of lava, and the game map draws none, so no lava is drawn.",
    "applies_to": {
     "box": [
      790,
@@ -83,6 +114,8 @@
      1000
     ]
    },
+   "id": "no-lava",
+   "text": "The red cracks in the rock are part of its texture, on walls and floor alike. In 3D neither pit showed a pool of lava, and the game map draws none, so no lava is drawn.",
    "for": [
     "reviewer"
    ],
@@ -91,8 +124,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-arrows-shelf-ledges",
-   "text": "The 16 shelf ledges drawn for F001 have no one-way arrow, on purpose. Going by the cartographer's slope measurements, 14 of the shelves are open to the chamber floor where the front eases into a slope, so people get up as well as down. The two closed ones (shelf-closed-ne, shelf-closed-sw) can only be dropped off, and no way leads up to them, so nobody comes from there. No route on this map depends on a drop, and an arrow of 112 px would cover shelves only about 10 to 20 px wide. If map 5 has arrows at its ledges, tell me and I will match it; I have not seen that map.",
    "applies_to": {
     "box": [
      680,
@@ -101,12 +132,32 @@
      1366
     ]
    },
+   "id": "no-arrows-shelf-ledges",
+   "text": "The 16 shelf ledges of F001 and F003 (ledge-1 to ledge-16) have no one-way arrow, on purpose. By the cartographer's notes, the other 14 shelves are open at an end, where the front turns into a slope or narrows towards the wall round a tunnel corner, so I take it that people get up there as well as down; neither of us tried it in the game, and I did not measure the slopes. The two closed ones (shelf-closed-ne, shelf-closed-sw) can only be dropped off, and no known way leads up to them. ledge-17 in the tunnel at G-7 is another case: it lies across the way people walk, and has its arrow (tunnel-drop-g7).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-drop-arrow",
+   "applies_to": {
+    "box": [
+     848,
+     944,
+     884,
+     970
+    ]
+   },
+   "text": "tunnel-drop-g7: the red arrow at G-7 is small on purpose (size 0.45), as the tunnel is about 17 px wide there. It crosses ledge-17 at (871, 957) and points west; its head ends about 10 px from the pit's outline. The arrow is for the drop in the tunnel, not for the pit (E-09).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -124,6 +175,24 @@
    },
    "outputs": {
     "decor.svg": "480e4c6522f192e958be5ef607bf6cfc9c335c02",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9c5ce826eb250ef2653e4c18e339de2bf359147f",
+    "drawing.svg": "20953bf2e44691a67e5dd3d712b30226223c43a0",
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   },
+   "outputs": {
+    "decor.svg": "ffbc5884df71a1245a481677d66ad460645060eb",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

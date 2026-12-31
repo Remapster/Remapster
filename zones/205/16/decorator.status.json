@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -43,12 +43,43 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the feedback of 2026-12-27 from the tries in the game is carried out by hand, at the request of Akaden"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2624fac86738a99bee56ae49f4c7e38e2fb00c02",
+    "drawing.svg": "684fa805b37021b01aa9681d54b630a25dd5e441",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2624fac86738a99bee56ae49f4c7e38e2fb00c02",
+    "drawing.svg": "1ef843d25077a623d64db241326d401d52dacaae",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-labels",
-   "text": "The label list is empty on purpose: the game map prints no name but the title, and the map has no exit to another zone.",
    "applies_to": {
     "box": [
      64,
@@ -57,6 +88,8 @@
      1984
     ]
    },
+   "id": "no-labels",
+   "text": "The label list is empty on purpose: the game map prints no name but the title, and the map has no exit to another zone.",
    "for": [
     "reviewer"
    ],
@@ -65,26 +98,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "crater-arrows",
-   "text": "Three one-way arrows in the crater, which the game map does not have (E-09): two from the ring ledge at -20 down to the crater floor, one from the mouth of the lower tunnel at -40. The drop is the same all round the ring; two arrows stand for it, where the ledge is wide enough for the tail. The arrow of the tunnel mouth runs to the southwest, so that its tail lies on the small terrace and not on the ring, and its head clear of the lava.",
-   "applies_to": {
-    "box": [
-     866,
-     870,
-     1184,
-     1182
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-pool",
-   "text": "F003: the lava in the middle of the crater is a gold shape with a brown outline, as the game map draws it. Its edge follows the drop in the height map (-72 yalm), which fits the game map's shape closely. People can walk there; the crater floor runs on under it.",
    "applies_to": {
     "box": [
      974,
@@ -93,12 +106,86 @@
      1077
     ]
    },
+   "id": "lava-pool",
+   "text": "F003: the lava in the middle of the crater is a gold shape with a brown outline, as the game map draws it. Its edge follows the drop in the height map (-72 yalm), which fits the game map's shape closely. People can walk there; the crater floor runs on under it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "crater-arrow",
+   "applies_to": {
+    "box": [
+     950,
+     870,
+     1050,
+     935
+    ]
+   },
+   "text": "Remark no-drop-ring: the ring ledge has no arrows on purpose, as nobody can drop there. The one arrow in the crater, drop.tunnel-mouth, stays: people drop from the mouth of the lower tunnel (-40) to the crater floor. It runs to the southwest, so that its tail lies on the small terrace and its head clear of the lava. The game map does not have it (E-09).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-arrow-i4",
+   "applies_to": {
+    "box": [
+     1136,
+     498,
+     1180,
+     534
+    ]
+   },
+   "text": "Remark tunnel-drop-i4: drop.tunnel-i4 crosses ledge-910 and points east, at the place and size the remark gives, though the ground further east is higher.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-arrow-i11",
+   "applies_to": {
+    "box": [
+     1156,
+     1380,
+     1204,
+     1448
+    ]
+   },
+   "text": "Remark tunnel-drop-i11: drop.tunnel-i11 crosses ledge-911 and points east, at the place and size the remark gives. The ledge bends to the southeast there, so the lower barb of the head touches its line, which fades under the arrow.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrow-j11",
+   "applies_to": {
+    "box": [
+     1270,
+     1374,
+     1318,
+     1432
+    ]
+   },
+   "text": "The bank at J-11 (ledge-916) has no red arrow on purpose: its west end is open, and people find a way back up there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -151,6 +238,24 @@
    },
    "outputs": {
     "decor.svg": "ccb1117c3a19e7f0224c26f7801b58f0c83a6ef2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2624fac86738a99bee56ae49f4c7e38e2fb00c02",
+    "drawing.svg": "684fa805b37021b01aa9681d54b630a25dd5e441",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   },
+   "outputs": {
+    "decor.svg": "5fd3fd40f662b397fd20aab9bf48e7d3dc195c04",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

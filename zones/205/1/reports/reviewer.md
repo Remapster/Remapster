@@ -1,11 +1,19 @@
-# Review of map 205/1, after the zone review
+# Review r1 of map 205/1 (regeneration ticket)
 
-No new finding. F001, F002 and F003 are fixed. All 22 cells asked for were looked at.
+No new finding, and none is open. F004 is fixed: the four shelves of the west chamber have their ledges (F-8, F-9, G-8, G-9). The ledge and the red arrow at H-7 are still there. The 11 cells asked for were looked at.
 
-Unsure of:
+## Routes
 
-- **Are the nine pits really places nobody walks on?** W-12 keeps the brown fill for a pit nobody can walk on. walkable.geojson has an unseen plate in each hollow, about 1 to 2 yalm under the tunnel (at H-7 a slope down to about 3.4), so by the data people can probably step in. They are drawn as pits because F002 asks for the look of maps 3, 5 and 17. I could not see those maps, nor whether they have such plates. An editor who knows the place in the game can settle it for the whole zone.
-- **Height tone.** The floor falls about 17 yalm from west to east and the map hardly changes colour. That follows from the range mapgen sets; no finding.
-- **Hollows without a line.** The crack in the first chamber (F-6) and small hollows in the west chamber are up to about 3 yalm deep in the drawn rock. The game map draws none; no finding.
-- **The closed tunnel at G-10** is drawn pale, as F-03 asks. The game map leaves it out.
-- **Checks that stay flagged.** Door _5p0 is open from wall to wall; _5p4 lies far off this map.
+- 205/2 (north passage) to Yhoator Jungle: E-6, F-6, G-6, H-6, I-6, I-7, J-7, J-8, K-8, K-9. Open all the way; the way past each pit is clear.
+- 205/2 (north passage) to the pit chamber: G-6, G-7, H-7. Reads as a one-way drop to the east at H-7, as the remark asks.
+- Pit chamber to Yhoator Jungle: H-7, H-8, I-8, I-9, J-9, J-8, K-8, K-9. Open.
+- 205/2 (south passage) to Yhoator Jungle: E-8, F-8, G-9, H-9, H-10, I-10, I-9, J-9, J-8, K-8, K-9. Open. The west chamber was walked again in r1: its shelves now show as raised ground at the walls, and the way through the middle is clear.
+- Closed tunnel at G-10: pale and shut at both ends; nobody gets in.
+
+## Unsure of
+
+- **The ledges of the west chamber.** Their free ends lie at slopes of about 40 to 50 degrees, near the limit people can climb. The height map shows them smooth, so the ledges stay open there and have no red arrow. Nobody has tried them in the game.
+- **The nine pits.** walkable.geojson has an unseen plate in each. They stay pits, as F002 asked. Whether people can step in is for an editor who knows the place.
+- **Small hollows without a line.** The crack at F-6 and the hollows in the west chamber are about 1.3 to 2 yalm deep and narrow. The game map draws none and the handoff cracks explains them; no finding.
+- **The drop at H-7.** stops.geojson does not list it. The height map does show a step there, and the trial in the game counts.
+- **Checks that stay flagged.** Door _5p0: its box is wider than the tunnel, which is open from wall to wall. Door _5p4 lies far off this map.
