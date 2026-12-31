@@ -99,6 +99,35 @@
     "whole": "Same ways, walls and rooms as the original and the game map. Differences are the two platforms, the open north way with its ledge, and the idol's ledge, all with a reason. No road, water or building is missing; the map has no zone exits and so no names."
    },
    "summary": "The ways past all five passages have solid sides that fade, as the ticket asks (E-02), and the map matches its original except where this zone differs. One clear fault: at the north drop two one-way arrows lie on each other, this map's own and the one that came from the original. The two platforms, the idol's stand and the ring follow the data."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T10:46Z",
+   "reviewed": {
+    "decor.svg": "74bfc5b7b3db93228a530bee6c5a05152a5563cc",
+    "drawing.svg": "47844ba6b8dfecde60dd0b5d91a38b40f0ce7219",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f94e188ac7c3d5404fe9f2c67f762ed77442241a"
+   },
+   "coverage": {
+    "H-6": "One arrow at the north drop now, one-way-north, clear of both walls and the stairs; ledge-1 shows on both sides of it. The sides past the ledge are solid and fade.",
+    "I-6": "Stairs between solid walls, corner joins, clean.",
+    "H-7": "Hall and its bend: walls join, ways open, clean.",
+    "I-7": "Stairs end above the hall, junction open, clean.",
+    "G-7": "Way to 99/6 has solid sides that fade; the faint tone step of F005 is still there.",
+    "G-8": "Openings into the ring clear; the pillar feet at wall-2 and wall-3 are out of reach in the data and alike in the original.",
+    "H-8": "drop-platform-north is new: tail on the platform, head over the hall below, across its open end where stops.geojson has the drop. It reads well; accepted, reason in the report.",
+    "F-8": "West Passage and its corner room: walls join, ways open, clean.",
+    "F-9": "Stairs lie between solid walls, clean.",
+    "G-9": "Way to 99/3 has solid sides that fade. Left half of drop-platform-south, clear of the platform walls but for its light border.",
+    "I-8": "Idol in the middle of its ledge, open to the west; both side rooms open, clean.",
+    "H-9": "Right half of drop-platform-south over the hall below; side room and ring open to each other, pillar at wall-4 closed as in the data.",
+    "I-9": "Way to 99/5 has solid sides that fade, not dashed; the faint tone step of F005 is still at x 1150.",
+    "H-10": "South Hall open to both ways, walls join, clean.",
+    "I-10": "Room behind door _2rn with its two braziers, opening free, clean."
+   },
+   "summary": "The north drop has one arrow now, clear of the walls, and each of the two platforms has gained a one-way arrow over the hall below, which the drops in the data support. The ways past all five passages keep their solid sides (E-02). Only a very faint tone step at the start of those ways is left, for compose."
   }
  ],
  "findings": [
@@ -228,7 +257,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The light border of drop-north fades the corridor's side walls",
@@ -254,6 +283,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still so at zoom 8: the head and border of drop-north lie on both side walls near (987, 775) and (998, 776). It should go when drop-north is taken out, as the new finding on the two arrows asks; the smaller one-way-north keeps clear of the walls."
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop-north is gone. At zoom 8 both side walls are dark along their whole length beside one-way-north; only the outer edge of its light border touches their inner edge, no more than on the approved original."
     }
    ]
   },
@@ -273,7 +309,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "Two one-way arrows lie on each other at the north drop",
@@ -295,6 +331,13 @@
      "changed": [
       "drop-north"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way-north is the only arrow at the north drop. It keeps clear of both walls and the stairs, and ledge-1 shows on both sides of its shaft."
     }
    ]
   },
@@ -327,6 +370,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: (228, 215, 185) before x 1150 and (226, 212, 179) after it on the way to 99/5. Very faint, and for compose."
     }
    ]
   }
