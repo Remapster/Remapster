@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d92a582e4e9937ea4a09d941bc06866db9942e7d",
+    "edges.geojson": "fecb00d53dd0e9d8ac3f6e0b825d2a137738a998",
+    "features.geojson": "a09917f173f1962a4004079ceab691eaa843d1b9",
+    "frame.json": "9e2ae7ab101e28ef58077d971fd2881326d9c178",
+    "trim.json": "0b9ca425321fa976654f67460c09c7b080849b3a",
+    "walkable.geojson": "bd57191854c2bd192784fbd852ed8617228a003f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-read-as-steps",
+   "text": "The lines on the chamber's platform and at the east end of its footbridge are stairs seen in the 3D view and the height map. The steps are low (about 0.4 yalm). Lines between two real step edges stand on the bands of the paving, to keep the usual spacing. The bends follow the real edges.",
+   "applies_to": {
+    "box": [
+     912,
+     973,
+     1154,
+     1075
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ponds-look-dry",
+   "text": "Both ponds follow the closed lines of the drawing and the water of the data (W-12). The pictures show a dry, dark hollow there.",
+   "applies_to": {
+    "box": [
+     952,
+     893,
+     1153,
+     1155
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "elevator-name",
+   "text": "The lift has no zone line, so its label is written by hand from the brief: Elevator, with Ra'Kaznar Inner Court (E-10, N-02). That this platform is the way there is a conclusion from its mesh name and place. It has no exit arrow.",
+   "applies_to": {
+    "box": [
+     449,
+     952,
+     566,
+     1096
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-to-audience-chamber",
+   "text": "Still open, from the cartographer: the 3D view shows a door shape in the wall at the west end of the chamber. Neither the data nor the brief says that it leads to Audience Chamber (277/102), so it has no name and no opening. If an editor confirms the way, the wall needs an opening.",
+   "applies_to": {
+    "box": [
+     884,
+     986,
+     922,
+     1062
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d92a582e4e9937ea4a09d941bc06866db9942e7d",
+    "edges.geojson": "fecb00d53dd0e9d8ac3f6e0b825d2a137738a998",
+    "features.geojson": "a09917f173f1962a4004079ceab691eaa843d1b9",
+    "frame.json": "9e2ae7ab101e28ef58077d971fd2881326d9c178",
+    "trim.json": "0b9ca425321fa976654f67460c09c7b080849b3a",
+    "walkable.geojson": "bd57191854c2bd192784fbd852ed8617228a003f"
+   },
+   "outputs": {
+    "decor.svg": "6532bf5acfa23c669d1c9984c25bd7e25dcd617d",
+    "labels.json": "22beac2d5cf70724b306229086638e1a4bed0b50"
+   }
+  }
+ ]
+}
