@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f3350e89973c9196a504c2963aa378488dce4525",
+    "edges.geojson": "5e86cfd1d3501a70d5f0b4d8270764f929aca8a9",
+    "features.geojson": "eb0e55ccf46a8c0f1cd294e74d971fdf85c57fac",
+    "frame.json": "e9ece7021b9aa8a40de646e8463488d3a8523d82",
+    "trim.json": "ac715e9a44efeeab5e74d31d1eca7da5786eb70e",
+    "walkable.geojson": "cbdedfd45e506118e2f1ecdf906df5965ba59ab7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,13 +61,13 @@
   },
   {
    "id": "bowsprit-over-bow",
-   "text": "The bowsprit runs over the bow wall at y 663 on purpose: it is a spar above it, up to y 421. The trims cut it away; mg view shows it.",
+   "text": "The bowsprit runs over the bow wall at y 663 on purpose: it is a spar above it, from its foot on the bow platform (y 763) up to y 421. The trims cut it away; mg view shows it.",
    "applies_to": {
     "box": [
      1016,
      420,
      1032,
-     714
+     765
     ]
    },
    "for": [
@@ -129,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "b0cbd5d3d0dae5be8ec7c0889cbd626fb756255c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f3350e89973c9196a504c2963aa378488dce4525",
+    "edges.geojson": "5e86cfd1d3501a70d5f0b4d8270764f929aca8a9",
+    "features.geojson": "eb0e55ccf46a8c0f1cd294e74d971fdf85c57fac",
+    "frame.json": "e9ece7021b9aa8a40de646e8463488d3a8523d82",
+    "trim.json": "ac715e9a44efeeab5e74d31d1eca7da5786eb70e",
+    "walkable.geojson": "cbdedfd45e506118e2f1ecdf906df5965ba59ab7"
+   },
+   "outputs": {
+    "decor.svg": "d05e6da35accd20d735ce22a0fd9bc7a354dbb7f",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

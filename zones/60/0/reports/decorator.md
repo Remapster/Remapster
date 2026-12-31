@@ -12,3 +12,8 @@ Unsure:
 - The masts' places are measured in perspective views, to within a few px.
 - Nets, sails, yards and most of the wreckage are left out, to keep the decks readable.
 - `decor-check` reports the bowsprit on the bow wall; that is meant.
+
+# r1
+
+- F002: fixed. The bowsprit runs on to its foot at y 763 on the bow platform.
+- The floorplan's shapes did not change; nothing else of the decor was touched.
