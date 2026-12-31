@@ -100,6 +100,24 @@
     "decorator:platform-stencil": "followed"
    },
    "summary": "All five teleporter platforms are now the Aht Urhgan stencil, where the remark puts them and on the discs of the texture. The walls, floor, pit and pale low end are clean and as they were. One fault: the name Alzadaal Undersea Ruins stands twice at each side chamber, once from the decorator and once from compose."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T09:37Z",
+   "reviewed": {
+    "decor.svg": "cb3ad2c96ec22b5511a4fc65d73c1a1316469aae",
+    "drawing.svg": "d7eaf7792675e7b72e10197502b493ffa5dd468a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "837a3f7b41ecf37b61a4b279de454a85de939f8a"
+   },
+   "coverage": {
+    "H-8": "unchanged: hall, both platforms, walkway, pit and ledge are clean",
+    "G-9": "one name now, beside the west chamber and clear of its wall; F005 is fixed here",
+    "H-9": "unchanged: openings, stairs, joins and platforms are clean",
+    "I-9": "one name now, beside the east chamber and clear of its wall; F005 is fixed here too"
+   },
+   "summary": "Each side teleporter has the name Alzadaal Undersea Ruins once, beside its chamber. All five platforms are the stencil the remark asks for, and the rest is as it was, and clean. No new findings."
   }
  ],
  "findings": [
@@ -329,7 +347,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "Alzadaal Undersea Ruins stands twice at each side teleporter",
@@ -352,6 +370,13 @@
       "teleport.72.west",
       "teleport.72.east"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "teleport.72.west and teleport.72.east are gone. The finished map has one name on each side, from exits.json; with the old pair gone, compose set them higher, at about y 1128, beside the chambers. They touch no wall and no horizontal grid line."
     }
    ]
   }
