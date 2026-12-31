@@ -1,0 +1,63 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "15770ba9b7dcd304832888bad5f6c833a67a41b3",
+      "drawing.svg": "eab15b1bcf94e1a9dae52a45a31fb693d3dc3a2d",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "17301d103b1fa4ca935890bd2cd72cfe3339bcb0"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "C-13/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The mossy rock does not read as a rock"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "C-13/a1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The north end of the rock's outline pokes over the rim"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  }
+ ]
+}
