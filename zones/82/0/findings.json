@@ -214,6 +214,55 @@
     "decorator:batallia-line-break": "followed"
    },
    "summary": "The map has everything the seven new remarks ask for: three palisades closed to the rock or the shore, the ledge at J-11, the river running through at four places without its logs, eight one-way arrows, and the name Batallia / Downs [S]. The land behind the closed palisades is still left out. Only one blemish was found: a tree trunk on the gate at G-11."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T10:56Z",
+   "reviewed": {
+    "decor.svg": "cb95562051835549daf9be130d8e2df697859c6b",
+    "drawing.svg": "21bd662c2c83da3c3358a8f42d1c5789c1603632",
+    "labels.json": "29405a66da56bcf66ccceeae3f84f268dca3cd04",
+    "map.svg": "04a40f70cc9ab6562dc96e0dbe6e457f7dbc3361"
+   },
+   "coverage": {
+    "S1": "The cave whose exit is gone ends in a closed dashed outline, no arrow or name; clean",
+    "S2": "Gate _2a0 has two blocks and an open middle, the way to East Ronfaure [S] is open, no ledge-4 or rock-3; clean",
+    "S3": "wall-62 closes the way from the rock to the lake shore without a gap",
+    "S5": "wall-58 closes the valley from rock to rock; nothing is drawn behind it, the road stops at it",
+    "S6": "Gate _2a1 with two blocks and an open middle; clean",
+    "S4": "Place 36 is a small gate set in the rock face with no exit in the data and nothing on the game map; the wall runs on as in the original, right to leave it",
+    "S7": "New exit to Vunkerl Inlet [S] is open with dashed sides under rock; the closed land south of it is bare",
+    "S8": "Bare paper behind wall-58, nothing left of the closed land; wall-36 is whole",
+    "S9": "Gate _2a2 with an open middle, the exit way fades out; clean",
+    "S10": "The terrace behind ledge-301 and the ground west of ledge-ta08ec are bare paper and closed all round",
+    "S11": "Ways and sunken road as in the original; the watch platforms are too small to draw",
+    "S12": "The plateaus behind ledge-2 and ledge-t8a06a are bare and closed; the short fences of G-9 are too small to draw",
+    "S13": "wall-66 closes the valley from rock to rock and its red arrow points north-east with room around it; clean",
+    "S14": "The plateau behind ledge-2 is bare paper with its trees, its outline is whole; orc tower and knoll read as before",
+    "S15": "Gate _2a3 is open between two blocks; ledge-312 and ledge-313 end in the open at x 1111 as the remark asks",
+    "S16": "ledge-314 and ledge-315 are gone and the floor is open to the river; one-way arrows at I-7, I-8 and J-8, river closed at 1168,1115, wall-59 closes the pond land",
+    "S17": "wall-61 runs from rock to rock with its arrow east; the cave whose exit is gone ends in a closed dashed outline",
+    "S18": "The road runs on as in the original between ledge-306 and ledge-307; clean",
+    "S19": "The ground between ledge-3 and wall-t3813d is bare paper with its trees, closed at both ends; road and sunken ledges whole",
+    "S20": "ledge-t8a06a and ledge-1 meet wall-t6e3e3, the plateau is bare and closed at 943,1168",
+    "S21": "ledge-t9022c and ledge-1 join at 1040,1231 without a gap; wall-63 with its arrow and wall-64 bar their ways, river runs through at 1178,1199",
+    "S22": "ledge-326 and ledge-327 stand beside the rock spike as the remark gives them, tree-43 and tree-44 are clear; arrow at the stones reads well",
+    "S23": "The pond land behind wall-59 is bare, only the hills on the rock are left",
+    "S24": "Gate _2a4 is open between two blocks and the new exit to Vunkerl Inlet [S] is open; clean",
+    "S25": "wall-60 closes the west way whose exit is gone, nothing is drawn behind it; the watch platforms are too small to draw",
+    "S26": "The way to La Vaule [S] is open and fades out; the posts of the original do not stand here",
+    "S27": "tree-40 is now a pine wholly above the gate, clear of wall-55, ledge-324 and the rock; gate open; the maw's name has its leader",
+    "S28": "Gate _2a6 and the new exit to Vunkerl Inlet [S] are open; ledge-300 runs from rock to river with its arrow north, river closed at 1242,1359 and 1265,1388",
+    "whole": "Same land as the original but for the closed ways, gates, three new exits and lost objects, all as listed; the four raised grounds are bare on both maps; every exit's name is the nearest to its arrow's tip; no unlisted road, water or way in the game map or texture"
+   },
+   "remarks": {
+    "cartographer:no-ledges-on-filled-road": "followed",
+    "cartographer:rock-spike-steps": "followed",
+    "cartographer:raised-grounds-bare": "followed",
+    "decorator:tree-off-the-gate": "followed"
+   },
+   "summary": "The map has everything the four new remarks ask for: the two ledges on the filled road at I-8 are gone, two ledges stand beside the rock spike at J-10, the four raised grounds are bare paper inside closed outlines, and tree-40 is a pine clear of the gate at G-11. What the earlier remarks asked for is still there. No new fault was found."
   }
  ],
  "findings": [
@@ -508,7 +557,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The trunk of tree-40 stands on the gate",
@@ -530,6 +579,13 @@
      "changed": [
       "tree-40"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "tree-40 is now pine-1 with its foot at y 1420; the whole tree stands above the gate, clear of wall-55, of the end of ledge-324 and of the rock wall."
     }
    ]
   }
