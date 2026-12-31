@@ -8,8 +8,13 @@ First drawing. There was no feedback and no finding, and the zone has no game ma
 - **No line:** along the paved way, which is under 1 yalm high.
 - **No room outline for 425:** the hall is walked through, so it is street.
 
+## Round r1
+
+- **F001, top of the stairs:** the stairs go on 44 px past the cut and fade, over the root's foot and a corner of the terrace. What lies under that piece is left out, and a solid line closes the terrace against it.
+- **F002, tone of the stairs:** the highest tone is set to -1.19, the nearest to -4 that `mg tone` allows. The climb now shows in four shades.
+
 ## Unsure
 
-- **End of the stairs (K-10):** they go on to the Ground Floor over the root's foot and the terrace. I left them open, with the lower wall dashed, and drew no way on past the cut. A trial with one could not be read.
+- **End of the stairs (K-10):** the piece past the cut hides about 35 by 44 px of terrace floor that people can walk on. Its side walls do not fade, and its tone is a little uneven.
 - **Water:** the data has water at K-9, J-11 and E-10. These are the insides of the root and of two mounds, so I drew no pond. W-12 says otherwise, so an editor should decide.
 - **Soil or stone:** the hall floor is dark grey in the pictures. I took it for soil, as trees grow in it.

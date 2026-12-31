@@ -19,18 +19,35 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "92d9f706f6fe1e7719780fa76be7e5519456c937",
+    "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+    "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+    "trim.json": "5aa5f0ea26b8333aec855565861c3ff6688f20a7",
+    "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "stairs-end",
-   "text": "The winding stairs go on north to the Ground Floor here, 26 yalms above the hall and the terrace. The way is open: the dashed line across it is the end wall of the hall and terrace far below, on walls-hidden, and stops nobody. No floor is drawn past the cut, on purpose: a short way on would lie over the root's foot, the hall and the terrace, and a trial of it could not be read. Please put the passage's arrow or link at this end, and draw the stairs right up to it.",
+   "text": "The winding stairs go on north to the Ground Floor here, about 26 yalms above the hall and the terrace. Past the cut at y 1228 a piece of 44 px goes on between its two side walls and fades. It lies over the root's foot and the south-west corner of the terrace strip, so the floor and lines under it are left out on purpose. The short line across the terrace strip at y 1182 is the edge of that piece: in the game the strip runs on under the stairs to the wall at y 1228. Nobody steps from the terrace to the stairs here. Please put the passage's arrow or link at this end. The tone changes unevenly in the fade, as compose has only the heights of the hall and terrace there.",
    "applies_to": {
     "box": [
      1370,
-     1190,
+     1140,
      1490,
-     1260
+     1240
     ]
    },
    "for": [
@@ -80,7 +97,7 @@
   },
   {
    "id": "root-feet",
-   "text": "The two uneven outlines are the feet of one great forked root that goes up through the hall. Solid, so no floor inside. The east foot leans on the wall and closes off the small corner behind it. It needs its landmark to make sense: the fork joins the two feet overhead.",
+   "text": "The two uneven outlines are the feet of one great forked root that goes up through the hall. Solid, so no floor inside. The east foot leans on the wall; its south part lies under the end of the stairs and is not drawn, so its outline is open to the south. It needs its landmark to make sense: the fork joins the two feet overhead.",
    "applies_to": {
     "box": [
      1200,
@@ -191,6 +208,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "tone-heights",
+   "text": "The highest tone is set to -1.19, not to the top of the stairs at -4: mg tone keeps at least 30 yalms over the main floor. The lowest and the main floor are not set.",
+   "applies_to": {
+    "box": [
+     563,
+     840,
+     1486,
+     1690
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -207,6 +242,21 @@
    },
    "outputs": {
     "drawing.svg": "b9f076a112c84f172f3624256f60a30d8ad8a49e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "92d9f706f6fe1e7719780fa76be7e5519456c937",
+    "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+    "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+    "trim.json": "5aa5f0ea26b8333aec855565861c3ff6688f20a7",
+    "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+   },
+   "outputs": {
+    "drawing.svg": "de200c913d120ad8160b11cd5d1691b41f79fcd6"
    }
   }
  ]
