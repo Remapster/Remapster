@@ -1,25 +1,40 @@
 # Review r0 of map 25/0, Misareaux Coast
 
-All 72 cells were looked at. Two new findings, both low; nothing sends the map back.
+All 72 cells were looked at. One new finding, low; F007 and F008 are fixed. Nothing sends the map back.
 
 ## The ticket
 
-- The drawn sea goes on to the west and south edge of the map and lies under the whole of Sea of Zafmlug. compose fades it far from land, as S-05 asks.
-- I do not have water-names.json. By the notes in labels.json, Sea of Zafmlug and Cascade Edellaine stand at its places, and Rafeloux River was moved by (-6, -21) because the bank wall-4 runs through its place. All three stand close to where the game map prints them.
+- High hills: 65 `rm-high-hill` stencils stand where the game map has its hills. No `rm-hill` or `rm-mountain` is left.
+- Banner: Tavnazia's stands at full size at (1400,323) to (1824,709), on empty paper, its words between two grid lines. The banner check finds nothing under it.
+- The five new remarks are followed.
+
+## Routes
+
+- Sacrarium (H-4) to the bridge (G-5) and south by G-6 to G-7: open. The light shore at G-5 reads as a place to get into the water. Raised: the leader of Escha - Ru'Aun.
+- G-7 west into the vortex's tunnel: ends open with the data; the name Qufim Island beside it says why.
+- G-7 east by H-6 to I-6 and I-7: open. The light shore at I-6 is clear.
+- I-7 east by J-7 to Lufaise Meadows (K-7): open; the ramps in the ledges show.
+- J-7 south by J-8 to Tavnazian Safehold (K-8): open. The pit south of J-8 reads as a drop with no way on.
+- I-7 south-west by H-8, G-8 to F-8, E-7 and the tunnel at door _0p2 (F-7): open; ends with the data.
+- Ledge at D-6 to the two Riverne sites: name and arrow are clear. The covered way behind it ends open with the data, as does the one at F-7; the map does not show that they belong together.
+- G-8 south by H-9 and the tunnel at H-10 to I-10, J-11 and Tavnazian Safehold (K-10): open; the three ramps at J-11 are free of trees.
+- J-11 by K-11 to the beach (L-12): open, ends at the sea.
+- I-11 to the dead end behind door _0p0: I cropped it. The game map draws it openly, so solid sides are right, and it stays open at the data's edge.
+- South lookout (F-11, G-11): its covered way ends open with the data, as the handoff south-lookout says.
 
 ## Checks
 
-- labels: Sea of Zafmlug is said to cross wall-62. Only the empty corner of its box does; the letters are well clear.
-- reach: OK. The three separate pieces are meant.
+- lint: the 32 loose ends are ramps, tunnel ends, and the open ends of river and coast.
+- reach: OK; the two separate pieces are meant.
 - doors: _0p1, _0p2, _0p3 and _0p8 have no line, as they stand across open ways.
-- lint: the loose ends are ramps, tunnel ends, and the open ends of river and coast.
-- drops: of the 791 I read the top of the list only. The tallest are at the river's end, where the banks stop before the data does.
-- decor-check: the ravine's fill and the rope bridge lie over the outline on purpose.
+- drops: 26 without a line. The tallest are at the river's end and at the lookout on the beach; the rest are 2.4 yalm or less and short.
+- labels: Sea of Zafmlug crosses wall-62 only with the empty corner of its box. The Riverne names stand over water because the remark asks for it.
+- decor-check: the rope bridge lies over the pit's line on purpose.
 
 ## What I am unsure of
 
-- Whether a ravine counts as a pit (W-12, new since 2026-12-26). I raised it as low; an editor may decide otherwise.
-- The largest islet has a full line and the two small ones half of it. That follows S-02 and S-04 to the letter, but the three look unlike each other.
-- The coast north of about y 995 follows the data; the game map shows land and no sea there.
-- The islets follow the data, about 60 px west of the game map.
-- The game map has more trees in the southern valley and at the beach than this map.
+- The high hills are 74 to 106 px wide, while high-hills says about 60 to 90. That is the stencils' own size, so I raised nothing.
+- high-hills lets hills overlap a little with the lower one in front. The stencils are see-through, so a few legs cross, as at H-4, L-7 and F-6. It reads well enough.
+- The right half of the banner's words is very faint. The decorator says that is the stencil's own look; I did not open the stencil.
+- The ledge at D-6 drops 23.6 yalm at its tip. I took it as the way out to Riverne and asked for no red arrow.
+- The coast north of about y 995 and the islets follow the data, not the game map, as before.
