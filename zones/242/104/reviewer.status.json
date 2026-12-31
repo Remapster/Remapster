@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "656e7edc6e9bdebee253ed8c918beb183f70d7d9",
+      "drawing.svg": "1a31212df3e368d8c9c37bad813c1d90d84fd3e7",
+      "labels.json": "d8f3a0482a0074c6d0e649437c52c1d526af3542",
+      "map.svg": "ee9f16179918d07104b42fa8c32d34ddb2731138"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-13/c1",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The shadow along wall-14 lies on the ring, though the ring is the higher side"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "E-12/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "wall-14 stays at full strength to the end of the way down, while the other side fades"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-4/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The stairs up into the chamber are left out of the finished map"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "H-5/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The balcony is filled with paper, as if nobody could stand on it"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "J-9/c4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The feathered statue touches the edge of its arm"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}
