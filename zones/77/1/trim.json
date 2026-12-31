@@ -1,0 +1,43 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the one floor people walk on: chambers, halls and corridors at height 0, without their ceilings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, cornices and the upper parts of the walls over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      140,
+      130,
+      370,
+      380
+     ],
+     "h": [
+      6,
+      16.5
+     ],
+     "why": "tops of cornices, capitals and wall ornaments 6.6 to 15 yalms up the walls and columns: a yalm or less wide, no stairs or ramp leads up, nobody stands there"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "ar_rm_pate01"
+     ],
+     "why": "the thin partitions inside five chambers, 6.7 yalms high, real walls: cut open at 3 yalms they vanish from the picture"
+    }
+   ]
+  }
+ ]
+}
