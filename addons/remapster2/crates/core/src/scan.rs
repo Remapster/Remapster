@@ -36,22 +36,19 @@ const GROUND: f32 = 0.13;
 /// The game's numbers of two jobs.
 const BEASTMASTER: u8 = 9;
 const RANGER: u8 = 11;
-/// How far a scan reaches in yalms: for a job, or for each of them, from a level on. The farthest that the main or the sub job
-/// reaches counts; they do not add up. Another source is another row. From https://www.bg-wiki.com/ffxi/Wide_Scan.
-const RANGES: [(Option<u8>, u8, f32); 9] = [
-    (None, 20, 100.0),
-    (Some(BEASTMASTER), 1, 150.0),
-    (Some(BEASTMASTER), 60, 200.0),
-    (Some(BEASTMASTER), 80, 250.0),
-    (Some(RANGER), 1, 150.0),
-    (Some(RANGER), 20, 200.0),
-    (Some(RANGER), 40, 250.0),
-    (Some(RANGER), 60, 300.0),
-    (Some(RANGER), 80, 350.0),
+/// How far everybody scans, in yalms, at any level. In the notes of 10 December 2013 Square Enix gave all jobs what a Ranger has at
+/// first (https://forum.square-enix.com/ffxi/threads/38764, the fifth post); https://wiki.ffo.jp/html/2869.html has the number.
+const EVERYBODY: f32 = 150.0;
+/// Farther for a job from a level on, from the same page and https://www.bg-wiki.com/ffxi/Wide_Scan. The farthest that the main or
+/// the sub job reaches counts; they do not add up. Another source is another row.
+const RANGES: [(u8, u8, f32); 6] = [
+    (BEASTMASTER, 60, 200.0),
+    (BEASTMASTER, 80, 250.0),
+    (RANGER, 20, 200.0),
+    (RANGER, 40, 250.0),
+    (RANGER, 60, 300.0),
+    (RANGER, 80, 350.0),
 ];
-/// Below all of these, in a town and elsewhere. The page has the second for dungeons and says nothing about fields, so for those it
-/// is an assumption.
-const LEAST: [f32; 2] = [50.0, 65.0];
 
 /// A job by the game's number, and its level as it is now, also when that is held down.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -61,11 +58,9 @@ pub struct Job {
 }
 
 /// How far somebody with this main and this sub job scans, in yalms.
-pub fn range(jobs: [Job; 2], in_town: bool) -> f32 {
-    let reached = |(of, from, _): &&(Option<u8>, u8, f32)| {
-        jobs.iter().any(|job| job.level >= *from && of.is_none_or(|of| of == job.number))
-    };
-    RANGES.iter().filter(reached).map(|(.., far)| *far).fold(LEAST[usize::from(!in_town)], f32::max)
+pub fn range(jobs: [Job; 2]) -> f32 {
+    let reached = |(of, from, _): &&(u8, u8, f32)| jobs.iter().any(|job| job.number == *of && job.level >= *from);
+    RANGES.iter().filter(reached).map(|(.., far)| *far).fold(EVERYBODY, f32::max)
 }
 
 /// A packet, and how things were at that moment.
@@ -113,6 +108,7 @@ struct Round {
     at: World,
     /// Where it was made. Nobody knows more of the height of those that it found.
     map: MapId,
+    /// By the jobs, or as far as the farthest whom it has found.
     range: f32,
     began: f64,
     /// Its list has begun, and not ended.
@@ -221,8 +217,8 @@ impl Scan {
 
     // ---- What the game does ----
 
-    /// `map`: the one that the player is on. `in_town`: whether its zone is a town.
-    pub fn hear(&mut self, clock: f64, heard: &Heard, map: Option<MapId>, in_town: bool) {
+    /// `map`: the one that the player is on.
+    pub fn hear(&mut self, clock: f64, heard: &Heard, map: Option<MapId>) {
         match heard.packet {
             Packet::Sent(order) => {
                 self.echoes.retain(|(_, until)| *until > clock);
@@ -235,7 +231,7 @@ impl Scan {
                         let began = |map| Round {
                             at: heard.at,
                             map,
-                            range: range(heard.jobs, in_town),
+                            range: range(heard.jobs),
                             began: clock,
                             listing: false,
                             listed: false,
@@ -255,7 +251,9 @@ impl Scan {
                 }
             }
             Packet::Found(one) => {
-                if self.last.as_ref().is_some_and(|l| l.listing) {
+                if let Some(last) = self.last.as_mut().filter(|l| l.listing) {
+                    // It has reached at least that far, whatever the table says. In Norg one was found at 153.5 yalms.
+                    last.range = last.range.max(one.away[0].hypot(one.away[1]));
                     self.found.retain(|f| f.index != one.index);
                     self.found.push(one);
                     self.nameless = true;
@@ -507,7 +505,7 @@ mod tests {
         Heard { packet, zone: 9, at: World { east: 100.0, north: -50.0, height: 3.0 }, jobs: Default::default() }
     }
     fn tell(scan: &mut Scan, clock: f64, packet: Packet) {
-        scan.hear(clock, &heard(packet), Some(MAP), false);
+        scan.hear(clock, &heard(packet), Some(MAP));
     }
     fn sent(scan: &mut Scan) -> Vec<Order> {
         std::iter::from_fn(|| scan.next_order()).collect()
@@ -529,27 +527,25 @@ mod tests {
     fn the_farther_of_two_jobs_counts() {
         let job = |number, level| Job { number, level };
         let (none, warrior) = (Job::default(), 1);
-        for (main, sub, town, field) in [
-            (none, none, 50.0, 65.0),
-            (job(warrior, 1), none, 50.0, 65.0),
-            (job(warrior, 19), job(warrior, 9), 50.0, 65.0),
-            (job(warrior, 20), none, 100.0, 100.0),
-            (job(warrior, 99), job(BEASTMASTER, 49), 150.0, 150.0),
-            (job(warrior, 99), job(RANGER, 49), 250.0, 250.0),
-            (job(BEASTMASTER, 59), none, 150.0, 150.0),
-            (job(BEASTMASTER, 60), none, 200.0, 200.0),
-            (job(BEASTMASTER, 99), job(RANGER, 49), 250.0, 250.0),
-            (job(BEASTMASTER, 60), job(RANGER, 30), 200.0, 200.0),
-            (job(RANGER, 1), none, 150.0, 150.0),
-            (job(RANGER, 20), none, 200.0, 200.0),
-            (job(RANGER, 40), none, 250.0, 250.0),
-            (job(RANGER, 60), none, 300.0, 300.0),
+        for (main, sub, far) in [
+            (none, none, 150.0),
+            (job(warrior, 1), none, 150.0),
+            (job(warrior, 99), job(warrior, 49), 150.0),
+            (job(warrior, 99), job(BEASTMASTER, 49), 150.0),
+            (job(warrior, 99), job(RANGER, 49), 250.0),
+            (job(BEASTMASTER, 59), none, 150.0),
+            (job(BEASTMASTER, 60), none, 200.0),
+            (job(BEASTMASTER, 99), job(RANGER, 49), 250.0),
+            (job(BEASTMASTER, 60), job(RANGER, 30), 200.0),
+            (job(RANGER, 1), none, 150.0),
+            (job(RANGER, 20), none, 200.0),
+            (job(RANGER, 40), none, 250.0),
+            (job(RANGER, 60), none, 300.0),
             // Held down to 30 by level sync.
-            (job(RANGER, 30), job(BEASTMASTER, 15), 200.0, 200.0),
-            (job(RANGER, 80), job(BEASTMASTER, 40), 350.0, 350.0),
-            (job(RANGER, 0), none, 50.0, 65.0),
+            (job(RANGER, 30), job(BEASTMASTER, 15), 200.0),
+            (job(RANGER, 80), job(BEASTMASTER, 40), 350.0),
         ] {
-            assert_eq!([true, false].map(|t| range([main, sub], t)), [town, field], "{main:?} {sub:?}");
+            assert_eq!(range([main, sub]), far, "{main:?} {sub:?}");
         }
     }
 
@@ -588,7 +584,7 @@ mod tests {
         let mut scan = scanned(50.0, &[1, 2]);
         let last = scan.last.as_ref().unwrap();
         assert_eq!(place(last, &scan.found[0]), World { east: 110.0, north: -30.0, height: 3.0 });
-        assert_eq!((last.range, last.map), (65.0, MAP));
+        assert_eq!((last.range, last.map), (150.0, MAP));
         for (clock, strength) in [(50.0, 1.0), (60.0, 1.0), (85.0, 0.5), (110.0, 0.0), (1e9, 0.0)] {
             assert_eq!(scan.strength(clock), strength);
         }
@@ -603,6 +599,34 @@ mod tests {
         assert_eq!(scan.found.len(), 1);
         scan.advance(121.0, Some(10));
         assert!(scan.found.is_empty());
+    }
+
+    #[test]
+    fn the_circle_holds_everybody_whom_its_scan_has_found() {
+        let far = |index, east, north| {
+            Packet::Found(Found { index, kind: Kind::Npc, away: [east, north], ..Default::default() })
+        };
+        let range = |scan: &Scan| scan.last.as_ref().unwrap().range;
+        let mut scan = scanned(0.0, &[1]);
+        assert_eq!(range(&scan), 150.0, "whoever is near proves nothing");
+        tell(&mut scan, 1.0, far(2, 300.0, 400.0));
+        assert_eq!(range(&scan), 150.0, "the list has ended");
+        tell(&mut scan, 20.0, Packet::Sent(Order::Scan));
+        tell(&mut scan, 20.0, Packet::List(true));
+        // It only grows, in whatever order and in however many frames they come. The last one is somebody again who came nearer.
+        for (packet, want) in [
+            (far(1, 140.0, 0.0), 150.0),
+            (far(2, -96.0, 128.0), 160.0),
+            (far(3, 10.0, 0.0), 160.0),
+            (far(4, 102.0, -136.0), 170.0),
+            (far(4, 20.0, 0.0), 170.0),
+            (Packet::List(false), 170.0),
+        ] {
+            tell(&mut scan, 20.5, packet);
+            assert_eq!(range(&scan), want, "{packet:?}");
+        }
+        tell(&mut scan, 40.0, Packet::Sent(Order::Scan));
+        assert_eq!(range(&scan), 150.0, "the next scan begins with its own");
     }
 
     #[test]
@@ -625,7 +649,7 @@ mod tests {
         assert_eq!(scan.found.iter().map(|f| f.index).collect::<Vec<_>>(), [5, 4]);
         // An error ends it too, and a scan where no map is shows nothing.
         tell(&mut scan, 5.0, Packet::List(false));
-        scan.hear(9.0, &heard(Packet::Sent(Order::Scan)), None, false);
+        scan.hear(9.0, &heard(Packet::Sent(Order::Scan)), None);
         tell(&mut scan, 9.0, Packet::List(true));
         tell(&mut scan, 9.0, one(6));
         assert!(scan.found.is_empty());
