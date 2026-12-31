@@ -28,8 +28,8 @@ type P = *const c_void;
 
 /// Ashita asks for exactly the interface it has.
 const INTERFACE: f64 = 4.30;
-const NAME: &CStr = c"remapster2";
-const LAUNCHER: Launcher = Launcher { name: "Ashita v4", command: "/rmap", folder: "config/remapster2" };
+const NAME: &CStr = c"remapster";
+const LAUNCHER: Launcher = Launcher { name: "Ashita v4", command: "/rmap", folder: "config/remapster" };
 
 // ---- Ashita's objects ----
 
@@ -536,10 +536,10 @@ static PLUGIN: &Table = &TABLE;
 #[unsafe(no_mangle)]
 extern "system" fn expCreatePlugin(_arguments: *const c_char) -> P {
     let ready = run(Entry::Load, false, || {
-        // The DLL is in Ashita's `plugins`, everything else in `resources/remapster2`.
-        let folder = win::own_folder().unwrap_or_default().join("../resources/remapster2");
+        // The DLL is in Ashita's `plugins`, everything else in `resources/remapster`.
+        let folder = win::own_folder().unwrap_or_default().join("../resources/remapster");
         // What players change is where Ashita has the settings of all addons, which an update of ours does not touch.
-        let settings = win::own_folder().unwrap_or_default().join("../config/remapster2");
+        let settings = win::own_folder().unwrap_or_default().join("../config/remapster");
         addon::load(Folders { maps: folder.join("maps"), themes: settings.join("themes"), settings }, LAUNCHER);
         addon::has_pads();
         true

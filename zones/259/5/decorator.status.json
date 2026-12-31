@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "80362026a92726a82a19d0e05dab07b3e3492924",
+    "drawing.svg": "e3ee8cd3100c5b624a4b0228f61da10ed410c95c",
+    "edges.geojson": "0b6c3557e5134b363167c4f3002c715455083e69",
+    "features.geojson": "13b2f1113ca594a667ad8fc24dd5cfe1cdfeb0ad",
+    "frame.json": "40e5089d422dbf9ac4f92179eccebd0b5d073610",
+    "trim.json": "3536b0e60e2036395c00a53e831e1285d3646600",
+    "walkable.geojson": "ae90bec460a9833c4dd0120ea36b7f1050d6a7cf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "beds-as-water",
-   "text": "The beds between the walkways and the hall walls are filled as water (rm-f-water), because the game map colours all of them green and the zone is a waterway. The 3D data has dry stone there and water.webp has no water in the halls, so checks against the data may report it. The fill runs under the floor on purpose.",
    "applies_to": {
     "box": [
      576,
@@ -52,12 +69,14 @@
      1368
     ]
    },
+   "id": "beds-as-water",
+   "text": "The beds between the walkways and the hall walls are filled as water (rm-f-water), because the game map colours all of them green and the zone is a waterway. The 3D data has dry stone there and water.webp has no water in the halls, so checks against the data may report it. The fill runs under the floor on purpose. At the 15 places of channels-run-on-beside-the-ways and at the gate of the south room (1088 1120) it goes on through the strips on both sides of the walkway, so the basins join there. The game map closes the channel at these places; the difference is meant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "id": "gate-bars",
@@ -80,24 +99,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "south-room-stairs-drawn",
-   "text": "The stairs at the end of the south room's way are seen in mg view --of zone only; the map's own height map lacks them. The game map marks them with one cross line at about x 1250, where the flight starts here. Since F002 the way is open past x 1280; the flight still ends there, where this map's floor ends.",
-   "applies_to": {
-    "box": [
-     1248,
-     1175,
-     1280,
-     1193
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
    "id": "no-labels",
    "text": "labels.json is empty on purpose: the game map prints no name, no exit is listed, and passages to other maps of the zone get no label (E-04).",
    "for": [
@@ -106,6 +107,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "south-stairs-left-out",
+   "applies_to": {
+    "box": [
+     1240,
+     1168,
+     1320,
+     1200
+    ]
+   },
+   "text": "South-stairs-out: the six stair lines are gone, and there is no name, arrow or water east of the closing wall at x 1248. The game map and the texture show a piece with steps there; leaving it out is meant. This replaces south-room-stairs-drawn.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -140,6 +159,24 @@
    },
    "outputs": {
     "decor.svg": "2936c556cc73612c2adf45c44807388e28648773",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "80362026a92726a82a19d0e05dab07b3e3492924",
+    "drawing.svg": "e3ee8cd3100c5b624a4b0228f61da10ed410c95c",
+    "edges.geojson": "0b6c3557e5134b363167c4f3002c715455083e69",
+    "features.geojson": "13b2f1113ca594a667ad8fc24dd5cfe1cdfeb0ad",
+    "frame.json": "40e5089d422dbf9ac4f92179eccebd0b5d073610",
+    "trim.json": "3536b0e60e2036395c00a53e831e1285d3646600",
+    "walkable.geojson": "ae90bec460a9833c4dd0120ea36b7f1050d6a7cf"
+   },
+   "outputs": {
+    "decor.svg": "453b22b16f421a9c524aecd3cdb38708e7c7bab2",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

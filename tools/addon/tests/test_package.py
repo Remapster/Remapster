@@ -35,7 +35,7 @@ def jpg(more=b'', end=b''):
 def dll(text=b'', debug=None):
     """The least that is a 32-bit DLL to the check, with one section."""
     entry = struct.pack('<IIHHIIII', 0, 0, 0, 0, debug, 0, 0, 0) if debug else b''
-    section = entry.ljust(28, b'\0') + b'luaopen_remapster2\0expCreatePlugin\0' + CODE.encode() + b'\0' + text
+    section = entry.ljust(28, b'\0') + b'luaopen_remapster\0expCreatePlugin\0' + CODE.encode() + b'\0' + text
     optional = bytearray(224)
     struct.pack_into('<II', optional, 96 + 6 * 8, 0x1000 if debug else 0, len(entry))
     head = bytearray(b'MZ'.ljust(0x3C, b'\0') + struct.pack('<I', 0x40))
@@ -145,12 +145,12 @@ class Package(unittest.TestCase):
         self.assertIn(why, str(e.exception))
 
     def test_a_good_one_for_each_launcher(self):
-        for launcher, library in [('windower', 'addons/remapster2/remapster2.dll'), ('ashita', 'plugins/remapster2.dll')]:
+        for launcher, library in [('windower', 'addons/remapster/remapster.dll'), ('ashita', 'plugins/remapster.dll')]:
             files = self.files(launcher)
             self.assertIn(library, files)
             self.assertEqual(self.check(files), len(files))
-        self.assertIn(f"_addon.version = '{CODE}'\n".encode(), self.files()['addons/remapster2/remapster2.lua'])
-        self.assertEqual(self.files()['remapster2-install.txt'], b'Version 1.2.3.4, abcdef012\r\n')
+        self.assertIn(f"_addon.version = '{CODE}'\n".encode(), self.files()['addons/remapster/remapster.lua'])
+        self.assertEqual(self.files()['remapster-install.txt'], b'Version 1.2.3.4, abcdef012\r\n')
 
     def test_the_same_bytes_each_time(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -166,11 +166,11 @@ class Package(unittest.TestCase):
         for text in ['made by JoSmith', 'at big-computer', '/data/work/checkout/x', '/home/somebody/x', r'C:\Users\x', '/wksp/9/x', 'x.pdb']:
             self.refused(said, self.files(library=dll(text.encode())))
             self.refused(said, self.files(library=dll(b'x' + text.encode('utf-16-le'))))
-            self.refused(said, self.files() | {'addons/remapster2/maps/SHA256SUMS': text.encode()})
-            self.refused(said, self.files() | {'addons/remapster2/maps/1-2.json.zst': packed(f'{{"a":"{text}"}}'.replace('\\', '/').encode())})
+            self.refused(said, self.files() | {'addons/remapster/maps/SHA256SUMS': text.encode()})
+            self.refused(said, self.files() | {'addons/remapster/maps/1-2.json.zst': packed(f'{{"a":"{text}"}}'.replace('\\', '/').encode())})
         # Only whole words count as names, and in the licences none, but folders do.
-        self.check(self.files() | {'addons/remapster2/maps/SHA256SUMS': b'jojoba, banjo'})
-        licence = 'addons/remapster2/licences/LICENCES.txt'
+        self.check(self.files() | {'addons/remapster/maps/SHA256SUMS': b'jojoba, banjo'})
+        licence = 'addons/remapster/licences/LICENCES.txt'
         self.check(self.files() | {licence: b'Copyright Jo Smith'})
         self.refused(said, self.files() | {licence: b'/home/jo/x'})
         self.assertEqual(leaks.private({'Akaden', 'Nobody Has This Name'}, 'HEAD'), {'Nobody Has This Name'})
@@ -178,10 +178,10 @@ class Package(unittest.TestCase):
         self.check(self.files(library=dll(debug=16)))
 
     def test_only_what_is_known(self):
-        base = 'addons/remapster2/'
+        base = 'addons/remapster/'
         for name in ['ref/art.png', 'data/themes/paper/paper/map.png', 'data/themes/moss/paper/icons/map.png', 'data/themes/moss/package.toml',
                      'themes/moss.zip', 'themes/paper/package.toml', 'data/themes/paper.zip', 'data/themes/moss-1.0.zip', 'data/themes/paper/paper/radar/theme.toml', 'maps/231.webp', 'settings/Jojoba.toml',
-                     'remapster2.map', '../x.txt', 'data/themes/paper/paper/icons/Thumbs.db']:
+                     'remapster.map', '../x.txt', 'data/themes/paper/paper/icons/Thumbs.db']:
             self.refused('is not known here', self.files() | {base + name: b'x'})
         self.refused('is a picture', self.files() | {base + 'maps/1-2.svg.zst': packed(b'\x89PNG\r\n\x1a\n')})
         for name, picture in [('default', b'\xff\xd8\xffmap'), ('other', self.sheets['paper-default.jpg'])]:
@@ -197,30 +197,30 @@ class Package(unittest.TestCase):
             self.refused(says, self.files() | {base + f'maps/{name}.zst': packed(self.sheets[name])})
         del self.sheets[name]
         self.refused('is not themes/GUIDE.md of the commit', self.files() | {base + 'data/themes/GUIDE.md': b'other'})
-        for name in ['data/themes/paper/paper/icons/gear.svg', 'remapster2.lua', 'maps/1-2.svg.zst', *(f'licences/{n}' for n in package.OURS)]:
+        for name in ['data/themes/paper/paper/icons/gear.svg', 'remapster.lua', 'maps/1-2.svg.zst', *(f'licences/{n}' for n in package.OURS)]:
             files = self.files()
             del files[base + name]
             self.refused('is missing' if 'data' in name else 'nothing is like', files)
 
     def test_the_pictures_of_markers(self):
         name = 'data/themes/paper/paper/icons/inn.png'
-        self.refused('is not themes', self.files() | {'addons/remapster2/' + name: png(25)})
-        self.refused('is not themes', self.files() | {'addons/remapster2/data/themes/paper/paper/icons/map.png': png()})
+        self.refused('is not themes', self.files() | {'addons/remapster/' + name: png(25)})
+        self.refused('is not themes', self.files() | {'addons/remapster/data/themes/paper/paper/icons/map.png': png()})
         for why, data in [('is no PNG', b'x'), ('more in it than', png(more=b'by somebody')), ('more in it than', png(end=b'\0' * 12)),
                           ('unpack_from', png(end=b'x')), ('larger than 96', png(97)),
                           ('than its pixels', png(hidden=b'x')), ('than its pixels', png(behind=b'x'))]:
             self.known[of_repository(name)] = leaks.git_hash(data)
-            self.refused(why, self.files() | {'addons/remapster2/' + name: data})
+            self.refused(why, self.files() | {'addons/remapster/' + name: data})
 
     def test_the_backgrounds_of_a_theme(self):
         name = 'data/themes/midnight/midnight/pictures/stars.jpg'
-        self.refused('is not themes', self.files() | {'addons/remapster2/' + name: jpg(end=b'x')})
+        self.refused('is not themes', self.files() | {'addons/remapster/' + name: jpg(end=b'x')})
         for other in ['midnight/midnight/pictures/map.jpg', 'blueprint/blueprint/pictures/stars.jpg', 'midnight/paper/pictures/stars.jpg']:
-            self.refused('is not known here', self.files() | {'addons/remapster2/data/themes/' + other: jpg()})
+            self.refused('is not known here', self.files() | {'addons/remapster/data/themes/' + other: jpg()})
         for why, data in [('is no JPEG', b'x'), ('is no JPEG', jpg() + b'more'), ('more in it than', jpg(more=b'\xff\xfe\0\x07by me')),
                           ('more in it than', jpg(more=b'\xff\xe1\0\x08Exif\0\0')), ('more in it than', jpg(end=b'\xff\xd9x'))]:
             self.known[of_repository(name)] = leaks.git_hash(data)
-            self.refused(why, self.files() | {'addons/remapster2/' + name: data})
+            self.refused(why, self.files() | {'addons/remapster/' + name: data})
         # Ours are made of numbers alone, and pass.
         for name, data in sky.make().items():
             with open(os.path.join(leaks.REPO, sky.FOLDER, name), 'rb') as fh:
@@ -235,9 +235,9 @@ class Package(unittest.TestCase):
                             ('<style>path{fill:url(x.svg#a)}</style>', 'leads somewhere else'), ('<metadata>x</metadata>', '<metadata>'),
                             ('<!-- by somebody -->', 'comment')]:
             svg = SVG.replace(b'</svg>', inside.encode() + b'</svg>')
-            self.refused(why, self.files() | {'addons/remapster2/maps/1-2.svg.zst': packed(svg)})
+            self.refused(why, self.files() | {'addons/remapster/maps/1-2.svg.zst': packed(svg)})
 
-        maps = 'addons/remapster2/maps/'
+        maps = 'addons/remapster/maps/'
         self.refused('holds something', self.files() | {maps + '1-2.json.zst': packed(b'{"a":"data:image/png;base64,AA"}')})
         for lines in (['QUJD' * 19] * 5, '\n'.join(['QUJD' * 19] * 5)):
             self.refused('holds something', self.files() | {maps + '1-2.json.zst': packed(json.dumps({'a': lines}).encode())})
@@ -257,7 +257,7 @@ class Package(unittest.TestCase):
 
         def attributes(path):
             with zipfile.ZipFile(path, 'a') as z:
-                info = zipfile.ZipInfo('addons/remapster2/maps/3-4.json.zst')
+                info = zipfile.ZipInfo('addons/remapster/maps/3-4.json.zst')
                 info.external_attr = 0o755 << 16
                 z.writestr(info, packed(b'{}'))
         self.refused('more about itself', self.files(), attributes)

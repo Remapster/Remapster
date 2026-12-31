@@ -56,6 +56,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9d2c674db470f2e48efb7fd7106172c71fd4c2e2",
+    "drawing.svg": "b6fdd2e6136516cc3cdbba1cf932267398dde3ce",
+    "edges.geojson": "db43bc579a26141e9ac2575c496c7755c8b5301c",
+    "features.geojson": "4da8cf179724362b233e22a24a82729810dc7c4a",
+    "frame.json": "11553166357ebb2dc7f8bf86805d140ffbffd479",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "150c2340df395be20d67614cb87ef41a88aae258"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -68,14 +87,14 @@
      1070
     ]
    },
-   "id": "no-decor-on-purpose",
-   "text": "decor.svg and labels.json are empty on purpose. The original has no decor and no labels but its exits, the game map prints no name and no landmark here, there is no water, and this map has no exit. The passages to 92/0 and 92/1 get no name or arrow.",
+   "id": "little-decor-on-purpose",
+   "text": "Outside Qulun Dome the map has no decor and no label on purpose. The original has no labels there but its exits, the game map prints no name and no landmark, there is no water, and this map has no exit. The passages to 92/1 get no name or arrow. The original's burnt-hole, burnt-hole-rim and one-way-to-147-1 are not brought over: the brief lists them as not carried over because this map has no exit there, and the hole of the game map lies where the dome now is.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -87,13 +106,13 @@
     ]
    },
    "id": "small-changes-decor",
-   "text": "Table rows 1 to 4 (gone ground, new lamps and small ornaments) change nothing in the decor. mg view shows the lamps and ornaments of row 2 in the M-6 chamber as thin posts, too small to draw; rows 1, 3 and 4 go by the cartographer's note.",
+   "text": "Table rows 2 to 5 (gone ground, new lamps and small ornaments) change nothing in the decor. In an earlier run mg view showed the lamps and ornaments of row 3 in the M-6 chamber as thin posts, too small to draw; rows 2, 4 and 5 go by the cartographer's note.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -123,33 +142,13 @@
     ]
    },
    "id": "new-ways-no-stairs",
-   "text": "The tunnel down to door _2k6 is a slope without lines across it in the texture, so a ramp and plain floor (F-08). The chamber between doors _2k4 and _2k5 is level.",
+   "text": "The tunnel down to door _2k6 is a slope without lines across it in the texture, so a ramp and plain floor (F-08). The chamber between doors _2k4 and _2k5 and the two ways into the dome are level.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1556,
-     954,
-     1566,
-     966
-    ]
-   },
-   "id": "door-2k5-edge",
-   "meant": true,
-   "text": "svgq reach reports no drawn floor at (1561, 960), a way to 92/0. It is the 1.5 yalm strip at the west side of door _2k5; the drawn opening starts 2 px east of it, and the door itself is open and drawn. It looks harmless to me.",
-   "for": [
-    "reviewer",
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -171,7 +170,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-arrows-l8-m8",
    "applies_to": {
     "box": [
      1491,
@@ -180,14 +178,52 @@
      1027
     ]
    },
-   "text": "The original has two red one-way arrows here, one-way-z434 and one-way-z432, at its exits to Qulun Dome. Those exits are gone in this zone (brief, rows 6 and 7), so the arrows are left out on purpose (F002). In a later run for the original they may come over again: take them out again. mg view shows doors _2k4 and _2k6 with the same grille on both sides and level floor at them; no data here says whether they open from one side only.",
+   "id": "no-arrows-l8-m8",
+   "text": "The original has two red one-way arrows here, one-way-z434 and one-way-z432, at its exits to Qulun Dome. Those exits are gone in this zone (brief, rows 7 and 8), so the arrows are left out on purpose (F002). In a later run for the original they may come over again: take them out again. mg view shows doors _2k4 and _2k6 with the same grille on both sides and level floor at them; no data here says whether they open from one side only.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dome-name-beside",
+   "applies_to": {
+    "box": [
+     1530,
+     886,
+     1664,
+     960
+    ]
+   },
+   "text": "Qulun Dome (remark name-the-dome) is a place name in the next smaller type, region, on two lines beside the dome with a leader, no arrow and no link. The dome is 66 px wide inside its walls; the name in the place type is 94 px wide on two lines and 182 px on one, and finds no clear spot between the walls and grid lines near it. The leader is there because the chamber at (1632, 864) lies as near to the name as the dome does.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dome-platform",
+   "applies_to": {
+    "box": [
+     1529,
+     867,
+     1543,
+     878
+    ]
+   },
+   "text": "The only landmark drawn in the dome is the stone platform at its north side (dome-dais), under the banner with the red sign: the texture, the height map and mg view all show it. It has the thin decoration line, not the building line, because the darker line read as a doorway at this size. Left out: the three pillars (about 4 px), the two plank fences, the boxes, and the star of flat stones, which lies on the floor. No data shows water there.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -240,6 +276,24 @@
    "outputs": {
     "decor.svg": "bd333b31416c153a15e34e8eff7eb7f41858d279",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9d2c674db470f2e48efb7fd7106172c71fd4c2e2",
+    "drawing.svg": "b6fdd2e6136516cc3cdbba1cf932267398dde3ce",
+    "edges.geojson": "db43bc579a26141e9ac2575c496c7755c8b5301c",
+    "features.geojson": "4da8cf179724362b233e22a24a82729810dc7c4a",
+    "frame.json": "11553166357ebb2dc7f8bf86805d140ffbffd479",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "150c2340df395be20d67614cb87ef41a88aae258"
+   },
+   "outputs": {
+    "decor.svg": "d8b1c6833f1ad26d95bab67fefd4e4c9c2f2e100",
+    "labels.json": "68b88d36da3baa20d544ecdff35c38f928623f2a"
    }
   }
  ]

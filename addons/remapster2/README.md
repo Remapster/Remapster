@@ -1,4 +1,6 @@
-# Remapster 2
+# Remapster
+
+The players know it as `remapster`; only this folder is still called `remapster2`, as the data of the first addon is in `addons/remapster`.
 
 A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../zones/README.md) in the game from their SVG, with one DLL for both launchers. It is in beta. How to install and use it is in [`install/`](install/), one text for each launcher.
 
@@ -35,7 +37,7 @@ Where to look in `crates/core/src`:
 ## Build and install
 
 ```sh
-tools/build.sh           # the DLL for both launchers, build/remapster2.dll
+tools/build.sh           # the DLL for both launchers, build/remapster.dll
 tools/build.sh test      # the tests that need no Windows
 tools/build.sh standin   # runs the DLL as both launchers in a small stand-in game, under Wine
 tools/package.sh         # what players install: a zip for each launcher, in build/packages of the repository
@@ -55,10 +57,10 @@ The script says at its top what each needs. The maps come from [`tools/addon/`](
 
 | | Windower 4 | Ashita v4 |
 |---|---|---|
-| the DLL | `addons/remapster2/remapster2.dll`, next to `windower/remapster2.lua` | `plugins/remapster2.dll` |
-| `data/`, and the map pack as `maps/` | `addons/remapster2/` | `resources/remapster2/` |
-| what players change | `addons/remapster2/settings/` | `config/remapster2/` |
-| load it | `//lua load remapster2` | `/load remapster2` |
+| the DLL | `addons/remapster/remapster.dll`, next to `windower/remapster.lua` | `plugins/remapster.dll` |
+| `data/`, and the map pack as `maps/` | `addons/remapster/` | `resources/remapster/` |
+| what players change | `addons/remapster/settings/` | `config/remapster/` |
+| load it | `//lua load remapster` | `/load remapster` |
 | commands | `//rmap` lists them | `/rmap` |
 
 ## Packages
@@ -343,7 +345,7 @@ A **theme** is the look of one **widget**: of the minimap, or of the full map, w
 | `themes/game/` | windows that look like the game's own windows around the maps of `paper`, see below. Its colours are numbers that go with those windows, and its pictures are drawn for it: no picture and no file of the game is in it |
 | `data/themes/` of a player | `GUIDE.md` and the folders of our five packages, to read and to copy from |
 | `data/words.toml` | everything that is written besides the names on the maps |
-| the player's `themes/` | packages of others: `addons/remapster2/themes` on Windower, `config/remapster2/themes` on Ashita |
+| the player's `themes/` | packages of others: `addons/remapster/themes` on Windower, `config/remapster/themes` on Ashita |
 | the player's settings | `<Character>.toml` has what that player changed, and only that; `default.toml` what goes for all characters; `my-words.toml` other words |
 
 - **Each value and each file** comes from the nearest place that has it: the widget's folder in the pack, the pack, the same two of its `base`, ours. `raster/src/look.rs` puts a theme together, and `core/src/theme.rs` reads the values.

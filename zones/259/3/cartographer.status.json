@@ -53,12 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "64abcf62c6dd1cc63481b6743ab5296a424bec62",
+    "edges.geojson": "c9c60b729a5acaeebee123ad53c01e039ccfdee4",
+    "features.geojson": "22f938613873de35aa0ef4465dfed3bec1e02eba",
+    "frame.json": "4a607297406e38ef576c421c6f6ef1afd953e33e",
+    "trim.json": "756a9d8f8f6f723b3a0ab0ac1ff7f888fac36941",
+    "walkable.geojson": "cf5354c65fe1ad792651483a480e1e1540d7ae0a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "canal-water",
-   "text": "The canal lies between the outer walls and the edges of the walkways and halls, as the game map colours it. No floor is drawn there: it is the canal bed, about 11 yalm below. It runs on through the narrow necks (7 px on each side of the walkway) and under the walkways. The water can fill the outline of the outer walls, below the floor.",
    "applies_to": {
     "box": [
      256,
@@ -67,6 +83,8 @@
      1152
     ]
    },
+   "id": "canal-water",
+   "text": "The canal lies between the outer walls and the edges of the walkways and halls, as the game map colours it. No floor is drawn there: it is the canal bed, about 11 yalm below. It runs on through the narrow necks (7 px on each side of the walkway) and under the walkways. The water can fill the outline of the outer walls, below the floor.",
    "for": [
     "decorator",
     "reviewer"
@@ -76,8 +94,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "great-gates",
-   "text": "At the six outer ends, (256, 1024), (1792, 1024), (640, 896), (640, 1152), (1408, 896) and (1408, 1152), the game map draws a thick bar across the way: a great round gate. Each leads to another map, so the way is open here (E-01) and its sides are dashed beyond the gate (E-02). The end walls of the canal stand at the edge of the data; on the game map the bars lie 5 to 10 px further in.",
    "applies_to": {
     "box": [
      216,
@@ -86,6 +102,8 @@
      1192
     ]
    },
+   "id": "great-gates",
+   "text": "At the six outer ends, (256, 1024), (1792, 1024), (640, 896), (640, 1152), (1408, 896) and (1408, 1152), the game map draws a thick bar across the way: a great round gate. Each leads to another map, so the way is open here (E-01) and its sides are dashed beyond the gate (E-02). The end walls of the canal stand at the edge of the data; on the game map the bars lie 5 to 10 px further in.",
    "for": [
     "decorator",
     "reviewer"
@@ -95,8 +113,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "left-out",
-   "text": "Left out on purpose: wall supports in the canal, the slots 6 px deep in the necks, the crates in the great hall, the corners cut off the great hall's canal wall (5 px), and the roof timbers.",
    "applies_to": {
     "box": [
      256,
@@ -105,6 +121,8 @@
      1152
     ]
    },
+   "id": "left-out",
+   "text": "Left out on purpose: wall supports in the canal, the slots 6 px deep in the necks, the crates in the great hall, the corners cut off the great hall's canal wall (5 px), and the roof timbers.",
    "for": [
     "reviewer"
    ],
@@ -113,8 +131,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hall-ramps",
-   "text": "The two square halls and the two stone crossings lie about 1.3 yalm above the walkways. The way up is a short plank ramp in the 3D view looked at, so plain floor; no stairs were seen.",
    "applies_to": {
     "box": [
      330,
@@ -123,6 +139,8 @@
      1058
     ]
    },
+   "id": "hall-ramps",
+   "text": "The two square halls and the two stone crossings lie about 1.3 yalm above the walkways. The way up is a short plank ramp in the 3D view looked at, so plain floor; no stairs were seen.",
    "for": [
     "decorator"
    ],
@@ -131,24 +149,44 @@
    "at": "2026-12-28"
   },
   {
-   "id": "north-chamber-drawn",
-   "meant": true,
-   "text": "The chamber north of the walk and its corridor are floor of this map now (F002), though the walkable data and the brief lack them and the brief still calls the door at (768, 953) a passage. The shapes come from the 3D view of the whole zone and the game map. The canal runs round the chamber, between its floor and the outer wall (712, 840) to (824, 952), and passes under the corridor from x 801 to 824; it joins the canal of the walk through the neck at y 952 to 968. Stairs go up east in the corridor from about x 928 and climb on past x 960. The end is open there and a short piece of floor runs on and fades out, as on maps 2, 5 and 15 (F004); the game map closes it with a line.",
    "applies_to": {
     "box": [
      704,
      832,
-     1004,
+     936,
      970
     ]
    },
+   "id": "north-chamber-drawn",
+   "meant": true,
+   "text": "The chamber north of the walk and its corridor are floor of this map (F002), and the new floor data agrees with their outline to about 1 px. The canal runs round the chamber, between its floor and the outer wall (712, 840) to (824, 952), and passes under the corridor from x 801 to 824; it joins the canal of the walk through the neck at y 952 to 968. The small step of the canal wall at the corridor mouth, 4 to 5 px at y 880 to 912, is left out (W-07).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     920,
+     880,
+     1008,
+     912
+    ]
+   },
+   "id": "north-stairs-closed",
+   "meant": true,
+   "text": "The corridor east of the north chamber ends at a wall at x 928, y 887 to 905, the foot of the stairs, as north-stairs-shut asks: nobody can go up them. Floor, walls and the fading piece east of it are gone. This replaces what F004 asked for, the open end. Decorator: take out the stairs drawn east of x 928, and set no name and no arrow there. The game map draws the stairs as a small closed box from x 928 to 960, and the texture shows their lowest steps to x 946; both are left out on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -195,6 +233,22 @@
    },
    "outputs": {
     "drawing.svg": "f06fe50afee31bc3e2f5bd2846e9915d62ac1c21"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "64abcf62c6dd1cc63481b6743ab5296a424bec62",
+    "edges.geojson": "c9c60b729a5acaeebee123ad53c01e039ccfdee4",
+    "features.geojson": "22f938613873de35aa0ef4465dfed3bec1e02eba",
+    "frame.json": "4a607297406e38ef576c421c6f6ef1afd953e33e",
+    "trim.json": "756a9d8f8f6f723b3a0ab0ac1ff7f888fac36941",
+    "walkable.geojson": "cf5354c65fe1ad792651483a480e1e1540d7ae0a"
+   },
+   "outputs": {
+    "drawing.svg": "f3f15e1032e6745ba1c1f324a64fed92b69df6d1"
    }
   }
  ]

@@ -1,22 +1,22 @@
 # Rala Waterways [U], map 259/5: cartographer, round r0
 
-There was no feedback and no finding.
+A regeneration ticket (#1015) and two remarks. No open finding.
 
-## Drawn
-- The walkways and platforms as one level of laid floor, with a ledge along every edge, and the stone halls round them as a second set of walls. All lines are straight and lie on the game map's.
-- The four passages (259/4, 259/10, 259/13, 259/14) are open and run on 36 px. All four are marked as covered, because a round gate stands over each. Compose did not see the east gate, as its mesh belongs to map 14.
-- The south room and its way east. This map's data lacks them, but the zone's 3D and the game map have them.
+## Remarks
+- channels-run-on-beside-the-ways: done at all 15 places. The hall walls end 16 px from the middle of the walkway and are joined there by a line across, on both sides. The walkways are unchanged. The decorator is told that the water goes on through the strips.
+- south-stairs-shut: done. The corridor ends at a built wall at x 1248, y 1175 to 1193. The data has the foot of the stairs at the same place. The floor east of it and the fading piece are gone. This reverses F002.
 
-## Moved or left out on purpose
-- The neck walls at the gates between halls: the hall walls end on the walkway's edge instead.
-- Pillars, buttresses, roof beams, leaning planks, crates and their low stages.
+## The south room on the new data
+- Outline: the hall, the platform, the walkway from the north and the way east fit the new texture and heights within about 1 px. Nothing had to move but the two places above.
+- Gate (1088,1120): the walkway runs through, open. The channel beside it is drawn like the 15 places, though the remark does not list this one: the ground at -5 yalms goes on there in the same width. **An editor may want to confirm it.**
+- Left out: the small wall pillars round the hall, and the jog of about 1 yalm in the hall wall beside the way east (W-07). The game map has neither.
+
+## Unchanged, left out on purpose
+- Pillars, buttresses, roof beams, leaning planks, crates and their low stages. The drops that svgq still lists beside walked floor are up to 1.5 yalms high; none was changed in this round.
 - The scrap of floor near 1296,1280, and anything at door _77w: no walkable floor there.
-- The waterway bed has no floor, as nobody reaches it. Its fill is the decorator's.
+- The waterway's bed has no floor, as nobody reaches it.
 
 ## Unsure
-- The south room's exact lines: taken by eye from 3D views and the game map, not measured from floor data. Check them when the cut is mended.
-- Where the south room's stairs lead (no exit or passage is listed), and what lies behind the carved slab at the south-east end, which stays closed as on the game map.
-- Whether the bed should look like water: green on the game map, dry in 3D.
-
-## Round r1
-- F002: the end of the south room's stairs is open now and fades out, as the finding says maps 2 and 15 draw it. The game map closes it.
+- The sixteenth place at the south gate, as said above.
+- What lies behind the carved slab at the south-east end, which stays closed as on the game map.
+- Whether the bed should look like water everywhere: green on the game map, dry in 3D, deep water in the floor data at eight small spots.

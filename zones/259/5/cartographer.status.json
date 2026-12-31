@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6634158a850ae4898bd78c9bf5a3b1a6a9da9af8",
+    "edges.geojson": "0b6c3557e5134b363167c4f3002c715455083e69",
+    "features.geojson": "13b2f1113ca594a667ad8fc24dd5cfe1cdfeb0ad",
+    "frame.json": "40e5089d422dbf9ac4f92179eccebd0b5d073610",
+    "trim.json": "3536b0e60e2036395c00a53e831e1285d3646600",
+    "walkable.geojson": "ae90bec460a9833c4dd0120ea36b7f1050d6a7cf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "beds",
-   "text": "The strips and patches between the walkway edges and the stone hall walls are the waterway's bed, at -5 yalms, about 10 under the walkways. Nobody reaches it, so it has no floor here on purpose. The game map draws all of it green; in the 3D data it is dry stone with no water surface. The decorator decides on its fill. Every bed is closed by the lines round it, also the four openings in the crossing of the south-west hall. The ground between two halls is solid and stays paper.",
    "applies_to": {
     "box": [
      576,
@@ -50,56 +66,56 @@
      1368
     ]
    },
+   "id": "beds",
+   "text": "The strips and patches between the walkway edges and the stone hall walls are the waterway's bed, at -5 yalms, about 10 under the walkways. Nobody reaches it, so it has no floor here on purpose. The game map draws all of it green. The 3D shows dry stone, but the floor data has deep water at eight spots of it, all in the strips beside the walkways at four gates (the brief's Hollows with water). They are parts of the one channel, no ponds of their own, so they have no outline of their own. The decorator decides on the fill. The bed is closed by the lines round it, also the four openings in the crossing of the south-west hall. The ground between two halls is solid and stays paper.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "south-room",
-   "text": "The south room and its way east are drawn on purpose although the texture, heights and walkable floor lack them: the cut gives them to no map, but the zone's 3D shows them open from the middle hall, and the game map draws them. Their shape comes from mg view --of zone and the game map, and fits both by eye; it is not measured from the floor data. Tools that compare with the data will report it.",
+   "id": "south-gate-channel",
    "applies_to": {
     "box": [
-     1032,
+     1064,
+     1104,
      1112,
-     1284,
-     1244
+     1136
     ]
    },
+   "text": "The gate between the middle hall and the south room, (1088,1120), is a sixteenth place drawn as channels-run-on-beside-the-ways asks, though the remark does not list it. The new data shows the same neck there: ground at -5 yalms without a break, to 16 px from the middle of the walkway on both sides, with deep water in the floor data. The walkway runs through, open; the planks missing in the picture are no gap in the floor.",
    "for": [
     "decorator",
     "reviewer",
-    "surveyor"
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "south-room-stairs",
-   "text": "Stairs climb east here, from about x 1248 to 1280, over the full width of the way (y 1175 to 1193). The game map marks them with one cross line and closes the end; the way is drawn open and fades out past 1280 on purpose, as on maps 2 and 15 (F002). No exit or passage is listed here, so no data says where it leads.",
+   "id": "south-corridor-end",
    "applies_to": {
     "box": [
-     1248,
-     1175,
-     1316,
-     1193
+     1240,
+     1168,
+     1320,
+     1200
     ]
    },
+   "text": "south-stairs-shut: the corridor east of the south room ends at a wall at x 1248, the foot of the stairs, as nobody can go up them. No stairs, name, arrow or water east of it, although the game map and the texture show a piece there. This replaces south-room-stairs and goes before F002.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "south-east-end",
-   "text": "The way ends at a carved stone slab and is closed, as on the game map. The chamber behind it is in no map's cut, and no passage is listed.",
    "applies_to": {
     "box": [
      1248,
@@ -108,6 +124,8 @@
      1321
     ]
    },
+   "id": "south-east-end",
+   "text": "The way ends at a carved stone slab and is closed, as on the game map. The chamber behind it is in no map's cut, and no passage is listed.",
    "for": [
     "decorator",
     "reviewer"
@@ -117,8 +135,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ramps",
-   "text": "The three walkways into the crossing of the south-west hall slope between 5.8 and about 1 yalm. The one at the north-west is a ramp of planks without steps (seen in 3D), and the heights of the other two run just as evenly. No stairs there.",
    "applies_to": {
     "box": [
      799,
@@ -127,6 +143,8 @@
      1345
     ]
    },
+   "id": "ramps",
+   "text": "The three walkways into the crossing of the south-west hall slope between 5.8 and about 1 yalm. The one at the north-west is a ramp of planks without steps (seen in 3D), and the heights of the other two run just as evenly. No stairs there.",
    "for": [
     "decorator",
     "reviewer"
@@ -136,8 +154,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gates",
-   "text": "Where a walkway goes through a gate between two halls, the walls of the gate's neck stand about 7 px outside the walkway. They are left out and the hall walls end on the walkway's edge, as on the game map.",
    "applies_to": {
     "box": [
      576,
@@ -146,25 +162,27 @@
      1368
     ]
    },
+   "id": "gates",
+   "text": "channels-run-on-beside-the-ways: the water now goes on through the strips on both sides of the walkway where it goes through the wall between two basins, so the basins join there. Each strip is 7 px wide and 16 px long, channel and not floor: fill it like the basins. Middles of the walkways: (960,736), (1344,864), (832,992), (832,1120), (960,1120), (896,800), (896,928), (1152,928), (1280,928), (640,1056), (768,1056), (1152,1056), (1280,1056), (1024,1312), (1152,1312), and (1088,1120), see south-gate-channel. The game map closes the channel there; the difference is meant.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     576,
+     672,
+     1376,
+     1368
+    ]
+   },
    "id": "left-out",
    "text": "Left out on purpose, as on the game map: the stone pillars beside the platforms of the three big halls, the small buttresses at the hall walls, the roof beams and leaning planks (level 1 in the brief), and the crates with their low stages. What svgq drops still lists beside walked floor is these things.",
-   "applies_to": {
-    "box": [
-     576,
-     672,
-     1376,
-     1368
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -173,8 +191,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "door-77w",
-   "text": "Door _77w at 1408,1632 has no line and no opening: this map has no floor there and its game map draws nothing.",
    "applies_to": {
     "box": [
      1395,
@@ -183,6 +199,8 @@
      1645
     ]
    },
+   "id": "door-77w",
+   "text": "Door _77w at 1408,1632 has no line and no opening: this map has no floor there and its game map draws nothing.",
    "for": [
     "reviewer"
    ],
@@ -220,6 +238,22 @@
    },
    "outputs": {
     "drawing.svg": "07f11172b829ebd3751febfb71220a5a7a268fcd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6634158a850ae4898bd78c9bf5a3b1a6a9da9af8",
+    "edges.geojson": "0b6c3557e5134b363167c4f3002c715455083e69",
+    "features.geojson": "13b2f1113ca594a667ad8fc24dd5cfe1cdfeb0ad",
+    "frame.json": "40e5089d422dbf9ac4f92179eccebd0b5d073610",
+    "trim.json": "3536b0e60e2036395c00a53e831e1285d3646600",
+    "walkable.geojson": "ae90bec460a9833c4dd0120ea36b7f1050d6a7cf"
+   },
+   "outputs": {
+    "drawing.svg": "e3ee8cd3100c5b624a4b0228f61da10ed410c95c"
    }
   }
  ]

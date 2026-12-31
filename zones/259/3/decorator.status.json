@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -51,12 +51,29 @@
     "trim.json": "756a9d8f8f6f723b3a0ab0ac1ff7f888fac36941",
     "walkable.geojson": "7b86b7ab0761addb949ef01d4915d0e0204486ca"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "503af082f72801cede7ce082eff27d5d092334f9",
+    "drawing.svg": "f3f15e1032e6745ba1c1f324a64fed92b69df6d1",
+    "edges.geojson": "c9c60b729a5acaeebee123ad53c01e039ccfdee4",
+    "features.geojson": "22f938613873de35aa0ef4465dfed3bec1e02eba",
+    "frame.json": "4a607297406e38ef576c421c6f6ef1afd953e33e",
+    "trim.json": "756a9d8f8f6f723b3a0ab0ac1ff7f888fac36941",
+    "walkable.geojson": "cf5354c65fe1ad792651483a480e1e1540d7ae0a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "gate-bars",
-   "text": "The game map draws each of the six great gates as one thick bar across the way. Here each bar is a paper-filled landmark in two halves, with the walkway open between them, as each gate is a passage (E-01). The outer edge of each bar lies on the canal's end wall on purpose, so decor-check reports the fills on those walls: 24 entries, all meant.",
    "applies_to": {
     "box": [
      250,
@@ -65,6 +82,8 @@
      1158
     ]
    },
+   "id": "gate-bars",
+   "text": "The game map draws each of the six great gates as one thick bar across the way. Here each bar is a paper-filled landmark in two halves, with the walkway open between them, as each gate is a passage (E-01). The outer edge of each bar lies on the canal's end wall on purpose, so decor-check reports the fills on those walls: 24 entries, all meant.",
    "for": [
     "reviewer"
    ],
@@ -73,8 +92,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief has no zone exits, and passages to other maps of the zone get no label (E-04).",
    "applies_to": {
     "box": [
      216,
@@ -83,6 +100,8 @@
      1192
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief has no zone exits, and passages to other maps of the zone get no label (E-04).",
    "for": [
     "reviewer"
    ],
@@ -91,8 +110,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "crossing-ramps",
-   "text": "The ways up to the two stone crossings are smooth plank ramps in the height map and in 3D, so no stairs are drawn (F-08). The crates in the great hall are clutter the game map leaves out, so they are left out too.",
    "applies_to": {
     "box": [
      576,
@@ -101,6 +118,8 @@
      1088
     ]
    },
+   "id": "crossing-ramps",
+   "text": "The ways up to the two stone crossings are smooth plank ramps in the height map and in 3D, so no stairs are drawn (F-08). The crates in the great hall are clutter the game map leaves out, so they are left out too.",
    "for": [
     "reviewer"
    ],
@@ -109,22 +128,23 @@
    "at": "2026-12-28"
   },
   {
-   "id": "stairs-stop-short",
-   "text": "The corridor of the north chamber is open at x 960 since F004. The six stair lines stay as approved in F003, x 928 to 953, though the flight climbs on past x 960 in 3D: the piece beyond is only the fading end of the way.",
    "applies_to": {
     "box": [
-     924,
-     882,
-     1004,
-     910
+     920,
+     880,
+     1008,
+     912
     ]
    },
+   "id": "north-stairs-left-out",
+   "meant": true,
+   "text": "The corridor of the north chamber ends at the wall line at x 928, and no stairs, name or arrow stand there, as north-stairs-out asks. The game map draws a small closed box from x 928 to 960 and the 3D view shows a flight going up east: both are left out on purpose. This replaces the stairs approved in F003 and the open end of F004.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -159,6 +179,24 @@
    },
    "outputs": {
     "decor.svg": "f4df7416080edb304592a334be9d1661dc043d8f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "503af082f72801cede7ce082eff27d5d092334f9",
+    "drawing.svg": "f3f15e1032e6745ba1c1f324a64fed92b69df6d1",
+    "edges.geojson": "c9c60b729a5acaeebee123ad53c01e039ccfdee4",
+    "features.geojson": "22f938613873de35aa0ef4465dfed3bec1e02eba",
+    "frame.json": "4a607297406e38ef576c421c6f6ef1afd953e33e",
+    "trim.json": "756a9d8f8f6f723b3a0ab0ac1ff7f888fac36941",
+    "walkable.geojson": "cf5354c65fe1ad792651483a480e1e1540d7ae0a"
+   },
+   "outputs": {
+    "decor.svg": "63ddefa9953a1035bd1d763fc948a87e9b454025",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

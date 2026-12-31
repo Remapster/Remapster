@@ -1,4 +1,4 @@
-//! Windower 4: a Lua 5.1 module for `windower/remapster2.lua`. Windower tells an addon nothing about Direct3D, so the module
+//! Windower 4: a Lua 5.1 module for `windower/remapster.lua`. Windower tells an addon nothing about Direct3D, so the module
 //! hooks the game's device itself.
 //!
 //! Lua reports an error by a jump that skips our code. So only functions of its API are used that raise none for any argument.
@@ -29,7 +29,7 @@ use std::{
     },
 };
 
-const LAUNCHER: Launcher = Launcher { name: "Windower 4", command: "//rmap", folder: "addons/remapster2/settings" };
+const LAUNCHER: Launcher = Launcher { name: "Windower 4", command: "//rmap", folder: "addons/remapster/settings" };
 
 type State = *mut c_void;
 type Function = unsafe extern "C" fn(State) -> c_int;
@@ -308,7 +308,7 @@ unsafe extern "C" fn stop(_: State) -> c_int {
 
 /// Lua loads the module here, and once more after every reload of the addon: the DLL stays.
 #[unsafe(no_mangle)]
-extern "C" fn luaopen_remapster2(l: State) -> c_int {
+extern "C" fn luaopen_remapster(l: State) -> c_int {
     let ready = run(Entry::Load, false, || {
         let folder = win::own_folder().unwrap_or_default();
         let folders =

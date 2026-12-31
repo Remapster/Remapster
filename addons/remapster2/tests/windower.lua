@@ -1,4 +1,4 @@
--- Runs windower/remapster2.lua with a made-up Windower and DLL: `lua5.1 tests/windower.lua`, from addons/remapster2.
+-- Runs windower/remapster.lua with a made-up Windower and DLL: `lua5.1 tests/windower.lua`, from addons/remapster2.
 local events, chat, calls, handlers = {}, {}, {}, {}
 local game = {
     info = { logged_in = true, zone = 245, menu_open = false, time = 754, day = 6, moon = 95, moon_phase = 5, weather = 7 },
@@ -34,11 +34,11 @@ local environment = setmetatable({
     _addon = {},
     os = { clock = function() return clock end },
     package = { loadlib = function(path, name)
-        assert(path == 'C:/w/addons/remapster2/remapster2.dll' and name == 'luaopen_remapster2')
+        assert(path == 'C:/w/addons/remapster/remapster.dll' and name == 'luaopen_remapster')
         return function() return handlers end
     end },
     windower = {
-        addon_path = 'C:/w/addons/remapster2/',
+        addon_path = 'C:/w/addons/remapster/',
         add_to_chat = function(_, line) chat[#chat + 1] = line end,
         register_event = function(name, f) events[name] = f end,
         get_windower_settings = function() return { ui_x_res = 1280, ui_y_res = 720, x_res = 1920, y_res = 1080 } end,
@@ -55,7 +55,7 @@ local environment = setmetatable({
 
 local function load_addon()
     events, chat, calls = {}, {}, {}
-    setfenv(assert(loadfile('windower/remapster2.lua')), environment)()
+    setfenv(assert(loadfile('windower/remapster.lua')), environment)()
 end
 local function same(got, want)
     local function text(t) local s = {} for i = 1, #t do s[i] = tostring(t[i]) end return table.concat(s, ' ') end
