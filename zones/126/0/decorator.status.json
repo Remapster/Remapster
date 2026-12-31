@@ -85,6 +85,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c35a936d033c0b433058a2f80cd70c5e6886c5e9",
+    "drawing.svg": "5a03b466af03c780e4936f423840a3e3ed4691a0",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -134,7 +153,7 @@
     ]
    },
    "id": "chains-over-walls",
-   "text": "The crystal ridges are chains by the remark crystal-ridges-as-chains, along its points. They lie over cave walls, the coast and the sea on purpose. The one in E-6 is not on the game map but is in the data. The one in J-8 lies over the east mouth of the covered way there; the floor bends round under its edge and stays open.",
+   "text": "The crystal ridges are chains by the remark crystal-ridges-as-chains, along its points. They lie over cave walls, the coast and the sea on purpose. The one in E-6 is not on the game map but is in the data. The one in J-8 does not keep to the remark's points: it runs from (1226, 1026) to (1244, 1052), the ridge's middle in the texture and 1 px north-east, so that the way into the south cave stays open (F008).",
    "for": [
     "reviewer"
    ],
@@ -221,6 +240,24 @@
     ]
    },
    "text": "The banner of Jeuno (N-16) stands on the open sea at full size, at the first place svgq.py banner gives. The rule allows the sea for Jeuno. The map had no small label The Grand Duchy of Jeuno to take out.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "teleport-dots",
+   "applies_to": {
+    "box": [
+     676,
+     744,
+     870,
+     972
+    ]
+   },
+   "text": "The dots of the two teleport names stand a little off their markers on purpose: Misareaux Coast at (684, 753) in the middle of the cave's arm, not (682, 746) on its side (F011), and Escha - Zi'Tah at (866, 968) on the floor, not (851, 964) on the wall (F010).",
    "for": [
     "reviewer"
    ],
@@ -332,6 +369,24 @@
    "outputs": {
     "decor.svg": "245a3f17cbdd458d337be9d3083f5254a57b7de0",
     "labels.json": "fa6b49ce02938ceb96f7320667f1bfc23e619a85"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c35a936d033c0b433058a2f80cd70c5e6886c5e9",
+    "drawing.svg": "5a03b466af03c780e4936f423840a3e3ed4691a0",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+   },
+   "outputs": {
+    "decor.svg": "8e41a87e83fcb2861be0d25b0ce4d872d528ef0b",
+    "labels.json": "a7e7e1b333f1ecc2d0329a55868f0a71a3bad3f1"
    }
   }
  ]
