@@ -1,0 +1,250 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "93196a1da5411842be88cc94be520db85eb58a5e",
+    "features.geojson": "80eee38cef24760841072320e9ac8e9f4316f1b7",
+    "frame.json": "b0f5fa1ca9899b1f1f559c1b36f1d38dad8b1443",
+    "trim.json": "95e7e3d94a6c910524b41490eff2a03da7390d02",
+    "walkable.geojson": "326a9663203301dcf28ae3edbdcacf447f5853ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-room",
+   "text": "The room in the north (426) is drawn as street, floor and walls, not as a room outline: it has two doors, and the way from the hall to the stairs up leads through it (R-01). The counter in it is the decorator's.",
+   "applies_to": {
+    "box": [
+     806,
+     704,
+     1184,
+     941
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Flights to draw, across the ring: the long spiral from the door at (849,858) round west and south to (1312,1518), height 0.5 to 21; the flight down in the east from about (1360,990) to (1432,1228), height 0 to -3.75. They lead to the Second Floor and the Basement. Low steps: at the door (1024,942), and the curved ones in the hall floor.",
+   "applies_to": {
+    "box": [
+     568,
+     820,
+     1480,
+     1684
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "basins",
+   "text": "Water: the round basin is a closed wall line with no floor in it, no pit. Fill it.",
+   "applies_to": {
+    "box": [
+     934,
+     1138,
+     1114,
+     1318
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "basin-west",
+   "text": "Water: basin before the west fireplace, closed wall line with no floor in it. Its back is the hall wall.",
+   "applies_to": {
+    "box": [
+     675,
+     1292,
+     746,
+     1433
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "basin-east",
+   "text": "Water: basin before the east fireplace, as the west one.",
+   "applies_to": {
+    "box": [
+     1302,
+     1292,
+     1373,
+     1433
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "root",
+   "text": "The closed uneven outline is the foot of the great root, solid, bare paper inside (F-05), no hole or pit. It needs a landmark to make sense.",
+   "applies_to": {
+    "box": [
+     1259,
+     1080,
+     1338,
+     1168
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "turrets",
+   "text": "The half-round shapes against the hall wall, here two and one at (1268,1472), are solid domed turrets: no rooms, no floor.",
+   "applies_to": {
+    "box": [
+     667,
+     1192,
+     808,
+     1504
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "parapet-east",
+   "text": "Ledge between the hall and the stairs down, up to 2.3 yalm. It starts free on purpose: north of it the hall and the landing are one floor. No red arrow, the stairs in the same hall lead back up (E-09).",
+   "applies_to": {
+    "box": [
+     1336,
+     1043,
+     1380,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "basement-door",
+   "text": "reach asks for floor at the way to the Basement at (1374,1438). That door box is at height -8.4, on the Basement's own stairs under this map; the way down from this map is the stairs at (1432,1231), which are open.",
+   "applies_to": {
+    "box": [
+     1340,
+     1400,
+     1408,
+     1470
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "vault",
+   "text": "The way in from the south gate runs under a vault and under the spiral stairs. Its sides are dashed only under the stairs. The two wedges at its mouth are the solid ends of the vault.",
+   "applies_to": {
+    "box": [
+     976,
+     1528,
+     1072,
+     1740
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fade-spot",
+   "text": "Beside the way up to the Second Floor, compose's fade lightens about 5 px of the hall wall. The wall in the drawing is whole there; other ends for the floor of the way looked worse.",
+   "applies_to": {
+    "box": [
+     1290,
+     1444,
+     1304,
+     1460
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "93196a1da5411842be88cc94be520db85eb58a5e",
+    "features.geojson": "80eee38cef24760841072320e9ac8e9f4316f1b7",
+    "frame.json": "b0f5fa1ca9899b1f1f559c1b36f1d38dad8b1443",
+    "trim.json": "95e7e3d94a6c910524b41490eff2a03da7390d02",
+    "walkable.geojson": "326a9663203301dcf28ae3edbdcacf447f5853ba"
+   },
+   "outputs": {
+    "drawing.svg": "06316ed0687c6e3b935762ee9590dec9d8db2a3e"
+   }
+  }
+ ]
+}
