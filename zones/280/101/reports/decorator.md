@@ -1,12 +1,17 @@
-# Report, decorator, round r0, 280/101 Mog Garden
+# Report, decorator, round r1, 280/101 Mog Garden
 
-There was no feedback and no finding. The zone has no game map, so shapes and positions come from the texture map and the 3D view.
+The zone has no game map, so shapes and positions come from the texture map and the 3D view. There is no feedback from the editors.
 
-## Drawn
-- **Water**: the whole bay in the colour of the sea, out to the right edge of the map between the two coasts. The big rock and the four islets stay free of it.
-- **Landmarks**: the round hut, the feeding trough in its frame, and the big rock on the south-east beach.
-- **Decorations**: straw heap, sacks, crates, palms, shrubs, small plants on the sand, the fern in the hollow, the cliffs at the south-east beach, and some of the scrub on the cliff tops.
-- The "driftwood" at (740, 1040) in the brief is the cut trunk of a palm with a shrub at its foot, so a palm stands there.
+## This round
+- **F002**: the far beach's rock and cliffs are out of the decor, as the drawing has them now. The water follows the new shore.
+- **F003**: the trough's posts are shorter at the top and stand clear of the cliff.
+- **F004**: sacks and crates are out.
+- **F005**: the plants named there no longer lie on lines. The palm by the far beach's rock is 55 px west of its true place, as it leans over the rock's edge in the game.
+
+## On the map
+- **Water**: the whole bay, out to the right edge of the map. The big rock and the four islets stay free of it.
+- **Landmarks**: the round hut and the feeding trough.
+- **Decorations**: straw heap, palms, shrubs, small plants on the sand, the fern in the hollow, and some of the scrub on the cliff tops.
 
 ## Left out
 - **Labels**: none. No file here gives a name.
@@ -16,7 +21,6 @@ There was no feedback and no finding. The zone has no game map, so shapes and po
 - **Two bare patches in the grass** at about (1006, 852) and (1096, 822): the pictures do not show what they are for.
 
 ## Unsure
-- Where the way through the north-east hollow leads, and how far players can walk there. It has no name and no arrow.
+- Where the way through the north-east hollow leads, and how far players can walk there.
 - The names. An editor who knows the zone may want some on the map.
 - The scrub on the cliff tops: positions are rough. It can go if the map should be plainer.
-- The south ends of the south-east beach's cliffs, as the data is cut open there.

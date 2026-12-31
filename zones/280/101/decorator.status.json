@@ -20,27 +20,27 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "69b4473b8490d3494869a8e1b22b661b09b2613f",
+    "edges.geojson": "a7ee074395664f66afd9adeb4d40624f2ec48cac",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14d5a53d278f20b6ad3c6b06bc774fe8a51e6863",
+    "trim.json": "32724bc4b3fb0d71dd6ed97c17dbdf31cd9a0d3d",
+    "walkable.geojson": "119a5b6320a79f9e5024a7c6652d0a756bcfed6e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "far-beach-shore",
-   "text": "The south-east shore (wall-tdc1a3) has the class of a wall, though it is a sand beach like the one of the garden, whose shore has the class rm-s-water_edge. The same class on both would show that it is a beach. Its cliffs and the big rock on it are in the decor.",
-   "applies_to": {
-    "box": [
-     1405,
-     1826,
-     2048,
-     1892
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
-  },
   {
    "id": "no-labels",
    "text": "labels.json is empty on purpose. There is no game map, and the brief, exits and other files here give no name for any place in the zone. The names of the area groups in the drawing are working names, so they are not on the map.",
@@ -111,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "0aa3b44ff517fd73f35c6ef58b27bfd51da91e12",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "69b4473b8490d3494869a8e1b22b661b09b2613f",
+    "edges.geojson": "a7ee074395664f66afd9adeb4d40624f2ec48cac",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14d5a53d278f20b6ad3c6b06bc774fe8a51e6863",
+    "trim.json": "32724bc4b3fb0d71dd6ed97c17dbdf31cd9a0d3d",
+    "walkable.geojson": "119a5b6320a79f9e5024a7c6652d0a756bcfed6e"
+   },
+   "outputs": {
+    "decor.svg": "184a40092cfd8875a2dc3443d81d028a3a1bd3e3",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
