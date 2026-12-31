@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b2bb47272eb99feda4ac3956da13fdfbd8c808ef",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14f6dabb91f572770efd6f59a48e6b0204714cf3",
+    "trim.json": "2f9e5f39b5f3a0201ea468cbceec3545b3a4f99a",
+    "walkable.geojson": "4e8ae3bfaa0a3be9e43c297cb59fc4cfab7dcde1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "whole-floor",
+   "meant": true,
+   "text": "The map is one arena with no exit in the data, so the rim is closed all the way round, also at the broken ends of the two short ways north and south. That svgq.py reach calls it an island is right.",
+   "applies_to": {
+    "box": [
+     470,
+     410,
+     1578,
+     1638
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "middle-is-floor",
+   "text": "The middle is floor people walk on (30.35 yalm, 0.2 under the stone ring), though the pictures show nothing there but the open shaft. No hole and no pit mark. The 16 traced recesses at 28.5 yalm lie under that floor and stop nobody, so their lines are left out on purpose; svgq.py drops lists them.",
+   "applies_to": {
+    "box": [
+     628,
+     628,
+     1420,
+     1420
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-edge",
+   "text": "The inner edge of the stone ring has no wall line, as a step of 0.2 yalm has none (W-05). It is the one thing people see inside the arena, so a thin, pale landmark line there would help: a regular 16-sided ring round 1024,1024 with flat sides north, east, south and west, 356 px from the middle to each side. It must not look like a wall.",
+   "applies_to": {
+    "box": [
+     660,
+     660,
+     1388,
+     1388
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "middle-look",
+   "text": "What does one see in the middle of the arena in the game: a surface, or the open shaft below? The data has floor there and nothing drawn on it. It is drawn as plain floor.",
+   "applies_to": {
+    "box": [
+     660,
+     660,
+     1388,
+     1388
+    ]
+   },
+   "for": [
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "column-bases",
+   "text": "The 16 closed squares on the rim are column bases, about 1.2 yalm over the floor, which stop people. Bare paper inside on purpose (F-05). Each carries a round column about 40 px across at its foot; those at 553,1118 and 1291,1423 are broken stumps.",
+   "applies_to": {
+    "box": [
+     520,
+     520,
+     1528,
+     1528
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slabs-behind",
+   "text": "Behind 12 of the bases a low slab stands out over the drop. Nobody gets there: floor with pale lines (F-03). The four slabs beside the short ways are only 0.25 yalm over the way, so they are joined to it with no line between (W-05), though the data does not have people on them.",
+   "applies_to": {
+    "box": [
+     470,
+     410,
+     1578,
+     1638
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b2bb47272eb99feda4ac3956da13fdfbd8c808ef",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14f6dabb91f572770efd6f59a48e6b0204714cf3",
+    "trim.json": "2f9e5f39b5f3a0201ea468cbceec3545b3a4f99a",
+    "walkable.geojson": "4e8ae3bfaa0a3be9e43c297cb59fc4cfab7dcde1"
+   },
+   "outputs": {
+    "drawing.svg": "ed9cf8b06eb80f07870e6c48bff7fc69f0b323f3"
+   }
+  }
+ ]
+}
