@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "f419c7f184cc2c9fcdfbcb5e61f79b01561cf4dc",
+    "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+    "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+    "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+    "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+    "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "island-northwest",
-   "text": "A separate island: people get here by a memory stream, not on foot. No way in is missing.",
    "applies_to": {
     "box": [
      549,
@@ -33,7 +49,9 @@
      760
     ]
    },
+   "id": "island-northwest",
    "meant": true,
+   "text": "A separate island: people get here by a memory stream, not on foot. No way in is missing.",
    "for": [
     "decorator",
     "reviewer"
@@ -43,8 +61,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "island-west",
-   "text": "A separate island: people get here by a memory stream, not on foot. No way in is missing.",
    "applies_to": {
     "box": [
      456,
@@ -53,7 +69,9 @@
      1146
     ]
    },
+   "id": "island-west",
    "meant": true,
+   "text": "A separate island: people get here by a memory stream, not on foot. No way in is missing.",
    "for": [
     "decorator",
     "reviewer"
@@ -63,8 +81,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "island-southwest",
-   "text": "A separate island: people get here by a memory stream, not on foot. No way in is missing.",
    "applies_to": {
     "box": [
      480,
@@ -73,7 +89,9 @@
      1628
     ]
    },
+   "id": "island-southwest",
    "meant": true,
+   "text": "A separate island: people get here by a memory stream, not on foot. No way in is missing.",
    "for": [
     "decorator",
     "reviewer"
@@ -83,8 +101,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "island-southeast",
-   "text": "A separate island: people get here by a memory stream, not on foot. No way in is missing. The brief calls it floor behind a door; it is drawn as floor with walls, as the surveyor advises.",
    "applies_to": {
     "box": [
      1124,
@@ -93,7 +109,9 @@
      1563
     ]
    },
+   "id": "island-southeast",
    "meant": true,
+   "text": "A separate island: people get here by a memory stream, not on foot. No way in is missing. The brief calls it floor behind a door; it is drawn as floor with walls, as the surveyor advises.",
    "for": [
     "decorator",
     "reviewer"
@@ -103,8 +121,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "open-air-pits",
-   "text": "Six closed gaps inside the islands are open air with no walked floor below, so they are marked as pits (W-12): two on the north island, one on the west, two on the southwest, one on the southeast. The large one, about 215 px wide, is the same open air as that round the islands, which stays paper. If the brown is too heavy there, take data-pit off wall-t6bf9d only.",
    "applies_to": {
     "box": [
      846,
@@ -113,17 +129,17 @@
      1458
     ]
    },
+   "id": "open-air-pits",
+   "text": "Six closed gaps inside the islands are open air with no walked floor below, so they are marked as pits: two on the north island, one on the west, two on the southwest, one on the southeast. W-12 names Promyvion as dark in the game, so they are brown, the large one of about 215 px too.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "narrow-necks",
-   "text": "At the necks near 930,545, 1058,1312 and 1248,1375 the lines are moved about 2 px outward on purpose, so that a way 8 to 10 px wide stays visibly open between them.",
    "applies_to": {
     "box": [
      910,
@@ -132,6 +148,8 @@
      1400
     ]
    },
+   "id": "narrow-necks",
+   "text": "At the necks near 930,545, 1058,1312 and 1248,1375 the lines are moved about 2 px outward on purpose, so that a way 8 to 10 px wide stays visibly open between them.",
    "for": [
     "reviewer"
    ],
@@ -140,8 +158,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ruin",
-   "text": "Only the walls that stand on the floor and stop people are drawn. The other long strips in the height map are beams on pillars that people walk under; the pillars and the wall pieces under about 12 yalms are left out (W-08). The gap at 618,918 is a doorway the walkable floor runs through, though the 3D view shows a door leaf there and the brief lists no door.",
    "applies_to": {
     "box": [
      600,
@@ -150,17 +166,17 @@
      965
     ]
    },
+   "id": "ruin",
+   "text": "Only the walls that stand on the floor and stop people are drawn. The other long strips in the height map are beams on pillars that people walk under; the pillars and the wall pieces under about 12 yalms are left out (W-08). wall-8 runs through from 618,877 to 618,954 without an opening: the remark close-shut-ruin-door asks for it, as a door stands shut there. wall-9 is now part of it. The walkable floor runs on under the door.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "gates",
-   "text": "Doors _0k0, _0kc and _0kd: two short walls with the opening of the door between them. The round ends behind them are floor, not rooms, as the game keeps no room there. The device in the middle of each stands on the floor and has no line.",
    "applies_to": {
     "box": [
      1430,
@@ -169,6 +185,8 @@
      760
     ]
    },
+   "id": "gates",
+   "text": "Doors _0k0, _0kc and _0kd: two short walls with the opening of the door between them. The round ends behind them are floor, not rooms, as the game keeps no room there. The device in the middle of each stands on the floor and has no line.",
    "for": [
     "decorator",
     "reviewer"
@@ -178,8 +196,25 @@
    "at": "2026-12-27"
   },
   {
-   "id": "gates-southwest",
-   "text": "The same kind of gate and round end as at 1440,736.",
+   "id": "gate-spire",
+   "applies_to": {
+    "box": [
+     1160,
+     726,
+     1208,
+     746
+    ]
+   },
+   "text": "Two short built walls, wall-15 and wall-16, with about 10 px open between them, by the remark spire-gate-side-walls. The exit z0k0 lies in this opening.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      519,
@@ -188,6 +223,8 @@
      1336
     ]
    },
+   "id": "gates-southwest",
+   "text": "The same kind of gate and round end as at 1440,736.",
    "for": [
     "decorator"
    ],
@@ -196,8 +233,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "gates-southeast",
-   "text": "The same kind of gate and round end as at 1440,736.",
    "applies_to": {
     "box": [
      1492,
@@ -206,6 +241,8 @@
      1400
     ]
    },
+   "id": "gates-southeast",
+   "text": "The same kind of gate and round end as at 1440,736.",
    "for": [
     "decorator"
    ],
@@ -214,26 +251,25 @@
    "at": "2026-12-27"
   },
   {
-   "id": "spire-landmark",
-   "text": "The Spire of Mea stands south of this way, its middle near 1184,896; the game map has a dark spot for it. The way south from y 736 is in context and ends at y 800, in front of the tower. The land round the tower is not drawn, as nobody walks there. The exit label starts on top of the place of the tower and will need another spot.",
    "applies_to": {
     "box": [
-     1048,
-     800,
-     1320,
-     1040
+     1055,
+     725,
+     1315,
+     1045
     ]
    },
+   "id": "spire-landmark",
+   "text": "The Spire of Mea stands on this ground, its middle near 1184,896; the game map has a dark spot for it. The way from y 736 and the ground round the tower are ordinary floor of the North Island with one closed outline in full strength, by the remark spire-ground-plain-floor, though the data has no walkable floor there. Nothing is in context and nothing fades. The tower is the decorator's. The exit label and its arrow start on top of the tower's place: the label needs another spot, and the dungeon page wants no arrow here.",
    "for": [
-    "decorator"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "grass-and-bones",
-   "text": "No line stands round the grass patches: they are flat or gentle mounds. Large rib bones stand at about 806,1405, 550,1490 and 1487,1267; real trees grow on the grass.",
    "applies_to": {
     "box": [
      528,
@@ -242,12 +278,32 @@
      1560
     ]
    },
+   "id": "grass-and-bones",
+   "text": "No line stands round the grass patches: they are flat or gentle mounds. Large rib bones stand at about 806,1405, 550,1490 and 1487,1267; real trees grow on the grass.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "small-gaps",
+   "applies_to": {
+    "box": [
+     1346,
+     680,
+     1364,
+     695
+    ]
+   },
+   "text": "The small gap beside the pit wall-tba28e stays plain floor on purpose, and so does its twin at 1222,1132 to 1232,1140 beside wall-tecaa6. W-12 says so since 2026-12-30 (Akaden, Promyvion - Vahzl): a small gap that one can look through but nobody can fall into. See the answer to F001.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -264,6 +320,22 @@
    },
    "outputs": {
     "drawing.svg": "19f38e2870e71daa784b2c23687f1841a4cfc309"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "f419c7f184cc2c9fcdfbcb5e61f79b01561cf4dc",
+    "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+    "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+    "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+    "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+    "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+   },
+   "outputs": {
+    "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261"
    }
   }
  ]
