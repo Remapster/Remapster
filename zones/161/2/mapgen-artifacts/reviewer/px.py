@@ -1,0 +1,10 @@
+from PIL import Image
+im=Image.open('views/map-1140-956-1212-1028-x12.png').convert('RGB')
+f=lambda x,y:im.getpixel((int((x-1140)*12+6),int((y-956)*12+6)))
+for y in (973,1010): print(y,[(x,f(x,y)) for x in range(1144,1158)])
+for y in (976,977,978,979,980): print(y,[(x,f(x,y)) for x in range(1196,1209)])
+a=Image.open('views/map-700-740-1010-1240-x2.png').convert('RGB')
+g=lambda x,y:a.getpixel((int((x-700)*2),int((y-740)*2)))
+print('hall mid',[(y,g(864,y)) for y in range(850,1130,9)])
+print('keep',[(x,g(x,990)) for x in range(712,850,7)])
+print('north',[(y,g(992,y)) for y in range(753,840,6)])
