@@ -28,6 +28,7 @@ The hand-drawn maps are 2048 px, and so is everything here: all sizes are **px a
 | ruler | 2 px, multiplied (Akaden, 2026-12-24) | ruler_line `#b0888a` | butt | the ruler, the grid's outer line, the lines in the margin |
 | leader | 2 px | label `#6e4523` | butt | label leader lines |
 | trail | 2 px dashed 5/3, 60% | ink_deco | butt | the two sides of a covered way, and any other covered edge. Measured on trails (Yuhtunga, Western Altepa: two lines 8 px apart over a paper band); a road in the open is now a soft band of `road` instead |
+| jump | 6 px, multiplied, 50 %, dashes 12.6 and gaps 6.9 | one_way `#9c2f2a` | butt, round | the line of a jump between two places (E-13; Spalose, 2026-12-30), with a light glow, `jumps` in the tokens |
 
 How I measured: dark runs across the lines in fixed boxes. Castle Oztroja's walls are 4 px in 70% of the runs; Southern San d'Oria's walls and building outlines are mostly 3 px; leaders and grid lines are 2 px in 97% of runs. Field coasts (Valkurm Dunes) spread from 2 to 6 px, most often 3-4 px, because they are drawn by hand. Since 2026-12-23 natural walls are one step thinner than measured (Spalose).
 

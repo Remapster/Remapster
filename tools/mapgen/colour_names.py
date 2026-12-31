@@ -33,7 +33,7 @@ KEPT = {'wave_red', 'wave_green', 'wave_blue', 'wave_purple'}
 # Of the classes for lines, whose names are not those of their colours.
 LINES = {'wall': 'wall', 'wall_built': 'wall', 'building': 'wall', 'room': 'wall', 'room_below': 'wall', 'step': 'wall', 'stair': 'stairs',
          'slope': 'stairs', 'water_edge': 'water_edge', 'decoration': 'drawing', 'detail': 'drawing', 'trail': 'trail', 'ripple': 'water_line',
-         'highlight': 'paper', 'leader': 'way_out', 'grid': 'grid'}
+         'highlight': 'paper', 'leader': 'way_out', 'grid': 'grid', 'jump': 'one_way'}
 SYMBOLS = {'tree': 'tree', 'conifer': 'tree', 'palm': 'tree', 'canopy': 'tree', 'wood': 'tree', 'rock': 'rock', 'mountain': 'mountain', 'hill': 'mountain',
            'bush': 'tree', 'high': 'mountain', 'pine': 'tree'}          # by the first word of the stencil's name
 SHAPES = {'tree': 'tree', 'palm': 'tree', 'canopy': 'tree', 'rock': 'rock'}

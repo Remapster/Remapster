@@ -20,6 +20,7 @@ for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table
   (`drawn_lines`, joints.py, SPEC 40);
 - a line between treads that lie farther apart than the style guide says (`close_treads`), and the outline of the land as
   a natural wall (`draw_coast`, `land_edges`);
+- the red dashed lines of the zone's jumps, with a key where one needs an item (jumps.py, SPEC 58);
 - the title and the compass, by title.json and compass.json alone (title.py, SPEC 43; compass.py, SPEC 45), in `ornaments.gen`; not in
   a preview, and no map without the file has one;
 - the signs at many ways into one zone and their legend, by signs.json alone (signs.py, SPEC 57), in `ornaments.gen`; a way that has one ends
@@ -89,6 +90,7 @@ from . import draw as D
 from . import glow as G
 from . import imgio
 from . import joints as J
+from . import jumps as JP
 from . import layout as LY
 from . import made as MADE
 from . import mapnumbers as MN
@@ -1749,6 +1751,18 @@ def banner_ground(root, banner, tokens):
     tint = np.where(tint < 0.02, 0, np.where(tint > 0.98, 1, tint))
     ink = [picture(root, [*style, whole_banner(root, u)[0]], LABEL_GRID)[..., 3] > 127 for u in banner]
     return [np.where(ndimage.distance_transform_edt(~i) <= BANNER_NEAR * k, tint, 0) if i.any() else np.zeros_like(tint) for i in ink]
+
+def place_jumps(root, bundle, tokens, repo):
+    """The lines and keys of the jumps (jumps.py, style guide E-13, E-14), over the decorations and under the names. (How many jumps the
+    map shows, what of the file is not drawn.)"""
+    jumps, bad = JP.read(os.path.dirname(bundle.zone))        # zones/<zone>/, and the map's own folder in it
+    n, text = JP.drawn(jumps, int(os.path.basename(bundle.zone)), tokens)
+    if n:
+        by_id(root, 'decorations.gen').extend(fragment(text))
+        if JP.KEY_USED in text and by_id(root, f'rm-{JP.KEY}') is None:
+            root.find('svg:defs', NS).extend(fragment(D.symbol(JP.KEY, repo)))
+    return n, bad
+
 
 def place_decor(root, decor):
     """The decorator's groups into their map.svg groups (DECOR_MAP). Elements with no id get decor.<group>.<n>."""
@@ -3833,6 +3847,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     standing = W.stand(root, trees, tokens, hidden)
     texts = [e for e in by_id(root, 'labels.gen') if isinstance(e.tag, str) and etree.QName(e).localname == 'text']
     tinted = tinted_labels(root, texts, tokens) if texts else []
+    jumps, bad_jumps = place_jumps(root, bundle, tokens, repo) if with_labels and not (preview and role == 'cartographer') else (0, [])
     settle_glows(root, tokens, kinds)
     dark = banner_ground(root, banner, tokens)
     on_dark = [(u, d) for u, d in zip(banner, dark) if d.any()]
@@ -3888,7 +3903,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'ways_covered': sum(c is not None for c in exits_covered), 'dashed': dashed, 'holes': holes, 'pits': pits, 'hole_problems': bad_holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'chains': laid, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'live': len(live), 'banner': len(banner), 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(bool(e) for v in tapers.values() for e in v),
+            'ways': len(way_fade), 'ways_covered': sum(c is not None for c in exits_covered), 'dashed': dashed, 'holes': holes, 'pits': pits, 'hole_problems': bad_holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'chains': laid, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'live': len(live), 'banner': len(banner), 'jumps': jumps, 'jump_problems': bad_jumps, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(bool(e) for v in tapers.values() for e in v),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:

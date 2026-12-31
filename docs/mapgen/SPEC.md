@@ -1975,6 +1975,7 @@ Added 2026-12-24. When something that a finished map is composed from changes on
 |---|---|
 | `zones/<zone>/zone.json` | the finished maps of the zone whose title or floor indicator it changes: the zone's name, a map's name, its `visual_id` or level. Also the finished maps of other zones with an exit that shows a number it changes (section 51). A map whose `title.json` has a map line by hand does not count for a new number. Types, marks and pictures change no finished map |
 | `zones/<zone>/exits.generated.json` | the finished maps of the zone with another number at an exit |
+| `zones/<zone>/jumps.json` | the finished maps of the zone that show a jump which is new, gone or another (section 58) |
 | `zones/world.json` | the finished maps of the zones whose `theme` changed |
 | an original's `drawing.svg`, `decor.svg`, `labels.json`, feedback | also its finished alternates (section 46) |
 | `assets/`, the code | nobody. Whoever changes them opens the tickets by hand (`mg q regen`, below) |
@@ -2318,6 +2319,16 @@ Added 2026-12-30, decided by Akaden and Spalose. How it looks is in the style gu
 **For the map editor** (remy): `signs.read(bundle)` gives the file, `signs.work_out(bundle, repo, hand)` what the step would write for this `by_hand`, and `signs.drawn(bundle, tokens, repo)` each sign, number and the box as SVG with its frame in px. Until the editor uses them, its page shows the names in `labels.json` and no signs; the composed map has them.
 
 **The addon** gets the brackets as shapes and the numbers and the box's names as label data (section 41).
+## 58. The jumps: `jumps.py`, `zones/<zone>/jumps.json`
+
+Added 2026-12-30, chosen by Spalose for the two Riverne sites (29, 30; style guide E-13, E-14). There players get from island to island only by displacements, and the maps did not say which island each leads to.
+
+- **Data of the zone, not a drawing.** `jumps.json` has each jump once, with its two ends: the map and the px of each, `key` at an end where one needs an item, and `bend` where a line has to lie another way. compose draws both maps from it, so the lines are the same on both, survive a run from nothing, and no role traces them. `jumps.py` says what each field means. Whoever wants another line edits the file and composes the maps again; the workflow counts the file for the maps it changes (section 48).
+- **Where it is drawn:** `decorations.gen.jumps`, over all decorations and under the names, once all that takes a place of its own is made. So nothing moves out of the way of a line, no paper goes round it, and a map of a zone without the file comes out as before. The decorator's previews have the lines, the cartographer's do not.
+- **The line** is the stroke `jump`, multiplied; its dashes are fitted, so that it begins and ends on a dash. **The glow** (`jumps` in the tokens) is made of 8 areas one inside the other, cut out where the dashes of any line lie: the red would sink into the light if it lay on it. They are shapes and no blur, so the addon draws the same ones and there is no vector version (section 41).
+- **The key** is the common stencil `key`, its middle on the end of the line. It has the glow of the red arrows (Spalose, 2026-12-30): `tools/style/build.py` makes it from `red_arrow.glow` (`arrows.relit`), compose lays it under every line and fades a wall that the key's middle crosses (`light_under`, `arrowfade.py`), and an editor's glow for the red arrows counts for the keys too.
+- **An end on another map** is drawn at the same px, where the pale island of that map lies. That is right only for a zone whose game maps lie over one another px for px.
+- **Nothing blocks.** `compose.json` has how many jumps the map shows (`jumps`) and what of the file could not be drawn (`jump_problems`).
 
 ## Review responses
 
