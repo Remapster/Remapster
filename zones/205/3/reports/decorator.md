@@ -1,12 +1,22 @@
-# Decorator, 205/3, round r1
+# Decorator, 205/3
 
-## Round r1
+## This run, round r0 (regeneration ticket)
+
+- tunnel-drop-g7: done. The small red one-way arrow stands across the new ledge in the tunnel at G-7, pointing west, with the position and size the remark gives. In the preview it crosses the line, floor stays free on both sides, and its head is clear of the pit.
+- Nothing else changed: no labels, no other decor. I looked at the preview of the whole cave beside the game map.
+- The handoff said that the decor is empty and that no route depends on a drop. Both no longer hold, so I corrected them.
+
+Unsure of: that nobody gets back up here rests on the test in the game that the remark reports. The height map shows higher ground on the tunnel side of the ledge, but stops.geojson has no drop at this line.
+
+# The run before
+
+## Its round r1
 
 The cartographer added 16 ledges at the shelf fronts of both big chambers (F001). They touch nothing of mine, and decor and labels stay empty. I looked at the new preview of the whole cave.
 
 I added no one-way arrows (E-09) at the ledges: by the cartographer's measurements most shelves can also be walked up, and no way leads to the two closed ones. I did not measure the slopes again. Unsure: whether map 5, which has the same kind of ledges, shows arrows there; I have not seen it.
 
-## Round r0
+## Its round r0
 
 No findings and no remarks to answer.
 
