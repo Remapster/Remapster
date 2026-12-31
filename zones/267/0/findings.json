@@ -154,6 +154,49 @@
     "K-11": "the way to Woh Gates is open and goes on dashed; clean"
    },
    "summary": "The map is complete and reads well, and all that the last review settled still stands. The new rule W-05 is not on it yet: at the eleven cave mouths that people can only drop out of, the red arrow is there but no ledge line runs across under it. The arrow to Leafallia still starts beside its road."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T10:01Z",
+   "reviewed": {
+    "decor.svg": "31cffd9860be7d6d652888331afb6dbe4e486008",
+    "drawing.svg": "a861c0d61a11568f89bf310fa67e0e958fe6a0cc",
+    "labels.json": "e104f62cad0346c2a7ead0b3612786d55dea3a06",
+    "map.svg": "3ccbd3ac2a54413f05ee7e555a2d5219f1071cb1"
+   },
+   "coverage": {
+    "G-6": "unchanged, cave bend clear of the range; clean",
+    "H-6": "unchanged, cave open at both mouths; clean",
+    "G-7": "unchanged, cave open at both mouths; clean",
+    "H-7": "wall-74 closes the cave mouth under its arrow from side wall to side wall, the tail starts behind it; clean",
+    "I-6": "unchanged, snow bank closed at its foot and pale; clean",
+    "J-6": "unchanged, wall-71 closes the bank; clean",
+    "I-7": "the cave to I-8 is open at its upper mouth in b4; clean",
+    "J-7": "unchanged, ice line under its arrow; clean",
+    "F-7": "unchanged; the cave south to F-8 is open at its upper mouth; door _7f3 lies across the open way, the wall named is its side",
+    "F-8": "wall-72 closes the cave mouth under its arrow, no stub past the side wall; gate, columns and pit unchanged",
+    "G-8": "unchanged, pit from rock to rock; clean",
+    "F-9": "unchanged; clean",
+    "G-9": "wall-73 closes the cave mouth under its arrow, joined to both side walls; clean",
+    "H-8": "wall-75 closes the south cave mouth under its arrow, the level mouth in a1 stays open; clean",
+    "I-8": "wall-76 closes the cave mouth under its arrow; clean",
+    "H-9": "wall-77 closes the cave mouth under its arrow, the mouth in c3 stays open; clean",
+    "I-9": "the cave to I-10 is open at its upper mouth; clean",
+    "J-8": "unchanged, the hollow is a closed pit; clean",
+    "J-9": "unchanged, ways and cave open; clean",
+    "F-10": "unchanged, the cave to G-10 is open at its upper mouth; clean",
+    "G-10": "wall-79 and wall-80 close both one-way cave mouths under their arrows, the mouth in c1 stays open; clean",
+    "F-11": "unchanged; the arrow to Leafallia starts about 10 px beside its road, but an editor placed it (F003)",
+    "G-11": "unchanged; the west field with the way to Leafallia is entered by the drop at wall-79 and left by the one at wall-80; clean",
+    "H-10": "wall-81 closes the cave mouth under its arrow, which moved 1 px east so that its tail shows; the mouths in b2 and c1 stay open",
+    "I-10": "wall-78 closes the cave mouth under its arrow; clean",
+    "H-11": "wall-82 closes the cave mouth under its arrow; the crevasse's cave stays open; clean",
+    "I-11": "unchanged, pit from rock to rock; clean",
+    "J-10": "unchanged, ways and the level cave mouth open; clean",
+    "J-11": "unchanged, the pit's east end meets both walls; clean"
+   },
+   "summary": "The map now has the new rule W-05: at all eleven cave mouths that people can only drop out of, a ledge line runs from side wall to side wall under the red arrow. All other cave mouths stay open, and every field can still be entered and left. The arrow to Leafallia starts a little beside its road; an editor placed it, so it stays."
   }
  ],
  "findings": [
@@ -271,7 +314,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "accepted",
    "loop": 2,
    "raised": 0,
    "title": "The arrow to Leafallia starts beside its road, not at its end",
@@ -297,6 +340,13 @@
      "by": "decorator",
      "reply": "refused",
      "text": "The finding is right about the place: the arrow starts about 10 px beside the end of its road. But exit.leafallia is marked by_hand: an editor placed it, my role guide says to leave it as it is, and mg puts back what I change there. An editor has to decide. Values for it, worked out but not tried in a preview: anchor (731, 1450), label offset (-67, 56), arrow angle, gap and length unchanged. The arrow then starts at about (725, 1452), and the name stays where it is, clear of the tip."
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "the label is marked by_hand, so an editor placed it and the decorator may not move it; the arrow starts about 10 px beside the road's end but still reads as its exit. The values the decorator worked out are in the report for an editor"
     }
    ]
   },
@@ -336,7 +386,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "No ledge line across the eleven cave mouths that end in a drop",
@@ -368,6 +418,13 @@
       "wall-81",
       "wall-82"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-72 to wall-82 cross all eleven mouths on the edge of the drop, each joined to both side walls, with the arrow on top and its tail on the cave side; the level mouths are still open"
     }
    ]
   }
