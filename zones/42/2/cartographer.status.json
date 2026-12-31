@@ -19,6 +19,11 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -92,6 +97,21 @@
    },
    "outputs": {
     "drawing.svg": "35ad9435a396f417e95486f51d9d104a83778c47"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "32bd20463497a72b71d4c6f4d5354a652047ee7f",
+    "features.geojson": "c5b4e1ba60fc2bf27b4598b59e344c6efaea5763",
+    "frame.json": "f957048a2e1762f5c836f2cd13e2f3a53605c428",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "856340c0781953f69c350c378fefaa2bbcef03a1"
+   },
+   "outputs": {
+    "drawing.svg": "11dbb746420c4051623fac1fbf634996a7a3b8da"
    }
   }
  ]
