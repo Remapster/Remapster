@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -128,7 +128,50 @@
     "cartographer:gallery-north-unreached",
     "decorator:mill-drop-arrow"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "c2a6f5a83c04bef8708257f04d7060920d5ecdef",
+      "drawing.svg": "819fb4e90168627e5947037b61a9e0bf5153705e",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9852c85bbf73d8a64e28b1a1543aa6a0d103753a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "A seam where the passage south begins"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "I-7/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The north half of the gallery has the tone of the low ground"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "I-8/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The channel's water ends in a straight edge"
+      }
+     ],
+     "remarks": {
+      "cartographer:boulders-j7-closed": "f5d80f8ab73a",
+      "cartographer:gallery-north-unreached": "79b27076e19e",
+      "decorator:mill-drop-arrow": "cec23d545dd2"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -139,7 +182,45 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:boulders-j7-closed",
+     "cartographer:gallery-north-unreached",
+     "decorator:mill-drop-arrow"
+    ],
+    "remarks": {
+     "cartographer:boulders-j7-closed": "f5d80f8ab73a",
+     "cartographer:gallery-north-unreached": "79b27076e19e",
+     "decorator:mill-drop-arrow": "cec23d545dd2"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8acc4098d76568343b75dff30c0ca6f3787fc280",
+      "frame.json": "1d07d169daf4658fa95a226d225e78281a26542c",
+      "walkable.geojson": "89dc24c39870439792dad81b9d4fe38e6b5cc915"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "71d3e30c2d0a57af2ca03cdaa854d5c09e66c30b",
+      "edges.geojson": "f8b02b41f88a9ae2ea50ccb31242f6035210552c",
+      "features.geojson": "8acc4098d76568343b75dff30c0ca6f3787fc280",
+      "frame.json": "1d07d169daf4658fa95a226d225e78281a26542c",
+      "trim.json": "af9696240be8a3fdfbdbb8815089d0597d2fff9d",
+      "walkable.geojson": "89dc24c39870439792dad81b9d4fe38e6b5cc915"
+     },
+     "decorator": {
+      "decorator.feedback.json": "03db67e1c8a398e37032c438c01372aaa4dfc0a8",
+      "drawing.svg": "819fb4e90168627e5947037b61a9e0bf5153705e",
+      "edges.geojson": "f8b02b41f88a9ae2ea50ccb31242f6035210552c",
+      "features.geojson": "8acc4098d76568343b75dff30c0ca6f3787fc280",
+      "frame.json": "1d07d169daf4658fa95a226d225e78281a26542c",
+      "trim.json": "af9696240be8a3fdfbdbb8815089d0597d2fff9d",
+      "walkable.geojson": "89dc24c39870439792dad81b9d4fe38e6b5cc915"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -167,6 +248,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #917; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

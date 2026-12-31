@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "143/2",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -53,6 +53,39 @@
     "J-8": "unchanged and clean"
    },
    "summary": "The tunnel in J-6 now ends on both sides of the heap of boulders, as on the game map, and nothing else on the map moved. What is left are two low seams in the floor's tone, both for compose. The map is ready from the roles' side."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T09:10Z",
+   "reviewed": {
+    "decor.svg": "c2a6f5a83c04bef8708257f04d7060920d5ecdef",
+    "drawing.svg": "819fb4e90168627e5947037b61a9e0bf5153705e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9852c85bbf73d8a64e28b1a1543aa6a0d103753a"
+   },
+   "coverage": {
+    "F-6": "both dead-end chambers and the tunnel between them follow the texture and the game map; closed all round, clean",
+    "G-6": "the north tunnel is clean; the west passage to map 1 runs on as a strip and fades out, the chamber behind it belongs to map 1",
+    "F-7": "the tunnel bends east as in the data, clean",
+    "G-7": "the tunnel and the start of the loop in the south-east corner are clean",
+    "H-6": "hall, rock heap and both tunnels follow the data; the heap is closed with bare paper inside; the two low shelves have no line, as the 10 px rule asks",
+    "I-6": "the round chamber, the tunnel to the mill and the way to the east passage are clean; the mill tunnel runs in under the pale arc",
+    "H-7": "the small chamber, the climb to the gallery and the loop's tunnels are clean; the heap of rubble at 989,928 is a low mound that the walkable data runs over, so it has no line",
+    "I-7": "both fence lines, the pale north half and the one red arrow are there as the remarks ask; mill and water in place; the three door points are 0.1 yalm boxes at the mill, no openings; the drop of 14.5 yalm at 1116,878 is the mill's own side; the tone of the north half and the passage's seam are for compose",
+    "J-6": "the arms still end on both sides of the boulders at 1247,776; the square loop and the tunnels round it follow the data and the game map",
+    "J-7": "both arms are closed at the boulders, at y 833 and y 844, with no floor between, as on the game map; the way round by 1277,800 is open; the east passage fades out clear of the climbing tunnel",
+    "G-8": "the loop tunnel turns the corner as in the data, clean",
+    "H-8": "the loop tunnel is closed on both sides and clean",
+    "I-8": "the west chamber is closed and clean; the channel's water ends at y 970 in a straight edge, for compose; the two wall ends there are the channel's sides and stay open; no floor lies at the lift",
+    "J-8": "the side chamber and both round chambers follow the data; the heap of rubble at 1287,986 is a low mound that the walkable data runs over, so it has no line"
+   },
+   "remarks": {
+    "cartographer:boulders-j7-closed": "followed: wall-30 closes the north arm at y 833 and wall-31 the south arm at y 844, no floor between, and the way round by 1277,800 is open",
+    "cartographer:gallery-north-unreached": "followed: wall-33 and wall-34 stand along the two fences at full strength, and the arcs of wall-12 and wall-15 north of them are pale; the inner edge south of the fences and the tunnel keep their strength",
+    "decorator:mill-drop-arrow": "followed: one red arrow, size 0.3, from the gallery to the lower floor north of the mill; its middle is about 2 px off the named spot to stay clear of the mill, which the remark's 'about' allows"
+   },
+   "summary": "The map follows the game map and the data, and all three new remarks are in: both arms are closed at the boulders in J-7, the north half of the gallery is pale behind its two fences, and one red arrow shows the drop beside the mill. No finding is left for the roles that made the drawing. What remains are low faults in tone and fade, all for compose."
   }
  ],
  "findings": [
@@ -145,6 +178,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the tone still stops in a straight line at y 896, where the strip begins"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the passage's strip still starts in a straight line at y 896: only its middle goes on in the light tone, and both sides change to the darker one"
     }
    ]
   },
@@ -163,7 +203,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A straight-edged patch of tone on the ring",
@@ -182,6 +222,73 @@
      "by": "reviewer",
      "status": "open",
      "text": "the upright edge at x 1101 with its cut corner is still there, and so is the small corner on the east side"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the upright edge at x 1101 and the corner on the east side are gone: the tone now changes along the two fence lines, across the way. That the north half as a whole is too dark is a new finding"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "I-7/b1",
+   "box": [
+    1095,
+    825,
+    1146,
+    857
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The north half of the gallery has the tone of the low ground",
+   "text": "North of the two fence lines (wall-33, wall-34) the gallery has the plain tone of the tunnels at about 16 yalm, though the height map has it at about 27 to 31 yalm. The rest of floor-5 is light, also the climbing tunnels, which are light from about 25 yalm on. So the north half reads as low ground beside the lower floor. H-01 asks for a lighter tone on higher floor. In map.svg this part is in tone.L1.b0, the rest of the gallery in tone.L1.b1. A guess at the cause: the tunnel at 16 yalm that runs under the arc is counted in. Right: the north half is as light as the gallery south of the fences, or one shade below it. Also in: I-6.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "I-8/a1",
+   "box": [
+    1108,
+    954,
+    1128,
+    972
+   ],
+   "ids": [
+    "water.mill-channel"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The channel's water ends in a straight edge",
+   "text": "At y 970 the water stops at full strength in a straight edge between wall-18 and wall-21, which taper there. The game map lets the channel run on into the rock and fade. S-05 (2026-12-29) asks for two banks that stop apart, with the water fading out between them. Right: the water fades out over the last stretch, from about y 954 to 970. Also in: I-7.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
