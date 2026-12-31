@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -76,14 +76,65 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #767",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "cdb285391f9754211b7e45d4586f6cce79c07a54",
+      "drawing.svg": "02a4c3e5f72f1eb8810305ee9e2f3aef2b63d9cc",
+      "labels.json": "e01e1075f3920103e07bde90d6973ea0243c04c4",
+      "map.svg": "b7bd5b75edb5f8c03a175aa3bdc164c0747e941f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-9/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The low deck of the west chamber has lines"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
    ],
    "done": [
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a576502346da9c37bf689e57faa3d95aafafbb9f",
+      "frame.json": "1b2d6f00514caa30a84461d039595620247f9747",
+      "walkable.geojson": "20cb7566a9e659f17ae81d1e6a6639efb320dd93"
+     },
+     "cartographer": {
+      "edges.geojson": "ac73c1528f5746731e792a38f1fb359184743e7b",
+      "features.geojson": "a576502346da9c37bf689e57faa3d95aafafbb9f",
+      "frame.json": "1b2d6f00514caa30a84461d039595620247f9747",
+      "trim.json": "6b45f67b192db2bbe6f11ba138fff652c328f300",
+      "walkable.geojson": "20cb7566a9e659f17ae81d1e6a6639efb320dd93"
+     },
+     "decorator": {
+      "drawing.svg": "02a4c3e5f72f1eb8810305ee9e2f3aef2b63d9cc",
+      "edges.geojson": "ac73c1528f5746731e792a38f1fb359184743e7b",
+      "features.geojson": "a576502346da9c37bf689e57faa3d95aafafbb9f",
+      "frame.json": "1b2d6f00514caa30a84461d039595620247f9747",
+      "trim.json": "6b45f67b192db2bbe6f11ba138fff652c328f300",
+      "walkable.geojson": "20cb7566a9e659f17ae81d1e6a6639efb320dd93"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -106,6 +157,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #767; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
