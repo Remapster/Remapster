@@ -12,3 +12,7 @@ There were no remarks and no findings.
 - The game's exit line crosses the cave near (1058, 1464), well before the mouth. Players probably never walk the stretch from there to the mouth. An editor may want the map to end sooner; the label would then move with it.
 - Whether people can drop into the crevasse has not been tried in the game.
 - The ice plants could be drawn as small symbols if an editor wants them.
+
+## Round r1
+
+No findings. The cartographer redrew the cave wall along the rock blocks and made the wall behind the unseen wall pale. The mouth is where it was, so the exit label and its arrow stay. Nothing in the decor, labels or handoff changed, and what is unsure above still holds.
