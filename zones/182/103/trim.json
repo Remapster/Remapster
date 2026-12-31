@@ -1,0 +1,80 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "terraces",
+   "why": "the two dark stone terraces, the round platform and the walkways between them; no walkable floor lies over other floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "treetops, pillar tops and floating rocks over the terraces"
+    },
+    {
+     "op": "cut",
+     "h": 9,
+     "why": "the three terraces further up (18 yalm and more) and the floating islands: the data has no floor on them, and nobody walks there"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:2906",
+      "0:2907"
+     ],
+     "why": "the fountain in the middle of the large terrace, a landmark"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "atm_ukishima*",
+      "_atm_ukishima*",
+      "atm_iwa*"
+     ],
+     "why": "floating islands and loose rocks under and beside the terraces: scenery with no walkable floor"
+    },
+    {
+     "op": "drop",
+     "box": [
+      290,
+      220,
+      374,
+      301
+     ],
+     "h": [
+      -80,
+      120
+     ],
+     "why": "underside of the terrace to the north-east, whose top (18 yalm and more over this one) the cut takes: no floor in the data"
+    },
+    {
+     "op": "drop",
+     "box": [
+      108,
+      160,
+      166,
+      346
+     ],
+     "h": [
+      -80,
+      120
+     ],
+     "why": "underside of the terrace to the west, whose top the cut takes: no floor in the data"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_tu_*",
+      "_bk_*"
+     ],
+     "why": "bushes that hide floor"
+    }
+   ]
+  }
+ ]
+}
