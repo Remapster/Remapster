@@ -67,3 +67,16 @@ Water, trail, landmarks and labels are unchanged. The label and decor checks are
 - tree-island: its tip lies on the north shore line of the islet. The foot and the width are the remark's.
 - Lake Mechieume, Maiden's Spring and Tisaret River stay where they were, not on the middles that water-names.json suggests. There the smaller names would come away from the place where the game map starts them (N-08).
 - Of the older points above, these are settled: the piece of ledge-6 beside the chain, and the ramps, which are closed now.
+
+## Round r1 (2026-12-31)
+
+exits.json now brings two names of its own, Abyssea - Vunkerl and Jugner Forest [S]. Both had a leader in a bad place. They are in labels.json now, with their ids, dots and links.
+
+- **F009, fixed:** the leader of Abyssea - Vunkerl runs over the floor north of the tunnel to Carpenters' Landing. It crosses one wall and leaves the mouth open.
+- **F010, fixed:** Jugner Forest [S] stands east of Vadout Brook in two lines. Its leader crosses the brook and one wall, and the way to Davoi is free.
+
+Nothing else changed. The label check is clear for all 14 names.
+
+### Unsure
+
+- The tail of the J in Jugner comes within about 2 px of the end of its leader.
