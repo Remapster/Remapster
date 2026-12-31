@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 2,
@@ -270,7 +270,58 @@
     "cartographer:ridge-ledge-under-chain",
     "decorator:pine-stencil"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "73574c426f2955352d75f8833cfa2f360a2439bb",
+      "drawing.svg": "651772ca3943a15511c93564a91b4d7c68394f01",
+      "labels.json": "c06448a9786e938e865b95bbfe17fa2115e8e592",
+      "map.svg": "636c7cf6f10b58b29a8ee15d64db476bfe45454c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "J-8/d2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The leader of Abyssea - Vunkerl shuts the mouth of the tunnel to Carpenters' Landing"
+      },
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "G-11/c4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The leader of Jugner Forest [S] runs across the way to Davoi"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "ea61de5e62a6",
+      "cartographer:la-theine-road-open": "3c2dd267b8d3",
+      "cartographer:outpost-plateau-ledge": "300c9f65d8d4",
+      "cartographer:raised-ground-gaps-closed": "7e77596d049d",
+      "cartographer:raised-grounds-bare": "d730969ab2f9",
+      "cartographer:ridge-ledge-under-chain": "688f515e5274",
+      "cartographer:ridge-strip-unreached": "b48aa323ce03",
+      "cartographer:south-plateau-ledge": "306381d91f46",
+      "cartographer:southeast-bank-ledge": "0cdecad534db",
+      "cartographer:spring-cave-covered": "91b94beeb584",
+      "cartographer:west-shelf-ledge": "4196c3faec40",
+      "cartographer:west-terrace-ledge": "261e103b0a5f",
+      "decorator:crystal-ridges-as-chains": "c046d01bf97a",
+      "decorator:pine-stencil": "d1d0f9eee7cb"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -329,6 +380,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #850; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 2 medium, sent back from the decorator"
   }
  ]
 }
