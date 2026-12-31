@@ -1,0 +1,63 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "414ac698a0a22c8c429a3f92b5be15a1f4b7c995",
+      "drawing.svg": "971b7118b14284316ba9ea82d066f4ca749fb1f4",
+      "labels.json": "d1f939f22a0386fcebb51f814f5bdd8f8c25498e",
+      "map.svg": "620c93775c46e936769be6cbf736ce1767670157"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "J-11/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The low stage is outlined like a wall and seems closed"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "F-6/c2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The third line of the upper steps stops in the open"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  }
+ ]
+}
