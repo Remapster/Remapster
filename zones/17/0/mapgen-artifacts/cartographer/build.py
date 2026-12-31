@@ -1,0 +1,17 @@
+W="878,733 862,764 876,791 844,825 840,838 850,855 833,875 842,891 840,921 846,935 883,941 900,952 936,949 963,986 967,1010 945,1048 951,1070 942,1094 918,1108 877,1101 854,1120 844,1137 844,1165 864,1181 864,1202 834,1234 836,1250 863,1270 864,1287 882,1315".split()
+E="1168,733 1204,779 1207,821 1215,834 1210,860 1144,931 1119,930 1099,950 1103,978 1083,1020 1085,1041 1103,1058 1106,1092 1179,1113 1209,1141 1215,1169 1206,1182 1205,1205 1215,1217 1215,1235 1185,1268 1180,1293 1157,1297 1142,1315".split()
+L=lambda p:"M"+" L".join(p)
+x=[]
+x.append('<g id="arena" data-name="Arena">')
+x.append(f'<path id="floor-1" class="rm-f-floor_field" data-layer="floor-L0" d="{L(W+E[::-1])} Z"/>')
+x.append('<path id="floor-2" class="rm-f-floor_built" data-layer="floor-L0" d="M912,733 L1136,733 L1136,778 L1091,778 L1091,867 L1069,867 L1069,845 L979,845 L979,867 L957,867 L957,778 L912,778 Z"/>')
+x.append('<path id="floor-3" class="rm-f-floor_built" data-layer="floor-L0" d="M912,1315 L1136,1315 L1136,1270 L1091,1270 L1091,1181 L1069,1181 L1069,1203 L979,1203 L979,1181 L957,1181 L957,1270 L912,1270 Z"/>')
+x.append(f'<path id="wall-1" class="rm-s-wall" data-layer="walls" d="{L(W)}"/>')
+x.append(f'<path id="wall-2" class="rm-s-wall" data-layer="walls" d="{L(E)}"/>')
+for i,(a,b,y) in enumerate([(878,988,733),(1168,1060,733),(882,988,1315),(1142,1060,1315)],3):
+    x.append(f'<path id="wall-{i}" class="rm-s-wall_built" data-layer="walls" d="M{a},{y} L{b},{y}"/>')
+x.append('</g>')
+x.append('<g id="north-way" data-name="North way"><path id="floor-4" class="rm-f-floor_built" data-layer="context" d="M988,733 L988,688 L1002,688 L1002,620 L1046,620 L1046,688 L1060,688 L1060,733 Z"/></g>')
+x.append('<g id="south-way" data-name="South way"><path id="floor-5" class="rm-f-floor_built" data-layer="context" d="M988,1315 L988,1360 L1002,1360 L1002,1428 L1046,1428 L1046,1360 L1060,1360 L1060,1315 Z"/></g>')
+s=open('drawing.svg').read()
+open('out/drawing.svg','w').write(s.replace('</svg>',"\n".join(x)+'\n</svg>'))
