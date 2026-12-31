@@ -1,0 +1,9 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "halls", "why": "the one floor of the map: the great hall with its round dais, the corridors and the three square rooms",
+   "target": [{"source": "main"}],
+   "ops": [
+    {"op": "cut", "above": 3, "why": "ceilings, columns and upper walls over the floor"},
+    {"op": "keep", "ids": ["0:4331", "0:4325"], "why": "the round dais in the great hall and the deck at 5 yalms that leads from the hall into it: the upper floor there, the ring at 6, over a sealed hollow"},
+    {"op": "notfloor", "box": [105, 155, 405, 355], "h": [7, 22], "why": "wall cornices, arch tops, column tops and the canopy over the dais; the highest floor below them is the dais ring at 6 yalms"},
+    {"op": "notfloor", "names": ["ar_ts_pole01_h", "ar_ts_pole02_h"], "why": "tops of the four posts round each pool"},
+    {"op": "notfloor", "names": ["ar_dr_dmyopen"], "why": "tops of door frames"}]}]}
