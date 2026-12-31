@@ -92,6 +92,39 @@
     "I-10": "closed end of the south hall with two braziers, walls join"
    },
    "summary": "The map has today's style guide: straight built walls and light laid floor in the corridors, an uneven ring of natural ground, two holes filled to their lines, faded ways at the four passages, faint stairs on every climb, and rightly no labels. Every way is open and all walls join. Three low blemishes are left, all for compose: no height tone on the climbs, a stray stair line on each landing, and two free wall ends cut square."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T09:13Z",
+   "reviewed": {
+    "decor.svg": "4877d3393fa2d8e84d525d7fa95dc46b1f2441a0",
+    "drawing.svg": "41897b15d9494394ada7585731f83fe07f253133",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0ae4e130bc39e2eee1c31005322f825685346595"
+   },
+   "coverage": {
+    "H-6": "the corridor's walls join and close at y 782; the red arrow one-way-north crosses that wall into this map; stair flights with plain landings between them",
+    "I-6": "both walls run straight from the corner down, the stairs are faint, the floor gets lighter towards the top",
+    "H-7": "the narrow way widens into the hall at x 1046 with joined corners, nothing across it",
+    "I-7": "the stair corridor opens into the hall, no line across its mouth; the hall's corners join",
+    "G-7": "the wide way turns twice with joined corners; the passage to 151/6 stays open and fades out",
+    "G-8": "pillars 1 and 2 shut the ring's west side from the outer wall to the holes, bare paper inside; the mouths of both west ways stay open",
+    "H-8": "pillar 4 shuts the ring's north side from the outer wall to the hole, bare paper inside; both holes are filled to their lines; the north, east and south mouths are open; doors _47l and _47m are small fittings beside the open door _473, with no wall across the way",
+    "I-8": "the idol's platform is open to the west at its ramp, so its two free ends in lint are meant, only their square shape is F007; the hall narrows southward with joined corners, the way east is open",
+    "J-8": "the chamber and its two ways join; stairs lead down to the passage to 151/1, which is open and fades out",
+    "F-8": "the octagonal chamber and its two ways join at every corner, nothing across them",
+    "F-9": "the stairs climb east in faint lines and the floor gets lighter towards the top; both walls run straight",
+    "G-9": "the passage to 151/3 is open and fades out; the ring's south-west side is uneven, its mouth to the south is open",
+    "H-9": "pillar 3 shuts the ring east of the south hole from the outer wall to the hole, bare paper inside; the octagonal chamber south-east joins the ring by both its ways",
+    "I-9": "the chamber's way south and the way from the east hall meet with open mouths; the passage to 151/5 is open and fades out",
+    "H-10": "the hall's corners join; the stone door _47n is a gap between two stubs at x 1085, about as wide as the door, so its 'no line' in the doors check is right",
+    "I-10": "the hall's end behind the stone door is closed all round, with two braziers"
+   },
+   "remarks": {
+    "cartographer:ring-pillars": "followed: all four pillars stand at the places it names, with uneven lines from the outer wall to the hole, no gap and no floor inside; the hole outlines and corridor mouths are kept"
+   },
+   "summary": "The four rock pillars of ring-pillars are drawn: each shuts the ring from its outer wall to the hole, with bare paper inside, and every part of the floor can still be reached by the corridors. The climbs now get lighter with height and the landings are clear of extra stair lines. One low blemish is left, for compose: the square ends of the idol platform's line."
   }
  ],
  "findings": [
@@ -300,7 +333,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The climbs get no height tone: the whole floor is toned as one area",
@@ -319,6 +352,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "still so in this drawing: tone.L0.b0 is the only tone, though the north corridor climbs from 15.6 to 55.7 yalm, the west one to 31.8, and the east one goes down to 7.9. H-02 wants a long ramp to go from shade to shade. Also in: I-6, I-7, F-9, J-8"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "map.svg now has three tones (tone.L0.b0 to b2): the north corridor gets lighter in bands up to its end at 55.8 yalm, and the west one at its high end. The east way goes down only about 7.5 yalm, half a step of tone, so it stays plain"
     }
    ]
   },
@@ -341,7 +381,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "compose adds a stair line in the middle of each level landing",
@@ -353,6 +393,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the landings at (1120, 834), (1120, 772), (1084, 736), (1028, 736) and (769, 1120) are plain floor in map.svg. The flights are drawn anew by the decorator (stairs-whole-climbs) and compose adds no line of its own"
     }
    ]
   },
@@ -383,6 +430,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "still so: at zoom 10 both ends of ledge-t4d7e6, (1118, 988) and (1118, 996), are cut square at full width"
     }
    ]
   }

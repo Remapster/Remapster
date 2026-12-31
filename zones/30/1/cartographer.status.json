@@ -53,12 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6af87610d884c450bb4bab5d06426b29c360833a",
+    "edges.geojson": "de0f2c7832aac88e3a5a6bba1b1dd2f9070b9c67",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+    "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0",
+    "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "islands-apart",
-   "text": "The pieces of floor lie apart on purpose. The land floats in the air and breaks into islands and valleys with no walk between them, in the data and on the game map alike. The north valley is in two pieces as well: the upper floor (floor-3) ends at (914, 841), the lower one (floor-23) starts at (905, 857), and a cliff lies between them. Only the tunnel joins two pieces, the lower north valley and the west valley.",
    "applies_to": {
     "box": [
      480,
@@ -67,7 +83,9 @@
      1460
     ]
    },
+   "id": "islands-apart",
    "meant": true,
+   "text": "The pieces of floor lie apart on purpose. The land floats in the air and breaks into islands and valleys with no walk between them, in the data and on the game map alike. The north valley is in two pieces as well: the upper floor (floor-3) ends at (914, 841), the lower one (floor-23) starts at (905, 857), and a cliff lies between them. Only the tunnel joins two pieces, the lower north valley and the west valley.",
    "for": [
     "decorator",
     "reviewer"
@@ -77,8 +95,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "small-islands",
-   "text": "The 15 small islands round the big one are map 30/2's floor (F006). Here they are a pale outline with no floor. The mound on the island at (750, 1280) has a pale line too.",
    "applies_to": {
     "box": [
      480,
@@ -87,17 +103,17 @@
      1460
     ]
    },
+   "id": "small-islands",
+   "text": "The 15 small islands round the big one are map 30/2's floor (F006). Here they are a pale outline with no floor. The mound on the island at (750, 1280) has a pale line too. On that island the mound's line touches the island's outline at about (715, 1299): the outline follows pale-islands-edges, and the game map has the two lines meeting there as well.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "south-islands",
-   "text": "Five islands along the south edge were cut from this map's data or cut short. Their shapes come from views of the whole zone at two camera heights, corrected for height. An island that has data was checked the same way and fitted within 1 px.",
    "applies_to": {
     "box": [
      840,
@@ -106,6 +122,8 @@
      1460
     ]
    },
+   "id": "south-islands",
+   "text": "Five islands along the south edge were cut from this map's data or cut short. Their shapes come from views of the whole zone at two camera heights, corrected for height. An island that has data was checked the same way and fitted within 1 px.",
    "for": [
     "reviewer",
     "surveyor"
@@ -115,8 +133,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "west-island-missing",
-   "text": "The game map draws one more island at about (450, 975). Neither this map's data nor the whole zone has any land there, so the cartographer's drawing leaves it out. F006 names an islet-west at C-8 as drawn: it is not in this drawing.",
    "applies_to": {
     "box": [
      415,
@@ -125,6 +141,8 @@
      1020
     ]
    },
+   "id": "west-island-missing",
+   "text": "The game map draws one more island at about (450, 975). Neither this map's data nor the whole zone has any land there, so the cartographer's drawing leaves it out. F006 names an islet-west at C-8 as drawn: it is not in this drawing.",
    "for": [
     "decorator",
     "reviewer",
@@ -135,8 +153,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "tunnel",
-   "text": "The covered way from (976, 948) to (976, 1004) is not on the game map. The data has a tunnel there under the hill.",
    "applies_to": {
     "box": [
      966,
@@ -145,6 +161,8 @@
      1010
     ]
    },
+   "id": "tunnel",
+   "text": "The covered way from (976, 948) to (976, 1004) is not on the game map. The data has a tunnel there under the hill.",
    "for": [
     "decorator",
     "reviewer"
@@ -154,8 +172,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "sunken-land",
-   "text": "Three pieces of land lie far below the big island: in the bay at (1100, 1170), at (1330, 1240) and at (1378, 1265). The game map leaves them darker than the floor. They have a pale outline and no floor, like the small islands.",
    "applies_to": {
     "box": [
      1036,
@@ -164,6 +180,8 @@
      1308
     ]
    },
+   "id": "sunken-land",
+   "text": "Three pieces of land lie far below the big island: in the bay at (1100, 1170), at (1330, 1240) and at (1378, 1265). The game map leaves them darker than the floor. They have a pale outline and no floor, like the small islands.",
    "for": [
     "decorator",
     "reviewer"
@@ -173,8 +191,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "pit",
-   "text": "The ground at (1344, 1120) has sunk deep below the floor round it, and no walkable floor lies at its bottom, so it is a pit. The ring inside it is the top of a rock that stands free in the shaft, as on the game map (F007). In the data the rock nearly fills the shaft; it is drawn a little smaller so that the brown ring shows.",
    "applies_to": {
     "box": [
      1320,
@@ -183,6 +199,8 @@
      1144
     ]
    },
+   "id": "pit",
+   "text": "The ground at (1344, 1120) has sunk deep below the floor round it, and no walkable floor lies at its bottom, so it is a pit. The ring inside it is the top of a rock that stands free in the shaft, as on the game map (F007). In the data the rock nearly fills the shaft; it is drawn a little smaller so that the brown ring shows.",
    "for": [
     "decorator",
     "reviewer"
@@ -192,8 +210,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hill-double-lines",
-   "text": "The two lines side by side round the hills are the foot and the upper edge of the slope, as on the game map. Nobody walks between them or on the hills.",
    "applies_to": {
     "box": [
      880,
@@ -202,6 +218,8 @@
      1232
     ]
    },
+   "id": "hill-double-lines",
+   "text": "The two lines side by side round the hills are the foot and the upper edge of the slope, as on the game map. Nobody walks between them or on the hills.",
    "for": [
     "decorator",
     "reviewer"
@@ -211,8 +229,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "north-open",
-   "text": "The lines in the north run out in the open: the data ends there in straight steps, and the game map lets its lines fade. A strip of walkable floor of about 175 square yalms at (1508, 868), at the data's edge, is left out because it leads nowhere and reads as a stray scrap.",
    "applies_to": {
     "box": [
      880,
@@ -221,6 +237,8 @@
      1012
     ]
    },
+   "id": "north-open",
+   "text": "The lines in the north run out in the open: the data ends there in straight steps, and the game map lets its lines fade. A strip of walkable floor of about 175 square yalms at (1508, 868), at the data's edge, is left out because it leads nowhere and reads as a stray scrap.",
    "for": [
     "decorator",
     "reviewer"
@@ -228,6 +246,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "cut-off-land-pale",
+   "applies_to": {
+    "box": [
+     845,
+     685,
+     1585,
+     1138
+    ]
+   },
+   "text": "Four pieces of land have pale lines but keep their floor (cut-off-land-unreached): the upper north valley (floor-3), the north-east land (floor-4), the shelf beside it (floor-6) and the shelf in the bay (floor-5). Nobody can reach them. The old wall-5 is split at (914, 841): wall-5 south of it has its full line, wall-52 north of it is pale. The hills' upper edges beside them and the short lines wall-12, wall-13 and wall-32 keep their full lines, so full and pale lines meet there on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -274,6 +311,22 @@
    },
    "outputs": {
     "drawing.svg": "6c60d49eed3809de5024de6e240aff6cc9c39f1b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6af87610d884c450bb4bab5d06426b29c360833a",
+    "edges.geojson": "de0f2c7832aac88e3a5a6bba1b1dd2f9070b9c67",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+    "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0",
+    "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+   },
+   "outputs": {
+    "drawing.svg": "6957c0cf1d3c660c76e9e224a3ae8d833038db89"
    }
   }
  ]

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "69/2",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -34,7 +34,73 @@
     "H-9": "south hall follows the texture; its two small closed outlines are the rock pillars, in the right place and with way round them; clean"
    },
    "summary": "The cave is complete and true to the texture: every tunnel, hall and junction of the game map is there, all ten doors and six passages are open, and four dead ends are closed. Six flights of rough steps are drawn that the game map leaves out. No faults found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T06:28Z",
+   "reviewed": {
+    "decor.svg": "60fb9e83749f3b2f1d4da28ebe0f471aa80993dc",
+    "drawing.svg": "290dcf216fd117a409c82a3cfa2df9d2857b183a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "bb0a412ecc10abeef196ed9566a58df609d39369"
+   },
+   "coverage": {
+    "I-5": "way north to 69/6 open, sides solid and fading; clean",
+    "H-6": "two closed dead ends (dead-ends handoff) and the cross tunnel, all joined; clean",
+    "I-6": "hall with three ways, all open, outline joined; clean",
+    "J-5": "wide bend and way east, walls join; one free-standing rock without its outline (low finding)",
+    "K-5": "way to 69/4 open, solid sides fade; clean",
+    "J-6": "south part of the bend, corners joined; the second rock without its outline (same finding)",
+    "F-6": "way north to 69/5 open, solid sides fade, hall outline joined; clean",
+    "F-7": "hall and way east joined; closed dead end with the west steps, as handed on; clean",
+    "G-7": "ring of tunnels round the block, every junction open; clean",
+    "H-7": "north and middle steps at the bends, junction open, walls joined; clean",
+    "I-7": "two flights of steps at the bends, way south open; clean",
+    "H-8": "crossing and both ways south open; clean",
+    "I-8": "junction open, way south to 69/3 open and fading; clean",
+    "F-8": "way west to 69/1 open, south-west steps at the bend, junction open; clean",
+    "G-8": "dead end closed as handed on, tunnels joined; clean",
+    "F-9": "end of the south-west way: head of the red arrow drop-g9 points out west, floor free on both sides, walls fade; right",
+    "G-9": "wide bend and hall mouth joined; tail of drop-g9 at the end of the way, follows drop-behind-passage-g9; two rocks without their outlines (same finding as J-5)",
+    "H-9": "south hall closed all round but for its two ways; two rock pillars outlined, as the texture shows them; clean"
+   },
+   "remarks": {
+    "decorator:drop-behind-passage-g9": "followed"
+   },
+   "summary": "The cave is complete and true to the texture and the game map: all ten doors and six passages are open, four dead ends are closed. The red arrow at the south-west end is there, points out along the way and leaves floor free on both sides. One small thing is missing: four free-standing rocks in the two wide bends have no outline."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-5/b4",
+   "box": [
+    1250,
+    683,
+    1259,
+    696
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Four free-standing rocks in the wide bends have no outline",
+   "text": "In the wide bend a rock ridge with stalagmites on it stands free on the floor, and people walk round it on both sides. The map shows plain floor there. Its steep part, over 1 yalm above the floor, is at px (1252,685) to (1257,694), about 12 square yalms, and rises from 3.5 to about 7.4 yalms; its foot in the texture is about 8 by 16 px. mg view from (1246,690), yaw 90, shows it. walkable.geojson runs across it. The dungeon page asks for a closed outline with bare paper inside from about 10 px across, also where the game map leaves the rock out (W-08, 2026-12-30, newer than the last cartographer run). The length is right at that limit, the width under it, but its ground without floor is as large as that of the pillars wall-1 and wall-t67601, which are outlined. Right: one small closed natural outline round each of the four, with the floor taken out inside and no hole mark, and floor left free on both sides. Also in: J-6 (1239,714) to (1244,724); G-9 (868,1133) to (873,1142) and (855,1162) to (860,1172). The smaller cones in the halls, about 6 square yalms each, stay out.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }

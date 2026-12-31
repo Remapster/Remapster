@@ -74,12 +74,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "389486fed618e8f2c6a2a215910711eead97158a",
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "8199b580208cdbbd76d28202303746815760d520",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "The game's map prints no place names and draws no water, landmark or exit inside this map, and exits.json is empty. So labels.json has no labels on purpose.",
    "applies_to": {
     "box": [
      764,
@@ -88,16 +104,16 @@
      1194
     ]
    },
+   "id": "one-name",
+   "text": "The game's map prints no names and draws no water or landmark here, and exits.json is empty. The one label, Beaucedine Glacier under the southwest room, comes from the brief's table of exits: the platform at (833, 1155) is a teleport to that zone, and N-02 gives such a place the zone's name, small and pale, with no arrow. The passages to maps 9/13 and 9/15 get no name (E-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-31"
   },
   {
-   "id": "hall-middle-empty",
-   "text": "No decor in the middle of the great hall on purpose. It has no floor on this map: it is open down to the deck and pit of map 9/15, which draws them. The game's map fills the whole square.",
    "applies_to": {
     "box": [
      902,
@@ -106,6 +122,8 @@
      1082
     ]
    },
+   "id": "hall-middle-empty",
+   "text": "No decor in the middle of the great hall on purpose. It has no floor on this map: it is open down to the deck and pit of map 9/15, which draws them. The game's map fills the whole square.",
    "for": [
     "reviewer"
    ],
@@ -114,27 +132,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "hall-side-walls-gap",
-   "text": "In the preview the hall's west and east walls (x 902 and x 1146) are missing from about y 996 to 1011, just past the end of the context floor of the two flights going north (floor-11, floor-12). The walls in drawing.svg run through without a break, so the fade of the way past the passage seems to take them out. The hall's walls should go on there: only the flight, its treads and its inner side need to fade.",
-   "applies_to": {
-    "box": [
-     896,
-     990,
-     1152,
-     1026
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "floor-holes",
-   "text": "The eight floor holes have no red arrow any more, by E-09 and W-11, and compose fills them. This replaces what F001 asked for on the older drawing. The game's map leaves the holes out.",
    "applies_to": {
     "box": [
      774,
@@ -143,6 +140,8 @@
      826
     ]
    },
+   "id": "floor-holes",
+   "text": "The eight floor holes have no red arrow any more, by E-09 and W-11, and compose fills them. This replaces what F001 asked for on the older drawing. The game's map leaves the holes out.",
    "for": [
     "reviewer"
    ],
@@ -151,8 +150,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs",
-   "text": "Stairs that the game's map leaves out, seen in the texture, the height map and in 3D: two flights on the south terrace, one going north and down from each corner landing to map 9/15, and the steps on the east side of the platform in the southwest room. The two flights going north lie on the context floor, as far as it shows.",
    "applies_to": {
     "box": [
      840,
@@ -161,6 +158,8 @@
      1160
     ]
    },
+   "id": "stairs",
+   "text": "Stairs that the game's map leaves out, seen in the texture, the height map and in 3D: two flights on the south terrace, one going north and down from each corner landing to map 9/15, and the steps on the east side of the platform in the southwest room. The two flights going north lie on the context floor, as far as it shows.",
    "for": [
     "reviewer"
    ],
@@ -169,22 +168,22 @@
    "at": "2026-12-27"
   },
   {
-   "id": "platform-and-rubble",
-   "text": "The raised platform in the southwest room and the fallen blocks across the southeast corridor are in the 3D view but not on the game's map. The old brown line inside the platform is gone: in 3D its rim is flat paving, and the steps now explain the shape. The blocks lie on floor that goes on past them; they do not mark a closed wall.",
    "applies_to": {
     "box": [
      800,
      1120,
-     1236,
+     1284,
      1184
     ]
    },
+   "id": "platform-and-rubble",
+   "text": "The raised platform in the southwest room and the fallen blocks across the southeast corridor are in the 3D view but not on the game's map. The platform has no inner line: in 3D its rim is flat paving, and the steps explain the shape. The blocks stay as they were, as remark southeast-corridor-closed asks. Whether people get past them is not known; the wall that closes the corridor is at x 1280.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -254,6 +253,23 @@
    "outputs": {
     "decor.svg": "c4a55dfa586886a9caa5788a3a1eac31b1687b1a",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "389486fed618e8f2c6a2a215910711eead97158a",
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "8199b580208cdbbd76d28202303746815760d520",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   },
+   "outputs": {
+    "decor.svg": "c4a55dfa586886a9caa5788a3a1eac31b1687b1a",
+    "labels.json": "8058826ccb09014c8424f5b60eb6a46de9289c37"
    }
   }
  ]

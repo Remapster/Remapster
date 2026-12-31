@@ -20,30 +20,47 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c1a0940e2c87bcda33f8bdbbc851e993fe6b12cc",
+    "drawing.svg": "ec89eb8f2e25689a11256c18537d5d8b43275cb5",
+    "edges.geojson": "66dbe428aac42b2a9eeb7d0bd8b7befceecbba14",
+    "features.geojson": "b6b2a867f193823bc48e329bbd126b80aa66aae0",
+    "frame.json": "dfa15eea2e7aae567300384e56d25ef5723c6d98",
+    "trim.json": "6582f8633e1633baab00dd9e5ce4c749f3d39dad",
+    "walkable.geojson": "02758e374481b99fbdbd78e638d03ab8a08c03b7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "The game map prints no name on this map but the title, and the brief lists no exit, so labels.json is empty. Nothing is missing.",
    "applies_to": {
     "box": [
      736,
      832,
      1312,
-     1442
+     1460
     ]
    },
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints no name on this map but the title. The brief now lists two ways out, set by hand and without an id: to Alzadaal Undersea Ruins (72) at (1024, 1450) and to map 75/2 at the teleporter. The first point lies on no floor, 12 px south of the closed end of the entry corridor, so it has no label (E-04); a teleporter inside the zone has none either (N-02).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "teleporter-landmark",
-   "text": "The game map leaves the teleporter out. It is drawn from the texture map and the 3D view, as a base with a round disc: it is what players go to on this map. The four small posts at its corners are left out, as they would close up at this size.",
    "applies_to": {
     "box": [
      1012,
@@ -52,16 +69,16 @@
      1228
     ]
    },
+   "id": "teleporter-landmark",
+   "text": "The game map leaves the teleporter out. It is drawn with the stencil teleporter-aht-urhgan, upright, its middle at (1024, 1216), at 20 px in place of its own 24, as the remark platform-stencil asks. The smaller size is meant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "hall-plinths-drawn",
-   "text": "The game map leaves out the four low plinths and the middle column of the great hall. They are drawn as decorations, to explain the hall; the walkable data counts the plinths as floor, so they have no ledge. The single pillars elsewhere are left out, as on the game map.",
    "applies_to": {
     "box": [
      992,
@@ -70,6 +87,8 @@
      1120
     ]
    },
+   "id": "hall-plinths-drawn",
+   "text": "The game map leaves out the four low plinths and the middle column of the great hall. They are drawn as decorations, to explain the hall; the walkable data counts the plinths as floor, so they have no ledge. The single pillars elsewhere are left out, as on the game map.",
    "for": [
     "reviewer"
    ],
@@ -93,6 +112,24 @@
    },
    "outputs": {
     "decor.svg": "d88b9f1c123a8dc18ae403c3231d72ef8ffb4157",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c1a0940e2c87bcda33f8bdbbc851e993fe6b12cc",
+    "drawing.svg": "ec89eb8f2e25689a11256c18537d5d8b43275cb5",
+    "edges.geojson": "66dbe428aac42b2a9eeb7d0bd8b7befceecbba14",
+    "features.geojson": "b6b2a867f193823bc48e329bbd126b80aa66aae0",
+    "frame.json": "dfa15eea2e7aae567300384e56d25ef5723c6d98",
+    "trim.json": "6582f8633e1633baab00dd9e5ce4c749f3d39dad",
+    "walkable.geojson": "02758e374481b99fbdbd78e638d03ab8a08c03b7"
+   },
+   "outputs": {
+    "decor.svg": "df09fde22aa0c2698bc0421df41381c9bf8e4f6b",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

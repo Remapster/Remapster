@@ -174,6 +174,95 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1002",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "654b818f4c392e8d2a21aa0a33c8532adc85eb36",
+      "drawing.svg": "08ba2e520da88c9596a5b995cf01f79eef6d1fd8",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "67d30b7a48e1e38ed781b2a816d7b654502a166c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-9/c2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Floor and pale walls are drawn behind the shut gate of the west way"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "654b818f4c392e8d2a21aa0a33c8532adc85eb36",
+      "drawing.svg": "752c79129275aa8f4c6440e16c07a9f87ecd291a",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "e4251c4043829aad959ad1f1325bc834766a3de9"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "39f54d9a48470747266b9eeb827fafd13b0c1e50",
+      "frame.json": "12ef58ebc069c57c4d7d100bce7640c50ddf7256",
+      "walkable.geojson": "c1ddccc36aa7a67e70f8e94e747bf8395f015b34"
+     },
+     "cartographer": {
+      "edges.geojson": "3e79c6b887d8133af6b8c8a5189047ca18c68c18",
+      "features.geojson": "39f54d9a48470747266b9eeb827fafd13b0c1e50",
+      "frame.json": "12ef58ebc069c57c4d7d100bce7640c50ddf7256",
+      "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+      "walkable.geojson": "c1ddccc36aa7a67e70f8e94e747bf8395f015b34"
+     },
+     "decorator": {
+      "drawing.svg": "752c79129275aa8f4c6440e16c07a9f87ecd291a",
+      "edges.geojson": "3e79c6b887d8133af6b8c8a5189047ca18c68c18",
+      "features.geojson": "39f54d9a48470747266b9eeb827fafd13b0c1e50",
+      "frame.json": "12ef58ebc069c57c4d7d100bce7640c50ddf7256",
+      "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+      "walkable.geojson": "c1ddccc36aa7a67e70f8e94e747bf8395f015b34"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -221,6 +310,26 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #1002; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }

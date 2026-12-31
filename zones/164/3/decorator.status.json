@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0ef085a5e66353e4beba2b17d2898c58de184c58",
+    "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -52,8 +70,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "added-landmarks",
-   "text": "The furnace and four pillars in the upper hall, the crates on the south stage and the ladder at the cave's platform are in the data but not on the game map. Furnace: the one thing to find one's way by in the hall. Crates: they explain the short ledge beside them. Pillars and ladder: asked for in F006 and F007, to match 164/2.",
    "applies_to": {
     "box": [
      968,
@@ -62,6 +78,21 @@
      1088
     ]
    },
+   "id": "added-landmarks",
+   "text": "The furnace and four pillars in the upper hall, the crates on the south stage and the ladder at the cave's platform are in the data but not on the game map. Furnace: the one thing to find one's way by in the hall. Crates: stacked high, people walk round them. Pillars and ladder: asked for in F006 and F007, to match 164/2.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "feature": "ladder-platform"
+   },
+   "id": "ladder-style",
+   "text": "ladder-platform is drawn without sight of the one on 164/2, which is not in this folder: two rails 3 px apart each way, 8 px out each way, two rungs, rm-s-decoration. The real ladder stands nearly upright, so its length on the map is a sign, not a measure. If 164/2 differs, its size and class are needed here.",
    "for": [
     "reviewer"
    ],
@@ -70,14 +101,14 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hut-stage-edge",
-   "text": "The thin brown line closes the outline of the wooden stage where it is level with the rock, so that the ledges read as one stage. It is no drop. The gap in the south-east is the ramp. No hut stencil: people walk under the open roof, and a dungeon has no stencils of the open land (L-09).",
+   "id": "stages-without-lines",
+   "text": "The two low wooden stages, hut and south, have no outline on purpose: the cartographer took their ledges out by W-05, so my thin line along the hut stage (hut-stage-edge) is gone too. With ledge-10 gone, south-crates has the true width of the stack again; F003 is not open again by that.",
    "applies_to": {
     "box": [
-     994,
+     968,
      868,
      1028,
-     900
+     1088
     ]
    },
    "for": [
@@ -85,20 +116,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "ladder-style",
-   "text": "ladder-platform is drawn without sight of the one on 164/2, which is not in this folder: two rails 3 px apart each way, 8 px out each way, two rungs, rm-s-decoration. The real ladder stands nearly upright, so its length on the map is a sign, not a measure. If 164/2 differs, its size and class are needed here.",
-   "applies_to": {
-    "feature": "ladder-platform"
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -133,6 +151,23 @@
    },
    "outputs": {
     "decor.svg": "bea926e604cf9d87b132e1d547f58f27a83f3e91",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0ef085a5e66353e4beba2b17d2898c58de184c58",
+    "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   },
+   "outputs": {
+    "decor.svg": "8ee25fddbd58514be22f2423a1b903a973f140bb",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

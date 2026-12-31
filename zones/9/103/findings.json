@@ -1,0 +1,64 @@
+{
+ "format": "remapster-findings/2",
+ "map": "9/103",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T06:57Z",
+   "reviewed": {
+    "decor.svg": "d03d17e52434f4f2df81c71a265d3b9132ffd4c9",
+    "drawing.svg": "4c533d19b4926d05ce9c519453b80c170e6e59a3",
+    "labels.json": "64dc9f303fa76fe1649515e0cf00f4b5af3a805f",
+    "map.svg": "5b08c9a9d2bfcf45d91c6204bf1e186fbbc696d1"
+   },
+   "coverage": {
+    "H-5": "only the top edge of the north hall wall reaches in; it is closed round the pillar",
+    "H-6": "north hall: wall, five wall pillars and four free ones agree with the data; the half dome and the round hole are drawn as far as the data has them, without fill as W-12 asks, and the question is with the editors (dome-hole); the low steps round the hall are missing",
+    "G-7": "only the pale north end wall of the west corridor touches it; closed as E-01 asks",
+    "H-7": "plain straight corridor, both walls whole",
+    "G-8": "wall-2 closes the way at the heap of fallen stone, which reaches from wall to wall (E-01); the corridor behind is pale (F-03) and closed at its end; the drops that svgq.py lists are the stones of the heap; whether people can climb the west side is an open question (rubble-closed)",
+    "H-8": "lift hall: wall and both ways right, plate, pillars and low steps there; door _i9f stands free at the plate, its way stays open and the handoff lift-gate asks for a marker; the leader of Elevator crosses the faint step rings, which go all round, and reads well",
+    "G-9": "both flights at the bend have their walls and stair lines, the corner is square and closed",
+    "H-9": "crossing of the corridors open on all three sides, walls join",
+    "I-9": "exit chamber: platform with its ledge open only at the stairs; the two loose ends that lint names are the sides of these stairs; no arrow needed, as the stairs lead back up; the name Beaucedine Glacier is pale and near enough, without an arrow, as a teleport's"
+   },
+   "summary": "A small, clean map: the walls join, every way people walk is open, and lift, platform, stairs and both names read well. One blemish: the low steps round the north hall are missing, so its three stair lines stand alone. What closes the west corridor and what lies under the dome are questions for the editors."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-6/b2",
+   "box": [
+    992,
+    710,
+    1056,
+    774
+   ],
+   "ids": [
+    "stair-hall-1",
+    "stair-hall-2",
+    "stair-hall-3"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The low steps round the north hall are missing",
+   "text": "The floor of the north hall is sunk by two low steps of about half a yalm each, all the way round: heights -47.6 at the wall, -48.4 on the step, -48.9 in the middle. Only the three lines stair-hall-1 to stair-hall-3 on the north side are drawn, so they look like a flight that leads to a pillar. The lift hall (H-8) has steps of the same kind drawn as faint rings, step-ring-outer and step-ring-inner. Right looks the same here (Z-01): two faint rings, class rm-s-stair, round (1024, 742), with radii of about 31 and 25 px by the heights west and south of the middle, open on the north side where the three lines are. Check their course on the height map; they should stop at the four free pillars hall-pillar-1 to hall-pillar-4 and not run through them.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "cartographer",
@@ -50,6 +50,24 @@
     "trim.json": "c46e04b35e7973f1f80ee9cb45787ec64a92b7b4",
     "walkable.geojson": "7515d855b7aab6e62ed1bdb98e68ee4e2f671382"
    }
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "d1493e58776a2cc7ad02e1cdf35b2ff6dcf2fdb7",
+    "edges.geojson": "85b85306171d77bd487b2811ade44f0e6f9cc0a9",
+    "features.geojson": "6ac248742788f4ff427910e7d410a2431f8fa777",
+    "frame.json": "c3bfc52d0388b63461386ff2bb7bd288126df78f",
+    "trim.json": "c46e04b35e7973f1f80ee9cb45787ec64a92b7b4",
+    "walkable.geojson": "4a5a9ed15e4f90bf98bd389f85af53a0af742b2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -63,52 +81,33 @@
     ]
    },
    "id": "east-hall",
-   "text": "Drawn as the remark east-hall-draw asks: platform, corridor and a plain square hall, x 1460 to 1652, y 792 to 984, the outer face of its walls in the data and the square of the game map. The data has no walkable floor in the hall, and in 3D it is a deep shaft with no floor at the corridor's height, so F-04 does not count here. The hall is open to the corridor at y 882 to 894. Its floor (floor-10) is on floor-L1 only to get an even tone: on floor-L0 compose, having no heights there, laid a false dark triangle over it. It is no upper level, and its height is not known; the corridor, at 460.5, is one tone darker.",
+   "text": "Drawn as the remark east-hall-draw asks: platform, corridor and a plain square hall, x 1460 to 1652, y 792 to 984, the outer face of its walls in the data and the square of the game map. The data has no walkable floor in the hall, and in 3D it is a deep shaft with no floor at the corridor's height, so F-04 does not count here. The hall is open to the corridor at y 882 to 894. Its floor (floor-10) is on floor-L1 only to get an even tone: on floor-L0 compose, having no heights there, laid a false dark triangle over it. It is no upper level, and its height is not known; the corridor, at 460.5, is one tone darker. The outline round all three (wall-65) has paler lines, as the remark east-hall-unreached asks: nobody can reach them. The floor keeps its usual colour.",
    "for": [
     "reviewer",
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
+   "id": "west-shaft",
    "applies_to": {
     "box": [
-     968,
-     812,
-     1120,
+     972,
+     814,
+     1144,
      964
     ]
    },
-   "id": "west-square",
-   "text": "The game map draws a thin, unfilled square here. In 3D it is a tall open shaft with no floor. It is not drawn. If it is to show, it is a landmark, not floor.",
+   "text": "Drawn as the remark west-shaft-pit asks: an open shaft nobody can walk on, one closed line (wall-66) with the pit mark, x 974 to 1118, y 817 to 961, no floor inside; compose fills it brown (W-12). The corridor from the east now ends at the shaft's east edge, x 1118, with plain floor and full walls, and the shaft's line runs across its end as the sill. That line is meant, though the brief lists the exit to Outer Ra'Kaznar at (1118, 888): people leave there by the lift, not on foot. The fading way on past the exit is gone. The data's floor ends at x 1140; the last 22 px are drawn because the remark asks for them. Nothing else is drawn at the corridor's end round (1120, 888): the remark says a sign for the lift comes there later. This replaces the entries west-square and west-way.",
    "for": [
     "reviewer",
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1100,
-     876,
-     1146,
-     900
-    ]
-   },
-   "id": "west-way",
-   "text": "The exit to Outer Ra'Kaznar: the brief now lists it at (1118, 888), set by hand, without a zone line. The corridor is open: the data ends at x 1140, and the way runs on, fading, to x 1106 as on the game map. No wall stands across it. The label the ticket asks for (E-04) is the decorator's; the paper west of x 1106 is free for it.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -180,14 +179,14 @@
     ]
    },
    "id": "passages-in-table",
-   "text": "The 48 passages to 276/0 in the brief lie at height 338.9, about 90 yalms or more under this map's floor. They are taken as places where the two maps only cross seen from above, so the walls are closed there, except at the west way (1140, 888). Three of them, round the platform at (1364, 888), are new since that platform is in the data. Put no links there on the strength of that table.",
+   "text": "The 48 passages to 276/0 in the brief lie at height 338.9, about 90 yalms or more under this map's floor. They are taken as places where the two maps only cross seen from above, so the walls are closed there. At (1140, 888) the corridor runs on to the shaft (see west-shaft); that is no passage to 276/0 either. Three of them, round the platform at (1364, 888), are new since that platform is in the data. Put no links there on the strength of that table.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -257,6 +256,22 @@
    },
    "outputs": {
     "drawing.svg": "5d3c0d46e60c93168bdc66fae2e9f7b6d8b55c5c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "d1493e58776a2cc7ad02e1cdf35b2ff6dcf2fdb7",
+    "edges.geojson": "85b85306171d77bd487b2811ade44f0e6f9cc0a9",
+    "features.geojson": "6ac248742788f4ff427910e7d410a2431f8fa777",
+    "frame.json": "c3bfc52d0388b63461386ff2bb7bd288126df78f",
+    "trim.json": "c46e04b35e7973f1f80ee9cb45787ec64a92b7b4",
+    "walkable.geojson": "4a5a9ed15e4f90bf98bd389f85af53a0af742b2b"
+   },
+   "outputs": {
+    "drawing.svg": "db6defa344cc11eee82184062e93f89b1675667b"
    }
   }
  ]

@@ -1,8 +1,10 @@
-# Decorator, map 275/1, round r1
+# Decorator, map 275/1, round r0 (regeneration ticket)
 
-**F002, fixed:** the tree root in the ring's south-east chamber is drawn, as a plain paper-filled shape about 18 px across (`roots`).
+**old-root-shape-out, done:** the shape `roots` in the ring's south-east chamber (J-9) is taken out. Nothing stands in its place, also no `great-root` stencil. The preview shows only the cartographer's closed outline (`wall-15`) there, with bare paper inside and floor all round.
 
-The new floorplan (wider corridors, full octagons) touches nothing else of the decor. The one-way arrow in the big hall stays as it was.
+Nothing else of the decor changed.
+
+**Checked again: the one-way arrow in the big hall stays.** E-09 now says that a ledge in a hall has no arrow where stairs or a ramp in the same hall lead back up. Here none do: the data has a drop along both sides of the ledge, and the way back up runs outside the hall, round by the south chamber.
 
 **Left out, on purpose**
 - Labels: the game map prints only the title, and the brief lists no exits.
@@ -10,6 +12,4 @@ The new floorplan (wider corridors, full octagons) touches nothing else of the d
 - Stairs: the sloping corridors are smooth ramps.
 
 **Unsure of**
-- The root's shape: the drawings of 275/2 and 275/8 are not in the sandbox, so it may differ from theirs.
-- The ledge in the big hall: whether players can drop there and not climb back is read from the heights, not tried in the game.
-- The arrow's size: small, because the full one leaves little room before the south-east door.
+- The ledge in the big hall: that players can drop there and not climb back is read from the data, not tried in the game.

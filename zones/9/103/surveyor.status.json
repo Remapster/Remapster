@@ -1,0 +1,186 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (corridors 0.992; all floor 0.992); marked not floor, in none of these shares: 231.2 m.u.² of reached floor: corridors.ops[1] 197 (tops of wall bands, pillar bases, the cornice round the big hall 10 yalms up and the rim of the lift shaft: ornaments with no way up; the highest floor people walk here is the platform at -45.4); corridors.ops[2] 34.3 (ground sealed inside the solid stone platform at I-9; people walk on its top); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8ceeeef3f71451a9cdf1a674571f8a881e9563b6",
+    "frame.json": "9ebb52562e494a176ed1d042d08f51b5ef1897cf",
+    "walkable.geojson": "a7a12a68b76b740462cf1cd1cd44814adc86ca28"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stair-walls",
+   "text": "The wall lines are missing on both sides of the two flights of stairs at the west bend (G-9), one going down west, one going down north. The walls are there: draw them straight on from the lines beside, along the edge of the floor. The rounded line at the outer corner is a tracing fault or a corner filling; the floor data runs to a square corner.",
+   "applies_to": {
+    "box": [
+     220,
+     272,
+     242,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rubble",
+   "text": "A heap of fallen stone lies across the west corridor from wall to wall, up to about 4 yalms high, with the ceiling broken over it. brief.md counts the corridor north of it as reached, but its barriers cross the way here and in the 3D pictures the heap looks closed. Not settled: check reachable.geojson and stops.geojson. If nobody gets past, the part north of it is a part nobody can reach (F-03). The heap stays in the trim, and the floor data under and on it is rough.",
+   "applies_to": {
+    "box": [
+     220,
+     252,
+     229,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-end",
+   "text": "The west corridor ends in an open black mouth at y 240. No exit or passage is listed there and no other map of the zone goes on from it, so by E-01 a wall line closes it.",
+   "applies_to": {
+    "box": [
+     220,
+     238,
+     229,
+     243
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform",
+   "text": "A solid stone platform, 2.5 yalms high, with seven or so steps up its west side. The way out to Beaucedine Glacier is on its top. It is a raised floor with a drop on its north, east and south sides, no bridge: nothing runs under it, though brief.md lists it as P4 that crosses the floor. Draw no hidden walls under it. The ground inside it is marked as not floor.",
+   "applies_to": {
+    "box": [
+     282,
+     284,
+     293.2,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cornice",
+   "text": "brief.md lists P2, P15 and P16 as upper floor. P2 is the cornice round the wall of the big hall, 10 yalms up; P15 and P16 are the rim of the lift shaft in its dome. They are ornaments with no way up, removed by the cut and marked as not floor. Draw no floor-L1 or floor-L2 for them, and no hidden walls.",
+   "applies_to": {
+    "box": [
+     241,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift",
+   "text": "The round plate in the middle of the big hall is the lift up to map 9/4, a disc about 6 map units across. Four slim pillars around it carry the shaft; the cut takes their upper part and the arches away. The rings in the floor around it are low steps people walk over.",
+   "applies_to": {
+    "box": [
+     250,
+     250,
+     262,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-line",
+   "text": "The traced line across the corridor just north of the big hall is the door _09r. It is an opening, not a wall.",
+   "applies_to": {
+    "box": [
+     252,
+     238,
+     260,
+     242
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-hall-dome",
+   "text": "In the middle of the north hall stands a half dome of stone with a narrow door on its south side; the head of a spiral stair shows inside. The floor has a round hole about 5 map units across under it. The game's data here has only the south half of the dome, so the north half of the hole lies bare in the picture; the hole is round, not a half circle. The cut slices off the dome's top. No passage is listed here, and what lies below is not in this map's data.",
+   "applies_to": {
+    "box": [
+     251,
+     182.5,
+     261,
+     190
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8ceeeef3f71451a9cdf1a674571f8a881e9563b6",
+    "frame.json": "9ebb52562e494a176ed1d042d08f51b5ef1897cf",
+    "walkable.geojson": "a7a12a68b76b740462cf1cd1cd44814adc86ca28"
+   },
+   "outputs": {
+    "trim.json": "8678485ffefa42b9782bcd7f6d64b91faedfbe72"
+   }
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "main",
+   "why": "the halls and corridors of the map, all on one storey, and the raised platform in the square room",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      218,
+      220,
+      228,
+      228
+     ],
+     "h": [
+      -46,
+      -45
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "vaults and ceilings; also those of the low east corridor, whose floor is at -56"
+    },
+    {
+     "op": "cut",
+     "h": -44.4,
+     "why": "arches and rings round the lift and cornices of the round hall that stay over the floor-following cut; the highest floor people walk on, the platform, is at -45.4"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241,
+      241,
+      271,
+      271
+     ],
+     "h": [
+      -45.2,
+      -31.0
+     ],
+     "why": "wall cornices and pillar tops of the round hall and the stone rings round the lift shaft, 3 to 16 yalm over the hall floor; the ring at -31.9 is the rim of map 9/2's floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      219.4,
+      221.0,
+      226.4,
+      227.0
+     ],
+     "h": [
+      -48.05,
+      -47.85
+     ],
+     "why": "sealed base inside the raised platform: closed masonry on all four sides, nobody can stand there; the platform top and its steps stay as floor"
+    }
+   ]
+  }
+ ]
+}

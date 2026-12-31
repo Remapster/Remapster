@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,12 +33,34 @@
     "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
     "walkable.geojson": "34783692b67c6fa829901c3d9b925f863e1b329f"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c23f7fdb8b6bc0358a9fc7a824c39fd92e0230ab",
+    "drawing.svg": "c3acd5c0a1c729ebf16e492e6ce15334f0e135ac",
+    "edges.geojson": "12b774ce18a23c124012c72359079739650ac7c0",
+    "features.geojson": "44d2aec3bde74afe1111afdf0c0f0b71a032c6a5",
+    "frame.json": "770bc51d39e3e464d96f4c17210e663f34203850",
+    "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+    "walkable.geojson": "34783692b67c6fa829901c3d9b925f863e1b329f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-names-S",
-   "text": "The game map prints Batallia Downs without [S]. The labels follow exits.json, Batallia Downs [S], and stand on one line where the game map prints them, moved by at most about 20 px to keep clear of grid lines and arrows.",
    "applies_to": {
     "box": [
      280,
@@ -47,12 +69,32 @@
      1345
     ]
    },
+   "id": "exit-names-S",
+   "text": "The game map prints Batallia Downs without [S]. The labels follow exits.json, Batallia Downs [S], and stand on one line where the game map prints them, moved by at most about 20 px to keep clear of grid lines and arrows.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "m8-no-arrow",
+   "applies_to": {
+    "box": [
+     1676,
+     972,
+     1724,
+     1010
+    ]
+   },
+   "text": "No red arrow here, unlike the original 195/16, as the remark no-arrow-m-8 asks: people walk this slope both ways. The arrow came over from the original and is taken out. The one in L-7, at (1565,928), pointing east, stays.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -70,6 +112,42 @@
    },
    "outputs": {
     "decor.svg": "ca66b8c15596be7ca46f5c1833eaf80fedbb5b02",
+    "labels.json": "65bf1bca146c2a2246fc1b5615e1f4bca9ce97a9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c23f7fdb8b6bc0358a9fc7a824c39fd92e0230ab",
+    "drawing.svg": "6dd7a4a382232e31ec355e3cb99038ac60977275",
+    "edges.geojson": "12b774ce18a23c124012c72359079739650ac7c0",
+    "features.geojson": "44d2aec3bde74afe1111afdf0c0f0b71a032c6a5",
+    "frame.json": "770bc51d39e3e464d96f4c17210e663f34203850",
+    "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+    "walkable.geojson": "34783692b67c6fa829901c3d9b925f863e1b329f"
+   },
+   "outputs": {
+    "decor.svg": "b5117cff105a018846aff2bc6cec24ecad7af140",
+    "labels.json": "65bf1bca146c2a2246fc1b5615e1f4bca9ce97a9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c23f7fdb8b6bc0358a9fc7a824c39fd92e0230ab",
+    "drawing.svg": "c3acd5c0a1c729ebf16e492e6ce15334f0e135ac",
+    "edges.geojson": "12b774ce18a23c124012c72359079739650ac7c0",
+    "features.geojson": "44d2aec3bde74afe1111afdf0c0f0b71a032c6a5",
+    "frame.json": "770bc51d39e3e464d96f4c17210e663f34203850",
+    "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+    "walkable.geojson": "34783692b67c6fa829901c3d9b925f863e1b329f"
+   },
+   "outputs": {
+    "decor.svg": "46b597a2de923df2f6a2a526595f57476f78de9f",
     "labels.json": "65bf1bca146c2a2246fc1b5615e1f4bca9ce97a9"
    }
   }

@@ -143,6 +143,91 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #824",
+   "new_remarks": [
+    "decorator:cross-ledge-arrows",
+    "decorator:teleporters-one-way",
+    "reviewer:teleporters-one-way"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "44f4aa13b7363b827eb1bdae8efb8b46c4617a0e",
+      "drawing.svg": "3d154a01bc24e17ea6e0314048917ffa7519497d",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f1e3f9671df4c74a6bb8c8b893526f4b4b1f5d72"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "H-7/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The pale walls of the sealed ends are cut off square"
+      }
+     ],
+     "remarks": {
+      "decorator:cross-ledge-arrows": "c0af4d500ef7",
+      "decorator:teleporters-one-way": "3c7c6ff30a7d",
+      "reviewer:teleporters-one-way": "ad56e9aed6bc"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:cross-ledge-arrows",
+     "decorator:teleporters-one-way",
+     "reviewer:teleporters-one-way"
+    ],
+    "remarks": {
+     "decorator:cross-ledge-arrows": "c0af4d500ef7",
+     "decorator:teleporters-one-way": "3c7c6ff30a7d",
+     "reviewer:teleporters-one-way": "ad56e9aed6bc"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+      "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+      "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+     },
+     "cartographer": {
+      "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+      "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+      "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+      "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+      "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+     },
+     "decorator": {
+      "decorator.feedback.json": "e653dabe20095d4b5ab2c45d6133f09d5e7bcff9",
+      "drawing.svg": "3d154a01bc24e17ea6e0314048917ffa7519497d",
+      "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+      "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+      "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+      "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+      "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -175,6 +260,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #824; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

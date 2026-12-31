@@ -1,29 +1,28 @@
-# Pso'Xja 9/16, survey, round r0 of the regeneration
+# Pso'Xja 9/16, survey, round r0 of the regeneration for the coloured portals
 
-The trims are unchanged. The ticket asks for today's style guide; I checked both trims against it, and nothing in it asks for another cut. The changes are in `handoff.json`.
+`halls` changed: the two east corridors now end at their portals. `shaft-floor` is as before.
 
 ## Trims
 - `halls`: three square rooms, the corridors, and the walkway, bridge, ring platform and balcony of the round hall, all near height 0. Everything above 3 yalms is cut. The hall floor 16 yalms down is dropped: with the same paving, the walkway could not be told from it.
 - `shaft-floor`: the floor of the round hall at -16. Everything above -10 is cut.
 
+## Remark only-the-floor-players-reach: done
+- The bend behind the portals (map units x 284 to 300, y 211.5 to 236.5) is marked `scenery`, which takes it out of the floor count.
+- `scenery` alone left it in the picture, so a `drop` removes it there too. The drop starts at x 284.8. From x 284 it cut jagged holes in the floor before the portals, as it takes whole triangles. So 0.8 map units (3 px) past each portal still show.
+- In the preview all four corridor walls end at x 284.
+- The fading pieces and the coloured waves are for the cartographer and the decorator.
+
 ## Not floor
-- Wall mouldings (4 to 6), ceiling ledges (14) and the ledge under the dome (18). No stair or ramp to them was seen; reach was judged from the pictures and data, not in the game.
-- Collision sheets at -0.8 and 0.1 in the open air of the round hall. Looked at again in 3D: nothing is drawn there.
+- Wall mouldings (4 to 6), ceiling ledges (14) and the ledge under the dome (18), as before.
+- Collision sheets at -0.8 and 0.05 in the open air of the round hall, as before. New: their four corners round the ring platform, 18 square map units. Nothing is drawn there down to the deep floor. They were left empty in the cover until now; without the bend in the count they took `halls` under the limit (0.976).
 
 ## Cover
-Passes: halls 0.981, shaft-floor 0.9995, whole floor 0.985.
-- halls is close to the limit of 0.98, and passes only with the collision sheets marked notfloor (0.822 with them counted, in the run of 2026-12-22). Most of what is left empty is four corners of the 0.1 sheet around the ring platform.
-- "Floor no picture shows" lists three places. All are the sheets, ledges and mouldings above.
-- The shaft-floor target also takes in thin ledges of the lift frame (-5 to -8). The cut removes them; the cover counts them visible because of the floor below.
+Passes: halls 0.994, shaft-floor 0.9995, whole floor 0.994. It would not pass without the four new corner boxes.
+"Floor no picture shows" lists four places: the bend, the sheets, the ledge under the dome and the mouldings. All are meant.
 
-## Corrected in the handoff
-- `lift-hole`: the lift does have a mesh. It rests at about -33, outside this map's data. The last run said there was none.
-- `shaft-kerb` (new): the four arcs round the shaft are parts of one closed low kerb, not of the lift's frame.
-- `parapets` (new): the walkway and balcony have parapets and the bridge has kerbs, so nothing points to a one-way drop.
-
-## Remarks and findings
+## Findings
 None for the surveyor this round.
 
 ## Unsure
+- That nobody reaches the bend is taken from the remark, which reports a test in the game. The data's own walker does reach it, as it passes the portals.
 - Whether the collision sheets can be stood on, or the parapets jumped, in the game.
-- Zone lines z09s and z09w cross the loop corridor at x 284 and lead to Pso'Xja itself. Seen in 3D from the north one, the corridor runs on with no gate or end. Their purpose is not known.

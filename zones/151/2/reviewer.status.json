@@ -213,6 +213,85 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #868",
+   "new_remarks": [
+    "cartographer:ring-pillars"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4877d3393fa2d8e84d525d7fa95dc46b1f2441a0",
+      "drawing.svg": "41897b15d9494394ada7585731f83fe07f253133",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "0ae4e130bc39e2eee1c31005322f825685346595"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "I-8/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The two free ends of the idol platform's line are cut off square"
+      }
+     ],
+     "remarks": {
+      "cartographer:ring-pillars": "5f66d9024784"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ring-pillars"
+    ],
+    "remarks": {
+     "cartographer:ring-pillars": "5f66d9024784"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+      "frame.json": "f090fffad9ab5614c1a829689db13feb7e3e4a07",
+      "walkable.geojson": "437c259ebceb49d8836f0c1abe5cc60b685ebecd"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "ed707da0b422cb184eeb3266b7f3dc037669f02e",
+      "edges.geojson": "01da87dd08afbdabd0e67c326d12d85580c8edbb",
+      "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+      "frame.json": "f090fffad9ab5614c1a829689db13feb7e3e4a07",
+      "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+      "walkable.geojson": "437c259ebceb49d8836f0c1abe5cc60b685ebecd"
+     },
+     "decorator": {
+      "drawing.svg": "41897b15d9494394ada7585731f83fe07f253133",
+      "edges.geojson": "01da87dd08afbdabd0e67c326d12d85580c8edbb",
+      "features.geojson": "a9c1405fe969e41f5c3c9d8c5975cabc7a450061",
+      "frame.json": "f090fffad9ab5614c1a829689db13feb7e3e4a07",
+      "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+      "walkable.geojson": "437c259ebceb49d8836f0c1abe5cc60b685ebecd"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -250,6 +329,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #868; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

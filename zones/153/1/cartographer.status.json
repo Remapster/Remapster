@@ -19,12 +19,51 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "44966818cdcb6893aee7f1651377d34cb4942278",
+    "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+    "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+    "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+    "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+    "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "44966818cdcb6893aee7f1651377d34cb4942278",
+    "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+    "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+    "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+    "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+    "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "hall-drop",
-   "text": "A real drop of about 2.5 yalm runs across the way between the middle hall and the south hall. The south-east side is the high one: people drop down to the north-west and cannot climb back here. It needs the red one-way arrow, pointing north-west.",
    "applies_to": {
     "box": [
      866,
@@ -33,6 +72,8 @@
      908
     ]
    },
+   "id": "hall-drop",
+   "text": "A real drop of about 2.5 yalm runs across the way between the middle hall and the south hall. The south-east side is the high one: people drop down to the north-west and cannot climb back here. It needs the red one-way arrow, pointing north-west.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +83,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "crossing-drop",
-   "text": "A real drop of about 2 to 4 yalm runs across the north crossing. The north-west side is the high one: people drop down to the south-east. It needs the red one-way arrow, pointing south-east.",
    "applies_to": {
     "box": [
      1248,
@@ -52,6 +91,8 @@
      922
     ]
    },
+   "id": "crossing-drop",
+   "text": "A real drop of about 2 to 4 yalm runs across the north crossing. The north-west side is the high one: people drop down to the south-east. It needs the red one-way arrow, pointing south-east.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +102,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "trees",
-   "text": "The closed outline on each island is the foot of a great tree, about 15 yalm wide, that people walk round. It is no hole or pit, so it has no mark. The floor is cut out inside it. A tree landmark there makes sense of it; the game map draws none.",
    "applies_to": {
     "box": [
      486,
@@ -71,6 +110,8 @@
      660
     ]
    },
+   "id": "trees",
+   "text": "The closed outline on each island is the foot of a great tree, about 15 yalm wide, that people walk round. It is no hole or pit, so it has no mark. The floor is cut out inside it. A tree landmark there makes sense of it; the game map draws none.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +121,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tree-east",
-   "text": "The second great tree, as in the entry trees.",
    "applies_to": {
     "box": [
      990,
@@ -90,6 +129,8 @@
      1180
     ]
    },
+   "id": "tree-east",
+   "text": "The second great tree, as in the entry trees.",
    "for": [
     "decorator",
     "reviewer"
@@ -99,8 +140,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "water-open",
-   "text": "The floor is left open where the dark stream and pool lie, for the water. The 3D view shows water there, though the game map does not. The pool lies right in front of the tunnel to map 153/2, so people wade through it. The pond edges are the decorator's.",
    "applies_to": {
     "box": [
      455,
@@ -109,6 +148,8 @@
      780
     ]
    },
+   "id": "water-open",
+   "text": "The floor is left open where the dark stream and pool lie, for the water. The 3D view shows water there, though the game map does not. The pool lies right in front of the tunnel to map 153/2, so people wade through it. The pond edges are the decorator's.",
    "for": [
     "decorator",
     "reviewer"
@@ -118,8 +159,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "water-open-south",
-   "text": "The same for the stream and pool of the south hall, in front of the other tunnel to map 153/2.",
    "applies_to": {
     "box": [
      879,
@@ -128,6 +167,8 @@
      1210
     ]
    },
+   "id": "water-open-south",
+   "text": "The same for the stream and pool of the south hall, in front of the other tunnel to map 153/2.",
    "for": [
     "decorator",
     "reviewer"
@@ -137,8 +178,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "island-banks",
-   "text": "The line round each island is its steep bank. It is left open on purpose where the island joins the land: at the south-east on the west island, at the north-west on the south one.",
    "applies_to": {
     "box": [
      472,
@@ -147,6 +186,8 @@
      684
     ]
    },
+   "id": "island-banks",
+   "text": "The line round each island is its steep bank. It is left open on purpose where the island joins the land: at the south-east on the west island, at the north-west on the south one.",
    "for": [
     "decorator",
     "reviewer"
@@ -177,17 +218,15 @@
   },
   {
    "id": "roots",
-   "text": "Roots hang over several tunnel mouths, such as at 716,508, 770,562, 1140,1518 and 1521,1131. The height map shows them as steps, but the floor is level under them, so no line is drawn.",
+   "text": "Single roots hang over or stand in tunnel mouths, such as at 1140,1518 and 1521,1131. The height map shows them as steps, but the floor is level and people walk past them, so no line is drawn. The two mouths of the chamber in F-4 are different: see chamber-bars.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "burrow-end",
-   "text": "The burrow ends at a wall beside the east chamber; rock lies between. Its narrow south tail, about 10 px wide and raised some 4 yalm behind a step, is left out.",
    "applies_to": {
     "box": [
      1318,
@@ -196,6 +235,8 @@
      1324
     ]
    },
+   "id": "burrow-end",
+   "text": "The burrow ends at a wall beside the east chamber; rock lies between. Its narrow south tail, about 10 px wide and raised some 4 yalm behind a step, is left out.",
    "for": [
     "reviewer"
    ],
@@ -212,6 +253,104 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "passage-drop-west",
+   "text": "The tunnel from map 153/2 has a face too steep to climb, about 4 to 5 yalm high; ledge-7 is its top edge. The south side is the high one: people slide down to the north into the pool and cannot get back up. The brief marks this passage as arrive only. It needs the red one-way arrow, pointing north, small, as the tunnel is about 28 px wide. svgq.py reach calls the tunnel floor below the ledge an island, as only the pool lies before it; that is meant.",
+   "applies_to": {
+    "box": [
+     494,
+     770,
+     538,
+     834
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "passage-drop-south",
+   "text": "The same in the tunnel from map 153/2 at the south hall: ledge-8 is the top edge of the steep face. The west side is the high one: people slide down to the east into the pool. It needs the red one-way arrow, pointing east. The island svgq.py reach names here is meant.",
+   "applies_to": {
+    "box": [
+     830,
+     1132,
+     888,
+     1170
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "burrow-chamber-gap",
+   "text": "The west wall of the east chamber (wall-45) stands 5 to 6 px east of the edge of the data, on purpose: remark burrow-and-chamber-gap. A narrow rim of raised rock in the data is left out there.",
+   "applies_to": {
+    "box": [
+     1336,
+     1256,
+     1366,
+     1324
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-bars",
+   "text": "Upright roots stand side by side across both mouths of the chamber in F-4, and nobody gets in. wall-56 and wall-57 are those bars, drawn as walls from side to side (E-01). The chamber behind them is a part nobody can reach (F-03): its walls wall-12 and wall-54 have data-unreached, its floor stays. The island svgq.py reach names there is meant. No arrow and no label belongs in it.",
+   "applies_to": {
+    "box": [
+     706,
+     468,
+     822,
+     572
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stream-crossing",
+   "text": "Since the chamber in F-4 is shut at its bars, people get between the north side of the west hall and the middle hall only through the shallow stream, about one yalm below the ground, and in the south hall through the other one. reachable.geojson has the ground on both sides as reached on foot. svgq.py reach calls the halls between the two streams an island, as the floor is left open for the water; that is meant. The edges of the streams should stay light, so that the ways do not look shut.",
+   "applies_to": {
+    "box": [
+     476,
+     564,
+     1060,
+     1189
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -228,6 +367,54 @@
    },
    "outputs": {
     "drawing.svg": "7194e324333f3fd8d08b27e962f5af7a8de9f92f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "44966818cdcb6893aee7f1651377d34cb4942278",
+    "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+    "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+    "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+    "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+    "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+   },
+   "outputs": {
+    "drawing.svg": "9187d249425f371f5b99c8525ab4a840260289cc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "44966818cdcb6893aee7f1651377d34cb4942278",
+    "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+    "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+    "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+    "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+    "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+   },
+   "outputs": {
+    "drawing.svg": "b2e7e24dfeaa78ba784affb1232ee60466941a40"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "44966818cdcb6893aee7f1651377d34cb4942278",
+    "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+    "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+    "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+    "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+    "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+   },
+   "outputs": {
+    "drawing.svg": "7364469c774fbc193b83ae71eab82cf67bafd802"
    }
   }
  ]

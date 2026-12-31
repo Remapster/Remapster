@@ -1,51 +1,51 @@
 import json
 p='out/review-delta.json'; d=json.load(open(p))
-d['summary']="The map is complete and reads well: the three new remarks are drawn as asked, and both old findings are fixed. The snow bank is closed at both feet, the cave in the west is gone, and eleven small red arrows mark the cave mouths people can only drop out of. One blemish is left: the arrow to Leafallia starts beside its road, which is longer now, and not at its end."
-d['remarks']={"cartographer:west-cave-closed":"followed","cartographer:snow-bank-closed":"followed","decorator:cave-drops-one-way":"followed"}
-d['coverage']['F-8']+="; it stands off the gate because the ranges fill the west, and gate and name are still read together"
-d['coverage']['F-11']+="; the exit arrow now starts beside that way, a low finding"
-d['new']=[{"role":"decorator","cell":"F-11/a4","box":[683,1444,746,1485],"ids":["exit.leafallia"],"severity":"low","category":"design",
-"title":"The arrow to Leafallia starts beside its road, not at its end",
-"text":"The covered way past z7f2 now runs on to x 733 and fades there, at about y 1445 to 1452. The arrow still starts at (742, 1462), about 9 px east of that end and 10 px south of the way, so it leaves from the side of the road (E-05). The arrow to Woh Gates starts just past the end of its road. Right: move the anchor so that the arrow starts just west of the open end, near (725, 1452), in the same direction, and move the name with it as far as it needs, so that the tip lies on no text."}]
-d['changes']=[
-{"id":"F001","status":"fixed","why":"ice.4 stands at the tallest spire, clear of wall-65, the red arrow and the other crystals; what still shows of wall-66 and wall-68 now reads as the faces of the ice beside it, and there is no room for one more crystal"},
-{"id":"F002","status":"fixed","why":"floor-36 runs on to x 733 without a seam, both dashed sides go on along it and fade out at the open end"}]
+c=d['coverage']
+c['J-10']="ways, field and the cave mouth in b4 open and level; clean"
+c['K-10']="the crystal cave is closed at its dashed sides, open to both ways; door _7f4 stands free inside it, so it needs no line"
+c['J-11']="the pit's east end meets both walls, the cave mouth in d1 is open and level; clean"
+c['K-11']="the way to Woh Gates is open and goes on dashed; clean"
+d['summary']="The map is complete and reads well, and all that the last review settled still stands. The new rule W-05 is not on it yet: at the eleven cave mouths that people can only drop out of, the red arrow is there but no ledge line runs across under it. The arrow to Leafallia still starts beside its road."
+d['remarks']={}
+d['new']=[{"role":"cartographer","cell":"H-11/c1","box":[804,908,1178,1356],
+"ids":["wall-28","wall-23","wall-t0174e","wall-te94ea","wall-40","wall-43","wall-25","wall-14","wall-34","wall-20","wall-t21cae","wall-13","wall-5","wall-t26ff1","wall-t73d5c","wall-22","wall-46","wall-t0ad89","wall-32","wall-t621b1","wall-tcb81b","wall-12"],
+"severity":"medium","category":"missing",
+"title":"No ledge line across the eleven cave mouths that end in a drop",
+"text":"W-05: where a covered way ends in a drop, the ledge line runs across it, under the red arrow. All eleven arrows of the decorator's remark cave-drops-one-way are there, but each mouth is open, with no line across. In the height map the ground falls about 7 to 8 yalms at each, from about 2 px inside the mouth to 6 px outside it (at H-11 from -33.0 at y 1341 to -40.8 at y 1349), and stops.geojson has drops at the same eleven. Right: at each mouth one short natural wall (rm-s-wall) on the edge of the drop, with both ends on the side walls. About here, from side wall to side wall: "
+"F-8 (813, 994) wall-28 to (820, 993) wall-23; "
+"G-9 (871, 1095) wall-t0174e to (871, 1104) wall-te94ea; "
+"H-7 (1035, 917) wall-40 to (1043, 918) wall-43; "
+"H-8 (1037, 994) wall-25 to (1045, 994) wall-14; "
+"I-8 (1164, 963) wall-34 to (1173, 963) wall-20; "
+"H-9 (1082, 1193) wall-t21cae to (1081, 1201) wall-13; "
+"I-10 (1163, 1218) wall-5 to (1171, 1218) wall-t26ff1; "
+"G-10 (857, 1224) wall-t73d5c to (857, 1233) wall-22; "
+"G-10 (871, 1319) wall-46 to (870, 1327) wall-t0ad89; "
+"H-10 (987, 1321) wall-32 to (987, 1327) wall-t621b1; "
+"H-11 (1037, 1346) wall-tcb81b to (1044, 1346) wall-12. "
+"The side walls, the dashes and the floors stay as they are. The other cave mouths are level in the height map and stay open. Also in: F-8, G-9, H-7, H-8, I-8, H-9, I-10, G-10, H-10."}]
+d['changes']=[{"id":"F003","status":"open","why":"unchanged: the arrow still starts at (742, 1462), about 10 px south of the way, while the way fades out at x 733, y 1445 to 1452"}]
 json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
-open('out/report.md','w').write("""# Review r0, map 267/0 Kamihr Drifts (regeneration ticket)
+s=open('out/report.md').read()
+i=s.index('## Routes'); 
+head="""# Review r0, map 267/0 Kamihr Drifts (regeneration ticket for W-05)
 
-The map is in good order. All 35 cells were looked at. The three new remarks are followed, F001 and F002 are fixed, and there is one new low finding. Nothing sends the map back.
+The map does not have the new rule yet, so it goes back to the cartographer with one medium finding. All 35 cells were looked at; the rest is in good order. F003 (the arrow to Leafallia, low) is still open.
 
-## The new remarks
+## The new rule W-05
 
-- **west-cave-closed**: wall-69 closes the west arm in F-11; the dashed cave behind it is gone, the covered way to Leafallia is still there.
-- **snow-bank-closed**: wall-70 and wall-71 close both feet of the bank, the piece between them is paler, and there is no arrow.
-- **cave-drops-one-way**: all eleven arrows are there, each at its mouth and in the right direction. These are also the only cave mouths where `stops.geojson` has a drop.
+- At eleven cave mouths people can only drop out: F-8, G-9, H-7, H-8, I-8, H-9, I-10, G-10 (two), H-10 and H-11. Each has its red arrow and none has the ledge line across. Raised as one finding, with a place for each line.
+- I measured the heights through every cave mouth on the map. Only these eleven fall about 7 to 8 yalms; the others are level or a slope. `stops.geojson` has its drops at the same eleven.
+- The line over the ice in J-7 and K-7 already runs under its arrow.
 
-## Routes
-
-- Woh Gates (K-11) to the crystal cave (K-10), on to the field in J-10 and the ways in I-9 and J-9: open all the way.
-- J-9 north by its cave to the hollow in J-8: ends at the pit, with the east field on the other side. In the texture the hollow is dark from rock to rock.
-- J-10 south to the south chasm (I-11, J-11): ends at the pit; its south side is reached from the west.
-- Leafallia (F-11) to the south-west field (G-11), round by F-10 and G-10 to H-10 and I-10: open. The arrow to Leafallia starts beside its road: raised.
-- The crevasse (G-11): in and out by its cave at H-11 only. The dashes and the closed rim say so.
-- South-west field east to H-11 and I-11: open. The west arm of F-11 is a plain dead end now.
-- H-9 north-west by its cave to the arm in H-9 and H-8: open both ways, no arrow.
-- Outer Ra'Kaznar (F-8): the way ends at the gate; the pit parts it from the field in the east. The ways round are the caves in F-9 and F-7.
-- F-7 and F-6 to G-7 by the cave: open. H-5 and H-6 to H-7 by the cave: open.
-- H-7 and I-7 to the snow bank (I-6): closed at its foot, the pale piece reads as out of reach.
-- H-8 and I-8 to the east field (J-8), over the ice by the red arrow to the field behind it (J-7): one way in, no way out drawn. Meant by the remark.
+"""
+s=head+s[i:]
+s=s.replace("The arrow to Leafallia starts beside its road: raised.","The arrow to Leafallia starts beside its road: F003, still open.")
+s=s.replace("## Not sure\n\n","""- The eleven one-way cave mouths, on the ways above: the arrow says down, but the mouth looks like an open way: raised.
 
 ## Not sure
 
-- **The arrows in the cave mouths** are 0.3 of their size, and some heads just touch a wall, as the ways are only 5 to 7 px wide between their lines. At zoom 1 they are small red specks, at zoom 2 they read well. I raised nothing: the remark asks for this size.
-- **The field behind the ice (J-7)**: a player with only this map sees a way in and none out. The map does not say that people are carried out.
-- **The hollow in J-8**: the texture shows a dark surface with an ice floe in it, and the data flags water at -22.5; the game map shows a filled shape and no water. The pit stands, but it may be a pool. An editor could settle it.
-
-## Flagged by the tools, and fine
-
-- Reach: two islands, both meant (the snow bank and the field behind the ice).
-- Doors: _7f3 is a gate across an open way; _7f4 stands free in the crystal cave.
-- Loose ends (8, in J-7, K-7 and F-8): ice faces that end in the open, and walls that end at the west gate.
-- The arrow to Outer Ra'Kaznar starts 28 px south of the gate: gate and name are still read together.
-- Drops: I went by the pictures of every cell and the tallest of the list, not each of the 205. The tallest lie on the ice spires.
-""")
+- **Where the arrows' tails end up**: they start at the mouth, so only 1 or 2 px of a tail will show behind the new line. The decorator may have to move an arrow back by a px or two once the lines are drawn; the remark allows that.
+- **`svgq.py reach` after the change**: the lines close one end of each cave. Every cave keeps an open end, but a one-way link may then show up as a split. I did not try it.
+""",1)
+open('out/report.md','w').write(s)

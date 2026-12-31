@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "3a2d5fb9675b81ddfbefc592f81489c12da39ea7",
+    "drawing.svg": "839542e683eeb9fe762e89c0d92c4516283dbd5b",
+    "edges.geojson": "e0969cd93b2343b87030a6d9eb1e37cfa6f71b8a",
+    "features.geojson": "1ece9b4515347fe8bd01079df13ef0d773620c6f",
+    "frame.json": "488b986eb7cc371ea045a556bb98cf56543fc6fe",
+    "trim.json": "146fdb7b3e71b11439192eb0f384eac952d9a592",
+    "walkable.geojson": "db3c8c5ee6194e500b3d17a5b3b26e048fabd42c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names-no-water",
-   "text": "labels.json is empty on purpose: the game map prints no name but the title, and the data has no exit and no named place. There is no water either: the blue-green discs in the three middle chambers are the tops of low platforms.",
    "applies_to": {
     "box": [
      730,
@@ -52,6 +69,8 @@
      1285
     ]
    },
+   "id": "no-names-no-water",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, and the data has no exit and no named place. There is no water either: the blue-green discs in the three middle chambers are the tops of low platforms.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "stair-extent",
-   "text": "The two flights are drawn at x 886 to 906 and 1014 to 1034, five lines each, 5 px apart. That is where the texture has the treads and the height map falls from 4 to 0 yalm; the brief gives a little more, 884 to 912 and 1012 to 1040.",
    "applies_to": {
     "box": [
      880,
@@ -70,12 +87,32 @@
      1100
     ]
    },
+   "id": "stair-extent",
+   "text": "The two flights are drawn at x 886 to 906 and 1014 to 1034, five lines each, 5 px apart. That is where the texture has the treads and the height map falls from 4 to 0 yalm; the brief gives a little more, 884 to 912 and 1012 to 1040.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     946,
+     1010,
+     974,
+     1166
+    ]
+   },
+   "id": "platform-stencil-alike",
+   "text": "The three platforms are the stencil teleporter-aht-urhgan at 20 px in place of its own 24 px, as the remark platform-stencil asks. The middle one has no posts in the game, but the stencil has a dot at each corner, so all three look alike on purpose. The blue of the disc is the stencil's own, not water.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -110,6 +147,24 @@
    },
    "outputs": {
     "decor.svg": "9438a58f17eb7b04895829667de6bb9b9f87d374",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "3a2d5fb9675b81ddfbefc592f81489c12da39ea7",
+    "drawing.svg": "839542e683eeb9fe762e89c0d92c4516283dbd5b",
+    "edges.geojson": "e0969cd93b2343b87030a6d9eb1e37cfa6f71b8a",
+    "features.geojson": "1ece9b4515347fe8bd01079df13ef0d773620c6f",
+    "frame.json": "488b986eb7cc371ea045a556bb98cf56543fc6fe",
+    "trim.json": "146fdb7b3e71b11439192eb0f384eac952d9a592",
+    "walkable.geojson": "db3c8c5ee6194e500b3d17a5b3b26e048fabd42c"
+   },
+   "outputs": {
+    "decor.svg": "ab1a2f071045726684c19e3d32042158c09aa15d",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

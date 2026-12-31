@@ -43,26 +43,50 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "18a6c251521c148ab45ebf8373e5142fd3a3937e",
+    "drawing.svg": "daa01e9e89bb3ab8be9aa68a9ceaf6eabbbfde90",
+    "edges.geojson": "4cd437451cc74198b4e2223cbbfc83ee60c8f4b4",
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "b3c58f126e6f182986081e5175a84c857ec6db9d",
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9",
+    "walkable.geojson": "773bf2e10174ee69bc59b1c8febb3fae28a3cc6d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "applies_to": {
     "box": [
-     589,
+     834,
      357,
-     1462,
-     573
+     1911,
+     786
     ]
    },
    "id": "names-from-original",
-   "text": "The game map of 41/0 prints no place names, only its title. Both labels come from the original 126/0 and are kept, since an event has the names of the place it copies (battlefield page). No file in this sandbox but the inherited labels has the name Sea of Shumeyo, so its spelling is unchecked.",
+   "text": "The game map of 41/0 prints no place names, only its title. Sea of Shu'Meyo and Outpost come from the original 126/0 and are kept, since an event has the names of the place it copies (battlefield page). The spelling Shu'Meyo is that of the remark delkfutts-tower-no-name.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -85,24 +109,6 @@
   {
    "applies_to": {
     "box": [
-     690,
-     575,
-     710,
-     750
-    ]
-   },
-   "id": "tower-leader",
-   "text": "svgq leaders reports the leader of Delkfutt's Tower: it crosses both walls of the north-west cave and ends on the tower, not on floor. It is unchanged from the finished original: the cave lies between label and tower.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-24"
-  },
-  {
-   "applies_to": {
-    "box": [
      577,
      688,
      1248,
@@ -119,8 +125,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "sea-behind-south-cave",
-   "text": "The cave's end south of the rocks is left out now (E-11), so the sea is closed over it: its cut-out ends at the new wall, y 1379, where it ran to y 1408. The game map still shows that end of the cave; the difference is meant.",
    "applies_to": {
     "box": [
      1126,
@@ -129,6 +133,8 @@
      1430
     ]
    },
+   "id": "sea-behind-south-cave",
+   "text": "The cave's end south of the rocks is left out now (E-11), so the sea is closed over it: its cut-out ends at the new wall, y 1379, where it ran to y 1408. The game map still shows that end of the cave; the difference is meant.",
    "for": [
     "reviewer"
    ],
@@ -137,26 +143,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tower-keeps-name",
-   "text": "Nobody can enter Delkfutt's Tower here, but N-15 lets landmarks keep their names, and the tower is a landmark of the game map with no rooms on this map or label for one. So its name and leader stay. If the tower counts as a building people enter, the label place.delkfutts-tower has to go; its shape stays either way.",
-   "applies_to": {
-    "box": [
-     589,
-     500,
-     776,
-     812
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "sea-name-one-line",
-   "text": "Sea of Shumeyo has the type sea already. It stands on one line, not one word to a line: its note says type, line breaks and place are those of the new 126/0, and this run keeps what the original changed. There is no water-names.json here and the original's labels are not in this sandbox, so I could not check that. If 126/0 has one word to a line, this label should too.",
    "applies_to": {
     "box": [
      936,
@@ -165,12 +151,50 @@
      415
     ]
    },
+   "id": "sea-name-one-line",
+   "text": "Sea of Shu'Meyo has the type sea and stands on one line, not one word to a line: its note says type, line breaks and place are those of the new 126/0, and this run keeps what the original changed. There is no water-names.json here and the original's labels are not in this sandbox, so I could not check that. If 126/0 has one word to a line, this label should too.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tower-without-name",
+   "applies_to": {
+    "box": [
+     572,
+     480,
+     776,
+     812
+    ]
+   },
+   "text": "Delkfutt's Tower has no name here on purpose (remark delkfutts-tower-no-name, N-15): people enter it on the original but not here. Its shape stays as drawn. The label and its leader were gone from labels.json already when this run began.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "outpost-close-to-buttresses",
+   "applies_to": {
+    "box": [
+     834,
+     746,
+     942,
+     790
+    ]
+   },
+   "text": "svgq labels reports Outpost 2 px from great-wall-south and 2.6 px from great-wall-north, under the 3 px of N-07. It took the smaller type region already, the field between the buttresses and the plateau's wall leaves no more room, and it reads clearly in the preview. It came in with the changes on master, so it stays.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -223,6 +247,42 @@
    "outputs": {
     "decor.svg": "437192aeadee41e5ada8f25950d90dd17ab2432e",
     "labels.json": "0d7dc84b4c0bee03161122ba06f3dde0c3530349"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "18a6c251521c148ab45ebf8373e5142fd3a3937e",
+    "drawing.svg": "daa01e9e89bb3ab8be9aa68a9ceaf6eabbbfde90",
+    "edges.geojson": "4cd437451cc74198b4e2223cbbfc83ee60c8f4b4",
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "b3c58f126e6f182986081e5175a84c857ec6db9d",
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9",
+    "walkable.geojson": "773bf2e10174ee69bc59b1c8febb3fae28a3cc6d"
+   },
+   "outputs": {
+    "decor.svg": "0a3a59c6a6620dadef162d08feaee07ed29d45d4",
+    "labels.json": "49d22504c144d6820f32626816acfd09b2878324"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "18a6c251521c148ab45ebf8373e5142fd3a3937e",
+    "drawing.svg": "daa01e9e89bb3ab8be9aa68a9ceaf6eabbbfde90",
+    "edges.geojson": "4cd437451cc74198b4e2223cbbfc83ee60c8f4b4",
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "b3c58f126e6f182986081e5175a84c857ec6db9d",
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9",
+    "walkable.geojson": "773bf2e10174ee69bc59b1c8febb3fae28a3cc6d"
+   },
+   "outputs": {
+    "decor.svg": "0a3a59c6a6620dadef162d08feaee07ed29d45d4",
+    "labels.json": "70acf04ce9fa74ec1d6c30342099987034c8fdc9"
    }
   }
  ]

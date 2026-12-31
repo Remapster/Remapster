@@ -56,12 +56,34 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "bd906efd987c61e680d58715e96fcc48a7e70c76",
+    "drawing.svg": "c70e1864c175c757cd177db6cedfcbd644b53ff7",
+    "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-arrow-turned",
-   "text": "The game map has the arrow above the tunnel, level, pointing east. Here it starts at the end of the drawn way (E-05) and points straight up to the name: a level one from there points at the wall of the next tunnel, about 45 px away, and seems to lead into it.",
    "applies_to": {
     "box": [
      740,
@@ -70,6 +92,8 @@
      1285
     ]
    },
+   "id": "exit-arrow-turned",
+   "text": "The game map has the arrow above the tunnel, level, pointing east. Here it starts at the end of the drawn way (E-05) and points straight up to the name: a level one from there points at the wall of the next tunnel, about 45 px away, and seems to lead into it.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +102,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-water-round-cave",
-   "text": "No water is drawn, though the data flags some. In mg view the round cave has dry mossy ground, and the game map has plain ground.",
    "applies_to": {
     "box": [
      798,
@@ -88,6 +110,8 @@
      1284
     ]
    },
+   "id": "no-water-round-cave",
+   "text": "No water is drawn, though the data flags some. In mg view the round cave has dry mossy ground, and the game map has plain ground.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +120,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "thin-columns-left-out",
-   "text": "The six thin stone columns in the north-east cave are left out on purpose: the game map draws none. The four thick ones in the big hall are the cartographer's walls.",
    "applies_to": {
     "box": [
      1440,
@@ -106,6 +128,8 @@
      770
     ]
    },
+   "id": "thin-columns-left-out",
+   "text": "The six thin stone columns in the north-east cave are left out on purpose: the game map draws none. The four thick ones in the big hall are the cartographer's walls.",
    "for": [
     "reviewer"
    ],
@@ -114,22 +138,32 @@
    "at": "2026-12-27"
   },
   {
-   "id": "only-one-way-arrow",
-   "text": "The one-way arrow is the only shape in decor.svg, on purpose. The game map shows no landmark, the slopes have no lines across them in the texture, so they are ramps (F-08), and a cave has no stencils of the open land (L-09). ledge-2, ledge-3 and ledge-4 get no arrow: people walk up round their open ends.",
+   "id": "only-red-arrows",
+   "text": "decor.svg holds four red one-way arrows and nothing else, on purpose. The game map shows no landmark, the slopes have no lines across them in the texture, so they are ramps (F-08), and a cave has no stencils of the open land (L-09). ledge-2 to ledge-6 get no arrow: people walk up round their open ends.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "one-way-glow",
-   "text": "The neck is only about 12 px wide, so the light border of the one-way stencil pales ledge-1 and the walls beside it. The red itself touches no wall. The stencil has its own size (L-06).",
+   "id": "way-out-arrows-placed",
+   "text": "The remark way-out-arrows places the arrows one-way.to-map-3, one-way.to-map-2 and one-way.to-map-6 and sets their size (K 0.3). No ledge is drawn there, as the remark says: the step lies past the end of the drawn way. Two of them lie on a grid line, which the remark calls right.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "neck-arrow-smaller",
+   "text": "one-way.round-hall is now half the stencil's size (K 0.5) and stands with its anchor on ledge-1 at (1444, 761), same direction. E-09 and L-06 ask for a smaller arrow in a narrow way. Its tail now starts in the big hall and its head lies in the round cave; before, the tail began on the ledge. The light border no longer pales the walls (F008), only ledge-1 where the arrow crosses it, as E-09 has it.",
    "applies_to": {
     "box": [
      1425,
-     745,
+     740,
      1465,
      782
     ]
@@ -139,7 +173,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -192,6 +226,42 @@
    "outputs": {
     "decor.svg": "3f655cf9e52a38e1a8c183891f5a9c418c191228",
     "labels.json": "9f0ab16670fe36e9d0434ae61f9f3f726abd4796"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "bd906efd987c61e680d58715e96fcc48a7e70c76",
+    "drawing.svg": "90fe2be3e5b4961d6322927ff9528d1ed6c11109",
+    "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   },
+   "outputs": {
+    "decor.svg": "bb81d255bdc5afd347ffaae554d9d3f140625413",
+    "labels.json": "9f0ab16670fe36e9d0434ae61f9f3f726abd4796"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "bd906efd987c61e680d58715e96fcc48a7e70c76",
+    "drawing.svg": "c70e1864c175c757cd177db6cedfcbd644b53ff7",
+    "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   },
+   "outputs": {
+    "decor.svg": "8a90655d614830d5ed2d82d5e64d14516c1fcd57",
+    "labels.json": "0c30ade0ac018df091115d28dc1af1532f1b45ec"
    }
   }
  ]

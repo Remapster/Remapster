@@ -1,36 +1,26 @@
 import re
 p='out/drawing.svg'; s=open(p).read()
-def sub(a,b,n=1):
-    global s
-    assert s.count(a)==n,(a[:60],s.count(a)); s=s.replace(a,b)
-def d(i): return re.search(r'<path id="%s"[^>]* d="([^"]*)"'%i,s).group(1)
-def rm(i):
-    global s
-    s,n=re.subn(r'<path id="%s"[^>]*/>\n'%i,'',s); assert n==1,i
-for i in ('wall-300','wall-301','wall-302'): rm(i)
-sub('M1264,959 L1264,1010','M1258,944 L1262,955 L1264,959 L1264,1013')
-sub('M911,825 L921,836','M907,818 L911,825 L921,836 L924,842')
-sub('M1139,728 L1147,734','M1134,723 L1139,728 L1147,734')
-P=lambda i:re.findall(r'[\d]+,[\d]+',d(i))
-def run(i,a,b):
-    q=P(i); k=q.index(a); q=q[k:]+q[:k]; return q[:q.index(b)+1]
-def path(q): return 'M'+' L'.join(q)+' Z'
-north=(run('wall-11','1178,1109','1166,1109')+run('wall-13','1164,1119','1164,1119'))
-# banks, each closed line runs down one side and up the other
-# 11 is listed: west top (1166,1104) -> south bank -> east bank up -> top -> west bank down
-a=run('wall-11','1172,1112','1166,1109')
-b=run('wall-13','1172,1119','1164,1119')      # listed: ... east bank upwards, over the top, west
-b=P('wall-13')
-# wall-13 listed: west bank down 1163,1160..1168,1202, 1172,1203, 1175,1201, east bank up ..1172,1119, 1165,1116, 1164,1119, west bank down
-w13=run('wall-13','1164,1119','1172,1203'); e13=run('wall-13','1176,1196','1172,1119')
-c=run('wall-10','1181,1203','1183,1197')
-A=a+w13+c+e13
-w9=run('wall-9','1224,1268','1235,1363'); e9=run('wall-9','1240,1356','1227,1262')
-w8=run('wall-8','1244,1364','1262,1384'); e8=run('wall-8','1268,1385','1247,1356')
-w7=run('wall-7','1262,1391','1259,1436'); x7=run('wall-7','1259,1436','1268,1394')
-B=e9+[q for q in w9 if q not in e9]+w8+w7+x7[1:]+e8
-old={i:d(i) for i in ('wall-7','wall-8','wall-9','wall-10','wall-11','wall-13')}
-sub(old['wall-11'],path(A),2); sub(old['wall-9'],path(B),2)
-for i in ('wall-7','wall-8','wall-10','wall-13'):
-    rm(i); sub(' '+old[i],'')
-open(p,'w').write(s); print(path(A)); print(path(B))
+def tag(i): 
+    m=re.findall(r'<path id="%s"[^>]*/>\n'%i,s); assert len(m)==1,i; return m[0]
+def pts(i): return re.findall(r'\d+,\d+',re.search(r' d="([^"]*)"',tag(i)).group(1))
+for i in ('ledge-314','ledge-315'): s=s.replace(tag(i),'')
+new=''.join(f'<path id="{i}" data-layer="walls" class="rm-s-wall" d="M{" L".join(q.split())}"/>\n' for i,q in (
+ ('ledge-326','1262,1270 1263,1276 1263,1284 1261,1291 1260,1297 1259,1303'),
+ ('ledge-327','1297,1271 1296,1276 1296,1284 1298,1289 1299,1292')))
+assert 'ledge-326' not in s
+t=tag('ledge-325'); s=s.replace(t,t+new)
+f=tag('floor-1'); subs=re.search(r' d="([^"]*)"',f).group(1).split('M')[1:]
+subs=[re.findall(r'\d+,\d+',x) for x in subs]
+def cut(k,a,b,new):
+    "outline k: keep up to a, then new, then on from b"
+    q=subs[k]; assert q.count(a)==1 and q.count(b)==1,(a,b); i,j=q.index(a),q.index(b); assert i<j
+    print(k,a,b,'drops',j-i-1); subs[k]=q[:i+1]+new+q[j:]
+east=pts('ledge-ta08ec')+pts('ledge-3')[1:]
+south=pts('ledge-t8a06a')+pts('ledge-tc9679')[1:]+pts('ledge-t9022c')[1:]+pts('ledge-1')[1:]
+l=pts('ledge-301'); h=[k for k,q in enumerate(subs) if q[0]=='842,991'][0]
+cut(0,'756,1002','793,1068',l[1:-1])            # F-8
+cut(0,'802,1110','663,1309',east)               # E-8 to F-10
+cut(0,'899,1225','950,1313',south)              # G-9 to H-10
+cut(h,'1043,1038','942,1107',pts('ledge-2')[::-1][1:-1])  # H-9
+s=s.replace(f,re.sub(r' d="[^"]*"',' d="'+' '.join('M'+' L'.join(q)+' Z' for q in subs)+'"',f))
+open(p,'w').write(s)

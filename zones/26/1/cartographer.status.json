@@ -89,6 +89,29 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "81a6715aa5f003c2afdcdbb62b5556e903b6b8e5",
+    "edges.geojson": "b88c8a8a573f9b0094ae64a128da8470f8af1916",
+    "features.geojson": "4457990420ebe0bd15a6aa7fa281ee1c796e98d6",
+    "frame.json": "32a6b5fc1a94be90a4235c05c7154c0adf338f68",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "8cfc0b9c2671afebbcffdfc0a3b82e2a9a420cce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -275,8 +298,8 @@
     ]
    },
    "id": "southwest-way",
-   "text": "Two wooden gates stand shut across the mouth of the southwest way (remark southwest-gate-shut): one straight built line, wall-22, closes it. The way behind is a part nobody can reach (F-03), so its sides, wall-23 and wall-24, are pale, and svgq reach reports it as an island. The brief lists no exit there: it needs no label and no arrow.",
    "meant": true,
+   "text": "Two wooden gates stand shut across the mouth of the southwest way (remark southwest-gate-shut): one straight built line, wall-22, closes it. The way behind is a part nobody can reach (F-03), so its sides, wall-23 and wall-24, are pale, and svgq reach reports it as an island. The brief lists no exit there: it needs no label and no arrow.",
    "for": [
     "decorator",
     "reviewer"
@@ -324,8 +347,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "south-pier",
-   "text": "The closed shape east of the south ramp is a stone pier that carries the arches (F006), as on the game map. It is no floor and no hole. A second pier of about the same width stands south of the arch, at about y 1178 to 1203, against the hall's south wall. The game map leaves that one out, like those of the north hall, so it is not drawn.",
    "applies_to": {
     "box": [
      1316,
@@ -334,6 +355,8 @@
      1204
     ]
    },
+   "id": "south-pier",
+   "text": "The closed shape east of the south ramp is a stone pier that carries the arches (F006), as on the game map. It is no floor and no hole. A second pier of about the same width stands south of the arch, at about y 1178 to 1203, against the hall's south wall. The game map leaves that one out, like those of the north hall, so it is not drawn.",
    "for": [
     "decorator",
     "reviewer"
@@ -341,6 +364,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-30"
+  },
+  {
+   "id": "shaft-pit",
+   "applies_to": {
+    "box": [
+     954,
+     963,
+     1070,
+     1089
+    ]
+   },
+   "text": "The open shaft inside the ring is a pit (W-12, F007): wall-t2f772 is one closed line round it with data-pit, and compose fills it brown. The bridge seen deep in it belongs to a lower map. Rock on the west side and unseen walls along the stairs and at the south arches keep people out, so it needs no red arrow and nothing drawn in it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -419,6 +461,38 @@
    },
    "outputs": {
     "drawing.svg": "db2c4e827887449e6fab29b7f20d64a1ffa46431"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "81a6715aa5f003c2afdcdbb62b5556e903b6b8e5",
+    "edges.geojson": "b88c8a8a573f9b0094ae64a128da8470f8af1916",
+    "features.geojson": "4457990420ebe0bd15a6aa7fa281ee1c796e98d6",
+    "frame.json": "32a6b5fc1a94be90a4235c05c7154c0adf338f68",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "8cfc0b9c2671afebbcffdfc0a3b82e2a9a420cce"
+   },
+   "outputs": {
+    "drawing.svg": "fe20fc31d764197d4652fe05d9f5a9b80a51f89b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "81a6715aa5f003c2afdcdbb62b5556e903b6b8e5",
+    "edges.geojson": "b88c8a8a573f9b0094ae64a128da8470f8af1916",
+    "features.geojson": "4457990420ebe0bd15a6aa7fa281ee1c796e98d6",
+    "frame.json": "32a6b5fc1a94be90a4235c05c7154c0adf338f68",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "8cfc0b9c2671afebbcffdfc0a3b82e2a9a420cce"
+   },
+   "outputs": {
+    "drawing.svg": "4349a31ab06f933561e96a694a35deb151c7162e"
    }
   }
  ]

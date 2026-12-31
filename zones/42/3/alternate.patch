@@ -1,20 +1,32 @@
 alternate 42/3 of 26/3, layout 1
-drawing.svg   from 97abaf3ea59382886593f81d2a6110bc736a1082 gives bd9ea34b7caac1e133c2c5046dfb0a8c6fdc3300
+drawing.svg   from 97abaf3ea59382886593f81d2a6110bc736a1082 gives 7c396e8d6bcfb0647c9eaa48ae508f4065da41fe
 decor.svg     from 7d903da6c21897375bef1f00dbbddbf36ccd60dc gives 662445b22750c89746f7a0ed299f8340f535fdd5
 labels.json   from b2220c97dcccb5e1339a9cd924d38a1b47d992a6
 --- 26/3/drawing.svg
 +++ 42/3/drawing.svg
-@@ -89,6 +89,9 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
- L1130,871
- L1132,863
- L1132,824
-+L1128,821
-+L1114,819
-+L1101,821
+@@ -16,10 +16,7 @@ <style id="rm-tokens">
+ </defs>
+ <g id="hall" data-name="Hall">
+ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+-M1096,824
+-L1095,851
+-L1097,871
+-L1104,877
++M1104,877
+ L1094,884
+ L1090,898
+ L1091,911
+@@ -86,9 +83,6 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" d="
+ L1138,903
+ L1135,886
+ L1124,877
+-L1130,871
+-L1132,863
+-L1132,824
  Z
  "/>
  <path id="wall-tbe89a" data-layer="walls" class="rm-s-wall" d="
-@@ -199,13 +202,6 @@ <path id="wall-2" data-layer="walls-hidden" class="rm-s-wall" d="
+@@ -199,13 +193,6 @@ <path id="wall-2" data-layer="walls-hidden" class="rm-s-wall" d="
  "/>
  </g>
  <g id="north-tunnel" data-name="North tunnel">
@@ -28,17 +40,23 @@ labels.json   from b2220c97dcccb5e1339a9cd924d38a1b47d992a6
  <path id="wall-3" data-layer="walls" class="rm-s-wall" d="
  M1048,973
  L1057,970
-@@ -240,15 +236,15 @@ <path id="wall-5" data-layer="walls" class="rm-s-wall" d="
- L1132,863
- L1132,824
+@@ -228,27 +215,9 @@ <path id="wall-t9c31f" data-layer="walls" class="rm-s-wall" d="
+ L1135,886
+ L1124,877
  "/>
-+<path id="wall-7" data-layer="walls" class="rm-s-wall" d="
-+M1096,824
-+L1101,821
-+L1114,819
-+L1128,821
-+L1132,824
-+"/>
+-<path id="wall-4" data-layer="walls" class="rm-s-wall" d="
+-M1104,877
+-L1097,871
+-L1095,851
+-L1096,824
+-"/>
+-<path id="wall-5" data-layer="walls" class="rm-s-wall" d="
+-M1124,877
+-L1130,871
+-L1132,863
+-L1132,824
+-"/>
++<path id="wall-9" data-layer="walls" class="rm-s-wall_built" d="M1104,877 L1124,877"/>
  </g>
  <g id="south-tunnel" data-name="South tunnel">
 -<path id="floor-5" data-layer="context" class="rm-f-floor_field" d="
@@ -51,7 +69,7 @@ labels.json   from b2220c97dcccb5e1339a9cd924d38a1b47d992a6
  <path id="wall-6" data-layer="walls" class="rm-s-wall" d="
  M1012,1088
  L1013,1109
-@@ -279,5 +275,6 @@ <path id="wall-t61a68" data-layer="walls" class="rm-s-wall" d="
+@@ -279,5 +248,6 @@ <path id="wall-t61a68" data-layer="walls" class="rm-s-wall" d="
  L1038,1269
  L1038,1280
  "/>

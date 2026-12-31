@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "65/2",
- "next_id": 10,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -101,6 +101,44 @@
     "G-11": "end of the south dead end closed and in place"
    },
    "summary": "The cave map is clean, and nothing is left for the cartographer or the decorator. The way past the open tunnel end now has dashed sides that fade out. Still open are the red one-way arrows, too large for the narrow tunnels, the single tone of the high north, and the marker map_d off the floor; these are for compose and the data."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T08:19Z",
+   "reviewed": {
+    "decor.svg": "9ec1247bb8a6d8ad0442c1baba9ecf02542c6ea3",
+    "drawing.svg": "5beef943a3bdafd94b5ee739633c8fb2c7a2e03f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4789f9fdfc149d6a3157e841e61eceef5b071988"
+   },
+   "coverage": {
+    "H-6": "The way and its walls are whole, with its bend open to H-7.",
+    "I-6": "The tunnel west of the chamber is closed by wall-1 at x = 1152, natural and joined to both sides; floor-2 is gone, as the remark asks. Dead end at b2 and the cross way are clean.",
+    "H-7": "one-way.west crosses ledge-1 about square, tail on the upper floor, head on the lower one. Door _1t8 is open with both jambs.",
+    "I-7": "one-way.east crosses ledge-2 about square, head clear of the walls. Door _1t7 is open with both jambs.",
+    "I-5": "Chamber, ledge-3 with its ramp to the north and door _1t0 are clean; the floor is lighter here, by its height. The dead end at b3 is closed as in the data; see F005 for the exit in the list.",
+    "J-5": "The bend is whole, with an even step of tone on the way up.",
+    "J-6": "The climb gets lighter in steps from south to north; walls whole, small chamber with its nook right.",
+    "G-8": "The ring way round wall-4 is open and even in width.",
+    "H-8": "Main way and the way south from the junction are whole; door _1t9 is open with both jambs.",
+    "G-9": "Both dead ends to the west and the top of the one to the north are closed as on the game map.",
+    "H-9": "All cross ways and joins are open, walls whole, door _1ta at the lower edge.",
+    "I-8": "Ledge-4 tapers to a point with its ramp open to the north; the dead end to the east is closed, the chamber above it whole.",
+    "I-9": "The bend and the short dead end at a3 are whole and closed.",
+    "E-10": "Round chamber whole, its mouth to the tunnel open; the game map has no part here, the data does.",
+    "F-10": "Long hall with its four short ends whole; door _1tc open at the east edge.",
+    "F-11": "The two southern dead ends are closed and round.",
+    "G-10": "Cross ways, the small chamber and door _1tb are open; walls whole.",
+    "H-10": "Ledge-5 tapers with its ramp open to the south; the dead end to the east is closed.",
+    "G-11": "The short dead end to the south is closed and round."
+   },
+   "remarks": {
+    "cartographer:i6-tunnel-ends": "followed: wall-1 closes the end at x = 1152 from y 730 to 742 in the natural class, floor-2 is gone, the door _1t0 is open, and no name, arrow or sign stands there",
+    "decorator:arrows-across-ledge": "followed: both arrows are smaller and cross their ledges about square at (992, 927) and (1118, 925), tails on the high side, whole heads on the low side, clear of ledges and walls",
+    "reviewer:tunnel-end-i6": "followed: the closed end is not raised, and no label or link is asked for"
+   },
+   "summary": "The map is sound and all 19 cells are clean but for one small blemish of tone. The tunnel end in I-6 is closed by a wall and both red arrows are smaller and cross their ledges squarely, as the remarks ask. Nothing is left for the cartographer or the decorator."
   }
  ],
  "findings": [
@@ -346,6 +384,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The marker is still at (1127, 678), off the floor, and nobody has answered. It is for the editors."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The brief now lists the point (1127, 678) as an exit to 65/1, 'Mahogany Door', set by hand and not exact. The nearest floor is the dead end at (1140, 672), closed in the texture and height maps, so the drawing follows the data. An editor has to say whether the door is at that dead end; if so, its wall needs an opening (E-01)."
     }
    ]
   },
@@ -461,7 +506,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The long climb to the north gets no change of tone",
@@ -480,6 +525,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Not a duplicate of F004: that one was a darker band across the tunnel mouth at x = 1152, and it is still fixed. This one is about the height tone of the whole climb; only the boxes overlap. The floor still has one tone (#eac883) in the north, the middle and the west."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The floor now gets lighter in steps up the climb through J-6, and the chambers in I-5 and I-6 are the lightest. Small slivers along the walls there are a new finding of their own."
     }
    ]
   },
@@ -534,6 +586,36 @@
    "title": "The way out at the west side has solid sides, all others in the zone are dashed",
    "text": "floor-2 goes on past the edge with solid sides. The way is a cave tunnel like the others, and on 65/1 and 65/3 the sides of every way past the edge are now dashed, those at (864, 736) and (928, 736) on 65/1 too. E-02 has them dashed where rock lies over the way, and Z-01 wants one style. Right: `data-covered=\"yes\"` on floor-2, as on 65/1 and 65/3.",
    "status": "fixed"
+  },
+  {
+   "id": "F010",
+   "role": "compose",
+   "cell": "J-6/b3",
+   "box": [
+    1240,
+    775,
+    1257,
+    800
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Light slivers along both walls where the climb changes tone",
+   "text": "At the south end of the climb the middle of the way goes from shade to shade, but a strip about 1 to 2 px wide along each wall keeps the lighter tone farther down and then stops with a hard edge, at about (1243, 790) in the west and (1254, 791) in the east. It shows only close up. Right: each shade reaches from wall to wall (H-02).",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

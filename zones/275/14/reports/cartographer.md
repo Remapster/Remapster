@@ -1,18 +1,16 @@
 # Outer Ra'Kaznar [U1], 275/14: cartographer, r0
 
-No remarks and no findings this round.
+A run for a regeneration ticket: two remarks, no open findings. All else in the drawing is as it was.
 
-- Drawn: the two diamond halls, the middle hall and their corridors, all laid floor with built walls. The two diamond halls have the same drawing, turned, as they have the same shape.
-- The middle hall follows the data where the game map has a plain rectangle: its sides step in, and a wall with one doorway (_7m1) crosses it.
-- All six ends are open, each with a short way past it: two to 275/0, one each to 275/12, 275/13, 275/15 and 275/16.
-- Left out on purpose: the sunken crosses (people walk over them), the bench ends behind the walls, lamps, posts and door frames, and the small triangles traced in the corners of the diamond halls.
+- **wall-blocks-in-halls**: done. The north and south walls of the middle hall each have one shallow point into the hall, 32 px wide at the wall and 13 px deep, tips at (1116, 1110) and (1116, 1250). The floor follows. The doorways are unchanged. A 3D picture shows the north pier; the floor data has a barrier at both.
+- **lift-shaft-pit**: done. One closed square, x 817 to 967, y 849 to 999, is the pit (wall-1), which compose fills brown. Its south and east edges close the two corridors. floor-2 and floor-5 are gone. The handoff ends-to-map-0 is taken out, and lift-shaft stands in its place.
+
+Four ways to other maps stay open: 275/12, 275/13, 275/15 and 275/16.
+
+Left out on purpose, as before: the sunken crosses (people walk over them), the bench ends behind the walls, lamps, posts and door frames, and the small triangles in the corners of the diamond halls.
 
 Unsure of:
 
-- The two ends to 275/0. brief.md measures floor there, but in 3D a closed door panel stands across each, with nothing drawn right behind it.
+- The 3D pictures from the two corridor ends show a closed panel across each, so the shaft itself was not seen from there. Its place and size are those of the remark, which rests on a try in the game.
+- brief.md still lists the two ends as passages to 275/0, so a later run could open them again.
 - The door frames narrow the way by about 1 yalm on each side. That is not drawn.
-
-## r1
-
-- F001: fixed. The sides of the ways past the passages to 275/12, 275/13 and 275/15 are solid now, as on those maps. Nothing else changed.
-- The doubt about the two ends to 275/0 still stands.

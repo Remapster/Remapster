@@ -36,12 +36,46 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1705e29cb92b3cbd1e465e4cc992007cfe20ccf3",
+    "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+    "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+    "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+    "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+    "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1705e29cb92b3cbd1e465e4cc992007cfe20ccf3",
+    "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+    "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+    "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+    "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+    "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "north-west-horn",
-   "text": "Land nobody reaches (the walkable floor does not join it): drawn with paler lines as in F-03. Not on the game map as floor. Straight open edges are where the data is cut.",
    "applies_to": {
     "box": [
      640,
@@ -50,7 +84,9 @@
      667
     ]
    },
+   "id": "north-west-horn",
    "meant": true,
+   "text": "Land nobody reaches (the walkable floor does not join it): drawn with paler lines as in F-03. Not on the game map as floor. Straight open edges are where the data is cut.",
    "for": [
     "decorator",
     "reviewer"
@@ -60,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "north-east-horn",
-   "text": "Land nobody reaches (the walkable floor does not join it): drawn with paler lines as in F-03. Not on the game map as floor. Straight open edges are where the data is cut.",
    "applies_to": {
     "box": [
      1163,
@@ -70,7 +104,9 @@
      667
     ]
    },
+   "id": "north-east-horn",
    "meant": true,
+   "text": "Land nobody reaches (the walkable floor does not join it): drawn with paler lines as in F-03. Not on the game map as floor. Straight open edges are where the data is cut.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +116,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "north-east-point",
-   "text": "Land nobody reaches (the walkable floor does not join it): drawn with paler lines as in F-03. Not on the game map as floor. Straight open edges are where the data is cut.",
    "applies_to": {
     "box": [
      1163,
@@ -90,7 +124,9 @@
      771
     ]
    },
+   "id": "north-east-point",
    "meant": true,
+   "text": "Land nobody reaches (the walkable floor does not join it): drawn with paler lines as in F-03. Not on the game map as floor. Straight open edges are where the data is cut.",
    "for": [
     "decorator",
     "reviewer"
@@ -100,8 +136,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lone-isle",
-   "text": "Land nobody reaches (the walkable floor does not join it): drawn with paler lines as in F-03. Not on the game map as floor. Straight open edges are where the data is cut.",
    "applies_to": {
     "box": [
      1096,
@@ -110,7 +144,9 @@
      955
     ]
    },
+   "id": "lone-isle",
    "meant": true,
+   "text": "Land nobody reaches (the walkable floor does not join it): drawn with paler lines as in F-03. Not on the game map as floor. Straight open edges are where the data is cut.",
    "for": [
     "decorator",
     "reviewer"
@@ -120,8 +156,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-east-bay",
-   "text": "Land nobody reaches (the walkable floor does not join it): drawn with paler lines as in F-03. Not on the game map as floor. Straight open edges are where the data is cut.",
    "applies_to": {
     "box": [
      1222,
@@ -130,7 +164,9 @@
      1589
     ]
    },
+   "id": "south-east-bay",
    "meant": true,
+   "text": "Land nobody reaches (the walkable floor does not join it): drawn with paler lines as in F-03. Not on the game map as floor. Straight open edges are where the data is cut.",
    "for": [
     "decorator",
     "reviewer"
@@ -140,8 +176,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-east-corner",
-   "text": "Land nobody reaches (the walkable floor does not join it): drawn with paler lines as in F-03. Not on the game map as floor. Straight open edges are where the data is cut.",
    "applies_to": {
     "box": [
      1325,
@@ -150,7 +184,9 @@
      1589
     ]
    },
+   "id": "south-east-corner",
    "meant": true,
+   "text": "Land nobody reaches (the walkable floor does not join it): drawn with paler lines as in F-03. Not on the game map as floor. Straight open edges are where the data is cut.",
    "for": [
     "decorator",
     "reviewer"
@@ -160,8 +196,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-west-corner",
-   "text": "Land nobody reaches (the walkable floor does not join it): drawn with paler lines as in F-03. Not on the game map as floor. Straight open edges are where the data is cut.",
    "applies_to": {
     "box": [
      514,
@@ -170,7 +204,9 @@
      1443
     ]
    },
+   "id": "south-west-corner",
    "meant": true,
+   "text": "Land nobody reaches (the walkable floor does not join it): drawn with paler lines as in F-03. Not on the game map as floor. Straight open edges are where the data is cut.",
    "for": [
     "decorator",
     "reviewer"
@@ -212,14 +248,14 @@
   },
   {
    "id": "rocks",
-   "text": "Solid rock nobody walks on, left as paper with an outline, tan on the game map: about (570,1288), (595,1307), (671,1278), (769,788), (792,768), (842,760), (964,801), (949,833), (1018,1159), (1012,1197), and the tips of rock between two shores at (660,686), (852,815), (1108,1198), (1260,1106), (1388,1234), (532,1362), (1328,1517). Rock, so no water in them.",
+   "text": "Solid rock nobody walks on, left as paper with an outline, tan on the game map: about (570,1288), (595,1307), (671,1278) from shore to shore, (684,1023) the whole tail of the western isle, (769,788), (792,768), (842,760), (964,801), (949,833), (1018,1159), (1012,1197), and the tips of rock between two shores at (660,686), (852,815), (1108,1198), (1260,1106), (1388,1234), (532,1362), (1328,1517). Rock, so no water in them. The foot of the rock arch at (1005,800) is part of the long rock behind it, also paper.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "small-reefs",
@@ -244,8 +280,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "wreck-hold",
-   "text": "The hold of the eastern wreck, open at its north-west end (about 2 yalm), lies right under the deck drawn. It has no line of its own.",
    "applies_to": {
     "box": [
      1168,
@@ -254,6 +288,8 @@
      1080
     ]
    },
+   "id": "wreck-hold",
+   "text": "The hold of the eastern wreck, open at its north-west end (about 2 yalm), lies right under the deck drawn. It has no line of its own.",
    "for": [
     "decorator",
     "reviewer"
@@ -263,8 +299,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "footbridge",
-   "text": "The footbridge joins two high ledges (13 to 16 yalm) over the low ground; the ledge lines round them are drops of 4 to 13 yalm.",
    "applies_to": {
     "box": [
      840,
@@ -273,6 +307,8 @@
      1345
     ]
    },
+   "id": "footbridge",
+   "text": "The footbridge joins two high ledges (13 to 16 yalm) over the low ground; the ledge lines round them are drops of 4 to 13 yalm.",
    "for": [
     "decorator",
     "reviewer"
@@ -301,6 +337,103 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "neighbour-ways-west",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     709,
+     1224,
+     828,
+     1402
+    ]
+   },
+   "text": "Remark neighbour-caves-south, part A: the way through two caves of map 54/5 that joins the openings at (826,1248) and (710,1376). Paler on purpose; people do walk there, the mark data-unreached only thins the lines. Its floor stops 5 px short of this map's floor at both openings, so reach calls it an island. The corridor to the south ends open at y 1400, with no line. The rock inside the cave at about (790,1312) and those in the south-west cave are left out as the remark says. No name and no arrow in it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "neighbour-ways-east",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     955,
+     1282,
+     1022,
+     1406
+    ]
+   },
+   "text": "Remark neighbour-caves-south, part B: the two small caves of map 54/5 between the openings at (957,1312) and (992,1404), whole. Paler on purpose, floor 5 px short of this map's floor at both openings. The rock inside the southern cave is left out as the remark says. No name and no arrow in it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-west-cave-ledge",
+   "applies_to": {
+    "box": [
+     668,
+     1348,
+     690,
+     1388
+    ]
+   },
+   "text": "Remark south-west-cave-ledge: ledge-175, high side east (14 to 15 yalm), low side west (8 to 11). People get down over it and not back up over it, but they walk back up south of the rock, in the same cave, from about y 1384. So E-09 asks for no red arrow here (way back up in the same hall), unless a remark of yours says otherwise. The ledge ends in the open at (674,1383) on purpose. The rock at (679,1376) has no outline of its own: the remark gives a line on its west side only.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-hall-feet",
+   "applies_to": {
+    "box": [
+     1040,
+     528,
+     1136,
+     624
+    ]
+   },
+   "text": "Unseen walls keep people off the wide pale feet of the pillars in the corners of the north hall (stops.geojson; feet 1 to 3 yalm over a floor at about 9.7, with smooth slopes). They are drawn as plain floor, with no line, as in the drawing approved before. Question: shall the edge of the feet have a line?",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "isle-neck",
+   "applies_to": {
+    "box": [
+     812,
+     772,
+     828,
+     793
+    ]
+   },
+   "text": "stops.geojson has an unseen wall, both ways, across the way from about (816,775) to (824,790). The height map is smooth there, 3D shows open ground and the game map draws the way open, so it stays open. Question: can people walk through here in the game?",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -332,6 +465,38 @@
    },
    "outputs": {
     "drawing.svg": "2ea92d41ea2cbaae0537d2ece101107d591a3e22"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1705e29cb92b3cbd1e465e4cc992007cfe20ccf3",
+    "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+    "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+    "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+    "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+    "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+   },
+   "outputs": {
+    "drawing.svg": "14f6e00c29ba9a281e6b8feabe7bcc32534b56c9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1705e29cb92b3cbd1e465e4cc992007cfe20ccf3",
+    "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+    "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+    "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+    "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+    "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+   },
+   "outputs": {
+    "drawing.svg": "b64fdd8c2ff6e93236f592a1a603b8207c478c85"
    }
   }
  ]

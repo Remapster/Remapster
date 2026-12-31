@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d781daf1aed66e4cfb9981bb6f4f5605452acecd",
+    "drawing.svg": "570bc6089eb5702a0fe891d22dce752eedf0d6c3",
+    "edges.geojson": "fb7058966a0da6348973a6a5523966a30faa83b4",
+    "features.geojson": "70a035fa3dd529c847dd6473481b85500bf71127",
+    "frame.json": "344452e7ddc9939fec3bbe4c8ace3319b3670c41",
+    "trim.json": "d2a04797e48b15394c9415b0bdd0d24b783d381c",
+    "walkable.geojson": "40e49baeb2ba15161baca48c10cef16bbac701b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose. The game map prints no name on this map but its title, the data has no exits, and the group names of the drawing (North Hall and so on) are not names from the game.",
    "applies_to": {
     "box": [
      735,
@@ -34,6 +51,8 @@
      1281
     ]
    },
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints no name on this map but its title, the data has no exits, and the group names of the drawing (North Hall and so on) are not names from the game.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +61,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "stairs-seen",
-   "text": "The ribbed stretches west and east of the centre room are stairs: mg view from (908, 1088), yaw 270, shows separate treads and risers. They are drawn as wide as the steps are, y 1082 to 1094; the strips between them and the walls are smooth slopes and stay plain. The game map draws no stairs here.",
    "applies_to": {
     "box": [
      884,
@@ -52,6 +69,8 @@
      1096
     ]
    },
+   "id": "stairs-seen",
+   "text": "The ribbed stretches west and east of the centre room are stairs: mg view from (908, 1088), yaw 270, shows separate treads and risers. They are drawn as wide as the steps are, y 1082 to 1094; the strips between them and the walls are smooth slopes and stay plain. The game map draws no stairs here.",
    "for": [
     "reviewer",
     "cartographer"
@@ -61,22 +80,22 @@
    "at": "2026-12-28"
   },
   {
-   "id": "platforms-added",
-   "text": "The three low platforms in the middle rooms are not on the game map. They are added as plain outlines, a square with its disc, because players find the teleporters by them. They have no fill, as people can stand on them, and are no ponds. The urns are left out as too small.",
    "applies_to": {
     "box": [
-     948,
-     1012,
-     972,
-     1164
+     946,
+     1010,
+     974,
+     1166
     ]
    },
+   "id": "platforms-added",
+   "text": "The three low platforms in the middle rooms are not on the game map. They are drawn with the stencil teleporter-aht-urhgan, as the remark platform-stencil asks: upright, 20 px square instead of its own 24, which is the platform's true size. The blue-grey disc belongs to the stencil and is no pond. The dark corners are the stencil's pillars; they stand a little inside the four urns of the north and south rooms, which are not drawn.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -94,6 +113,24 @@
    },
    "outputs": {
     "decor.svg": "23f2f8fa418119784e15f8213c0eee9d2f8a652e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d781daf1aed66e4cfb9981bb6f4f5605452acecd",
+    "drawing.svg": "570bc6089eb5702a0fe891d22dce752eedf0d6c3",
+    "edges.geojson": "fb7058966a0da6348973a6a5523966a30faa83b4",
+    "features.geojson": "70a035fa3dd529c847dd6473481b85500bf71127",
+    "frame.json": "344452e7ddc9939fec3bbe4c8ace3319b3670c41",
+    "trim.json": "d2a04797e48b15394c9415b0bdd0d24b783d381c",
+    "walkable.geojson": "40e49baeb2ba15161baca48c10cef16bbac701b8"
+   },
+   "outputs": {
+    "decor.svg": "c2fa160b830bad0c3a51cbafd31e4fbe613cd4c8",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

@@ -1,24 +1,32 @@
 # Bhaflau Thickets, round r0
 
-No remarks and no findings were open.
+**Remark**
+- al-zahbi-road-width, done. The south wall runs by (1096,1301), (1106,1299) and (1114,1293), then along y 1293. The north wall is as it was up to (1148,1257), then goes to (1153,1267) and along y 1267. The floor follows both walls, and the short piece past the exit ends at x 1190.
 
-**How it is drawn.** The ways are floor between the banks, and the hills between them are paper, as on the game map. The outline was measured from the height map, along the banks, and simplified; the traced lines were only compared by eye, so none of their ids is in the drawing.
+**Regeneration ticket**
+- Bush, the signal tower and the banner are the decorator's. I changed nothing for them.
 
-**On purpose**
-- Where a way climbs to hill height there is no bank. The wall there follows the thicket and the game map.
-- The way to the east watchtower joins the field through a thicket: a covered way.
-- Four caves are covered ways, with a piece past each zone line. The last 10 px of the pieces to Halvung and Alzadaal Undersea Ruins go on past the data, to reach the 32 px of E-02.
+**Changed without a remark**
+
+I compared the drawn floor with the reachable floor, the unseen walls and the game map. In these places all or most of them agreed against the old drawing, which had thicket as floor. They now follow the data:
+- G-7 and G-8, the way from the west cave to Aydeewa Subterrane. It is a lane round a thicket; the old wall cut the lane off. This is the only place where the route changes. The pond kept its shape and now lies at the edge of the field.
+- H-7, the edges of the north-east field.
+- H-9, a thicket on the west side of the big field. ledge-t89cd1 is shorter, as the wall runs along its west part.
+- F-9, the north-west of the west watchtower field.
+- J-9, the north-east and south of the east watchtower field.
+
+**As before, on purpose**
+- The hills between the ways are paper, as on the game map.
+- The four caves are covered ways.
 - The two low shores in the north and west are drawn as unreached.
-- The coast follows the game map, except where the data has other land or sea.
-- No room behind door _1g3: the floor listed there is a hilltop over the cave.
+- There is no room behind door _1g3: the floor listed there is a hilltop over the cave.
+- What `svgq.py finish` still lists I left. The loose ends are the open coast and the two rock steps. The drops were not checked one by one; the tallest are at the caves under the hills.
 
 **Unsure**
-- Whether players can get up the hills, or down to the two shores.
-- The exact line of the thicket edges: tree tops hide parts of them, and I found no proof that each one blocks the way.
-- Whether players can push through the thicket at (1180,1041). The data has open floor there.
+- The thicket edges rest on a simulated walker and the game map. Nobody has tried them in the game.
+- In the data, walkers on the Al Zahbi road keep to about y 1273 to 1287, between low banks. The game map also draws the road narrower than the remark, and closes the corner at (1126-1153,1257-1267) that the remark keeps. I followed the remark.
+- Whether players can get down to the two shores.
 
 # Round r1
 
-- F001, fixed: the rock step across the big field has its ledge, `ledge-t89cd1`.
-- Added without a finding: a second step at the north of the same field, `ledge-5`, with the wall there moved onto the bank (up to 4 px).
-- To find others, I searched the drawn floor for ground steeper than 50 degrees away from any line. What is left is at the coast, a cave mouth and the watchtowers, and five banks only 1 to 2 degrees over: at (850,661) and (847,690) on the north beach, at (1016,846) and (1031,862) in the north-east field, and at (1131,1290) by the Al Zahbi exit. Those five have no line. The search uses smoothed heights, so a very short step could still be missed.
+- F004, fixed. The way to the east watchtower at (1167-1191,1035-1047) is an open cutting. It has natural floor and plain walls now, in place of paper and dashes. Its course is the same.

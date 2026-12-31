@@ -20,22 +20,39 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a2e77f2ecc2eee63deee530743da4ed21a2ef26d",
+    "drawing.svg": "290dcf216fd117a409c82a3cfa2df9d2857b183a",
+    "edges.geojson": "33f2803ff07196cb31cf47d12e2608f450cd9c22",
+    "features.geojson": "aeebd43b3f3a0c47aea77767ac6664ec271040a6",
+    "frame.json": "d92383c1bd86e170bd430f5c70e42cea0ae8ec9f",
+    "trim.json": "46f7aa856158a0054064b2ed97b53c68934989ed",
+    "walkable.geojson": "9d27094bb5cf352a73c0f32e7022ede7a82c80a9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "nothing-but-stairs",
-   "text": "The game map prints no name but the title and draws no water, landmark or decoration, and the brief lists no exit. So labels.json is empty and the decor is stairs only. This is meant.",
+   "text": "The game map prints no name but the title and draws no water, landmark or decoration, and the brief lists no exit. So labels.json is empty and the decor is the stairs and one red arrow (drop-behind-passage-g9). This is meant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "rock-steps-drawn",
-   "text": "The game map draws no stairs. The six flights at the bends come from the texture and height maps (F-08). The real steps are rough and curved; they are drawn as straight lines fanned round each bend, about 5 px apart in the middle, closer at the inner corner.",
    "applies_to": {
     "box": [
      766,
@@ -44,12 +61,32 @@
      1068
     ]
    },
+   "id": "rock-steps-drawn",
+   "text": "The game map draws no stairs. The six flights at the bends come from the texture and height maps (F-08). The real steps are rough and curved; they are drawn as straight lines fanned round each bend, about 5 px apart in the middle, closer at the inner corner.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "one-way-arrow-g9",
+   "applies_to": {
+    "box": [
+     812,
+     1174,
+     838,
+     1192
+    ]
+   },
+   "text": "The small red arrow at the south-west end answers drop-behind-passage-g9 (E-09). The ledge itself lies on 69/1, so no ledge line stands here. The arrow has 0.35 of its full size, because the way is only about 11 px wide between its walls. In 3D the ledge and the lower floor behind it are plain to see; that nobody can climb back is judged from the height.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -67,6 +104,24 @@
    },
    "outputs": {
     "decor.svg": "3dd601a69961156cfaaa9f49d3fd42e7613c906e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a2e77f2ecc2eee63deee530743da4ed21a2ef26d",
+    "drawing.svg": "290dcf216fd117a409c82a3cfa2df9d2857b183a",
+    "edges.geojson": "33f2803ff07196cb31cf47d12e2608f450cd9c22",
+    "features.geojson": "aeebd43b3f3a0c47aea77767ac6664ec271040a6",
+    "frame.json": "d92383c1bd86e170bd430f5c70e42cea0ae8ec9f",
+    "trim.json": "46f7aa856158a0054064b2ed97b53c68934989ed",
+    "walkable.geojson": "9d27094bb5cf352a73c0f32e7022ede7a82c80a9"
+   },
+   "outputs": {
+    "decor.svg": "60fb9e83749f3b2f1d4da28ebe0f471aa80993dc",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

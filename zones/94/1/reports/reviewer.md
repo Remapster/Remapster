@@ -1,12 +1,12 @@
-# Review r0 for regeneration ticket #250, 94/1, Windurst Waters [S]
+# Review r0 for regeneration ticket #900, 94/1, Windurst Waters [S]
 
-All 78 cells looked at. The three changed remarks are followed: greener water, the river's name on the river, pale lines on the guild houses without walkways. F008 and F010 are fixed. One new finding, low, for the decorator: where the link between the guild houses meets them, the pale lines overlap and turn dark, most at its west end.
+All 78 cells looked at. The new remark blacktea-south-end-open is followed: no line crosses the river's south end, the two banks end apart at y 1568 and the water fades out between them. F011 is fixed. No new findings, and none is open.
 
 ## Unsure
 
-- **The link's dark ends** show clearly only when enlarged. The remark says that shapes stay; I asked only for two short line pieces to go. The editors may prefer to leave it.
-- **The name Culinarians' Guild** stays at full strength though nobody can get to the houses. The remark does not ask to take it out, and the rule on names of closed buildings (N-15) is for alternates only.
-- **The gate from the east.** Nobody knows yet whether people can come out to the west (east-gate-from-east-open-question). The map shows it closed from both sides, and the road behind it keeps full lines, as the editors asked for no change there.
+- **The river's end** lies at the edge of the data, y 1568; the game map draws the river on to about y 1700. I did not compare the end with map 94/2, which is not in this folder.
+- **The name Culinarians' Guild** stays at full strength though nobody can get to the houses. No remark asks to take it out, and the rule on names of closed buildings (N-15) is for alternates only.
+- **The gate from the east.** Nobody knows yet whether people can come out to the west (east-gate-from-east-open-question). The map shows it closed from both sides.
 - **The road east** ends at the edge of the data with no name; I do not know where it leads.
 
 ## Routes
@@ -26,6 +26,6 @@ All 78 cells looked at. The three changed remarks are followed: greener water, t
 - doors: _2m5, _2m6 and _2m7 lie inside a gold house (R-06); _2m1 is the closed gate.
 - labels: Huntsman's Court is flagged by its box only; the letters keep clear of both walls.
 - leaders: the four that end on no floor end on gold houses in the water.
-- lint: the eight loose ends are ledges beside stairs, and the river's banks, which the drawn end of the river joins.
-- drops: the list is the same as in the last run, and the drawing did not change there. I did not follow up every line again. The two in the brief, J-5 and J-8, are the hill behind the lake's bank and the bank above the road.
+- lint: the eight loose ends are ledges beside stairs, and the river's two banks, which end apart on purpose.
+- drops: the list is the same as in the last run. I did not follow up every line again. The two in the brief, J-5 and J-8, are the hill behind the lake's bank and the bank above the road.
 - The arrow to West Sarutabaruta [S] is brown and not red; the style guide says that waits for compose.

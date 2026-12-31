@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -71,6 +71,25 @@
     "trim.json": "ec51290825da16c550307811b2ae04c94bf8735a",
     "walkable.geojson": "2659d476c7b9619d447b3a9bd10b8df69af06037"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "328e5fe19dd6f935da533075676ea358c781841a",
+    "drawing.svg": "49b937ed271cfcd94ba67cdf518a0f160398c81e",
+    "edges.geojson": "3d1cba3ed7b4d69acc793cae9e79fd02aa0cb111",
+    "features.geojson": "f70be68a15dc37586fab0725662f8f8bb8139821",
+    "frame.json": "7dc63d144a40e2e2d3c23c93526e7b24cd9903e9",
+    "trim.json": "ec51290825da16c550307811b2ae04c94bf8735a",
+    "walkable.geojson": "2659d476c7b9619d447b3a9bd10b8df69af06037"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -146,6 +165,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "platform-stencil-drawn",
+   "applies_to": {
+    "box": [
+     882,
+     882,
+     1166,
+     1166
+    ]
+   },
+   "text": "The remark platform-stencil: all five teleporter platforms are the stencil teleporter-aht-urhgan at 20 by 20 px (its own size is 24), upright. This replaces the square, disc and corner posts that F001 asked for. The stencil has a pillar at each corner, so the four platforms in the halls now show pillars too, though the real ones there have only slim columns; that is meant. The sixteen wide columns of F002 are unchanged.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -198,6 +235,24 @@
    },
    "outputs": {
     "decor.svg": "0364a0d67863da3525d79d1c552091a2d7d8f33f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "328e5fe19dd6f935da533075676ea358c781841a",
+    "drawing.svg": "49b937ed271cfcd94ba67cdf518a0f160398c81e",
+    "edges.geojson": "3d1cba3ed7b4d69acc793cae9e79fd02aa0cb111",
+    "features.geojson": "f70be68a15dc37586fab0725662f8f8bb8139821",
+    "frame.json": "7dc63d144a40e2e2d3c23c93526e7b24cd9903e9",
+    "trim.json": "ec51290825da16c550307811b2ae04c94bf8735a",
+    "walkable.geojson": "2659d476c7b9619d447b3a9bd10b8df69af06037"
+   },
+   "outputs": {
+    "decor.svg": "5a979ead6f591d873bf2e63632aff5c723d8fceb",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

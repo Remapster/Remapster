@@ -52,6 +52,90 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #894",
+   "new_remarks": [
+    "cartographer:winding-way-ledges-h9",
+    "decorator:hut-on-deck-h8"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "a2dee5660b7dc557e6f3b9eea43be972311fab2c",
+      "drawing.svg": "e02a08621d4599f4dded8e851748d258b4b1ef85",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "edba34574e3ea2138750db7a74c734827a696cc3"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-8/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The sides of the hut's deck look like bars across the terrace"
+      }
+     ],
+     "remarks": {
+      "cartographer:winding-way-ledges-h9": "07abb4945632",
+      "decorator:hut-on-deck-h8": "f5f15fb57ab8"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:winding-way-ledges-h9",
+     "decorator:hut-on-deck-h8"
+    ],
+    "remarks": {
+     "cartographer:winding-way-ledges-h9": "07abb4945632",
+     "decorator:hut-on-deck-h8": "f5f15fb57ab8"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+      "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+      "walkable.geojson": "5b41dc4c87f7dd18c82626093fb44252ca28c530"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "b7cc4dd923f91a1baa9dfd829e5b8bd13b7c0758",
+      "edges.geojson": "3bdbadbf0a41e2eb1e4763a6c904dcfc0ef2c1c9",
+      "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+      "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+      "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b",
+      "walkable.geojson": "5b41dc4c87f7dd18c82626093fb44252ca28c530"
+     },
+     "decorator": {
+      "decorator.feedback.json": "944687f3d6eebffd52cfc1da0b048a0edd13d7a9",
+      "drawing.svg": "e02a08621d4599f4dded8e851748d258b4b1ef85",
+      "edges.geojson": "3bdbadbf0a41e2eb1e4763a6c904dcfc0ef2c1c9",
+      "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+      "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+      "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b",
+      "walkable.geojson": "5b41dc4c87f7dd18c82626093fb44252ca28c530"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -69,6 +153,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #894; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

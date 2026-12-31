@@ -1,19 +1,28 @@
-# Kuftal Tunnel, map 174/2, round r1
+# Kuftal Tunnel, map 174/2, round r1 of the run for #756
 
 ## Changed in r1
 
-- **F001**, fixed: the doorway of _4u0 is as narrow as the rocks beside it leave it, about 19 px. In r0 I took the large rock there for a free-standing boulder; it is joined to the wall.
-- **F002**, fixed: the wall goes round the three shoulders of rock at I-5, G-9 and H-12. A comparison of the drawn with the walkable floor shows no other of that size.
+- **F003**, fixed: the block of rock in the low cave, at (1394, 995), has a closed outline with bare paper inside (wall-12). In r0 I took it for a mound people might walk onto from the west; that side is too steep.
 
-## The whole map
+## Changed in r0
 
-- **Drawn**: one natural floor with natural walls all round. The walls are the traced lines, joined into closed runs, with the gaps between them closed by hand from the texture map. The floor uses the same points as the walls.
-- **Open**: the exit to Cape Teriggan and the five passages, three of which (two to 174/16, one to 174/15) the game map does not show.
-- **Left out on purpose**: the holes high in the walls, the six boulders that stand free on the sand, the small rock in the doorway of _4u0, two short traced lines on rock beside the wall (wall-t81877, wall-t3c668), and the tunnel beyond the first piece past Cape Teriggan.
-- **Heights**: the three tone heights are as mapgen set them. The low caves lie about 10 yalm under the sand chambers and hardly differ in colour.
+- **more-rock-shoulders**, done: the wall goes round all ten blocks of rock, by the points in the remark, and the floor's edge follows. The height map shows the rock face at all ten. All ways stay open.
+- **Rocks that stand free** (the ticket, W-08 on the dungeon page): eleven have a closed outline with bare paper inside. Six are the large boulders the last run left out. Five are small steep rocks about 10 px across, found on the texture map and looked at in 3D or in the height map.
 
-Unsure of:
+Nothing else on the map was changed.
 
-- The rocky mouths of the tunnels have many small steps of 1 to 2 yalm. No line is drawn for them, as the floor seems to climb past them without a break; I measured that at two of the mouths, not at each.
-- The gap at _4u0 is narrower than the brief's 23 px for the door, as the rocks leave no more.
-- The boulders could be small rocks of the decorator's, if the editors want them.
+## Left out on purpose
+
+- Three small rocks under 10 px across, at (612, 1230), (1090, 1245) and (1024, 1469).
+- Four low stones that have a side people can step up, by the height map: (1004, 403), (1132, 531), (1260, 876) and (1397, 1075).
+- The rock in the doorway of _4u0, at (903, 1170). It is about 11 px across, but its outline would shut the door's opening (F001).
+- As before: the holes high in the walls, two short traced lines on rock beside the wall (wall-t81877, wall-t3c668), and the tunnel beyond the first piece past Cape Teriggan.
+
+## Checks
+
+The checks for loose lines, ways and doors find nothing. The check for drops lists 35 short ones beside walked floor with no line, the tallest 1.8 yalm. They are mostly rubble at the tunnel mouths and along the walls and the three small rocks named above, and stay without a line.
+
+## Unsure of
+
+- The five small rocks are at the lower limit of W-08.
+- The rubble at the tunnel mouths was measured at two mouths in an earlier run, not at each.

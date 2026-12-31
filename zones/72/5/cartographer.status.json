@@ -36,6 +36,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "74a2aaccbacd292c8a3d4220bf1a13c21e9c4130",
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -51,8 +69,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-ledges",
-   "text": "The line across each great hall, with a round bay in the middle, is a sheer drop of about 4.5 yalms to the end by the window. The game map does not draw it. It has no stairs, so svgq reach reports the window ends as islands: that is meant.",
    "applies_to": {
     "box": [
      892,
@@ -61,18 +77,18 @@
      780
     ]
    },
+   "id": "hall-ledges",
    "meant": true,
+   "text": "The line across each great hall, with a round bay in the middle, is a sheer drop of about 4.5 yalms to the end by the window. The game map does not draw it. It has no stairs, so svgq reach reports the window ends as islands: that is meant. An editor tried it in the game (F001, F002): nobody can drop here, unseen walls stop people at the edge of all three halls. So no red arrow belongs on them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "hall-ledge-south",
-   "text": "As hall-ledges, in the south hall.",
    "applies_to": {
     "box": [
      892,
@@ -81,7 +97,9 @@
      1476
     ]
    },
+   "id": "hall-ledge-south",
    "meant": true,
+   "text": "As hall-ledges, in the south hall.",
    "for": [
     "decorator",
     "reviewer"
@@ -91,8 +109,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-ledge-east",
-   "text": "As hall-ledges, in the east hall. Two platforms, probably lifts, stand on its upper side at (1322, 1066) and (1322, 1110); no opening is drawn for them.",
    "applies_to": {
     "box": [
      1336,
@@ -101,7 +117,9 @@
      1156
     ]
    },
+   "id": "hall-ledge-east",
    "meant": true,
+   "text": "As hall-ledges, in the east hall. Two platforms, probably lifts, stand on its upper side at (1322, 1066) and (1322, 1110); no opening is drawn for them.",
    "for": [
     "decorator",
     "reviewer"
@@ -111,8 +129,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-map",
-   "text": "The map has no exits and the brief lists no passage: the outline is closed all round on purpose, and svgq reach has no exit to start from. People arrive by teleporter.",
    "applies_to": {
     "box": [
      670,
@@ -121,7 +137,9 @@
      1315
     ]
    },
+   "id": "closed-map",
    "meant": true,
+   "text": "The map has no exits and the brief lists no passage: the outline is closed all round on purpose, and svgq reach has no exit to start from. People arrive by teleporter.",
    "for": [
     "decorator",
     "reviewer"
@@ -131,8 +149,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-stair",
-   "text": "The corridor west of the east hall runs to x 1122 and ends with a wall at a closed door; the game map stops at about x 1176. Its door _20m is listed 16 yalms wide, but the doorway people pass is about 6.5 px, so the opening is that wide.",
    "applies_to": {
     "box": [
      1118,
@@ -141,6 +157,8 @@
      1104
     ]
    },
+   "id": "west-stair",
+   "text": "The corridor west of the east hall runs to x 1122 and ends with a wall at a closed door; the game map stops at about x 1176. Its door _20m is listed 16 yalms wide, but the doorway people pass is about 6.5 px, so the opening is that wide.",
    "for": [
     "decorator",
     "reviewer"
@@ -161,14 +179,14 @@
   },
   {
    "id": "platforms",
-   "text": "Low platforms with teal discs, 0.5 to 1 yalm high, at (832, 1088), (896, 1024), (896, 1152), (1024, 1024), (1024, 1152) and (1348, 1088), have no line. Nor have the columns on the upper floor of the halls, the one at (960, 896) and the pillars along the corridors. svgq drops lists the feet of many of them.",
+   "text": "Low platforms with teal discs, 0.5 to 1 yalm high, at (832, 1088), (896, 1024), (896, 1152), (1024, 1024), (1024, 1152) and (1348, 1088), have no line. Nor have the thinner columns in the chambers, also those at (960, 882), (960, 911) and (960, 1280), and the pillars along the corridors. svgq drops lists the feet of many of them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "court-columns",
@@ -180,6 +198,37 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "upper-columns",
+   "text": "Nine more small closed outlines are thick columns that people walk round (remark upper-floor-columns, F005), not holes: (936, 790), (984, 790), (936, 810) and (984, 810) in the north hall, (936, 1366), (984, 1366), (936, 1386) and (984, 1386) in the south hall, and (960, 896). The last stands alone on purpose: the 3D view shows a thick column there, while the other columns of that chamber, and the one in the same place of its twin at (960, 1280), are thinner. Keep labels and symbols clear of them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-hall-columns",
+   "applies_to": {
+    "box": [
+     1253,
+     1061,
+     1306,
+     1114
+    ]
+   },
+   "text": "The east hall has four columns too, at about (1261, 1069), (1298, 1069), (1261, 1106) and (1298, 1106), each on a low round base inside a ring of posts about 13 px wide. They are not drawn: no remark or finding names them, and by the 3D view the column itself is only about 4 px wide, some 5 square yalms, under the 9 of W-08. If people cannot walk between the posts, the whole ring would be over it.",
+   "for": [
+    "reviewer",
+    "decorator",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -211,6 +260,22 @@
    },
    "outputs": {
     "drawing.svg": "5b897ae0e91c347825f413fd018149239f8fe96b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "74a2aaccbacd292c8a3d4220bf1a13c21e9c4130",
+    "edges.geojson": "591c5494432f3e982788243af4e49ac413fe0cd5",
+    "features.geojson": "8562d92286db0306a0b888b310ef335605732ae9",
+    "frame.json": "bededd2af2f336677579729837fde9ba60869c60",
+    "trim.json": "55645813ab3ec71d87fc321e8c0fe9200548001e",
+    "walkable.geojson": "c8f667eb17efb2f90437bc112e404a25930be3d3"
+   },
+   "outputs": {
+    "drawing.svg": "e39480accd64831eddd0430f71c28df64004fb49"
    }
   }
  ]

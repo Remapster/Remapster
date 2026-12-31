@@ -1,21 +1,47 @@
 import json
-p='out/review-delta.json';d=json.load(open(p))
-d['summary']="The map now follows today's style guide: straight walls at laid floor, an uneven wall and natural ground in the great hall, filled rocks, fading passages and a clean exit label. It matches the data and the game map, and every way is open. Two small blemishes are left: the statue ring crowds the main arch, and one narrow door shows as wide as its corridor."
-d['coverage']['I-8']="corridors, corners and north-east octagon joined and open; the narrow door at (1184,1043) shows as wide as the corridor, raised"
-d['new']=[
-{"role":"decorator","cell":"G-8/d4","box":[922,1048,938,1064],"ids":["statue-hall-plinth","statue-hall"],"severity":"low","category":"correctness","title":"The statue ring crowds the main arch into the hall",
-"text":"statue-hall-plinth has a radius of 6 px and is about 14 px wide with its line, as wide as the corridor that leads to it. On the whole map it reads as a plug in the main way in. The stone the statue stands on is an octagon only about 8 px across (x 926 to 934, y 1052 to 1060 in the texture and the height map), and people walk past it on both sides. Right would be the same ring at that size, radius 4 px round (930,1056), with a dot of about 1.5 px. The ring in the small room, statue-room-plinth, fits its raised stone and stays."},
-{"role":"cartographer","cell":"I-8/d3","box":[1174,1036,1194,1048],"ids":["wall-t28eff","wall-t60f8a","wall-1","wall-t57526"],"severity":"low","category":"correctness","title":"The narrow door shows as wide as its corridor",
-"text":"Door _470 at (1184,1042) is 8 px wide, x 1180 to 1188, and the corridor 12 px (R-06). In drawing.svg wall-t28eff and wall-t60f8a reach 2 px into the way to show it, but the finished map has lost both ends: the opening is as wide as the corridor behind it. compose cuts an end that sticks out up to 4 px past another line (W-04). Right would be a step on each side that is part of the wall's own line, for instance wall-1 going from (1178,1039) to (1180,1039) and down to (1180,1043) where it meets wall-t28eff, and the same mirrored at x 1188 for wall-t57526 and wall-t60f8a. The way stays open."}]
-d['changes']=[
-{"id":"F001","status":"fixed","why":"all six rocks have an even rock fill right up to the outline; they read as solid and are lighter than a hole or pit"},
-{"id":"F002","status":"fixed","why":"all three passages run on about 32 px past the edge of the data and fade out softly, ends open"}]
-json.dump(d,open(p,'w'),indent=1)
-open('out/report.md','w').write("""# Review r0, map 151/1
+p = 'out/review-delta.json'
+d = json.load(open(p))
+d['summary'] = ("The three new remarks are followed: ledge-1 shuts the middle west arch, the hall statue is as small as its stone, "
+                "and the small room shows the platform's horseshoe edge. The narrow door now shows its true width. "
+                "The map matches the data and the game map, every way people can walk is open, and no finding is left open.")
+d['remarks'] = {"cartographer:statue-rock-ledge": "followed",
+                "decorator:hall-statue-size": "followed",
+                "decorator:statue-room-dais": "followed"}
+d['new'] = []
+d['changes'] = [
+    {"id": "F003", "status": "fixed",
+     "why": "The ring has a radius of 4 px round (930,1056) and its dot 1.5 px, as the remark hall-statue-size asks, and it covers the stone. "
+            "The arch is shut by ledge-1 now, so the ring plugs no way. It touches ledge-1 by a fraction of a px near (934,1060); "
+            "both have the measures the remarks give, so that stays. The horseshoe edge in the small room is right too, by the remark statue-room-dais."},
+    {"id": "F004", "status": "fixed",
+     "why": "In the finished map the wall steps in by 2 px on both sides at (1184,1042); the door is 8 px from line middle to line middle, narrower than the corridor, and open."},
+    {"id": "F001", "status": "accepted",
+     "why": "The rock fills this finding asked for are gone, and that is right: W-08 of 2026-12-30 is newer and wants a closed outline with bare paper inside. "
+            "All six rocks are drawn so, also the three smaller ones, so that they look alike. This settles the question in the handoffs hall-pillars and rocks-bare-paper."}]
+json.dump(d, open(p, 'w'), indent=1)
+open('out/report.md', 'w').write("""# Review r0, map 151/1
 
-- The ticket's points are met: walls, floors, exits, rocks and the label follow the style guide of today. The map has no hole or pit; the trap door is plain floor (R-07).
-- Two low findings: the statue ring in the main arch is bigger than its stone, and the narrow door at (1184, 1042) shows as wide as its corridor.
-- Unsure: the front of the rock platform under the hall statue drops about 2 yalm over 2 yalm and has no line. W-05 could ask for one. I left it out, as people walk round it and a line there would look like a wall across the way in.
-- Unsure: the game map draws neither the six rocks nor the two statues. I kept them, as the heights and the 3D view show them and people walk round them.
-- Tool lines judged and not raised: the five "doors" without a line are the trap door and small fittings beside the real doors; the drops without a line are rock pillars and wall feet whose line is a little off, and door lintels; the six rock fills touch their outlines on purpose.
+- The three remarks of the ticket are followed: statue-rock-ledge, hall-statue-size and statue-room-dais.
+- F003 and F004 are fixed. No new finding.
+- F001: the rock fills it once asked for are gone. That is right, as W-08 of 2026-12-30 is newer and wants bare paper inside.
+
+## Routes
+
+- Meriphataud Mountains exit to the great hall, by E-8, F-8, G-8, then G-7 or G-9: four ways lead into the hall from the west and two of them come in from the north and south corridors; the middle arch is plainly shut by a line with the statue behind it.
+- Great hall to the passage at (896,864), by H-8, H-7, G-7: open all the way, fades out.
+- Great hall to the passage at (1280,992), by H-8, I-8, J-8: through the narrow door and the octagon, up the stairs; open.
+- Great hall to the passage at (1152,1312), by H-9, H-10, I-10: open, fades out.
+- Ring from the south corridor to the east corridor, by H-9, I-9, I-8: open through the octagon at (1120,1184).
+- Great hall to the small statue room, by H-8, H-9: open; a dead end that the statue explains.
+
+## Unsure
+
+- For the editors: the ring of the hall statue touches ledge-1 at its lower right, near (934,1060), and a thin gap is left at its upper right. It shows only close up. Both follow the measures in the remarks, so it is no finding. If it should be clear, ledge-1 would have to run about 1 px farther out there.
+- The game map draws neither the six rocks nor the two statues, and it shows the middle arch open. The map differs there on purpose, by W-08 and the remarks.
+
+## Tool lines judged and not raised
+
+- Doors without a line: _47a is the trap door, plain floor (R-07); _47b, _47c, _47j and _47k are small fittings beside the real doors.
+- Drops without a line: feet and tops of the hall's rock wall and pillars, whose line runs a little beside them; the hall statue's platform, whose front is ledge-1; and the platform in the small room, whose edge the decorator drew.
+- stops.geojson has a drop at (1005,1104), half a yalm long with a height of -17.6 yalm. It lies at the foot of the hall's wall and I take it for a fault in the data.
 """)

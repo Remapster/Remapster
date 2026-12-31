@@ -117,6 +117,106 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #939",
+   "new_remarks": [
+    "cartographer:wall-blocks-in-halls",
+    "cartographer:root-outline",
+    "cartographer:lift-shaft-pit",
+    "decorator:old-root-shape-out",
+    "reviewer:root-outline",
+    "reviewer:lift-shaft-pit"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "71c56f861f72178db003710daf232b97365c38af",
+      "drawing.svg": "60aebe355726c0fee6629de3c4d38e30ac77a5e7",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f2c68c2210211e0c874ecc1550cb9cb06fa77674"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "H-6/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A small darker block in the tone of the northeast corridor"
+      }
+     ],
+     "remarks": {
+      "cartographer:lift-shaft-pit": "6d4a0dcd3ec1",
+      "cartographer:root-outline": "4314eaca37ff",
+      "cartographer:wall-blocks-in-halls": "75ccdb206f03",
+      "decorator:old-root-shape-out": "a182b0984a11",
+      "reviewer:lift-shaft-pit": "f43f7ca3ac91",
+      "reviewer:root-outline": "b77d6fa15e00"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:wall-blocks-in-halls",
+     "cartographer:root-outline",
+     "cartographer:lift-shaft-pit",
+     "decorator:old-root-shape-out",
+     "reviewer:root-outline",
+     "reviewer:lift-shaft-pit"
+    ],
+    "remarks": {
+     "cartographer:wall-blocks-in-halls": "75ccdb206f03",
+     "cartographer:root-outline": "4314eaca37ff",
+     "cartographer:lift-shaft-pit": "6d4a0dcd3ec1",
+     "decorator:old-root-shape-out": "a182b0984a11",
+     "reviewer:root-outline": "b77d6fa15e00",
+     "reviewer:lift-shaft-pit": "f43f7ca3ac91"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "377f4e065338d8771db1808094531c3563df77c1",
+      "frame.json": "71f6adb9e7b201900c408cb21d6b9fb88ce63759",
+      "walkable.geojson": "9abd709b5dac121a350074b3f15b3ee38b18e786"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "1e0ce6587ad4b7651131374c80e7f05908dd00e3",
+      "edges.geojson": "2d52e66436f042ddc76648b07ec3832b3db2d80e",
+      "features.geojson": "377f4e065338d8771db1808094531c3563df77c1",
+      "frame.json": "71f6adb9e7b201900c408cb21d6b9fb88ce63759",
+      "trim.json": "721dde382fc463e8943454b08c016ada8c0f2aa2",
+      "walkable.geojson": "9abd709b5dac121a350074b3f15b3ee38b18e786"
+     },
+     "decorator": {
+      "decorator.feedback.json": "522628e0aa3c7c7f547f6d62ac66a85c5b09046b",
+      "drawing.svg": "60aebe355726c0fee6629de3c4d38e30ac77a5e7",
+      "edges.geojson": "2d52e66436f042ddc76648b07ec3832b3db2d80e",
+      "features.geojson": "377f4e065338d8771db1808094531c3563df77c1",
+      "frame.json": "71f6adb9e7b201900c408cb21d6b9fb88ce63759",
+      "trim.json": "721dde382fc463e8943454b08c016ada8c0f2aa2",
+      "walkable.geojson": "9abd709b5dac121a350074b3f15b3ee38b18e786"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -149,6 +249,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #939; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

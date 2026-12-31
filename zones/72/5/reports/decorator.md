@@ -1,25 +1,28 @@
-# Decorator's report, 72/5, round r1
+# Decorator's report, 72/5, round r0
 
-## Findings
+## Remarks
 
-- **F002**, fixed: one one-way arrow at the drop in each of the three halls. Each is set 14 px back into the hall, so that its head stays inside the shallow court.
-- **F003**, fixed: the six platforms have the paper colour. Their discs are kept.
+- **no-drop-halls**: done. The three red arrows were already gone from `decor.svg` when this run began. None is drawn anywhere on the map, and the ledge lines are untouched. The old handoff entry on the arrows is taken out.
+- **platform-stencil**: done. The six platforms are the stencil `teleporter-aht-urhgan`, upright, set at 20 px in place of 24, on the six middles given. The twelve old shapes are out. The east one moved 1 px, to x 1349.
 
-There were no remarks.
+There were no open findings.
 
-## Drawn
+## Also changed
 
-- **Stairs**: seven flights of 4 yalms, five lines each, in the corridors at (896, 896), (896, 1280), (960, 1024), (960, 1152), (1152, 960), (1152, 1216) and (1152, 1088).
-- **Platforms**: six square ones with a disc, in five chambers and in the bay of the east hall. They have the paper colour.
-- **Pillar bases**: two round and two three-sided ones in the chambers, four round ones in the east hall, in the paper colour.
-- **Name**: Nyzul Isle, the only name the game map prints besides the title, where it is printed.
-- No water: the discs are not water, and the sea floor beyond the windows is not on the game map. The map has no exits.
+- **Aht Urhgan Whitegate**: a new small, pale name at the platform of the east hall. Rule N-02 (2026-12-30) asks for the zone's name at a teleport to another zone. Its leader goes round the end of the ledge and crosses only the hall's south wall. The four teleporters inside the zone get no name.
 
-The platforms and pillar bases are not on the game map. They help to tell the like chambers apart. Small pillars and floor patterns are left out.
+## Kept
+
+- Seven flights of stairs, eight pillar bases in the paper colour, and the name Nyzul Isle where the game map prints it.
+- No water and no exits on this map.
+
+## Checked
+
+The preview of the whole map beside the game map, and the platforms, the north chambers and the east hall close up over the texture. `decor-check`, `labels` and `leaders` report nothing.
 
 ## Unsure
 
+- The brief puts the Runic Portal at two spots set by hand, one on each side of the east platform. I take both for that platform.
+- The third entry to Aht Urhgan Whitegate, at (1180, 1105), is an assault marker. It has no name.
 - Nyzul Isle stands under the title on the game map. If mapgen's title takes it in, the label should go.
-- Whether people can step off the ledges in the three great halls is still open (F001). If not, the arrows go.
-- The other maps of the zone cannot be seen from here. If their platforms have no disc, the discs should go here too.
-- The two spots in the east hall handed on as probable lifts, (1322, 1066) and (1322, 1110), show level floor and candle stands. They have no shape and no label.
+- The spots (1322, 1066) and (1322, 1110), handed on as probable lifts, show level floor in the 3D view of the last run. They have no shape and no label.

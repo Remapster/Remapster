@@ -49,6 +49,56 @@
     "K-10": "gate in two pieces, way open between them and fading, like the one in K-6"
    },
    "summary": "The map is true to the data and the game map: all ways run through, the halls, landings, basins and the three gates are there, and every wall joins. One blemish is left: the short strips of waterway beside each way where it goes through the wall between two basins are not drawn. Nobody walks there."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T06:44Z",
+   "reviewed": {
+    "decor.svg": "8ef6892f5e658145351590f0cef0fd4b86c66c78",
+    "drawing.svg": "458ae73d2b829ecf199b89147879436b3b45900a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c3d482378b8b863053ce7722843b78833027898f"
+   },
+   "coverage": {
+    "E-6": "outer wall and way at its corner clean; the basin runs on beside the way into E-7 at (704,832) through a clear strip",
+    "F-6": "crossing at (768,768) has its strip north and south, both water; way unbroken; hall corner pocket right",
+    "E-7": "square landing with its way, basin closed all round, strip at (704,832) west side open to the basin above",
+    "F-7": "landing, its basin and the basin west of the G-6 hall clean; east strip at (704,832) open",
+    "G-6": "hall and its two north ways clean, corner pockets as in the data, basin filled to the lines",
+    "H-6": "F001 spot: outer walls turn at y 752 and y 784 and join across, water runs through both strips at (1024,768); way unbroken",
+    "G-7": "south half of the hall and both ways south are open; paper between the basins at the foot is right",
+    "H-7": "way south-east of the hall clean, basins either side of the dividing wall closed",
+    "I-6": "hall with its four openings, ways and corner pockets clean, all as on the game map",
+    "J-6": "crossing at (1280,768) has both strips; way runs open to the gate at the passage to 259/11",
+    "I-7": "south openings of the hall and the way south clean; basin closed at its foot",
+    "J-7": "way round the hall corner and basin edge clean, nothing beyond it in the data",
+    "K-6": "gate in two pieces with the way open between them, short dashed way on fades out as it should; door _77b is this passage, so no line across is right",
+    "E-8": "west and north edge of the basin closed, plain water, no way here",
+    "F-8": "hall with the two north openings right, strip at (832,960) open on its west side",
+    "E-9": "south-west corner of the basin closed, clean",
+    "F-9": "south openings and hall edge clean, strip at (832,1216) open on its west side",
+    "G-8": "strips at (832,960) and (960,960) open on both sides, both ways south unbroken through the doors _p7d and _p7e",
+    "H-8": "hall clean; the 1.2 yalm wooden platforms have no line, right by W-05 as the game map draws none; the 3 yalm drops listed are racks",
+    "G-9": "way east of the hall and the two basins beside the dividing wall clean",
+    "H-9": "south edge of the hall and way at its corner clean; basin closed, strip at (1088,1216) starts right",
+    "I-8": "west half of the octagonal landing clean; strips at (1216,960) and (1216,1088) open on the west side",
+    "J-8": "east half of the landing clean, both east strips open to the basins",
+    "I-9": "way at the hall corner and the narrow basin west of the long way clean",
+    "J-9": "long way south with its narrow basin clean, open strip at each end",
+    "F-10": "way turns east with its basin round the outside, clean; west strip at (832,1216) joins the basins",
+    "G-10": "crossing at (896,1280) has both strips; landing steps clean; west strip at (960,1344) open",
+    "G-11": "west gate piece meets the end wall, way stays open and fades out past the passage to 259/3",
+    "H-10": "crossing at (1024,1280) has both strips; east half of the landing and the way east clean; east strip at (960,1344) open",
+    "I-10": "basin corner by the way and the west side of the square landing clean, strips at (1088,1216) and (1216,1216) open",
+    "H-11": "east gate piece meets the end wall, way open, fades out past the passage",
+    "J-10": "crossing at (1280,1280) has both strips; landing clean, its 1.1 yalm platforms need no line by W-05",
+    "K-10": "gate in two pieces, way open to 259/4 and fading out, same as in K-6"
+   },
+   "remarks": {
+    "cartographer:channels-run-on-beside-the-ways": "followed"
+   },
+   "summary": "The map is true to the data and the game map: every way runs through, and the halls, landings, basins and three gates are there. The strips of waterway beside the way are now drawn at all 15 crossings between two basins, with water in them. Nothing is left to raise."
   }
  ],
  "findings": [
@@ -70,7 +120,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The strips of waterway beside the way between two basins are left out",
@@ -82,6 +132,55 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "At (1024,768) the outer walls now turn at y 752 and y 784 and join across the gap, so a strip of waterway links the basins on both sides of the way. I measured the other 14 crossings in the texture: all have the same strip, 7 px deep and 16 px long on both sides, and all are drawn the same way. The one named at about (760,768) has its middle at (768,768). The 4 px notch in the middle stays out. The ways are unchanged. The handoff channel-strips tells the decorator to take the water through.",
+     "changed": [
+      "wall-t7b25a",
+      "wall-5",
+      "wall-t237af",
+      "wall-6",
+      "wall-7",
+      "wall-8",
+      "wall-t95642",
+      "wall-9",
+      "wall-t6f542",
+      "wall-10",
+      "wall-11",
+      "wall-12",
+      "wall-t285fe",
+      "wall-13",
+      "wall-14",
+      "wall-t8ec80",
+      "wall-15",
+      "wall-tf11f7",
+      "wall-16",
+      "wall-17",
+      "wall-t0ddfa",
+      "wall-18",
+      "wall-19",
+      "wall-20",
+      "wall-21",
+      "wall-22",
+      "wall-t44ffa",
+      "wall-teef92",
+      "wall-t96363",
+      "wall-23",
+      "wall-t1790a",
+      "wall-24",
+      "wall-25"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At (1024,768) the outer walls turn at y 752 and y 784 and join across, and the water runs through both strips. The other 14 crossings are drawn the same way, and the ways are unchanged."
     }
    ]
   }

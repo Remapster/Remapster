@@ -1,6 +1,20 @@
 # Map 159/2, round r0, cartographer
 
-No remarks and no findings were given.
+A run for a regeneration ticket. Only the garden (G-8) changed in the drawing; all else is as it was.
+
+## Remarks and findings
+- garden-pond-outline: done, with the points it gives. wall-t61e1f is the outer wall, floor-16 has the new shore.
+- garden-bank-ledge: done. ledge-24 (north) and ledge-25 (south) end at x 928; the slope between them has no line.
+- F005: fixed by the same change.
+- New rule E-09: the passage to 159/1 (K-11) is a one-way drop. Its edge lies at about x 1430, past the end of this map, so nothing changes in the drawing. The red arrow is the decorator's; the handoff one-way-to-map-1 says where.
+
+## Unsure in this run
+- Between the two garden slopes the ground has an upright step at x 940, y 1010 to 1038, up to 1.3 yalms high. W-05 would give it a line, but garden-bank-ledge asks for none there. Left out, and asked in the handoff garden-middle-step.
+- The texture has the pond's outer wall step in at about x 921, the remark says x 916. Drawn at 916, where the bank ends.
+- The height of the drop towards 159/1 is judged by eye from the 3D view.
+- The remark says that 159/3 has the same ledge. That map is not in this folder, so it was not compared.
+
+# From the first run (2026-12-27), still so
 
 ## Drawn
 - All walls from the traced lines, straightened and joined; pillars, columns and rubble left out.

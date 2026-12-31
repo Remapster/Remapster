@@ -61,12 +61,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e149e6139339daa7c1363fad7c9c8034362787e7",
+    "drawing.svg": "c4e7e72cdd83d1817bcfd69c504ab9516e5795af",
+    "edges.geojson": "fcd405ccc98598d109d42d77955a7f8145e4b21d",
+    "features.geojson": "af5c67feb4fd9baf11fef81860f0edd409b7de0a",
+    "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+    "trim.json": "3e1d6b064193e832f3bb0b0e4122baa672350805",
+    "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "elevator-added",
-   "text": "The game map draws the shaft as an empty circle and names nothing in it. Elevator is added on purpose (E-10): it marks lift @091 down to map 9/0. The word does not fit in the shaft, nor in the squares between the corridors (88 px wide, 86 px free), so it stands outside the north-east corner. Its leader has to cross the rings of the shaft and the corridor, more than N-11 allows; no way out of the shaft crosses fewer and leaves room for the word.",
    "applies_to": {
     "box": [
      1003,
@@ -75,6 +92,8 @@
      1045
     ]
    },
+   "id": "elevator-added",
+   "text": "The game map draws the shaft as an empty circle and names nothing in it. Elevator is added on purpose (E-10): it marks lift @091 down to map 9/0. The word does not fit in the shaft, nor in the squares between the corridors (88 px wide, 86 px free), so it stands outside the north-east corner. Its leader has to cross the rings of the shaft and the corridor, more than N-11 allows; no way out of the shaft crosses fewer and leaves room for the word.",
    "for": [
     "reviewer"
    ],
@@ -83,8 +102,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-label-row",
-   "text": "The game map prints the two lines of the exit name across the grid line at y 704. The label sits just above that line, with the same left edge (N-05).",
    "applies_to": {
     "box": [
      1354,
@@ -93,6 +110,8 @@
      704
     ]
    },
+   "id": "exit-label-row",
+   "text": "The game map prints the two lines of the exit name across the grid line at y 704. The label sits just above that line, with the same left edge (N-05).",
    "for": [
     "reviewer"
    ],
@@ -101,8 +120,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-left-out",
-   "text": "The stairs of the shaft are drawn only where they show from above. Between the pieces they run under the balconies at 0, so the ring has plain floor there. In the entrance corridor the flight goes on north of y 806, where the way past the exit fades out; no lines are drawn in the fade.",
    "applies_to": {
     "box": [
      964,
@@ -111,12 +128,32 @@
      1084
     ]
    },
+   "id": "stairs-left-out",
+   "text": "The stairs of the shaft are drawn only where they show from above. Between the pieces they run under the balconies at 0, so the ring has plain floor there. In the entrance corridor the flight goes on north of y 806, where the way past the exit fades out; no lines are drawn in the fade.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     830,
+     834,
+     1218,
+     1214
+    ]
+   },
+   "id": "one-way-doorways-drawn",
+   "text": "The 13 red bars and small red arrows are asked for by decorator:one-way-doorways, with exact sizes and places. In the rooms round (928, 992) and (1120, 1056) the tail of the arrow crosses the dashed outline of the lower room, which fades there (E-09). That outline runs 4 px inside the wall, so the arrow cannot avoid it. The doorways without a bar are open both ways.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -186,6 +223,24 @@
    "outputs": {
     "decor.svg": "db39463e47b1220875ef6b44f30e14a1fb86206c",
     "labels.json": "2ee5a607cbef2ba367aed02069cc10104fc5ae18"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e149e6139339daa7c1363fad7c9c8034362787e7",
+    "drawing.svg": "c4e7e72cdd83d1817bcfd69c504ab9516e5795af",
+    "edges.geojson": "fcd405ccc98598d109d42d77955a7f8145e4b21d",
+    "features.geojson": "af5c67feb4fd9baf11fef81860f0edd409b7de0a",
+    "frame.json": "2b2445246bc83d0100850859a5249edd123af5f9",
+    "trim.json": "3e1d6b064193e832f3bb0b0e4122baa672350805",
+    "walkable.geojson": "70921e3efcfa3f79671455f7d4e87c276b67ce3c"
+   },
+   "outputs": {
+    "decor.svg": "a35db6960e1ff6e66b9f8676733f1260caf9b736",
+    "labels.json": "83f04e115e1bb4037014bbc7cab0d20de15ea57e"
    }
   }
  ]

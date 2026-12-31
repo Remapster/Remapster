@@ -80,6 +80,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e465abff9aa9237c7a7d35303a03507987385492",
+    "drawing.svg": "159c9188f8b2d175abc5b9045323936cf2212b38",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -111,13 +130,13 @@
     ]
    },
    "id": "one-way-size",
-   "text": "The nine one-way arrows at drops are 0.4 to 0.75 of the stencil's size, about 20 to 38 px long, and so fit the narrow tunnels. At the junctions with a slanted ledge the arrow points along the tunnel, not square to the ledge, so that it stays on the way.",
+   "text": "The nine one-way arrows at drops are 0.4 to 0.75 of the stencil's size, and so fit the narrow tunnels. The six at slanted ledges (C-4, E-9, two at G-9, I-10, K-11) have 0.55 and cross the middle of the ledge about square, as the remark arrows-clear-of-ledge asks. They are turned up to 9 degrees off square, so that the head keeps clear of the ledge and of the walls.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -192,8 +211,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-arrow-g8-h7",
-   "text": "The arrows drop.g8 and drop.h8 are out, as the remark no-tunnel-arrows asks. The height map and the drop list may still show a step at these two places; people walk both ways there, so no arrow belongs there.",
    "applies_to": {
     "box": [
      853,
@@ -202,6 +219,8 @@
      1008
     ]
    },
+   "id": "no-arrow-g8-h7",
+   "text": "The arrows drop.g8 and drop.h8 are out, as the remark no-tunnel-arrows asks. The height map and the drop list may still show a step at these two places; people walk both ways there, so no arrow belongs there.",
    "for": [
     "reviewer"
    ],
@@ -210,22 +229,22 @@
    "at": "2026-12-30"
   },
   {
-   "id": "arrival-b4",
-   "text": "The exit z1t8 at B-4 has no brown arrow on purpose. The data marks it as a place where people only arrive, so by E-09 a small red arrow, arrive.b4, points into the map at its mouth. It crosses no ledge. The name Bhaflau Thickets moved 76 px nearer to the end of the way. Nobody has tried this exit in the game for us; if people can leave there, the brown arrow has to come back.",
+   "id": "exit-b4-two-way",
    "applies_to": {
     "box": [
      100,
-     335,
+     255,
      410,
      480
     ]
    },
+   "text": "The exit z1t8 at B-4 has a brown arrow, as the remark b4-exit-arrow-back asks: people leave there. The brief still marks it as a place where people only arrive; the remark goes before that.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -314,6 +333,24 @@
    "outputs": {
     "decor.svg": "66d8aeb23f1b185f29224721273217b2bc3254b0",
     "labels.json": "87c3b56ca696067a10a37faaed8d587ada409470"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e465abff9aa9237c7a7d35303a03507987385492",
+    "drawing.svg": "159c9188f8b2d175abc5b9045323936cf2212b38",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   },
+   "outputs": {
+    "decor.svg": "f5595ebaad574d8d110917a0bee0026ec455db1d",
+    "labels.json": "72bb84d9d76792e31f5796b339a91f08b7fb3207"
    }
   }
  ]

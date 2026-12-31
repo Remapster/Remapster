@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "967c8cfb7e95941f09ffee497f57d43e99951959",
+    "drawing.svg": "0a7682c77f24691210a910643aabc191a53e79bf",
+    "edges.geojson": "6b429bb516b7370b4d6643e59e980a54cbcd64e6",
+    "features.geojson": "9eaa04eed473bff88eb40d32e3f362f22953f189",
+    "frame.json": "d33c8fa928d21b2619cae51a07366f93ba5c2f00",
+    "trim.json": "87e5c49679bbd951290fa86beef0eb8dc0793d4f",
+    "walkable.geojson": "c112cfa9b376864d200dd2d2525ae6c63a5775a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "decor-nearly-empty",
-   "text": "The game map prints no names here but the title, and draws no landmarks, water or gold buildings. The map has no exits to other zones. So labels.json is empty and the only decor is one arrow and the tree root in the south-east chamber of the ring.",
    "applies_to": {
     "box": [
      704,
@@ -52,16 +69,16 @@
      1211
     ]
    },
+   "id": "decor-nearly-empty",
+   "text": "The game map prints no names here but the title, and draws no landmarks, water or gold buildings. The map has no exits to other zones. So labels.json is empty and the only decor is one arrow in the big hall.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "ramps-not-stairs",
-   "text": "The sloping corridors are smooth ramps: along their middles the height map has no steps from tread to tread, and neither the texture nor the two corridors looked at in 3D show treads. No stair lines are drawn.",
    "applies_to": {
     "box": [
      723,
@@ -70,6 +87,8 @@
      1157
     ]
    },
+   "id": "ramps-not-stairs",
+   "text": "The sloping corridors are smooth ramps: along their middles the height map has no steps from tread to tread, and neither the texture nor the two corridors looked at in 3D show treads. No stair lines are drawn.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hall-one-way",
-   "text": "One one-way arrow (E-09) stands for the whole ledge, on its west side; the north side is the same drop (183.2 to 180.1 yalm). It is the small stencil, 65 %: the full one is 112 px long and its head would come close to the south-east door. That the drop can be used, and cannot be climbed, is read from the heights and the cartographer's note, not tried in the game.",
    "applies_to": {
     "box": [
      828,
@@ -88,30 +105,32 @@
      1030
     ]
    },
+   "id": "hall-one-way",
+   "text": "One one-way arrow (E-09) stands for the whole ledge, on its west side; the north side is the same drop (183.2 to 180.1 yalm). It is the small stencil, 65 %: the full one is 112 px long and its head would come close to the south-east door. That the drop can be used, and cannot be climbed, is read from the heights and the cartographer's note, not tried in the game. The newer part of E-09 (no arrow where stairs or a ramp in the same hall lead back up, as on 275/5) does not apply: stops.geojson has a drop along both sides of the ledge with no way back, the height map shows no stairs or ramp up in this hall, and the way back up runs outside it, round by the south chamber.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "root-shape",
-   "text": "The root (roots, F002) is drawn from this map's own data. The game map does not show it. Whether its shape matches the root on 275/2 and 275/8 (Z-01) cannot be checked from this sandbox.",
+   "id": "root-is-the-cartographers",
    "applies_to": {
     "box": [
-     1234,
-     1078,
-     1255,
-     1100
+     1230,
+     1076,
+     1258,
+     1104
     ]
    },
+   "text": "The decorator's root shape (roots, from F002) is taken out, as old-root-shape-out asks, and nothing stands in its place, also no great-root stencil. The root is now wall-15 in the drawing, a closed outline with bare paper inside. The missing decor shape is meant and does not reopen F002.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -146,6 +165,24 @@
    },
    "outputs": {
     "decor.svg": "9629d82736e182e55f81b72098f01ddb525b0262",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "967c8cfb7e95941f09ffee497f57d43e99951959",
+    "drawing.svg": "0a7682c77f24691210a910643aabc191a53e79bf",
+    "edges.geojson": "6b429bb516b7370b4d6643e59e980a54cbcd64e6",
+    "features.geojson": "9eaa04eed473bff88eb40d32e3f362f22953f189",
+    "frame.json": "d33c8fa928d21b2619cae51a07366f93ba5c2f00",
+    "trim.json": "87e5c49679bbd951290fa86beef0eb8dc0793d4f",
+    "walkable.geojson": "c112cfa9b376864d200dd2d2525ae6c63a5775a5"
+   },
+   "outputs": {
+    "decor.svg": "10e457685eb32442b343c48b0145cad68579b1c0",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

@@ -1,44 +1,36 @@
 import json
-D,R=['decorator'],['decorator','reviewer']
-def e(id,f,text,box,**k): return dict(id=id,**{'for':f},text=text,applies_to={'box':box},**k)
-h=[
-e('island-northwest',R,'A separate island: people get here by a memory stream, not on foot. No way in is missing.',[549,484,890,760],meant=True),
-e('island-west',R,'A separate island: people get here by a memory stream, not on foot. No way in is missing.',[456,741,992,1146],meant=True),
-e('island-southwest',R,'A separate island: people get here by a memory stream, not on foot. No way in is missing.',[480,1061,1178,1628],meant=True),
-e('island-southeast',R,'A separate island: people get here by a memory stream, not on foot. No way in is missing. The brief calls it floor behind a door; it is drawn as floor with walls, as the surveyor advises.',[1124,997,1632,1563],meant=True),
-e('open-air-pits',R,'Six closed gaps inside the islands are open air with no walked floor below, so they are marked as pits (W-12): two on the north island, one on the west, two on the southwest, one on the southeast. The large one, about 215 px wide, is the same open air as that round the islands, which stays paper. If the brown is too heavy there, take data-pit off wall-t6bf9d only.',[846,1241,1063,1458]),
-e('narrow-necks',['reviewer'],'At the necks near 930,545, 1058,1312 and 1248,1375 the lines are moved about 2 px outward on purpose, so that a way 8 to 10 px wide stays visibly open between them.',[910,525,1270,1400]),
-e('ruin',R,'Only the walls that stand on the floor and stop people are drawn. The other long strips in the height map are beams on pillars that people walk under; the pillars and the wall pieces under about 12 yalms are left out (W-08). The gap at 618,918 is a doorway the walkable floor runs through, though the 3D view shows a door leaf there and the brief lists no door.',[600,870,780,965]),
-e('gates',R,'Doors _0k0, _0kc and _0kd: two short walls with the opening of the door between them. The round ends behind them are floor, not rooms, as the game keeps no room there. The device in the middle of each stands on the floor and has no line.',[1430,712,1530,760]),
-e('gates-southwest',D,'The same kind of gate and round end as at 1440,736.',[519,1288,618,1336]),
-e('gates-southeast',D,'The same kind of gate and round end as at 1440,736.',[1492,1352,1594,1400]),
-e('spire-landmark',D,'The Spire of Mea stands south of this way, its middle near 1184,896; the game map has a dark spot for it. The way south from y 736 is in context and ends at y 800, in front of the tower. The land round the tower is not drawn, as nobody walks there. The exit label starts on top of the place of the tower and will need another spot.',[1048,800,1320,1040]),
-e('grass-and-bones',D,'No line stands round the grass patches: they are flat or gentle mounds. Large rib bones stand at about 806,1405, 550,1490 and 1487,1267; real trees grow on the grass.',[528,1160,1587,1560]),
-]
-json.dump(h,open('out/handoff.json','w'),indent=1)
-open('out/report.md','w').write('''# Report: Promyvion - Mea, 20/0, round r0
+p='out/handoff.json'; h=json.load(open(p)); d={e['id']:e for e in h}
+d['open-air-pits']['text']="Six closed gaps inside the islands are open air with no walked floor below, so they are marked as pits: two on the north island, one on the west, two on the southwest, one on the southeast. W-12 names Promyvion as dark in the game, so they are brown, the large one of about 215 px too."
+d['ruin']['text']="Only the walls that stand on the floor and stop people are drawn. The other long strips in the height map are beams on pillars that people walk under; the pillars and the wall pieces under about 12 yalms are left out (W-08). wall-8 runs through from 618,877 to 618,954 without an opening: the remark close-shut-ruin-door asks for it, as a door stands shut there. wall-9 is now part of it. The walkable floor runs on under the door."
+d['spire-landmark'].update({'for':['decorator','reviewer'],'applies_to':{'box':[1055,725,1315,1045]},'text':"The Spire of Mea stands on this ground, its middle near 1184,896; the game map has a dark spot for it. The way from y 736 and the ground round the tower are ordinary floor of the North Island with one closed outline in full strength, by the remark spire-ground-plain-floor, though the data has no walkable floor there. Nothing is in context and nothing fades. The tower is the decorator's. The exit label and its arrow start on top of the tower's place: the label needs another spot, and the dungeon page wants no arrow here."})
+h.insert(h.index(d['gates'])+1,{'id':'gate-spire','for':['decorator','reviewer'],'applies_to':{'box':[1160,726,1208,746]},'text':"Two short built walls, wall-15 and wall-16, with about 10 px open between them, by the remark spire-gate-side-walls. The exit z0k0 lies in this opening."})
+h.append({'id':'small-gaps','for':['reviewer'],'applies_to':{'box':[1346,680,1364,695]},'text':"The small gap beside the pit wall-tba28e stays plain floor on purpose, and so does its twin at 1222,1132 to 1232,1140 beside wall-tecaa6. W-12 says so since 2026-12-30 (Akaden, Promyvion - Vahzl): a small gap that one can look through but nobody can fall into. See the answer to F001."})
+json.dump(h,open(p,'w'),indent=2)
+json.dump([{'id':'F001','reply':'refused','changed':[],'text':"Left as plain floor at both places. W-12 has a newer line from an editor (Akaden, 2026-12-30, Promyvion - Vahzl): \"A small gap that one can look through but nobody can fall into stays plain floor\", and the sheet shows this case, a pit with a small gap beside it, with the small one drawn as wrong. The finding is from 2026-12-27, before that line. The gap is there, as you say: the hole in the walkable floor is about 10 by 7 px, but the open part in the texture is only about 6 by 3 px, some 4 by 2 yalms. That nobody falls in is my reading from its size and from the likeness to Vahzl; the data does not prove it, and no unseen wall is listed there. If you know that people can fall in, send it back and I draw both."}],open('out/replies.json','w'),indent=1)
+open('out/report.md','w').write("""# Report: Promyvion - Mea, 20/0, round r0
 
-There was no feedback and there were no findings.
+A run for a regeneration ticket: three new remarks and one open finding. The rest of the drawing is as it was.
 
-## Drawn
+## Remarks
 
-- Five islands on level 0, natural ground with natural walls, from the traced lines, made simpler. The land at -20 and -40 yalms is left out.
-- Six closed gaps inside the islands, marked as pits (W-12).
-- The gates at doors _0k0, _0kc and _0kd, each open as wide as its door. The round ends behind them are floor, not rooms.
-- The way to the Spire of Mea: open at y 736, its floor going on in `context` to y 800.
-- The walls of the ruin on the west island that stop people.
+- **spire-ground-plain-floor**: done. floor-3, the way that faded out, is gone. floor-2 and the outline wall-tc3e02 run on through all the points of the remark, so the North Island has one closed outline round the way and the Spire.
+- **spire-gate-side-walls**: done. Two short built walls at y 736, wall-15 and wall-16, with 10 px between their ends.
+- **close-shut-ruin-door**: done. wall-8 now runs from 618,877 to 618,954; wall-9 went into it. The other walls of the ruin are untouched.
 
-## Moved or left out on purpose
+## Findings
+
+- **F001**: refused, for both places. W-12 says since 2026-12-30 that a small gap nobody can fall into stays plain floor, with Promyvion - Vahzl as its example. The finding is older than that line.
+
+## Moved or left out on purpose, as before
 
 - The traced loops round grass and paving: no drop there.
-- Beams on pillars, single pillars, tree trunks, bones and short wall pieces on the west and north islands. The drops report still lists them.
+- Beams on pillars, single pillars, tree trunks, bones and short wall pieces. The drops report still lists 32 of them.
 - The small square outlines round the devices in the three round ends.
 - Lines at three narrow necks are about 2 px further out, so that the way stays open to the eye.
 
 ## Unsure
 
-- **The pits.** The rule asks for the mark, but the large one on the southwest island is the same open air as that round the islands, which is paper. Brown may read as too heavy there.
+- **The small gaps of F001**: that nobody can fall in is read from their size, not proved by the data.
 - **The narrow tips** at about 843,403, 885,750, 978,826 and 460,1135 end in open air with no zone line in the data. They are closed.
-- **The doorway in the ruin** at 618,918: the walkable floor runs through, but the 3D view shows a door leaf. It is drawn open.
-- **The game map** shows only green stains and no outline, so the shapes come from the data alone.
-''')
+- **The game map** shows only green stains and no outline, so the shapes come from the data, and round the Spire from the remark, which fits the texture.
+""")

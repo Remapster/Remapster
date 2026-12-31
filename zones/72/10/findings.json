@@ -44,6 +44,31 @@
     "I-9": "Unchanged: only paper; the arrow's empty box reaches in, but no ink or border does."
    },
    "summary": "The map is clean and reads at once. The one-way arrow in the hall now has the stencil's own size and crosses the ledge clear of every line. Only its light border is a blemish: it pales the wall and the pillar beside the head."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T09:22Z",
+   "reviewed": {
+    "decor.svg": "56c0748f4ff6584c734d4ac8add37f29a41c1c5a",
+    "drawing.svg": "bbb1e9fa3241623c94465944ae45a22a32aa1d2c",
+    "labels.json": "d601a9f01cfaa34cdaf9ff99fff06791a33bfcba",
+    "map.svg": "a5d411fb0881da60a6c09806145c7cb95011257e"
+   },
+   "coverage": {
+    "G-7": "The way to Caedarva Mire is open and fades out below its arrow; the doorway walls wall-1 and wall-2 and the corridor's corner join cleanly.",
+    "H-7": "Corridor, five faint stair lines and the doorway at wall-5 are clean; the corner to the south is closed.",
+    "G-8": "South side of the corridor with the doorway at wall-4; joined, nothing else here.",
+    "H-8": "teleporter-l and teleporter-j stand upright at (982,1066) and (1066,1066), 20 px, clear of the walls. The doorway at door _202 is open at its true width between wall-7 and wall-8, so the flag of the doors check is none. ledge-te43c2 is whole and in full colour, with no arrow. The 1 yalm drops the drops check lists here are the platforms' own steps, which people walk up.",
+    "G-9": "Bare paper; nothing in the data or on the game map here.",
+    "H-9": "teleporter-south stands at (1024,1093) on the round tongue, clear of the ledge. The low part of the hall is out of reach since nobody can drop there, but the game map colours it as floor like the rest of the hall: only one of the two conditions of F-03 holds, so an editor decides on paler lines. It is flat floor inside the hall, no raised ground, so its floor stays. The 1 yalm drops at the south wall are the sills of the arches, at the drawn wall.",
+    "I-9": "Only the tip of the hall's south-east corner reaches the edge of this cell; wall-9 and wall-t95597 meet there. The rest is bare paper, as on the game map."
+   },
+   "remarks": {
+    "decorator:no-drop-low-hall": "followed",
+    "decorator:platform-stencil": "followed"
+   },
+   "summary": "The map is clean and reads at once: from Caedarva Mire down the corridor and its stairs to the hall with its three teleporter platforms. The red arrow is gone, the ledge is whole, and the platforms have their stencil as asked. No findings; whether the low part of the hall gets paler lines is a question for an editor (F-03)."
   }
  ],
  "findings": [
@@ -135,6 +160,13 @@
      "at": "2026-12-27T20:14Z",
      "text": "The red arrow is taken out, since the game lets nobody drop here (tried on 2026-12-27). With it goes its light border, and the ledge has its full colour.",
      "status": "fixed"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The red arrow is gone with its light border; ledge-te43c2, wall-t95597 and the pillar wall-ta004d have their full colour."
     }
    ]
   }

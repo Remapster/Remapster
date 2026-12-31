@@ -1,41 +1,37 @@
 import json
-def e(i,f,b,t,**k): return dict(id=i,**{'for':f},text=t,applies_to={'box':b},**k)
-D='decorator';R='reviewer'
-h=[
-e('ledge-north',[D,R],[1240,748,1270,788],'A drop of 2 yalms across the northern corridor, east side high. People can only jump down, westward. The game map ends the corridor here; the way beyond, stairs and cave to Den of Rancor, is added. A one-way arrow pointing west fits here.',meant=True),
-e('ledge-south-west',[D,R],[782,1132,800,1172],'A drop of 2 yalms across the south-western corridor, west side high. People can only jump down, eastward. The game map ends the corridor here; the way beyond to Den of Rancor is added. A one-way arrow pointing east fits here.',meant=True),
-e('ledge-altar',[D,R],[610,838,670,862],'Behind the altar the way from the Sacrificial Chamber ends 3 yalms above the floor: people drop in southward and cannot climb back. The line across at y 845 is that drop, not a closed wall. The short line at y 854 is the back edge of the altar platform (1.7 yalms), with steps at both its ends.',meant=True),
-e('exits-cut-off',[R],[586,1256,664,1336],'svgq reach calls z4fe, z4fc and z4fi not reachable because of the three one-way drops (ledge-1, ledge-t4a581, ledge-tf9b12). That is so in the game.',meant=True),
-e('two-ways-west',[D,R],[1088,1262,1200,1298],'Two ways lie exactly over each other: the lower corridor into the hall (floor 0) and the upper passage from the gallery to map 159/4 (9 yalms). Their side walls coincide, so nothing is dashed. The upper one is on floor-L1 up to its cut at x 1088, and no context floor is drawn there because it would cover the lower corridor. The passage to 159/4 needs its own mark or label here. The jambs drawn at x 1144 are those of the upper door _mf9; those of the lower door _mf1 (x 1155) lie hidden under it and are left out as crumbs.',meant=True),
-e('gallery',[D,R],[1164,1210,1301,1350],'Two galleries at 8.5 yalms, each with two curved stairs down to the hall floor. The game map does not show them. The stairs are open at their feet and run from there to about y 1255 and y 1305. The dashed line at x 1299 to 1301 is the lower hall wall under the eastern gallery: the hall floor has no way out there.'),
-e('garden-pond-floor',[D,R],[838,977,924,1071],'The garden floor has a gap for the pond (water at -2). The pond fills all between the island and the wall; the shore line is the decorator\'s. The game map shows plain ground.'),
-e('stairs-seen',[D],[600,620,1430,1300],'Stairs, left as plain floor: north exit (1139-1165, y 648-690); northern corridor (x 1040-1075 and the bend down to y 819); (x 1302-1326) and (x 1357-1421 round the bend to y 819), then (1395-1421, y 845-909); long hall east (x 1229-1293, y 874-909); altar room (627-653, y 904-914 and y 938-948), beside the platform (614-628 and 652-666, y 854-863), and its way north (627-653, y 753-819); apse (597-608, y 1005-1012 and 1036-1043); south-western corridor (x 723-746) and (618-653, y 1229-1293).'),
-e('caves',[R],[584,712,662,784],'The four cave ends are natural ground and go on far past their zone lines. Only a short piece past each line is drawn, in context. All context here is marked as not covered: the whole map lies under a roof, and the game map draws its exit with solid sides.'),
-e('left-out',[R],[866,1212,952,1310],'Left out on purpose, all over the map: wall pillars and corner columns, rubble, free pillars of the hall, the altar, and the low kitchen counters.'),
-]
-json.dump(h,open('out/handoff.json','w'),indent=1)
-open('out/report.md','w').write('''# Map 159/2, round r0, cartographer
+from pathlib import Path
+p=Path('out/handoff.json'); h=json.loads(p.read_text())
+i=next(k for k,e in enumerate(h) if e['id']=='garden-pond-floor')
+h[i]={"id":"garden-pond-floor","for":["decorator","reviewer"],"applies_to":{"box":[832,968,932,1080]},
+"text":"Redrawn after garden-pond-outline and F005. The pond (water at -2) now fills all between the outer wall wall-t61e1f and the shore of the island, which is the edge of floor-16. pond-garden and pond-garden-edge must follow. Water, along the wall: (916,979) (916,973) (871,973) (843,1000) (837,1010) (837,1037) (843,1048) (871,1075) (916,1075) (916,1069); then along the bank (916,1056) (920,1051) (920,1049); then the shore: straight at y 1049 to (880,1049), round end through (858,1024) to (880,999), straight at y 999 to (920,999); then the bank (920,997) (916,992) back to (916,979). The shore line runs only along the island, from (920,999) round to (920,1049): along the bank the ledges ledge-24 and ledge-25 are the edge. The game map shows plain ground here."}
+h[i+1:i+1]=[
+{"id":"garden-bank-ledge","for":["decorator","reviewer"],"applies_to":{"box":[912,975,944,1073]},
+"text":"ledge-24 and ledge-25 are the edge of the garden's bank (about -0.2) over the pond and the island (-1.5), drawn as garden-bank-ledge asks. They end free at x 928 on purpose: from there people walk down the slopes between x 928 and 940. No red arrow here, as the slopes lead back up."},
+{"id":"garden-middle-step","for":["editor","reviewer"],"applies_to":{"box":[936,1008,944,1040]},
+"text":"Question: between the two garden slopes the height map has an upright step at x 940, from y 1010 to y 1038, up to 1.3 yalms high (-1.5 to -0.2). W-05 would give it a line; garden-bank-ledge says that all between y 998 and y 1050 stays without one, so none is drawn. Is that meant for this step too?"},
+{"id":"one-way-to-map-1","for":["decorator","reviewer"],"applies_to":{"box":[1344,1393,1386,1423]},
+"text":"The passage to 159/1 is a one-way drop (E-09, the reason of this run): the data marks that people only leave here. The 3D view of the zone shows stairs up from about x 1350, then a broken floor edge with rubble at about x 1430, about 2 yalms high by eye, down to the east. That edge lies past the end of this map, so no ledge is drawn here. This map needs the red one-way arrow at the end of the way, pointing east, at about (1364,1408), in the 26 px wide corridor. The two passages to 159/4 have no such mark in the data."}]
+p.write_text(json.dumps(h,indent=2,ensure_ascii=False)+'\n')
+Path('out/replies.json').write_text(json.dumps([{"id":"F005","reply":"fixed","text":"The outer wall now runs at y 973 and y 1075 along the pond, with straight slanted sides to (843,1000) and (843,1048), and steps in to y 979 and y 1069 at x 916, as garden-pond-outline asks (the texture has that step at about x 921). The shore has straight sides at y 999 and y 1049 and one smooth round end at x 858; the bump at (886,996) is gone. The bank's edge has its ledges after garden-bank-ledge. The decorator's pond-garden and pond-garden-edge must follow; the handoff garden-pond-floor gives the points.","changed":["wall-t61e1f","floor-16","ledge-24","ledge-25"]}],indent=2)+'\n')
+r=Path('out/report.md'); s=r.read_text()
+u=s.index('## Drawn')
+s='''# Map 159/2, round r0, cartographer
 
-No remarks and no findings were given.
+A run for a regeneration ticket. Only the garden (G-8) changed in the drawing; all else is as it was.
 
-## Drawn
-- All walls from the traced lines, straightened and joined; pillars, columns and rubble left out.
-- The eight cells and the inner chamber of the square corridor as rooms, open at their doors. Every other door is an opening of true width between jambs.
-- Added to the game map: garden, inner chamber doorway, the ways beyond the two rubble drops, the caves, the altar room's way north, the gallery, the passages to 159/1 and 159/4.
-- Ledges at the three one-way drops, the altar platform, the apse platform and the gallery's edges.
+## Remarks and findings
+- garden-pond-outline: done, with the points it gives. wall-t61e1f is the outer wall, floor-16 has the new shore.
+- garden-bank-ledge: done. ledge-24 (north) and ledge-25 (south) end at x 928; the slope between them has no line.
+- F005: fixed by the same change.
+- New rule E-09: the passage to 159/1 (K-11) is a one-way drop. Its edge lies at about x 1430, past the end of this map, so nothing changes in the drawing. The red arrow is the decorator's; the handoff one-way-to-map-1 says where.
 
-## Meant
-- Three exits (z4fc, z4fe, z4fi) are cut off by a drop people can only jump down. `svgq reach` names them.
-- The upper passage west of the hall lies exactly over the lower corridor. It is drawn as upper floor, with no floor past its cut.
-- The lower door _mf1 has no jambs, as they are hidden under the upper passage.
+## Unsure in this run
+- Between the two garden slopes the ground has an upright step at x 940, y 1010 to 1038, up to 1.3 yalms high. W-05 would give it a line, but garden-bank-ledge asks for none there. Left out, and asked in the handoff garden-middle-step.
+- The texture has the pond's outer wall step in at about x 921, the remark says x 916. Drawn at 916, where the bank ends.
+- The height of the drop towards 159/1 is judged by eye from the 3D view.
+- The remark says that 159/3 has the same ledge. That map is not in this folder, so it was not compared.
 
-## Unsure
-- Whether two ways one above the other west of the hall read clearly without a label.
-- Whether the cells should be rooms: the brief lists no rooms, but each lies behind its own door.
-- The dashed line of the lower hall wall across the eastern gallery passage could be taken for a closing.
-- The garden is laid floor all over, though moss grows on parts of it.
-- The small niche north of the kitchen (883-909, 1216-1229) is walkable in the data, but the game map does not show it.
-''')
-for i,b,l in(('exit-z4fc',[1360,900,1390,935],'ledge-t4a581'),('exit-z4fi',[590,735,625,760],'ledge-tf9b12')):
-    h.append(e(i,[R],b,f'svgq reach calls this exit not reachable because of the one-way drop {l}. That is so in the game.',meant=True))
-json.dump(h,open('out/handoff.json','w'),indent=1)
+# From the first run (2026-12-27), still so
+
+'''+s[u:]
+r.write_text(s)

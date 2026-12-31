@@ -38,12 +38,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fad93530fef39c1e821dba2677ab76009d75053c",
+    "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+    "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+    "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+    "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+    "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "yahse-three-names",
-   "text": "The game map prints Yahse Hunting Grounds once over three arrows. The three ways lie 220 to 290 px apart, more than the 160 px of E-05, so each has its own label.",
    "applies_to": {
     "box": [
      670,
@@ -52,6 +68,8 @@
      700
     ]
    },
+   "id": "yahse-three-names",
+   "text": "The game map prints Yahse Hunting Grounds once over three arrows. The three ways lie 220 to 290 px apart, more than the 160 px of E-05, so each has its own label.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "sih-gates-named",
-   "text": "The game map does not name Sih Gates. Both names come from exits.json, and their arrows start where the drawn caves end. The west arrow points west, as the west wood of the game map lies north of the cave.",
    "applies_to": {
     "box": [
      300,
@@ -70,6 +86,8 @@
      1600
     ]
    },
+   "id": "sih-gates-named",
+   "text": "The game map does not name Sih Gates. Both names come from exits.json, and their arrows start where the drawn caves end. The west arrow points west, as the west wood of the game map lies north of the cave.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "trees-and-gate-added",
-   "text": "Not on the game map, added from the 3D view and the notes of the earlier roles: the giant tree of the north clearing and the two towers of the gate on the road to Western Adoulin. The towers lie on the road's side walls on purpose; decor-check lists both.",
    "applies_to": {
     "box": [
      930,
@@ -88,6 +104,8 @@
      900
     ]
    },
+   "id": "trees-and-gate-added",
+   "text": "Not on the game map, added from the 3D view and the notes of the earlier roles: the giant tree of the north clearing and the two towers of the gate on the road to Western Adoulin. The towers lie on the road's side walls on purpose; decor-check lists both.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +114,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "bay-objects-left-out",
-   "text": "The rock islet with the leaning trunk, the dead tree and the small beach rock in the bays are left out: the game map has open water and beach there.",
    "applies_to": {
     "box": [
      1320,
@@ -106,12 +122,32 @@
      1248
     ]
    },
+   "id": "bay-objects-left-out",
+   "text": "The rock islet with the leaning trunk, the dead tree and the small beach rock in the bays are left out: the game map has open water and beach there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "south-middle-wood-end",
+   "text": "The game map carries this wood on to the south-east, to about (1090, 1340). The outline covers that end, but compose sets no tree there: the crowns of tree-adoulin are wide and the walls are near. A larger outline, tried in this round, changed nothing.",
+   "applies_to": {
+    "box": [
+     1050,
+     1285,
+     1112,
+     1348
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -147,6 +183,23 @@
    "outputs": {
     "decor.svg": "2848b9ea3a6e29d0ad220e8ac54b2df60617ab08",
     "labels.json": "5d37c2504e29bd25dad57df0c194c12bebdfc526"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fad93530fef39c1e821dba2677ab76009d75053c",
+    "edges.geojson": "5714b45884d5ae29dbdcd8fc98ec643b155fb8c6",
+    "features.geojson": "91457de10335b37eb60ea5644aac769ca88a3661",
+    "frame.json": "325fa86004fae2341c1e127a9e90d11ed6e8837c",
+    "trim.json": "716e0fad2d35b82dccffe61f5ad910f55dbdff0d",
+    "walkable.geojson": "e9b92bc0714bee522c47d0d7ab88d5addc359ea0"
+   },
+   "outputs": {
+    "decor.svg": "8b82150c32f764b1b08b7b535b9219089265ebe2",
+    "labels.json": "c8d2f1cf704d25c3d29a8439533d3d804471e8e2"
    }
   }
  ]

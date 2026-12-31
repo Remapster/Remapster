@@ -1,8 +1,10 @@
-# Review r0 for regeneration ticket #327, map 73/2
+# Review r0 for regeneration ticket #798, map 73/2
 
-The reason of the ticket is met. The curved lower ends of the two north halls keep their floor, as the remark `lower-ends-unreached` asks, but their outer walls are pale and the ledge in front of them has full strength and a shadow. The two red arrows are gone, as `no-arrows-north-halls` asks. F001 (doorways) is fixed.
+The change the ticket is for is there. The remark `platform-stencil` is followed: the five teleporter platforms in G-7, I-7, G-9, I-9 and H-8 are the stencil `teleporter-aht-urhgan`, upright, 20 px, on the middles the remark gives. The ten old shapes are gone. Beside the texture at G-7 the stencil has the size and place of the platform with the disc.
 
-New: one low finding for compose, a dark stub of 1.7 px at each end of the two pale walls.
+The remarks of the last run still hold: no red arrows at the north halls, pale outer walls at the curved ends, ledges at full strength.
+
+No new finding. F003 (low, compose), the dark stub at each end of the two pale walls, is still there and stays open.
 
 ## Routes
 
@@ -17,6 +19,8 @@ The map has no exits; people arrive in the four halls and leave from the middle 
 
 ## Unsure of
 
+- `START.md` says there are no open findings, but `findings.json` has F003 as open. I looked at it again and gave it its word.
+- The wider gold plate round the platforms of the four halls, about 28 px, no longer has a line. The remark asks to take out the old squares, so I raised nothing.
 - The ledge at I-7 was not tried in the game. The remark takes it as the same piece as G-7, and the data has the same unseen wall there.
 - The curved end has the same floor tone as the hall, though it lies 4.5 yalms lower. One step of tone is 15 yalms here, and the remark says the floor stays, so I raised nothing. The ledge, its shadow and the pale wall carry the difference.
 - Map 73/7 has the same hall with a red arrow, by the earlier zone finding. I see only this map, so somebody should check whether that arrow should go too.

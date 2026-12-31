@@ -38,18 +38,36 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "68a68d186dcaa1129b5c31c73eac520592ab3a9a",
+    "edges.geojson": "013a8e5f0d4f277f6d201ebb47d0c2d35351a111",
+    "features.geojson": "d427e14da6f4276129124b64d86222f5c810231b",
+    "frame.json": "b9ed20dcbabbccb4870043299c7bb06c45947b83",
+    "trim.json": "81f1d36d706d52447a2760d4825ec2209b847f0a",
+    "walkable.geojson": "a72d83e03d6c2c6a756b16e7fc5adff0d7ebc46d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "little-decor",
-   "text": "decor.svg has only the two one-way arrows of F004, and labels.json has no labels, on purpose. The game map prints no name and draws no landmark or water here, the brief lists no exit to another zone, and there is no feedback. The paving patterns in the halls are flat floor and were left out.",
+   "text": "decor.svg has no shapes and labels.json has no labels, on purpose. The game map prints no name and draws no landmark or water here, the brief lists no exit to another zone, and there is no feedback for the decorator. The paving patterns in the halls are flat floor and were left out. The views in 3D of the halls and the east corridor show no root, so the stencil great-root is not used.",
    "applies_to": {
     "box": [
      768,
-     656,
-     1156,
-     1252
+     651,
+     1223,
+     1255
     ]
    },
    "for": [
@@ -57,11 +75,29 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-ledge-arrows",
+   "text": "The two arrows that F004 of the last run asked for, oneway-east-ledge and oneway-west-ledge, are taken out. E-09 now names this hall: a ledge has no arrow where a ramp in the same hall leads back up (Akaden and Spalose, 2026-12-30). The ledge lines stay.",
+   "applies_to": {
+    "box": [
+     1014,
+     850,
+     1090,
+     893
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   },
   {
    "id": "no-stairs",
-   "text": "No stairs: the corridors and the ramp of the large hall climb smoothly in the height map, and their texture is paving without treads. The dark striped bands across the north of the large hall look like steps from above. In the height map, sampled at x 1018 and x 1052, they are short slopes, about 1.4 yalms at most over some 6 px, so they stay plain floor (F-08).",
+   "text": "No stairs: the corridors and the ramp of the large hall climb smoothly in the height map, and their texture is paving without treads. The dark striped bands across the north of the large hall are short slopes, about 1.4 yalms at most over some 6 px by the last run's samples, so they stay plain floor (F-08).",
    "applies_to": {
     "box": [
      1014,
@@ -75,17 +111,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "one-way-slanted",
-   "text": "The two one-way arrows (F004) cross the slanted part of the ledges at a steep angle, and the west one is mirrored, so that their tails stay on the 16 px wide raised sides and their heads keep apart. That people can drop there comes from the finding, not from the data here.",
+   "id": "shaft-corridor-tone",
+   "text": "In the preview the floor of the corridor to the lift shaft turns darker at one straight edge across it, at about x 1013, from there to the shaft. The height map shows a slope there from 150 down to 140 yalms and no step. Nothing in decor.svg or drawing.svg draws this edge, so it seems to come from the ground tone that compose lays on. It can be taken for a step.",
    "applies_to": {
     "box": [
-     1014,
-     850,
-     1090,
-     915
+     983,
+     1171,
+     1073,
+     1189
     ]
    },
    "for": [
@@ -93,7 +129,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -128,6 +164,23 @@
    },
    "outputs": {
     "decor.svg": "d8cee3a05f4bd0672bfac1b979d3c20f4f5941e3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "68a68d186dcaa1129b5c31c73eac520592ab3a9a",
+    "edges.geojson": "013a8e5f0d4f277f6d201ebb47d0c2d35351a111",
+    "features.geojson": "d427e14da6f4276129124b64d86222f5c810231b",
+    "frame.json": "b9ed20dcbabbccb4870043299c7bb06c45947b83",
+    "trim.json": "81f1d36d706d52447a2760d4825ec2209b847f0a",
+    "walkable.geojson": "a72d83e03d6c2c6a756b16e7fc5adff0d7ebc46d"
+   },
+   "outputs": {
+    "decor.svg": "d1c63609387759665f0ff6a44e213b936d4e5a90",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

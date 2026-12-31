@@ -96,12 +96,9 @@
 <path id="stair-east-1024" data-layer="stairs" class="rm-s-stair" d="M1024,1082 L1024,1094"/>
 <path id="stair-east-1029" data-layer="stairs" class="rm-s-stair" d="M1029,1082 L1029,1094"/>
 <path id="stair-east-1034" data-layer="stairs" class="rm-s-stair" d="M1034,1082 L1034,1094"/>
-<path id="platform-north" data-layer="decorations" class="rm-s-decoration" d="M950,1014 L970,1014 L970,1034 L950,1034 Z"/>
-<circle id="platform-north-disc" data-layer="decorations" class="rm-s-decoration" cx="960" cy="1024" r="6"/>
-<path id="platform-centre" data-layer="decorations" class="rm-s-decoration" d="M950,1078 L970,1078 L970,1098 L950,1098 Z"/>
-<circle id="platform-centre-disc" data-layer="decorations" class="rm-s-decoration" cx="960" cy="1088" r="6"/>
-<path id="platform-south" data-layer="decorations" class="rm-s-decoration" d="M950,1142 L970,1142 L970,1162 L950,1162 Z"/>
-<circle id="platform-south-disc" data-layer="decorations" class="rm-s-decoration" cx="960" cy="1152" r="6"/>
+<use id="teleporter-north" data-layer="decorations" href="#rm-teleporter-aht-urhgan" x="950" y="1014" width="20" height="20"/>
+<use id="teleporter-centre" data-layer="decorations" href="#rm-teleporter-aht-urhgan" x="950" y="1078" width="20" height="20"/>
+<use id="teleporter-south" data-layer="decorations" href="#rm-teleporter-aht-urhgan" x="950" y="1142" width="20" height="20"/>
 </g>
 <g id="east-rooms" data-name="East Rooms">
 </g>

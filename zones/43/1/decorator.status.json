@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -51,12 +51,46 @@
     "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
     "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e30bedcb3b1962c056364f40107fda521d160e93",
+    "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+    "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+    "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+    "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+    "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "86b28fcf5e6066ea4139e9eb81fd6bb505fac087",
+    "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+    "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+    "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+    "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+    "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "river-to-shore-line",
-   "text": "The river is coloured up to the drawn lines on both sides. Along the south and west side the colour still runs a few px past the water of the data, over the narrow rock bank (narrow-banks), most at about (984,1020) and (1020,1122). Without a line of its own the water would end in the open there. At (990,1090) the line now follows the water, and so does the colour.",
    "applies_to": {
     "box": [
      740,
@@ -65,6 +99,8 @@
      1126
     ]
    },
+   "id": "river-to-shore-line",
+   "text": "The river is coloured up to the drawn lines on both sides. Along the south and west side the colour still runs a few px past the water of the data, over the narrow rock bank (narrow-banks), most at about (984,1020) and (1020,1122). Without a line of its own the water would end in the open there. At (990,1090) the line now follows the water, and so does the colour.",
    "for": [
     "reviewer",
     "cartographer"
@@ -74,8 +110,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "no-labels",
-   "text": "No labels: the game map prints no name on the land, only the title and '~Ghelsba Outpost~' under it at (1028,420), which belong to the title banner. The map has no exits.",
    "applies_to": {
     "box": [
      520,
@@ -84,6 +118,8 @@
      460
     ]
    },
+   "id": "no-labels",
+   "text": "No labels: the game map prints no name on the land, only the title and '~Ghelsba Outpost~' under it at (1028,420), which belong to the title banner. The map has no exits.",
    "for": [
     "reviewer"
    ],
@@ -92,8 +128,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "wood-south",
-   "text": "The game map draws no trees. The data has a wood all over this valley, its crowns cut from the field trim, so six trees stand here for it. They are not single trunks at their places.",
    "applies_to": {
     "box": [
      1020,
@@ -102,6 +136,8 @@
      1390
     ]
    },
+   "id": "wood-south",
+   "text": "The game map draws no trees. The data has a wood all over this valley, its crowns cut from the field trim, so six trees stand here for it. They are not single trunks at their places.",
    "for": [
     "reviewer"
    ],
@@ -110,8 +146,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "camps-left-out",
-   "text": "Tents, racks and fires of the camps in the valleys and on the plateau show in the texture. The game map draws none and a tent is only about 16 by 8 px, so they are left out.",
    "applies_to": {
     "box": [
      720,
@@ -120,6 +154,8 @@
      1320
     ]
    },
+   "id": "camps-left-out",
+   "text": "Tents, racks and fires of the camps in the valleys and on the plateau show in the texture. The game map draws none and a tent is only about 16 by 8 px, so they are left out.",
    "for": [
     "reviewer"
    ],
@@ -128,8 +164,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "rocks-drawn",
-   "text": "The game map draws rings at (907,1275) and (1267,1211): rocks here. The third rock, at (1155,960), is only in the data, the same kind of hump. The ring at (850,1206) keeps the cartographer's hillock arch.",
    "applies_to": {
     "box": [
      838,
@@ -138,16 +172,16 @@
      1290
     ]
    },
+   "id": "rocks-drawn",
+   "text": "The game map draws rings at (907,1275) and (1267,1211): rocks here. The third rock, at (1155,960), is only in the data, the same kind of hump. The ring at (850,1206) is the cartographer's closed outline (wall-20), so it has no rock.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-31"
   },
   {
-   "id": "tunnel-end-drop",
-   "text": "The hut tunnel ends open about 20 yalms over the valley floor. The files do not say whether players can jump down here, so there is no one-way arrow.",
    "applies_to": {
     "box": [
      1196,
@@ -156,13 +190,14 @@
      1072
     ]
    },
+   "id": "tunnel-end-drop",
+   "text": "The hut tunnel ends about 20 yalms over the valley floor, at the cartographer's ledge line (remark tunnel-mouth-ledge-j8). The files do not say whether players can jump down here, and the remark asks for no red arrow, so there is none.",
    "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -197,6 +232,40 @@
    },
    "outputs": {
     "decor.svg": "6244e589c03ca418655b7625290865a3212a623e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e30bedcb3b1962c056364f40107fda521d160e93",
+    "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+    "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+    "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+    "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+    "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+   },
+   "outputs": {
+    "decor.svg": "0950b7da0b5b1d36ec1169989256836aa9900515",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "86b28fcf5e6066ea4139e9eb81fd6bb505fac087",
+    "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+    "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+    "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+    "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+    "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+   },
+   "outputs": {
+    "decor.svg": "330e694718f8c8cdf9118dbeb0c1a4af832b51c3",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

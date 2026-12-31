@@ -1,27 +1,29 @@
-# Castle Zvahl Baileys, 161/1: cartographer, r2
+# Castle Zvahl Baileys, 161/1: cartographer, r0 of the regeneration run
 
-r2: F002 fixed. The middle way at the west gate is open again, as in r0. This takes back F001 of r1, which had closed it. The grille there is of the same kind as the doors _4h0 and _4h5, so it is no proof of a wall. The rest is unchanged.
+## The remark
+- west-gate-middle-shut: done. A straight built wall (wall-6) closes the raised middle way at x 728, from y 985 to 999. The short pieces beside it (wall-t26cf2 and wall-1) and the floor's edge (floor-9) come back from x 726 to x 728 and join it. The way behind it (floor-11) is gone. The two low side ways are as they were, open to 161/2. This replaces what F002 had asked for.
+
+Nothing else in the drawing changed.
 
 ## What I drew
 - All halls and corridors as laid floor with built walls, straight, on the data's position. The north and south halves mirror each other about y 992, as the data does.
 - The drops round the raised middle (24 over 20 yalms) in the cross-shaped hall and in the north and south halls, with the sides of the stairs in the two halls.
 - The two rooms behind doors _4h5 and _4h0, which the game map leaves out.
-- The three ways west to 161/2 and the tunnel to Xarcabard, open.
+- The two low side ways west to 161/2 and the tunnel to Xarcabard, open. The raised middle way at the west gate, shut.
 - The outer walls west and east and the two towers of the east gate, after the game map and the texture.
 
 ## Moved or left out on purpose
 - Traced hall walls that lean or step by 1 to 8 px are straight (wall-lines-uneven in the brief).
 - Pillars, the small towers on the outer walls and the 16-yalm stubs behind the east gate are left out. So are the level 1 pieces: they are slivers along ledges, wall feet and gate tops.
-- The sides of the middle west way are 1 px further out than traced, within the walkable floor, to keep a stray dark stroke out of compose's fade.
 
 ## Unsure of
-- Whether the grille in the middle way of the west gate opens. It looks like the doors that do, but this map's data lists no door there. The door list of 161/2 may settle it.
+- Whether map 161/2 still shows the middle way open, as F002 said. I cannot see that map here. If it does, it needs the same wall.
 - Whether the editors want the two rooms, as the game map does not show them.
 - The towers at the east gate come from the game map. The data has only their walls' feet there.
 
 ## What the checks still say
 - lint: the four free ends of the outer walls. Meant.
-- reach: up to four islands beside the rooms' ways. No floor is drawn there: the tool takes the hull of the outline.
+- reach: no floor at the listed passage (726, 992). Meant: that is the shut middle way.
+- reach: four islands beside the rooms' ways. No floor is drawn there: the tool takes the hull of the outline.
 - doors: both narrow, 6 of 10 px. That is the true width of the way behind.
-- drops: four of 1 yalm length and 1.7 yalms height in room and corridor corners. Wall feet, not drops in the floor.
-- A pale sliver under 1 px high in the fade of the middle west way comes from compose.
+- drops: none.

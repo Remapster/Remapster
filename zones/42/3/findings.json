@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "42/3",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -20,6 +20,27 @@
     "whole": "Apart from the two closed tunnels, their labels and the zone's title and colours, one thing differs: the sides of floor-3 at H-8/a4 are dashed here and solid on the original (raised, low). No road, water or building on the game map or in the texture is missing. The free end of ledge-t54909 lies at the rock, and the drops and rim passages the checks name are drawn as on the approved original; the zones do not differ there."
    },
    "summary": "Both tunnels whose exits are gone are closed at the end of the walkable floor, and their labels and arrows are gone. The hall, ramp and rocks are as on the approved original. One low difference is left for compose: the way at H-8/a4 has dashed sides here and solid ones on the original."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T08:43Z",
+   "reviewed": {
+    "decor.svg": "662445b22750c89746f7a0ed299f8340f535fdd5",
+    "drawing.svg": "7c396e8d6bcfb0647c9eaa48ae508f4065da41fe",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d85105bd81c999b93a866f06fcf6f5ce61c3058f"
+   },
+   "coverage": {
+    "S1": "wall-9 closes the tunnel at the shut gate and joins both sides; nothing is left north of it (E-11), no label or arrow. The map is right to differ from the walkable floor there.",
+    "S2": "The exit is gone and so are its name and arrow; the tunnel rightly runs on, as floor and game map do. floor-3 has solid, fading sides as on the original, so F001 is settled. The unseen wall at y 1099 is raised for the editors.",
+    "S3": "wall-8 closes the tunnel at y 1280, where floor and texture end, and joins both sides. No floor, name or arrow behind it.",
+    "whole": "Hall, ramp, planks, ledges and the three rocks are as on the original. Only the two closed ends, their names and their arrows differ. Game map, texture and walkable floor show no other way, wall, road or water that this zone has otherwise."
+   },
+   "remarks": {
+    "cartographer:north-gate-closed": "followed: wall-9 is one straight built wall from (1104, 877) to (1124, 877) and joins wall-3 and wall-t9c31f; the floor and walls north of it are gone. In 3D a barred wooden gate fills the whole arch."
+   },
+   "summary": "The north tunnel now ends at its shut gate, as the remark asks, and the south tunnel at the end of its floor; nothing is drawn behind either. The way at H-8/a4 has solid sides again, as on the original, and the rest matches the approved original. One low question for the editors is left: an unseen wall that may make the south tunnel one-way."
   }
  ],
  "findings": [
@@ -38,7 +59,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way at floor-3 has dashed sides here, solid ones on the original",
@@ -46,6 +67,40 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-3 now has data-covered=\"no\" in map.svg as in original.svg, and its sides are solid and fade out on both maps. The value came from master and is kept."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "H-9/c1",
+   "box": [
+    1008,
+    1088,
+    1042,
+    1110
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The south tunnel may be one-way at y 1099",
+   "text": "stops.geojson has an unseen wall across the tunnel from (1016, 1099) to (1033, 1099). It stops only people who come from the hall in the north. The map shows a plain open way. In 3D, from both sides, nothing stands there and the floor has no step, so the pictures cannot settle it. An editor should try in the game whether people can walk from the hall into the south tunnel. If they can, the map is right as it is. If they cannot, the place needs a remark saying which one-way sign it gets (E-09). Not known: whether the original has the same unseen wall; the brief lists no difference here.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",

@@ -53,12 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1bf47843b1dde385d473624b3c7864fd9ad5d723",
+    "edges.geojson": "19987f9ab17e567e4184a8ee5841c6e4c90ab82a",
+    "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+    "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+    "trim.json": "cdd3e3b93ae50a00adee61e73aaaf3fdd43bd719",
+    "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "passages-open",
-   "text": "Three halls are open to another map where the game map draws a closed wall: west hall side at 933,768 and north side at 768,997 (both to 275/9), east side at 1115,768 (to 275/0). In 3D each is an open arch with a corridor behind it. Whether the event keeps these doors shut is not in the data. Their floor has data-covered=no, because the way beyond is a hall corridor like the others.",
    "applies_to": {
     "box": [
      736,
@@ -67,6 +83,8 @@
      1052
     ]
    },
+   "id": "passages-open",
+   "text": "Three halls are open to another map where the game map draws a closed wall: west hall side at 933,768 and north side at 768,997 (both to 275/9), east side at 1115,768 (to 275/0). In 3D each is an open arch with a corridor behind it. Whether the event keeps these doors shut is not in the data. Their floor has data-covered=no, because the way beyond is a hall corridor like the others.",
    "for": [
     "decorator",
     "reviewer"
@@ -76,8 +94,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "west-passage",
-   "text": "The west corridor runs on past 664 as the passage to 275/8 (door _pm1). The game map draws a closing line there.",
    "applies_to": {
     "box": [
      624,
@@ -86,6 +102,8 @@
      1232
     ]
    },
+   "id": "west-passage",
+   "text": "The west corridor runs on past 664 as the passage to 275/8 (door _pm1). The game map draws a closing line there.",
    "for": [
     "decorator",
     "reviewer"
@@ -95,8 +113,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "corridor-width",
-   "text": "Changed in r2 (F003): the corridors are 18 px wide and the round halls full octagons 54 px across, on the edge of the walkable floor, as on the other maps of the zone. In 3D the wall faces stand further in, about 13 px apart in the corridors: the outer strip of the floor lies behind them. That holds for the zone as a whole, if somebody wants to look at it. The openings between halls and corridors are 12 px, the width of the doors, so the short steps there are meant.",
    "applies_to": {
     "box": [
      620,
@@ -105,6 +121,8 @@
      1312
     ]
    },
+   "id": "corridor-width",
+   "text": "Changed in r2 (F003): the corridors are 18 px wide and the round halls full octagons 54 px across, on the edge of the walkable floor, as on the other maps of the zone. In 3D the wall faces stand further in, about 13 px apart in the corridors: the outer strip of the floor lies behind them. That holds for the zone as a whole, if somebody wants to look at it. The openings between halls and corridors are 12 px, the width of the doors, so the short steps there are meant.",
    "for": [
     "decorator",
     "reviewer"
@@ -114,8 +132,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "great-hall-bank",
-   "text": "Corrected in r1 (F001): the north-west corner of the great hall lies 10 yalms lower (180) than the rest (190), and people cannot walk up between them there. The foot of the L-shaped bank stands upright for about 2.7 yalms and has a ledge now (ledge-t651b4); above that the bank slopes at about 48 degrees to the higher floor, plain and without a line. No stairs. On this map the corridors by the middle hall join the two floors. Whether people can drop down over the ledge was not measured here; F004 asks for a one-way arrow, as on 275/1 and 275/7. The main floor height stays at 171, so that the tone shows the lower corner.",
    "applies_to": {
     "box": [
      1080,
@@ -124,17 +140,17 @@
      1176
     ]
    },
+   "id": "great-hall-bank",
+   "text": "Corrected in r1 (F001): the north-west corner of the great hall lies 10 yalms lower (180) than the rest (190), and people cannot walk up between them there. The foot of the L-shaped bank stands upright for about 2.7 yalms and has a ledge now (ledge-t651b4); above that the bank slopes at about 48 degrees to the higher floor, plain and without a line. No stairs. On this map the corridors by the middle hall join the two floors. stops.geojson has drops from the bank down to the lower corner, west and north, with no way back up near there. This agrees with the one-way arrow of F004. The main floor height stays at 171, so that the tone shows the lower corner.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "great-hall-corners",
-   "text": "The slanted walls of the great hall follow the wall faces in the height map, as on the game map, not the stepped traced lines behind them. The plinth ends that stick out of the hall are left out.",
    "applies_to": {
     "box": [
      1060,
@@ -143,6 +159,8 @@
      1245
     ]
    },
+   "id": "great-hall-corners",
+   "text": "The slanted walls of the great hall follow the wall faces in the height map, as on the game map, not the stepped traced lines behind them. The plinth ends that stick out of the hall are left out.",
    "for": [
     "reviewer"
    ],
@@ -151,46 +169,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "roots",
-   "text": "Roots rise from the broken floor to the ceiling in the middle of this hall, in a small pit about 4 yalms deep that they mostly fill. The floor is left plain, without a pit mark, as on the game map. If anything marks the spot it is a landmark.",
-   "applies_to": {
-    "box": [
-     884,
-     1016,
-     908,
-     1040
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "roots-north",
-   "text": "The same roots and small pit as in item roots.",
-   "applies_to": {
-    "box": [
-     948,
-     760,
-     972,
-     784
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "passage-sides",
-   "text": "wall-89 to wall-96 are short straight pieces behind the doorways of the four passages. They end loose on purpose: compose lets them go on and fade. Without them the sides ran slanting from the doorway to the wider corridor.",
    "applies_to": {
     "box": [
      624,
@@ -199,12 +177,52 @@
      1232
     ]
    },
+   "id": "passage-sides",
+   "text": "wall-89 to wall-96 are short straight pieces behind the doorways of the four passages. They end loose on purpose: compose lets them go on and fade. Without them the sides ran slanting from the doorway to the wider corridor.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "root-outline-north",
+   "applies_to": {
+    "box": [
+     954,
+     768,
+     966,
+     780
+    ]
+   },
+   "text": "Remark root-outline: the great root is wall-97 now, a closed natural wall with bare paper inside, and the floor is taken out there. It has no hole or pit mark on purpose, though the pictures show a small dark pit: the root fills it and people walk round it. Decorator: if your decor still has the root of F005 here (ids roots and roots-north), take it out, or the root is drawn twice. The outline takes the place of F005 and of the handoffs roots and roots-north. It is not in the middle of the hall, but about 6 px south of it, as in the data.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "root-outline-west",
+   "applies_to": {
+    "box": [
+     890,
+     1024,
+     902,
+     1036
+    ]
+   },
+   "text": "Remark root-outline: the great root is wall-98 now, a closed natural wall with bare paper inside, and the floor is taken out there. It has no hole or pit mark on purpose, though the pictures show a small dark pit: the root fills it and people walk round it. Decorator: if your decor still has the root of F005 here (ids roots and roots-north), take it out, or the root is drawn twice. The outline takes the place of F005 and of the handoffs roots and roots-north. It is not in the middle of the hall, but about 6 px south of it, as in the data.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -251,6 +269,22 @@
    },
    "outputs": {
     "drawing.svg": "3ae24803cde0e4a268064b17d30dfba83bbc64dd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1bf47843b1dde385d473624b3c7864fd9ad5d723",
+    "edges.geojson": "19987f9ab17e567e4184a8ee5841c6e4c90ab82a",
+    "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+    "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+    "trim.json": "cdd3e3b93ae50a00adee61e73aaaf3fdd43bd719",
+    "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+   },
+   "outputs": {
+    "drawing.svg": "ebf974f2ac04b9cf0e369ebbb58d27fef15aaf99"
    }
   }
  ]

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275/2",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -71,6 +71,53 @@
     "G-11": "the short way past the door _pmg fades out here, floor and both sides together; clean"
    },
    "summary": "The five findings of the zone review are answered on the map: the south corridor is open at its door, both ledges of the north hall have their one-way arrow, the root is one brown outline on whole floor, and all ways past the passages have solid sides. Nothing new to fix."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T06:48Z",
+   "reviewed": {
+    "decor.svg": "71c56f861f72178db003710daf232b97365c38af",
+    "drawing.svg": "60aebe355726c0fee6629de3c4d38e30ac77a5e7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f2c68c2210211e0c874ecc1550cb9cb06fa77674"
+   },
+   "coverage": {
+    "F-6": "west side of the north hall and the open way to 275/1 at (808, 764), solid sides that fade; clean",
+    "G-6": "north wall with its niche and the two great pillars, closed with bare paper inside; clean",
+    "F-7": "the ledge meets the side wall at (813, 884), the corner behind it is left out as nobody stands there; clean",
+    "G-7": "both ledges have line and shadow and no arrow, right by E-09 as the slope between the pillars leads back up; way to 275/5 open at (896, 916)",
+    "H-6": "corridor joins the hall cleanly at both corners; small darker tone patch at (1016, 758), raised for compose",
+    "I-6": "corner of the northeast corridor joins; clean",
+    "H-7": "east ledge and hall corner join; chamber west side closed; clean",
+    "I-7": "root is one closed outline with bare paper inside, floor whole all round as root-outline asks; chamber and corridors join",
+    "J-7": "way north to 275/3 open at (1216, 865), sides fade; chamber wall closed east; clean",
+    "I-8": "both southern chambers and their corridors join at every corner; clean",
+    "J-8": "southeast chamber closed to the south and east as in the data; clean",
+    "G-8": "middle corridor joins the square hall at (951, 1065); clean",
+    "H-8": "north pier has its tip at (992, 1079) as asked, east corridor open at its old width; clean",
+    "G-9": "west pier tip at (955, 1116), south round chamber and corridor join; clean",
+    "H-9": "south and east piers at (992, 1154) and (1030, 1116) as asked, way to 275/3 at (1024, 1172) open and as wide as before; clean",
+    "F-9": "way to 275/5 open past door _pm4 at (832, 1172), sides fade; doors names it only because the opening is as wide as the corridor; clean",
+    "F-10": "corridor corner and the northwest corner of the lift shaft; clean",
+    "G-10": "corridor ends at the sill of the shaft, both sides meet it, floor-23 is gone; _pmg shut is meant (lift-shaft-pit); the darker tone from y 1264 is the next shade of the slope down (H-02)",
+    "I-9": "only the corner of the east corridor at (1097, 1093); clean",
+    "H-10": "corner of the southwest corridor and the northeast corner of the lift shaft; clean",
+    "F-11": "west side of the shaft, brown right up to its line; clean",
+    "F-12": "southwest corner of the shaft closed; clean",
+    "G-12": "south side of the shaft at y 1480, no floor past it; clean",
+    "H-11": "east side of the shaft, brown right up to its line; clean",
+    "H-12": "southeast corner of the shaft closed; clean"
+   },
+   "remarks": {
+    "cartographer:wall-blocks-in-halls": "followed: the four points have their tips at (992, 1079), (992, 1154), (955, 1116) and (1030, 1116), the floor follows them, and the doorways are open",
+    "cartographer:root-outline": "followed: wall-1 has the eight points of the remark, floor-5 is cut out inside it, no hole or pit mark, floor all round",
+    "cartographer:lift-shaft-pit": "followed: wall-2 is the closed square 821 to 971, 1330 to 1480 with data-pit, filled brown; floor-23 is gone; no lift, name or arrow",
+    "decorator:old-root-shape-out": "followed: great-root is gone from decor.svg and nothing stands in its place",
+    "reviewer:root-outline": "followed: the outline is as described, not raised",
+    "reviewer:lift-shaft-pit": "followed: the brown square at the corridor's end is as described, not raised"
+   },
+   "summary": "All the changed remarks are on the map: the four piers of the square hall, the root as one closed outline with bare paper, and the lift shaft as a brown pit at the end of the south corridor. All five passages are open and every corridor joins its hall or chamber. The only blemish is a small tone patch in the northeast corridor, for compose."
   }
  ],
  "findings": [
@@ -348,6 +395,36 @@
    "title": "Ways past the passages are dashed, on the maps they lead to solid",
    "text": "These ways past a passage have dashed sides. Seen from the other side, on 275/1 and 275/3, the same passages have solid ones, and so do most maps of the zone. All are the same door with a corridor or hall behind it, so they need one style (Z-01, E-02). Right: data-covered=\"no\" on these context floors, as 275/1, 275/6 and 275/12 have it.",
    "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "compose",
+   "cell": "H-6/b2",
+   "box": [
+    1012,
+    756,
+    1020,
+    761
+   ],
+   "ids": [
+    "tone.light"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "A small darker block in the tone of the northeast corridor",
+   "text": "Along the north wall of the corridor, from about (1013, 756) to (1019, 760), a small square is darker than the floor beside it, and its west side is a hard edge. The floor there slopes evenly from 178 yalms at x 1001 to 175 at x 1017. The height map has a narrow raised trim along the wall (about 3 yalms over the floor up to x 1008, broken after that), which is probably what the tone picks up. Right: the tone runs across the whole width of the corridor in even steps down the slope, without the block.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

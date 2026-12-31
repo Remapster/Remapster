@@ -35,3 +35,32 @@ First drawing. There were no remarks and no findings.
 - This reverses my choice of r0 and r1. The floor people stand on drops only 0.87 yalm there, under the climb of 1 yalm, and by that measure people can step back up. Map 176/3 has the same step with a line, so the two are now drawn alike.
 - Unsure: whether such a step should have a line at all. If not, it should be taken out on both maps.
 - Nothing else in the drawing changed.
+
+# Regeneration run of 2026-12-31, round r0
+
+- **central-steps-ledges**, done: four natural ledges in H-8 (`ledge-44` to `ledge-47`), at the points of the remark. The second from the north ends in a point at (1016,1031) with the gap beside it; the other three meet both walls.
+- To keep that gap I moved the east wall beside it (`wall-19`, x 1007 to 1030) and the floor's edge out by up to 4 px, to the edge of the rock. It had been drawn inside the rock edge, under 6 px from the ledge's end, and compose joined the two.
+- **east-steps-ledges**, done: four natural ledges in K-7 and K-8 (`ledge-48` to `ledge-51`), at the points of the remark, each from wall to wall.
+- Two end points were moved by 1 to 2 px onto the wall: the west end of `ledge-44` and the east end of `ledge-46`. compose joins the others.
+- The heights and the drops in `stops.geojson` agree with both remarks.
+- `stops.geojson` also has drops of 1.7 to 1.8 yalm at (868,640) and (796,830). They are the inner edge of a narrow shelf along the cave wall, so they get no line (W-05).
+- `svgq lint` names the free end of `ledge-45`; it is meant.
+- Nothing else in the drawing changed. I checked the two tunnels closely and the rest only on the whole preview.
+
+## Unsure
+- The gap beside `ledge-45` is only about 5 px wide on the finished map. It shows close up, but is small at full view.
+- This run's folder has no `walls.svg`, so nothing could be compared with the traced lines.
+- The brief names the trims `caves` and `under-bridges`, but the pictures here are L0, L1 and L2. I used L0.
+
+## Round r1 of this run
+
+- **F007**, fixed: the three deep hollows are pits, each one closed line with `data-pit`. The two in the south chamber keep their outline. In H-7 the pit begins at the inner rim, and the gravel shelf west and north of it is now floor.
+- Why the shelf is floor: the unseen wall runs along the inner rim at the shelf's height, and the walkable data leaves the shelf out where it carries the water flag, as with the other dark gravel.
+- The walkway's edges were cut in pieces, because each pit needs a closed line of its own. No edge moved.
+- **F009**, fixed: the line of the low plank stage is gone (`ledge-41`, `ledge-42`). `ledge-43` stays. This takes back F001, as the rule has changed since.
+- This replaces the earlier note that the hollows were left open for water.
+
+### Unsure
+- Nobody has tried in the game whether people can stand on the H-7 shelf.
+- The bank down to it has no ledge, like the other gravel dips. Its height could not be measured, as the height map has no data on the shelf.
+- Map 176/3 may still have a line on the same plank stage.

@@ -1,12 +1,12 @@
-# Decorator, map 62/3 (Halvung), r1
+# Decorator, map 62/3 (Halvung), r0 of the regeneration run
 
-## Findings
-- F005, fixed: the gold of the two lava lakes and the twin pools is gone, with the pools' edges. They are now pits drawn by the cartographer and filled by compose.
-- F003, fixed by the same change: there is no gold left to stop short of the wall.
+No open findings and no feedback for the decorator. `decor.svg` and `labels.json` stay empty, as in the last run.
 
-## Nothing else to draw
-- Besides the lava the game map draws no landmark. It prints only its title, and the brief lists no exits, so there are no labels.
-- Stairs: the texture map shows no lines across the climbs, so the slopes are ramps.
+## Checked
+- The changed gate in K-5: the short way on past 1376,576 is open and fades out in the preview. It is a passage to 62/1, so it gets no label and no arrow. Nothing of the decor lay on the part that was taken out.
+- The whole preview beside the game map: besides the lava, which the cartographer draws as pits, the game map has no landmark, and no name but its title.
+- Stairs: the texture shows no lines across the climbs, so the slopes are ramps.
+- Drops: `stops.geojson` lists two. One is a low bank along a tunnel wall at 1142,885, the other the edge of a lava sheet under the rock near 736,1312. Neither gets an arrow.
 
 ## Unsure
-- The gold and white object in the south chamber (near 800,1584) is not drawn: the game map does not show it, and I could not tell what it is.
+- In the south chamber a gold and white slab stands on a rock shelf near 800,1584, with four stone posts before it. I looked at it in 3D from two sides and still cannot tell what it is. The game map does not show it, so it is not drawn. An editor may want it as a landmark.

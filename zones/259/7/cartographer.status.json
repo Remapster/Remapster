@@ -19,12 +19,33 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "23415486e0bffb54e71225a0dd0079914052002d",
+    "edges.geojson": "37c5a201958711acf49ef1a829bf5c723be2abfa",
+    "features.geojson": "02130a8036bc738b3322cf889d964f153f7c0516",
+    "frame.json": "4294d829cb85a8a97b2cf217666eff6d17e9e30c",
+    "trim.json": "9904517a2de89a0bcaa22b8e8a817b3417afe2c4",
+    "walkable.geojson": "afd65d3612aa1258df886d4101b55f9a21329ada"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "basins-are-water",
-   "text": "The areas between the walkways and the outer basin walls have no floor on purpose: they are basins at -5 yalms, which the game map fills green as water. The basins end at their straight walls; draw no water in the short necks between two basins, where only the walkway runs on.",
    "applies_to": {
     "box": [
      672,
@@ -33,17 +54,17 @@
      1408
     ]
    },
+   "id": "basins-are-water",
+   "text": "The areas between the walkways and the outer basin walls have no floor on purpose: they are basins at -5 yalms, which the game map fills green as water. The basins join each other through the strips beside the walkways, see channels-run-on-beside-the-ways.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "hall-openings",
-   "text": "The four L-shaped openings in the north-east hall look down into the same basin, green on the game map. They are water, so they carry no hole or pit mark.",
    "applies_to": {
     "box": [
      1200,
@@ -52,6 +73,8 @@
      880
     ]
    },
+   "id": "hall-openings",
+   "text": "The four L-shaped openings in the north-east hall look down into the same basin, green on the game map. They are water, so they carry no hole or pit mark.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,22 +84,23 @@
    "at": "2026-12-28"
   },
   {
-   "id": "necks-simplified",
-   "text": "At the doorways the data has a strip of basin about 7 px wide on each side of the walkway, with small door jambs. The game map shows no water there, so both are left out on purpose: the walkway's walls run through.",
+   "id": "channels-run-on-beside-the-ways",
    "applies_to": {
     "box": [
      728,
-     876,
-     1204,
-     1346
+     752,
+     1200,
+     1352
     ]
    },
+   "text": "Changed by the remark of this id. At the 14 places where a walkway goes through the wall between two basins, the channel now runs on along both sides of the walkway, as a strip 7 px wide and 16 px long, and joins the two basins. The strips are channel, not floor: the water has to go on through all 28 of them. Water that still ends at the basin walls leaves them dry. Middle of the walkway, in px, walkway from north to south: (800,960), (928,960), (1056,960), (1184,960), (928,1088), (800,1216), (1184,1216), (1056,1344); from west to east: (736,768), (992,896), (864,1152), (992,1152), (736,1280), (1120,1280). The small niches of about 4 px in the middle of the strips' outer sides are left out on purpose (W-07).",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "id": "left-out-in-basins",
@@ -90,8 +114,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "drawbridge-gaps",
-   "text": "The picture has a dark gap in the walkway at the doors _p77 (992,896) and _p78 (928,960). The walkable data and the game map run through, so the floor does too.",
    "applies_to": {
     "box": [
      912,
@@ -100,6 +122,8 @@
      976
     ]
    },
+   "id": "drawbridge-gaps",
+   "text": "The picture has a dark gap in the walkway at the doors _p77 (992,896) and _p78 (928,960). The walkable data and the game map run through, so the floor does too.",
    "for": [
     "reviewer"
    ],
@@ -133,6 +157,38 @@
    },
    "outputs": {
     "drawing.svg": "fe95baea5f92d643eb63539663674ce8f11307ec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "23415486e0bffb54e71225a0dd0079914052002d",
+    "edges.geojson": "37c5a201958711acf49ef1a829bf5c723be2abfa",
+    "features.geojson": "02130a8036bc738b3322cf889d964f153f7c0516",
+    "frame.json": "4294d829cb85a8a97b2cf217666eff6d17e9e30c",
+    "trim.json": "9904517a2de89a0bcaa22b8e8a817b3417afe2c4",
+    "walkable.geojson": "afd65d3612aa1258df886d4101b55f9a21329ada"
+   },
+   "outputs": {
+    "drawing.svg": "23e52f737c22e6fe6219b703adbc97654d71d4a7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "23415486e0bffb54e71225a0dd0079914052002d",
+    "edges.geojson": "37c5a201958711acf49ef1a829bf5c723be2abfa",
+    "features.geojson": "02130a8036bc738b3322cf889d964f153f7c0516",
+    "frame.json": "4294d829cb85a8a97b2cf217666eff6d17e9e30c",
+    "trim.json": "9904517a2de89a0bcaa22b8e8a817b3417afe2c4",
+    "walkable.geojson": "afd65d3612aa1258df886d4101b55f9a21329ada"
+   },
+   "outputs": {
+    "drawing.svg": "8124428d46214c1e1859b6c9d22a154bf8573a6f"
    }
   }
  ]

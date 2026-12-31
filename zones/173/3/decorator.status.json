@@ -56,6 +56,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4bc09b7f033fc60547d3c0de29961cb67e7e6200",
+    "drawing.svg": "8c054dd8f2e0604bbf69f116df23a90a4892d45e",
+    "edges.geojson": "ac88c0c3ad9b943c046c2ad52cfb38f758c68aff",
+    "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+    "frame.json": "f3104400aee24ed3fd78ff82266f383f03200452",
+    "trim.json": "fb841f57a40f6b4d4e56466a481b5d13192d75e0",
+    "walkable.geojson": "79a63e6e4b3d9381f4c1a56d771dd7071484b9bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -87,13 +106,13 @@
     ]
    },
    "id": "pits-filled-by-compose",
-   "text": "The four dark shapes near x 1280 are deep pits, not water and not rocks. My own fills and edges there (pit-1 to pit-4) are out, as ticket #350 asks; there were no red arrows. What shows now is ledge-1 to ledge-4 of the floorplan and the fill compose lays in them (W-12). The floorplan has data-pit=\"1\" where the ticket asks for data-hole=\"1\"; the cartographer says why in its handoff \"pits\". I did not check that choice: please decide it. My decor is the same either way.",
+   "text": "The four dark shapes near x 1280 are deep pits, not water and not rocks. What shows is ledge-1 to ledge-4 of the floorplan and the fill compose lays in them (W-12). My decor has nothing there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -112,6 +131,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-22"
+  },
+  {
+   "id": "giant-clam-size",
+   "text": "The giant clam at K-6 is the stencil giant-clam at 16 px wide, smaller than its own 23 px, and its foot is at (1391,757). Size and place are those of the remark giant-clam-stencil. The game's map does not draw the clam; the texture map shows it at about (1391,747).",
+   "applies_to": {
+    "box": [
+     1378,
+     738,
+     1404,
+     764
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -163,6 +200,24 @@
    },
    "outputs": {
     "decor.svg": "af43889a95af9e742d2d504f9e8a060ae7d59e93",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4bc09b7f033fc60547d3c0de29961cb67e7e6200",
+    "drawing.svg": "8c054dd8f2e0604bbf69f116df23a90a4892d45e",
+    "edges.geojson": "ac88c0c3ad9b943c046c2ad52cfb38f758c68aff",
+    "features.geojson": "fd871f0a85adbf712e8da33d5006a4310eda80fc",
+    "frame.json": "f3104400aee24ed3fd78ff82266f383f03200452",
+    "trim.json": "fb841f57a40f6b4d4e56466a481b5d13192d75e0",
+    "walkable.geojson": "79a63e6e4b3d9381f4c1a56d771dd7071484b9bf"
+   },
+   "outputs": {
+    "decor.svg": "626cc1350300af936cd1e81893b1e6af6bd80a0a",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

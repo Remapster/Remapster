@@ -56,27 +56,28 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4c2b899a263ac926fb9d8e62901b925c29e9733e",
+    "drawing.svg": "0a181b5366f218577069947f98a1a20c8971013d",
+    "edges.geojson": "7b852fc05a42284e1eed6e54242d8b2f58e222bc",
+    "features.geojson": "6f95982262d3fa44d7654479f9e703f48b3706e2",
+    "frame.json": "b3303a675753c1781963dd56b371a458ce578f3e",
+    "trim.json": "87871f235c008108b135c8b8574c42cf25355c08",
+    "walkable.geojson": "d1fb885035f1ebf6b68936c18f05f28d77a72d95"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "applies_to": {
-    "box": [
-     1010,
-     988,
-     1162,
-     1140
-    ]
-   },
-   "id": "shaft-outline",
-   "text": "The thin square is the great central shaft, as the game map draws it. It is only an outline, no floor. Its east side is open where the corridor runs through to the gate to Ra'Kaznar Turris.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-30"
-  },
   {
    "applies_to": {
     "box": [
@@ -105,13 +106,13 @@
     ]
    },
    "id": "no-names",
-   "text": "The game map prints no name but the title. The only two labels are exits from the brief's table that have no zone line (E-04): Ra'Kaznar Turris at the west way and Cirdas Caverns at the small chamber in J-8.",
+   "text": "The game map prints no name but the title. The only two labels are places from the brief's table that have no zone line: Ra'Kaznar Turris at the corridor's end in I-8 (E-04) and the teleport to Cirdas Caverns at the small chamber in J-8 (N-02).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -132,8 +133,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cirdas-no-arrow",
-   "text": "Cirdas Caverns is reached by a teleport on the floor of the chamber, so its name has no arrow: no way leads out through the wall.",
    "applies_to": {
     "box": [
      1145,
@@ -142,12 +141,32 @@
      1026
     ]
    },
+   "id": "cirdas-no-arrow",
+   "text": "Cirdas Caverns is reached by a teleport on the floor of the chamber, so its name is small and pale, type door (N-02), and has no arrow. It stands east of the chamber with a leader, so that it is not read as the name of the chamber in J-7 (F003).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "turris-no-arrow",
+   "applies_to": {
+    "box": [
+     950,
+     1050,
+     1270,
+     1190
+    ]
+   },
+   "text": "By the remark central-shaft-label, Ra'Kaznar Turris has no arrow: its name stands below the shaft, and a straight leader joins it to a dot on the corridor's floor at (1205, 1064). It keeps the exit lettering, as the remark lets the name stay. No sign for the lift is drawn, also by the remark. The decor has no outline of the shaft any more: the cartographer's wall-9 is its one line.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -200,6 +219,24 @@
    "outputs": {
     "decor.svg": "cdd7f7cd8c434e76850b3ab04b55909e276c6f82",
     "labels.json": "2f36e6717948fc410d79d45c9ae38a27d80f3d7f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4c2b899a263ac926fb9d8e62901b925c29e9733e",
+    "drawing.svg": "0a181b5366f218577069947f98a1a20c8971013d",
+    "edges.geojson": "7b852fc05a42284e1eed6e54242d8b2f58e222bc",
+    "features.geojson": "6f95982262d3fa44d7654479f9e703f48b3706e2",
+    "frame.json": "b3303a675753c1781963dd56b371a458ce578f3e",
+    "trim.json": "87871f235c008108b135c8b8574c42cf25355c08",
+    "walkable.geojson": "d1fb885035f1ebf6b68936c18f05f28d77a72d95"
+   },
+   "outputs": {
+    "decor.svg": "8eaecb0d153818d7ee5d9d09e512b1e61759dad3",
+    "labels.json": "2d1e68ba2e3c3b545482e6c9fd3db0bb0f25eec3"
    }
   }
  ]

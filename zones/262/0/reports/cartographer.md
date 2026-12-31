@@ -1,9 +1,9 @@
-# Foret de Hennetiel, 262/0, round r1
+# Foret de Hennetiel, 262/0, round r0 of the regeneration run
 
-## Changed in r1
-- F001: wall-91 ends at the coast corner (1352,1425); the piece that ran north into the land is gone.
-- F002: the shaft at the south end of the sand clearing is a pit (wall-101), cut out of floor-2.
-- F003: the free coast wall-26 has an inlet at about (703,1450), so the two tips of the game map show.
+## Changed in this round
+- palm-bridges: the ten felled palms are narrow bridges now, two at each of the five crossings, on the middle lines the remark gives. Each is a strip of floor 6 px wide that reaches 2 px into the landing at both ends (floor-17 to floor-26), with a thin line along each side (wall-102 to wall-121).
+- The lighter shore line is cut open at the 20 ends, over the 6 px of the strip. The pieces between and beside the bridges stay where they were, some under new ids (wall-122 to wall-141).
+- Nothing else in the drawing changed. The handoffs on the crossings are written anew to fit: the bridges join the lands into a northern group (exit z7a0) and a southern one (exits z7a2, z7a4, z7a6).
 
 ## What I drew
 - Floor: the sunken reddish paths, clearings, landings and beaches, taken from the texture and the heights, then simplified. Walls run along the foot of the bank. The land between stays paper, as the surveyor advised and as on the game map.
@@ -22,4 +22,4 @@
 ## Unsure
 - Whether people can climb the banks onto the green land. The data says yes, the pictures say no.
 - The free coast in the south-west: the inlet follows the game map, but the data has nothing there to check it against.
-- Whether the lighter shore line is right at the five river crossings, or whether they should be open.
+- Whether the northern and the southern group of lands, and the sand clearing, are joined by boat only. I found no other way, and the remark names no palm between them.

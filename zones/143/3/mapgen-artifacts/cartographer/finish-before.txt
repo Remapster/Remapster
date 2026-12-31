@@ -1,8 +1,8 @@
 finish: NOT OK, 3 of 4 checks to look at
   lint: NOT OK, 2 loose ends
-  reach: OK: nothing but 1 place a handoff says is meant
+  reach: OK: nothing but 2 places a handoff says are meant
   doors: NOT OK, 3 doors to look at: _3zb no line at H-8/b3; _3z2 shut at H-8/c4; _3zc no line at H-8/b4
-  drops: NOT OK, 35 beside walked floor with no drawn line, the tallest 2 yalm (2 more with a line just off, 0 elsewhere)
+  drops: NOT OK, 33 beside walked floor with no drawn line, the tallest 2 yalm (2 more with a line just off, 0 elsewhere)
 
 == lint ==
 loose end: wall-tb29ec: a free end at 1497,1024, no other wall within 13 px and no exit, door or walkway join near it  at 1497,1024
@@ -10,16 +10,17 @@ loose end: wall-10: a free end at 1510,1024, no other wall within 13 px and no e
 out/drawing.svg: 2 loose ends
 
 == reach ==
-reach: OK: nothing but 1 place a handoff says is meant
+reach: OK: nothing but 2 places a handoff says are meant
+  meant: exit z3z4 not reachable (meant: south-step)
   meant: island 429.4 yalm² at G-7/a3 (meant: west-tunnel-end)
 out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  exit z3z4 to zone 144: NOT reachable: its floor (1740 px²) is walled off from the other exits; ledge-27 shuts it (people can only drop out of it there, 2.4 yalm, not get in)  at 1121.3,1205.6 I-9/b4
   way to 143/1, 143/2: drawn  at 1118,988 I-8/a1
   way to 143/2: drawn  at 1120,829 I-6/b4
   island 429.4 yalm² at G-7/a3, box 832 896 886.5 949.5, cells G-7; walls round it: wall-8, wall-t64c94, wall-tcdbe1, wall-td1467
   exit z3z2 to zone 144: reachable  at 1019.8,1312.1 H-10/b4
-  exit z3z4 to zone 144: reachable  at 1121.3,1205.6 I-9/b4
   ink: judged by the width each line gets (no finished map here yet; ./mg compose <map> --preview makes one); 2 gaps no wider than a line closed too (--json lists them)
-  2 exits, 0 not reachable; 1 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+  2 exits, 1 not reachable; 1 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
 
 == doors ==
 doors: NOT OK, 3 doors to look at: _3zb no line at H-8/b3; _3z2 shut at H-8/c4; _3zc no line at H-8/b4
@@ -34,7 +35,7 @@ door _3z1 at 1043.2,1062.1 H-8/c4: open, opening 6.0 of 6.3 px; wall-t7155c (wal
 out/drawing.svg: 8 doors: 2 no line, 5 open, 1 shut
 
 == drops ==
-layer L0, box 0 0 2048 2048: 37 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 37, 2 of them with a line just off, the tallest other 2 yalm
+layer L0, box 0 0 2048 2048: 35 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 35, 2 of them with a line just off, the tallest other 2 yalm
 beside walked floor, tallest first:
     2.0 yalm down (34.0 to 32.0), 3.9 long  (1006, 925) -> (1001, 927)
     2.0 yalm down (34.0 to 32.0), 3.9 long  (1042, 925) -> (1047, 927)
@@ -56,10 +57,8 @@ beside walked floor, tallest first:
     1.4 yalm down (34.6 to 32.2), 6.9 long  (1247, 947) -> (1251, 957)
     1.4 yalm down (33.4 to 32.0), 3.5 long  (994, 962) -> (999, 964)
     1.4 yalm down (33.3 to 32.0), 3.3 long  (1054, 963) -> (1049, 965)
-    1.4 yalm down (37.5 to 36.1), 1.6 long  (1121, 1185) -> (1123, 1185)
     1.4 yalm down (33.3 to 32.0), 1.2 long  (1000, 958) -> (1001, 959)
     1.3 yalm down (33.3 to 32.0), 3.0 long  (937, 1122) -> (933, 1123)
-    1.3 yalm down (37.1 to 35.8), 2.6 long  (1117, 1183) -> (1120, 1184)
     1.2 yalm down (32.5 to 31.3), 3.9 long  (920, 926) -> (925, 927)
     1.2 yalm down (32.5 to 31.3), 2.8 long  (854, 1246) -> (854, 1242)
     1.2 yalm down (32.7 to 31.5), 1.9 long  (1238, 1121) -> (1240, 1122)
@@ -74,4 +73,4 @@ beside walked floor, tallest first:
 beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
     1.8 yalm down (33.4 to 31.5), 2.8 long  (852, 1235) -> (856, 1235)  a drawn line 2.3 yalm off
     1.7 yalm down (33.2 to 31.5), 1.2 long  (851, 1235) -> (850, 1236)  a drawn line 2.3 yalm off
-  100.0 yalm in all
+  95.8 yalm in all

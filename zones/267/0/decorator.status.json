@@ -44,6 +44,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "28a03df6f1e9019b64657723db39f1628b824c15",
+    "drawing.svg": "a861c0d61a11568f89bf310fa67e0e958fe6a0cc",
+    "edges.geojson": "0333a1fb2e34dcfdea49238e6a70086f8ba70df9",
+    "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+    "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+    "trim.json": "e1dcd3708e72e37340fcb51b149d8d1222f1e03e",
+    "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -142,7 +161,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cave-drops-arrows",
    "applies_to": {
     "box": [
      800,
@@ -151,17 +169,17 @@
      1365
     ]
    },
-   "text": "Remark cave-drops-one-way: eleven red one-way arrows, one at each cave mouth it lists, at the smallest size, 0.3. The ways leave about 5 to 7 px between their lines there and an arrow head is 6 px wide, so the 2 px free on both sides (E-09) do not fit. Some heads come within half a px of a wall or just reach its line. Some arrows are moved by 1 px, turned by up to 7 degrees or mirrored to fit. The other cave mouths have no arrow on purpose.",
+   "id": "cave-drops-arrows",
+   "text": "Remark cave-drops-one-way: eleven red one-way arrows, one at each cave mouth it lists, at the smallest size, 0.3. The ways leave about 5 to 7 px between their lines there and an arrow head is 6 px wide, so the 2 px free on both sides (E-09) do not fit. Some heads come within half a px of a wall or just reach its line. Some arrows are moved by 1 px, turned by up to 7 degrees or mirrored to fit. The other cave mouths have no arrow on purpose. The ledge lines wall-72 to wall-82 (W-05) run across the mouths under these arrows; each tail starts on the cave side of its line. The arrow at H-10 is moved 1 px east for that.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
-   "id": "ice-crystal-tallest",
    "applies_to": {
     "box": [
      1346,
@@ -170,6 +188,7 @@
      948
     ]
    },
+   "id": "ice-crystal-tallest",
    "text": "The crystal ice.4 stands at the tallest ice spire and covers most of the left half of wall-66 and the tip of wall-68. Both lines stay in the drawing. The spires of wall-67 and wall-68 have no crystal of their own: there is no room.",
    "for": [
     "reviewer"
@@ -177,6 +196,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "leafallia-by-hand",
+   "applies_to": {
+    "box": [
+     512,
+     1444,
+     748,
+     1532
+    ]
+   },
+   "text": "F003: the arrow of exit.leafallia does start about 10 px beside its road, but the label is marked by_hand, so an editor placed it and it stays as it is. An editor has to decide. Values that would do what F003 asks, worked out but not tried in a preview: anchor (731, 1450), label offset (-67, 56), arrow unchanged. The arrow then starts at about (725, 1452), its tip is at about (667, 1473), and the name stays where it is now.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -230,6 +267,24 @@
    },
    "outputs": {
     "decor.svg": "b87d50d42c0a5b174090eef7f9ae04dccc291ecb",
+    "labels.json": "e104f62cad0346c2a7ead0b3612786d55dea3a06"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "28a03df6f1e9019b64657723db39f1628b824c15",
+    "drawing.svg": "a861c0d61a11568f89bf310fa67e0e958fe6a0cc",
+    "edges.geojson": "0333a1fb2e34dcfdea49238e6a70086f8ba70df9",
+    "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+    "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+    "trim.json": "e1dcd3708e72e37340fcb51b149d8d1222f1e03e",
+    "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+   },
+   "outputs": {
+    "decor.svg": "31cffd9860be7d6d652888331afb6dbe4e486008",
     "labels.json": "e104f62cad0346c2a7ead0b3612786d55dea3a06"
    }
   }

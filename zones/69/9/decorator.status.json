@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,12 +33,29 @@
     "trim.json": "cb15514219a36bf11dce92404e834de58144def1",
     "walkable.geojson": "e835d7f2c6073b86087126ad974b33c86e4acd27"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c1471dbc21ec7980af3446fccb7af6eafc5639cc",
+    "drawing.svg": "ac0258b1c24778097f8284930e9e91762f4338b9",
+    "edges.geojson": "348336702a6ecdf416b527a178cffe6b46f3e4b2",
+    "features.geojson": "9989b7b4b3d0377f0363b4277a12d3c6db7bdb95",
+    "frame.json": "4c11733f31a90f5a406e28ec9a62b2dffdf2046d",
+    "trim.json": "cb15514219a36bf11dce92404e834de58144def1",
+    "walkable.geojson": "e835d7f2c6073b86087126ad974b33c86e4acd27"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ice-pillar-drawn",
-   "text": "The ice pillar in the east chamber is drawn as a landmark, plain paper with an outline, though the game map does not draw it: it reaches the ceiling and people walk round it. The outline is its foot. The walkable data runs on under it, because it counts the sloping flank as floor.",
    "applies_to": {
     "box": [
      1268,
@@ -47,7 +64,9 @@
      1172
     ]
    },
+   "id": "ice-pillar-drawn",
    "meant": true,
+   "text": "The ice pillar in the east chamber is drawn as a landmark, plain paper with an outline, though the game map does not draw it: it reaches the ceiling and people walk round it. The outline is its foot. The walkable data runs on under it, because it counts the sloping flank as floor.",
    "for": [
     "reviewer"
    ],
@@ -56,8 +75,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "frozen-pool-plain",
-   "text": "The frozen pool is floor that people walk on. It has no water colour and no edge, and the game map does not show it.",
    "applies_to": {
     "box": [
      1296,
@@ -66,6 +83,8 @@
      1176
     ]
    },
+   "id": "frozen-pool-plain",
+   "text": "The frozen pool is floor that people walk on. It has no water colour and no edge, and the game map does not show it.",
    "for": [
     "reviewer"
    ],
@@ -82,6 +101,42 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "one-way-f8-drawn",
+   "applies_to": {
+    "box": [
+     761,
+     1029,
+     839,
+     1083
+    ]
+   },
+   "text": "The red one-way arrow at the west passage in F-8 is asked for by drop-behind-passage-f8 (E-09). No ledge line crosses it here: the ledge lies past the cut, on map 69/8. The 3D view of the whole zone shows the floor breaking off there. The arrow is at 0.42 of its size, as the way is only 16 px wide.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-steps-southwest",
+   "applies_to": {
+    "box": [
+     761,
+     1170,
+     825,
+     1222
+    ]
+   },
+   "text": "Behind the passage to map 69/5 in F-9 the way goes down over several rough rock steps, on that map. Whether people can climb back up is not known: this map's data stops before them, and the pictures do not settle it. No arrow is drawn. If the data of 69/5 shows a step of more than 1 yalm with no way up beside it, E-09 asks for an arrow here too.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -99,6 +154,24 @@
    },
    "outputs": {
     "decor.svg": "b4c72983fccc70658416f9b55f01f589fcab2817",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c1471dbc21ec7980af3446fccb7af6eafc5639cc",
+    "drawing.svg": "ac0258b1c24778097f8284930e9e91762f4338b9",
+    "edges.geojson": "348336702a6ecdf416b527a178cffe6b46f3e4b2",
+    "features.geojson": "9989b7b4b3d0377f0363b4277a12d3c6db7bdb95",
+    "frame.json": "4c11733f31a90f5a406e28ec9a62b2dffdf2046d",
+    "trim.json": "cb15514219a36bf11dce92404e834de58144def1",
+    "walkable.geojson": "e835d7f2c6073b86087126ad974b33c86e4acd27"
+   },
+   "outputs": {
+    "decor.svg": "48009e315391a2d6837a57dc3cf396dc1c3a3140",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

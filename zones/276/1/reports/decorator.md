@@ -1,14 +1,21 @@
 # Decorator, 276/1 Ra'Kaznar Inner Court, round r0
 
-There were no remarks and no findings for the decorator. The regeneration ticket asked for a name at the open west way (I-7).
+## Remark
 
-- **New label:** Outer Ra'Kaznar, with its arrow, at the end of the west way (E-04). The text comes from the brief's list of exits. It stands left of the thin square, on two lines, because one line runs into the room at F-7. The label check is clean.
-- **Decor:** `decor.svg` is unchanged. The thin square (`west-square`) stays, and the arrow lies inside it.
-- **Handoff:** the entry that said the map has no names is replaced.
-- **Not checked again:** stairs, water and the other landmarks. The results of the earlier runs stand: none but the square.
+- **west-shaft-label: done.** The outline `west-square` is taken away, so the shaft has one line only. Outer Ra'Kaznar has no arrow now. The name stands on one line on the bare paper south-east of the shaft, its middle at (1120, 1008), with a straight leader from a dot at (1165, 888) in the corridor. Name and leader are clear of the brown and of the loose bridge piece, and the leader is 45 px from (1120, 888). No sign for the lift is drawn.
+
+## Also changed
+
+- **Four new names:** Moh Gates, Woh Gates, Sih Gates and Dho Gates, small and pale, beside their end chambers. The last run left this open; N-02 names teleports to other zones. The texts come from the brief's list of exits.
+- **Handoff:** the entries on the square and on the four unnamed gates are replaced.
+
+## Checked
+
+- The label, leader and decor checks are clean. All parts of the preview were compared with the game map: it prints no other name or landmark.
+- `stops.geojson` lists no drop, so there is no red arrow.
+- Stairs were not measured again. The earlier result stands: the slopes are ramps.
 
 ## Unsure
 
-- Moh Gates, Woh Gates, Sih Gates and Dho Gates are in the list of exits too, as teleporters in four end chambers. They have no label, as the ticket does not name them and E-04 speaks of doors, gates and boats. The reviewer is asked to decide.
-- The place of the exit to Outer Ra'Kaznar is set by hand and not exact. The arrow starts where the drawn way ends.
-- The west square has the game map's size; the shaft in the 3D data is about twice as wide.
+- Whether the four gates are ways out or places of arrival. The brief says people leave there, but the marker is called `zone_from`. If people only arrive there, the four names go.
+- The place of the exit to Outer Ra'Kaznar is set by hand and not exact.

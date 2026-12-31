@@ -36,12 +36,46 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1441478d2dae2dbcd94af85310f536b616e4f430",
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1441478d2dae2dbcd94af85310f536b616e4f430",
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "pits",
-   "text": "The two brown patches of the game map are drawn as pits (data-pit). The data has an unseen surface over each at the height of the ground around it (P9, P31), so people may be able to walk over them; the game map shows them brown, and nothing leads on below. The pit in the small chamber is the same case as this one, near (836, 974).",
    "applies_to": {
     "box": [
      1086,
@@ -50,6 +84,8 @@
      872
     ]
    },
+   "id": "pits",
+   "text": "The two brown patches of the game map are drawn as pits (data-pit). The data has an unseen surface over each at the height of the ground around it (P9, P31), so people may be able to walk over them; the game map shows them brown, and nothing leads on below. The pit in the small chamber is the same case as this one, near (836, 974).",
    "for": [
     "decorator",
     "reviewer"
@@ -59,8 +95,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "small-hollows",
-   "text": "The dark hollows and cracks in the floor of both chambers and the ways between are left out on purpose: the game map shows none. The picture has them about 3 yalm deep; at the five hollows checked in the big chambers the floor data lies at about -4.8, some 1 yalm under the ground around.",
    "applies_to": {
     "box": [
      700,
@@ -69,36 +103,37 @@
      1320
     ]
    },
+   "id": "small-hollows",
+   "text": "The dark hollows and cracks in the floor of both chambers and the ways between are left out on purpose: the game map shows none. The height map has them about 1.3 to 2.2 yalm (five measured) under the ground around. stops.geojson has unseen walls round three of them, near (1179, 804), (804, 1126) and (805, 1181), and along two hollows at a tunnel wall, near (1263, 828) and (828, 1040): the simulated walker cannot cross these. Nobody has tried them in the game. If people are stopped there, the three in the chambers may be pits (W-12).",
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "rock-pillar",
-   "text": "The small closed outline is a pillar of rock about 9 yalm high that people walk round. The game map leaves it out. It is no pit and has no mark.",
    "applies_to": {
     "box": [
-     1072,
+     1040,
      784,
      1099,
-     810
+     840
     ]
    },
+   "id": "rock-pillar",
+   "text": "The two small closed outlines are rocks that people walk round: wall-17 near (1085, 797), about 9 yalm high, and wall-18 near (1047, 828), about 4 yalm high (F002). The game map leaves both out. They are no pits and have no mark.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "stairs-passage",
-   "text": "The brief calls the passage to 205/2 here stairs. The data on this map is a rock slope, and I saw no steps in the pictures from above; the game map draws none.",
    "applies_to": {
     "box": [
      934,
@@ -107,6 +142,8 @@
      1322
     ]
    },
+   "id": "stairs-passage",
+   "text": "The brief calls the passage to 205/2 here stairs. The data on this map is a rock slope, and I saw no steps in the pictures from above; the game map draws none.",
    "for": [
     "decorator"
    ],
@@ -115,8 +152,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "door-5p4",
-   "text": "Door _5p4 at (1088, 1728) stands about 60 yalm under this map and outside its floor. Nothing is drawn for it.",
    "applies_to": {
     "box": [
      1080,
@@ -125,6 +160,8 @@
      1736
     ]
    },
+   "id": "door-5p4",
+   "text": "Door _5p4 at (1088, 1728) stands about 60 yalm under this map and outside its floor. Nothing is drawn for it.",
    "for": [
     "decorator",
     "reviewer"
@@ -134,8 +171,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "shelf-ledges",
-   "text": "F001: the ledge lines inside the wall of both big chambers are the fronts of rock shelves, 2 to 4 yalm over the floor. Ends that stop in the open are meant: there the front turns into a slope that looks gentle enough to walk up in the height map. The rock at the inner corner near (826, 1236) and the slopes at the bulges of the walls have no ledge.",
    "applies_to": {
     "box": [
      680,
@@ -144,18 +179,17 @@
      1366
     ]
    },
+   "id": "shelf-ledges",
+   "text": "F001, F003: the ledge lines inside the wall of both big chambers are the fronts of rock shelves, mostly 2 to 4 yalm over the floor. Ends that stop in the open are meant: there the front turns into a slope, or turns the corner into a tunnel, where the shelf narrows towards the wall and has no line of its own. Short eased parts of a front, about 1 yalm high and near 50 degrees, are drawn through, as near (1205, 787), (787, 1100), (870, 1199), (946, 1125) and (742, 1330). The rock at the inner corner near (826, 1236) and the slopes at the bulges of the walls have no ledge.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "shelf-closed-ne",
-   "meant": true,
-   "text": "This shelf is steep along its whole front, so its ledge meets the wall at both ends. People can drop off it and not climb up. No mistake.",
    "applies_to": {
     "box": [
      955,
@@ -164,6 +198,9 @@
      812
     ]
    },
+   "id": "shelf-closed-ne",
+   "meant": true,
+   "text": "This shelf is steep along its whole front, so its ledge meets the wall at both ends. People can drop off it and not climb up. No mistake.",
    "for": [
     "decorator",
     "reviewer"
@@ -173,9 +210,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "shelf-closed-sw",
-   "meant": true,
-   "text": "The same as shelf-closed-ne, in the south chamber.",
    "applies_to": {
     "box": [
      699,
@@ -184,6 +218,9 @@
      1198
     ]
    },
+   "id": "shelf-closed-sw",
+   "meant": true,
+   "text": "The same as shelf-closed-ne, in the south chamber.",
    "for": [
     "decorator",
     "reviewer"
@@ -191,6 +228,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-drop",
+   "text": "tunnel-drop-g7: ledge-17 runs across the tunnel from wall to wall on purpose. It is a one-way drop: people come from the east, out of the tunnel, and get down west into the small chamber with the pit, not back up. It needs a red arrow pointing west across the line, near (872, 958), small, as the tunnel is about 17 px wide there (E-09). The floor is one shape on both sides.",
+   "applies_to": {
+    "box": [
+     848,
+     944,
+     884,
+     970
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -222,6 +278,38 @@
    },
    "outputs": {
     "drawing.svg": "498e01a83b136cd558dc03e9b3e1ee105b1a7174"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1441478d2dae2dbcd94af85310f536b616e4f430",
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   },
+   "outputs": {
+    "drawing.svg": "20953bf2e44691a67e5dd3d712b30226223c43a0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1441478d2dae2dbcd94af85310f536b616e4f430",
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   },
+   "outputs": {
+    "drawing.svg": "55b18d9fc7c429ae15997c4f3f7c2c000ad5a542"
    }
   }
  ]

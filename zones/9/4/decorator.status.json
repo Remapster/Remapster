@@ -56,6 +56,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0c930597715b9caa8bdf82215eaf9c9de25ee12a",
+    "edges.geojson": "6c6b9771485cdf5113d826adce3551f7551c1d17",
+    "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+    "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+    "trim.json": "9b6431b22baee288efc9327091755f8e45e45d76",
+    "walkable.geojson": "7ca80b590b3932256d99adb24797ff1a01975868"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -69,31 +92,31 @@
      1218
     ]
    },
-   "text": "By E-10 the five lifts are plain platforms with the label Elevator. The inset squares and the small circle of the last run are gone on purpose, so decor.svg has no shapes. The game map draws no lifts and prints no names; that these are lifts comes from the brief.",
+   "text": "By E-10 the five lifts are plain platforms with the label Elevator, so decor.svg has no shapes. The game map draws no lifts and prints no names; that these are lifts comes from the brief.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "elevator-lettering",
    "applies_to": {
     "box": [
-     830,
-     830,
-     1218,
-     1218
+     738,
+     850,
+     1310,
+     1200
     ]
    },
-   "text": "The five labels have the type building, not door as in the last run, because the picture of E-10 shows Elevator in upright letters. The text of the style guide names no type for a lift. The other maps of the zone should use the same one (Z-01).",
+   "text": "The five labels have the type door, small, slanted and pale, as E-10 asks. They came so from master and are kept. This replaces the entry of the last run, which said building.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "hall-lift-leader",
@@ -105,13 +128,13 @@
      1045
     ]
    },
-   "text": "The leader of lift.hall crosses the platform's edge, which is the lift's own, and the hall's wall, the one line more that N-11 allows. The leaders report says it runs along wall-te09d0 for 16 px; in the preview it only crosses that shape twice, nearly square, and runs along no line.",
+   "text": "The leader of lift.hall crosses the platform's edge, which is the lift's own, and the hall's wall, the one line more that N-11 allows. The leaders report says it runs along wall-te09d0 for 16 px; in the preview it only crosses that shape twice and runs along no line. The word stands off the dark shaft, as E-10 asks.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "hall-not-plain-circle",
@@ -130,6 +153,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "lift-room-shade",
+   "applies_to": {
+    "box": [
+     838,
+     1030,
+     1210,
+     1210
+    ]
+   },
+   "text": "In the preview the west, east and south lift rooms have a faint darker shade inside, along the wall that closes the old doorway. Nothing in decor.svg or labels.json makes it; it comes with the composed map. I did not look for its cause. The north lift room, which has no closed doorway, shows none that I can see.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -182,6 +223,40 @@
    "outputs": {
     "decor.svg": "43abf6b0fa6df6a1fca48d4a7b8c61b45fa57a1a",
     "labels.json": "12f744227da1553a44269123046951764878e9b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "840dba0959432117b68f0d9b69a985abbb4fc519",
+    "edges.geojson": "6c6b9771485cdf5113d826adce3551f7551c1d17",
+    "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+    "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+    "trim.json": "9b6431b22baee288efc9327091755f8e45e45d76",
+    "walkable.geojson": "7ca80b590b3932256d99adb24797ff1a01975868"
+   },
+   "outputs": {
+    "decor.svg": "43abf6b0fa6df6a1fca48d4a7b8c61b45fa57a1a",
+    "labels.json": "689515fcc3c671ddbbee89fef443d952c7dfb81f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0c930597715b9caa8bdf82215eaf9c9de25ee12a",
+    "edges.geojson": "6c6b9771485cdf5113d826adce3551f7551c1d17",
+    "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+    "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+    "trim.json": "9b6431b22baee288efc9327091755f8e45e45d76",
+    "walkable.geojson": "7ca80b590b3932256d99adb24797ff1a01975868"
+   },
+   "outputs": {
+    "decor.svg": "f59e69f24d24b4dd1a6047c36eb2f7a9b1b8290a",
+    "labels.json": "6e76020f1b47eed520862280b235664fb5cc12bf"
    }
   }
  ]

@@ -38,15 +38,38 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "580a8bfbbe2ab193ecc95b90964b5e1f7008fdac",
+    "edges.geojson": "c0331d77770b36fccafcf21c2b67c93e5004b1fc",
+    "features.geojson": "02489d3e5420041f7010a35d06aeb4be24d0a04b",
+    "frame.json": "f8985d6f9bb6d90148ac91f70b6345260ba50837",
+    "trim.json": "c501ce65b9b5397a19af8d42fd610cafe1a70495",
+    "walkable.geojson": "70e66d2bc4ca671171b5145edf409285f00127d7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tower-outline",
-   "text": "The scalloped line round the floor is the outer wall of the tower, which only the game map draws. The data has no such shell, so its shape is traced from the game map, made even on all four sides and centred on (1024, 1024), 1 to 2 px off the print. It is at half opacity because nobody can reach it and the game map draws it faint, and it has no fill, as it surrounds the whole floor.",
    "applies_to": {
     "feature": "tower-outline"
    },
+   "id": "tower-outline",
+   "text": "The scalloped line round the floor is the outer wall of the tower, which only the game map draws. The data has no such shell, so its shape is traced from the game map, made even on all four sides and centred on (1024, 1024), 1 to 2 px off the print. It is at half opacity because nobody can reach it and the game map draws it faint, and it has no fill, as it surrounds the whole floor.",
    "for": [
     "reviewer"
    ],
@@ -55,8 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stair-treads",
-   "text": "The winding stair has 36 fanned treads from its foot in the south clockwise to the line at y 832, about 5 px apart in the middle of the flight; they are closer at the ring and wider at the outer wall because they fan. There is none in the southeast: that is the low floor.",
    "applies_to": {
     "box": [
      1160,
@@ -65,12 +86,32 @@
      888
     ]
    },
+   "id": "stair-treads",
+   "text": "The winding stair has 36 fanned treads from its foot in the south clockwise to its open top at y 832, about 5 px apart in the middle of the flight; they are closer at the ring and wider at the outer wall because they fan. No line crosses the top. The dashed arc of 60 degrees on the inner rim, stairs-go-on.ne, shows that the stair goes on to 157/5; the outer rim has a wall there, so it has no dashes. There are no treads in the southeast: that is the low floor.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "teleport-names",
+   "applies_to": {
+    "box": [
+     790,
+     790,
+     1330,
+     1260
+    ]
+   },
+   "text": "To decide: the three warp platforms have no name beside them. The brief lists three ways to Lower Delkfutt's Tower (184) at (657, 636), (1509, 971) and (654, 1452), one of them marked 'Teleport to'. All three points lie off the floor, set by hand and not exact, and mapgen placed no teleport label. They probably belong to the northwest, east and southwest platforms, as each lies outward from one, but no data here says so. I left the names out (E-04). If they are the teleports, N-02 asks for Lower Delkfutt's Tower, type door, beside each platform.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -106,6 +147,40 @@
    "outputs": {
     "decor.svg": "75cca314c2e652d53dca11755e0ac8bafac1acaf",
     "labels.json": "8050112ad084300aacfa11c13f511d738d28ccc7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "97c36ef5c4dfe0fb0eb767a235f375071ff0d2ef",
+    "edges.geojson": "c0331d77770b36fccafcf21c2b67c93e5004b1fc",
+    "features.geojson": "02489d3e5420041f7010a35d06aeb4be24d0a04b",
+    "frame.json": "f8985d6f9bb6d90148ac91f70b6345260ba50837",
+    "trim.json": "c501ce65b9b5397a19af8d42fd610cafe1a70495",
+    "walkable.geojson": "70e66d2bc4ca671171b5145edf409285f00127d7"
+   },
+   "outputs": {
+    "decor.svg": "3a2ea5d6bc7c4302f16e37fbf36a4dd79882a628",
+    "labels.json": "8050112ad084300aacfa11c13f511d738d28ccc7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "580a8bfbbe2ab193ecc95b90964b5e1f7008fdac",
+    "edges.geojson": "c0331d77770b36fccafcf21c2b67c93e5004b1fc",
+    "features.geojson": "02489d3e5420041f7010a35d06aeb4be24d0a04b",
+    "frame.json": "f8985d6f9bb6d90148ac91f70b6345260ba50837",
+    "trim.json": "c501ce65b9b5397a19af8d42fd610cafe1a70495",
+    "walkable.geojson": "70e66d2bc4ca671171b5145edf409285f00127d7"
+   },
+   "outputs": {
+    "decor.svg": "3a2ea5d6bc7c4302f16e37fbf36a4dd79882a628",
+    "labels.json": "d72f155d03ff6e833b64e36e45cf0721e73f698d"
    }
   }
  ]

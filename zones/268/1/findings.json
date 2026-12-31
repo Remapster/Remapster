@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "268/1",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -87,6 +87,95 @@
     "H-11": "way past exit z7g4 unchanged, fades out before its arrow, clean"
    },
    "summary": "F001 is fixed: the arrows are gone and both ledges run whole from wall to wall. New, for compose: the two ledges have no shadow on their lower side. Nothing is left for the roles."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T08:42Z",
+   "reviewed": {
+    "decor.svg": "be2df0037aad1405081a33424c0ef334efb3d368",
+    "drawing.svg": "e9ac595a0d2a16db6f8a5e2935491c32fb067528",
+    "labels.json": "4cf6dddfe78bf6d9f8a531767efd00dc8b6612a7",
+    "map.svg": "27862c27c0f200644f910cacfecda6d548b2b854"
+   },
+   "coverage": {
+    "C-5": "Exit way to Cirdas Caverns fades out open, the arrow starts at its end and points to the name; clean",
+    "D-5": "The way in from the exit goes on without a seam, both walls whole; clean",
+    "E-5": "Only the top of wall-tb50bd touches the south edge of the cell; empty land otherwise, clean",
+    "G-4": "Arrow starts at the end of the way, name beside it clear of all lines; clean",
+    "H-5": "Only the north tip of the dead end below, closed by wall-t6dc82; clean",
+    "G-5": "Exit way open and fading, walls as on the game map. The strip out of reach along the east wall is a shelf about 2 yalm high and on average 7 px wide: no line of its own (W-05); clean",
+    "I-5": "The start of the exit way, wall-2 goes on into it without a gap; clean",
+    "J-5": "Exit way fades out open, the arrow starts beside its end and points east to the name; clean",
+    "D-6": "The loop round the rock is open on both sides, wall-t6cf3c closed with bare paper inside; clean",
+    "E-6": "Tunnel open from the loop to the east, wall-14 and wall-t9d964 meet; clean",
+    "F-6": "Tunnel turns south to the chamber, both sides whole; clean",
+    "F-7": "Short south wall wall-t9d964 closes the bend; clean",
+    "G-6": "Chamber open to all four ways, wall-1 and wall-t6dc82 meet; clean",
+    "G-7": "Chamber narrows to the south tunnel, open; rock columns here are up to 10 px in the floor data, left out by handoff rock-columns",
+    "H-6": "Dead end north and way east, both walls whole; clean",
+    "H-7": "Way from I-7 to the small chamber is open; door _7g0 on its east edge only repeats _7g1, whose gap is as wide as the tunnel, so its flag is nothing; clean",
+    "I-6": "Way up to the exit open, wall-2 whole; the spur at a4 is the rock between the two ways; clean",
+    "I-7": "Three ways meet and all are open, the gate at (1076, 836) has no line across (handoff gates); clean",
+    "J-6": "Only the corner of the exit way; clean",
+    "J-7": "Only the north wall of the tunnel at the south edge, whole; clean",
+    "K-7": "North pool in the pond colour fills up to rock and thin shore, the walls join; clean",
+    "G-8": "Small chamber open to both tunnels; clean",
+    "F-9": "Top of the dead end in the upper caves, wall-13 whole; clean",
+    "G-9": "climb.west crosses ledge-tc9130 with one head on each level as climbs-two-way-arrows asks, the ledge runs wall to wall",
+    "H-8": "Junction open on all sides, the tunnel walls whole; clean",
+    "I-8": "Tunnel to the east halls whole; the 2.5 yalm face at (1136, 1084) is the rieve gate _7g3, open as a door; clean",
+    "I-9": "Bend of the tunnel at the gate _7g2/_7g3 has no line across; the flag of _7g2 only repeats _7g3, whose gap is as wide as the tunnel; clean",
+    "J-8": "Hall open to four ways, all walls join; a column about 10 px across at (1204, 984) is not drawn, see the finding at H-9",
+    "J-9": "Dead end closed to a point as in the data; clean",
+    "K-8": "Dead end with its small chamber closed, the way south open; clean",
+    "K-9": "Tunnel opens into the east cave; the low drop at (1373, 1090) is 1.2 yalm over 1.6 yalm: no line needed; clean",
+    "L-8": "East pool in the pond colour up to its thin shore, cave walls join it; the short 1.6 yalm drop at (1502, 1079) is the foot of a rock column, no ledge; clean",
+    "L-9": "South half of cave and pool, wall-t315de and wall-6 meet at the shore; clean",
+    "M-8": "East wall of the pool closed; clean",
+    "M-9": "East wall of the pool closed; clean",
+    "F-10": "Three ways of the upper caves meet, all open and at full strength; clean",
+    "G-10": "climb.east crosses ledge-1 with one head on each level, the ledge joins both walls, tunnel to the west open; clean",
+    "F-11": "Exit way fades out open, the arrow starts just past its end; clean",
+    "H-10": "Way to the south exit rises and gets lighter with it, walls whole; the faint light spot at c3 is the shelf at the wall, hardly seen; clean",
+    "H-11": "Exit way fades out open, the arrow starts at its end; clean",
+    "I-10": "Cave open to three ways, the rock spur between the two east ways as in the data; clean",
+    "I-11": "South wall of the tunnel whole; clean",
+    "J-10": "The east dead end cave is closed and open to the west; the stalagmites at (1314, 1274) and (1270, 1241) are at or under 10 px, left out; clean",
+    "K-10": "East end of that cave closed; clean",
+    "J-11": "South pool with a thin shore on both sides, wall-8 and wall-17 at full strength as asked; clean",
+    "K-11": "wall-8 closes the east shore at full strength (east-shore-full-lines); no way on foot, which is wanted; clean",
+    "H-9": "Junction open on all four sides, walls join; the free rock at (1010, 1201) is not drawn, see the finding"
+   },
+   "remarks": {
+    "cartographer:east-shore-full-lines": "followed: wall-8 and wall-17 have full strength, the shore is the thin line of a pond, no sign of a crossing",
+    "decorator:climbs-two-way-arrows": "followed: climb.west at (852, 1156) and climb.east at (915, 1219), size 0.5, one head on each level; the ledges run from wall to wall",
+    "reviewer:east-shore-full-lines": "taken as wanted: no finding on the full lines, none asking for a sign of the crossing"
+   },
+   "summary": "Both changed remarks are followed: a two-way arrow at each climb and full lines on the east shore of the south pool. The caves, five exits and three pools match the game map and the data, every way is open, and the two ledges now have their shadow. One fault: the one large free rock, at the junction in H-9, is not drawn."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T08:44Z",
+   "reviewed": {
+    "decor.svg": "be2df0037aad1405081a33424c0ef334efb3d368",
+    "drawing.svg": "3781039905c5a74517651cbc9e602c78d91fef62",
+    "labels.json": "4cf6dddfe78bf6d9f8a531767efd00dc8b6612a7",
+    "map.svg": "45560e5e98a38d31194cb29a7b91ed2bcf5a7563"
+   },
+   "coverage": {
+    "H-9": "wall-20 is a closed outline round the free rock, paper inside, floor on all sides and clear of wall-t70ab0; clean",
+    "H-8": "Unchanged, junction open; clean",
+    "I-8": "Unchanged, tunnel whole; clean",
+    "I-9": "Unchanged, no line at the gate; the flag of door _7g2 only repeats _7g3, which is open; clean",
+    "G-8": "Unchanged, chamber and tunnels open; clean",
+    "G-9": "Unchanged, climb.west and its ledge with the shadow stand; clean",
+    "G-10": "Unchanged, climb.east and ledge-1 stand; clean",
+    "H-10": "Unchanged, way to the south exit open; clean",
+    "I-10": "Unchanged, cave open to three ways; clean"
+   },
+   "summary": "F003 is fixed: the free rock in the junction in H-9 is drawn, with paper inside and open floor all round. Nothing else changed, and nothing is open. Both changed remarks, the climb arrows and the full lines on the east shore, are still in the map."
   }
  ],
  "findings": [
@@ -155,7 +244,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "No shadow at the foot of the two climbing walls",
@@ -167,6 +256,61 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ground north of ledge-tc9130 and of ledge-1 is now darker at the line and fades out northwards, and the drop group in map.svg is no longer empty."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-9/b4",
+   "box": [
+    1004,
+    1193,
+    1017,
+    1209
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The free rock in the junction is not drawn",
+   "text": "A rock column stands free in this junction, centre (1010, 1201), and people walk round it. The hole in the walkable floor is 10 by 13 px (about 43 square yalms), the height map has the same gap at x 1005 to 1015, y 1194 to 1207, the texture shows its foot, and mg view shows a thick column up to the roof; the brief lists it as a wall 7.2 yalm high at (1012, 1204). W-08 on the dungeon page (2026-12-30) wants a free rock from about 10 px across drawn, also where the game map leaves it out. The handoff rock-columns is older and gives the columns as 6 to 8 px; this one is larger and not among its examples. Right: one closed rm-s-wall outline round the rock with the floor taken out inside, so that bare paper shows, and no data-hole mark. Keep it clear of wall-t70ab0, whose line runs about 4 px south of the rock. The other columns are smaller, at most 10 by 8 or 7 by 10 px, and may stay out.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The free rock at (1010, 1201) has one closed rm-s-wall outline, wall-20, 10 by 11 px, and the floor is taken out inside, with no data-hole mark. Its south end is drawn at y 1206, about 1.5 px short of the data's 1207.6, so that it stays clear of wall-t70ab0; that wall is not moved. The handoff rock-columns now has the right sizes and names this rock. The other columns stay out, as you say.",
+     "changed": [
+      "wall-20",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-20 is one closed outline at the rock's place in the height map and texture, with bare paper inside. Its south end is about 5 px from the line of wall-t70ab0, so the strip of floor between them shows."
     }
    ]
   }

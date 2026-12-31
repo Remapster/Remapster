@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -84,12 +84,43 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the ship drawn at the dock by hand, as remark ships asks"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "1acd20b963e8b088b98472cbc4189e3a6b0332eb",
+    "drawing.svg": "a7b0468fa80c883c9552b47e8b7af5c4712bb076",
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "1acd20b963e8b088b98472cbc4189e3a6b0332eb",
+    "drawing.svg": "2343da17d690a48a59e8468d9fc76684909110a2",
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "ships",
-   "text": "Remark ships: the Manaclipper at the dock is there on purpose, though the game map draws none. The place, the size and the direction are those of the game. The stencil carries data-live=\"ship\", so the addon's map has none.",
    "applies_to": {
     "box": [
      1046,
@@ -98,6 +129,8 @@
      941
     ]
    },
+   "id": "ships",
+   "text": "Remark ships: the Manaclipper at the dock is there on purpose, though the game map draws none. The place, the size and the direction are those of the game. The stencil carries data-live=\"ship\", so the addon's map has none.",
    "for": [
     "reviewer"
    ],
@@ -178,8 +211,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "bay-name-given",
-   "text": "Bibiki Bay stands at the position given in water-names.json, 1288,1218. The grid line at 1216 runs between its two lines, through neither word.",
    "applies_to": {
     "box": [
      1115,
@@ -188,12 +219,32 @@
      1275
     ]
    },
+   "id": "bay-name-given",
+   "text": "Bibiki Bay stands at the position given in water-names.json, 1288,1218. The grid line at 1216 runs between its two lines, through neither word.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-drop",
+   "text": "A small red arrow crosses the terrace ledge (E-09): people can jump down about 4.6 yalms to the east there, and not back up at the ledge (stops.geojson, drop.0.2a9e441a). The ledge is now one line from the north wall on (F005), and the only way back up is round its west end, at 882,815. The game map draws neither the ledge nor the drop.",
+   "applies_to": {
+    "box": [
+     896,
+     780,
+     942,
+     800
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -298,6 +349,24 @@
    },
    "outputs": {
     "decor.svg": "f0905d34438703c8ee0e7addfd6aaaa54c00d2ef",
+    "labels.json": "14a4d1d646d5b428dc8c5aaa39f037919d5a1320"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "1acd20b963e8b088b98472cbc4189e3a6b0332eb",
+    "drawing.svg": "a7b0468fa80c883c9552b47e8b7af5c4712bb076",
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   },
+   "outputs": {
+    "decor.svg": "b07d9bd415c8e079e1a9c6a77d4444366e8c37fb",
     "labels.json": "14a4d1d646d5b428dc8c5aaa39f037919d5a1320"
    }
   }

@@ -1,11 +1,14 @@
 # Pso'Xja, map 9/10, decorator, r0
 
-No decor and no labels: `decor.svg` and `labels.json` stay empty.
+Three coloured waves are new in `decor.svg`. `labels.json` stays empty.
 
-- Regeneration ticket: checked against the style guide of today. Nothing of mine on this map had to be brought up to date, as nothing is drawn. Walls, floors and corridor ends are the cartographer's.
-- north-rooms-only: followed. The label Beaucedine Glacier is not there, and there is no label, arrow or mark at the three warps.
-- Looked at: the whole game map, the texture and height maps, and both rooms and all three corridors in 3D. The two north rooms have no water, landmark, hole or pit, and the game map prints no name in them.
-- The low step of about 0.25 yalm round both rooms is a rim that is walked over, not a flight, so no stairs are drawn (F-08).
-- The preview reads clearly. The checks of decor, labels and leaders report nothing, as there is nothing to check.
+- portal-waves: done. The wave stencils stand on `decorations`, 26 by 20 px, not scaled: red at (992, 928) in H-7, purple at (1136, 864) and white at (1136, 928) in I-7. The two in I-7 are turned by 90 degrees, red is not. In the preview each reaches from wall to wall, and the corridor fades out behind it.
+- north-rooms-only: followed. No label, arrow or mark says where a passage leads, and the label Beaucedine Glacier is not there.
+- Regeneration ticket: the waves are my part of it. The floor and the fade behind the portals are the cartographer's, and are in the drawing.
+- Nothing else is added. The last run found no water, landmark or stairs in the two rooms, and the game map prints no name in them.
+- The checks of decor, labels and leaders report nothing.
 
-Unsure: the style block at the top of `decor.svg` is an older copy of `tokens.css`. It was left as it is, since no shape in the file uses it.
+Unsure:
+- The edges of the three waves differ: dark on red, pale on purple, brown on white. They come so from the stencils and were left as they are.
+- The colours are taken from remark portal-waves; I did not check them against the game's models.
+- The style block at the top of `decor.svg` is an older copy of `tokens.css`. The waves show in their right colours in the preview, so it was left as it is.
