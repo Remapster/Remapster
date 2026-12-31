@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c1e9ef604700c84282074231a17645b79b1ed1db",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "ba1737e7ea39ce3a499e27bd3de3275fb460e9bd",
+    "trim.json": "a1974a147f4f1f51d3b2f52f96a13a2daca523fe",
+    "walkable.geojson": "b5dd1d7a4f45dc7b333aa8002846d33f66b23329"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-from-unseen-wall",
+   "text": "The closed rim is the approved one of the original 255/101, unchanged. No picture shows it: it follows the unseen wall in stops.geojson, corner by corner within about 2 px. The notches in the edge of walkable.geojson are left out on purpose. The map has no exit, so the rim has no opening (T-06).",
+   "applies_to": {
+    "box": [
+     540,
+     540,
+     1508,
+     1508
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "empty-pictures-are-floor",
+   "text": "The texture and height maps are empty over the arena because the game draws no mesh there. It is flat floor at height 0, no hole and no pit. There are no stairs, drops, rooms or water.",
+   "applies_to": {
+    "box": [
+     540,
+     540,
+     1508,
+     1508
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "outside-left-out",
+   "text": "Left out on purpose, as on the original: the floor data outside the rim (about 384 to 1664 px), which no path reaches and no mesh shows, and the floating rocks near the edges of the map with the one traced line wall-t0eb11 on one of them.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     2048,
+     2048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c1e9ef604700c84282074231a17645b79b1ed1db",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "ba1737e7ea39ce3a499e27bd3de3275fb460e9bd",
+    "trim.json": "a1974a147f4f1f51d3b2f52f96a13a2daca523fe",
+    "walkable.geojson": "b5dd1d7a4f45dc7b333aa8002846d33f66b23329"
+   },
+   "outputs": {
+    "drawing.svg": "7dab247a8b4f7f2a690fccf1341418c266a26b02"
+   }
+  }
+ ]
+}
