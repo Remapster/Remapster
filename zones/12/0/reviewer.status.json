@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -142,7 +142,54 @@
    "new_remarks": [
     "cartographer:tunnel-end-f11"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ae4712d174f4d1721fd1fa82ced88e05827d79e2",
+      "drawing.svg": "eadf12b52f4492091fbee961c0cf1e692d11039f",
+      "labels.json": "96188dc458cd080bd7de4b8a0aaf3a19f031adbf",
+      "map.svg": "76eab0f9626eebee96d63a4543ff1d6a278e2dd7"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "F-11/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "No line at the barricade that shuts the tunnel south of the south hall"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "G-9/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The wall between two decks stops 9 px short"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "G-8/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The head of a one-way arrow lies on a wall corner"
+      }
+     ],
+     "remarks": {
+      "cartographer:tunnel-end-f11": "1404a9128e9b"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -181,6 +228,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #888; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
   }
  ]
 }
