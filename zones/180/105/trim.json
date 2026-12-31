@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the one floor of the map: the round arena and the corridor to it",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the vaulted ceilings over the arena and the corridor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      120,
+      85,
+      392,
+      425
+     ],
+     "h": [
+      139.2,
+      147
+     ],
+     "why": "tops of the mouldings and ledges on the walls, 2 to 9 yalm over the floor (which ends at 139.04): nobody stands there"
+    }
+   ]
+  }
+ ]
+}
