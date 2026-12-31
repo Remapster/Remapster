@@ -7,3 +7,4 @@ for k,v in u.items():
     elif isinstance(v,list): d[k]+=v
     else: d[k]=v
 json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
+print(len(d['coverage']))
