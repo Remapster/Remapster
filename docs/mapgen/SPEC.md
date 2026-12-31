@@ -2278,7 +2278,9 @@ Added 2026-12-30, asked for by Akaden: our maps in the game's own map window, as
 
 **Not in git:** PNGs and DATs. A DAT has 272 bytes of the game's file around our picture: names, sizes and the corner.
 
-**The look** starts from the packs of 2022: the whole map with title, compass, letters and torn edge, and the addon's travel and shop markers at 1.5 px for one of an icon. Those packs also had a watermark at the bottom, which is not here. Akaden has not decided on the look yet.
+**The look** starts from the packs of 2022: the whole map with title, compass, letters and torn edge, and the addon's travel and shop markers at 1.5 px for one of an icon. Those packs also had a watermark at the bottom, which is not here. Akaden decided on 2026-12-30 that these markers stay, and that finished DATs may be published. The watermark and the torn edge are still open.
+
+**Tested in the game** on 2026-12-30 in a copy of the client: 230/0, 100/0 (a palette in the game's own file) and 259/15. The map lies on the window to a tenth of a px, and its colours are those of the PNG at half brightness (correlation 0.99). At 29 places in the three zones the marker was at most 6 px of 2048 off. That is the game's rounding to 512 px: with its own files it puts the marker on the same spot of the screen, to one px.
 
 ## Review responses
 

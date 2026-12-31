@@ -25,7 +25,9 @@ mapdat never writes over a file that it reads, nor into the game's folder. It do
 | `--kind dxt3` or `palette` | `dxt3`, also where the original is a palette one: it has far more colours. `palette` has 256 for the whole map |
 | `--start x,y` | your picture stands where the original stood. Most of the game's maps are drawn from their second row on, so at 2048 px yours starts 4 px down. `0,0` is for maps drawn from the zone's own data |
 
-**Tested in the game:** not yet. The structure is that of the game's files and of the Remapster pack of 2022, which works.
+**Tested in the game** on 2026-12-30, with maps of 2048 px in three zones. The game takes DXT3 also for a map whose own file has a palette, and a palette of ours too. The whole picture shows, the right way up, with the colours of the PNG at half their brightness, as the map window dims every map. It reads the file each time somebody opens the map.
+
+**The player's marker** is up to 6 px of 2048 off the place where the player stands. The game rounds to its own 512 px, and its own maps have the same error.
 
 `info` takes any DAT that is a row of chunks, not only maps. It names each chunk, the unknown ones too, and for a texture its size and kind.
 
@@ -57,7 +59,7 @@ A map has four: type 0x01 (32 bytes), the texture (0x20), the element that place
 
 There are no smaller copies of the picture (mipmaps). Every map of the game has 512 by 512 px.
 
-**Alpha** counts to 0x80. The palettes have 128 for opaque, 46 of them 255. In DXT3, which has 4 bits, it is 7 or 8. mapdat writes 128 and 8.
+**Alpha** counts to 0x80. The palettes have 128 for opaque, 46 of them 255. In DXT3, which has 4 bits, it is 7 or 8. mapdat writes 128 and 8. In the map window an 8 covers all that is behind the map, while a 7 or a palette's 128 lets about a twentieth of it through.
 
 **The element**, counted from the start of its content:
 
