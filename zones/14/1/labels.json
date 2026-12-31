@@ -23,11 +23,13 @@
         "align": "left",
         "valign": "middle"
       },
-      "link": 16,
+      "link": {
+        "zone": 16
+      },
       "note": "brief: table of exits, set by hand at (1502, 1024); no zone line, so no exit id"
     },
     {
-      "id": "teleport.la-theine",
+      "id": "teleport.teleporter:102",
       "type": "door",
       "anchor": {
         "map": [
@@ -45,7 +47,10 @@
         "valign": "middle",
         "wrap": 117
       },
-      "note": "brief: table of exits, set by hand at (646, 1026); a teleport platform, so small and pale (N-02); two lines, as one line would lie on the main stairs; door is the smallest type already"
+      "note": "exits.json: teleport.teleporter:102, the zone the teleporter here leads to; small and pale (N-02); moved from outside the hall to the platform steps, so that it needs no leader through the closed wall (F001); two lines, as one line would lie on the main stairs; door is the smallest type already",
+      "link": {
+        "zone": 102
+      }
     }
   ],
   "units": "px"

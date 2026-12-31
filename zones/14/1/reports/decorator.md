@@ -1,6 +1,10 @@
-# Hall of Transference, map 14/1, round r0
+# Hall of Transference, map 14/1, rounds r0 and r1
 
-No remarks and no findings. The map has no game map and no water; shapes come from the texture map, the height map and 3D views.
+No remarks. The map has no game map and no water; shapes come from the texture map, the height map and 3D views.
+
+## Round r1
+- F001, fixed: La Theine Plateau stood on the map twice. My label now has the id of the one in exits.json and takes its place, so one name is left, without a leader. exits.json calls the west platform a teleporter, which settles my earlier doubt.
+- The links of both labels now have the form that exits.json uses.
 
 ## Drawn
 - Stairs: the short steps east of the west platform, and the main flight up to the landing.
@@ -14,5 +18,4 @@ No remarks and no findings. The map has no game map and no water; shapes come fr
 
 ## Unsure
 - Where the two teleporters lead. They have no name. A hand-set marker for La Theine Plateau stands near the south one, but on neither.
-- Whether the west platform counts as a teleport (small name) or an exit (large name and arrow). I took it for a teleport.
 - The places of both exits were set by hand and are not exact.

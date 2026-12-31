@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c86f8b6ace969fe9bf99fa391403e0e055784238",
+    "edges.geojson": "527f762751b29500c84ff13400ec9a02161265e3",
+    "features.geojson": "a76b25def69ced96aea4ad87da0f54e355d9e3cb",
+    "frame.json": "0e5f9faa81ebf883c7f2d24b594d92290bca42fd",
+    "trim.json": "34f8e610dd1b7e34e417bf9ce4113dfff99ad84b",
+    "walkable.geojson": "edf57349079b1f2f4389c6ab66860cb815f2ea9e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "west-exit-label",
-   "text": "The way to La Theine Plateau is a raised round platform inside the closed hall, not an opening. I took it for a teleport, so its name is small and pale (N-02) and has no exit arrow. The name is on two lines, because one line would lie on the main stairs.",
+   "text": "The way to La Theine Plateau is a raised round platform inside the closed hall, not an opening. exits.json calls it a teleporter, so its name is small and pale (N-02) and has no exit arrow. The label has the id teleport.teleporter:102 on purpose: it takes the place of the one compose would add outside the hall, with a leader through the wall (F001). It is on two lines, because one line would lie on the main stairs.",
    "applies_to": {
     "box": [
      600,
@@ -43,7 +61,7 @@
   },
   {
    "id": "teleporters-unnamed",
-   "text": "The two round teleporters have no name: no file here says where they lead. The hand-set marker 'teleporter' with zone 102 (La Theine Plateau) stands at 965,1087, about 70 px east of the south one and on no teleporter. If it means that one, the south teleporter needs the zone's name too.",
+   "text": "The two round teleporters at the main stairs have no name: no file here says where they lead. exits.json puts the teleporter to La Theine Plateau (102) at the west platform. The hand-set marker of that sort stands at 965,1087 instead, about 70 px east of the south teleporter, and on none.",
    "applies_to": {
     "box": [
      872,
@@ -79,7 +97,7 @@
   },
   {
    "id": "exits-without-id",
-   "text": "The data has no zone line for either exit, so labels.json started empty. I added both labels from the brief's table of exits; their ids are my own.",
+   "text": "The data has no zone line for either exit. The label exit.promyvion-holla comes from the brief's table of exits, and its id is my own. That of La Theine Plateau has the id from exits.json.",
    "applies_to": {
     "box": [
      1500,
@@ -130,6 +148,23 @@
    "outputs": {
     "decor.svg": "371be5b158df009f0c600ebe9402cec2f54c94c9",
     "labels.json": "0f8210809600d9cea9a93c15eda4a6c5b05b52d4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c86f8b6ace969fe9bf99fa391403e0e055784238",
+    "edges.geojson": "527f762751b29500c84ff13400ec9a02161265e3",
+    "features.geojson": "a76b25def69ced96aea4ad87da0f54e355d9e3cb",
+    "frame.json": "0e5f9faa81ebf883c7f2d24b594d92290bca42fd",
+    "trim.json": "34f8e610dd1b7e34e417bf9ce4113dfff99ad84b",
+    "walkable.geojson": "edf57349079b1f2f4389c6ab66860cb815f2ea9e"
+   },
+   "outputs": {
+    "decor.svg": "371be5b158df009f0c600ebe9402cec2f54c94c9",
+    "labels.json": "d844cdffc12dd1dff70068617f8955adae26c124"
    }
   }
  ]
