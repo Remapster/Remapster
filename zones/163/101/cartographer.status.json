@@ -1,0 +1,196 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1c72f77702d274533d8670fd709ad40488ee5945",
+    "features.geojson": "015b89c00bdef6633458ccd2ac69d02b3b36ae21",
+    "frame.json": "b1ea6ec741c20f5657c7bb11cb29c203678959dc",
+    "trim.json": "21d7fd6b1e9373fde565a849bbaee0c8a1529820",
+    "walkable.geojson": "c9edbca90f6c41da39fb5864614ee802c270a439"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "text": "The data has no exit on this map, so the rim is closed all round and the whole map counts as one island. That is meant.",
+   "applies_to": {
+    "box": [
+     510,
+     380,
+     1540,
+     1670
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stage-step",
+   "text": "ledge-1 is the edge of a raised part in the north-west, about 0.7 yalm high. That is under the usual 1 yalm for a ledge. It is drawn because it is a steep rock step that the simulated walker cannot climb, and because it sets off the raised part. No red arrow: behind the pillars at both of its ends the ground rises gently to the same height.",
+   "applies_to": {
+    "box": [
+     835,
+     490,
+     975,
+     645
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "raised-part-reached",
+   "text": "The brief calls the raised north-west part and the west tunnel out of reach. The lines are full, not pale: the ground behind the pillars at (780, 640) and (930, 450) rises gently, and in the 3D pictures only logs hang over it. If players cannot pass under those logs in the game, the lines round this part should be pale (F-03). Has anybody walked up there?",
+   "applies_to": {
+    "box": [
+     516,
+     388,
+     975,
+     648
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "logs-left-out",
+   "text": "Logs hang or lean between the pillars and the outer wall, and thin posts stand between the pillars. None is drawn: the way under the logs looks open in the 3D pictures, and the posts are under 10 px. The three unseen walls of stops.geojson are at such logs and stop people from one side only, so the way there is drawn open.",
+   "applies_to": {
+    "box": [
+     732,
+     400,
+     1244,
+     916
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stage-columns",
+   "text": "The two small closed outlines on the raised part are free-standing rock columns with lamps on them, about 1.4 yalm thick. They are no holes and no floor.",
+   "applies_to": {
+    "box": [
+     850,
+     528,
+     928,
+     605
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gate",
+   "text": "The gate _4j3 is open, about 4.6 yalm wide between its jambs. The data box of 6 yalm includes the slots in the rock on both sides. The outline runs round the front of the boulders and logs beside the gate, so the pockets behind them are no floor.",
+   "applies_to": {
+    "box": [
+     1156,
+     1205,
+     1360,
+     1340
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-end",
+   "text": "The ground of the data ends at a straight edge here, with no exit, so a wall line closes it (E-01, T-06). The end is straight on purpose.",
+   "applies_to": {
+    "box": [
+     1440,
+     1400,
+     1540,
+     1552
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-inside-the-rock",
+   "text": "The rim runs where the rock turns steep, about 1.6 to 2 yalm above the floor. The texture picture goes on up to 25 px past it: that is the rock face.",
+   "applies_to": {
+    "box": [
+     510,
+     380,
+     1540,
+     1670
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1c72f77702d274533d8670fd709ad40488ee5945",
+    "features.geojson": "015b89c00bdef6633458ccd2ac69d02b3b36ae21",
+    "frame.json": "b1ea6ec741c20f5657c7bb11cb29c203678959dc",
+    "trim.json": "21d7fd6b1e9373fde565a849bbaee0c8a1529820",
+    "walkable.geojson": "c9edbca90f6c41da39fb5864614ee802c270a439"
+   },
+   "outputs": {
+    "drawing.svg": "8a6a03f2d84274a31a684027f54913d55a4d33de"
+   }
+  }
+ ]
+}
