@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "74d5faa5d7f9519af3188a403fd2219ff15070df",
+    "edges.geojson": "9023100d1d6a808a09ef4a69c9a8f9b6a57aef70",
+    "features.geojson": "caea4900c943f20efba383e3ee3af9d7e44d936c",
+    "frame.json": "35725c8efe30f3cb00efc7fee0dec7d9c87f5e1d",
+    "trim.json": "2623fe0bb1dd653f9f54edd003d9a8e12b617550",
+    "walkable.geojson": "c89dd767834e24f7dbf9b5b4ffad1e6e102727af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "The map has no labels on purpose: there is no game map, the data names no place here, no exit leads to another zone, and the teleporters lead only to other maps of Temenos (N-02, E-04, T-06).",
+   "applies_to": {
+    "box": [
+     700,
+     724,
+     1348,
+     1322
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-inner-rim",
+   "text": "The circle in each tower is the inner rim of the teleporter ring. It has no fill, because people walk on the disc inside it. The outer rim is the floorplan's pit edge.",
+   "applies_to": {
+    "box": [
+     832,
+     1204,
+     1216,
+     1268
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars-drawn",
+   "text": "The twelve free pillars of the hall are drawn as small circles with paper inside. Left out as too small: the half pillars at the west and east walls, the four posts at the north and south walls, and the dark fins on the narrow arms round each ring. The pale lines inlaid in the floor are left out, as they would read as walls.",
+   "applies_to": {
+    "box": [
+     704,
+     768,
+     1344,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "74d5faa5d7f9519af3188a403fd2219ff15070df",
+    "edges.geojson": "9023100d1d6a808a09ef4a69c9a8f9b6a57aef70",
+    "features.geojson": "caea4900c943f20efba383e3ee3af9d7e44d936c",
+    "frame.json": "35725c8efe30f3cb00efc7fee0dec7d9c87f5e1d",
+    "trim.json": "2623fe0bb1dd653f9f54edd003d9a8e12b617550",
+    "walkable.geojson": "c89dd767834e24f7dbf9b5b4ffad1e6e102727af"
+   },
+   "outputs": {
+    "decor.svg": "7616e3ca600455057e12d7a33eb77acd59e8858a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
