@@ -28,3 +28,7 @@ No findings for the decorator. The cartographer shortened the two ways past the 
 - The steps still end at the cut and lie on the new floor, so they stay as they were.
 - All four half domes have the paper fill, as the cartographer asked. It now reaches right to the wall lines, because in the south-west dome a thin light rim of floor showed.
 - The remark on untidy ramp ends is gone from the handoff: both are clean in the preview.
+
+## Round r2
+
+No findings for the decorator, and nothing in the decor had to change. The cartographer brought the height tones back, so the west ramp gets lighter on its way up; the steps lie on it as before. The south-west half dome lost its floor, and its paper fill still matches the other three. The soft darker corner beside that dome is the cartographer's west-ramp-tone (F003); I have not drawn over it.
