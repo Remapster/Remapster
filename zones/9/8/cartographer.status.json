@@ -55,20 +55,38 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6350822541cb5cf3938f794364a7d4fbd2490b6d",
+    "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+    "features.geojson": "16a137f912ceaed478a88277516ab9ddd82b1635",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "trim.json": "2722e2c5c5cbcf8de1643a2f887f0ad857e4dcb4",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "behind-portals-left-off",
+   "text": "By remark corridors-fade-behind-portals, the rooms and corridor loops behind the three coloured portals are left off, though the game map draws them. Players reach only the round hall, the south rooms and the way to Beaucedine Glacier. The empty land there is no gap, and nothing of these rooms or loops (floor, walls, labels, markers) belongs on the map. The brief's six markers map_hh, map_ii, map_jj and map_kk lie there too, at (865,912), (1185,1147), (1122,1147), (1140,932), (930,912) and (1140,867): that they have no floor under them is meant.",
    "applies_to": {
     "box": [
-     838,
-     838,
-     1210,
-     1210
+     826,
+     826,
+     1222,
+     1222
     ]
    },
-   "id": "loops-from-game-map",
-   "text": "The three corridor loops are drawn as ordinary floor from the game's map; this map's own data has no geometry there. The surveyor measured the same loops in another copy of the tower (loops-measured): the drawn walls agree with it within about 1 px.",
    "for": [
     "surveyor",
     "decorator",
@@ -76,65 +94,45 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "id": "portal-corridors",
+   "text": "The corridors' floor and both side walls end at the portals, open, with no wall line across: north (red) at y 928, x 979 to 1005; east (green) at x 1120, y 979 to 1005; west (blue) at x 928, y 1043 to 1069. The coloured waves across these openings are the decorator's. Behind each lies a piece of 48 px in context (floor-3, floor-4, floor-5) with data-covered=\"no\", which compose fades out.",
    "applies_to": {
     "box": [
-     838,
-     838,
-     1210,
-     1082
-    ]
-   },
-   "id": "long-rooms",
-   "text": "Three rooms are drawn long, as on the game's map: north-east (1030-1082, 838-954), upper west (838-954, 966-1018), lower east (1094-1210, 1030-1082). In this map's data each is a 52 px square closed by a real wall (y 890, x 890, x 1158). That wall is left out on purpose: other copies of the tower have the long room, the game uses one map for all, and the wall would cut off one leg of each loop.",
-   "for": [
-    "surveyor",
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "applies_to": {
-    "box": [
-     838,
-     838,
-     1210,
-     1210
-    ]
-   },
-   "id": "narrow-doorways",
-   "text": "By remark narrow-doorways, seven doorways are drawn at their measured width of 10 px, though the game's map shows them at full width: (992,890), (890,1056), (1158,992), (1030,1184), and the ways to the loops at (1082,864), (864,966), (1184,1082). They are open, not gaps to close. The far leg of each loop, at (1082,928), (928,966), (1120,1082), stays at full width because the remark says to leave the loops as they are. The surveyor has now measured narrow doorways there too, in another copy of the tower, and R-06 would want them narrow: a question for the editors, not a mistake. Pillars along the halls are left out.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     890,
-     890,
-     1158,
+     880,
+     880,
+     1168,
      1069
     ]
    },
-   "id": "hall-zone-lines",
-   "text": "The zone lines in the north, west and east halls (992,928), (928,1056), (1120,992) lead to other copies of this tower. The halls stay open and unbroken there, as on the game's map.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "By remark narrow-doorways, the doorway between the two south rooms at (1030,1184) is drawn at its measured width of 10 px, though the game map shows it at full width. It is open, not a gap to close. The other narrow doorways of earlier rounds lay behind the portals and are gone with the rooms. Pillars along the halls are left out.",
+   "applies_to": {
+    "box": [
+     1018,
+     1171,
+     1043,
+     1197
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -156,8 +154,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-south",
-   "text": "Real stairs here, left as plain floor for the decorator (F-08). Steps run east to west across the whole width, x 883-909. First flight y 1228-1328, landing y 1328-1344, second flight from y 1344 on past the zone line at y 1360. The climb is north to south, 0 to about 10 yalms at the zone line.",
    "applies_to": {
     "box": [
      883,
@@ -166,6 +162,8 @@
      1388
     ]
    },
+   "id": "stairs-south",
+   "text": "Real stairs here, left as plain floor for the decorator (F-08). Steps run east to west across the whole width, x 883-909. First flight y 1228-1328, landing y 1328-1344, second flight from y 1344 on past the zone line at y 1360. The climb is north to south, 0 to about 10 yalms at the zone line.",
    "for": [
     "decorator",
     "reviewer"
@@ -175,23 +173,23 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-holes",
-   "text": "This map has no holes and no pits: the floor is closed everywhere in the data. The closed blocks inside the loops are solid, so they carry no mark.",
    "applies_to": {
     "box": [
-     838,
-     838,
-     1210,
-     1210
+     880,
+     880,
+     1168,
+     1395
     ]
    },
+   "id": "no-holes",
+   "text": "This map has no holes and no pits: the floor is closed everywhere in the data.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -240,6 +238,22 @@
    },
    "outputs": {
     "drawing.svg": "81d86ee7db5a30945c3a9e79db1bc24875439cb2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6350822541cb5cf3938f794364a7d4fbd2490b6d",
+    "edges.geojson": "465e28a056ec09839c16f89b6bceac4e79f4fe8c",
+    "features.geojson": "16a137f912ceaed478a88277516ab9ddd82b1635",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "trim.json": "2722e2c5c5cbcf8de1643a2f887f0ad857e4dcb4",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   },
+   "outputs": {
+    "drawing.svg": "899d9621dfb544664b0843a3994e7f66ed3ae67b"
    }
   }
  ]
