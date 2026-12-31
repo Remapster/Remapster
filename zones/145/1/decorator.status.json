@@ -92,6 +92,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "669d6188667a1c9b67688e3c68d893176fa8fb37",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "3c2c2f857ddb4ba4c286804f46a6d224cef1ec53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -124,24 +142,6 @@
    },
    "id": "den-pool-west-not-on-game-map",
    "text": "The game map does not colour this pool. The floor data has deep water here, as in the east pool, which the game map does colour. So both are ponds with one fill (W-12, L-01). Their edges are the floorplan's, wall-22 and wall-23; the thin edges of S-04 that I drew before are gone, or there would be two.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
-  },
-  {
-   "applies_to": {
-    "box": [
-     796,
-     540,
-     1022,
-     868
-    ]
-   },
-   "id": "waded-channels-plain",
-   "text": "The dark channels in the three north camps, the one under the stone bridge at (849,1280) and the small puddles have no water, as the floorplan has floor there and the game map shows plain ground. The brief lists deep water at spots in the two west channels and under the bridge. An older note of mine said that people wade them: nothing here proves it. For the editor, as in the cartographer's bridge and plain-channels: should they show as water?",
    "for": [
     "reviewer"
    ],
@@ -212,6 +212,24 @@
      911,
      1122,
      933
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "channels-pond",
+   "text": "The four sunken channels, three in the north camps and the one under the stone bridge at (849,1280), are filled with the pond colour, rm-f-pond, up to the floorplan's shores and the cave walls (F006, W-12). They have no edge of their own from me: the shores are the floorplan's, light on purpose. The game map shows plain ground there. The small puddles stay plain floor. This takes back waded-channels-plain, my older note. For the editor: whether people can wade through is not proved.",
+   "applies_to": {
+    "box": [
+     796,
+     538,
+     1020,
+     868
     ]
    },
    "for": [
@@ -305,6 +323,23 @@
    },
    "outputs": {
     "decor.svg": "4b32ea39ba424a89d25d3f7fde7cd9b0eb3063ac",
+    "labels.json": "a084bc7d48ac9f3fd96074d86dda40f1835cb1c6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "669d6188667a1c9b67688e3c68d893176fa8fb37",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "3c2c2f857ddb4ba4c286804f46a6d224cef1ec53"
+   },
+   "outputs": {
+    "decor.svg": "2ef330c74cf891079983a6766fb9a37154ad61d1",
     "labels.json": "a084bc7d48ac9f3fd96074d86dda40f1835cb1c6"
    }
   }
