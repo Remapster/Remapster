@@ -1,0 +1,49 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the arena, the stone platform in it and the winding tunnel to it: the only floor of this map",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      198,
+      119,
+      216,
+      135
+     ],
+     "h": [
+      1.7,
+      2.1
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave's roof and the upper walls over the tunnel and the arena"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:97",
+      "0:98",
+      "0:99",
+      "0:100",
+      "0:101",
+      "0:102",
+      "0:103"
+     ],
+     "why": "the tops and ledges of the seven boulders (ari_rock10, 13, 14) along the walls: steep rocks 3 to 8 yalms high that nobody climbs"
+    }
+   ]
+  }
+ ]
+}
