@@ -340,6 +340,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "drop-north no longer hides its ledge: it is taken out, not mirrored. E-09 now says (Akaden and Spalose, 2026-12-30) that a ledge has no arrow where a ramp in the same hall leads back up, and its picture shows this shape of hall. The height map shows that both ramps here do: the north-west one from 160 to 168 yalms, the south one from 170 to 178. So the other three arrows, which F003 had asked for before that rule, are out too. The ledge lines stay.",
+     "changed": [
+      "drop-north",
+      "drop-south",
+      "drop-south-west",
+      "drop-south-east"
+     ]
     }
    ]
   }
