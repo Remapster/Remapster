@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5997ca586fc2b97e4ce936e4695d31dc1f9c3587",
+    "edges.geojson": "3523bcfb9ae822446ec94599c8c4319dfa4e3a8b",
+    "features.geojson": "ac4d46d2486534e38ebf3151e451f03bb3e78c14",
+    "frame.json": "6ec3055039385428323dc9f11cdfd9432d1817ff",
+    "trim.json": "7b221039e1aff86d36b269581012763add435db8",
+    "walkable.geojson": "d002bb02c5d245822a7c1d44e103cfa5463fdd52"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-look",
+   "text": "The six lava pools are filled with the class rm-f-canopy, a darker ochre, on the water drawing layer. This is on purpose: M-04 says lava stays ochre, and the class rm-f-lava is red. The rock in each large pool stays bare paper. The walls round the pools are the cartographer's.",
+   "applies_to": {
+    "box": [
+     890,
+     820,
+     1030,
+     1242
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "drop-g8-arrow",
+   "text": "One-way arrow over the ledge in G-8, high side north, at 0.4 of its size because the tunnel is narrow. It is turned to run from the middle of the neck into the bay.",
+   "applies_to": {
+    "box": [
+     862,
+     976,
+     910,
+     1024
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "step-i7-no-arrow",
+   "text": "No arrow on the rock face in I-7: the data finds no way for people onto the ground above it.",
+   "applies_to": {
+    "box": [
+     1190,
+     884,
+     1296,
+     968
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars-left-out",
+   "text": "The carved pillars in both chambers and the posts of the tunnel frames are left out: a pillar's foot is only about 4 px across, and there is no game map that stresses them.",
+   "applies_to": {
+    "box": [
+     856,
+     704,
+     1048,
+     1412
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5997ca586fc2b97e4ce936e4695d31dc1f9c3587",
+    "edges.geojson": "3523bcfb9ae822446ec94599c8c4319dfa4e3a8b",
+    "features.geojson": "ac4d46d2486534e38ebf3151e451f03bb3e78c14",
+    "frame.json": "6ec3055039385428323dc9f11cdfd9432d1817ff",
+    "trim.json": "7b221039e1aff86d36b269581012763add435db8",
+    "walkable.geojson": "d002bb02c5d245822a7c1d44e103cfa5463fdd52"
+   },
+   "outputs": {
+    "decor.svg": "96bc12964346c388cb315d3d5d97396db34ab222",
+    "labels.json": "6224924c8543caba672c1c94a510175ec63778a9"
+   }
+  }
+ ]
+}

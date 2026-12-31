@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3523bcfb9ae822446ec94599c8c4319dfa4e3a8b",
+    "features.geojson": "ac4d46d2486534e38ebf3151e451f03bb3e78c14",
+    "frame.json": "6ec3055039385428323dc9f11cdfd9432d1817ff",
+    "trim.json": "7b221039e1aff86d36b269581012763add435db8",
+    "walkable.geojson": "d002bb02c5d245822a7c1d44e103cfa5463fdd52"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lava-pools",
+   "text": "Six closed outlines without a mark are lava pools about 4 yalm deep, not pits or holes (W-12: a lake of lava is no pit). Their floor is left out and unfilled: the decorator gives them their look, in ochre. Four small ones lie against the rock at the mouths of the north tunnel and the door tunnel, so the walls end on them. The small ring inside each of the two large pools is a rock standing in the lava.",
+   "applies_to": {
+    "box": [
+     890,
+     820,
+     1030,
+     1242
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "step-G8",
+   "text": "Ledge across the tunnel, about 4.5 yalm, high side north. People can drop south and the data shows no way back up, so it needs a small red one-way arrow pointing south (E-09). The north exit therefore counts as not reachable from the south one.",
+   "applies_to": {
+    "box": [
+     862,
+     985,
+     910,
+     1012
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "step-I7",
+   "text": "Rock face across the east tunnel, high side east. The data finds no way for people onto the upper tunnel, so it is drawn with paler lines (F-03). No arrow: nobody is known to stand on top.",
+   "applies_to": {
+    "box": [
+     1190,
+     884,
+     1296,
+     968
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "The south-east tunnel (1232, 1300) and the pale upper east tunnel (1280, 964) stop where the data ends, with neither an exit nor a passage there. In 3D the tunnel mouth is open to nothing. Both are closed with a wall line (E-01: the ground ends, no exit). F-04 could be read as leaving them open: please decide.",
+   "applies_to": {
+    "box": [
+     1190,
+     950,
+     1300,
+     1320
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-wall",
+   "text": "Masonry wall with a double stone door: a built wall across the tunnel, open for the width of the door (6 yalm). The tunnel goes on behind it, so it is no room. No door symbol.",
+   "applies_to": {
+    "box": [
+     1032,
+     1186,
+     1048,
+     1222
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose: the straight traced lines along the edge of the lava sheet, two thin slits in the floor at (960, 888) and (924, 1172), a shelf 8 px wide at the wall foot near (1186, 1294), and the post frames and pillars.",
+   "applies_to": {
+    "box": [
+     856,
+     704,
+     1236,
+     1412
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3523bcfb9ae822446ec94599c8c4319dfa4e3a8b",
+    "features.geojson": "ac4d46d2486534e38ebf3151e451f03bb3e78c14",
+    "frame.json": "6ec3055039385428323dc9f11cdfd9432d1817ff",
+    "trim.json": "7b221039e1aff86d36b269581012763add435db8",
+    "walkable.geojson": "d002bb02c5d245822a7c1d44e103cfa5463fdd52"
+   },
+   "outputs": {
+    "drawing.svg": "5997ca586fc2b97e4ce936e4695d31dc1f9c3587"
+   }
+  }
+ ]
+}

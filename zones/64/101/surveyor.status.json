@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (chamber 1.000; all floor 1.000); marked not floor, in none of these shares: 5.8 m.u.² of reached floor: chamber.ops[2] 5.8 (tops of the two posts and the arch that hold the gong, 7 yalm over the arena); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e012a9b7b66f7e142f800693001875c48ee65e66",
+    "frame.json": "12e199a15e46d778d4d9b1daf797daaf6a19db8d",
+    "walkable.geojson": "7add5b89b4de6ee481c354f2ccddff0a9e602428"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, chamber, shows the whole map: no reached floor lies over other reached floor. Removed: the rock ceiling (everything more than 3 yalm over the floor) and the four shut leaves of door _1s2. With the ceiling go the upper parts of the posts and of the round towers beside the arena. There is no game map to compare with.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-end",
+   "text": "The tunnel ends open at its north-west end (px 472-528, 832, height -16): the 3D shape stops there and only sky lies behind. The data has no exit or passage there; its only exit, z1s6, stands on the north round platform. Taken strictly, E-01 closes such an end with a wall line. Whether people come in here is not in the data.",
+   "applies_to": {
+    "box": [
+     116,
+     206,
+     134,
+     214
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-door",
+   "text": "Door _1s2 stands across the tunnel in a stone frame: two blocks at the tunnel's sides, u 200.4 to 203.6, v 252 to 253.6 and v 258.4 to 260. The opening between them is about 4.8 map units (19 px) wide. The leaves are taken out. The wall lines run past the frame, so narrow the way to the opening here. The two small pieces of floor inside the blocks (4.5 and 5.8 square yalm) are inside the frame: nobody stands there.",
+   "applies_to": {
+    "box": [
+     199,
+     251,
+     205,
+     261
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-ramps",
+   "text": "The arena has two like ramps, north and south. Each has a gate at the arena's edge (v 237.8 and v 274.1), a second metal barrier lower down (v 220-225 and v 287-292), a narrow bridge and a round platform at height 12.4. The data counts only the north ramp as walked floor, and only behind door _1s5; the south ramp and both platforms count as out of reach. The likely reason is that exit z1s6 stands on the north platform. By their shape the two sides are the same. The trim shows both.",
+   "applies_to": {
+    "box": [
+     274,
+     202,
+     287,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-ways",
+   "text": "The low rock islands round the two platforms, and the ways that run west from them (height 0 to 5), lie at lava level, 10 yalm and more under the ramps. Nobody reaches them in the data. Around them is lava at height -1, one flat surface under the whole cave; its square outer edges are only the ends of that surface, and the straight wall lines at u 330 and near u 234, v 192-208 follow them: they are no walls.",
+   "applies_to": {
+    "box": [
+     206,
+     192,
+     345,
+     322
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gong",
+   "text": "At the east side of the arena a gong hangs under an arch between two posts (u 293, v 252 to 260), on a slightly raised round floor. The door _1s8 of the data is at this gong and leads nowhere: behind it is only the rim of the arena. The wall lines may show a short stroke here; it is the gong. The tops of the posts and the arch are marked as no floor.",
+   "applies_to": {
+    "box": [
+     287,
+     250,
+     297,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rings",
+   "text": "The twelve rings in the lava are round stone towers cut open: four large ones beside the arena, eight smaller ones round the two platforms. The lava seen inside them is not open lava. The small circles on the arena floor are posts; the small solid shapes in the lava are rock spikes.",
+   "applies_to": {
+    "box": [
+     259,
+     191,
+     302,
+     321
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-ledge",
+   "text": "At E-7 the floor data runs over a steep rock bank along the north side of the tunnel (u 148 to 160, v 221 to 224, about 2 yalm high). The walked way is south of it.",
+   "applies_to": {
+    "box": [
+     146,
+     219,
+     162,
+     226
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e012a9b7b66f7e142f800693001875c48ee65e66",
+    "frame.json": "12e199a15e46d778d4d9b1daf797daaf6a19db8d",
+    "walkable.geojson": "7add5b89b4de6ee481c354f2ccddff0a9e602428"
+   },
+   "outputs": {
+    "trim.json": "f558bff6991b3b0e006d864e3edf3ebe5984fa44"
+   }
+  }
+ ]
+}

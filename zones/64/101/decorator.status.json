@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "23cf36d68498e0bcdda2b89cbd4f8747152e37c3",
+    "edges.geojson": "27f7f6d3c33a60c9de172f423a1a091005d0d96a",
+    "features.geojson": "e012a9b7b66f7e142f800693001875c48ee65e66",
+    "frame.json": "12e199a15e46d778d4d9b1daf797daaf6a19db8d",
+    "trim.json": "f558bff6991b3b0e006d864e3edf3ebe5984fa44",
+    "walkable.geojson": "7add5b89b4de6ee481c354f2ccddff0a9e602428"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-leader",
+   "text": "The exit z1s6 lies on the round north platform with only lava past it. Its label therefore has a leader to the platform and no arrow (cartographer's note exit-place). The leader crosses the platform's inner ring, its edge and the pale rim of the low rock: any way out of the platform to the east does.",
+   "applies_to": {
+    "box": [
+     1097,
+     760,
+     1515,
+     858
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lava-plain",
+   "text": "The lava has no colour, as the style guide keeps lava ochre. The cave's far rock walls and the small rock spikes in the lava and on the rims of the low islands are left out on purpose: a single arena shows no surroundings (T-06), and nobody walks round the spikes.",
+   "applies_to": {
+    "box": [
+     680,
+     700,
+     1400,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-drop-arrows",
+   "text": "The drops in the brief go from the arena, bridge hall and north ramp down to the lava, and unseen walls stand along most of these edges. They are no ways to go, so there are no red arrows.",
+   "applies_to": {
+    "box": [
+     880,
+     880,
+     1190,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramps-plain",
+   "text": "The north and south ramps are smooth slopes; the few dark lines in their texture are cracks in the rock, far apart and uneven. No stairs are drawn (F-08).",
+   "applies_to": {
+    "box": [
+     1104,
+     896,
+     1140,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-gate-open",
+   "text": "The shut metal gate across the north ramp, at y 951, is not drawn: the cartographer left the way open because the exit lies behind it. Whether and when it opens is not in the data.",
+   "applies_to": {
+    "box": [
+     1104,
+     944,
+     1140,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "23cf36d68498e0bcdda2b89cbd4f8747152e37c3",
+    "edges.geojson": "27f7f6d3c33a60c9de172f423a1a091005d0d96a",
+    "features.geojson": "e012a9b7b66f7e142f800693001875c48ee65e66",
+    "frame.json": "12e199a15e46d778d4d9b1daf797daaf6a19db8d",
+    "trim.json": "f558bff6991b3b0e006d864e3edf3ebe5984fa44",
+    "walkable.geojson": "7add5b89b4de6ee481c354f2ccddff0a9e602428"
+   },
+   "outputs": {
+    "decor.svg": "27468620df403e0e1ef1daa240abc561553d14ab",
+    "labels.json": "ba4601337dfd0d75a133a4288de52b2e81b8a79a"
+   }
+  }
+ ]
+}
