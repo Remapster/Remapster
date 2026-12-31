@@ -1,0 +1,97 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "f2e1163c20768994c6cc8dd9a55dcbc7c5b88222",
+    "edges.geojson": "1e6ef3a4bc0f0eef3bf276fc99e62c95ce34aea8",
+    "features.geojson": "ed185365f9a9ccf4b9bdd2843d173a5a5e00c450",
+    "frame.json": "d8a0f009c705d0f016aa05862b6db6e4023d4683",
+    "trim.json": "9fad884a70f505e833a43eecf1c831158f0ad733",
+    "walkable.geojson": "8c8597ef06b9b37252d50217e4ff56d06ea37aa2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bamboo-wood-drawn",
+   "text": "The bamboo round the clearing (wood-bamboo) is drawn for the remark wood-round-the-arena, although the zone has no game map. It covers the north, west and south rim and the north-east down to the stone wall. How far out it goes is my choice: in the data the bamboo runs on, thinner, past the edge of the map.",
+   "applies_to": {
+    "feature": "wood-bamboo"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-bamboo-at-stone-wall",
+   "text": "No bamboo along the stone wall in the east: there the wall stops people, and the 3D view shows walled courts behind it, not bamboo. The narrow strip between the rim and the pale wall end stays empty, as no stem fits there.",
+   "applies_to": {
+    "box": [
+     1586,
+     1016,
+     2048,
+     1828
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the data has no exit and no named place here, and a teleport inside the zone has no name (N-02). eschan_portal_10 is a marker, not part of the drawing.",
+   "applies_to": {
+    "box": [
+     920,
+     940,
+     984,
+     1004
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "f2e1163c20768994c6cc8dd9a55dcbc7c5b88222",
+    "edges.geojson": "1e6ef3a4bc0f0eef3bf276fc99e62c95ce34aea8",
+    "features.geojson": "ed185365f9a9ccf4b9bdd2843d173a5a5e00c450",
+    "frame.json": "d8a0f009c705d0f016aa05862b6db6e4023d4683",
+    "trim.json": "9fad884a70f505e833a43eecf1c831158f0ad733",
+    "walkable.geojson": "8c8597ef06b9b37252d50217e4ff56d06ea37aa2"
+   },
+   "outputs": {
+    "decor.svg": "38541a8dcb9d24dd985b4b250159aed412d15450",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
