@@ -25,3 +25,21 @@ No remarks and no findings this round.
 - F004: the sides of all six ways out are dashed.
 - The brief changed only by my own handoff notes; nothing to redraw for it.
 - Still unsure of: the three low banks without a line, as in r0.
+
+# Regeneration run of 2026-12-31, round r0
+
+## Remarks
+- cave-room-ledge-i9: done. ledge-76 runs from the wall at (1173, 1172) to (1177, 1187). The height map shows the sharp edge there, 3.4 yalms at the wall. The way round to the south stays open.
+- terrace-banks: done. Ledge lines ledge-71 to ledge-75 follow the edges of the three banks, 1.2 to 2 yalms high. Gaps stay near (930, 914), (935, 979) and (1043, 985), where the ground slopes. Under the two plank bridges the lines are faint. This settles the "three low banks" left open in the earlier rounds.
+
+## Kept
+- The changes on master to floor-2, floor-3 and floor-4: the sides of these three ways are solid, no longer dashed as F004 had them.
+- Everything else in the drawing is as it was; ten lines were added and none changed or removed.
+
+## Unsure of
+- The first bank runs on west of (926, 945) to about (901, 928). It has no line there, as the remark's box ends at 926 and the bank is at most about 10 px wide.
+- At (940, 936) the first bank is less steep for about 3 px. The remark names no gap there, so the line runs through.
+- The banks along the cave walls have no line. Their sheer parts are 1.3 to 1.9 yalms high, more than the earlier note said, and up to about 12 px wide in places, which is close to the limit in W-05.
+
+## Checks
+- All 6 doors and all 7 ways to other maps are open. `finish` still lists 5 loose ends, which are the free ends of the new ledges, 12 old stubs at the small bridges, and one drop at (1116, 1063), the hanging shelves that are left out.
