@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,12 +33,34 @@
     "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8",
     "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "acf21e7265ac99cb4bdbdd2b3d147935894b9762",
+    "drawing.svg": "b97782b3baf1af85276eb3883cf5b58fbb6a3a69",
+    "edges.geojson": "2f65b772f2c08671335ded76f2566dc17315de05",
+    "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+    "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+    "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8",
+    "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "corner-hall-arrows",
-   "text": "The ledge in each corner hall is a drop of about 3.3 yalm (183.5 to 180.2), measured on both sides of the inner square and seen in 3D. The game map does not draw it. One red arrow per hall crosses it at the corner, from the upper floor down to the square.",
    "applies_to": {
     "box": [
      505,
@@ -47,6 +69,8 @@
      360
     ]
    },
+   "id": "corner-hall-arrows",
+   "text": "The ledge in each corner hall is a drop of about 3.3 yalm (183.5 to 180.2), measured on both sides of the inner square and seen in 3D. The game map does not draw it. One red arrow per hall crosses it at the corner, from the upper floor down to the square.",
    "for": [
     "reviewer"
    ],
@@ -55,8 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-stairs",
-   "text": "The slopes in the large and long halls are smooth ramps: the heights have no steps and the texture has no lines across the climb. They stay plain floor. The only stairs on the map are the small ones of the platform in the far west chamber.",
    "applies_to": {
     "box": [
      440,
@@ -65,6 +87,8 @@
      956
     ]
    },
+   "id": "no-stairs",
+   "text": "The slopes in the large and long halls are smooth ramps: the heights have no steps and the texture has no lines across the climb. They stay plain floor. The only stairs on the map are the small ones of the platform in the far west chamber.",
    "for": [
     "reviewer"
    ],
@@ -73,8 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "elevator-label",
-   "text": "The game map prints no name at the shaft. The labels Elevator follow rule E-10 for the four platforms, which the brief takes for lifts from their mesh name and the markers. Each stands on the paper beside its platform's way, as the text reads badly on the dark shaft.",
    "applies_to": {
     "box": [
      945,
@@ -83,30 +105,32 @@
      1000
     ]
    },
+   "id": "elevator-label",
+   "text": "The game map prints no name at the shaft. The labels Elevator follow rule E-10 for the four platforms, which the brief takes for lifts from their mesh name and the markers. Each stands on the paper beside its platform's way, as the text reads badly on the dark shaft. The south one stands lower, at (1176, 980), as remark south-elevator-off-grid-line asks. svgq.py labels counts 0.3 px from the north one to wall-124; that is the text's box, the letters keep about 5 px, and the remark calls this label clear.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "east-gate-nameless",
-   "text": "The way out in the east wall has no label and no arrow yet (F003). features.geojson gives zone 267 as where its marker leads, but no file here has that zone's name, and exits.json lists no exit. Once the exit is in the data with its name, the label fits on the paper east of the gate or, if it is long, above or below the way.",
    "applies_to": {
     "box": [
-     1786,
-     846,
-     1842,
-     882
+     920,
+     412,
+     936,
+     430
     ]
    },
+   "id": "great-roots",
+   "text": "A small great-root, 10 px wide, stands in each of the six holes, as remark root-stencil asks: G-3, J-3, L-8, K-10, E-8, F-10. This goes before the dungeon page, which has no hanging roots drawn, and before the stencil's own size. The holes are unchanged.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -125,6 +149,42 @@
    "outputs": {
     "decor.svg": "fc74a59214759258d3dc2f4afd8ea1eca06819d8",
     "labels.json": "c69582b77610a37b0b5bc665dccacd469ca30060"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "acf21e7265ac99cb4bdbdd2b3d147935894b9762",
+    "drawing.svg": "b97782b3baf1af85276eb3883cf5b58fbb6a3a69",
+    "edges.geojson": "2f65b772f2c08671335ded76f2566dc17315de05",
+    "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+    "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+    "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8",
+    "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+   },
+   "outputs": {
+    "decor.svg": "fc74a59214759258d3dc2f4afd8ea1eca06819d8",
+    "labels.json": "2082cf964e42270318414a714ad4c47fb4d0b34f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "acf21e7265ac99cb4bdbdd2b3d147935894b9762",
+    "drawing.svg": "b97782b3baf1af85276eb3883cf5b58fbb6a3a69",
+    "edges.geojson": "2f65b772f2c08671335ded76f2566dc17315de05",
+    "features.geojson": "7bdffb34fd206ab03642aa61020922ca7e19b883",
+    "frame.json": "3a6d1b7b79633d636e435838bccef23871b426d9",
+    "trim.json": "0aa0e482edcf0886771950398cba16888aab09d8",
+    "walkable.geojson": "b4618dce9a1e99c2596b9765e070f6a09e1439a4"
+   },
+   "outputs": {
+    "decor.svg": "206c1bc93c8ab216705722ed54a728c6f2ce415d",
+    "labels.json": "6f1e285b009bbf0af1d3fbf297f713aea27f0128"
    }
   }
  ]
