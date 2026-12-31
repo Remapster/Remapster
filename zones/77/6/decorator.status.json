@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8ab4ac76f7d12ce4cc6ef1def54e086064d11b9f",
+    "edges.geojson": "2be1cb55492cefb3f1998a619d795c762c54b21f",
+    "features.geojson": "cfdf7685d651556555d573f10d6dbd8ff79904b3",
+    "frame.json": "4863e589d9316837bfbc15a5b0d9b48534108c5a",
+    "trim.json": "549d3cf512855d33619ada12f67f218c03685592",
+    "walkable.geojson": "fdd9ea8acdb64df0e90acf240d26e243bfeb547b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "meant": true,
+   "text": "labels.json is empty on purpose: this map has no game map, no exit and no named place in its data, so there is no source for a name (N-01).",
+   "applies_to": {
+    "box": [
+     480,
+     320,
+     1570,
+     1728
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-narrower",
+   "text": "The treads of the eight flights stop about 10 px short of each side wall on purpose: a smooth slope without steps runs along both walls. The flight itself is 28 px wide.",
+   "applies_to": {
+    "box": [
+     934,
+     616,
+     1050,
+     664
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-bases",
+   "text": "The four bases round the central pillar of each large hall, and the round bases in K-7 and K-9, are about half a yalm high, and the floor data runs over them. They have a thin brown outline and no fill, so that they do not read as walls. Only the pillars on them have the dark outline and paper inside.",
+   "applies_to": {
+    "box": [
+     549,
+     581,
+     667,
+     699
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8ab4ac76f7d12ce4cc6ef1def54e086064d11b9f",
+    "edges.geojson": "2be1cb55492cefb3f1998a619d795c762c54b21f",
+    "features.geojson": "cfdf7685d651556555d573f10d6dbd8ff79904b3",
+    "frame.json": "4863e589d9316837bfbc15a5b0d9b48534108c5a",
+    "trim.json": "549d3cf512855d33619ada12f67f218c03685592",
+    "walkable.geojson": "fdd9ea8acdb64df0e90acf240d26e243bfeb547b"
+   },
+   "outputs": {
+    "decor.svg": "0e152064562f7acc298046f8290ec36e9ce7dc2f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
