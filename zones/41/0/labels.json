@@ -46,6 +46,94 @@
       },
       "note": "brief: this map is an alternate of 126/0 and keeps what is finished there; the label is the original's, kept as it was. The game map of this event prints no name on the sea, and no other file here has it. Type, line breaks and place as on the new 126/0.",
       "type": "sea"
+    },
+    {
+      "anchor": {
+        "map": [
+          684,
+          753
+        ]
+      },
+      "id": "teleport.swirling_vortex:25",
+      "label": {
+        "align": "center",
+        "offset": [
+          -82,
+          -123
+        ],
+        "text": "Misareaux Coast",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "auto",
+        "points": [
+          [
+            -23,
+            -103
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "link": {
+        "zone": 25
+      },
+      "note": "exits.json: the zone that the swirling vortex here leads to; dot in the middle of the arm, slanted leader (F011)",
+      "type": "door"
+    },
+    {
+      "anchor": {
+        "map": [
+          866,
+          968
+        ]
+      },
+      "id": "teleport.undulating_confluence:288",
+      "label": {
+        "align": "center",
+        "offset": [
+          57,
+          80
+        ],
+        "text": "Escha -\nZi'Tah",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "auto",
+        "points": [
+          [
+            38,
+            48.5
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "link": {
+        "zone": 288
+      },
+      "note": "exits.json: the zone that the undulating confluence here leads to; dot on the walked floor, name in two lines on the plateau (F010)",
+      "type": "door"
+    },
+    {
+      "anchor": {
+        "map": [
+          828,
+          786
+        ]
+      },
+      "id": "place.outpost",
+      "label": {
+        "align": "center",
+        "offset": [
+          57,
+          -20
+        ],
+        "text": "Outpost",
+        "valign": "middle"
+      },
+      "note": "brief: marker outpost at (828, 786), no name on the game map (N-02). One type smaller than building: between the two buttresses and the plateau's wall the field is too narrow for that",
+      "type": "region"
     }
   ],
   "units": "px"
