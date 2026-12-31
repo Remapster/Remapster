@@ -1,0 +1,183 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (hall 0.998; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "42ed8581089a483df967c92bd06e5f56cab5db9b",
+    "walkable.geojson": "aede0fa5df0c4a90dd5db6ce8bc65f7118f706bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crystal-front",
+   "text": "The blue band across the north end of the hall is the foot of a huge crystal (mesh crystal) that fills the hall from wall to wall and up to the ceiling. Players stop at its front, so the hall ends there. The cut takes its upper part, as it leans south over about 193 square map units of walked floor. Its uneven front is the traced line at about y 120 to 126.",
+   "applies_to": {
+    "box": [
+     216,
+     107,
+     284,
+     144
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-behind-crystal",
+   "text": "The paving north of the crystal shows in the picture only because the crystal is cut. In the game it is sealed behind the crystal: nobody reaches it or sees it from the hall. The straight wall line at y 106 is the end of the model, not a wall people see. The surveyor suggests ending the hall at the crystal.",
+   "applies_to": {
+    "box": [
+     216,
+     105,
+     284,
+     126
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-ledges",
+   "text": "The dark strips along both long sides are ledges at the foot of the upper wall, 3 to 4 yalm above the hall floor; nobody gets onto them. The wall people walk along is the inner line (x about 223 and 277), not the outer one (x about 217 and 283).",
+   "applies_to": {
+    "box": [
+     216,
+     107,
+     284,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The 12 pale rings in two rows are full pillars from floor to ceiling, cut open: the floor inside a ring is not walkable. The two northmost stand at the crystal. No wall line was traced for them.",
+   "applies_to": {
+    "box": [
+     226,
+     122,
+     274,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stair-blocks",
+   "text": "On both sides of the stairs from the hall to the doorway stands a solid block, 3 to 4 yalm high; nobody gets onto it. The way between them is the stairs, x 245.5 to 254.5.",
+   "applies_to": {
+    "box": [
+     240,
+     258,
+     260,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-walls",
+   "text": "The corridor has smooth built walls on both sides for its whole length, but the wall lines leave most of them out. The edge of the paving in the picture is the wall. The short strokes at x 281 are the ends of steps, not walls. city_shortest_line_yalm 2 was tried: 58 short pieces instead of 6, so the default stays.",
+   "applies_to": {
+    "box": [
+     242,
+     279,
+     296,
+     402
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-door",
+   "text": "A carved stone door (mesh iwato_m) shuts the south end of the corridor at y about 401. The data has no exit here. The dark floor behind it, to y 410, and the two dark splinters beside it are the back of the door frame: nobody gets there.",
+   "applies_to": {
+    "box": [
+     279,
+     400,
+     297,
+     411
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "doorway-lintel",
+   "text": "The cut takes the lintel of the doorway between hall and corridor (a strip at height 8 over floor at -0.5): it is no bridge, and nobody walks on it.",
+   "applies_to": {
+    "box": [
+     240,
+     267,
+     260,
+     270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "42ed8581089a483df967c92bd06e5f56cab5db9b",
+    "walkable.geojson": "aede0fa5df0c4a90dd5db6ce8bc65f7118f706bf"
+   },
+   "outputs": {
+    "trim.json": "e08ca1f07cde0771644741993bad9866af7cf411"
+   }
+  }
+ ]
+}
