@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -70,7 +70,32 @@
    "new_remarks": [
     "cartographer:raised-way-doors-open"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "7c4cd77679aea05e1c692d5120a29db16e8c1437",
+      "drawing.svg": "858311db29ed4e3378839ed049945d1758280e70",
+      "labels.json": "d6e01bf7d2e2e8d2b88dbac1200b5ee34e3d762e",
+      "map.svg": "6dbfeb6a535acb605ddb20029074f823f1627756"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "I-8/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Markers map_a and map_b lie behind the closed side ways"
+      }
+     ],
+     "remarks": {
+      "cartographer:raised-way-doors-open": "91b7126888c1"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -81,7 +106,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:raised-way-doors-open"
+    ],
+    "remarks": {
+     "cartographer:raised-way-doors-open": "91b7126888c1"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "aeabd18b8742be2bec8eef5f5009f49d6efbe604",
+      "frame.json": "a0785760d77b0f05adf1e4b781723bfe59c9ea21",
+      "walkable.geojson": "c24be0cb117076b129e021388c39eb9aef42bb99"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "d8c0ecb732aeb5f37b78d2cd27b1289a4efe2968",
+      "edges.geojson": "19203bed2882420d6f9400f197897bdf5c7805b0",
+      "features.geojson": "aeabd18b8742be2bec8eef5f5009f49d6efbe604",
+      "frame.json": "a0785760d77b0f05adf1e4b781723bfe59c9ea21",
+      "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+      "walkable.geojson": "c24be0cb117076b129e021388c39eb9aef42bb99"
+     },
+     "decorator": {
+      "drawing.svg": "858311db29ed4e3378839ed049945d1758280e70",
+      "edges.geojson": "19203bed2882420d6f9400f197897bdf5c7805b0",
+      "features.geojson": "aeabd18b8742be2bec8eef5f5009f49d6efbe604",
+      "frame.json": "a0785760d77b0f05adf1e4b781723bfe59c9ea21",
+      "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+      "walkable.geojson": "c24be0cb117076b129e021388c39eb9aef42bb99"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -104,6 +162,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #779; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
