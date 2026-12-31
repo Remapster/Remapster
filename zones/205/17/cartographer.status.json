@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6c3f181cf4d7061325c778a9ce46732775430e93",
+    "edges.geojson": "ed4856dc86a6a86b16dbd26417dd9e23909d06d0",
+    "features.geojson": "4554b5bebd6cfbd7f62da37ff476c26de0fb21fd",
+    "frame.json": "c1d4bee9b07d53d1231325b4ffa2d8d9557deb43",
+    "trim.json": "4f5ad2f9660d3fb243d7b80e6cb6dfcf28cdedf8",
+    "walkable.geojson": "53a1ba2c6bd0ead586bd592a033a76d12912d0c6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -116,6 +134,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "east-tunnel-shelves",
+   "applies_to": {
+    "box": [
+     1220,
+     1140,
+     1346,
+     1290
+    ]
+   },
+   "text": "Four ledges (ledge-3 to ledge-6) mark rock shelves in the corners of the tunnel; the shelf is on the wall's side, 1 to 3 yalm above the tunnel floor. The game map has none; they are there for W-05 (F001). Their open ends are meant: there the shelf narrows to about 10 px, or a smooth slope leads up to it at about (1290,1145) and (1270,1286). For the decorator: stops.geojson has one-way drops at the south-east shelf (ledge-6), but the slope beside it leads back up, so I see no need for a red arrow. The shelf inside ledge-3 is out of reach in the data; it stays floor.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -148,6 +185,22 @@
    },
    "outputs": {
     "drawing.svg": "43ff8866975882ef38a8a5aca9fbe4b49beae80d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6c3f181cf4d7061325c778a9ce46732775430e93",
+    "edges.geojson": "ed4856dc86a6a86b16dbd26417dd9e23909d06d0",
+    "features.geojson": "4554b5bebd6cfbd7f62da37ff476c26de0fb21fd",
+    "frame.json": "c1d4bee9b07d53d1231325b4ffa2d8d9557deb43",
+    "trim.json": "4f5ad2f9660d3fb243d7b80e6cb6dfcf28cdedf8",
+    "walkable.geojson": "53a1ba2c6bd0ead586bd592a033a76d12912d0c6"
+   },
+   "outputs": {
+    "drawing.svg": "26a87e050ec95cb3b43eeb0d918444e6ef1c8731"
    }
   }
  ]
