@@ -17,7 +17,72 @@
     "date": "2026-12-31",
     "orphans": []
   },
-  "generated": [],
+  "generated": [
+    {
+      "anchor": {
+        "map": [
+          301.25,
+          266
+        ]
+      },
+      "id": "agent:exit.rakaznar-turris",
+      "label": {
+        "align": "center",
+        "offset": [
+          -24.25,
+          24.25
+        ],
+        "text": "Ra'Kaznar Turris"
+      },
+      "link": {
+        "zone": 277
+      },
+      "type": "exit",
+      "leader": {
+        "attach": "top",
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "exit.rakaznar-turris",
+        "confidence": "medium"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          319.5,
+          250.25
+        ]
+      },
+      "id": "agent:exit.cirdas-caverns",
+      "label": {
+        "align": "left",
+        "offset": [
+          5.5,
+          -17.25
+        ],
+        "text": "Cirdas Caverns"
+      },
+      "leader": {
+        "attach": "left",
+        "shape": "straight",
+        "start": "dot"
+      },
+      "link": {
+        "zone": 270
+      },
+      "type": "door",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "exit.cirdas-caverns",
+        "confidence": "medium"
+      }
+    }
+  ],
   "manual": [],
   "overrides": {}
 }
