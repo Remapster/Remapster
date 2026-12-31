@@ -394,6 +394,9 @@ def main(argv=None):
     if argv[:1] == ['compose'] and any(a.split('=')[0] == '--target' for a in argv):
         from . import targets
         return targets.main(argv[1:])
+    if argv[:1] == ['datpack']:
+        from . import datpack
+        return datpack.main(argv[1:])
     if argv[:1] == ['compose-addon']:
         from . import addon
         return addon.main(argv[1:])
@@ -408,8 +411,8 @@ def main(argv=None):
                                                 'agent-out',
                                                 'extract', 'drawsheet', 'picture', 'feedback', 'stale', 'workdir',
                                                 'archive', 'doctor', 'config', 'stop', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'tone', 'filters', 'ui', 'edit',
-                                                'trim', 'zones', 'cut', 'move-names', 'new-terms', 'artifacts', 'compose-addon', 'build', 'patch', 'alternates', 'q'],
-                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; edit: the map editor, see `edit -h`; compose-addon: see `compose-addon -h`; build, patch: an alternate\'s files, see `build -h`; alternates: see `alternates -h`; q: regeneration tickets, see `q -h`; trim: see `trim -h` (the '
+                                                'trim', 'zones', 'cut', 'move-names', 'new-terms', 'artifacts', 'compose-addon', 'datpack', 'build', 'patch', 'alternates', 'q'],
+                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; edit: the map editor, see `edit -h`; compose-addon: see `compose-addon -h`; datpack: see `datpack -h`; build, patch: an alternate\'s files, see `build -h`; alternates: see `alternates -h`; q: regeneration tickets, see `q -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
     p.add_argument('maps', nargs='*', help='feedback: optionally `approve`, `pending` or `add` first; a map: <zone> (its one map) or <zone>/<the game\'s number>; <zone>_<n> is the map with Remapster number n (regress: '
                    f'default {",".join(REGRESS)})')

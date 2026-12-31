@@ -120,6 +120,17 @@ def add_markers(root, zone, markers, icons):
     return len(group)
 
 
+def compose(path, target, icons, atlas, repo):
+    """(its addon.projection, how many markers it got, the bytes of its picture) of a map.svg, made for a target."""
+    from lxml import etree
+    from . import addon
+    root = etree.parse(path, etree.XMLParser(huge_tree=True)).getroot()
+    at = addon.projection(root, path)
+    addon.leave_out(root, target['leave_out'])
+    n = add_markers(root, at['zone'], atlas.maps[at['map']].markers, icons)
+    return at, n, OUTPUTS[target['output']](root, repo)
+
+
 def each(maps, make):
     """Calls make(the path of its map.svg) for every map, and prints what it returns. One that fails keeps no other from being made: 1 then."""
     from . import zonefile
@@ -138,7 +149,6 @@ def each(maps, make):
 
 
 def main(argv):
-    from lxml import etree
     from . import addon
     from .bundle import work_root
     p = argparse.ArgumentParser(prog='mapgen compose', description='Make what one use of the finished maps needs, from their map.svg: '
@@ -160,11 +170,7 @@ def main(argv):
         dats = datfiles.Maker(folder)
 
     def make(path):
-        root = etree.parse(path, etree.XMLParser(huge_tree=True)).getroot()
-        at = addon.projection(root, path)
-        addon.leave_out(root, target['leave_out'])
-        n = add_markers(root, at['zone'], atlas.maps[at['map']].markers, icons)
-        data = OUTPUTS[target['output']](root, repo)
+        at, n, data = compose(path, target, icons, atlas, repo)
         out = os.path.join(folder, f'{at["zone"]}-{at["map_id"]}.png')
         atomic_write(out, data)
         return f'{at["map"]}: {out} ({len(data) // 1024} KB, {n} markers)' + (dats.make((at['zone'], at['map_id']), out) if dats else '')
