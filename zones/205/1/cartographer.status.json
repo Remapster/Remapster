@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "cb4fc394d1e53cd2f964da72ced414554ee6fd90",
+    "edges.geojson": "90472146d016fe823a2f5efc0f195c6666870c7a",
+    "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+    "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+    "trim.json": "7f7b8e90ca0b67ca7c7961a949b0f41c26963cd2",
+    "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -68,6 +86,25 @@
     ]
    },
    "text": "ledge-8 runs across the tunnel at H-7 on purpose, from wall to wall, as the remark tunnel-drop-h7 gives it. It is a one-way drop: people get down from the tunnel in the west into the chamber with the pit in the east, and not back up. It needs the red one-way arrow (E-09), pointing east, crossing the line at about 984,894; the tunnel is about 26 px wide there, so a small one. The floor is one shape on both sides. stops.geojson does not list this drop; the remark's trial in the game counts.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-shelves",
+   "applies_to": {
+    "box": [
+     764,
+     1020,
+     906,
+     1156
+    ]
+   },
+   "text": "The west chamber has a rock shelf along each wall, with a ledge along its drop (F004): ledge-9 north, ledge-10 and ledge-11 west, ledge-12 east, ledge-13 south. The game map draws none. Their free ends are meant: there the ground slopes smoothly up to the shelf. By the height map people can get back up in the same chamber, so these ledges need no red arrow (E-09).",
    "for": [
     "decorator",
     "reviewer"
@@ -200,14 +237,14 @@
     ]
    },
    "id": "rock-shelves",
-   "text": "Shelves in the rock wall above the tunnels are left out on purpose: at I-7, J-7, I-8, H-8, H-9, I-10 and at the north-east and south-west corners of the west chamber. There the wall is at the foot of the rock, so the south-west corner is smaller than on the game map.",
+   "text": "Shelves in the rock wall above the tunnels are left out on purpose: at I-7, J-7, I-8, H-8, H-9, I-10 and at the north-east and south-west corners of the west chamber. There the wall is at the foot of the rock, so the south-west corner is smaller than on the game map. The four shelves inside the walls of the west chamber are not meant: they have ledges, see chamber-shelves.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -255,6 +292,22 @@
    },
    "outputs": {
     "drawing.svg": "0a3b69d80f92abc8f4bcc450e4187f9d88064f44"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "cb4fc394d1e53cd2f964da72ced414554ee6fd90",
+    "edges.geojson": "90472146d016fe823a2f5efc0f195c6666870c7a",
+    "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+    "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+    "trim.json": "7f7b8e90ca0b67ca7c7961a949b0f41c26963cd2",
+    "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+   },
+   "outputs": {
+    "drawing.svg": "2e0071967924ded897bb36ec3dbd92b588fa9751"
    }
   }
  ]

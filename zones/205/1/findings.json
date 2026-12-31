@@ -335,6 +335,22 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right: the shelves stand up to about 4 yalm over the floor, and W-05 leaves none of that height out. Each side has its ledge along the drop, inside the walls: ledge-9 north, ledge-10 and ledge-11 west, ledge-12 east, ledge-13 south. The walls stay where they are (wall-t09e9d and floor-1 only got a point at 768,1052, where ledge-10 meets the wall) and the floor is one shape. I read the ends off the height map px by px. ledge-9 joins the wall at 876,1022 and ledge-13 at 788,1153. Open, as the ground slopes there without a sharp edge: the west end of the north shelf (x 793 to 804, y 1033 to 1039), the west shelf between its two ledges (y 1061 to 1071, near the limit of 50 degrees in places) and at its south end (y 1105 to 1120), both ends of the east shelf (y 1055 to 1071, and x 897 to 903 at y 1137 to 1143), and the slope you name at the east end of the south shelf. No line on two narrow stepped banks, west at y 1121 to 1136 and east at y 1040 to 1062: they rise in steps of about 2 yalm or less, each about 10 px wide or less (W-05). The passage, both corners and the tunnel to the east are open.",
+     "changed": [
+      "ledge-9",
+      "ledge-10",
+      "ledge-11",
+      "ledge-12",
+      "ledge-13",
+      "floor-1",
+      "wall-t09e9d"
+     ]
     }
    ]
   }
