@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -124,6 +124,19 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "7d4a15202a9e455f963a334ca714afef37078658",
+      "drawing.svg": "614a7a3ca258fe3f5b4e5d408fdec4c83d53915a",
+      "labels.json": "b7e5e803bda276c5dca80d52f1a15f4ad57d0edd",
+      "map.svg": "1111bd7ce2f73c76135b21eb7a1325b531becff2"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
     }
    ],
    "ticket": true,
@@ -132,7 +145,35 @@
    ],
    "done": [
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "5278c493e7d913b4526aa92b43a9af23cd6ddd71",
+      "frame.json": "19a73b44beb59a5945f032a15f849e40ada83ca8",
+      "walkable.geojson": "c46c900e4245416ed073c0ab1731d11d0c762258"
+     },
+     "cartographer": {
+      "edges.geojson": "b5ed8598101296cdffc2a6c66aca79c14fadb2e8",
+      "features.geojson": "5278c493e7d913b4526aa92b43a9af23cd6ddd71",
+      "frame.json": "19a73b44beb59a5945f032a15f849e40ada83ca8",
+      "trim.json": "ba07fe7c902d2a5c9b59c47a88a200ca1acf9597",
+      "walkable.geojson": "c46c900e4245416ed073c0ab1731d11d0c762258"
+     },
+     "decorator": {
+      "drawing.svg": "614a7a3ca258fe3f5b4e5d408fdec4c83d53915a",
+      "edges.geojson": "b5ed8598101296cdffc2a6c66aca79c14fadb2e8",
+      "features.geojson": "5278c493e7d913b4526aa92b43a9af23cd6ddd71",
+      "frame.json": "19a73b44beb59a5945f032a15f849e40ada83ca8",
+      "trim.json": "ba07fe7c902d2a5c9b59c47a88a200ca1acf9597",
+      "walkable.geojson": "c46c900e4245416ed073c0ab1731d11d0c762258"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -160,6 +201,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

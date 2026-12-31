@@ -136,6 +136,49 @@
     "K-12": "south half of the end hall closed; the 3.8 yalm barrier at (1428,1508) is on the wall's line; clean"
    },
    "summary": "Every way, hall, pool and exit is there and easy to follow, the floor now shows its height, and the change to the way to Cirdas Caverns is kept. The new rule W-07 is not on the map yet: the clefts round the three western halls and in two tunnels are still drawn as spikes. The small line between the two waters under the fall at H-9 is still missing."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T10:42Z",
+   "reviewed": {
+    "decor.svg": "7d4a15202a9e455f963a334ca714afef37078658",
+    "drawing.svg": "614a7a3ca258fe3f5b4e5d408fdec4c83d53915a",
+    "labels.json": "b7e5e803bda276c5dca80d52f1a15f4ad57d0edd",
+    "map.svg": "1111bd7ce2f73c76135b21eb7a1325b531becff2"
+   },
+   "coverage": {
+    "D-7": "way between the halls open and joined; clean",
+    "E-7": "north hall's wall runs smooth past the former clefts, floor follows it, tunnel mouth open; clean",
+    "D-8": "west hall's north wall without spikes, mouth open; clean",
+    "E-8": "corners of both halls without spikes, junction open; clean",
+    "F-8": "north hall's corner without spikes; the climb's ledge and arrow as before; clean",
+    "G-8": "hall and ways open; clean",
+    "F-9": "south-west hall's walls without spikes, mouth open; clean",
+    "G-9": "west pool closed as before, wall-35 runs straight past the former clefts; clean",
+    "F-6": "way to Marjami Ravine fades out open; clean",
+    "G-6": "bend and small hall whole; clean",
+    "F-7": "north hall's east wall without spikes, way south open; clean",
+    "G-7": "the cleft in the tunnel wall is gone, wall runs on; clean",
+    "I-6": "edge of the junction cave closed; clean",
+    "H-7": "the cleft at the junction is gone, all ways open; clean",
+    "I-7": "tunnel open through the rieve barrier (doors _7k2 and _7k3); clean",
+    "H-8": "spring, stream and the way into the hall as before; clean",
+    "I-8": "way south-east open; clean",
+    "H-9": "wall-110 parts the lower pool from the gully and joins at both ends, water fills both up to it; clean",
+    "I-9": "east pool closed, way beside it open; clean",
+    "D-9": "west hall's wall runs smooth, no spikes; clean",
+    "E-9": "junction and its ways open; clean",
+    "E-10": "climb with ledge and two-way arrow as before, dead end closed; clean",
+    "F-10": "south-west hall's south wall whole; clean",
+    "G-10": "both ways open and joined; clean",
+    "F-11": "corner before the basin closed; clean",
+    "G-11": "way down to the basin open; clean",
+    "H-10": "junction open to all sides; clean",
+    "I-10": "side cave closed, ways south open; clean",
+    "H-11": "junction and way south open; clean"
+   },
+   "summary": "The map now follows W-07: the clefts round the three western halls and in the two tunnels are gone, and the walls run on smoothly with the floor along them. The line between the two waters under the fall is drawn too. Every way, hall, pool and exit is there and easy to follow; nothing is left open."
   }
  ],
  "findings": [
@@ -230,7 +273,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No line between the pool under the fall and the gully",
@@ -259,6 +302,13 @@
      "changed": [
       "wall-110"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-110 runs from ledge-1 along the foot of the rock to the corner of wall-t6fb2e.3 and joins at both ends; the pool and the gully are two waters that meet on it, as on the game map."
     }
    ]
   },
@@ -286,7 +336,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Clefts nobody can enter are still drawn as spikes",
@@ -317,6 +367,13 @@
       "floor-7",
       "floor-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Every cleft named is gone, in the halls and in both tunnels, and the notch at (741,1132) too. The floor follows the new walls, the tunnel mouths are open and the west pool is as it was."
     }
    ]
   }
