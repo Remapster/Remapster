@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -144,7 +144,32 @@
    "new_remarks": [
     "decorator:platform-stencil"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "f29d83eac272f876301403495c4e3c8d4e3b876c",
+      "drawing.svg": "2d704c221fe7028b72d6e479f3861b8eda189408",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "ee0643be3630b2f0cf887050143fcd1957a0c8ad"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-9/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The corners of the necks look heavier than other corners"
+      }
+     ],
+     "remarks": {
+      "decorator:platform-stencil": "87907b9176db"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -153,7 +178,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:platform-stencil"
+    ],
+    "remarks": {
+     "decorator:platform-stencil": "87907b9176db"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "30fa0814305f66baeddca721596684019dafa925",
+      "frame.json": "4da1129b6183cdba259f1fc6ae514be251230c63",
+      "walkable.geojson": "d29dddbd172500dccd72685ab97432f83a79e62e"
+     },
+     "cartographer": {
+      "edges.geojson": "b52fd145b4f0e53fbfbbe54660eaff820dc5e25c",
+      "features.geojson": "30fa0814305f66baeddca721596684019dafa925",
+      "frame.json": "4da1129b6183cdba259f1fc6ae514be251230c63",
+      "trim.json": "da31a2c02334874b4d2c027fd3a1d61c2bdde7d0",
+      "walkable.geojson": "d29dddbd172500dccd72685ab97432f83a79e62e"
+     },
+     "decorator": {
+      "decorator.feedback.json": "3dd090f2daf9e859c280e8410bc270164a1e416c",
+      "drawing.svg": "2d704c221fe7028b72d6e479f3861b8eda189408",
+      "edges.geojson": "b52fd145b4f0e53fbfbbe54660eaff820dc5e25c",
+      "features.geojson": "30fa0814305f66baeddca721596684019dafa925",
+      "frame.json": "4da1129b6183cdba259f1fc6ae514be251230c63",
+      "trim.json": "da31a2c02334874b4d2c027fd3a1d61c2bdde7d0",
+      "walkable.geojson": "d29dddbd172500dccd72685ab97432f83a79e62e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -191,6 +249,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #819; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
