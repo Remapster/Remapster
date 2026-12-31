@@ -38,11 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "663dd86d93f8fc92647c22c6e53f3b4a12b4ee86",
+    "drawing.svg": "c6f60d92d3adaf4852dc5a3b57ce7283ad7993d2",
+    "edges.geojson": "641a2c03b4bfbbdcc5b46731423f49f8afdcc0da",
+    "features.geojson": "d807ef9507e882de0427b5b03eb294f8a1850b32",
+    "frame.json": "bb40cc0b3ad1713fc7844ed8c031e5a62eb9120c",
+    "trim.json": "3bc9b54f0b5b46e0d05bac6ddf0d046ac40b70e0",
+    "walkable.geojson": "dc0a08f9bd32e90e873020285cd77c5f488b370c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-arrow-at-way-end",
    "applies_to": {
     "box": [
      500,
@@ -51,6 +69,7 @@
      760
     ]
    },
+   "id": "exit-arrow-at-way-end",
    "text": "People leave for the Cloister of Flames at the zone line across the tunnel at (900, 735). Its arrow starts at the end of the drawn way past that line, about (824, 640), and points west, as F002 asks. This replaces the entry exit-at-west-end, which was wrong.",
    "for": [
     "reviewer"
@@ -60,10 +79,10 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lava-pool",
    "applies_to": {
     "feature": "lava-pool"
    },
+   "id": "lava-pool",
    "text": "The gold patch in the crater is the lava at its bottom. It is gold because the game map fills it so (L-01), with a line at half strength as nobody gets there from this map. It is moved 5 px west and 3 px north like the crater's outline. The 3D view of the whole zone shows the glowing middle there, somewhat larger; the shape is the game map's.",
    "for": [
     "reviewer"
@@ -71,6 +90,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "drop-into-crater-arrow",
+   "text": "The red one-way arrow at the crater's mouth is what drop-into-crater asks for (E-09). It crosses the edge at (1026, 1020), points south, and is at 0.65 size. The head lies past the faded end of the way, inside the pale crater, on purpose: that is the level people drop to, on map 205/16. This map's own data ends at y 960; the 3D view of the whole zone shows the lip near y 1025, read by eye.",
+   "applies_to": {
+    "box": [
+     1004,
+     1004,
+     1050,
+     1046
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -106,6 +143,24 @@
    "outputs": {
     "decor.svg": "dbf949b8084801ca3a8f3790a2f218a64466d0de",
     "labels.json": "9b1ef5c1e1d674e75654d0e896816b990879589a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "663dd86d93f8fc92647c22c6e53f3b4a12b4ee86",
+    "drawing.svg": "c6f60d92d3adaf4852dc5a3b57ce7283ad7993d2",
+    "edges.geojson": "641a2c03b4bfbbdcc5b46731423f49f8afdcc0da",
+    "features.geojson": "d807ef9507e882de0427b5b03eb294f8a1850b32",
+    "frame.json": "bb40cc0b3ad1713fc7844ed8c031e5a62eb9120c",
+    "trim.json": "3bc9b54f0b5b46e0d05bac6ddf0d046ac40b70e0",
+    "walkable.geojson": "dc0a08f9bd32e90e873020285cd77c5f488b370c"
+   },
+   "outputs": {
+    "decor.svg": "2192593c263e07265ef46d4bd09581852437e9c7",
+    "labels.json": "622daf0a8763f5ba652deb015b1e471ab8577198"
    }
   }
  ]
