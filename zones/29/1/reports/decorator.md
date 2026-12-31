@@ -22,3 +22,6 @@ No remarks and no open findings for the decorator. The decor and the labels stay
 - The red key that compose sets at about (946,977) covers the corner of the island's edge. It is still readable.
 - Two jumps, at G-7 and F-8, end inside the outline of their island, the other five at its edge. That comes from jumps.json, so I left it.
 - The zone markers at (655,1097) and (1764,1105) are in empty air and have no exit in the brief, so they have no label.
+
+## r1
+The cartographer added eight more small bends to the coast of the main island (F006). Nothing of the decor touches them, and the jumps and the key still meet the island's edge. The decor, the labels and the handoff stay as they were.
