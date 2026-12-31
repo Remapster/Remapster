@@ -1,6 +1,10 @@
-# Decorator, map 98/0, round r0
+# Decorator, map 98/0, round r1
 
-## Changed
+## Changed in r1
+
+- F003: the maw had its name and leader twice, as its label still had the original's id. It now has the id of this map's exit list, and there is one name.
+
+## Changed in r0
 
 - Ticket #92, map numbers: both Garlaige Citadel [S] names moved. The coast line ran through Map #2, a grid line through Map #1. Both now stand on the sea, left of their arrows, with the number clear and under its name. The eastern arrow is longer, so that it ends beside its name.
 - F002: the road bends to go through the middle of the gate in the west rampart.
@@ -12,5 +16,4 @@ The other two exit names have no map number and stay. Water, landmarks and all o
 ## Unsure
 
 - Whether the eastern Garlaige name may stand on the sea with a long arrow. On the land its number has no free place.
-- The label of the maw keeps its old id, which still ends in 98.
 - Whether the campaign fort's landmark is wanted, as the game map does not show it.

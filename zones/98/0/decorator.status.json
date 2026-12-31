@@ -43,6 +43,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7ded7e38f4d3c670a975325398c6d358c83552ec",
+    "edges.geojson": "53f6eeba64e50dbf65c2d8c5c850de69f60aebe0",
+    "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+    "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -183,7 +201,7 @@
      1410
     ]
    },
-   "text": "The Cavernous Maw's label came over from the original with the name of this map and a link to zone 98. By the brief it leads to Sauromugue Champaign (120), so its text and link now say that (N-02). Its id, teleport.maw_present_left:98, is unchanged and still has the original's wording.",
+   "text": "The Cavernous Maw's label came over from the original with the name of this map and a link to zone 98. By the brief it leads to Sauromugue Champaign (120), so its text and link now say that (N-02), and its id is the one of exits.json, teleport.maw_past_left:120 (F003). svgq leaders now reports its leader, only because it knows the original's leader by the old id: the leader is the approved one, unchanged.",
    "for": [
     "reviewer"
    ],
@@ -260,6 +278,23 @@
    "outputs": {
     "decor.svg": "89de606ef957cab1e7561e8e6a3a40c5580147fe",
     "labels.json": "d9e2d9d5ecebd9466d4b080914e817341b0a4ddb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7ded7e38f4d3c670a975325398c6d358c83552ec",
+    "edges.geojson": "53f6eeba64e50dbf65c2d8c5c850de69f60aebe0",
+    "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+    "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+   },
+   "outputs": {
+    "decor.svg": "89de606ef957cab1e7561e8e6a3a40c5580147fe",
+    "labels.json": "35e6098c51babbfd65329d03f26a6293ede92534"
    }
   }
  ]
