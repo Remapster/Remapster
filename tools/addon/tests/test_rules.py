@@ -205,6 +205,15 @@ class Exits(unittest.TestCase):
         self.repo.drawn(7, 1, square(0, 0, 100, 100))
         self.assertEqual(self.exits([]), [(None, 'ferry', 130, 8, None)])
 
+    def test_an_exit_in_water_that_people_wade_through(self):
+        # units: the floor ends at 100, the water at 300: one icon is in it, the other 50 beyond it
+        floor, water = square(0, 0, 100, 100)[:-6], '<g id="water.gen.fill"><path d="M100,0 L300,0 L300,100 L100,100 Z"/></g></svg>'
+        self.repo.hand(7, mark('protocrystal', 200, 50, 7, 1), mark('zone', 350, 50, 9))
+        for wade, out in ((True, [(None, 'protocrystal', 200, 7, 1)]), (False, [])):
+            self.repo.zone(7, m1={'wade': wade})
+            self.repo.drawn(7, 1, floor + water)
+            self.assertEqual([(e['label'], e['kind'], round(e['x']), e['zone'], e['map']) for e in self.repo.atlas().exits(self.repo.atlas().maps['7/1'], [], {})], out)
+
     def test_a_label_far_from_its_zone_line_still_stands_for_it(self):
         # as Port Bastok: the label and the hand-placed icon at the end of the road, the generated marker on the line
         self.repo.hand(7, mark('zone', 100, 400, 8))
@@ -243,6 +252,13 @@ class AllZones(unittest.TestCase):
             out = self.atlas.exits(m, labels, {a['id']: a['id'] for a in labels})
             self.assertEqual({e['label'] for e in out if e['label']}, {a['id'] for a in labels if a.get('link')}, m.key)
             self.assertTrue(all(e['label'] or e['kind'] for e in out), m.key)
+
+    def test_the_exits_that_are_left_out(self):
+        self.atlas.notes.clear()
+        out = {k: [(e['kind'], e['zone']) for e in self.atlas.exits(self.atlas.maps[k], [], {})] for k in ('211/0', '249/0', '261/0')}
+        self.assertIn(('protocrystal', 211), out['211/0'])          # in the shallow water
+        self.assertLessEqual({('ferry', 248), ('ferry', 50)}, set(out['249/0']))
+        self.assertNotIn(('zone_to_2', 268), out['261/0'])          # on empty paper, and only where a warp out of Sih Gates ends
 
     def test_every_exit_leads_to_a_map_that_is_there(self):
         for zone, entries in self.atlas.hand.items():
