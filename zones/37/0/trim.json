@@ -1,0 +1,61 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the halls, the two corridors and the round platforms at their south ends",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      330,
+      240,
+      368
+     ],
+     "h": [
+      -78.5,
+      -77.5
+     ],
+     "why": "invisible flat square across the west shaft at -78: nothing is drawn at its height (the drawn bottom is at -86), its corners lie in the rock behind the shaft walls, and the brief has it out of reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272,
+      330,
+      320,
+      368
+     ],
+     "h": [
+      -94.5,
+      -93.5
+     ],
+     "why": "the same in the east shaft at -94 (drawn bottom at -102)"
+    },
+    {
+     "op": "cut",
+     "above": 2.3,
+     "why": "vaults and roofs; 2.3 and not 3, as the foot of the walls leans in 2.5 yalms over the floor and hides its edge"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:914",
+      "0:915",
+      "0:867",
+      "0:868",
+      "0:869",
+      "0:870"
+     ],
+     "why": "two dark boxes behind wall niches east of I-7 and I-9, with no floor in them, and the foot of four windows high in the wall of the north-west hall: the cut leaves pieces of them standing"
+    }
+   ]
+  }
+ ]
+}
