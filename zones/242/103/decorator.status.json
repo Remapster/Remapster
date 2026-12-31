@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b5f73bc107776dea2533ad7aa038c5e0516a696a",
+    "edges.geojson": "fd06f92c4aabb9e93a7f5b5d61987cbad75ee85d",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "789202166fc3ec4a3f813e49db3bda94444cee0e",
+    "trim.json": "d3a5a83c0e573175e732bc24da3b923d473ada80",
+    "walkable.geojson": "6629a6a767b50da23fceb0c8c39e4ba54bd43a56"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The map has no game map, no exit to another zone, no markers and no name in the data; ways to other maps of the zone get no label (E-04).",
+   "applies_to": {
+    "box": [
+     568,
+     772,
+     1480,
+     1610
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "true-treads",
+   "text": "Both ramps have one stair line per real tread, every 2.25 degrees in the height map (0.25 yalm each), about 14 to 18 px apart. That is wider than the 4 to 6 px of F-08: at that spacing there would be some three lines per real step, which looks like hatching (L-04).",
+   "applies_to": {
+    "box": [
+     568,
+     772,
+     1480,
+     1580
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ponds-not-in-pictures",
+   "text": "The six basins round the hall have the pond fill because the floor data has deep water in them (W-12). The pictures show bare dark stone. They have no thin edge of their own, as the cartographer's wall runs all round each.",
+   "applies_to": {
+    "box": [
+     672,
+     876,
+     1376,
+     1580
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramp-end-sides",
+   "text": "At the two cut ends the inner side of the way on looks untidy in the preview. South-east: floor-3 has its inner corner at (1243,1519), so a short dashed stub hooks down from the basin's corner at (1252,1494). South-west: floor-2 has its inner corner at (817,1513), and the fade starts right at the basin's wall. Please check whether the inner sides of floor-2 and floor-3 should follow the ring of the ramp.",
+   "applies_to": {
+    "box": [
+     700,
+     1470,
+     1350,
+     1600
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b5f73bc107776dea2533ad7aa038c5e0516a696a",
+    "edges.geojson": "fd06f92c4aabb9e93a7f5b5d61987cbad75ee85d",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "789202166fc3ec4a3f813e49db3bda94444cee0e",
+    "trim.json": "d3a5a83c0e573175e732bc24da3b923d473ada80",
+    "walkable.geojson": "6629a6a767b50da23fceb0c8c39e4ba54bd43a56"
+   },
+   "outputs": {
+    "decor.svg": "62ff6189d74e2df7099b5e92444d0ce470b7cc6f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
