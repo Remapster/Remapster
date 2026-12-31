@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bc585f0099b611f6fa2f2d9bd2c8f3e3ebbd6d89",
+    "features.geojson": "369797635d96df201442445f17a66afaeb63a7e8",
+    "frame.json": "a90ab0bd387f3e8b7ca1420a29971605a297e9a7",
+    "trim.json": "12f27eede7d6177be821a4a9b69df56a1bfa867d",
+    "walkable.geojson": "54483e7d1cf53924c46a49be32978313ddc230db"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-arena",
+   "meant": true,
+   "text": "The rim is closed all round on purpose: the data has no exit (T-06). What svgq reach calls an island is the arena itself, the whole map.",
+   "applies_to": {
+    "box": [
+     420,
+     490,
+     1615,
+     1540
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-bays",
+   "text": "The bays on the north, east and west follow walkable.geojson: people stop there, though the pictures show only a gentle slope with creepers and bamboo. That data has sharp, regular teeth up to about 4 yalms deep. I kept every bay and blunted the points, by about 1.5 yalms at most, so that the rim reads as a natural bank. Nobody has checked in the game that the bays are real.",
+   "applies_to": {
+    "box": [
+     420,
+     490,
+     1615,
+     1540
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ruined-wall",
+   "text": "The straight built line on the west (x 425, y 563 to 843) is the east face of the ruined dry stone wall, where it bounds the floor. The rest of that ruin (about x 48 to 422, y 240 to 872) is out of reach beyond the rim and is left out on purpose, as T-06 draws nothing round an arena that no game map shows. If it is wanted as scenery, its traced lines are in walls.svg.",
+   "applies_to": {
+    "box": [
+     48,
+     240,
+     440,
+     888
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slope-past-rim",
+   "text": "The ground goes on past the rim, rising into the bamboo grove. Nobody reaches it, so it is bare paper, also where the brief lists it as floor nobody walks. The rim is no cliff.",
+   "applies_to": {
+    "box": [
+     330,
+     390,
+     1760,
+     1700
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bc585f0099b611f6fa2f2d9bd2c8f3e3ebbd6d89",
+    "features.geojson": "369797635d96df201442445f17a66afaeb63a7e8",
+    "frame.json": "a90ab0bd387f3e8b7ca1420a29971605a297e9a7",
+    "trim.json": "12f27eede7d6177be821a4a9b69df56a1bfa867d",
+    "walkable.geojson": "54483e7d1cf53924c46a49be32978313ddc230db"
+   },
+   "outputs": {
+    "drawing.svg": "d194a207d6fd308b2b930a10ed15cb0d1232d7a6"
+   }
+  }
+ ]
+}
