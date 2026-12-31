@@ -2275,7 +2275,7 @@ Added 2026-12-30, decided by Akaden and Spalose. How it looks is in the style gu
 
 **The number** is the one of the exit label (section 51), under the same condition. compose takes it as it is on that day, not from the file.
 
-**The box** takes the free place nearest to a corner, off the floor, the drawing, the names, the title and the compass, on one line a name, then on two, then at 85 % and 70 %. If none is free there is none, and the file says why. The lines of the grid end at it. In `map.svg` it is `ornaments.gen.legend`, a target's part `legend` (section 56).
+**The box** stands top right wherever there is room for it (Spalose, 2026-12-30): up to 256 px down the edge, so also below the title, and up to 64 px in from it (`signs.BELOW`, `signs.ASIDE`). Else it takes the corner with the most room round it, by the same limits, else the free place nearest to any corner. It keeps off the floor, the drawing, the names, the title and the compass. A name is on one line or on two, whichever brings the box nearer to its corner. Only if it fits nowhere does it get 85 %, then 70 %. A box moved by hand stays where it is. If none is free there is none, and the file says why. The lines of the grid end at it. In `map.svg` it is `ornaments.gen.legend`, a target's part `legend` (section 56).
 
 **The names in place of which the signs stand** stay in `labels.json`. compose does not draw them, nor their arrows, nor leaders and arrows in the decor with the id `leader.<zone line>`, `arrow.<zone line>` or `exit-arrow.<zone line>`. `signs.replaced(bundle)` gives their ids. Taking the file away brings them back.
 
