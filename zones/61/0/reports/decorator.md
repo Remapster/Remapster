@@ -25,6 +25,11 @@ Unsure in this run:
 - E-12 asks for signs where four or more exits lead to one zone. The preview still draws names here, so I placed the names.
 - The label z1pe has a field `arrows` with two entries that the preview does not draw. I left it alone.
 
+## This run, round r1
+
+- F013, fixed: the teleport in the small room of K-6 has its name, Aht Urhgan Whitegate, small and pale, on two lines north-west of the room.
+- The floorplan did not change, and all else is as in round r0.
+
 # From the earlier run
 
 ## Round r1
