@@ -1,0 +1,148 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 0.999); marked not floor, in none of these shares: 3600.2 m.u.² of reached floor: arena.ops[1] 3600.2 (tops of the beams and posts, 7 and 12 yalms up, under 1.5 yalms wide, no stairs or ramp to them: nobody gets onto them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "72d2cfe51630379b2e9527eaa02f530ba4e0dc79",
+    "frame.json": "1d47e8cd223df892dea0202ffe97ff3cb3092fd1",
+    "walkable.geojson": "4f82e6c626e24a6d52f2a4f6befc6886949414e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-has-no-line",
+   "text": "The outer rim of the ground has no line in the wall lines: beyond the edge is only void, so the tracer finds neither wall nor drop. No tracing setting tried brought it (waist, reach, cliff drop and run, gap, shortest line). Draw the rim by hand, closed all round, along the ragged edge in the texture map. The data has no exit here. The walkable data runs in square steps a little past the visible edge; follow the texture.",
+   "applies_to": {
+    "box": [
+     96,
+     112,
+     416,
+     400
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lines-are-stains",
+   "text": "All 26 wall lines the tracer gives are the edges of flat dark stains round the feet of the posts, 0.1 to 0.2 yalm high. They are no walls: leave them out. The posts themselves are the small squares in the middle of the stains.",
+   "applies_to": {
+    "box": [
+     160,
+     136,
+     352,
+     328
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "posts",
+   "text": "25 square stone posts, about 3 map units wide, stand on the floor in a grid of 24 map units. The trim keeps their feet. Centres, in map units: 242,144; 266,144; 242,168; 266,168; 242,192; 170,216; 194,216; 242,216; 290,216; 314,216; 338,216; 170,240; 194,240; 218,240; 338,240; 170,264; 338,264; 170,296; 194,296; 314,296; 338,296; 170,320; 194,320; 314,320; 338,320.",
+   "applies_to": {
+    "box": [
+     160,
+     136,
+     352,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "beams-removed",
+   "text": "The trim removes the ruined stone beams that join the posts at 7 and 12 yalms, and their broken ends past the rim. They are marked as not floor: about 1.5 yalms wide, with no stairs or ramp up. brief.md and walkable.floor-L1 and L2 list them as upper-level pieces that cross the floor; do not draw them as bridges. There is no game map to compare with.",
+   "applies_to": {
+    "box": [
+     136,
+     128,
+     376,
+     348
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "other-islands",
+   "text": "The other pieces of land in the picture are no floor of this map: those to the north-west, north-east and east that were measured lie 8 to 40 yalms lower, and the piece at the south edge (from y 452) is at the same height but apart, across the void. The dark land north-west touches the rim in the picture at about 216,140 to 160,196, yet is 40 yalms below: the rim runs between them.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     512,
+     512
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-barrier",
+   "text": "brief.md lists a barrier 3 yalms high at H-4 (1040,496 px). Nothing is seen there in 3D but open ground at the north rim, so it is probably an unseen wall along the rim.",
+   "applies_to": {
+    "box": [
+     253,
+     120,
+     271,
+     126
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "72d2cfe51630379b2e9527eaa02f530ba4e0dc79",
+    "frame.json": "1d47e8cd223df892dea0202ffe97ff3cb3092fd1",
+    "walkable.geojson": "4f82e6c626e24a6d52f2a4f6befc6886949414e6"
+   },
+   "outputs": {
+    "trim.json": "9aa94ba2fd6589875fc4e5b46dcd2d2bb9068aa7"
+   }
+  }
+ ]
+}
