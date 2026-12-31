@@ -1,0 +1,107 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "3ebc6e87a3857426ff44aa1e0b8cc727bab02b10",
+      "drawing.svg": "1d94cade6c2b8693de9d5ff0795e5dc03d2260c4",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "633354a9b6b9e1afbdeed21ca285f108d1973a24"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-7",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The four chambers lack their window bays"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "D-6",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Recesses of the sealed side gates are left out"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "E-10",
+       "severity": "low",
+       "category": "design",
+       "title": "Ledge ends at one ramp are drawn two ways"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "E-8",
+       "severity": "low",
+       "category": "design",
+       "title": "Shadow of the balcony is cut off at a straight line"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "c6d19367bed9183e23198830171dcf3b9fd99c6a",
+      "frame.json": "df7768641a29d23db50d9790ebd8f943dc387776",
+      "walkable.geojson": "29b073f3e60fb9ce0d66298ebfc517de299c3e92"
+     },
+     "cartographer": {
+      "edges.geojson": "af19ca5016d4b6c5536cce08fee156801a9c7996",
+      "features.geojson": "c6d19367bed9183e23198830171dcf3b9fd99c6a",
+      "frame.json": "df7768641a29d23db50d9790ebd8f943dc387776",
+      "trim.json": "c19ad1c0105148ccf97eaff6522c9787f5a7d503",
+      "walkable.geojson": "29b073f3e60fb9ce0d66298ebfc517de299c3e92"
+     },
+     "decorator": {
+      "drawing.svg": "1d94cade6c2b8693de9d5ff0795e5dc03d2260c4",
+      "edges.geojson": "af19ca5016d4b6c5536cce08fee156801a9c7996",
+      "features.geojson": "c6d19367bed9183e23198830171dcf3b9fd99c6a",
+      "frame.json": "df7768641a29d23db50d9790ebd8f943dc387776",
+      "trim.json": "c19ad1c0105148ccf97eaff6522c9787f5a7d503",
+      "walkable.geojson": "29b073f3e60fb9ce0d66298ebfc517de299c3e92"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
