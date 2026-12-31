@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3710359693babf98e217cd62adf6ee87688dc313",
+    "edges.geojson": "f7946bab0afe9254b839b29ceb90086abbba5081",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "740b1795da9282c06174894188d6e1705a803029",
+    "trim.json": "7045691b2dd94772bf7b06c1be646d6459026840",
+    "walkable.geojson": "326f3e3c33078017d145b345980806a1b42850e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "empty-decor-is-meant",
+   "text": "decor.svg has no shapes and labels.json has no labels on purpose. This is a single arena without a game map, exits, rooms, markers or named places, so T-06 and N-01 leave nothing to draw or name. The coasts, islands, clouds and water in the texture map are the planet far below the arena, no part of the map. The rim is an unseen wall and no drop, so it has no one-way arrow.",
+   "applies_to": {
+    "box": [
+     544,
+     544,
+     1504,
+     1504
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3710359693babf98e217cd62adf6ee87688dc313",
+    "edges.geojson": "f7946bab0afe9254b839b29ceb90086abbba5081",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "740b1795da9282c06174894188d6e1705a803029",
+    "trim.json": "7045691b2dd94772bf7b06c1be646d6459026840",
+    "walkable.geojson": "326f3e3c33078017d145b345980806a1b42850e6"
+   },
+   "outputs": {
+    "decor.svg": "64f27077478974ed2608d68f54b59c9c30d714c1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
