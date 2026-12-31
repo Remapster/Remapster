@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9351bbdfbf6d8e169764eb5c8244c90210aca2d2",
+    "frame.json": "521dcc79299506354895b75b70456cdf21d58198",
+    "walkable.geojson": "2cb975a2300e9782bf065cb77664b25fc20a4070"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, arena, shows all floor (99.98%). No game map to compare with. The cut takes away the vault, the ceiling over the way north and the upper part of the walls and pillars. No floor lies over other floor that people walk on; the floor in the data under the north stairs and under the south platform is inside solid stone and is not to be drawn.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "Six round pillars from floor to vault, cut off by the trim, so they show only as faint rings: middles at px (959,1219), (1089,1219), (952,1342), (1096,1342), (952,1464), (1096,1464), about 30 px across. The traced rings of the four southern ones are open on their outer side; the real pillars are closed. People walk round them.",
+   "applies_to": {
+    "box": [
+     234,
+     301,
+     278,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-platform",
+   "text": "A round platform about 2.2 yalm over the arena floor, with a stone rim, stairs on its north side between two low side walls, and a pale disc (zil_warp) as its floor. People walk on it. The traced lines have only pieces of its rim and nothing of the side walls; no tracing setting tried brings the rest, so take the shape from the picture and the height map. The traced line across the stairs at px y 1519 is their first step, no wall.",
+   "applies_to": {
+    "box": [
+     242,
+     377,
+     270,
+     407
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-stairs",
+   "text": "Wide stairs lead from the arena floor (-1) up to a landing at 4.8 yalm in front of the door. Low stone walls stand on both sides of the stairs, and the landing drops to the arena floor on both sides: these are the two faces in the brief at H-10. The traced line across the way near px y 1162 to 1166 is the top of the stairs, no wall: the way is open there.",
+   "applies_to": {
+    "box": [
+     243,
+     271,
+     269,
+     322
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door",
+   "text": "The one door (_4z0) stands between the landing and the way north. The oval outline and the thin dark bars at px y 1079 in the picture are the foot of its closed stone slab and its side grilles, no floor pattern, and the traced opening is only about 14 px wide. By the brief the door is 5.6 yalm wide, about 40 px; the opening needs the width of the door.",
+   "applies_to": {
+    "box": [
+     250,
+     266,
+     262,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-north",
+   "text": "The way north is a straight vaulted corridor, its floor at height 4.8 like the landing, with niches along both sides. It ends at the edge of the data at px y 384, with nothing behind and no exit in the data. The brief calls it doubtful whether people get through the door. I kept it as floor. Whether it is drawn at full strength or as a part nobody can reach (F-03) is open; the end is closed by a wall line if E-01 is followed.",
+   "applies_to": {
+    "box": [
+     249,
+     95,
+     263,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-corners",
+   "text": "Left and right of the landing two dark corners lie about 1.5 yalm over the arena floor behind a stone sill. The data gives no way onto them. They are raised ground beside the floor, not part of the arena floor.",
+   "applies_to": {
+    "box": [
+     233,
+     270,
+     279,
+     284
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9351bbdfbf6d8e169764eb5c8244c90210aca2d2",
+    "frame.json": "521dcc79299506354895b75b70456cdf21d58198",
+    "walkable.geojson": "2cb975a2300e9782bf065cb77664b25fc20a4070"
+   },
+   "outputs": {
+    "trim.json": "4fb77f462c6560ba0c30e3fa377df3be258bbb03"
+   }
+  }
+ ]
+}

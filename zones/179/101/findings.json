@@ -1,0 +1,83 @@
+{
+ "format": "remapster-findings/2",
+ "map": "179/101",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:28Z",
+   "reviewed": {
+    "decor.svg": "ad47643dcc56137d45ea0d287db39a260d67c569",
+    "drawing.svg": "fe14552331d30333554d4835ff9d6c20a5f5b29d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e5aeb8c7317021741862fec821f134aa82023cb9"
+   },
+   "coverage": {
+    "H-3": "north corridor, closed at its end with a wall line (E-01, no exit in the data); corners join",
+    "H-4": "straight north corridor, both walls clean, floor up to the lines",
+    "H-5": "door throat opens from the corridor on to the ring at its true width; ring rim and the two pit edges closed and joined",
+    "I-5": "ring rim runs round a column foot (I-5/c3), joined at both sides; floor between rim and pit clear",
+    "G-5": "ring rim and the column foot at c3-c4 join; pit edge follows the inner rim of the ring in the height map",
+    "G-6": "niche at a1-a2 closed along the door leaf (ring-niches), ring end closed over the pit; edge matches the heights",
+    "H-6": "bridge from the ring to the platform is open; platform edge and its round hexagon pattern match the texture",
+    "E-6": "west corridor's outer corner, joined",
+    "F-6": "west corridor closed at its end (E-01), corners join; tip of the niche at d2 closed",
+    "E-7": "outer wall of the west corridor turns cleanly",
+    "F-7": "west corridor, both walls clean, open to the side platform",
+    "I-6": "ring end, niche at d2 and the pit between ring end and side platform match the heights; all joined",
+    "J-6": "tip of the east niche closed; east corridor's end closed (E-01)",
+    "I-7": "bridge edge over the arena has its ledge, its shadow and a red arrow pointing down south-west on to the arena; the arena's edge runs on dashed under the bridge (F-07); fall 4 yalms by the heights",
+    "J-7": "throat between side platform and east corridor open at its true width, walls clean",
+    "K-6": "east corridor's outer corner, joined and closed (E-01)",
+    "K-7": "outer wall of the east corridor turns cleanly",
+    "G-7": "mirror of I-7: ledge, shadow and red arrow down on to the arena, covered arena edge dashed, throat to the west corridor open",
+    "H-7": "south tip of the platform and the pit's arc match both height maps; pit closed on the bridge edges",
+    "G-8": "arena rim smooth, runs round the column foot at b1 and joins",
+    "H-8": "engraved sign and channels lie where the texture has them, thin and light enough not to read as walls",
+    "I-8": "arena edge follows the rim in the height map; the trench outside it (-4.5) is left out rightly, nobody gets there",
+    "H-9": "ramp from the arena open and as wide as in the heights; its raised stone sides are bare with a full outline (F-05), joined to the rim",
+    "I-9": "column foot at b1 and the rim join; no floor missing",
+    "G-9": "column foot and arena rim joined; trench and pits outside left out rightly (rim-trench)",
+    "H-10": "south door open at its true width, 28 px by the heights; corridor behind it runs on straight, its pilasters rightly smoothed away (W-07)",
+    "H-11": "south corridor straight, walls clean",
+    "H-12": "south corridor straight, walls clean",
+    "H-13": "south corridor closed at its end with a wall line (E-01, no exit in the data); corners join"
+   },
+   "summary": "The map is clean and reads well: ring, bridges, platform, arena, ramp and four corridors match the heights and textures, all walls join, and both drops have their ledge and arrow. One low finding: upper and lower floor have the same tone."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-5/c2",
+   "box": [
+    832,
+    606,
+    1216,
+    1150
+   ],
+   "ids": [
+    "floor-1",
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ring and the arena have the same tone, 11 yalms apart",
+   "text": "The ring and north corridor (floor-1, 8.5 yalms) look exactly as high as the arena (floor-4, -2.5 yalms). ./mg tone shows why: no heights are set, so one step of tone is 15 yalms and the whole map lies within one. Only the ledges and arrows at the two bridges tell that the gallery lies above. Right would be a ring a shade lighter than the arena (H-01, H-02), by setting the lowest, main and highest height with mg tone. Keep the slight change of the ramp (-2.5 to 0) even, and no floor as dark as the pits. Also in: G-5, I-5, G-6, H-6, I-6, G-7, I-7, H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

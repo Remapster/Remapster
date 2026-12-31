@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fe14552331d30333554d4835ff9d6c20a5f5b29d",
+    "edges.geojson": "9f0cda7d91faf77ac036425dbc6fe65352af2301",
+    "features.geojson": "4886eb6cfc176f4f82cdbfbebcf1ac3237f1c621",
+    "frame.json": "5d70997f919ee9b2f6dc968085881a1a49777692",
+    "trim.json": "03551aebab329802e697ae0f1a9630ccf9c8d0b7",
+    "walkable.geojson": "093fab8bbde8e4e5d575b7a201d122a1e8f5ca97"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the map has no game map, no exits, and neither the brief nor a remark names a place here.",
+   "applies_to": {
+    "box": [
+     701,
+     400,
+     1347,
+     1652
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bridge-arrows",
+   "text": "The two red arrows mark the drop of about 4 yalms from the side bridges to the arena (E-09). No stairs or ramp in the data lead back up. They are at half size, to leave floor free on the bridges. The ledges at the pits have no arrow, as E-09 says.",
+   "applies_to": {
+    "box": [
+     861,
+     862,
+     1187,
+     920
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-floor-lines",
+   "text": "The thin brown lines on the arena floor and the platform are engravings in the game's floor, not walls or steps. People walk over them. The two darker, slightly sunken panels of the arena floor (about 0.4 yalm) are left out: they stop nobody, and their outline would read as a ledge.",
+   "applies_to": {
+    "box": [
+     968,
+     760,
+     1080,
+     1104
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fe14552331d30333554d4835ff9d6c20a5f5b29d",
+    "edges.geojson": "9f0cda7d91faf77ac036425dbc6fe65352af2301",
+    "features.geojson": "4886eb6cfc176f4f82cdbfbebcf1ac3237f1c621",
+    "frame.json": "5d70997f919ee9b2f6dc968085881a1a49777692",
+    "trim.json": "03551aebab329802e697ae0f1a9630ccf9c8d0b7",
+    "walkable.geojson": "093fab8bbde8e4e5d575b7a201d122a1e8f5ca97"
+   },
+   "outputs": {
+    "decor.svg": "ad47643dcc56137d45ea0d287db39a260d67c569",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

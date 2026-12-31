@@ -1,0 +1,129 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "37481b5870238cb768cb639fb375e70c80d8cb17",
+    "edges.geojson": "9aed7aa522927023764daee4762a9fdc353ea6b9",
+    "features.geojson": "9351bbdfbf6d8e169764eb5c8244c90210aca2d2",
+    "frame.json": "521dcc79299506354895b75b70456cdf21d58198",
+    "trim.json": "4fb77f462c6560ba0c30e3fa377df3be258bbb03",
+    "walkable.geojson": "2cb975a2300e9782bf065cb77664b25fc20a4070"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "disc-is-floor",
+   "text": "The disc on the south platform is drawn as two circles without a paper fill, unlike most landmarks (L-01): it is the floor of the platform and people stand on it, and paper there would look like the six pillars. The two circles simplify the pale ring and the bright star of the texture.",
+   "applies_to": {
+    "box": [
+     1002,
+     1556,
+     1046,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-stair-lines",
+   "text": "The north flight has about 11 real steps, each about 10.7 px deep. It is drawn with 22 lines 5 px apart, as F-08 asks for 4 to 6 px. The real steps are slightly bowed; the lines are straight.",
+   "applies_to": {
+    "box": [
+     1000,
+     1166,
+     1048,
+     1278
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: there is no game map, no exit and no named place in the data. The event e4z0 on the disc is a marker, not a place name (N-02).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-cracks",
+   "text": "Two cracked patches in the arena floor, near px (922, 1415) and (1126, 1415), are only painted on flat floor (the height map shows no step), so they are left out.",
+   "applies_to": {
+    "box": [
+     905,
+     1398,
+     1145,
+     1432
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-way-niches",
+   "text": "The way north is drawn as one straight strip from x 1008 to 1040. The walkable floor is wider in the niches, about x 1004 to 1045, and narrower at the piers between them, about 1011 to 1036. This may be a wanted simplification; please check.",
+   "applies_to": {
+    "box": [
+     1000,
+     384,
+     1050,
+     1057
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "37481b5870238cb768cb639fb375e70c80d8cb17",
+    "edges.geojson": "9aed7aa522927023764daee4762a9fdc353ea6b9",
+    "features.geojson": "9351bbdfbf6d8e169764eb5c8244c90210aca2d2",
+    "frame.json": "521dcc79299506354895b75b70456cdf21d58198",
+    "trim.json": "4fb77f462c6560ba0c30e3fa377df3be258bbb03",
+    "walkable.geojson": "2cb975a2300e9782bf065cb77664b25fc20a4070"
+   },
+   "outputs": {
+    "decor.svg": "82508c39535db426cc8811a76b78c27d5530ac5c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

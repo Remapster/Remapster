@@ -1,0 +1,188 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9aed7aa522927023764daee4762a9fdc353ea6b9",
+    "features.geojson": "9351bbdfbf6d8e169764eb5c8244c90210aca2d2",
+    "frame.json": "521dcc79299506354895b75b70456cdf21d58198",
+    "trim.json": "4fb77f462c6560ba0c30e3fa377df3be258bbb03",
+    "walkable.geojson": "2cb975a2300e9782bf065cb77664b25fc20a4070"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-way",
+   "text": "Behind the door _4z0 a straight way runs north and simply ends at px y 384, with no exit or passage in the data. The data calls it doubtful whether people get through the door. I drew the way at full strength, open at the door and closed by a wall line at its end (E-01). Question for the editor: can people walk there? If not, its walls need data-unreached (F-03), or the way is left out and the rim closed at the door (T-06).",
+   "applies_to": {
+    "box": [
+     1000,
+     380,
+     1048,
+     1090
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door",
+   "text": "The wall is open at the door _4z0 at its true width, 40 px. The oval and the dark bars in the texture map are the foot of its closed slab and grilles, no floor pattern.",
+   "applies_to": {
+    "box": [
+     1000,
+     1064,
+     1048,
+     1092
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "one-island",
+   "text": "The whole map is one closed island: the data has no exit.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     826,
+     380,
+     1222,
+     1662
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-stairs",
+   "text": "Stairs, about px y 1168 to 1277 between the two side walls, from the landing at 4.8 yalm down to the arena floor at -1. Each low side wall is about 8 px thick and drawn as one line along its middle, open at its foot. The landing drops to the arena floor on both sides; stairs in the same hall lead back up, so no arrow.",
+   "applies_to": {
+    "box": [
+     996,
+     1165,
+     1052,
+     1288
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-platform",
+   "text": "Round platform about 2.2 yalm up, with a stone rim drawn as one line, and stairs at its north, px y 1516 to 1549, x 1012 to 1036. The two ends of the rim at the foot of the stairs are free on purpose. A pale round disc lies on it, middle at px 1024,1578: a landmark. The small horns and loops on the outside of the rim are left out.",
+   "applies_to": {
+    "box": [
+     980,
+     1505,
+     1068,
+     1618
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-corners",
+   "text": "Left and right of the landing: raised ground behind a sill, which nobody can get onto. Drawn with a full outline and bare paper inside (F-05), though the brief lists it as floor nobody walks.",
+   "applies_to": {
+    "box": [
+     932,
+     1084,
+     1116,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "Six round pillars from floor to vault, closed, with bare paper inside (W-08). They are not holes. The round notches in the rim are pillars set into the wall.",
+   "applies_to": {
+    "box": [
+     936,
+     1204,
+     1112,
+     1480
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "second-map",
+   "text": "mg names a second map of this zone, 179/101 (Arena), and calls this one Entrance. This folder has no data of it, and the brief names no passage to it. If its arena has the same shape, it should get the same drawing (T-07).",
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9aed7aa522927023764daee4762a9fdc353ea6b9",
+    "features.geojson": "9351bbdfbf6d8e169764eb5c8244c90210aca2d2",
+    "frame.json": "521dcc79299506354895b75b70456cdf21d58198",
+    "trim.json": "4fb77f462c6560ba0c30e3fa377df3be258bbb03",
+    "walkable.geojson": "2cb975a2300e9782bf065cb77664b25fc20a4070"
+   },
+   "outputs": {
+    "drawing.svg": "37481b5870238cb768cb639fb375e70c80d8cb17"
+   }
+  }
+ ]
+}

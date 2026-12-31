@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9f0cda7d91faf77ac036425dbc6fe65352af2301",
+    "features.geojson": "4886eb6cfc176f4f82cdbfbebcf1ac3237f1c621",
+    "frame.json": "5d70997f919ee9b2f6dc968085881a1a49777692",
+    "trim.json": "03551aebab329802e697ae0f1a9630ccf9c8d0b7",
+    "walkable.geojson": "093fab8bbde8e4e5d575b7a201d122a1e8f5ca97"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hollow-pit",
+   "text": "The hollow under the ring and bridges (-0.5 at its terrace, -6.5 at its bottom, lit hexagons in the middle) is drawn as three pits, although the brief lists its terrace as floor nobody walks. No floor leads on from it, and an unseen wall along the arena's north edge keeps people out. The gap between each ring end and the side platform belongs to it. The game shows pale stone there, not black: editor, is brown right?",
+   "applies_to": {
+    "box": [
+     832,
+     650,
+     1216,
+     942
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bridge-drop",
+   "text": "The two side bridges end 4 yalms over the arena's north corners. By the data people can drop from the bridge's south edge to the arena and not climb back: each edge (ledge-taef01, ledge-t8831d) needs a one-way arrow, down to the south. The arena's edge runs on dashed under the bridges.",
+   "applies_to": {
+    "box": [
+     861,
+     862,
+     1187,
+     920
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gallery-reach",
+   "text": "No stairs or ramp join the arena to the gallery, and the data has no exit or starting point. The gallery is drawn at full strength, as the data counts it as reached. If players start in the south and never get up there, it should have pale lines (F-03).",
+   "applies_to": {
+    "box": [
+     701,
+     400,
+     1347,
+     926
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "one-island",
+   "text": "The map has no exit, so the whole floor is one closed piece. The ends of the four corridors are closed with a wall line (E-01, T-06), though the game shows black there.",
+   "applies_to": {
+    "box": [
+     701,
+     400,
+     1347,
+     1652
+    ]
+   },
+   "meant": true,
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-niches",
+   "text": "The two niches in the ring's outer wall are arches with a shut door leaf. The data has no door there, so the wall runs along the leaf (E-01).",
+   "applies_to": {
+    "box": [
+     826,
+     714,
+     1222,
+     746
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-trench",
+   "text": "Left out on purpose: the narrow trench (-4.5) between the arena's edge and the rock, and the dark pits beside the south ramp (-7). Nobody gets there; the arena's edge is the one line. The bare strips on both sides of the ramp are its raised stone sides, not floor.",
+   "applies_to": {
+    "box": [
+     826,
+     943,
+     1222,
+     1250
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramp",
+   "text": "A smooth ramp without steps leads from the arena (-2.5) up to the south door (0). No stairs seen on the map. The bridges slope too. The platform has a round hexagon pattern and the arena floor an engraved sign near 1024,990.",
+   "applies_to": {
+    "box": [
+     1002,
+     1106,
+     1046,
+     1256
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9f0cda7d91faf77ac036425dbc6fe65352af2301",
+    "features.geojson": "4886eb6cfc176f4f82cdbfbebcf1ac3237f1c621",
+    "frame.json": "5d70997f919ee9b2f6dc968085881a1a49777692",
+    "trim.json": "03551aebab329802e697ae0f1a9630ccf9c8d0b7",
+    "walkable.geojson": "093fab8bbde8e4e5d575b7a201d122a1e8f5ca97"
+   },
+   "outputs": {
+    "drawing.svg": "fe14552331d30333554d4835ff9d6c20a5f5b29d"
+   }
+  }
+ ]
+}
