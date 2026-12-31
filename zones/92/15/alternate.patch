@@ -1,7 +1,7 @@
 alternate 92/15 of 147/15, layout 1
-drawing.svg   from 7afaef054fdff07d3208524d307bfa52c4fd2664 gives 5166ecb2c60b535fbe10ee28bf0b49b2d98386e7
-decor.svg     from a354d283bc60e96dc7a14465a8b7041a1e76e398 gives bd333b31416c153a15e34e8eff7eb7f41858d279
-labels.json   from c3a549fc557af770b02d1c1aab5897f364285e07
+drawing.svg   from affdb31648366018acc5a5d50f8fcf68b00bb93c gives 5166ecb2c60b535fbe10ee28bf0b49b2d98386e7
+decor.svg     from 893e14bccd21863982c2dde702329efde75fc776 gives bd333b31416c153a15e34e8eff7eb7f41858d279
+labels.json   from b4cf07df508c1c59a2d41bfc9d175353bbb61288
 --- 147/15/drawing.svg
 +++ 92/15/drawing.svg
 @@ -15,13 +15,6 @@ <style id="rm-tokens">
@@ -54,8 +54,8 @@ labels.json   from c3a549fc557af770b02d1c1aab5897f364285e07
 -<path id="floor-7" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
 -M1704,986
 -L1704,998
--L1640,998
--L1640,986
+-L1606,998
+-L1606,986
 +<path id="floor-11" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
 +M1563,960
 +L1561,956
@@ -144,8 +144,8 @@ labels.json   from c3a549fc557af770b02d1c1aab5897f364285e07
 -<path id="floor-9" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
 -M1510,1021
 -L1499,1021
--L1498,985
--L1510,985
+-L1498,950
+-L1510,950
 +<path id="floor-12" data-layer="context" class="rm-f-floor_field" data-covered="no" d="
 +M1500,960
 +L1498,956
@@ -186,13 +186,206 @@ labels.json   from c3a549fc557af770b02d1c1aab5897f364285e07
  L1486,1050
 --- 147/15/decor.svg
 +++ 92/15/decor.svg
-@@ -88,9 +88,7 @@ <g id="west-tunnels" data-name="West tunnels">
+@@ -88,202 +88,7 @@ <g id="west-tunnels" data-name="West tunnels">
  <g id="west-tunnels" data-name="West tunnels">
  </g>
  <g id="east-tunnels" data-name="East tunnels">
+-<path id="burnt-hole-rim" data-layer="landmarks" class="rm-f-ink_deco" d="
+-M1537,814
+-L1528,818
+-L1522,823
+-L1514,826
+-L1510,832
+-L1497,838
+-L1493,848
+-L1487,851
+-L1484,858
+-L1486,866
+-L1482,878
+-L1476,882
+-L1476,892
+-L1470,898
+-L1469,907
+-L1470,916
+-L1475,923
+-L1481,927
+-L1481,933
+-L1476,941
+-L1476,949
+-L1475,953
+-L1468,958
+-L1468,959
+-L1477,963
+-L1491,985
+-L1498,989
+-L1504,991
+-L1507,995
+-L1510,1005
+-L1516,1009
+-L1523,1010
+-L1533,1008
+-L1541,1009
+-L1547,1005
+-L1551,1000
+-L1554,1001
+-L1561,1001
+-L1570,1004
+-L1578,999
+-L1582,991
+-L1585,990
+-L1588,996
+-L1594,999
+-L1597,1005
+-L1596,1010
+-L1599,1022
+-L1608,1017
+-L1616,1019
+-L1624,1013
+-L1631,1013
+-L1641,1002
+-L1641,996
+-L1647,990
+-L1647,983
+-L1632,961
+-L1622,965
+-L1614,964
+-L1606,967
+-L1605,966
+-L1608,961
+-L1609,952
+-L1613,948
+-L1615,938
+-L1619,931
+-L1622,921
+-L1614,918
+-L1610,908
+-L1603,905
+-L1596,894
+-L1597,888
+-L1592,881
+-L1587,877
+-L1593,877
+-L1601,871
+-L1598,866
+-L1598,860
+-L1592,855
+-L1586,854
+-L1580,855
+-L1576,858
+-L1574,856
+-L1572,851
+-L1567,844
+-L1565,841
+-L1566,834
+-L1558,830
+-L1550,822
+-L1544,822
+-Z
+-"/>
+-<path id="burnt-hole" data-layer="landmarks" class="rm-f-ink" d="
+-M1536,818
+-L1543,825
+-L1549,825
+-L1556,832
+-L1563,836
+-L1562,841
+-L1564,846
+-L1569,852
+-L1571,858
+-L1576,862
+-L1581,858
+-L1586,857
+-L1591,858
+-L1595,861
+-L1595,867
+-L1597,870
+-L1592,874
+-L1584,873
+-L1584,878
+-L1590,883
+-L1594,889
+-L1593,895
+-L1596,900
+-L1601,907
+-L1608,910
+-L1612,920
+-L1618,923
+-L1616,930
+-L1612,937
+-L1610,947
+-L1606,951
+-L1605,960
+-L1601,967
+-L1606,970
+-L1614,967
+-L1622,968
+-L1631,965
+-L1635,970
+-L1639,977
+-L1644,984
+-L1644,989
+-L1638,995
+-L1638,1001
+-L1634,1006
+-L1630,1010
+-L1623,1010
+-L1615,1016
+-L1608,1014
+-L1601,1018
+-L1599,1010
+-L1600,1005
+-L1596,997
+-L1590,994
+-L1586,986
+-L1580,989
+-L1576,997
+-L1570,1001
+-L1562,998
+-L1555,998
+-L1550,996
+-L1545,1003
+-L1540,1006
+-L1533,1005
+-L1523,1007
+-L1517,1006
+-L1513,1003
+-L1510,994
+-L1506,988
+-L1499,986
+-L1493,983
+-L1489,976
+-L1484,970
+-L1479,961
+-L1473,958
+-L1477,955
+-L1479,950
+-L1479,942
+-L1484,934
+-L1484,925
+-L1477,921
+-L1473,915
+-L1472,907
+-L1473,899
+-L1479,893
+-L1479,884
+-L1485,880
+-L1487,871
+-L1489,866
+-L1487,858
+-L1489,853
+-L1495,850
+-L1499,840
+-L1505,837
+-L1512,834
+-L1516,829
+-L1524,826
+-L1530,821
+-Z
+-"/>
 -<use id="one-way-z432" data-layer="decorations" height="12" href="#rm-one-way" width="33.6" x="1690.8" y="986.5" transform="rotate(180,1704,992.8)"/>
  </g>
  <g id="south-tunnel" data-name="South tunnel">
--<use id="one-way-z434" data-layer="decorations" height="12" href="#rm-one-way" width="33.6" x="1491.6" y="1003.7" transform="rotate(90,1504.8,1010)"/>
+-<use id="one-way-z434" data-layer="decorations" height="12" href="#rm-one-way" width="33.6" x="1492.3" y="1008.7" transform="rotate(90,1505.5,1015)"/>
+-<use id="one-way-to-147-1" data-layer="decorations" height="12" href="#rm-one-way" width="33.6" x="1450.8" y="1004.2" transform="rotate(-12,1464,1010.5)"/>
  </g>
  </svg>
