@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -185,7 +185,48 @@
     "cartographer:stairs-up-open",
     "decorator:stairs-up-go-on"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "54348643a9b69b528277dd3fe5e06dc22dd2fc3c",
+      "drawing.svg": "a80c25406cea501675475a4e3480a7f7067539e1",
+      "labels.json": "1903d5336885b0926a8db34097b8918bc66e0dc7",
+      "map.svg": "4a39d89c8667bd045da6c80b10d1c65bcabc229c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "J-10/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The free end of the stair's rim is cut off square"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "F-7/a1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The railed openings in both stairs down are not drawn as pits"
+      }
+     ],
+     "remarks": {
+      "cartographer:south-corridor-barrier": "403a3d0bc5df",
+      "cartographer:stairs-up-open": "4957b5c736ed",
+      "decorator:stairs-up-go-on": "a223238a2818"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -239,6 +280,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #822; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
