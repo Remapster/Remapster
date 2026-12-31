@@ -1,21 +1,19 @@
-# Review r0 of map 206/0, Qu'Bia Arena
+# Review r1 of map 206/0, Qu'Bia Arena
 
-The map shows the wrong side of the exit. The hall it draws lies behind a shut gate, and nobody walks there. The corridor and round chamber where people arrive are missing.
+The map now shows the right side of the exit: the corridor where people arrive and the round chamber. F001, F002 and F003 are fixed. F004, the reach data, stays open for the editors. Nothing new was raised.
 
 ## Routes
 
-- From the arrival at (890, 1028) east to the round chamber, F-8 to M-8: not on the map. Raised for the cartographer; the 3D view shows the way open.
-- From the arrival west to Fei'Yin, G-8 to F-8: the arrow points the other way. Raised for the decorator.
-- From the north end of the hall to the gate, D-5 to F-8: reads well and has no gap, but nobody walks there. Part of the cartographer's finding.
-- From the south end of the hall to the gate, D-11 to F-8: the same.
+- From the arrival at (890, 1028) east to the round chamber, G-8 to L-8: open all the way, no line across. The two low steps and the platform read as floor to walk on.
+- Round the platform inside the chamber, J-7 to M-9: the three pillars read as rock. Beside their tips the way goes over the platform's low edge, about 0.35 yalm.
+- From the chamber west to Fei'Yin, J-8 to F-8: the way fades out, and arrow and name follow it.
 
 ## Checks
 
-`svgq.py finish`, `labels`, `leaders` and `decor-check` are clear. They judge by the same floor data as the drawing, so they cannot see this fault. The three drops `measure.py` lists elsewhere are the rock pillars of the missing chamber.
+`svgq.py finish` lists 13 drops. All lie in the hall or at the gate, which are not drawn on purpose; they come from F004. Lint, reach, doors, labels and decor-check are clear. `reach` judges by the wrong floor (F004), so I checked the corridor and chamber by eye against the heights and, in r0, in the 3D view.
 
 ## Unsure
 
-- There is no game map, and nobody tried this in the game. That the east side is the walked one rests on the arrival box, the direction of the zone line and the shut gate, which all agree.
-- The floor data has nothing for corridor and chamber, so whether unseen walls stand there is not known.
-- Whether the wall line of the chamber should follow the foot or the back of its sloping base is left to the cartographer.
-- `reach` and the brief may go on contradicting a right drawing until the data is put right.
+- There is no game map, and nobody tried this in the game. That the east side is the walked one rests on the arrival box, the direction of the zone line and the shut gate.
+- The floor data has nothing for corridor and chamber, so unseen walls there cannot be ruled out until F004 is fixed.
+- The ring and hexagons on the platform are the pattern of its floor. An editor may find them too much for a map without a game map.

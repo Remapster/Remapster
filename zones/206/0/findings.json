@@ -40,6 +40,36 @@
     "E-11": "south-east corner joins wall-2; scenery hall"
    },
    "summary": "The map shows the wrong side of the exit. Drawn is a hall behind a shut gate that nobody walks; the corridor and the round chamber where people arrive are missing, and the arrow to Fei'Yin points into them. The lines themselves are clean, but the drawing has to move to the other side of the zone line."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T22:28Z",
+   "reviewed": {
+    "decor.svg": "c74a8e2684a1c1fbf861c93c56f1a8a2f5553822",
+    "drawing.svg": "ddab078debe200958d0abe3df02e90c144940644",
+    "labels.json": "6ce51aebfac8ecd7329ef00ddbd9d16a01a90ee5",
+    "map.svg": "8003a0bbe99a56b9666d5d0b75b5a160da00d783"
+   },
+   "coverage": {
+    "F-8": "way past the exit goes on without a seam and fades before the gate; the arrow starts clear of it and points west",
+    "G-8": "the corridor where people arrive, open to both sides, walls whole",
+    "H-8": "corridor walls run straight on; the shallow ribs are rightly left out (W-07)",
+    "I-8": "corridor goes on, no line across; clean",
+    "J-7": "chamber rim follows the foot of the slope, joins corridor and pillar",
+    "K-7": "north-west pillar has its shape and joins the rim on both sides; the platform edge passes its tip as in the heights",
+    "J-8": "corridor opens into the chamber at full width; two low steps are faint stair lines, no ledge, right for 0.35 yalm",
+    "K-8": "platform is plain floor with a faint edge; ring and hexagons lie as in the texture, and close no way",
+    "L-7": "rim runs whole along the foot of the slope; platform edge is faint",
+    "M-7": "rim goes on without a gap",
+    "L-8": "east pillar has its shape and joins; the way between it and the platform is walkable over the low edge",
+    "M-8": "both corners beside the east pillar join the rim",
+    "J-9": "mirror of J-7, joined; clean",
+    "K-9": "south-west pillar joins the rim on both sides; floor goes on past its tip over the low edge",
+    "L-9": "rim whole along the foot of the slope; platform edge faint, floor plain",
+    "M-9": "rim goes on without a gap; clean"
+   },
+   "summary": "The map now shows the corridor where people arrive and the round chamber it leads to, with the way out to Fei'Yin in the west. Walls join, the shapes follow the heights, and nothing is left for a role to fix. Open is only F004, the reach data, which is for the editors."
   }
  ],
  "findings": [
@@ -66,7 +96,7 @@
    ],
    "severity": "critical",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The hall behind the exit is drawn; the corridor and round chamber people walk in are missing",
@@ -105,6 +135,13 @@
       "wall-1",
       "wall-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The hall and its walls are gone. Corridor, rim and the three pillars follow the edge of the flat floor in the height map and join without a gap; the way past the exit ends before the gate."
     }
    ]
   },
@@ -124,7 +161,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arrow to Fei'Yin points into the arena instead of out of it",
@@ -151,6 +188,13 @@
       "platform-ring",
       "platform-hexagons"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow points west from the end of the way, the name stands left of its tip, clear of all lines, and gate-step is gone."
     }
    ]
   },
@@ -166,7 +210,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The handoff beyond-gate calls the arena's own floor ground past the exit",
@@ -193,6 +237,13 @@
       "wrong-side-data",
       "removed"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "beyond-gate and gate-east now name the east side as the map, and the handoffs about the hall are replaced. Keeping the trim's name is fine, as the wall ids hang on it."
     }
    ]
   },
@@ -220,6 +271,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: walkable.geojson and reachable.geojson still hold only the hall west of the gate, so the 13 drops svgq.py finish lists all lie in the hall or at the gate, where nothing is drawn. For the editors; no role can fix it."
     }
    ]
   }
