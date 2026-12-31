@@ -17,3 +17,9 @@ There were no remarks and no findings.
 ## Round r1
 - F002: two short dashed lines over Drogaroga's Spine show the way that runs under it to the ramp at I-8. The bone stays whole.
 - The ramps' lines are round now (the cartographer's change); nothing of the decor or the labels had to move.
+
+## Regeneration run, round r0
+- spine-way-ticks-out and F003: both dashed lines of the way under Drogaroga's Spine at I-8 are taken out. The chain and the ramp's lines are untouched. This replaces what round r1 above says on F002.
+- The handoff spine-way now says that only the links show there, as L-06 wants.
+- Nothing else changed; what came over from the original stays. All 8 labels are clear and all six exits can be reached.
+- Still unsure of: the points listed above under "Unsure of". Nothing new.
