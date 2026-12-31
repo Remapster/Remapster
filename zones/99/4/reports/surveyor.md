@@ -1,35 +1,35 @@
-# Survey of 99/4, Castle Oztroja [S], round r0
+# Survey of 99/4, Castle Oztroja [S], round r0 of the regeneration
 
-## To decide first: the arena
-
-The brief says the ground at H-6 is gone. The zone still has it: the arena, the way to it and the shaft under the trap door. Only this map's data lacks them, and at the two points I checked, (248, 184) and (248, 205), none of the maps 1, 2, 3, 5 and 6 has them either. I think the cut left them out, but cannot tell whether that was meant. No trim can bring them back. If the cut is changed, this survey has to be done again for that part.
+The arena, its corridors and the shaft under the trap door are in this map's data now. The map has two trims again, and the cover passes.
 
 ## The trims
 
-One trim, `upper`, shows all the floor in this map's data: the entrance corridor, the cross halls, their four rooms and the trap room.
+**`upper`**: the halls and rooms as before, and the arena from above. Added to it:
 
-- `cut` 3 yalm over the floor: ceilings and upper walls.
-- `notfloor` from 74.5 to 90 yalm: ledges in the walls, tops of hangings and lamps, outer tops of the halls. It takes 57 square map units out of the count. The highest real floor is at 74.1.
+- `exclude`: the arena's ground below 59 yalm, the corridor under the north terrace and the way under the trap room. They are counted in `lower`.
+- `keep`: the middle platform and the two ramps. The cut tore holes in their steep sides.
+- `notfloor` above 74.5 yalm in the arena: tops of the rock blocks on the terrace, ledges in the ring wall, spikes and back rims of the side houses. It takes 63 square map units out of the count.
+- `drop`: the 17 rock cones outside the ring wall, of which the cut left loose rings.
 
-Changed from the original's trims:
+The operations for the halls and rooms are the old ones. South of y 218 the picture is the same, pixel for pixel.
 
-- `lower` is gone, as this map's data has no floor for it.
-- The operations by object id are gone. The ids mean other objects in this zone: six of them marked 34.8 square map units of the hall floor as no floor.
-- The target now ends at 74.5 yalm. Before, it counted the outer tops of the rooms, which raised the cut and left wall pieces standing.
+**`lower`** (new): the arena's ground at 56 yalm, the corridor under the north terrace, and the way under the trap room to the foot of the shaft. The terrace, bridges, side platforms, ramps, side houses and the trap room's floor are dropped, by ids looked up in this zone.
 
 ## Cover
 
-Passed: 99.55 % of the target and of the whole floor. The rest is thin strips under the foot of walls. No patch is listed under "Floor no picture shows".
+Passed: `upper` 98.98 %, `lower` 99.07 %, all floor 98.44 %. No patch is listed under "Floor no picture shows".
 
 ## Wall lines
 
-The preview has 44 lines. They have gaps along the cross halls and at the turn of the entrance corridor, and one false line across the passage to 99/3. I tried cuts at 2 and 4 yalm and a shorter shortest line; none closed the gaps, so the defaults stay. The handoff tells the cartographer (wall-line-gaps, passage-false-line).
+81 lines in `upper`, 33 in `lower`, with the default settings. The old gaps along the halls and the false line at the passage to 99/3 are still there (wall-line-gaps, passage-false-line). In the arena, `upper` misses some real edges, such as the rims of the side houses (arena-line-gaps). In `lower`, lines along the ragged edge of the ground under the side houses and ramps are no walls (solid-in-lower).
 
 ## Remarks and findings
 
-None were given.
+- arena-in-data: done. The handoffs arena-in-no-map and one-trim are gone, and trap-door is corrected. The trim of the halls and rooms keeps its operations; only what the arena needs was added to `upper`.
+- Findings: none were open for me.
 
 ## Unsure
 
-- Whether the arena belongs on this map (above).
-- Whether players in this zone can open the trap door or the door `_2r7`. The data does not say.
+- The original's trims are not in my folder, so I could not compare `lower` with the original's.
+- The data counts some of the tops above 74.5 yalm in the arena as reached. I marked them as no floor from the 3D views: I saw only steep faces below them.
+- Whether players can open the trap door or the doors `_2r7` and `_2r9`. The data does not say.
