@@ -1,20 +1,19 @@
-# Decorator, map 72/7, round r1
+# Decorator, map 72/7, round r0 of the regeneration
 
-## Findings
-- F001, fixed: the discs of the two platforms are plain rings, without the pond fill.
-- F002, fixed: a red one-way arrow crosses the ledge north of the balcony, from the hall to the low court. Its anchor is 16 px east of the ledge, so that the head keeps clear of the west wall.
+## Remarks
+- no-drop-low-hall: done. The arrow drop-court was already gone from the files I got; I drew no other. The ledge line is whole. The old handoff entry about the arrow is taken out.
+- platform-stencil: done. Both platforms are the stencil `teleporter-aht-urhgan`, upright, 20 px square, with their middles at (982, 1066) and (955, 1024). The four old shapes (basin-*) are gone. The new ids are platform-south and platform-terrace.
 
-The drawing's two new columns in the low court touch nothing of the decor. Everything else is as in r0.
+There were no open findings. The stairs, the exit label and its arrow are as before.
 
 ## On the map
-- Two low platforms in the hall, at (955, 1024) and (982, 1066): a square step and a ring. The game map does not show them; the data does.
+- The two teleporter platforms. The game map does not show them; the data does.
 - The flight of steps in the corridor, x 1079 to 1099: five lines, fewer than the real steps.
 - The exit label "Caedarva Mire" with its arrow, on one line instead of the game map's two, between two grid lines.
 
 ## Left out
-- The flat floor patterns and the short pillars at the platforms; the view outside the arcade; the two trap doors, which lie off this map.
+- The flat floor patterns, the view outside the arcade, and the two trap doors, which lie off this map.
 
 ## Unsure
-- The data shows no way back up from the low court, but does not prove that people can drop over its kerb.
-- The red arrow is large for this hall, and its head fills much of the court's north end.
-- The exit's arrow lies along the grid line at y 960.
+- At 20 px the corner pillars of the platforms are small and run together with the outline at normal size. The disc reads well.
+- The exit's arrow lies along the grid line at y 960, because the exit does.
