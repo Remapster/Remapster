@@ -1,0 +1,29 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the one round arena floor and its two short ways north and south",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the dome, upper ring and arches over the arena floor (30.25 to 30.75)"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "col_sta2a"
+     ],
+     "why": "the black disc far out round the arena: a backdrop nobody reaches, falling away from 0.9 yalm under the floor; it hides that the floor ends at a drop"
+    }
+   ]
+  }
+ ]
+}
