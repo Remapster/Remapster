@@ -223,6 +223,104 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #763",
+   "new_remarks": [
+    "cartographer:spire-ground-plain-floor",
+    "decorator:spire-tower-from-front",
+    "decorator:spire-no-exit-arrow",
+    "decorator:grid-signs-at-edges"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "aab98ef11c25d86446fce4b51abd00b86a290542",
+      "drawing.svg": "4c3defe02c33f6f42e4c17b73944999cf4f8c7be",
+      "labels.json": "b7725f8b1674cf50df1073021b7825baaad83ab3",
+      "map.svg": "64ee7898149b7f313b8dcd2c113826779f6d1771"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "E-11/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The feet of five grid signs break the edge line and reach onto the floor"
+      }
+     ],
+     "remarks": {
+      "cartographer:large-openings-are-pits": "449aeefd8032",
+      "cartographer:no-tiny-openings": "3649ff629360",
+      "cartographer:spire-ground-plain-floor": "4f3993c28ce0",
+      "decorator:grid-signs-at-edges": "dc6d3ef1bab2",
+      "decorator:spire-no-exit-arrow": "d94cbe24173c",
+      "decorator:spire-tower-from-front": "1b009c8c6e64"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:large-openings-are-pits",
+     "cartographer:no-tiny-openings",
+     "cartographer:spire-ground-plain-floor",
+     "decorator:spire-tower-from-front",
+     "decorator:spire-no-exit-arrow",
+     "decorator:grid-signs-at-edges"
+    ],
+    "remarks": {
+     "cartographer:large-openings-are-pits": "449aeefd8032",
+     "cartographer:no-tiny-openings": "3649ff629360",
+     "cartographer:spire-ground-plain-floor": "4f3993c28ce0",
+     "decorator:spire-tower-from-front": "1b009c8c6e64",
+     "decorator:spire-no-exit-arrow": "d94cbe24173c",
+     "decorator:grid-signs-at-edges": "dc6d3ef1bab2"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+      "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+      "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "bcde180cb82be1c523c050281ecd2498439d58cc",
+      "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+      "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+      "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+      "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+      "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+     },
+     "decorator": {
+      "decorator.feedback.json": "6bda63bfde05161889df892ab10331c31ce98064",
+      "drawing.svg": "4c3defe02c33f6f42e4c17b73944999cf4f8c7be",
+      "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+      "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+      "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+      "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+      "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -260,6 +358,21 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #763; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
