@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -99,7 +99,52 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #855",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "1051119a6bf4460c785be8af1ec3711d14b9e494",
+      "drawing.svg": "b7f1c005c4a3bb77fbb02a8fc1480ac27b5e0096",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a140d236900341e706f8f343ed201329044a1fa6"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "D-10/b3",
+       "severity": "medium",
+       "category": "design",
+       "title": "ledge-16 and ledge-17 line low wooden stages that the game map does not draw"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "D-9/c3",
+       "severity": "medium",
+       "category": "design",
+       "title": "the dry hollow in D-9 is no pit yet"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "D-9/b3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "water.west-pool fills a dry hollow"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -134,6 +179,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #855; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 3 medium, sent back from the cartographer"
   }
  ]
 }
