@@ -77,6 +77,40 @@
     "J-12": "south-east corner of the ring hall closed; clean"
    },
    "summary": "The arena reads well: shores, islands, rock columns, tunnel and ledges follow the texture and height maps, and the rim is closed. One thing is missing: the two tall barred fences that cross the north and the east cave."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T21:20Z",
+   "reviewed": {
+    "decor.svg": "6d672b4a87a8e637a4069554a0e74bf6026d3e27",
+    "drawing.svg": "e4862feb211fb4a253cbda47b1e8c88ac80c2f54",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c69338a6bf50f200ae16143253a4d5c8c273cff7"
+   },
+   "coverage": {
+    "G-4": "unchanged; clean",
+    "G-5": "unchanged; clean",
+    "H-4": "unchanged; clean",
+    "H-5": "wall-41 starts on the cave wall, crate-north-7 clear of it; clean",
+    "I-4": "unchanged; clean",
+    "J-4": "unchanged; clean",
+    "I-5": "wall-41 follows the fence along y 594 with its step at the gate, as in 3D; the gate is open; clean",
+    "J-5": "unchanged; clean",
+    "K-6": "wall-42 ends at the gate, way through it open; clean",
+    "L-6": "unchanged; clean",
+    "K-7": "wall-42 runs from the cave wall along x 1397 with its step as in 3D; crate-north-19 clear of it; clean",
+    "L-7": "unchanged; clean",
+    "K-5": "unchanged; clean",
+    "G-6": "unchanged; clean",
+    "H-6": "unchanged; door _1l7 is a cube on the jetty and needs no opening; clean",
+    "I-6": "unchanged; clean",
+    "J-6": "unchanged; clean",
+    "J-7": "unchanged; clean",
+    "J-8": "unchanged; clean",
+    "K-8": "unchanged; clean"
+   },
+   "summary": "The arena reads well and nothing is open. Both barred fences now cross the caves as thin built walls, with their gates open, and the crates beside them keep clear."
   }
  ],
  "findings": [
@@ -95,7 +129,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The barred fences across the north and east caves are missing",
@@ -118,6 +152,13 @@
       "wall-41",
       "wall-42"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-41 and wall-42 run from the cave wall along y 594 and x 1397, with floor on both sides. The step back of about 12 px at each gate is there in mg view too, so the narrower gates are right. Both ways through stay open."
     }
    ]
   }
