@@ -1,0 +1,15 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "arena", "why": "the arena, the causeway to it and the path from the north, with the ground beside them",
+   "target": [{"source": "main"}],
+   "exclude": [{"source": "main", "level": 0, "h": [-1.5, 2.25]}],
+   "ops": [
+    {"op": "notfloor", "box": [180, 90, 310, 425], "h": [10.3, 30], "why": "cliff tops, rock pillars, and the arms and ledges of the rock towers: raised, nobody gets onto them"},
+    {"op": "cut", "above": 3, "why": "tops and arms of the rock towers, spikes and palms over the floor"},
+    {"op": "keep", "names": ["gd_ro*"], "why": "the cliffs and the ground, which are the rim"}]},
+  {"name": "basin", "why": "the low sand ground round the arena, which runs on under the causeway and the rocks",
+   "target": [{"source": "main", "level": 0, "h": [-1.5, 2.9]}],
+   "ops": [
+    {"op": "drop", "names": ["boss_ped2g*"], "why": "the causeway, over the low ground"},
+    {"op": "drop", "names": ["boss_rk*", "boss_tower*", "gid_w*"], "why": "rocks, towers and palms standing on the low ground"},
+    {"op": "keep", "names": ["gd_ro*"], "why": "the cliffs and the ground"}]}
+]}
