@@ -1,4 +1,10 @@
-# Report, map 27/3, regeneration run, round r0
+# Report, map 27/3, regeneration run, round r1
+
+## Round r1
+
+No remarks and no findings for the decorator. The floorplan changed only at the ends of the two east corridors, which a wall line closes now (F004). That settles the question of a red arrow there: none is needed. Nothing drawn by the decorator touches the change, so the decor and the labels stay as they were.
+
+## Round r0
 
 No findings and no remarks for the decorator were open. The cartographer's remark hollows-with-water changed the six channel hollows from pits to ponds.
 
@@ -14,5 +20,4 @@ Kept as they were:
 
 Unsure:
 - The outlets are so small that their thick edge leaves only about 4 px of colour, less for the two in the south.
-- Whether people can drop off the open ends of the two east corridors, at (1472, 768) and (1344, 1280). The data has a fall of about 25 yalms there, but it is not known whether doors _0rc and _0rd open, so no red arrow is drawn.
 - Whether the stone blocks are wanted, as the game map does not have them.
