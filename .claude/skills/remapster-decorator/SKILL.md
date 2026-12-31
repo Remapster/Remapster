@@ -89,6 +89,7 @@ Put each thing in the group of its area and name its drawing layer: `water`, `st
 - **Coloured portals** of Pso'Xja (L-06): at each one `wave-red`, `wave-green`, `wave-blue`, `wave-purple` or `wave-white`, on `decorations`, its anchor in the middle of the corridor. Where people walk east or west, add `transform="rotate(90 X Y)"`. Your feedback says where they stand and in which colour.
 - **Jumps** (E-13): the red dashed lines and their keys, where a zone has them, are compose's and stand in your preview. Draw none, and keep names off them. The stencil `rm-key` (E-14) elsewhere, only where your feedback asks for it.
 - A one-way drop at a ledge or cliff (E-09) gets the stencil `rm-one-way`, its anchor on the edge, turned with `transform="rotate(DEGREES X Y)"`. A climb that players go up and down gets `rm-two-way` the same way, with no vine. In a narrow way make either smaller (L-06). The drops of `stops.geojson` are the places to look at first: the arrow points to `down_to`. `way_back` says whether the walker finds any way up again, however long. A hole or pit gets no arrow, but for a round drop with ledges inside, which has one, and no fill or edge from you: compose fills it (W-11, W-12).
+- A door or doorway people can pass from one side only (E-09), as your feedback names it, gets a red bar across the gap, a filled `rm-f-one_way` rect as thick as the wall line, and a small `rm-one-way` from it.
 - compose leaves out a door symbol and whatever is on a `doors` drawing layer, and your next round names each.
 
 ## The labels
