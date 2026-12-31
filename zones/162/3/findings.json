@@ -57,6 +57,41 @@
     "J-9": "only the tips of the south-east hall's east sealed end, see the finding on the tips"
    },
    "summary": "The five daises and the nine sealed corridor ends are drawn, at the right places, and the halls stay closed in front of the ends. Nothing else changed: the ways, ledges and passages are as in the last review. What is left is for the editors: no one-way arrow that fits the narrow aisles, and the square tips of the short pale walls."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T06:15Z",
+   "reviewed": {
+    "decor.svg": "44f4aa13b7363b827eb1bdae8efb8b46c4617a0e",
+    "drawing.svg": "3d154a01bc24e17ea6e0314048917ffa7519497d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f1e3f9671df4c74a6bb8c8b893526f4b4b1f5d72"
+   },
+   "coverage": {
+    "F-7": "the way to map 162/4 runs on past x 832 and fades out open, no name as E-04 wants",
+    "G-7": "top and middle stair flights between joined walls, the corner is open",
+    "G-8": "stairs join the north-west corner; circle dais-nw whole; drop-sw crosses ledge-4 at (950,1068) to the north, clear of the circles and of ledge-1",
+    "H-7": "north-east hall closed, its corridor open to the south; the pale west end still has square tips (F004)",
+    "I-7": "hall corner closed, two pale sealed ends outside the unbroken wall, square tips (F004); nothing at the arrival place, as teleporters-one-way wants",
+    "H-8": "four ledges joined; drop-nw points east over ledge-1 at (980,1016), drop-ne south over ledge-2 at (1035,1044), both clear of circles and far ledges; drops listed here are the teleporter stones, no line needed",
+    "I-8": "east corridor to map 162/2 open and fading; tips of the south-east hall north end at the bottom edge (F004)",
+    "F-9": "only the square tips of the south-west hall west end (F004)",
+    "G-9": "corridor from the south-west corner to its hall open, circle dais-sw whole and clear of the arrow; pale west end outside the closed wall",
+    "G-10": "south-west hall closed on all sides here, pale south and east ends with square tips (F004); nothing at the arrival place, as wanted",
+    "H-9": "drop-se points west over ledge-3 at (1004,1096), tip clear of ledge-4 and tail clear of dais-se; corridor to the south-east hall open",
+    "I-9": "south-east hall closed but for its corridor; three pale ends outside with square tips (F004); the drop listed at (1149,1152) is a low rock heap, no line",
+    "H-10": "only the square tips of the south-west hall east end (F004)",
+    "I-10": "only the square tips of the south-east hall south end (F004)",
+    "I-6": "only the square tips of the north-east hall north end at the bottom edge (F004)",
+    "J-9": "only the square tips of the south-east hall east end (F004)"
+   },
+   "remarks": {
+    "decorator:cross-ledge-arrows": "followed: all four arrows at size 0.5, tail on the corner, head in the cross, clear of the circles and of the far ledges",
+    "decorator:teleporters-one-way": "followed: five circles alike, no name, sign or arrow at them, nothing drawn at the three places of arrival",
+    "reviewer:teleporters-one-way": "followed: no finding on the missing way up, none asks for a name, sign or arrow at the circles; the four arrows are there"
+   },
+   "summary": "The four red one-way arrows are drawn at the ledges of the cross, at the spots, size and directions the editors' feedback gives, and the five circles are unchanged, with no name, sign or arrow. Walls, ways and passages match the data and the game map. Only the square tips of the short pale walls are left, a low point for compose."
   }
  ],
  "findings": [
@@ -78,7 +113,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No one-way arrow at the ledges of the cross: the stencil does not fit",
@@ -97,6 +132,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still no arrow at the four ledges, and the stencil is still too large for aisles 24 px wide. It waits for the editors: a smaller arrow, or a word that such ledges go without one."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each of the four ledges now has its red arrow at size 0.5 (drop-nw, drop-ne, drop-se, drop-sw), as cross-ledge-arrows asks. The heads end in the aisles, about 5 px or more before the ledge opposite."
     }
    ]
   },
@@ -292,6 +334,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so in this drawing: the side walls of all nine sealed ends stop with a square tip and no taper. It is low and for compose."
     }
    ]
   }
