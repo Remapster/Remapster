@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "path",
+   "why": "the tunnel from the cave mouth in the north-west to its south end: all of the map's floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the rock ceiling of the tunnel, closed over its whole length"
+    }
+   ]
+  }
+ ]
+}

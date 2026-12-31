@@ -1,0 +1,115 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (path 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8b249dedb74f83878075625f4bd212095f055e52",
+    "frame.json": "f36e1e2e46f7c4d56e89b3e380da67fd6624b7bd",
+    "walkable.geojson": "f545c21f7d905f078e53e97138ffcbfc3dbb59c8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "natural-lines-missing",
+   "text": "The wall lines of this trim are incomplete. All 14 come from the city-wall-tracer and have the class rm-s-wall_built, though every wall here is natural rock and ice. The natural tracer gave no line at all: ten of its settings, pushed far together, did not move one px. The cause was not found; it looks like a fault in the tracing, not a property of the map. Take the class as natural, and draw the missing edges from the texture and height maps: both sides of the crevasse, the north-east side of the cave at its south-east end, and the outer and inner sides of the tunnel's bends.",
+   "applies_to": {
+    "box": [
+     138,
+     100,
+     374,
+     411
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crevasse",
+   "text": "The black shape in the north-west is no hole in the data and no missing texture: it is the unlit bottom of a crevasse, at -18 to -14 yalm. The snow floor beside its south-east end lies at about -8, so its rim there is a drop of about 7 yalm. The walkable data has floor on the bottom and the trim shows it. Whether players really get down there was not proved: no exit or passage lies in it, and the data's own reach setting is off for this map. The ledges beside it (at about 205,117 and 214,143) stand 9 to 12 yalm over the bottom.",
+   "applies_to": {
+    "box": [
+     138,
+     101,
+     234,
+     149
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-inside-tunnel",
+   "text": "Exit z060 to Uleguerand Range is not at the end of the floor. It lies across the tunnel at 324.5,366 and leads east; the tunnel's floor runs on past it, round the bend and south to a straight open edge at y 410. By E-02 the way past the exit needs only a short piece, so most of that stretch need not be drawn as map. The trim shows all of it, as it is floor in the data.",
+   "applies_to": {
+    "box": [
+     318,
+     352,
+     374,
+     411
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "passage-off-the-map",
+   "text": "The brief lists a passage to 6/105 at px 6201,-3111. That is far outside this map's frame, and nothing on this map leads there. Draw no passage for it unless other data gives it a place here.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-ceiling",
+   "text": "The trim removes the rock and ice ceiling over the whole tunnel, cave and crevasse, with the icicles that hang from it. There is no game map to compare with, so no shape the game draws is lost. A small ceiling scrap stays beside the crevasse at about 184,119: it is no floor.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8b249dedb74f83878075625f4bd212095f055e52",
+    "frame.json": "f36e1e2e46f7c4d56e89b3e380da67fd6624b7bd",
+    "walkable.geojson": "f545c21f7d905f078e53e97138ffcbfc3dbb59c8"
+   },
+   "outputs": {
+    "trim.json": "dafbc236397178053df1c298202184b02485ac15"
+   }
+  }
+ ]
+}
