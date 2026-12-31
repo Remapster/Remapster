@@ -1,0 +1,34 @@
+trim: out/trim.json
+Floor no picture shows: 5 places of 20 m.u.² or more, 293.6 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+5 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1011,867 px (box [990, 831, 1034, 903]): 83.1 m.u.², height 53.3 to 58.2, under it other floor at 53.2; the data says players reach it; marked as not floor
+  at 1153,1148 px (box [1129, 1125, 1179, 1175]): 66.3 m.u.², height 53.3 to 58.2, under it other floor at 53.2; the data says players reach it; marked as not floor
+  at 871,1148 px (box [843, 1125, 895, 1175]): 63.5 m.u.², height 53.5 to 58.2, under it other floor at 53.2; the data says players reach it; marked as not floor
+  at 1062,1101 px (box [1041, 1074, 1081, 1120]): 57.5 m.u.², height 50.2 to 51.1, under it nothing; the data says players reach it; marked as not floor
+  at 961,1106 px (box [948, 1095, 974, 1119]): 23.2 m.u.², height 50.2 to 51.1, under it nothing; the data says players reach it; marked as not floor
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+cave | 14392.5 | 8.0 | 0.9986 | 0.0014 | 0.0000 | 0.0000 | 3128.8
+under-objects | 14618.9 | 8.0 | 0.9986 | 0.0014 | 0.0000 | 0.0000 | 3128.8
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 14788.1 m.u.² (bare 8.0 left out), visible in a layer 0.9986, in no trim's target 0.0000; by bake {'main': 0.9986}; unreached floor visible in a trim 0.7960
+
+cave: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:9 ri_tua_co1 6.9 [245.9, 104.1, 271.8, 135.6] floor [50.8, 52.9] surface [53.2, 55.5]
+  0:7 ri_tua_co1 6.7 [245.2, 373.6, 276.3, 399.1] floor [50.5, 52.9] surface [53.2, 55.4]
+  0:8 ri_roatua_ed1 2.4 [286.1, 384.4, 290.3, 399.5] floor [51.8, 52.6] surface [54.5, 54.9]
+  0:9 ri_tua_co1 2.2 [248.7, 110.0, 250.8, 112.5] floor [52.6, 52.9] surface [55.0, 55.5]
+  0:7 ri_tua_co1 1.7 [251.1, 394.2, 253.2, 396.3] floor [52.7, 53.0] surface [55.0, 55.5]
+
+under-objects: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:9 ri_tua_co1 6.9 [245.9, 104.1, 271.8, 135.6] floor [50.8, 52.9] surface [53.2, 55.5]
+  0:7 ri_tua_co1 6.7 [245.2, 373.6, 276.3, 399.1] floor [50.5, 52.9] surface [53.2, 55.4]
+  0:8 ri_roatua_ed1 2.4 [286.1, 384.4, 290.3, 399.5] floor [51.8, 52.6] surface [54.5, 54.9]
+  0:9 ri_tua_co1 2.2 [248.7, 110.0, 250.8, 112.5] floor [52.6, 52.9] surface [55.0, 55.5]
+  0:7 ri_tua_co1 1.7 [251.1, 394.2, 253.2, 396.3] floor [52.7, 53.0] surface [55.0, 55.5]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  cave.ops[1] | names ["_ws_w01_h", "_ws_w01b_h", "_ws_w02_h", "_ws_w02b_h"] | 356.6 | lily pads and flowers on the pool: plants on water
+  cave.ops[2] | names ["kekkai"] | 255.7 | the tops of three closed stone domes, 5 yalm high and steep-sided: roofs, no way up
+passed (each layer and all floor at least 0.98): True
+cover run 4 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 4` brings it back); this text is in scratch/cover-history/004/cover.txt: read or grep it there rather than run cover again

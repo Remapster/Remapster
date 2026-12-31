@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "a674b18975ed9b90cda2c6d48358ea00a8165e1a",
+      "drawing.svg": "a1450f2653e5833fa2d5e3704d936ebc00ba6404",
+      "labels.json": "c1d13cb4967988c39403596f4b08db5ec8b47b99",
+      "map.svg": "eae73bcfae98d41ccbdf323ee03d9aa1bd23548a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "K-4/a3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The rock shelf at the outer side of the bend has no line"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d1602279b305d8b40264e8128b69a0a7ddd3972c",
+      "frame.json": "e2f26c83518964864fee633859fe50eefa3e6f1f",
+      "walkable.geojson": "567dcb5fdb4cc43dd8babcb362ba803abfe5e55b"
+     },
+     "cartographer": {
+      "edges.geojson": "a30a6174ee8a874143ef999014c16317d6e58f37",
+      "features.geojson": "d1602279b305d8b40264e8128b69a0a7ddd3972c",
+      "frame.json": "e2f26c83518964864fee633859fe50eefa3e6f1f",
+      "trim.json": "a1d5a3230785623be646ee3f2c9551b0ad75c1bb",
+      "walkable.geojson": "567dcb5fdb4cc43dd8babcb362ba803abfe5e55b"
+     },
+     "decorator": {
+      "drawing.svg": "a1450f2653e5833fa2d5e3704d936ebc00ba6404",
+      "edges.geojson": "a30a6174ee8a874143ef999014c16317d6e58f37",
+      "features.geojson": "d1602279b305d8b40264e8128b69a0a7ddd3972c",
+      "frame.json": "e2f26c83518964864fee633859fe50eefa3e6f1f",
+      "trim.json": "a1d5a3230785623be646ee3f2c9551b0ad75c1bb",
+      "walkable.geojson": "567dcb5fdb4cc43dd8babcb362ba803abfe5e55b"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

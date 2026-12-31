@@ -1,0 +1,197 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b1e85ca2fe0a7b9a532c7c6119e606335513420b",
+    "features.geojson": "68796aea156941aa89c5fe01ffd624b1b66a7422",
+    "frame.json": "a76e05ca54d605186caac3ded5f9362685b1b2df",
+    "trim.json": "679d901d0c73bed14dcf9f86bd3a2df00643d8a2",
+    "walkable.geojson": "fec9dfbdb2353898366406466589f0176847626f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-part-unreached",
+   "text": "The North Terrace is an island on purpose. Ledges close it off: about 2.5 yalms up from the north tunnel, 1.5 to 3 yalms up from the south part, and no slope or ramp in the height map. The data finds no way onto it. There is no game map to confirm that, so F-03 leaves it to an editor: its walls have full strength for now. Question for the editor: should it step back with paler lines, or do people start or land there in the battle?",
+   "applies_to": {
+    "box": [
+     720,
+     750,
+     1136,
+     1042
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-part-island",
+   "text": "The south part of the cave has no way on foot from the Toraimarai Canal exit: the terrace and its ledges lie between. The floor data still counts it as reached, perhaps because the battle takes people there; that is a guess. Drawn with full lines.",
+   "applies_to": {
+    "box": [
+     668,
+     1040,
+     1188,
+     1652
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "one-way-ledges",
+   "text": "People could only drop from the North Terrace, never climb: north into the tunnel over ledge-t78384 (about 928,755), south over ledge-tfefaf (735,1041) and ledge-t6fe27 (1121,1041). As nobody is known to get onto the terrace, red arrows there would point out of ground out of reach; decide together with north-part-unreached.",
+   "applies_to": {
+    "box": [
+     712,
+     745,
+     1146,
+     1050
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-edge",
+   "text": "wall-5 is the closed edge of the pond, without a mark; the floor is left out inside it. Fill all of it as pond, the black hole in the middle too (W-12). The steps of its bed have no lines on purpose.",
+   "applies_to": {
+    "box": [
+     761,
+     981,
+     1095,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-domes",
+   "text": "Floor runs on under the three closed stone domes, and their traced outlines (wall-tf5304, wall-tfb5e5, wall-t3bcff) are left out on purpose: the domes are landmarks to add, at about (928,923), (791,1201) and (1065,1201). Each has a low arm: north on the first, south-west on the second, south-east on the third.",
+   "applies_to": {
+    "box": [
+     760,
+     886,
+     1096,
+     1233
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-tunnel-end",
+   "text": "The south tunnel is closed with a wall at x 1040. The geometry stops there and the data has no exit or passage (E-01). If it leads on in the game, it should be open.",
+   "applies_to": {
+    "box": [
+     1000,
+     1588,
+     1044,
+     1660
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "canal-corridor",
+   "text": "Past the exit only the short straight piece of the brick corridor is drawn, up to x 1366. Its bend to the north is left out on purpose.",
+   "applies_to": {
+    "box": [
+     1318,
+     392,
+     1398,
+     526
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-shelf",
+   "text": "The rock shelf at the west end of the tunnel ledge, about 4 yalms over the floor and out of reach, is left outside the wall line on purpose.",
+   "applies_to": {
+    "box": [
+     856,
+     740,
+     886,
+     774
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b1e85ca2fe0a7b9a532c7c6119e606335513420b",
+    "features.geojson": "68796aea156941aa89c5fe01ffd624b1b66a7422",
+    "frame.json": "a76e05ca54d605186caac3ded5f9362685b1b2df",
+    "trim.json": "679d901d0c73bed14dcf9f86bd3a2df00643d8a2",
+    "walkable.geojson": "fec9dfbdb2353898366406466589f0176847626f"
+   },
+   "outputs": {
+    "drawing.svg": "54121dfcdfeeae37dda81bbb6ef6fc30ea8a8e6d"
+   }
+  }
+ ]
+}
