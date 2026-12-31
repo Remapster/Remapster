@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -176,7 +176,47 @@
     "decorator:old-root-shape-out",
     "reviewer:root-outline"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "dcc98a68693156bcb796d58b4d9d4effeca6841f",
+      "drawing.svg": "ee185ed82240f35c5d9a9d29fa4d50d9833513f9",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8c20ab416fb79774be1bedbb9355e6f99bdc9804"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "G-7/d4",
+       "severity": "medium",
+       "category": "design",
+       "title": "Red arrows in the great hall, though a ramp leads back up"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "F-8/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The low platform in the west hall has an outline"
+      }
+     ],
+     "remarks": {
+      "cartographer:root-outline": "3f0ae1c0e99a",
+      "decorator:old-root-shape-out": "a238ecf138ab",
+      "reviewer:root-outline": "f154cf0f3ca1"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -230,6 +270,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #941; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
   }
  ]
 }
