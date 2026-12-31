@@ -38,12 +38,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1ba7a2b638ee8138734cc9699924495d332b1fe1",
+    "edges.geojson": "f51d8a1a69022bda8192e4fe1b0bcd1131cd3dd6",
+    "features.geojson": "bf2246921e9c1ff4ea7155d1198c74fa443919b2",
+    "frame.json": "818abea61693bcba0854b8b75d656a8d2274199c",
+    "trim.json": "ab902e64b3bbfc48f84c2b0ab1019704e9ae972a",
+    "walkable.geojson": "ed10353c08287bd5479ae5e5984811a62dc2aa6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-labels",
-   "text": "The map has no label on purpose. The game map prints only its title, exits.json is empty, and the brief gives no named place.",
    "applies_to": {
     "box": [
      496,
@@ -52,6 +68,8 @@
      1560
     ]
    },
+   "id": "no-labels",
+   "text": "The map has no label on purpose. The game map prints only its title, exits.json is empty, and the brief gives no named place.",
    "for": [
     "reviewer"
    ],
@@ -60,26 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "foot-passage-unnamed",
-   "text": "The way out to the east at the foot has no name and no arrow: no exit in the data stands there, and nothing says where it leads. If it is a passage to another map of this zone, it needs an exit label with the zone's name.",
-   "applies_to": {
-    "box": [
-     1076,
-     1008,
-     1126,
-     1040
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "no-elevator-label",
-   "text": "No label Elevator. The two circles that could be a lift are on the floor at 143 yalm, which is not drawn, and no file here names a lift. The two circles of the game map are the ring of the ramp.",
    "applies_to": {
     "box": [
      1003,
@@ -88,6 +86,8 @@
      1045
     ]
    },
+   "id": "no-elevator-label",
+   "text": "No label Elevator. The two circles that could be a lift are on the floor at 143 yalm, which is not drawn, and no file here names a lift. The two circles of the game map are the ring of the ramp.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tower-outline-gamemap-only",
-   "text": "The large scalloped outline is drawn from the game map as a faint landmark line at half opacity. The data has no floor or wall there; it is no wall. It is moved 2 px west and north against the game map, so that it lies round the centre of the shaft.",
    "applies_to": {
     "box": [
      492,
@@ -106,6 +104,8 @@
      1556
     ]
    },
+   "id": "tower-outline-gamemap-only",
+   "text": "The large scalloped outline is drawn from the game map as a faint landmark line at half opacity. The data has no floor or wall there; it is no wall. It is moved 2 px west and north against the game map, so that it lies round the centre of the shaft.",
    "for": [
     "reviewer",
     "cartographer"
@@ -115,8 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "spiral-is-stairs",
-   "text": "The spiral has real steps, against the cartographer's correction in one-ring and F003: level treads of about 6 degrees with risers of 0.2 to 0.3 yalm, some 60 a turn, seen in ./mg view 158 5 --at 1052,1052 --yaw 235 --height 47.6 --pitch -8 --fov 60 --filter detail. An even average climb does not rule them out. 40 lines are drawn, about 5.5 px apart in the middle of the ramp. In the east two lines end free at the mouth of the foot passage: they are steps of the turns above, the foot itself is flat there. Whether the ramp of 158/6 has steps too is not checked.",
    "applies_to": {
     "box": [
      968,
@@ -125,13 +123,33 @@
      1080
     ]
    },
+   "id": "spiral-is-stairs",
+   "text": "The spiral has real steps, as the reviewer confirmed (F003): level treads of about 6 degrees with risers of 0.2 to 0.3 yalm, some 60 a turn. 40 lines are drawn, about 5.5 px apart in the middle of the stairs. Since close-the-ring they run from wall to wall all round, the east side too. Whether the ramp of 158/6 has steps too is not checked.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-stair-dashes",
+   "applies_to": {
+    "box": [
+     968,
+     968,
+     1080,
+     1080
+    ]
+   },
+   "text": "E-03 asks for dashes along the rims where spiral stairs go on to the next map. None are drawn: the ring stands for all turns at once, the step lines go all the way round, and both rims are closed walls by close-the-ring, so there is no last step and no free rim for a dash.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -166,6 +184,23 @@
    },
    "outputs": {
     "decor.svg": "8bc97442623d7bc0e76a0c6b77f82a608707040a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1ba7a2b638ee8138734cc9699924495d332b1fe1",
+    "edges.geojson": "f51d8a1a69022bda8192e4fe1b0bcd1131cd3dd6",
+    "features.geojson": "bf2246921e9c1ff4ea7155d1198c74fa443919b2",
+    "frame.json": "818abea61693bcba0854b8b75d656a8d2274199c",
+    "trim.json": "ab902e64b3bbfc48f84c2b0ab1019704e9ae972a",
+    "walkable.geojson": "ed10353c08287bd5479ae5e5984811a62dc2aa6a"
+   },
+   "outputs": {
+    "decor.svg": "9d9ed0c3f27ed821cb380b655b0ea9fd44a3bb91",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
