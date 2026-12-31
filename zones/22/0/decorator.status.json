@@ -20,12 +20,48 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9d1fbf40a4cf88d732ee599c6c98a8d865de3a16",
+    "drawing.svg": "b88b24841e0a54d662178a0581ebd97e3d96f6c3",
+    "edges.geojson": "e6ee4e03a24ed3f3a6be0c88be4ac491513c16a9",
+    "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+    "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+    "trim.json": "0a8522b14e97e51a1bb8002d92f94c0183a32dd3",
+    "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9d1fbf40a4cf88d732ee599c6c98a8d865de3a16",
+    "drawing.svg": "ab153e84cbadbdb30d775eaa21f12caf33b1932c",
+    "edges.geojson": "e6ee4e03a24ed3f3a6be0c88be4ac491513c16a9",
+    "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+    "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+    "trim.json": "0a8522b14e97e51a1bb8002d92f94c0183a32dd3",
+    "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "snow-trees",
-   "text": "The conifers stand where real firs grow on the snow patches of the eastern and southern grounds (texture and 3D view), so L-09 allows them. Close neighbours are drawn as one or two trees. The game map does not show them.",
    "applies_to": {
     "box": [
      1430,
@@ -34,6 +70,8 @@
      830
     ]
    },
+   "id": "snow-trees",
+   "text": "The conifers stand where real firs grow on the snow patches of the eastern and southern grounds (texture and 3D view), so L-09 allows them. Close neighbours are drawn as one or two trees. The game map does not show them.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +80,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rock-fills",
-   "text": "The six rocks outlined by the cartographer have a rock fill just inside their outline, so that they do not read as pits. Where decor-check still lists one as a fill on a wall, it is meant.",
    "applies_to": {
     "box": [
      1275,
@@ -52,16 +88,16 @@
      1350
     ]
    },
+   "id": "rock-fills",
+   "text": "By feedback no-rock-symbols the six larger rocks of the southeastern ground keep their light fill, just inside their outline. The ten smaller rocks the cartographer drew this round (wall-23 to wall-32) have bare paper inside, as W-08 asks, and no fill from me. So the map has rocks with and without fill; an editor may want one way for all. Where decor-check lists rock-fill-tbe3cd or rock-fill-t4d857 as a fill on a wall, it is meant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "spire-label",
-   "text": "The tower stands past the exit z0m0, where the exit label was. The label is now left of the Spire and its ground, 138 px from the arrow, and names both the exit and the tower, so there is no second label.",
    "applies_to": {
     "box": [
      418,
@@ -70,16 +106,16 @@
      1362
     ]
    },
+   "id": "spire-label",
+   "text": "By feedback spire-no-exit-arrow the exit z0m0 has its label but no arrow and no leader. The label stands left of the Spire's ground and names both the exit and the tower. That it is 158 px from the exit is meant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-place-names",
-   "text": "The game map prints no name but the title, so the grounds have none. The memory receptacles are not drawn: they are markers (N-02).",
    "applies_to": {
     "box": [
      280,
@@ -88,12 +124,50 @@
      1570
     ]
    },
+   "id": "no-place-names",
+   "text": "The game map prints no name but the title, so the grounds have none. The one name inside a ground is Pso'Xja (teleport-out.psoxja), from the brief's table of exits. The memory receptacles are not drawn: they are markers (N-02).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "grid-pieces",
+   "applies_to": {
+    "box": [
+     249,
+     508,
+     1804,
+     1504
+    ]
+   },
+   "text": "The 41 grid pieces (grid-1 to grid-41, in the order of feedback grid-signs-at-edges) are turned and mirrored because that remark asks for it. grid-41 in K-6 lies in the brown opening: this is meant. They stand for nothing in the data.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "psoxja-label",
+   "applies_to": {
+    "box": [
+     998,
+     1126,
+     1115,
+     1180
+    ]
+   },
+   "text": "Pso'Xja stands on the floor of the lobe, just right of the spot (1023, 1152), and not on the paper left of it: between this lobe and the Spire's ground are about 72 px, and the name is 78 px wide. It has no arrow and no leader. The spot itself stays free for the marker.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -112,6 +186,42 @@
    "outputs": {
     "decor.svg": "a55c80ac65e1b040ca63266591d85ecd7de67d86",
     "labels.json": "e7eda7385ca66f653210fd14820a5ebce311ca31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9d1fbf40a4cf88d732ee599c6c98a8d865de3a16",
+    "drawing.svg": "b88b24841e0a54d662178a0581ebd97e3d96f6c3",
+    "edges.geojson": "e6ee4e03a24ed3f3a6be0c88be4ac491513c16a9",
+    "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+    "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+    "trim.json": "0a8522b14e97e51a1bb8002d92f94c0183a32dd3",
+    "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+   },
+   "outputs": {
+    "decor.svg": "dd2801adfe50b45c23d616f1f537f8ee5482b4e4",
+    "labels.json": "2af51fd2af6331e8fe92969ff869fb486255f5c1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9d1fbf40a4cf88d732ee599c6c98a8d865de3a16",
+    "drawing.svg": "ab153e84cbadbdb30d775eaa21f12caf33b1932c",
+    "edges.geojson": "e6ee4e03a24ed3f3a6be0c88be4ac491513c16a9",
+    "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+    "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+    "trim.json": "0a8522b14e97e51a1bb8002d92f94c0183a32dd3",
+    "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+   },
+   "outputs": {
+    "decor.svg": "dd2801adfe50b45c23d616f1f537f8ee5482b4e4",
+    "labels.json": "9a4d56ae9c33c2305d59a259cbc8d6928ebedeae"
    }
   }
  ]

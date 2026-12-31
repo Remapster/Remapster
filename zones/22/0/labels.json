@@ -7,11 +7,6 @@
           1055.88
         ]
       },
-      "arrow": {
-        "angle": 90.0,
-        "gap": 24,
-        "length": 50
-      },
       "id": "exit.zone_line:z0m0",
       "label": {
         "align": "right",
@@ -26,9 +21,29 @@
       "link": {
         "zone": 23
       },
-      "note": "exits.json: the exit label compose generates (rid:z0m0>z0n1); moved beside the Spire: the drawn ground and the tower stand where it was",
+      "note": "exits.json: the exit label compose generates (rid:z0m0>z0n1); beside the Spire, without arrow or leader by feedback spire-no-exit-arrow",
       "style": "label.exit",
       "type": "exit"
+    },
+    {
+      "id": "teleport-out.psoxja",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1023,
+          1152
+        ]
+      },
+      "label": {
+        "text": "Pso'Xja",
+        "offset": [
+          10.0,
+          -2.0
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "note": "brief: table of exits, Pso'Xja (9) at (1023, 1152), set by hand, not exact; a teleport to another zone (N-02), so no arrow"
     }
   ],
   "units": "px"
