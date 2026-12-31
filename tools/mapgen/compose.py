@@ -131,6 +131,7 @@ GROUP_MAP = {'context': 'terrain.gen.context', 'interiors': 'walls.gen.interiors
 # What the addon shows as it is in the game now, such as a ship at its dock: the mark in decor.svg and map.svg, and their group in map.svg
 LIVE, LIVE_GROUP = 'data-live', 'decorations.gen.live'
 BANNER, BANNER_GROUP = '#rm-banner-', 'ornaments.gen.banner'      # a nation's banner (style guide N-16): its stencils, and where it goes
+BANNER_SOFT, BANNER_NEAR = 8, 24      # px: how softly its glow goes over from one ground to the other, and how far round it that is looked at
 # drawing.svg groups older drawings may have that the map no longer draws (2026-12-19), named in `decor_skipped`
 DRAWING_DROPPED = ('doors',)
 # decor.svg group (the decorator's, SPEC 19, 20, 23) -> map.svg group: water under the floor (its outlines, stroke-only
@@ -1672,10 +1673,82 @@ def place_live(root, live):
         etree.SubElement(by_id(root, 'decorations.gen'), f'{SVG}g', id=LIVE_GROUP).extend(live)
 
 
-def place_banner(root, banner):
-    if banner:
-        etree.SubElement(by_id(root, 'ornaments.gen'), f'{SVG}g', id=BANNER_GROUP).extend(banner)
+def place_banner(root, banner, tokens, dark=()):
+    """The banners, each over the glow of a label on plain paper (style guide N-09, N-16), but where the ground is `dark` (`banner_ground`),
+    since `halo` lets the paper show there. The glow of a worn one is that of its whole shape, seen through its own mask."""
+    if not banner:
+        return
+    group, t = etree.SubElement(by_id(root, 'ornaments.gen'), f'{SVG}g', id=BANNER_GROUP), tokens['shading']['label_glow']
+    glows = banner if t['opacity'] and t['spread_px'] + t['blur_px'] else []
+    defs = root.find('svg:defs', NS)
+    if glows:
+        defs.extend(fragment(label_filter('rm-banner-glow', tokens)))
+    for n, u in enumerate(glows):
+        whole, wear = whole_banner(root, u)
+        whole.set('id', f'glow.{u.get("id")}')
+        whole.set('filter', 'url(#rm-banner-glow)')
+        light = etree.SubElement(group, f'{SVG}g', opacity=f'{t["opacity"]:g}', style='mix-blend-mode:screen')
+        light.append(whole)
+        if n < len(dark) and dark[n].any():
+            name = f'rm-light.{u.get("id")}'
+            defs.extend(fragment(f'<mask id="{name}" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><image x="0" y="0" width="512" height="512" '
+                                 f'preserveAspectRatio="none" href="{png_uri(np.rint(255 * (1 - dark[n])).astype(np.uint8))}"/></mask>'))
+            light[:] = [etree.Element(f'{SVG}g', mask=f'url(#{name})')]
+            light[0].append(whole)
+        if wear is not None:
+            mask = etree.SubElement(defs, f'{SVG}mask', id=f'rm-wear.{u.get("id")}', maskUnits='userSpaceOnUse', x='0', y='0', width='512', height='512')
+            mask.append(wear)
+            light.set('mask', f'url(#{mask.get("id")})')
+    group.extend(banner)
 
+
+def whole_banner(root, use):
+    """(a copy of the <use> of a banner as if it were not worn, one of the mask that wears it or None). The mask of a worn stencil is in
+    its symbol, round words and crest alike; each half gets a symbol of its own here."""
+    href = (use.get('href') or use.get(SR.XLINK))[1:]
+    symbol = by_id(root, href)
+    masks = [] if symbol is None else [m for m in symbol.iter(f'{SVG}mask')]
+
+    def copy_of(part, change):
+        name = f'{href}.{part}'
+        if by_id(root, name) is None:
+            other = copy.deepcopy(symbol)
+            other.set('id', name)
+            change(other)
+            symbol.addnext(other)
+        out = copy.deepcopy(use)
+        for k in ('id', 'data-area'):
+            out.attrib.pop(k, None)
+        for k in ('href', SR.XLINK):
+            if out.get(k):
+                out.set(k, f'#{name}')
+        return out
+
+    def unworn(s):
+        for m in list(s.iter(f'{SVG}mask')):
+            m.getparent().remove(m)
+        for e in s.iter():
+            e.attrib.pop('mask', None)
+
+    def wear(s):
+        s[:] = [copy.deepcopy(e) for m in s.iter(f'{SVG}mask') for e in m]
+    if not masks:
+        out = copy.deepcopy(use)
+        out.attrib.pop('id', None)
+        return out, None
+    return copy_of('whole', unworn), copy_of('wear', wear)
+
+
+def banner_ground(root, banner, tokens):
+    """[how dark the ground is round each banner, 0 on plain paper or lighter to 1, soft in between; 0 away from it], LABEL_GRID px wide.
+    A label is on the one or the other (`tinted_labels`); a banner is so large that the sea may end under it."""
+    if not banner:
+        return []
+    k, style = LABEL_GRID / 2048, [copy.deepcopy(e) for e in styles_of(root)]
+    tint = ndimage.gaussian_filter(dark_ground(root, tokens).astype(np.float32), BANNER_SOFT * k)
+    tint = np.where(tint < 0.02, 0, np.where(tint > 0.98, 1, tint))
+    ink = [picture(root, [*style, whole_banner(root, u)[0]], LABEL_GRID)[..., 3] > 127 for u in banner]
+    return [np.where(ndimage.distance_transform_edt(~i) <= BANNER_NEAR * k, tint, 0) if i.any() else np.zeros_like(tint) for i in ink]
 
 def place_decor(root, decor):
     """The decorator's groups into their map.svg groups (DECOR_MAP). Elements with no id get decor.<group>.<n>."""
@@ -1775,6 +1848,22 @@ def tinted_labels(root, texts, tokens):
     return [e for n, e in enumerate(texts, 1) if on[n] > 0.5]
 
 
+def label_filter(name, tokens):
+    """The filter of the usual glow of labels, in map units."""
+    t = tokens['shading']['label_glow']
+    return glow_filter(name, t['spread_px'], t['blur_px'], colour_of(tokens, t['colour']), tokens)
+
+
+def glow_filter(name, spread, blur, colour, tokens):
+    """What it is put on, `spread` px wider, blurred by `blur` px and in one colour."""
+    k = tokens['units']['px_per_map_unit']
+    return (f'<filter id="{name}" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512" color-interpolation-filters="sRGB">'
+            + (f'<feMorphology in="SourceAlpha" operator="dilate" radius="{spread / k:g}"/>' if spread else '<feOffset in="SourceAlpha"/>')
+            + '<feComponentTransfer><feFuncA type="linear" slope="3"/></feComponentTransfer>'       # a faint label glows as well
+            + (f'<feGaussianBlur stdDeviation="{blur / 2 / k:g}" result="b"/>' if blur else '<feOffset result="b"/>')
+            + f'<feFlood flood-color="{colour}"/><feComposite in2="b" operator="in"/></filter>')
+
+
 def glow_labels(root, tokens, tinted=(), glows={}):
     """The soft glow round every label but the `tinted` ones, on darker ground, round which paper shows instead (style guide N-09, `halo`):
     the texts go into `labels.text`, the tinted ones into `labels.on-tint`, over the leaders, and a copy of the first,
@@ -1803,12 +1892,7 @@ def glow_labels(root, tokens, tinted=(), glows={}):
         if not opacity or not spread + blur:
             return
         filt = 'rm-label-' + name.format('glow').partition('.')[2] + (G.OWN if own else '')
-        root.find('svg:defs', NS).extend(fragment(
-            f'<filter id="{filt}" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512" color-interpolation-filters="sRGB">'
-            + (f'<feMorphology in="SourceAlpha" operator="dilate" radius="{spread / k:g}"/>' if spread and not key[1] else '<feOffset in="SourceAlpha"/>')
-            + '<feComponentTransfer><feFuncA type="linear" slope="3"/></feComponentTransfer>'       # a faint label glows as well
-            + (f'<feGaussianBlur stdDeviation="{blur / 2 / k:g}" result="b"/>' if blur else '<feOffset result="b"/>')
-            + f'<feFlood flood-color="{own or colour_of(tokens, t["colour"])}"/><feComposite in2="b" operator="in"/></filter>'))
+        root.find('svg:defs', NS).extend(fragment(glow_filter(filt, 0 if key[1] else spread, blur, own or colour_of(tokens, t['colour']), tokens)))
         texts = name.format(key[0])
         # one of its own may be wide and hard: a line round the letters is round at the corners, feMorphology is not
         grown = f'stroke="#000" stroke-width="{2 * spread / k:g}" stroke-linejoin="round" ' if spread and key[1] else ''
@@ -1842,12 +1926,12 @@ def settle_glows(root, tokens, kinds):
             u.attrib.pop(G.ATTR, None)
 
 
-def halo(root, tokens, labels=(), hidden=(), addon=True, glows={}):
+def halo(root, tokens, labels=(), hidden=(), addon=True, glows={}, banners=(), dark=()):
     """The paper round the symbols (style guide L-06) and round `labels`, those on a tint (N-09): a mask, soft at its edge,
     that takes half of the floor, the water, the tones and shadows on them and the decorator's fills round every symbol
     in `halo.stencils`, and no line. Round what is `hidden` there is none. A symbol with a `data-glow` (settle_glows) and a label in
     `glows` ({id: glow}, glow.py) have a width, softness and strength of their own; one with a colour of its own has that round it
-    instead (`coloured`). (How many symbols; with `addon` {mask: vectors.Shade} of the paper round them alone, `rm-halo`, and of
+    instead (`coloured`). Round the nation's `banners` it is as round such a label where the ground is `dark`, and as worn as they are. (How many symbols; with `addon` {mask: vectors.Shade} of the paper round them alone, `rm-halo`, and of
     each colour.)"""
     t, base = tokens['halo'], G.usual(tokens)['paper']
     uses = [u for u in symbols_with(root, t['stencils']) if u.get('id') not in hidden]
@@ -1869,24 +1953,30 @@ def halo(root, tokens, labels=(), hidden=(), addon=True, glows={}):
     around = {k: v for k, v in around.items() if k[2] and k[0] + k[1]}
     own = {k: v for k, v in own.items() if k[0][2] and k[0][0] + k[0][1]}
 
-    def paper(shapes, spread, blur, strength):
+    def paper(shapes, spread=None, blur=0, strength=1):
         """How much of what lies under the paper round `shapes` it takes, 0 to 1."""
         alone = etree.Element(f'{SVG}svg', viewBox='0 0 512 512', nsmap=root.nsmap)
         for e in (*root.iter(f'{SVG}style'), *root.iter(f'{SVG}symbol'), *shapes):
             alone.append(copy.deepcopy(e))
         png = subprocess.run(['rsvg-convert', '-w', str(HALO_GRID), '-h', str(HALO_GRID)], input=etree.tostring(alone), stdout=subprocess.PIPE, check=True)
-        ink = np.asarray(Image.open(io.BytesIO(png.stdout)).convert('RGBA'))[..., 3] > 100
+        seen = np.asarray(Image.open(io.BytesIO(png.stdout)).convert('RGBA'))
+        if spread is None:                        # of a mask: how much it leaves
+            return seen[..., 0] / 255 * (seen[..., 3] / 255)
+        ink = seen[..., 3] > 100
         px = HALO_GRID / 2048
         wide = ndimage.distance_transform_edt(~ink) <= spread * px
         return strength * ndimage.gaussian_filter(wide.astype(np.float32), blur / 2 * px)
 
     shades = coloured(root, {k: paper(some, *k[0]) for k, some in own.items()}, own) if own else {}
-    if not around:
+    if not around and not banners:
         return len(uses), shades if addon else {}
     most = lambda shares: functools.reduce(np.maximum, shares)
-    taken = most([paper([*some, *names], *way) for way, (some, names) in around.items()])
+    pairs = [(*whole_banner(root, u), d) for u, d in zip(banners, dark)]
+    taken = most([*(paper([*some, *names], *way) for way, (some, names) in around.items()),
+                  *(paper([whole], *usual) * (1 if wear is None else paper([wear])) * ndimage.zoom(d, HALO_GRID / LABEL_GRID, order=1, grid_mode=True, mode='nearest')
+                    for whole, wear, d in pairs)])
     if addon and any(some for some, _ in around.values()):
-        alone = most([paper(some, *way) for way, (some, _) in around.items() if some]) if any(names for _, names in around.values()) else taken
+        alone = most([paper(some, *way) for way, (some, _) in around.items() if some]) if pairs or any(names for _, names in around.values()) else taken
         shades['rm-halo'] = V.Shade(1 - alone, HALO_GRID)
     grey = np.rint(255 * (1 - taken)).astype(np.uint8)
     # a picture, as the other masks: an SVG filter would run again for every group the mask lies on
@@ -3744,12 +3834,14 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     texts = [e for e in by_id(root, 'labels.gen') if isinstance(e.tag, str) and etree.QName(e).localname == 'text']
     tinted = tinted_labels(root, texts, tokens) if texts else []
     settle_glows(root, tokens, kinds)
-    halos, symbols = halo(root, tokens, tinted, hidden, not preview, glows)
+    dark = banner_ground(root, banner, tokens)
+    on_dark = [(u, d) for u, d in zip(banner, dark) if d.any()]
+    halos, symbols = halo(root, tokens, tinted, hidden, not preview, glows, *(zip(*on_dark) if on_dark else ()))
     glow_labels(root, tokens, tinted, glows)
     light_under(root, tokens, hidden)
     AF.fade(root, tokens, hidden)
     place_live(root, live)                        # last: nothing else may know of them
-    place_banner(root, banner)
+    place_banner(root, banner, tokens, dark)
 
     copied, missing = {'art': [], 'layers': [], 'defs': [], 'namedview': False}, []
     if not preview:
