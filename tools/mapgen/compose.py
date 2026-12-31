@@ -531,7 +531,8 @@ def poly_part(geom, size, win=None):
     r0, c0, k = own[0].start, own[1].start, size / 512.0
     img = Image.new('1', (max(own[1].stop - c0, 1), max(own[0].stop - r0, 1)), 0)
     dr = ImageDraw.Draw(img)
-    for p in polygons(geom):
+    # the widest first: what stands in the hole of another would go with that hole
+    for p in sorted(polygons(geom), key=lambda p: -p.envelope.area):
         dr.polygon([(x * k - c0, y * k - r0) for x, y in p.exterior.coords], fill=1)
         for r in p.interiors:
             dr.polygon([(x * k - c0, y * k - r0) for x, y in r.coords], fill=0)
@@ -3870,7 +3871,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     floor_all = shapely.union_all(list(drawing.floors.values())) if drawing.floors else Polygon()
     exits, exit_sides, way_fade = ways(drawing, floor_all, [ln for k in levels for ln in walls.get(k, [])], frame, tokens)
     if signs:
-        way_fade = SG.end_ways(signs.signs.values(), exits, way_fade, floor_all, way_near(frame))
+        way_fade = SG.end_ways(signs.signs.values(), exits, way_fade, floor_all, way_near(frame), [ln for k in levels for ln in walls.get(k, [])])
     (heights, upper_px, (tone_paths, light_paths, tone_info), grey), kept = shading(
         bundle, drawing, walls, frame, tokens, src, floor_all, preview, repo, PA.open_ways(exits, exit_sides))
     into_pits, floor_fade = ways_into_pits(drawing, exits, way_fade, floor_all, way_near(frame))
