@@ -320,6 +320,104 @@
      }
     }
    }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1079",
+   "new_remarks": [
+    "cartographer:corridors-fade-behind-portals",
+    "decorator:portal-waves",
+    "reviewer:corridors-fade-behind-portals"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "260524cbf686cf8808c2a09902188eb577c6e5fe",
+      "drawing.svg": "60f14632728d7325c1c883c7c975ff02d0bca609",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f9b6b2fd0170afa6bc3f2b44917f0fbd3a1fec38"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:corridors-fade-behind-portals": "8790e6177d71",
+      "cartographer:narrow-doorways": "8dd3c1a72c32",
+      "cartographer:north-rooms-only": "5ded786348d9",
+      "decorator:north-rooms-only": "9d3c93325d17",
+      "decorator:portal-waves": "7676ab46b8b2",
+      "reviewer:corridors-fade-behind-portals": "19c6ae239420",
+      "reviewer:narrow-doorways": "8c6798a7f0f4",
+      "reviewer:north-rooms-only": "83ae27be3245",
+      "surveyor:north-rooms-only": "9c3b9f461476"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "surveyor:north-rooms-only",
+     "cartographer:north-rooms-only",
+     "cartographer:narrow-doorways",
+     "cartographer:corridors-fade-behind-portals",
+     "decorator:north-rooms-only",
+     "decorator:portal-waves",
+     "reviewer:north-rooms-only",
+     "reviewer:narrow-doorways",
+     "reviewer:corridors-fade-behind-portals"
+    ],
+    "remarks": {
+     "surveyor:north-rooms-only": "9c3b9f461476",
+     "cartographer:north-rooms-only": "5ded786348d9",
+     "cartographer:narrow-doorways": "8dd3c1a72c32",
+     "cartographer:corridors-fade-behind-portals": "8790e6177d71",
+     "decorator:north-rooms-only": "9d3c93325d17",
+     "decorator:portal-waves": "7676ab46b8b2",
+     "reviewer:north-rooms-only": "83ae27be3245",
+     "reviewer:narrow-doorways": "8c6798a7f0f4",
+     "reviewer:corridors-fade-behind-portals": "19c6ae239420"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "1bf5e4fa2f221eee0f0d9423c0586e892caf3f58",
+      "frame.json": "ce06ee0dcab0c0360dbba5e07af0162f5f4dcb7f",
+      "surveyor.feedback.json": "238ab201bf13744a7c85a7cfae502cf2f8533f60",
+      "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "5497a669eeb7a1a49a6b6a511bdc3f38a0dbe4e2",
+      "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+      "features.geojson": "1bf5e4fa2f221eee0f0d9423c0586e892caf3f58",
+      "frame.json": "ce06ee0dcab0c0360dbba5e07af0162f5f4dcb7f",
+      "trim.json": "22aaa056cec21ece9d4f9dd4efa2e6033100178e",
+      "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+     },
+     "decorator": {
+      "decorator.feedback.json": "446c1f065a379ef056d43eeee03f07ec8cdf4621",
+      "drawing.svg": "60f14632728d7325c1c883c7c975ff02d0bca609",
+      "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+      "features.geojson": "1bf5e4fa2f221eee0f0d9423c0586e892caf3f58",
+      "frame.json": "ce06ee0dcab0c0360dbba5e07af0162f5f4dcb7f",
+      "trim.json": "22aaa056cec21ece9d4f9dd4efa2e6033100178e",
+      "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -382,6 +480,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 5 started: regeneration ticket #1079; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }

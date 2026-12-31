@@ -54,6 +54,29 @@
     "H-8": "pit filled up to its line, walkway, bridge, ring and balcony are floor; the west wall wall-t90c0e shows corners (new finding). Door _i9i is flagged narrow only because its box is wider than the 16 px bridge, the way is open. The leader of Elevator runs along the middle of the bridge and crosses one wall, fine"
    },
    "summary": "The map is brought to the style guide of today: built walls on laid floor, the open shaft of the round hall filled as a pit, walkway, bridge and ring as light floor, and the lift named Elevator. Every room, doorway and corridor follows the data, and all of it can be reached except the balcony's gap to the walkway, which is real. One blemish is left: the west wall of the round hall has corners where the rest of the circle is round."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T07:40Z",
+   "reviewed": {
+    "decor.svg": "4ed63c9637d8b6c07bbac9dabb95808f88aaa6df",
+    "drawing.svg": "e9e3225d9a3133b48ccfaa91d5b9cc64a8be1b71",
+    "labels.json": "9424bcf9ad441817af2051ed3fb3c40c5287f66c",
+    "map.svg": "ba0fb95954a9d0c263d898e3632ff63c83065d14"
+   },
+   "coverage": {
+    "H-7": "three rooms and their corridors follow the texture; all four narrow doorways are open and true to the data, walls join, the gap between the two east rooms is real",
+    "I-7": "purple and white wave reach from wall to wall at x 1136, both corridors fade out behind them with solid sides, no bend and no line across; the waves tell the two apart",
+    "H-8": "walkway, bridge, ring and balcony are light floor over the brown pit, the west wall is round now; door _i9i is flagged narrow only because its box is wider than the 16 px bridge, which is open in full; the Elevator leader crosses one wall only"
+   },
+   "remarks": {
+    "surveyor:only-the-floor-players-reach": "followed: the halls pictures show both east corridors only up to the portals at x 1136 (3 px of floor picture run past, which is not drawn as floor of the map), and the bend is out",
+    "cartographer:corridors-fade-behind-portals": "followed: floor and side walls run whole to x 1136, the context pieces of 48 px behind them have data-covered no, their sides are solid and all of it is faded out by about x 1176; the small south room is kept",
+    "decorator:portal-waves": "followed: purple at (1136, 864), white at (1136, 928), both turned by 90 degrees, 26 by 20 px, from wall to wall, with no name or mark for where they lead",
+    "reviewer:corridors-fade-behind-portals": "followed: the missing bend, the fades and the waves are as wanted and are not raised"
+   },
+   "summary": "The two east corridors now end at their portals, a purple wave in the north one and a white wave in the south one, and fade out behind them; the bend that joined them is gone. Rooms, doorways, the round hall with its pit, bridge and Elevator agree with the data. Nothing is left to mend."
   }
  ],
  "findings": [
@@ -260,7 +283,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The west wall of the round hall has corners, the rest of the circle is round",
@@ -272,6 +295,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t90c0e is now drawn in many short pieces that follow the circle: at zoom 8 it looks round from (983, 983) to (967, 1032) and runs on into wall-tb3d5a with no step that shows at normal size"
     }
    ]
   }

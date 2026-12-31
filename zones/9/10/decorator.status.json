@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -67,18 +67,37 @@
     "trim.json": "22aaa056cec21ece9d4f9dd4efa2e6033100178e",
     "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "446c1f065a379ef056d43eeee03f07ec8cdf4621",
+    "drawing.svg": "60f14632728d7325c1c883c7c975ff02d0bca609",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "1bf5e4fa2f221eee0f0d9423c0586e892caf3f58",
+    "frame.json": "ce06ee0dcab0c0360dbba5e07af0162f5f4dcb7f",
+    "trim.json": "22aaa056cec21ece9d4f9dd4efa2e6033100178e",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-decor-or-labels",
-   "text": "decor.svg and labels.json are empty on purpose. Remark north-rooms-only leaves two north rooms and their corridors. The game map draws no water, landmark or name in them, and 3D shows bare laid stone. The remark wants no label or mark saying which map a passage leads to, so the corridors that fade out toward the warps at (992, 928), (1136, 864) and (1136, 928) carry none. The step of about 0.25 yalm round the rooms is a rim, not stairs.",
+   "id": "waves-only-no-labels",
+   "text": "The only decor is the three waves that remark portal-waves asks for: red at (992, 928), purple at (1136, 864), white at (1136, 928), the last two turned by 90 degrees. Their edges differ in colour because the stencils do. labels.json is empty on purpose: the game map prints no name in the two north rooms, and remarks north-rooms-only and portal-waves want no name or mark that says where a passage leads. The step of about 0.25 yalm round the rooms is a rim, not stairs.",
    "applies_to": {
     "box": [
      964,
      836,
-     1140,
-     956
+     1186,
+     978
     ]
    },
    "for": [
@@ -86,7 +105,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -122,6 +141,24 @@
    },
    "outputs": {
     "decor.svg": "8d30514b37e557b246221b4396e3979b86ff46e4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "446c1f065a379ef056d43eeee03f07ec8cdf4621",
+    "drawing.svg": "60f14632728d7325c1c883c7c975ff02d0bca609",
+    "edges.geojson": "24e04c562e26f46f07635babbd935c46bdb6155c",
+    "features.geojson": "1bf5e4fa2f221eee0f0d9423c0586e892caf3f58",
+    "frame.json": "ce06ee0dcab0c0360dbba5e07af0162f5f4dcb7f",
+    "trim.json": "22aaa056cec21ece9d4f9dd4efa2e6033100178e",
+    "walkable.geojson": "d71f97e3b8ad3296581415e3b914bff52a26cb41"
+   },
+   "outputs": {
+    "decor.svg": "260524cbf686cf8808c2a09902188eb577c6e5fe",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

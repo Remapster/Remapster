@@ -1,31 +1,28 @@
 # Map 9/8
 
-## This run: to the style guide of today
+## This run: the corridors end at their portals
 
-- **Walls**: all laid stone, so all stay straight `rm-s-wall_built` (W-01, W-02). The hub's four wall pieces are now drawn as smooth curves; before, the finished map showed them with visible corners. They stay within about 0.4 px of the old circle.
-- **Exit to Beaucedine Glacier**: the sides of the way past the zone line are solid and fade out, no longer dashed (E-02). compose took the tower's own ceiling for something lying over the way; the game's map draws the way open.
-- **Floors**: laid floor throughout, already right. No change.
-- **Holes and pits**: the data has none here, so nothing is marked.
-- **Labels and stairs** are the decorator's. Where the stairs are is in the handoff.
-- Nothing else is moved.
+- **Left off**: the three groups of rooms behind the coloured portals, with their corridor loops (north and north-east, east and south-east, west and north-west): floor, walls and groups.
+- **Corridors**: floor and both side walls run up to the portal and end there, with no line across: north at y 928, east at x 1120, west at x 928.
+- **Fade**: behind each portal lies a piece of floor 48 px long and as wide as the corridor, on the context layer with `data-covered="no"`. In the preview all three fade out with solid sides.
+- **Unchanged**: the round hall, the south rooms, and the way to Beaucedine Glacier.
 
 ## Remarks
 
-- `narrow-doorways`: still followed. The seven measured doorways are 10 px wide; the loops are as they were.
+- `corridors-fade-behind-portals`: done as written, with its numbers. The coloured waves are the decorator's.
+- `narrow-doorways`: still followed in the south rooms, where the doorway at (1030,1184) is 10 px wide. The other doorways it named lay behind the portals and are gone; so is the last report's question about the far doorways of the loops.
 
 No findings to answer.
 
-## For the editors
-
-- The surveyor has now measured the loops in another copy of the tower. The far leg of each loop also has a doorway about 10 px wide there: at (1082,928), (928,966) and (1120,1082). The style guide (R-06) wants a doorway at its true width; `narrow-doorways` says to leave the loops as they are, because they had no measured geometry. I followed the remark. Should these three be narrow too?
-
 ## Left out or moved on purpose
 
-- The walls that close three rooms in this map's data (y 890, x 890, x 1158): the game's map and the other copy of the tower have the long rooms.
+- The game map draws the rooms and loops behind the portals; this map no longer does, by the remark.
+- Two traced lines stop 6 px short of their portal (north side of the east corridor, south side of the west one). They are drawn to the portal, as the surveyor's note says.
 - Hall pillars, steps of 0.25 yalm, and the staircase past the zone line.
-- Traced pieces `wall-te9d4e` and `wall-t82102` are part of the long staircase walls; `wall-t3570a` (corner past the exit) and `wall-tcb648` (a pillar) are not drawn.
+- The traced corner past the exit (`wall-t3570a`) and a pillar (`wall-tcb648`) are not drawn.
 
 ## Unsure
 
-- The three far doorways, as above.
-- The 3 px wall line takes about 3 px off each doorway's clear opening on the finished map.
+- Six markers of the brief (map_hh, map_ii, map_jj, map_kk) lie in the rooms left off, so they have no floor under them now. I take that as meant.
+- The hall's four wall pieces keep their old ids (`wall-t1dcb0`, `wall-t7c014`, `wall-t7a40b`, `wall-t86f18`), though the new trace names these lines differently. They lie along the new lines.
+- The 3 px wall line takes about 3 px off the narrow doorway's clear opening on the finished map.

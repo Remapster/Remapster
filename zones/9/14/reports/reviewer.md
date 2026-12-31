@@ -1,12 +1,20 @@
-# Review r0 of the regeneration, map 9/14
+# Review r0 of the regeneration (ticket #1082), map 9/14
 
-- The ticket's points are met: walls, floors, the ways past the edge, and the eight holes, filled up to their line and without arrows. There are no exits or labels here: the game map prints no names, and `exits.json` is empty.
-- New, for compose: the hall's west and east walls have a gap at about y 996 to 1015, beside the stairs down to 9/15. The walls are whole in `drawing.svg`; the fade takes them out.
-- F002 is fixed: the corridor's east end and the two stairs now fade out with their sides.
-- `reach` lists no floor at the way to 9/13 at (902, 928). It is 16 yalm higher, and the hall's wall is solid here. `lint`'s two loose ends are the sides of the platform's steps. The two drops in `drops` are the fallen blocks.
+- The ticket's point is met: the southeast corridor is closed by a wall line at x 1280, from side wall to side wall, and the short way past it is gone. The corridor and the fallen blocks stay (southeast-corridor-closed).
+- F004 is fixed: the hall's west and east walls run whole past the stairs down to 9/15.
+- No new findings. The name Beaucedine Glacier at the teleport platform is small, pale and clear of the walls (N-02).
+- What the tools list and why it is fine: `lint`'s two loose ends are the sides of the platform's steps; the three drops are the fallen blocks; the way to 9/13 at (902, 928) lies 16 yalm higher, and the hall's wall is solid there.
 
-Unsure of:
+## Routes
 
-- **The hall's open middle.** It is left as bare paper. By W-11 and W-12 I read it as neither a hole nor a pit: a parapet stands before it, and people walk down to its floor on 9/15 by the stairs. The editors may want it marked as lower in some way.
-- **The fallen blocks in the southeast corridor (I-9/d3).** In 3D they take most of the width. I could not tell whether a player can get past. The floor data and the game map go on behind them, so the way is drawn open.
-- **The landings' tone.** The south terrace's two corner landings are 6 yalm lower than its middle and have the same tone. The stairs between them show the climb.
+- Teleport platform to the south terrace: F-9, G-9, H-9, H-8. Clear; the steps show the way off the platform.
+- South terrace to 9/15 by both landings: H-8, G-8 and H-8, I-8. The stairs fade out between whole walls; it reads as a way on.
+- South terrace to the southeast corridor's end: H-8, H-9, I-9, J-9. It reads as a dead end now. The blocks look passable (see below).
+- North terrace to the northern rooms on both sides: H-7, H-6, G-6, G-7 and H-7, H-6, I-6, I-7. All doors open; the terrace has no way down into the hall, and its parapet shows that.
+- Northwest rooms: F-7, F-6, G-6. Northeast rooms: I-6, J-6, J-7. Each group has no way to the others on this map: people arrive from 9/13 and leave through the holes to 9/15.
+
+## Unsure of
+
+- **The fallen blocks in the southeast corridor (I-9/d3, J-9/a3).** They take most of the width, and nobody has tested in the game whether people get past. If they cannot, E-01 (walls page) puts the wall line at the blocks. The remark keeps them as they are, so I raised nothing. A question for the editors.
+- **The corridor's end against the game map.** The game map lets the corridor run on to about x 1296 and fade out. The remark goes before it. I saw that the floor data stops at x 1280; I did not check the solid wall in the collision data that the remark names.
+- **The hall's open middle.** It is bare paper, where the game map fills the whole square. An earlier finding (F003) settled this; the editors may still want it marked as lower.

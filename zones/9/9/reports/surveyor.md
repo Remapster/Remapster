@@ -2,27 +2,27 @@
 
 ## Trim
 
-One trim, `halls`, unchanged from the last run. The place has one floor at about 0 yalms: a round hall, four arms, square and long rooms and three looping corridors. No floor lies over another.
+One trim, `halls`. It now shows only the floor players reach: the north, east and west rooms with their corridors up to the nine portals. It is one floor at about 0 yalms; no floor lies over another.
 
-- `cut` 3 yalms over the floor: takes off ceilings and dome.
-- `notfloor`, 3.7 to 20 yalms: wall mouldings, column tops and the dome's cornice. They are thin strips high on the walls.
+- `cut` 3 yalms over the floor: takes off the ceilings.
+- `notfloor`, 3.7 to 20 yalms: wall mouldings and column tops, thin strips high on the walls.
+- New: eight boxes behind the portals, each with a `scenery` (out of the floor count) and a `cut` (off the pictures). They hold the round hall, its three corridors behind the portals, the south corridor and room, and the bends of the three loops.
 
-Cover: passed, 100% of the target. The wall preview has 26 lines, with the default settings.
+`scenery` alone left the hall and the bends standing in the pictures, so each box needs both.
 
-## The regeneration ticket
-
-I compared the trim with the style guide of today and changed nothing in it: it hides no walkable floor and removes no shape the game map draws. The walls, floors, exits and labels themselves are for the later roles. In `handoff.json` I added what the new rules mean here:
-
-- Holes and pits: the height picture shows none. The floor lies between -0.25 and 0.05 yalms; the ring in the round hall and the low steps in the rooms are about 0.3 yalm.
-- The floor is laid stone throughout, and the chambers are halls, not rooms (R-02).
-- The arch on the south room's west side stays open (E-01).
+Cover: passed, 100% of the target. The target went from 4012 to 2195 square map units. The wall preview has 33 lines, with the default settings, and none across a portal.
 
 ## Remarks and findings
 
-None for the surveyor.
+- surveyor:only-the-floor-players-reach: done, with the eight boxes as the remark gives them. The picture shows no part of the three groups of rooms lost.
+- Findings: none.
+
+## The regeneration ticket
+
+The floor behind the portals is gone from the trim. The fading corridors and the coloured waves are for the later roles. In `handoff.json` the entries about the round hall, the open arch and the south-west wing are gone, as that floor is no longer drawn; `ends-at-portals` is new.
 
 ## Unsure
 
-- The south-west double room and the corridor to Beaucedine Glacier are on the game map but not in this map's data. F-04 draws no floor without data, except the way past an exit or passage; E-02 draws that as far as the game map does. I read the wing as such a way, but a double room is more than the rule plainly means. The cartographer and the reviewer decide, or an editor.
-- A wing of the same shape stands beside the round hall at (160, 384), an offset of (-96, +128). That the game map joins the two copies is my reading, from the matching shape.
-- The data counts the high ledges as reached. That nobody gets up there is judged from their height and narrowness; I did not test each one.
+- That nobody gets behind the portals rests on the remark and its test in the game. The data here does not show it: its simulated walker passes the portals and counts the floor behind as reached. What agrees is that each of the nine portals lies on a zone line.
+- The cuts shorten four wall lines by about 6 px at three portals. I kept them, since the pictures are then free of floor nobody reaches; the handoff says to draw the walls on.
+- The remark's own box covers only the south-west quarter of the place. I followed the places in its text.

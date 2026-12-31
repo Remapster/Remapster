@@ -123,6 +123,41 @@
     "J-9": "the corridor runs on past the data at x 1280 without a seam and fades out with its walls"
    },
    "summary": "The map is at the style guide of today: straight built walls, one laid floor, eight filled holes without arrows, thin stairs, and ways past the edge that fade out. Every place can be reached and the game map prints no names here. One fault is left, for compose: the fade at the hall's two stairs also takes a piece out of the hall's west and east walls."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T07:37Z",
+   "reviewed": {
+    "decor.svg": "c4a55dfa586886a9caa5788a3a1eac31b1687b1a",
+    "drawing.svg": "389486fed618e8f2c6a2a215910711eead97158a",
+    "labels.json": "8058826ccb09014c8424f5b60eb6a46de9289c37",
+    "map.svg": "59409be3cfbd3551c1418235dc34630f6f8026a8"
+   },
+   "coverage": {
+    "F-6": "room, hole filled to its line, narrow south door and the corridor are right; all joins meet",
+    "G-6": "middle and east room, both side doors open at true width, two holes filled; the bent corridor joins its room",
+    "F-7": "end room under the corridor, closed all round; people only arrive here from 9/13, a drop",
+    "G-7": "end room closed all round; the hall west wall is whole, no floor at the 9/13 way is right (door far above)",
+    "H-6": "four rooms with narrow doors, two holes filled to their line, short links to the terrace open; clean",
+    "I-6": "two rooms, each hole filled; bent corridor leaves the lower room openly and joins without a gap",
+    "H-7": "north terrace with its parapet line whole and both ways in open; the bare middle is the lower part of the hall, on 9/15",
+    "I-7": "end room closed all round, hall east wall whole",
+    "J-6": "corner room with two narrow doors, lower room with its hole filled, the way south open; clean",
+    "J-7": "corridor and end room closed all round; people only arrive here from 9/13",
+    "F-9": "platform room; the shadow round the platform is that of its 2.5 yalm drop (H-06), the name Beaucedine Glacier under it is small, pale and clear of the wall",
+    "G-9": "steps on the platform east side are open, so the two free ends lint lists are the sides of the steps; corridor clean",
+    "G-8": "the hall west wall now runs whole past the stairs down to 9/15 (F004); landing, its stairs and the fading inner side are right",
+    "H-8": "south terrace with parapet and two flights, both corridors open into it; the middle is bare on purpose",
+    "H-9": "two corridors with one block of rock between them, corners meet. The brief calls the floor from here out of reach, but the terrace stairs and the teleport room lead to it, so its full lines are right",
+    "I-8": "the mirror of G-8: east wall whole past the stairs (F004), landing and fading side right",
+    "I-9": "corridor with the fallen blocks as a landmark on open floor, as the remark asks; the three drops the tool lists are these blocks",
+    "J-9": "new wall line at x 1280 from side wall to side wall, both corners meet, nothing drawn past it (southeast-corridor-closed)"
+   },
+   "remarks": {
+    "cartographer:southeast-corridor-closed": "followed"
+   },
+   "summary": "The southeast corridor now ends at a wall line at x 1280, joined to both side walls, with nothing drawn past it, as southeast-corridor-closed asks. The hall's west and east walls are whole again. Rooms, doors, holes, stairs and the one name are sound, and no fault is left."
   }
  ],
  "findings": [
@@ -327,7 +362,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The hall's west and east walls have a gap beside the stairs",
@@ -339,6 +374,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both hall walls (x 902 and x 1146) now run at full strength past the stairs; only the floor, the stairs and the inner sides at x 928 and x 1120 fade"
     }
    ]
   }

@@ -51,44 +51,63 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "8c6fde31c76ffe6044e3ea9b6c201143c9c52c2f",
+    "drawing.svg": "7ab0e086bf49bef93450f24ef03aa29091750d61",
+    "edges.geojson": "fe60b4bd5fe0b6d43f5c5dc8fc0f7fa889776065",
+    "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+    "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+    "trim.json": "7990d4c146a2b1556e46292684e956f0babfce95",
+    "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "waves-at-portals",
    "applies_to": {
     "box": [
-     964,
-     964,
-     1084,
-     1084
+     840,
+     840,
+     1210,
+     1210
     ]
    },
-   "id": "hall-ring-across-arms",
-   "text": "The game's map draws the round hall as a closed circle, across the mouths of its four arms too (M-03, L-01). Those four arcs are decor (hall-ring-n, -e, -s, -w), in the thinner brown decoration line so that they do not read as walls: the hall is open to each arm, and there is no step or drop at the arcs. If they still read as closed, they can be taken out without touching anything else.",
+   "text": "By remark portal-waves, nine wave stencils stand across the corridors at their portals, unscaled, their middles at the places the remark gives. Those at I-7, G-8 and I-8 are turned by 90 degrees. The stencils differ in their edges: red, green and blue have dark ones, purple light ones, white brown ones. That is how the stencils are made, not a mistake of this map. The game map draws no portals.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "id": "no-names-on-this-map",
    "applies_to": {
     "box": [
      800,
-     1376,
-     1080,
+     820,
+     1230,
      1596
     ]
    },
-   "id": "beaucedine-exit-no-link",
-   "text": "exits.json lists no exits, so the label and arrow to Beaucedine Glacier were made from the game's map. The label has no link: no file here gives the zone id to put in it. The arrow starts at y 1380, where the drawn corridor has faded out (E-05), as on the game's map.",
+   "text": "labels.json is empty on purpose. The name Beaucedine Glacier with its arrow, the only name the game map prints here besides the title, went by remark portal-waves, as did the ring of the round hall. The way to the glacier is on map 9/8. The brief's exits here all stay inside the zone and get no name, and by the remark nothing says where a portal leads.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -124,6 +143,24 @@
    "outputs": {
     "decor.svg": "bc07a1b1d667a69365fdceec4ebb0091213a9d58",
     "labels.json": "6a85528904f775184380b1bf51a632f1856cc352"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "8c6fde31c76ffe6044e3ea9b6c201143c9c52c2f",
+    "drawing.svg": "7ab0e086bf49bef93450f24ef03aa29091750d61",
+    "edges.geojson": "fe60b4bd5fe0b6d43f5c5dc8fc0f7fa889776065",
+    "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+    "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+    "trim.json": "7990d4c146a2b1556e46292684e956f0babfce95",
+    "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+   },
+   "outputs": {
+    "decor.svg": "05a7954b0c45c1bfd5fe96a76e332ccaef9ac289",
+    "labels.json": "ea59dcb8c2dfcf6e4e77a0d4b32d07cb752b22a3"
    }
   }
  ]

@@ -55,120 +55,162 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "90a258b26f2da68c9a3ad5774c3353a22b0619de",
+    "edges.geojson": "fe60b4bd5fe0b6d43f5c5dc8fc0f7fa889776065",
+    "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+    "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+    "trim.json": "7990d4c146a2b1556e46292684e956f0babfce95",
+    "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "ends-at-portals",
    "applies_to": {
     "box": [
-     878,
-     1090,
-     1024,
+     826,
+     826,
+     1222,
+     1222
+    ]
+   },
+   "text": "By remark corridors-fade-behind-portals, each of the nine corridors ends at its coloured portal: floor and side walls stop there, and a context piece 48 px long behind it fades out. The portal lines, from side wall to side wall: y 928, x 979 to 1005; x 1136, y 851 to 877 and y 915 to 941; y 912, x 851 to 877 and x 915 to 941; x 928, y 1043 to 1069; x 1120, y 979 to 1005; y 1136, x 1107 to 1133 and x 1171 to 1197. The mouths have no wall line across. The coloured waves of L-06 that belong there are the decorator's.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "left-off-behind-portals",
+   "applies_to": {
+    "box": [
+     826,
+     826,
+     1222,
      1396
     ]
    },
-   "id": "southwest-wing-from-game-map",
-   "text": "The double room and the corridor to Beaucedine Glacier are not in this map's geometry or walkable floor. They are drawn from the game's map, with sizes taken from the matching measured rooms and corridors of the other wings; a copy of the same wing stands elsewhere in the zone data. The corridor's last part, y 1344 to 1392, is context and fades out. The game's map has the arrow and the name Beaucedine Glacier below it, although exits.json lists no exit. By the style guide of today it stays: it is the way past the open arch, drawn as far as the game's map draws it (E-02), not floor made up (F-04). It is solid up to y 1344, since the double room is a place on the game's map and not a mere stub.",
+   "text": "Left off on purpose, by remark corridors-fade-behind-portals, although the game's map draws them: the round hall, the south square room, the southwest double room with the corridor to Beaucedine Glacier, and the outer bends of the three loops. Labels, arrows, landmarks or decorations that stood on them have no floor under them now; the way to the glacier, its name and its arrow no longer belong on this map. The groups round-hall and southwest-wing are gone from the drawing.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "id": "north-group-apart",
+   "meant": true,
    "applies_to": {
     "box": [
-     1014,
-     1168,
-     1034,
-     1200
+     960,
+     832,
+     1190,
+     982
     ]
    },
-   "id": "arch-west-open",
-   "text": "The traced line across the archway at x 1024 (wall-t3cce4) is left out on purpose: in 3D it is an open arch, and the game's map runs on through it.",
+   "text": "The north rooms stand alone. By remark corridors-fade-behind-portals the three groups of rooms are not joined on this map; each is reached through its own portals.",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-31"
   },
   {
+   "id": "east-group-apart",
+   "meant": true,
    "applies_to": {
     "box": [
-     836,
-     836,
-     1212,
-     1212
+     1066,
+     960,
+     1216,
+     1190
     ]
    },
+   "text": "The east rooms stand alone. By remark corridors-fade-behind-portals the three groups of rooms are not joined on this map; each is reached through its own portals.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-group-apart",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     832,
+     858,
+     982,
+     1088
+    ]
+   },
+   "text": "The west rooms stand alone. By remark corridors-fade-behind-portals the three groups of rooms are not joined on this map; each is reached through its own portals.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
    "id": "doorways-measured",
-   "text": "By the note narrow-doorways, the nine doorways between corridors and rooms are drawn at their measured width of 10 px, with a short wall on each side, although the game's map draws them open at full width. The south square room has no such narrowing in the data (its corridor and its west arch are open at full width), and the southwest wing has no data here, so both stay open at full width. R-06 of the dungeon page asks for the same.",
+   "applies_to": {
+    "box": [
+     826,
+     826,
+     1222,
+     1222
+    ]
+   },
+   "text": "By remark narrow-doorways, the nine doorways between corridors and rooms are drawn at their measured width of 10 px, with a short wall on each side, although the game's map draws them open at full width. R-06 of the dungeon page asks for the same.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     964,
-     964,
-     1084,
-     1084
-    ]
-   },
-   "id": "hall-ring-open",
-   "text": "The game's map draws the round hall as a closed circle, across the mouths of its four arms. People walk through there, so the circle is open at each arm.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
-  },
-  {
-   "applies_to": {
-    "box": [
-     836,
-     836,
-     1212,
-     1212
-    ]
-   },
-   "id": "corridor-warps",
-   "text": "The zone lines z09* and zi9* lie across the middle of corridors and lead to other places in Pso'Xja. The corridor runs on past each, as on the game's map, so no wall or end is drawn there.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-31"
   },
   {
    "id": "nothing-to-fill",
    "applies_to": {
     "box": [
-     836,
-     836,
-     1212,
-     1212
+     826,
+     826,
+     1222,
+     1222
     ]
    },
-   "text": "There is no hole, pit, drop, water or stairway on this map, so nothing is marked as one. The ring in the round hall and the low steps in the rooms are about 0.3 yalm and have no line (W-05, H-04). The three blocks inside the corridor loops are the land between the walls, not holes.",
+   "text": "There is no hole, pit, drop, water or stairway on this map, so nothing is marked as one. The low steps in the rooms are about 0.3 yalm and have no line (W-05, H-04).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -217,6 +259,22 @@
    },
    "outputs": {
     "drawing.svg": "adb77e2d35fa05628c948dc4053e386895b9ccc3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "90a258b26f2da68c9a3ad5774c3353a22b0619de",
+    "edges.geojson": "fe60b4bd5fe0b6d43f5c5dc8fc0f7fa889776065",
+    "features.geojson": "f0fc4e2a0d35bd5bcf9e41c28b59f97df4463892",
+    "frame.json": "873cea28396b7b0277d6f59e2a6f3b5e8d276152",
+    "trim.json": "7990d4c146a2b1556e46292684e956f0babfce95",
+    "walkable.geojson": "2ae9f1c33f4133be24a6e04046a385f057b5a947"
+   },
+   "outputs": {
+    "drawing.svg": "7ab0e086bf49bef93450f24ef03aa29091750d61"
    }
   }
  ]

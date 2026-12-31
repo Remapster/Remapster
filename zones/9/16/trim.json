@@ -130,6 +130,90 @@
       0.25
      ],
      "why": "invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      284,
+      211.5,
+      300,
+      236.5
+     ],
+     "h": [
+      -3,
+      20
+     ],
+     "why": "remark only-the-floor-players-reach: the bend behind the two coloured portals at x 284 (y 216 and y 232); both portals lead to map 9/11 and no other way leads here"
+    },
+    {
+     "op": "drop",
+     "box": [
+      284.8,
+      211.5,
+      300,
+      236.5
+     ],
+     "h": [
+      -3,
+      20
+     ],
+     "why": "remark only-the-floor-players-reach: takes the bend behind the two portals out of the picture; it starts 0.8 past the portals because the floor triangles there reach over x 284 and dropping them cuts jagged holes in reachable floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251.2,
+      250.8,
+      254.2,
+      253.8
+     ],
+     "h": [
+      -0.05,
+      0.2
+     ],
+     "why": "corner of the invisible collision sheet at 0.05 outside the round ring platform: nothing is drawn there down to the hall floor 16 yalms below; the ring itself, at 0.35, stays counted"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      257.8,
+      250.8,
+      261.2,
+      254.2
+     ],
+     "h": [
+      -0.05,
+      0.2
+     ],
+     "why": "corner of the invisible collision sheet at 0.05 outside the round ring platform: nothing is drawn there down to the hall floor 16 yalms below; the ring itself, at 0.35, stays counted"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251.2,
+      258.2,
+      254.2,
+      261.2
+     ],
+     "h": [
+      -0.05,
+      0.2
+     ],
+     "why": "corner of the invisible collision sheet at 0.05 outside the round ring platform: nothing is drawn there down to the hall floor 16 yalms below; the ring itself, at 0.35, stays counted"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      257.8,
+      257.8,
+      261.2,
+      261.2
+     ],
+     "h": [
+      -0.05,
+      0.2
+     ],
+     "why": "corner of the invisible collision sheet at 0.05 outside the round ring platform: nothing is drawn there down to the hall floor 16 yalms below; the ring itself, at 0.35, stays counted"
     }
    ]
   },
