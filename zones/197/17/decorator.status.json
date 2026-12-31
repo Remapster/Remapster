@@ -20,17 +20,35 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6e0b5421905e93219e494f0bed6bb0a95b136615",
+    "edges.geojson": "b413a48707618f1618f989318dd4b40a6b202f1e",
+    "features.geojson": "77078ea44bbb24d2576e101296ecfc0d1c9c5571",
+    "frame.json": "93957cfcfa6dd5211278b781ecc5c203214a43f4",
+    "trim.json": "3c87b1f8354aaf79537664f62eecfd30f766fd46",
+    "walkable.geojson": "247caa421ff622268b274f999e1b10cf2f2d5fc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-decor-no-labels",
-   "text": "decor.svg has only its empty groups and labels.json has no entries, on purpose. The game map shows no water, landmark, gold building or place name here, only the title and compass, which mapgen adds. The brief lists no exit to another zone, only two passages to other maps of this zone, and those get no label (E-04).",
+   "id": "no-labels",
+   "text": "labels.json has no entries, on purpose. The game map prints no place name here, only the title, which mapgen adds. The brief lists no exit to another zone, only ways to other maps of this zone, and those get no label (E-04).",
    "applies_to": {
     "box": [
      440,
      780,
-     1320,
+     1412,
      1204
     ]
    },
@@ -39,7 +57,25 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-machine",
+   "text": "The shape in the middle of the round chamber is new: a large machine with a basin in front and a pillar on each side, which people walk round. It is in the game's 3D shapes, not on this map's game map, which leaves out the whole chamber. Its outline is measured from views straight down at its foot, exact to about 1 to 2 px, and simplified. Remark round-chamber-whole does not mention it. It has no name, as no file here gives one. Map 197/14 shows the same chamber and could not be seen from here: if it draws the machine otherwise or not at all, the two maps should agree (Z-01).",
+   "applies_to": {
+    "box": [
+     1366,
+     1044,
+     1388,
+     1068
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   },
   {
    "id": "north-east-ramp",
@@ -61,7 +97,7 @@
   },
   {
    "id": "nest-things-left-out",
-   "text": "Boulders, web, pale rings, small flowers and the pale round things in the middle chamber are in the data but not on the game map. They are left out as clutter, not landmarks.",
+   "text": "Web, hanging pods, pale rings, small flowers and the pale round things in the middle chamber are in the data but not on the game map. They are left out as clutter, not landmarks. The free rocks are the cartographer's outlines (W-08).",
    "applies_to": {
     "box": [
      440,
@@ -75,7 +111,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -93,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "97d4cd7cfd3484a3cf5797070f05a8dbd63d7f85",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6e0b5421905e93219e494f0bed6bb0a95b136615",
+    "edges.geojson": "b413a48707618f1618f989318dd4b40a6b202f1e",
+    "features.geojson": "77078ea44bbb24d2576e101296ecfc0d1c9c5571",
+    "frame.json": "93957cfcfa6dd5211278b781ecc5c203214a43f4",
+    "trim.json": "3c87b1f8354aaf79537664f62eecfd30f766fd46",
+    "walkable.geojson": "247caa421ff622268b274f999e1b10cf2f2d5fc9"
+   },
+   "outputs": {
+    "decor.svg": "9a56d211d469eb36e278a76675deac4cb75d3b36",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
