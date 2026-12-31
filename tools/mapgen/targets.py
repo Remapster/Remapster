@@ -6,6 +6,7 @@ import base64
 import io
 import json
 import os
+import re
 
 from PIL import Image
 
@@ -17,7 +18,8 @@ FORMAT = 1
 # what `leave_out` can name, with its id in map.svg; the last two are more than one element (addon.leave_out)
 PARTS = {'title': 'title', 'compass': 'compass', 'banner': 'ornaments.gen.banner', 'legend': 'ornaments.gen.legend', 'grid-letters': 'grid.letters', 'paper': 'texture',
          'torn-edge': None, 'ships': None}
-ICON_SCALE = 2 / 4          # map units for a px of an icon: two px of the 2048 px map, which a page of the wiki shows at about 800
+ICON_SIZE = 2               # px of the 2048 px map for one of an icon, without `icon_size`: a page of the wiki shows the map at about 800
+LAYER = 'layer:'            # before the name of one of the addon's layers in `markers`: all that the addon shows there
 COLOURS = 256
 
 
@@ -30,7 +32,16 @@ def png(root, repo):
     return out.getvalue()
 
 
-OUTPUTS = {'png': png}      # `output`, also the file's ending: the bytes of a map with its markers. `addon` is made by addon.py
+def full(root, repo):
+    """The same in all its colours, as a DAT is made from it (datfiles.py). It has the whole map, so its px lie where the game's do."""
+    from lxml import etree
+    from . import picture
+    out = io.BytesIO()
+    picture.render(etree.tostring(root), repo).convert('RGBA').save(out, 'PNG', compress_level=1)
+    return out.getvalue()
+
+
+OUTPUTS = {'png': png, 'dat': full}      # `output`: the bytes of the PNG of a map with its markers. `addon` is made by addon.py
 
 
 def load(name):
@@ -51,35 +62,62 @@ def load(name):
     return target
 
 
-def icons(target, repo):
-    """{kind of marker: (its PNG, the px of it that is on the place)} of a target: its own, else the addon's."""
-    from tools.addon import kinds
-    table, own, out = kinds.Kinds(repo).table, target.get('icons', {}), {}
-    for kind in target['markers']:
-        if kind in own:
-            path, anchor = own[kind]['file'], own[kind]['anchor']
-        elif 'anchor' in table.get(kind, {}):
-            path, anchor = f'{kinds.ICONS}/{table[kind]["icon"]}.png', table[kind]['anchor']
-        else:
-            raise SystemExit(f'no picture for the marker {kind}: it is not in the target\'s icons, and has no PNG with an anchor in {kinds.TABLE}')
-        with open(os.path.join(repo, path), 'rb') as fh:
-            out[kind] = fh.read(), anchor
-    return out
+class Icons:
+    """The pictures of the markers that a target shows."""
+
+    def __init__(self, target, repo):
+        from tools.addon import kinds
+        self.repo, self.kinds, self.own = repo, kinds.Kinds(repo), {}
+        self.layers = {m[len(LAYER):] for m in target['markers'] if m.startswith(LAYER)}
+        if unknown := self.layers - set(kinds.LAYERS):
+            raise SystemExit(f'the addon has no layer {", ".join(sorted(unknown))}; there are {", ".join(kinds.LAYERS)}')
+        table, icons = self.kinds.table, target.get('icons', {})
+        size = target.get('icon_size', ICON_SIZE)
+        self.sizes = size if isinstance(size, dict) else dict.fromkeys(target['markers'], size)
+        if unknown := set(self.sizes) - set(target['markers']) - {k for k, e in table.items() if e['layer'] in self.layers}:
+            raise SystemExit(f'icon_size has {", ".join(sorted(unknown))}, which the target does not show')
+        for kind in (m for m in target['markers'] if not m.startswith(LAYER)):
+            if kind in icons:
+                self.own[kind] = self.read(icons[kind]['file']), icons[kind]['anchor']
+            elif 'anchor' in table.get(kind, {}):
+                self.own[kind] = self.read(f'{kinds.ICONS}/{table[kind]["icon"]}.png'), table[kind]['anchor']
+            else:
+                raise SystemExit(f'no picture for the marker {kind}: it is not in the target\'s icons, and has no PNG with an anchor in {kinds.TABLE}')
+
+    def read(self, path):
+        with open(os.path.join(self.repo, path), 'rb') as fh:
+            return fh.read()
+
+    def of(self, zone, doc):
+        """(its PNG, the px of it that is on the place, its `icon_size`) of a marker, or None when the target does not show it."""
+        from tools.addon import kinds
+        if doc['marker'] in self.own:
+            return *self.own[doc['marker']], self.sizes.get(doc['marker'], ICON_SIZE)
+        entry, kind = self.kinds.find(zone, doc) if self.layers else (None, None)
+        if not entry or entry['layer'] not in self.layers:
+            return None
+        data = self.read(f'{kinds.ICONS}/{entry["icon"]}.png')
+        w, h = Image.open(io.BytesIO(data)).size
+        x, y = entry.get('anchor', (0.5, 0.5))
+        names = kind, re.sub(r'_(\d+|[a-z])$', '_N', kind), LAYER + entry['layer']        # the nearest one counts
+        return data, (x * w, y * h), next((self.sizes[n] for n in names if n in self.sizes), ICON_SIZE)
 
 
-def add_markers(root, markers, pictures):
+def add_markers(root, zone, markers, icons):
     """Lays the markers (tools.addon.rules.Placed) that have a picture over the drawing, under the names. Returns how many."""
     from lxml import etree
     from . import addon
-    shown = [m for m in markers if m.doc['marker'] in pictures]
     group = etree.Element(f'{V.SVG}g', id='markers')
-    for m in shown:
-        data, (ax, ay) = pictures[m.doc['marker']]
+    for m in markers:
+        if not (icon := icons.of(zone, m.doc)):
+            continue
+        data, (ax, ay), size = icon
+        k = size / 4            # map units for a px of the icon
         w, h = Image.open(io.BytesIO(data)).size
-        etree.SubElement(group, f'{V.SVG}image', x=f'{m.x - ax * ICON_SCALE:.2f}', y=f'{m.y - ay * ICON_SCALE:.2f}', width=f'{w * ICON_SCALE:g}',
-                         height=f'{h * ICON_SCALE:g}', href='data:image/png;base64,' + base64.b64encode(data).decode())
+        etree.SubElement(group, f'{V.SVG}image', x=f'{m.x - ax * k:.2f}', y=f'{m.y - ay * k:.2f}', width=f'{w * k:g}', height=f'{h * k:g}',
+                         href='data:image/png;base64,' + base64.b64encode(data).decode())
     addon.by_id(root, 'labels').addprevious(group)
-    return len(shown)
+    return len(group)
 
 
 def each(maps, make):
@@ -105,7 +143,7 @@ def main(argv):
     from .bundle import work_root
     p = argparse.ArgumentParser(prog='mapgen compose', description='Make what one use of the finished maps needs, from their map.svg: '
                                 'assets/targets/<target>.json says what. Nothing of it is committed (SPEC 56).')
-    p.add_argument('--target', required=True, help='addon (the same as compose-addon), or bg-wiki: a PNG in targets/bg-wiki/ of the work root')
+    p.add_argument('--target', required=True, help='addon (the same as compose-addon), bg-wiki: a PNG in targets/bg-wiki/ of the work root, or dat: a PNG and the game\'s map file made from it, in targets/dat/')
     p.add_argument('maps', nargs='+', help='maps (246, 9/3), or map.svg files')
     a = p.parse_args(argv)
     target = load(a.target)
@@ -113,17 +151,21 @@ def main(argv):
         return addon.main(a.maps)
     from tools.addon.rules import Atlas
     repo = '.'
-    pictures, atlas = icons(target, repo), Atlas(repo)
+    icons, atlas = Icons(target, repo), Atlas(repo)
     folder = os.path.join(work_root(repo), 'targets', a.target)
     os.makedirs(folder, exist_ok=True)
+    dats = None
+    if target['output'] == 'dat':
+        from . import datfiles
+        dats = datfiles.Maker(folder)
 
     def make(path):
         root = etree.parse(path, etree.XMLParser(huge_tree=True)).getroot()
         at = addon.projection(root, path)
         addon.leave_out(root, target['leave_out'])
-        n = add_markers(root, atlas.maps[at['map']].markers, pictures)
+        n = add_markers(root, at['zone'], atlas.maps[at['map']].markers, icons)
         data = OUTPUTS[target['output']](root, repo)
-        out = os.path.join(folder, f'{at["zone"]}-{at["map_id"]}.{target["output"]}')
+        out = os.path.join(folder, f'{at["zone"]}-{at["map_id"]}.png')
         atomic_write(out, data)
-        return f'{at["map"]}: {out} ({len(data) // 1024} KB, {n} markers)'
+        return f'{at["map"]}: {out} ({len(data) // 1024} KB, {n} markers)' + (dats.make((at['zone'], at['map_id']), out) if dats else '')
     return each(a.maps, make)

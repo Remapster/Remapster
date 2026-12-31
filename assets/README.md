@@ -7,7 +7,7 @@
 | `edge/` | `torn.svg`, the outline of the torn edge, one path traced from Spalose's margins. `mg compose` ends every map there but the towns' (docs/mapgen/SPEC.md, section 49). |
 | `paper/` | `sheet.webp`, the paper sheet: Spalose's old paper without its grid, and what `map.svg` links to, two pictures of it for each theme, made with `./mgpy tools/style/paper.py` (docs/mapgen/SPEC.md, section 47). |
 | `markers/` | `chest.png` and `coffer.png`, the first addon's markers. The target `bg-wiki` draws them on its maps; the new addon shows neither. |
-| `targets/` | What a finished map is made into for one use of it, one file for each: `addon.json` and `bg-wiki.json` (docs/mapgen/SPEC.md, section 56). |
+| `targets/` | What a finished map is made into for one use of it, one file for each: `addon.json`, `bg-wiki.json` and `dat.json` (docs/mapgen/SPEC.md, sections 56 and 59). |
 | `style/` | The map style as data: `tokens.json` is the one to edit; `tokens.css` and the preview sheet are built from it with `./mgpy tools/style/build.py --png`. `measured.json` is what `tools/style/measure.py` read off the art. The rules in words: [`docs/style/`](../docs/style/README.md). |
 | `examples/style/`, `examples/ornaments/` | Crops of the hand-drawn maps, for people. mapgen's agents never get them: its guards name `assets/examples`. |
 | `examples/gallery/` | Pairs of measured heights and hand-drawn map (`mg gallery`). An agent gets those of other zones than its own. |

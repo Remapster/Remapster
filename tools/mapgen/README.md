@@ -90,6 +90,7 @@ Data and tools:
 | `./mg levels 9/2 9/6 --set 2`, `./mg levels 9/2 --auto` | sets the level of these maps by hand, which nothing changes after that, and takes it back. It names the maps that need `title` and `compose` for it |
 | `./mg compose-addon 246 [--out DIR]` | what the addon draws the map from, out of `map.svg` alone: an SVG without pictures and a JSON with its labels, in the work root's `addon/`; commits nothing (SPEC 41) |
 | `./mg compose --target bg-wiki 246` | the finished map as a PNG for BG-Wiki, with its vortices, Cavernous Maws, chests and coffers, in the work root's `targets/bg-wiki/`; commits nothing. `--target addon` is `compose-addon` (SPEC 56) |
+| `./mg compose --target dat 246` | the finished map as a PNG in all colours and as the DAT of the game's own map window, in the work root's `targets/dat/`; commits nothing. Needs the game and [`mapdat`](../mapdat/README.md) for the DAT (SPEC 59) |
 | `./mg tone 246 [--lowest H] [--main H] [--highest H] [--clear]` | the heights the floor colours run between: show them, or set them in the cartographer's drawing (SPEC 23) |
 | `./mg check 246` | the report against the game map and SPEC 13's checks; it fails nothing, and a run no longer makes it by itself |
 | `./mg regress` | setup and `check` on 151/1, 230, 235, 100 and 245 against `baselines.json` |
