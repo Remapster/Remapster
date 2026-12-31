@@ -1,10 +1,10 @@
-# Review of 205/16, Ifrit's Cauldron, r0 of the regeneration
+# Review of 205/16, Ifrit's Cauldron, r1 of the regeneration
 
-All 48 drawn cells looked at. Three new findings: one medium (E-10, the holes are pits), two low (J-11, a bank without its ledge; H-3, specks in the floor's tone). All feedback is followed.
+The 12 cells of this review looked at. F005 (the pits at E-10) and F006 (the ledge at J-11) are fixed. F007 (specks in the floor's tone at H-3, D-12, H-13) stays open for compose. No new finding. The first review, r0, looked at all 48 cells.
 
 ## What I am unsure of
 
-- **The holes at E-10, for the editors.** That nobody can drop in comes from `stops.geojson`, a simulation. The same kind of wall held in the game at the crater's rim (no-drop-ring), but nobody has tried it here. If people can drop in, the holes were right.
+- **The pits at E-10, for the editors.** That nobody can drop in comes from `stops.geojson`, a simulation. The same kind of wall held in the game at the crater's rim (no-drop-ring), but nobody has tried it here. If people can drop in, they are holes again and their side caves get full lines.
 - **The ring's dips at G-8 and I-8.** I judge the new closures right: the ground falls about 5 yalms in 8 px on the north side of each, and an unseen wall is on the south side. The game map also ends the light floor of the ring at both places; the cartographer's note says that it draws the ring whole, which I do not see. Not tried in the game.
 - **The pit at I-10.** Its unseen wall has a gap of about 3 yalms at the north tip, and the data says people can fall in there. Nothing leads on from its bottom, so I left it a pit, as F004 settled.
 - **The number under the title.** The map says Map #7, the brief says Remapster map 8. The number comes from `zone.json`, so I did not raise it; please look once.
@@ -19,9 +19,9 @@ All 48 drawn cells looked at. Three new findings: one medium (E-10, the holes ar
 - Map 17 (G-6) to the ring: G-7. Open.
 - Map 2 (E-8) to the ring: E-7, F-7, F-8, G-8. Open; the ring goes on north only, the line at the dip reads as shut.
 - Map 15 (J-8) to the ring: I-8. The same on the east side.
-- Map 5 (C-12) to the ring: D-12, E-12, E-11, over the bridge at E-10, F-9, G-9. Open. Raised: the two holes beside the bridge, and specks at D-12.
+- Map 5 (C-12) to the ring: D-12, E-12, E-11, over the bridge at E-10, F-9, G-9. Open. The two pits beside the bridge now read as no way (F005, fixed). Raised: specks at D-12.
 - Map 4 (H-14) to the ring: H-13, H-12, H-11, H-10, H-9. Open. Raised: specks at H-13.
-- The loop H-11, I-11, J-11, J-10, J-9, I-9: from the west only, by the red arrow; from the ring people can come down to J-11 and must go back the same way. Raised: the bank at J-11.
+- The loop H-11, I-11, J-11, J-10, J-9, I-9: from the west only, by the red arrow; from the ring people can come down to J-11 and must go back the same way. The bank at J-11 has its ledge, and the way passes it on the west (F006, fixed).
 - The ring to the cave at I-10: a dead end with a pit, closed all round; clear.
 - North half to south half of the ring: no way on this map since the dips were closed. See above.
 
@@ -30,3 +30,4 @@ All 48 drawn cells looked at. Three new findings: one medium (E-10, the holes ar
 - Door _5p4 hangs in mid-air over the crater; there is no wall to open.
 - The seven cut-off spots that reach lists are meant: the crater, its terrace, the two side caves, the two nooks at the dips and the tip at I-10.
 - Drops with no line: the tallest are the edge of the lava, which its outline marks, and flat floor in the data over the pits that no picture shows. I did not go through the lower ones one by one, but for J-11.
+- The loose end of ledge-916 at (1274,1408) is meant: the step falls under a yalm there.

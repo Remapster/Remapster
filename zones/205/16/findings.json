@@ -176,6 +176,32 @@
     "reviewer:tunnel-drop-i4": "followed: I raise neither the ledge nor the arrow"
    },
    "summary": "The map reads well: every way and passage is open, the two wanted tunnel drops are in, the two ring arrows are gone, and the ring is rightly shut at its west and east dips. One medium fault is left: the two holes at E-10 promise a drop that unseen walls prevent, so they are pits. Two blemishes besides: a bank without its ledge at J-11 and specks where the floor's tone changes."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T07:28Z",
+   "reviewed": {
+    "decor.svg": "5fd3fd40f662b397fd20aab9bf48e7d3dc195c04",
+    "drawing.svg": "1ef843d25077a623d64db241326d401d52dacaae",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d7605a6b536949c4d670770001dcf69e61374533"
+   },
+   "coverage": {
+    "E-9": "North half of the chamber as before, walls whole, way open",
+    "F-9": "Way from the ring into the chamber as before, open",
+    "E-10": "West pit now brown up to its line, its side cave's walls paler; chamber walls and pit line keep full strength, the bridge is open",
+    "F-10": "East pit and side cave the same; bridge with its dashes unchanged",
+    "I-10": "Cave, pit and paler tip as before",
+    "J-10": "Way south as before, open",
+    "I-11": "Tunnel drop with ledge-911 and its arrow as before",
+    "J-11": "ledge-916 stands on the edge of the bank, meets the east wall and tapers out at its west end; both ways past it stay open",
+    "E-11": "Chamber's south half and the way south-west as before, open",
+    "F-11": "South-east corner of the chamber as before, wall whole",
+    "G-9": "Ring and the way to the chamber as before, open; no arrow at the rim",
+    "H-3": "Way open as before; the specks at the tone's edge are still there (F007, for compose)"
+   },
+   "summary": "Both findings for the cartographer are fixed: the two openings at E-10 are brown pits with paler side caves, and the bank at J-11 has its ledge. Nothing else in the drawing changed and I found no new fault. Only the specks in the floor's tone are left, which are for compose."
   }
  ],
  "findings": [
@@ -407,7 +433,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The two holes at E-10 are pits: unseen walls keep people out",
@@ -432,6 +458,13 @@
       "wall-ta8abe",
       "wall-t5b794"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-tef67f and ledge-t071fd have data-pit and the brown fill up to their lines; wall-ta8abe and wall-t5b794 are paler. The chamber walls, the bridge and its dashes are as they were."
     }
    ]
   },
@@ -450,7 +483,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The wide bank in the south-east corner at J-11 has no ledge",
@@ -472,6 +505,13 @@
      "changed": [
       "ledge-916"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-916 follows the edge of the bank, meets the east wall and has its shadow on the low side. Its west end is open on purpose, where the step falls under a yalm; lint lists it as a loose end for that reason only."
     }
    ]
   },
@@ -499,6 +539,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The specks at H-3 are still there. D-12 and H-13 did not change since the last review. It is for compose, so it goes to the editors and does not hold up the map."
     }
    ]
   }
