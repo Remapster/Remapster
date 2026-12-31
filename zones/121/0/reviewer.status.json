@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 2,
@@ -270,7 +270,51 @@
    "new_remarks": [
     "cartographer:hollows-with-water"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4504e669983aa76402017a53e68d75ea0ca4d145",
+      "drawing.svg": "12d5621d2935285897e78b0a6dff5714100dcd28",
+      "labels.json": "184b484784860bd748b50a8050528ad0c8781735",
+      "map.svg": "982a7e96ca9bfaa5550356bfdafc17f86191d43c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F016",
+       "role": "cartographer",
+       "cell": "F-8/a1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Three small pools in the narrow ways are drawn as dry floor"
+      },
+      {
+       "id": "F017",
+       "role": "cartographer",
+       "cell": "F-5/c3",
+       "severity": "medium",
+       "category": "design",
+       "title": "The narrow shelves in the northern arm have lines of their own"
+      }
+     ],
+     "remarks": {
+      "cartographer:close-dead-ends": "f4e7634804c8",
+      "cartographer:hollows-with-water": "a40eda7a645d",
+      "decorator:boyahda-north-arrow": "59e980b0b1dc",
+      "decorator:crystals-in-the-ways": "83d63e22b329",
+      "decorator:giant-trees": "3bb86763a6aa",
+      "decorator:trunk-2-shorter": "15f3ced936aa"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -329,6 +373,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #1393; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 2 medium, sent back from the cartographer"
   }
  ]
 }
