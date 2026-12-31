@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ef9265c2a33f65e0eca105e33770cd93086ca775",
+    "edges.geojson": "a33595e77e01dd1e8fd80cea025ff01db3450957",
+    "features.geojson": "748c88cd660baf2178a9be7bc0c7b8125aa8dd61",
+    "frame.json": "6d970ccf778c3ef047f55d75cde998e1f00b9c61",
+    "trim.json": "b530b518405d21e43c915288d5992655d2ae470c",
+    "walkable.geojson": "09fc3079b17ac0e50a6aa6a4e24522d2385250f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The map has no labels on purpose. There is no game map, the data names no place, and the one exit in the brief has no id: it is the arrival point at the conflux, inside the same zone (N-02).",
+   "applies_to": {
+    "box": [
+     590,
+     560,
+     1470,
+     1360
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "claws-drawn",
+   "text": "The twelve kites on the parapets are the claw-shaped rocks, drawn as landmarks in their outline from straight above. Their feet reach about 4 px over the floor in the 3D view; the drawing ends them at the wall line.",
+   "applies_to": {
+    "box": [
+     870,
+     780,
+     1212,
+     1244
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trees-moved",
+   "text": "All seven trees stand in the 3D view. Each symbol is moved by up to about 22 px so that the symbols stay off walls, rocks and each other. Their trunks are at 741,718; 745,784; 1253,976; 1366,996; 1041,1236; 1086,1291 and 1056,1310.",
+   "applies_to": {
+    "box": [
+     700,
+     670,
+     1380,
+     1350
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-drop-arrows",
+   "text": "No red arrows: the five lines in stops.geojson are all unseen walls that stop people both ways, and none is a drop. The five broken stairs end in the air.",
+   "applies_to": {
+    "box": [
+     590,
+     560,
+     1470,
+     1360
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ef9265c2a33f65e0eca105e33770cd93086ca775",
+    "edges.geojson": "a33595e77e01dd1e8fd80cea025ff01db3450957",
+    "features.geojson": "748c88cd660baf2178a9be7bc0c7b8125aa8dd61",
+    "frame.json": "6d970ccf778c3ef047f55d75cde998e1f00b9c61",
+    "trim.json": "b530b518405d21e43c915288d5992655d2ae470c",
+    "walkable.geojson": "09fc3079b17ac0e50a6aa6a4e24522d2385250f7"
+   },
+   "outputs": {
+    "decor.svg": "75619f5c6dec62b1335a741896c405bb6ca0257b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
