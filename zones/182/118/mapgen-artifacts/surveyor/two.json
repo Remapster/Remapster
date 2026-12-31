@@ -1,0 +1,40 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the arena and its three side ways, under the towers and arches",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the arches, vaults and upper walls over the arena and its side ways"
+    }
+   ]
+  },
+  {
+   "name": "hall",
+   "why": "the raised hall in the north, which nobody reaches, 12 yalm over the arena (F-03)",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 28.2,
+     "why": "the vault and upper walls over the hall floor at 25.2 yalm"
+    }
+   ]
+  }
+ ]
+}
