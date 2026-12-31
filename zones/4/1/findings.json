@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "4/1",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -158,6 +158,32 @@
     "decorator:ships": "followed: ship-manaclipper with its mark for the live ship, middle at 1065.4,922.1, turned 270 degrees, no gangway or outline beside it, the pier open from 1060 to 1068 at y 906"
    },
    "summary": "The three remarks are followed: both blind tunnels are closed at their ends, and the Manaclipper lies at its dock with the pier open to it. One ledge on the northern path has a gap where the rock face goes on (G-6), and a high rock shelf is drawn as floor of the western path (F-7). The rest of the map reads well and matches the game map; the pale far coast stays open, low, for compose."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T09:34Z",
+   "reviewed": {
+    "decor.svg": "b07d9bd415c8e079e1a9c6a77d4444366e8c37fb",
+    "drawing.svg": "2343da17d690a48a59e8468d9fc76684909110a2",
+    "labels.json": "14a4d1d646d5b428dc8c5aaa39f037919d5a1320",
+    "map.svg": "de4cb1ce63a84a52478805d22bbff4927b644b1d"
+   },
+   "coverage": {
+    "F-6": "unchanged and right: tunnel closed by wall-23, mouth open",
+    "G-6": "ledge now runs unbroken from the north wall to ledge-ta1ab9, arrow still crosses it clearly; its west end stops 10 px short of the face's end: raised, low",
+    "F-7": "wall-ted7e6 follows the foot of the shelf, bare paper behind it, the path is narrow but its floor shows",
+    "G-7": "unchanged, walls and shore join",
+    "H-6": "unchanged, path walls join, the leader crosses one wall only",
+    "H-7": "unchanged: docks, pier and ship right, pier open to the ship",
+    "I-7": "unchanged: slope to the docks open; coast wall-13 still pales (F003)",
+    "J-7": "unchanged: hill line ends open where the data ends, coast wall-13 very pale beside it (F003)",
+    "F-8": "wall-ted7e6 joins on from F-7, the path runs clear round the hills",
+    "G-8": "unchanged, way to the shore ends at the coast line",
+    "F-9": "unchanged, path clear between unbroken walls",
+    "G-9": "unchanged, hills inside closed land"
+   },
+   "summary": "Both findings of the last review are put right: the terrace's ledge in G-6 is one unbroken line from the north wall, and the rock shelf in F-7 is bare paper behind its wall, with the path beside it still open. One low blemish is new: the ledge stops about 10 px short of the end of its rock face in the west. The pale far coast stays open, low, for compose."
   }
  ],
  "findings": [
@@ -308,6 +334,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "wall-13 is still pale from about 1165,915 on beside the dark wall-22, and wall-12 from about 1040,1390 on"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "nothing changed: wall-13 is still pale from about 1165,915 on beside the dark wall-22, and very pale in J-7"
     }
    ]
   },
@@ -384,7 +417,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The terrace's ledge has a gap where the rock face goes on",
@@ -406,6 +439,13 @@
      "changed": [
       "ledge-1"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 now runs from the north wall through 913,771, 910,773 and 910,778 to ledge-ta1ab9 at 916,781, along the face in the height map, with no gap left. No duplicate of F001: that one asked for the piece from y 761 to 771, which is still drawn, and took y 771 to 781 for a way; F005 is about that second stretch and says the opposite"
     }
    ]
   },
@@ -425,7 +465,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "A high rock shelf is drawn as floor of the western path",
@@ -449,6 +489,43 @@
       "wall-tc1885",
       "floor-1"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-ted7e6 follows the foot of the shelf through 783,941, 791,946 and 798,950, the shelf is bare paper, and the path beside it still shows its floor"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "G-6/b4",
+   "box": [
+    876,
+    806,
+    884,
+    817
+   ],
+   "ids": [
+    "ledge-ta1ab9"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 4,
+   "raised": 1,
+   "title": "The terrace's ledge stops short of the end of its rock face",
+   "text": "ledge-ta1ab9 ends at 882,815, but the face goes on round the corner, as the cartographer's reply to F005 says: the height map has a break along x 878 from y 815 up to y 808, with 33.8 yalms at x 880 and 30.9 at x 876 at y 814, and still 35.0 against 32.8 at y 810. It runs out at about y 807. I called this end a real slope in F005; that holds only further north and west. By W-05 a drop of more than 1 yalm has its line. Right: ledge-ta1ab9 goes on from 882,815 to about 878,814 and up to about 877,807, and ends there in the open. The way up and down round that end, west and north of it, stays open.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
