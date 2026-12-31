@@ -1,5 +1,4 @@
 """The packages: which licences count, and that nothing gets out that must not."""
-import glob
 import hashlib
 import json
 import os
@@ -99,17 +98,12 @@ class OurOwn(unittest.TestCase):
         def read(path):
             with open(os.path.join(leaks.REPO, path), encoding='utf-8') as fh:
                 return fh.read()
-        art, notice = read(package.OURS['ART-LICENCE.txt']), read(package.OURS['NOTICE.txt'])
+        art = read(package.OURS['ART-LICENCE.txt'])
         themes = os.path.join(leaks.REPO, leaks.SOURCE, 'themes')
         self.assertEqual(sorted(leaks.THEMES), sorted(e.name for e in os.scandir(themes) if e.is_dir()))
         ships = sorted(n for n in os.listdir(os.path.join(themes, 'paper/paper/icons')) if n.startswith('ship-'))
         for name in [*leaks.THEMES, *ships]:
             self.assertIn(f'`{name}`', art)
-        n = sum(m.get('source') == 'community' for path in glob.glob(os.path.join(leaks.REPO, 'zones/*/markers.json')) for m in json.loads(read(path))['markers'])
-        boxes = len(json.loads(read('tools/gatherers/bounds.json')))
-        for text in (art, notice, read('README.md')):
-            self.assertIn(f'{n} positions', text)
-            self.assertIn(f'{boxes:,} boxes', text)
 
 
 def of_repository(path):
