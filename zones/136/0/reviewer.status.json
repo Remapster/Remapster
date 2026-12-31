@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -280,7 +280,34 @@
     "cartographer:tower-rings-out",
     "decorator:glacier-tower-stencil"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "375730515ad7446875e4e7e87d4cd57def1d7c73",
+      "drawing.svg": "e33713f6f2942872a51327d2c89e21140b3c17f1",
+      "labels.json": "6b6fe18402add198a126c5730ad5dba2e43a4ea8",
+      "map.svg": "39bfc448b967998c3bb4bd6ca3de60ad8f918468"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-4/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Dark knot where the two coast lines meet"
+      }
+     ],
+     "remarks": {
+      "cartographer:north-east-terrace-no-floor": "02f3a1061aa3",
+      "cartographer:tower-rings-out": "68ad18a14453",
+      "decorator:glacier-tower-stencil": "d5ecb63ab6a1"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -291,7 +318,45 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:north-east-terrace-no-floor",
+     "cartographer:tower-rings-out",
+     "decorator:glacier-tower-stencil"
+    ],
+    "remarks": {
+     "cartographer:north-east-terrace-no-floor": "02f3a1061aa3",
+     "cartographer:tower-rings-out": "68ad18a14453",
+     "decorator:glacier-tower-stencil": "d5ecb63ab6a1"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+      "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+      "walkable.geojson": "35da89c4eadbabbe9044f1895f8103b49914ca2b"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "8b81fca1e1b9ca865795478cfbe103318bdd0e5d",
+      "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+      "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+      "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+      "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+      "walkable.geojson": "35da89c4eadbabbe9044f1895f8103b49914ca2b"
+     },
+     "decorator": {
+      "decorator.feedback.json": "5597b9d6778eb30660c2436b06f85f4d421b7688",
+      "drawing.svg": "e33713f6f2942872a51327d2c89e21140b3c17f1",
+      "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+      "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+      "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+      "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+      "walkable.geojson": "35da89c4eadbabbe9044f1895f8103b49914ca2b"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -339,6 +404,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #794; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
