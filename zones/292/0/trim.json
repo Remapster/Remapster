@@ -1,0 +1,29 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the one floor of the henge, open to the sky",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 4,
+     "why": "the bamboo crowns, 5 yalms and more over the rim; at 4 the ruined stone wall in the northwest (top 443.6) stays whole"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "pl_slb_*"
+     ],
+     "why": "the ground itself: beyond the rim it climbs over the height of the cut"
+    }
+   ]
+  }
+ ]
+}
