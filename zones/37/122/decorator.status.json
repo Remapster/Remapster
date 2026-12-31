@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dcd9293b8cd91407210f973f8a5bd9c60c67bd2e",
+    "edges.geojson": "0d50310cd2c6cf9657ba42976c3fbddf1f77a9e3",
+    "features.geojson": "6fe8e1deb291a8f669912dc1e8ace03ce9194480",
+    "frame.json": "b7dbb003181da9e0151c2000065afee799c38ad4",
+    "trim.json": "7d59ccde41c4dd089c71011caf8d8575f5b74f21",
+    "walkable.geojson": "2368205ea9e1583a1dd0e7cd30535e06c79c6305"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-doors-shut",
+   "text": "The doorways from the two north halls to the central chambers, at (896,912) and (1152,912), have a wall right across. The 3D view shows a solid door leaf in the middle of both, from north and, for the west one, from south too, while the doorway at (640,912) is an open arch. So the wall seems right. But the floor data runs through both, the list of doors has none there, and no handoff names them. Please confirm that they never open; if they do, each needs a gap.",
+   "applies_to": {
+    "box": [
+     866,
+     900,
+     1182,
+     928
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-arms-on-pit-edge",
+   "text": "The three arms of each teleporter ring lie over the dark shaft and end on its edge line, on purpose: decor-check lists these six. The arms are paper, as nobody walks there. The inner circle is only a line; the disc in it stays floor, as the cartographer drew it, though the game shows the shaft through it.",
+   "applies_to": {
+    "box": [
+     849,
+     1272,
+     1199,
+     1368
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-names-no-arrows",
+   "text": "labels.json is empty on purpose: there is no game map, no exit, and no file here names a place. The arrival point in the east teleporter hall has no name (N-02). The ledges in the halls have no red arrow: a ramp in the same hall leads back up (E-09), and stops.geojson lists no drop, only unseen walls along them.",
+   "applies_to": {
+    "box": [
+     512,
+     656,
+     1536,
+     1392
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dcd9293b8cd91407210f973f8a5bd9c60c67bd2e",
+    "edges.geojson": "0d50310cd2c6cf9657ba42976c3fbddf1f77a9e3",
+    "features.geojson": "6fe8e1deb291a8f669912dc1e8ace03ce9194480",
+    "frame.json": "b7dbb003181da9e0151c2000065afee799c38ad4",
+    "trim.json": "7d59ccde41c4dd089c71011caf8d8575f5b74f21",
+    "walkable.geojson": "2368205ea9e1583a1dd0e7cd30535e06c79c6305"
+   },
+   "outputs": {
+    "decor.svg": "7771c52e614eb4516b673a31f14f737c63bc198b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
