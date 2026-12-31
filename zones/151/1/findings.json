@@ -219,6 +219,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-1 and wall-t57526 now step in by 2 px as part of their own line and turn the corner at the door themselves, (1180,1043) and (1188,1043); they meet wall-t28eff at (1178,1043) and wall-t60f8a at (1190,1043), so that the corners stay square. The step is at y 1040, not 1039: at 1039 a slit of paper 1 px high showed between the step and the wall below. The floor follows the step. In the finished map the door is 8 px wide, line middle to line middle, and open.",
+     "changed": [
+      "wall-1",
+      "wall-t57526",
+      "wall-t28eff",
+      "wall-t60f8a",
+      "floor-1"
+     ]
     }
    ]
   }
