@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1441478d2dae2dbcd94af85310f536b616e4f430",
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -99,21 +117,21 @@
   {
    "applies_to": {
     "box": [
-     1072,
+     1040,
      784,
      1099,
-     810
+     840
     ]
    },
    "id": "rock-pillar",
-   "text": "The small closed outline is a pillar of rock about 9 yalm high that people walk round. The game map leaves it out. It is no pit and has no mark.",
+   "text": "The two small closed outlines are rocks that people walk round: wall-17 near (1085, 797), about 9 yalm high, and wall-18 near (1047, 828), about 4 yalm high (F002). The game map leaves both out. They are no pits and have no mark.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -162,14 +180,14 @@
     ]
    },
    "id": "shelf-ledges",
-   "text": "F001: the ledge lines inside the wall of both big chambers are the fronts of rock shelves, 2 to 4 yalm over the floor. Ends that stop in the open are meant: there the front turns into a slope that looks gentle enough to walk up in the height map. The rock at the inner corner near (826, 1236) and the slopes at the bulges of the walls have no ledge.",
+   "text": "F001, F003: the ledge lines inside the wall of both big chambers are the fronts of rock shelves, mostly 2 to 4 yalm over the floor. Ends that stop in the open are meant: there the front turns into a slope, or turns the corner into a tunnel, where the shelf narrows towards the wall and has no line of its own. Short eased parts of a front, about 1 yalm high and near 50 degrees, are drawn through, as near (1205, 787), (787, 1100), (870, 1199), (946, 1125) and (742, 1330). The rock at the inner corner near (826, 1236) and the slopes at the bulges of the walls have no ledge.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -276,6 +294,22 @@
    },
    "outputs": {
     "drawing.svg": "20953bf2e44691a67e5dd3d712b30226223c43a0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1441478d2dae2dbcd94af85310f536b616e4f430",
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   },
+   "outputs": {
+    "drawing.svg": "55b18d9fc7c429ae15997c4f3f7c2c000ad5a542"
    }
   }
  ]
