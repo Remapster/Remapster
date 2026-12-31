@@ -1,6 +1,10 @@
-# Kuftal Tunnel, map 174/2, round r0 of the run for #756
+# Kuftal Tunnel, map 174/2, round r1 of the run for #756
 
-## Changed in this round
+## Changed in r1
+
+- **F003**, fixed: the block of rock in the low cave, at (1394, 995), has a closed outline with bare paper inside (wall-12). In r0 I took it for a mound people might walk onto from the west; that side is too steep.
+
+## Changed in r0
 
 - **more-rock-shoulders**, done: the wall goes round all ten blocks of rock, by the points in the remark, and the floor's edge follows. The height map shows the rock face at all ten. All ways stay open.
 - **Rocks that stand free** (the ticket, W-08 on the dungeon page): eleven have a closed outline with bare paper inside. Six are the large boulders the last run left out. Five are small steep rocks about 10 px across, found on the texture map and looked at in 3D or in the height map.
@@ -20,6 +24,5 @@ The checks for loose lines, ways and doors find nothing. The check for drops lis
 
 ## Unsure of
 
-- The mound at (1393, 992) in the low cave has no outline. It is 3.5 yalm high on its east side, but only about 1.2 yalm on its west side, where it joins a row of rubble.
 - The five small rocks are at the lower limit of W-08.
 - The rubble at the tunnel mouths was measured at two mouths in an earlier run, not at each.
