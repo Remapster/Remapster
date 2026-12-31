@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -61,7 +61,38 @@
    "new_remarks": [
     "cartographer:ramp-rock-shoulders"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "994c9dd36028cf6ab6b2ecc8067e6121a5bf84a3",
+      "drawing.svg": "2be9b1ef638a02b6522a7e7eeceb3610185de781",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "7fde5fc036b021521e44a3d5e02a531c7bd83b3c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-8/d3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The wall cuts behind the rock at two corners, G-8 and F-9"
+      }
+     ],
+     "remarks": {
+      "cartographer:ramp-rock-shoulders": "440bffff4fcf"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -95,6 +126,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #859; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
