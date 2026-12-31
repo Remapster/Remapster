@@ -161,6 +161,37 @@
     "decorator:valley-arrow-beach-tunnel": "followed"
    },
    "summary": "The map has the shape, names and landmarks of the game map, and the beach tunnel now has its brown arrow. One thing misleads: the two rock steps at the east passage are drawn with open east ends, but the rock runs on to the cliff there. They need their full lines and red arrows. Three small rocks still stand about 3 px off."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T10:05Z",
+   "reviewed": {
+    "decor.svg": "7764c07ffb6da735e40bc6601dafe3321e6db20d",
+    "drawing.svg": "4a3d78ac4fa85aca530b62f61ec6ac2bed1f6f80",
+    "labels.json": "fa9b879aa2a15aa889f5e8014252265af66ef7e6",
+    "map.svg": "15ed198f15452558d9e51f4f0b71bf4b8605a0e6"
+   },
+   "coverage": {
+    "F-5": "unchanged: tunnel mouth open, field closed round it",
+    "G-5": "wall-3 now a small oval on its rock, clear of the cliff",
+    "F-6": "unchanged: west tunnel dashed between open mouths",
+    "G-6": "unchanged: passage and north cliff join",
+    "G-7": "unchanged: cliffs join, ledge-2 meets the west cliff",
+    "H-7": "ledge-2 with its arrow unchanged; ledge-5 starts on the hill's line",
+    "H-6": "unchanged: north cliff, ledge-1 and wall-9 clean",
+    "I-6": "unchanged: ledge-4 with its red arrow, tunnel mouth open",
+    "I-7": "ledge-5 reaches the east cliff, small red arrow south across it, clear of both cliffs; wall-17 on its rock",
+    "G-8": "unchanged: guard house, ledge-ta2e8c and Outpost leader clean",
+    "H-8": "ledge-6 leaves the hill and crosses the whole way, red arrow south; wall-18 on its rock with a gap to the cliff",
+    "G-9": "unchanged: south-west way open",
+    "H-9": "unchanged: shore joins the cliffs",
+    "I-8": "ledge-6 ends on the cliff's corner, nothing pokes out; east passage open beyond it, wall-16 and wall-19 clean",
+    "J-8": "unchanged: north tunnel dashed from its open mouth",
+    "I-9": "unchanged: beach, tunnel mouth and name clean",
+    "J-9": "unchanged: the beach tunnel's brown arrow is still there, head clear on the sea"
+   },
+   "summary": "The rock steps at the east passage now run from cliff to cliff and have their red arrows, and the three small rocks lie in their places. The beach tunnel keeps its brown arrow. Nothing is left open; whether the ledges are one way in the game is still untried."
   }
  ],
  "findings": [
@@ -414,7 +445,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Three more small rocks stand about 3 px off their place",
@@ -447,6 +478,13 @@
       "floor-1",
       "floor-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-18, wall-3 and wall-17 are small rounded outlines on their rocks in the texture, within about 1 px, each with a gap to the cliff."
     }
    ]
   },
@@ -466,7 +504,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "ledge-5 and ledge-6 have openings that are not there",
@@ -489,6 +527,13 @@
       "ledge-5",
       "ledge-6"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-5 meets the east cliff at (1098, 944) and ledge-6 its corner at (1097, 981), as the rock does in the texture. Both ends join, and the handoffs give the reason for the exit that reach calls cut off."
     }
    ]
   },
@@ -508,7 +553,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "No one-way arrows at ledge-5 and ledge-6",
@@ -531,6 +576,13 @@
       "one-way.east-ledge-north",
       "one-way.east-ledge-south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each ledge has a small red arrow pointing south, anchored on the edge. Heads and tails are clear of the cliffs and of each other; standing one below the other instead of side by side reads well."
     }
    ]
   }
