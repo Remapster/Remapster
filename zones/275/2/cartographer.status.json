@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1e0ce6587ad4b7651131374c80e7f05908dd00e3",
+    "edges.geojson": "2d52e66436f042ddc76648b07ec3832b3db2d80e",
+    "features.geojson": "377f4e065338d8771db1808094531c3563df77c1",
+    "frame.json": "71f6adb9e7b201900c408cb21d6b9fb88ce63759",
+    "trim.json": "721dde382fc463e8943454b08c016ada8c0f2aa2",
+    "walkable.geojson": "9abd709b5dac121a350074b3f15b3ee38b18e786"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "four-doorways",
-   "text": "Four doorways to other maps are open here though the game map draws closed wall: north hall west (808,764) to 275/1, north hall south (896,916) to 275/5, northeast round chamber north (1216,865) and square hall south (1024,1172) to 275/3. They are passages in the brief. The end of the southwest corridor (832,1172) is open to 275/5 too.",
    "applies_to": {
     "box": [
      776,
@@ -50,6 +66,8 @@
      1204
     ]
    },
+   "id": "four-doorways",
+   "text": "Four doorways to other maps are open here though the game map draws closed wall: north hall west (808,764) to 275/1, north hall south (896,916) to 275/5, northeast round chamber north (1216,865) and square hall south (1024,1172) to 275/3. They are passages in the brief. The end of the southwest corridor (832,1172) is open to 275/5 too.",
    "for": [
     "decorator",
     "reviewer"
@@ -59,8 +77,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "north-hall-shape",
-   "text": "The game map draws the north hall as a plain rectangle. In the data its sides step in, two great pillars stand in it, and a slanting ledge runs from each pillar to the side wall: upper floor (178) behind, lower floor (170) in front. The corner triangles behind the ledges at y 860 to 884 are left out, as nobody stands there. The way down between the pillars is one slope without steps: draw no stairs on it.",
    "applies_to": {
     "box": [
      808,
@@ -69,6 +85,8 @@
      916
     ]
    },
+   "id": "north-hall-shape",
+   "text": "The game map draws the north hall as a plain rectangle. In the data its sides step in, two great pillars stand in it, and a slanting ledge runs from each pillar to the side wall: upper floor (178) behind, lower floor (170) in front. The corner triangles behind the ledges at y 860 to 884 are left out, as nobody stands there. The way down between the pillars is one slope without steps: draw no stairs on it.",
    "for": [
     "decorator",
     "reviewer"
@@ -78,8 +96,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "corridor-kerbs",
-   "text": "Corridor walls stand 3 px outside the traced lines: those run along a trim inside the corridor, and the floor goes on to the wall. The door frames narrow each corridor mouth by about a yalm a side; left out as small jogs.",
    "applies_to": {
     "box": [
      823,
@@ -88,6 +104,8 @@
      1330
     ]
    },
+   "id": "corridor-kerbs",
+   "text": "Corridor walls stand 3 px outside the traced lines: those run along a trim inside the corridor, and the floor goes on to the wall. The door frames narrow each corridor mouth by about a yalm a side; left out as small jogs.",
    "for": [
     "reviewer"
    ],
@@ -96,42 +114,61 @@
    "at": "2026-12-28"
   },
   {
-   "id": "south-corridor-door",
-   "text": "The south corridor is open at the door _pmg and fades out past it, as on 275/5, 275/9 and 275/14 (F001). The brief lists no passage there and the data has no floor behind the door, so the way past it is only the short piece. The game map draws the end closed.",
+   "id": "lift-shaft",
    "applies_to": {
     "box": [
+     811,
+     1239,
+     981,
+     1490
+    ]
+   },
+   "text": "The south corridor ends at the edge of an open lift shaft (remark lift-shaft-pit). The shaft is wall-2, one closed square with data-pit; compose fills it brown. Its north edge closes the corridor at y 1330, so svgq doors calls _pmg shut: that is meant. The short way past the end (floor-23) is gone, which replaces what F001 asked for. No lift, platform, name or arrow there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "root-outline",
+   "applies_to": {
+    "box": [
+     1074,
      884,
-     1300,
-     908,
-     1364
+     1102,
+     912
     ]
    },
+   "text": "The great root in the northwest round chamber is now wall-1, a closed natural outline with bare paper inside and the floor taken out (remark root-outline). It replaces what F003 and F004 asked for. Decorator: take out your own outline great-root if it is still in the decor, or the root is drawn twice. It is no hole and no pit.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "root",
-   "text": "A great root comes down through the ceiling into the broken floor of the northwest round chamber, about 16 px across at (1088, 897). The floor is whole there and has no line round it, as on 275/8 (F004): the root is the decorator's alone.",
+   "id": "hall-piers",
    "applies_to": {
     "box": [
-     1080,
-     888,
-     1098,
-     906
+     941,
+     1064,
+     1044,
+     1169
     ]
    },
+   "text": "The four shallow points in the walls of the square hall are solid piers (remark wall-blocks-in-halls). The game map does not draw them. The doorways are unchanged.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -163,6 +200,22 @@
    },
    "outputs": {
     "drawing.svg": "46719fd6c689772fd4492cc6c4355efefa693c0c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1e0ce6587ad4b7651131374c80e7f05908dd00e3",
+    "edges.geojson": "2d52e66436f042ddc76648b07ec3832b3db2d80e",
+    "features.geojson": "377f4e065338d8771db1808094531c3563df77c1",
+    "frame.json": "71f6adb9e7b201900c408cb21d6b9fb88ce63759",
+    "trim.json": "721dde382fc463e8943454b08c016ada8c0f2aa2",
+    "walkable.geojson": "9abd709b5dac121a350074b3f15b3ee38b18e786"
+   },
+   "outputs": {
+    "drawing.svg": "60aebe355726c0fee6629de3c4d38e30ac77a5e7"
    }
   }
  ]
