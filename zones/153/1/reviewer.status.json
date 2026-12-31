@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -80,7 +80,48 @@
     "decorator:arrivals-from-map-2",
     "decorator:west-pool-mouth-edge"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "7defca337bb4ecd5348d9d8b8817c6c4ba76f6a9",
+      "drawing.svg": "b2e7e24dfeaa78ba784affb1232ee60466941a40",
+      "labels.json": "1b82742a83db88c439944868b89b01fdd1fd6279",
+      "map.svg": "dfe41b1a2b188cf793241a31014b1b3f3b67c159"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "F-4/a3",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The chamber behind the root bars is drawn as an open way"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "D-6/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Scraps of floor-1 lie on the pool at the tunnel mouth"
+      }
+     ],
+     "remarks": {
+      "cartographer:burrow-and-chamber-gap": "5e01ac626fb7",
+      "decorator:arrivals-from-map-2": "740b89056778",
+      "decorator:west-pool-mouth-edge": "d8404489d4d2"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -114,6 +155,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #924; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 high, 1 low, sent back from the cartographer"
   }
  ]
 }
