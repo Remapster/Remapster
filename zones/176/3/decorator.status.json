@@ -51,20 +51,38 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "15cb5232a5299b01cfd72fcc9d4b2a32a99007dd",
+    "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+    "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+    "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+    "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+    "walkable.geojson": "76e8e7213a15b61961fcc6c37bab731ab3359f6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "ponds",
    "applies_to": {
     "box": [
      456,
-     1130,
-     538,
-     1196
+     738,
+     1350,
+     1313
     ]
    },
-   "id": "west-pool-dry",
-   "text": "No water on this map, on purpose (F005, W-12). The hollow in D-9 and the low tunnel west of it are bare rock in the 3D views, so the pond is out and compose fills the cartographer's data-pit outline brown. This differs from the game map, which tints the shape greenish. The other places the water data marks are plain ground on the game map and stay floor.",
+   "text": "Six ponds, on purpose (hollows-with-water, W-12, S-03): D-9, E-9, F-9, I-6, J-9 and the small pool in D-10. Each is filled with rm-f-pond exactly up to the cartographer's closed line (wall-10, wall-21 to wall-25), which is its edge, so the decor adds no edge of its own. The game map tints only the one in D-9, and neither the texture nor the 3D view shows the water: the floor data decides. This takes back the older handoff west-pool-dry and finding F005. The dark ground east of the pond in D-9 stays floor, as the cartographer's west-shelf says.",
    "for": [
     "reviewer"
    ],
@@ -82,7 +100,7 @@
     ]
    },
    "id": "one-way-drops",
-   "text": "Both diagonal ledges have a one-way arrow, from the middle chamber down to the low tunnels. Measured: the floor runs open to the edge, then the rock falls from about -10 to -20. stops.geojson lists both as drops of 9.9 and 9.7 yalm, down to the same sides the arrows point to, with a way back round; a drop in a tunnel keeps its arrow all the same (E-09). Nobody has tested them in the game itself. The game map shows neither ledge nor arrow.",
+   "text": "Both diagonal ledges have a one-way arrow, from the middle chamber down to the low tunnels, now at 0.65 of its size (L-06), so that the head lies in the pond at the foot with water round it. Measured: the floor runs open to the edge, then the rock falls from about -10 to -20. stops.geojson lists both as drops of 9.9 and 9.7 yalm, down to the same sides the arrows point to, with a way back round; a drop in a tunnel keeps its arrow all the same (E-09). Nobody has tested them in the game itself. The game map shows neither ledge nor arrow.",
    "for": [
     "reviewer"
    ],
@@ -159,6 +177,23 @@
    },
    "outputs": {
     "decor.svg": "ae665156381634bb8fc170bf88ac435ba202d46d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "15cb5232a5299b01cfd72fcc9d4b2a32a99007dd",
+    "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+    "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+    "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+    "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+    "walkable.geojson": "76e8e7213a15b61961fcc6c37bab731ab3359f6a"
+   },
+   "outputs": {
+    "decor.svg": "880ae9ae70d1179bbf2d80f10ee967eef614c908",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
