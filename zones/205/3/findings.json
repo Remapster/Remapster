@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "205/3",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -92,6 +92,57 @@
     "G-11": "unchanged: only the wall corner at the north-west edge, closed"
    },
    "summary": "The 16 ledges asked for in F001 are drawn in both big chambers. They stand on the drops of the height map, join the walls and leave every way open. The rest of the map is unchanged, and there is no new finding."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T07:23Z",
+   "reviewed": {
+    "decor.svg": "ffbc5884df71a1245a481677d66ad460645060eb",
+    "drawing.svg": "20953bf2e44691a67e5dd3d712b30226223c43a0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "644892ad1ea22cb4325beb6b8b4bf7e878fb30fd"
+   },
+   "coverage": {
+    "G-6": "wall-15, the west wall of the north chamber, is closed along the cell's east edge; nothing else in the cell",
+    "F-7": "north-west corner of the small chamber: wall-14 follows the rock and is closed",
+    "G-7": "ledge-17 runs from wall to wall across the tunnel, with the small red arrow over it pointing west, as tunnel-drop-g7 asks; the head is clear of the pit",
+    "H-6": "ledge-1 and ledge-3 join the wall; wall-17 is closed with paper inside; a second free rock near (1047, 828) is not drawn, raised",
+    "I-6": "ledge-2 joins the wall; ledge-8 stops at y 784 though the drop goes on to about y 808, raised; the pit is filled up to its line",
+    "H-7": "ledge-4 and ledge-5 follow the shelf fronts, open towards the tunnel in the south-west",
+    "I-7": "ledge-6 follows its shelf; ledge-7 stops about 12 px short at the tunnel mouth, raised with ledge-8; the way to the east tunnel is open",
+    "G-5": "only the north-west corner bulge of the north chamber touches the south-east corner of the cell; wall closed",
+    "H-5": "wall-15 runs unbroken along the bottom edge as the chamber's north wall",
+    "I-5": "north wall and north-east corner bulge, closed",
+    "J-5": "only the outer curve of the north-east corner, closed",
+    "J-6": "north side of the east tunnel follows the rock; way open",
+    "K-6": "wall-16 runs on to the passage to map 15 and fades at the open end",
+    "J-7": "south side of the east tunnel, closed and joined; the long hollow in its floor is left out on purpose (handoff small-hollows)",
+    "K-7": "passage to map 15 is open and fades out",
+    "E-8": "only the outer curve of the south chamber's north-west corner, closed",
+    "F-8": "small chamber's west wall, its pit and the tunnel south to the big chamber, all joined",
+    "E-9": "wall-13 on the west side of the south chamber, closed",
+    "F-9": "ledge-11 closes its shelf on purpose (shelf-closed-sw); ledge-9 stops at x 784 though the drop goes on to about x 806, raised with ledge-8; hollows left out as in small-hollows",
+    "G-8": "tunnel from the small chamber to the south chamber is open; south wall of the tunnel with ledge-17 joins at the bump",
+    "H-8": "wall-2 closes the north chamber to the south; passage to map 16 opens in the lower half",
+    "G-9": "ledge-10, ledge-15 and ledge-16 stand on the shelf fronts; ledge-10 stops about 14 px short of the end of its drop at the tunnel mouth, raised with ledge-8",
+    "H-9": "passage to map 16 is open and fades out; wall-7 closed",
+    "I-8": "the south wall of the north chamber dips in along the top edge, closed",
+    "J-8": "only the tip of the south-east corner bulge, closed",
+    "E-10": "nothing drawn but the outer edge of wall-13, closed",
+    "F-10": "ledge-12, ledge-13 and ledge-14 stand on the shelf fronts and join the wall; way to the south-west passage open",
+    "E-11": "west side of the south-west passage to map 2, fades at its end",
+    "F-11": "south-west passage to map 2 is open between wall-11 and wall-12; wall-10 closed",
+    "G-10": "wall-10 closed; the south passage to map 2 is open and fades, plain floor as it has no steps",
+    "H-10": "east side of the south passage, wall-8 joins and fades",
+    "G-11": "only the tip of the south chamber's corner bulge, closed"
+   },
+   "remarks": {
+    "cartographer:tunnel-drop-g7": "followed: ledge-17 runs from wall to wall across the tunnel on the points given, and the floor is one shape",
+    "decorator:tunnel-drop-g7": "followed: the small red arrow crosses ledge-17 at (871, 957), points west and stays clear of the pit",
+    "reviewer:tunnel-drop-g7": "followed: ledge and arrow are checked against the two remarks and not raised"
+   },
+   "summary": "The new one-way drop at G-7 is drawn as the remarks ask, with its ledge from wall to wall and a small red arrow to the west. Chambers, tunnels and all four passages match the data and the game map. One free-standing rock in the north chamber is missing, and four ledges stop short beside the tunnel mouths."
   }
  ],
  "findings": [
@@ -158,6 +209,66 @@
    "title": "The ledges round the two chambers are missing, map 5 has them",
    "text": "The chamber floor lies at -4 yalms and a shelf runs round it at about 0. Between them the ground drops by 3 to 4 yalms within 1 to 2 yalms, more than people can climb. Map 5 has the same kind of chamber and draws this ledge inside its wall (its ledge-1 to ledge-12); here the shelf and the chamber are one flat floor without a line (W-05, Z-01). You can see it at (972,760): 0.1 at x 963, -4.0 at x 975; and at (1204,890). Right: ledge lines at the drop as on map 5, where the shelf is wide enough to show, and open where a tunnel slopes down into the chamber. Also in: F-9, F-10, G-9, H-6, I-6, I-7.",
    "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-6/c4",
+   "box": [
+    1040,
+    819,
+    1055,
+    838
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "A free-standing rock in the north chamber is not drawn",
+   "text": "South-west of wall-17 a second rock stands free on the chamber floor, with its middle near (1047, 828), and the map shows plain floor there. The height map has its top at about 0.2 and the floor round it at about -3.7, so it is nearly 4 yalms high; its steep part is about 11 px wide and 16 px tall, from (1042, 821) to (1053, 837). mg view from (1020, 850), yaw 45, shows it in front of the larger rock. W-08 (dungeon) asks for a closed outline with bare paper inside from about 10 px across, also where the game map leaves the rock out. Right: a small closed wall round the steep part, as wall-17 has, with the floor taken out inside. It is no pit and gets no mark. The narrow crack beside it, (1056, 814) to (1075, 831), is not part of this finding.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "I-6/d3",
+   "box": [
+    1202,
+    784,
+    1209,
+    809
+   ],
+   "ids": [
+    "ledge-8",
+    "ledge-7",
+    "ledge-9",
+    "ledge-10"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Four ledges stop short of the end of their drop beside the tunnel mouths",
+   "text": "ledge-8 ends at (1206, 784), but the shelf front goes on south to about y 808. Only from about y 781 to 789 does it ease; after that the height map has a steep edge again at x 1203 to 1206: at y 792 it falls from -1.95 to -3.0, at y 800 from -0.7 to -3.0. The shelf is about 12 px wide there, so the exception for low, narrow shelves does not cover it, and W-05 allows a gap only at a smooth slope with no sharp edge. Right: the ledge line also stands on the front from about y 790 to 808; whether the short eased part stays open is yours to judge on the full-size height map. The same at three more ends: ledge-7, on north from (1204, 860) to about y 848 near x 1204 (-1.2 to -2.9 at y 854); ledge-9, on east from about x 790 to 806 near y 1100 (-0.7 to -3.0 at x 801); ledge-10, on west from (861, 1101) to about x 848 near y 1101 (-1.3 to -2.9 at x 854). Keep the tunnel mouths themselves open. Also in: I-7, F-9, G-9.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
