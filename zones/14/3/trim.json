@@ -1,0 +1,91 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "hall",
+   "why": "the whole map: the corridor, the stage with its stairs, and the hall; no walked floor lies over other walked floor",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceiling of the hall and the corridor"
+    },
+    {
+     "op": "cut",
+     "h": 89.4,
+     "box": [
+      248,
+      129,
+      264,
+      245
+     ],
+     "why": "the vault of the corridor, whose sides lean in over the edge of its floor (floor 86.4 to 87.0)"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:86",
+      "0:87",
+      "0:88",
+      "0:89"
+     ],
+     "why": "the closed leaves and rings of the door across the corridor at v 152: a door is an opening"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:78"
+     ],
+     "why": "the closed door between corridor and stage at v 252 (_0e2): a door is an opening"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250.3,
+      262.5,
+      261.7,
+      285.5
+     ],
+     "h": [
+      81.2,
+      81.7
+     ],
+     "why": "ground inside the solid stage and under its closed stairs: walls on both sides, void to the north, no way in"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      231,
+      278,
+      246.5,
+      294.5
+     ],
+     "h": [
+      86,
+      91
+     ],
+     "why": "the ring on top of the west machine, 8 yalms over the floor: an ornament nobody gets onto"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265.5,
+      278,
+      281,
+      294.5
+     ],
+     "h": [
+      86,
+      91
+     ],
+     "why": "the ring on top of the east machine, 8 yalms over the floor: an ornament nobody gets onto"
+    }
+   ]
+  }
+ ]
+}
