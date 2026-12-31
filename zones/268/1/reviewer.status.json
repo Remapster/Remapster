@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -102,7 +102,40 @@
     "decorator:climbs-two-way-arrows",
     "reviewer:east-shore-full-lines"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "be2df0037aad1405081a33424c0ef334efb3d368",
+      "drawing.svg": "e9ac595a0d2a16db6f8a5e2935491c32fb067528",
+      "labels.json": "4cf6dddfe78bf6d9f8a531767efd00dc8b6612a7",
+      "map.svg": "27862c27c0f200644f910cacfecda6d548b2b854"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-9/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The free rock in the junction is not drawn"
+      }
+     ],
+     "remarks": {
+      "cartographer:east-shore-full-lines": "562a32fc2490",
+      "decorator:climbs-two-way-arrows": "99a967d7c389",
+      "reviewer:east-shore-full-lines": "85005e6a16d7"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -141,6 +174,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #723; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
