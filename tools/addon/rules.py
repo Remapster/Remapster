@@ -23,6 +23,7 @@ MATCHED, PAIRED = 40, 250     # px: what the gatherers' report calls `matched`, 
 PX = 4                        # pixels of a 2048 picture in a map unit
 UNITS = 512
 FLOOR = 'terrain.gen.walkable-L'     # the groups of map.svg with the drawn floor, one for each level (mapgen's SPEC 11)
+WATER = 'water.gen.fill'
 NEAR = 24 / PX                # a marker stands on a floor that is this near
 BESIDE = 32                   # an exit is at most one grid cell from the floor: an icon may stand at the end of the drawn way
 DECKS = 100                   # as many boxes as the addon takes for a zone (crates/core/src/pack.rs)
@@ -71,11 +72,14 @@ class Map:
 
     def floor(self):
         """The floor that is drawn, as one shape: that of map.svg. walkable.geojson will not do: its reached ground can go on
-        far past what the map shows, and it has islands and plateaus that are drawn as `unreached`."""
+        far past what the map shows, and it has islands and plateaus that are drawn as `unreached`. A map that is only a pond has
+        no floor: there it is the water."""
         if not hasattr(self, '_floor'):
             root = etree.parse(os.path.join(self.folder, 'map.svg'), etree.XMLParser(huge_tree=True)).getroot()
-            self._floor = shapely.union_all([svgread.area_of(svgread.element_rings(e)) for g in root.iter('{*}g')
-                                             if (g.get('id') or '').startswith(FLOOR) for e in g.iter(*(f'{{*}}{t}' for t in svgread.SHAPES))])
+            drawn = lambda group: shapely.union_all([svgread.area_of(svgread.element_rings(e)) for g in root.iter('{*}g')
+                                                     if (g.get('id') or '').startswith(group) for e in g.iter(*(f'{{*}}{t}' for t in svgread.SHAPES))])
+            floor = drawn(FLOOR)
+            self._floor = drawn(WATER) if floor.is_empty else floor
         return self._floor
 
 

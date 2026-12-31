@@ -285,8 +285,20 @@ class Pack(unittest.TestCase):
         box = json.loads(self.build()['index.json'])['zones']['9']['maps']['1']['box']
         self.assertEqual(box, [0, 25, 110, 130.6])
         self.repo.drawn(7, 1, '<svg/>', off=(-3, 4), labels=[label('exit', 440, 400, 8)])
-        with self.assertRaisesRegex(Stop, 'no floor'):
+        with self.assertRaisesRegex(Stop, '7/1: its map.svg has neither floor nor water'):
             self.build()
+
+    def test_a_map_that_is_only_a_pond(self):
+        """291/104. Where there is a floor, the water beside it does not count."""
+        def box(floor):
+            pond = '<g id="water.gen"><g id="water.gen.fill"><path d="M20,30 L90,30 L90,110 L20,110 Z"/></g></g></svg>'
+            self.repo.drawn(7, 1, floor.replace('</svg>', pond), off=(-3, 4))
+            return json.loads(self.build()['index.json'])['zones']['9']['maps']['1']['box']
+        self.compose([])
+        self.repo.hand(7)
+        floor = square(40, 50, 60, 70)
+        self.assertEqual(box(floor), [40, 50, 60, 70])
+        self.assertEqual(box(floor.replace('<path d="M40,50 L60,50 L60,70 L40,70 Z"/>', '')), [20, 30, 90, 110])
 
     def decks(self, *decks, **maps):
         """The zones of the index when zone 7 has these decks, and zone 9 shows its maps."""
