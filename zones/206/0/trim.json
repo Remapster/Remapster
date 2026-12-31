@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "hall",
+   "why": "the entrance hall, the only floor of this map",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "ceiling over the hall, and the rock that leans over its edge from 2.4 yalm up: a cut at 3 left 4% of the floor hidden"
+    }
+   ]
+  }
+ ]
+}

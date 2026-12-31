@@ -1,0 +1,121 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (hall 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2b87ba1f3ab07e3c5dd24c3b893df2afcab51978",
+    "frame.json": "93160b459c19affa4a326630d9af3c106a8e74f0",
+    "walkable.geojson": "209dba4d2697383456e2542720d98495451c5bc3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-front-east",
+   "text": "The preview wall lines run along the back of the rock on the hall's east side. The real wall is the rock's front, seen in the 3D view from (500, 820) px and as a thin pale line in the heights. North half, in map units: (163,196) (152,197) (146,201) (146,209) (152,213) (155,214) (157,218) (154,221) (155,223) (155,230) (154,232) (156,234) (162,237) (170,240), then along the way to the gate. The south half mirrors it at y 257. The ground between that front and x 165 is inside the rock: no floor.",
+   "applies_to": {
+    "box": [
+     145,
+     195,
+     184,
+     319
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gate-east",
+   "text": "At x 184 stands a tall stone gate of two leaves (0:68 and 0:69 tg_uramon_p01), shut in the data. The trim leaves its lowest 2 yalms, so the preview has short lines across the way there. Exit z5q0 to Fei'Yin lies behind it at (829, 1028) px: the way is to be open at the gate.",
+   "applies_to": {
+    "box": [
+     178,
+     236,
+     192,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "beyond-gate",
+   "text": "The pictures also show a corridor and a round chamber east of the gate, x 187 to 413. They lie past exit z5q0 and nobody walks there on this map. Draw a short way on past the exit, not the corridor and chamber. No game map exists that would show more.",
+   "applies_to": {
+    "box": [
+     187,
+     205,
+     415,
+     307
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "open-ends",
+   "text": "At the north end (y 153) and south end (y 361) the hall's ground and rock just stop, with nothing behind and no exit in the data. The preview has no line there. By E-01 a wall line closes such an end.",
+   "applies_to": {
+    "box": [
+     96,
+     150,
+     156,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes only the ceiling and what stands more than 2 yalms over the floor. There is no game map, so no shape it draws is lost. The unreached patches the cover lists are rock ledges and tops of the ceiling and the chamber beyond the gate, none of them a way.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2b87ba1f3ab07e3c5dd24c3b893df2afcab51978",
+    "frame.json": "93160b459c19affa4a326630d9af3c106a8e74f0",
+    "walkable.geojson": "209dba4d2697383456e2542720d98495451c5bc3"
+   },
+   "outputs": {
+    "trim.json": "0b071b2e8fa3714e1d42929dc1fc9c049ac68fa1"
+   }
+  }
+ ]
+}
