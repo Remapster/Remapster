@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c86f8b6ace969fe9bf99fa391403e0e055784238",
+    "edges.geojson": "527f762751b29500c84ff13400ec9a02161265e3",
+    "features.geojson": "a76b25def69ced96aea4ad87da0f54e355d9e3cb",
+    "frame.json": "0e5f9faa81ebf883c7f2d24b594d92290bca42fd",
+    "trim.json": "34f8e610dd1b7e34e417bf9ce4113dfff99ad84b",
+    "walkable.geojson": "edf57349079b1f2f4389c6ab66860cb815f2ea9e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-exit-label",
+   "text": "The way to La Theine Plateau is a raised round platform inside the closed hall, not an opening. I took it for a teleport, so its name is small and pale (N-02) and has no exit arrow. The name is on two lines, because one line would lie on the main stairs.",
+   "applies_to": {
+    "box": [
+     600,
+     988,
+     810,
+     1060
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "teleporters-unnamed",
+   "text": "The two round teleporters have no name: no file here says where they lead. The hand-set marker 'teleporter' with zone 102 (La Theine Plateau) stands at 965,1087, about 70 px east of the south one and on no teleporter. If it means that one, the south teleporter needs the zone's name too.",
+   "applies_to": {
+    "box": [
+     872,
+     930,
+     970,
+     1118
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "markers-off",
+   "text": "Both hand-set markers seem misplaced: 'zone' (Promyvion - Holla) at 1334,1087 lies on no floor, south of the corridor, and 'teleporter' at 965,1087 is beside the teleporter. The drawing follows the geometry and the brief's table of exits.",
+   "applies_to": {
+    "box": [
+     960,
+     1080,
+     1340,
+     1094
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exits-without-id",
+   "text": "The data has no zone line for either exit, so labels.json started empty. I added both labels from the brief's table of exits; their ids are my own.",
+   "applies_to": {
+    "box": [
+     1500,
+     1000,
+     1940,
+     1052
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "main-stairs-spacing",
+   "text": "The main flight has 11 lines, one per step edge in the texture, 9 to 10 px apart. The style guide asks for 4 to 6 px; the preview shows more lines between them, set by compose.",
+   "applies_to": {
+    "box": [
+     860,
+     1002,
+     966,
+     1046
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c86f8b6ace969fe9bf99fa391403e0e055784238",
+    "edges.geojson": "527f762751b29500c84ff13400ec9a02161265e3",
+    "features.geojson": "a76b25def69ced96aea4ad87da0f54e355d9e3cb",
+    "frame.json": "0e5f9faa81ebf883c7f2d24b594d92290bca42fd",
+    "trim.json": "34f8e610dd1b7e34e417bf9ce4113dfff99ad84b",
+    "walkable.geojson": "edf57349079b1f2f4389c6ab66860cb815f2ea9e"
+   },
+   "outputs": {
+    "decor.svg": "371be5b158df009f0c600ebe9402cec2f54c94c9",
+    "labels.json": "0f8210809600d9cea9a93c15eda4a6c5b05b52d4"
+   }
+  }
+ ]
+}
