@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "153/3",
- "next_id": 9,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -118,6 +118,71 @@
     "K-12": "way past the exit, arrow and name unchanged and right"
    },
    "summary": "The map is in good shape: the mounds at the chamber walls now have their ledges, the banks beside them are single walls, and the pond edges are curved and even. All ways are open. What is left is one small closed cell at the stream, and two findings for compose: the missing height tone in the north-east and a tiny pale sliver."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T08:34Z",
+   "reviewed": {
+    "decor.svg": "88806eec4d3e51da2bb6d6ed099317896f4cff92",
+    "drawing.svg": "ff3b489398c8b64071e83bb24f6040310f259bed",
+    "labels.json": "d1c70c017c810fba4a383404f776bb409d6ec18a",
+    "map.svg": "1fbcbf1873939b1a52a638cac70a98a4787109ae"
+   },
+   "coverage": {
+    "F-3": "the way on to map 4 is open and fades out, sides solid as in a cave",
+    "F-4": "passage and west wall join and stay open, clean",
+    "G-4": "mound with ledge-9: joins the wall in the east and tapers out in the west where the slope is gentle; clean",
+    "H-4": "one plain chamber wall in the north-east, floor right up to it; clean",
+    "F-5": "mound with ledge-13, joined at the wall and tapering in the south; west wall clean",
+    "G-5": "stream round the hillock, ledge-tf06ad on its bank, shore lines join it; clean",
+    "F-6": "west wall follows the foot of the bank, clean",
+    "H-5": "pool shore closed, way from map 2 open with its red arrow pointing west and floor free on both sides; no ledge, as the slope is smooth",
+    "I-5": "way on to map 2 fades out open, no brown arrow as people only arrive; clean",
+    "H-6": "south-east wall of the chamber, joined; clean",
+    "G-6": "wall-28 stands at the water with bare paper behind it, the closed shelf and its sliver are gone; the small jog at 902,813 is the end point the remark gives; shore lines join the wall",
+    "F-7": "mound with ledge-10, joined in the south, tapering in the north where the slope is gentle; clean",
+    "G-7": "mound with ledge-11, joined in the north-east, tapering in the south; clean",
+    "F-8": "hall opens to the west tunnel, both walls go on without a gap; clean",
+    "G-8": "ledge-15 runs from wall to wall along the 2.4 yalm step, joined at both ends, with the small red arrow pointing south-east to the lower hall",
+    "H-8": "plain north-east wall of the middle hall; clean",
+    "I-8": "the climb now goes from the ground's tone to a lighter one, walls joined at the bend; thin pale slivers along the wall where the tones change, raised for compose",
+    "J-7": "way on to map 2 open and fading out, in the lighter tone of high ground; clean",
+    "J-8": "high tunnels in one lighter tone, walls joined, crossing open on all three sides; clean",
+    "E-9": "west chamber's north wall, joined; clean",
+    "D-10": "cliff top west of the pond has bare paper inside and a wall of full strength, the line down to the pond stays; follows F-05",
+    "E-10": "pond shores meet the walls, island edge closed; clean",
+    "F-9": "tunnel opens into the west chamber, both walls joined; clean",
+    "G-9": "mound with ledge-12, joined in the south, tapering in the north; clean",
+    "F-10": "north and island shores of the pond, wall at the water in the east; clean",
+    "G-10": "tunnel leads south out of the middle hall, open and joined; clean",
+    "H-9": "hall opens east into the tunnel, walls joined; clean",
+    "I-9": "tunnel junction open to the north, west and south; clean",
+    "H-10": "hall opens east along the south side, walls joined; clean",
+    "I-10": "ledge-t15a18 closes the bank from wall to wall, red arrow points down to the north-west; one barb lies over the ledge but both still read",
+    "J-9": "blind end of the high tunnel, closed, in the lighter tone; clean",
+    "J-10": "tunnel bend with both walls joined; clean",
+    "D-11": "south part of the bare cliff top, full outline joined to the pond's wall; clean",
+    "E-11": "pond with island, south shore joined to the wall; clean",
+    "E-12": "south-west chamber wall, closed; clean",
+    "F-11": "wall at the pond's east side, south shore and island edge closed, blind tunnel end closed as the surveyor asks; clean",
+    "G-11": "ledge-t9a426 closes the bank from wall to wall, red arrow points down to the east; clean",
+    "F-12": "chamber opens east into the tunnel, walls joined; clean",
+    "G-12": "tunnel bend, both walls joined; clean",
+    "H-11": "tunnel bends south to the blind chamber, walls joined; clean",
+    "I-11": "tunnel bend, walls joined; clean",
+    "H-12": "closed blind chamber, one way in from the north; clean",
+    "J-11": "crossing open three ways, short blind side tunnel closed by ledge-14 at its steep bank, as settled in F002; clean",
+    "J-12": "tunnel to the exit, both walls joined; clean",
+    "K-12": "way past the exit runs on and fades out, sides solid as in a cave, name and arrow stand below its end; clean"
+   },
+   "remarks": {
+    "cartographer:hall-step-ledge": "followed",
+    "cartographer:stream-shelf-wall": "followed",
+    "cartographer:cliff-top-bare": "followed",
+    "decorator:two-more-one-way-drops": "followed"
+   },
+   "summary": "The map is in good shape. The new wall at the stream, the ledge between the halls, the bare cliff top and the two small red arrows are all in as asked, and the high north-east tunnels now have their lighter tone. All that is left is a faint tone blemish for compose."
   }
  ],
  "findings": [
@@ -232,7 +297,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No height tone on the north-east tunnels, 28 yalm up",
@@ -251,6 +316,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still so: the north-east floor at about 20 yalm and the chambers at -8.5 are both #eac883, and floor-1 as a whole still lies in tone.L0.b0. It is for compose."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The tunnels in J-7, J-8 and J-9 are clearly lighter than the chambers now, and the climb in I-8 changes tone along its length."
     }
    ]
   },
@@ -270,7 +342,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Pale sliver between floor and ledge-8",
@@ -289,6 +361,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The sliver of bare paper inside ledge-8 at about 900,784 is still there. It would go if the shelf behind the line is taken out, as the new finding on ledge-8 asks."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The shelf behind ledge-8 is gone, and with it the sliver: at 900,784 there is bare paper behind wall-28 and nothing else."
     }
    ]
   },
@@ -497,7 +576,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The shelf at the stream is still a closed cell",
@@ -505,6 +584,58 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "One wall, wall-28, runs along the old line of ledge-8 from 911,770 to 902,813. The floor behind it and the piece of wall-tc6950 between those points are gone; the rest of wall-tc6950 stays. The floor south-east of the stream hung together with the rest only through the shelf, so it is a piece of its own now, floor-9. The sliver of F004 went with the shelf.",
+     "changed": [
+      "wall-28",
+      "ledge-8",
+      "wall-tc6950",
+      "floor-1",
+      "floor-9"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-28 runs as one wall along the old line of ledge-8 from 911,770 to 902,813, meets both walls, and has bare paper behind it."
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "compose",
+   "cell": "I-8/b1",
+   "box": [
+    1108,
+    966,
+    1140,
+    1001
+   ],
+   "ids": [
+    "tone.L0.b1",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Thin pale slivers along the wall where the tone changes",
+   "text": "At the bend where the climb goes over to the lighter tone, a strip of the lighter tone about 1 px wide shows between the darker ground and the wall, from about 1108,970 to 1138,980. A pale fleck about 5 px long lies at the inner corner, at about 1131,998. It looks as if the tone follows the wall's plain line and not its uneven one. The tone should run evenly up to the wall (F-01, H-02). It is only seen zoomed in.",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",

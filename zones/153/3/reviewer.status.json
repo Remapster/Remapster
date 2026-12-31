@@ -175,6 +175,98 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #926",
+   "new_remarks": [
+    "cartographer:hall-step-ledge",
+    "cartographer:stream-shelf-wall",
+    "cartographer:cliff-top-bare",
+    "decorator:two-more-one-way-drops"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "88806eec4d3e51da2bb6d6ed099317896f4cff92",
+      "drawing.svg": "ff3b489398c8b64071e83bb24f6040310f259bed",
+      "labels.json": "d1c70c017c810fba4a383404f776bb409d6ec18a",
+      "map.svg": "1fbcbf1873939b1a52a638cac70a98a4787109ae"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "I-8/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Thin pale slivers along the wall where the tone changes"
+      }
+     ],
+     "remarks": {
+      "cartographer:cliff-top-bare": "c79765c29a1e",
+      "cartographer:hall-step-ledge": "cb4c025fb285",
+      "cartographer:stream-shelf-wall": "b5e6113cd4da",
+      "decorator:two-more-one-way-drops": "302ee86679a6"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:hall-step-ledge",
+     "cartographer:stream-shelf-wall",
+     "cartographer:cliff-top-bare",
+     "decorator:two-more-one-way-drops"
+    ],
+    "remarks": {
+     "cartographer:hall-step-ledge": "cb4c025fb285",
+     "cartographer:stream-shelf-wall": "b5e6113cd4da",
+     "cartographer:cliff-top-bare": "c79765c29a1e",
+     "decorator:two-more-one-way-drops": "302ee86679a6"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+      "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+      "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "a8fde0a9a861dec889c20459b1c408eb56832a02",
+      "edges.geojson": "78adb4f82d5b1a44f55446c2e8554e19a8b04753",
+      "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+      "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+      "trim.json": "e324b1639806d29a47fe2afa41d1ce8951725c6b",
+      "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c9e88bfa543dad41a45b5afa851a8e7ef4377ff4",
+      "drawing.svg": "ff3b489398c8b64071e83bb24f6040310f259bed",
+      "edges.geojson": "78adb4f82d5b1a44f55446c2e8554e19a8b04753",
+      "features.geojson": "21cde82c2f6cfe40b58a6bf40675eb3900a1bba3",
+      "frame.json": "e62c9bd047f72d463afcb160d573b9805139d6c9",
+      "trim.json": "e324b1639806d29a47fe2afa41d1ce8951725c6b",
+      "walkable.geojson": "8b5d7138079acf8a1cd70ec5008fd28637b78ef9"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -207,6 +299,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #926; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

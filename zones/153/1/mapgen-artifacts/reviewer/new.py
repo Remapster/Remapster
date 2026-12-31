@@ -1,2 +1,12 @@
-import json,sys
-p='out/review-delta.json';d=json.load(open(p));d['new'].append(json.load(sys.stdin));json.dump(d,open(p,'w'),indent=1)
+import json
+p='out/review-delta.json'; d=json.load(open(p))
+d['new']=[
+{"role":"cartographer","cell":"F-4/a3","box":[706,468,822,572],"ids":["wall-7","wall-12","wall-54","floor-1"],"severity":"high","category":"wrong","title":"The chamber behind the root bars is drawn as an open way",
+"text":"The chamber in F-4 looks like part of a loop between the west hall and the middle hall, but nobody gets in. Upright roots stand on the floor side by side across both mouths, from wall to wall: in the west at about x 710 to 722, y 501 to 526, in the south at about x 756 to 784, y 558 to 568. mg view shows them as bars at both places, seen from outside and from inside (706,510 yaw 100; 735,512 yaw 270; 770,578 yaw 0; 772,545 yaw 180). barriers.geojson has a face across the full width of each, and reachable.geojson leaves out exactly the ground between them (658 square yalms, the largest part in the brief). The game map leaves the chamber out as well. The handoff roots says the roots hang over a level floor; that holds at 1140,1518 and 1521,1131, where people walk past single roots, but not at these two mouths. Right: a natural wall line across each mouth at the bars, from wall to wall (E-01, a grille that fills a way), and the walls of the chamber between the two lines as a part nobody can reach, with data-unreached=\"1\" (F-03); wall-7, wall-12 and wall-54 need a cut at the bars for that. The floor stays. The two tunnels outside the bars are reached and keep their full lines."},
+{"role":"cartographer","cell":"D-6/b3","box":[486,770,538,784],"ids":["floor-1"],"severity":"low","category":"correctness","title":"Scraps of floor-1 lie on the pool at the tunnel mouth",
+"text":"What is left of F001, now that edge.west-pool and water.west-pool are right. The edge of floor-1 still has a scrap at 487,774 to 500,780 and a spike at 531,773; they lie over the water as bare pieces on the pool side of the edge line. Right: floor-1 follows edge.west-pool across the mouth, from 501,781 to 535,780, and leaves the water free up to the wall west of it. The handoff west-pool-mouth-floor has the points."}]
+d['changes']=[
+{"id":"F001","status":"fixed","why":"The decorator's part is done: edge.west-pool crosses the mouth in one calm line and the water follows it. The scrap and the spike that still show belong to floor-1; they are a new finding for the cartographer, as only that role can move them."},
+{"id":"F002","status":"fixed","why":"At zoom 8 the floor meets ledge-t7ab76 and ledge-t12a06 all along on both islands, with no bare paper, pool colour or scrap beside them."}]
+d['remarks']={"cartographer:burrow-and-chamber-gap":"followed","decorator:arrivals-from-map-2":"followed","decorator:west-pool-mouth-edge":"followed"}
+json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
