@@ -1,21 +1,16 @@
-# Decorator, map 76/4 (Silver Sea Remnants), r1
+# Decorator, map 76/4 (Silver Sea Remnants), r0
 
-There were no remarks and no findings to answer, in r0 or r1.
+## Remarks
+- `platform-stencil` (Bev, for Akaden): done. The three teleporter platforms are now the stencil `teleporter-aht-urhgan`, upright, 20 px square, with their middles at (832, 928), (1216, 928) and (1024, 1056). The six old shapes `platform-*` are gone. In the preview each lies on its platform in the texture.
 
-## Changed in r1
-- The cartographer drew the doorways as short necks and joined the north wall of the centre hall. None of the decor touches a changed line, so `decor.svg` and `labels.json` are as in r0.
-- The handoff entry about that north wall is gone, as it is fixed.
+There were no findings to answer.
 
-## Drawn
+## Unchanged
 - Stairs: five flights, five lines each, 5 px apart, at the true width of the treads (12 px).
-- Decorations: the three low platforms in the west, east and centre halls, each a square with a disc, without a fill.
-
-## Left out
-- Water: the data has none. The blue discs are solid floor.
-- Labels: the game map prints only the title, and there are no exits.
-- Free-standing pillars, closed gates and floor patterns: the game map draws none of them.
+- No water: the data has none.
+- No labels: the game map prints only the title, and no exit has a label in the data.
+- Free-standing pillars, closed gates and floor patterns are left out, as on the game map.
 
 ## Unsure
-- The game map does not draw the platforms. I added them because they help people find their way. If the editors want only what the game map draws, take out the six shapes `platform-*`.
-- I see only this map. If the zone's other maps have such platforms, they should be drawn the same way (Z-01).
-- The four short pillars on each platform are left out, as they are too small to read.
+- A grid line runs through the middle of the west and the east platform and tints their discs a little. The positions are the true ones, so I left them.
+- The short ramp on the south side of the centre platform is not in the stencil, and I did not add it: one kind of thing has one drawing (Z-01).
