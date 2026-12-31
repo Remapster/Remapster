@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,68 +38,99 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e824735f6f64e3b8ee294328ce46ffd6f7c87600",
+    "drawing.svg": "6d8882aa1fb83e49eb2872c7a8b3abdb3ad51f1a",
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e824735f6f64e3b8ee294328ce46ffd6f7c87600",
+    "drawing.svg": "d1032ca604836d2bd746eadbd007bb04eb36f04e",
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "east-tower-north-of-room",
-   "text": "The east watchtower stands directly north of its room floor-15, not on its true place, so that the room and its west opening at door _1g0 show (F002). It rises over wall-7 on purpose, so its fill lies on that wall.",
    "applies_to": {
     "box": [
      1243,
-     1081,
+     1080,
      1285,
      1121
     ]
    },
+   "id": "east-tower-north-of-room",
    "meant": true,
+   "text": "The east watchtower, the stencil watchtower-whitegate, stands directly north of its room floor-15, not on its true place, so that the room and its west opening at door _1g0 show (F002, remark watchtowers). It rises over wall-7 on purpose.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "cave-exit-labels",
-   "text": "The two exits to Aydeewa Subterrane have a leader and no arrow. The game map does not name them, and there is no room for the names between the ways. Both exits point into the hill towards each other, so arrows would cross floor. The names stand on the open sea, as do Halvung and Alzadaal Undersea Ruins. The west leader also crosses the pale line of the unreached beach at x 759.",
    "applies_to": {
     "box": [
-     480,
-     850,
+     310,
+     725,
      1500,
      950
     ]
    },
+   "id": "cave-exit-labels",
+   "text": "The two exits to Aydeewa Subterrane and the one to Alzadaal Undersea Ruins have a leader to the cave's mouth and no arrow; for Alzadaal the remark alzadaal-name-at-cave-mouth asks for it. The game map names none of the three, and the land has no room for the names, so they stand on the open sea, as does Halvung. Each leader crosses one dashed side of its narrow cave, as the caves are only 8 px wide. The west Aydeewa leader also crosses the pale line of the unreached beach at x 759.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "signal-tower-on-coast",
-   "text": "Ulhaba Signal Tower stands off the walkable land at its true place. As on the game map it rises over the coast line, so its fill lies on wall-23 on purpose.",
    "applies_to": {
     "box": [
-     1114,
-     796,
-     1174,
-     903
+     1117,
+     783,
+     1171,
+     904
     ]
    },
+   "id": "signal-tower-on-coast",
+   "text": "Ulhaba Signal Tower, the stencil tower-aht-urhgan, stands off the walkable land at its true place. As on the game map it rises over the coast line, so it lies on wall-23 on purpose.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "thickets",
-   "text": "Each clump of the game map is a small wood outline, not a stencil. Where the ways of the data lie elsewhere than on the game map, the clump was moved or made smaller to fit beside them.",
    "applies_to": {
     "box": [
      600,
@@ -108,12 +139,32 @@
      1340
     ]
    },
+   "id": "thickets",
+   "text": "Each clump of the game map is a small wood outline filled with bushes (remark bushes-not-trees). Where the ways of the data lie elsewhere than on the game map, the clump was moved or made smaller to fit beside them. thicket-37 moved by (34, 14) in this run: at its old place its neighbours left no room and it stayed empty.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "whitegate-exit-label",
+   "applies_to": {
+    "box": [
+     1230,
+     704,
+     1760,
+     1160
+    ]
+   },
+   "text": "The label exit.whitegate follows the remark whitegate-exit. The data has no zone line for this way, so its id is not in exits.json. Its leader crosses the room's outline, wall-7 and the coast, one line more than N-11 allows, because the remark gives its course. svgq.py leaders says that it crosses the name Ulhaba Signal Tower and runs along the coast: in the preview it passes 15 px east of that name and crosses the coast once, at a slant.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -149,6 +200,24 @@
    "outputs": {
     "decor.svg": "62df3174de2f2e9736e0afdad0681c1c23de61b4",
     "labels.json": "d4c602cc09fab11acfc6187fcc8f935b21a5d406"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e824735f6f64e3b8ee294328ce46ffd6f7c87600",
+    "drawing.svg": "6d8882aa1fb83e49eb2872c7a8b3abdb3ad51f1a",
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   },
+   "outputs": {
+    "decor.svg": "e2733a03608b5cec6538178c9d5ccc9e3206db2b",
+    "labels.json": "524b07ea05faf7ab6c69d722e1b74f84caaba50f"
    }
   }
  ]

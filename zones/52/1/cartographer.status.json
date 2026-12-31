@@ -36,31 +36,65 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "df79a56f023b34d9ee3bc5221bc03e94f1c97dfa",
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "df79a56f023b34d9ee3bc5221bc03e94f1c97dfa",
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "thicket-edges",
-   "text": "Where a way climbs to the height of the hills there is no bank in the data. There the walls follow the rows of thicket seen in 3D and the edges on the game map: the north and south sides of the field at (985,860), the field at (1150,1000), the north side of the big room at (1035,1030), the top of the west watchtower room and its corridor.",
    "applies_to": {
     "box": [
      740,
      815,
      1185,
-     1115
+     1150
     ]
    },
+   "id": "thicket-edges",
+   "text": "The ways end at thickets that have no bank in the data. Since this run these edges follow the floor people reach in the data, which fits the game map: the field below the west cave (886-935,936-976), the north-east field (919-1062,827-894), the west side of the big field (1001-1018,1060-1113), and the north-west of the west watchtower field. The land behind them is paper: bushes belong there, not on the floor.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "hills-left-out",
-   "text": "The hills between the ways are paper, as on the game map, although the data counts them as walked floor. The ledges on them are left out with them: the drops that svgq finish lists there are meant.",
    "applies_to": {
     "box": [
      704,
@@ -69,6 +103,8 @@
      1344
     ]
    },
+   "id": "hills-left-out",
+   "text": "The hills between the ways are paper, as on the game map, although the data counts them as walked floor. The ledges on them are left out with them: the drops that svgq finish lists there are meant.",
    "for": [
     "decorator",
     "reviewer"
@@ -78,8 +114,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hidden-way-east",
-   "text": "The way to the east watchtower leaves the field at (1167,1041) through a thicket. The game map lets it fade out near (1204,1050) and shows no join. It is drawn as a covered way of 24 px on purpose.",
    "applies_to": {
     "box": [
      1160,
@@ -88,17 +122,17 @@
      1056
     ]
    },
+   "id": "hidden-way-east",
+   "text": "The way to the east watchtower leaves the field at (1167,1041) through an open cutting between two rock banks. It is plain floor with plain walls (F004), no longer a covered way. The game map lets it fade out near (1204,1050) and shows no join, but people walk through. Bushes stand at its west mouth: keep trees and bushes off the way itself.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "pond-in-pit",
-   "text": "The closed outline is the pit with the pond. The floor has a hole there: fill it with water. It has no hole or pit mark because of the water.",
    "applies_to": {
     "box": [
      930,
@@ -107,18 +141,17 @@
      956
     ]
    },
+   "id": "pond-in-pit",
+   "text": "The closed outline, wall-22 with a piece of wall-10, is the pit with the pond, in the same shape and place as before. Its east and south sides border the field; behind its north and west sides there is now paper, no floor. Fill it with water. It has no hole or pit mark because of the water.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "north-beach",
-   "meant": true,
-   "text": "Low shore under a cliff, not joined to the ways in the data. The game map only hints at it with pale lines. Drawn as unreached, with paler lines.",
    "applies_to": {
     "box": [
      806,
@@ -127,6 +160,9 @@
      732
     ]
    },
+   "id": "north-beach",
+   "meant": true,
+   "text": "Low shore under a cliff, not joined to the ways in the data. The game map only hints at it with pale lines. Drawn as unreached, with paler lines.",
    "for": [
     "decorator",
     "reviewer"
@@ -136,9 +172,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-beach",
-   "meant": true,
-   "text": "Low shore under a cliff, not joined to the ways in the data. The game map only hints at it with pale lines. Drawn as unreached, with paler lines.",
    "applies_to": {
     "box": [
      660,
@@ -147,6 +180,9 @@
      972
     ]
    },
+   "id": "west-beach",
+   "meant": true,
+   "text": "Low shore under a cliff, not joined to the ways in the data. The game map only hints at it with pale lines. Drawn as unreached, with paler lines.",
    "for": [
     "decorator",
     "reviewer"
@@ -167,9 +203,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "alzadaal-cave",
-   "meant": true,
-   "text": "The cave to Alzadaal Undersea Ruins runs on under the small field at (865,745), which lies about 8 yalm above it. The dashes over the field are meant. The box of door _1g3 stands in the mouth of the cave; the floor listed behind it is the hilltop above, so it has no room.",
    "applies_to": {
     "box": [
      808,
@@ -178,6 +211,9 @@
      782
     ]
    },
+   "id": "alzadaal-cave",
+   "meant": true,
+   "text": "The cave to Alzadaal Undersea Ruins runs on under the small field at (865,745), which lies about 8 yalm above it. The dashes over the field are meant. The box of door _1g3 stands in the mouth of the cave; the floor listed behind it is the hilltop above, so it has no room.",
    "for": [
     "decorator",
     "reviewer"
@@ -187,8 +223,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "watchtowers",
-   "text": "The octagon at (1264,1136) is the foot of the east watchtower, open to the west at door _1g0. The west watchtower at (782,1136) has no door in the data: its floor is left plain for the landmark.",
    "applies_to": {
     "box": [
      766,
@@ -197,17 +231,17 @@
      1152
     ]
    },
+   "id": "watchtowers",
+   "text": "The octagon at (1264,1136) is the foot of the east watchtower, open to the west at door _1g0. The west watchtower at (782,1136) has no door in the data: its floor is left plain for the landmark. The field round the east watchtower is smaller since this run: its walls run along y 1158 to 1164 in the south and x 1287 to 1292 in the east.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "steps-in-big-field",
-   "text": "Two rock steps stand in the big field, ledge-t89cd1 and ledge-5. Each starts on a wall and ends in the open, where the step becomes a slope people walk.",
    "applies_to": {
     "box": [
      1000,
@@ -216,13 +250,53 @@
      1068
     ]
    },
+   "id": "steps-in-big-field",
+   "text": "Two rock steps stand in the big field. ledge-t89cd1 now starts at (1017,1063) on the corner of the thicket, as wall-4 runs along its west part; ledge-5 starts on the north wall. Each ends in the open, where the step becomes a slope people walk.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-cave-way",
+   "text": "New in this run: from the mouth of the west cave to Aydeewa Subterrane at (880,934) the way is a lane about 10 px wide, round the west and south of a thicket, and joins the field at (900,980). Before, the thicket was drawn as floor and a wall cut the lane off. Decor that stood on the old land or floor at (870-935,936-985) may need to move off the lane.",
+   "applies_to": {
+    "box": [
+     868,
+     932,
+     936,
+     990
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "al-zahbi-road",
+   "text": "The road to Al Zahbi is drawn as al-zahbi-road-width asks: walls at y 1267 and y 1293, the short piece past the exit from x 1153 to x 1190. The arrow and the name stay where they are. The data has walkers on a narrower strip, about y 1273 to 1287, between low banks; the remark goes before it.",
+   "applies_to": {
+    "box": [
+     1090,
+     1250,
+     1192,
+     1310
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -254,6 +328,38 @@
    },
    "outputs": {
     "drawing.svg": "79976464637d26dcb2f1eb8c12d3e8fb98f73f9d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "df79a56f023b34d9ee3bc5221bc03e94f1c97dfa",
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   },
+   "outputs": {
+    "drawing.svg": "6d8882aa1fb83e49eb2872c7a8b3abdb3ad51f1a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "df79a56f023b34d9ee3bc5221bc03e94f1c97dfa",
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   },
+   "outputs": {
+    "drawing.svg": "d1032ca604836d2bd746eadbd007bb04eb36f04e"
    }
   }
  ]
