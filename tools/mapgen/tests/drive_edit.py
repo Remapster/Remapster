@@ -7,7 +7,7 @@ screenshots. It needs `chromium` (or $CHROMIUM) and nothing beside Python: a sma
 It changes zones/ of CHECKOUT, so give it one that nobody works in, with the maps 230/0, 104/0, 82/0, 151/1, 245/0, 246/0, 61/0, 103/0, 105/0, 138/1, 161/1, 238/1 and 238/2. With changes in zones/ it
 refuses, unless `--reset` lets it put zones/ back to git and clear the drafts. It never touches the checkout that it is run from.
 
-The steps are in seven parts that do not need each other: each begins with zones/ as in git and no drafts. `--part 2` runs one, so that
+The steps are in eight parts that do not need each other: each begins with zones/ as in git and no drafts. `--part 2` runs one, so that
 they can run side by side, each in a checkout of its own; without it they run one after the other, and zones/ is put back in between.
 """
 import argparse
@@ -269,7 +269,8 @@ class Drive:
              ('two_people', 'filtered', 'together', 'next_map', 'known'),
              ('ten',),
              ('signs', 'signs_saved', 'signs_of_two', 'signs_automatic', 'names', 'doors'),
-             ('markers', 'markers_crowded', 'markers_saved', 'markers_floors', 'markers_of_two', 'markers_alternate', 'nation'))
+             ('markers', 'markers_crowded', 'markers_saved', 'markers_floors', 'markers_of_two', 'markers_alternate', 'nation'),
+             ('send',))
 
     def run(self):
         b, js = self.b, self.js
@@ -584,6 +585,77 @@ class Drive:
         self.ok('and redo', not js('tab.compare') and js('tab.state.labels') == was)
         self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
         self.shot('after')
+
+    # ---- sending, to a bare repository that git takes for GitHub
+
+    def send(self):
+        b, js, git = self.b, self.js, lambda *args, at=self.repo: subprocess.run(['git', '-C', at, *args], check=True, stdout=subprocess.PIPE, encoding='utf-8').stdout.strip()
+        hub, url = tempfile.mkdtemp(), 'https://github.com/example/nowhere.git'            # should git not take the folder, there is nothing at that address
+        git('init', '-q', '--bare', '-b', 'master', at=hub)
+        with open(os.path.join(hub, 'objects/info/alternates'), 'w') as fh:
+            fh.write(git('rev-parse', '--path-format=absolute', '--git-path', 'objects') + '\n')
+        git('update-ref', 'refs/heads/master', git('rev-parse', 'HEAD'), at=hub)
+        was, push = git('config', 'remote.origin.url'), git('config', '--default', '', '--get', 'remote.origin.pushurl')
+        git('config', f'url.{hub}.insteadOf', url)
+        git('config', 'remote.origin.url', url)
+        if push:
+            git('config', '--unset', 'remote.origin.pushurl')
+        state = lambda: (git('status', '--porcelain', '-uall', '--', 'zones'), git('rev-parse', 'HEAD'), git('branch', '--show-current'))
+        shown = lambda: js("[...document.querySelectorAll('dialog.send .maps button')].map(b => [b.lastChild.textContent, b.querySelector('.work').textContent, b.classList.contains('on'), b.disabled])")
+
+        def ask():
+            self.button('Send')
+            self.wait("!!document.querySelector('dialog.send')", 'the dialog', 30)
+        try:
+            self.ok('nothing is saved, so there is nothing to send', js("$('send').disabled"))
+            b.click(self.middle('place.manor'))
+            b.key('ArrowRight')
+            b.key('s', CTRL | SHIFT)
+            self.wait('!!tab.job', 'compose begins')
+            self.wait('!tab.job', 'compose ends', 180)
+            b.key('Escape')
+            self.open('104', '104/0')
+            js("tab.sel = ['label:' + tab.state.labels[0].id]")
+            b.key('ArrowRight')
+            b.key('s', CTRL)
+            self.wait('!tab.saving && !tab.dirty', 'saved')
+            before = state()
+            self.wait("!$('send').disabled", 'there is something to send')
+            ask()
+            self.shot('send-first')
+            self.ok(f'the composed map is ticked, the saved one cannot be: {shown()}', shown() == [['104/0', 'not composed', False, True], ['230/0', 'composed', True, False]])
+            self.ok('without a name nothing goes', js("document.querySelector('dialog.send .acts .main').disabled && document.activeElement.matches('dialog.send input')"))
+            b.key('Escape')
+            with open(os.path.join(self.repo, 'build/edit/github.json'), 'w') as fh:         # GitHub is not asked for it here
+                json.dump({'login': 'Spalose', 'id': 1}, fh)
+            ask()
+            self.shot('send')
+            git('update-ref', '-d', 'refs/heads/master', at=hub)
+            self.button('Send 1 map')
+            self.wait("document.querySelector('dialog.send .wrong')?.hidden === false", 'an error', 30)
+            self.shot('send-failed')
+            git('update-ref', 'refs/heads/master', before[1], at=hub)
+            self.button('Send 1 map')
+            self.wait("!!document.querySelector('dialog.send a')", 'it is sent', 60)
+            self.shot('sent')
+            branch = git('for-each-ref', '--format=%(refname:short)', 'refs/heads/by-hand-*', at=hub)
+            files = git('diff', '--name-only', 'master', branch, at=hub).split('\n')
+            self.ok(f'{branch} has {files}', len(branch.split()) == 1 and {'zones/230/0/labels.json', 'zones/230/0/map.svg', 'zones/230/0/renders/map.webp'} <= {*files} and all(f.startswith('zones/230/0/') for f in files))
+            self.ok('the page of GitHub', js("document.querySelector('dialog.send a').href").startswith(f'https://github.com/example/nowhere/compare/master...{branch}?expand=1&title='))
+            self.ok('the checkout is as it was', state() == before)
+            b.key('Escape')
+            ask()
+            self.shot('send-again')
+            self.ok(f'it says that the map was sent: {shown()[1]}', shown()[1] == ['230/0', 'sent', False, False])
+            b.key('Escape')
+            b.errors = [e for e in b.errors if not (' 409 ' in e and '/api/send' in e)]
+        finally:
+            git('config', '--remove-section', f'url.{hub}')
+            git('config', 'remote.origin.url', was)
+            if push:
+                git('config', 'remote.origin.pushurl', push)
+            git('update-ref', '-d', 'refs/remotes/origin/master')          # the next fetch brings it back
+            shutil.rmtree(hub)
 
     # ---- the list of maps: whose changes, several at once, the next one
 
@@ -2057,7 +2129,7 @@ def main(what=Drive, doc=__doc__):
     def reset():
         git('checkout', '-q', '--', 'zones')
         git('clean', '-fdq', 'zones')
-        for n in ('drafts', 'open.json', 'work.json'):
+        for n in ('drafts', 'open.json', 'work.json', 'github.json', 'sent.json'):
             path = os.path.join(repo, 'build/edit', n)
             shutil.rmtree(path) if os.path.isdir(path) else os.path.exists(path) and os.remove(path)
     if a.reset:

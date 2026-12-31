@@ -1,8 +1,9 @@
 """`mg edit [map ...]`: the map editor, a page in the browser for the labels, title and compass of the maps in this checkout. Our own code.
 
 It starts a server for this computer alone and opens its page (edit.html). docs/mapgen/EDITOR.md is the interface between the two;
-the files of a map are read and written by editdoc.py, its pictures and labels drawn by editpic.py. No commits: people make those
-with git. It needs rsvg-convert and the fonts of the maps, and neither the game nor claude nor Recast.
+the files of a map are read and written by editdoc.py, its pictures and labels drawn by editpic.py. editsend.py sends maps to GitHub as
+one branch when a person asks for it, and else nothing commits. It needs rsvg-convert and the fonts of the maps, and neither the game nor
+claude nor Recast.
 
 **What it answers.** The calls of EDITOR.md and nothing else. Each needs the token in a header (a picture or font: `?t=`), which only the
 page has, a Host of this server and, where there is one, its Origin. A map is one of the list of finished maps, never a path. What it
@@ -33,7 +34,7 @@ import urllib.parse
 import urllib.request
 import webbrowser
 
-from . import alternate, editdecor, editdoc, editmarkers, editwork, osys, paper, picture, zonefile
+from . import alternate, editdecor, editdoc, editmarkers, editsend, editwork, osys, paper, picture, zonefile
 from .bundle import Bundle
 from .imgio import atomic_write
 
@@ -118,6 +119,11 @@ class Jobs:
             t0 = job.get('since')
             return {k: v for k, v in job.items() if k != 'since'} | ({'seconds': round(time.time() - t0, 1)} if t0 else {})
 
+    def busy(self):
+        """The maps that are composed now or wait for it."""
+        with self.lock:
+            return {j['map'] for j in self.jobs.values() if j['state'] in ('waits', 'runs')}
+
     def _run(self, job, turn):
         with turn, self.slots:
             t0, since = time.time(), time.time_ns()
@@ -194,8 +200,9 @@ def before_of(bundle):
 class Editor:
     """What the calls do, without HTTP: each takes what the URL has and the body, and gives the answer."""
 
-    def __init__(self, repo='.', token=None):
+    def __init__(self, repo='.', token=None, show=None):
         self.repo, self.token = repo, token or kept_token(repo)
+        self.show = show or (lambda url: None)   # opens an address in the browser
         self.sign = sign(repo)
         self.jobs = Jobs(repo)
         self.tabs = threading.Lock()             # one list of open maps at a time is written
@@ -343,6 +350,23 @@ class Editor:
     def compose(self, key, _=None):
         return {'job': self.jobs.start(self.bundle(key).map)}
 
+    def sendable(self, _):
+        return {'maps': editsend.sendable(self.repo, self.maps(), changed(self.repo), self.jobs.busy()), 'account': editsend.known(self.repo)}
+
+    def account(self, body):
+        return editsend.account(self.repo, body.get('login'))
+
+    def send(self, body):
+        keys, who = body.get('maps'), editsend.known(self.repo)
+        if not isinstance(keys, list) or not all(isinstance(k, str) for k in keys):
+            raise Refused(400, 'No list of maps came with that.')
+        if not who:
+            raise Refused(400, 'Say first which GitHub account is yours.')
+        got = editsend.send(self.repo, self.maps(), lambda: changed(self.repo), keys, who, self.jobs.busy)
+        log.info('sent %s as the branch %s', ', '.join(got['maps']), got['branch'])
+        self.show(got['url'])
+        return got
+
     def job(self, i, _):
         got = self.jobs.get(i)
         return got | {k: got[k] and f'{got[k]}?t={self.token}' for k in ('before', 'after')}
@@ -368,7 +392,8 @@ CALLS = [(method, re.compile(url), what) for method, url, what in (
     ('GET', '/api/start', Editor.start), ('GET', '/api/lists', Editor.lists), ('POST', '/api/who', Editor.who), ('PUT', '/api/open', Editor.put_open),
     ('GET', f'/api/map/{MAP}', Editor.doc), ('PUT', f'/api/draft/{MAP}', Editor.put_draft), ('DELETE', f'/api/draft/{MAP}', Editor.drop_draft),
     ('POST', f'/api/rebase/{MAP}', Editor.rebase), ('POST', f'/api/draw/{MAP}', Editor.draw), ('POST', f'/api/crossed/{MAP}', Editor.crossed),
-    ('POST', f'/api/save/{MAP}', Editor.save), ('POST', f'/api/compose/{MAP}', Editor.compose), ('GET', r'/api/job/(\d+)', Editor.job))]
+    ('POST', f'/api/save/{MAP}', Editor.save), ('POST', f'/api/compose/{MAP}', Editor.compose), ('GET', r'/api/job/(\d+)', Editor.job),
+    ('GET', '/api/send', Editor.sendable), ('POST', '/api/account', Editor.account), ('POST', '/api/send', Editor.send))]
 PIC = re.compile(rf'/pic/{MAP}/([\w-]+)/([\w-]+\.(?:png|webp))')
 JOB = re.compile(r'job-\d+/(?:before|after)\.webp')
 
@@ -480,6 +505,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.fail(e.code, str(e), **e.more)
         except (editdoc.Wrong, zonefile.NoMap) as e:
             self.fail(400, str(e))
+        except editsend.Cannot as e:
+            self.fail(409, str(e))
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):      # the page went away
             self.close_connection = True
         except (Exception, SystemExit) as e:      # the tools say what is wrong with a file by SystemExit
@@ -550,7 +577,7 @@ def main(argv, repo='.'):
         return 0
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s', datefmt='%H:%M:%S')
     keys = [zonefile.told(m, repo, build=False) for m in a.maps]
-    editor = Editor(repo)
+    editor = Editor(repo, show=None if a.no_browser else webbrowser.open)
     for k in keys:
         if not any(m['map'] == k for m in editor.maps()):
             raise SystemExit(f'{k} is no finished map: the editor needs its drawing and its map.svg')

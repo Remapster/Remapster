@@ -165,6 +165,8 @@ dialog.tall .acts { flex-direction: column; } dialog.tall .acts button { text-al
 .maps .work.saved::before { background: var(--warn); } .maps .work.composed::before { background: var(--good); }
 .chooser input { width: 100%; font-size: 15px; padding: 8px 11px; margin-bottom: 8px; }
 .chooser .filter { margin-bottom: 8px; } .chooser .seg button { padding: 4px 8px; } .chooser .together { margin-top: 8px; min-height: 32px; }
+dialog.send { width: 620px; } dialog.send .maps { max-height: min(400px, 45vh); margin-bottom: 12px; align-content: start; } dialog.send .maps button:disabled { opacity: .6; }
+dialog.send .wrong { color: var(--bad); white-space: pre-line; } dialog.send code { user-select: all; } dialog.send a { overflow-wrap: anywhere; color: var(--accent); }
 dialog.choose { width: 620px; } dialog.choose .maps { height: min(480px, 60vh); align-content: start; }
 #empty .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
 #empty .maps { height: calc(100vh - 290px); align-content: start; }
@@ -711,6 +713,7 @@ function paintTabs() {                                   // built anew only when
   const no = !tab?.state || !!tab.saving || !!tab.job;
   $('save').disabled = no || !tab.dirty; $('compose').disabled = no;
   const next = tab && nextOf(tab), to = next && mapOf(next);
+  $('send').disabled = !START.changed.length;
   $('next').disabled = !tab; $('next').textContent = to ? `Next: ${tabName(to)}` : tab ? 'End of the list' : 'Next map';
   $('next').title = to ? `Open the next map of the list: ${to.name}${to.line ? ', ' + to.line : ''} (G)` : 'The list you last opened a map from has no more maps';
   const only = undrawn(tab);                             // they are not in the picture, so there is nothing to compose
@@ -3144,6 +3147,42 @@ function busy(text) {                                    // nothing else can be 
   document.body.append(d); d.showModal();
   return () => { if (d.isConnected) { d.close(); d.remove(); } };
 }
+const SENDS = { saved: ['not composed', 'Open it and press Save and compose first'], busy: ['is being composed', 'Wait until that is done'] };
+async function sendMaps() {                              // the saved maps, and which of them go into one pull request
+  const end = busy('Looking at your maps ...');
+  let got;
+  try { got = await call('GET', '/api/send'); } catch (e) { return failed('The list of your maps did not come.', e); } finally { end(); }
+  const picked = new Set(got.maps.filter(m => m.state === 'ready' && !m.sent?.same).map(m => m.map)), open = new Set([...START.drafts.map(d => d.map), ...tabs.filter(t => t.dirty).map(t => t.map)]);
+  let account = got.account, sending = false;
+  const go = h('button', { cls: 'main', onclick: () => send() }), wrong = h('p', { cls: 'wrong', role: 'alert', hidden: true });
+  const name = h('input', { type: 'text', 'aria-label': 'Your name on GitHub', placeholder: 'Your name on GitHub', autocomplete: 'off', spellcheck: false, oninput: () => count(), onkeydown: ev => { if (ev.key === 'Enter' && !go.disabled) send(); } }), who = h('div', { cls: 'row' });
+  const count = () => { go.textContent = picked.size === 1 ? 'Send 1 map' : `Send ${picked.size} maps`; go.disabled = sending || !picked.size || !account && !name.value.trim(); };
+  const sayAccount = () => { who.replaceChildren(...account ? [h('span', { cls: 'small muted' }, `Sent as ${account.login} on GitHub, with GitHub's no-reply address.`), h('button', { cls: 'reset', onclick: () => { name.value = account.login; account = null; sayAccount(); name.focus(); } }, 'Change')] : [name, h('span', { cls: 'small muted' }, 'It is asked once. Your e-mail address is not sent.')]); count(); };
+  const row = m => {
+    const [word, tip] = SENDS[m.state] || (m.sent ? m.sent.same ? ['sent', 'Sent as it is now. Send it again to get to the same page'] : ['changed since it was sent', 'It goes into a new pull request'] : ['composed', '']);
+    const e = h('button', { disabled: m.state !== 'ready', cls: picked.has(m.map) ? 'on' : '', 'aria-pressed': String(picked.has(m.map)), onclick: () => { if (sending) return; const on = !picked.has(m.map); picked[on ? 'add' : 'delete'](m.map); e.classList.toggle('on', on); e.setAttribute('aria-pressed', String(on)); count(); } },
+      h('i', { cls: 'box' }), h('span', { cls: 'grow' }, shortName(mapOf(m.map))), open.has(m.map) && h('span', { cls: 'small muted', tip: 'What you have not saved stays here' }, 'has unsaved changes'), h('span', { cls: 'small work ' + (m.state === 'ready' ? 'composed' : 'saved'), tip }, word), h('span', { cls: 'muted small' }, m.map));
+    return e;
+  };
+  const d = h('dialog', { cls: 'send', 'aria-label': 'Send maps' }, h('h1', {}, 'Send maps'),
+    got.maps.length ? h('p', {}, 'The maps you tick go to GitHub as one pull request. All else stays on this computer as it is.') : h('p', {}, 'No saved map is waiting to be sent.'),
+    h('div', { cls: 'maps' }, got.maps.map(row)), got.maps.length > 0 && who, wrong, h('div', { cls: 'acts' }, h('button', { cls: 'line', onclick: () => { if (!sending) d.close(); } }, 'Close'), got.maps.length > 0 && go));
+  const send = async () => {
+    sending = true; wrong.hidden = true; count(); go.textContent = 'Sending ...';
+    try {
+      if (!account) { account = await call('POST', '/api/account', { login: name.value }); sayAccount(); go.textContent = 'Sending ...'; }
+      const { url, maps } = await call('POST', '/api/send', { maps: [...picked] });
+      d.replaceChildren(h('h1', {}, maps.length === 1 ? 'The map is on GitHub' : `${maps.length} maps are on GitHub`), h('p', {}, 'One click is left: ', h('b', {}, 'Create pull request'), ' on the page that opened in your browser. The label mapgen-pr is chosen there already.'),
+        h('p', {}, h('a', { href: url, target: '_blank', rel: 'noreferrer' }, 'Open the page')), h('p', { cls: 'small muted' }, 'When the pull request is merged, get the newest maps with ', h('code', {}, 'git add zones'), ' and then ', h('code', {}, 'git pull'), '.'),
+        h('div', { cls: 'acts' }, h('button', { cls: 'main', autofocus: true, onclick: () => d.close() }, 'Done')));
+      d.querySelector('.main').focus();
+    } catch (e) { wrong.textContent = e.message; wrong.hidden = false; if (!(e instanceof Refused)) console.error(e); }
+    sending = false; count();
+  };
+  d.addEventListener('cancel', ev => { if (sending) ev.preventDefault(); });
+  d.addEventListener('close', () => { d.remove(); $('view').focus({ preventScroll: true }); });
+  sayAccount(); document.body.append(d); d.showModal(); (account || !got.maps.length ? d.querySelector('.acts').lastChild : name).focus();
+}
 const FILTERS = [['all', 'All maps', 'Every finished map'], ['mine', 'Changed by me', 'Maps that you changed in this editor and saved'], ['saved', 'Only saved', 'Your newest change is saved, but not in the picture of the map yet'], ['composed', 'Composed', 'Your changes are in the picture of the map']];
 const WORK = { saved: ['only saved', 'You changed this map and saved it. It is not composed yet'], composed: ['composed', 'You changed this map, and it was composed since'], remarks: ['remarks', 'You wrote remarks on this map. They need no composing'], markers: ['only markers', 'You moved markers on this map. They need no composing'] };
 let filter = 'all';
@@ -3223,7 +3262,8 @@ $('plus').append(icon('plus')); $('plus').title = `Open a map (${CTRL}+O)`; $('p
 $('do').append(h('div', { cls: 'seg', id: 'mode', role: 'group', 'aria-label': 'What is edited' }, [['labels', 'Labels', 'Edit labels, banner and compass (M)'], ['shapes', 'Shapes', 'Edit stencils, water and other shapes (M)']].map(([mode, name, tip]) => h('button', { tip, onclick: () => setMode(tab, mode) }, name))),
   h('button', { cls: 'line', id: 'save', disabled: true, tip: `Write your changes to the files of the map (${CTRL}+S)`, onclick: () => save(tab) }, 'Save'),
   h('button', { cls: 'main', id: 'compose', disabled: true, tip: `Save, then make the finished picture of the map (${CTRL}+Shift+S)`, onclick: () => save(tab, true) }, 'Save and compose'),
-  h('button', { cls: 'line', id: 'next', disabled: true, onclick: () => openNext(tab) }, 'Next map'));
+  h('button', { cls: 'line', id: 'next', disabled: true, onclick: () => openNext(tab) }, 'Next map'),
+  h('button', { cls: 'line', id: 'send', disabled: true, tip: 'Send saved maps to GitHub, as one pull request', onclick: sendMaps }, 'Send'));
 for (const [id, name, tip, act] of [['out', '-', 'Zoom out (-)', () => zoomTo(tab?.view.z / 1.25)], ['in', '+', 'Zoom in (+)', () => zoomTo(tab?.view.z * 1.25)], ['fit', 'Fit', 'The whole map (0)', () => fit()], ['full', '100 %', 'One px of the map is one of the screen (1)', () => zoomTo(1)]]) Object.assign($(id), { textContent: name, title: tip, onclick: () => { if (tab?.view) act(); } });
 // Two windows with one map would write over each other's drafts: the window that was opened last has the editor.
 const windows = 'BroadcastChannel' in window ? new BroadcastChannel('edit') : null;
