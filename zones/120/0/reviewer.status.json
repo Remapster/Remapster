@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -165,6 +165,26 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #260",
+   "new_remarks": [
+    "cartographer:terrace-cliffs-unbroken",
+    "cartographer:crystal-chain-walls",
+    "decorator:garlaige-shelf-one-way",
+    "decorator:crystal-ridges-as-chains"
+   ],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -192,6 +212,11 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r2: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #260; first the cartographer"
   }
  ]
 }
