@@ -159,6 +159,8 @@ ROOF_EDGE = 3.0           # yalm: how far past its room's outline a roof may rea
 PROP_WIDE = 5.0           # yalm: a raised thing narrower than this, no larger than PROP_AREA, that no drawn line touches
 PROP_AREA = 80.0          # square yalm: lies loose on the floor (112's beams: 39 to 46)
 LINE_NEAR = 3 / 4         # map units (3 px of the 2048 map): a line this near an edge is drawn along it
+BANK = 5.0                # map units (20 px): so far the bank of a river that ends runs along it
+RIVER_END = 1.25          # map units (5 px): so near to the line between its banks' ends a river's water ends there too
 SHORE_NEAR = 2.0          # map units (8 px): water that ends this near a drawn line ends at that shore (238: 3 to 8 px)
 SEA_RIM = 1.0             # map units (4 px): water that comes this near the square edge of the map is open sea
 BANK_SIDE, BANK_PART = 16.0, 3.0         # map units: a coast is a man-made bank where a side this long meets one of at least BANK_PART
@@ -2839,9 +2841,32 @@ def open_side(w, part, soft):
     return out
 
 
+def river_ends(water, lines, floor):
+    """The lines across the ends of narrow rivers, from the end of one bank to that of the other: both have run along the water for BANK, it
+    stops where they do, and past that nothing is drawn (S-05). All of such an end counted as the shore of its banks (43/1, 140/1, 291/1)."""
+    rim, tree, ends = water.boundary, shapely.STRtree(lines), []
+    for n, ln in enumerate(lines):
+        if ln.length < BANK or ln.is_closed:
+            continue
+        for tail in (substring(ln, 0, BANK), substring(ln, ln.length, ln.length - BANK)):
+            p = Point(tail.coords[0])
+            if tail.intersection(rim.buffer(RIVER_END)).length > 0.8 * BANK and not any(j != n for j in tree.query(p, 'dwithin', LINE_NEAR)):
+                ends.append((n, p, np.subtract(tail.coords[0], tail.coords[-1]) / BANK))
+    out = []
+    for (n, p, u), (m, q, v) in itertools.combinations(ends, 2):
+        if n == m or not LINE_NEAR < p.distance(q) <= 4 * SHORE_NEAR or u @ v < 0.5:
+            continue
+        across, (dx, dy) = LineString([p, q]), (u + v) / 2
+        past = Polygon([(x + d * dx, y + d * dy) for d, ps in ((RIVER_END, (p, q)), (BANK, (q, p))) for x, y in [ps[0].coords[0], ps[1].coords[0]]])
+        if rim.intersection(across.buffer(RIVER_END)).length >= 0.6 * across.length and past.is_valid and past.disjoint(floor) \
+                and past.intersection(water).area < 0.1 * past.area and not len(tree.query(past, 'intersects')):
+            out.append(across)
+    return out
+
+
 def water_fade(decor, floor, frame, tokens, size, lines=()):
     """SPEC 23: (window, greys, their shares), the mask that fades the decorator's water out from its open edges (those not against
-    the drawn floor, nor along one of the drawn `lines`: a shore somebody drew is no open water) over
+    the drawn floor, nor along one of the drawn `lines`: a shore somebody drew is no open water, but the end of a river between two banks is) over
     `fills.water.fade_px` (px of the 2048 map), the open sea from a long one over `fills.water.sea.end_px`, so that sea
     and coast run out together; white outside the window; None when no edge is open."""
     water = water_of(decor)
@@ -2852,9 +2877,13 @@ def water_fade(decor, floor, frame, tokens, size, lines=()):
     end = tokens['fills']['water']['sea']['end_px'] * size / 2048
     win = geom_window(water, size, int(math.ceil(max(fade, 2 * end))) + near + RIM)
     w = poly_part(water, size, win)[1]
-    dry = ndimage.binary_dilation(poly_part(floor, size, win)[1], iterations=near)
+    dry, ends = ndimage.binary_dilation(poly_part(floor, size, win)[1], iterations=near), []
     if lines:
-        dry |= grow(line_mask(lines, size)[win], max(near, SHORE_NEAR * size / 512))
+        shore = grow(line_mask(lines, size)[win], max(near, SHORE_NEAR * size / 512))
+        ends = river_ends(water, lines, floor)
+        if ends:
+            shore &= ~poly_part(shapely.union_all([ln.buffer(RIVER_END) for ln in ends]), size, win)[1]
+        dry |= shore
     edge = w & ~ndimage.binary_erosion(w) & ~dry
     if seas(water):                               # it goes on past the map's edge: sea_fade is for that
         rim = int(math.ceil(SEA_RIM * size / 512)) + 1
@@ -2876,6 +2905,12 @@ def water_fade(decor, floor, frame, tokens, size, lines=()):
         far = np.r_[False, long[1:]][names]
         past = edge & ~far & ~inside[win]
     grey = distance_to(edge & ~far & ~past, fade)
+    for ln in ends:                               # a short river, or a pool with such an end, keeps half of its water (93/11)
+        own = min(polygons(water), key=ln.distance)
+        long = own.hausdorff_distance(ln.centroid) * size / 512
+        if long < 2 * fade:
+            m = poly_part(own, size, win)[1]
+            grey = np.where(m, distance_to(edge & ~far & ~past & m, long / 2), grey)
     if not (far | past).any():
         return win, np.rint(grey * 255).astype(np.uint8), grey
     # the open side, everything outside the water that is nearer to the sea's open edge than to a shore, blurred: at the

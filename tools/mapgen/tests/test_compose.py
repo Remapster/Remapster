@@ -541,6 +541,26 @@ class ComposeTests(unittest.TestCase):
         self.assertLess(at(485, 400), 0.02)                    # the line that only ends the picture is no coast
         self.assertIsNone(fade([], lake))
 
+    def test_the_end_of_a_narrow_river_fades_out_between_its_banks(self):
+        """43/1, 140/1, 291/1: the banks are 12 px apart, so all of the end lay as near to them as a shore does."""
+        water, floor = box(100, 98.5, 200, 101.5), box(200, 80, 300, 120)
+        banks = [LineString([(100, y), (200, y)]) for y in (98.5, 101.5)]
+        def fade(water, lines, floor=floor):
+            return compose.water_fade(self.water(f'<path class="rm-f-water" d="{D.poly_d(water)}"/>'), floor, {'s': 1.0}, TOKENS, 1024, lines)
+        def at(got, x):
+            win, grey, _ = got
+            return int(grey[200 - win[0].start, int(x * 2) - win[1].start])
+        got = fade(water, banks)
+        self.assertLess(at(got, 101), 40)
+        self.assertEqual(at(got, 150), 255)
+        self.assertEqual(at(got, 198), 255)                                                  # against the floor it stays
+        short = fade(box(170, 98.5, 200, 101.5), [LineString([(170, y), (200, y)]) for y in (98.5, 101.5)])
+        self.assertEqual(at(short, 187), 255)                                                # half of a short one stays (93/11)
+        for lines in ([*banks, LineString([(100, 98.5), (100, 101.5)])],                     # a line across: a dam, a grate
+                      [*banks, LineString([(90, 100), (99, 100)])]):                         # something is drawn past the end
+            self.assertIsNone(fade(water, lines), lines)
+        self.assertIsNone(fade(water, banks, shapely.union_all([floor, box(80, 90, 99, 110)])))           # it goes in under floor
+
     def test_a_name_on_the_open_sea_has_water_of_its_own(self):
         """Style guide S-05 (118; Spalose, 2026-12-26): it lies under the name and past it, and is one shape with the coast's. A name on land has none."""
         sea = '<path id="sea" class="rm-f-water" d="M0,140 L512,140 L512,512 L0,512 Z"/>'
