@@ -1,0 +1,21 @@
+{
+ "format": "remapster-zone/1",
+ "zone": 168,
+ "name": "Chamber of Oracles",
+ "type": "battlefield",
+ "look": "dungeon",
+ "wade": false,
+ "maps": [
+  {"id": 0, "level": 0, "level_by_hand": true, "visual_id": 1, "name": "East Entrance", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 7, "off_x": 13, "off_y": -187}},
+  {"id": 101, "level": 0, "level_by_hand": true, "visual_id": 2, "name": "Arena", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 15, "off_x": -256, "off_y": -182}},
+  {"id": 102, "level": 0, "level_by_hand": true, "visual_id": 3, "name": "West Entrance", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 11, "off_x": -691, "off_y": -176}},
+  {"id": 103, "name": "Arena 2", "remapster": null, "image": null, "linked_by": null, "same_as": "168/101", "frame": {"scale": 15, "off_x": -256, "off_y": -902}},
+  {"id": 104, "name": "Arena 3", "remapster": null, "image": null, "linked_by": null, "same_as": "168/101", "frame": {"scale": 15, "off_x": -256, "off_y": 538}}
+ ],
+ "decks": [
+  {"map": 101, "x": [-35.0, 35.0], "n": [-81.0, 33.0], "h": [null, null]},
+  {"map": 102, "x": [-241.0, -156.0], "n": [-112.0, 40.0], "h": [null, null]},
+  {"map": 103, "x": [-35.0, 35.0], "n": [159.0, 273.0], "h": [null, null]},
+  {"map": 104, "x": [-35.0, 35.0], "n": [-321.0, -207.0], "h": [null, null]}
+ ]
+}

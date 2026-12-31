@@ -1,0 +1,19 @@
+{
+ "format": "remapster-zone/1",
+ "zone": 165,
+ "name": "Throne Room",
+ "type": "battlefield",
+ "look": "dungeon",
+ "wade": false,
+ "maps": [
+  {"id": 0, "level": 0, "level_by_hand": true, "visual_id": 1, "name": "Entrance", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 5, "off_x": -254, "off_y": -256}},
+  {"id": 101, "level": 0, "level_by_hand": true, "visual_id": 2, "name": "Arena", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 11, "off_x": -1211, "off_y": 272}},
+  {"id": 102, "name": "Arena 2", "remapster": null, "image": null, "linked_by": null, "same_as": "165/101", "frame": {"scale": 11, "off_x": -2619, "off_y": 1328}},
+  {"id": 103, "name": "Arena 3", "remapster": null, "image": null, "linked_by": null, "same_as": "165/101", "frame": {"scale": 11, "off_x": -1915, "off_y": 800}}
+ ],
+ "decks": [
+  {"map": 101, "x": [-517.0, -355.0], "n": [-280.0, -200.0], "h": [null, null]},
+  {"map": 102, "x": [-1157.0, -995.0], "n": [-760.0, -680.0], "h": [null, null]},
+  {"map": 103, "x": [-837.0, -675.0], "n": [-520.0, -440.0], "h": [null, null]}
+ ]
+}

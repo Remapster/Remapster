@@ -1,0 +1,19 @@
+{
+ "format": "remapster-zone/1",
+ "zone": 206,
+ "name": "Qu'Bia Arena",
+ "type": "battlefield",
+ "look": "dungeon",
+ "wade": false,
+ "maps": [
+  {"id": 0, "level": 0, "level_by_hand": true, "visual_id": 1, "name": "Entrance", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 26, "off_x": -1476, "off_y": -361}},
+  {"id": 101, "level": 0, "level_by_hand": true, "visual_id": 2, "name": "Arena", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 7, "off_x": -272, "off_y": -251}},
+  {"id": 102, "name": "Arena 2", "remapster": null, "image": null, "linked_by": null, "same_as": "206/101", "frame": {"scale": 7, "off_x": -832, "off_y": -811}},
+  {"id": 103, "name": "Arena 3", "remapster": null, "image": null, "linked_by": null, "same_as": "206/101", "frame": {"scale": 7, "off_x": 288, "off_y": 309}}
+ ],
+ "decks": [
+  {"map": 101, "x": [-118.0, 95.0], "n": [-118.0, 111.0], "h": [null, null]},
+  {"map": 102, "x": [-518.0, -305.0], "n": [282.0, 511.0], "h": [null, null]},
+  {"map": 103, "x": [282.0, 495.0], "n": [-518.0, -289.0], "h": [null, null]}
+ ]
+}

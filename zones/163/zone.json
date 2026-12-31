@@ -1,0 +1,21 @@
+{
+ "format": "remapster-zone/1",
+ "zone": 163,
+ "name": "Sacrificial Chamber",
+ "type": "battlefield",
+ "look": "dungeon",
+ "wade": false,
+ "maps": [
+  {"id": 0, "level": 0, "level_by_hand": true, "visual_id": 1, "name": "West Entrance", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 12, "off_x": -1024, "off_y": 568}},
+  {"id": 101, "level": 0, "level_by_hand": true, "visual_id": 2, "name": "Arena", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 17, "off_x": -246, "off_y": -301}},
+  {"id": 102, "level": 0, "level_by_hand": true, "visual_id": 3, "name": "East Entrance", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 11, "off_x": 433, "off_y": -1076}},
+  {"id": 103, "name": "Arena 2", "remapster": null, "image": null, "linked_by": null, "same_as": "163/101", "frame": {"scale": 17, "off_x": 706, "off_y": 787}},
+  {"id": 104, "name": "Arena 3", "remapster": null, "image": null, "linked_by": null, "same_as": "163/101", "frame": {"scale": 17, "off_x": -1198, "off_y": -1253}}
+ ],
+ "decks": [
+  {"map": 101, "x": [-39.0, 45.0], "n": [-39.0, 65.0], "h": [null, null]},
+  {"map": 102, "x": [235.0, 391.0], "n": [316.0, 430.0], "h": [null, null]},
+  {"map": 103, "x": [241.0, 325.0], "n": [-359.0, -255.0], "h": [null, null]},
+  {"map": 104, "x": [-319.0, -235.0], "n": [241.0, 345.0], "h": [null, null]}
+ ]
+}
