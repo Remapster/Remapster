@@ -189,6 +189,29 @@
     "K-11": "only the closed end of the small room behind _0qg; clean"
    },
    "summary": "Ways, doors, stairs, boulders and the shut southwest gate are as before and clear, and the changed floor-4 is there. One thing of this ticket is missing: the open shaft inside the ring has the paper colour and should be a brown pit (W-12). N-02 asks nothing here: the brief lists no way to another zone."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T06:05Z",
+   "reviewed": {
+    "decor.svg": "6e8d3e5c282a4c61c93273d26cd68c7dfb5eae46",
+    "drawing.svg": "4349a31ab06f933561e96a694a35deb151c7162e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3474948bb304f88e5d681bf52514be3f52ca5c54"
+   },
+   "coverage": {
+    "G-7": "the ring's outer rock wall, as before; clean",
+    "H-7": "ring north side and the open top of the shaft stairs, clear of the pit; clean",
+    "G-8": "ring west side; the pit's brown stops at the line, no strip of floor between; clean",
+    "H-8": "the shaft is a brown pit up to its closed line, the stairs, treads and dashed way at the foot are unchanged; F007 is fixed",
+    "I-7": "north street joined to the ring; clean",
+    "I-8": "ring east side and the outer edge of the stairs, as before; clean",
+    "G-9": "wall-22 shuts the southwest way, pale sides, floor-4 kept and fading; clean",
+    "H-9": "ring south side, the pit ends at its line at the south ledge; clean",
+    "I-9": "south street joined to the ring; clean"
+   },
+   "summary": "The open shaft inside the ring is a brown pit now, filled up to its line, and the stairs beside it read as a way down along a drop (W-12). Nothing else changed, and I find no new fault. N-02 asks nothing here: the brief lists no way to another zone."
   }
  ],
  "findings": [
@@ -566,7 +589,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The open shaft inside the ring has no pit fill",
@@ -589,6 +612,13 @@
       "wall-t2f772",
       "wall-2"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t2f772 is one closed line with data-pit through the same points, wall-2 is part of it, and compose fills it brown (164, 119, 66) with no strip of floor along the line. The stairs, wall-te0eca and the dashed way at the foot are as before, and no arrow was added."
     }
    ]
   }
