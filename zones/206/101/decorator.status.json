@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "edc66da0de8e0e054ac5767a47e3c7555edcc1d6",
+    "edges.geojson": "2e426a5d5fbf92e052063e1ef8f38d19a676cd48",
+    "features.geojson": "09168741a6306c5a93849207df513a916d0f78ff",
+    "frame.json": "9478ea5fad9d23a8db3e1ce538648d4db8d8493c",
+    "trim.json": "d7e316bb228bc251860a0f2f7d8755bd99b82195",
+    "walkable.geojson": "9f9d87317786c1959515eeee50a9c17b76e7b9df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "seat-rows-fewer",
+   "text": "The thin lines across the stands are the seat rows, four to each tier. The game has about ten in the lower tier and thirteen in the upper; one line for each would be near black. They are left out at the stairs. Cracks and sunken blocks are left out.",
+   "applies_to": {
+    "box": [
+     686,
+     602,
+     1490,
+     1406
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stair-sw-ends-at-edge",
+   "text": "The south-west stair of the stands climbs to the ring's edge, which has no gap there: the unseen wall of stops.geojson stops people both ways. The stair is in the game, so it is drawn.",
+   "applies_to": {
+    "box": [
+     830,
+     1270,
+     940,
+     1370
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-under-stands-plain",
+   "text": "The low steps of the north corridor (y 672 to 768) and the round honeycomb gratings in the floor of the two side chambers (at 941,612 and 1235,612) lie under the stands and are left out, as is done under a bridge.",
+   "applies_to": {
+    "box": [
+     889,
+     560,
+     1287,
+     872
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "one-label",
+   "text": "The map has no game map and the data names no place on it, so the exit to Fei'Yin is the only label.",
+   "applies_to": {
+    "box": [
+     440,
+     1420,
+     730,
+     1475
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "edc66da0de8e0e054ac5767a47e3c7555edcc1d6",
+    "edges.geojson": "2e426a5d5fbf92e052063e1ef8f38d19a676cd48",
+    "features.geojson": "09168741a6306c5a93849207df513a916d0f78ff",
+    "frame.json": "9478ea5fad9d23a8db3e1ce538648d4db8d8493c",
+    "trim.json": "d7e316bb228bc251860a0f2f7d8755bd99b82195",
+    "walkable.geojson": "9f9d87317786c1959515eeee50a9c17b76e7b9df"
+   },
+   "outputs": {
+    "decor.svg": "c0ec6c192a45d58ae246f97f27bf9f83cfbda9b3",
+    "labels.json": "fc7fb67c66d2184d5d9ff635ca694ac42d97fd42"
+   }
+  }
+ ]
+}
