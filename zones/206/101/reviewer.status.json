@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "c0ec6c192a45d58ae246f97f27bf9f83cfbda9b3",
+      "drawing.svg": "edc66da0de8e0e054ac5767a47e3c7555edcc1d6",
+      "labels.json": "fc7fb67c66d2184d5d9ff635ca694ac42d97fd42",
+      "map.svg": "61cdbafe46014ebc69deb40a89d84ecf3edd4bb9"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-6/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The middle walk's edges are closed across the stairs along the piers"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-6/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The stairs along both sides of each pier are not drawn"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-8",
+       "severity": "medium",
+       "category": "readability",
+       "title": "No height tone and no shadow on the stands"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 2 medium, sent back from the cartographer"
+  }
+ ]
+}
