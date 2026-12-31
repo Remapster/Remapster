@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "71ef76c6b780704a4dd3d6c957839e7ee148f78a",
+    "edges.geojson": "b911e63e29dc753706765cf0c9d5668b121accd4",
+    "features.geojson": "426b3ff5bc24d43341a7285003a95c0bd9f20020",
+    "frame.json": "41d23241f8cf028f1697cb08311e4e547bc9c015",
+    "trim.json": "695923381d815f666118dcf89c6276e7e5cce83f",
+    "walkable.geojson": "f7a68c0f5e24ca2cfceb0042595a6cea2b7ce7b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. There is no game map, no exit to another zone, no room and no place name in the data, so nothing here has a name to write (N-02).",
+   "applies_to": {
+    "box": [
+     514,
+     526,
+     1534,
+     1520
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-lift-open",
+   "text": "Open question: are the platforms of the two shaft chambers lifts? With the whole zone shown in 3D, the same ring and rails of another floor stand straight below the east shaft; below the west shaft there is only the dark bottom. That speaks for something that carries people at least in the east, but no data here names a lift, and the data marks the east chamber for arriving only. I wrote no Elevator label (E-10). If an editor confirms a lift, the word belongs beside the shaft with a thin line to the platform.",
+   "applies_to": {
+    "box": [
+     822,
+     1388,
+     1226,
+     1517
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "The 12 small circles in the middle hall are the free-standing pillars, at their place in the texture map and close to their true size (about 1.2 yalm). They are decorations, not walls. The pillars that lean on the hall's walls are left out.",
+   "applies_to": {
+    "box": [
+     850,
+     872,
+     1198,
+     952
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "The four ramps and the short slopes in the corner halls have no lines across them in the texture, so they are ramps and have no stair lines (F-08). The gates between the halls are left unmarked: the data does not say which close.",
+   "applies_to": {
+    "box": [
+     514,
+     526,
+     1534,
+     1296
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "71ef76c6b780704a4dd3d6c957839e7ee148f78a",
+    "edges.geojson": "b911e63e29dc753706765cf0c9d5668b121accd4",
+    "features.geojson": "426b3ff5bc24d43341a7285003a95c0bd9f20020",
+    "frame.json": "41d23241f8cf028f1697cb08311e4e547bc9c015",
+    "trim.json": "695923381d815f666118dcf89c6276e7e5cce83f",
+    "walkable.geojson": "f7a68c0f5e24ca2cfceb0042595a6cea2b7ce7b4"
+   },
+   "outputs": {
+    "decor.svg": "8e005f068c0a4d89c1647aacd3f554364214eb3e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
