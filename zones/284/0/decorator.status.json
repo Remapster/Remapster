@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2e98a43cee7c0d86e6e47ebbc2073fd5a0aa5bca",
+    "edges.geojson": "95ac3d5972b824c41924c98d1fe79c99e94d17fb",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "f48d030b0da5b4e398ccddf1585880e1b80afac0",
+    "trim.json": "7c4f43620fe741b4f0f6b67bfb280616875f2dfa",
+    "walkable.geojson": "b1e0cbce2f9164ed9bd7e369dd0f9cd6391e0100"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: there is no game map, and the brief, features.geojson and exits.json give no name of a place, room or exit (N-01).",
+   "applies_to": {
+    "box": [
+     605,
+     645,
+     1430,
+     1410
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "entrance-label-open",
+   "text": "The double door at the north-east end of the entrance way stays shut and has no exit label or arrow, as the data has no exit there. If the editors want it as the way in, the wall must open there and the exit's name must be given.",
+   "applies_to": {
+    "box": [
+     1240,
+     645,
+     1370,
+     775
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ladders-left-out",
+   "text": "The two ladders on the hall floor, near (1104, 777) and (873, 1280), are left out on purpose: they are scenery and nobody gets up to the gallery, so drawing them would promise a way. The small gaps they make in the walkable floor are therefore not explained on the map.",
+   "applies_to": {
+    "box": [
+     850,
+     750,
+     1130,
+     1305
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "counter-full-length",
+   "text": "The paper strip along the hall's east wall is the bookcase with the counter in it, drawn as one counter from wall to wall. In the game its open window is only the middle part. Nobody passes it.",
+   "applies_to": {
+    "box": [
+     1256,
+     859,
+     1328,
+     1037
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2e98a43cee7c0d86e6e47ebbc2073fd5a0aa5bca",
+    "edges.geojson": "95ac3d5972b824c41924c98d1fe79c99e94d17fb",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "f48d030b0da5b4e398ccddf1585880e1b80afac0",
+    "trim.json": "7c4f43620fe741b4f0f6b67bfb280616875f2dfa",
+    "walkable.geojson": "b1e0cbce2f9164ed9bd7e369dd0f9cd6391e0100"
+   },
+   "outputs": {
+    "decor.svg": "77cd2e6d86954aab48c00496f2e4c325978f0d24",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

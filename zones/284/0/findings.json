@@ -1,0 +1,96 @@
+{
+ "format": "remapster-findings/2",
+ "map": "284/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T22:02Z",
+   "reviewed": {
+    "decor.svg": "77cd2e6d86954aab48c00496f2e4c325978f0d24",
+    "drawing.svg": "2e98a43cee7c0d86e6e47ebbc2073fd5a0aa5bca",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "47a2b4040e853a3933c6241edda7576dbe555749"
+   },
+   "coverage": {
+    "F-5": "only the gallery's outer corner at (800, 702), pale and on the edge of the gallery floor in the texture; clean",
+    "G-5": "the gallery's outer wall, pale as a part nobody reaches, straight along the data's floor; clean",
+    "H-5": "the gallery's outer wall with its corner at (988, 652), pale, on the data's floor edge; clean",
+    "I-5": "the gallery's outer wall turns at (1176, 702) towards the entrance way, whose full-strength wall starts in the corner; clean",
+    "J-5": "the entrance way's north corner is closed and joined; the flower stand stands where the texture has it",
+    "E-6": "the gallery's outer wall, pale and straight; the bookcase niche behind it is rightly left out (W-07); clean",
+    "F-6": "pale gallery wall and full-strength hall wall run parallel along the bookcase fronts; clean",
+    "E-7": "both walls turn with the data's floor, joined at the corners; clean",
+    "F-7": "the hall's corner at (717, 872) is joined; the pillar's cut corner is small and rightly simplified (W-07)",
+    "G-6": "the hall wall runs straight along the bookcase fronts, gallery floor behind; clean",
+    "H-6": "the hall wall with its corner at (988, 715), joined; clean",
+    "G-7": "reading table 6 lies on the table of the texture; the 1.1 yalm edge is furniture and needs no ledge; clean",
+    "H-7": "reading table 1 lies on the table of the texture, floor free round it; clean",
+    "I-6": "four pale steps lead up to the entrance way, as in the 3D view; the walls join at (1148, 758)",
+    "J-6": "the end wall stands across a shut double door that looks like the way in, with no name or exit in the data: raised to the editors; flower stand in place",
+    "I-7": "open hall floor and the top of reading table 2; the framed carpet by the counter is rightly left out",
+    "J-7": "the hall wall is closed along the counter, the counter room's walls are pale and join the corner at (1256, 867); clean",
+    "K-6": "the entrance way's east corner is closed and joined; the counter room's corner is pale and apart from it; clean",
+    "K-7": "the counter room's east wall, pale, on the edge of its floor in the texture; clean",
+    "E-8": "western corners of gallery and hall walls, both joined and on the data's floor edge; clean",
+    "E-9": "both walls run on straight, gallery pale; clean",
+    "F-8": "open hall floor and the west end of reading table 5; clean",
+    "F-9": "the hall's corner at (717, 1184) is joined; clean",
+    "G-8": "open hall floor with reading table 5 at its west edge, as in the texture; clean",
+    "H-8": "the middle of the hall: flat floor, one tone, nothing in the way; clean",
+    "G-9": "reading tables 4 and 5 lie on those of the texture; their 1.1 yalm edges are furniture; clean",
+    "H-9": "ends of reading tables 3 and 4, wide floor between them; clean",
+    "I-8": "reading table 2 on that of the texture, floor free towards the counter; clean",
+    "J-8": "the hall wall stays closed past the counter, right as nobody gets over it; counter and pale room walls join at (1299, 1037); clean",
+    "I-9": "reading table 3 on that of the texture; clean",
+    "J-9": "hall and gallery walls run parallel, the gallery's pale; corner at (1259, 1184) joined; clean",
+    "K-8": "the gallery's pale wall ends on the counter room's pale wall at (1363, 1020), joined; where the two see-through lines overlap is a dot a little darker, not worth a change",
+    "K-9": "only the tip of the gallery's pale wall at the west edge, bare paper else; clean",
+    "E-10": "the gallery's outer wall, pale and straight; clean",
+    "F-10": "hall and gallery walls parallel, bookcase niches rightly left out; clean",
+    "F-11": "the gallery's corner at (800, 1354), joined and pale; clean",
+    "G-10": "the hall wall runs straight; the ladder near (873, 1280) only leans on the shelves and is rightly left out; clean",
+    "H-10": "the hall's south corner at (988, 1341), joined; clean",
+    "G-11": "the gallery's outer wall, pale; clean",
+    "H-11": "the gallery's south corner at (988, 1404), joined and pale; clean",
+    "I-10": "the hall's corner at (1144, 1299) and both walls, joined; clean",
+    "J-10": "the gallery's outer wall, pale and straight; clean",
+    "I-11": "the gallery's corner at (1176, 1354), joined and pale; clean"
+   },
+   "summary": "The round hall, its entrance way, the pale gallery and the pale counter room are closed, joined and in the place the data gives them, and the reading tables make the hall easy to know. One question is left for the editors: the map shows no way in, as the data has no exit behind the shut double door in the north-east."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "J-6/c1",
+   "box": [
+    1251,
+    655,
+    1360,
+    763
+   ],
+   "ids": [
+    "wall-t87c54"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The map shows no way in: the double door has no exit in the data",
+   "text": "wall-t87c54 runs closed across the double door in the north-east wall of the entrance way, about (1272, 668) to (1349, 745). In the 3D view this is a large double door with handles, straight ahead at the top of the steps, and the only other door people can walk up to is the single one in the south-east wall. The brief's table of exits, exits.json and features.geojson are all empty, so the closed line is right by E-01 as the data stands, and the roles need change nothing now. But a player sees a hall with no way in or out. For the editors: is this door the zone's exit? If so, right looks like this: the exit with its zone's name is in the data, the wall is open as wide as the door, a short way goes on behind it (E-02), and it has its name and arrow (E-04, E-05). Also in: J-5, K-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
