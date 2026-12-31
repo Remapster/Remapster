@@ -1,0 +1,45 @@
+trim: scratch/t.json
+Floor no picture shows: 24 places of 20 m.u.² or more, 1495 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+24 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1163,1560 px (box [1058, 1506, 1259, 1589]): 89.6 m.u.², height -9.3 to -5.5, under it nothing; the data says players reach it
+  at 1355,1368 px (box [1301, 1259, 1387, 1461]): 89 m.u.², height -4.4 to -0.6, under it other floor at -5.3; the data says players reach it
+  at 923,1570 px (box [856, 1544, 990, 1586]): 44.8 m.u.², height -15.9 to -13.4, under it nothing; the data says players reach it
+  at 914,734 px (box [866, 725, 946, 744]): 28.8 m.u.², height -30, under it nothing; the data says players reach it
+  at 1442,1224 px (box [1378, 1224, 1509, 1227]): 27.5 m.u.², height -26.1 to -26, under it nothing; the data says players reach it
+  at 1413,910 px (box [1384, 878, 1435, 942]): 26.9 m.u.², height -26 to -25, under it other floor at -29.8; the data says players reach it
+  at 706,1051 px (box [686, 1013, 728, 1090]): 24.3 m.u.², height -25.1 to -23.6, under it nothing; the data says players reach it
+  at 776,1474 px (box [757, 1451, 802, 1496]): 23.7 m.u.², height -32 to -31.8, under it nothing; the data says players reach it
+  at 661,1221 px (box [658, 1170, 664, 1272]): 23 m.u.², height -22.1 to -20.3, under it nothing; the data says players reach it
+  at 1432,920 px (box [1406, 891, 1451, 952]): 21.8 m.u.², height -27.5 to -26.7, under it nothing; the data says players reach it
+  and 14 smaller, 1095.6 m.u.² in all
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+basement | 44852.5 | 89.0 | 0.9906 | 0.0071 | 0.0023 | 0.0000 | 993.9
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 45568.6 m.u.² (bare 89.0 left out), visible in a layer 0.9731, in no trim's target 0.0177; by bake {'main': 0.9724, 'sa425': 0.9948}; unreached floor visible in a trim 0.8358
+
+basement: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:2 wi_t_b103 45.4 [182.8, 181.2, 236.4, 203.6] floor [-30.0, -29.5] surface [-27.1, -26.3]
+  0:129 wi_t_egg01 23.7 [189.2, 362.8, 200.4, 374.0] floor [-32.0, -31.8] surface [-28.8, -26.2]
+  425:15 _hosi_w01_h 23.7 [278.0, 297.2, 285.2, 302.8] floor [-32.0, -29.9] surface [-28.0, -27.1]
+  0:128 wi_t_egg01 21.1 [168.4, 299.6, 170.8, 314.0] floor [-32.0, -31.8] surface [-29.2, -26.2]
+  0:130 wi_t_egg01 18.6 [311.6, 362.8, 322.8, 374.0] floor [-32.0, -31.8] surface [-28.9, -26.1]
+  0:131 wi_t_egg02 16.0 [251.6, 180.4, 262.0, 185.2] floor [-30.0, -30.0] surface [-27.6, -26.7]
+  0:132 wi_t_egg02 14.1 [340.4, 214.0, 349.2, 222.8] floor [-30.0, -30.0] surface [-27.6, -27.2]
+  0:2 wi_t_b103 12.8 [143.6, 182.0, 252.4, 286.8] floor [-30.0, -24.7] surface [-26.3, -21.1]
+  0:127 wi_t_egg01 12.8 [249.2, 392.4, 262.8, 394.8] floor [-31.3, -31.3] surface [-28.3, -26.2]
+  425:14 _hosi_w01_h 12.8 [226.8, 326.0, 230.0, 330.8] floor [-32.0, -30.8] surface [-28.0, -27.3]
+  425:4 _hosi_w01_h 10.9 [314.0, 329.2, 318.0, 332.4] floor [-32.0, -32.0] surface [-27.6, -27.1]
+  425:3 _hosi_w01_h 10.2 [198.8, 293.2, 202.8, 297.2] floor [-32.0, -32.0] surface [-28.0, -27.2]
+  425:0 _hosi_w01_h 8.3 [194.8, 322.8, 198.0, 327.6] floor [-32.0, -32.0] surface [-28.7, -27.8]
+  425:5 _hosi_w01_h 8.3 [285.2, 346.8, 288.4, 351.6] floor [-32.0, -32.0] surface [-28.0, -27.2]
+  425:2 _hosi_w01_h 7.7 [312.4, 262.0, 315.6, 266.8] floor [-32.0, -32.0] surface [-28.9, -27.8]
+
+rooms (the reached floor of each): visible in some trim, lowest first; 0 under 95% (FLAG, report only: say why in handoff.json). Per trim: share of the room shown there. `extract rooms` has more.
+  sa425 0.995: basement 0.992
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  basement.ops[2] | h [-21.65, -21.25] ids ["0:1", "0:2"] | 352.6 | test
+  basement.ops[3] | ids ["0:4", "0:5", "0:6", "0:7"] | 568.3 | test
+  basement.ops[4] | ids ["0:123", "0:127", "0:128", "0:129", "0:130", "0:131", "0:132"] | 268.2 | test
+passed (each layer and all floor at least 0.98): False
