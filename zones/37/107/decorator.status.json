@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bb957ebe942f989304d7d8ccfc98c8e63fd8f96c",
+    "edges.geojson": "6a2218c67931c89ad41c7cf01b3be68d573a4054",
+    "features.geojson": "d8cc88bcc43bec8be338db9abfa57ba92be8e93c",
+    "frame.json": "c722dcc41b4f1df3a3499ad96548db3783968ac1",
+    "trim.json": "b63a26758bcc12435733c17f3c9e52655036be57",
+    "walkable.geojson": "0ecf35e39d3d9e64398ceee786685d4e5c72edf6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "There are no labels on purpose. This map has no game map, the data names no place on it, and it has no exit: people only arrive on the east platform from map 37/106, and a place of arrival has no name (N-02).",
+   "applies_to": {
+    "box": [
+     768,
+     636,
+     1280,
+     1406
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-inlay",
+   "text": "A pale line is inlaid in the arena's floor: a square with cut corners and an arm to each corner. I left it out: it is flat, and a closed line on the floor could be taken for a ledge. The eight pillars mark the middle instead.",
+   "applies_to": {
+    "box": [
+     904,
+     692,
+     1144,
+     932
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-blades",
+   "text": "Three tall blade ornaments stand at the rim of each round platform. I left them out: the brief lists the east ones as not floor and to be drawn without outline, and both chambers get the same drawing.",
+   "applies_to": {
+    "box": [
+     828,
+     1290,
+     1220,
+     1376
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bb957ebe942f989304d7d8ccfc98c8e63fd8f96c",
+    "edges.geojson": "6a2218c67931c89ad41c7cf01b3be68d573a4054",
+    "features.geojson": "d8cc88bcc43bec8be338db9abfa57ba92be8e93c",
+    "frame.json": "c722dcc41b4f1df3a3499ad96548db3783968ac1",
+    "trim.json": "b63a26758bcc12435733c17f3c9e52655036be57",
+    "walkable.geojson": "0ecf35e39d3d9e64398ceee786685d4e5c72edf6"
+   },
+   "outputs": {
+    "decor.svg": "d65f03f7473b5dc57d1ddae4fce32ff4b24c21a7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
