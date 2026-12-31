@@ -1,12 +1,16 @@
-# Promyvion - Vahzl, 22/0, round r0
+# Promyvion - Vahzl, 22/0, round r1
 
-Regeneration run: three remarks by Bev, no findings. The changes on master stay.
+Regeneration run: three remarks by Bev, done in r0, and one finding in r1. The changes on master stay.
 
 ## The remarks
 
 - close-ruin-wall-gap: done. wall-3 is one straight built wall from (553, 720) to (553, 783); wall-4 is gone, wall-2 still joins at (553, 733). The doorway at (598, 829) stays open.
 - close-shut-ruin-door: done. wall-8 runs from (618, 838) to (650, 838); wall-7 goes up from its corner to (618, 810).
 - spire-ground-plain-floor: done. wall-22 no longer has data-unreached. floor-6 is unchanged on floor-L0 and meets the western ground at y 1056. The gate stays, open by 10 px.
+
+## The finding
+
+- F004: fixed. The rock wall-28 (K-9) looked like a square box; its outline now follows the rounded rock, at the same size.
 
 ## Also changed, for rules newer than the last run
 
@@ -23,7 +27,6 @@ Regeneration run: three remarks by Bev, no findings. The changes on master stay.
 
 - Whether players can get onto the three round platforms behind the doors. The walkable floor takes them in, the surveyor found no way. If not, their lines should be paler.
 - Rocks just under the limit, such as the pair at (1012, 886), about 11 by 7 px, have no outline.
-- The decorator's last drawing had rock stencils on some of these rocks (F001). They would double the new outlines.
 
 ## Checks
 
