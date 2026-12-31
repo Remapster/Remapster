@@ -1,0 +1,268 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "street",
+   "why": "the town at street height: squares, Depot side, Zeruhn yard, Mog Court, the three timber decks, the walkways and bridges of Ore Street and the rooms that open onto them",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -1.2,
+      30
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      100,
+      120,
+      243,
+      345
+     ]
+    },
+    {
+     "source": "sa259"
+    },
+    {
+     "source": "sa261"
+    },
+    {
+     "source": "sa262"
+    },
+    {
+     "source": "sa263"
+    },
+    {
+     "source": "sa265"
+    },
+    {
+     "source": "sa266"
+    },
+    {
+     "source": "sa267"
+    },
+    {
+     "source": "sa271"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      235,
+      191,
+      241.2,
+      200.4
+     ],
+     "h": [
+      -0.5,
+      2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      171.4,
+      262.6,
+      181.2,
+      269.2
+     ],
+     "h": [
+      -0.5,
+      2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      138.6,
+      205.2,
+      144.7,
+      219.2
+     ],
+     "h": [
+      -0.5,
+      2
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs over the streets and rooms"
+    },
+    {
+     "op": "cut",
+     "above": 2.4,
+     "box": [
+      367,
+      256,
+      372,
+      275
+     ],
+     "why": "low arches over the three doorways in the east wall of the Mog Court"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      243.5,
+      172,
+      350,
+      224
+     ],
+     "h": [
+      4.3,
+      8
+     ],
+     "why": "roof eaves and door canopies of the Ore Street shops, 5 to 6 yalm over the walkways: no stair or ladder leads up"
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "the ground of the whole town: the sunken Ore Street at -7 under the walkways, its cellar shops and the Alchemists' Guild, and the ground under the three timber decks",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      100,
+      120,
+      243,
+      345
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      243,
+      238.4,
+      380,
+      345
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      243,
+      224.2,
+      302,
+      238.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      243,
+      160,
+      380,
+      238.4
+     ],
+     "h": [
+      -13,
+      -0.5
+     ]
+    },
+    {
+     "source": "sa260"
+    },
+    {
+     "source": "sa264"
+    },
+    {
+     "source": "sa268"
+    },
+    {
+     "source": "sa269"
+    },
+    {
+     "source": "sa270"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the walkways, upper shops and roofs over the sunken street"
+    },
+    {
+     "op": "cut",
+     "h": -0.5,
+     "box": [
+      346.5,
+      219.2,
+      375.5,
+      223
+     ],
+     "why": "the vault over the stair lane behind the guild, whose floor climbs from -6 to -2"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:640",
+      "0:643",
+      "0:644"
+     ],
+     "why": "the three timber decks with their stairs, over ground one can walk on; the street trim shows them"
+    },
+    {
+     "op": "cut",
+     "above": 2.4,
+     "box": [
+      367,
+      256,
+      372,
+      275
+     ],
+     "why": "low arches over the three doorways in the east wall of the Mog Court, as in street"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      235,
+      191,
+      241.2,
+      200.4
+     ],
+     "h": [
+      1.2,
+      8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      171.4,
+      262.6,
+      181.2,
+      269.2
+     ],
+     "h": [
+      1.2,
+      8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      138.6,
+      205.2,
+      144.7,
+      219.2
+     ],
+     "h": [
+      1.2,
+      8
+     ]
+    }
+   ]
+  }
+ ]
+}
