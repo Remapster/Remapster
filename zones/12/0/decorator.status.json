@@ -43,12 +43,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "eadf12b52f4492091fbee961c0cf1e692d11039f",
+    "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "deck-ledge-one-way",
-   "text": "ledge-3 at y 1046 is a drop of about 3 yalms, one way northwards, as the cartographer's deck-ledge says too. Its arrow is tilted by 10 degrees and moved 10 px forward, so that its tail starts on the deck and its head lies in the corridor.",
    "applies_to": {
     "box": [
      870,
@@ -57,6 +73,8 @@
      1060
     ]
    },
+   "id": "deck-ledge-one-way",
+   "text": "ledge-3 at y 1046 is a drop of about 3 yalms, one way northwards, as the cartographer's deck-ledge says too. Its arrow is tilted by 10 degrees and moved 10 px forward, so that its tail starts on the deck and its head lies in the corridor.",
    "for": [
     "reviewer"
    ],
@@ -65,8 +83,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-stairs",
-   "text": "The slopes at (512,1387), (768,1237), (1216,1106), (970,1100) and (1160,1120), and those into the two small octagons, are ramps of mesh or planks. Their bars and planks run along the climb and they have no treads, as the 3D views show. So they stay plain floor (F-08).",
    "applies_to": {
     "box": [
      480,
@@ -75,6 +91,8 @@
      1410
     ]
    },
+   "id": "no-stairs",
+   "text": "The slopes at (512,1387), (768,1237), (1216,1106), (970,1100) and (1160,1120), and those into the two small octagons, are ramps of mesh or planks. Their bars and planks run along the climb and they have no treads, as the 3D views show. So they stay plain floor (F-08).",
    "for": [
     "reviewer"
    ],
@@ -83,8 +101,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "shared-exit-name",
-   "text": "Exits z0c2, z0c4, z0c6 and z0c8 lead to the same zone, each within 160 px of the next, and share one name (E-05). z0c4, z0c6 and z0c8 are entries with an empty text, so that each road's end has its own arrow.",
    "applies_to": {
     "box": [
      340,
@@ -93,6 +109,8 @@
      1300
     ]
    },
+   "id": "shared-exit-name",
+   "text": "Exits z0c2, z0c4, z0c6 and z0c8 lead to the same zone, each within 160 px of the next, and share one name (E-05). z0c4, z0c6 and z0c8 are entries with an empty text, so that each road's end has its own arrow.",
    "for": [
     "reviewer"
    ],
@@ -101,8 +119,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pillars-game-map-only",
-   "text": "The pillars at (839,842) and (1445,1022) are only on the game map; the data has no rock there. The other six stand where the data has them.",
    "applies_to": {
     "box": [
      820,
@@ -111,12 +127,50 @@
      1042
     ]
    },
+   "id": "pillars-game-map-only",
+   "text": "The pillars at (839,842) and (1445,1022) are only on the game map; the data has no rock there. The other six stand where the data has them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "arrival-only-mine-shaft",
+   "text": "The data marks exit z0ce as one where people only arrive. So it has its name and no brown exit arrow, and a small red arrow, one-way-arrival, points into the map at its mouth (E-09). The red arrow at x 1248 stays: it is the drop farther on along the same way.",
+   "applies_to": {
+    "box": [
+     1248,
+     600,
+     1450,
+     800
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "oldton-signs",
+   "text": "Six exits lead to Oldton Movalpolos, so E-12 asks for signs, which mg sets. The decorator's preview still shows names and arrows there. The labels are left as they are for mg to replace.",
+   "applies_to": {
+    "box": [
+     90,
+     730,
+     780,
+     1440
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -169,6 +223,23 @@
    "outputs": {
     "decor.svg": "16a95735f91241bf9926142357189e5d0f015121",
     "labels.json": "b7ec14c0838b2ebed5df3ad8446b9493d87cc910"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "eadf12b52f4492091fbee961c0cf1e692d11039f",
+    "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   },
+   "outputs": {
+    "decor.svg": "ae4712d174f4d1721fd1fa82ced88e05827d79e2",
+    "labels.json": "96188dc458cd080bd7de4b8a0aaf3a19f031adbf"
    }
   }
  ]

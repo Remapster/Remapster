@@ -1,23 +1,19 @@
-# Decorator, map 12/0, round r1
+# Decorator, map 12/0, round r0 (regeneration ticket)
 
 ## This round
 
-- F002: one-way-mine-shaft moved 18 px west and one-way-deck-ledge 10 px north. Both tails start on the floor people come from, and both arrows still cross their edge.
-- The cartographer added the ledge at y 959 and confirmed that the drops there and at y 1046 are one way. The arrows there now cross a line.
+- The ticket (E-02): the sides of the ways past the exits are solid in the preview. They are not the decorator's, and no label or decoration had to move for them.
+- The closed tunnel end in F-11 (tunnel-end-f11) has no arrow and no name, as it should.
+- Exit z0ce, Mine Shaft #2716 in the north: the data says people only arrive there. By E-09 (2026-12-29) its brown exit arrow is gone, and a small red arrow, one-way-arrival, points into the map at its mouth. Its name moved 17 px west and 24 px down, nearer to the road.
+- All other labels and shapes are as they were. There were no findings and no feedback.
 
 ## The map
 
-No feedback. The brief lists no water, and the game map prints no names, so the only labels are the exits.
-
-## Drawn
-
-- The foot of the machine in each of the three round halls.
-- Eight rock pillars beside the walkways, pale as the cavern outlines. Those at (839,842) and (1445,1022) are only on the game map.
-- Five one-way arrows: three that the cartographer marked as one way, and two more, at (1218,959) and (885,1046).
-- No stairs: in 3D every slope I looked at is a ramp without treads.
-- The exit names, clear of grid lines and walls. Four exits to Oldton Movalpolos share one name, each with its own arrow.
+- The brief lists no water, and the game map prints no names, so the only labels are the exits.
+- Drawn: the foot of the machine in each of the three round halls, eight rock pillars, and six one-way arrows. The pillars at (839,842) and (1445,1022) are only on the game map.
+- No stairs: the slopes are ramps without treads, as the 3D views of the last run showed.
 
 ## Unsure
 
-- The arrows are longer than the small decks (F003, for compose and the editors). The tails of one-way-north-walk and one-way-deck still lie off the floor, and the edges of some heads lie over walls. Those two arrows are set back 12 px, so that the head lies on the lower floor.
-- Three exit entries have an empty text and carry only an arrow. The preview shows them well; I have not seen this used elsewhere.
+- That people only arrive at z0ce comes from the data alone. If players can leave there, the brown arrow has to come back and one-way-arrival has to go.
+- Six exits lead to Oldton Movalpolos, so E-12 asks for signs, which mg sets. The preview still shows names and arrows there. Three of those exits have an empty text and carry only an arrow, which may matter when mg makes the signs.
