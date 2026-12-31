@@ -38,18 +38,42 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4ecf1185a0c59008ca5f16b43e781d0e5832eca9",
+    "drawing.svg": "80c86a0b631bf105360fa668f4bf9a88cdf09078",
+    "edges.geojson": "dff64e970917fba92f002db5ccfedbd42413dbe4",
+    "features.geojson": "e18700ed8bfd9400f36b562d4e366b2c0f6b9642",
+    "frame.json": "a221e6c7e7fa078456e3a7e08e1638b9d7e9c234",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "af95cfc685bc78cd07fc00da0bbe8e5fa8de8fd4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "shared-necropolis-name",
-   "text": "Exits z2xa, z2xe and z2xg share the label exit.zone_line:z2xa, as exits.json merges them. Its anchor, arrow and leader are at z2xg. A label carries one arrow only, so those of z2xa and z2xe are shapes in decor.svg (arrow.z2xa, arrow.z2xe).",
+   "id": "necropolis-signs",
+   "text": "By the remark necropolis-hills the six exit labels The Eldieme Necropolis stay in labels.json as they are, with their leaders and arrows. My preview still draws them, and no number stands over a door yet: compose has to leave the labels out and set the numbers and the box (E-12). Please check that on the finished map. What these labels touch in the preview, such as Beaucedine Glacier, the hills and tree.8, goes with them. If they are still there on the finished map, that is a fault of the signs, not of the labels' places.",
    "applies_to": {
     "box": [
-     780,
-     810,
-     1000,
-     1215
+     240,
+     420,
+     1555,
+     1620
     ]
    },
    "for": [
@@ -57,17 +81,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "necropolis-leaders",
-   "text": "Four Eldieme Necropolis names stand outside the downs with a leader, two of them on the sea, as nothing that size fits between mounds, ruins and roads. The leaders of z2x8 and z2xa each cross their own burrow's side and the outer rock wall, which N-11 allows; svgq leaders counts that as one too many. The anchors of the four are in the middle of the burrows, not on the exit points.",
+   "id": "z2x8-leader-superseded",
+   "text": "The remark z2x8-leader-slanted is not carried out: the later remark necropolis-hills of the editors asks for no leader at the mounds and leaves the label as it is.",
    "applies_to": {
     "box": [
-     690,
-     460,
-     1550,
-     1445
+     696,
+     540,
+     840,
+     712
     ]
    },
    "for": [
@@ -75,17 +99,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "sea-name-spelling",
-   "text": "The game map prints SHU'MEYO with an apostrophe, water-names.json has Shumeyo. The game map's spelling is used; position, type and line breaks are those of water-names.json.",
+   "id": "trees-on-their-feet",
+   "text": "The remark trees-bare keeps each tree's foot where it was. The taller crowns of tree.4 and tree.5 therefore reach over the ledge ledge-ta2d24, and the top of tree.2 over the rock wall behind it. The trees stand in front of both. I did not move them.",
    "applies_to": {
     "box": [
-     1310,
-     450,
-     1880,
-     625
+     735,
+     610,
+     930,
+     962
     ]
    },
    "for": [
@@ -93,11 +117,47 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "bolieevre-spelling",
-   "text": "Read from the small print of the game map, where e and c look alike: Lord Bolieevre Bridge. No other file here has the name.",
+   "id": "coveffe-place",
+   "text": "Coveffe Barrows moved 15 px to the left by the remark necropolis-hills, and 2 px up to clear the rock wall. Its second line now lies on the soft end of the road, and it stands about 2 px from the feet of tree.4 and tree.5 by the tool's measure.",
+   "applies_to": {
+    "box": [
+     740,
+     958,
+     852,
+     1032
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "banner-far-from-jeuno",
+   "text": "The banner of Jeuno stands at the only place svgq.py banner gives, about 1350 px from the exit to Upper Jeuno. On the sea near the exit nothing is free at full size; there would be room at (1528, 1475) if the name Rolanberry Fields moved about 45 px to the left, off the middle of its arrow. I left the name where it is.",
+   "applies_to": {
+    "box": [
+     88,
+     1219,
+     528,
+     1605
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bolicevre-spelling",
+   "text": "labels.json says Lord Bolicevre Bridge. The last run's report read the game map as Lord Bolieevre Bridge. In the small print e and c look alike, so I cannot tell which is right, and no other file here has the name. I left the label as it came.",
    "applies_to": {
     "box": [
      1470,
@@ -111,11 +171,27 @@
    ],
    "units": "px",
    "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1310,
+     450,
+     1880,
+     625
+    ]
+   },
+   "id": "sea-name-spelling",
+   "text": "The game map prints SHU'MEYO with an apostrophe, water-names.json has Shumeyo. The game map's spelling is used; position, type and line breaks are those of water-names.json.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
    "at": "2026-12-27"
   },
   {
-   "id": "jeuno-name",
-   "text": "The game map prints The Grand Duchy of Jeuno; the label keeps Upper Jeuno, the zone's name in exits.json (E-04).",
    "applies_to": {
     "box": [
      1725,
@@ -124,6 +200,8 @@
      1340
     ]
    },
+   "id": "jeuno-name",
+   "text": "The game map prints The Grand Duchy of Jeuno; the label keeps Upper Jeuno, the zone's name in exits.json (E-04).",
    "for": [
     "reviewer"
    ],
@@ -132,62 +210,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "coveffe-place",
-   "text": "Coveffe Barrows is wrapped and stands about 210 px west of where the game map spreads it across the downs. The tool measures 1.2 px to the wall and 0.7 px to the road with its wide estimate; in the preview the letters keep clear.",
-   "applies_to": {
-    "box": [
-     755,
-     960,
-     866,
-     1032
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "ledges-no-arrows",
-   "text": "The ledges in the north-west have no one-way arrows (E-09): each has gaps people walk through, and the data does not say whether people can drop down them.",
-   "applies_to": {
-    "box": [
-     690,
-     600,
-     885,
-     920
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "trees-moved",
-   "text": "Trees follow the game map, but four are moved to clear ledges or a leader, by about 60 px at most. They are leafy stencils, the game's are bare: there is no stencil for a bare tree.",
-   "applies_to": {
-    "box": [
-     615,
-     620,
-     1315,
-     970
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "mound-stones-left-out",
-   "text": "The few standing stones and wall pieces on the mounds are not drawn: they are a few px wide and the game map leaves them out.",
    "applies_to": {
     "box": [
      640,
@@ -196,6 +218,8 @@
      1280
     ]
    },
+   "id": "mound-stones-left-out",
+   "text": "The few standing stones and wall pieces on the mounds are not drawn: they are a few px wide and the game map leaves them out.",
    "for": [
     "reviewer"
    ],
@@ -237,6 +261,42 @@
    "outputs": {
     "decor.svg": "c1cb5534cb49ac3579095edbb71b148a5a1ceae6",
     "labels.json": "bbb27ed03c8e1e6401af2221ee8851f8a7b0a619"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4ecf1185a0c59008ca5f16b43e781d0e5832eca9",
+    "drawing.svg": "39bb955001a404c8a487e179d195f5c972fb76c5",
+    "edges.geojson": "dff64e970917fba92f002db5ccfedbd42413dbe4",
+    "features.geojson": "e18700ed8bfd9400f36b562d4e366b2c0f6b9642",
+    "frame.json": "a221e6c7e7fa078456e3a7e08e1638b9d7e9c234",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "af95cfc685bc78cd07fc00da0bbe8e5fa8de8fd4"
+   },
+   "outputs": {
+    "decor.svg": "c1cb5534cb49ac3579095edbb71b148a5a1ceae6",
+    "labels.json": "b5d2bf27012bc3275f35b1f38dd45768d09e815a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4ecf1185a0c59008ca5f16b43e781d0e5832eca9",
+    "drawing.svg": "80c86a0b631bf105360fa668f4bf9a88cdf09078",
+    "edges.geojson": "dff64e970917fba92f002db5ccfedbd42413dbe4",
+    "features.geojson": "e18700ed8bfd9400f36b562d4e366b2c0f6b9642",
+    "frame.json": "a221e6c7e7fa078456e3a7e08e1638b9d7e9c234",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "af95cfc685bc78cd07fc00da0bbe8e5fa8de8fd4"
+   },
+   "outputs": {
+    "decor.svg": "7febb3baf51ec040f0e93dfc5fa33ce3a2716892",
+    "labels.json": "d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae"
    }
   }
  ]
