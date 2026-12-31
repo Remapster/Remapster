@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -172,6 +172,42 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "31cac24476fccff20206df930ea56bbeb2455ec2",
+      "drawing.svg": "7598fcb15787e7b6bea46b90b050d76c8cafd7c2",
+      "labels.json": "c80fe8aea5a7badd748410169715345580a7e94f",
+      "map.svg": "b9a9eee2f17c6f954d6a9d76d1f558dd58afdc13"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "F-6/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "Some short walls end square in the open"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "I-6/c4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The number over the door in I-6 touches the fort wall"
+      }
+     ],
+     "remarks": {
+      "cartographer:burrows-taken-out": "c5d2b4710cb8",
+      "cartographer:plateau-ledge-ramps": "573a74f5dea3",
+      "decorator:necropolis-hills": "ec3bb80706c3",
+      "decorator:trees-bare": "f48e53e24c4a",
+      "decorator:z2ci-leader-slanted": "fb44f3f3dbd9"
+     }
     }
    ],
    "ticket": true,
@@ -184,7 +220,49 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:burrows-taken-out",
+     "cartographer:plateau-ledge-ramps",
+     "decorator:z2ci-leader-slanted",
+     "decorator:necropolis-hills",
+     "decorator:trees-bare"
+    ],
+    "remarks": {
+     "cartographer:burrows-taken-out": "c5d2b4710cb8",
+     "cartographer:plateau-ledge-ramps": "573a74f5dea3",
+     "decorator:z2ci-leader-slanted": "fb44f3f3dbd9",
+     "decorator:necropolis-hills": "ec3bb80706c3",
+     "decorator:trees-bare": "f48e53e24c4a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+      "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+      "walkable.geojson": "2bb4dbe995f8ab02c14f479c438b04defb70b92e"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "4e7bbdc9963a0c0a3a93710451bfb9cf1061d129",
+      "edges.geojson": "ab0f69cc824d18710086715f8449af52f8a21d80",
+      "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+      "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+      "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+      "walkable.geojson": "2bb4dbe995f8ab02c14f479c438b04defb70b92e"
+     },
+     "decorator": {
+      "decorator.feedback.json": "d3941ef1d9c4ad7a25ca90c85df1000ba4e0aa4c",
+      "drawing.svg": "7598fcb15787e7b6bea46b90b050d76c8cafd7c2",
+      "edges.geojson": "ab0f69cc824d18710086715f8449af52f8a21d80",
+      "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+      "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+      "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+      "walkable.geojson": "2bb4dbe995f8ab02c14f479c438b04defb70b92e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -217,6 +295,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 2 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

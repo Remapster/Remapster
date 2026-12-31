@@ -112,6 +112,28 @@
     "decorator:trees-bare": "followed: every tree is bare, the Aged Arbor is as it was"
    },
    "summary": "The fifteen mounds stand as hills with diagonal doors, and seven doors, the island's exit and one box now show the ways into The Eldieme Necropolis [S]. The fort walls, the plateau's ledge, the bare trees and the closed east match the remarks and the data. The arrow on the island points away from its way, and the number over the door in I-6 runs into the fort wall."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T10:24Z",
+   "reviewed": {
+    "decor.svg": "31cac24476fccff20206df930ea56bbeb2455ec2",
+    "drawing.svg": "7598fcb15787e7b6bea46b90b050d76c8cafd7c2",
+    "labels.json": "c80fe8aea5a7badd748410169715345580a7e94f",
+    "map.svg": "b9a9eee2f17c6f954d6a9d76d1f558dd58afdc13"
+   },
+   "coverage": {
+    "I-10": "hill and coast unchanged and clean",
+    "J-10": "door with its number 1 clear of the rock band",
+    "I-11": "the arrow starts inside the rock, crosses the shore once and points west-south-west, in line with the way",
+    "J-11": "the island, its covered way and the number 3 are clear of the arrow",
+    "H-10": "coast and sea unchanged, clean",
+    "I-6": "unchanged: the number 2 over the door of z2ca still meets wall-118 (F005); gates, road and hills are clean",
+    "F-5": "unchanged: ledge, ramps, hill, door and number are right; square ends as in F003",
+    "F-6": "unchanged: ramps open, fort wall and road clean; square ends as in F003"
+   },
+   "summary": "The island's exit arrow now goes on from its way as on the original. Nothing else in the drawing changed but the maw's name, which is now a label of this map at the place it had. Open are two findings for compose: the number that touches the fort wall in I-6, and square wall ends."
   }
  ],
  "findings": [
@@ -256,6 +278,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "looked again: walls 104 to 108, the lower end of wall-130 and the left end of wall-131 are still cut off square. The lines are right; whether ends beside a ramp count as an opening (W-10) is for the editors"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "nothing changed: walls 104 to 108 and one end each of wall-130 and wall-131 are still cut off square. Left to compose and the editors"
     }
    ]
   },
@@ -275,7 +304,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The island's exit arrow points away from its way",
@@ -298,6 +327,13 @@
       "arrow.z2c8.shaft",
       "arrow.z2c8.head"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the arrow starts at (1201,1455) inside the rock, past the end of the covered way, crosses the shore once and points to (1163,1478), as on the original"
     }
    ]
   },
@@ -329,6 +365,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "nothing changed: the top of the number still runs into the lower edge of wall-118 and its glow pales the wall. Door and wall stay, so only compose can move or shrink the number"
     }
    ]
   }
