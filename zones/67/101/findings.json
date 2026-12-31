@@ -1,0 +1,90 @@
+{
+ "format": "remapster-findings/2",
+ "map": "67/101",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:17Z",
+   "reviewed": {
+    "decor.svg": "acdcbb5d9dbc4373435ea24473f33989fa63a329",
+    "drawing.svg": "be9ea62806ebfbcae43f16791f7e656fe2334cfc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "bff337d1e11a50cbbe13de871e27c69841a09abe"
+   },
+   "coverage": {
+    "G-3": "wall-105 closes the tunnel at the tall double door, which is neither a door nor an exit in the data; both corners join",
+    "G-4": "tunnel sides follow the earth walls, joined, no gap",
+    "H-4": "only the bend of the east side enters here, clean",
+    "G-5": "west side of the tunnel runs on without a gap, matches the traced wall",
+    "H-5": "east bulge of the tunnel, one clean line on the traced wall",
+    "G-6": "gate _1v2: wall-106 and wall-107 leave the 38 px opening of the door; lint's two stubs are the fence beside it and meant",
+    "H-6": "edge of the tunnel's east side, clean",
+    "G-7": "both tunnel sides joined and on the ground's edge",
+    "K-7": "north bulge of the shut east tunnel, pale line, clean",
+    "K-8": "both sides pale (F-03), joined",
+    "L-8": "closed round end of the east tunnel, pale, no gap",
+    "G-8": "tunnel's west side runs down to the arena, clean",
+    "G-9": "only the arena rim's line at its east edge; the ledge above has no line, as nobody gets there",
+    "H-8": "tunnel mouth open into the arena, no line across, rim joins the tunnel's east side",
+    "H-9": "arena rim on the foot of the wall; the dark ring is walkable slope and rightly has no line",
+    "I-8": "arena rim, one clean line to the east gate",
+    "J-8": "wall-102 stands at the palisade gate and closes the shut east tunnel; pale sides meet its ends; soft blotch of tone before the gate",
+    "I-9": "open arena floor, even tone, no invented line",
+    "J-9": "wall-101 joins the east gate, rim on the foot of the wall",
+    "D-9": "the ground ends here with no exit; a pale line closes the way (E-01), corners joined",
+    "D-10": "both pale sides on the ground's edge, no gap",
+    "D-11": "outer bend of the south-west tunnel, pale, unbroken",
+    "E-11": "both pale sides run on without a gap",
+    "F-11": "both pale sides joined, clean",
+    "G-10": "north side of the shut tunnel, pale; the ledge above rightly has no line",
+    "G-11": "pale sides unbroken",
+    "H-10": "wall-104 stands at the palisade gate, both ends meet the rim and the pale sides; soft blotch of tone before the gate",
+    "H-11": "only the shut tunnel's south side, pale, clean",
+    "I-10": "arena rim unbroken, floor plain",
+    "I-11": "no floor here, rightly bare paper; the ledge above has no line",
+    "J-10": "wall-103 stands at the palisade gate and joins the rim; soft blotch of tone before the gate, as in H-10 and J-8",
+    "J-11": "both pale sides unbroken",
+    "K-11": "short piece of the tunnel's east side, pale, clean",
+    "J-12": "pale sides unbroken, on the ground's edge",
+    "K-12": "east bulge, pale, joined",
+    "J-13": "closed round end of the south-east tunnel, pale, no gap"
+   },
+   "summary": "The arena, the north tunnel with its gate and the three shut tunnels follow the data, and all lines join. The way people walk is open from the north end to the arena, and the shut parts are pale. One blemish of tone before the three shut gates is left, for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "J-10/a3",
+   "box": [
+    1206,
+    1284,
+    1250,
+    1322
+   ],
+   "ids": [
+    "wall-103",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Blotches of tone on the floor before the three shut gates",
+   "text": "On the arena side of wall-103 two soft dark spots lie at about (1238,1295) and (1216,1315), with a lighter patch between them right at the gate. The height map shows no step there, so nothing on the ground explains them. It looks as if the darker edge along the natural rim stops at the built gate wall while other shading overlaps at its two ends. Right: the tone runs evenly up to the gate, with no separate spots. Also in: J-8 before wall-102, H-10 before wall-104.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
