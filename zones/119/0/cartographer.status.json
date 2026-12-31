@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6ec1628d80e125f466b7b2525318fcad95808b78",
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -105,14 +123,34 @@
     ]
    },
    "id": "road-banks",
-   "text": "The group road-banks holds the rock walls of the sunken road (road-banks-whole): ledge-30 to ledge-51, one line along the upper edge on each side of the road on seven stretches, 7 to 9 yalms high. The road's floor lies between the two lines, about 6 px wide, and is to be drawn there. Open on purpose: both ends of each stretch, and the four rock bridges at (685, 750), (846, 687), (1198, 945) and (652, 1262), where people walk across above the road. The stretch at (819, 950) ends under Drogaroga's Spine at y 961 and 964; the landmark is to cover those ends. South of it there is no line.",
+   "text": "The group road-banks holds the rock walls of the sunken road (road-banks-whole): ledge-30 to ledge-51, one line along the upper edge on each side of the road on seven stretches, 7 to 9 yalms high. The road's floor lies between the two lines, about 6 px wide, and is to be drawn there. Open on purpose: both ends of each stretch. The four rock bridges are in road-rock-bridges. The stretch at (819, 950) ends under Drogaroga's Spine at y 961 and 964; the landmark is to cover those ends. South of it there is no line.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     676,
+     678,
+     860,
+     764
+    ]
+   },
+   "id": "road-rock-bridges",
+   "meant": true,
+   "text": "Four narrow rock bridges cross the sunken road (road-rock-bridges-edges): (685, 750), (846, 687), (1198, 945) and (652, 1262). Each has two solid edges across the road and two faint lines on walls-hidden for the road's sides below, ledge-52 to ledge-67. People cross on top from north to south, and the road runs on under each bridge, so draw it as going on there, under the bridge. svgq reach calls the road between the first two bridges an island (F-6), since it does not follow the road under them: that is no mistake.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -213,7 +251,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "chain-wall-ids",
    "applies_to": {
     "box": [
      495,
@@ -222,6 +259,7 @@
      1026
     ]
    },
+   "id": "chain-wall-ids",
    "text": "The remark crystal-chain-walls asks for the ids chain-wall-1 and so on. mg refuses such an id in the drawing: a piece is named by its kind and a number. The four walls are therefore wall-301 (west end of the Spine), wall-302 and wall-303 (east end) and wall-304 (second ridge).",
    "for": [
     "decorator",
@@ -277,6 +315,22 @@
    },
    "outputs": {
     "drawing.svg": "ad1ed958a0d0e5b23c247ec16239a7b8453a3873"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6ec1628d80e125f466b7b2525318fcad95808b78",
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   },
+   "outputs": {
+    "drawing.svg": "09abf65c168f23393faa9df5995c29d0865b0209"
    }
   }
  ]
