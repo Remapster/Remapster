@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cdba1e7812c198d8e25ea49749353b35f0fc4c14",
+    "edges.geojson": "36b049ec152965bf9e4b1bb1f45adc9b2c25bbba",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "1279dd1c0041b2809a56a36983b3fb9d5153cb82",
+    "trim.json": "e801bbaf5fb3772773ccbdce214c9202efa1a701",
+    "walkable.geojson": "f0f99b73e7c3573302cecb6d8b657ea1578b369c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crater-hollow",
+   "text": "The thin line inside the crater is the foot of its rocky ring, where the hollow begins, traced from the texture and height maps. It is a landmark, not a wall or a ledge people meet. There is no game map to compare it with.",
+   "applies_to": {
+    "box": [
+     1254,
+     366,
+     1482,
+     604
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: there is no game map, the data names no place, and exits.json has no exit. The names of the area groups in the drawing are working names, so they are not on the map (N-01, T-06).",
+   "applies_to": {
+    "box": [
+     532,
+     301,
+     1566,
+     1705
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floating-rocks-left-out",
+   "text": "The loose rocks that float round the ground, and the two rings of rock over the crater, are not drawn. T-06 asks for only the scenery the game map draws and nothing invented round the arena, and there is no game map. An editor may want some of them.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrows",
+   "text": "No one-way arrow: every drop in stops.geojson lies at the edge of the picture, on the unseen sheet far below, away from the drawn ground. The two low shelves are behind an unseen wall. The way climbs as a slope without treads, so there are no stairs.",
+   "applies_to": {
+    "box": [
+     532,
+     301,
+     1566,
+     1705
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cdba1e7812c198d8e25ea49749353b35f0fc4c14",
+    "edges.geojson": "36b049ec152965bf9e4b1bb1f45adc9b2c25bbba",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "1279dd1c0041b2809a56a36983b3fb9d5153cb82",
+    "trim.json": "e801bbaf5fb3772773ccbdce214c9202efa1a701",
+    "walkable.geojson": "f0f99b73e7c3573302cecb6d8b657ea1578b369c"
+   },
+   "outputs": {
+    "decor.svg": "22fe42878600866e91d60363a301592ec7cf8fbd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
