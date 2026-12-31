@@ -1,14 +1,16 @@
-# Mount Zhayolm, 61/0, round r1
+# Mount Zhayolm, 61/0, round r0 of the regeneration run
 
-There were no remarks. All six findings of this round are fixed:
+## Remarks
 
-- F002: the terrace in Vozold's south-west canyon has its ledge.
-- F005: the way past z1pe bends south inside the coast; nothing lies on the sea.
-- F006, F008: the ledges in the south and south-east canyons follow their whole rock faces. The ledge in the north-east canyon had the same fault and is mended too.
-- F009: the ledge on flat ground is gone.
-- F011: the south islet's open ground has the paler lines for land nobody reaches.
+- south-islet-full: done. wall-106 and wall-107 are at full strength; the lines and the floor stay where they were.
+- covered-way-step-c7: done. ledge-6 crosses the covered way at x 437, from (437, 906) to (437, 915). The dashed walls are unchanged.
+- covered-way-step-j8: done. ledge-7 crosses the covered way at x 1290, from (1290, 975) to (1290, 981). The dashed walls are unchanged.
 
-Every canyon's texture was looked over again for rock faces of this kind. No more were found.
+There were no open findings. Nothing else in the drawing changed.
+
+The ticket's reason, map numbers under the exit names that touch other things (#92), is about names: that is the decorator's work. No wall was moved for it.
+
+The other drops in the stops data were compared with the drawing by position: they lie at ledge-1 and ledge-2, or past an exit. The unseen walls in it were not gone through one by one this time.
 
 ## What is drawn
 
@@ -32,6 +34,7 @@ Every canyon's texture was looked over again for rock faces of this kind. No mor
 
 - z1pm: the tunnel passes under the north-west canyon, with its dashes showing through the canyon floor. It may be hard to read there.
 - The tunnel north of the room at (1445, 735) ends at the edge of the data at (1456, 672). No exit is listed there, so it fades out.
-- The south islet: _1p7 there and _1p6 at the south tip of the main island are the same small stone object, facing each other across the water. If they are a way over, its lines go back to full strength.
-- The canyon banks without a line: `svgq.py finish` still lists several hundred drops beside walked floor. The faces the texture shows are drawn; the rest was not measured one by one.
+- The two new ledges stand where the remarks put them. By the remarks, neither place was walked in the game; they go by the same tunnel piece in Halvung.
+- The red arrow at J-8 has little room: the covered way is about 6 px wide there.
+- The canyon banks without a line: `svgq.py finish` still lists 191 drops beside walked floor. The faces the texture shows are drawn; the rest was not measured one by one.
 - The floor on Vozold was checked against the pictures only; there is no walkable floor for it in the data.
