@@ -1,17 +1,13 @@
 # Decorator, map 75/5 (Bhaflau Remnants), r0
 
-Regeneration ticket #323, the low curved end of the hall. No remarks and no open findings for me.
+Regeneration ticket: the remark `platform-stencil` is new. No open findings.
 
-**Nothing changed in `decor.svg` and `labels.json`.** The ticket concerns the floorplan: the cartographer has made the lines of the low end paler. I looked at the whole finished map beside the game map, and at the decor over the texture. The decor still fits, and none of it lies in the low end.
-
-- **Red arrow at the ledge, y 996**: none, and this is no longer a doubt. An unseen wall there stops people both ways.
-- **Stairs**: the four lines in the corridor stay. The heights there still go from 0 to 4 yalms.
-- **Teleporter platforms**: all five stay as F001 asked. The two in the north hall lie on the part people walk on.
-- **Low end**: left empty. The broken columns there are clutter, and the game map draws none.
-- **Handoff**: corrected. It said the brief lists no exits, but the brief lists two.
+- **`platform-stencil`: done.** The five teleporter platforms are the stencil `teleporter-aht-urhgan`, upright, 20 by 20 px (its own size is 24), with their middles at (1024,1184), (1088,1120), (960,1120), (982,1014) and (1066,1014). The ten old shapes, `teleporter.base.*` and `teleporter.disc.*`, are out. Over the texture, each stencil lies on its pad and touches no wall.
+- **Two names added, not asked for by a remark:** "Alzadaal Undersea Ruins" beside the west and the east chamber, small and pale. The last run left open whether teleporters get a name; N-02 (2026-12-30) now says that one to another zone does, and the brief lists these two.
+- **Unchanged:** the four stair lines in the corridor, and no red arrow at the ledge at y 996.
+- **Handoff:** the entry `no-names` is out, as it no longer holds, and `teleporters-to-72` is rewritten.
 
 Unsure of:
 
-- The brief lists the teleporters of the west and east chambers as ways to Alzadaal Undersea Ruins, set by hand and without an exit id. They have no label, as E-04 speaks only of doors, gates and boats. The reviewer or an editor should say whether teleporters count.
-
-`svgq.py reach` still reports the walked part as an island. The map has no zone line to start from, so I take that for no mistake.
+- Whether the zone's other maps name their teleporters to Alzadaal too. I cannot see them. If they do not, both names should go, or the other maps should get theirs (Z-01).
+- The brief's places for the two teleporters are set by hand, about 12 px south of the platforms. I take the platforms for the teleporters.
