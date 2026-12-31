@@ -255,7 +255,7 @@ class AllZones(unittest.TestCase):
         self.assertEqual((on(8), on(9)), (['zone_6'], ['map_hh', 'map_hh', 'map_ii', 'map_ii', 'map_jj', 'map_kk']))
 
     def test_maps_that_look_the_same(self):
-        same = [m for m in self.atlas.maps.values() if m.entry.get('same_as')]
+        same = [m for m in self.atlas.maps.values() if m.entry.get('same_as') and not m.entry.get('frame')]   # with a frame it is a copy of a room
         homes = {133: 275, 189: 275, 221: 220, 227: 220, 228: 220, 47: 46, 59: 58, 224: 223, 225: 223, 226: 223}
         self.assertEqual({m.zone for m in same}, set(homes))
         self.assertTrue(all(m.home == f'{homes[m.zone]}/{m.id}' for m in same))
