@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "113/0",
- "next_id": 7,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -98,6 +98,69 @@
     "H-10": "unchanged: coast clean"
    },
    "summary": "The drop west of the northern hill now has its one-way arrow, the northern arrow stands clear of the cliffs, and two small rocks are at their place. What is left for a role is one blemish: three more small rocks stand about 3 px off. Two points for compose stay open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T09:57Z",
+   "reviewed": {
+    "decor.svg": "1f7c28bdfceb5b34eab22c0846b3feb3bac62adb",
+    "drawing.svg": "77e163c385069fe8c59996a2113445cb6e8e5a92",
+    "labels.json": "fa9b879aa2a15aa889f5e8014252265af66ef7e6",
+    "map.svg": "e5ecbb3db1362ef0bbcd3f8f0dfa044ee1d15dad"
+   },
+   "coverage": {
+    "I-9": "beach, shore and cliff join, the tunnel mouth is open, Twilight Beach clear of the lines",
+    "J-9": "beach tunnel fades at its end; its brown arrow starts there and runs east, shaft over the coast, head clear on the sea",
+    "I-10": "coast closed, sea to the line, clean",
+    "J-10": "coast and sea only, clean",
+    "J-8": "east field closed, north tunnel dashed from its open mouth to the fading end, clean",
+    "K-8": "exit arrow starts at the tunnel's end and points to Valley of Sorrows; coast joins",
+    "K-9": "coast and sea, clean",
+    "C-4": "coast fades out at its north end as on the game map, sea fades with it",
+    "C-5": "coast and sea meet on one line, clean",
+    "F-5": "way to the Cloister of Gales dashed from an open mouth, north-west field closed round it",
+    "G-5": "field and rocks clean; wall-3 still about 3 px off its rock (F006); dead-end tunnel has a closed end",
+    "F-6": "west tunnel dashed between open mouths, no line across",
+    "G-6": "passage and the main field's north cliff join, clean",
+    "I-5": "arrow to Gustav Tunnel starts at the tunnel's end, clean",
+    "J-5": "tunnel bend dashed on both sides, clean",
+    "I-6": "ledge-4 is dark on both sides of its red arrow, border narrow; tunnel mouth open",
+    "H-6": "north cliff and ledge-1 clean, wall-9 clear of the cliff",
+    "H-7": "hills closed, ledge-2 joins hill and cliff with its red arrow; ledge-5 begins here and has no arrow (new finding)",
+    "I-7": "ledge-3 tapers from the cliff; ledge-5 stops short of the east cliff (new finding); wall-17 about 3 px off its rock (F006)",
+    "F-7": "west tunnel's bend dashed, south mouth open to the field",
+    "G-7": "cliffs join, wall-10 clear, ledge-2 meets the cliff",
+    "F-8": "Outpost leader straight and slanted, west nook closed",
+    "G-8": "ledge-ta2e8c tapers on the sand with ways round its foot; guard house closed, leader dot in it",
+    "H-8": "hills closed with bare paper; ledge-6 stops short of the east cliff (new finding); wall-18 about 3 px off its rock (F006)",
+    "I-8": "east field clean, wall-16 and wall-19 clear of the cliffs; ledge-6 ends open at the cell's west edge (new finding)",
+    "H-9": "shore meets the cliffs on both sides, wall-11 clear",
+    "G-9": "south-west way open all along, wall-20 round with a gap to the cliff",
+    "G-10": "Kuftal tunnel dashed from an open mouth, fades at its end",
+    "H-10": "coast corner joins at the cell's west edge, clean",
+    "F-10": "Kuftal Tunnel name clear of tunnel and coast, arrow from the tunnel's end, tip clear of the coast",
+    "F-11": "coast and sea, clean",
+    "G-11": "coast and sea, clean",
+    "F-12": "the cape's tip, coast closed, clean",
+    "G-12": "coast only touches the corner, sea clean",
+    "M-6": "coast thins out toward the east, clean",
+    "N-6": "coast ends as on the game map, sea fades with it",
+    "C-6": "west coast, clean",
+    "C-7": "west coast, clean",
+    "D-7": "west coast, clean",
+    "L-6": "east coast, clean",
+    "L-7": "east coast, clear of the name Valley of Sorrows",
+    "L-8": "east coast, clean",
+    "D-8": "west coast, clean",
+    "D-9": "west coast, clean",
+    "E-9": "west coast, clean",
+    "E-10": "west coast corner, clean"
+   },
+   "remarks": {
+    "decorator:valley-arrow-beach-tunnel": "followed"
+   },
+   "summary": "The map has the shape, names and landmarks of the game map, and the beach tunnel now has its brown arrow. One thing misleads: the two rock steps at the east passage are drawn with open east ends, but the rock runs on to the cliff there. They need their full lines and red arrows. Three small rocks still stand about 3 px off."
   }
  ],
  "findings": [
@@ -211,7 +274,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arrow's light border pales the ledge and the cliffs",
@@ -230,6 +293,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still so. With the smaller arrow the cliffs are paled less, but ledge-4 is washed out nearly from side to side. The new arrow one-way.west-ledge does the same to ledge-2 where it crosses."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow's light border is now narrow and bright. ledge-4 and ledge-2 are dark right up to it and fade only where the arrow crosses them, as E-09 has it; the cliffs beside it keep their strength."
     }
    ]
   },
@@ -248,7 +318,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The beach tunnel's exit has no arrow",
@@ -267,6 +337,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still so: the beach tunnel fades out with no arrow. The decorator's handoff valley-one-arrow says again that a label holds one arrow only."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "A brown arrow starts at about (1252, 1200), where the beach tunnel ends, and runs east as the tunnel does; the name stands once, at the north tunnel. Its shaft crosses the coast line wall-38, its head lies clear on the sea. No name or line touches the head."
     }
    ]
   },
@@ -346,6 +423,75 @@
     {
      "loop": 1,
      "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so, the cartographer has not run since. At zoom 16 the outlines of wall-18, wall-3 and wall-17 lie about 2 to 3 px west of their rocks in the texture."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "H-8/d1",
+   "box": [
+    1077,
+    940,
+    1102,
+    984
+   ],
+   "ids": [
+    "ledge-5",
+    "ledge-6"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "ledge-5 and ledge-6 have openings that are not there",
+   "text": "Both ledges stop in the open, ledge-5 at (1091, 945) and ledge-6 at (1090, 977), with about 6 px of plain floor to the east cliff, so the map shows a way round them. The texture and the 3D view (from (1090, 958) to the north, from (1086, 996) to the north) show both rock faces running on to that cliff. ledge-5: the height map falls from 1.0 to -0.6 yalm at x 1092, 1.6 to 0.0 at x 1096 and 2.2 to 0.3 at x 1097, with a sharp edge each time. ledge-6: 1.5 to -1.2 at x 1092 and 1.5 to -0.9 at x 1094; right at the cliff, x 1096 to 1097, the step is lower (about 0.5 to 1 yalm), but it is rock too and no smooth slope. stops.geojson has a drop along both, from (1081, 945) to (1097, 944) and from (1072, 973) to (1097, 981). W-05 allows a gap only where a smooth slope leads from top to foot; the handoff east-passage-ledges calls these openings a choice, not measured. Run ledge-5 on along about y 944 to the east cliff at about x 1098, and ledge-6 on by about (1094, 978) to the cliff at about (1098, 980), each ending on the cliff's line. If reach then calls a part cut off, say in the handoff that the ledges are meant. Also in: H-7, I-7, I-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "decorator",
+   "cell": "H-8/d1",
+   "box": [
+    1077,
+    925,
+    1102,
+    1000
+   ],
+   "ids": [
+    "ledge-5",
+    "ledge-6"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "No one-way arrows at ledge-5 and ledge-6",
+   "text": "Both rock steps cross the whole way at the east passage: a rock face of about 2 to 4 yalm, high side north, low side south. stops.geojson lists both as drops with down_to S. ledge-2 and ledge-4 are drops of the same kind and have their red arrow; without one here the reader takes the steps for a closed way once the lines reach the cliff. E-09: one rm-one-way pointing south across each, at about (1086, 944) and (1092, 977). The ledges are only about 32 px apart, so the arrows must be small, about 0.3 to 0.35 of the stencil's size, and side by side so that the head of the first and the tail of the second keep apart; keep both clear of the cliffs. Nobody has tried the drops in the game: say so in the handoff. Also in: H-7, I-7, I-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
