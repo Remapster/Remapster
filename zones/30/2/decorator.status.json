@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -77,36 +77,54 @@
     "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
     "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1504e86f953a74f4b00e7b44eac5cb1444810095",
+    "edges.geojson": "ab383cc1b934139762ef454c8bc569bbdae31c35",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+    "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
+    "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "no-decor-on-game-map",
-   "text": "The game map of this map draws only the edges of the land, the light ground, the title and the compass. It prints no other name and draws no water, building, stairs, road, tree or other symbol, and the data has no water or rooms. So labels.json and decor.svg are both empty. That is meant, also now that the central land has no floor (remark central-land-unreached). The 3D shows many trees on the central land; they are left out because the game map draws none (L-07).",
+   "text": "The game map of this map draws only the edges of the land, the light ground, the title and the compass. It prints no other name and draws no water, building, stairs, road, tree or other symbol, and the data has no water or rooms. So decor.svg is empty, on purpose, also now that the central land has no floor (remark central-land-unreached). The 3D shows many trees; they are left out because the game map draws none (L-07). The only labels are the two zone names of the brief's table of exits.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
   },
   {
+   "id": "zone-names-as-teleports",
+   "text": "Monarch Linn and Misareaux Coast (F009, F010) are lettered as teleports to another zone: type door, no arrow (N-02). features.geojson has no door, gate or boat there, only zone markers, and one 3D view from each island, towards the place, shows only grass, plants and rock. The markers at (636, 940) and (1764, 1105) stand off the drawn floor; the labels follow the places in the table of exits instead.",
    "applies_to": {
     "box": [
-     620,
-     924,
-     1780,
-     1121
+     532,
+     970,
+     1800,
+     1130
     ]
    },
-   "id": "zone-markers-without-exit",
-   "text": "The brief lists two zone markers, at (636, 940) and (1764, 1105), and features.geojson gives them the zones 31 and 25. Neither stands on drawn floor, the table of exits is empty, and no file here has the names of the two zones. So no exit label is placed. If the map should name them, the exits have to come with the data first.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -142,6 +160,23 @@
    "outputs": {
     "decor.svg": "75fd60a1ba23ac28a699fd31c49fd6040851ebad",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1504e86f953a74f4b00e7b44eac5cb1444810095",
+    "edges.geojson": "ab383cc1b934139762ef454c8bc569bbdae31c35",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+    "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
+    "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+   },
+   "outputs": {
+    "decor.svg": "75fd60a1ba23ac28a699fd31c49fd6040851ebad",
+    "labels.json": "c6f9e0daef4b9194f5b4c1a65dfe4695b7ec3d4b"
    }
   }
  ]

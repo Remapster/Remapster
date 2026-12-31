@@ -317,6 +317,110 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #296",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "75fd60a1ba23ac28a699fd31c49fd6040851ebad",
+      "drawing.svg": "1504e86f953a74f4b00e7b44eac5cb1444810095",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "83f3459395d7541753efc2d1e3e76bc5618ec484"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "E-8/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The way to Monarch Linn has no name"
+      },
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "M-9/a1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The way to Misareaux Coast has no name"
+      }
+     ],
+     "remarks": {
+      "cartographer:central-land-unreached": "490f1dbcf849"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "75fd60a1ba23ac28a699fd31c49fd6040851ebad",
+      "drawing.svg": "1504e86f953a74f4b00e7b44eac5cb1444810095",
+      "labels.json": "c6f9e0daef4b9194f5b4c1a65dfe4695b7ec3d4b",
+      "map.svg": "cf4de6f46eaea5aa71391b259e622564266e4f9d"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:central-land-unreached": "490f1dbcf849"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:central-land-unreached"
+    ],
+    "remarks": {
+     "cartographer:central-land-unreached": "490f1dbcf849"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+      "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+      "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "dc7828d361eee2d08f95ee2fc3ba154c245e075b",
+      "edges.geojson": "ab383cc1b934139762ef454c8bc569bbdae31c35",
+      "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+      "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+      "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
+      "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+     },
+     "decorator": {
+      "drawing.svg": "1504e86f953a74f4b00e7b44eac5cb1444810095",
+      "edges.geojson": "ab383cc1b934139762ef454c8bc569bbdae31c35",
+      "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+      "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+      "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
+      "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -374,6 +478,26 @@
    "by": "reviewer",
    "at": "2026-12-29",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #296; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 2 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }

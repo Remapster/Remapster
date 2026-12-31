@@ -207,6 +207,94 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #217",
+   "new_remarks": [
+    "cartographer:cut-off-land-unreached",
+    "cartographer:pale-islands-edges",
+    "decorator:west-islet-line"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "307032c758e30fd011ddb307835003c5822d31de",
+      "drawing.svg": "6957c0cf1d3c660c76e9e224a3ae8d833038db89",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "41c0ccd80e033a042965a9574e29af136b57cdde"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "data",
+       "cell": "E-7/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Two zone markers, but no exit and no label"
+      }
+     ],
+     "remarks": {
+      "cartographer:cut-off-land-unreached": "a85a79939f68",
+      "cartographer:pale-islands-edges": "f4d8cad982e5",
+      "decorator:west-islet-line": "1aa95519af63"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:cut-off-land-unreached",
+     "cartographer:pale-islands-edges",
+     "decorator:west-islet-line"
+    ],
+    "remarks": {
+     "cartographer:cut-off-land-unreached": "a85a79939f68",
+     "cartographer:pale-islands-edges": "f4d8cad982e5",
+     "decorator:west-islet-line": "1aa95519af63"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+      "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+      "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "6af87610d884c450bb4bab5d06426b29c360833a",
+      "edges.geojson": "de0f2c7832aac88e3a5a6bba1b1dd2f9070b9c67",
+      "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+      "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+      "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0",
+      "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+     },
+     "decorator": {
+      "decorator.feedback.json": "ef1ab36ff36bf2bdb5b30fb4d06b4dd39d715493",
+      "drawing.svg": "6957c0cf1d3c660c76e9e224a3ae8d833038db89",
+      "edges.geojson": "de0f2c7832aac88e3a5a6bba1b1dd2f9070b9c67",
+      "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+      "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+      "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0",
+      "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -244,6 +332,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #217; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
