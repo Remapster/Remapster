@@ -7,3 +7,7 @@
 ## Unsure
 
 - Whether the lake shows as water in the game. The data marks no water and people walk on the lake ground, so it stays floor. If an editor says it is water, it can be filled from the rim to the island.
+
+## r1
+
+The floorplan now has the two rocks south of the island as closed outlines (wall-9, wall-10). The southern rock stencil stands clear of wall-9, so nothing in the decor changed. The handoff names wall-9 in place of the old ledge-2.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -21,6 +21,20 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "bd3adf4cce9371f1c433f0c0249bd845c7bbcdd8",
+    "edges.geojson": "0220e8e9233040a5d805132b99b513460a37d3d9",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1291340fc20fda5beb453d0da0ef31364f39c4a",
+    "trim.json": "a70e49c115822d57096c681213649e68a39550aa",
+    "walkable.geojson": "b14678fb2f5138be7cd87715b1997f4ed4bb7184"
+   }
   }
  ],
  "handoff": [
@@ -80,7 +94,7 @@
   },
   {
    "id": "low-rocks",
-   "text": "The three rock stencils stand for the low rocks of 1.2 to 1.4 yalm at (1005,885), (871,1000) and (1072,1108) that the cartographer left without a line. The southern one stands about 4 px east of its middle, to keep clear of ledge-2.",
+   "text": "The three rock stencils stand for the low rocks of 1.2 to 1.4 yalm at (1005,885), (871,1000) and (1072,1108) that the cartographer left without a line. The southern one stands about 4 px east of its middle, to keep clear of wall-9.",
    "applies_to": {
     "box": [
      855,
