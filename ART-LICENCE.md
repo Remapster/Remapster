@@ -44,6 +44,7 @@ Some of the map data was gathered for the first Remapster, about ten years ago, 
 - Use it as a DAT mod, if the project publishes one.
 - Show the game with the map in it, in screenshots, streams and videos. You do not have to ask for that.
 - Use our maps from BG-Wiki, as "Who has permission" below says.
+- Change our five themes for yourself, `paper` too, as long as you do not share the result. What you may share is in the next three points.
 - Put pieces of our theme `paper` into a theme of your own, and share that. It has to be a theme for Remapster, and it has to name us, for example with this line in `package.toml`: `# With pieces of the theme paper of Remapster, by Akaden and Spalose.`
 - Copy our themes `midnight`, `blueprint`, `dark-clean` and `game`, change them, and share what you made as a theme of your own. That too has to be a theme for Remapster and has to name us, for example with this line in `package.toml`: `# Made from the theme midnight of Remapster, by Akaden and Spalose.` This does not go for the theme `paper`: of that one only pieces, as above.
 - Put a theme that you or somebody else made from `midnight`, `blueprint`, `dark-clean` or `game` into a changed version of the addon, if the theme names us in that way and has no pieces of `paper` in it.

@@ -34,4 +34,6 @@ Remapster is made by Akaden and Spalose.
 
 Anyone may publish a changed version of the addon. It may not have our art or our map data in it unless Akaden or Spalose said yes. Only a theme that somebody made from `midnight`, `blueprint`, `dark-clean` or `game` needs no yes there, if it names us and has no pieces of `paper` in it.
 
+How to send a change is in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 Remapster is not made or approved by Square Enix. FINAL FANTASY XI is a trademark of Square Enix. Use Remapster at your own risk.
