@@ -71,6 +71,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "5666d1ea300ceee6785053c3e11adccd2e038d19",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "3c2c2f857ddb4ba4c286804f46a6d224cef1ec53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -178,7 +196,7 @@
     ]
    },
    "id": "bridge",
-   "text": "A stone bridge the game map does not draw. Its ramps are open: south at the west end, north at the east end. The two thin lines are the sides of the sunken channel. Unsure: the floor data has deep water at its bottom, near (849,1261) and (849,1291), and no floor there; older handoffs say people can wade it, which nothing here proves. It is drawn as floor, as before. For the editor: should it show as water?",
+   "text": "A stone bridge the game map does not draw. Its ramps are open: south at the west end, north at the east end. The sunken channel under it holds deep water by the floor data (F006, W-12), so its floor is cut out, under the bridge too. Decorator: fill it with rm-f-pond (S-03) from wall to wall, between wall-13 and wall-16 north of the bridge and between wall-15 and wall-18 south of it; compose keeps the bridge floor on top. Its shores are there and light on purpose (data-landing, S-04): draw no second edge. This takes back the older notes that it is plain floor. For the editor: can people wade through? Nothing proves it. The reachable floor has the ground on both sides, and stops.geojson has no unseen wall along the banks, which speaks for it.",
    "for": [
     "decorator",
     "reviewer",
@@ -246,16 +264,16 @@
    "at": "2026-12-31"
   },
   {
+   "id": "north-channels",
+   "text": "Three channels in the north camps hold water (F006, W-12): between wall-24 and wall-25 near (820,575), between wall-26 and wall-27 near (820,830), and between wall-28 and wall-29 near (1012,830). Their floor is cut out from cave wall to cave wall. Decorator: fill each with rm-f-pond (S-03) up to these lines and the cave wall. The shores are light on purpose (data-landing, S-04): draw no second edge. This takes back the older note plain-channels. The small puddles in the camps stay plain floor, as on the game map. For the editor: can people wade through? Nothing proves it. The reachable floor has the ground on both sides, and stops.geojson has no unseen wall along the banks, which speaks for it.",
    "applies_to": {
     "box": [
      796,
-     540,
-     1022,
+     538,
+     1020,
      868
     ]
    },
-   "id": "plain-channels",
-   "text": "The dark channels in the three north camps, near (816,575), (816,830) and (1008,830), and the small puddles in the camps are plain floor, as on the game map. Unsure: the brief's table of hollows lists deep water at spots in the two west channels, such as (817,540) and (820,809), and the floor data leaves the channels out. Older handoffs say people wade them; nothing here proves it. For the editor: can people cross them, and should they show as water?",
    "for": [
     "decorator",
     "reviewer",
@@ -491,6 +509,46 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "strip-west",
+   "meant": true,
+   "text": "Floor behind the water, cut off on the map only by the light shore wall-26 and the channel (see north-channels). The reachable floor has it, so it keeps its full colour and lines.",
+   "applies_to": {
+    "box": [
+     796,
+     797,
+     817,
+     850
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "strip-east",
+   "meant": true,
+   "text": "Floor behind the water, cut off on the map only by the light shore wall-28 and the channel (see north-channels). The reachable floor has it, so it keeps its full colour and lines.",
+   "applies_to": {
+    "box": [
+     988,
+     815,
+     1010,
+     868
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -553,6 +611,22 @@
    },
    "outputs": {
     "drawing.svg": "68cee9e07a127223489d894f3d4234b490acee0a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "5666d1ea300ceee6785053c3e11adccd2e038d19",
+    "edges.geojson": "e4f675e7c9c26cf15a6fde16bb5df166868cdf73",
+    "features.geojson": "3f678696fc1efb829e051af82c8bae0c824f2c2c",
+    "frame.json": "83ebeef104c458a5d1d76bb8ae0342e40d982ab2",
+    "trim.json": "a82e51ccad86373923d0f5aa75ebba3214ce3c23",
+    "walkable.geojson": "3c2c2f857ddb4ba4c286804f46a6d224cef1ec53"
+   },
+   "outputs": {
+    "drawing.svg": "669d6188667a1c9b67688e3c68d893176fa8fb37"
    }
   }
  ]
