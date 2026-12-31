@@ -1,6 +1,12 @@
-# Cartographer's report, map 29/1, round r0 of the regeneration run
+# Cartographer's report, map 29/1, round r1 of the regeneration run
 
 ## This round
+- F006, fixed: the eight gaps in the coast that coast-notches does not list are drawn as small rounded bends, without floor and without the loose rocks.
+- Two more gaps of the same kind, which neither the remark nor the finding names, are drawn as well: G-9 (936,1194) and L-9 (1484,1110). Each is one bend with the gap beside it.
+- Left as they are: bends of about 3 to 4 px at (917,1032), (1194,1013) and (1458,1067).
+- Nothing else in the drawing changed.
+
+## Round r0
 - north-hill-meets-edge, done: the northern hill meets the outer edge at the places given, and no floor runs round it. The two shelves behind it keep their floor as pieces of their own, with pale outer edges. The outer edge is now two lines, one on each side of the hill.
 - hills-meet-edge, done: the hills at (1330,1022), (1420,1105) and (1454,1184) share one line with the edge at the places given. Their other sides are open as before.
 - coast-notches, done: all eighteen places are small rounded notches, without floor and without the loose rocks.
@@ -20,7 +26,6 @@
 - The narrow floor strips past the ledges at (945,1256) and (1525,1265).
 
 ## Unsure
-- The height map has more gaps in the coast like those of coast-notches, which the remark does not list, among them (1228,1002), (1386,1011), (1449,1076), (1496,1099) and (1481,1140). I left the edge as it was there and ask the editors in the handoff.
 - The four western islands have no geometry here; they are only as good as the game map.
 - Whether players can get on the central plateau: I know of no way up.
 - The home point (672,1036), the geomagnetic fount (428,1328) and the two zone markers lie on no drawn floor. They may belong to map 29/2.
@@ -29,4 +34,4 @@
 ## Checks
 - reach and doors are clean; the pieces that stand alone are marked as meant.
 - lint lists 15 loose ends, all on pale lines in the southern heights that fade out on purpose.
-- drops lists 109 places without a line. I read the tallest ones: most are the unlisted gaps above, loose rocks at the coast, and the rim of the plateau.
+- drops lists 95 places without a line. I read the tallest ones: they are loose rocks inside the bays now drawn, and the rim of the plateau.
