@@ -1,0 +1,63 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "371be5b158df009f0c600ebe9402cec2f54c94c9",
+      "drawing.svg": "c86f8b6ace969fe9bf99fa391403e0e055784238",
+      "labels.json": "0f8210809600d9cea9a93c15eda4a6c5b05b52d4",
+      "map.svg": "e8915ad4f78e0dbf9aa79bdc922d0aec846e4dd7"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "E-8/b3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "La Theine Plateau is named twice at the west platform"
+      },
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "K-9/a1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Both hand-set markers stand beside their things"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the decorator"
+  }
+ ]
+}
