@@ -1,0 +1,178 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "187dc91565c47f7df542aca2990cea0b4f400b9e",
+    "features.geojson": "05d15e16cb06f9c564fdd5501b404b8b35f40565",
+    "frame.json": "d1e800448f31c86a3044f5c06cb8d800aa0ea5f8",
+    "trim.json": "062d22cbc4e58e53c235f785f92d091f353d1fa7",
+    "walkable.geojson": "9288dbbd3df40bbf945f88e2b8f7c07ac85fa7f5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "door-081",
+   "text": "The data has a door, _081, across the narrow way at G-8: 13 yalms wide and 6 tall, so it fills the way from wall to wall. The pictures show nothing standing there, only a crack in the ground. It is probably something that closes the way for a time, so the way is drawn open (E-01). What it is in the game could not be seen; it may deserve a marker. The crack at J-9 looks the same, but the data has no door there.",
+   "applies_to": {
+    "box": [
+     852,
+     1046,
+     902,
+     1102
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-east-tunnel-end",
+   "text": "The south-east tunnel ends at (1516, 1411) with no exit in the data and nothing behind it, so a dashed line closes it. If it leads somewhere in the game, take out wall-5 and add the exit.",
+   "applies_to": {
+    "box": [
+     1494,
+     1376,
+     1538,
+     1416
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-tunnel-exit",
+   "text": "The exit to Attohwa Chasm (z080) lies inside the west tunnel at (578, 1226). The way past it is a short piece to x 530 that fades out; the real tunnel goes on to (492, 1320), and that rest is left out on purpose.",
+   "applies_to": {
+    "box": [
+     470,
+     1196,
+     606,
+     1324
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelves-left-out",
+   "text": "The wall runs along the foot of the cliffs. The shelves above it, most of them about 5 yalms up, are in walkable.geojson and called reached, but every way onto them that was measured in the height map is steeper than 45 degrees. They are land outside, without floor. That is why most traced lines, which run round these shelves, are not used.",
+   "applies_to": {
+    "box": [
+     760,
+     650,
+     1510,
+     1470
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arch-south-leg",
+   "text": "The closed outline at I-6 to I-7 is the rock foot of the arch's south leg, with no floor inside and no hole. The arch over the floor north of it is not drawn: it needs a landmark, or the lone rock makes little sense. Its other legs are part of the cliff walls.",
+   "applies_to": {
+    "box": [
+     1076,
+     816,
+     1148,
+     892
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "terrace-ledge",
+   "text": "The ledge is the north and east edge of a terrace about 3 yalms up. It ends in the open on purpose: the south side is a smooth slope people walk up. No arrow is needed, as the slope is right beside it.",
+   "applies_to": {
+    "box": [
+     986,
+     814,
+     1052,
+     878
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-k9",
+   "text": "The small closed outline at K-9 is a steep rock 4 to 6 yalms high, no hole. walkable.geojson has floor on its top, but its sides are steeper than 45 degrees all round.",
+   "applies_to": {
+    "box": [
+     1402,
+     1178,
+     1442,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "187dc91565c47f7df542aca2990cea0b4f400b9e",
+    "features.geojson": "05d15e16cb06f9c564fdd5501b404b8b35f40565",
+    "frame.json": "d1e800448f31c86a3044f5c06cb8d800aa0ea5f8",
+    "trim.json": "062d22cbc4e58e53c235f785f92d091f353d1fa7",
+    "walkable.geojson": "9288dbbd3df40bbf945f88e2b8f7c07ac85fa7f5"
+   },
+   "outputs": {
+    "drawing.svg": "33b40debcb72484f7115f368e2c660ce1b740365"
+   }
+  }
+ ]
+}
