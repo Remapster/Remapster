@@ -62,6 +62,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "13201bdd574ffe13f9d543a8988762ca4c15aa2b",
+    "drawing.svg": "8b90ff9dc5466e26fc6d29d8ae9b7f6d96f86ae5",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -157,16 +176,16 @@
    "at": "2026-12-31"
   },
   {
-   "id": "remnants-door-name",
+   "id": "remnants-door-exit",
    "applies_to": {
     "box": [
-     1008,
-     940,
-     1060,
-     980
+     848,
+     836,
+     1200,
+     1000
     ]
    },
-   "text": "To decide: the brief lists an exit to Zhayolm Remnants (73) at the door at (1024,960), without an id. By E-04 and N-02 it could have a name of its own there. I added none: the same name already stands at (1024,384), where the game map prints it, and it would then be on the map twice. The other maps of the zone should be treated alike.",
+   "text": "For F007 the door at (1024,960) has the exit label Zhayolm Remnants above the stair hall and a short arrow in the hall's north corridor, pointing at the door. The whole arrow stands before the door, on purpose: the opening is about 7 px wide between the ink and the arrowhead about 15, so an arrow through it would lie on the door's walls. The name is on the map twice, as F007 wants: place.zhayolm-remnants tells which map this is (F003), exit.zhayolm-remnants names the door.",
    "for": [
     "reviewer"
    ],
@@ -244,6 +263,24 @@
    "outputs": {
     "decor.svg": "9da0d75b761e7f6e1ee01b1f14c6e1d0736df2c6",
     "labels.json": "e0f50f568ebd72b82d2938f49058479fdd602366"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "13201bdd574ffe13f9d543a8988762ca4c15aa2b",
+    "drawing.svg": "8b90ff9dc5466e26fc6d29d8ae9b7f6d96f86ae5",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   },
+   "outputs": {
+    "decor.svg": "9da0d75b761e7f6e1ee01b1f14c6e1d0736df2c6",
+    "labels.json": "70d1b67f59105f762add84452f02e292811c19d0"
    }
   }
  ]
