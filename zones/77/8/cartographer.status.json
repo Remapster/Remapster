@@ -1,0 +1,209 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0c98cd6037ade44dbbe33d2d11aa29f143fac1b2",
+    "features.geojson": "938be1da31c7485e552f41e6c25f003e02f33674",
+    "frame.json": "98c4048c877bdb2ad54c98fb8c29cf19ab0429f1",
+    "trim.json": "a540b4e5b9fefbe141c750c85d20d8fc4dc27905",
+    "walkable.geojson": "cdfc803c93b0885c2fc72c8abe125348e4389fe0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lower-hall-pale",
+   "text": "The floor west of the straight edge lies 4.5 yalms below the great hall. The data has an unseen wall along that edge and round the deck, on both sides, and no stairs were seen, so it is drawn as a part nobody reaches: pale walls, floor kept, no one-way arrow. The edge itself has its full line. If people can get down there in the game, its three walls need full strength. Please say if so.",
+   "applies_to": {
+    "box": [
+     460,
+     760,
+     716,
+     1290
+    ]
+   },
+   "meant": true,
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "piers",
+   "text": "The west side is a row of piers with open arches, and a terrace is seen behind them. The floor data ends at the piers, so one smooth arc closes the floor there; the terrace and its rim are left out on purpose. The piers and the thin posts between them are not drawn.",
+   "applies_to": {
+    "box": [
+     455,
+     760,
+     600,
+     1290
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dais-ring",
+   "text": "The ring of the dais (6 yalms) is bare paper with a full outline: it is raised, 1 yalm above the deck, and an unseen wall keeps people off it. The cross-shaped traced lines on it come from the hollow below and are left out. The four bulges are the feet of its columns. The low step round its foot, half a yalm, has no line.",
+   "applies_to": {
+    "box": [
+     540,
+     942,
+     704,
+     1106
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dais-pit",
+   "text": "The bowl of dark machinery inside the ring goes down to -6 yalms, nobody walks there and an unseen wall closes the deck, so it is a pit. The deck over it is floor. The tall upright piece that stands in the middle, at about (622, 1024), is not drawn: a landmark could show it.",
+   "applies_to": {
+    "box": [
+     565,
+     967,
+     679,
+     1081
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pools",
+   "text": "The five blue discs lie on platforms up to 1 yalm high, with ramps or low steps. They have no outline in the drawing. Centres: (782, 854), (782, 1193), (1208, 768), (1208, 1280), (1464, 1024). Without a landmark these halls look empty. The data has no water there. Each has four posts at its corners.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "columns",
+   "text": "Free columns are not drawn: two in the lower hall at (696, 928) and (696, 1120), four in the east hall round the pool at (1406, 966), (1522, 966), (1406, 1082), (1522, 1082), and rows along the walls of the great hall and the corridors.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-stairs",
+   "text": "Stairs in the middle corridor, ribbed, from 4 yalms in the west down to 0 in the east, about x 1165 to 1245. The drawing has plain floor there.",
+   "applies_to": {
+    "box": [
+     1160,
+     996,
+     1260,
+     1052
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "doorways",
+   "text": "The ways between halls and corridors are 26 px wide, the width of the walls in the geometry. The boxes of the doors _k5v and _k5w are 32 and 35 px wide and reach into the frame, so svgq doors calls _k5w \"wall through\"; the way is open.",
+   "applies_to": {
+    "box": [
+     1064,
+     1004,
+     1352,
+     1044
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-doors",
+   "text": "The bays in the west walls of the north hall (1088, 768) and the south hall (1088, 1280) are doorways with a shut double door in the 3D view. The data names no door and no exit there, and no floor behind, so they are drawn closed. If one of them opens in the game, it needs an opening. The five other bays in the traced lines, in the north and south walls of these two halls and the east wall of the east hall, lie behind a solid wall with a half column in front, so they are left out.",
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-exit",
+   "text": "The data has no exit on this map, so the outer wall is closed all round, and svgq reach calls the halls an island. That is meant.",
+   "applies_to": {
+    "box": [
+     690,
+     630,
+     1600,
+     1410
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0c98cd6037ade44dbbe33d2d11aa29f143fac1b2",
+    "features.geojson": "938be1da31c7485e552f41e6c25f003e02f33674",
+    "frame.json": "98c4048c877bdb2ad54c98fb8c29cf19ab0429f1",
+    "trim.json": "a540b4e5b9fefbe141c750c85d20d8fc4dc27905",
+    "walkable.geojson": "cdfc803c93b0885c2fc72c8abe125348e4389fe0"
+   },
+   "outputs": {
+    "drawing.svg": "d6a19524091af625454ae1529c26106d45bcec5d"
+   }
+  }
+ ]
+}
