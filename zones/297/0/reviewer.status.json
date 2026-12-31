@@ -1,0 +1,55 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "37c87c580841cd358dc8754f1710b5d5fb2d9f56",
+      "drawing.svg": "593959a95d9ff1605ee4bd6e355a281f42374ddc",
+      "labels.json": "7f249177156162dadb2895fa2bc669bc551006b8",
+      "map.svg": "917949da318a8434eab6497998344e29dee667bd"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "F-9",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The only exit, to Ru'Lude Gardens, has no name"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the decorator"
+  }
+ ]
+}
