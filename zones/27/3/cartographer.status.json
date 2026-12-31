@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "38906bddbc798ae1d55ed26c5cd97d669352c92e",
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "5acec17065f0a9c3c3ee78f7943b94f96da95ca2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "two-halves",
-   "text": "The map is two separate halves with no way between them on this map and no exit. People come and go by the wells and hatches. The two islands of svgq reach are these halves.",
    "applies_to": {
     "box": [
      430,
@@ -50,7 +66,9 @@
      1205
     ]
    },
+   "id": "two-halves",
    "meant": true,
+   "text": "The map is two separate halves with no way between them on this map and no exit. People come and go by the wells and hatches. The two islands of svgq reach are these halves.",
    "for": [
     "reviewer"
    ],
@@ -59,8 +77,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "two-halves-east",
-   "text": "The east half, see two-halves.",
    "applies_to": {
     "box": [
      1115,
@@ -69,7 +85,9 @@
      1298
     ]
    },
+   "id": "two-halves-east",
    "meant": true,
+   "text": "The east half, see two-halves.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "floor-not-room",
-   "text": "The floor behind the doors is drawn as floor with walls, not as rooms: the game map draws the halls and corridors, and the inner corridor joins two halls. The inner corridors, slab chambers and channel chambers are not on the game map; they come from the data.",
    "applies_to": {
     "box": [
      430,
@@ -88,6 +104,8 @@
      1205
     ]
    },
+   "id": "floor-not-room",
+   "text": "The floor behind the doors is drawn as floor with walls, not as rooms: the game map draws the halls and corridors, and the inner corridor joins two halls. The inner corridors, slab chambers and channel chambers are not on the game map; they come from the data.",
    "for": [
     "decorator",
     "reviewer"
@@ -97,8 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "wells",
-   "text": "The two wells with railing and ladder are holes: mg view --of zone shows a walked corridor of a lower map at the foot of each.",
    "applies_to": {
     "box": [
      446,
@@ -107,6 +123,8 @@
      1032
     ]
    },
+   "id": "wells",
+   "text": "The two wells with railing and ladder are holes: mg view --of zone shows a walked corridor of a lower map at the foot of each.",
    "for": [
     "decorator",
     "reviewer"
@@ -116,8 +134,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "well-east",
-   "text": "The east well, as in wells.",
    "applies_to": {
     "box": [
      1586,
@@ -126,6 +142,8 @@
      1032
     ]
    },
+   "id": "well-east",
+   "text": "The east well, as in wells.",
    "for": [
     "decorator",
     "reviewer"
@@ -135,8 +153,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hatches-west",
-   "text": "Two open hatches, drawn 8 px wide (the frame is 7) so that the fill shows. They open into a large chamber of a lower map with a walkway round it: holes.",
    "applies_to": {
     "box": [
      880,
@@ -145,6 +161,8 @@
      912
     ]
    },
+   "id": "hatches-west",
+   "text": "Two open hatches, drawn 8 px wide (the frame is 7) so that the fill shows. They open into a large chamber of a lower map with a walkway round it: holes.",
    "for": [
     "decorator",
     "reviewer"
@@ -154,8 +172,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hatches-east",
-   "text": "Two open hatches, as in hatches-west.",
    "applies_to": {
     "box": [
      1130,
@@ -164,6 +180,8 @@
      1168
     ]
    },
+   "id": "hatches-east",
+   "text": "Two open hatches, as in hatches-west.",
    "for": [
     "decorator",
     "reviewer"
@@ -173,8 +191,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "channel-west",
-   "text": "A dry channel sunk 2 yalms, with two short outlets at the east and south wall. Nobody walks in it: all three parts are pits, filled brown by compose, so it gets no water. The brief's water table lists it, but the 3D view shows a bare stone bottom. The slab people walk over between the channel and its outlets is plain floor.",
    "applies_to": {
     "box": [
      874,
@@ -183,17 +199,17 @@
      930
     ]
    },
+   "id": "channel-west",
+   "text": "Water, by the remark hollows-with-water: the channel (ledge-tf20e4) and its two short outlets at the east and south wall (ledge-1, ledge-2) are ponds, no pits. Decorator: fill each of the three with the pond colour, rm-f-pond (S-03), up to its line; points inside are (900, 896), (924, 880) and (900, 925). This takes back what older handoffs say about a dry channel or pit here that gets no water: the floor data has deep water at the bottom, 2 yalms down, which the 3D view does not show. The closed lines are the edges and stay; they have no mark and no floor inside, so they look like bare paper until they are filled. The floor between the channel and its outlets is plain floor. The two square hatches beside them (hatches-west) are holes, not water.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "channel-east",
-   "text": "The same channel mirrored, see channel-west.",
    "applies_to": {
     "box": [
      1118,
@@ -202,17 +218,17 @@
      1186
     ]
    },
+   "id": "channel-east",
+   "text": "Water, as in channel-west: ledge-ta1a7f, ledge-3 and ledge-4 are ponds, no pits. Decorator: fill each with rm-f-pond (S-03); points inside are (1148, 1152), (1124, 1136) and (1148, 1181). This takes back the older handoff about a dry pit here. The two square hatches (hatches-east) are holes, not water.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "store-racks",
-   "text": "The long closed shapes in the four halls are store racks 8 yalms high, one shape per row, with no floor inside. The game map leaves them out; people walk round them. The gap of about 1 yalm between rack and hall wall is closed on purpose.",
    "applies_to": {
     "box": [
      708,
@@ -221,6 +237,8 @@
      943
     ]
    },
+   "id": "store-racks",
+   "text": "The long closed shapes in the four halls are store racks 8 yalms high, one shape per row, with no floor inside. The game map leaves them out; people walk round them. The gap of about 1 yalm between rack and hall wall is closed on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -230,8 +248,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "blind-stubs",
-   "text": "The stubs of floor outside the halls (north, south, and one at the side of the south-west and north-east halls) are left out: the hall walls are closed there in the 3D view of the south-west one, and no door is listed.",
    "applies_to": {
     "box": [
      752,
@@ -240,6 +256,8 @@
      853
     ]
    },
+   "id": "blind-stubs",
+   "text": "The stubs of floor outside the halls (north, south, and one at the side of the south-west and north-east halls) are left out: the hall walls are closed there in the 3D view of the south-west one, and no door is listed.",
    "for": [
     "reviewer"
    ],
@@ -248,8 +266,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-corridor-ends",
-   "text": "The corridors behind doors _0rc and _0rd end open where the data ends, with no exit or passage listed. The loose wall ends there are meant. Not known whether people can get in.",
    "applies_to": {
     "box": [
      1342,
@@ -258,17 +274,18 @@
      1296
     ]
    },
+   "id": "east-corridor-ends",
+   "text": "The corridors behind doors _0rc and _0rd end open where the data ends, at (1472, 768) and (1344, 1280), with no exit or passage listed. The 3D view of the zone shows nothing beyond but a fall of about 25 yalms. The loose wall ends there are meant. Question for the editor: E-01 says open where the floor ends at the data's edge, and also a wall line where the ground ends with no exit or passage. Left open as in the last reviewed map; should a wall close each end? Not known whether people can get in through the two doors.",
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "chamber-doors",
-   "text": "Doors _0r0, _0r1, _0ra and _0rb stand about 4 px inside the corridor; their openings are drawn in the chamber wall, 16 px wide.",
    "applies_to": {
     "box": [
      497,
@@ -277,6 +294,8 @@
      1064
     ]
    },
+   "id": "chamber-doors",
+   "text": "Doors _0r0, _0r1, _0ra and _0rb stand about 4 px inside the corridor; their openings are drawn in the chamber wall, 16 px wide.",
    "for": [
     "reviewer"
    ],
@@ -285,8 +304,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "steps-to-wells",
-   "text": "Steps, 1 yalm down from the round chamber to the well chamber, across the way at x 482 to 493, y 1011 to 1037, and mirrored at x 1555 to 1566. Left as plain floor.",
    "applies_to": {
     "box": [
      480,
@@ -295,6 +312,8 @@
      1039
     ]
    },
+   "id": "steps-to-wells",
+   "text": "Steps, 1 yalm down from the round chamber to the well chamber, across the way at x 482 to 493, y 1011 to 1037, and mirrored at x 1555 to 1566. Left as plain floor.",
    "for": [
     "decorator"
    ],
@@ -303,8 +322,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "slabs",
-   "text": "A low stone block with a lid and two lamps stands at (596, 1024) and (1452, 1024): nothing drawn. _ir6 is the lid of the east one, no opening.",
    "applies_to": {
     "box": [
      588,
@@ -313,6 +330,8 @@
      1036
     ]
    },
+   "id": "slabs",
+   "text": "A low stone block with a lid and two lamps stands at (596, 1024) and (1452, 1024): nothing drawn. _ir6 is the lid of the east one, no opening.",
    "for": [
     "decorator"
    ],
@@ -350,6 +369,22 @@
    },
    "outputs": {
     "drawing.svg": "3d7f9679fe67bafa340ba5e35de3c674d88fa33b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "38906bddbc798ae1d55ed26c5cd97d669352c92e",
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "5acec17065f0a9c3c3ee78f7943b94f96da95ca2"
+   },
+   "outputs": {
+    "drawing.svg": "633863fc0da9865a98bfe2691a5834329bd8068a"
    }
   }
  ]
