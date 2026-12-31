@@ -1,0 +1,139 @@
+===== labels
+
+Labels
+Style guide
+Labels
+A name comes from the game map or the data, never from memory.
+A way that only an Assault leads through has the name of the place behind it in the region type, light and italic, and no exit arrow: in Bhaflau Thickets, Mamool Ja Training Grounds at the dashed tunnel. (Spalose, 2026-12-28)
+Places have labels. Enemies, chests and characters are markers in Remapster, not part of the drawing. (Spalose, 2026-12-23)
+An outpost in the zone's markers has its name, also where the game map prints none. (Spalose, 2026-12-29)
+A teleport, vortex or Cavernous Maw to another zone has that zone's name beside it, small and pale, and so has an Elevator to one, beside its word: Sih Gates (268/2, H-7), Outer Ra'Kaznar (274/2, I-8). Teleports inside the zone and places of arrival have none. (Akaden and Spalose, 2026-12-30)
+The lettering of a door, type door. The brief's table of exits has the places.
+A label stands where the game map prints it, in the size of its kind (N-09). (Spalose, 2026-12-23) If it does not fit there, wrap it, take the next smaller type, or move it out with a leader, the thin line from a label to its place. (Spalose, 2026-12-23)
+A name that is too long or too tall for its place by no more than about 10 px moves by those px before it takes a smaller type. The name of a street, square, bridge or exit never takes the type of a building or a door. The name of a street or square stays inside it, turned along it where that helps, in the largest type that crosses no wall. (Spalose, 2026-12-29)
+Text lies between two horizontal grid lines, which run every 128 px from 64. (Akaden, 2026-12-17) Text turned on its side lies between two vertical ones.
+A label crosses no wall, stays inside the frame (64 to 1984 px) and keeps 3 px from every line. It lies on water if it names the water. (Spalose, 2026-12-23) Where the land is crowded, the name of a shop or place may stand on open water too, but never where a label stands whose position you were given: that one keeps its place, and the shop or place name goes elsewhere. (Spalose, 2026-12-26)
+A harbour front with six shops: two of the names may stand on the sea beside the quay. If the brief gives a position for the sea's own name there, they stand beside it.
+Is there really no room on the land near the shop, and does the name keep clear of every label with a given position?
+Streets and squares are named inside their shape, turned along a slanted street.
+Each kind of label has its own size and strength. (Spalose, 2026-12-23) All of these are the same dark brown. (proposed, 2026-12-23)
+A label mostly on plain paper, gold or anything lighter (laid floor, a road, high ground) has a soft, narrow glow round it in the paper's colour. On anything darker (water, natural ground, a shadow) the paper shines through round it instead, as round symbols (L-06). (Spalose, 2026-12-23)
+compose sets size, strength and glow, and sees what the label lies on; you give each label its type and nothing else. Exit rm-t-exit: #6e4523, 42 px, place rm-t-area: #6e4523, 75 %, 36 px, building rm-t-building: #6e4523, 85 %, 34 px, region rm-t-region: #6e4523, 60 %, 32 px, water rm-t-water: #6e4523, 60 %, 28 px, sea rm-t-sea: #6e4523, 60 %, 36 px, door rm-t-door: #6e4523, 50 %, 26 px.
+A label where the game map prints it, or near its place, needs no leader. Near is up to about 40 px for a building or door, 80 for an exit, 100 for a place or region. (Spalose, 2026-12-23) But if most buildings on a map have a leader, the others beside them get one too. (Spalose, 2026-12-26)
+At Port Windurst the shops and houses round the harbour have leaders, so Air Travel Agency and Fishermen's Guild get one as well, though their names stand close by.
+Is it clear without guessing what each name belongs to, and does no building name stand without a leader among others that have one?
+When the name of a water stands beside it and is smaller than on the game map, the side of the name that faces the water stays where the game map has it, also when it has a leader. A name that lies on the water keeps its middle. A name that a remark moved stays there. (Spalose, 2026-12-29)
+A leader may cross its own building, the edges of water and one line more: the room's outline or the street's edge. It never runs along a line, and two side by side keep 12 px apart. (Spalose, 2026-12-23) A shop's leader ends on that room's floor. (Akaden, 2026-12-19) A leader that ends in a dot ends well inside the shape it points to, as far from walls and borders as it can be, never on a line or right beside one. Its straight parts keep clear of lines that run alongside, dashed ones too. (Spalose, 2026-12-26)
+At Port Windurst the dot of Kususu's Hoodoos belongs in the middle of the shop, not on its wall. The Orastery's dot stands in the round hall, and the upright part of its leader well away from the dashed corridor next to it.
+Does each dot have clear floor or colour all round it, about as far to one wall as to the other, and does no leader run close beside another line?
+In the open, a leader that runs within about 30 px of a wall of a ruin or fort is slanted there and has no square corner, so that it does not look like one of its walls. On a City map leaders may stay straight. (Spalose, 2026-12-29)
+An exit's label is the zone's name, but for four or more to one zone (E-12). Only where exits of one map lead to different maps of one zone, compose adds which: Map #2, slanted. Leave 32 px under the name for it. Passages get none. (Akaden, 2026-12-28; Spalose, 2026-12-29)
+An exit to another zone through a door, a gate or a boat has a label too when only the zone's list of exits has it and the data has no zone line for it. If the place in the list lies on no floor, door or boat of the map, it is left out and noted. A lift or stairs to another map of the same zone is no such exit. (Spalose, 2026-12-29)
+The arrow of an exit starts where the drawn road ends, and the label moves to fit. Its head, with wings swept back, lies on no line or text. Up to 52 px long, an arrow has a head of three quarters; from 80 px on, the whole one. Exits to the same zone within 160 px of each other share one label. (Spalose, 2026-12-23)
+The arrow of an exit has the same colour as its label, whatever that is: on a City map red to a World or Dungeon zone, dark brown to a City, blue to the Residential Area; on every other map dark brown. (Spalose, 2026-12-29)
+Waiting for compose: do not draw it by hand.
+From four ways of one map into the same zone on, each ends at a sign instead of name, leader and arrow: a bracket in the zone's colour, softly lit. If they lead to several, the map's number stands behind it. One box, top right if there is room, names each once. A tree or name makes way for a sign, a landmark never. On Batallia Downs the mounds' doors are the signs: only the number, over the door, no colour. (Akaden and Spalose, 2026-12-30)
+mapgen draws it. Leave these labels, draw no leader or arrow.
+mapgen adds ruler, grid letters, title and compass where they fit.
+mapgen adds old paper, a torn edge but for towns, other colours for zones such as [S]. You see flat, whole paper. (Akaden, 2026-12-24)
+The name of a sea stands in wide, spaced capitals of an old book hand, as on the hand-drawn maps. (Spalose, 2026-12-25) Each word has a line of its own, the lines are centred under each other, and the whole stands in the open water, near the coast and along it: SEA / OF / ZAFMLUG off Valkurm Dunes. Where the water is only a wide strip, the name is one line. Bays and straits that are open sea have the same lettering, such as Bibiki Bay and Pamtam Straits; the hand-drawn maps do it so. (proposed, 2026-12-25) A name whose position and line breaks you were given keeps both, also when that puts two words on a line. (Spalose, 2026-12-26) Rivers, lakes, ponds, springs, harbours and docks stay light italic (N-08).
+Do the wide letters cross no wall, no islet and no other name, and does no horizontal grid line run through a word?
+Type sea, with a line break after each word, or the line breaks you were given; class rm-t-sea: #6e4523, 60 %, 36 px. compose makes the capitals, their width and their spacing. A line is 64 px high, half a cell, so that two lines fit between two grid lines.
+On an alternate or event map, a building or room that people enter on the original but not here keeps its shape and loses its name. (Spalose, 2026-12-25; Akaden, 2026-12-30) In Dynamis - Bastok that is Bat's Lair Inn. If its rooms are not drawn there at all, it stays so.
+A landmark loses its name the same way: Heavens Tower in Dynamis - Windurst (187/0, H-6). (Akaden, 2026-12-30)
+Can a player here go into every building that has a name for its rooms?
+The decorator takes the label out of labels.json, with its leader. Streets, squares and other landmarks keep their names.
+A nation's banner, its name over its crest, stands on these outdoor maps by its city, no others:
+San d'Oria: West Ronfaure, East Ronfaure, East Ronfaure [S];
+Bastok: North Gustaberg, South Gustaberg, North Gustaberg [S];
+Windurst: West Sarutabaruta, East Sarutabaruta, West Sarutabaruta [S];
+Jeuno: Batallia Downs, Rolanberry Fields, Sauromugue Champaign, Qufim Island;
+Aht Urhgan: Wajaom Woodlands, Bhaflau Thickets (Map #1);
+Adoulin: Ceizak Battlegrounds, Yahse Hunting Grounds;
+Tavnazia: Lufaise Meadows, Misareaux Coast.
+Alternates not named leave it out. It stands on empty paper near the exits to it, its words between two grid lines. The roles keep it 16 px from all that is drawn, water too, but Jeuno's may stand on open sea, and its words 32 px from names. One that an editor placed stays, on the sea too. It glows as a label does (N-09). Title and compass make way. Where it does not fit, it has 80 %, then 70 %; else none; that is no mistake. A small label of that name goes. (proposed, 2026-12-29; Akaden, Spalose)
+svgq.py banner finds the place. Stencils banner-*.
+Not built yet
+On no finished map yet. A map without them is complete.
+Signs for warps and for where a battlefield starts; links to other maps.
+The soft shadow under ink lines.
+
+===== water
+
+Water and landmarks
+Style guide
+Water and landmarks
+Water
+Water lies under the floor and stops at it. (Akaden, 2026-12-16) It is drawn where the game map shows it, inside the water of the data, up to or under its shore line.
+Islets that only the game map has are drawn, though the data shows open water there. (Akaden, 2026-12-21) Their lines have half their opacity, as those of every part nobody can reach. (Spalose, 2026-12-23)
+data-unreached="1" on an islet's line does it.
+Sea, lakes and rivers have one colour, in a city too. Ponds and springs have a greener one. There is no third. (Spalose, 2026-12-23) A plain wash, an even see-through colour, with no ripples.
+In the fields round Windurst, lakes and rivers keep the grey-green, though in the city they are greener: in East Sarutabaruta the lake in F-9. (Spalose, 2026-12-29)
+Is the water of the fields the colour of the sea?
+Sea, lakes, rivers: rm-f-water: #8f8c62, 50 %. Ponds, springs: rm-f-pond: #879a52, 50 %.
+Ponds and basins inside the floor have a thin edge, the decorator's. (Spalose, 2026-12-23) The cartographer draws the shore. The outline of the land away from the floor is yours too, coast or cliff: rm-s-decoration, which compose makes a wall, quays straight; none where the sea just ends.
+Edge: rm-s-water_edge: #432206, 60 %, 2 px
+The whole sea is coloured, out to the square edge of the map. (Spalose, 2026-12-23) It has its full colour along the coast and fades out away from it, until only paper is left in the open sea. (Spalose, 2026-12-25) How far out it goes differs from place to place, so its outer edge does not follow the coast like a glow. (Spalose, 2026-12-26) Coast is every shore, also one nobody walks on, and islets have it too. A name on the open sea has water of its own: it reaches under the name and past it, in one soft shape with the water of the coast. A bay with coast nearly all round keeps its full colour, such as the harbour of Port Windurst. (Spalose, 2026-12-26) Off Buburimu Peninsula the water goes out under GUGRU BLUE, and a little farther on there is only paper. Near the edge of the map it fades softly as well. Lakes, rivers and a narrow strait keep their colour, a river also where it reaches the edge of the map, and a lake that a river joins to that edge.
+Is the water strongest right at the land, and is there no hard edge where it ends? Does every name on the sea stand on coloured water?
+Draw it out to the edge of the map; compose adds the fades, the uneven edge and the water round the names: full up to 40 px from the coast, gone at about 380 px; round a name full for 30 px, gone at about 260 px. Water that is nowhere 300 px from land is a river to it, and stays full, and so does a bay from which nowhere more than a third of the horizon is open. No paper-coloured shape lies over it.
+Where the game map lets a river run on beyond the end of the data, its two banks stop apart and the water fades out between them, with no point and no line across. Where the game map closes the end of a river, ours is closed too. (Spalose, 2026-12-29)
+Landmarks, decorations and roads
+A landmark is a thing people find their way by, such as a fountain. A decoration explains or enlivens a place, such as a tree. A stencil is a ready-made symbol.
+Every landmark of the game map is there, drawn as the game map draws it: outline and inner shapes, and gold only where it fills. (Akaden, 2026-12-20) Where it is not gold, or that is unclear, it has the paper colour inside, so that it does not read as floor. (Spalose, 2026-12-23) A ship or airship that comes and goes is drawn at its dock, in its true size, with the stencil of its sort and the mark data-live="ship": the addon leaves it out of its map and shows it live. (Akaden, 2026-12-27) Only a gold building hides floor (R-06).
+Outline: rm-s-building: #432206, 2.5 px. Gold: rm-f-building: #e8c058. Paper: rm-f-paper: #edd08e.
+A cliff, ridge or other landmark that runs on into rock ends as on the game map, narrowing or open. A straight line closes it only where the game map has that line. The Crags (Holla, Dem, Mea) are drawn from the front on every map, in the shape and size of the game map; the floor people walk on round them stays. (Spalose, 2026-12-29)
+Things of one kind that the game map also draws in one shape, such as the pools of a hall, have one fill on a map, also those that it leaves without colour. Things that only look alike, such as a pillar and a hut, are not meant. (Spalose, 2026-12-29)
+Stairs are thin lines across the climb, at a quarter of the opacity of the walls. The decorator finds them in the texture and the height map and draws them. A slope without lines across it in the texture is a ramp, and stays plain floor. No stairs are drawn wholly inside a room or building, except as below. (Spalose, 2026-12-23)
+One rm-s-stair: #432206, 25 %, 1.5 px per line, on stairs, 4 to 6 px apart, so a long flight has fewer than steps.
+A flight of stairs on a way that people walk, between two levels of a hall, yard or passage, is drawn, also when it lies wholly inside a building. A ramp, a door step and the stairs in a shop or another room (R-01) are not meant. (Spalose, 2026-12-29)
+A landmark's shape stays whole. If a label does not fit, the label moves. (Akaden, 2026-12-20) On an older hand-drawn map a label can lie over a landmark on purpose; there the version that reads better goes. (Spalose, 2026-12-23)
+Decorations explain the place: trees, planters, plinths, why floor is not walked on.
+Landmarks and decorations are plain solid lines and flat fills. No shading. (Akaden, 2026-12-17) No hatching, which is shading with many fine lines side by side. (Spalose, 2026-12-23)
+Dashes mean one thing: something else covers the line: a bridge or upper floor (F-07), an upper room (R-04), or land (E-08). (Spalose, 2026-12-23) Nothing else is dashed (Akaden, 2026-12-17), but a jump (E-13). A covered edge with no class of its own is rm-s-trail. compose fits the dashes, so that a short line shows two. (Spalose, 2026-12-23) One too short for two is not dashed (F-07).
+A road in the open is a soft, solid, light band, the lightest shade of the map, without outline or dashes. Its edges are a little soft, about 5 px. It gets lighter with the ground and is as wide as in the game. (Spalose, 2026-12-23)
+Road: a filled shape on decorations, rm-f-road: #f5e1b1; compose makes its edge soft and lightens it with the ground. Roads that the community asks for come later; a map without them is complete.
+A road, the painted pale track, is lighter than the ground beside it on low and high ground alike, so that the eye can follow it on the whole map. Where high ground is nearly as light as the road, the ground beside the road is toned down in a soft strip, not the whole level and not the road. compose does it. (Akaden and Spalose, 2026-12-29)
+style/stencil-gallery-1.png and -2.png show the common stencils with id and use; the others, such as watchtowers and the Crag, are in style/stencils. Trees of a leafless zone are tree-bare; scrub is bush, high round hills high-hill. crystal-cluster stands only where the zone has crystals. On Batallia Downs each burrow-hill has a burrow-door where its way opens. (proposed, 2026-12-29, after Akaden)
+In Promyvion spire is the Spire, and the grid-edge pieces stand along the islands' edges, turned so that they point away from the floor. (Akaden, 2026-12-30)
+tower-beaucedine is each tower on Beaucedine Glacier, gate-reisenjima each gate on Reisenjima, small along the steps. (Akaden, 2026-12-30)
+pine is the pine of Jugner Forest, great-root the root in Ra'Kaznar, giant-clam the clam in Korroloka Tunnel. (Akaden, 2026-12-30)
+teleporter-aht-urhgan is each teleporter platform in Alzadaal and the Remnants. (Akaden, 2026-12-30)
+A wave in its colour lies across each portal of Pso'Xja. (Akaden, 2026-12-30)
+A stencil stands upright, in its own size. It may be mirrored left to right, and in a group be 5 to 10 % larger or smaller (L-07). The red arrows (E-09) are smaller in a narrow corridor, so that floor stays free on both sides. (Spalose, 2026-12-28) Spalose is to replace the stencils with their own drawings, some in variants. (Spalose, 2026-12-23)
+Round every symbol the paper shows through, softly: a halo takes away up to half of every fill, but no line. (Spalose, 2026-12-23)
+compose does it.
+A smaller red arrow, where X, Y is the spot on the edge and K the size, 0.65 in many tunnels and never under 0.3: width = 112 K, height = 40 K, x = X - 44 K, y = Y - 21 K; for rm-two-way x = X - 56 K, y = Y - 20 K. The head is 21 K px wide.
+transform="translate(400 0) scale(-1 1)" mirrors a stencil that stands at X = 200: the first number is twice X.
+A long white crystal chain, a row of smooth white humps joined by low necks, such as on Qufim Island at G-6, is drawn with the crystal-chain stencil: one line along its middle, and a new one after a gap people can walk through. It is never one smooth outline, single crystals or a bare wall. The data tells it for sure: its meshes are called cry_line. A chain that is in the data is drawn also where the game map leaves it out, as in Jugner Forest at L-7. Blades that stand upright are crystal or crystal-cluster; a straight block without humps beside a Crag is a fallen piece of the Crag. A chain that begins at a Crag, as in Tahrongi Canyon at I-5, is drawn whole, and the Crag ends where it begins. A band that the game map draws wide and in one piece, as on Batallia Downs at I-10, stays a band. With floor on both sides, the cartographer draws one thin wall (W-08) exactly on the middle line, with no outline, and the links hide it; a ledge or land's edge that already runs there is that wall. In the sea and in rock there are only the links, and also where people walk under the chain, as under Drogaroga's Spine on Meriphataud Mountains from px 671 to 1226. (Akaden and Spalose, 2026-12-29)
+
+===== world
+
+World
+Style guide
+World
+Open areas under the sky; also Abyssea, Escha and Reisenjima.
+Most edges are natural.
+Built places in the open show as built: camps, outposts and ruins have straight walls and laid floor where their ground is built. (Spalose, 2026-12-23)
+In a camp, outpost or ruin, a building is a room only if people can enter it. (Spalose, 2026-12-23)
+A cliff outdoors is one plain line with the soft shadow on its low side, as at Zegham Hill in North Gustaberg (J-7). It has no strokes, so the stencil cliff-edge is not used. (Spalose, 2026-12-29) Cliffs far from the floor, and the straight ends of the terrain, are drawn where the map needs them.
+Is each cliff a line alone, with nothing but its shadow beside it?
+The far cliffs of high land that nobody gets to are pale, on the maps of both eras: in Xarcabard those south and east of the field (G-10 to J-10). The cliffs that bound the walked floor, and heights beside it (F-05), keep their full strength. (Spalose, 2026-12-29)
+Is every dark cliff one that people can walk up to, from above or below?
+The cartographer puts data-unreached="1" on the pale lines.
+Trees, tufts and other stencils stand where the game map draws them, not scattered evenly over the land. In a group, trees stand 30 to 60 px apart. Some are 5 to 10 % larger or smaller, and some are mirrored left to right, so that they do not all look the same. (Spalose, 2026-12-23)
+A wood is an area. Its trees are small, crowded and in no rows; toward its edge they are lighter and looser. (Spalose, 2026-12-23)
+Draw the outline only: a closed rm-s-wood with data-tree, the sort of tree, or bush. compose fills it, clear of floor, walls, dashed ways, water, labels and arrows, so the outline may run over them. Trees on the floor are stencils.
+What stands lower on the map lies in front: trees, palms, rocks, hills and mountains. (Spalose, 2026-12-23) compose sorts them.
+No tree or other stencil covers a part of a road, not even with its crown, so that the road never seems to break off. It moves to the side, no farther than it must. A bridge that carries the road is not meant. (Spalose, 2026-12-29)
+Where the game map draws bamboo, with its jointed stems, ours has the bamboo stencil, not palms, trees or tufts, clear of paths and walls. (Spalose, 2026-12-29)
+In a jungle or wood where the game map covers the land between the ways with tree crowns, that land is filled from wall to wall with the plain colour of the crowns, and the drawn trees stay on top. This is decided once for the whole map: with pale land round groups of trees, or single trees, there is no fill. (Spalose, 2026-12-29)
+Waiting for compose: do not draw it by hand.
+Mountains and hills outside the floor are stencils, for the ranges the game map shows. (Spalose, 2026-12-23) Their lines taper like brush strokes. On a large mountain the shading and the outer lines end at different heights, so that nothing cuts it off straight at its foot. (Spalose, 2026-12-23)
+The six towers of Beaucedine Glacier are the upright stencil tower-beaucedine, with nothing of their plan, on 111, 134 and 136. (Akaden, 2026-12-30)
+Regions, hills, rivers, lakes, ponds, springs and docks are named in light italic, inside or beside their area and without a leader. Seas, bays and straits have capitals of their own (N-14). (Spalose, 2026-12-25)
+The height tone has twelve steps, which read as smooth. (Spalose, 2026-12-23)
+A round hillock people can walk over has a thin line north of it, where its shading ends: an arch, 2 px wide, in the walls' ink at 40 %, thin at both ends. (Spalose, 2026-12-23) It has no shadow and needs no opening.
+A hill has an arch only if people can walk onto it from the ground around it. If they cannot, it is a closed outline with no floor inside, and the ways between such hills stay clear, dead ends too. (Akaden, 2026-12-28)
+Only hillocks from about 5 yalms high and 1 in 4 steep have it, long slopes never. (Spalose, 2026-12-23)
+The cartographer draws it: rm-s-slope: #432206, 40 %, 2 px on the layer slopes, as one open line. compose thins its ends. The closed outline is a natural wall, rm-s-wall: #432206, 3 px, and the floor has a hole there.
+

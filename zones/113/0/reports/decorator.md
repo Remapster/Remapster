@@ -1,24 +1,11 @@
-# Decorator, map 113/0, round r1
+# Decorator, map 113/0, regeneration, round r1
 
-- **F001**, fixed: ledge-2 has a one-way arrow pointing south.
-- **F002**, fixed: the north arrow is smaller and moved, its head clear of the cliffs and the rock.
+- **F008**, fixed: ledge-5 and ledge-6 at the east passage each have a small red one-way arrow pointing south, at 35 % of the stencil's size.
+- **valley-arrow-beach-tunnel**, done in r0: the beach tunnel to the Valley of Sorrows has a brown exit arrow going east from (1252, 1200). It is a second label with an empty text; the name stands once, where it was.
 
-Nothing else changed in r1. The two rocks the cartographer redrew touch nothing here. The whole decor:
-
-- **Sea**: one shape along the drawn coast and beach, out to the edge of the map.
-- **Hills**: the game map's hills on the three rock islands, as 11 hill stencils (4, 6 and 1). The game map draws rounder arches, and slightly different numbers can be read from its blurred picture.
-- **Outpost**: the guard house is filled with paper; its name has a leader. The name stands about 55 px lower than on the game map, as the leader would otherwise run along the cliff.
-- **Twilight Beach**: beside the beach, on two lines and as a region, since it does not fit on the sand.
-- **Sea of Zafmlug**: at the given position.
-- **Exits**: each arrow starts at the end of its drawn tunnel. Valley of Sorrows has one label for both exits.
-- **North ledge**: a one-way arrow pointing north, at 55 % size since r1.
-- **ledge-2**: a one-way arrow pointing south, at 70 % size, new in r1.
-- No stairs: the floor changes height by sand slopes and rock steps only.
-
-Checks: all 7 labels are clear, the leader keeps the rules, no fill lies on a wall.
+Nothing else changed. The cartographer moved three small rocks and drew both ledges on to the cliff; none of that touches the other decor or the names.
 
 ## Unsure
 
-- Whether the north ledge and ledge-2 are really one way in the game, and whether the smaller arrows are acceptable (small-one-way, west-one-way).
-- The beach tunnel to the Valley of Sorrows ends without an arrow (valley-one-arrow).
-- Whether the two steps at the east passage need an arrow (east-steps-no-arrow).
+- Whether the four drops with red arrows (north ledge, ledge-2, ledge-5, ledge-6) are really one way: they are measured, but nobody has tried them in the game. ledge-5 and ledge-6 are near the limit of what people can walk (small-one-way, west-one-way, east-steps-one-way).
+- The coast lies about 20 px past the end of the beach tunnel, so its arrow crosses the coast line and its head lies on the sea (valley-two-arrows).
