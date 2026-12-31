@@ -23,9 +23,12 @@ mapdat never writes over a file that it reads, nor into the game's folder. It do
 |---|---|
 | `--size 512`, `1024` or `2048` | the largest that your PNG fills. 2048 is the most a DAT can hold in a power of two. A larger PNG is made smaller |
 | `--kind dxt3` or `palette` | `dxt3`, also where the original is a palette one: it has far more colours. `palette` has 256 for the whole map |
+| `--brightness full` or `half` | `full`: the game shows the colours of your PNG. `half` is as dark as the game's own maps |
 | `--start x,y` | your picture stands where the original stood. Most of the game's maps are drawn from their second row on, so at 2048 px yours starts 4 px down. `0,0` is for maps drawn from the zone's own data |
 
-**Tested in the game** on 2026-12-30, with maps of 2048 px in three zones. The game takes DXT3 also for a map whose own file has a palette, and a palette of ours too. The whole picture shows, the right way up, with the colours of the PNG at half their brightness, as the map window dims every map. It reads the file each time somebody opens the map.
+**Tested in the game** on 2026-12-30, with maps of 2048 px in three zones. The game takes DXT3 also for a map whose own file has a palette, and a palette of ours too. The whole picture shows, the right way up. It reads the file each time somebody opens the map.
+
+**Brightness.** The game shows its own maps at half the brightness of their pictures. That comes from the DAT, not from the map window: the element has a colour for each corner, and the game multiplies the picture by it. Its own maps have 7F of FF there, and mapdat writes FF, so the window shows the colours of your PNG. A map that you did not replace stays at half and looks dark beside yours. `--brightness half` makes yours as dark.
 
 **The player's marker** is up to 6 px of 2048 off the place where the player stands. The game rounds to its own 512 px, and its own maps have the same error.
 
@@ -59,7 +62,7 @@ A map has four: type 0x01 (32 bytes), the texture (0x20), the element that place
 
 There are no smaller copies of the picture (mipmaps). Every map of the game has 512 by 512 px.
 
-**Alpha** counts to 0x80. The palettes have 128 for opaque, 46 of them 255. In DXT3, which has 4 bits, it is 7 or 8. mapdat writes 128 and 8. In the map window an 8 covers all that is behind the map, while a 7 or a palette's 128 lets about a twentieth of it through.
+**Alpha** counts to 0x80. The palettes have 128 for opaque, 46 of them 255. In DXT3, which has 4 bits, it is 7 or 8. mapdat writes 128 and 8. In the map window an 8 covers all that is behind the map. A palette's 128 does so only with the element's alpha at FF; with the game's 7F it lets about a twentieth through.
 
 **The element**, counted from the start of its content:
 
@@ -71,7 +74,9 @@ There are no smaller copies of the picture (mipmaps). Every map of the game has 
 | 36 | the part's four corners on the map, each i16 x and y: top left, top right, bottom left, bottom right |
 | 52 | u16 width and height of the piece of the texture that is drawn, **in px of the texture** |
 | 56 | u16 x and y where that piece starts. y is 1 in most files |
-| 60 | u8 0, then four colours 7F 7F 7F 7F, then 01 00 02 02 |
+| 60 | u8 0 |
+| 61 | four colours, each red, green, blue, alpha: at the top left, top right, bottom left and bottom right. In between they blend. The game multiplies the picture by them, FF being all of it: 7F gives 50% of the brightness, B0 69%, C0 75%. All sixteen bytes are 7F in the game's own maps and FF in those of mapdat |
+| 77 | 01 00 02 02 |
 | 81 | the texture's name again |
 
 Two things to know when you write one:

@@ -106,7 +106,41 @@ fn all_sizes_in_the_file_agree() {
     // all else is the original's
     let (tail, was) = (&b[b.len() - 0x90..], &old[old.len() - 0x90..]);
     let other: Vec<usize> = (0..0x90).filter(|&i| tail[i] != was[i]).collect();
-    assert_eq!((&b[..0x24], &b[0x31..0x45], other), (&old[..0x24], &old[0x31..0x45], vec![69, 71, 74]));
+    assert_eq!(
+        (&b[..0x24], &b[0x31..0x45], other),
+        (&old[..0x24], &old[0x31..0x45], [69, 71, 74].into_iter().chain(77..93).collect())
+    );
+}
+
+#[test]
+fn it_shows_as_bright_as_the_png_or_as_the_games_own_maps() {
+    let f = Folder::new("bright");
+    let png = f.png("map.png", &map(512));
+    for kind in KINDS {
+        let name = kind.name();
+        // the second original is as dark as no map of the game is: what it had does not count
+        for was in [0x7F, 0x20] {
+            let mut old = made(kind, (-8, 16), (0, 1));
+            let element = old.len() - 0x90 + 16;
+            old[element + 61..element + 77].fill(was);
+            let (dat, out) = (f.file("in.DAT", &old), f.0.join("out.DAT"));
+            for (option, byte) in [(None, 0xFF), (Some("full"), 0xFF), (Some("half"), 0x7F)] {
+                let mut args: Vec<&dyn AsRef<Path>> = vec![&"replace", &dat, &png, &out, &"--kind", &name];
+                if let Some(o) = &option {
+                    args.extend([&"--brightness" as &dyn AsRef<Path>, o]);
+                }
+                let (ok, said) = mapdat(&args);
+                assert!(ok, "{said}");
+                let mut want = old[element..].to_vec();
+                want[61..77].fill(byte);
+                let new = std::fs::read(&out).unwrap();
+                assert!(new[element..] == want, "{kind:?} {option:?}: only the sixteen colour bytes differ");
+            }
+        }
+    }
+    let (dat, out) = (f.0.join("in.DAT"), f.0.join("no.DAT"));
+    let (ok, said) = mapdat(&[&"replace", &dat, &png, &out, &"--brightness", &"dark"]);
+    assert!(!ok && said.contains("no brightness dark: there are full and half") && !out.exists(), "{said}");
 }
 
 #[test]
