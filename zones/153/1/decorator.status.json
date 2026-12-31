@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -39,6 +39,20 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6010d256c4f1df72f219e32455a4ee953f484a18",
+    "drawing.svg": "7364469c774fbc193b83ae71eab82cf67bafd802",
+    "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+    "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+    "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+    "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+    "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+   }
   }
  ],
  "handoff": [
@@ -145,24 +159,6 @@
    "text": "The brief calls the three ways to map 153/2 stairs. The texture map shows no lines across the climb and the height changes evenly, so they are ramps with no stair lines (F-08). The other two are at 512,805 and 858,1150. Those two have a steep face on the way, where people only slide down; the red arrows stand there.",
    "for": [
     "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "west-pool-mouth-floor",
-   "applies_to": {
-    "box": [
-     486,
-     770,
-     538,
-     784
-    ]
-   },
-   "text": "For F001 and remark west-pool-mouth-edge: edge.west-pool now crosses the tunnel mouth in one calm line, from 501,781 over about 518,780 to 535,780. The edge of floor-1 still has the scrap at 487,774 to 500,780, a small bump at 509,778 and the spike at 531,773; as the floor lies over the water, they show as bare pieces on the pool side of the line. Please replace the points of floor-1 between 487,771 and 532,782 (487,774 496,775 500,780 509,778 511,779 528,779 531,773 535,780) with 488,776 502,782 510,780 526,780 535,780. The water already reaches under the new edge and up to the wall. No wall has to move.",
-   "for": [
-    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
