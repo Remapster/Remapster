@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -126,7 +126,46 @@
    "new_remarks": [
     "cartographer:hollows-with-water"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "abc9f5a79852c585caaaf6b42b26599a788c85c8",
+      "drawing.svg": "633863fc0da9865a98bfe2691a5834329bd8068a",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "7b1c297b5d45eec83e3b56d6c03e42f060e6b685"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "K-6/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "Open wall ends of the two east corridors are cut square"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "K-6/d2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The two east corridors end open though nothing lies beyond"
+      }
+     ],
+     "remarks": {
+      "cartographer:hollows-with-water": "58eeb3f81a84"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -165,6 +204,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1390; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
