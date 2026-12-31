@@ -60,6 +60,16 @@ class MeasureTests(unittest.TestCase):
         a = SR.area_of(SR.path_rings(poly_d(0, 0, 10, 10) + ' ' + poly_d(2, 2, 4, 4)))
         self.assertAlmostEqual(a.area, 96)
 
+    def test_nonzero_goes_by_the_way_round(self):
+        """26/2: the two edges of a closed wall, which run opposite ways round, leave its inside free."""
+        out, in_, isle = 'M0,0 L10,0 L10,10 L0,10 Z', 'M2,2 L2,8 L8,8 L8,2 Z', 'M4,4 L6,4 L6,6 L4,6 Z'
+        turned = 'M2,2 L8,2 L8,8 L2,8 Z'
+        loop = 'M0,0 L10,0 L10,10 L4,10 L4,4 L6,4 L6,6 L0,6 Z'                       # crosses itself, and goes round twice where it does
+        for d, area in ((out, 100), (out + in_, 64), (in_ + out, 64), (out + turned, 100), (out + in_ + isle, 68), (out + 'M20,0 L20,5 L25,5 L25,0 Z', 125),
+                        (out + 'M5,0 L15,0 L15,10 L5,10 Z', 150), (loop, 84), (out + 'M3,3 L3,3 L3,3 Z', 100), ('', 0)):
+            self.assertAlmostEqual(SR.area_of(SR.path_rings(d), False).area, area, msg=d)
+        self.assertAlmostEqual(SR.area_of(SR.path_rings(out + turned)).area, 64)
+
     def test_simplicity(self):
         sq = [LineString([(0, 0), (10, 0), (10, 10), (0, 10), (0, 0)])]
         m = SR.simplicity(sq, 1.0, axis=0.0)
