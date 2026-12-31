@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f1b4b9c1121367606d297983782b09ef10d99448",
+    "edges.geojson": "16ee923757d865e326751f85cb6769adc089725f",
+    "features.geojson": "8053c31a1755f1d09ebc1e5cdd184cf8e0b09681",
+    "frame.json": "b3805d72f2464a149a3422c856876060eef36995",
+    "trim.json": "52eaa041ee20e0d8cfb3f0ce223bcebe6c8f4e46",
+    "walkable.geojson": "6b63e668404b733409a2d73bae2c282f16011106"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg has no shapes on purpose. The map has no game map, no water and no rooms. The floor climbs in smooth ice slopes with no lines across, so there are no stairs. The only free forms seen in the 3D pictures are icicles that hang from the roof, over the heads of people; they are not drawn, as they would read as things on the floor.",
+   "applies_to": {
+    "box": [
+     741,
+     540,
+     1732,
+     1475
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pit-no-arrow",
+   "text": "The pit at H-5 has no red arrow: a pit gets none (E-09), and stops.geojson has an unseen wall along its rim that stops people both ways. In the 3D pictures its shaft goes black at the bottom, about 6 to 7 yalm down. Not known from the data: whether people get into it in the game. If they do, it is a hole (data-hole) and not a pit.",
+   "applies_to": {
+    "box": [
+     1012,
+     536,
+     1128,
+     640
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "passage-no-name",
+   "text": "The way to map 6/0 (Southeast Entrance) at M-5 has no name on purpose: passages get none (E-04).",
+   "applies_to": {
+    "box": [
+     1640,
+     530,
+     1740,
+     645
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f1b4b9c1121367606d297983782b09ef10d99448",
+    "edges.geojson": "16ee923757d865e326751f85cb6769adc089725f",
+    "features.geojson": "8053c31a1755f1d09ebc1e5cdd184cf8e0b09681",
+    "frame.json": "b3805d72f2464a149a3422c856876060eef36995",
+    "trim.json": "52eaa041ee20e0d8cfb3f0ce223bcebe6c8f4e46",
+    "walkable.geojson": "6b63e668404b733409a2d73bae2c282f16011106"
+   },
+   "outputs": {
+    "decor.svg": "d83c820de963b3893fc58c6178e94af79dc64e04",
+    "labels.json": "76614dd410122b04067aebeabf00f5bbe09b9d7c"
+   }
+  }
+ ]
+}

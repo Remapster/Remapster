@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "16ee923757d865e326751f85cb6769adc089725f",
+    "features.geojson": "8053c31a1755f1d09ebc1e5cdd184cf8e0b09681",
+    "frame.json": "b3805d72f2464a149a3422c856876060eef36995",
+    "trim.json": "52eaa041ee20e0d8cfb3f0ce223bcebe6c8f4e46",
+    "walkable.geojson": "6b63e668404b733409a2d73bae2c282f16011106"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pit-north-end",
+   "text": "The dark place at the north end is drawn as a pit (W-12, data-pit): about 6 yalm down, dark at the bottom, and stops.geojson has an unseen wall along its rim that stops people both ways. So no red arrow. In doubt: walkable.geojson and reachable.geojson both count its bottom as floor. If people can jump in during the game, it becomes a hole (data-hole) instead.",
+   "applies_to": {
+    "box": [
+     1012,
+     536,
+     1128,
+     640
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelves-beside-pit",
+   "text": "The ice shelves west and east of the pit, 119 to 121 yalm, lie behind the wall and the unseen wall. They are left as bare paper on purpose, and wall-tfed2e on the east one is left out.",
+   "applies_to": {
+    "box": [
+     1012,
+     536,
+     1128,
+     640
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-past-exit",
+   "text": "The map ends at the exit z06a, x 805. Only about 64 px past it are drawn, in context. The data has about 360 px more of tunnel, west and then south to a cut end at (628,1628), with no exit or passage there. It is left out on purpose, as the zone line fills the tunnel from side to side; svgq drops and diff --traced name lines there.",
+   "applies_to": {
+    "box": [
+     568,
+     1360,
+     805,
+     1632
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-shelves-paper",
+   "text": "Rock shelves 2 yalm and more over the floor have the wall line along their foot and bare paper behind, though the floor data counts their tops. The same holds for the inner side of the bends at (965,1360), (1385,945) and (1520,665). The low mounds on the outer side of the bends, about 1 to 1.5 yalm with gentle ends, are plain floor without a line.",
+   "applies_to": {
+    "box": [
+     935,
+     540,
+     1668,
+     1475
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "passage-east",
+   "text": "The way to map 6/0 (Southeast Entrance) is open at x 1668. The traced line across it at x 1689 is only the edge of the data and is left out.",
+   "applies_to": {
+    "box": [
+     1640,
+     530,
+     1740,
+     645
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "16ee923757d865e326751f85cb6769adc089725f",
+    "features.geojson": "8053c31a1755f1d09ebc1e5cdd184cf8e0b09681",
+    "frame.json": "b3805d72f2464a149a3422c856876060eef36995",
+    "trim.json": "52eaa041ee20e0d8cfb3f0ce223bcebe6c8f4e46",
+    "walkable.geojson": "6b63e668404b733409a2d73bae2c282f16011106"
+   },
+   "outputs": {
+    "drawing.svg": "f1b4b9c1121367606d297983782b09ef10d99448"
+   }
+  }
+ ]
+}

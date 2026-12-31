@@ -1,0 +1,148 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (cave 0.999; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "79243aead8324a1458c67787f91211e470099492",
+    "frame.json": "b2f5381eccb7e62bb4354c7ea03d746106148fab",
+    "walkable.geojson": "04ff8807936c7180d1d21820ad2df14728aada09"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crevasse",
+   "text": "The black shape at the south end is a crevasse, not a missing picture: its floor is painted black in the game. The chamber floor ends at a lip at about (321, 354), at 111 yalm, and falls to about 104.5 within 1 yalm; the bottom lies at about 102 to 103 all the way west to (188, 396). The side at (295, 384) rises about 8 yalm. The rim needs a line; the wall lines have only pieces of it. The floor data leaves a gap in the bottom at about (264 to 280, 385 to 400), but the ground runs on there at 102 to 103: it is one crevasse, not two pits. Not known from the data here: whether players can drop in, or an unseen wall stops them at the lip.",
+   "applies_to": {
+    "box": [
+     187,
+     350,
+     324,
+     412
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crevasse-ledges",
+   "text": "Snow ledges beside the crevasse, 8 to 12 yalm over its bottom: north at (300, 355), 115 yalm, south at (285, 398), 112 yalm, and small ones near (235, 390) and (250, 390). The floor data has patches on the first two; I found no walkable link to them but did not prove there is none. The pale scraps at (235, 390) and (250, 390) in the picture are what the cut leaves of the sloping rock side, not objects.",
+   "applies_to": {
+    "box": [
+     230,
+     340,
+     324,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "natural-lines-missing",
+   "text": "The wall lines are 17 pieces, all from the city-wall-tracer and all of class rm-s-wall_built, though the place is a natural cave. The tracer for natural walls gave no line: 'tracers' set to city-wall-tracer alone gives the same 17, and six natural-line settings changed nothing. Draw the walls as natural, and close the gaps between the pieces from the texture and height maps, at the bends, round the chamber and along the crevasse.",
+   "applies_to": {
+    "box": [
+     110,
+     95,
+     402,
+     426
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-mid-tunnel",
+   "text": "Exit z064 to Uleguerand Range lies in the middle of the tunnel at (196, 160) and leads west; z065 at (207, 160), just east of it, is inside this zone. So the tunnel west and north of (196, 160), up to its end at (128, 96), lies behind the exit. The trim shows it, since the data has floor there. By E-02 only a short way past an exit is drawn: decide how much of it stays.",
+   "applies_to": {
+    "box": [
+     110,
+     95,
+     197,
+     177
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-north-end",
+   "text": "At its north end the tunnel's geometry is cut off flat at v = 96, with nothing behind it and no exit or passage in the data there. If this stretch is drawn to its end, E-01 asks for a wall line there.",
+   "applies_to": {
+    "box": [
+     112,
+     94,
+     146,
+     104
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-roof",
+   "text": "There is no game map for this map to compare with. The trim removes the rock roof, the ice roof over the chamber and crevasse, and the icicles that hang from them; no floor lies on any of them.",
+   "applies_to": {
+    "box": [
+     110,
+     95,
+     402,
+     426
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "79243aead8324a1458c67787f91211e470099492",
+    "frame.json": "b2f5381eccb7e62bb4354c7ea03d746106148fab",
+    "walkable.geojson": "04ff8807936c7180d1d21820ad2df14728aada09"
+   },
+   "outputs": {
+    "trim.json": "af959e2a51d7e1509ae07e021d027e1c54b3d663"
+   }
+  }
+ ]
+}
