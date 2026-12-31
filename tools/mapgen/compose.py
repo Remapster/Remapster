@@ -20,8 +20,11 @@ for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table
   (`drawn_lines`, joints.py, SPEC 40);
 - a line between treads that lie farther apart than the style guide says (`close_treads`), and the outline of the land as
   a natural wall (`draw_coast`, `land_edges`);
+- the red dashed lines of the zone's jumps, with a key where one needs an item (jumps.py, SPEC 58);
 - the title and the compass, by title.json and compass.json alone (title.py, SPEC 43; compass.py, SPEC 45), in `ornaments.gen`; not in
   a preview, and no map without the file has one;
+- the signs at many ways into one zone and their legend, by signs.json alone (signs.py, SPEC 57), in `ornaments.gen`; a way that has one ends
+  at it. As the title, not in a preview;
 - the grid, on top of everything and multiplied, and the labels with leaders and line breaks: the exit ornaments of zones/<zone>/<id>/ornaments.json plus the
   agent's labels, which are written into its `generated` section with the rule `mapgen.agent`. An exit label in
   labels.json (the exit's id, type `exit`; agent-in seeds the missing ones, `exit_labels`) replaces the generated one
@@ -87,6 +90,7 @@ from . import draw as D
 from . import glow as G
 from . import imgio
 from . import joints as J
+from . import jumps as JP
 from . import layout as LY
 from . import made as MADE
 from . import mapnumbers as MN
@@ -129,6 +133,7 @@ GROUP_MAP = {'context': 'terrain.gen.context', 'interiors': 'walls.gen.interiors
 # What the addon shows as it is in the game now, such as a ship at its dock: the mark in decor.svg and map.svg, and their group in map.svg
 LIVE, LIVE_GROUP = 'data-live', 'decorations.gen.live'
 BANNER, BANNER_GROUP = '#rm-banner-', 'ornaments.gen.banner'      # a nation's banner (style guide N-16): its stencils, and where it goes
+BANNER_SOFT, BANNER_NEAR = 8, 24      # px: how softly its glow goes over from one ground to the other, and how far round it that is looked at
 # drawing.svg groups older drawings may have that the map no longer draws (2026-12-19), named in `decor_skipped`
 DRAWING_DROPPED = ('doors',)
 # decor.svg group (the decorator's, SPEC 19, 20, 23) -> map.svg group: water under the floor (its outlines, stroke-only
@@ -381,8 +386,9 @@ def ornaments(bundle, labels, repo='.', write=False, removed=()):
     elif bundle.exists('ornaments.json'):
         doc = bundle.read_json('ornaments.json')
     else:
+        from .signs import names
         doc = {'generator': {}, 'generated': [], 'manual': [], 'overrides': {}}
-        if not labels:
+        if not labels and not names(bundle):
             return None
         write = False                    # no ornament file to keep them in: drawn only
     kept = [o for o in doc['generated'] if o.get('source', {}).get('rule') != 'mapgen.agent']
@@ -392,6 +398,8 @@ def ornaments(bundle, labels, repo='.', write=False, removed=()):
         stored = kept + [o for o in agent if o['id'] not in exits]
         doc = features.save_ornaments(bundle, bundle.frame(), stored, doc.get('generator', {}).get('client'), repo)
     placed = {o['id'] for o in agent} & exits
+    from .signs import names
+    agent += [agent_ornament(lab) for lab in LY.labels_scaled(names(bundle), 1 / LY.PX) if lab['id'] not in {o['id'] for o in agent} | set(removed)]
     drawn = [o for o in kept if o['id'] not in placed and o['id'] not in removed] + agent
     return {**doc, 'generated': MN.with_lines(bundle.map, drawn, repo, removed)}
 
@@ -416,6 +424,10 @@ def exit_labels(labels_doc, exits_doc):
         lab['note'] = f'exits.json: the exit label compose generates ({o.get("source", {}).get("key", o["id"])})'
         doc['labels'].append(lab)
         added.append(o['id'])
+    for lab in exits_doc.get('names', []):                   # of the zones that vortices and Maws lead to (signs.py)
+        if lab['id'] not in have:
+            doc['labels'].append(copy.deepcopy(lab))
+            added.append(lab['id'])
     return doc, added
 
 
@@ -1663,9 +1675,93 @@ def place_live(root, live):
         etree.SubElement(by_id(root, 'decorations.gen'), f'{SVG}g', id=LIVE_GROUP).extend(live)
 
 
-def place_banner(root, banner):
-    if banner:
-        etree.SubElement(by_id(root, 'ornaments.gen'), f'{SVG}g', id=BANNER_GROUP).extend(banner)
+def place_banner(root, banner, tokens, dark=()):
+    """The banners, each over the glow of a label on plain paper (style guide N-09, N-16), but where the ground is `dark` (`banner_ground`),
+    since `halo` lets the paper show there. The glow of a worn one is that of its whole shape, seen through its own mask."""
+    if not banner:
+        return
+    group, t = etree.SubElement(by_id(root, 'ornaments.gen'), f'{SVG}g', id=BANNER_GROUP), tokens['shading']['label_glow']
+    glows = banner if t['opacity'] and t['spread_px'] + t['blur_px'] else []
+    defs = root.find('svg:defs', NS)
+    if glows:
+        defs.extend(fragment(label_filter('rm-banner-glow', tokens)))
+    for n, u in enumerate(glows):
+        whole, wear = whole_banner(root, u)
+        whole.set('id', f'glow.{u.get("id")}')
+        whole.set('filter', 'url(#rm-banner-glow)')
+        light = etree.SubElement(group, f'{SVG}g', opacity=f'{t["opacity"]:g}', style='mix-blend-mode:screen')
+        light.append(whole)
+        if n < len(dark) and dark[n].any():
+            name = f'rm-light.{u.get("id")}'
+            defs.extend(fragment(f'<mask id="{name}" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><image x="0" y="0" width="512" height="512" '
+                                 f'preserveAspectRatio="none" href="{png_uri(np.rint(255 * (1 - dark[n])).astype(np.uint8))}"/></mask>'))
+            light[:] = [etree.Element(f'{SVG}g', mask=f'url(#{name})')]
+            light[0].append(whole)
+        if wear is not None:
+            mask = etree.SubElement(defs, f'{SVG}mask', id=f'rm-wear.{u.get("id")}', maskUnits='userSpaceOnUse', x='0', y='0', width='512', height='512')
+            mask.append(wear)
+            light.set('mask', f'url(#{mask.get("id")})')
+    group.extend(banner)
+
+
+def whole_banner(root, use):
+    """(a copy of the <use> of a banner as if it were not worn, one of the mask that wears it or None). The mask of a worn stencil is in
+    its symbol, round words and crest alike; each half gets a symbol of its own here."""
+    href = (use.get('href') or use.get(SR.XLINK))[1:]
+    symbol = by_id(root, href)
+    masks = [] if symbol is None else [m for m in symbol.iter(f'{SVG}mask')]
+
+    def copy_of(part, change):
+        name = f'{href}.{part}'
+        if by_id(root, name) is None:
+            other = copy.deepcopy(symbol)
+            other.set('id', name)
+            change(other)
+            symbol.addnext(other)
+        out = copy.deepcopy(use)
+        for k in ('id', 'data-area'):
+            out.attrib.pop(k, None)
+        for k in ('href', SR.XLINK):
+            if out.get(k):
+                out.set(k, f'#{name}')
+        return out
+
+    def unworn(s):
+        for m in list(s.iter(f'{SVG}mask')):
+            m.getparent().remove(m)
+        for e in s.iter():
+            e.attrib.pop('mask', None)
+
+    def wear(s):
+        s[:] = [copy.deepcopy(e) for m in s.iter(f'{SVG}mask') for e in m]
+    if not masks:
+        out = copy.deepcopy(use)
+        out.attrib.pop('id', None)
+        return out, None
+    return copy_of('whole', unworn), copy_of('wear', wear)
+
+
+def banner_ground(root, banner, tokens):
+    """[how dark the ground is round each banner, 0 on plain paper or lighter to 1, soft in between; 0 away from it], LABEL_GRID px wide.
+    A label is on the one or the other (`tinted_labels`); a banner is so large that the sea may end under it."""
+    if not banner:
+        return []
+    k, style = LABEL_GRID / 2048, [copy.deepcopy(e) for e in styles_of(root)]
+    tint = ndimage.gaussian_filter(dark_ground(root, tokens).astype(np.float32), BANNER_SOFT * k)
+    tint = np.where(tint < 0.02, 0, np.where(tint > 0.98, 1, tint))
+    ink = [picture(root, [*style, whole_banner(root, u)[0]], LABEL_GRID)[..., 3] > 127 for u in banner]
+    return [np.where(ndimage.distance_transform_edt(~i) <= BANNER_NEAR * k, tint, 0) if i.any() else np.zeros_like(tint) for i in ink]
+
+def place_jumps(root, bundle, tokens, repo):
+    """The lines and keys of the jumps (jumps.py, style guide E-13, E-14), over the decorations and under the names. (How many jumps the
+    map shows, what of the file is not drawn.)"""
+    jumps, bad = JP.read(os.path.dirname(bundle.zone))        # zones/<zone>/, and the map's own folder in it
+    n, text = JP.drawn(jumps, int(os.path.basename(bundle.zone)), tokens)
+    if n:
+        by_id(root, 'decorations.gen').extend(fragment(text))
+        if JP.KEY_USED in text and by_id(root, f'rm-{JP.KEY}') is None:
+            root.find('svg:defs', NS).extend(fragment(D.symbol(JP.KEY, repo)))
+    return n, bad
 
 
 def place_decor(root, decor):
@@ -1766,6 +1862,22 @@ def tinted_labels(root, texts, tokens):
     return [e for n, e in enumerate(texts, 1) if on[n] > 0.5]
 
 
+def label_filter(name, tokens):
+    """The filter of the usual glow of labels, in map units."""
+    t = tokens['shading']['label_glow']
+    return glow_filter(name, t['spread_px'], t['blur_px'], colour_of(tokens, t['colour']), tokens)
+
+
+def glow_filter(name, spread, blur, colour, tokens):
+    """What it is put on, `spread` px wider, blurred by `blur` px and in one colour."""
+    k = tokens['units']['px_per_map_unit']
+    return (f'<filter id="{name}" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512" color-interpolation-filters="sRGB">'
+            + (f'<feMorphology in="SourceAlpha" operator="dilate" radius="{spread / k:g}"/>' if spread else '<feOffset in="SourceAlpha"/>')
+            + '<feComponentTransfer><feFuncA type="linear" slope="3"/></feComponentTransfer>'       # a faint label glows as well
+            + (f'<feGaussianBlur stdDeviation="{blur / 2 / k:g}" result="b"/>' if blur else '<feOffset result="b"/>')
+            + f'<feFlood flood-color="{colour}"/><feComposite in2="b" operator="in"/></filter>')
+
+
 def glow_labels(root, tokens, tinted=(), glows={}):
     """The soft glow round every label but the `tinted` ones, on darker ground, round which paper shows instead (style guide N-09, `halo`):
     the texts go into `labels.text`, the tinted ones into `labels.on-tint`, over the leaders, and a copy of the first,
@@ -1794,12 +1906,7 @@ def glow_labels(root, tokens, tinted=(), glows={}):
         if not opacity or not spread + blur:
             return
         filt = 'rm-label-' + name.format('glow').partition('.')[2] + (G.OWN if own else '')
-        root.find('svg:defs', NS).extend(fragment(
-            f'<filter id="{filt}" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512" color-interpolation-filters="sRGB">'
-            + (f'<feMorphology in="SourceAlpha" operator="dilate" radius="{spread / k:g}"/>' if spread and not key[1] else '<feOffset in="SourceAlpha"/>')
-            + '<feComponentTransfer><feFuncA type="linear" slope="3"/></feComponentTransfer>'       # a faint label glows as well
-            + (f'<feGaussianBlur stdDeviation="{blur / 2 / k:g}" result="b"/>' if blur else '<feOffset result="b"/>')
-            + f'<feFlood flood-color="{own or colour_of(tokens, t["colour"])}"/><feComposite in2="b" operator="in"/></filter>'))
+        root.find('svg:defs', NS).extend(fragment(glow_filter(filt, 0 if key[1] else spread, blur, own or colour_of(tokens, t['colour']), tokens)))
         texts = name.format(key[0])
         # one of its own may be wide and hard: a line round the letters is round at the corners, feMorphology is not
         grown = f'stroke="#000" stroke-width="{2 * spread / k:g}" stroke-linejoin="round" ' if spread and key[1] else ''
@@ -1833,12 +1940,12 @@ def settle_glows(root, tokens, kinds):
             u.attrib.pop(G.ATTR, None)
 
 
-def halo(root, tokens, labels=(), hidden=(), addon=True, glows={}):
+def halo(root, tokens, labels=(), hidden=(), addon=True, glows={}, banners=(), dark=()):
     """The paper round the symbols (style guide L-06) and round `labels`, those on a tint (N-09): a mask, soft at its edge,
     that takes half of the floor, the water, the tones and shadows on them and the decorator's fills round every symbol
     in `halo.stencils`, and no line. Round what is `hidden` there is none. A symbol with a `data-glow` (settle_glows) and a label in
     `glows` ({id: glow}, glow.py) have a width, softness and strength of their own; one with a colour of its own has that round it
-    instead (`coloured`). (How many symbols; with `addon` {mask: vectors.Shade} of the paper round them alone, `rm-halo`, and of
+    instead (`coloured`). Round the nation's `banners` it is as round such a label where the ground is `dark`, and as worn as they are. (How many symbols; with `addon` {mask: vectors.Shade} of the paper round them alone, `rm-halo`, and of
     each colour.)"""
     t, base = tokens['halo'], G.usual(tokens)['paper']
     uses = [u for u in symbols_with(root, t['stencils']) if u.get('id') not in hidden]
@@ -1860,24 +1967,30 @@ def halo(root, tokens, labels=(), hidden=(), addon=True, glows={}):
     around = {k: v for k, v in around.items() if k[2] and k[0] + k[1]}
     own = {k: v for k, v in own.items() if k[0][2] and k[0][0] + k[0][1]}
 
-    def paper(shapes, spread, blur, strength):
+    def paper(shapes, spread=None, blur=0, strength=1):
         """How much of what lies under the paper round `shapes` it takes, 0 to 1."""
         alone = etree.Element(f'{SVG}svg', viewBox='0 0 512 512', nsmap=root.nsmap)
         for e in (*root.iter(f'{SVG}style'), *root.iter(f'{SVG}symbol'), *shapes):
             alone.append(copy.deepcopy(e))
         png = subprocess.run(['rsvg-convert', '-w', str(HALO_GRID), '-h', str(HALO_GRID)], input=etree.tostring(alone), stdout=subprocess.PIPE, check=True)
-        ink = np.asarray(Image.open(io.BytesIO(png.stdout)).convert('RGBA'))[..., 3] > 100
+        seen = np.asarray(Image.open(io.BytesIO(png.stdout)).convert('RGBA'))
+        if spread is None:                        # of a mask: how much it leaves
+            return seen[..., 0] / 255 * (seen[..., 3] / 255)
+        ink = seen[..., 3] > 100
         px = HALO_GRID / 2048
         wide = ndimage.distance_transform_edt(~ink) <= spread * px
         return strength * ndimage.gaussian_filter(wide.astype(np.float32), blur / 2 * px)
 
     shades = coloured(root, {k: paper(some, *k[0]) for k, some in own.items()}, own) if own else {}
-    if not around:
+    if not around and not banners:
         return len(uses), shades if addon else {}
     most = lambda shares: functools.reduce(np.maximum, shares)
-    taken = most([paper([*some, *names], *way) for way, (some, names) in around.items()])
+    pairs = [(*whole_banner(root, u), d) for u, d in zip(banners, dark)]
+    taken = most([*(paper([*some, *names], *way) for way, (some, names) in around.items()),
+                  *(paper([whole], *usual) * (1 if wear is None else paper([wear])) * ndimage.zoom(d, HALO_GRID / LABEL_GRID, order=1, grid_mode=True, mode='nearest')
+                    for whole, wear, d in pairs)])
     if addon and any(some for some, _ in around.values()):
-        alone = most([paper(some, *way) for way, (some, _) in around.items() if some]) if any(names for _, names in around.values()) else taken
+        alone = most([paper(some, *way) for way, (some, _) in around.items() if some]) if pairs or any(names for _, names in around.values()) else taken
         shades['rm-halo'] = V.Shade(1 - alone, HALO_GRID)
     grey = np.rint(255 * (1 - taken)).astype(np.uint8)
     # a picture, as the other masks: an SVG filter would run again for every group the mask lies on
@@ -3520,6 +3633,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     from . import edge as EG
     from . import paper as PR
     from . import chains, woods as W
+    from . import signs as SG
     from .sandbox import folder_of
     with_labels = labels
     t0 = time.time()
@@ -3546,12 +3660,15 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     decor = read_decor(os.path.join(decor_folder, 'decor.svg'), repo, decor_skipped)
     woods = W.take(decor)
     laid = chains.lay(decor, tokens)
+    signs, sign_problems = SG.for_compose(bundle, repo, decor) if with_labels and not preview else (None, [])
     live, banner = take_live(decor), take_banner(decor)
     levels = drawing.levels
     sh = tokens['shading']['height']
     walls = walls_index(drawing, frame['s'])
     floor_all = shapely.union_all(list(drawing.floors.values())) if drawing.floors else Polygon()
     exits, exit_sides, way_fade = ways(drawing, floor_all, [ln for k in levels for ln in walls.get(k, [])], frame, tokens)
+    if signs:
+        way_fade = SG.end_ways(signs.signs.values(), exits, way_fade, floor_all, way_near(frame))
     (heights, upper_px, (tone_paths, light_paths, tone_info), grey), kept = shading(
         bundle, drawing, walls, frame, tokens, src, floor_all, preview, repo, PA.open_ways(exits, exit_sides))
     labels_path = os.path.join(decor_folder, 'labels.json')
@@ -3687,12 +3804,15 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     seams = PA.carry_on(root, exits, floor_all, way_near(frame), grey['edge'])
     add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()) + D.grid_letters(tokens))
     doc = ornaments(bundle, labels, repo, not preview, removed_labels(labels_path)) if with_labels else None
-    items = label_items(doc) if doc else []
+    items = [o for o in label_items(doc) if not signs or o['id'] not in signs.instead] if doc else []
     kinds = kind_glows(labels_path) if with_labels else {}
     glows = {o['id']: glow for o in items if (glow := G.merged(kinds.get(G.kind_of_label(o)), D.look_of(o).get('glow')))}
+    if signs:
+        add('labels.gen', ''.join(map(signs.number_svg, signs.signs)))
+        glows |= signs.glows(tokens)
     if doc:
         name = zone_namer(repo)
-        add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in items))
+        add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in items) + (signs.arrow_svg(label_items(doc), frame, tokens, name) if signs else ''))
     on_sea = [] if open_sea(water_of(decor)) == [] else label_shapes(root)
     sea = sea_fade(decor, floor_all, tokens, shores, on_sea, frame['map'])
     if sea is not None:                           # inside the other mask: the two fades multiply
@@ -3718,6 +3838,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                 on_title = rose[1]
         except (SystemExit, Exception) as e:
             no_compass = f'{type(e).__name__}: {e}'
+    if signs:
+        signs.lay(root, tokens, fragment)
     hidden = set() if preview else hidden_ids(bundle.map, repo)
     under = PA.thin_under(root, tokens, hidden)
     trees, tree_symbols = W.fill(root, woods, tokens, zlib.crc32(str(frame['map']).encode()), repo) if woods else ([], [])
@@ -3725,13 +3847,16 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     standing = W.stand(root, trees, tokens, hidden)
     texts = [e for e in by_id(root, 'labels.gen') if isinstance(e.tag, str) and etree.QName(e).localname == 'text']
     tinted = tinted_labels(root, texts, tokens) if texts else []
+    jumps, bad_jumps = place_jumps(root, bundle, tokens, repo) if with_labels and not (preview and role == 'cartographer') else (0, [])
     settle_glows(root, tokens, kinds)
-    halos, symbols = halo(root, tokens, tinted, hidden, not preview, glows)
+    dark = banner_ground(root, banner, tokens)
+    on_dark = [(u, d) for u, d in zip(banner, dark) if d.any()]
+    halos, symbols = halo(root, tokens, tinted, hidden, not preview, glows, *(zip(*on_dark) if on_dark else ()))
     glow_labels(root, tokens, tinted, glows)
     light_under(root, tokens, hidden)
     AF.fade(root, tokens, hidden)
     place_live(root, live)                        # last: nothing else may know of them
-    place_banner(root, banner)
+    place_banner(root, banner, tokens, dark)
 
     copied, missing = {'art': [], 'layers': [], 'defs': [], 'namedview': False}, []
     if not preview:
@@ -3774,11 +3899,11 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         out = svg_path
     info = {'preview': preview, 'role': role, 'decor': sum(len(v) for v in decor.values()),
             'decor_skipped': decor_skipped, 'copied': copied, 'hidden_missing': missing,
-            'contract_missing': contract, 'addon_problem': None if preview else addon_problem(svg_path), 'paper_problem': None if preview else PR.missing(theme.name, repo), 'title_problem': no_title, 'level_problem': no_levels, 'compass_problem': no_compass, 'compass_on_title': on_title, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
+            'contract_missing': contract, 'addon_problem': None if preview else addon_problem(svg_path), 'paper_problem': None if preview else PR.missing(theme.name, repo), 'title_problem': no_title, 'level_problem': no_levels, 'compass_problem': no_compass, 'compass_on_title': on_title, 'sign_problems': sign_problems, 'signs': len(signs.signs) if signs else 0, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'ways_covered': sum(c is not None for c in exits_covered), 'dashed': dashed, 'holes': holes, 'pits': pits, 'hole_problems': bad_holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'chains': laid, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'live': len(live), 'banner': len(banner), 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(bool(e) for v in tapers.values() for e in v),
+            'ways': len(way_fade), 'ways_covered': sum(c is not None for c in exits_covered), 'dashed': dashed, 'holes': holes, 'pits': pits, 'hole_problems': bad_holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'chains': laid, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'live': len(live), 'banner': len(banner), 'jumps': jumps, 'jump_problems': bad_jumps, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(bool(e) for v in tapers.values() for e in v),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:

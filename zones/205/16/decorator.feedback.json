@@ -9,6 +9,40 @@
    "kind": "draw",
    "text": "The edges in I-9 at about px (1144, 1120), G-9 at about px (902, 1114). The map shows a red one-way arrow at each, drop.crater-se, drop.crater-sw, from the ring down to the crater floor. In the game nobody can drop there. Remove both arrows and draw no other ones here. The ledge lines stay, without a gap. The third arrow, drop.tunnel-mouth in H-7, is right and stays: people drop there from the lower tunnel to the crater floor.",
    "why": "tried in the game on 2026-12-27 by the tester of remy, entered at the request of Akaden. The client's own collision stopped the tester. An upright wall that nobody can see stands along the edge in the collision; neither the heights nor the 3D view show it. 0 of 3 to 5 places along each edge let the tester drop, and nobody climbs up either."
+  },
+  {
+   "id": "tunnel-drop-i11",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "I-11: a ledge now runs across the tunnel, and people drop there to the east. Draw a small red one-way arrow (E-09) across it, pointing east: rm-one-way with x=1148.6 y=1388.4 width=67.2 height=24, its anchor on the line at (1175, 1401).",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: tried in the game on 2026-12-30: people get down here every time and nobody gets back up; many walks from the foot found no way. The ground falls 1 to 2 yalms. A step of more than 1 yalm in a tunnel is a one-way drop with a red arrow (E-09), and the ledge line runs across the tunnel under it (W-05).",
+   "applies_to": {
+    "box": [
+     289.0,
+     345.0,
+     301.0,
+     362.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "tunnel-drop-i4",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "I-4: a ledge now runs across the tunnel, and people drop there to the east. Draw a small red one-way arrow (E-09) across it, pointing east: rm-one-way with x=1136.2 y=505.55 width=50.4 height=18, its anchor on the line at (1156, 515). The arrow points east, although the ground further east is higher than in the west.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: tried in the game on 2026-12-30: people get down here every time and nobody gets back up; many walks from the foot found no way. From the west the ground climbs to a lip at about (1158, 517), falls 1 to 2 yalms into a small hollow and climbs gently on to the east, so the arrow points east although the ground is higher there. A step of more than 1 yalm in a tunnel is a one-way drop with a red arrow (E-09), and the ledge line runs across the tunnel under it (W-05).",
+   "applies_to": {
+    "box": [
+     284.0,
+     124.5,
+     295.0,
+     133.5
+    ]
+   },
+   "units": "map"
   }
  ]
 }

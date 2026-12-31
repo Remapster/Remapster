@@ -1,4 +1,4 @@
-"""The pictures of the map editor, and the drawing of one label, title or compass (docs/mapgen/EDITOR.md). Our own code.
+"""The pictures of the map editor, and the drawing of one label, title or compass, and of the signs (docs/mapgen/EDITOR.md). Our own code.
 
 The page shows the composed map in layers: `below`, the map without what is edited live, then the labels, title and compass as SVG,
 then the grid, the paper and the torn edge. Everything comes from map.svg and from the code that compose draws with (draw.label_svg,
@@ -35,6 +35,7 @@ from . import layout as LY
 from . import mapnumbers as MN
 from . import paper as PR
 from . import picture as P
+from . import signs as SG
 from . import title as T
 from .bundle import Bundle
 from .imgio import atomic_write
@@ -299,7 +300,10 @@ def _alone(root, *parts):
 
 def _grid(bundle):
     root = EG.off(_read(bundle))
-    return etree.tostring(_alone(root, C.by_id(root, 'grid')))
+    grid = C.by_id(root, 'grid')
+    for el in grid.iter():                       # the page cuts the box of the signs out of it, where that is now
+        el.attrib.pop('clip-path', None)
+    return etree.tostring(_alone(root, grid))
 
 
 def _edge(bundle):
@@ -467,6 +471,45 @@ def _compass(bundle):
     return {'svg': _svg(_recoloured(_theme(bundle), [got[0]])[0]), 'box': rose.box_at(at, size), 'at': at, 'size': size}
 
 
+def _signs(bundle, hand):
+    """Drawn of the signs of a map, their box and what they replace, with this `by_hand`; None for a map without signs."""
+    path = os.path.join(bundle.zone, SG.FILE)
+    if not os.path.exists(path):
+        return None
+    with tempfile.TemporaryDirectory() as tmp:         # as _by_hand; the doors that are signs are in the decor
+        decor = os.path.join(bundle.zone, 'decor.svg')
+        if os.path.exists(decor):
+            shutil.copyfile(decor, os.path.join(tmp, 'decor.svg'))
+        there = copy.copy(bundle)
+        there.zone = tmp
+        try:
+            with open(os.path.join(tmp, SG.FILE), 'w', encoding='utf-8') as fh:
+                json.dump({**_kept(path, _json), 'generated': _box_again(bundle, path, hand), 'by_hand': hand}, fh)
+            got = SG.standing(there, bundle.repo)
+            if not got:
+                return None
+            theme, name = _theme(bundle), _namer(bundle.repo)
+            colours = lambda svg: ''.join(_svg(e) for e in _recoloured(theme, C.fragment(svg))) if svg else ''
+            out = SG.drawn(there, _tokens(bundle.repo), bundle.repo)
+            box = out.pop('box', None)
+            return {'signs': {i: {**s, 'svg': colours(s['svg']), 'number': colours(s['number']), 'to': name(got.signs[i]['zone'])} for i, s in out.items()},
+                    'box': box and {**box, 'svg': colours(box['svg'])}, 'instead': sorted(got.instead), 'arrows': sorted(got.arrows & set(got.signs))}
+        except (SystemExit, Exception) as e:
+            return {'error': str(e).replace(os.path.join(tmp, SG.FILE), SG.FILE) or type(e).__name__}
+
+
+_boxes = {}                          # {path: (what it was worked out for, `generated`)}: it can take seconds
+
+
+def _box_again(bundle, path, hand):
+    """`generated` of signs.json with this by_hand: the box that an editor gives back to the step gets a new place."""
+    from . import editdoc
+    doc, of = _kept(path, _json), (_kept(path, _sha), json.dumps(hand, sort_keys=True))
+    if _boxes.get(path, (None,))[0] != of:
+        _boxes[path] = of, editdoc.SIGNS.automatic(bundle, doc, hand)
+    return _boxes[path][1]
+
+
 def _numbered(bundle, labels):
     """The labels with the second lines of the exits. A line may count the exits of several labels, so those of labels.json that are
     not asked for count too, as they were saved."""
@@ -478,8 +521,8 @@ def _numbered(bundle, labels):
     return MN.with_lines(bundle.map, [*labels, *others], bundle.repo, gone)[:len(labels)]
 
 
-def draw(bundle, labels=(), title=None, compass=None):
-    """Drawn (EDITOR.md) of each of `labels`, entries of labels.json in px, and of the title and the compass with these `by_hand`, as
+def draw(bundle, labels=(), title=None, compass=None, signs=None):
+    """Drawn (EDITOR.md) of each of `labels`, entries of labels.json in px, and of the title, the compass and the signs with these `by_hand`, as
     the next compose would draw them. One that cannot be drawn has an `error`; a title or compass that the map does not have is None."""
     out = {}
     if labels:
@@ -497,6 +540,8 @@ def draw(bundle, labels=(), title=None, compass=None):
         out['title'] = _by_hand(bundle, T.FILE, title, _title)
     if compass is not None:
         out['compass'] = _by_hand(bundle, CO.FILE, compass, _compass)
+    if signs is not None:
+        out['signs'] = _signs(bundle, signs)
     return out
 
 

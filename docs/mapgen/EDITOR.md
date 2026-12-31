@@ -40,6 +40,8 @@ compose draws no label, and no generated exit label, whose id is in `removed`. T
 
 **`title.json`, `compass.json`**: `by_hand`, as they have it (SPEC 43, 45).
 
+**`signs.json`**: `by_hand` too (SPEC 57), without what is empty in it. The page moves the signs and their box, and gives them back to the step. It sets `at`, or `number_at` where a door or an arrow of the map is the sign and only the number moves; for the box also the `size` and `lines` that it has, since the step would otherwise make it smaller where something is near. What a text editor wrote there besides stays. The names at vortices and Maws are labels like any other: `compose.exit_labels` gives them, and the first change writes one into `labels.json`.
+
 **`decor.svg`** (part 3): an element that a person made or changed has `data-by-hand="1"`. One that a person removed stays where it is, with `data-by-hand="removed" display="none"`: no picture shows it, `layout.from_px` leaves it out, so compose never sees it, and an alternate's patch has it like any other line.
 
 **The agents** leave all of it alone. `byhand.keep(old, new)` gives a labels.json with every `by_hand` entry of the old one as it was, every removed one still removed (the same id, or a new label with the same words), and says what it put back. agent-out, the seeding of exits, `fresh`, and `mg patch --update` go through it.
@@ -49,12 +51,13 @@ compose draws no label, and no generated exit label, whose id is in `removed`. T
 What the page edits, what a draft holds, and what is saved:
 
 ```json
-{"labels": [ ... ], "removed": [ ... ], "title": {"at": [1024, 80]}, "compass": {"size": 0.8}}
+{"labels": [ ... ], "removed": [ ... ], "title": {"at": [1024, 80]}, "compass": {"size": 0.8},
+ "signs": {"signs": {"exit.zone_line:z1f8": {"at": [1110, 812]}}, "box": {"at": [300, 1800], "size": 1, "lines": 1}}}
 ```
 
 - `labels`: the entries of labels.json, in its order, with their extra fields. After them come the exit labels that compose would draw by itself, each with `"_from": "exits"`. The page takes `_from` off an entry when it changes it. The server drops the others on save.
 - `label.text` may be an object (`{"key": "zone.name", ...}`). `drawn[id].text` is what it says. An edit replaces it by a string.
-- `title`, `compass`: `by_hand` of the two files, `{}` when nothing is set. Absent when the map has no such file.
+- `title`, `compass`, `signs`: `by_hand` of the three files, `{}` when nothing is set. Absent when the map has no such file. A rebase takes each sign for itself, and the box; in `both` they are `signs.<id>` and `signs.box`.
 - Later parts add keys of their own: `remarks` (part 2), `decor` (part 3). The server and the page pass on what they do not know.
 
 A new label gets the id `<type>.<slug of its text>`, with `-2`, `-3` when that is taken. Its `note` is `by hand`.
@@ -74,7 +77,7 @@ Every call needs the header `X-Edit-Token`. The server writes the token into the
 | `PUT /api/draft/230/0` | `{"state": State, "base": Base, "by": "<window>", "n": 12, "over": "<rev>" or null}` | `{"saved": "<time>"}`; 409 with `{"error": ..., "other": true, "rev": "<rev>"}` when another window wrote the draft since |
 | `DELETE /api/draft/230/0` | | `{}`: moved to `drafts/old/`, not deleted |
 | `POST /api/rebase/230/0` | `{"state": State, "base": Base}` | `{"doc": Doc, "state": State, "both": ["shop.gems"]}`: the person's changes on the files as they are now. `both`: what both changed; the person's stays. A remark is `<role>:<id>` there |
-| `POST /api/draw/230/0` | `{"labels": [entry], "title": {}, "compass": {}}`, each optional | `{"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn}` |
+| `POST /api/draw/230/0` | `{"labels": [entry], "title": {}, "compass": {}, "signs": {}}`, each optional | `{"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn, "signs": Signs}` |
 | `POST /api/crossed/230/0` | `{"stamp": "<of its pictures>", "arrows": [{"id": "one-way", "x": 856, "y": 998, "scale": 1, "transform": "rotate(265 900 1019)", "width_px": 4}]}` | `{"crossed": ["<path data in map units>"]}`: where the walls of that picture fade under each, `""` for none. 404 when the picture is no longer there |
 | `POST /api/save/230/0` | `{"state": State, "base": Base, "compose": true, "who": "Spalose"}` | `{"doc": Doc, "job": "7"}`; 409 with `{"error": ..., "files": ["labels.json"]}` when a file is not as in `base.files` |
 | `POST /api/compose/230/0` | | `{"job": "8"}` |
@@ -101,7 +104,7 @@ The page's Content-Security-Policy runs its own `<script>` alone: no `onclick=` 
 ```json
 {"map": "230/0", "name": "...", "line": null, "alternate_of": null, "alternates": ["185/0"],
  "base": Base, "draft": {"state": State, "base": Base, "at": "...", "rev": "<rev>"} or null, "behind": [],
- "drawn": {"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn},
+ "drawn": {"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn, "signs": Signs},
  "generated": {"title": {"at": [1024, 80], "size": 1, "title": "..."}, "compass": {"at": [1728, 1728], "size": 1}},
  "pics": {"stamp": "ab12", "size": 4096, "below": "<url>", "below_large": "<url>", "grid": "<url>", "edge": "<url>" or null,
           "paper": {"dark": "<url>", "light": "<url>"} or null, "whole": "<url>", "css": "<tokens.css of the map's theme>", "glow": {"label": Glow, "paper": Glow, "arrow": Glow}, "line_fade": 0.5},
@@ -120,9 +123,11 @@ The page's Content-Security-Policy runs its own `<script>` alone: no `onclick=` 
 
 `box` is the text block before it is turned, `at` the point that it turns about (anchor plus offset), both in px. For a title or compass there are only `svg`, `box`, `at` and `size`; it is null when the map has none or it is hidden. What cannot be drawn is `{"error": "<why>"}`. `arrow_ends` are its tail and its tip.
 
+**Signs**: `{"signs": {"<id of the exit>": {"svg", "number", "box", "number_box", "at", "turn", "width", "n", "number_at", "to"}}, "box": {"svg", "box", "at", "size", "lines"} or null, "instead": ["<id>"], "arrows": ["<id>"]}`, from `signs.drawn`. `svg` is empty where a door or an arrow of the map is the sign. `to` is the name of the zone. The page shows no label whose id is in `instead`; of those in `arrows` it shows the arrow alone. Null for a map without signs, `{"error": ...}` when `by_hand` has a mistake: the page then shows the names, as compose does.
+
 ## The layers of the page
 
-From below: `below` (all under the labels), the glow, leaders and texts (one inline SVG, viewBox 0 0 512 512, with tokens.css and the three fonts of `addons/remapster2/themes/paper/paper/fonts/`), title and compass, `grid` (`mix-blend-mode: multiply`), `paper.dark` (multiply), `paper.light` (color-dodge), `edge` (no blend mode). Handles lie over all of it, in an SVG of screen px. `below` has no paper round the labels: the page draws it as it draws the glow. It shows where trees made way for labels when the map was last composed; that is right again after the next compose.
+From below: `below` (all under the labels), the glow, leaders and texts (one inline SVG, viewBox 0 0 512 512, with tokens.css and the three fonts of `addons/remapster2/themes/paper/paper/fonts/`), signs and their box, title and compass, `grid` (`mix-blend-mode: multiply`; the page cuts the box of the signs out of it), `paper.dark` (multiply), `paper.light` (color-dodge), `edge` (no blend mode). Handles lie over all of it, in an SVG of screen px. `below` has no paper round the labels: the page draws it as it draws the glow. It shows where trees made way for labels when the map was last composed; that is right again after the next compose.
 
 - **The pictures** are made when they are asked for: `editpic.pics` names them at once, and `GET /pic/...` answers with `editpic.path(bundle, stamp, name)`, which makes the picture first where it is missing. So the page asks for all it needs and shows each as it comes: `below` (2048 px, 0.1 to 1 s), and then `below_large` (`size` px, 0.5 to 2.5 s) over it or in its place. `whole` takes 2 to 3 s and is asked for only to compare. The server asks for the old map's `whole` before a compose, since a picture of an older map is no longer made after it. `editpic` gives the paper as a file of the repository (`assets/paper/default-dark.jpg`), for `/asset/`.
 - **Colours**: a map with a theme ([S], Dynamis, Abyssea) has its own. `pics.css` is tokens.css in them, and Drawn's SVG has them too. The page takes the css of the tab that is shown, in place of the one of `/api/start`.

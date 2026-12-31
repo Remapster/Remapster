@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="240" viewBox="-80 -30 110 60">
+  <title>The sign at each of many ways into one zone, and the piece of a way that the legend shows it on. In px of the 2048 px map.</title>
+  <desc>docs/mapgen/SPEC.md, section 57, says how compose uses this file. The ids are what it goes by: keep them.
+bracket: the sign as one path of straight lines. The way comes from the left and ends at 0, 0. compose moves the points above the middle up and those below it down, until its arms stand on both sides of the way, and gives it the colour of the zone; the colour here only shows it.
+floor, sides: the piece of a way in the legend. It ends at 0, 0 too.</desc>
+  <path id="floor" fill="#eac883" d="M-66,-15 C-52,-19 -44,-11 -32,-12 S-12,-8 0,-7 L0,7 C-12,10 -20,12 -32,10 S-54,17 -70,14 Z"/>
+  <path id="sides" fill="none" stroke="#432206" stroke-width="3" stroke-linecap="round" d="M-66,-15 C-52,-19 -44,-11 -32,-12 S-12,-8 0,-7 M-70,14 C-54,17 -44,10 -32,10 S-12,10 0,7"/>
+  <path id="bracket" fill="#78aae6" stroke="#432206" stroke-width="2" stroke-linejoin="round" d="M9,-13 L9,13 L-5,17 L-7,10 L1,7.5 L1,-7.5 L-7,-10 L-5,-17 Z"/>
+</svg>

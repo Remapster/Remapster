@@ -290,7 +290,7 @@ class Editor:
                 'drawn': self.drawn(b, base['state']), 'generated': editdoc.generated(b), 'pics': self.pics(b), 'problems': problems}
 
     def drawn(self, bundle, what):
-        return pic().draw(bundle, labels=what.get('labels') or [], title=what.get('title'), compass=what.get('compass'))
+        return pic().draw(bundle, labels=what.get('labels') or [], title=what.get('title'), compass=what.get('compass'), signs=what.get('signs'))
 
     def draw(self, key, body):
         return self.drawn(self.bundle(key), body)

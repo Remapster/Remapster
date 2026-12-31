@@ -16,7 +16,7 @@ from .imgio import atomic_write
 FOLDER = os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'targets')
 FORMAT = 1
 # what `leave_out` can name, with its id in map.svg; the last two are more than one element (addon.leave_out)
-PARTS = {'title': 'title', 'compass': 'compass', 'banner': 'ornaments.gen.banner', 'grid-letters': 'grid.letters', 'paper': 'texture',
+PARTS = {'title': 'title', 'compass': 'compass', 'banner': 'ornaments.gen.banner', 'legend': 'ornaments.gen.legend', 'grid-letters': 'grid.letters', 'paper': 'texture',
          'torn-edge': None, 'ships': None}
 ICON_SIZE = 2               # px of the 2048 px map for one of an icon, without `icon_size`: a page of the wiki shows the map at about 800
 LAYER = 'layer:'            # before the name of one of the addon's layers in `markers`: all that the addon shows there

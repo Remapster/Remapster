@@ -11,7 +11,7 @@ The page of `mg edit` (docs/mapgen/EDITOR.md is the interface with the server). 
   tabs, store          a tab is one open map; its state is immutable, so undo is a list of states; drafts, saving, composing
   drawn                what the server drew of each entry: the page never works out a label's look
   view                 zoom and pan; the layers of the map; the handles over them
-  kinds                what can be selected: label, title, compass. A new kind is one more entry of KINDS with the same functions
+  kinds                what can be selected: label, title, compass, sign, legend (the box of the signs). A new kind is one more entry of KINDS with the same functions
   tools                pointer, keys, typing on the map
   remarks              KINDS.remark, its tools and its panel
   shapes               KINDS.item, stencils and shapes, in a mode of their own: how they are read and written, drawn, reshaped and added
@@ -330,7 +330,7 @@ function step(t, from, to) {                             // undo and redo
   const was = t.state, mode = t.mode;
   t.state = s.state; t.node = null; t.merge = null;
   if (!same(shapesOf(was), shapesOf(s.state))) t.mode = 'shapes';                      // where one sees what came back
-  else if (['labels', 'removed', 'glow', ...ONES].some(k => !same(was[k], s.state[k]))) t.mode = 'labels';
+  else if (['labels', 'removed', 'glow', ...HANDS].some(k => !same(was[k], s.state[k]))) t.mode = 'labels';
   t.sel = s.sel.filter(k => exists(t, k) && ORDER[t.mode].includes(splitKey(k)[0]));
   if (t === tab && t.mode !== mode && tool !== 'select') setTool('select');
   changed(t);
@@ -519,7 +519,7 @@ async function behind(t, files) {
   return false;
 }
 const kindName = k => START.stencils.find(s => s.kind === k)?.kind_name || START.styles.find(s => labelKind(s) === k)?.name || k;
-const nameOf = (t, id) => { const e = t.state.labels.find(e => e.id === id); return e ? said(t, e).replace(/\n/g, ' ') || id : id.startsWith('glow.') ? `The glow of all of a kind: ${kindName(id.slice(5))}` : ONE_NAME[id] || (remark(t, id) ? `Remark ${numberOf(t, id)}: ${remark(t, id).text.slice(0, 60)}` : item(t, id) ? `A shape: ${itemName(item(t, id))}` : id); };
+const nameOf = (t, id) => { const e = t.state.labels.find(e => e.id === id); return e ? said(t, e).replace(/\n/g, ' ') || id : id.startsWith('glow.') ? `The glow of all of a kind: ${kindName(id.slice(5))}` : ONE_NAME[id] || (id.startsWith('signs.') ? signName(t, id.slice(6)) : remark(t, id) ? `Remark ${numberOf(t, id)}: ${remark(t, id).text.slice(0, 60)}` : item(t, id) ? `A shape: ${itemName(item(t, id))}` : id); };
 
 function finish(t) {                                     // what is being typed, on the map or in a field, counts
   endTyping();
@@ -718,10 +718,10 @@ function paintTabs() {                                   // built anew only when
 
 // ---- drawn -----------------------------------------------------------------------------------------------------------------
 const drawn = new WeakMap();                             // an entry (or by_hand of a title or compass) -> what the server drew of it
-const ONES = ['title', 'compass'];
+const ONES = ['title', 'compass'], HANDS = [...ONES, 'signs'];      // the keys of the state that are the by_hand of a file
 function remember(t, state, got) {
   for (const e of state.labels || []) if (got.labels?.[e.id]) put(t, e, got.labels[e.id]);
-  for (const k of ONES) if (state[k] && k in got) drawn.set(state[k], got[k]);
+  for (const k of HANDS) if (state[k] && k in got) drawn.set(state[k], got[k]?.error ? null : got[k]);
 }
 function put(t, e, d) { if (d.error) t.wrong.add(e); else drawn.set(e, d); }
 const blank = e => typeof e.label?.text === 'string' && !e.label.text.trim();
@@ -730,21 +730,25 @@ async function drawMissing(t) {                          // one request at a tim
   if (t.drawing || !t.state) return;
   const labels = t.state.labels.filter(e => !drawn.has(e) && !t.wrong.has(e) && (!blank(e) || e.arrow)), ask = {};
   if (labels.length) ask.labels = labels.map(e => without(e, '_from'));
-  const ones = ONES.filter(k => t.state[k] && !drawn.has(t.state[k])).map(k => [k, t.state[k]]);
+  const ones = HANDS.filter(k => t.state[k] && !drawn.has(t.state[k])).map(k => [k, t.state[k]]);
   for (const [k, v] of ones) ask[k] = v;
   if (!labels.length && !ones.length) return;
   t.drawing = true;
   try {
     const got = await call('POST', `/api/draw/${t.map}`, ask);
     for (const e of labels) { const d = got.labels?.[e.id] || { error: 'it did not come' }; if (d.error && !t.before) note(`${said(t, e) || e.id} cannot be drawn: ${d.error}.`, { bad: true }); put(t, e, d); if (!d.error) t.shown.label[e.id] = { e, d }; }
-    for (const [k, v] of ones) { const d = got[k]; if (d?.error) note(`The ${k} cannot be drawn: ${d.error}`, { bad: true }); drawn.set(v, d?.error ? null : d); }
+    for (const [k, v] of ones) { const d = got[k]; if (d?.error) note(`The ${k} cannot be drawn: ${d.error}.`, { bad: true }); drawn.set(v, d?.error ? null : d); }
   } catch (e) {
     if (e.code) { for (const x of labels) t.wrong.add(x); for (const [, v] of ones) drawn.set(v, null); failed('That could not be drawn.', e); } else await wait(1500);
   }
   t.drawing = false;
   if (t === tab) paint();
 }
+// What the server drew of the signs, or the last there was: {v, d}. A label that a sign stands for is on no map, so the page has it nowhere
+const signsOf = t => { const v = t.state?.signs, d = v && drawn.get(v); if (d !== undefined) t.shown.signs = d && { v, d }; return t.shown.signs; };
+const instead = (t, id) => !!signsOf(t)?.d.instead.includes(id);
 function shownOf(t, e) {                                 // {e, d}: the drawing of an entry, or the last one there was of its label
+  if (instead(t, e.id)) return undefined;
   const d = drawn.get(e);
   if (d) return t.shown.label[e.id] = { e, d };
   return t.shown.label[e.id];
@@ -826,10 +830,10 @@ function picture(url, blend) {
 // A stage holds the layers of EDITOR.md, from below, for the pictures `pics`. `hold` has them while they are not on the page. It is shown once
 // `ready`: until its pictures have come, the tab shows the stage that it had, so that nobody sees a map without its land.
 function buildStage(t) {
-  const p = t.doc.pics, s = { pics: p, ready: false, hold: h('div'), own: false, below: picture(p.below), under: layer('svg', 'under', `<defs></defs><g></g><g></g><g></g>`), glow: layer('svg', 'glow', '<g></g>'), tints: layer('svg', 'tints', '<g></g>'), over: layer('svg', 'texts', '<g></g><g></g>'), nodes: new Map(), order: '' };
+  const p = t.doc.pics, s = { pics: p, ready: false, hold: h('div'), own: false, below: picture(p.below), under: layer('svg', 'under', `<defs></defs><g></g><g></g><g></g>`), glow: layer('svg', 'glow', '<g></g>'), tints: layer('svg', 'tints', '<g></g>'), over: layer('svg', 'texts', '<g></g><g></g><g></g>'), grid: picture(p.grid, 'multiply'), nodes: new Map(), order: '' };
   s.glow.style.mixBlendMode = 'screen';
-  s.groups = { paper: s.under.children[1], lines: s.under.children[2], tinted: s.under.children[3], glow: s.glow.children[0], own: s.tints.children[0], text: s.over.children[0], ones: s.over.children[1] };
-  s.hold.append(s.below, s.under, s.glow, s.tints, s.over, picture(p.grid, 'multiply'));
+  s.groups = { paper: s.under.children[1], lines: s.under.children[2], tinted: s.under.children[3], glow: s.glow.children[0], own: s.tints.children[0], text: s.over.children[0], signs: s.over.children[1], ones: s.over.children[2] };
+  s.hold.append(s.below, s.under, s.glow, s.tints, s.over, s.grid);
   if (p.paper) s.hold.append(picture(p.paper.dark, 'multiply'), picture(p.paper.light, 'color-dodge'));
   if (p.edge) s.hold.append(picture(p.edge));
   if (ownShapes(t)) shapeLayers(t, s);
@@ -942,6 +946,7 @@ function paintLabels(t) {
     n.text.style.visibility = typing ? 'hidden' : ''; n.glow.style.visibility = typing ? 'hidden' : '';
     n.lines.style.visibility = got.d.leader && !e.leader ? 'hidden' : '';
   }
+  paintSigns(t);
   for (const k of ONES) {                                // title and compass
     const v = t.state[k], d = v && drawn.get(v), last = t.shown[k];
     if (d) t.shown[k] = { v, d };
@@ -955,6 +960,34 @@ function paintLabels(t) {
       n.setAttribute('transform', got.v === v ? '' : `translate(${g.at[0] / U} ${g.at[1] / U}) scale(${r}) translate(${-got.d.at[0] / U} ${-got.d.at[1] / U})`);
     }
   }
+}
+
+function paintSigns(t) {                                 // the brackets with their numbers, and the box, for which the lines of the grid make room
+  const s = t.stage, all = signsOf(t)?.d, keys = all ? [...Object.keys(all.signs), ...(all.box ? ['box'] : [])] : [];
+  for (const [k, n] of s.nodes) if (k.startsWith('sign ') && !keys.includes(k.slice(5))) { n.remove(); s.nodes.delete(k); }
+  for (const id of keys) {
+    const d = id === 'box' ? all.box : all.signs[id], key = 'sign ' + id;
+    let n = s.nodes.get(key);
+    if (!n) {
+      n = document.createElementNS(NS, 'g');
+      n.append(glowFilter(), ...[0, 1, 2].map(() => document.createElementNS(NS, 'g')));
+      s.groups.signs.append(n); s.nodes.set(key, n);
+    }
+    const [filter, svg, light, number] = n.children;
+    if (n.d !== d) {
+      const arrow = all.arrows.includes(id) && drawn.get(entry(t, id))?.arrow;       // there the arrow of the label stays, and has the number beside it
+      n.d = d; svg.innerHTML = bareIds(d.svg); light.innerHTML = number.innerHTML = bareIds(d.number || '');
+      light.setAttribute('class', 'grown'); light.style.mixBlendMode = 'screen';
+      n.arrow?.remove(); n.arrow = null;
+      if (arrow) { n.arrow = document.createElementNS(NS, 'g'); n.arrow.innerHTML = bareIds(arrow); }
+      if (d.number_box) drawGlow({ filter }, light, s.pics.glow.arrow, U, d.number_box.map(v => v / U));
+    }
+    if (n.arrow && !n.arrow.parentNode) s.groups.signs.prepend(n.arrow);
+    const by = signBy(t, id).map(v => v / U);
+    n.setAttribute('transform', by.some(Boolean) ? `translate(${by})` : '');
+  }
+  const b = all?.box && signGeom(t, 'box').box, hole = b ? `path(evenodd, "M0 0H${SIDE}V${SIDE}H0Z M${b[0]} ${b[1]}H${b[2]}V${b[3]}H${b[0]}Z")` : '';
+  if (s.hole !== hole) { s.hole = hole; s.grid.style.clipPath = hole; }
 }
 
 // All that depends on the state is drawn by paint(), once per frame.
@@ -1028,6 +1061,26 @@ function stand(t, k, v) {                                  // where a banner or 
   const side = v.place ? v.place.match(/left|right/)?.[0] : !v.at && auto.align;
   return { at: v.at || drawn.get(v)?.at || auto.at || t.shown[k].d.at, ...(k === 'title' && { align: v.align || side || 'center' }) };
 }
+// A sign or the box (`id` 'box') by hand: {at}, or {number_at} where a door or an arrow of the map is the sign and only the number moves
+const signHand = (state, id) => (id === 'box' ? state.signs?.box : state.signs?.signs?.[id]) || {};
+const signDrawn = (t, id) => { const d = signsOf(t)?.d; return id === 'box' ? d?.box : d?.signs[id]; };
+const signKey = d => d.svg ? 'at' : 'number_at';
+function signBy(t, id, state = t.state) {                // how far it is from where it was drawn
+  const d = signDrawn(t, id), k = signKey(d), at = signHand(state, id)[k];
+  return at && drawn.get(state.signs) === undefined ? sub(at, d[k]) : [0, 0];
+}
+function signGeom(t, id) {
+  const d = signDrawn(t, id);
+  if (!d || !d.svg && !d.number_box) return null;
+  const by = signBy(t, id), box = !d.svg ? d.number_box : d.number_box ? round([d.box, d.number_box]) : d.box;
+  return { box: box.map((v, i) => v + by[i % 2]), at: add(d[signKey(d)], by), turn: 0, size: 1 };
+}
+function setSign(state, id, f) {                         // without an entry of its own it is automatic
+  const hand = state.signs || {}, now = f(signHand(state, id)), own = Object.keys(now).length > 0;
+  if (id === 'box') return { ...state, signs: own ? { ...hand, box: now } : without(hand, 'box') };
+  const signs = own ? { ...hand.signs, [id]: now } : without(hand.signs || {}, id);
+  return { ...state, signs: Object.keys(signs).length ? { ...hand, signs } : without(hand, 'signs') };
+}
 const corners = (g, pad = 0) => { const [a, b, c, d] = g.box; return [[a - pad, b - pad], [c + pad, b - pad], [c + pad, d + pad], [a - pad, d + pad]].map(p => turned(p, g.at, g.turn)); };
 const centre = g => turned([(g.box[0] + g.box[2]) / 2, (g.box[1] + g.box[3]) / 2], g.at, g.turn);
 const inBox = (g, p, pad) => { const q = turned(p, g.at, -g.turn), b = g.box; return q[0] >= b[0] - pad && q[0] <= b[2] + pad && q[1] >= b[1] - pad && q[1] <= b[3] + pad; };
@@ -1049,7 +1102,7 @@ function leaderOf(e, s) {
 const KINDS = {};
 KINDS.label = {
   has: (t, id) => !!entry(t, id), tip: 'Drag to move. Double click to change the text',
-  ids: t => t.state.labels.map(e => e.id),
+  ids: t => t.state.labels.map(e => e.id).filter(id => !instead(t, id)),
   geom: (t, id) => { const e = entry(t, id), s = e && shownOf(t, e); return s ? geomOf(e, s) : null; },
   hit(t, p, tol) {
     const all = [...t.state.labels].reverse().filter(e => shownOf(t, e));
@@ -1174,9 +1227,36 @@ for (const k of ONES) KINDS[k] = {                       // the title and the co
   remove: state => ({ ...state, [k]: { ...state[k], hidden: true } }),
   panel: t => onePanel(t, k),
 };
+KINDS.sign = {                                           // the signs at the ways into a zone and their box: they move, and all else about them the exits decide
+  stays: true, has: (t, id) => !!signGeom(t, id), tip: (t, id) => id === 'box' ? 'Drag to move the box' : signDrawn(t, id)?.svg ? 'Drag to move the sign. Its number goes along' : 'Drag to move the number',
+  ids: t => { const d = signsOf(t)?.d; return d ? [...Object.keys(d.signs), ...(d.box ? ['box'] : [])] : []; },
+  geom: signGeom,
+  hit(t, p, tol) {
+    const on = b => p[0] >= b[0] - tol && p[0] <= b[2] + tol && p[1] >= b[1] - tol && p[1] <= b[3] + tol;
+    return this.ids(t).find(id => {                      // the box is the last: a sign on it is hit first
+      const d = signDrawn(t, id), by = signBy(t, id);
+      return [d.svg && d.box, d.number_box].some(b => b && on(b.map((v, i) => v + by[i % 2])));
+    });
+  },
+  move(state, t, id, dx, dy) {
+    const d = (id === 'box' ? drawn.get(state.signs)?.box : drawn.get(state.signs)?.signs[id]) || signDrawn(t, id);      // as `stand`: a drag begins from what its state was drawn as
+    if (!d || !dx && !dy) return state;
+    const go = p => add(p, [dx, dy]).map(r2), k = signKey(d);
+    // the box as it is: with its place alone the next run would make it smaller where something is near
+    return setSign(state, id, was => ({ ...(id === 'box' && { size: d.size, lines: d.lines }), ...was, [k]: go(was[k] || d[k]), ...(k === 'at' && was.number_at && { number_at: go(was.number_at) }) }));
+  },
+  handles: () => [], remove: state => state,
+  panel(t, id) {
+    const d = signDrawn(t, id), own = h('button', { cls: 'line', tip: 'Forget all that was changed here by hand, and put it where the tools have it', onclick: () => commit(t, setSign(t.state, id, () => ({}))) }, 'Automatic again');
+    sync(() => { own.disabled = !Object.keys(signHand(t.state, id)).length; });
+    return [section(signName(t, id), h('p', { cls: 'small muted' }, id === 'box' ? 'It says which zone the signs lead to. Drag it to where it should be.'
+      : `${d.to ? `The way to ${d.to}. ` : ''}${d.svg ? 'Drag it to where it should be. Its number goes along.' : 'Its sign is a part of the map, so only the number moves.'}`), h('div', { cls: 'row' }, own))];
+  },
+};
+const signName = (t, id) => { if (id === 'box') return 'Box of the signs'; const d = signDrawn(t, id); return d?.n != null ? `Sign, number ${d.n}` : 'Sign'; };
 const tipOf = key => { const [K, id] = kindOf(key); return typeof K.tip === 'string' ? K.tip : K.tip(tab, id); };
 const kindOf = key => { const [k, id] = splitKey(key); return [KINDS[k], id]; };
-const ORDER = { labels: ['remark', 'label', 'compass', 'title'], shapes: ['remark', 'item'] };       // what a mode has, and what is hit first: a label under an empty corner of the compass or banner too
+const ORDER = { labels: ['remark', 'label', 'sign', 'compass', 'title'], shapes: ['remark', 'item'] };       // what a mode has, and what is hit first: a label under an empty corner of the compass or banner too
 function hitAt(p) {
   const tol = 7 / tab.view.z;
   for (const k of ORDER[tab.mode]) { const id = KINDS[k].hit(tab, p, tol); if (id !== undefined) return `${k}:${id}`; }
@@ -1447,6 +1527,12 @@ async function newLabel(from, to) {                      // `to`: the drag of a 
 }
 function removeSel(t) {
   if (!t.sel.length) return;
+  const stay = t.sel.filter(k => kindOf(k)[0].stays);
+  if (stay.length) {
+    note('The signs and their box stay on the map: the exits decide on them. They can only be moved.');
+    t.sel = t.sel.filter(k => !stay.includes(k));
+    if (!t.sel.length) { t.sel = stay; return; }
+  }
   if (t.node !== null && t.sel.length === 1) { const [K, id] = kindOf(t.sel[0]); return K.drop(t, id, t.node); }
   const exits = t.sel.filter(k => k.startsWith('label:') && entry(t, k.slice(6))?.type === 'exit').length;
   commit(t, t.sel.reduce((s, key) => { const [k, id] = kindOf(key); return k.remove(s, t, id); }, t.state), []);
@@ -2935,7 +3021,7 @@ function filesList(kind) {
 }
 const listParts = () => [section('Maps with unsaved changes', filesList('drafts')), section('Saved, not committed yet', filesList('changed'))];
 function mapPanel(t) {
-  const m = mapOf(t.map), gone = t.state.removed || [], hidden = ONES.filter(k => t.state[k] && drawn.get(t.state[k]) === null), names = keys => keys.map(k => shortName(mapOf(k))).join(', ');
+  const m = mapOf(t.map), gone = (t.state.removed || []).filter(e => !instead(t, e.id)), hidden = ONES.filter(k => t.state[k] && drawn.get(t.state[k]) === null), names = keys => keys.map(k => shortName(mapOf(k))).join(', ');
   return [
     h('section', {}, h('h1', {}, m.name), m.line && h('p', { cls: 'muted' }, m.line),
       t.doc.alternate_of && h('p', { cls: 'small muted' }, `This map is made from ${names([t.doc.alternate_of])}. Its labels are its own.`),

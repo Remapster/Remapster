@@ -1,4 +1,4 @@
-"""The map files of the game: which DAT is which map, and one of them made anew with our picture (SPEC 57). Our own code.
+"""The map files of the game: which DAT is which map, and one of them made anew with our picture (SPEC 59). Our own code.
 
     ./mgpy -m tools.mapgen.datfiles         writes tools/mapdat/maps.tsv from the installed game; after an update of the game
 

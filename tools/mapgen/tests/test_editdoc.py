@@ -297,6 +297,19 @@ class Rebase(unittest.TestCase):
         self.assertEqual(got({'a': {'strength': 0.5}}, {'a': {'strength': 0}, 'b': {'strength': 1}}), ({'glow': {'a': {'strength': 0.5}}}, ['glow.a']))
         self.assertEqual(E.rebase({}, {}, base)[0]['glow'], base['glow'])          # a draft from before there was one
 
+    def test_each_sign_goes_for_itself_and_so_does_the_box(self):
+        at = lambda *v: {'at': [*v]}
+        base = {'signs': {'signs': {'a': at(1, 1), 'b': at(2, 2)}}}
+        got = lambda mine, now, was=base: E.rebase({'signs': mine}, was, {'signs': now})
+        self.assertEqual(got({'signs': {'a': at(5, 5), 'b': at(2, 2)}}, {'signs': {'a': at(1, 1), 'c': at(3, 3)}, 'box': at(9, 9)}),
+                         ({'signs': {'signs': {'a': at(5, 5), 'c': at(3, 3)}, 'box': at(9, 9)}}, []))
+        self.assertEqual(got({'signs': {'a': at(5, 5), 'b': at(2, 2)}, 'box': at(7, 7)}, {'signs': {'a': at(6, 6), 'b': at(2, 2)}, 'box': at(8, 8)}),
+                         ({'signs': {'signs': {'a': at(5, 5), 'b': at(2, 2)}, 'box': at(7, 7)}}, ['signs.a', 'signs.box']))
+        self.assertEqual(got({}, base['signs']), ({'signs': {}}, []))              # automatic again
+        self.assertEqual(got({}, {}, {'signs': {}}), ({'signs': {}}, []))
+        self.assertEqual(E.rebase({}, {}, base), (base, []))                       # a draft from before the map had signs
+        self.assertNotIn('signs', E.rebase({}, {}, {})[0])
+
     def test_the_same_change_by_both_is_none(self):
         def same(s):
             s['labels'][0]['label']['text'] = 'Same'

@@ -33,6 +33,13 @@ class ArrowTests(unittest.TestCase):
                 text = f.read()
             self.assertEqual(text, A.redraw(name, text, values), f'{name}: run ./mgpy tools/style/build.py')
 
+    def test_the_key_has_the_glow_of_the_arrows(self):
+        for name in A.LIT:
+            with open(os.path.join(REPO, f'assets/stencils/{name}.svg'), encoding='utf-8') as f:
+                text = f.read()
+            self.assertEqual(text, A.relit(name, text, tokens()['red_arrow']), f'{name}: run ./mgpy tools/style/build.py')
+            self.assertEqual(text.count('stroke-opacity="'), len(A.rings(tokens()['red_arrow']['glow'])))
+
     def test_only_the_tail_gets_shorter(self):
         for name, draw in A.SHAPES.items():
             long, short = draw(1), draw(0.33)

@@ -33,7 +33,7 @@ KEPT = {'wave_red', 'wave_green', 'wave_blue', 'wave_purple'}
 # Of the classes for lines, whose names are not those of their colours.
 LINES = {'wall': 'wall', 'wall_built': 'wall', 'building': 'wall', 'room': 'wall', 'room_below': 'wall', 'step': 'wall', 'stair': 'stairs',
          'slope': 'stairs', 'water_edge': 'water_edge', 'decoration': 'drawing', 'detail': 'drawing', 'trail': 'trail', 'ripple': 'water_line',
-         'highlight': 'paper', 'leader': 'way_out', 'grid': 'grid'}
+         'highlight': 'paper', 'leader': 'way_out', 'grid': 'grid', 'jump': 'one_way'}
 SYMBOLS = {'tree': 'tree', 'conifer': 'tree', 'palm': 'tree', 'canopy': 'tree', 'wood': 'tree', 'rock': 'rock', 'mountain': 'mountain', 'hill': 'mountain',
            'bush': 'tree', 'high': 'mountain', 'pine': 'tree'}          # by the first word of the stencil's name
 SHAPES = {'tree': 'tree', 'palm': 'tree', 'canopy': 'tree', 'rock': 'rock'}
@@ -156,6 +156,8 @@ def name(root, tokens, theme):
             to = 'drawing' if key == 'stroke' else next((PALETTE[n] for n in ('canopy', 'sand', 'ink_deco') if f'rm-f-{n}' in classes), 'tree')
             found = f'paper-{to}-{round(colours.tints[int(tint[1])][to == "drawing"] * 100)}'
         found = found or colours.named(value)
+        if found is None and any(n in layers for n in ('ornaments.gen.signs', 'ornaments.gen.legend')):
+            return None                            # the colour of a sign says which zone it is, so a theme leaves it
         if found is None:
             without.add((layers[-1] if layers else '', value))
         return found

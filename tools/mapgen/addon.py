@@ -61,7 +61,8 @@ def labels(root):
     """The generated labels, taken out of the map, each with its look: [{id, lines: [{text, x, y}], anchor, rotate, ...}]. Arrows
     stay, since they show a direction on the map, and so does what an editor wrote in labels.art."""
     gen, doc, out = by_id(root, 'labels.gen'), V.Map(root), []
-    for t in [] if gen is None else list(gen.iter(f'{SVG}text')):
+    legend = by_id(root, targets.PARTS['legend'])     # its box stays a shape, and its names are drawn as the labels are
+    for t in [t for part in (gen, legend) if part is not None for t in part.iter(f'{SVG}text')]:
         look = {k: v for k in TEXT if (v := doc.style(t, k)) is not None and v != AT_REST.get(k)}
         turn = re.fullmatch(r'(?:rotate\((\S+) \S+ \S+\) ?)?(?:matrix\((\S+) 0 0 1 \S+ 0\))?', t.get('transform') or '')
         lines = [{'text': ''.join(s.itertext()), 'x': float(s.get('x')), 'y': float(s.get('y')),
@@ -133,6 +134,8 @@ def leave_out(root, names):
             without_live(root)
         elif (el := by_id(root, targets.PARTS[name])) is not None:
             drop(el)
+            if name == 'legend':                      # the lines of the grid ended at it
+                by_id(root, 'grid.lines').attrib.pop('clip-path', None)
 
 
 def one_version(root):
