@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -170,7 +170,39 @@
     "decorator:stairs-full-width",
     "decorator:platform-stencil"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "f571a689d5ec08c9f26a446dd6795df30cc84d0a",
+      "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1",
+      "labels.json": "6375a0604fe3078ac402a6fc7a382850c6d67c9e",
+      "map.svg": "46b86bf177745fa36e355aa93284c1fe34576e6c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "H-9/c1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The way into Silver Sea Remnants has no name"
+      }
+     ],
+     "remarks": {
+      "decorator:no-drop-low-hall": "3c0fa8d8be98",
+      "decorator:platform-stencil": "793e853c8d28",
+      "decorator:stairs-full-width": "abac93803cdb"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -217,6 +249,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #785; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }

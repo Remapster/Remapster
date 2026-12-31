@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/4",
- "next_id": 10,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -50,6 +50,35 @@
     "I-9": "west half of the east chamber, as before; clean"
    },
    "summary": "The map is right and complete: the name Silver Sea Remnants, the one-way arrow at the low court and the court's two pillars are there, the platforms and column bases are plain, and the south stairs have their true width. Only the corners in the curved north wall are left, which are for compose."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T09:23Z",
+   "reviewed": {
+    "decor.svg": "f571a689d5ec08c9f26a446dd6795df30cc84d0a",
+    "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1",
+    "labels.json": "6375a0604fe3078ac402a6fc7a382850c6d67c9e",
+    "map.svg": "46b86bf177745fa36e355aa93284c1fe34576e6c"
+   },
+   "coverage": {
+    "G-7": "only bare paper, as in the data; the tip of the low court's corner touches its edge",
+    "H-7": "low court with its smooth north wall, ledge and shadow, two pillars and three stencil platforms at the asked places; no arrow and no gap in the ledge. The 1 yalm steps the drops check lists are the platforms' edges and the kerb along the north wall, which need no line",
+    "G-8": "west way and west chamber closed all round, both narrow doorways open",
+    "I-7": "only bare paper, apart from the tip of the low court's east corner",
+    "I-8": "east way and middle chamber; the doorways from the hall, into the chamber and to the far way are open (door _200 is the first of them, rightly without a line)",
+    "H-9": "south way with its five stair lines from wall to wall (x 1014 to 1034), doorway _20n open, closed at the south end. The way into Silver Sea Remnants at (1027, 1100) has no name: raised",
+    "I-9": "west half of the east chamber, closed but for its doorway in the north",
+    "J-8": "corner of the far way, its walls joined to the middle and east chambers",
+    "J-9": "east half of the east chamber, closed; the doorway at its north side is open",
+    "H-8": "hall with four plain column bases, both side ways and the south way open. Door _20t lies in the floor under the doorway _20n and needs no line; _20r and _20s (C-14) lie far off this map's floor"
+   },
+   "remarks": {
+    "decorator:no-drop-low-hall": "followed",
+    "decorator:stairs-full-width": "followed",
+    "decorator:platform-stencil": "followed"
+   },
+   "summary": "The map is right in shape and easy to follow, and all three remarks came through: no arrow at the low court, stairs from wall to wall, three platform stencils. The curved north wall is smooth now. One thing is missing: the way into Silver Sea Remnants, behind the south doorway, has no name."
   }
  ],
  "findings": [
@@ -121,7 +150,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "fixed",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The south stairs are drawn wider than they are",
@@ -154,6 +183,13 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the five lines run from x 1018 to 1030, as the steps in the texture do"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "the five lines run from x 1014 to 1034 again, because remark stairs-full-width asks for it; the height map climbs over the whole width"
     }
    ]
   },
@@ -172,7 +208,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The curved north wall shows corners",
@@ -191,6 +227,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "wall-1 is still nine straight pieces in map.svg, with a corner at each joint; it waits for compose"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-1 is now 24 short pieces in map.svg in place of nine; the curve looks smooth at zoom 1, 2 and 5"
     }
    ]
   },
@@ -521,6 +564,36 @@
    "title": "The columns in the low court are missing",
    "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (996, 922), (1052, 922).",
    "status": "fixed"
+  },
+  {
+   "id": "F010",
+   "role": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    1012,
+    1088,
+    1036,
+    1150
+   ],
+   "ids": [
+    "map.name"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The way into Silver Sea Remnants has no name",
+   "text": "The brief's table of exits has a way to another zone, Silver Sea Remnants (76), at (1027, 1100), just south of doorway _20n; the marker assault_seal stands there too. The map shows only a short way with stairs that ends at a wall, so a player cannot tell that this is where one enters the Remnants. The label map.name at (1024, 384) names the whole map, about 700 px away, and points to nothing. By N-02 a teleport to another zone has that zone's name beside it, small and pale, and by E-04 an exit that only the list of exits has gets a label too. Right: a second label \"Silver Sea Remnants\", type door, close beside the south way, without an arrow. The paper west of it is free, for example with the text ending at about x 1002 and its middle at about y 1120, below the west chamber and between two grid lines. map.name stays as it is.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
