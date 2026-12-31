@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ed3ded56c2fe1ffb3bb9ea12146eab737a8b4a4f",
+    "features.geojson": "b3bb15229a4304f320ecd554fe23499d5febe2fc",
+    "frame.json": "8f855550e4e5fa7b741bafe13bdcf5de541ec63e",
+    "trim.json": "2411f6d0cd64f72f8ae49fb216abf63725e92b11",
+    "walkable.geojson": "dab14b5a9c1653e9b9110992be38d2b3f91c3cb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -234,6 +251,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "fence-gate-north",
+   "text": "Two tall barred fences cross the caves: wall-41 and wall-42. Each steps back by about 1.7 yalms beside its gate and has one more bar there, so the gate is narrower than the straight run of the fence suggests: open from x 1166 to 1210 at y 582 in the north, and from y 782 to 827 at x 1410 in the east. The gate leaves stand open in the 3D view and are not drawn.",
+   "applies_to": {
+    "box": [
+     1075,
+     580,
+     1215,
+     598
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fence-gate-east",
+   "text": "The east half of fence-gate-north: the fence wall-42 with its step back at the gate.",
+   "applies_to": {
+    "box": [
+     1394,
+     780,
+     1413,
+     920
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -250,6 +305,21 @@
    },
    "outputs": {
     "drawing.svg": "cbf94eb1c961eabcb5b2b862a46148aa51fcd5bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ed3ded56c2fe1ffb3bb9ea12146eab737a8b4a4f",
+    "features.geojson": "b3bb15229a4304f320ecd554fe23499d5febe2fc",
+    "frame.json": "8f855550e4e5fa7b741bafe13bdcf5de541ec63e",
+    "trim.json": "2411f6d0cd64f72f8ae49fb216abf63725e92b11",
+    "walkable.geojson": "dab14b5a9c1653e9b9110992be38d2b3f91c3cb8"
+   },
+   "outputs": {
+    "drawing.svg": "e4862feb211fb4a253cbda47b1e8c88ac80c2f54"
    }
   }
  ]
