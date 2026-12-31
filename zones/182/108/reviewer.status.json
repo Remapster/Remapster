@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "93a2e0a043edbbf3d35a337bd4e378ab1406504f",
+      "drawing.svg": "24f7ee8ad256ddc104ae70bcaa83c93a9d0065ee",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "67a0b110abb2ab93bff0b05a429e19799bd9460f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "K-8/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "Three of the four soil beds have the colour of laid floor"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-9/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Paper fill of the spires covers half the wall line"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ad9813cc87b5a8b4e97cbfe85b90086f21c8d953",
+      "frame.json": "078a78bd4c03598e1b87dfebe268824e3365ef78",
+      "walkable.geojson": "654e315b75b6152b78b49c57f2ea86b55cc17fad"
+     },
+     "cartographer": {
+      "edges.geojson": "3cef3f88ebc18f72b5ecc122c397873cf9137f7e",
+      "features.geojson": "ad9813cc87b5a8b4e97cbfe85b90086f21c8d953",
+      "frame.json": "078a78bd4c03598e1b87dfebe268824e3365ef78",
+      "trim.json": "3900ebbb44bae74fac4e280edb7884ca61092647",
+      "walkable.geojson": "654e315b75b6152b78b49c57f2ea86b55cc17fad"
+     },
+     "decorator": {
+      "drawing.svg": "24f7ee8ad256ddc104ae70bcaa83c93a9d0065ee",
+      "edges.geojson": "3cef3f88ebc18f72b5ecc122c397873cf9137f7e",
+      "features.geojson": "ad9813cc87b5a8b4e97cbfe85b90086f21c8d953",
+      "frame.json": "078a78bd4c03598e1b87dfebe268824e3365ef78",
+      "trim.json": "3900ebbb44bae74fac4e280edb7884ca61092647",
+      "walkable.geojson": "654e315b75b6152b78b49c57f2ea86b55cc17fad"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
