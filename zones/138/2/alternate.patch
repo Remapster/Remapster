@@ -1,5 +1,5 @@
 alternate 138/2 of 161/2, layout 1
-drawing.svg   from bd4966b72b99892bf9359bbda8fb5674e3e59f11 gives 47ea729d5efc69c4b2ba1b113ee114de608e4981
+drawing.svg   from bd4966b72b99892bf9359bbda8fb5674e3e59f11 gives 858311db29ed4e3378839ed049945d1758280e70
 decor.svg     from 76b4b3640717377c9ef3bdda615382815b20a96e gives 7c4cd77679aea05e1c692d5120a29db16e8c1437
 labels.json   from dc088f01c88232880f88cbd137596db07b297818
 --- 161/2/drawing.svg
@@ -20,7 +20,23 @@ labels.json   from dc088f01c88232880f88cbd137596db07b297818
  "/>
  <path id="wall-4" data-layer="walls" class="rm-s-wall_built" data-hole="1" d="
  M884,811
-@@ -562,7 +564,6 @@ <path id="wall-36" data-layer="walls" class="rm-s-wall_built" d="
+@@ -509,7 +511,14 @@ <path id="wall-27" data-layer="walls-hidden" class="rm-s-wall_built" d="M935,986
+ <path id="wall-27" data-layer="walls-hidden" class="rm-s-wall_built" d="M935,986 L935,998"/>
+ <path id="wall-28" data-layer="walls-hidden" class="rm-s-wall_built" d="M947,986 L947,998"/>
+ <path id="wall-29" data-layer="walls-hidden" class="rm-s-wall_built" d="M973,986 L973,998"/>
+-<path id="wall-53" data-layer="walls" class="rm-s-wall_built" d="M986,986 L986,998"/>
++<path id="wall-30" data-layer="walls-hidden" class="rm-s-wall_built" d="M985,986 L985,998"/>
++<path id="floor-13" data-layer="context" class="rm-f-floor_built" fill-rule="evenodd" d="
++M1176,986
++L1206,986
++L1206,998
++L1176,998
++Z
++"/>
+ </g>
+ <g id="keep-way" data-name="Way to the Keep">
+ <path id="wall-23" data-layer="walls" class="rm-s-wall_built" d="M792,986 L842,986"/>
+@@ -562,7 +571,6 @@ <path id="wall-36" data-layer="walls" class="rm-s-wall_built" d="
  L1142,998
  L1176,998
  "/>
@@ -28,7 +44,7 @@ labels.json   from dc088f01c88232880f88cbd137596db07b297818
  </g>
  <g id="ways-past" data-name="Ways past the exits">
  <path id="floor-10" data-layer="context" class="rm-f-floor_built" fill-rule="evenodd" d="
-@@ -586,19 +587,5 @@ <path id="floor-12" data-layer="context" class="rm-f-floor_built" fill-rule="eve
+@@ -586,19 +594,5 @@ <path id="floor-12" data-layer="context" class="rm-f-floor_built" fill-rule="eve
  L986,1267
  Z
  "/>
