@@ -1,0 +1,124 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "platforms",
+   "why": "the floating stone platforms and walkways of the arena, all one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "everything over the walked floor: treetops and arches, the floating rocks, the islands at height 0, the platform at 18, and the moon model at 120"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:4407",
+      "0:4437"
+     ],
+     "why": "a floating rock whose grassy top pokes through the south-west platform: the data has flat floor at 0.1 under it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      100,
+      85,
+      512,
+      512
+     ],
+     "h": [
+      -140,
+      -50
+     ],
+     "why": "tree islands and rocks far below the platforms, with no floor of this map on them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      127,
+      88,
+      207,
+      137
+     ],
+     "h": [
+      -50,
+      -10
+     ],
+     "why": "broken island to the north-west: scenery, the data has no floor on it and no way to it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      110,
+      100,
+      126,
+      162
+     ],
+     "h": [
+      -50,
+      -20
+     ],
+     "why": "broken bridge west of that island: scenery, no floor in the data"
+    },
+    {
+     "op": "drop",
+     "box": [
+      346,
+      120,
+      372,
+      136
+     ],
+     "h": [
+      -50,
+      -20
+     ],
+     "why": "stump of the next island across the gap in the east: no floor in the data"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:4406",
+      "0:4440",
+      "0:4408",
+      "0:4409",
+      "0:4410",
+      "0:4411",
+      "0:4412",
+      "0:4414",
+      "0:3388",
+      "0:3391",
+      "0:3393",
+      "0:3394",
+      "0:3334",
+      "0:3428",
+      "0:656",
+      "0:665",
+      "0:606",
+      "0:1171",
+      "0:1172",
+      "0:1173",
+      "0:1174",
+      "0:1175",
+      "0:1180",
+      "0:1181",
+      "0:3448",
+      "0:3449",
+      "0:3462",
+      "0:3463",
+      "0:3465",
+      "0:3466",
+      "0:3467",
+      "0:3364"
+     ],
+     "why": "floating rocks and the undersides and posts of the higher islands, which the cut leaves as loose shards beside the platforms; none carries floor"
+    }
+   ]
+  }
+ ]
+}
