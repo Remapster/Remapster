@@ -330,6 +330,7 @@ function step(t, from, to) {                             // undo and redo
   t[to].push({ state: t.state, sel: t.sel, node: t.node });
   const was = t.state, mode = t.mode;
   t.state = s.state; t.node = null; t.merge = null;
+  if (!marks && !same(was.markers, s.state.markers)) setMarks(true);
   if (!same(shapesOf(was), shapesOf(s.state))) t.mode = 'shapes';                      // where one sees what came back
   else if (['labels', 'removed', 'glow', 'markers', ...HANDS].some(k => !same(was[k], s.state[k]))) t.mode = 'labels';
   t.sel = s.sel.filter(k => exists(t, k) && ORDER[t.mode].includes(splitKey(k)[0]));
@@ -712,7 +713,7 @@ function paintTabs() {                                   // built anew only when
   const next = tab && nextOf(tab), to = next && mapOf(next);
   $('next').disabled = !tab; $('next').textContent = to ? `Next: ${tabName(to)}` : tab ? 'End of the list' : 'Next map';
   $('next').title = to ? `Open the next map of the list: ${to.name}${to.line ? ', ' + to.line : ''} (G)` : 'The list you last opened a map from has no more maps';
-  const only = undrawn(tab);                         // they are not in the picture, so there is nothing to compose
+  const only = undrawn(tab);                             // they are not in the picture, so there is nothing to compose
   $('save').className = only ? 'main' : 'line'; $('compose').className = only ? 'line' : 'main';
   paintStatus();
 }

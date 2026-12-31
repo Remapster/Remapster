@@ -1003,6 +1003,11 @@ class Drive:
         self.wait(f'!tab.dirty && {back}.disabled', 'the button puts it back')
         b.key('z', CTRL)
         self.ok('which undo takes back too', js('tab.state.markers') == end)
+        b.key('k')
+        b.key('z', CTRL)
+        self.wait(shown, 'undo of a hidden one shows them again')
+        b.key('z', CTRL | SHIFT)
+        self.ok('and redo', js('tab.state.markers') == end)
         far = js("(() => { let n = 0; for (const id of KINDS.marker.ids(tab)) { const at = markerAt(tab, id), f = tab.doc.markers.frame; for (const p of [at, [0, 0], [1234.56, 78.9], [2048, 2048]]) n = Math.max(n, dist(toPx(f, toGame(f, p)), p)); } return n; })()")
         self.ok(f'from the map to the game and back is the same place, to {far:.4f} px', far < .01)
 
