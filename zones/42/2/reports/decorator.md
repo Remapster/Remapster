@@ -1,17 +1,16 @@
 # Decorator report, 42/2, r0
 
-`decor.svg` and `labels.json` are unchanged from the copy of the original (26/2). There were no remarks and no findings.
+`decor.svg` and `labels.json` are unchanged in this run. There were no remarks and no findings for the decorator.
 
 ## The places that differ
 
-- 1, gone ground (I-6): a sliver of 1 to 2 px in the walkable floor. The texture and the 3D view show plain cave floor, so nothing is drawn.
-- 2 to 5, gone exits: no exit labels or arrows. The cartographer closed the tunnel ends.
+- 1 to 4, gone exits: no exit labels or arrows. The cartographer now closes the four cave tunnels near the cave. No decor or label lies in or behind them, so nothing had to be taken out.
 
 ## Checked
 
-- Looked at the preview of the whole map, and at closer crops of the drawn parts, beside the game map. The water, boulder and altar are there.
+- Looked at the preview of the whole map, and at closer crops of the north caves, the ring hall with bridge and altar, and the west halls with the water, beside the game map. The caves also over the texture.
 - `svgq labels`: both labels clear. `decor-check`: OK.
-- `svgq leaders`: 1 of 2 not OK. The leader of Breakaway Bridge crosses three walls. It is the original's, so it stays.
+- `svgq leaders`: OK but for the leader of Breakaway Bridge, which crosses three walls and runs along one for about 20 px. The approved original has the same, so it stays.
 
 ## Unsure
 

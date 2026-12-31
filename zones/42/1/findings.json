@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "42/1",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -63,6 +63,42 @@
     "whole": "Against the original only the two shops and the end of the west way differ. Walkable floor, texture and game map show no other way, wall, road, water or building. No exits to other zones, so no names or arrows. The low way J-7 to J-9 is no island: it joins the halls by its ramps under the hall floors."
    },
    "summary": "The two shops this zone lacks are gone, with only the stubs behind their doors left. The west way at G-9 is now shut at its gate by wall-22, as on the original and the game map, and is drawn pale behind it with a closed end. The rest is as in the approved original. No new findings."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T08:41Z",
+   "reviewed": {
+    "decor.svg": "654b818f4c392e8d2a21aa0a33c8532adc85eb36",
+    "drawing.svg": "08ba2e520da88c9596a5b995cf01f79eef6d1fd8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "67d30b7a48e1e38ed781b2a816d7b654502a166c"
+   },
+   "coverage": {
+    "S1": "The shop east of the northeast hall is gone, as in the data. floor-19 is the short stub behind the door, closed at its end where the texture goes black; the door is open. Clean.",
+    "S2": "wall-22 shuts the west way at the gate and joins wall-t4663d and wall-1. Behind it floor-3, floor-4, wall-23 and wall-24 are still drawn: raised. The piece of ground at (1024, 1138) is a tunnel roof of 42/2 outside the ring's wall, so nothing is drawn there, rightly.",
+    "S3": "The shop south of the southeast hall is gone, as in the data. floor-20 is the short stub behind the door, closed at its end; the door is open. Clean.",
+    "whole": "Beside the original only the two shops and the end of the west way differ. Ring, halls, low way, shaft, stairs and pillars are the same and fit this zone's walkable floor, texture and game map. No exit to another zone, so no arrow or name is missing. The low way (J-8) is no island: its ramps come up in the halls."
+   },
+   "summary": "The two shops this zone lacks are gone, and their stubs are drawn like those of the other back rooms. The ring, halls, low way and shaft are as in the approved original. One fault: the west way at G-9 is shut at its gate by wall-22, but its floor and pale walls are still drawn behind the gate."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T08:43Z",
+   "reviewed": {
+    "decor.svg": "654b818f4c392e8d2a21aa0a33c8532adc85eb36",
+    "drawing.svg": "752c79129275aa8f4c6440e16c07a9f87ecd291a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e4251c4043829aad959ad1f1325bc834766a3de9"
+   },
+   "coverage": {
+    "G-8": "The ring's floor and wall-t4663d are as before. Clean.",
+    "H-8": "Shaft, stairs and the covered way south-east are unchanged. Clean.",
+    "G-9": "wall-22 closes the ring at the gate and joins wall-t4663d and wall-1. Only bare paper lies behind it. F002 is fixed.",
+    "H-9": "wall-1 runs on unbroken from the gate. Nothing is drawn for the tunnel roof of 42/2 at (1024, 1138), rightly."
+   },
+   "summary": "The west way at G-9 now ends at its shut gate, with nothing drawn behind it. The ring is closed there without a gap. The two shops this zone lacks are gone, and the rest is as in the approved original. No open finding is left."
   }
  ],
  "findings": [
@@ -121,6 +157,60 @@
    "title": "The west way is open, though it leads nowhere",
    "text": "The way south-west of the ring fades out with dashed sides (floor-4 on context), so it looks like an exit or a passage. exits.json has no exit here, passages.json has no passage here, and in 3D the way ends in the dark. On 42/2 the four ends of the north caves, and on 42/3 the ends of the north and south tunnels, are the same kind of dark end and are closed with a wall. E-01: on an alternate, a way whose exit is gone is closed. Right: floor-4 is plain floor-L0 floor like floor-3, wall-t4663d goes on from (912,1117) and wall-1 from (930,1137) as solid walls along its sides, and they meet round its end at about (882,1146), (888,1160), (898,1166). People can walk there, so the way itself stays.",
    "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "G-9/c2",
+   "box": [
+    880,
+    1092,
+    956,
+    1168
+   ],
+   "ids": [
+    "floor-3",
+    "floor-4",
+    "wall-23",
+    "wall-24"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 4,
+   "raised": 0,
+   "title": "Floor and pale walls are drawn behind the shut gate of the west way",
+   "text": "wall-22, from (939, 1094) to (954, 1108), now shuts the west way at its gate. Behind it floor-3 and floor-4 are still drawn, with wall-23 and wall-24 round them as pale lines. E-11: on an alternate nothing is drawn behind a closing such as a gate, no floor and no pale lines; the pale part of F-03 is for other maps. The 3D view shows a shut wooden gate across the whole way, from both sides, the game map has a line there, and the brief lists no exit or passage behind it. F001 kept this way because people could walk there; that was before the gate was drawn, and it no longer holds. The original keeps the way pale, which is right there, as it is no alternate. Right: take out floor-3, floor-4, wall-23 and wall-24. wall-22 stays as it is, joined to wall-t4663d at (939, 1094) and to wall-1 at (954, 1108), so that the ring is closed there. The handoff west-way-closed still says that the mouth is open and the way walkable: bring it up to date. If you know that this gate opens in the game, say so instead.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-3, floor-4, wall-23 and wall-24 are taken out. wall-22 stays, joined to wall-t4663d at (939, 1094) and to wall-1 at (954, 1108). floor-2, the ring's floor, also reached past the gate to (930, 1100); it now ends on the gate's line. The handoff west-way-closed is brought up to date. I do not know that the gate opens in the game: neither this map's data nor the original's list of doors has a door there.",
+     "changed": [
+      "floor-2",
+      "floor-3",
+      "floor-4",
+      "wall-23",
+      "wall-24"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-3, floor-4, wall-23 and wall-24 are gone, and floor-2 ends on the line of wall-22, so no floor shows past the gate. wall-22 meets wall-t4663d at (939, 1094) and wall-1 at (954, 1108) with no gap. It is no duplicate of F001: that one asked to close the far end of a way people could walk, this one to leave out what lies behind the shut gate."
+    }
+   ]
   }
  ]
 }
