@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "187dc91565c47f7df542aca2990cea0b4f400b9e",
+    "features.geojson": "05d15e16cb06f9c564fdd5501b404b8b35f40565",
+    "frame.json": "d1e800448f31c86a3044f5c06cb8d800aa0ea5f8",
+    "trim.json": "062d22cbc4e58e53c235f785f92d091f353d1fa7",
+    "walkable.geojson": "9288dbbd3df40bbf945f88e2b8f7c07ac85fa7f5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -44,7 +61,7 @@
   },
   {
    "id": "south-east-tunnel-end",
-   "text": "The south-east tunnel ends at (1516, 1411) with no exit in the data and nothing behind it, so a dashed line closes it. If it leads somewhere in the game, take out wall-5 and add the exit.",
+   "text": "The south-east tunnel ends at (1516, 1411) with no exit in the data and nothing behind it, so a solid wall line (wall-5) closes it. If it leads somewhere in the game, take out wall-5 and add the exit.",
    "applies_to": {
     "box": [
      1494,
@@ -102,7 +119,7 @@
   },
   {
    "id": "arch-south-leg",
-   "text": "The closed outline at I-6 to I-7 is the rock foot of the arch's south leg, with no floor inside and no hole. The arch over the floor north of it is not drawn: it needs a landmark, or the lone rock makes little sense. Its other legs are part of the cliff walls.",
+   "text": "The closed outline at I-6 to I-7 is the rock foot of the arch's south leg, with no floor inside and no hole. The arch body (floor-5) ends on its north side.",
    "applies_to": {
     "box": [
      1076,
@@ -156,6 +173,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "rock-arch-body",
+   "text": "The rock arch over the arena is now one piece on floor-L1 (floor-5) with its four edges as pale walls (wall-6 to wall-9). The decorator's lines arch.north-west, arch.north-east, arch.south-east and arch.south-west now double these edges: please remove them. Nobody walks on the arch, and people walk under all of it; the arena's floor goes on below. It is natural rock, but has the class rm-f-floor_built on purpose: compose gives it no height tone, as the trim cuts the arch away, and in rm-f-floor_field it looks the same as the floor below.",
+   "applies_to": {
+    "box": [
+     990,
+     660,
+     1156,
+     850
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -172,6 +208,21 @@
    },
    "outputs": {
     "drawing.svg": "33b40debcb72484f7115f368e2c660ce1b740365"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "187dc91565c47f7df542aca2990cea0b4f400b9e",
+    "features.geojson": "05d15e16cb06f9c564fdd5501b404b8b35f40565",
+    "frame.json": "d1e800448f31c86a3044f5c06cb8d800aa0ea5f8",
+    "trim.json": "062d22cbc4e58e53c235f785f92d091f353d1fa7",
+    "walkable.geojson": "9288dbbd3df40bbf945f88e2b8f7c07ac85fa7f5"
+   },
+   "outputs": {
+    "drawing.svg": "1155772f6e2c698b762baac9902e6cb1bb191050"
    }
   }
  ]

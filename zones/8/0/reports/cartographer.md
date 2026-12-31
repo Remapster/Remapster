@@ -1,6 +1,10 @@
-# Boneyard Gully (8/0), cartographer, round r0
+# Boneyard Gully (8/0), cartographer, round r1
 
-No remarks and no findings were open, and there is no game map to compare with. All shapes come from the height map and the 3D views.
+There are no remarks from the editors, and there is no game map to compare with. All shapes come from the height map and the 3D views.
+
+## This round
+- F001: the rock arch is drawn as one lighter piece over the arena, with pale edges; the floor goes on under it. It has the colour of laid floor although it is rock, because the natural colour made it look the same as the ground below.
+- F002: the end of the south-east tunnel is a solid wall line.
 
 ## Drawn
 - One natural floor from the arena in the north through both ways to the two southern basins, with the wall along the foot of the cliffs.
@@ -14,6 +18,7 @@ No remarks and no findings were open, and there is no game map to compare with. 
 - The west tunnel beyond the short piece past the exit.
 
 ## Unsure
+- The colour of the arch: right for reading the map, but against the letter of F-01.
 - The door _081 in the way at G-8: nothing is seen there but a crack in the ground. Drawn open.
 - The end of the south-east tunnel: the data has no exit there. Drawn closed.
 - The rock at K-9 and a few shelves (G-7, G-9, H-7, H-10, H-11, I-8): some of their sides are only a little over 45 degrees, so somebody could try them in the game.
