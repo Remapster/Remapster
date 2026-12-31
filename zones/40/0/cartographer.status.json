@@ -78,6 +78,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "390eed65d64a0c8e00775705a271e773e0d4307c",
+    "edges.geojson": "aef1922c8470ec3310430111bc5393414a71fd0f",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "41c7ef2f930f252bd87c091545cb223c41c0b1a7",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "5c7074db02823308195e9a9466eb416b09783b53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -99,63 +117,6 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-24"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1376,
-     776,
-     1392,
-     818
-    ]
-   },
-   "id": "k6-cave-blind",
-   "text": "Place 2 and 8: the sea cave is still there, open to the beach in the south, but it ends blind in the rock at about y 779. The covered way stays, with a dashed line across its north end, meant as the closed end. The floor past the old exit is gone. No exit label.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-24"
-  },
-  {
-   "applies_to": {
-    "box": [
-     764,
-     728,
-     780,
-     748
-    ]
-   },
-   "id": "f6-new-rocks",
-   "text": "Place 3: new rocks stand beside the tunnel mouth. They are drawn as a spur of the wall. A gap of about 3 yalms stays open between them and the rock west of them, in the walkable data too. The rock west of the mouth now has its line up to the mouth's west corner (F001); the mouth itself stays open.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-24"
-  },
-  {
-   "applies_to": {
-    "box": [
-     705,
-     668,
-     771,
-     736
-    ]
-   },
-   "id": "f6-tunnel-closed",
-   "text": "Place 5, remark gone-exit-f6: the tunnel runs on to the end of its ground at about (719,672) and is closed there by a dashed line, as at K-6. It is a dead end, open only at its mouth in the south-east. No fade, no exit label. The game map does not show the tunnel. The new rocks of place 3 do not close it, unlike those at D-7: the walkable floor goes on past their west side, through an opening of about 2.5 to 3 yalms, up to the mouth. The brief lists the tunnel's floor as floor no path reaches, but the view into the mouth from (765,730) shows open ground with no step or rock.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
   },
   {
    "applies_to": {
@@ -213,6 +174,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "f6-tunnel-shut",
+   "text": "Places 3 and 6, remarks f6-tunnel-shut and gone-exit-f6: the tunnel is gone from the drawing, floor and dashed sides, with nothing in its place. An unseen wall stands across its mouth, so the cliff now runs on over it, wall-2 from (755,741) to (770,736), where it meets wall-tb8434. The 3D view still shows an open mouth, as that wall is not drawn in the game. The loose rock wall-62 stays, close in front of the line. Nothing belongs behind it: no decoration, name or arrow. No exit label. This replaces what earlier handoffs said of the tunnel and the rocks.",
+   "applies_to": {
+    "box": [
+     700,
+     664,
+     790,
+     752
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "k6-cave-shut",
+   "text": "Places 2 and 9, remark k6-cave-shut: the covered way under the headland is gone, floor and dashed sides, with nothing in its place. An unseen wall closes the cave. The cliff wall-t040ba.1 now runs on from (1378,816) round a small corner to the coast line at (1391,807). The corner, about 6 by 8 px, is beach that people can walk on: it is meant. The floor north of the line is the top of the headland. The 3D view still shows an open cave. No exit label. This replaces what earlier handoffs said of the cave.",
+   "applies_to": {
+    "box": [
+     1364,
+     768,
+     1404,
+     828
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -293,6 +292,22 @@
    },
    "outputs": {
     "drawing.svg": "0e418d6a09545e3482ea42dbc080a850ac04b577"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "390eed65d64a0c8e00775705a271e773e0d4307c",
+    "edges.geojson": "aef1922c8470ec3310430111bc5393414a71fd0f",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "41c7ef2f930f252bd87c091545cb223c41c0b1a7",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "5c7074db02823308195e9a9466eb416b09783b53"
+   },
+   "outputs": {
+    "drawing.svg": "ed0247434f258549eb94ccde4b0bdc00afacbcf1"
    }
   }
  ]
