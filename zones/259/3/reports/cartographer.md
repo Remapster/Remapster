@@ -1,19 +1,19 @@
-# Cartographer, map 259/3, round r2
+# Cartographer, map 259/3, round r0 (regeneration ticket)
 
-## Findings
-- F004, fixed: the corridor of the north chamber is open at x 960, and its floor runs on a little and fades out, as on maps 2, 5 and 15. The game map closes it with a line.
+## Feedback
+- north-stairs-shut, done: the corridor east of the north chamber ends at the foot of its stairs, with one built wall line at x 928, y 887 to 905, joined to both side walls. The floor and walls from x 928 to 960 and the fading piece to x 1000 are gone. The floor data ends at x 928, and the first step stands at the corridor's end in the 3D view, so the line needed no shift.
 
-## Drawn
-- One level of laid floor: the walkway from west to east, two square halls, two stone crossings with their arms, the great hall, and the way to the north door.
-- The edges of the walkways and halls, and the outer walls of the canal, ruled straight. The canal itself has no floor; its water is the decorator's.
-- The walkway runs through at the four missing gate decks and under the two doors of the great hall, as the surveyor asked.
-- The north chamber, its corridor and the canal round it (F002).
-- A short way past the six great gates, its sides dashed.
+## Ticket
+- The outline of the north room, its walk south and its corridor was checked on the new floor data: it agrees to about 1 px, so nothing else moved.
+- The rest of the drawing is as it was.
 
 ## Left out on purpose
-- Wall supports, slots in the necks, crates, roof timbers, and the bars and far decks of the gates.
+- The step of the canal wall at the corridor mouth, 4 to 5 px at y 880 to 912 (W-07).
+- The clutter in the north room beside the corridor mouth.
+- The small box the game map draws for the stairs, x 928 to 960.
+- As before: wall supports, slots in the necks, crates, roof timbers, and the bars and far decks of the gates.
 
 ## Unsure
-- Where the stairs at (960, 896) lead: the brief lists no exit there.
-- The gates: the game map shows them as thick bars. The drawing leaves the way open.
-- The dashes were set by hand at all six gates. The 3D data of this map holds only two of the gates; the other four are taken from the doors of the brief and the game map.
+- north-stairs-shut is Bev's remark and goes against the earlier F004, which had the end open. No editor's remark on this map says otherwise.
+- The gates: the game map shows them as thick bars. The drawing leaves the way open at all six, as each leads to another map.
+- From the earlier run, not checked again: the dashes at the six gates were set by hand, and only two of the gates are in this map's 3D data.
