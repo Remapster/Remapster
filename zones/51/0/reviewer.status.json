@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -498,6 +498,57 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "b541f6a68ad6cd465ee984b1f51c226df13e2d9e",
+      "drawing.svg": "09cf4664c2f70e08c3ff8bd1cc23cfbc884d54ea",
+      "labels.json": "ec2e08fe5bd6c09d6e24af3757ece49c8483792a",
+      "map.svg": "62a28fa4ef1dca52e5c0cc200663278eae99173e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F021",
+       "role": "compose",
+       "cell": "I-6/a3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "A sign stands on the bend of its tunnel and opens away from it"
+      },
+      {
+       "id": "F022",
+       "role": "compose",
+       "cell": "D-9/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The back of a sign lies on the coast line"
+      },
+      {
+       "id": "F023",
+       "role": "data",
+       "cell": "D-9/a3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The sign of one tunnel says 3, the list of exits says maps 3 and 4"
+      }
+     ],
+     "remarks": {
+      "cartographer:broad-ways": "a10f0f01b7c5",
+      "cartographer:hollow-g9": "be37d72e7818",
+      "cartographer:wood-edge-walls": "01daf817e148",
+      "decorator:hollow-g9-drops": "ed3e19cc6032",
+      "decorator:judenah-signal-tower": "672946c43378",
+      "decorator:leader-beside-wall": "2c7c14882c52",
+      "decorator:leader-hook": "4ed6d1a3f0fc",
+      "decorator:leader-in-tunnel": "45f1dd21df92",
+      "decorator:mamook-clearing-drop": "57c2e7a4ed7b",
+      "decorator:watchtowers": "62f1ab77806f",
+      "decorator:whitegate-exit": "f2ccea4e0c9b",
+      "decorator:woods-not-hills": "de07a0cc9d06"
+     }
     }
    ],
    "ticket": true,
@@ -510,7 +561,63 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:broad-ways",
+     "cartographer:wood-edge-walls",
+     "cartographer:hollow-g9",
+     "decorator:mamook-clearing-drop",
+     "decorator:whitegate-exit",
+     "decorator:woods-not-hills",
+     "decorator:leader-hook",
+     "decorator:leader-in-tunnel",
+     "decorator:leader-beside-wall",
+     "decorator:judenah-signal-tower",
+     "decorator:watchtowers",
+     "decorator:hollow-g9-drops"
+    ],
+    "remarks": {
+     "cartographer:broad-ways": "a10f0f01b7c5",
+     "cartographer:wood-edge-walls": "01daf817e148",
+     "cartographer:hollow-g9": "be37d72e7818",
+     "decorator:mamook-clearing-drop": "57c2e7a4ed7b",
+     "decorator:whitegate-exit": "f2ccea4e0c9b",
+     "decorator:woods-not-hills": "de07a0cc9d06",
+     "decorator:leader-hook": "4ed6d1a3f0fc",
+     "decorator:leader-in-tunnel": "45f1dd21df92",
+     "decorator:leader-beside-wall": "2c7c14882c52",
+     "decorator:judenah-signal-tower": "672946c43378",
+     "decorator:watchtowers": "62f1ab77806f",
+     "decorator:hollow-g9-drops": "ed3e19cc6032"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+      "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+      "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "25bf118be45fa986ad9f1b141c21f44fe24fc496",
+      "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+      "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+      "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+      "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+      "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c72b8d55c6e4fe0d3f6de46c84a834bce62791ff",
+      "drawing.svg": "09cf4664c2f70e08c3ff8bd1cc23cfbc884d54ea",
+      "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+      "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+      "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+      "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+      "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -573,6 +680,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 4 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }
