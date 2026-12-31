@@ -47,3 +47,14 @@ Unsure:
 Unsure:
 - The rocks' outlines follow the foot of the steep part in the height map, and may be off by 1 or 2 px.
 - Rocks of about 9 px, just under the 10 px of the rule, are left out: (1395, 928), (1421, 1120), (882, 1056).
+
+# Run of 2026-12-31, second one, round 0 (regeneration ticket, cartographer.feedback.json changed)
+
+- Remark hollows-with-water: done. `wall-5` (M-7) and `wall-t3089e` (N-8) have no `data-pit` any more, and compose leaves them unfilled. Both lines are where they were, closed, with no floor inside. The handoff `stream-openings` now asks the decorator for the pond colour (S-03) and takes back the dry pits. This replaces what the runs of 2026-12-27 and earlier today say here about pits.
+- Remark pit-meets-wall: still holds. The hall's south wall ends on the south pond's rim at (1716, 1002) and (1740, 1002), with no floor behind.
+- Until the decorator fills them, the two ponds show as bare paper in the preview.
+- The other five hollows in the brief's table needed no change: four are drawn as pools already, and the water at (1720, 1020) lies in the tunnel mouth behind the hall's south wall, outside the drawn floor.
+- Nothing else changed. The checks name door _4t2 (the giant shell) and the same 12 drops of up to 1.7 yalms as before.
+
+Unsure:
+- A sloping rock bank runs along the north wall beside the steps in F-9, about (787, 1134) to (822, 1109). The data has a drop of about 2 yalms along it. It has no line, as on the game map; it is about 10 to 18 px wide, so W-05 could ask for a ledge there.
