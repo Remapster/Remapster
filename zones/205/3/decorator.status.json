@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -52,6 +52,20 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9c5ce826eb250ef2653e4c18e339de2bf359147f",
+    "drawing.svg": "55b18d9fc7c429ae15997c4f3f7c2c000ad5a542",
+    "edges.geojson": "e2fb802e75b79854917bbac19b66805e1a4edbb0",
+    "features.geojson": "533969321ede58ecb18ccf54cedfcead9115789f",
+    "frame.json": "264a361709f96d3e461971f9a8c451fe1e13b660",
+    "trim.json": "5a7edce9269ba3df1c7088299b3ac189ad4c99ae",
+    "walkable.geojson": "a101617e1c25035d62499c990510d856432fe7b8"
+   }
   }
  ],
  "handoff": [
@@ -119,7 +133,7 @@
     ]
    },
    "id": "no-arrows-shelf-ledges",
-   "text": "The 16 shelf ledges drawn for F001 (ledge-1 to ledge-16) have no one-way arrow, on purpose. By the cartographer's slope measurements, which I did not repeat, 14 of the shelves ease into a slope at an open end, so people get up as well as down. The two closed ones (shelf-closed-ne, shelf-closed-sw) can only be dropped off, and no known way leads up to them. ledge-17 in the tunnel at G-7 is another case: it lies across the way people walk, and has its arrow (tunnel-drop-g7).",
+   "text": "The 16 shelf ledges of F001 and F003 (ledge-1 to ledge-16) have no one-way arrow, on purpose. By the cartographer's notes, the other 14 shelves are open at an end, where the front turns into a slope or narrows towards the wall round a tunnel corner, so I take it that people get up there as well as down; neither of us tried it in the game, and I did not measure the slopes. The two closed ones (shelf-closed-ne, shelf-closed-sw) can only be dropped off, and no known way leads up to them. ledge-17 in the tunnel at G-7 is another case: it lies across the way people walk, and has its arrow (tunnel-drop-g7).",
    "for": [
     "reviewer"
    ],
