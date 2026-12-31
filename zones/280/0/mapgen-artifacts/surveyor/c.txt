@@ -1,0 +1,42 @@
+trim: out/trim.json
+Floor no picture shows: 11 places of 20 m.u.² or more, 1875.3 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+1 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 727,1071 px (box [705, 1063, 743, 1085]): 33.8 m.u.², height 1.5 to 3.7, under it nothing; the data says players reach it
+10 that nobody reaches, 1841.5 m.u.², which no share counts. Most are roofs, hilltops and ledges, but a cave, a terrace or a room is still part of the map. Look at each beside the game map; what it draws needs a trim that shows it:
+  at 1323,1229 px (box [1227, 1185, 1399, 1287]): 829 m.u.², height -7.5 to -4.5, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 891,1275 px (box [837, 1227, 939, 1323]): 433.5 m.u.², height -8 to -6.3, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1321,1309 px (box [1277, 1285, 1355, 1339]): 189.8 m.u.², height -7.6 to -6.6, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1271,1109 px (box [1225, 1091, 1309, 1127]): 128.8 m.u.², height 1.1 to 2.1, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 681,973 px (box [633, 963, 737, 981]): 82.2 m.u.², height -0.9 to -0.6, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 993,1227 px (box [975, 1211, 1009, 1245]): 66 m.u.², height -7.4 to -6.6, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1081,967 px (box [1065, 951, 1093, 985]): 36 m.u.², height 2.3 to 3.4, under it other floor at -0.8; open to the sky untrimmed
+  at 679,1197 px (box [673, 1185, 691, 1217]): 27.5 m.u.², height -6.9 to -5.4, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 635,1061 px (box [601, 1057, 671, 1065]): 26.5 m.u.², height 3.4 to 4.4, under it nothing; something is drawn over it (a cave, a room, or trees)
+  and 1 more, which are smaller still, marked as not floor or not drawn at all
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+garden | 13426.8 | 0.0 | 0.9958 | 0.0042 | 0.0000 | 0.0000 | 30418.8
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 13426.8 m.u.² (bare 0.0 left out), visible in a layer 0.9958, in no trim's target 0.0000; by bake {'main': 0.9958}; unreached floor visible in a trim 0.9380
+
+garden: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:432 yas_isl01a 27.8 [176.2, 265.8, 184.8, 270.8] floor [1.7, 3.7] surface [5.5, 6.2]
+  0:421 past31 6.5 [268.2, 176.8, 271.8, 179.2] floor [0.5, 0.6] surface [2.9, 3.6]
+  0:432 yas_isl01a 6.0 [183.2, 266.8, 185.8, 271.2] floor [1.5, 3.2] surface [4.0, 5.6]
+  0:457 past32_2 4.5 [257.8, 169.2, 262.2, 173.2] floor [0.7, 1.1] surface [3.0, 3.3]
+  0:417 _past12 1.8 [262.8, 219.2, 272.2, 220.8] floor [-0.1, -0.1] surface [1.7, 2.0]
+  0:418 _past12 1.5 [262.8, 211.8, 271.8, 212.2] floor [-0.1, -0.1] surface [2.0, 2.1]
+  0:418 _past12 1.5 [262.8, 211.2, 272.2, 212.8] floor [-0.1, -0.1] surface [1.8, 2.0]
+  0:106 mga_exit_b_h 1.2 [190.2, 247.2, 193.2, 247.2] floor [-1.0, -0.0] surface [3.1, 5.7]
+  0:417 _past12 1.2 [262.8, 219.8, 271.2, 220.2] floor [-0.1, -0.1] surface [2.0, 2.1]
+  0:419 _past12 1.0 [263.2, 203.2, 271.2, 204.2] floor [-0.1, -0.1] surface [1.6, 1.9]
+  0:457 past32_2 1.0 [257.2, 169.2, 260.8, 172.8] floor [0.7, 0.8] surface [2.9, 3.1]
+  0:419 _past12 0.8 [262.8, 204.2, 271.8, 204.2] floor [-0.1, -0.1] surface [2.1, 2.2]
+  0:106 mga_exit_b_h 0.2 [193.8, 247.8, 193.8, 247.8] floor [-0.4, -0.4] surface [3.3, 3.3]
+  0:417 _past12 0.2 [271.2, 219.2, 271.2, 219.2] floor [-0.1, -0.1] surface [1.6, 1.6]
+  0:418 _past12 0.2 [271.2, 211.2, 271.2, 211.2] floor [-0.1, -0.1] surface [2.0, 2.0]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  garden.ops[5] | box [268.1, 175.5, 272.3, 179.2] h [3.18, 3.88] | 11.8 | the flat top of the ore boulder past31, no floor
+passed (each layer and all floor at least 0.98): True
+cover run 4 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 4` brings it back); this text is in scratch/cover-history/004/cover.txt: read or grep it there rather than run cover again

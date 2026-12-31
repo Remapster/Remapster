@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "37610f7ddd39bf08159c4bf754b707bb2789f0f7",
+    "edges.geojson": "1e6afc37d4f4c82e85529605344f10f6dd82ad00",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "cce8a513d169a760e74a9addde974bb2f480b2b8",
+    "trim.json": "6ad7922cb085f6885912603f525cde9abe6eae5d",
+    "walkable.geojson": "2e6b685e40758617f08d620bd887f80d296a27cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wood",
+   "text": "Remark wood-round-the-arena: the data shows no wood, so none is drawn. Seen from above and in 3D views from both fields, the gorge and high over the whole zone, there is only snow and bare rock, no tree. Cliffs and drops stop people here, and the floorplan has them.",
+   "applies_to": {
+    "box": [
+     250,
+     215,
+     1920,
+     1645
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. There is no game map, water, landmark, stairs, exit, room or named place in the data of this map, and T-06 says that nothing is invented round an arena.",
+   "applies_to": {
+    "box": [
+     250,
+     215,
+     1920,
+     1645
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "waterline-question",
+   "text": "Open question for an editor, first asked by the cartographer: does one see water in this basin in the game? The rock is dark green below one level height, 0.0 yalm, on all cliffs and islands, as if under water, and the 3D views show it plainly. The data has no water and its bottom is at -16, so none is drawn. If an editor confirms it, the pale cliff and island lines can serve as shores; the open east side and the north tip of the north field, which is floor down to about -2 yalm, then need a decision.",
+   "applies_to": {
+    "box": [
+     250,
+     215,
+     1920,
+     1310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrows",
+   "text": "No one-way arrows. The outer drops of stops.geojson lead to the bottom at -16, which the data does not count as reached. At ledge-1 the walker finds no way back up, but the walkable floor joins the east shelf to the main floor north of the ledge, at about 1058,800. The drop at ledge-t74ce5 has a way back.",
+   "applies_to": {
+    "box": [
+     845,
+     555,
+     1300,
+     1320
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "37610f7ddd39bf08159c4bf754b707bb2789f0f7",
+    "edges.geojson": "1e6afc37d4f4c82e85529605344f10f6dd82ad00",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "cce8a513d169a760e74a9addde974bb2f480b2b8",
+    "trim.json": "6ad7922cb085f6885912603f525cde9abe6eae5d",
+    "walkable.geojson": "2e6b685e40758617f08d620bd887f80d296a27cd"
+   },
+   "outputs": {
+    "decor.svg": "5d167d5e0e9ec9a43a2d5a32764a1b85b1363920",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

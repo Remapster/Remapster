@@ -1,0 +1,56 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "garden",
+   "why": "the garden, its beach and the way to the cave in the north-east: the map has one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cliff tops, ferns and palms that lean over the garden, the beach and the cave"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:202",
+      "0:188",
+      "0:187"
+     ],
+     "why": "the big rock and two islets in the shallows: whole, nobody walks under them; the cut would leave them as hollow rings"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_mg_w9_m"
+     ],
+     "box": [
+      178,
+      184,
+      238,
+      266
+     ],
+     "h": [
+      -0.5,
+      7
+     ],
+     "why": "four shrubs in the garden and on the beach: they hide ground at floor height and the foot of the rock behind"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:119",
+      "0:204"
+     ],
+     "why": "the round hut at the east rock and the feeding trough at the north cliff, landmarks of the garden: the cut would open the hut and take the tops of the posts"
+    }
+   ]
+  }
+ ]
+}

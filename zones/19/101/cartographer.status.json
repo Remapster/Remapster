@@ -1,0 +1,196 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b1123a8a96aeaed2922e808ac59e9cb61bc5dbcb",
+    "features.geojson": "4fa4aa53d9ce9bbdb7d40fa25618cec6df637d4a",
+    "frame.json": "c2b152d379a56d518bfe394a3067bf9dbc22e776",
+    "trim.json": "d799c32cd5f1c4d70169323e383e2f37a357b0da",
+    "walkable.geojson": "b3fd3057654d1495ef78859af27359099750b918"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-arena",
+   "meant": true,
+   "text": "A single arena with no exit and no passage in the data: the rim is closed all round (T-06). That no exit reaches this floor is no mistake.",
+   "applies_to": {
+    "box": [
+     660,
+     380,
+     1390,
+     1515
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-0j1",
+   "text": "Door _0j1 stands across the walkway at 1024,637. It is drawn open: no line crosses the walkway there. The side lines of the walkway pass through the ends of the door's box, which is wider than the walkway. The floor behind it is drawn to y 384, where it ends, with a wall line across. Question for the editor: does this door ever open for players? If it never does, the map should end with a wall at y 637.",
+   "applies_to": {
+    "box": [
+     980,
+     380,
+     1068,
+     645
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-corners",
+   "text": "In the four corners between the stages the rim follows the edge of the floor people walk on, and its unseen walls, not the ragged edge of the texture up to about 45 px further out. That outer fringe sinks and frays out over the drop. It is left out on purpose, though the brief lists its pieces as floor nobody walks.",
+   "applies_to": {
+    "box": [
+     690,
+     819,
+     1357,
+     1482
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "two-grounds",
+   "text": "Stages and walkway are laid stone (floor_built); the middle and the corners are a grey crust (floor_field). The colour changes at the foot of the stage steps. No line stands there: the stages are 0.75 yalm above the middle and people walk up. At two short stage corners beside the rim, 1280,1048 and 742,1254, the step reaches 1.1 yalm over 2 yalms of length; left without a line.",
+   "applies_to": {
+    "box": [
+     666,
+     794,
+     1382,
+     1510
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs seen: the flight from the walkway (2 yalms) down to the north stage, x 998 to 1050, y 845 to 896, treads running west to east. Each stage has three low steps on its side to the middle, going round both corners: north, box 947,947 to 1101,998; south, 934,1306 to 1114,1357; west, 819,1075 to 870,1229; east, 1178,1075 to 1229,1229.",
+   "applies_to": {
+    "box": [
+     819,
+     845,
+     1229,
+     1357
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "walkway-sides",
+   "text": "The two lines beside the walkway run on over the north stage to y 876: a drop of up to 2 yalms from the walkway to the stage. They end where the flight is under half a yalm high. People can drop there and go back up by the flight in the same hall, so no red arrow (E-09).",
+   "applies_to": {
+    "box": [
+     990,
+     794,
+     1058,
+     880
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "Eight square pillars, two on each stage, each with a thin wall slanting out from it. They stand over 3 yalms high and people walk round them, so they are drawn, as bare paper inside a closed line. On the south stage a hanging wall joins the two pillars, with a gap of about 22 px (1.7 yalms) at 1004 to 1026: the gap is real.",
+   "applies_to": {
+    "box": [
+     786,
+     914,
+     1262,
+     1390
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose: the square line in the middle (no step there), the notches of 1 yalm in the back edges of the stages, the outer shell of the tower and the frames overhead.",
+   "applies_to": {
+    "box": [
+     496,
+     520,
+     1552,
+     1680
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b1123a8a96aeaed2922e808ac59e9cb61bc5dbcb",
+    "features.geojson": "4fa4aa53d9ce9bbdb7d40fa25618cec6df637d4a",
+    "frame.json": "c2b152d379a56d518bfe394a3067bf9dbc22e776",
+    "trim.json": "d799c32cd5f1c4d70169323e383e2f37a357b0da",
+    "walkable.geojson": "b3fd3057654d1495ef78859af27359099750b918"
+   },
+   "outputs": {
+    "drawing.svg": "27be920bd3da7057f22c797e84e0cb6888279a40"
+   }
+  }
+ ]
+}

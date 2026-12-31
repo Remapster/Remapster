@@ -1,0 +1,71 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the whole map: both caves, the tunnels and the round chamber lie on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave roof, and the beams and cloths over the round chamber and the door"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "nuno_*"
+     ],
+     "why": "cloths and the ropes they hang on, over the round chamber, its dais and the south cave; nobody walks on them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      183,
+      100,
+      311,
+      229
+     ],
+     "h": [
+      3.4,
+      20
+     ],
+     "why": "round chamber: tops of the rock walls and beams, hanging cloths and sacks, 3.4 yalm and more over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      290,
+      299,
+      338,
+      337
+     ],
+     "h": [
+      3.4,
+      8
+     ],
+     "why": "the gate: tops of its boulders, logs and lintel"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      292,
+      340,
+      337,
+      364
+     ],
+     "h": [
+      4.0,
+      8
+     ],
+     "why": "south cave: four hanging cloths"
+    }
+   ]
+  }
+ ]
+}

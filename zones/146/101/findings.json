@@ -1,0 +1,115 @@
+{
+ "format": "remapster-findings/2",
+ "map": "146/101",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:38Z",
+   "reviewed": {
+    "decor.svg": "dfd84fdab16c6aefccfd39050ffdc9df6148cdad",
+    "drawing.svg": "f22fc9ef736b9487a47fc2b1e44145ef3cde024a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d831383a64f8d11d57c41cecc9051e63c0498b77"
+   },
+   "coverage": {
+    "G-3": "only paper; the cliff behind the clearing is raised ground, rightly bare",
+    "H-3": "the north tip of the clearing's rim just reaches in, at the foot of the cliff; clean",
+    "G-4": "rim follows the foot of the bank, the shelf in the northwest is behind a bank of about 1.5 yalms and rightly paper; post and stone sit right",
+    "H-4": "rim at the foot of the cliff, post and round stone on their places; clean",
+    "G-5": "rim, post and palm-1 sit right, the palm's foot is on its trunk",
+    "H-5": "rim right; palm-2 stands about 10 px east of its trunk, raised",
+    "G-6": "the path's west wall follows the foot of the cliff, posts on their places",
+    "H-6": "the path's east wall follows the foot of the cliff, posts on their places",
+    "F-7": "pale shelf below the cliff, out of reach; its straight west side is the end of the floor data",
+    "G-7": "the two rocks at the path's south end narrow it as in the data; the pale shelf ends on the causeway's wall",
+    "F-8": "low sand in pale lines, the big rock closed with paper inside; clean",
+    "G-8": "ledge between shelf and sand, rocks bare, the causeway's west wall whole with its two spires",
+    "H-7": "the ground beside the causeway's north end looks open in 3D, but the data has an unseen wall at x 1035 from y 881 to 941 (and one at x 929 on the west side), so the closed line is right",
+    "I-7": "pale shelf and its ledge follow the heights; straight east side is the end of the floor data",
+    "H-8": "causeway's east wall whole with its two spires; rocks beside it bare, pale lines join the wall",
+    "I-8": "low sand between the big rocks in pale lines; the step of about 1.2 yalms without a line is a part nobody reaches, fine",
+    "F-9": "pale sand runs down to the arena rim as in the texture; rock tower's foot on its place",
+    "G-9": "pillar foot, last spire and rim join; the rim stands on the edge of the drop to the sand",
+    "F-10": "rim on the edge of the 3 yalm drop; clean",
+    "G-10": "floor pattern follows the red and grey stone of the texture",
+    "H-9": "way from causeway to arena is open between the two pillar feet; rim and pillar join",
+    "I-9": "pale line runs along the big rock down to the rim, rock tower's foot on its place",
+    "H-10": "pattern and the two rings follow the texture; clean",
+    "I-10": "rim on the edge of the drop, one pattern arm; clean",
+    "F-11": "rim on the edge of the drop, not on the stepped data line, right",
+    "G-11": "pattern follows the red stone's edges; clean",
+    "F-12": "rock tower's foot matches the cut ring in the heights; clean",
+    "G-12": "rim and the west side of the south recess on the edge of the drop; joins the winged rock",
+    "H-11": "pattern and rings follow the texture; clean",
+    "I-11": "rim on the edge of the drop; clean",
+    "H-12": "the recess is closed at the foot of the winged rock, the end of the floor; clean",
+    "I-12": "rim right; rock-tower-2 has five corners where the data has a four-pointed star, raised"
+   },
+   "summary": "The map reads at once: clearing, path, causeway and round arena are one open walk inside a closed rim, and the low ground beside the causeway steps back in pale lines. Walls, ledges and landmarks agree with the heights and the texture. Two blemishes are left, both for the decorator: one palm beside its trunk and one rock tower with the wrong outline."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-5/c2",
+   "box": [
+    1018,
+    588,
+    1066,
+    640
+   ],
+   "ids": [
+    "palm-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "palm-2 stands beside its trunk",
+   "text": "The foot of palm-2 is at about 1042,636. The trunk in the texture and height map is a ring round 1031,622, 28 px wide, so the palm stands about 10 px too far east. palm-1 has its foot on its own trunk. Right: move palm-2 about 10 px west, so that its foot lies in the ring as well; its crown then has to stay clear of pillar.clearing-4 at 1016,592, so it may stand a few px lower, its foot still inside the ring.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "I-12/c1",
+   "box": [
+    1118,
+    1476,
+    1176,
+    1537
+   ],
+   "ids": [
+    "rock-tower-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "rock-tower-2 is no four-pointed star",
+   "text": "The other five rock towers have four points, most of them with a dent between. rock-tower-2 bulges out at 1167,1486, where the edge of a neighbouring rock was followed. The height map (arena) shows the tower's own ring: points at about 1144,1482 (north), 1172,1503 (east), 1154,1534 (south) and 1121,1502 (west), with shallow dents at about 1153,1494, 1161,1512 and 1137,1515. The west point touches the arena's rim there, so it may stop short of the wall line as it does now. Right: the same kind of star as the other five.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

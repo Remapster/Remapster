@@ -1,0 +1,247 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a7ee074395664f66afd9adeb4d40624f2ec48cac",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14d5a53d278f20b6ad3c6b06bc774fe8a51e6863",
+    "trim.json": "32724bc4b3fb0d71dd6ed97c17dbdf31cd9a0d3d",
+    "walkable.geojson": "119a5b6320a79f9e5024a7c6652d0a756bcfed6e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a7ee074395664f66afd9adeb4d40624f2ec48cac",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14d5a53d278f20b6ad3c6b06bc774fe8a51e6863",
+    "trim.json": "32724bc4b3fb0d71dd6ed97c17dbdf31cd9a0d3d",
+    "walkable.geojson": "119a5b6320a79f9e5024a7c6652d0a756bcfed6e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-east-way",
+   "text": "The data's floor ends on two straight lines at x 1440 and y 592, in the middle of a grassy hollow with no wall there. The rest of the hollow, up to the second rock arch, is drawn as the way on, on context, and fades out at the arch. The data has no exit or passage here, so nothing proves where players are stopped. Editor: how far can players walk here, and where does it lead? Do not label it as an exit until that is known.",
+   "applies_to": {
+    "box": [
+     1310,
+     390,
+     1610,
+     720
+    ]
+   },
+   "meant": true,
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-exits",
+   "text": "The map has no exits in the data, so svgq reach reports the whole garden as an island. That is no mistake.",
+   "applies_to": {
+    "box": [
+     500,
+     390,
+     1610,
+     1120
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-shelves",
+   "text": "Low rock shelves, about 1 yalm high, run along the foot of the cliffs. The brief lists some of them as floor nobody walks. They are bare rock under the overhang, so the one wall line runs along their front and they have no floor. The grass behind the trough is floor.",
+   "applies_to": {
+    "box": [
+     690,
+     580,
+     1450,
+     1030
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shore",
+   "text": "The beach's shore is drawn lighter, as players wade in. Unseen walls stop them out in the water, at about y 1230 to 1260 and x 490 to 1528. They have no line, as nothing is seen there. Shallow water reaches about that far; the deep water begins beyond.",
+   "applies_to": {
+    "box": [
+     486,
+     1010,
+     1530,
+     1262
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bay-coast",
+   "text": "The coast round the bay follows the rock at the water, not the overhanging cliff tops. Nobody gets there. The sea is open at the right edge between y 1556 and 1860. The coast's last 32 px at (2016 to 2048, 1556) are my guess, as the data ends there.",
+   "applies_to": {
+    "box": [
+     90,
+     960,
+     2048,
+     1960
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "islets",
+   "text": "The big rock and four islets are closed outlines with bare paper inside. Nobody gets onto them: no water over them.",
+   "applies_to": {
+    "box": [
+     552,
+     1140,
+     1160,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "objects",
+   "text": "Things on the floor that have no walls: two palms with a shrub (905, 795), which people walk round; straw heap (1012, 760); feeding trough (1052, 756); round hut on a platform (1280, 832); shrub (756, 860); driftwood on the sand (740, 1040); fern (1530, 585). Sacks (1104, 736) and crates (1156, 744) stand on the rock shelf, behind the wall line.",
+   "applies_to": {
+    "box": [
+     720,
+     560,
+     1560,
+     1060
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-arch",
+   "text": "The way from the garden to the hollow runs under a natural rock arch. It is short and wide, so it is drawn as open floor with solid walls and not as a covered way.",
+   "applies_to": {
+    "box": [
+     1240,
+     640,
+     1390,
+     800
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "far-beach",
+   "text": "The south-east beach now has its cliffs (wall-9, wall-10) and its rock (wall-t37061) as walls, so beach-cliff-west, beach-cliff-east and beach-rock in the decor are there twice. Its shore, wall-tdc1a3, lies up to 30 px further north, and at the west end it meets wall-4 and wall-9 at (1395, 1901): the water has to follow it. The beach has no floor, as the data has none there and nobody gets there. The rock's lowest corner is moved about 11 px north on purpose, so that its outline closes inside the frame.",
+   "applies_to": {
+    "box": [
+     1370,
+     1795,
+     2048,
+     2048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a7ee074395664f66afd9adeb4d40624f2ec48cac",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14d5a53d278f20b6ad3c6b06bc774fe8a51e6863",
+    "trim.json": "32724bc4b3fb0d71dd6ed97c17dbdf31cd9a0d3d",
+    "walkable.geojson": "119a5b6320a79f9e5024a7c6652d0a756bcfed6e"
+   },
+   "outputs": {
+    "drawing.svg": "e19e1683b1dc27f1a5194e2fe8c36fa247b06033"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a7ee074395664f66afd9adeb4d40624f2ec48cac",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14d5a53d278f20b6ad3c6b06bc774fe8a51e6863",
+    "trim.json": "32724bc4b3fb0d71dd6ed97c17dbdf31cd9a0d3d",
+    "walkable.geojson": "119a5b6320a79f9e5024a7c6652d0a756bcfed6e"
+   },
+   "outputs": {
+    "drawing.svg": "69b4473b8490d3494869a8e1b22b661b09b2613f"
+   }
+  }
+ ]
+}

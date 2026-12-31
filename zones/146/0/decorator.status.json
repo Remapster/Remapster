@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e8ff8a2eeb70db58708632197fa48b0cb5f1b4b0",
+    "edges.geojson": "9c5bcee3aba3f427cbc05b8c139914f1d74550bc",
+    "features.geojson": "e376acf7a9d932823338508b3c83a80fd232b423",
+    "frame.json": "2d3688e9056489a16caedba65db02dd3368f80ed",
+    "trim.json": "929128aa932fa9eaf572de3651595f4b4f01b3f1",
+    "walkable.geojson": "62f9079ee8dd1369c47f23813c787681cf03fa14"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "monument-foot",
+   "text": "The black monument is drawn by its foot, where people are stopped. Its top flares out to nearly twice that width and would hide floor people walk on. The paper fill stops just short of the wall behind it on purpose.",
+   "applies_to": {
+    "box": [
+     560,
+     1354,
+     640,
+     1405
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "disc-is-floor",
+   "text": "The disc north of the monument has an outline and no fill on purpose: it is a low platform people walk on.",
+   "applies_to": {
+    "box": [
+     548,
+     1224,
+     644,
+     1320
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lamps-off-the-wall",
+   "text": "The 14 small circles are stone lamps, seen in 3D. Six canyon lamps stand 2 to 6 px further in than in the data, so that they do not touch the wall line: at (570,916), (581,988), (575,1071), (595,832), (645,988) and (643,1074).",
+   "applies_to": {
+    "box": [
+     560,
+     770,
+     712,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-unconfirmed",
+   "text": "Nobody has confirmed in the game that exit z420 stops everyone at x 869. If it does not, the canyon to the east has to be drawn, and the Giddeus label and arrow move with it.",
+   "applies_to": {
+    "box": [
+     860,
+     730,
+     1650,
+     890
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e8ff8a2eeb70db58708632197fa48b0cb5f1b4b0",
+    "edges.geojson": "9c5bcee3aba3f427cbc05b8c139914f1d74550bc",
+    "features.geojson": "e376acf7a9d932823338508b3c83a80fd232b423",
+    "frame.json": "2d3688e9056489a16caedba65db02dd3368f80ed",
+    "trim.json": "929128aa932fa9eaf572de3651595f4b4f01b3f1",
+    "walkable.geojson": "62f9079ee8dd1369c47f23813c787681cf03fa14"
+   },
+   "outputs": {
+    "decor.svg": "aad11bd367f55bef5ea0ca17f4ab0e47c4fc09ce",
+    "labels.json": "b7ce92ebc5ed1cbc185ee90beb84f2bc772db640"
+   }
+  }
+ ]
+}

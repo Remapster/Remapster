@@ -1,27 +1,25 @@
 # Decorator, 145/1 Giddeus, r1
 
-No remarks. Two findings this round:
+No remarks and no findings for me. I fitted the decor to the floorplan, which changed for the regeneration ticket and for F006.
 
-- **F004**, fixed: the two huts at the ways south are open at both doorways and have no fill; the floor runs through.
-- **F005**, fixed: the edge of the west pond ends inside the wall.
+This round:
 
-The regeneration ticket asks for the style guide of today.
+- **Four channels** (F006, S-03, W-12): the three in the north camps and the one under the stone bridge at G-10 are filled with the pond colour, up to the floorplan's light shores and the cave walls. The bridge stays on top. I drew no second edge.
 
-What changed in this run:
+In r0:
 
-- **One-way drops** (E-09): the red lines and small triangles are gone. Three red arrows (`rm-one-way`) cross the ledges from the high to the low side: two in the middle camp, west and south, and one in the east camp.
-- **Central pit** (W-11, W-12): the pond on it is gone; compose fills it brown. The rock beside it shows the paper colour.
-- **Ponds** (S-04): the pools in the two dead ends have their thin edge, on the side of the floor.
-- **Huts** (L-01, L-03): the five closed tower huts and the block in the south camp have paper inside, so they do not read as floor. The two huts at the ways south are open outlines.
-- **Labels** (E-05): West Sarutabaruta moved 68 px west, as its arrow starts that much west of the printed one. Balga's Dais stays.
-- The classes in the file are those of today.
+- **Central hollow, G-10** (hollows-with-water): filled with the pond colour up to the floorplan's line. It was a brown pit before.
+- **Pools in the two dead ends, E-12 and K-12**: my thin edges are gone, as the floorplan draws the edges now.
 
-Unchanged: three palms, plain floor for channels and puddles people wade. No stairs: the texture shows no lines across a climb.
+Left as it was:
+
+- The two new short ledges in the tunnels, H-8 and I-7, have no red arrow: people walk up beside them.
+- The three red arrows, the huts, the palms and both exit names. The label and decor checks report nothing. `reach` lists the five tower huts and the block in the south camp, which are closed on purpose, and as meant the two strips of floor behind the water.
 
 Unsure of:
 
-- the west pool: the game map does not colour it, the data has water there;
-- the two huts at the ways south: open, each is four short lines, which read less as a hut than the closed shape of the game map;
-- the central pit: the data flags water at its bottom, the game map and the 3D view show none;
+- whether people can wade through the four channels: nothing proves it, an editor may know;
+- the channels, the west pool and the central pond: the game map shows no water there, the data does;
+- the two huts at the ways south: open at their doorways, each is four short lines and reads less as a hut than on the game map;
 - two of the arrows cross their ledge at a slant, for want of room;
 - the palms, which the game map does not have.

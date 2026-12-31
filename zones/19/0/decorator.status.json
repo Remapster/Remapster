@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "86e38317e88f0b1dec744de4332ae07ea004aa8d",
+    "edges.geojson": "52de0a77f4c198a78f1c00819c8bac0d790608fc",
+    "features.geojson": "431418405a81d2194d985ef8ad792ef62e3fe15c",
+    "frame.json": "f7183588837403a7a20460f90193a42d09ad9459",
+    "trim.json": "61ebb3669848863efb18eb70889718e98883e96a",
+    "walkable.geojson": "5d7ef133934464d434b01ecaa9b26a118747c8d0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-game-map",
+   "text": "There is no game map for this map, so there is no printed name or landmark to follow. The exit label is the only label, and the two flights of steps are the only decor. That is meant (T-06, N-01).",
+   "applies_to": {
+    "box": [
+     860,
+     520,
+     1190,
+     1470
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-slabs",
+   "text": "Four square slabs, about 18 px wide and half a yalm high, lie on the edges of the platforms: x 967 to 984 and 1064 to 1081, y 839 to 857 and 1191 to 1209. The data counts them as reached floor and nothing stands on them in the 3D view, so they are left out.",
+   "applies_to": {
+    "box": [
+     967,
+     839,
+     1081,
+     1209
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-drop-arrows",
+   "text": "The platform ledges have no red arrow: people who jump down walk back up the steps beside them (E-09, the hall rule).",
+   "applies_to": {
+    "box": [
+     936,
+     797,
+     1112,
+     1251
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-door-open-question",
+   "text": "Door _0j0 in the south gate has no mark and no name. Nothing in the sandbox says what opens it or where it leads. If it is the way into the battle, an editor may want to say so; no rule asks for a mark now.",
+   "applies_to": {
+    "box": [
+     980,
+     1244,
+     1068,
+     1262
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "86e38317e88f0b1dec744de4332ae07ea004aa8d",
+    "edges.geojson": "52de0a77f4c198a78f1c00819c8bac0d790608fc",
+    "features.geojson": "431418405a81d2194d985ef8ad792ef62e3fe15c",
+    "frame.json": "f7183588837403a7a20460f90193a42d09ad9459",
+    "trim.json": "61ebb3669848863efb18eb70889718e98883e96a",
+    "walkable.geojson": "5d7ef133934464d434b01ecaa9b26a118747c8d0"
+   },
+   "outputs": {
+    "decor.svg": "606797eebcef9bd46d7b09ba8f037dd00fde60bb",
+    "labels.json": "3196bc29b3a3d5acdbebdd3b11290d0bd13e38f1"
+   }
+  }
+ ]
+}

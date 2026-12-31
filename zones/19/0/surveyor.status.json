@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "431418405a81d2194d985ef8ad792ef62e3fe15c",
+    "frame.json": "f7183588837403a7a20460f90193a42d09ad9459",
+    "walkable.geojson": "5d7ef133934464d434b01ecaa9b26a118747c8d0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hanging-pillars",
+   "text": "The trim removes the broken pillar tops with crossed beams (meshes _bos_mh_00 and _bos_mh_01). They hang in the air more than 3 yalm over the floor and nobody walks round them, so no pillar belongs on the floor there. There is no game map to compare with.",
+   "applies_to": {
+    "box": [
+     231,
+     210,
+     281,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-without-line",
+   "text": "The ragged edge of the ground in both chambers and along the neck between them has no wall line in the preview: the ground ends over nothing, with no wall or lower ground for the tracer to find. Settings waist_yalm 0.4, reach_yalm 6, cliff_drop_yalm 0.5 and cliff_run_yalm 4 changed nothing. Draw this rim by hand from the texture picture and walkable.geojson. The walkable edge lies several map units inside the drawn edge in places.",
+   "applies_to": {
+    "box": [
+     217,
+     199,
+     296,
+     313
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-beyond-rim",
+   "text": "The data has large flat floor at 0.75 yalm out of reach round the island, most of it with nothing drawn over it. It is no ground one sees: leave it out where the texture picture is empty.",
+   "applies_to": {
+    "box": [
+     167,
+     145,
+     345,
+     323
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "standing-walls",
+   "text": "The high ruined walls and square pillars round the island stay in the trim. Those at the two gates stand on the raised floor. The slanting walls and the rows running east and west stand off the island, over empty space: scenery, not the edge of the floor. The thin lines across the way at v 199, 313, 322 and 330 are the tops of the gate arches; the way under them is open.",
+   "applies_to": {
+    "box": [
+     100,
+     180,
+     412,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bridge-ends",
+   "text": "Two like bridges leave the island. The south one, to v 365, is reached floor, but the data has no exit at its end. The north one lies past exit z0j0 (u 256, v 199) and is out of reach: it is the way on past the exit. Both turn black towards their ends in the texture; that is their colour, not a hole.",
+   "applies_to": {
+    "box": [
+     251,
+     147,
+     261,
+     365
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "431418405a81d2194d985ef8ad792ef62e3fe15c",
+    "frame.json": "f7183588837403a7a20460f90193a42d09ad9459",
+    "walkable.geojson": "5d7ef133934464d434b01ecaa9b26a118747c8d0"
+   },
+   "outputs": {
+    "trim.json": "61ebb3669848863efb18eb70889718e98883e96a"
+   }
+  }
+ ]
+}

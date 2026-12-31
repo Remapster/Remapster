@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fd5cc5abc9fbebe4d22ef8d26daca7ecc82e7175",
+    "edges.geojson": "3e0c5aa96d27900bfd61946aad43593b786bff99",
+    "features.geojson": "8b249dedb74f83878075625f4bd212095f055e52",
+    "frame.json": "f36e1e2e46f7c4d56e89b3e380da67fd6624b7bd",
+    "trim.json": "dafbc236397178053df1c298202184b02485ac15",
+    "walkable.geojson": "f545c21f7d905f078e53e97138ffcbfc3dbb59c8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor-on-purpose",
+   "text": "decor.svg has no shapes on purpose. The map has no game map, no water, no stairs (the slopes have no lines across them in the texture) and no landmark. Nothing is invented (T-06).",
+   "applies_to": {
+    "box": [
+     552,
+     408,
+     1362,
+     1514
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ice-plants-left-out",
+   "text": "Small clumps of pale blue ice plants stand at the foot of the tunnel walls, for example near (1066,1002), (1128,1130), (1063,1182), (1128,1288), (1097,1472) and (1221,1502). They are thin stalks with buds, not crystals, and nobody finds their way by them, so no crystal stencil stands there (L-06, L-09).",
+   "applies_to": {
+    "box": [
+     1050,
+     990,
+     1240,
+     1510
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-label-off-grid-line",
+   "text": "The exit label and its arrow lie 14 px north of the middle of zone line z060 (anchor y 1450 in place of 1464). At 1464 the grid line y=1472 runs through the two-line name and touches the arrowhead (N-05, E-05). The arrow still starts within the width of the way.",
+   "applies_to": {
+    "box": [
+     1362,
+     1420,
+     1800,
+     1475
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-name-for-cave-and-crevasse",
+   "text": "The cave and the crevasse have no label: no file here names them (N-01).",
+   "applies_to": {
+    "box": [
+     552,
+     408,
+     1024,
+     710
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fd5cc5abc9fbebe4d22ef8d26daca7ecc82e7175",
+    "edges.geojson": "3e0c5aa96d27900bfd61946aad43593b786bff99",
+    "features.geojson": "8b249dedb74f83878075625f4bd212095f055e52",
+    "frame.json": "f36e1e2e46f7c4d56e89b3e380da67fd6624b7bd",
+    "trim.json": "dafbc236397178053df1c298202184b02485ac15",
+    "walkable.geojson": "f545c21f7d905f078e53e97138ffcbfc3dbb59c8"
+   },
+   "outputs": {
+    "decor.svg": "2814ea70329ebf1c1a0ca8227119720cd2d31318",
+    "labels.json": "89057915113e9e57e6472508fe87e2d71973a12d"
+   }
+  }
+ ]
+}

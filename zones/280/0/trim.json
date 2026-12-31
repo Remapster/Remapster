@@ -1,0 +1,154 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "garden",
+   "why": "the whole garden, its floor all on one level",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_ke_*"
+     ],
+     "why": "trees, palms, ferns, bushes, flowers and vines: their crowns hide the ground, none is floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_mg_yasi_m",
+      "_mg_w9_m"
+     ],
+     "why": "palms and round shrubs, as above"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_past21_*",
+      "_past22_*",
+      "_past23_*",
+      "_past_hana*"
+     ],
+     "why": "the grove's trees, all growth stages at once, and the flower beds' plants: their crowns hide the lawn"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "mg_door_a"
+     ],
+     "why": "the closed state of the rock at F-8, door _7sj; the open state mga_exit_b_h stands in the same place and shows the way through it. A gate that opens is drawn open (E-01)"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "m_ad02*",
+      "lamp",
+      "my_hako01",
+      "my_taru01"
+     ],
+     "why": "parasol, table, stool, lamp, crate and barrel on the beach at H-8: furniture (F-05) over the sand"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268.1,
+      175.5,
+      272.3,
+      179.2
+     ],
+     "h": [
+      3.18,
+      3.88
+     ],
+     "why": "the flat top of the ore boulder past31, no floor"
+    }
+   ]
+  },
+  {
+   "name": "passage",
+   "why": "the way through the rock at F-8, from the beach west to the cove, which the rock beside it overhangs",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      134,
+      240,
+      206,
+      257
+     ],
+     "h": [
+      -2,
+      0.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_ke_*"
+     ],
+     "why": "trees, palms, ferns, bushes, flowers and vines: their crowns hide the ground, none is floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_mg_yasi_m",
+      "_mg_w9_m"
+     ],
+     "why": "palms and round shrubs, as above"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_past21_*",
+      "_past22_*",
+      "_past23_*",
+      "_past_hana*"
+     ],
+     "why": "the grove's trees, all growth stages at once, and the flower beds' plants: their crowns hide the lawn"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "mg_door_a"
+     ],
+     "why": "the closed state of the rock at F-8, door _7sj; the open state mga_exit_b_h stands in the same place and shows the way through it. A gate that opens is drawn open (E-01)"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "m_ad02*",
+      "lamp",
+      "my_hako01",
+      "my_taru01"
+     ],
+     "why": "parasol, table, stool, lamp, crate and barrel on the beach at H-8: furniture (F-05) over the sand"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268.1,
+      175.5,
+      272.3,
+      179.2
+     ],
+     "h": [
+      3.18,
+      3.88
+     ],
+     "why": "the flat top of the ore boulder past31, no floor"
+    },
+    {
+     "op": "cut",
+     "h": 1.5,
+     "why": "the rock that leans over the way through"
+    }
+   ]
+  }
+ ]
+}

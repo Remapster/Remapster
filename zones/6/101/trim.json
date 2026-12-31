@@ -1,0 +1,21 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the whole cave: the frozen lake, the shelf and alcoves round it, and the tunnels to the north and south",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the cave roof and the upper rock over the floor; 2 and not 3 because the rock overhangs the narrow way round the pillar at I-11"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.996; all floor 0.996); marked not floor, in none of these shares: 2738.3 m.u.² of reached floor: arena.ops[2] 2325.7 (round chamber: tops of the rock walls and beams, hanging cloths and sacks, 3.4 yalm and more over the floor); arena.ops[3] 339.6 (the gate: tops of its boulders, logs and lintel); arena.ops[4] 73 (south cave: four hanging cloths); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "015b89c00bdef6633458ccd2ac69d02b3b36ae21",
+    "frame.json": "b1ea6ec741c20f5657c7bb11cb29c203678959dc",
+    "walkable.geojson": "c9edbca90f6c41da39fb5864614ee802c270a439"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-without-lines",
+   "text": "The wall preview has only 9 lines: a few pillars, the gate, and short pieces of the cave wall. Most of the rim has none, and no tracing setting for natural lines changed that. The floor data runs up the foot of the rock, 1 to 2 yalm high, to the edge of the drawn ground. Draw the rim by hand along the edge of the texture picture and walkable.floor-L0.png, without the thin spikes there: they are beam ends in the rock.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "open-archways",
+   "text": "Round chamber: the eight white holes are rock pillars. Between them stand no walls: a ring of rock lies on top of them, its underside 4.9 yalm over the floor or higher where probed, and the floor runs on under it to the outer wall. The 3D pictures look through the gaps of all four close pairs, north, east, south and west. The red faces of walkable.floor-L0.png and the brief's barriers here come from that ring, the logs and the pillars. Draw the pillars as closed outlines, and no line between them.",
+   "applies_to": {
+    "box": [
+     183,
+     100,
+     311,
+     229
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "leaning-logs",
+   "text": "Between the pillars lean logs, two or more in a gap, about 1 yalm thick. They are cut off at 3 yalm and leave small spots in the height picture. The floor data lets people pass between them; whether the game does is not known from here.",
+   "applies_to": {
+    "box": [
+     183,
+     100,
+     311,
+     229
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "raised-floor-nw",
+   "text": "The north-west part of the round chamber and the tunnel behind it lie 0.7 yalm higher. The edge is a steep rock step from the pillar at (205, 152) to the one at (232, 124), bowed to the south-east. The brief calls this ground out of reach. By the heights the step flattens at its north end, from (240, 130) to (242, 128): 0.5 yalm down over about 0.8 yalm, roughly 30 degrees, so people may get up there. Draw it as floor. Whether its lines are full or pale (F-03) is open.",
+   "applies_to": {
+    "box": [
+     129,
+     97,
+     245,
+     162
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-tunnel-end",
+   "text": "The west tunnel slopes down from 1.1 to -2.4 yalm and ends in the dark at a closed rock wall. The data has no exit there.",
+   "applies_to": {
+    "box": [
+     129,
+     97,
+     190,
+     134
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-end-south-cave",
+   "text": "The way east out of the south cave stops at a straight edge at x 382, where the ground of the data ends; behind it is nothing, also in the geometry of the whole zone. The data has no exit there. The battlefield page wants no opening in the rim without an exit, and the exits page a wall line where the ground ends without one.",
+   "applies_to": {
+    "box": [
+     355,
+     348,
+     383,
+     389
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gate",
+   "text": "The gate _4j3 is a pair of wooden doors between boulders that are tied with rope, with logs and a lintel above. It stands cut off at 3 yalm. Draw it as an opening about 6 yalm wide. The dark patches on both sides of it are the boulders: no floor.",
+   "applies_to": {
+    "box": [
+     290,
+     299,
+     338,
+     337
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map to compare with. Removed: the cave roof, the ring of rock on the pillars, beams, the lintel and boulder tops of the gate, and all hanging cloths with their ropes. Nobody walks on them. All of level 1 in the brief (P8 to P596) is such tops and cloths: draw no floor-L1 from it.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "015b89c00bdef6633458ccd2ac69d02b3b36ae21",
+    "frame.json": "b1ea6ec741c20f5657c7bb11cb29c203678959dc",
+    "walkable.geojson": "c9edbca90f6c41da39fb5864614ee802c270a439"
+   },
+   "outputs": {
+    "trim.json": "21d7fd6b1e9373fde565a849bbaee0c8a1529820"
+   }
+  }
+ ]
+}

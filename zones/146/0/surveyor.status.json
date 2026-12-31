@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (ground 0.998; all floor 0.997); marked not floor, in none of these shares: 6149.8 m.u.² of reached floor: ground.ops[4] 722.8 (top of the black stone monument: an ornament 10 yalms over the arena with sheer, overhanging sides, nobody gets onto it); ground.ops[5] 6126.8 (cliff ledges and clifftops round the canyon: the floor people walk on ends at 126.2, and the narrow gaps up to each ledge are rock faces of 69 degrees and more; nobody gets there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e376acf7a9d932823338508b3c83a80fd232b423",
+    "frame.json": "2d3688e9056489a16caedba65db02dd3368f80ed",
+    "walkable.geojson": "62f9079ee8dd1369c47f23813c787681cf03fa14"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "monument",
+   "text": "The black arc is the foot of a solid black stone monument, cut at 126.2 yalm. Above that it flares out, up to 10 yalms over the ground, and hid the floor round its foot. It is a landmark and no building: nobody gets inside or on top. The ground that shows inside the arc is the inside of the stone, not floor people reach. The piece P5/P26 of level 1 is its top (px 538,1326 to 655,1448), so it is no bridge and needs no floor-L1 bar.",
+   "applies_to": {
+    "box": [
+     134,
+     331,
+     165,
+     360
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "black-disc",
+   "text": "The black disc north of the monument is a low round stone platform in the ground, 123.7 to 124.1 yalm: floor people walk on.",
+   "applies_to": {
+    "box": [
+     137,
+     306,
+     161,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "palms",
+   "text": "The two rings are the trunks of two big palms. Their crowns are cut away, as they hid the floor under them.",
+   "applies_to": {
+    "box": [
+     121,
+     282,
+     180,
+     308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ledges",
+   "text": "The strips beside the canyon in walkable.floor-L0 (h 127.5 to 131.4) are ledges in the cliff, and the large pieces round the arena (h 134 and more) are clifftops. The narrow gaps measured below the ledges are rock faces of 69 degrees and more. The trim marks both as not floor (style guide F-05), though the data calls them reached. The other small level 1 pieces are tops of lamps, cacti and rocks.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-lines",
+   "text": "The wall lines are incomplete here. The natural tracer gives no line on this map whatever the settings, so all lines are of the class built, although everything is natural rock. Missing: most of the arena's rim, the outside of the bend at E-6 and of the bend at L-6. Follow the foot of the cliffs in the texture and height maps. Lines along the straight outer edges of the ground, on the clifftops and on the loose rocks to the south are no walls of the map.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "loose-rocks",
+   "text": "The separate rocks west, south and east of the arena are a distant backdrop seen over the cliffs, with no floor on them. They are left in the picture and need no drawing.",
+   "applies_to": {
+    "box": [
+     74,
+     294,
+     228,
+     445
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "free-rock",
+   "text": "A pointed rock stands on the arena floor east of the monument, with ground on its east side too. It has no wall line.",
+   "applies_to": {
+    "box": [
+     163,
+     332,
+     178,
+     347
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-in-canyon",
+   "text": "Exit z420 to Giddeus lies at px (869, 804), across the middle of the canyon and not at its end. The floor runs on east of it to L-4, where the data ends with open ground. If the exit stops everyone there, all the canyon east of it is only the way past an exit (E-02) and should not be drawn whole. The trim shows all of it, so either drawing is possible. No one has confirmed in the game which holds.",
+   "applies_to": {
+    "box": [
+     205,
+     141,
+     412,
+     240
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e376acf7a9d932823338508b3c83a80fd232b423",
+    "frame.json": "2d3688e9056489a16caedba65db02dd3368f80ed",
+    "walkable.geojson": "62f9079ee8dd1369c47f23813c787681cf03fa14"
+   },
+   "outputs": {
+    "trim.json": "929128aa932fa9eaf572de3651595f4b4f01b3f1"
+   }
+  }
+ ]
+}

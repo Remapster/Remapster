@@ -1,44 +1,37 @@
 import json
 D,R="decorator","reviewer"
-H=json.load(open('out/handoff.json'))
-H=[h for h in H if h['id']!='tunnels-paper']
-B={h['id']:h for h in H}
-def new(i,f,t,b,**k): H.append({"id":i,"for":f,"text":t,"applies_to":{"box":b},**k})
-new("tunnels-open",[D,R],"The ways between the north and south canyons run through rock, but the game map draws them as openly as the canyon. So by E-08 they are no covered ways: they have natural floor and solid walls now. In the last run they had the colour of the land and thin sides.",[736,864,1250,1186])
-new("drop-holes",[D,R],"Three small holes, (992,928), (864,992) and (1120,1056), one in each round chamber, by the markers drop_d, drop_e and drop_f. People fall through them to 145/15. The walked floor has a gap of 3.7 yalm there; the 3D view of 145/15 shows a shaft reaching up at each, and the ground below. Grass hides them in the ground picture, and the game map does not draw them. They are drawn at their true size. No red arrow (W-11).",[838,908,1144,1088])
-B['central-pit'].update(text="North-east part (wall-10): a pit about 3 yalm deep, marked data-pit, so compose fills it brown; draw no water in it. South-west part: a rock about 8 yalm high, no floor. Unsure: the data flags the bottom of the pit as water. The game map shows plain ground and the 3D view no water surface, but that view shows none in the pool at (1451,1562) either. If it is water, take off the mark and give it to the decorator as a pond.")
-B['den-pools'].update({"for":[D,R],"text":"Pool in the dead end. The floor is cut out and has no edge line now: pond edges inside the floor are the decorator's (S-04). Without water drawn here a pale gap stays. The game map colours only the east pool, at (1451,1562); this one has the same shape, depth and water flag."})
-B['den-pool-east'].update({"for":[D,R],"text":"The pool the game map colours green. The floor is cut out and has no edge line now: the water and its edge are the decorator's (S-04)."})
-B['middle-passage']['text']+=" Its sides are set to solid (data-covered no), as at the other two passages and on the game map."
-for n,b in (("a",[882,1347,902,1367]),("b",[1227,1245,1249,1267]),("c",[1286,1431,1308,1453]),("d",[1380,1430,1402,1452]),("e",[852,1445,872,1465]),("f",[1066,1752,1080,1766])):
-    new("closed-"+n,[R],"Closed on purpose, nobody gets in: see huts.",b,meant=True)
+H=json.load(open('out/handoff.json')); B={h['id']:h for h in H}
+B['central-pit'].update(id="central-pond",text="Pond, no pit (hollows-with-water, W-12): wall-10 is its closed edge, now without a mark, and there is no floor inside. Decorator: fill it with the pond colour, rm-f-pond (S-03); wall-10 is its edge, so it needs no second one. This takes back what older handoffs (central-pit) say about a dry pit and about drawing no water here. South-west of it, inside wall-t2baf1, stands a rock about 8 yalm high: no floor and no water.")
+B['den-pools'].update(text="Pond in the dead end, deep water by the floor data, 2.4 yalm under the floor (W-12). Its edge towards the floor is back, as wall-22; the cave wall closes it on the east side. Decorator: fill it with rm-f-pond (S-03) up to these lines and leave out a thin edge of your own, or there are two. This takes back the older note that the edge is yours. The game map shows no water here.")
+B['den-pool-east'].update(text="The pond the game map colours green, 2.3 yalm under the floor. As at den-pools: its edge towards the floor is wall-23, the cave wall closes the rest. Fill it with rm-f-pond, no second edge.")
+B['plain-channels'].update({"for":[D,R,"editor"],"text":"The dark channels in the three north camps, near (816,575), (816,830) and (1008,830), and the small puddles in the camps are plain floor, as on the game map. Unsure: the brief's table of hollows lists deep water at spots in the two west channels, such as (817,540) and (820,809), and the floor data leaves the channels out. Older handoffs say people wade them; nothing here proves it. For the editor: can people cross them, and should they show as water?"})
+B['bridge'].update({"for":[D,R,"editor"],"text":"A stone bridge the game map does not draw. Its ramps are open: south at the west end, north at the east end. The two thin lines are the sides of the sunken channel. Unsure: the floor data has deep water at its bottom, near (849,1261) and (849,1291), and no floor there; older handoffs say people can wade it, which nothing here proves. It is drawn as floor, as before. For the editor: should it show as water?"})
+def new(i,t,b): H.append({"id":i,"for":[D,R],"text":t,"applies_to":{"box":b}})
+new("tunnel-ledge-east","ledge-5 is a short ledge on purpose (tunnel-hollow-ledges), about 2.3 yalm high: the north-east side is high, the sunk hollow south-west of it low. Both ends are free and it is no stray: people walk up beside its south-east end, by (1114,930). Do not join it to the wall.",[1090,911,1122,933])
+new("tunnel-ledge-west","ledge-6, the same as tunnel-ledge-east: the south-east side is high, the hollow north-west of it low. People walk up beside its north-east end, by (985,985). Both ends are free on purpose.",[962,976,995,1008])
 json.dump(H,open('out/handoff.json','w'),indent=1)
 open('out/report.md','w').write("""# Giddeus, map 145/1, round r0
 
-A regeneration run: the drawing brought to the style guide of today. There were no remarks and no open findings for me. The outline of the canyons and camps is that of the last run.
+A regeneration run for two new remarks. There were no open findings. All else is as in the last run, but for the edges of two ponds.
 
-## What I changed
+## The remarks
 
-- Tunnels: natural floor and solid walls, in place of the colour of the land and thin sides. The game map shows them openly, so they are no covered ways (E-08). The three passages to 145/15 follow them, all with solid sides that fade out.
-- Three holes added, at (992,928), (864,992) and (1120,1056): people drop through them to 145/15 (W-11). The last run had missed them.
-- The pit in the central camp, at (930,1312), is one closed line with the pit mark (W-12). It was an opening with a thin water edge. The rock beside it keeps its own line.
-- The edge lines of the two pools in the dead ends are gone: they are the decorator's now (S-04).
-- The styles in the file are those of today's tokens.
+- **tunnel-hollow-ledges**: done. Two short ledges along the step in the height map: ledge-5 in the east tunnel, (1096,917) to (1109,928), and ledge-6 in the west tunnel, (967,1003) to (981,992). The ways beside them stay open. ledge-5 starts 1 px inside the place the remark names, as compose left its end blunt so near the wall.
+- **hollows-with-water**: done. The pit mark is off wall-10, so nothing fills it brown. The line is unchanged and has no floor inside. The handoff gives it to the decorator as a pond and takes back the older note about a dry pit.
 
-## Left as it was, on purpose
+## Changed without a remark
 
-- Both exits, the two ledges, the five huts, the block in the south camp, the stone bridge and its channel.
-- The edge of the narrow shelf at the foot of most cliffs, about 3 yalm high: the wall stands for both.
-- Channels in the north camps and small puddles: plain floor, as on the game map.
-- Labels: they are the decorator's.
+- The two ponds in the dead ends, at (682,1496) and (1450,1560), have their edge towards the floor again, as a wall line (wall-22, wall-23). The brief lists both as hollows with water, and W-12 now gives that edge to the cartographer. The last run had left it to the decorator by S-04. The decorator must leave out its own thin edge there.
 
 ## Unsure
 
-- Whether the central pit is dry. The data flags its bottom as water; the game map and the 3D view show none, but the 3D view shows none in the known pool at (1451,1562) either.
-- Whether the pool at (683,1498) should show water. The game map has none there, but its shape, depth and flag are those of the known pool.
-- The holes are 6 px wide, their true size, and small at normal zoom.
+- The channel under the stone bridge and the west channels of the north camps are plain floor, as before and as on the game map. The brief now lists deep water in them, and the floor data has no floor there. Older notes say people wade them; I found no proof. I left them, as a change would cut the camps in two on the map. A question for the editor is in the handoff.
+- The hollow at (810,1624) is also in the brief's table. It lies in the dead end past exit z412, which is left out on purpose.
 
 ## Checks
 
-CHECKS
+- lint: 4 loose ends, all of them the free ends of the two new ledges, as the remark asks.
+- reach: both exits and all three passages are reached. The only islands are the five huts and the block, closed on purpose.
+- doors: nothing shut.
+- drops: 27 beside walked floor without a line, the tallest 1.9 yalm and none over 3 yalm long. I looked at the two groups with most of them, near (1035,1250) and (1215,1395): they are the round feet of huts. I did not look at each of the rest. 10 more have a line just off.
 """)
