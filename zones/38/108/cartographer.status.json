@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "29871387d25f218a0926c87d16822097372d1c43",
+    "features.geojson": "9353aa8d3eefadfbfba5eeb59903bbebf55d1609",
+    "frame.json": "8868df1ba3d5c3a964185912c70c4a827be7f399",
+    "trim.json": "9d1f95683badd50514c1b0b3b7e2320306ec61cf",
+    "walkable.geojson": "fbbdd91bd19fbbaa8a81ad56ceb0109eb896f4df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The rim is closed all round on purpose: the data has no exit, passage or way off this island, and the 3D view shows open air on every side. What svgq.py reach calls an island is the whole map.",
+   "applies_to": {
+    "box": [
+     400,
+     470,
+     1650,
+     1584
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-outside-unseen-wall",
+   "text": "The rim line follows the visible edge of the ground, with its ragged fringe evened out. The unseen walls of stops.geojson and both barriers (H-5, E-8) run just inside that edge, about 1.5 to 4 yalms. They have no line of their own: a second line that close beside the rim would read as a ledge. walkable.geojson runs past the ground in square steps; the floor does not follow it.",
+   "applies_to": {
+    "box": [
+     400,
+     470,
+     1650,
+     1584
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "32 ruined stone pillars, each about 8 px square, stand on the floor. They are single posts people walk round (W-08), so they have no wall line and the floor runs on under them. They are the only things on the floor to find one's way by, so small landmarks may help. Read from the height map, middles in px: (696,768) (792,768) (888,768) (1176,768) (1272,768) (1368,768); (696,864) (792,864) (1272,864) (1368,864); (696,992) (1368,992); (696,1088) (792,1088) (888,1088) (1176,1088) (1272,1088) (1368,1088); (696,1184) (792,1184) (888,1184) (984,1184) (1080,1184) (1176,1184) (1272,1184) (1368,1184); (984,1280) (1080,1280); (984,1376) (1080,1376); (984,1472) (1080,1472).",
+   "applies_to": {
+    "box": [
+     688,
+     760,
+     1376,
+     1480
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "beams",
+   "text": "Broken beams lie across many pillars, 7 and 12 yalms up, and reach past the rim in places. Nobody gets onto them, so they are not drawn as bridges. All 26 traced lines are left out: they run round flat shadow pictures at the pillars' feet.",
+   "applies_to": {
+    "box": [
+     400,
+     470,
+     1650,
+     1584
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tower-north",
+   "text": "A great round tower with tall ruined piers beside it stands in the open air north of the island, its near side at about y 280, x 1024 (estimated from a 3D view straight down). Nothing joins it to the island. It is the strongest thing to take one's bearings by, if surroundings are wanted.",
+   "applies_to": {
+    "box": [
+     840,
+     120,
+     1210,
+     290
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "other-islands",
+   "text": "The ground in the texture map south and east of the rim is other islands 20 to 40 yalms below, with no floor on this map. They are left out; the blue patches lie on them and are no water of this map.",
+   "applies_to": {
+    "box": [
+     520,
+     950,
+     1680,
+     1610
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "29871387d25f218a0926c87d16822097372d1c43",
+    "features.geojson": "9353aa8d3eefadfbfba5eeb59903bbebf55d1609",
+    "frame.json": "8868df1ba3d5c3a964185912c70c4a827be7f399",
+    "trim.json": "9d1f95683badd50514c1b0b3b7e2320306ec61cf",
+    "walkable.geojson": "fbbdd91bd19fbbaa8a81ad56ceb0109eb896f4df"
+   },
+   "outputs": {
+    "drawing.svg": "c77556a6031a2d3575e8969662ca487cf6571cc5"
+   }
+  }
+ ]
+}
