@@ -98,6 +98,7 @@ What to look for:
 - a way or dead end without a reason; a part nobody can reach whose lines are not paler (F-03)
 - an exit without a name, or without an arrow or leader of its own; exits to one zone close together share one name (E-05), and an Assault way has no arrow (N-01)
 - a ledge or cliff people can only drop down without its red arrow (E-09); a hole or pit has none, but for a round drop with ledges inside (W-11). The drops of `stops.geojson` are the places to look at first.
+- a door people can pass from one side only, as the feedback names it, without its red bar and arrow (E-09), or with a bar that lies in the gap, on the side people get to, or short of the side walls. The bar is as wide as the wall on the side people come from, so its width differs from door to door. A drop has no bar.
 - an opening where `stops.geojson` has an unseen wall across the way. A line of it that the map leaves out is no finding by itself.
 - a tunnel that looks like an open way, unless the game map shows it openly (E-08), or an open way that looks like a tunnel
 - a landmark nobody can recognise, or of another kind than on the game map, such as a bush drawn as a mountain
