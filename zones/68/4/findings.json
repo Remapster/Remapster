@@ -42,6 +42,29 @@
     "I-9": "walls and exit unchanged and right; the floor still has one tone all the way down (new finding for compose). The drop listed at (1179, 1114) lies past the exit, and the one at (1118, 1143) is ceiling rock and roots"
    },
    "summary": "The cave is right and easy to read. The five pillars and the mound's upper bank are now drawn, in the right places, and all ways stay open. What is left is for compose: the floor keeps one tone on the long ways down, though the tone heights are set."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T07:10Z",
+   "reviewed": {
+    "decor.svg": "09a7c3771c6e0c38865f3aae855e038a96f40e9d",
+    "drawing.svg": "543903c56151bb74d74f6d07a19acd894158fb05",
+    "labels.json": "3be07b03fe1120106cb9831d487bbe3b28f518bd",
+    "map.svg": "e905954ddb421813fe9052b7257f7d2ecd62fcd4"
+   },
+   "coverage": {
+    "H-7": "the way to map 5 is open and fades; the red arrow points north in its middle, clear of both sides",
+    "G-8": "small chamber and west way closed and joined, the way out to Wajaom Woodlands is open and fades",
+    "H-8": "big chamber, pillars and the mound's two banks join their walls, and the open ends taper; the faint edge at about y 973 in the north way is the first step of the height tone (H-02), no fault",
+    "I-8": "east side of the big chamber and the start of the south-east tunnel are closed and joined, the pillar is clear of the wall",
+    "H-9": "south end of the big chamber is closed, its pillar stands free; nothing to raise",
+    "I-9": "the tunnel bends down to the exit, gets darker with the height and fades open; the exit arrow starts past its end"
+   },
+   "remarks": {
+    "decorator:way-down-arrow": "followed: rm-one-way at K 0.3 at (1056, 942), pointing north, tail at about y 947 and tip at about y 932, in the middle of the way; the red touches no wall and no ledge is drawn"
+   },
+   "summary": "The cave is right and easy to read, and all three ways out are open. The red one-way arrow on the way north to map 5 stands as the editors' feedback asks. The floor now gets darker on the long ways down, so the old finding on the tone is settled."
   }
  ],
  "findings": [
@@ -209,7 +232,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "One tone on the long ways down, though the tone heights are set",
@@ -221,6 +244,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "map.svg now has lower tone shapes (tone.L0.b-1 and b-2) beside tone.L0.b0. The colour goes from #eac883 at (1120, 1075) to #e3c27e at (1104, 1140) and #e2c07d at (1132, 1130), and the north way is #e3c27e from about y 973 on. The steps are faint but there."
     }
    ]
   }
