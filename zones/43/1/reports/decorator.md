@@ -1,8 +1,14 @@
-# Decorator, map 43/1, round r0 of the regeneration run
+# Decorator, map 43/1, rounds r0 and r1 of the regeneration run
 
-No feedback and no findings for the decorator.
+No feedback and no findings for the decorator in either round.
 
-## This round
+## Round r1
+- The cartographer drew four rock bulges at the valley rims, a closed hump at (851,1206) and two ledges by the west plank bridge.
+- The new rim at (1101,1302) ran into a tree. That tree and two beside it, tree-4 to tree-6, moved by 12 to 33 px, so that all are clear of the walls and stand loosely.
+- The rock at (907,1275) has a new rim close by and stays: it is clear of the line and on its hump.
+- The river still lies on the drawing's lines. The way down to the west plank bridge is walked both ways (bridge-way-down), so it has no red arrow.
+
+## Round r0
 - The floorplan changed in two places: a ledge line at the east mouth of the hut tunnel (tunnel-mouth-ledge-j8), and the tunnels behind the two southern palisades are gone (behind-palisades-out). No decor lay there, so no shape was changed or added.
 - The empty group "closed-tunnels" is out of `decor.svg`, as the drawing no longer has it.
 - Every point of the river still lies on a point of the drawing's lines.

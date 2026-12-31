@@ -69,6 +69,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "86b28fcf5e6066ea4139e9eb81fd6bb505fac087",
+    "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+    "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+    "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+    "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+    "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -155,13 +173,13 @@
     ]
    },
    "id": "rocks-drawn",
-   "text": "The game map draws rings at (907,1275) and (1267,1211): rocks here. The third rock, at (1155,960), is only in the data, the same kind of hump. The ring at (850,1206) keeps the cartographer's hillock arch.",
+   "text": "The game map draws rings at (907,1275) and (1267,1211): rocks here. The third rock, at (1155,960), is only in the data, the same kind of hump. The ring at (850,1206) is the cartographer's closed outline (wall-20), so it has no rock.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -231,6 +249,23 @@
    },
    "outputs": {
     "decor.svg": "0950b7da0b5b1d36ec1169989256836aa9900515",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "86b28fcf5e6066ea4139e9eb81fd6bb505fac087",
+    "edges.geojson": "2b26aa3da851c9f713063af6da79be2e4dc40e23",
+    "features.geojson": "9da4bed94913a60525abf12a795b60c856dea4a2",
+    "frame.json": "9a53cfeadc40c4aae20ecca0db1df6f698c1618a",
+    "trim.json": "23aa10fabb04cc7cbf154c9e932fd3da5d6d50bf",
+    "walkable.geojson": "14f16f28440ce2a19161364deb736033986bf605"
+   },
+   "outputs": {
+    "decor.svg": "330e694718f8c8cdf9118dbeb0c1a4af832b51c3",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
