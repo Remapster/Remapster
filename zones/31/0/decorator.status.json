@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c2525317e39bb1a76c1a4c8ac1e37051cf3919a2",
+    "edges.geojson": "d49ce03b25d7af0ddc330f5eaff746bc62eb44b5",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "aa83af08c3c0d6e427f7392c2e46ff4f5a3fdf4d",
+    "trim.json": "eca8327dd2b12d9d0cf96acbcc848556d0fb15c9",
+    "walkable.geojson": "bfdc783c6a7c40ec2f23c3f2dd900d87281d7a24"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "rocks-from-3d",
-   "text": "The two rocks are in the game's 3D shapes, not invented. The leaning boulder is filled inside the cartographer's outline of its foot; its overhang to the south is left out, as people walk under it. The rock at (942, 1064) is about 2.5 yalms high and a stencil. The smaller, lower rocks are left out.",
+   "text": "The two rocks are in the game's 3D shapes, not invented. The leaning boulder has bare paper (F-05) inside the cartographer's outline of its foot; its overhang to the south is left out, as people walk under it. The rock at (942, 1064) is about 2.5 yalms high and a stencil. The smaller, lower rocks are left out.",
    "applies_to": {
     "box": [
      800,
@@ -111,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "3c9e4623d3c4e85a052004b37d72ab6ab26b503a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c2525317e39bb1a76c1a4c8ac1e37051cf3919a2",
+    "edges.geojson": "d49ce03b25d7af0ddc330f5eaff746bc62eb44b5",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "aa83af08c3c0d6e427f7392c2e46ff4f5a3fdf4d",
+    "trim.json": "eca8327dd2b12d9d0cf96acbcc848556d0fb15c9",
+    "walkable.geojson": "bfdc783c6a7c40ec2f23c3f2dd900d87281d7a24"
+   },
+   "outputs": {
+    "decor.svg": "4cf01ba98374ced5356541aad80bfeec483fccf8",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
