@@ -1,0 +1,237 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "aa154249b7d9473ce6b50f1da711b7783ff17448",
+    "features.geojson": "7c9ddd9db2df49f94926cd3d92fe8b7ecfd472db",
+    "frame.json": "531dbcaafae906ee01afaf83109abdf7e4e27d04",
+    "trim.json": "ca060c21239d9f31e2c6b375dbbf727ed8b7d5b5",
+    "walkable.geojson": "3cc62ffcd34c514c43e0feecc5bf2d512ffaf9df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The data has no exit and no passage on this map. All eight chambers and nine corridors are one connected floor, closed all round. That svgq.py reach calls it an island is no mistake.",
+   "applies_to": {
+    "box": [
+     380,
+     390,
+     1660,
+     1660
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stubs-left-out",
+   "text": "The blind stubs of floor behind the chamber walls, the half pillars along the walls, the panels up to 1 yalm deep and the jogs at the corridor ends are left out on purpose; the walls run straight past them. The traced lines still show them. All eight chambers have the same outline but for their doorways.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-door-d6",
+   "text": "The recess in the west wall is a doorway with a closed double door and nothing of this map behind it. The wall line at its end is meant: no exit, no arrow.",
+   "applies_to": {
+    "box": [
+     380,
+     745,
+     400,
+     791
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-door-d10",
+   "text": "As at D-6: a closed double door, the wall line at the end of the recess is meant.",
+   "applies_to": {
+    "box": [
+     380,
+     1257,
+     400,
+     1303
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-door-h8",
+   "text": "As at D-6: a closed double door, the wall line at the end of the recess is meant.",
+   "applies_to": {
+    "box": [
+     892,
+     1001,
+     912,
+     1047
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-h4",
+   "text": "Broad stairs climb 4 yalm from west to east in the middle of this corridor, about x 980 to 1068, y 490 to 534. The strips along both walls are ramps without steps. The drawing has plain floor there.",
+   "applies_to": {
+    "box": [
+     980,
+     490,
+     1068,
+     534
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-h12",
+   "text": "The same stairs as at H-4, up from west to east.",
+   "applies_to": {
+    "box": [
+     980,
+     1514,
+     1068,
+     1558
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-j8",
+   "text": "The same stairs, up from east (4 yalm) to west (8 yalm).",
+   "applies_to": {
+    "box": [
+     1236,
+     1002,
+     1324,
+     1046
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pool-h8",
+   "text": "A platform 1 yalm high with a round pool of about 48 px, and a short flight up on its east side (x 1060 to 1076, y 1008 to 1040). It has no ledge on purpose (W-05, a platform under 1.5 yalm). Four thick pillars, about 18 px across, stand at its corners: (992,992) (1056,992) (992,1056) (1056,1056). Pool, platform and pillars need the decorator; the floor runs on under them.",
+   "applies_to": {
+    "box": [
+     980,
+     980,
+     1078,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pools-west",
+   "text": "In D-6 and D-10 a round pool of about 48 px lies in the middle of a square base 0.5 yalm high, about 76 px wide, with four pillars of about 8 px at 29 px from the middle each way. No line of mine: draw them as landmarks. Middles: (512,768) and (512,1280).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "No pillar is in the drawing, as each is under 9 square yalm (W-08); the floor runs on under them. One tall pillar on a round base about 50 px across stands in the middle of F-4 (768,512), F-12 (768,1536), J-4 (1280,512) and J-12 (1280,1536). Four stand in L-8 at (1478,966) (1594,966) (1478,1082) (1594,1082). Pairs of about 12 px stand in the corridors, such as at (966,483) and (966,541).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-upper-level",
+   "text": "There is no floor-L1 and no dashed wall on purpose: what the data calls level 1 is the moulding on the walls and the tops of pillars and door frames.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "aa154249b7d9473ce6b50f1da711b7783ff17448",
+    "features.geojson": "7c9ddd9db2df49f94926cd3d92fe8b7ecfd472db",
+    "frame.json": "531dbcaafae906ee01afaf83109abdf7e4e27d04",
+    "trim.json": "ca060c21239d9f31e2c6b375dbbf727ed8b7d5b5",
+    "walkable.geojson": "3cc62ffcd34c514c43e0feecc5bf2d512ffaf9df"
+   },
+   "outputs": {
+    "drawing.svg": "0a9279982bcb4fac425b6fa15f2e82a3f2ffa8dd"
+   }
+  }
+ ]
+}

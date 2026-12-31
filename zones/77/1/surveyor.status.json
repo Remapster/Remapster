@@ -1,0 +1,181 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (halls 1.000; all floor 0.997); marked not floor, in none of these shares: 2476.8 m.u.² of reached floor: halls.ops[1] 2476.8 (tops of cornices, capitals and wall ornaments 6.6 to 15 yalms up the walls and columns: a yalm or less wide, no stairs or ramp leads up, nobody stands there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "356d7ad8f387ee8e0571c13fb0136baacec475b7",
+    "frame.json": "edb9ec7db412c77e06871a1f844f35ad0889545d",
+    "walkable.geojson": "f239936847aff9df4aa25f78d7f5a1a6cdcae28d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The map has one floor, at height 0 (raised borders of 0.5 yalm along the halls and corridors). What the data lists as levels 1 and 2 (6.6 to 15 yalms up) are tops of cornices, capitals and partitions, a yalm or less wide, with no stairs or ramp up. The trim marks them as not floor. Draw no floor-L1 and no walls-hidden for the pieces P1 to P45 of the brief.",
+   "applies_to": {
+    "box": [
+     140,
+     130,
+     370,
+     380
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions",
+   "text": "Thin partitions (0.6 yalm wide, 6.7 high) stand between the columns of five chambers: F-7, H-7, E-8, F-9 and H-9. They are walls and show as narrow gold bars in the picture. walkable.geojson runs across them. In H-7 the data's red lines leave out the partition from the middle of the chamber to its south wall (x 246, y 217 to 233): it is there too. The wall lines break at each column: the partitions run on from column to column.",
+   "applies_to": {
+    "box": [
+     146,
+     196,
+     266,
+     315
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gates-e8",
+   "text": "In E-8 two short pieces of the same look are the doors _253 (149 to 156, y 247) and _254 (x 175, y 266 to 273), not walls: leave them open. The trim cuts them away, but the traced wall lines still have them.",
+   "applies_to": {
+    "box": [
+     148,
+     246,
+     176,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "doorways",
+   "text": "The 16 short ways between chambers, bends and corridors are 4 yalms wide, each with a door frame in the middle. Seven of them have a door in the brief, the other nine none; all are ways through. The wall lines there are broken and lopsided: the trace is wrong, not the shape. Both sides are alike.",
+   "applies_to": {
+    "box": [
+     146,
+     190,
+     312,
+     322
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-stubs",
+   "text": "On 11 chamber sides without a neighbour the floor goes on 1.5 yalms behind the wall, as for a doorway: north of F-7, I-7 and H-9, south of H-7, F-9 and I-9, east of F-8, I-7 and I-9, west of E-8 and I-8. A closed wall with a column stands before each (seen in 3D on all 11). No exit is there: draw the wall straight across, and leave out the small brackets behind it in the wall lines.",
+   "applies_to": {
+    "box": [
+     146,
+     194,
+     308,
+     316
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "columns",
+   "text": "Each of the three large halls has four free columns, about 4 yalms across at the foot: cut open, they show only as thin rings on the floor. In the middle of the chambers I-7 and I-9 a column stands on a round base of 7 yalms, 0.5 high, at (286, 216) and (286, 296), with four struts round it; the wall lines leave both out.",
+   "applies_to": {
+    "box": [
+     208,
+     136,
+     364,
+     376
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-exits",
+   "text": "The map has no exits. The tall panels in the walls of the halls and bends look like doors but are ornaments on a closed wall.",
+   "applies_to": {
+    "box": [
+     140,
+     130,
+     370,
+     380
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "There is no game map to compare with. The trim removes the ceilings, the hanging gold scrollwork in the corridors and bends, the cornices and the upper parts of walls and columns: no walkable floor on any of them.",
+   "applies_to": {
+    "box": [
+     140,
+     130,
+     370,
+     380
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "356d7ad8f387ee8e0571c13fb0136baacec475b7",
+    "frame.json": "edb9ec7db412c77e06871a1f844f35ad0889545d",
+    "walkable.geojson": "f239936847aff9df4aa25f78d7f5a1a6cdcae28d"
+   },
+   "outputs": {
+    "trim.json": "56944556b22ea245d822b8515f4e93bb9c01b290"
+   }
+  }
+ ]
+}

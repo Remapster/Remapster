@@ -1,0 +1,72 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "chambers",
+   "why": "the eight chambers and the corridors that join them, without ceilings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the chambers and corridors, and the walls above head height"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      95,
+      95,
+      222.5,
+      416
+     ],
+     "h": [
+      8.9,
+      12.2
+     ],
+     "why": "moulding on the walls of the four western chambers (floor at 0), 9 yalm up, with no way to it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      290,
+      95,
+      416,
+      416
+     ],
+     "h": [
+      12.9,
+      16.2
+     ],
+     "why": "the same moulding in the three eastern chambers (floor at 4)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      223,
+      223,
+      288,
+      288
+     ],
+     "h": [
+      16.9,
+      20.2
+     ],
+     "why": "the same moulding in the middle chamber (floor at 8)"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ar_ts_pole01_h",
+      "ar_ts_pole02_h"
+     ],
+     "why": "flat tops of the pillars round the three pools; the pillars stay"
+    }
+   ]
+  }
+ ]
+}

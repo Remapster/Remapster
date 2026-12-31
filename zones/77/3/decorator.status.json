@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "38eb2377688e6ecfd184e9851f869c0406786195",
+    "edges.geojson": "8bce827b7db5f0abce1d4a73980f0e27f4a01a9e",
+    "features.geojson": "00594ae1a15699320a972e21fc72741a5c7f3d1b",
+    "frame.json": "c1c01ddf6820ac69be67da011e5efb40894b7f8e",
+    "trim.json": "49b6c75dd7458bdefddb1dbd21049f0dc4069bcc",
+    "walkable.geojson": "d621b4583cd766ac4dcae32c30fc4ddcbbd37c4f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: this map has no game map, no exit, no passage and no room, and the brief names no place. The hall names in the groups of the drawing are only working names (N-01).",
+   "applies_to": {
+    "box": [
+     620,
+     460,
+     1430,
+     1590
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "round-bases-drawn",
+   "text": "The three round bases with a pillar are drawn as landmarks, all alike: a circle of radius 16 px for the base and one of 6 px for the pillar, in the paper colour (L-01, T-07). Three slim posts stand round each base in the 3D view, turned differently in each of the three halls; they are left out as too small. The base is only 0.5 yalm high and the data counts it as floor; the paper colour is there to show a landmark, not a barrier.",
+   "applies_to": {
+    "box": [
+     848,
+     688,
+     1200,
+     1360
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "nothing-else-drawn",
+   "text": "No water, stairs, one-way arrows or other decorations: the brief lists no water, stops.geojson is empty and the cartographer found no stairs. The pattern of the floor and the plain pillars are the same from hall to hall and help nobody to find the way.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "38eb2377688e6ecfd184e9851f869c0406786195",
+    "edges.geojson": "8bce827b7db5f0abce1d4a73980f0e27f4a01a9e",
+    "features.geojson": "00594ae1a15699320a972e21fc72741a5c7f3d1b",
+    "frame.json": "c1c01ddf6820ac69be67da011e5efb40894b7f8e",
+    "trim.json": "49b6c75dd7458bdefddb1dbd21049f0dc4069bcc",
+    "walkable.geojson": "d621b4583cd766ac4dcae32c30fc4ddcbbd37c4f"
+   },
+   "outputs": {
+    "decor.svg": "c12e7e7666e17163e461d40ba92e2c5a95b108cb",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

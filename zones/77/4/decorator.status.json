@@ -1,0 +1,85 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e9433bb03b52cfd71411356e55ceb193d30b62b5",
+    "edges.geojson": "f251ab4c7af67a5467fc78a5778493340735ba33",
+    "features.geojson": "8ebc0535952cf0401b9a3a60b1749b2554fd9357",
+    "frame.json": "bbe94a99f931bb55829582581bf65d629af02b08",
+    "trim.json": "05fca24c088eb48e70ed0783f2409f84f0b9eef3",
+    "walkable.geojson": "34fbe755791d884737dc4116698e3b87b25ad832"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the map has no game map, no exits and no places named in the data. The hall and corridor names in the drawing's groups are only working names.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bases-are-floor",
+   "text": "The four three-cornered bases of the great hall and the round base of H-8 are half a yalm high, and the floor data counts them as reached. So they have an outline without fill; only their pillars have the paper colour.",
+   "applies_to": {
+    "box": [
+     668,
+     948,
+     820,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "free-pillars",
+   "text": "The free pillars of the halls G-4, J-8 and G-12 are small circles in the decor, 5 px in radius, to tell these halls from the pillarless halls G-5 and G-10. The pillars of the halls with partitions stand at the ends and corners of the partitions, and those of the corridors along the walls: both are left out.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e9433bb03b52cfd71411356e55ceb193d30b62b5",
+    "edges.geojson": "f251ab4c7af67a5467fc78a5778493340735ba33",
+    "features.geojson": "8ebc0535952cf0401b9a3a60b1749b2554fd9357",
+    "frame.json": "bbe94a99f931bb55829582581bf65d629af02b08",
+    "trim.json": "05fca24c088eb48e70ed0783f2409f84f0b9eef3",
+    "walkable.geojson": "34fbe755791d884737dc4116698e3b87b25ad832"
+   },
+   "outputs": {
+    "decor.svg": "54af17587bd02ca66e8b164bbbc1baeb40918eed",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

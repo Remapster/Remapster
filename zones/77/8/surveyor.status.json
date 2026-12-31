@@ -1,0 +1,148 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (halls 0.986; all floor 0.986); marked not floor, in none of these shares: 2940.8 m.u.² of reached floor: halls.ops[2] 2652.5 (wall cornices, arch tops, column tops and the canopy over the dais; the highest floor below them is the dais ring at 6 yalms); halls.ops[3] 277.3 (tops of the four posts round each pool); halls.ops[4] 99.7 (tops of door frames); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "938be1da31c7485e552f41e6c25f003e02f33674",
+    "frame.json": "98c4048c877bdb2ad54c98fb8c29cf19ab0429f1",
+    "walkable.geojson": "cdfc803c93b0885c2fc72c8abe125348e4389fe0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "round-dais",
+   "text": "The round dais in the great hall is kept whole. Its ring lies at 6 yalms, with a step at 0 all round its foot. A deck at 5 yalms leads from the hall floor at 4 yalms through a gap in it and ends over the middle. The ring is 1 yalm above the deck, more than the 0.5 people step up, and the brief counts it as out of reach; the deck joins the hall. The dark circle inside the ring is a bowl of machinery down to -6 yalms: nobody walks there, though the floor data counts it. The small bar in its middle is the stem of a tall upright piece, cut off.",
+   "applies_to": {
+    "box": [
+     131,
+     232,
+     186,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "under-dais",
+   "text": "The floor the cover lists as hidden round here (-6 to 0 yalms) is the hollow inside the dais, closed by its drum, and the ground under the deck. It has no way in and gets no trim. The cross-shaped lines traced on the ring come from it and match nothing one sees; the ring's inner and outer edges are true circles.",
+   "applies_to": {
+    "box": [
+     139,
+     236,
+     180,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lower-west",
+   "text": "West of u 178 the hall floor drops from 4 to -0.5 yalms, in one straight edge with no stairs seen. The simulated walker does not get down there; people may be able to drop. It is shown as floor. Whether its walls are pale (a part nobody reaches) is not settled by the data.",
+   "applies_to": {
+    "box": [
+     115,
+     188,
+     179,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-terrace",
+   "text": "The curved strip outside the row of piers, with a low parapet and a grey rim, is seen through the open arches. The data has no floor on it, so the map's floor ends at the piers. The lines traced along its rim are scenery.",
+   "applies_to": {
+    "box": [
+     91,
+     164,
+     154,
+     348
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pools",
+   "text": "The five blue discs are flat tops of low platforms, 0.5 to 1 yalm high, that the floor data runs across. They look like water but the data has no water there. Each has a post at its four corners: tall round ones at three of them, low ones at (195, 213) and (366, 256). The lines traced round some of them are the platform's edges.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-stairs",
+   "text": "The ribbed stretch in the middle corridor goes from 4 yalms in the west to 0 in the east.",
+   "applies_to": {
+    "box": [
+     290,
+     249,
+     315,
+     263
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "There is no game map to compare with. Removed: all ceilings, the columns above 3 yalms, the canopy over the dais with its four columns, arms and shield, and the upper walls with their cornices at 9, 12 to 13 and 18 to 20 yalms. The data calls some cornices reached, but no stair or ramp goes up to them, so they are marked as not floor.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "938be1da31c7485e552f41e6c25f003e02f33674",
+    "frame.json": "98c4048c877bdb2ad54c98fb8c29cf19ab0429f1",
+    "walkable.geojson": "cdfc803c93b0885c2fc72c8abe125348e4389fe0"
+   },
+   "outputs": {
+    "trim.json": "a540b4e5b9fefbe141c750c85d20d8fc4dc27905"
+   }
+  }
+ ]
+}

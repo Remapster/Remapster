@@ -1,0 +1,325 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "37f891609acc1abd797aaaadbbfef784acc2187c",
+    "features.geojson": "6b72c9ba155a9b8566943dcf7a2231e6c157bd7d",
+    "frame.json": "6a9ce8d0c4cc0b5a36093862b0571f1394add1d4",
+    "trim.json": "230418613ffbef75c75f4a8bd6732fc8f25ce8d1",
+    "walkable.geojson": "6e830002a44d9b875ca086ff9585eb69a773c2d8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-terrace",
+   "text": "The terrace west of the hall lies 4.5 yalms lower and has no stairs or ramp. The data has an unseen wall along the whole edge that stops people both ways, so the terrace counts as a part nobody reaches: its lines are pale (F-03), the edge itself is one full line. No one-way arrow here.",
+   "applies_to": {
+    "box": [
+     550,
+     640,
+     676,
+     896
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-terrace",
+   "text": "The terrace west of the hall lies 4.5 yalms lower and has no stairs or ramp. The data has an unseen wall along the whole edge that stops people both ways, so the terrace counts as a part nobody reaches: its lines are pale (F-03), the edge itself is one full line. No one-way arrow here.",
+   "applies_to": {
+    "box": [
+     550,
+     1152,
+     676,
+     1408
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "main-area",
+   "text": "The map has no exits, so the reach report calls the whole connected area an island. All rooms, corridors and both upper halls hang together.",
+   "applies_to": {
+    "box": [
+     616,
+     450,
+     1498,
+     1598
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "outer-walk",
+   "text": "The rim of each terrace is drawn along the arcade, where the floor data ends. The narrow walk and parapet outside it have no floor data and are left out on purpose.",
+   "applies_to": {
+    "box": [
+     500,
+     585,
+     630,
+     1465
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-leaf-1",
+   "text": "A shut door leaf (ar_dr_dummy_h) fills this doorway, and the data's list of doors has none here, so it is a wall line at the leaf (E-01). Does it ever open in the game? If so, take out the short line across. Everything stays connected without it.",
+   "applies_to": {
+    "box": [
+     1362,
+     886,
+     1382,
+     906
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-leaf-2",
+   "text": "A shut door leaf (ar_dr_dummy_h) fills this doorway, and the data's list of doors has none here, so it is a wall line at the leaf (E-01). Does it ever open in the game? If so, take out the short line across. Everything stays connected without it.",
+   "applies_to": {
+    "box": [
+     1362,
+     1142,
+     1382,
+     1162
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-leaf-3",
+   "text": "A shut door leaf (ar_dr_dummy_h) fills this doorway, and the data's list of doors has none here, so it is a wall line at the leaf (E-01). Does it ever open in the game? If so, take out the short line across. Everything stays connected without it.",
+   "applies_to": {
+    "box": [
+     1042,
+     822,
+     1062,
+     842
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-leaf-4",
+   "text": "A shut door leaf (ar_dr_dummy_h) fills this doorway, and the data's list of doors has none here, so it is a wall line at the leaf (E-01). Does it ever open in the game? If so, take out the short line across. Everything stays connected without it.",
+   "applies_to": {
+    "box": [
+     1042,
+     1462,
+     1062,
+     1482
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-leaf-5",
+   "text": "A shut door leaf (ar_dr_dummy_h) fills this doorway, and the data's list of doors has none here, so it is a wall line at the leaf (E-01). Does it ever open in the game? If so, take out the short line across. Everything stays connected without it.",
+   "applies_to": {
+    "box": [
+     1298,
+     694,
+     1318,
+     714
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-leaf-6",
+   "text": "A shut door leaf (ar_dr_dummy_h) fills this doorway, and the data's list of doors has none here, so it is a wall line at the leaf (E-01). Does it ever open in the game? If so, take out the short line across. Everything stays connected without it.",
+   "applies_to": {
+    "box": [
+     1298,
+     1334,
+     1318,
+     1354
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions",
+   "text": "The lines inside eleven rooms are carved partitions about 6.7 yalms high between pillars: an inner square open on one side, and a spur from the outer wall to the middle. They are real walls people walk round. The traced lines jog by 2 px at each pillar; each side is one straight line here.",
+   "applies_to": {
+    "box": [
+     866,
+     582,
+     1366,
+     1466
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillar-1052-512",
+   "text": "A great round pillar on a round base, about 26 px across, stands in the middle of this room. The floor goes on under it; it is a good landmark.",
+   "applies_to": {
+    "box": [
+     1038,
+     498,
+     1066,
+     526
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillar-1436-896",
+   "text": "A great round pillar on a round base, about 26 px across, stands in the middle of this room. The floor goes on under it; it is a good landmark.",
+   "applies_to": {
+    "box": [
+     1422,
+     882,
+     1450,
+     910
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillar-1436-1152",
+   "text": "A great round pillar on a round base, about 26 px across, stands in the middle of this room. The floor goes on under it; it is a good landmark.",
+   "applies_to": {
+    "box": [
+     1422,
+     1138,
+     1450,
+     1166
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillar-1052-1536",
+   "text": "A great round pillar on a round base, about 26 px across, stands in the middle of this room. The floor goes on under it; it is a good landmark.",
+   "applies_to": {
+    "box": [
+     1038,
+     1522,
+     1066,
+     1550
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "37f891609acc1abd797aaaadbbfef784acc2187c",
+    "features.geojson": "6b72c9ba155a9b8566943dcf7a2231e6c157bd7d",
+    "frame.json": "6a9ce8d0c4cc0b5a36093862b0571f1394add1d4",
+    "trim.json": "230418613ffbef75c75f4a8bd6732fc8f25ce8d1",
+    "walkable.geojson": "6e830002a44d9b875ca086ff9585eb69a773c2d8"
+   },
+   "outputs": {
+    "drawing.svg": "6fb91681ad77396e0bb909890cdf08170acd011d"
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the whole map: halls, corridors and rooms lie side by side, all roofed",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and beams over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      110,
+      70,
+      402,
+      442
+     ],
+     "h": [
+      6.5,
+      25
+     ],
+     "why": "ledges, cornices and tops of walls, pillars and door frames, 5 yalm or more over the floor; no stairs or ramp lead up"
+    }
+   ]
+  }
+ ]
+}

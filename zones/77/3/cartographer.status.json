@@ -1,0 +1,168 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8bce827b7db5f0abce1d4a73980f0e27f4a01a9e",
+    "features.geojson": "00594ae1a15699320a972e21fc72741a5c7f3d1b",
+    "frame.json": "c1c01ddf6820ac69be67da011e5efb40894b7f8e",
+    "trim.json": "49b6c75dd7458bdefddb1dbd21049f0dc4069bcc",
+    "walkable.geojson": "d621b4583cd766ac4dcae32c30fc4ddcbbd37c4f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The data has no exit and no passage on this map, so the outer walls are closed all round and no exit label or arrow belongs here. Players are carried in and out.",
+   "applies_to": {
+    "box": [
+     620,
+     460,
+     1430,
+     1590
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gate-f11",
+   "text": "The doorway at 784,1344 has the same shut door leaves as the doors that open, but the data has no door there. Drawn as a wall line at the gate (E-01). If it opens in the game, take that line out: the floor already runs up to it from both sides.",
+   "applies_to": {
+    "box": [
+     776,
+     1332,
+     792,
+     1356
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gate-h8",
+   "text": "The small recess at 944,1024 is a doorway with shut door leaves, no door in the data and no floor of this map behind it. Drawn shut at the gate. No exit label.",
+   "applies_to": {
+    "box": [
+     936,
+     1012,
+     956,
+     1036
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "walled-gaps",
+   "text": "Eight pairs of halls stand one above the other with no way between, though walkable.geojson has a narrow piece of floor across: at 864,624; 864,784; 864,1264; 864,1424; 1024,944; 1024,1104; 1184,944; 1184,1104. The 3D view shows plain wall there. The stubs of floor behind the outer walls are left off for the same reason.",
+   "applies_to": {
+    "box": [
+     856,
+     612,
+     1192,
+     1436
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions",
+   "text": "The lines inside seven halls are partitions 6.7 yalm high that people walk round. They end free at a pillar on purpose; lint lists these 21 ends. Two halls have one panel more than the others: 740 to 776,668 in the hall at 704,704, and 988,1220 to 1256 in the hall at 1024,1184. Both are in the 3D shapes.",
+   "applies_to": {
+    "box": [
+     632,
+     632,
+     1416,
+     1416
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "round-bases",
+   "text": "Three halls have in the middle a round base about 32 px across and 0.5 yalm high with a pillar up to the ceiling: 864,704; 1184,1024; 864,1344. No line drawn, as the step is low. They are the only thing that tells these halls apart: a good landmark, the same drawing for all three.",
+   "applies_to": {
+    "box": [
+     848,
+     688,
+     1200,
+     1360
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars-and-steps",
+   "text": "Left out on purpose: the single pillars in the halls and corner corridors (W-08), the pilasters and shallow recesses of the walls (W-07), and the 0.4 yalm step along the walls of the corner corridors (W-05). There are no stairs.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8bce827b7db5f0abce1d4a73980f0e27f4a01a9e",
+    "features.geojson": "00594ae1a15699320a972e21fc72741a5c7f3d1b",
+    "frame.json": "c1c01ddf6820ac69be67da011e5efb40894b7f8e",
+    "trim.json": "49b6c75dd7458bdefddb1dbd21049f0dc4069bcc",
+    "walkable.geojson": "d621b4583cd766ac4dcae32c30fc4ddcbbd37c4f"
+   },
+   "outputs": {
+    "drawing.svg": "38eb2377688e6ecfd184e9851f869c0406786195"
+   }
+  }
+ ]
+}

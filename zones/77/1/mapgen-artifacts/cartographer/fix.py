@@ -1,0 +1,5 @@
+s=open("scratch/build.py").read()
+s=s.replace("mouth=[]\n","mouth=[]\nG0={a:g for a,(n,g) in A.items()}\n",1)
+s=s.replace("if g.intersection(p).length>=15.9 and g.intersection(p).area==0:","if G0[a].intersection(p).length>=15.9:")
+s=s.replace("out=[];n=0","out=[];n=0;k=0").replace("    out.append(f'<path id=\"floor-{a}\"","    k+=1\n    out.append(f'<path id=\"floor-{k}\"")
+open("scratch/build.py","w").write(s)

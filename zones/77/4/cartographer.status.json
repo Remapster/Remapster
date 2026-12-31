@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f251ab4c7af67a5467fc78a5778493340735ba33",
+    "features.geojson": "8ebc0535952cf0401b9a3a60b1749b2554fd9357",
+    "frame.json": "bbe94a99f931bb55829582581bf65d629af02b08",
+    "trim.json": "05fca24c088eb48e70ed0783f2409f84f0b9eef3",
+    "walkable.geojson": "34fbe755791d884737dc4116698e3b87b25ad832"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-door-f5-g5",
+   "text": "Doorway between the halls F-5 and G-5: a closed double door fills it in the 3D scene, the same leaves as the ten listed doors, but the data has no door there. Drawn as a wall line at the leaves (E-01). Both halls keep other ways in. If this door opens in the game, take out wall-t1fe60. Editor: does it ever open?",
+   "applies_to": {
+    "box": [
+     812,
+     692,
+     836,
+     716
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "solid-between-halls",
+   "text": "No way between the halls G-4 and G-5: the floor data runs through, but solid wall with a pillar stands on both sides. The walls are closed on purpose.",
+   "applies_to": {
+    "box": [
+     892,
+     608,
+     916,
+     640
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "solid-between-halls-south",
+   "text": "No way between the halls G-10 and G-12: solid wall, as in solid-between-halls.",
+   "applies_to": {
+    "box": [
+     892,
+     1408,
+     916,
+     1440
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions",
+   "text": "The lines inside six halls (F-5, H-5, I-6, I-9, F-10, H-10) are real partitions 6.6 yalm high between pillars, seen in the 3D view. The texture map cuts them away. Each is drawn on the middle line of its pillars, 1 px beside the traced lines.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "blind-slabs",
+   "text": "Slabs of floor of about 4 by 2 yalm behind solid hall walls are left out: nobody gets there. Wall niches, half pillars and jogs of 1 yalm are ruled straight (W-07).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "round-base",
+   "text": "In the middle of the hall H-8 stands a round base 32 px across, half a yalm high, with a thick pillar and three slim supports. It has no wall line; it would make a good landmark.",
+   "applies_to": {
+    "box": [
+     1044,
+     1004,
+     1084,
+     1044
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "great-hall-pillars",
+   "text": "The great hall has one thick pillar in the middle, drawn as a closed line with no floor in it: it is no hole. Round it stand four three-cornered bases, half a yalm high, with three pillars each: no wall line, possible landmarks.",
+   "applies_to": {
+    "box": [
+     668,
+     948,
+     820,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-exits",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     580,
+     460,
+     1470,
+     1590
+    ]
+   },
+   "text": "The map has no exit and no passage in the data, so the outer wall is closed all round. The other pillars of the halls are about 2 yalm thick and have no line (W-08).",
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f251ab4c7af67a5467fc78a5778493340735ba33",
+    "features.geojson": "8ebc0535952cf0401b9a3a60b1749b2554fd9357",
+    "frame.json": "bbe94a99f931bb55829582581bf65d629af02b08",
+    "trim.json": "05fca24c088eb48e70ed0783f2409f84f0b9eef3",
+    "walkable.geojson": "34fbe755791d884737dc4116698e3b87b25ad832"
+   },
+   "outputs": {
+    "drawing.svg": "e9433bb03b52cfd71411356e55ceb193d30b62b5"
+   }
+  }
+ ]
+}

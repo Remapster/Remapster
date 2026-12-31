@@ -1,0 +1,86 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6fb91681ad77396e0bb909890cdf08170acd011d",
+    "edges.geojson": "37f891609acc1abd797aaaadbbfef784acc2187c",
+    "features.geojson": "6b72c9ba155a9b8566943dcf7a2231e6c157bd7d",
+    "frame.json": "6a9ce8d0c4cc0b5a36093862b0571f1394add1d4",
+    "trim.json": "230418613ffbef75c75f4a8bd6732fc8f25ce8d1",
+    "walkable.geojson": "6e830002a44d9b875ca086ff9585eb69a773c2d8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The map has no labels on purpose: there is no game map, and the brief lists no exits and no named places. The names of the areas in the drawing, such as North Hall, are only working names of the drawing.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "centre-pillars-drawn",
+   "text": "The round shapes in the middle of H-4, K-7, K-9 and H-12 are the four great pillars. They hide a little of the floor data, which runs on under them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrow-at-stage",
+   "text": "The stage edge in both big halls has no red arrow: stops.geojson has an unseen wall along it that stops people both ways.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "six-shut-doors",
+   "text": "The floorplan closes six passages with a line across: (1372,896), (1372,1152), (1052,832), (1052,1472), (1308,704) and (1308,1344). The surveyor found shut door leaves there and could not tell whether they ever open. I have nothing that settles it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6fb91681ad77396e0bb909890cdf08170acd011d",
+    "edges.geojson": "37f891609acc1abd797aaaadbbfef784acc2187c",
+    "features.geojson": "6b72c9ba155a9b8566943dcf7a2231e6c157bd7d",
+    "frame.json": "6a9ce8d0c4cc0b5a36093862b0571f1394add1d4",
+    "trim.json": "230418613ffbef75c75f4a8bd6732fc8f25ce8d1",
+    "walkable.geojson": "6e830002a44d9b875ca086ff9585eb69a773c2d8"
+   },
+   "outputs": {
+    "decor.svg": "437bdc6587a8ca10a4160282b3fdb95df12542c3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

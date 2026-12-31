@@ -1,0 +1,229 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1ca10daff6ef44052159bd998d9603173e32f26b",
+    "features.geojson": "9ea5702a89ef9c36c945543862296c1d7e471a6e",
+    "frame.json": "aef06b6c43ce4c6803f5280e35ef66efc2a4c93f",
+    "trim.json": "fb215d5008e6dc39cc6a7acc77e8c0455298b5da",
+    "walkable.geojson": "c9efde0e415e76f952fe907a7fde37059336c91f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     540,
+     460,
+     1508,
+     1588
+    ]
+   },
+   "text": "The map has no exit in the data, so svgq reach calls all of its floor one island. All 28 areas hang together through doorways; nothing is cut off.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions",
+   "applies_to": {
+    "box": [
+     540,
+     460,
+     1508,
+     1588
+    ]
+   },
+   "text": "Eight chambers (G-4, G-12, I-7, I-9, E-8, F-8, J-8, K-8) have thin partitions 6.6 yalms high, closed from column to column: a U of three walls, and a middle wall from the outer wall to the centre column. Their free ends are meant; lint lists 24 of them as loose. The columns at their ends and corners are too small for an outline (W-08).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-neighbours",
+   "applies_to": {
+    "box": [
+     848,
+     768,
+     960,
+     1280
+    ]
+   },
+   "text": "No way between chambers F-7 and G-7, F-9 and G-9, G-6 and G-7, G-9 and G-11. The texture shows short floor slabs behind these walls; they are out of reach and left out, as are the ten slabs behind outer walls.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-doors",
+   "applies_to": {
+    "box": [
+     856,
+     688,
+     1032,
+     1360
+    ]
+   },
+   "text": "The six shallow niches at (944,940), (944,1108), (869,704), (1019,704), (869,1344) and (1019,1344) are doorways whose door never opens. The niche is floor, closed by a wall at the door: no exit and no arrow there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-nw",
+   "applies_to": {
+    "box": [
+     754,
+     680,
+     814,
+     732
+    ]
+   },
+   "text": "Stairs, about x 770 to 798, y 681 to 730; they climb north from height 0 to 4.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-ne",
+   "applies_to": {
+    "box": [
+     1074,
+     680,
+     1134,
+     732
+    ]
+   },
+   "text": "Stairs, about x 1090 to 1118, y 681 to 730; they climb north from height 0 to 4.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-sw",
+   "applies_to": {
+    "box": [
+     754,
+     1316,
+     814,
+     1368
+    ]
+   },
+   "text": "Stairs, about x 770 to 798, y 1318 to 1367; they climb south from height 0 to 4.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-se",
+   "applies_to": {
+    "box": [
+     1074,
+     1316,
+     1134,
+     1368
+    ]
+   },
+   "text": "Stairs, about x 1090 to 1118, y 1318 to 1367; they climb south from height 0 to 4.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platforms",
+   "applies_to": {
+    "box": [
+     764,
+     844,
+     1284,
+     1204
+    ]
+   },
+   "text": "Chambers F-7, J-7, F-9 and J-9 each have a round platform at their centre, about 28 px across and 0.5 yalm high, with a column in the middle. People can step onto it, so it has no ledge (W-05). As a landmark it would tell these chambers from the plain ones.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "jogs",
+   "applies_to": {
+    "box": [
+     594,
+     514,
+     1454,
+     1534
+    ]
+   },
+   "text": "Left out on purpose (W-07): the 1 yalm jogs at the ends of the stairs and corner areas, the half columns and the shallow recesses in the chamber walls.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1ca10daff6ef44052159bd998d9603173e32f26b",
+    "features.geojson": "9ea5702a89ef9c36c945543862296c1d7e471a6e",
+    "frame.json": "aef06b6c43ce4c6803f5280e35ef66efc2a4c93f",
+    "trim.json": "fb215d5008e6dc39cc6a7acc77e8c0455298b5da",
+    "walkable.geojson": "c9efde0e415e76f952fe907a7fde37059336c91f"
+   },
+   "outputs": {
+    "drawing.svg": "1b166fb36891aa0765118a28183c9bd5bff0e3d1"
+   }
+  }
+ ]
+}

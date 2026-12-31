@@ -1,0 +1,102 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0a9279982bcb4fac425b6fa15f2e82a3f2ffa8dd",
+    "edges.geojson": "aa154249b7d9473ce6b50f1da711b7783ff17448",
+    "features.geojson": "7c9ddd9db2df49f94926cd3d92fe8b7ecfd472db",
+    "frame.json": "531dbcaafae906ee01afaf83109abdf7e4e27d04",
+    "trim.json": "ca060c21239d9f31e2c6b375dbbf727ed8b7d5b5",
+    "walkable.geojson": "3cc62ffcd34c514c43e0feecc5bf2d512ffaf9df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the map has no game map, no exit and no room, and no file here names a chamber.",
+   "applies_to": {
+    "box": [
+     380,
+     390,
+     1660,
+     1660
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pool-ramp-h8",
+   "text": "The way up on the east side of the pool platform is a smooth ramp in the 3D view, with no treads. So it has its outline and no stair lines (F-08), though earlier notes call it a short flight.",
+   "applies_to": {
+    "box": [
+     1060,
+     1006,
+     1078,
+     1042
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pools-no-water",
+   "text": "The blue discs in D-6, D-10 and H-8 have no water surface in the data, and floor runs over them. They are drawn as pools, in the pond colour with a thin edge, because they look like pools in the game. They are on the landmarks drawing layer, as water lies under the floor. The bases have no paper fill, since people can walk on them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slim-posts",
+   "text": "Three slim posts, about 4 px across, stand round the base of the middle pillar in F-4, F-12, J-4 and J-12. They are left out as too small to draw. So are the half pillars in the walls at the corridor ends.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0a9279982bcb4fac425b6fa15f2e82a3f2ffa8dd",
+    "edges.geojson": "aa154249b7d9473ce6b50f1da711b7783ff17448",
+    "features.geojson": "7c9ddd9db2df49f94926cd3d92fe8b7ecfd472db",
+    "frame.json": "531dbcaafae906ee01afaf83109abdf7e4e27d04",
+    "trim.json": "ca060c21239d9f31e2c6b375dbbf727ed8b7d5b5",
+    "walkable.geojson": "3cc62ffcd34c514c43e0feecc5bf2d512ffaf9df"
+   },
+   "outputs": {
+    "decor.svg": "6fa23d074108815832e1641f931c4e4daea8d3b3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

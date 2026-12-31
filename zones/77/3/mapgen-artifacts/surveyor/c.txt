@@ -1,0 +1,27 @@
+trim: out/trim.json
+Floor no picture shows: 27 places of 20 m.u.² or more, 995.2 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+27 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 864,476 px (box [798, 472, 932, 480]): 37.1 m.u.², height 9.1, under it other floor at 0.1; the data says players reach it; marked as not floor
+  at 864,636 px (box [798, 632, 932, 640]): 37.1 m.u.², height 9.1, under it other floor at 0.1; the data says players reach it; marked as not floor
+  at 864,796 px (box [798, 792, 932, 800]): 37.1 m.u.², height 9.1, under it other floor at 0.1; the data says players reach it; marked as not floor
+  at 864,1116 px (box [798, 1112, 932, 1120]): 37.1 m.u.², height 9.1, under it other floor at 0.1; the data says players reach it; marked as not floor
+  at 864,1276 px (box [798, 1272, 932, 1280]): 37.1 m.u.², height 9.1, under it other floor at 0.1; the data says players reach it; marked as not floor
+  at 864,1436 px (box [798, 1432, 932, 1440]): 37.1 m.u.², height 9.1, under it other floor at 0.1; the data says players reach it; marked as not floor
+  at 1024,956 px (box [958, 952, 1092, 960]): 37.1 m.u.², height 9.1, under it other floor at 0.1; the data says players reach it; marked as not floor
+  at 1024,1116 px (box [958, 1112, 1092, 1120]): 37.1 m.u.², height 9.1, under it other floor at 0.1; the data says players reach it; marked as not floor
+  at 1092,704 px (box [1088, 638, 1096, 772]): 37.1 m.u.², height 9.1, under it other floor at 0.1; the data says players reach it; marked as not floor
+  at 1092,1344 px (box [1088, 1278, 1096, 1412]): 37.1 m.u.², height 9.1, under it other floor at 0.1; the data says players reach it; marked as not floor
+  and 17 smaller, 624.2 m.u.² in all
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+halls | 25967.3 | 155.9 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 3252.0
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 25811.4 m.u.² (bare 155.9 left out), visible in a layer 1.0000, in no trim's target 0.0000; by bake {'main': 1.0}; unreached floor visible in a trim 0.9637
+
+halls: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:4635 ar_srm_pol01_h 0.1 [211.9, 333.6, 211.9, 333.6] floor [0.1, 0.1] surface [2.5, 2.5]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  halls.ops[1] | box [150, 110, 362, 400] h [3.9, 16] | 3374.6 | tops of lintels, wall mouldings, walls and partitions at 4 to 15 yalm: nobody gets up there and none is a way
+passed (each layer and all floor at least 0.98): True
+cover run 3 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 3` brings it back); this text is in scratch/cover-history/003/cover.txt: read or grep it there rather than run cover again

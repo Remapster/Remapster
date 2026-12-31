@@ -1,0 +1,134 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (halls 1.000; all floor 1.000); marked not floor, in none of these shares: 3967.6 m.u.² of reached floor: halls.ops[1] 3967.6 (ledges, cornices and tops of walls, pillars and door frames, 5 yalm or more over the floor; no stairs or ramp lead up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "cfdf7685d651556555d573f10d6dbd8ff79904b3",
+    "frame.json": "4863e589d9316837bfbc15a5b0d9b48534108c5a",
+    "walkable.geojson": "fdd9ea8acdb64df0e90acf240d26e243bfeb547b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wall-tops",
+   "text": "Level 1 of the data (118 pieces, P1 to P1120 in the brief, 'crosses the floor') is no upper floor here. It is the ledges, cornices and tops of the walls, pillars and door frames, 6.5 yalm or higher where the floor is 0 to 4.5. No stairs or ramp lead up, also where the data says players reach it. The trim marks it as not floor: draw no floor-L1, no bridge bars and no walls-hidden for it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "adjacent-no-door",
+   "text": "No way through at two places where the floor data runs from room to room: F-8 to G-8 (800,1024 px; floor 4 yalm on the west, 0 on the east) and K-8 to L-8 (1440,1024 px). In 3D there is a solid wall on both sides. Close the wall. The way from K-8 to L-8 goes round by K-7 or K-9.",
+   "applies_to": {
+    "box": [
+     197,
+     250,
+     203,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "adjacent-no-door-2",
+   "text": "K-8 to L-8: solid wall on both sides, see adjacent-no-door.",
+   "applies_to": {
+    "box": [
+     357,
+     250,
+     363,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "false-doors",
+   "text": "Six closed doors on the outside of the map have nothing behind them and are no exits: H-3 north and south (992,320 and 992,448 px), F-8 north and south (736,960 and 736,1088), H-13 north and south (992,1600 and 992,1728). None is in the brief's list of 15 doors. Close the wall there. The other small bumps of floor on the outer sides of rooms, such as at 736,320 px, are the back of a pillar in a solid wall.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions",
+   "text": "Eight rooms have partition walls inside, about 8 to 10 yalm high, which people walk round: three sides of a square, most with one more wall from the middle to the room's side. G-5, I-6, G-7, E-8, K-8, G-9, I-10, G-11. The trim keeps them; from above they are thin lines, best seen in the height map.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "two-heights",
+   "text": "The west side lies at 4 yalm, the east side at 0. Eight straight corridors join them: H-4, H-5, G-6, F-7, F-9, G-10, H-11, H-12. Each has a wide flight of stairs in its middle, with a smooth slope along both walls (seen in 3D in H-5; the others have the same pieces). The floor data and the height map show the flight as an even slope. Nothing lies over or under other floor on this map.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "centre-objects",
+   "text": "In the middle of K-7 and K-9 a round base with a pillar and posts round it stands on the floor (1376,896 and 1376,1152 px). In the three large halls four low bases, each with three pillars, stand round a central pillar. The trim cuts the pillars off about 3 yalm over the floor.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "There is no game map for this map, so no shape of it is lost. Removed are the ceilings and beams, and the upper part of walls and pillars: no floor but the ledges of wall-tops lies up there.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "cfdf7685d651556555d573f10d6dbd8ff79904b3",
+    "frame.json": "4863e589d9316837bfbc15a5b0d9b48534108c5a",
+    "walkable.geojson": "fdd9ea8acdb64df0e90acf240d26e243bfeb547b"
+   },
+   "outputs": {
+    "trim.json": "549d3cf512855d33619ada12f67f218c03685592"
+   }
+  }
+ ]
+}

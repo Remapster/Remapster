@@ -1,0 +1,107 @@
+{
+ "format": "remapster-findings/2",
+ "map": "77/4",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T18:50Z",
+   "reviewed": {
+    "decor.svg": "54af17587bd02ca66e8b164bbbc1baeb40918eed",
+    "drawing.svg": "e9433bb03b52cfd71411356e55ceb193d30b62b5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8025b610429f99d6c0eef9b4d2de67888e371f84"
+   },
+   "coverage": {
+    "F-4": "corridor corner F-4: walls straight and joined, doorway to the hall G-4 open; clean",
+    "E-5": "north-west corner of the hall F-5, joined; clean",
+    "F-5": "doorway from the corridor open, partition wall-t753ab ends at its pillar; wall-t1fe60 across the unlisted door is right by E-01: in 3D closed leaves fill it on both sides",
+    "G-4": "hall G-4 with its two north pillars as on the texture; walls straight; clean",
+    "H-4": "doorway hall G-4 to corridor open at 984,544, corridor corner joined; clean",
+    "G-5": "wall between the halls G-4 and G-5 closed as solid-between-halls says; two south pillars right; clean",
+    "H-5": "doorway at 1064,624 open, partitions wall-t772bf and wall-td0563 meet the north wall and each other; clean",
+    "I-4": "only the east wall of the corridor corner, straight; clean",
+    "I-5": "corner of the partition wall-td0563 and the north-east corner of the hall H-5 joined; clean",
+    "J-5": "north-east corner of the corridor, joined; clean",
+    "E-6": "south-west corner of the hall F-5, joined, the blind slab left out; clean",
+    "F-6": "door _25z at 744,784 open, partition wall-t753ab closes its corner; wall-t1fe60 shuts the unlisted door as the handoff says; clean",
+    "E-7": "north-west corner of the great hall, wall niches ruled straight; clean",
+    "F-7": "way from the hall F-5 into the great hall open and as wide as the floor; clean",
+    "G-6": "south wall of the hall G-5 straight, blind slab left out; clean",
+    "H-6": "partition wall-t4d5c5 meets the south wall, wall-t772bf ends free at its pillar, so people pass round it; clean",
+    "G-7": "north-east corner of the great hall joined; clean",
+    "H-7": "corridor corner and the door _25y at 1064,944 open; clean",
+    "I-6": "corridor corner and the free end of the partition wall-td0563 at 1100,740 right; clean",
+    "J-6": "doorway from the corridor into the hall J-7 open at 1200,784; clean",
+    "I-7": "west doorway of the hall J-7 open, partition wall-t842b9 ends at its pillar; clean",
+    "J-7": "partitions wall-t842b9 and wall-t75926 with ways round their ends, east doorway open; clean",
+    "K-7": "corridor corner and its doorway to the hall J-8 open at 1384,944; clean",
+    "E-8": "west part of the great hall, bases base-nw and base-sw with three pillars each lie as on the texture; clean",
+    "F-8": "middle pillar wall-t261ec and the bases base-ne and base-se at their true place; clean",
+    "E-9": "south-west corner of the great hall joined; clean",
+    "F-9": "south way out of the great hall open; clean",
+    "G-8": "east way out of the great hall open and straight; clean",
+    "H-8": "door _25w at 984,1024 open; round base and pillar at their true place, but with a darker line than the great hall's bases (finding)",
+    "G-9": "south-east corner of the great hall joined; clean",
+    "H-9": "door _25x at 1064,1104 open, corridor corner joined; clean",
+    "I-8": "east wall of the round-base hall straight, blind slab wall-td4f5a left out; clean",
+    "J-8": "west wall of the hall J-8 straight, blind slab wall-t14c59 left out; clean",
+    "I-9": "west doorway of the hall J-9 open, partition wall-t86828 starts at its pillar; clean",
+    "J-9": "door _25v at 1304,1184 open, partition wall-t699ea meets the north wall; clean",
+    "K-8": "hall J-8 with its four pillars, east wall straight, blind slab left out; clean",
+    "K-9": "south doorway of the hall J-8 open at 1384,1104, corridor corner joined; clean",
+    "E-10": "north-west corner of the hall F-10, joined; clean",
+    "F-10": "door _25u at 744,1264 open, partitions wall-t94d61 and wall-t74bd3 as in the data; clean",
+    "E-11": "west and south walls of the hall F-10 straight, partition wall-t74bd3 meets the west wall; clean",
+    "F-11": "partition wall-t94d61 meets the south wall as in the data (its twin in F-5 does not, also as in the data); south doorway open; clean",
+    "G-10": "pillarless hall G-10, north wall straight; clean",
+    "H-10": "doorway at 984,1344 open, partition wall-tc1aa5 meets the north wall, wall-t57bbc starts free at its pillar; clean",
+    "G-11": "wall between the halls G-10 and G-12 closed as solid-between-halls-south says; clean",
+    "H-11": "partitions wall-t57bbc and wall-t808e9 joined, south doorway at 1064,1424 open; clean",
+    "I-10": "door _25t at 1144,1344 open, corridor corner joined; clean",
+    "J-10": "south doorway of the hall J-9 open at 1200,1264; clean",
+    "I-11": "partition wall-t808e9 closes its corner, hall corner joined; clean",
+    "J-11": "south-east corner of the corridor joined; clean",
+    "F-12": "door _25s at 824,1504 open, corridor corner joined; clean",
+    "G-12": "hall G-12 with its four pillars, south wall straight, blind slab left out; clean",
+    "H-12": "doorway at 984,1504 open, corridor corner joined; clean",
+    "I-12": "south-east corner of the corridor joined; clean"
+   },
+   "summary": "The map shows the one storey of halls and corridors as the data has it: walls are straight and joined, all 10 listed doors are open, and the partitions of the six halls match the traced walls. Every hall can be reached. One low finding on the line of the round base in H-8."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-8/d3",
+   "box": [
+    1046,
+    1006,
+    1082,
+    1042
+   ],
+   "ids": [
+    "round-base",
+    "round-base-pillar"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The round base has a darker line than the like bases of the great hall",
+   "text": "round-base and round-base-pillar are rm-s-building, nearly as dark and wide as a wall. The four bases of the great hall (base-nw, base-ne, base-sw, base-se) and their pillars, the same kind of thing and also half a yalm high, are the thinner, lighter rm-s-decoration. So the ring in H-8 reads as a wall round the pillar, though its base is a low step and counted as floor. One kind of thing has one style (Z-01): give round-base and round-base-pillar the class rm-s-decoration too, and keep their shape, place and the paper fill of the pillar.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

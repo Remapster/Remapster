@@ -1,0 +1,162 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2be1cb55492cefb3f1998a619d795c762c54b21f",
+    "features.geojson": "cfdf7685d651556555d573f10d6dbd8ff79904b3",
+    "frame.json": "4863e589d9316837bfbc15a5b0d9b48534108c5a",
+    "trim.json": "549d3cf512855d33619ada12f67f218c03685592",
+    "walkable.geojson": "fdd9ea8acdb64df0e90acf240d26e243bfeb547b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "text": "The data has no exit and no passage for this map, so no wall is open to the outside and there is no exit label. All 46 pieces (25 rooms, 3 halls, 8 stair corridors, 10 bends) join into one floor. reach calls it an island only for want of an exit.",
+   "applies_to": {
+    "box": [
+     480,
+     320,
+     1570,
+     1728
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Eight straight corridors join the west (4 yalm) to the east (0 yalm), each with one wide flight in its middle, left as plain floor. Middles in px: 992,512; 992,640; 864,768; 736,896; 736,1152; 864,1280; 992,1408; 992,1536. The flights are about 45 px long along the corridor and 28 px wide, with a smooth slope along both walls.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-centres",
+   "text": "The small octagon in the middle of each large hall (608,640; 608,1408; 1120,1024) is the central pillar. The four low bases with three pillars each round it have no wall line: they are about half a yalm high. They could be landmarks.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "round-bases",
+   "text": "K-7 (1376,896) and K-9 (1376,1152) have a round base with a pillar and posts in the middle of the room, about 26 px across. No wall line drawn; a landmark would tell these two rooms from the others.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions",
+   "text": "The three-sided squares with a line from the middle to one side, in G-5, I-6, G-7, E-8, K-8, G-9, I-10 and G-11, are real walls that people walk round. Their free ends are meant (lint lists 24).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-f8-g8",
+   "text": "Closed on purpose: solid wall on both sides in 3D, though the floor data runs across.",
+   "applies_to": {
+    "box": [
+     788,
+     1000,
+     812,
+     1048
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-k8-l8",
+   "text": "Closed on purpose: solid wall between K-8 and L-8; the way goes round by K-7 or K-9.",
+   "applies_to": {
+    "box": [
+     1428,
+     1000,
+     1452,
+     1048
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "false-doors",
+   "text": "Closed doors with nothing behind them, on the outside of H-3, F-8 and H-13 (north and south sides), are plain wall here.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "simplified",
+   "text": "Left out: nooks of 2 to 3 px at the pillars along the room walls and at the corridor ends, and drops of at most 0.8 yalm round pillar feet. The outer walls of the bends are moved about 2 px in, onto the line of the corridor they lead to.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2be1cb55492cefb3f1998a619d795c762c54b21f",
+    "features.geojson": "cfdf7685d651556555d573f10d6dbd8ff79904b3",
+    "frame.json": "4863e589d9316837bfbc15a5b0d9b48534108c5a",
+    "trim.json": "549d3cf512855d33619ada12f67f218c03685592",
+    "walkable.geojson": "fdd9ea8acdb64df0e90acf240d26e243bfeb547b"
+   },
+   "outputs": {
+    "drawing.svg": "8ab4ac76f7d12ce4cc6ef1def54e086064d11b9f"
+   }
+  }
+ ]
+}

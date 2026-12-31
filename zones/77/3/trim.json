@@ -1,0 +1,52 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "all chambers, corridors and doorways: the one floor of this map, at 0 yalm",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3.5,
+     "why": "ceilings of the chambers and corridors, and the upper parts of the walls"
+    },
+    {
+     "op": "notfloor",
+     "h": [
+      3.9,
+      16
+     ],
+     "box": [
+      150,
+      110,
+      362,
+      400
+     ],
+     "why": "tops of lintels, wall mouldings, walls and partitions at 4 to 15 yalm: nobody gets up there and none is a way"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:6780",
+      "0:6781",
+      "0:6789",
+      "0:6790",
+      "0:6797",
+      "0:6804",
+      "0:6809",
+      "0:6810",
+      "0:6811",
+      "0:6812"
+     ],
+     "why": "the shut panels of the 10 doors that open (brief, Doors): each stands across a way people walk. The same panel at 196,336 and 236,256 has no door in the data and stays"
+    }
+   ]
+  }
+ ]
+}

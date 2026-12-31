@@ -1,0 +1,690 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (chambers 1.000; all floor 1.000); marked not floor, in none of these shares: 3272.9 m.u.² of reached floor: chambers.ops[1] 3272.9 (the tops of the chamber walls, their cornices and the free-standing partitions, 6.6 yalm and more over the floor beside them; no stair or ramp leads up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9ea5702a89ef9c36c945543862296c1d7e471a6e",
+    "frame.json": "aef06b6c43ce4c6803f5280e35ef66efc2a4c93f",
+    "walkable.geojson": "c9efde0e415e76f952fe907a7fde37059336c91f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-upper-level",
+   "text": "The map has one floor to draw. The level 1 pieces in the brief (P1 to P86, marked as crossing the floor) are the tops of the chamber walls and their cornices, 9 yalm over the floor beside them, and the tops of the free-standing partitions at 6.6. No stair or ramp leads up. They are marked as not floor: draw no floor-L1 bars and no walls-hidden for them. The small pieces P311, P312, P641, P557 and P568 are tops of door lintels.",
+   "applies_to": {
+    "box": [
+     136,
+     116,
+     376,
+     396
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ceilings-removed",
+   "text": "The trim removes the ceilings of all 16 chambers and all corridors, the upper parts of walls and columns, and the lintels over the doorways. This zone map has no game map to compare with.",
+   "applies_to": {
+    "box": [
+     136,
+     116,
+     376,
+     396
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "height-steps",
+   "text": "Four chambers lie 4 yalm higher than the rest: those centred at 236,136 and 236,176 in the north, 236,336 and 236,376 in the south. The four corner pieces beside them are high too. The four straight corridors centred at 196,176, 276,176, 196,336 and 276,336 are the stairs between the two heights.",
+   "applies_to": {
+    "box": [
+     188,
+     116,
+     284,
+     396
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-way-1",
+   "text": "No way through between the chambers at 196,216 and 236,216. Two short floor slabs lie here behind the walls and look like a passage from above, and the walkable floor data runs on to them. In 3D both sides are solid wall with a half column in front. Close both walls and leave the slabs out.",
+   "applies_to": {
+    "box": [
+     212,
+     212,
+     220,
+     220
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-way-2",
+   "text": "No way through between the chambers at 196,296 and 236,296. Two short floor slabs lie here behind the walls and look like a passage from above, and the walkable floor data runs on to them. In 3D both sides are solid wall with a half column in front. Close both walls and leave the slabs out.",
+   "applies_to": {
+    "box": [
+     212,
+     292,
+     220,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-way-3",
+   "text": "No way through between the chambers at 236,176 and 236,216. Two short floor slabs lie here behind the walls and look like a passage from above, and the walkable floor data runs on to them. In 3D both sides are solid wall with a half column in front. Close both walls and leave the slabs out.",
+   "applies_to": {
+    "box": [
+     232,
+     192,
+     240,
+     200
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-way-4",
+   "text": "No way through between the chambers at 236,296 and 236,336. Two short floor slabs lie here behind the walls and look like a passage from above, and the walkable floor data runs on to them. In 3D both sides are solid wall with a half column in front. Close both walls and leave the slabs out.",
+   "applies_to": {
+    "box": [
+     232,
+     312,
+     240,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-behind-wall-1",
+   "text": "A short floor slab behind a solid wall, not a niche or an exit: the wall runs straight on in front of it. Leave it out.",
+   "applies_to": {
+    "box": [
+     232,
+     114,
+     240,
+     120
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-behind-wall-2",
+   "text": "A short floor slab behind a solid wall, not a niche or an exit: the wall runs straight on in front of it. Leave it out.",
+   "applies_to": {
+    "box": [
+     134,
+     252,
+     140,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-behind-wall-3",
+   "text": "A short floor slab behind a solid wall, not a niche or an exit: the wall runs straight on in front of it. Leave it out.",
+   "applies_to": {
+    "box": [
+     212,
+     252,
+     218,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-behind-wall-4",
+   "text": "A short floor slab behind a solid wall, not a niche or an exit: the wall runs straight on in front of it. Leave it out.",
+   "applies_to": {
+    "box": [
+     294,
+     252,
+     300,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-behind-wall-5",
+   "text": "A short floor slab behind a solid wall, not a niche or an exit: the wall runs straight on in front of it. Leave it out.",
+   "applies_to": {
+    "box": [
+     372,
+     252,
+     378,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-behind-wall-6",
+   "text": "A short floor slab behind a solid wall, not a niche or an exit: the wall runs straight on in front of it. Leave it out.",
+   "applies_to": {
+    "box": [
+     272,
+     232,
+     280,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-behind-wall-7",
+   "text": "A short floor slab behind a solid wall, not a niche or an exit: the wall runs straight on in front of it. Leave it out.",
+   "applies_to": {
+    "box": [
+     272,
+     274,
+     280,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-behind-wall-8",
+   "text": "A short floor slab behind a solid wall, not a niche or an exit: the wall runs straight on in front of it. Leave it out.",
+   "applies_to": {
+    "box": [
+     312,
+     194,
+     320,
+     200
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-behind-wall-9",
+   "text": "A short floor slab behind a solid wall, not a niche or an exit: the wall runs straight on in front of it. Leave it out.",
+   "applies_to": {
+    "box": [
+     312,
+     312,
+     320,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-behind-wall-10",
+   "text": "A short floor slab behind a solid wall, not a niche or an exit: the wall runs straight on in front of it. Leave it out.",
+   "applies_to": {
+    "box": [
+     232,
+     392,
+     240,
+     398
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-door-1",
+   "text": "A doorway with a door panel, and nothing behind it: no floor, no exit in the data, and no entry in the brief's list of doors. The niche is real floor. Close it with a wall line at the door.",
+   "applies_to": {
+    "box": [
+     232,
+     233,
+     240,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-door-2",
+   "text": "A doorway with a door panel, and nothing behind it: no floor, no exit in the data, and no entry in the brief's list of doors. The niche is real floor. Close it with a wall line at the door.",
+   "applies_to": {
+    "box": [
+     232,
+     274,
+     240,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-door-3",
+   "text": "A doorway with a door panel, and nothing behind it: no floor, no exit in the data, and no entry in the brief's list of doors. The niche is real floor. Close it with a wall line at the door.",
+   "applies_to": {
+    "box": [
+     214,
+     172,
+     219,
+     180
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-door-4",
+   "text": "A doorway with a door panel, and nothing behind it: no floor, no exit in the data, and no entry in the brief's list of doors. The niche is real floor. Close it with a wall line at the door.",
+   "applies_to": {
+    "box": [
+     253,
+     172,
+     258,
+     180
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-door-5",
+   "text": "A doorway with a door panel, and nothing behind it: no floor, no exit in the data, and no entry in the brief's list of doors. The niche is real floor. Close it with a wall line at the door.",
+   "applies_to": {
+    "box": [
+     214,
+     332,
+     219,
+     340
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-door-6",
+   "text": "A doorway with a door panel, and nothing behind it: no floor, no exit in the data, and no entry in the brief's list of doors. The niche is real floor. Close it with a wall line at the door.",
+   "applies_to": {
+    "box": [
+     253,
+     332,
+     258,
+     340
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-panels",
+   "text": "The 12 doors of the brief have a closed panel in the 3D data and lead to the next chamber or corridor. They are openings, as the brief says. Some preview wall lines run across open doorways, for instance at 196,236, 196,276 and 176,256: cut them there.",
+   "applies_to": {
+    "box": [
+     172,
+     132,
+     300,
+     380
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions-236-136",
+   "text": "Thin partitions about 6.6 yalm high stand between the columns of this chamber and stop people. Their lines break at each column in the preview; in the game partition and column are one closed wall, and the middle one joins the outer wall. The trim cuts them at 3 yalm, so the texture hardly shows them; the height picture does.",
+   "applies_to": {
+    "box": [
+     217,
+     117,
+     255,
+     155
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions-276-216",
+   "text": "Thin partitions about 6.6 yalm high stand between the columns of this chamber and stop people. Their lines break at each column in the preview; in the game partition and column are one closed wall, and the middle one joins the outer wall. The trim cuts them at 3 yalm, so the texture hardly shows them; the height picture does.",
+   "applies_to": {
+    "box": [
+     257,
+     197,
+     295,
+     235
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions-156-256",
+   "text": "Thin partitions about 6.6 yalm high stand between the columns of this chamber and stop people. Their lines break at each column in the preview; in the game partition and column are one closed wall, and the middle one joins the outer wall. The trim cuts them at 3 yalm, so the texture hardly shows them; the height picture does.",
+   "applies_to": {
+    "box": [
+     137,
+     237,
+     175,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions-196-256",
+   "text": "Thin partitions about 6.6 yalm high stand between the columns of this chamber and stop people. Their lines break at each column in the preview; in the game partition and column are one closed wall, and the middle one joins the outer wall. The trim cuts them at 3 yalm, so the texture hardly shows them; the height picture does.",
+   "applies_to": {
+    "box": [
+     177,
+     237,
+     215,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions-316-256",
+   "text": "Thin partitions about 6.6 yalm high stand between the columns of this chamber and stop people. Their lines break at each column in the preview; in the game partition and column are one closed wall, and the middle one joins the outer wall. The trim cuts them at 3 yalm, so the texture hardly shows them; the height picture does.",
+   "applies_to": {
+    "box": [
+     297,
+     237,
+     335,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions-356-256",
+   "text": "Thin partitions about 6.6 yalm high stand between the columns of this chamber and stop people. Their lines break at each column in the preview; in the game partition and column are one closed wall, and the middle one joins the outer wall. The trim cuts them at 3 yalm, so the texture hardly shows them; the height picture does.",
+   "applies_to": {
+    "box": [
+     337,
+     237,
+     375,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions-276-296",
+   "text": "Thin partitions about 6.6 yalm high stand between the columns of this chamber and stop people. Their lines break at each column in the preview; in the game partition and column are one closed wall, and the middle one joins the outer wall. The trim cuts them at 3 yalm, so the texture hardly shows them; the height picture does.",
+   "applies_to": {
+    "box": [
+     257,
+     277,
+     295,
+     315
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions-236-376",
+   "text": "Thin partitions about 6.6 yalm high stand between the columns of this chamber and stop people. Their lines break at each column in the preview; in the game partition and column are one closed wall, and the middle one joins the outer wall. The trim cuts them at 3 yalm, so the texture hardly shows them; the height picture does.",
+   "applies_to": {
+    "box": [
+     217,
+     357,
+     255,
+     395
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-196-216",
+   "text": "A round platform about 7 yalm across and 0.5 high, with a column in the middle and slim pillars at its rim. People can step onto it. Too low for a height tone of its own.",
+   "applies_to": {
+    "box": [
+     191,
+     211,
+     201,
+     221
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-316-216",
+   "text": "A round platform about 7 yalm across and 0.5 high, with a column in the middle and slim pillars at its rim. People can step onto it. Too low for a height tone of its own.",
+   "applies_to": {
+    "box": [
+     311,
+     211,
+     321,
+     221
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-196-296",
+   "text": "A round platform about 7 yalm across and 0.5 high, with a column in the middle and slim pillars at its rim. People can step onto it. Too low for a height tone of its own.",
+   "applies_to": {
+    "box": [
+     191,
+     291,
+     201,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-316-296",
+   "text": "A round platform about 7 yalm across and 0.5 high, with a column in the middle and slim pillars at its rim. People can step onto it. Too low for a height tone of its own.",
+   "applies_to": {
+    "box": [
+     311,
+     291,
+     321,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9ea5702a89ef9c36c945543862296c1d7e471a6e",
+    "frame.json": "aef06b6c43ce4c6803f5280e35ef66efc2a4c93f",
+    "walkable.geojson": "c9efde0e415e76f952fe907a7fde37059336c91f"
+   },
+   "outputs": {
+    "trim.json": "fb215d5008e6dc39cc6a7acc77e8c0455298b5da"
+   }
+  }
+ ]
+}

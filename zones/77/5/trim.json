@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "chambers",
+   "why": "all chambers and corridors, ceilings and door lintels cut away; no floor lies over other floor here",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceilings of the chambers and corridors, and the lintels of the doorways, over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      130,
+      110,
+      382,
+      400
+     ],
+     "h": [
+      6.4,
+      19
+     ],
+     "why": "the tops of the chamber walls, their cornices and the free-standing partitions, 6.6 yalm and more over the floor beside them; no stair or ramp leads up"
+    }
+   ]
+  }
+ ]
+}

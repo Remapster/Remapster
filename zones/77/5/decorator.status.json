@@ -1,0 +1,76 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1b166fb36891aa0765118a28183c9bd5bff0e3d1",
+    "edges.geojson": "1ca10daff6ef44052159bd998d9603173e32f26b",
+    "features.geojson": "9ea5702a89ef9c36c945543862296c1d7e471a6e",
+    "frame.json": "aef06b6c43ce4c6803f5280e35ef66efc2a4c93f",
+    "trim.json": "fb215d5008e6dc39cc6a7acc77e8c0455298b5da",
+    "walkable.geojson": "c9efde0e415e76f952fe907a7fde37059336c91f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The map has no labels on purpose: it has no game map, no exits and no rooms, and the brief gives no name for any chamber. The names of the area groups in the drawing, such as Chamber F-7, are the cartographer's working names, not names of the game.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platforms-drawn",
+   "text": "The platforms in F-7, J-7, F-9 and J-9 have a light brown rim and no fill, because people can step onto them; only the column in the middle is filled with paper. The three slim pillars at each rim are about 2 px wide and left out.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-width",
+   "text": "The treads of the four flights run from x 770 to 798 and from x 1090 to 1118, as wide as the steps in the texture. The strips on both sides, up to the walls, are smooth sloping borders without steps, so the lines stop short of the walls.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1b166fb36891aa0765118a28183c9bd5bff0e3d1",
+    "edges.geojson": "1ca10daff6ef44052159bd998d9603173e32f26b",
+    "features.geojson": "9ea5702a89ef9c36c945543862296c1d7e471a6e",
+    "frame.json": "aef06b6c43ce4c6803f5280e35ef66efc2a4c93f",
+    "trim.json": "fb215d5008e6dc39cc6a7acc77e8c0455298b5da",
+    "walkable.geojson": "c9efde0e415e76f952fe907a7fde37059336c91f"
+   },
+   "outputs": {
+    "decor.svg": "61716fd10e89db4dafe0892535ba02e1aff7de5a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
