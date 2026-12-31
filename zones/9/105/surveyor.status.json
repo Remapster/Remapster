@@ -1,0 +1,220 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (floor 0.997; all floor 0.996); marked not floor, in none of these shares: 190.6 m.u.² of reached floor: floor.ops[1] 150.8 (mouldings and pillar tops on the rift hall's wall, the two rings of the frame round the rift and scraps of the shaft over it, 2 yalms and more over the floor with no stairs to them); floor.ops[2] 1.3 (tops of the wall moulding in the north corridor, 3 yalms up, a hand wide); floor.ops[3] 38.6 (the hall's floor inside the solid warp platform: walls on every side, people walk on the platform over it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "cc601d947838d5228b5e6d0c20bc658426e805da",
+    "frame.json": "f81a73e75fb1807fb086c1e64757bb769ebfdb8d",
+    "walkable.geojson": "5aab3a78c87a02b825d9adf2823c16429974f706"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-game-map",
+   "text": "This map has no game map, so nothing here was compared with one. The one trim, floor, shows the whole map: it is one storey, with nothing walkable over other walkable floor except the warp platform.",
+   "applies_to": {
+    "box": [
+     214,
+     218,
+     298,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "doorway-with-wall",
+   "text": "The doorway south of the east hall has a decorated frame on its south side, but in the 3D view a full brick wall stands right behind it, and from the hall there is only plain wall. The floor data runs through it, and the brief lists no door here. The traced wall lines close it. I could not tell whether the wall opens in the game. As drawn it is shut; if an editor knows it as a door, open it 3 map units wide, x 286.5 to 289.5.",
+   "applies_to": {
+    "box": [
+     281,
+     253,
+     295,
+     258
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "open-mouth-west",
+   "text": "The short arm at the south end of the east corridor ends in an open arch, with nothing behind it in the 3D view, also with the whole zone shown. The brief lists no exit or passage here. The wall lines close it at x 280. By E-01 a wall line at the end of the floor is right unless an editor knows a way on.",
+   "applies_to": {
+    "box": [
+     279,
+     308,
+     286,
+     316
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "missing-lines-stairs",
+   "text": "The wall lines have gaps along the stretches with stairs: both ends of the north corridor, the west corridor at y 227 to 238 and 274 to 286, and the east corridor at y 227 to 238 and 290 to 302. The walls there are straight and go on from the lines on both sides. Tracing settings did not close the gaps.",
+   "applies_to": {
+    "box": [
+     220,
+     220,
+     293,
+     303
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cut-corners",
+   "text": "At the two north corners of the corridor the wall lines are rounded and follow the wall moulding; in the texture picture the floor outline is a square corner. Judge by the height map.",
+   "applies_to": {
+    "box": [
+     220,
+     220,
+     292,
+     230
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rift-pillars",
+   "text": "The round hall has a rift in a shallow basin in its middle, 1.5 yalms under the floor, with low steps round it. Over it stands a frame of four pillars with two rings. The rings are cut away, as they hide the floor; the four pillar feet stay and show in the height map at (253, 253), (259, 253), (253, 259) and (259, 259). The wall lines leave out feet and steps.",
+   "applies_to": {
+    "box": [
+     249,
+     249,
+     263,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-shaft",
+   "text": "The brief has a lift (@094) and passages to 9/16 at the middle of the round hall, all 13 to 16 yalms over this floor. They belong to the open shaft in the hall's ceiling, which is cut away. No floor of this map reaches them on foot.",
+   "applies_to": {
+    "box": [
+     251,
+     251,
+     261,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "mouldings",
+   "text": "Marked as not floor: the top of the wall moulding round the round hall, the rings of the frame and four small moulding tops in the north corridor. The data counts them as reached, but they are 2 yalms and more up with no stairs. The brief's pieces P145, P11 and P12 are these: draw no upper level or bridge for them.",
+   "applies_to": {
+    "box": [
+     241,
+     220,
+     272,
+     271
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "warp-platform",
+   "text": "P3 is the top of a solid stone platform, 2.5 yalms high, with stairs up from the north at y 283 to 286. It is floor people walk on, not a bridge: the floor data under it is inside the stone and is marked as not floor, so no dashed walls under it. The traced line round it is open to the north, at the stairs.",
+   "applies_to": {
+    "box": [
+     252,
+     282,
+     260,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exits-in-corridors",
+   "text": "The brief puts the exits to The Shrouded Maw, zi9g at (224, 271) and zi9i at (288, 284), in the middle of the west and east corridors, just before the stairs down. Nothing in the 3D view marks them: the corridor runs on, so no wall opens there.",
+   "applies_to": {
+    "box": [
+     220,
+     266,
+     293,
+     288
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "cc601d947838d5228b5e6d0c20bc658426e805da",
+    "frame.json": "f81a73e75fb1807fb086c1e64757bb769ebfdb8d",
+    "walkable.geojson": "5aab3a78c87a02b825d9adf2823c16429974f706"
+   },
+   "outputs": {
+    "trim.json": "524256431659ea84b75132017fa80daca84aff2c"
+   }
+  }
+ ]
+}
