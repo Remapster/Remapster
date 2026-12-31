@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "157/4",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -80,6 +80,49 @@
     "J-10": "southeast bend joined; clean"
    },
    "summary": "Both findings of the zone review are fixed: Fourth Floor stands under the title, and the tower outline has the lighter style asked for. Nothing else on the map changed. Halls, corridors, platforms and the winding stair are clean, and every way is open."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T07:41Z",
+   "reviewed": {
+    "decor.svg": "3a2ea5d6bc7c4302f16e37fbf36a4dd79882a628",
+    "drawing.svg": "580a8bfbbe2ab193ecc95b90964b5e1f7008fdac",
+    "labels.json": "d72f155d03ff6e833b64e36e45cf0721e73f698d",
+    "map.svg": "1ed881bf223845283e83bd08ac5293d86b8b92c5"
+   },
+   "coverage": {
+    "F-6": "west half of the northwest hall, round and closed; the platform's shadow fades softly on its floor",
+    "G-6": "platform with its outline open at the steps, four treads between two side lines, all inside the hall; clean",
+    "F-7": "hall opens into the corridor at the southwest, side walls join the ring; corridor runs on south, clean",
+    "G-7": "wall-1 closes the corridor from corner (882,914) to (910,930), floor on both sides, side walls whole; hall's south wall is clean",
+    "H-6": "north hall is a clean circle, open to the corridor in the south; where people land from the fifth floor (1023,773) is plain floor, no mark needed",
+    "I-6": "northwest quarter of the winding stair: treads fan evenly from ring to outer wall, faint, none crosses a wall",
+    "H-7": "T-junction below the north hall, three ways open, walls meet at the corners",
+    "I-7": "corridor turns south at the northeast corner; stair's lower west half and outer wall closed all round, clean",
+    "J-6": "northeast quarter of the stair: treads run to the open top at y 832, no line across it, as the style guide asks for spiral stairs",
+    "J-7": "dashed arc on the inner rim shows the stair going on; low floor in the southeast is open to the corridor, ring open there as in the height map; the drop at y 832 is the stair running on above, not a ledge to draw",
+    "F-8": "corridor from the northwest hall bends east, both walls whole and even in width",
+    "G-8": "T-junction with the north-south corridor, all three ways open, corners joined",
+    "F-9": "north part of the southwest hall, closed circle, soft shadow of the platform",
+    "G-9": "corridor opens into the southwest hall at its northeast, walls join the circle on both sides, no line across",
+    "I-8": "north-south corridor with its branch to the east hall, open, walls joined",
+    "J-8": "east hall open north, west and south; platform with four treads and an opening to the hall's middle, as in the northwest",
+    "I-9": "corridor meets the east-west one in an open T; south wall runs straight through",
+    "J-9": "wall-3 closes the corridor at y 1093 from x 1266 to 1294, joined on both sides, floor north and south of it; junction below is open",
+    "F-10": "southwest platform matches the other two: open at the steps, four treads, shadow round its foot",
+    "G-10": "hall opens southeast into the south corridor, both jambs join, walls straight and whole",
+    "H-9": "wall-2 closes the corridor just east of its bend, from (1042,1138) to (1056,1166), joined at both ends, floor on both sides; bend itself is clean",
+    "H-10": "south hall open north, west and east, circle joins the corridors on all sides",
+    "I-10": "south corridor, two straight walls, even width, clean",
+    "J-10": "corridor turns north at the southeast corner, walls joined, open both ways"
+   },
+   "remarks": {
+    "cartographer:north-west-barrier": "followed",
+    "cartographer:south-room-barrier": "followed",
+    "cartographer:east-room-barrier": "followed"
+   },
+   "summary": "The three lattice walls the feedback asks for are drawn, each from wall to wall with floor on both sides, and every hall can still be reached. Halls, corridors, platforms and the winding stair, now open at its top, are clean. One question goes to the data: the three platforms are probably the teleports to Lower Delkfutt's Tower and have no name."
   }
  ],
  "findings": [
@@ -183,6 +226,38 @@
    "title": "The tower's outline is darker than on the other maps",
    "text": "It has the class rm-s-building; 157/5, 157/6, 157/7 and 157/9 draw the same line as rm-s-decoration with data-unreached (Z-01). Right: rm-s-decoration, data-unreached kept. Its position is right.",
    "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "data",
+   "cell": "J-8/c3",
+   "box": [
+    1285,
+    1029,
+    1315,
+    1059
+   ],
+   "ids": [
+    "ledge-t73cad",
+    "ledge-tea3df",
+    "ledge-t08e94"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The three platforms have no teleport name",
+   "text": "The platforms at (848, 816), (1300, 1044) and (816, 1236) have no name, so a player cannot tell what they are for. The brief lists three ways to Lower Delkfutt's Tower (184), at (657, 636), (1509, 971) and (654, 1452), one marked 'Teleport to'. All three points are set by hand, not exact, and lie off the floor, so mapgen placed no name. features.geojson has event areas on the platforms: e4d0 at (852, 812), e4d2 at (1300, 1046), e4d1 at (811, 1238), and each listed point lies outward from one of them. That they belong together is likely, not proven: the event areas name no target. Right: an editor confirms it and the places in the list move onto the platforms; then N-02 asks for Lower Delkfutt's Tower, type door, beside each one that leads there. If one is only a place of arrival, it gets none. Also in: G-6, F-10.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
