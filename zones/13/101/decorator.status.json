@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "62192ad5230630fc545b8fc717016d870bf8ab5d",
+    "edges.geojson": "f6f54272fe6c7faf157b7a2cebd0a49113aba87f",
+    "features.geojson": "583b979edac2ea43a26e2d71aca5ae8d4ac7fe5c",
+    "frame.json": "eda38b135b3c1236fd1816616a3fc14adb2d109c",
+    "trim.json": "08599921d6fa2874e0fa0182a5e868b4ebb25a85",
+    "walkable.geojson": "bececdf195a45c6120aad13d9c454a5ad3788683"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "furnace-drawn",
+   "text": "There is no game map here. The iron furnace at the north end of the hall is drawn as a landmark from the texture and 3D pictures: its 12-sided shell and the ring of its dome. It is real, stands against the walked floor and is the clearest thing to find the way by. Its front runs about 14 px over the end of the planks; there the drawing keeps the floor whole and the furnace stops at the floor's edge, y 557. If T-06 is read strictly (only scenery of a game map), take both shapes out.",
+   "applies_to": {
+    "box": [
+     1234,
+     438,
+     1366,
+     567
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. No game map prints a name, the data names no area and has no exit (N-01, N-02, T-06).",
+   "applies_to": {
+    "box": [
+     500,
+     390,
+     1660,
+     1632
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-things-left-out",
+   "text": "Rails in both tunnels, gratings, crates and barrels, rope fences, cage towers and rock pillars are not drawn. No drop is in the data and the ways reach the hall by ramps, so there are no red arrows and no stairs.",
+   "applies_to": {
+    "box": [
+     500,
+     390,
+     1660,
+     1632
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-end-closed",
+   "text": "drawing.svg leaves no gap at the end of the south-west tunnel: its wall runs across at y 1632, though in 3D the tunnel mouth and its rails are open there and the model just stops. With no exit in the data the closed end fits T-06; please confirm it is meant and not a passage to another map of the zone.",
+   "applies_to": {
+    "box": [
+     500,
+     1620,
+     562,
+     1640
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "62192ad5230630fc545b8fc717016d870bf8ab5d",
+    "edges.geojson": "f6f54272fe6c7faf157b7a2cebd0a49113aba87f",
+    "features.geojson": "583b979edac2ea43a26e2d71aca5ae8d4ac7fe5c",
+    "frame.json": "eda38b135b3c1236fd1816616a3fc14adb2d109c",
+    "trim.json": "08599921d6fa2874e0fa0182a5e868b4ebb25a85",
+    "walkable.geojson": "bececdf195a45c6120aad13d9c454a5ad3788683"
+   },
+   "outputs": {
+    "decor.svg": "2c94018a5bf25b6ad10db2bc7b864ec32619f635",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

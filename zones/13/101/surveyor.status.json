@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (mine 0.995; all floor 0.995); marked not floor, in none of these shares: 29454.2 m.u.² of reached floor: mine.ops[0] 28774.4 (black backdrop slabs (gb_yuka01) 40 yalm under the plank ways; nobody walks there); mine.ops[2] 487.5 (tops of tunnel beams, rock snags and the scaffolds and crates on the corner towers; the walked floor lies between -2.3 and 2); mine.ops[3] 192.3 (tops of the crates and barrels on the east platform (gb_hako)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "583b979edac2ea43a26e2d71aca5ae8d4ac7fe5c",
+    "frame.json": "eda38b135b3c1236fd1816616a3fc14adb2d109c",
+    "walkable.geojson": "bececdf195a45c6120aad13d9c454a5ad3788683"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "natural-lines-missing",
+   "text": "The wall lines of this map hold only crates and other small things on the planks, and one stroke across the tunnel mouth at px (564,1534). No tunnel side, plank edge or hall rim was traced, with any tracing setting tried. Draw those edges from the texture and height pictures and from walkable.floor-L1.png. Do not take the traced boxes for walls.",
+   "applies_to": {
+    "box": [
+     125,
+     100,
+     405,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "black-slabs",
+   "text": "walkable.geojson has large rectangles on level 0 at -40 yalm. They are flat black backdrop slabs (gb_yuka01) far under the plank ways, no floor. The trim removes them. Draw no floor or wall for them; the ways on level 1 cross nothing, so they need no dashed walls below. The two tunnels, the plank ways and the hall are one walked storey, from -2.3 to 2 yalm.",
+   "applies_to": {
+    "box": [
+     101,
+     152,
+     358,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The large round shapes are rock pillars cut open at about walking height; their white middles are hollow meshes, not pits. They stand in the void beside the ways and are no floor. The one at (195,184) stands inside the west ring of planks, which runs round part of it. The hall rests on the top of a wide pillar: the rock seen between its planks is about 8 yalm or more below.",
+   "applies_to": {
+    "box": [
+     140,
+     90,
+     435,
+     440
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-platform",
+   "text": "The plank platform in the north-east is drawn in the game, but the floor data stops at a slanting line from about px (1465,568) to (1501,635). Beyond it only tops of crates and barrels count as floor, and those are marked as not floor. It looks like scenery beyond an unseen wall; I could not confirm that in the data.",
+   "applies_to": {
+    "box": [
+     361,
+     98,
+     414,
+     158
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-ramps",
+   "text": "The hall floor is at -2 yalm. The west way (u 293 to 303) and the south way (v 215 to 205) come down to it from 0 by ramps, not drops: no line across them. The north part (-1) and the north-east part (-0.5) are a little higher than the hall.",
+   "applies_to": {
+    "box": [
+     290,
+     140,
+     360,
+     226
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-end",
+   "text": "The south-west tunnel stops at v 408 where the data ends, and the brief lists no exit there.",
+   "applies_to": {
+    "box": [
+     126,
+     395,
+     141,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corner-towers",
+   "text": "The dark squares in the north-west, south-west and south-east corners of the hall are floors of tall wooden cage towers. The trim removes the towers above, with their scaffolds and crates.",
+   "applies_to": {
+    "box": [
+     280,
+     138,
+     372,
+     230
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map to compare with. Removed: upper parts of the rock pillars, hanging rocks, tunnel roofs and beams, the tower tops and the upper part of the machine building north of the hall, all over 3 yalm above the floor, and the black slabs. None has walked floor on it as far as the pictures show.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "583b979edac2ea43a26e2d71aca5ae8d4ac7fe5c",
+    "frame.json": "eda38b135b3c1236fd1816616a3fc14adb2d109c",
+    "walkable.geojson": "bececdf195a45c6120aad13d9c454a5ad3788683"
+   },
+   "outputs": {
+    "trim.json": "08599921d6fa2874e0fa0182a5e868b4ebb25a85"
+   }
+  }
+ ]
+}

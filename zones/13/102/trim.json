@@ -1,0 +1,90 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the tunnels and the wooden arena, the only floor people walk on",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tunnel ceilings, rock pillars and chimneys over the floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "gb_yuka01"
+     ],
+     "why": "three flat black sheets 40 yalms under the deck, the dark of the pit"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "gb_yuka01"
+     ],
+     "why": "the black sheets at the bottom of the pit: a backdrop, no way leads down there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      189,
+      258,
+      235,
+      294
+     ],
+     "h": [
+      123.6,
+      132
+     ],
+     "why": "tops of pit props, beams and nets under the ceiling of the west tunnel, 4 to 6 yalms over the way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      334,
+      196,
+      404,
+      240
+     ],
+     "h": [
+      123.6,
+      132
+     ],
+     "why": "tops of pit props, beams and nets under the ceiling of the east tunnel, 4 to 6 yalms over the way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      108,
+      278,
+      189,
+      315
+     ],
+     "h": [
+      126.6,
+      132
+     ],
+     "why": "beam tops and nets under the ceiling where the west tunnel lies higher"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "gb_hako_big2",
+      "gb_hako_mid2",
+      "ju310_table01"
+     ],
+     "why": "crates and a table on the deck"
+    }
+   ],
+   "tracing": {
+    "shortest_line_yalm": 4,
+    "reach_yalm": 3
+   }
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4ea07e1a52ca6f5d5dec1a9bc6f72550827cac92",
+    "features.geojson": "d50a6d3b70ba19c985b35b87c5feab3a7709c2cb",
+    "frame.json": "b334178e35fcb0dd7d4d35fdb686598906bd2c02",
+    "trim.json": "738958cc3fa1fad183e80bdb8a476ea53d129e2d",
+    "walkable.geojson": "39ad6f2fee57d547cd6b5c51e8d7b502fb416933"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "unreached-deck",
+   "text": "The deck east of the rope (x 1292), round the rock column, is an island on purpose: real planks at the same height, but the data gives no way past the rope. Drawn with paler lines (F-03).",
+   "applies_to": {
+    "box": [
+     1292,
+     900,
+     1536,
+     1056
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rope-line",
+   "text": "The wall line across the deck at x 1292 is a rope on three posts (mesh _gb_boss10), with an unseen wall along it. The data has no door there and nothing that says it opens. If it opens during the fight, the line has to go and the deck behind it gets full lines.",
+   "applies_to": {
+    "box": [
+     1284,
+     958,
+     1300,
+     1010
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-past-exit",
+   "text": "The tunnel goes on west to x 412 in the data. The exit to Newton Movalpolos stands at x 869, so only about 64 px beyond it are drawn, as the way past the exit (E-02).",
+   "applies_to": {
+    "box": [
+     412,
+     950,
+     869,
+     1016
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-gap",
+   "text": "The narrow opening between the rock column and the planks on its east side is marked as a pit (W-12): below it is only steep dark rock and the black bottom of the shaft. The gap in the planks south-west of the column is open to the shaft outside and has no fill.",
+   "applies_to": {
+    "box": [
+     1430,
+     950,
+     1466,
+     1018
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "columns-left-out",
+   "text": "The other rock columns in the shaft, north, south and east of the deck, are scenery with no floor on them and are left out (T-06). The wire gratings in the planks are plain floor, no holes. No stairs were seen.",
+   "applies_to": {
+    "box": [
+     988,
+     664,
+     1744,
+     1432
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "column-nook",
+   "text": "West of the rock column the planks stop up to 3 yalms short of the rock, over about 9 square yalms. That nook is left out and the floor runs on to the rock (W-07, W-08). The east side of the column's outline is the line of the pit beside it.",
+   "applies_to": {
+    "box": [
+     1360,
+     964,
+     1390,
+     1004
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4ea07e1a52ca6f5d5dec1a9bc6f72550827cac92",
+    "features.geojson": "d50a6d3b70ba19c985b35b87c5feab3a7709c2cb",
+    "frame.json": "b334178e35fcb0dd7d4d35fdb686598906bd2c02",
+    "trim.json": "738958cc3fa1fad183e80bdb8a476ea53d129e2d",
+    "walkable.geojson": "39ad6f2fee57d547cd6b5c51e8d7b502fb416933"
+   },
+   "outputs": {
+    "drawing.svg": "8bd3cdc60c6c870760d5a3af2d8119ec5db8f365"
+   }
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ed1f50cd9aecda011269ebdcaa4c161d7fca9891",
+    "edges.geojson": "42c933d514055153579497c1638a0025f2cd1523",
+    "features.geojson": "a8e0512b4c932311e2e2ea9f74fa7442806517ce",
+    "frame.json": "8b38db166d652562e5818c6bbc94064df4b85a74",
+    "trim.json": "f3c34fc2bcda5e6e308da1bd178114ac1f0e4272",
+    "walkable.geojson": "12f9893168d1332351533ddeb9d8f88fa8646cb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rails-and-things",
+   "text": "There is no game map. The rails, three mine carts, crates and the table come from the texture map and the 3D view. They are decorations; the floor runs on under them. The west rails run on into the way past the exit on purpose.",
+   "applies_to": {
+    "box": [
+     740,
+     800,
+     1610,
+     1170
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pit-not-drawn",
+   "text": "The pit round the deck and the three rock columns in it are left out on purpose: nobody reaches them, no game map shows them, and T-06 asks for nothing invented round an arena. An editor may want them.",
+   "applies_to": {
+    "box": [
+     945,
+     730,
+     1318,
+     1135
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-gate-mark",
+   "text": "The double gate _0d0 in the palisade is an opening without a symbol or a name (R-03, R-07). No source names it.",
+   "applies_to": {
+    "box": [
+     1150,
+     875,
+     1182,
+     965
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ed1f50cd9aecda011269ebdcaa4c161d7fca9891",
+    "edges.geojson": "42c933d514055153579497c1638a0025f2cd1523",
+    "features.geojson": "a8e0512b4c932311e2e2ea9f74fa7442806517ce",
+    "frame.json": "8b38db166d652562e5818c6bbc94064df4b85a74",
+    "trim.json": "f3c34fc2bcda5e6e308da1bd178114ac1f0e4272",
+    "walkable.geojson": "12f9893168d1332351533ddeb9d8f88fa8646cb8"
+   },
+   "outputs": {
+    "decor.svg": "28196d13610ece983f28a769e0f93f08c39660f7",
+    "labels.json": "92c427ced016b50681b77d0c78c565f4983603a7"
+   }
+  }
+ ]
+}
