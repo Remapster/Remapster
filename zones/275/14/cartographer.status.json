@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "baa090cda9850c07c131ffa82027d68f6c9029f6",
+    "edges.geojson": "f508f6aa93e9d39169e194a0e1888b1436fb1b3d",
+    "features.geojson": "57304ab93431a5f939163b208c708d6cca85e03b",
+    "frame.json": "191bbe3967b6f6f9f07bbad7b31d107f9308aada",
+    "trim.json": "2d60e9255f966f29f6fb2668ff558cdc55cbb3b7",
+    "walkable.geojson": "b71ee219b13c8ea405ca4c17f1f1895d85084576"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "dark-crosses",
-   "text": "The dark red cross in the middle of each diamond hall is a pattern sunk under floor that people walk over at -110 (surveyor's note dark-cross, and walkable.geojson). It is plain floor on purpose: no wall, hole or pit there, though svgq drops lists its edges.",
    "applies_to": {
     "box": [
      868,
@@ -50,6 +66,8 @@
      1204
     ]
    },
+   "id": "dark-crosses",
+   "text": "The dark red cross in the middle of each diamond hall is a pattern sunk under floor that people walk over at -110 (surveyor's note dark-cross, and walkable.geojson). It is plain floor on purpose: no wall, hole or pit there, though svgq drops lists its edges.",
    "for": [
     "decorator",
     "reviewer"
@@ -59,8 +77,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "dark-cross-north",
-   "text": "The same cross in the north diamond hall: plain floor on purpose, see dark-crosses.",
    "applies_to": {
     "box": [
      1124,
@@ -69,6 +85,8 @@
      948
     ]
    },
+   "id": "dark-cross-north",
+   "text": "The same cross in the north diamond hall: plain floor on purpose, see dark-crosses.",
    "for": [
     "decorator",
     "reviewer"
@@ -78,8 +96,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "middle-hall-wall",
-   "text": "A wall crosses the middle hall from side to side, with one doorway (door _7m1) in it. The game map leaves it out. It is drawn as thick as it is, 8 px, so paper shows between its two lines.",
    "applies_to": {
     "box": [
      1074,
@@ -88,6 +104,8 @@
      1188
     ]
    },
+   "id": "middle-hall-wall",
+   "text": "A wall crosses the middle hall from side to side, with one doorway (door _7m1) in it. The game map leaves it out. It is drawn as thick as it is, 8 px, so paper shows between its two lines.",
    "for": [
     "decorator",
     "reviewer"
@@ -97,8 +115,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "middle-hall-sides",
-   "text": "The game map draws the middle hall as a plain rectangle. In the data its long sides step in by 4 and then another 4 yalms towards the middle, and the drawing follows the data.",
    "applies_to": {
     "box": [
      1060,
@@ -107,6 +123,8 @@
      1216
     ]
    },
+   "id": "middle-hall-sides",
+   "text": "The game map draws the middle hall as a plain rectangle. In the data its long sides step in by 4 and then another 4 yalms towards the middle, and the drawing follows the data.",
    "for": [
     "decorator",
     "reviewer"
@@ -116,27 +134,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ends-to-map-0",
-   "text": "The north end at (892, 999) and the west end at (967, 924) are open passages to 275/0, because brief.md measures floor of that map there. In 3D a closed door panel stands across each and nothing is drawn right behind it. If map 275/0 has no way in here, they should be closed.",
-   "applies_to": {
-    "box": [
-     876,
-     904,
-     984,
-     1016
-    ]
-   },
-   "for": [
-    "reviewer",
-    "surveyor"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "door-necks",
-   "text": "Beside the doors _7mq, _7mu and _pm9, and where corridors enter the halls, the frame narrows the way by at most about 1 yalm on each side. That is left out as a small jog (W-07): the corridors keep one width.",
    "applies_to": {
     "box": [
      1070,
@@ -145,6 +142,8 @@
      1100
     ]
    },
+   "id": "door-necks",
+   "text": "Beside the doors _7mq, _7mu and _pm9, and where corridors enter the halls, the frame narrows the way by at most about 1 yalm on each side. That is left out as a small jog (W-07): the corridors keep one width.",
    "for": [
     "reviewer"
    ],
@@ -153,8 +152,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "benches",
-   "text": "The low stone benches along the walls of the middle hall, and their ends behind the walls, have no line. They are scenery.",
    "applies_to": {
     "box": [
      1062,
@@ -163,6 +160,8 @@
      1266
     ]
    },
+   "id": "benches",
+   "text": "The low stone benches along the walls of the middle hall, and their ends behind the walls, have no line. They are scenery.",
    "for": [
     "decorator",
     "reviewer"
@@ -170,6 +169,45 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "lift-shaft",
+   "applies_to": {
+    "box": [
+     807,
+     839,
+     977,
+     1009
+    ]
+   },
+   "meant": true,
+   "text": "The brown square (wall-1, data-pit) is the open lift shaft, drawn as the remark lift-shaft-pit asks. The corridors at (892, 999) and (967, 924) end at its edge, with the line across them on purpose: they are no passages to 275/0, though brief.md lists them as such. No lift, platform, name or arrow there. This replaces the handoff ends-to-map-0 and, for these two ends, the surveyor's corridor-ends. The game map does not show the shaft.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-piers",
+   "applies_to": {
+    "box": [
+     1063,
+     1095,
+     1169,
+     1265
+    ]
+   },
+   "text": "The shallow points in the north and south wall of the middle hall, tips at (1116, 1110) and (1116, 1250), are solid piers, drawn as the remark wall-blocks-in-halls asks. The doorways beside them are unchanged.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -201,6 +239,22 @@
    },
    "outputs": {
     "drawing.svg": "0cea0e794334b0fe624adbb9f29870546a1d0f58"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "baa090cda9850c07c131ffa82027d68f6c9029f6",
+    "edges.geojson": "f508f6aa93e9d39169e194a0e1888b1436fb1b3d",
+    "features.geojson": "57304ab93431a5f939163b208c708d6cca85e03b",
+    "frame.json": "191bbe3967b6f6f9f07bbad7b31d107f9308aada",
+    "trim.json": "2d60e9255f966f29f6fb2668ff558cdc55cbb3b7",
+    "walkable.geojson": "b71ee219b13c8ea405ca4c17f1f1895d85084576"
+   },
+   "outputs": {
+    "drawing.svg": "9104124b0a0f57aee422efaac55396c4e45d4b82"
    }
   }
  ]
