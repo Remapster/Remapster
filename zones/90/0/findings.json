@@ -33,6 +33,40 @@
     "whole": "beside the original only the listed places differ, the pools and names are the same. Each arrow points the way of its exit and has its own name nearest to the tip. The one thing no change covers is the road in the bay at F-11"
    },
    "summary": "The new parts of this zone are in place: the north area, the two ways to Grauberg [S] with their gates, the tower at K-6 and the closed way at E-12. Everything else is as on the original. Two small points for the decorator are left: a road in the new bay at F-11 and the boulders at H-5."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T23:00Z",
+   "reviewed": {
+    "decor.svg": "a81ab00024e670b7bae23439ff3651396cf3e2be",
+    "drawing.svg": "0f868092cae8a200134658821672497e40d8c66c",
+    "labels.json": "a6db1171d1b26f0c026747a7eadaf05a018a3715",
+    "map.svg": "b82a14e7c8f10959b5103dd78db8374b7f978978"
+   },
+   "coverage": {
+    "S1": "only the west edge of the new north area shows; it is closed, and the land beside it is bare as it should be",
+    "S2": "the way in from G-5 follows the bank and is closed on both sides; the boulders now stand in the gap at door _2i4, see F002",
+    "S3": "the new area is closed all round, the small outlines stand on raised spots, road.north-round is a soft band clear of the walls",
+    "S4": "the north bay is closed; wall-t09353 is a small raised spot with floor all round",
+    "S5": "gate.rolanberry stands across the way with its opening at door _2i0, so no wall line is needed there; the exit fades out as on the original",
+    "S6": "the hut stands on the south bank and leaves the way free; place 13 is a tower on the bank top, too small to draw",
+    "S7": "the new broad tower stands on open floor as a closed outline, the old house and its name are gone; the pool is as on the original",
+    "S8": "places 12, 15 and 16 are towers and fences on the bank tops; the ways here are as on the original and open",
+    "S10": "road.southwest-bay lies in the bay as a piece of its own and joins nothing, see F001; places 10 and 17 are small objects, rightly without a change",
+    "S11": "gate.beadeaux stands across the way with its opening at door _2i1, so no wall line is needed there; the exit fades out as on the original",
+    "S12": "wall-10 closes the way at the palisade and joins both banks, nothing is drawn behind it",
+    "S13": "place 11 is a tower and fences on the bank, too small to draw; the wall is as on the original",
+    "S14": "the way past the zone line follows the bend west and fades out, the arrow starts under its open end and points south",
+    "S15": "the new bay and the way south are closed on both sides, the gate is open at door _2i3, so no wall line is needed there; the bay road is in place and ends short of the gate",
+    "S16": "wall-8 and wall-9 follow the banks, the gate is open at door _2i2, so no wall line is needed there; the way fades out past the bend east and the arrow points south",
+    "S9": "the maw's name is now that of the zone it leads to, and its dot lies on the round hollow of the maw in the texture and height map, 5.6 px from wall-4 as on the original; moving it would take it off the hollow. Place 14 is a tower on the bank, too small to draw",
+    "whole": "beside the original only the listed places and the maw's name differ; pools, roads and region names are the same, and texture and floor data show no further way, road or water. Each arrow points the way of its exit with its own name nearest the tip. The large floor out of reach is the bank tops, left bare as on the original"
+   },
+   "remarks": {
+    "decorator:road-in-bay-f11": "followed"
+   },
+   "summary": "The new parts of this zone are in place: the north area, the two ways to Grauberg [S] with their gates, the tower at K-6 and the closed way at E-12. The rest is as on the original. The road in the bay at F-11 and the boulders at H-5 are now right, and nothing new was found."
   }
  ],
  "findings": [
@@ -52,7 +86,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The road in the new bay at F-11 is not drawn",
@@ -74,6 +108,13 @@
      "changed": [
       "road.southwest-bay"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "road.southwest-bay lies on the track of the texture from 825,1316 to 815,1360, about 8 px wide, and joins neither road.southwest nor the gate"
     }
    ]
   },
@@ -93,7 +134,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The boulders at door _2i4 stand beside their real place",
@@ -116,6 +157,13 @@
       "boulder.north-way-1",
       "boulder.north-way-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the larger circle is centred on the gap at 998,657.5 and the smaller stands beside it on the floor; they read as rocks in the narrowest part of the way"
     }
    ]
   }
