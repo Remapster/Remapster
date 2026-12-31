@@ -1,0 +1,46 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the whole terraced way, one floor with nothing walked over it",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "floating islands and rocks, tree crowns and the tops of pillars over the floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:4028",
+      "0:3706",
+      "0:3801",
+      "0:3707",
+      "0:3798",
+      "0:3711",
+      "0:3761",
+      "0:3764",
+      "0:3766",
+      "0:3767",
+      "0:4042"
+     ],
+     "why": "islands and rocks floating in the void beside the way; the cut leaves only slices of them, and nobody stands on them"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:3292"
+     ],
+     "why": "the fountain in the basin at F-7, a landmark; it stands in water and hides no floor"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ruins",
+   "why": "the whole floor: one connected way of halls and corridors, no floor over other floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_atm_ukishima01",
+      "_atm_ukishima03",
+      "_atm_ukishima03b",
+      "_atm_ukishima08b",
+      "atm_iwa01",
+      "atm_iwa02",
+      "atm_iwa03",
+      "atm_iwa05",
+      "atm_iwa06",
+      "atm_ukishima01",
+      "atm_ukishima02",
+      "atm_ukishima03",
+      "atm_ukishima03b",
+      "atm_ukishima04",
+      "atm_ukishima05",
+      "atm_ukishima08"
+     ],
+     "why": "islands and rocks floating in the sky round the ruins: background, no walkable floor on them; one hides the south-east corner of the east hall, others lie under or beside the halls"
+    },
+    {
+     "op": "drop",
+     "box": [
+      289,
+      165,
+      360,
+      229
+     ],
+     "h": [
+      3.5,
+      60
+     ],
+     "why": "background hall floating 36 yalms over the north end of the east hall: no walkable floor on it, no way to it, and it hides floor"
+    },
+    {
+     "op": "drop",
+     "box": [
+      70,
+      160,
+      126,
+      262
+     ],
+     "h": [
+      -62,
+      0
+     ],
+     "why": "background hall west of the gap at the west end: no walkable floor on it; a cut alone leaves its ragged underside"
+    },
+    {
+     "op": "drop",
+     "box": [
+      116,
+      319,
+      184,
+      392
+     ],
+     "h": [
+      -118,
+      -50
+     ],
+     "why": "background hall south of the gap at the south-west end: no walkable floor on it, but it looks like floor from above"
+    },
+    {
+     "op": "drop",
+     "box": [
+      278,
+      333,
+      343,
+      392
+     ],
+     "h": [
+      -25,
+      42
+     ],
+     "why": "background court with a fountain, south: no walkable floor on it; a cut alone leaves its ragged underside"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns, bushes, arches and spires standing on the walked halls: they hide floor"
+    }
+   ]
+  }
+ ]
+}

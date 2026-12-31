@@ -1,0 +1,30 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the whole arena: its floor is one piece on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the floating islands, rocks and treetops that hang over the arena, up to 80 yalms up"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:8740",
+      "0:6890"
+     ],
+     "why": "the corner of a floating grass island that sticks through the paving of the west wing, and its shrub: the paving runs on under it and the data lets players walk there"
+    }
+   ]
+  }
+ ]
+}

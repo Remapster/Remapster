@@ -1,0 +1,114 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "25a408eb1c632d11ef6f34ff22a2933264b428bf",
+    "edges.geojson": "18a7a4072f64a238635ca6465aa014bd735b30e1",
+    "features.geojson": "2b38ce2baf76150f3df76b4505776f3bbb171f80",
+    "frame.json": "94433344888e93690a405d388ebe60d1a60eb8df",
+    "trim.json": "0338936ec845b6a1cd1ffbefaf1d142f74bdf742",
+    "walkable.geojson": "4c262d0b36ef5374deefb00aae36133e03b2daa4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stops-below",
+   "meant": true,
+   "text": "No one-way arrows: the blue drops of stops.geojson lie at heights -32 to -56, on planes under the arena (its floor is 0 to -27), or on the outer rim beyond the parapet. None is a ledge in the arena.",
+   "applies_to": {
+    "box": [
+     820,
+     770,
+     1340,
+     1140
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: there is no game map, the data names no place in the arena, and the one exit of the brief is the conflux inside it, set by hand, without a zone line (T-06).",
+   "applies_to": {
+    "sub_area": "arena"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trees-real",
+   "text": "The trees and shrubs are in the data, on the five patches of earth (L-09, seen with mg view). Not every shrub is drawn. The trees at (1231,896) and (1204,946) stand 15 to 32 px from their true trunks, so that their crowns cross no wall and not each other.",
+   "applies_to": {
+    "box": [
+     966,
+     705,
+     1284,
+     1335
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "scenery-not-drawn",
+   "text": "Left out: the spires on the outer rim, the arch over the north arm at about y 646 and the two small braziers at about (996,690) and (1035,690). The first stand outside the rim (T-06), the arch leaves the way open, the braziers are about 2 px wide.",
+   "applies_to": {
+    "box": [
+     660,
+     590,
+     1290,
+     990
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "25a408eb1c632d11ef6f34ff22a2933264b428bf",
+    "edges.geojson": "18a7a4072f64a238635ca6465aa014bd735b30e1",
+    "features.geojson": "2b38ce2baf76150f3df76b4505776f3bbb171f80",
+    "frame.json": "94433344888e93690a405d388ebe60d1a60eb8df",
+    "trim.json": "0338936ec845b6a1cd1ffbefaf1d142f74bdf742",
+    "walkable.geojson": "4c262d0b36ef5374deefb00aae36133e03b2daa4"
+   },
+   "outputs": {
+    "decor.svg": "784be0bbe294429fe353a93287876321dac9d733",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

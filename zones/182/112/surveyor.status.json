@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "680d2f03a552e00b60bad385bc7a415725dcd512",
+    "frame.json": "9a781dcaeaef41eed3b7f2b534515e8e747fde7b",
+    "walkable.geojson": "80130e6e3aa778e51619e1327e1e6a272ba755c8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "backdrop",
+   "text": "Only the green floor of walkable.floor-L0.png is this arena. The other platforms, stairs and islands in the pictures (H-5, E-8, J-9 to J-10, G-12, C-5 to F-6, I-13) are backdrop across the void: the data has no floor on any of them, only the stubs of broken bridges point at them. They hide no floor, so the trim leaves them in; the wall lines traced on them are not lines of this map. No floor is drawn there (F-04, T-06). An editor may want them pale as parts nobody can reach (F-03).",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "catch-planes",
+   "text": "The large flat floors 32 yalms under every platform (heights -103.95, -85.95, -67.95, -49.95, -31.95) have nothing drawn on them. They are invisible planes under the void, no floor of the map, and no trim shows them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-islands",
+   "text": "Removed: two floating islands and the rocks in the air over D-13 to F-12 (they hid the end of the stairs and the platform), and the island at F-7 to F-8 that lies over the edge of the alcove. There is no game map to compare with.",
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "basin",
+   "text": "The basin at F-9 to G-9 holds water (the plants on it are water plants), with a stone fountain in the middle at (208, 284) that rises from the basin's floor. In the game a floating rock island hangs in the basin round the fountain; it is removed, as it hid the water and part of the rim people walk on. The rim is a low step of about 0.7 yalm, and the wall preview traces only its four corner posts: take its outline from the picture.",
+   "applies_to": {
+    "box": [
+     195,
+     272,
+     220,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trees",
+   "text": "Four trees and two large bushes are removed at (215, 326), (231, 334), (253, 262) and (274, 269): people walk under them. The pale patches there are earth on the paving, not holes; at (231, 334) and (274, 269) they lie at the broken edge of the platform, where no parapet stands.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The two small squares at (256, 252) and (288, 252) are tall, thick pillars that stand free on the floor. From above only their tips show clearly.",
+   "applies_to": {
+    "box": [
+     252,
+     248,
+     292,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-stubs",
+   "text": "Five short ways end broken off over the void: (272, 208), (210, 238), (268, 300), (270, 332) and (199, 428). The floor ends there with neither an exit nor a passage, so a wall line closes each (E-01).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "line-gaps",
+   "text": "The wall preview has no line, or only pieces, along these real edges of the floor: the slanted edge (235, 256) to (228, 264), the edge (253, 272) to (244, 282), and the broken edge without a parapet at G-10, (204, 322) to (218, 336). The floor ends at each over the void, and the picture shows it clearly.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "680d2f03a552e00b60bad385bc7a415725dcd512",
+    "frame.json": "9a781dcaeaef41eed3b7f2b534515e8e747fde7b",
+    "walkable.geojson": "80130e6e3aa778e51619e1327e1e6a272ba755c8"
+   },
+   "outputs": {
+    "trim.json": "5b00c0d280451d576864af70649673b40dffc9a4"
+   }
+  }
+ ]
+}

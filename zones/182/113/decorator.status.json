@@ -1,0 +1,129 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "adfcd93eea6a142ae0f5e0f9192c8407829b975d",
+    "edges.geojson": "229db6e1644f534d444771234de542467bcce011",
+    "features.geojson": "d96fe28c1315d9c54374120b01a28f7749bebbe1",
+    "frame.json": "d93ecc9b2a81785355ae951c92e2b850b19415da",
+    "trim.json": "86a987ffa1b0590e6ef70d1e06ca3b47feab7fbe",
+    "walkable.geojson": "153b721d350b39e633d66e11ef351b5a8deaf71b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "adfcd93eea6a142ae0f5e0f9192c8407829b975d",
+    "edges.geojson": "229db6e1644f534d444771234de542467bcce011",
+    "features.geojson": "d96fe28c1315d9c54374120b01a28f7749bebbe1",
+    "frame.json": "d93ecc9b2a81785355ae951c92e2b850b19415da",
+    "trim.json": "86a987ffa1b0590e6ef70d1e06ca3b47feab7fbe",
+    "walkable.geojson": "153b721d350b39e633d66e11ef351b5a8deaf71b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "No labels on purpose. The map has no game map, no exit with an id and no place named in the brief. Veridical Conflux 12 is the starting point of the arena, which N-02 leaves unnamed.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fountain-simplified",
+   "text": "The fountain is its basin rim, its water and the figure in the middle. The four slanting beams at its corners are left out: tried in the preview, they read as crossed-out corners. The four small lights round it and the water plants are left out too. svgq.py decor-check reports the rim's fill on wall-1: the rim starts at that line on purpose, with a hole for the water.",
+   "applies_to": {
+    "box": [
+     948,
+     1028,
+     1052,
+     1132
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-drop-arrows",
+   "text": "No red arrows. The drops in stops.geojson lead only onto the undrawn sheets of floor at -32, -38 and -44 yalms, or lie between them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trees-moved",
+   "text": "The eight broadleaf trees and two shrubs stand on the bare earth where the 3D view has trees and shrubs. Some trees are moved, by up to about 16 px, to keep their symbols off the walls and off each other. The shrubs are placed by eye and stand for more.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "adfcd93eea6a142ae0f5e0f9192c8407829b975d",
+    "edges.geojson": "229db6e1644f534d444771234de542467bcce011",
+    "features.geojson": "d96fe28c1315d9c54374120b01a28f7749bebbe1",
+    "frame.json": "d93ecc9b2a81785355ae951c92e2b850b19415da",
+    "trim.json": "86a987ffa1b0590e6ef70d1e06ca3b47feab7fbe",
+    "walkable.geojson": "153b721d350b39e633d66e11ef351b5a8deaf71b"
+   },
+   "outputs": {
+    "decor.svg": "0d1c26f2e80bdd459ed728930264447723bc19ed",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "adfcd93eea6a142ae0f5e0f9192c8407829b975d",
+    "edges.geojson": "229db6e1644f534d444771234de542467bcce011",
+    "features.geojson": "d96fe28c1315d9c54374120b01a28f7749bebbe1",
+    "frame.json": "d93ecc9b2a81785355ae951c92e2b850b19415da",
+    "trim.json": "86a987ffa1b0590e6ef70d1e06ca3b47feab7fbe",
+    "walkable.geojson": "153b721d350b39e633d66e11ef351b5a8deaf71b"
+   },
+   "outputs": {
+    "decor.svg": "9473a0ae8b4ed2cfa3ad67f11f55b1fa824ebbe9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

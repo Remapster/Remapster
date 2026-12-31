@@ -1,0 +1,122 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7a63a890e4a41b7c02ddb8e8bc7be0fec61b1da4",
+    "edges.geojson": "9340598e6add0fb8814f9a8fd02a2476e0b2de88",
+    "features.geojson": "680d2f03a552e00b60bad385bc7a415725dcd512",
+    "frame.json": "9a781dcaeaef41eed3b7f2b534515e8e747fde7b",
+    "trim.json": "5b00c0d280451d576864af70649673b40dffc9a4",
+    "walkable.geojson": "80130e6e3aa778e51619e1327e1e6a272ba755c8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "meant": true,
+   "text": "The map has no labels on purpose. There is no game map, the data names no place, and the rim has no opening. The Veridical Conflux at (1302, 467) leads to the same zone and is a marker of Remapster, so it is neither drawn nor named (N-02, T-06).",
+   "applies_to": {
+    "box": [
+     550,
+     415,
+     1360,
+     1730
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-drop-arrows",
+   "meant": true,
+   "text": "No one-way arrows. The four long drops in stops.geojson, across the two long stairs, are edges of the invisible planes under the void. The short one at (1116, 1082) lies on the broken rim, over the void. None is a way down to other floor of this map.",
+   "applies_to": {
+    "box": [
+     640,
+     750,
+     1285,
+     1525
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trees-moved",
+   "meant": true,
+   "text": "The four trees and two large bushes stand in the 3D models; the texture map has them removed. Three of the trees are moved 7 to 15 px from their trunk: (1012, 1048) to (1010, 1063), clear of the pillar, and (860, 1304) to (873, 1306) and (924, 1336) to (931, 1335), clear of the bushes. The flowers and low shrubs round them are left out.",
+   "applies_to": {
+    "box": [
+     820,
+     1010,
+     1120,
+     1345
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "basin-monument",
+   "meant": true,
+   "text": "The shape in the basin is a tall stone pillar that rises from the basin's floor, seen with mg view from (799, 1136). Its outline is that of its foot, with a recess to the west and one to the east. The rock island that hangs round it in the game is left out, as in the texture map.",
+   "applies_to": {
+    "box": [
+     794,
+     1098,
+     870,
+     1174
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7a63a890e4a41b7c02ddb8e8bc7be0fec61b1da4",
+    "edges.geojson": "9340598e6add0fb8814f9a8fd02a2476e0b2de88",
+    "features.geojson": "680d2f03a552e00b60bad385bc7a415725dcd512",
+    "frame.json": "9a781dcaeaef41eed3b7f2b534515e8e747fde7b",
+    "trim.json": "5b00c0d280451d576864af70649673b40dffc9a4",
+    "walkable.geojson": "80130e6e3aa778e51619e1327e1e6a272ba755c8"
+   },
+   "outputs": {
+    "decor.svg": "629542cdb93ff304737ca3d6f7ff6ba6e2dafc80",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

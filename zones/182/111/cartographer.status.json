@@ -1,0 +1,162 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d29cb546e90285c02989deb291ebb2610b271529",
+    "features.geojson": "bd9bd071cb53bdf43542b12939f67425606f56ea",
+    "frame.json": "fa6afaed25ab0895e46edfad1b686af2158d6eb3",
+    "trim.json": "a76e8ac860aa7d1857ff743d8851d360a0c6db89",
+    "walkable.geojson": "08263582999c031884a51858a5049a69ec24fe6f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-rim",
+   "meant": true,
+   "text": "The rim is closed all round on purpose. The way out is the conflux in the terrace at J-5, not an opening. No exit or passage lies at the edge.",
+   "applies_to": {
+    "box": [
+     690,
+     575,
+     1493,
+     1505
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "parapet-line",
+   "text": "The wall runs along the inner foot of the low parapet (about 0.9 yalm). The walkable data spills over it onto the broken outer rim at J-5, E-6, H-10, J-10 and I-11 to K-11; that strip is left out.",
+   "applies_to": {
+    "box": [
+     690,
+     575,
+     1493,
+     1505
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-ends",
+   "text": "Five ways break off in the air and end at an uneven wall line: I-5 (1127-1140, 579-605), K-8 (1428-1431, 963-989), E-9 (695-721, 1139-1151), K-11 (1429-1441, 1347-1373), I-12 (1138-1140, 1475-1501). They need no arrow or exit sign.",
+   "applies_to": {
+    "box": [
+     690,
+     575,
+     1493,
+     1505
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "far-ruins",
+   "text": "The other broken terraces in the pictures (F-4 to H-5, L-6 to M-7, E-8 to F-9, H-12, H-13, L-11) are left out as the surveyor asks: nobody gets to them. The boxes in the surveyor's note far-ruins fit the pictures only when multiplied by 4 to get px. The brief's warnings do list 123 square yalms of unreached floor on the piece at L-11 (1482-1534, 1347-1374); it is left out with the rest.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fountain",
+   "text": "The closed line wall-100 is the water's edge in the fountain, with no floor inside, so that the water shows. No pit and no hole: the brief lists it as water. The rim of the fountain reaches out to about 788-884, 1248-1344, over plain floor; the column stands in the middle, about 825-847, 1284-1312.",
+   "applies_to": {
+    "box": [
+     788,
+     1248,
+     884,
+     1344
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "columns",
+   "text": "The three small closed squares are the feet of tall carved columns, about 3 yalms wide, that people walk round. The pictures from above cut the columns off, so they look like empty frames there. At (836, 784), (1284, 1168) and (1412, 1168).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs: six long flights with treads running north to south, all at about x 1034 to 1150, at y 707-733, 835-861, 963-989, 1091-1117, 1219-1245 and 1347-1373. Each climbs about 18 yalms towards the next terrace on the way south. Short broken flights at I-5 (x 1128-1146, y 579-605), K-11 (x 1422-1441, y 1347-1373), both with treads north to south, and at E-9 (x 695-721, y 1141-1160), treads east to west. The floor there is plain.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "earth",
+   "text": "Eight patches of bare earth are natural floor on the same height as the paving, with no line between. Bushes and trees stand on most of them: J-7, K-9, K-10, E-10, J-9 and G-6.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d29cb546e90285c02989deb291ebb2610b271529",
+    "features.geojson": "bd9bd071cb53bdf43542b12939f67425606f56ea",
+    "frame.json": "fa6afaed25ab0895e46edfad1b686af2158d6eb3",
+    "trim.json": "a76e8ac860aa7d1857ff743d8851d360a0c6db89",
+    "walkable.geojson": "08263582999c031884a51858a5049a69ec24fe6f"
+   },
+   "outputs": {
+    "drawing.svg": "617ff9a715f355502511071d8d43cfebe730092e"
+   }
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "7d1e1d9299db7637d8b4fff7ef60384f26817af2",
+    "frame.json": "dabc8bd932141a857007b537276c0d385d68216c",
+    "walkable.geojson": "b68f1423cd6b6dad26c964007391a5b271bccd25"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim shows the whole map. Its cut is at the fixed height 26.8 yalm, so the arena (12.8), the three side ways (18.0) and the hall in the north (25.2) stand in one picture. Pale strips on the height map at 26.8 are cut walls and pillars, no floor.",
+   "applies_to": {
+    "box": [
+     177,
+     191,
+     331,
+     338
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-hall",
+   "text": "The raised hall in the north (floor 25.2 yalm, with a carpet, pillars and lamps) opens as a balcony 12 yalm over the arena. The data gives no way to it: a whole part nobody reaches (F-03, pale lines). It has no target share in the cover, as only reached floor counts. The preview draws a line across it near y 228, but its floor goes on to about y 234, where the balcony ends over the pit.",
+   "applies_to": {
+    "box": [
+     245,
+     191,
+     263,
+     235
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pit",
+   "text": "Between the arena floor and the outer walls lies a pit, its bottom at 0.0 yalm, 12.8 below the arena and 18 below the side ways. It is real and can be seen from the arena. The brief lists places to fall into it and finds no way out; whether the game lets anyone fall is not known from the data. The edge of the arena floor is the ledge. The strips of pit floor that the cover lists as shown nowhere lie under the arena, its ramps and the hall.",
+   "applies_to": {
+    "box": [
+     219,
+     226,
+     289,
+     297
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "behind-the-doors",
+   "text": "Each side way has a large closed double door across it, near x 203, x 305 and y 312. The floor behind (about 372 yalm² each) is not reached and the data has no exit there. The trim shows it, so that it can be drawn pale (F-03) or ended at the door (E-01). The preview lines across the ways are these doors and the barred gates at the arena's rim (x 220, x 288, y 295).",
+   "applies_to": {
+    "box": [
+     177,
+     256,
+     331,
+     338
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-niches",
+   "text": "The four slanted boxes outside the corners (about 15 yalm high) are the backs of the window galleries in the arena's walls. They are no floor and no rooms.",
+   "applies_to": {
+    "box": [
+     218,
+     225,
+     290,
+     297
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map to compare with. The trim removes the arches and towers over the arena, the four free towers round it and small rocks in the air, all above 26.8 yalm, and two floating islands in the northwest (box 160 143 214 189, about 9 yalm and more below the arena): backdrop without walkable floor or a way to it.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "7d1e1d9299db7637d8b4fff7ef60384f26817af2",
+    "frame.json": "dabc8bd932141a857007b537276c0d385d68216c",
+    "walkable.geojson": "b68f1423cd6b6dad26c964007391a5b271bccd25"
+   },
+   "outputs": {
+    "trim.json": "8c461006f9a5ffd5353f8990e7db9cdee3ad5c50"
+   }
+  }
+ ]
+}

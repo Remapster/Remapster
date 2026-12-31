@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cf9483046a63f5d480bc3323ac49fc6513dbf369",
+    "features.geojson": "7d1e1d9299db7637d8b4fff7ef60384f26817af2",
+    "frame.json": "dabc8bd932141a857007b537276c0d385d68216c",
+    "trim.json": "8c461006f9a5ffd5353f8990e7db9cdee3ad5c50",
+    "walkable.geojson": "b68f1423cd6b6dad26c964007391a5b271bccd25"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pit",
+   "text": "The three brown parts round the arena are one dry pit, 12.8 yalm under the arena, dark rock at the bottom. Unseen walls stand along the arena's rim and the sides of the ramps, so nobody falls in: a pit (W-12), no hole, no water and no red arrow. The small drops in the data lie only at the corners where two unseen walls meet.",
+   "applies_to": {
+    "box": [
+     875,
+     900,
+     1157,
+     1188
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-gates",
+   "text": "Three barred gates stand across the ways at the arena's rim: doors _522 (880, 1044), _523 (1152, 1044) and _524 (1016, 1180). They are doors in the data, so they can open and shut; the ways are drawn open there (E-01). When they open is not known from the data. Should they get a marker?",
+   "applies_to": {
+    "box": [
+     870,
+     1020,
+     1162,
+     1190
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "behind-the-doors",
+   "text": "A closed double door ends each side way (x 811, x 1221, y 1249). The data has no door that opens and no exit there, so a wall line stands across. The dead-end floor behind is drawn with paler lines, as a part nobody reaches (F-03).",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     705,
+     1020,
+     1327,
+     1355
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-hall",
+   "text": "The hall in the north is a balcony 12 yalm above the arena that nobody reaches: paler side walls (F-03). Its uneven south edge is part of the pit's outline, so that line has full strength. In the hall, left out by me: a carpet down the middle (x 1003 to 1029), three pillars along each side wall (y 786, 825, 863), lamps, and a double door in the north wall.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     976,
+     764,
+     1056,
+     940
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-doors",
+   "text": "The data's doors _525 to _528 at (1006 to 1026, 962) are 1 yalm boxes with their foot at 12.0, under the arena's floor, and the pictures show no door there. The rim is closed there on purpose: behind it is only the pit.",
+   "applies_to": {
+    "box": [
+     1000,
+     955,
+     1032,
+     970
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose: the four slanted boxes behind the window galleries (no floor), the rock buttresses that lean from the pit's wall to the arena, the rock spikes on the rim, the low wall blocks inside the side ways, and a notch 1.2 yalm deep in the rim's north side. The ramps between arena and gates are smooth: no stairs.",
+   "applies_to": {
+    "box": [
+     868,
+     896,
+     1164,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cf9483046a63f5d480bc3323ac49fc6513dbf369",
+    "features.geojson": "7d1e1d9299db7637d8b4fff7ef60384f26817af2",
+    "frame.json": "dabc8bd932141a857007b537276c0d385d68216c",
+    "trim.json": "8c461006f9a5ffd5353f8990e7db9cdee3ad5c50",
+    "walkable.geojson": "b68f1423cd6b6dad26c964007391a5b271bccd25"
+   },
+   "outputs": {
+    "drawing.svg": "146207d2cc26fba02c2085379496d165ab164860"
+   }
+  }
+ ]
+}

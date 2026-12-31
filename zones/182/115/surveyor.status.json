@@ -1,0 +1,216 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (ruins 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "26294be355bb3d2a960ffb4d49d2ad95e2c2ad83",
+    "frame.json": "7fe4461c2f0909d097f9d123673bf3339c210aab",
+    "walkable.geojson": "0d7e922e9b48597ee84cff5ca54a5c9a924ec826"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cut-corner",
+   "text": "The trim cuts the north-west corner off the hall at K-6, because it hangs 18 yalms over floor people walk on in the round hall at J-5. The ragged edge there, about (313,188) to (328,178) in map units, is my cut and no broken floor. In the game the hall's paving goes on over the rim of the round hall. The rim itself is shown whole. To see the corner uncut: mg extract view with --trim none.",
+   "applies_to": {
+    "box": [
+     313,
+     177,
+     328,
+     190
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed, as they hide floor people walk on: three floating islands with the beams between them at G-11, H-11 and G-12, and one island at H-9, all 50 to 90 yalms up; trees, bushes and creepers at E-6 and in the hall at I-8. There is no game map to compare with.",
+   "applies_to": {
+    "box": [
+     160,
+     165,
+     295,
+     385
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "unreached-halls",
+   "text": "Five halls are in the picture but the floor data gives no way to them: H-5, K-6, E-8, F-11 and J-10, with their broken walkways and the loose piece at G-13. They are built like the walked halls and lie at other heights. Their floor is not in walkable.geojson. I left them in; if they are drawn, F-03 asks for paler lines, while T-06 says nothing is invented round an arena. That choice is open.",
+   "applies_to": {
+    "box": [
+     115,
+     140,
+     365,
+     415
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floating-islands",
+   "text": "The mossy islands and single rocks round the ruins (the large one with towers at D-12 to F-14, the one at H-15, those at E-4 to F-4, the small rocks) float in the air and nobody walks there: scenery, no floor. They hide no walked floor, so the trim leaves them in; their wall lines are of no use.",
+   "applies_to": {
+    "box": [
+     95,
+     115,
+     360,
+     510
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-below",
+   "text": "The green ground with stepped lines at F-8 and G-8, on the west and north of the round hall, is an island about 40 yalms below it. Its wall lines (the nested angles at (185,253), the line from (205,235) to (232,252)) are not walls of the hall. The hall's own edge is its curved parapet.",
+   "applies_to": {
+    "box": [
+     178,
+     232,
+     234,
+     272
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "parapets",
+   "text": "The halls and walkways hang in the air with a low parapet of about 1 yalm along the edge, then a deep fall. The two faces in the brief (F-9 and H-8) are such parapets: the wall runs along the inner side, as on the other sides, and the floor data beyond it is only the parapet's top. Some traced lines jump between the parapet and the ragged outer rock; take one of them all along.",
+   "applies_to": {
+    "box": [
+     190,
+     240,
+     262,
+     290
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-edges",
+   "text": "No parapet stands where the hall has broken away: south-west side of the round hall at E-6, south-east corner of the hall at I-9. The floor ends there at a fall, on pale bare earth, which is walked floor. The preview has little or no line at I-9; the edge needs one.",
+   "applies_to": {
+    "box": [
+     158,
+     168,
+     298,
+     288
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-ends",
+   "text": "Four walkways end broken off in the air: H-7 (north), K-5 (east), I-12 (east), G-13 (south). No exit or passage is known there, so the way ends with a line (E-01). Stairs lie on the long walkways and at the broken ends at H-7, K-5 and G-13.",
+   "applies_to": {
+    "box": [
+     222,
+     145,
+     356,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-exit-opening",
+   "text": "The one exit in the brief, at (986,1499) px in the hall at H-12, is a Veridical Conflux standing on the floor, set by hand: no opening in the wall belongs to it.",
+   "applies_to": {
+    "box": [
+     240,
+     368,
+     253,
+     381
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The small squares in the middle of the halls at H-11 (244,360) and I-8 (275,264) are single pillars. Pairs of pillars with an arch stand at each mouth between a hall and a walkway: the way through is open.",
+   "applies_to": {
+    "box": [
+     240,
+     240,
+     300,
+     385
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "26294be355bb3d2a960ffb4d49d2ad95e2c2ad83",
+    "frame.json": "7fe4461c2f0909d097f9d123673bf3339c210aab",
+    "walkable.geojson": "0d7e922e9b48597ee84cff5ca54a5c9a924ec826"
+   },
+   "outputs": {
+    "trim.json": "ace92f02815951229bfc78bed5c951f6c41576a9"
+   }
+  }
+ ]
+}

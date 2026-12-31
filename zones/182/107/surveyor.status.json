@@ -1,0 +1,141 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.994; all floor 0.994); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "73f391021ea851879991dcc6ddfa5c298fe2bf1c",
+    "frame.json": "4fefa11e28ddc85d79150c375c846e8003c75546",
+    "walkable.geojson": "23623f6366947159216b1e84ddeb2f9b2691b1f1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-arena",
+   "text": "One trim, arena, shows the whole map: laid terraces joined by stairs, floating in the air, from about 0 yalm at K-6 down to about -60 at G-10. There is no game map. The rim is a low parapet; outside it is only air. Draw nothing outside the walkable floor.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "scenery-removed",
+   "text": "Removed, as the probed points on them show no walkable floor: the floating rocks and islands all round, the broken walkways in the west, the terrace at L-6 to L-8, the high terrace over K-8, the square terrace in the north-west and the terrace in the south-east. They stay visible in the untrimmed picture only.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-no-way",
+   "text": "The stairs at K-9 and K-10 (0 to 18 yalm) have floor in the data, about 270 square map units, but no way leads there: they join two high terraces without any floor, and pass 18 yalms or more over the arena's level. The trim leaves them out. An editor may want them as a part nobody can reach (F-03).",
+   "applies_to": {
+    "box": [
+     347,
+     290,
+     359,
+     322
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "flat-floor-below",
+   "text": "The data has large flat squares of floor about 32 yalms under the arena, which the cover lists as floor no picture shows. Nothing is drawn where they were probed, and nobody reaches them. They are no floor of this map.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-ends",
+   "text": "The walkways at F-9 and F-11 break off in the air. No exit or passage is there in the data, and the pieces beyond have no floor: close each end with a wall line (E-01).",
+   "applies_to": {
+    "box": [
+     187,
+     262,
+     220,
+     362
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fountain",
+   "text": "The dark square at J-8 is a pond with a stone rim, a tower-like statue in the middle and four corner pillars. It is a landmark. The four short marks in its corners in the wall lines are those pillars.",
+   "applies_to": {
+    "box": [
+     309,
+     246,
+     333,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hole-and-lamps",
+   "text": "The eight-sided opening at H-8 to I-8 is a real hole with air below and a parapet round it. The small squares in the wall lines on the open terraces are single pillars or lamps. The pale patches at the edges are bare earth with trees and bushes, where the paving has broken away; people walk on them.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bushes-left",
+   "text": "A few low bushes still cover 0.6 % of the floor. The floor goes on under them.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "73f391021ea851879991dcc6ddfa5c298fe2bf1c",
+    "frame.json": "4fefa11e28ddc85d79150c375c846e8003c75546",
+    "walkable.geojson": "23623f6366947159216b1e84ddeb2f9b2691b1f1"
+   },
+   "outputs": {
+    "trim.json": "ee28696018fb9c56a6fa42ab760609a5c96596a1"
+   }
+  }
+ ]
+}

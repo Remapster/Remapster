@@ -1,0 +1,113 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the whole connected floor of the battlefield: courts, corridors and stairs",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "floating rocks, tree crowns, arches and the high courts of another map, all over the floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:5549"
+     ],
+     "why": "floating rock island atm_ukishima02 that hangs across the corridor to the east court (I-9); the cut leaves its lower shell standing in the way"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      130,
+      273,
+      226,
+      337
+     ],
+     "h": [
+      -60,
+      30
+     ],
+     "why": "broken court and gallery in the south-west, backdrop: the data has no floor on it and nothing leads there"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      226,
+      322,
+      256,
+      336
+     ],
+     "h": [
+      -60,
+      -10
+     ],
+     "why": "the rest of that gallery, 25 yalms under the broken south stair: it would look joined to the stair"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      249,
+      318,
+      305,
+      369
+     ],
+     "h": [
+      -60,
+      30
+     ],
+     "why": "broken court in the south, at the end of that gallery: backdrop without floor data"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      289,
+      152,
+      336,
+      233
+     ],
+     "h": [
+      -75,
+      -10
+     ],
+     "why": "broken court in the north-east, 36 yalms down: backdrop without floor data"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      273,
+      276,
+      287,
+      286
+     ],
+     "h": [
+      -12,
+      8
+     ],
+     "why": "loose rock floating in the air at I-9"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      186,
+      170,
+      212,
+      185
+     ],
+     "h": [
+      -90,
+      -40
+     ],
+     "why": "loose rocks floating far down at F-6"
+    }
+   ]
+  }
+ ]
+}

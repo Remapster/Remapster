@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9bb16d102ab74f4564738c898518834a128b1b31",
+    "edges.geojson": "616f64dfcf4ee7e8948fe8df0b6d62753bf20945",
+    "features.geojson": "e6209b844a952b65fec19faf5f9948e21c3df6c2",
+    "frame.json": "f9c21c8f4fcd6c057b615f0f03e0fecf9fd59c6b",
+    "trim.json": "d4cc520163d85060b1fc4405cfd120d33ae4a054",
+    "walkable.geojson": "056969f4991a9a4433b569db576100467135691e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     600,
+     640,
+     1440,
+     1520
+    ]
+   },
+   "text": "labels.json is empty on purpose. There is no game map, no exit with an id, and the data names no place here. The conflux at (1224, 1436) is a marker and a starting point (N-02). The names of the groups, such as Fountain arena, are the cartographer's own.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "towers-and-spires",
+   "applies_to": {
+    "box": [
+     720,
+     750,
+     1356,
+     1500
+    ]
+   },
+   "text": "Ten towers at the corners of the bays and six spires round the conflux arena are drawn from the texture map, outside the wall. The 3D view shows them as tall landmarks. The handed-on list has five spires; the sixth is in the south at (1224, 1485). decor-check names them because their fill meets the wall line they stand on; the walls stay visible.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-on-the-edge",
+   "applies_to": {
+    "box": [
+     1264,
+     1348,
+     1296,
+     1378
+    ]
+   },
+   "text": "A second large rock stands on the edge of the conflux arena at (1280, 1363), across the wall line. It is drawn as a landmark with paper inside, which hides about 29 px of the wall. The cartographer may prefer to lead the wall round its inner side.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "plants",
+   "applies_to": {
+    "box": [
+     636,
+     936,
+     1312,
+     1400
+    ]
+   },
+   "text": "Broadleaf trees and bushes really grow on the sand patches: the 3D view shows them, the texture map has the crowns cut away. So L-09 allows them. There are fewer than in the game, moved some px to keep clear of the walls. The narrow strip of sand at (778, 1200) has none, as there is no room.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrows",
+   "applies_to": {
+    "box": [
+     630,
+     670,
+     1412,
+     1480
+    ]
+   },
+   "text": "No red arrow is drawn. The long drops in stops.geojson are the edges of flat ground far below the arenas that nobody gets to. One of 0.7 yalm length at (748, 1194) falls 32 yalms beside the arena, where no floor of this map lies.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "scenery-left-out",
+   "applies_to": {
+    "box": [
+     652,
+     408,
+     1028,
+     1196
+    ]
+   },
+   "text": "The platforms and stair pieces in the void are left out, as in the drawing. The four small braziers round the basin, about 4 px across, are left out as too small.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9bb16d102ab74f4564738c898518834a128b1b31",
+    "edges.geojson": "616f64dfcf4ee7e8948fe8df0b6d62753bf20945",
+    "features.geojson": "e6209b844a952b65fec19faf5f9948e21c3df6c2",
+    "frame.json": "f9c21c8f4fcd6c057b615f0f03e0fecf9fd59c6b",
+    "trim.json": "d4cc520163d85060b1fc4405cfd120d33ae4a054",
+    "walkable.geojson": "056969f4991a9a4433b569db576100467135691e"
+   },
+   "outputs": {
+    "decor.svg": "f0bdf9e9f7fa59952b07005aef47c1772d507cd3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

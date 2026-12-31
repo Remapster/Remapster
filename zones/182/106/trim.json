@@ -1,0 +1,9 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "arena", "why": "the one walkable floor of the map: the main platform (-18), the stair to the north-east landing (0) and the stair to the east landing (-36)",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+    {"op": "cut", "above": 3, "why": "tree crowns, columns, arches and upper platforms over the floor"},
+    {"op": "drop", "names": ["atm_ukishima*", "_atm_ukishima*"], "why": "floating islands: some hang over the floor, 0:8551 runs through it, and the cut would leave slices of them; the floor data runs on under all of them"},
+    {"op": "drop", "box": [150, 130, 204, 185], "h": [-20, 20], "why": "platform with no floor data north-west of the map; the cut leaves only its rock underside"},
+    {"op": "drop", "box": [288, 326, 343, 371], "h": [-40, 30], "why": "upper platform with no floor data south of the map; the cut leaves only its rock underside"},
+    {"op": "keep", "ids": ["0:7143", "0:7535"], "why": "the fountain with its tower and basin: a landmark, nobody walks under it"}]}]}

@@ -1,0 +1,164 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.996; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d0602b114034b76904ad462a3f2a828859cebc74",
+    "frame.json": "41ba12a8a17c0615aa6e3ab1ddd62d036e3feb85",
+    "walkable.geojson": "7232f667501f641ac3efc397591c6948d1a91479"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platforms-without-floor",
+   "text": "The platform south-east (height -54, with a second basin) and the one east (-42) still show in the pictures and have wall lines, but the data has no floor on them, only a flat plane far below. No way leads there. By F-04 of the style guide they are no part of the map: leave out their floor and lines.",
+   "applies_to": {
+    "box": [
+     313,
+     300,
+     482,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-platforms",
+   "text": "Removed by the trim: platforms at height 0 to 18 to the north-west (box 150 130 204 185), west (160 262 184 306), south-west (203 284 247 338) and south (288 326 343 371). The data has no floor on them. There is no game map to compare with.",
+   "applies_to": {
+    "box": [
+     150,
+     130,
+     343,
+     371
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-stairs",
+   "text": "Two ways break off over the void: the stair going up west (box 210 166 226 178) and the way going down south from the east landing (box 395 272 407 292). The data has no exit or passage at either end, so by E-01 a wall line closes each; the pictures show a ragged edge and the wall lines leave it open.",
+   "applies_to": {
+    "box": [
+     210,
+     166,
+     407,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "parapets",
+   "text": "A stone parapet about 1 yalm high runs along most platform edges. The wall lines give it as two lines, its inner and its outer side; the floor ends at the inner one. Parapet is missing on the west edge (about 205 226 to 212 272), at 292 224 to 310 242 and at the south-west corner of the north-east landing (332 190 to 348 210): there the edge is broken ground.",
+   "applies_to": {
+    "box": [
+     203,
+     166,
+     408,
+     314
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-through-floor",
+   "text": "The trim removes a floating island with small ruined towers (0:8551) that comes up through the main platform at 262 268 and fills the bay at 282 252. The floor data runs on under the first tower with no wall round it, so it is plain floor here. Whether players walk through that tower in the game is not certain. The bay itself has no floor.",
+   "applies_to": {
+    "box": [
+     247,
+     240,
+     295,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fountain",
+   "text": "The square fountain with a tower in its middle is kept at full height, as the landmark of the map. Its basin holds water at -18. The four dots round it at 225 220, 257 220, 225 252 and 257 252 are torch stands.",
+   "applies_to": {
+    "box": [
+     224,
+     219,
+     258,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trees-and-ruins",
+   "text": "Cut away over the floor: the crowns of the trees in the pale earth patches (their shrubs and trunks up to 3 yalms remain), the columns and arches at the stairs, and the ruined wall that stands on the north edge from about 244 to 272 at 168. All floor beside them shows.",
+   "applies_to": {
+    "box": [
+     203,
+     164,
+     375,
+     275
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d0602b114034b76904ad462a3f2a828859cebc74",
+    "frame.json": "41ba12a8a17c0615aa6e3ab1ddd62d036e3feb85",
+    "walkable.geojson": "7232f667501f641ac3efc397591c6948d1a91479"
+   },
+   "outputs": {
+    "trim.json": "4f822e4b701e11c6d216f0cf2c31a74b21cb14ca"
+   }
+  }
+ ]
+}

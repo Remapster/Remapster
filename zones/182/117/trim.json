@@ -1,0 +1,41 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the whole floor: one level, from the north hall over the terrace and the stairway to the lower court",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "ids": [
+      "0:6283",
+      "0:6287"
+     ],
+     "why": "floating rocks 30 to 50 yalms over the terrace, not reachable"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roof of the north hall and its gate, treetops and lintels over the floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:7812",
+      "0:7813",
+      "0:7814",
+      "0:7815",
+      "0:7818"
+     ],
+     "why": "bushes on the two sandy corners of the lower court: reached floor lies under them"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the only level: the halls, the corridors between them and the round chamber",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "floating islands and tree crowns over the halls"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2474",
+      "0:2478",
+      "0:2479",
+      "0:2480",
+      "0:2484",
+      "0:2485",
+      "0:2486",
+      "0:2487",
+      "0:2488",
+      "0:2489",
+      "0:2530",
+      "0:2531",
+      "0:2532",
+      "0:2534",
+      "0:2535",
+      "0:2539",
+      "0:2540",
+      "0:2541",
+      "0:2505",
+      "0:2542"
+     ],
+     "why": "low bushes and flower tufts on the halls floor, under the cut height"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:3115",
+      "0:3142"
+     ],
+     "why": "floating rock over the corridor to the round chamber; the cut left its lower half beside the corridor"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.996; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e6209b844a952b65fec19faf5f9948e21c3df6c2",
+    "frame.json": "f9c21c8f4fcd6c057b615f0f03e0fecf9fd59c6b",
+    "walkable.geojson": "056969f4991a9a4433b569db576100467135691e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map to compare with. The trim removes everything over 3 yalms above the floor: floating islands and rocks, tree crowns, arches, ruined wall tops and pillar tops. It also drops the islands and rocks floating in the void in I-10 to K-13 and at F-13, as the cut left only slices of them. None of it is floor people walk on.",
+   "applies_to": {
+    "box": [
+     158,
+     169,
+     353,
+     412
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platforms-without-floor",
+   "text": "The pictures show platforms and broken bridge pieces that are scenery in the void: the data has no floor on them. They are the square platform with its stairs in the north, the broken stair west of the top arena, and the low platform south of the fountain arena, 54 yalms under the arena beside it. The wall lines trace them. By F-04 no floor is drawn there. Two more such platforms, with fountains, at map units (117, 220) and (306, 125), stand higher and are cut away. An editor may want all of them as pale scenery: then treat them alike.",
+   "applies_to": {
+    "box": [
+     163,
+     102,
+     257,
+     299
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-is-the-parapet",
+   "text": "A low parapet runs round every platform and stair. The wall is its inner line. The floor data runs over it onto the uneven outer edge at G-8, H-8, I-8, G-11, H-11, I-10, I-11 and J-9 (the red faces); that outer strip looks like the broken rim of the platform, not a way.",
+   "applies_to": {
+    "box": [
+     158,
+     169,
+     353,
+     372
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-stairs",
+   "text": "Five stairs break off in the void: at the top arena west and east, at the fountain arena north and south, and at the arena of J-9 east. No exit or passage lies there, so a wall line closes each end.",
+   "applies_to": {
+    "box": [
+     158,
+     169,
+     353,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-on-floor",
+   "text": "A rock stands free on the floor of the arena at J-11, about 5 map units across. The trim cuts it at 3 yalms, so the picture shows floor inside it, but the wall lines have its ring. The floor data runs under it: whether it stops people is not known.",
+   "applies_to": {
+    "box": [
+     312,
+     355,
+     318,
+     362
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sand-patches",
+   "text": "The pale patches with shrubs are low sand with plants, level with the paving: walkable floor. The shrubs hide a few spots of it. Where a patch lies at the edge the parapet is broken away.",
+   "applies_to": {
+    "box": [
+     159,
+     234,
+     328,
+     347
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fountain",
+   "text": "The basin at F-7 holds water, with a fountain in its middle, which the trim keeps whole.",
+   "applies_to": {
+    "box": [
+     182,
+     209,
+     206,
+     233
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "flat-floor-below",
+   "text": "The large floors the cover lists 32 yalms under each platform (-31.9, -49.9, -67.9, -103.9) are flat sheets in the collision data with no drawn surface at their height. Nobody reaches them; they are no part of the map.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e6209b844a952b65fec19faf5f9948e21c3df6c2",
+    "frame.json": "f9c21c8f4fcd6c057b615f0f03e0fecf9fd59c6b",
+    "walkable.geojson": "056969f4991a9a4433b569db576100467135691e"
+   },
+   "outputs": {
+    "trim.json": "d4cc520163d85060b1fc4405cfd120d33ae4a054"
+   }
+  }
+ ]
+}

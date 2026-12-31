@@ -1,0 +1,66 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the whole map: one floor, from the round platform at J-4 over two long stairs up to the last platform at E-13; no floor lies over another",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "ids": [
+      "0:5605",
+      "0:5639",
+      "0:5606",
+      "0:5636",
+      "0:5607",
+      "0:5608",
+      "0:5609",
+      "0:5610",
+      "0:5611",
+      "0:5612",
+      "0:5613"
+     ],
+     "why": "two floating islands with their plants and the floating rocks, in the air over the platform and stairs at E-12 to E-13"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:4791"
+     ],
+     "why": "the rock island hanging in the basin at F-9: it hides the basin, its water and part of the rim people walk on; the spires on it (0:4874) stay"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:4877",
+      "0:4894",
+      "0:4895",
+      "0:4879"
+     ],
+     "why": "four tree crowns over the floor at the broken edges, G-10, H-8 and I-8; people walk under them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:4875",
+      "0:4896"
+     ],
+     "why": "two large bushes under those trees, at G-10"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:4780"
+     ],
+     "why": "the backdrop island at F-7 to F-8: its rock lies over the parapet and corner pillar of the alcove at F-8 and hides the edge of the floor there"
+    }
+   ]
+  }
+ ]
+}

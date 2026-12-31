@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (descent 0.996; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "bd9bd071cb53bdf43542b12939f67425606f56ea",
+    "frame.json": "fa6afaed25ab0895e46edfad1b686af2158d6eb3",
+    "walkable.geojson": "08263582999c031884a51858a5049a69ec24fe6f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "open-terraces",
+   "text": "This map is no building: it is one way over laid stone terraces and stairways that float in the open sky, from J-5 in the north (-108 yalm) up to J-11 in the south (0 yalm). Everything round it is empty air. The edge people meet is a low parapet about 0.9 yalm high; the band of rock outside it in the picture is the broken outer rim, not floor. The red lines of the walkable picture run along these parapets.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-ends",
+   "text": "Five ways break off in the air: I-5, K-7 to K-8, E-9 to F-9, K-11 and I-12. No exit or passage lies there and the floor data has no floor beyond, so the floor ends there with a wall line across. The way out is the conflux in the terrace at J-5, not an opening in the rim.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "far-ruins",
+   "text": "Pieces of other terraces still show in the pictures and in the wall lines: at box 200,108,272,154 (where the way at I-5 once went on), 363,194,408,234, 138,246,184,275, 96,302,120,346, 370,334,392,346, 236,366,264,412 and 362,443,376,466, all in map units. Nobody gets to them and the floor data has no walked floor on them, so they are no part of the map; leave their lines out. Some look cut slantwise: that is only where the height of the cut changes, not their shape.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-sky",
+   "text": "Removed: the islands with towers and the rocks that float round and over the terraces (atm_ukishima, atm_iwa). They are a backdrop nobody reaches; some hid the terraces at F-10, J-9 and J-5, others lay under the stairway at H-6 and looked joined to it. The cut also takes the tops of pillars, arches, trees and the broken wall round the south terrace at J-12, whose foot still shows.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fountain",
+   "text": "The fountain at F-10 stands whole in the pictures: a square basin with cut corners, water in it, and the column in the middle. It is a landmark. Four small braces reach over the corners of its rim.",
+   "applies_to": {
+    "box": [
+     197,
+     312,
+     221,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "earth-patches",
+   "text": "The pale patches at the broken edges of the terraces at E-10, G-6, J-7 and K-9 are bare earth with bushes and trees, on the same height as the paving. People walk on them; they are floor. The bushes hide a few spots, none larger than 12 square map units.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sheets-below",
+   "text": "The large areas in the brief that no path reaches (-32, -50, -68, -86, -104, -122 and -140 yalm) are flat sheets of invisible ground 32 yalms under each terrace. Nothing is drawn there and nobody walks there: they are no lower level.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "bd9bd071cb53bdf43542b12939f67425606f56ea",
+    "frame.json": "fa6afaed25ab0895e46edfad1b686af2158d6eb3",
+    "walkable.geojson": "08263582999c031884a51858a5049a69ec24fe6f"
+   },
+   "outputs": {
+    "trim.json": "a76e8ac860aa7d1857ff743d8851d360a0c6db89"
+   }
+  }
+ ]
+}

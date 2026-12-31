@@ -1,0 +1,134 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the one floor of the battlefield: three terraces at -12, -6 and 0 yalms, joined by ramps, with broken stairs at their ends",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "atm_ukishima01",
+      "_atm_ukishima01",
+      "atm_ukishima02",
+      "atm_ukishima03",
+      "_atm_ukishima03",
+      "atm_ukishima04",
+      "atm_ukishima05",
+      "atm_ukishima06",
+      "atm_ukishima08",
+      "_atm_ukishima08b",
+      "atm_iwa01",
+      "atm_iwa02",
+      "atm_iwa03",
+      "atm_iwa05",
+      "atm_iwa06"
+     ],
+     "why": "islands and rocks floating in the air, most 30 to 130 yalms over the terraces; nobody gets onto them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      95,
+      100,
+      227,
+      215.5
+     ],
+     "h": [
+      -80,
+      60
+     ],
+     "why": "another ruined terrace floating beside the arena: the data has no floor on it and a gap of empty air lies between (north-west, 20 yalms lower)"
+    },
+    {
+     "op": "drop",
+     "box": [
+      228,
+      100,
+      295,
+      190
+     ],
+     "h": [
+      -80,
+      60
+     ],
+     "why": "another ruined terrace floating beside the arena: the data has no floor on it and a gap of empty air lies between (north, 18 yalms lower)"
+    },
+    {
+     "op": "drop",
+     "box": [
+      147,
+      215.8,
+      211,
+      260.5
+     ],
+     "h": [
+      -80,
+      60
+     ],
+     "why": "another ruined terrace floating beside the arena: the data has no floor on it and a gap of empty air lies between (west, over the arena's height: the cut left only a slice of its rock)"
+    },
+    {
+     "op": "drop",
+     "box": [
+      147,
+      342.5,
+      245,
+      372
+     ],
+     "h": [
+      -120,
+      60
+     ],
+     "why": "another ruined terrace floating beside the arena: the data has no floor on it and a gap of empty air lies between (south, far lower)"
+    },
+    {
+     "op": "drop",
+     "box": [
+      289.5,
+      270.4,
+      372,
+      372
+     ],
+     "h": [
+      -80,
+      60
+     ],
+     "why": "another ruined terrace floating beside the arena: the data has no floor on it and a gap of empty air lies between (south-east, over the arena's height: the cut left only a slice of its rock)"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_gi_ytr06_h",
+      "_gi_ytr07_h",
+      "_gi_yk_05_h",
+      "_tu_w08_h",
+      "_tu_w08b_h",
+      "_bk_ha_st3",
+      "_bk_ha_st4"
+     ],
+     "why": "trees and shrubs over the planted ground at the edges of the low and the high terrace"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "upper parts of the pillars, arches and spikes on the rims"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:6133",
+      "0:6134"
+     ],
+     "why": "the fountain in the middle of the arena, whole: it stands in its own water and hides no floor"
+    }
+   ]
+  }
+ ]
+}

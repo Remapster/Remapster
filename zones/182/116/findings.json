@@ -1,0 +1,78 @@
+{
+ "format": "remapster-findings/2",
+ "map": "182/116",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:52Z",
+   "reviewed": {
+    "decor.svg": "d8a063f71e0e87456683ef93b69ee044edb30af1",
+    "drawing.svg": "8acf02c4794bc63077f6f5f10d86eb66d97f8fb1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c91553dbcc5df3dffc8e86c9f57f80b9b7c17594"
+   },
+   "coverage": {
+    "D-6": "north-west arc of the court follows the inner face of the parapet, clean",
+    "E-6": "top wall runs on into the west corridor, corner at 689,817 joins",
+    "D-7": "west wall straight and closed, the mouth of the stub is open",
+    "E-7": "court on one flat low tone, pillar base and lower arc sit on the heights, clean",
+    "F-6": "corridor walls straight, stair lines cover the climb of the height map; the loose rock far below is rightly left out",
+    "G-6": "stairs end where the floor levels off, corridor opens freely into the middle court",
+    "F-7": "only the start of the west bay's arc, on the parapet",
+    "G-7": "wall-tb65c6 follows the inner parapet round the bend, clean",
+    "H-6": "broken rim follows the edge of the height map and joins the wall at 1015,791; the bush stands where the data has bushes",
+    "H-7": "rim joins wall-tda840 at 1073,842; the earth patch floor-5 has an angular inner edge; tree on the real planting, pillar base right",
+    "I-7": "north-east bay on the inner parapet, tree-east on its earth patch, clean",
+    "D-8": "stub ends in the air at the break on the height map and is closed there; the broken court 19 yalms on has no floor data, rightly left out",
+    "F-8": "west bay's arc on the inner parapet, even and closed",
+    "G-8": "pillar base at its place, floor plain, basin edge clear of it",
+    "G-9": "west wall runs straight on into the south stair, the stair's mouth is open",
+    "H-8": "basin is a pond with one closed edge, pillar base drawn plain in it; both at the place of the data",
+    "I-8": "broken rim follows the height map's edge and joins both walls; earth patch floor-6 has an angular inner edge; tree and bush stand on the real planting",
+    "H-9": "south arm of the court, pillar base and corner at 1073,1175 right, corridor open",
+    "I-9": "stair lines cover the climb, walls straight; the floating rock is rightly left out",
+    "J-8": "north stair breaks off along the edge of the height map and is closed there; stair lines right",
+    "K-8": "upper arc on the inner parapet; the spikes outside are ornament and rightly left out",
+    "J-9": "east corridor opens into the court, stair ends where the floor levels off, corner at 1303,1175 joins",
+    "K-9": "the barrier of the brief is this parapet and has its line; pillar base right",
+    "G-10": "south stair climbs and breaks off in the air, closed along the break; the gallery below it is backdrop and left out"
+   },
+   "summary": "The three courts, two corridors and three broken ends stand where the heights and the texture have them, with a closed rim, one pond and clear stairs. Every drawn way can be followed without a doubt. One blemish is left: the inner edges of the two earth patches are angular."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/b1",
+   "box": [
+    1007,
+    791,
+    1073,
+    855
+   ],
+   "ids": [
+    "floor-5",
+    "floor-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The earth patches end in straight, angular edges on the paving",
+   "text": "The inner edges of floor-5 and floor-6, where natural ground meets the paving, are a few straight pieces with sharp corners, such as at 1010,854 and 1066,852. Beside the uneven rim they look like cut paper. On the sheet of F-01 this border is uneven and soft in its bends. Keep the place and size of both patches and the rim, and give the inner edges a few more points in gentle bends, with no line. Also in: H-6, I-8 (floor-6, box 1131,1003 to 1201,1073).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

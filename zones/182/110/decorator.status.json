@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "75ae8721acd73ae832fca36d0d610e08b0f70d0a",
+    "edges.geojson": "fc68659b1a3484692c93844f4893b28f89b887b9",
+    "features.geojson": "b38fbc670111176761c57417b01e10674b85a470",
+    "frame.json": "89b8f3b41854fa281f4af36090ada0fc935e0f1e",
+    "trim.json": "73b21dc22bc9db6bb49151b537fa0ea86027c73c",
+    "walkable.geojson": "f8978dbd0fb7b1f87571ad0c2f32e1c41cf866ab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. There is no game map, the data names no part of the platform, and the brief gives no exit with a label. The conflux at (1188, 1280) leads to Walk of Echoes, the same zone, so it has no name (N-02, T-06).",
+   "applies_to": {
+    "box": [
+     1170,
+     1262,
+     1206,
+     1298
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars-on-walls",
+   "text": "decor-check lists pillars that lie on a wall line. They are meant: the arch pillars and the two corner pillars of the north hall stand in the rim in the game. The arches themselves are not drawn; people walk through under them.",
+   "applies_to": {
+    "box": [
+     920,
+     870,
+     1224,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-red-arrow",
+   "text": "No one-way arrow at the drop of 14 yalms in the brief, (1077, 1157). It is measured from the top of the fence, and empty air lies between the two halls, as the cartographer found. Not tried in the game.",
+   "applies_to": {
+    "box": [
+     1050,
+     1100,
+     1190,
+     1240
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slopes-are-ramps",
+   "text": "The wide slopes between the halls and the way at (1136, 890) have no treads in the texture, so they are ramps and have no stair lines (F-08).",
+   "applies_to": {
+    "box": [
+     765,
+     881,
+     1251,
+     1203
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "75ae8721acd73ae832fca36d0d610e08b0f70d0a",
+    "edges.geojson": "fc68659b1a3484692c93844f4893b28f89b887b9",
+    "features.geojson": "b38fbc670111176761c57417b01e10674b85a470",
+    "frame.json": "89b8f3b41854fa281f4af36090ada0fc935e0f1e",
+    "trim.json": "73b21dc22bc9db6bb49151b537fa0ea86027c73c",
+    "walkable.geojson": "f8978dbd0fb7b1f87571ad0c2f32e1c41cf866ab"
+   },
+   "outputs": {
+    "decor.svg": "8a5734691823b4a1a5f4ce3197db3f3574cb22ea",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

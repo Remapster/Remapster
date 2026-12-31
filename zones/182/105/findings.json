@@ -1,0 +1,86 @@
+{
+ "format": "remapster-findings/2",
+ "map": "182/105",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:53Z",
+   "reviewed": {
+    "decor.svg": "86532119f1617fb03fdf9554f64afd39d537ff31",
+    "drawing.svg": "70c468c27d37789dbf85224437eeeaa872e699f2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b80a6c1f8caad26ad83e43658eaa2b1a49cff3d2"
+   },
+   "coverage": {
+    "I-4": "Round corner and wall follow the inner foot of the parapet; spike-1 and spike-2 stand where the height map has them.",
+    "J-4": "The broken walkway is closed with a ragged end where the stone stops; corner right.",
+    "I-5": "Walls of the platform and of the walkway meet; opening to the west is free.",
+    "J-5": "Way south to the east walkway is open, both walls on the parapet.",
+    "D-5": "The walkway breaks off where the stone ends and is closed there; the stairs down to the west are thin and right.",
+    "D-6": "Bay with its two corner towers, on the squares of the height map; closed to the west.",
+    "E-5": "Corner tower on the north-east bay stands on its square in the height map; bush-2 on the sand patch at its place; walls join.",
+    "F-5": "Bay is closed to the north by the parapet, wide open to the platform; corner-tower-2 right.",
+    "E-6": "Conflux spot at (684, 728) is open floor; pillar-1, trees and bush are right. The sand has the colour of laid floor: raised.",
+    "F-6": "Round inner edge follows the parapet; pillar-2, tree-3 and bush-3 where the data has them.",
+    "G-5": "Platform opens into the north walkway; walls meet at the corner, stairs begin where the height map starts to fall.",
+    "H-5": "Stairs down to the east on the north walkway, over the full fall of 18 yalms; both sides closed.",
+    "G-6": "Broken natural edge follows the end of the sand; meets the parapet; tree-3 stands on the sand.",
+    "J-6": "Stairs over the whole fall between y 714 and 829, down to the north; both sides closed.",
+    "I-7": "North wall of the south-east platform and its corner tower match the height map.",
+    "J-7": "Walkway opens into the platform; the east wall runs on without a gap.",
+    "E-7": "Round south edge and the mouth of the west walkway are right; pillar-3 at its place.",
+    "F-7": "Arc follows the parapet, with a few points only.",
+    "E-8": "Stairs up to the south, over the full climb; both sides closed.",
+    "G-8": "Broken walkway closed with a ragged end; stairs up to the west cover the slope.",
+    "H-8": "Walkway opens into the platform; inner corner right.",
+    "G-9": "Stairs up to the west on the south walkway, both sides closed.",
+    "H-9": "West edge and south edge on the parapet, pillar-5 at its place; the way west is open.",
+    "I-8": "Pillar-4 and the inner round corner are right; tree-4 and bush-4 stand on the sand patch.",
+    "J-8": "East edge is uneven only where the parapet is broken away, as in the texture.",
+    "I-9": "South edge follows the broken stone; tree-5 and bush-5 beside the second sand patch.",
+    "J-9": "Walkway to the east opens from the platform; stairs up begin where the slope begins.",
+    "E-9": "West walkway and south walkway both open into the platform; walls join at the corners.",
+    "F-9": "Stairs begin at the slope, down to the east; the platform corner is closed.",
+    "E-10": "Broken south-west edge follows the end of the sand; tree-6 and bush-6 on it. The green mound of the 3D view is left out: the data has flat floor under it and no unseen wall round it.",
+    "F-10": "Broken walkway to the east opens from the platform; stairs begin where the slope begins.",
+    "K-9": "The broken stairs end in a ragged closed line where the stone stops.",
+    "G-10": "The broken stairs end in a ragged closed line where the stone stops."
+   },
+   "summary": "The ring of four platforms and its walkways is complete, joined and easy to follow; walls, stairs, pillars and towers stand where the data has them. All ends of ways are closed where the stone breaks off. One blemish is left: the sand patches have the colour of laid floor."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "E-6/b2",
+   "box": [
+    576,
+    718,
+    662,
+    834
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sand patches have the colour of laid floor",
+   "text": "The texture shows sand on the paving here, about 85 by 115 px, but floor-1 covers it as laid floor. F-01 lets the floor colour follow the ground, and one map can have both. The handoff `sand` says that natural floor would read as holes in this zone's colours. I tried the colour #c3a57a on this patch and on the one in F-6 in a rough mock-up: with the trees and bushes on it, and no outline round it, it read as ground, not as a hole. Right would be the larger patches as rm-f-floor_field pieces cut out of floor-1, with an uneven edge and no wall line: this one, the one at the broken edge near (835, 750), and the one near (625, 1262). The small patches and the narrow strips can stay as they are. Also in: F-6, G-6, E-10. If the composed picture does read as holes, say so with a crop, and I accept it as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

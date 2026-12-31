@@ -1,0 +1,193 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fc68659b1a3484692c93844f4893b28f89b887b9",
+    "features.geojson": "b38fbc670111176761c57417b01e10674b85a470",
+    "frame.json": "89b8f3b41854fa281f4af36090ada0fc935e0f1e",
+    "trim.json": "73b21dc22bc9db6bb49151b537fa0ea86027c73c",
+    "walkable.geojson": "f8978dbd0fb7b1f87571ad0c2f32e1c41cf866ab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-rim",
+   "meant": true,
+   "text": "The rim is closed all round on purpose. The brief has no exit through it: the one way out, to Walk of Echoes, is set by hand at (1188, 1280), on the floor inside the rim at the conflux. The reach check calls the whole floor an island for that reason.",
+   "applies_to": {
+    "box": [
+     670,
+     820,
+     1346,
+     1298
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-one-way-drop",
+   "text": "No red arrow here. The drop of 14 yalms in the brief is measured from the top of the tall fence round the south hall (-9.7) to its floor (-23.9). The west hall and the south hall both have a rim, with a gap of empty air between them. Not tried in the game.",
+   "applies_to": {
+    "box": [
+     1050,
+     1100,
+     1190,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bridges-end",
+   "text": "The five broken bridges end in the air with a ragged wall line: (944, 905), (1136, 824), (1328, 905), (944, 1270) and (1290, 1280). The platforms beyond the gaps are not this map's floor and are left out.",
+   "applies_to": {
+    "box": [
+     926,
+     820,
+     1346,
+     1298
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs run along the outer part of four broken bridges: x 930 to 958, y 905 to 952, climbing north; x 1314 to 1342, y 905 to 952, climbing north; x 930 to 958, y 1222 to 1268, climbing south; x 1272 to 1294, y 1266 to 1294, going down to the east. The way at (1136, 890) is a ramp without steps, and so are the wide slopes between the halls.",
+   "applies_to": {
+    "box": [
+     926,
+     900,
+     1346,
+     1298
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arches",
+   "text": "A stone arch on two pillars stands over the start of four bridges, at (944, 1010), (944, 1166), (1136, 877) and (1214, 1280). People walk through, so the way is open. The pillar feet stand about 1 yalm into the way and are left out of the wall line.",
+   "applies_to": {
+    "box": [
+     926,
+     870,
+     1220,
+     1298
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramp-sides",
+   "text": "The two short walls that end free at (1121, 908) and (1151, 908) are the parapets of the ramp down into the north hall. The sloped shoulder outside each is under 10 px wide and has no line of its own.",
+   "applies_to": {
+    "box": [
+     1110,
+     876,
+     1162,
+     912
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bare-earth",
+   "text": "Four patches of natural floor lie in the paving where it is broken away. They are walkable and have no line, but where two of them reach the broken outer edge. Bushes stand on the one at (1146, 1202); trees stand at about (1148, 1204), (1228, 1092), (1292, 1108) and (1088, 1236).",
+   "applies_to": {
+    "box": [
+     1056,
+     1048,
+     1344,
+     1296
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "round-end-ornaments",
+   "text": "Seven large stone leaves stand outside the rim of the round west end, at north, north-east, east, south, south-west, west and north-west. They are not in the drawing.",
+   "applies_to": {
+    "box": [
+     648,
+     856,
+     856,
+     1064
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fc68659b1a3484692c93844f4893b28f89b887b9",
+    "features.geojson": "b38fbc670111176761c57417b01e10674b85a470",
+    "frame.json": "89b8f3b41854fa281f4af36090ada0fc935e0f1e",
+    "trim.json": "73b21dc22bc9db6bb49151b537fa0ea86027c73c",
+    "walkable.geojson": "f8978dbd0fb7b1f87571ad0c2f32e1c41cf866ab"
+   },
+   "outputs": {
+    "drawing.svg": "75ae8721acd73ae832fca36d0d610e08b0f70d0a"
+   }
+  }
+ ]
+}

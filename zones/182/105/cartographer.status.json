@@ -1,0 +1,190 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e105742511d3863ffa33b05e373db4669bf4df89",
+    "features.geojson": "9272a26a66c3cb75cc193dcaa17030a703949f07",
+    "frame.json": "52a27147e38fe0362dd551320e94a1304f5b207b",
+    "trim.json": "f5e5ebbb6dae1be664aee37dbfed87d3e9215141",
+    "walkable.geojson": "8cae617d196c5cd0093b98cbba0032df40b8e0d7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-arena",
+   "text": "The ring of platforms is closed all round: the brief has no exit that leads out over an edge. The entry to 182/0 at (684, 728) is the conflux in the middle of the north-west platform, so no wall opens for it. That no exit reaches this floor is therefore no mistake.",
+   "applies_to": {
+    "box": [
+     500,
+     490,
+     1365,
+     1300
+    ]
+   },
+   "meant": true,
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-ends",
+   "text": "Five walkways break off in the air, near (512,644), (1321,516), (868,1028), (1354,1156) and (842,1285). They are no exits or passages: each is closed with a ragged line where the stone ends, and needs no arrow or name.",
+   "applies_to": {
+    "box": [
+     500,
+     490,
+     1365,
+     1300
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-line-inside-parapet",
+   "text": "The wall line runs along the inner foot of the parapet, where the walked floor ends. The second traced line, on the outer edge of the stone, is left out everywhere. In the north the floor data runs on over the parapet (the two barriers of the brief); the drawn floor stops at it.",
+   "applies_to": {
+    "box": [
+     500,
+     490,
+     1365,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "open-middle",
+   "text": "The middle of the ring is open air. With mg view one sees floating islands and the empty background there, no floor or dark bottom, so it has no hole or pit mark and keeps the colour of the land outside. If it looks black in the game, W-12 would make it brown: what does one see there?",
+   "applies_to": {
+    "box": [
+     613,
+     657,
+     1227,
+     1143
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "Five free-standing pillars, about 3 yalms wide, stand at (664,708), (792,708), (664,836), (1176,964) and (1048,1092). They have no wall outline (W-08, under 9 square yalms) and the floor goes on under them. Small landmarks there would help people find their way.",
+   "applies_to": {
+    "box": [
+     655,
+     700,
+     1185,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "spikes",
+   "text": "Three large leaning rock spikes stand outside the round corner of the north-east platform, near (1176,490), (1112,517) and (1087,580). They are off the floor and not drawn as walls.",
+   "applies_to": {
+    "box": [
+     1070,
+     475,
+     1190,
+     592
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Stairs, plain floor in the drawing. Whole flights: north walkway, x 927 to 1043, down to the east; east walkway, y 714 to 829, down to the north; west walkway, y 970 to 1085, up to the south; south walkway, x 799 to 915, up to the west. Broken flights at the ends of walkways: (507 to 527, 631 to 657) down to the west, (866 to 914, 1015 to 1041) up to the west, (1310 to 1358, 1143 to 1169) up to the east, (799 to 846, 1271 to 1297) up to the east.",
+   "applies_to": {
+    "box": [
+     500,
+     590,
+     1365,
+     1300
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sand",
+   "text": "Sand with bushes lies on the paving, in patches near (620,765), (835,750), (625,1262), (1200,1094), (660,640) and (1175,1150) and in strips at the breaks in the east and the south. It is drawn as laid floor on purpose: in the colours of this zone, natural floor looks the same as the land outside, and the patches read as holes. The platform edge is natural and uneven where sand lies at it.",
+   "applies_to": {
+    "box": [
+     575,
+     710,
+     1255,
+     1300
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e105742511d3863ffa33b05e373db4669bf4df89",
+    "features.geojson": "9272a26a66c3cb75cc193dcaa17030a703949f07",
+    "frame.json": "52a27147e38fe0362dd551320e94a1304f5b207b",
+    "trim.json": "f5e5ebbb6dae1be664aee37dbfed87d3e9215141",
+    "walkable.geojson": "8cae617d196c5cd0093b98cbba0032df40b8e0d7"
+   },
+   "outputs": {
+    "drawing.svg": "70c468c27d37789dbf85224437eeeaa872e699f2"
+   }
+  }
+ ]
+}

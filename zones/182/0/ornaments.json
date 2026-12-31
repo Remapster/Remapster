@@ -1,0 +1,48 @@
+{
+  "format": "remapster-ornaments/1",
+  "zone": 182,
+  "map": 1,
+  "map_id": 0,
+  "projection": {
+    "scale": 8,
+    "off_x": -936,
+    "off_y": -78
+  },
+  "theme": "woe",
+  "generator": {
+    "tool": "tools/mapgen (build step 4)",
+    "version": "4",
+    "rules": "docs/ornaments/ornament-rules.yaml",
+    "client": "2026-11-27",
+    "date": "2026-12-31",
+    "orphans": []
+  },
+  "generated": [
+    {
+      "id": "agent:teleport.xarcabard-s",
+      "type": "door",
+      "anchor": {
+        "map": [
+          264,
+          139
+        ]
+      },
+      "label": {
+        "text": "Xarcabard [S]",
+        "offset": [
+          0,
+          10.5
+        ],
+        "align": "center"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "teleport.xarcabard-s",
+        "confidence": "medium"
+      }
+    }
+  ],
+  "manual": [],
+  "overrides": {}
+}

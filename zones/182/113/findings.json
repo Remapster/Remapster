@@ -1,0 +1,136 @@
+{
+ "format": "remapster-findings/2",
+ "map": "182/113",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:49Z",
+   "reviewed": {
+    "decor.svg": "0d1c26f2e80bdd459ed728930264447723bc19ed",
+    "drawing.svg": "adfcd93eea6a142ae0f5e0f9192c8407829b975d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a73801daa08379ff9d1a10393b3c2b4494ac25bb"
+   },
+   "coverage": {
+    "I-6": "north stairs of the high terrace: closed by its broken end, four treads, corners join; clean",
+    "G-7": "broken stairs north of the middle terrace, ten treads, closed at the jagged end as in the texture; clean",
+    "G-8": "rim follows the parapet's inner foot, corners join; clean",
+    "H-8": "north bay and the fountain: basin rim, pond and figure sit as in the texture and heights; clean",
+    "I-7": "high terrace's west rim and stair way; one line, corners join; clean",
+    "J-7": "north bay and start of the curve; bay has square corners as in the texture; the spike's point in the floor is under W-07; clean",
+    "I-8": "ramp between middle and high terrace is open and plain floor, both slanted rims join; clean",
+    "J-8": "south bay and earth patch right; tree-high-1 and tree-high-2 are the wrong kind of tree (see the finding)",
+    "K-7": "built curve lies on the parapet's inner foot; its short segments read as a round wall; clean",
+    "K-8": "broken edge beside the earth patch is a natural line and joins the built rim at both ends; clean; tree-high-3 is the wrong kind of tree",
+    "E-9": "west bend of the low terrace, one built line on the parapet's foot; clean",
+    "F-9": "bay and earth patch as in the texture; tree-low-1 and tree-low-2 are the wrong kind of tree",
+    "E-10": "corridor to the south-west stairs is open; conflux spot (626,1284) lies on floor; clean",
+    "F-10": "broken south edge is natural and joins the built rim; tree-low-3 and tree-low-5 are the wrong kind of tree",
+    "G-9": "ramp between low and middle terrace is open and plain, slanted rims join; tree-low-4 is the wrong kind of tree",
+    "H-9": "south bay and fountain's south rim as in the texture; clean",
+    "G-10": "broken south-east edge with its earth patch is natural and joins the built rim; clean",
+    "I-9": "corridor to the south stairs is open, rim on the parapet's foot; clean",
+    "I-10": "broken stairs south of the middle terrace, treads across the climb, closed at the jagged end; clean",
+    "E-11": "broken stairs south of the low terrace, four treads, closed at the jagged end; clean"
+   },
+   "summary": "The arena reads at once: three terraces joined by two open ramps, a closed rim that follows the data, four broken stairs and the fountain. The one fault is the trees: all eight are drawn as conifers, but the game has broadleaf trees there."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T19:55Z",
+   "reviewed": {
+    "decor.svg": "9473a0ae8b4ed2cfa3ad67f11f55b1fa824ebbe9",
+    "drawing.svg": "adfcd93eea6a142ae0f5e0f9192c8407829b975d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c2352a320ef1bbe4e7c1a591cd2693fe141409d1"
+   },
+   "coverage": {
+    "J-7": "bay and curve unchanged and clean; crown of tree-high-3 clear of the rim",
+    "K-7": "curve unchanged; broadleaf crown stands clear of it; clean",
+    "J-8": "tree-high-1 and tree-high-2 are broadleaf, crowns apart, feet on the earth patch; clean",
+    "K-8": "tree-high-3 is broadleaf, clear of the broken edge and the shrub; clean",
+    "G-8": "unchanged; rim and way to the north stairs clean",
+    "F-9": "tree-low-1 and tree-low-2 are broadleaf, clear of the bay's corners, each other and the shrub; clean",
+    "G-9": "tree-low-4 is broadleaf, clear of the slanted rim; ramp still open; clean",
+    "F-10": "tree-low-3 and tree-low-5 are broadleaf with their feet on the earth patches, clear of the broken edge; clean",
+    "G-10": "crown of tree-low-5 keeps clear of the broken edge and of tree-low-4; edge unchanged; clean",
+    "E-9": "bend unchanged; edge of tree-low-1's crown well clear of it; clean",
+    "E-10": "unchanged; way to the south-west stairs open; clean",
+    "H-8": "unchanged; fountain and north bay clean",
+    "I-8": "unchanged; ramp to the high terrace open; clean",
+    "H-9": "unchanged; fountain's south side and south bay clean",
+    "I-9": "unchanged; way to the south stairs open; clean",
+    "I-6": "unchanged; broken north stairs closed at their end; clean",
+    "I-7": "unchanged; way to the north stairs open; clean",
+    "E-11": "unchanged; broken south-west stairs closed at their end; clean"
+   },
+   "summary": "The arena reads at once: three terraces joined by two open ramps, a closed rim that follows the data, four broken stairs and the fountain. The eight trees are broadleaf now, as in the game, and stand clear of the walls and of each other. Nothing is left open."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "J-8/b2",
+   "box": [
+    1240,
+    952,
+    1298,
+    1030
+   ],
+   "ids": [
+    "tree-high-1",
+    "tree-high-2",
+    "tree-high-3",
+    "tree-low-1",
+    "tree-low-2",
+    "tree-low-3",
+    "tree-low-4",
+    "tree-low-5"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The eight broadleaf trees are drawn as conifers",
+   "text": "All eight trees use rm-conifer, which the stencil gallery keeps for a fir or pine. The 3D view shows broadleaf trees: a bare grey trunk that forks into boughs, and a wide crown of separate oval leaves, no needles. See ./mg view 182/113 --at 1240,1000 --yaw 90 --height 9 --fov 50, and --at 725,1235 --yaw 350 --height -5 --fov 45. Right is rm-tree (broadleaf tree) for these eight, with the feet of the trunks where they stand now. rm-tree is wider (44 px against 32), so look again at the space to the bay's corner at 706,1131 beside tree-low-1, and between tree-high-1 and tree-high-2; move a tree a few px on its patch if it needs it. Also in: K-7, K-8, E-9, F-9, F-10, G-9, G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Agreed: the trunks fork and the leaves are broad. All eight are rm-tree now. Three moved a few px on their patches to give the wider crowns room: tree-low-1 to (716, 1182), now at its plain size, clear of the bay's corner; tree-high-1 to (1282, 1006) and tree-high-2 to (1255, 1033), so that their crowns stay apart. The other five feet stand where they were.",
+     "changed": [
+      "tree-high-1",
+      "tree-high-2",
+      "tree-high-3",
+      "tree-low-1",
+      "tree-low-2",
+      "tree-low-3",
+      "tree-low-4",
+      "tree-low-5"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All eight trees are rm-tree now. Their feet stand on or at the edge of the earth patches, tree-low-1 is clear of the bay's corner, and the crowns of tree-high-1 and tree-high-2 stay apart."
+    }
+   ]
+  }
+ ]
+}
