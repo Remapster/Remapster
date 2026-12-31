@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1e0ee8d8d3c1b2276a6322feaadb5d8e2ee06100",
+    "edges.geojson": "a6fd3ec4a146bd16477d1f3c6f1e722cac713811",
+    "features.geojson": "d02b655971ed42a392500af5b3371a918d9cdc69",
+    "frame.json": "f6258664e09fcdc88031a321cfdc2c445386e22f",
+    "trim.json": "926712f853c7f082b6a4ea9d29438bd062d3e94b",
+    "walkable.geojson": "6e99da48806fbc03a34c040542be52b3b83b1c0c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hole-rim-climb",
+   "text": "The small two-way arrow on the east rim of the hole (E-09) is a deduction, not a fact from the data. stops.geojson knows only the drop of 3 yalm to the west and no way back. But the tunnel is the only way from the exit to the hall, so people must get up here. Question for the editors: do players climb this rim, or are they carried up? If carried, a jump line (E-13) takes the arrow's place.",
+   "applies_to": {
+    "box": [
+     941,
+     1071,
+     1000,
+     1098
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-stage-stairs",
+   "text": "No stairs are drawn in the hall: the way up to the stage is a plain ramp without treads (F-08), and the rims of the stage have no arrow, as the ramp is in the same hall (E-09). The kerbs round the bench and the altar and the grooves in the stage floor are left out as too low and too fine.",
+   "applies_to": {
+    "box": [
+     964,
+     404,
+     1172,
+     604
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "only-exit-name",
+   "text": "The exit is the only label. The map has no game map, and no file here names the hall, the altar or the corridor (N-01).",
+   "applies_to": {
+    "box": [
+     826,
+     404,
+     1220,
+     1530
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1e0ee8d8d3c1b2276a6322feaadb5d8e2ee06100",
+    "edges.geojson": "a6fd3ec4a146bd16477d1f3c6f1e722cac713811",
+    "features.geojson": "d02b655971ed42a392500af5b3371a918d9cdc69",
+    "frame.json": "f6258664e09fcdc88031a321cfdc2c445386e22f",
+    "trim.json": "926712f853c7f082b6a4ea9d29438bd062d3e94b",
+    "walkable.geojson": "6e99da48806fbc03a34c040542be52b3b83b1c0c"
+   },
+   "outputs": {
+    "decor.svg": "2ff88ff701af477fd6fbc742d74aeb111fc936aa",
+    "labels.json": "1d8acad11557712fc165b48ed9e37558d4697fbe"
+   }
+  }
+ ]
+}
