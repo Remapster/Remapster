@@ -1,0 +1,120 @@
+{
+ "format": "remapster-findings/2",
+ "map": "77/5",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T18:51Z",
+   "reviewed": {
+    "decor.svg": "61716fd10e89db4dafe0892535ba02e1aff7de5a",
+    "drawing.svg": "1b166fb36891aa0765118a28183c9bd5bff0e3d1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4226087dabddddaf09bb0ce3406d1a3aab920f9e"
+   },
+   "coverage": {
+    "F-4": "corner room: outline joins, its east doorway is open; clean",
+    "G-4": "chamber with the U and the middle partition as in the handoff; west doorway open at 865,544; partitions' free ends looked at",
+    "F-5": "south door of the corner and north end of the stairs line up and are open; treads begin at y 682 as in the texture",
+    "G-5": "doorway 944,624 to G-6 open; shut niche at 869,704 begins here and is closed",
+    "H-4": "east doorway of the chamber at 1023,544 open though a data line runs across it (door _k5d); clean",
+    "I-4": "corner room, outline closed and square; clean",
+    "H-5": "G-6 east wall straight, small recesses left out by W-07; clean",
+    "I-5": "corner to stairs doorway open and in line at 1104,624; treads start right",
+    "F-6": "stairs, doorway 784,784 to F-7 open; clean",
+    "G-6": "south wall of G-6 and north wall of G-7 both closed; checked against the texture and 3D",
+    "F-7": "platform with column at the centre, doorways north, west and south open; clean",
+    "G-7": "west wall closed towards F-7, shut niche 944,940 closed; checked against the texture and 3D",
+    "H-6": "east walls of G-6 and G-7 closed and straight; clean",
+    "I-6": "stairs treads as in the texture, doorway 1104,784 to I-7 open; clean",
+    "H-7": "doorway 1024,864 between G-7 and I-7 open on both sides; clean",
+    "I-7": "U of partitions and middle wall as in the data lines; doorway 1184,864 to J-7 open; no doorway in the south wall; clean",
+    "J-6": "north wall of J-7 closed; the slab behind it left out; clean",
+    "J-7": "same platform as F-7, doorways west, east and south open; clean",
+    "D-7": "empty paper but for the NW corner of chamber E-8; clean",
+    "E-7": "corner room, doorways 705,864 and 624,945 open; clean",
+    "D-8": "west wall straight, middle partition starts on it; slab behind the wall left out; clean",
+    "E-8": "U and middle partition as in the data lines, doorway 704,1024 to F-8 open; clean",
+    "K-7": "corner room, doorways 1343,864 and 1424,945 open; clean",
+    "J-8": "U opens west, middle partition from the west wall; doorways north, east and south open; clean",
+    "K-8": "U opens east, middle partition from the east wall; doorway 1344,1024 to J-8 open; clean",
+    "L-7": "empty paper but for the NE corner of K-8's chamber; clean",
+    "L-8": "east wall straight and closed, middle partition joins it; slab behind left out; clean",
+    "D-9": "empty paper but for the SW corner of chamber E-8, which joins; clean",
+    "E-9": "corner room, doorways 624,1103 and 705,1184 open; clean",
+    "F-8": "U opens east, middle partition from the east wall; doorways north, west and south open; clean",
+    "G-8": "east wall of chamber F-8 straight and closed; the slab behind it left out; clean",
+    "F-9": "platform as in F-7, doorway 784,1104 open; east wall closed towards G-9, solid in 3D; clean",
+    "G-9": "west wall closed, solid in 3D; shut niche 944,1108 closed at its door; clean",
+    "I-8": "west wall of chamber J-8 straight and closed; the slab behind it left out; clean",
+    "I-9": "middle partition from the north wall, U opens north; doorway 1184,1184 to J-9 open; clean",
+    "J-9": "platform as in the other three, doorways north, west and east open; clean",
+    "K-9": "corner room, doorways 1424,1103 and 1343,1184 open; clean",
+    "L-9": "empty paper but for the SE corner of chamber K-8, which joins; clean",
+    "H-9": "doorway 1024,1184 between G-9 and I-9 open on both sides; clean",
+    "H-10": "G-9 south wall and G-11 north wall both closed, solid in 3D; clean",
+    "I-10": "doorway 1104,1263 to the stairs open and in line, treads begin at y 1321; clean",
+    "J-10": "south wall of J-9 straight and closed; the slab behind it left out; clean",
+    "F-10": "doorway 784,1263 from F-9 to the stairs open, first treads right; clean",
+    "G-10": "no way between G-9 and G-11, both walls closed, solid in 3D; clean",
+    "F-11": "stairs to y 1366 as in the texture, doorway 784,1424 to the corner open; clean",
+    "G-11": "doorway 944,1424 to G-12 open; shut niche 869,1344 closed at its door; clean",
+    "F-12": "corner room, outline closed, joins the stairs; clean",
+    "G-12": "U opens south, middle partition from the south wall; doorway 865,1504 open; clean",
+    "H-11": "east wall of G-11 with the shut niche 1019,1344 closed at its door; clean",
+    "I-11": "stairs to y 1366, doorway 1104,1424 to the corner open; clean",
+    "H-12": "doorway 1023,1504 open though a data line runs across it (door _k53); clean",
+    "I-12": "corner room, outline closed and square; clean"
+   },
+   "summary": "The map is right and easy to read: 28 areas, all 32 doorways open, and the closed walls and shut doors agree with the 3D views. The four stairs and the four platforms are drawn as in the data. One blemish is left, for compose: the free ends of the partitions are cut off square."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-4/c2",
+   "box": [
+    904,
+    470,
+    984,
+    584
+   ],
+   "ids": [
+    "wall-td9095",
+    "wall-t09a16",
+    "wall-tf5fab",
+    "wall-t2222d",
+    "wall-tdc407",
+    "wall-t045d1",
+    "wall-ta21fa",
+    "wall-tae635",
+    "wall-tdd2a9",
+    "wall-td5f4b",
+    "wall-tf5dd3",
+    "wall-t7fc8c",
+    "wall-te7983",
+    "wall-t21397",
+    "wall-tf9012",
+    "wall-t8288e"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The free ends of the partitions are cut off square",
+   "text": "The 24 free ends of the partitions keep the full 3 px to a square end, for instance at 908,508, 980,508 and 944,544. In map.svg each is one plain stroke of even width. W-10 asks that a wall line ending in the open is never cut off square; a short built wall narrows to half its width over its last quarter. The lines in drawing.svg are plain, as W-10 wants them, and their places are right, so only the taper of compose is missing. Also in: H-4, H-7, I-7, E-8, F-8, J-8, K-8, H-9, I-9, G-12, H-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
