@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1ce06d44ddf4c0dc48d0cad0d9acdb20da254f8b",
+    "edges.geojson": "e51fbc51c7b79eb6658a18b9f385a778c78df25c",
+    "features.geojson": "5e92126c288997b34433161b9e6a9fdd48e68df3",
+    "frame.json": "41c94084e0664c7af7a4e858ddc3b8c411c56805",
+    "trim.json": "a254757683633c978f045d3de3a6fdb84edbac00",
+    "walkable.geojson": "3d6e1139e70ebebf58e6184fc9f72b262d8ca691"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     600,
+     470,
+     1520,
+     1640
+    ]
+   },
+   "text": "labels.json is empty on purpose: the map has no exit, no game map, and no file here names a place in it (N-02).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "glow-gap-no-water",
+   "applies_to": {
+    "box": [
+     860,
+     735,
+     1165,
+     1030
+    ]
+   },
+   "text": "The bright blue gap round the arena has no water wash: the data has no water in it, only light. The cartographer's question to the editor, light or dark pit, is still open.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stands-stairs",
+   "applies_to": {
+    "box": [
+     700,
+     580,
+     1328,
+     1186
+    ]
+   },
+   "text": "Measured in the height map: one flight from each gate down its stand, and one on each side of every pillar, with steps of about 0.4 yalm. Treads are drawn 5 px apart, the real ones are about 4.5 px. Cracks in the slabs break some side flights; they are drawn whole. The south-east flight is drawn as wide as what is left of it beside the crack.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "breaks-in-floor",
+   "applies_to": {
+    "box": [
+     920,
+     765,
+     1100,
+     1000
+    ]
+   },
+   "text": "Four broken-out spots in the arena floor, three of them at the gap, are thin decoration lines. The height map shows hardly any depth and the walkable floor runs over them, so they are no pits or rocks. A fifth, about 16 px long at (1105,894), is left out.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "round-floors",
+   "applies_to": {
+    "box": [
+     1080,
+     1510,
+     1195,
+     1625
+    ]
+   },
+   "text": "The raised round floor in both end chambers, here and at (1431,641), is a circle of radius 26 px; the real edge is about 29.5 px, which would touch the wall points. The step is about 0.3 yalm in the north-east chamber, so it is no ledge, and its ramp stays plain.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1ce06d44ddf4c0dc48d0cad0d9acdb20da254f8b",
+    "edges.geojson": "e51fbc51c7b79eb6658a18b9f385a778c78df25c",
+    "features.geojson": "5e92126c288997b34433161b9e6a9fdd48e68df3",
+    "frame.json": "41c94084e0664c7af7a4e858ddc3b8c411c56805",
+    "trim.json": "a254757683633c978f045d3de3a6fdb84edbac00",
+    "walkable.geojson": "3d6e1139e70ebebf58e6184fc9f72b262d8ca691"
+   },
+   "outputs": {
+    "decor.svg": "5ae37a456c4eca021f532f646cd478e24dc59f45",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
