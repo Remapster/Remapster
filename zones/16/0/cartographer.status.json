@@ -91,6 +91,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "e30a7ac68d3884425e2ce0d94344f4dc993a7f80",
+    "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+    "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+    "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+    "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+    "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -214,25 +232,25 @@
     ]
    },
    "id": "ruins-south-east",
-   "text": "Ruined walls as in the West Island, in three groups: near 1240,1200, near 1480,1250 and near 1597,1360. Loose ends are meant. Free-standing ruins of about 12 px and less stay out, except wall-33 near 1219,1231, drawn for finding F002.",
+   "text": "Ruined walls as in the West Island, in three groups: near 1240,1200, near 1480,1250 and near 1597,1360. Loose ends are meant. Free-standing ruins of about 12 px and less stay out, except wall-33 near 1219,1231, drawn for finding F002. wall-22 runs unbroken from 1219,1200 to 1270,1200 by remark close-shut-ruin-door: a wooden double door stands shut there, and it is no door in the data. The floor data runs on under it. People walk round the ends of the wall.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "id": "gates",
-   "text": "Three gates (_0gd, _0g0, _0gc) and the exit z0g0 each have a short wall on both sides of the opening, as wide as the door. Behind each of the three is a small round end with a structure in its middle, not drawn: near 416,768, 1056,1280 and 1376,1280.",
+   "text": "Three gates (_0gd, _0g0, _0gc) and the exit z0g0 each have a short wall on both sides of the opening, as wide as the door. Behind z0g0 lies the floor round the Spire of Holla. Behind each of the three gates is a small round end with a structure in its middle, not drawn: near 416,768, 1056,1280 and 1376,1280.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -244,14 +262,14 @@
     ]
    },
    "id": "spire",
-   "text": "The Spire of Holla on its platform is not drawn here: it is a landmark, about 1308,776 to 1572,1096. The floor past the exit runs up to its foot at y 994.",
+   "text": "By remark spire-ground-plain-floor the way to the Spire of Holla and the ground round it are plain floor of the South-East Island, in floor-17, with one closed natural wall round them, wall-ta0d58. Nothing fades and nothing is pale there, and floor-90 is gone. The data has no walkable floor there and the way leads to another zone: the difference is meant. The two short gate walls at y 1088, wall-20 and wall-21, stay, with 12 px open between them. The way is narrow at y 1042 to 1056, about 9 px, but open. The tower itself is not drawn here: from above it stands round 1440,930, on this floor. In the preview the exit arrow at 1440,900 to 1440,995 and the name across the outline at y 875 are still those of the last run, and no longer fit this ground.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "stream-doors",
@@ -399,6 +417,22 @@
    },
    "outputs": {
     "drawing.svg": "d12331416de0c6d61276dc4228715b067e0d0e05"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "e30a7ac68d3884425e2ce0d94344f4dc993a7f80",
+    "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+    "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+    "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+    "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+    "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+   },
+   "outputs": {
+    "drawing.svg": "aa565f2b82408225af5cceff99c4612b0a95bb8d"
    }
   }
  ]
