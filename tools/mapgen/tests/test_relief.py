@@ -140,6 +140,25 @@ class Drops(unittest.TestCase):
         self.assertEqual(at(got, 120, 74), 0)
         self.assertGreater(at(got, 60, 72), 0.5)
 
+    def test_none_from_the_top_of_a_wall(self):
+        """9/1, 9/3: the data has the top of a wall or of a door's frame as a thin strip of height: no floor, so no drop from it."""
+        up = lambda wide: street(lambda x, y: np.where((y > 70 - wide / 2) & (y < 70 + wide / 2), 3.0, 0.0))
+        self.assertIsNone(self.shadow(FIELD, up(1.0)))
+        self.assertGreater(at(self.shadow(FIELD.replace(CUT, 'd="M20,76 L220,76"'), up(12.0)), 120, 77.5), 0.3)       # a rampart people walk on
+
+    def test_a_drop_to_where_the_data_has_nothing(self):
+        """157/5, 184/3: the height there is that of the nearest floor, so a low drop is a guess."""
+        def got(fall):
+            return self.shadow(FIELD, street(lambda x, y: np.where(y < 70, float(fall), np.where(y < 90, np.nan, 0.0))))
+        self.assertIsNone(got(1.3))
+        self.assertGreater(at(got(6), 120, 71.5), 0.5)
+
+    def test_none_on_ground_as_high_as_the_top(self):
+        """169/1: beside a stair the shadow of the drop ran up to the ground that the stair climbs to."""
+        got = self.shadow(FIELD, street(lambda x, y: np.where(y < 70, 6.0, np.clip((x - 100) / 5, 0, 6))))
+        self.assertGreater(at(got, 90, 71.5), 0.5)
+        self.assertLess(at(got, 135, 73), 0.05)
+
     def test_a_level_over_another(self):
         """A walkway's shadow lies on the street beside it, the walkway itself has none."""
         x, y = grid_xy()
