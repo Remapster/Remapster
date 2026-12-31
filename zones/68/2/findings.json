@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "68/2",
- "next_id": 5,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -88,6 +88,53 @@
     "I-6": "exit tunnel and its arrow as before, clean"
    },
    "summary": "The ten pillars and the two bank lines asked for are drawn and sit where the height map has them; the arrow at the round chamber was turned and keeps clear of the new pillars. All else is as it was: every way, exit and passage is there and open. No role has anything left to fix; the two findings for compose, the single height tone and the light border of the red arrows over walls, are still so."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T07:12Z",
+   "reviewed": {
+    "decor.svg": "b8239c4b4762ed427180f8d28c4086b08b1c4765",
+    "drawing.svg": "6f6c3fe1001464cecd5622ab782fc93b7092471d",
+    "labels.json": "871d29663ac9e24797ba81b498c92f5ea5629ca0",
+    "map.svg": "aede05599d64f07613b66853862e1f294d547800"
+   },
+   "coverage": {
+    "I-6": "The north exit z1w8 fades out cleanly, its arrow points up to its name, clear of all lines.",
+    "D-7": "The west chamber has its true outline, one light tone and no loose line.",
+    "E-7": "The dead end, the ring of tunnels and the way to the west chamber are open and joined.",
+    "D-8": "The way down to 68/5 is open and fades; the small red arrow of way-down-arrows points south, y 1038 to 1053, and touches no wall.",
+    "E-8": "The bent tunnel and the pool are right; the tone changes from high to low at the bend in d1.",
+    "F-7": "The ring, the way south and the exit tunnel z1wa are open; the tone steps down at the bend in c4, with small hard-edged patches at the inner corner.",
+    "G-7": "One bent tunnel, both walls whole, no gap.",
+    "F-8": "The round chamber is one light floor with no water, as handed on; its three ways are open.",
+    "G-8": "Long tunnel and side cave open; the tone changes at the bend in b4, with the same small patches at the inner corner.",
+    "H-7": "The two tunnel ends and the dead end at b4 are whole and joined.",
+    "I-7": "The tunnel from the north exit is open; ledge-1 closes the crossing from wall to wall and its red arrow points to the low side.",
+    "H-8": "All tunnels open, walls joined, no loose stroke.",
+    "I-8": "ledge-2 runs from wall to wall with its red arrow pointing north to the low side; the ways round it are open.",
+    "J-7": "The way into the north-east hall is open, pillar wall-7 is a closed outline, walls joined.",
+    "K-7": "ledge-9, the upper step of the bank, starts on the wall and ends in a point at (1377,943), exactly on the steep face in the height map; ledge-7 is as it was; the pillars are closed.",
+    "J-8": "ledge-ted1e2 closes its crossing with a red arrow to the low side in the north; all other ways are open.",
+    "K-8": "ledge-tf47e2 closes the opening from wall to wall; its red arrow hardly starts behind it (new finding). The rest is clean.",
+    "L-8": "The round east chamber has a whole outline and a plain floor.",
+    "E-9": "The west way down to 68/5 is open and fades; its small red arrow points west, x 626 to 611, clear of both walls.",
+    "F-9": "The east way down to 68/5 is open and fades; its small red arrow points east, x 782 to 797, clear of both walls.",
+    "E-10": "The south end of the chamber is closed by one smooth wall.",
+    "F-10": "The same wall runs on whole; plain floor.",
+    "G-9": "The west way in from 68/5 runs on past the data and fades out, no line across.",
+    "H-9": "ledge-4 closes the crossing from wall to wall with a red arrow to the low east side; both ways in from 68/5 are open.",
+    "H-10": "The south exit z1w2 is open and fades toward its arrow; the tone changes at the bend in c1 and d1.",
+    "I-9": "Hall and tunnels are open, pillars wall-3 and wall-6 closed, walls joined.",
+    "J-9": "ledge-8, the upper step of the bank, runs from the wall to a point at (1247,1105) on the steep face in the height map; ledge-6 is as it was.",
+    "I-10": "The way in from 68/7 is open; ledge-td82e5 closes the crossing with a red arrow to the low north side.",
+    "J-10": "Only the tip of the dead end, closed by one smooth bend."
+   },
+   "remarks": {
+    "cartographer:bank-upper-step": "followed",
+    "decorator:way-down-arrows": "followed"
+   },
+   "summary": "Both new remarks are followed: the banks in K-7 and J-9 have their upper step, and the three ways down to 68/5 have their small red arrows. Every way, exit and passage is there and open, and the high north-western chambers are now lighter than the tunnels. Left are three blemishes: two red arrows that sit badly on their ledges, and small hard-edged tone patches at the tunnel bends, for compose."
   }
  ],
  "findings": [
@@ -106,7 +153,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "One height tone for the whole cave",
@@ -125,6 +172,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "looked again: the chambers at -8 yalm still have the same tone as the tunnels at -37, and no sloping tunnel changes shade. It is for compose; no role can fix it."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The north-western chambers at about -8 yalm are now clearly lighter than the tunnels at -33 to -41, and the sloping tunnels in E-8, F-7, G-8, I-7 and H-10 change shade on the way. The small patches at those bends are a new finding."
     }
    ]
   },
@@ -173,6 +227,13 @@
      "at": "2026-12-28T21:48Z",
      "text": "Settled by the editors' rule of 2026-12-28 (L-06): where its head would be wider than the way, the red arrow is 65 % of its size. Changed by hand here. The light border lies under the lines since the repair of the finishing step, so walls and ledges keep their ink. oneway.round-chamber keeps its size, since its head lies in the open hall.",
      "status": "fixed"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at all six arrows: the walls beside them have their full ink, and a ledge fades only where its arrow crosses it, as E-09 has it. The heads fit into the tunnels."
     }
    ]
   },
@@ -290,6 +351,96 @@
    "title": "The raised bank has no line, 68/4 draws the same one",
    "text": "The halls of this zone have raised banks at their inner corners, with a steep edge of 1.5 to 2 yalms. 68/4 draws that edge as a ledge at (1050,1055); here the banks at the inner corners of the south-east hall, round (1250,1115), and of the north-east hall, round (1376,930) have none. By W-05 a drop of over 1 yalm that people cannot walk up has a line. Right: one plain line along the outer foot of the bank, as ledge-1 on 68/4. If the climb in the brief shows that people can walk up it, say so in the reply: then the line on 68/4 is the one to go.",
    "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "K-8/d1",
+   "box": [
+    1408,
+    975,
+    1440,
+    997
+   ],
+   "ids": [
+    "oneway.round-chamber"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The arrow at the round chamber hardly starts behind its ledge",
+   "text": "The arrow's anchor is at (1425, 988), about 6 px west of ledge-tf47e2, so its red tail ends at (1433, 991), only about 2 px behind the line. It reads as an arrow inside the north-east hall, not as one across the ledge; at the other five ledges the tail starts well behind the line. E-09 wants the tail on the level people come from, here the east side (-39.2 yalm, against -41.1 west of the line). Right: the anchor on the ledge, near (1431, 988), with the same turn. At size 0.4 instead of 0.5 the head should still keep clear of pillar wall-10, the south wall and the ledge; check it at zoom 8.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "I-10/d1",
+   "box": [
+    1174,
+    1226,
+    1194,
+    1264
+   ],
+   "ids": [
+    "oneway.passage-68-7"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "A wing of the arrow at the way from 68/7 lies on the ledge",
+   "text": "The right wing of the head ends at (1189, 1247), on ledge-td82e5, and its light border fades the line there for about 5 px, besides the place where the tail crosses it. By E-09 the head lies on the lower level with room around it. Right: the arrow about 4 px further north, so that the wing is clear of the ledge and the tail still starts south of it.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "E-8/d1",
+   "box": [
+    680,
+    966,
+    702,
+    990
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Hard-edged tone patches at the bends where the shade changes",
+   "text": "Where a sloping tunnel goes from the light to the darker shade, small patches with hard edges show: at (686, 977) a light round spot with a straight cut at the inner corner, and at (698, 973) a light wedge along the outer wall. The height map slopes evenly there, so the shade should change evenly across the whole width (H-02). They show only close up. Also in: F-7 at (785, 941), G-8 at (877, 1069), I-7 near (1116, 852), H-10 near (1045, 1220).",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
