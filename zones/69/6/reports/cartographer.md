@@ -1,20 +1,16 @@
-# Leujaoam Sanctum, map 69/6, round r0
+# Leujaoam Sanctum, map 69/6, round r0 of the regeneration
 
-No remarks and no findings were open.
+No remarks were open for the cartographer. Two findings were, and both are fixed. The rest of the drawing is as it was.
 
-## Drawn
-- The whole map is one cave floor (`floor-1`, natural ground) with natural walls, taken from the traced lines. The tracer calls them built; the ground is rock, so they have the natural class.
-- The seven passages are open. The floor past each follows the next map's tunnel, seen from above with `mg view --of zone`.
-- The ledge across the big cave, joined to the wall at both ends.
-- A second ledge in the east tunnel at about (1320, 928), which the traced lines and the brief do not have. Height map: about 3.5 yalms on its west side, about 7 on its east side.
-- The two ice columns, as small closed outlines with no floor inside.
+## Changed
+- **F002**: the seven free-standing rocks in the big cave are drawn, `wall-3` to `wall-9`: closed natural outlines along their steep edge in the height map, with no floor inside and no hole or pit mark.
+- **F003**: `wall-t40790` runs round the rock spur at the west end of the big cave, 15 px further east than before. The way south of it stays open.
 
-## Moved or left out on purpose
-- Traced lines across the passages are cut. Gaps in the big cave's wall are closed along the walkable floor.
-- The stray traced line `wall-td2a0b` is out; the wall beside it covers it.
-- Stalagmites, the flat ice and the ice rings of the doors have no line.
-- The drops that `svgq finish` still lists are up to 2.1 yalms and short. I read them from the list, by place and size, as wall feet and stalagmites, and did not look at each one.
+## Left out on purpose
+- The slim rocks in the other caves and in the west of the big cave, 4 to 6 px thick, and the single ice spikes. I looked over the height map of the whole map for more rocks of the size W-08 means and found none.
+- The drops `svgq finish` still lists: the four tall ones, 6.8 to 6.9 yalms, are single ice spikes. The others are up to 1.9 yalms, or have a drawn line just beside them. I read those from the list and did not look at each one.
+- `svgq doors` reports a wall through all five doors. These are the tunnel's two side walls; nothing crosses the way.
 
 ## Unsure
-- Whether the ice columns should be walls or the decorator's landmarks. The game map does not show them.
-- Whether both ledges can be dropped down in the game. That is read from the heights only.
+- The rock at about (1034, 1011) is 10 px long but only 5 to 6 px thick. I left it out, as F002 sets the slim ones aside; W-08 could be read either way.
+- Whether both ledges can be dropped down in the game. That is read from the heights only, as in the last run.

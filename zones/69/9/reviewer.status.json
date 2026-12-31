@@ -101,6 +101,83 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #899",
+   "new_remarks": [
+    "decorator:drop-behind-passage-f8"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "48009e315391a2d6837a57dc3cf396dc1c3a3140",
+      "drawing.svg": "ac0258b1c24778097f8284930e9e91762f4338b9",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "d34d62fd70753dd89561bd17416d3fb3973ac34a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "F-9/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The two sides of the way past to map 5 fade unevenly"
+      }
+     ],
+     "remarks": {
+      "decorator:drop-behind-passage-f8": "48ef2b13cecc"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:drop-behind-passage-f8"
+    ],
+    "remarks": {
+     "decorator:drop-behind-passage-f8": "48ef2b13cecc"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9989b7b4b3d0377f0363b4277a12d3c6db7bdb95",
+      "frame.json": "4c11733f31a90f5a406e28ec9a62b2dffdf2046d",
+      "walkable.geojson": "e835d7f2c6073b86087126ad974b33c86e4acd27"
+     },
+     "cartographer": {
+      "edges.geojson": "348336702a6ecdf416b527a178cffe6b46f3e4b2",
+      "features.geojson": "9989b7b4b3d0377f0363b4277a12d3c6db7bdb95",
+      "frame.json": "4c11733f31a90f5a406e28ec9a62b2dffdf2046d",
+      "trim.json": "cb15514219a36bf11dce92404e834de58144def1",
+      "walkable.geojson": "e835d7f2c6073b86087126ad974b33c86e4acd27"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c1471dbc21ec7980af3446fccb7af6eafc5639cc",
+      "drawing.svg": "ac0258b1c24778097f8284930e9e91762f4338b9",
+      "edges.geojson": "348336702a6ecdf416b527a178cffe6b46f3e4b2",
+      "features.geojson": "9989b7b4b3d0377f0363b4277a12d3c6db7bdb95",
+      "frame.json": "4c11733f31a90f5a406e28ec9a62b2dffdf2046d",
+      "trim.json": "cb15514219a36bf11dce92404e834de58144def1",
+      "walkable.geojson": "e835d7f2c6073b86087126ad974b33c86e4acd27"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -123,6 +200,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #899; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
