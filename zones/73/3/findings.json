@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "73/3",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -28,7 +28,70 @@
     "H-10": "south hall, east half: closed outline, neck open, clean"
    },
    "summary": "The map shows the halls, rooms and corridors of the game map, with true doorways, stairs and the three platforms added. Walls join, every way is open, and no fault was found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T09:20Z",
+   "reviewed": {
+    "decor.svg": "c2fa160b830bad0c3a51cbafd31e4fbe613cd4c8",
+    "drawing.svg": "570bc6089eb5702a0fe891d22dce752eedf0d6c3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "1c509bc61cd95a9901e4c4188543fd33e40c7ee7"
+   },
+   "coverage": {
+    "I-8": "North-east and east rooms: corners join, every doorway open; clean.",
+    "I-9": "East and south-east rooms: corners join, every doorway open; clean.",
+    "H-9": "teleporter-centre (960,1088) and teleporter-south (960,1152) upright and clear of the walls; east stairs right; door _219 open, about 7 px clear between the line ends. The walls of the centre and the south room run 6 px apart: raised under H-8.",
+    "F-8": "North-west and west rooms: corners join, every doorway open, corridor sides meet the rooms; clean.",
+    "F-9": "West and south-west rooms: corners join, every doorway open; clean.",
+    "G-9": "South-west room, corridor and doorway to the south hall open; left halves of teleporter-centre and teleporter-south sit in the middle of their rooms; clean but for the close walls raised at H-8.",
+    "G-7": "West half of the north hall: closed and straight, open to its corridor at the south; clean.",
+    "H-7": "East half of the north hall: closed and straight, open to its corridor at the south; clean.",
+    "G-8": "Corridor with the door _21a open (about 7 px clear between the line ends), room openings and west stairs right; left half of teleporter-north sits in the middle of its room.",
+    "H-8": "teleporter-north upright at (960,1024), clear of the walls. Corridor and stairs clean. The walls of the north and the centre room run 6 px apart: raised.",
+    "G-10": "West half of the south hall: closed and straight, open to its corridor at the north; clean.",
+    "H-10": "East half of the south hall: closed and straight, open to its corridor at the north; clean."
+   },
+   "remarks": {
+    "decorator:platform-stencil": "followed"
+   },
+   "summary": "The three teleporter platforms now stand in the middle rooms with their own stencil, as the remark asks, and nothing else was lost. Every doorway is open, the walls join and the plan agrees with the game map. One blemish is left: the walls between the three middle rooms run closer together than the style guide allows."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/a4",
+   "box": [
+    931,
+    1050,
+    989,
+    1062
+   ],
+   "ids": [
+    "wall-tc7592",
+    "wall-t4ffa3",
+    "wall-t1269f",
+    "wall-tb1328"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The walls between the three middle rooms run too close together",
+   "text": "The south wall of the north room (wall-tc7592, y 1053) and the north wall of the centre room (wall-t4ffa3, y 1059) run side by side from x 931 to 989, 6 px from middle to middle, so only 3 px stay free. The same holds for wall-t1269f (y 1117) and wall-tb1328 (y 1123) between the centre and the south room. R-01 asks for one shared line or at least 8 px from middle to middle; the real wall is only about 4 yalm (6 px) thick. Right is one line along the middle of each wall, at y 1056 and y 1120, with the side walls of both rooms ending on it and the floors reaching it. The rooms stay closed to each other: no opening there. Also in: G-8, G-9, H-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }
