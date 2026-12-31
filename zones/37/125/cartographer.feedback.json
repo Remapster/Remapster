@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "shut-gates",
+   "by": "Bev",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "Close these two gates with a wall line of the same kind as the wall each stands in, straight across the gap, in px: (1024, 788) to (1024, 812), between the two north halls, H-6; (1024, 1364) to (1024, 1388), between the two south halls, H-11. The gate between the two square halls, at (1024, 1184), stays open. All other openings stay as they are, also the door at (928, 1472), G-12, which can move. The floor on both sides keeps its full strength, since people get to both sides by other ways.",
+   "why": "Bev's check of 2026-12-31; an editor's word counts more: two fixed door leaves stand back to back in each opening and fill it from side to side, in the game's 3D model and in its collision data. They never open: the data has no door box there, as it has at the doors that move. Of 15 straight lines through the gate, at 1, 2 and 3 yalms above the floor, the leaf stops all 15; the open gates of the same map stop none. No exit is there either, and the zone's list of names has no door at all, so it is a wall line (E-01). The walkable floor in the data runs on under the leaf, which is why the brief shows the way as open. Checked with the height maps: with the gates of this remark shut, every hall and corridor can still be reached another way.",
+   "applies_to": {
+    "box": [
+     250.0,
+     192.5,
+     262.0,
+     350.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
