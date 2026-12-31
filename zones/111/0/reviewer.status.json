@@ -245,6 +245,107 @@
      }
     }
    }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #796",
+   "new_remarks": [
+    "cartographer:tower-rings-out",
+    "decorator:glacier-tower-stencil"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "81c8d3fcad41d401fb3385d7b133568901e0bebe",
+      "drawing.svg": "b75d452774474e229ab72633400d5b6b0422aed2",
+      "labels.json": "b7f41f7cb176440cbdd1ed25428f9487f4f9a04d",
+      "map.svg": "699f258b4cb0cb80a628500dce1d372ffd1c67b5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F011",
+       "role": "compose",
+       "cell": "J-4/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The way past the exit to Fei'Yin is a pale box with a hard end"
+      },
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "I-7/a2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Five of the six tower numbers lie on cliff lines and make them look broken"
+      }
+     ],
+     "remarks": {
+      "cartographer:dry-hollows-pits": "cad160e6ae4f",
+      "cartographer:tower-rings-out": "cea0815f6c7a",
+      "decorator:dry-hollows-no-water": "0f44694b2902",
+      "decorator:glacier-tower-stencil": "8a83a947123c",
+      "decorator:psoxja-one-arrow": "e4d9ef61a077"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:dry-hollows-pits",
+     "cartographer:tower-rings-out",
+     "decorator:psoxja-one-arrow",
+     "decorator:dry-hollows-no-water",
+     "decorator:glacier-tower-stencil"
+    ],
+    "remarks": {
+     "cartographer:dry-hollows-pits": "cad160e6ae4f",
+     "cartographer:tower-rings-out": "cea0815f6c7a",
+     "decorator:psoxja-one-arrow": "e4d9ef61a077",
+     "decorator:dry-hollows-no-water": "0f44694b2902",
+     "decorator:glacier-tower-stencil": "8a83a947123c"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+      "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+      "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "46b3e451e8f2de99451bf83c5835ed8e2e57e61f",
+      "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+      "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+      "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+      "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+      "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+     },
+     "decorator": {
+      "decorator.feedback.json": "278e2ea139068e2ccb4b2e38aea460b81311b423",
+      "drawing.svg": "b75d452774474e229ab72633400d5b6b0422aed2",
+      "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+      "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+      "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+      "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+      "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -292,6 +393,21 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 5 started: regeneration ticket #796; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
