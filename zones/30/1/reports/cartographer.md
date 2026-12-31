@@ -1,11 +1,11 @@
-# Riverne - Site #A01, map 30/1, round r2
+# Riverne - Site #A01, map 30/1, round r0 of the regeneration
 
 ## This round
 
-- F006: fixed. The 15 floor shapes are out and the 16 walls named have data-unreached="1"; the outlines stay where they were. One thing does not match: this drawing has no islet-west at C-8. The island the game map shows there, at about (450, 975), was left out in r0 because the zone's data has no land there. If you see it on the finished map, it comes from another role. If it is wanted from me, say so and I draw it from the game map as a pale outline.
-- F007: fixed. The rock is a second closed part of wall-2: a round shape 28 px across, centred at (1344, 1119), with no floor in it. In the data the rock fills nearly the whole shaft; at 28 px a brown ring stays visible round it.
+- cut-off-land-unreached: done. data-unreached="1" is on wall-4, wall-6, wall-7, wall-8, wall-14, wall-15 and wall-31, and on the northern part of wall-5. That line is split at (914, 841): the southern part is still wall-5 with its full line, the northern part is the new wall-52. No floor and no shape moved.
+- pale-islands-edges: done, by the points of the remark. wall-38 now has the corner by (733, 1328), and the east side of wall-46 is at about x 913. The mound (wall-37) did not move.
 
-No remarks came with this round. Of the inputs only the brief changed: it repeats the handoff and lists the settled findings.
+Nothing else in the drawing changed. There were no findings.
 
 ## How it is drawn
 
@@ -21,9 +21,12 @@ No remarks came with this round. Of the inputs only the brief changed: it repeat
 - The island the game map draws at about (450, 975): no land lies there in the data of the whole zone.
 - The many small floating rocks and the high rocks in the north-west: the game map draws none of them.
 - A strip of walkable floor at (1508, 868), about 175 square yalms, at the straight end of the data.
-- The south-west side of the island with the mound, near (700, 1300), ends in straight steps in the data. It is drawn as a slanting coast, as on the game map.
+- The south-west side of the island with the mound, near (700, 1300), ends in straight steps in the data. It now has the corner that pale-islands-edges asks for.
 
 ## Unsure of
 
 - Whether the island at (450, 975) should be drawn from the game map after all.
 - The positions of the five southern islands: they rest on a measurement from pictures. One island with data fitted within 1 px in the same measurement; the one at (1616, 1390) was measured from views of its own and has no such check.
+- The mound's line and the new outline of its island touch at about (715, 1299). Both are as the remark asks, and the game map has them meeting there too.
+- The short full lines wall-12, wall-13 and wall-32 end on pale shelves. The remark keeps them full; at the bay shelf the change from full to pale is easy to see.
+- The two islands of pale-islands-edges have no heights in this map's data, so their new edges rest on the points of the remark. They were compared with the game map only.
