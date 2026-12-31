@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,18 +33,36 @@
     "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
     "walkable.geojson": "e93d7c33d88b53da8be7d4a8a7ce385501e24577"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "633863fc0da9865a98bfe2691a5834329bd8068a",
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "5acec17065f0a9c3c3ee78f7943b94f96da95ca2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "channel-west-dry",
-   "text": "No water drawn on purpose, though the brief's water table lists this channel: the 3D view shows a bare stone bottom and the game map no water. It is a pit now, filled by compose (F001).",
+   "id": "channel-west-water",
+   "text": "Water, by the remark hollows-with-water: the channel and its two outlets are filled with rm-f-pond (S-03), up to the cartographer's lines, which are the edge; no second edge is drawn. This takes back the older handoff channel-west-dry about a dry pit. The game map and the 3D view show no water here. The two square hatches are holes and stay brown.",
    "applies_to": {
     "box": [
-     876,
-     864,
-     928,
-     928
+     874,
+     862,
+     930,
+     930
     ]
    },
    "for": [
@@ -52,17 +70,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "channel-east-dry",
-   "text": "As channel-west-dry.",
+   "id": "channel-east-water",
+   "text": "Water, by the remark hollows-with-water: the channel and its two outlets are filled with rm-f-pond (S-03), up to the cartographer's lines, which are the edge; no second edge is drawn. This takes back the older handoff channel-east-dry about a dry pit. The game map and the 3D view show no water here. The two square hatches are holes and stay brown.",
    "applies_to": {
     "box": [
-     1120,
-     1120,
-     1172,
-     1184
+     1118,
+     1118,
+     1174,
+     1186
     ]
    },
    "for": [
@@ -70,11 +88,9 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game map prints only its title, and the brief lists no exits and no named places.",
    "applies_to": {
     "box": [
      432,
@@ -83,16 +99,16 @@
      1296
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only its title, the four ways out in the brief are passages to map 27/2, which get no label (E-04), and no place is named.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "slab-west-drawn",
-   "text": "The stone block with its lid is not on the game map; it comes from the data and shows what people walk round. Its two lamps are left out as too small.",
    "applies_to": {
     "box": [
      588,
@@ -101,6 +117,8 @@
      1036
     ]
    },
+   "id": "slab-west-drawn",
+   "text": "The stone block with its lid is not on the game map; it comes from the data and shows what people walk round. Its two lamps are left out as too small.",
    "for": [
     "reviewer"
    ],
@@ -109,8 +127,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "slab-east-drawn",
-   "text": "As slab-west-drawn; its lid is longer than the west one in the game too.",
    "applies_to": {
     "box": [
      1445,
@@ -119,6 +135,8 @@
      1036
     ]
    },
+   "id": "slab-east-drawn",
+   "text": "As slab-west-drawn; its lid is longer than the west one in the game too.",
    "for": [
     "reviewer"
    ],
@@ -142,6 +160,23 @@
    },
    "outputs": {
     "decor.svg": "f046f30659a09fd18b3b86a07c18a28229cb1ab0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "633863fc0da9865a98bfe2691a5834329bd8068a",
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "5acec17065f0a9c3c3ee78f7943b94f96da95ca2"
+   },
+   "outputs": {
+    "decor.svg": "abc9f5a79852c585caaaf6b42b26599a788c85c8",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
