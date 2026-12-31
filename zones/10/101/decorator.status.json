@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b77db538c028485d409be8c80f780a7164333da4",
+    "edges.geojson": "edcb685df78a6c7ba19207ed3fc3b807fcdbc6a8",
+    "features.geojson": "7da607d4069bf0fb92ef3a21e76e516f3b6484f8",
+    "frame.json": "d7ddb6476d93389f4577865f1888861b19b4d07d",
+    "trim.json": "f1793c1f8668d39955cdb694c9c79e02ecd1f31b",
+    "walkable.geojson": "85c0774d5f7e55e57f1ddbb0e0050ae49184be48"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +61,7 @@
   },
   {
    "id": "drop-arrows",
-   "text": "One red arrow each at the end of the west and the east arm (+8), down to the arena (-8). Half size, so that both fit in the gap of 106 px. The south arm has the same edge but no arrow: the data knows no way up onto it (stops.geojson: top not reached). If the battle places players there, it needs a third arrow at (1024, 918), pointing north.",
+   "text": "One red arrow each at the ends of the west, east and south arm (+8), down to the arena (-8). Half size, so that they fit in the gap. The data knows no way up onto the south arm (stops.geojson: top not reached); its arrow follows finding F001. If an editor decides that nobody gets there, that arrow goes and the lines of the part become paler (F-03).",
    "applies_to": {
     "box": [
      940,
@@ -61,7 +79,7 @@
   },
   {
    "id": "stairs-under-floor",
-   "text": "The lower flights of both ramps are cut where other floor lies over them: the west one runs only along the north side beside the antechamber (x 517 to 580), the east one stops at the south-east passage (x 1517). No treads are missing there.",
+   "text": "The lower flights of both ramps are cut where other floor lies over them: the west one runs only along the north side beside the antechamber (x 517 to 586), the east one stops at the south-east passage (x 1517). No treads are missing there.",
    "applies_to": {
     "box": [
      510,
@@ -113,24 +131,6 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
-  },
-  {
-   "id": "wall-joint-speck",
-   "text": "Very small: at (1024, 1234) wall-t1a78b and wall-tfb7dd end on each other, and their square ends show as a dark speck in the preview. Letting one of the two run from x 971 to 1077 would remove it.",
-   "applies_to": {
-    "box": [
-     1016,
-     1228,
-     1032,
-     1240
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -148,6 +148,23 @@
    },
    "outputs": {
     "decor.svg": "c8cbc5b0cacdd3234af5f61dd5e6d51da8083741",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b77db538c028485d409be8c80f780a7164333da4",
+    "edges.geojson": "edcb685df78a6c7ba19207ed3fc3b807fcdbc6a8",
+    "features.geojson": "7da607d4069bf0fb92ef3a21e76e516f3b6484f8",
+    "frame.json": "d7ddb6476d93389f4577865f1888861b19b4d07d",
+    "trim.json": "f1793c1f8668d39955cdb694c9c79e02ecd1f31b",
+    "walkable.geojson": "85c0774d5f7e55e57f1ddbb0e0050ae49184be48"
+   },
+   "outputs": {
+    "decor.svg": "40111a12e384ac12417bf10a44b47cb5e481adad",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
