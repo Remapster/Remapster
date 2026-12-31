@@ -17,7 +17,69 @@
     "date": "2026-12-31",
     "orphans": []
   },
-  "generated": [],
+  "generated": [
+    {
+      "anchor": {
+        "map": [
+          208,
+          287.75
+        ]
+      },
+      "id": "agent:relief.thousandfall-ridge",
+      "label": {
+        "align": "right",
+        "offset": [
+          -75.5,
+          21.25
+        ],
+        "text": "Thousandfall Ridge",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "right",
+        "points": [
+          [
+            -30.75,
+            21.25
+          ]
+        ],
+        "shape": "elbow",
+        "start": "dot"
+      },
+      "type": "relief_name",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "relief.thousandfall-ridge",
+        "confidence": "medium"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          290.5,
+          251
+        ]
+      },
+      "id": "agent:relief.bearclaw-pinnacle",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Bearclaw\nPinnacle",
+        "valign": "middle"
+      },
+      "type": "relief_name",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "relief.bearclaw-pinnacle",
+        "confidence": "medium"
+      }
+    }
+  ],
   "manual": [],
   "overrides": {}
 }
