@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "580d9cee2548e57e590852678b71c1146926166a",
+    "edges.geojson": "2981c57887e69cb1fad5b5758dc4f7745f289beb",
+    "features.geojson": "596d5d96f73f192623e81b5d609f3fd0f3d62c54",
+    "frame.json": "2e3ef748d76c01835afe5a7002450e81d0d60d94",
+    "trim.json": "54311e35da99a67b8cec32df81aca2bead589e14",
+    "walkable.geojson": "d8f8470fa889e51df6af6d2a44ee08177d6648ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-spacing",
+   "text": "The lines of the hall stairs stand 6 px apart, the widest F-08 allows; the real steps are about 7.5 px deep. The first line lies on the real first step at y 1058. The lines run on through the exit and fade out with the way; the real top step is at y 886, past the drawn part.",
+   "applies_to": {
+    "box": [
+     979,
+     940,
+     1069,
+     1060
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-stairs-width",
+   "text": "The treads of the platform stairs keep their true width, x 1008 to 1040. The strips of about 6 px between them and the ledge lines are the sloping stone rails. They have no line of their own: with one, the flight looked like a ladder.",
+   "applies_to": {
+    "box": [
+     1002,
+     1450,
+     1046,
+     1506
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-posts",
+   "text": "In 3D the two round posts at the north corners of the platform are plain to see, about 24 px across, with their tops level with the platform. They are part of its outline, drawn as plain corners, so I added no circles over it. If they should show, the ledge line has to bulge there.",
+   "applies_to": {
+    "box": [
+     968,
+     1494,
+     1080,
+     1522
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "580d9cee2548e57e590852678b71c1146926166a",
+    "edges.geojson": "2981c57887e69cb1fad5b5758dc4f7745f289beb",
+    "features.geojson": "596d5d96f73f192623e81b5d609f3fd0f3d62c54",
+    "frame.json": "2e3ef748d76c01835afe5a7002450e81d0d60d94",
+    "trim.json": "54311e35da99a67b8cec32df81aca2bead589e14",
+    "walkable.geojson": "d8f8470fa889e51df6af6d2a44ee08177d6648ea"
+   },
+   "outputs": {
+    "decor.svg": "b98a45adaf55b0e07820da8d95aac1de02f9fda9",
+    "labels.json": "07a4902f1f0ab666a5abdf92764086520b804113"
+   }
+  }
+ ]
+}
