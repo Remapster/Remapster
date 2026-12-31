@@ -4,13 +4,15 @@ import os
 import re
 import unittest
 
+from lxml import etree
 from shapely.geometry import box
 
-from tools.mapgen import addon, byhand, compose, editdecor, title as T, ximap_repo
+from tools.mapgen import addon, byhand, compose, draw, editdecor, title as T, ximap_repo
 from tools.mapgen.tests.test_addon import DRAWING, LABELS, SEA, SVG, THINGS
 from tools.mapgen.tests.test_compose import HAVE_RSVG, REPO, TempRepo, by_id, decor, parse, street
 from tools.mapgen.tests.test_svgq import Folder, Q
 
+parse_text = etree.fromstring
 B = Q.helper('svgbanner')
 BANNER = '<use {id}href="#rm-banner-bastok" x="330" y="125" width="86" height="96.25"/>'
 GUIDE = os.path.join(REPO, '.claude', 'skills', 'remapster-style-guide', 'labels.html')
@@ -156,12 +158,53 @@ class ComposeTests(unittest.TestCase):
     def test_it_is_an_ornament_on_the_map(self):
         root = parse(self.file(self.with_banner))
         group = by_id(root, compose.BANNER_GROUP)
-        self.assertEqual([e.get('id') for e in group], ['banner.0'])
+        self.assertEqual([e.get('id') for e in group if e.tag == f'{SVG}use'], ['banner.0'])
+        self.assertEqual(group[-1].get('id'), 'banner.0')        # over its glow
         self.assertEqual(group.getparent().get('id'), 'ornaments.gen')
-        self.assertEqual(len([e for e in root.iter(f'{SVG}use') if e.get('href') == '#rm-banner-bastok']), 1)
+        self.assertEqual([e.get('id') for e in root.iter(f'{SVG}use') if e.get('href') == '#rm-banner-bastok'], ['glow.banner.0', 'banner.0'])
         self.assertIsNotNone(by_id(root, 'rm-banner-bastok'))
         self.assertEqual((self.report['banner'], self.banner_report['banner']), (0, 1))
         self.assertNotIn('banner', self.without)
+
+    def test_it_glows_as_the_labels_do(self):
+        root, t = parse(self.file(self.with_banner)), json.loads(read('assets', 'style', 'tokens.json'))['shading']['label_glow']
+        light = by_id(root, compose.BANNER_GROUP)[0]
+        self.assertEqual((float(light.get('opacity')), light.get('style')), (t['opacity'], 'mix-blend-mode:screen'))
+        label, banner = (re.search(rf'<filter id="{n}".*?</filter>', compose.label_filter(n, self.tokens()))[0] for n in ('rm-label-glow', 'rm-banner-glow'))
+        self.assertEqual(label.replace('rm-label-glow', 'rm-banner-glow'), banner)
+        self.assertIsNotNone(by_id(root, 'rm-banner-glow'))
+
+    @staticmethod
+    def tokens():
+        return json.loads(read('assets', 'style', 'tokens.json'))
+
+    def test_the_glow_of_a_worn_one_is_seen_through_its_mask(self):
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs>' + draw.symbol('banner-tavnazia', REPO).replace(' rm:anchor', ' data-anchor')
+               + '</defs><g id="ornaments.gen"/></svg>')
+        root = parse_text(svg)
+        use = parse_text('<use xmlns="http://www.w3.org/2000/svg" id="banner" href="#rm-banner-tavnazia" x="10" y="10" width="106" height="96.5"/>')
+        compose.place_banner(root, [use], self.tokens())
+        light = by_id(root, compose.BANNER_GROUP)[0]
+        self.assertEqual(light.get('mask'), 'url(#rm-wear.banner)')
+        self.assertEqual(by_id(root, 'rm-wear.banner')[0].get('href'), '#rm-banner-tavnazia.wear')
+        self.assertFalse([e for e in by_id(root, 'rm-banner-tavnazia.whole').iter() if e.get('mask') or e.tag == f'{SVG}mask'])
+        self.assertTrue([e for e in by_id(root, 'rm-banner-tavnazia').iter() if e.get('mask')])
+
+    def test_where_the_ground_is_dark_the_paper_shows_instead_of_the_light(self):
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs>' + draw.symbol('banner-jeuno', REPO).replace(' rm:anchor', ' data-anchor')
+               + '</defs><g id="paper.gen"/><g id="water.gen"><g id="water.gen.fill"><rect width="256" height="512" fill="#506040"/></g></g><g id="terrain.gen"/><g id="shading.gen"/>'
+               '<g id="buildings.gen"/><g id="decorations.gen"><g id="decorations.gen.decor"/></g><g id="ornaments.gen"/></svg>')
+        root = parse_text(svg)
+        by_id(root, 'paper.gen').append(parse_text('<rect xmlns="http://www.w3.org/2000/svg" width="512" height="512" fill="#edd08e"/>'))
+        use = parse_text('<use xmlns="http://www.w3.org/2000/svg" id="banner" href="#rm-banner-jeuno" x="201" y="100" width="110" height="96.5"/>')
+        dark = compose.banner_ground(root, [use], self.tokens())
+        n = len(dark[0]) / 512
+        at = lambda x, y: float(dark[0][int(y * n), int(x * n)])
+        self.assertEqual((at(230, 175), at(282, 175), at(50, 175)), (1, 0, 0))
+        compose.halo(root, self.tokens(), banners=[use], dark=dark)
+        self.assertEqual(by_id(root, 'water.gen.fill').get('mask'), 'url(#rm-halo)')
+        compose.place_banner(root, [use], self.tokens(), dark)
+        self.assertEqual(by_id(root, compose.BANNER_GROUP)[0][0].get('mask'), 'url(#rm-light.banner)')
 
     def test_the_addon_gets_the_same_files_as_without_it(self):
         self.assertEqual(addon.build(self.file(self.with_banner)), addon.build(self.file(self.without)))
