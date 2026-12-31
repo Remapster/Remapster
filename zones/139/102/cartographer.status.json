@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "05bece7aeb6319e6755316002a02d76d9b404219",
+    "features.geojson": "03048aa67932427cf00406cea5a607e747186609",
+    "frame.json": "a53ee1c94a7e911354168940f1eed9d1afc3fe78",
+    "trim.json": "8864c080f062861ecc5da43917d4cd7986d21a07",
+    "walkable.geojson": "b0c9224f91ebcc12ca2c670a14515caa8cd6276b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-left-out",
+   "text": "Left out on purpose: the bend, the south-west cavern and the side tunnel. The zone line of the exit to Yughott Grotto spans the whole way at x 992, so everything west of it lies behind the exit. By E-02 only a short way past the exit is drawn. F-03 could be read to want the rest drawn with paler lines. Question for the editor: leave it out, or draw it pale? What svgq.py drops reports there belongs to this part.",
+   "applies_to": {
+    "box": [
+     384,
+     784,
+     928,
+     1312
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-sides-solid",
+   "text": "The way past the exit is marked data-covered=no, so its sides are solid and fade: rock lies over the whole cave (E-02).",
+   "applies_to": {
+    "box": [
+     928,
+     796,
+     996,
+     926
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-bulge",
+   "text": "The wall runs along the foot of the rock bulge, not along its back at y 823: the face rises about 3.7 yalms at y 838. The floor data runs over its top.",
+   "applies_to": {
+    "box": [
+     1112,
+     800,
+     1214,
+     842
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-disc",
+   "text": "The dark round slab in the arena is about 0.3 yalm high and is walked on. It is plain floor in the drawing, with no line and no hole. It is the one landmark of the arena; its middle is near 1552,892 and its radius about 56 px. Its outline is yours to draw. Whether it is stone or liquid is not known.",
+   "applies_to": {
+    "box": [
+     1492,
+     832,
+     1612,
+     952
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "posts-and-ropes",
+   "text": "Painted posts with ropes and banners stand along both walls, and a gate frame with a banner at the east end. They have floor behind them and get no wall line (W-08). The rocky banks behind them are slopes, not ledges.",
+   "applies_to": {
+    "box": [
+     1184,
+     768,
+     1656,
+     992
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "05bece7aeb6319e6755316002a02d76d9b404219",
+    "features.geojson": "03048aa67932427cf00406cea5a607e747186609",
+    "frame.json": "a53ee1c94a7e911354168940f1eed9d1afc3fe78",
+    "trim.json": "8864c080f062861ecc5da43917d4cd7986d21a07",
+    "walkable.geojson": "b0c9224f91ebcc12ca2c670a14515caa8cd6276b"
+   },
+   "outputs": {
+    "drawing.svg": "0d9bb609df43ba6e3b141e6047fbbd86db3f32c9"
+   }
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "format": "remapster-findings/2",
+ "map": "139/101",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:24Z",
+   "reviewed": {
+    "decor.svg": "dbed8ff85ccc202c3dc2c3ad5463fa07e04d554e",
+    "drawing.svg": "1ae7a5145cc01dd57a4acb19e43112decf5144b4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3ed0796d7520f6d0775fa0fcc5561d52f6ef124a"
+   },
+   "coverage": {
+    "H-4": "north-west corner of the valley, wall joined, follows the foot of the hill",
+    "G-5": "north side of the cave tunnel, one unbroken wall",
+    "H-5": "cave mouth open to the valley, the walls join at its north corner",
+    "I-4": "north edge of the valley, clean",
+    "I-5": "way runs through at full width between the outer wall and the hill in the middle",
+    "J-5": "outer wall and the hill's north-east corner join, clean",
+    "E-5": "west end of the cave chamber, closed and clean",
+    "F-5": "cave chamber with its round stone disc, wall whole",
+    "E-6": "spire feet outside the rim, as in the texture",
+    "F-6": "cave's south wall, spires and the statue's foot, each where the height map has it; clear of the rim",
+    "K-5": "outer wall of the valley, clean",
+    "K-6": "outer wall with its two bends, as in the floor data",
+    "L-6": "corner of the valley at the foot of the hill, joined",
+    "G-6": "tunnel wall and arena rim both whole; spires clear of the rim and at their places in the height map",
+    "H-6": "south side of the cave mouth meets the hill in the middle, no way to the arena: some 20 yalm of rise",
+    "G-7": "ring and plates of the arena floor sit as in the texture",
+    "H-7": "east rim follows the platform's edge, also its corner in b3; spires match",
+    "I-6": "bare paper on the hill in the middle: steep all round, 20 to 45 yalm, nobody climbs it",
+    "J-6": "east foot of the hill in the middle, on the traced edge",
+    "J-7": "foot of the hill, clean; the hill stays bare paper",
+    "F-7": "west rim on the platform's edge, floor plates and spires in place",
+    "F-8": "south-west rim unbroken, spires clear of it; the bank behind is steep and no floor",
+    "K-7": "way open at full width past the hill",
+    "L-7": "outer wall, clean",
+    "K-8": "the hill's eastern spur drawn as in the floor data, the way beside it stays wide",
+    "L-8": "outer wall, clean",
+    "G-8": "arena opens onto the raised way without a line across; its sides lie on the slab's rails; the 0.9 yalm step near 940,1016 is the foot of a post and needs no line",
+    "H-8": "south-east rim joins the raised way's side; the small drop of stops.geojson lies on the bank outside the rim",
+    "G-9": "raised way open down to the valley, wall runs round the spires at its foot",
+    "H-9": "the wall's step in b3 closes the narrow gap behind the spires, steep bank there",
+    "J-9": "south-east side of the hill, line at the foot of its slope",
+    "I-10": "south foot of the hill, line below the steep bank as the heights show",
+    "J-10": "wide way round the south-east corner, open; nook in d4 as in the data",
+    "K-9": "outer wall, way wide and open",
+    "L-9": "outer wall, clean",
+    "K-10": "south-east corner of the valley, wall whole",
+    "G-10": "west wall of the southern valley, clean",
+    "H-10": "valley floor open from the south up to the raised way",
+    "G-11": "only the wall's corner, joined",
+    "H-11": "south-west wall, bends as in the texture",
+    "I-11": "south wall of the valley, clean",
+    "J-11": "south-east nook closed, wall joined, as in the floor data"
+   },
+   "remarks": {
+    "decorator:wood-round-the-arena": "followed: there is no wood in the data. The 3D views from the arena, the raised way, the valley and from above show only grass, rock and spires, so none is to be drawn"
+   },
+   "summary": "The map shows the one way there is, from the cave through the valley and up the raised way into the arena, true to the data and easy to follow. All walls join and nothing closes the way. One small matter of design is raised: the cave's tunnel is drawn like open ground."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-5/b4",
+   "box": [
+    790,
+    660,
+    996,
+    742
+   ],
+   "ids": [
+    "wall-t2d357",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The cave's tunnel looks like an open way",
+   "text": "From about x 790 to its mouth near x 990 the way out of the cave is a tunnel: mg view from 760,680 and from 1000,700 shows rock closed over it, and the surveyor's handoff cave says the same. The map draws it with solid walls and field floor, just like the open valley it leads into, so nobody sees that it lies under the hill. No game map shows it openly, so E-08 asks for a covered way: floor in the paper colour and two rm-s-trail sides from the chamber to the mouth, both ends open, with no line across. The round chamber round 728,678 stays floor with its solid wall, and the walls of valley and chamber end at the tunnel's two ends. If you read E-08 otherwise for a map without a game map, say so in your reply. Also in: F-5, F-6, G-6, H-5, H-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

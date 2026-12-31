@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "826f56a8b9b38173b1135bc129a6ae1ec33aa52d",
+    "edges.geojson": "ccf5bfbccf88d8d216c71d742a49d99078b975c5",
+    "features.geojson": "3f826c2f50cf049ab96c647a3abfa460c120d55b",
+    "frame.json": "327d935843c27c35103372c2d065b15116fe5173",
+    "trim.json": "4ea449e920b519d8170f1f7658d72bddda8bc4bd",
+    "walkable.geojson": "db7a547f798aab492152bf5486e7806d5843f4f0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pond-filled",
+   "text": "The pond uses the points of the cartographer's edge (wall-7) and has no second edge. The 3D view shows a dry bed there; the brief says that is expected, and the water data covers this shape (W-12).",
+   "applies_to": {
+    "box": [
+     920,
+     1400,
+     1250,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bare-on-purpose",
+   "text": "There is no game map, so no scenery is drawn (T-06): the woods and rocks south of the peak are far land about 20 yalms below. The pond has no name, as no file here gives one. No red arrow is drawn: stops.geojson has no drop, and the cartographer's handoff says there is a way back up at the west shelf and at both banks.",
+   "applies_to": {
+    "box": [
+     740,
+     1100,
+     1360,
+     1720
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "826f56a8b9b38173b1135bc129a6ae1ec33aa52d",
+    "edges.geojson": "ccf5bfbccf88d8d216c71d742a49d99078b975c5",
+    "features.geojson": "3f826c2f50cf049ab96c647a3abfa460c120d55b",
+    "frame.json": "327d935843c27c35103372c2d065b15116fe5173",
+    "trim.json": "4ea449e920b519d8170f1f7658d72bddda8bc4bd",
+    "walkable.geojson": "db7a547f798aab492152bf5486e7806d5843f4f0"
+   },
+   "outputs": {
+    "decor.svg": "ca2e9acaa2c0e74d925ed2d13181ccd8d0fbe922",
+    "labels.json": "d2d6e03cf68b89e5a9e396f91ec6a4e4a57d4a03"
+   }
+  }
+ ]
+}

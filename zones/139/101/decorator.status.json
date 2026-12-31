@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "1ae7a5145cc01dd57a4acb19e43112decf5144b4",
+    "edges.geojson": "cc87bea4606dd19284c524c75190159d59cc99c8",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "63e0c12a366a7d4580ecb0347a1a2be136698107",
+    "trim.json": "7ea267d4220925c257f2fa8a63a16a811b407ef3",
+    "walkable.geojson": "d1ed1cd112e9ed44c6ba074d84c5584d743c8a00"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wood",
+   "text": "decorator:wood-round-the-arena: no wood is drawn, as the data shows none. The 3D views from the valley, the arena and above show only steep hills of rock and grass round the floor, without a tree.",
+   "applies_to": {
+    "box": [
+     416,
+     509,
+     1632,
+     1541
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "spires-outside-the-rim",
+   "text": "The 40 small outlines round the arena and the raised way are the feet of its rock spires, from the texture map. Some are drawn a little smaller, to keep clear of the wall and of each other; a few small or broken ones are left out.",
+   "applies_to": {
+    "box": [
+     630,
+     728,
+     1050,
+     1195
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "statue-foot",
+   "text": "The rectangle at the north rim is the foot of the large statue. Its size is estimated from a 3D view. Its head, which hangs over the arena, is not drawn, as it would hide floor.",
+   "applies_to": {
+    "box": [
+     774,
+     755,
+     820,
+     790
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "disc-no-hole",
+   "text": "The circle in the cave is a flat stone disc on the floor, not a hole.",
+   "applies_to": {
+    "box": [
+     704,
+     654,
+     752,
+     702
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: there is no game map, no exit and no named place in the data.",
+   "applies_to": {
+    "box": [
+     416,
+     509,
+     1632,
+     1541
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "1ae7a5145cc01dd57a4acb19e43112decf5144b4",
+    "edges.geojson": "cc87bea4606dd19284c524c75190159d59cc99c8",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "63e0c12a366a7d4580ecb0347a1a2be136698107",
+    "trim.json": "7ea267d4220925c257f2fa8a63a16a811b407ef3",
+    "walkable.geojson": "d1ed1cd112e9ed44c6ba074d84c5584d743c8a00"
+   },
+   "outputs": {
+    "decor.svg": "dbed8ff85ccc202c3dc2c3ad5463fa07e04d554e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

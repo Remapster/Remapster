@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ccf5bfbccf88d8d216c71d742a49d99078b975c5",
+    "features.geojson": "3f826c2f50cf049ab96c647a3abfa460c120d55b",
+    "frame.json": "327d935843c27c35103372c2d065b15116fe5173",
+    "trim.json": "4ea449e920b519d8170f1f7658d72bddda8bc4bd",
+    "walkable.geojson": "db7a547f798aab492152bf5486e7806d5843f4f0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pond-edge",
+   "text": "The closed line round the hollow in the south of the arena is the pond's edge (W-12, hollow with deep water in the brief). It has no mark and the floor is left out of it: the decorator fills it with rm-f-pond and needs no second edge.",
+   "applies_to": {
+    "box": [
+     920,
+     1400,
+     1250,
+     1600
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-unseen-wall",
+   "text": "The inner south line stands where the floor data is cut in steps of its grid from wall to wall, also on nearly flat ground (1066,1625), and where stops.geojson has a piece of unseen wall and barriers.geojson a face of 3.8 yalms. I read this as one unseen wall along the whole south side. stops.geojson confirms only 1.5 yalms of it, and reachable.geojson has the rim behind it as reached. If people can get onto the rim in the game, the floor should go on to the outer line.",
+   "applies_to": {
+    "box": [
+     900,
+     1520,
+     1260,
+     1630
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-rim-bare",
+   "text": "The strip between the two south lines is the low rock rim, bare paper on purpose (F-05). The outer line is the top of the cliff that falls about 10 yalms or more to the far land. Nothing is drawn beyond it.",
+   "applies_to": {
+    "box": [
+     888,
+     1541,
+     1252,
+     1656
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-shelf",
+   "text": "The shelf at 44 to 46 yalms on the west side is floor: its east edge is a ledge of up to 3 yalms, and the opening at its south-east corner is a smooth slope of about 37 degrees (41.7 to 44.4 yalms) that the data counts as reached. People can walk back up there, so the ledge needs no one-way arrow.",
+   "applies_to": {
+    "box": [
+     870,
+     1290,
+     940,
+     1390
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bank-ledges",
+   "text": "The two ledges in the middle of the arena are steep banks of 1.5 to 2.5 yalms, low side towards the middle and, for the east one, the south. Their free ends are meant: the banks run out into slopes people walk. No one-way arrow is needed, as there is a way round to both.",
+   "applies_to": {
+    "box": [
+     945,
+     1230,
+     1290,
+     1410
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-short",
+   "text": "The cave goes on west and north past the exit line at x 971, to about (815,396). Players change zone at the line, so only a short piece is drawn as context (E-02). Its sides are solid, as it is a cave (data-covered=no).",
+   "applies_to": {
+    "box": [
+     750,
+     390,
+     975,
+     615
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ccf5bfbccf88d8d216c71d742a49d99078b975c5",
+    "features.geojson": "3f826c2f50cf049ab96c647a3abfa460c120d55b",
+    "frame.json": "327d935843c27c35103372c2d065b15116fe5173",
+    "trim.json": "4ea449e920b519d8170f1f7658d72bddda8bc4bd",
+    "walkable.geojson": "db7a547f798aab492152bf5486e7806d5843f4f0"
+   },
+   "outputs": {
+    "drawing.svg": "826f56a8b9b38173b1135bc129a6ae1ec33aa52d"
+   }
+  }
+ ]
+}
