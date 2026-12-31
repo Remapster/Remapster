@@ -69,24 +69,24 @@ class Signs(Case):
         self.assertEqual(plain(got['box']['svg']), plain(P._svg(by_id(root, S.BOX))))
         self.assertEqual((got['instead'], got['arrows'], got['signs'][A]['to']), (sorted(map(SIGN, WAYS)), [], 'Aydeewa Subterrane'))
 
-    def test_a_moved_box_keeps_its_size_and_lines_where_something_is_near(self):
-        box = self.drawn({})['box']
-        at = next([x, 700] for x in range(300, 1200, 8) if self.shrinks([x, 700]))
+    def test_a_moved_box_keeps_its_size_and_lines_when_those_of_the_step_change(self):
+        box, at = self.drawn({})['box'], [600, 1600]
         self.save({'box': {'at': at, 'size': box['size'], 'lines': box['lines']}})      # as the page saves a move
-        self.step()
+        with mock.patch.object(S, 'place_legend', return_value={'at': [300, 1800], 'size': 0.7, 'lines': 2}):
+            self.step()
+        self.assertEqual(self.file()['generated']['box'], {'at': [300, 1800], 'size': 0.7, 'lines': 2})
         got = self.drawn()['box']
         self.assertEqual((got['at'], got['size'], got['lines']), (at, box['size'], box['lines']))
-
-    def shrinks(self, at):
-        """Whether the step makes a box smaller, or breaks its name, that has only this place by hand."""
-        got = S.work_out(self.b, self.repo.root, hand={'box': {'at': at}})[0]['generated']['box']
-        return (got['size'], got['lines']) != (1, 1)
 
     def test_automatic_again(self):
         auto = self.file()
         self.save({'signs': {A: {'at': [1100, 140]}}, 'box': {'at': [600, 1600]}})
-        self.step()                                     # writes the box by hand into `generated` too
-        self.assertEqual(self.file()['generated']['box']['at'], [600, 1600])
+        self.step()
+        self.assertEqual(self.file()['generated'], auto['generated'])
+        self.assertEqual(self.drawn({'signs': {A: {'at': [1100, 140]}}})['box']['at'], auto['generated']['box']['at'])
+        old = self.file()                               # until 2026-12-31 the step wrote the place by hand into `generated` too
+        old['generated']['box']['at'] = [600, 1600]
+        self.b.write_json(old, S.FILE)
         self.assertEqual(self.drawn({'signs': {A: {'at': [1100, 140]}}})['box']['at'], auto['generated']['box']['at'])
         self.save({})
         self.assertEqual(self.file(), auto)

@@ -40,7 +40,7 @@ compose draws no label, and no generated exit label, whose id is in `removed`. T
 
 **`title.json`, `compass.json`**: `by_hand`, as they have it (SPEC 43, 45).
 
-**`signs.json`**: `by_hand` too (SPEC 57), without what is empty in it. The page moves the signs and their box, and gives them back to the step. It sets `at`, or `number_at` where a door or an arrow of the map is the sign and only the number moves; for the box also the `size` and `lines` that it has, since the step would otherwise make it smaller where something is near. What a text editor wrote there besides stays. The names at vortices and Maws are labels like any other: `compose.exit_labels` gives them, and the first change writes one into `labels.json`.
+**`signs.json`**: `by_hand` too (SPEC 57), without what is empty in it. The page moves the signs and their box, and gives them back to the step. It sets `at`, or `number_at` where a door or an arrow of the map is the sign and only the number moves; for the box also the `size` and `lines` that it has, since those of the step can change at its next run. What a text editor wrote there besides stays. The names at vortices and Maws are labels like any other: `compose.exit_labels` gives them, and the first change writes one into `labels.json`.
 
 **`decor.svg`** (part 3): an element that a person made or changed has `data-by-hand="1"`. One that a person removed stays where it is, with `data-by-hand="removed" display="none"`: no picture shows it, `layout.from_px` leaves it out, so compose never sees it, and an alternate's patch has it like any other line.
 
