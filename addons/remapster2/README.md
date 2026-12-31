@@ -1,6 +1,6 @@
 # Remapster 2
 
-A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../zones/README.md) in the game from their SVG, with one DLL for both launchers. Work in progress. The addon to use today is [`remapster`](../remapster/).
+A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../zones/README.md) in the game from their SVG, with one DLL for both launchers. It is in beta. How to install and use it is in [`install/`](install/), one text for each launcher.
 
 ## Parts
 
