@@ -71,6 +71,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "193e7bc62220c3a241a993f662de6d6334dde2cd",
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -198,11 +216,10 @@
     ]
    },
    "id": "stair-eyes",
-   "text": "The small circles in the middle of both stairs down are openings behind a rim about 1.5 yalms high. The floor seen in them belongs to 184/1. As the rim cannot be stepped over, they are neither floor nor marked as a hole. The same circle on the south-east stair is floor of this map. A question for the editor: W-12 (2026-12-30) calls a shaft over floor of a lower map a pit where a rim keeps people out. That seems to fit both circles (the other one is at 704,1216), but no remark asks for it and the rim was not tried in the game, so they are unchanged. Should they be filled as pits?",
+   "text": "The small circles in the middle of both stairs down (wall-3, and wall-4 at 704,1216) are open shafts over floor of 184/1, behind a rim about 1.5 yalms high that keeps people out. They are marked as pits (W-12, F008), and compose fills them brown: nothing to draw in them, and no red arrow. The same circle on the south-east stair is floor of this map.",
    "for": [
     "decorator",
-    "reviewer",
-    "editor"
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -325,6 +342,22 @@
    },
    "outputs": {
     "drawing.svg": "a80c25406cea501675475a4e3480a7f7067539e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "193e7bc62220c3a241a993f662de6d6334dde2cd",
+    "edges.geojson": "b8cf5823bff7f6ccb8f7c927aeb4c0d6c3c0cf73",
+    "features.geojson": "1c26098ec327fcfdc6075f9d40c0837d8f61a2e8",
+    "frame.json": "b1e4b512f19d25bf76390a620ced07486333da57",
+    "trim.json": "10ffc067221a28a78cb9f70734748d7e94f6e99c",
+    "walkable.geojson": "beaed89cde94947222778ecbdc98923638bd2e23"
+   },
+   "outputs": {
+    "drawing.svg": "627265fd92d2865d56a06104a21c94c8b574f24b"
    }
   }
  ]
