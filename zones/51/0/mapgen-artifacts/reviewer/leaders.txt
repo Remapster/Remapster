@@ -1,66 +1,68 @@
-leaders: NOT OK, 3 of 9: tower.giwahb-name ends on the stroke of wall-t65229; tower.ghuluf-name ends on the stroke of wall-329; tower.judenah-name ends on no drawn floor, ends on the stroke of tower.judenah.lines
-exit.zone_line:z1fq  "Mamook"  straight, 57.3 px, 0 bends, from 680,1550
+leaders: NOT OK, 4 of 9: exit.zone_line:z1f2 crosses 3 lines: wall-312, wall-405, wall-412 (one line may be crossed: its own room's outline, or the street edge); tower.ghuluf-name ends on the stroke of wall-329; tower.judenah-name ends on no drawn floor; exit.aht-urhgan-whitegate ends on the stroke of floor-33
+exit.zone_line:z1fq  "Mamook"  straight, 56.6 px, 0 bends, from 680,1550
     end: floor floor-27; door door._1f1 334.4 px away; room outline (none found)
     room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
     crosses 1 line: wall-323
-    crossing walls wall-323 at 678.1,1556
-exit.zone_line:z1f8  "Aydeewa / Subterrane"  straight, 85.3 px, 0 bends, from 1120,783
+    crossing walls wall-323 at 678,1556
+exit.zone_line:z1f8  "Aydeewa / Subterrane"  straight, 73.3 px, 0 bends, from 1120,783
     end: floor floor-5; door door._1f0 515.9 px away; room outline (none found)
     room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
     crosses 1 line: wall-300
-    also crosses the water's edge, which is fine: wall-6
-    crossing walls wall-6 at 1120,706
     crossing walls wall-300 at 1120,778.4
-exit.zone_line:z1fa  "Aydeewa / Subterrane"  straight, 25.3 px, 0 bends, from 848,866
-    end: floor floor-7; door door._1f0 766.5 px away; room outline (none found)
+exit.zone_line:z1fa  "Aydeewa / Subterrane"  straight, 32.6 px, 0 bends, from 848,873
+    end: floor floor-7; door door._1f0 765.8 px away; room outline (none found)
     room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
     crosses 1 line: wall-303
-    crossing walls wall-303 at 852,870.6
-exit.zone_line:z1f0  "Aydeewa / Subterrane"  straight, 166.2 px, 0 bends, from 1421,1187
+    crossing walls wall-303 at 852,873
+exit.zone_line:z1f0  "Aydeewa / Subterrane"  straight, 183.8 px, 1 bends, from 1421,1187
     end: floor floor-15; door door._1f0 306.9 px away; room outline (none found)
     room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
     crosses 1 line: wall-311
     also crosses the water's edge, which is fine: wall-7
-    crossing walls wall-311 at 1425.6,1186.6
-    crossing walls wall-7 at 1531.8,1177.8
-exit.zone_line:z1f2  "Aydeewa Subterrane"  straight, 170.7 px, 0 bends, from 1135,1246
+    crossing walls wall-7 at 1537.4,1152
+    crossing walls wall-311 at 1425.7,1185.3
+exit.zone_line:z1f2  "Aydeewa / Subterrane"  straight, 176.3 px, 0 bends, from 1135,1246
     end: floor floor-17; door door._1f2 396.1 px away; room outline (none found)
     room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
-    crosses 1 line: wall-405
-    crossing walls wall-405 at 1135,1336
-exit.zone_line:z1f4  "Aydeewa Subterrane"  straight, 54 px, 1 bends, from 926,1327.5
-    end: floor floor-23; door door._1f1 315.3 px away; room outline (none found)
+    crosses 3 lines: wall-312, wall-405, wall-412 (one line may be crossed: its own room's outline, or the street edge)
+    also crosses the water's edge, which is fine: wall-7
+    crossing walls wall-412 at 1197.6,1284.7
+    crossing walls wall-312 at 1140,1249.1
+    crossing walls wall-7 at 1282,1336.9
+    crossing walls wall-405 at 1207.1,1290.6
+tower.giwahb-name  "Giwahb / Watchtower"  straight, 261.2 px, 0 bends, from 773,604
+    end: floor floor-1; door door._1f0 903.4 px away; room outline (none found)
     room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
-    crosses 1 line: wall-318
-    crossing walls wall-318 at 931.6,1323
-tower.giwahb-name  "Giwahb / Watchtower"  straight, 273.1 px, 0 bends, from 784,580
-    end: floor floor-1; door door._1f0 902.6 px away; room outline (none found)
-    room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
-    ends on the stroke of wall-t65229
-    crosses 1 line: wall-400
-    also crosses its own building's lines, which is fine: tower.giwahb, wall-t65229
+    also crosses its own building's lines, which is fine: tower.giwahb, wall-400
     also crosses the water's edge, which is fine: wall-6
-    crossing landmarks tower.giwahb at 775.1,580.7
-    crossing walls wall-t65229 at 777.5,580.5 784,580
-    crossing walls wall-400 at 742.2,583.5
-    crossing walls wall-6 at 686.6,588.1
-tower.ghuluf-name  "Ghuluf / Watchtower"  straight, 209.5 px, 0 bends, from 432,999
-    end: floor floor-1; door door._1f1 854.1 px away; room outline (none found)
+    crossing landmarks tower.giwahb at 767,604
+    crossing walls wall-400 at 756.5,604
+    crossing walls wall-6 at 692.1,604
+tower.ghuluf-name  "Ghuluf / Watchtower"  straight, 220.1 px, 0 bends, from 421,1017
+    end: floor floor-1; door door._1f1 848.4 px away; room outline (none found)
     room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
     ends on the stroke of wall-329
     crosses 1 line: wall-400
     also crosses its own building's lines, which is fine: tower.ghuluf
     also crosses the water's edge, which is fine: wall-6
-    crossing landmarks tower.ghuluf at 427.8,991.9
-    crossing walls wall-400 at 412.3,965.9
-    crossing walls wall-6 at 361.3,880
-tower.judenah-name  "Judenah / Signal Tower"  straight, 189.9 px, 0 bends, from 1402,1210
-    end: no drawn floor; door door._1f0 336.7 px away; room outline (none found)
-    room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
+    crossing landmarks tower.ghuluf at 415,1004.6
+    crossing walls wall-400 at 401.1,976
+    crossing walls wall-6 at 354.6,880
+tower.judenah-name  "Judenah / Signal Tower"  straight, 107.2 px, 0 bends, from 1476,1280
+    end: no drawn floor; door door._1f0 360.3 px away
     ends on no drawn floor
-    ends on the stroke of tower.judenah.lines
     also crosses its own building's lines, which is fine: tower.judenah
     also crosses the water's edge, which is fine: wall-7
-    crossing landmarks tower.judenah at 1411,1212.8
-    crossing walls wall-7 at 1520.4,1247.1
+    crossing walls wall-7 at 1522.2,1280
+    crossing landmarks tower.judenah at 1489.5,1280
+exit.aht-urhgan-whitegate  "Aht Urhgan / Whitegate"  straight, 87.7 px, 0 bends, from 1626,953
+    end: floor floor-1; door door._1f0 16.8 px away; room outline (none found)
+    room 0 (the room whose door box its anchor is in: no `room` given): whether it ends on the data floor is not known (rooms.geojson has no floor for it)
+    ends on the stroke of floor-33
+    crosses 1 line: wall-408
+    also crosses its own building's lines, which is fine: tower.eastern
+    also crosses the water's edge, which is fine: wall-7
+    crossing landmarks tower.eastern at 1631,956.7
+    crossing walls wall-408 at 1642.5,965.2
+    crossing walls wall-7 at 1681,993.6
 9 leaders. Rules: ends on its room's data floor; crosses at most one line (its own outline, or the street edge); never along a line (<4 px for >16 px) nor beside another leader (<12 px)
