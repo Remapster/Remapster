@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "33b40debcb72484f7115f368e2c660ce1b740365",
+    "edges.geojson": "187dc91565c47f7df542aca2990cea0b4f400b9e",
+    "features.geojson": "05d15e16cb06f9c564fdd5501b404b8b35f40565",
+    "frame.json": "d1e800448f31c86a3044f5c06cb8d800aa0ea5f8",
+    "trim.json": "062d22cbc4e58e53c235f785f92d091f353d1fa7",
+    "walkable.geojson": "9288dbbd3df40bbf945f88e2b8f7c07ac85fa7f5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arch-lines",
+   "text": "The four curved brown lines at H-6 and I-6 are the edges of the natural rock arch overhead, measured from 3D pictures taken from below. They are no walls: people walk under it everywhere. It has no paper fill and uses the lighter decoration line on purpose, so that the floor reads as going on under it. L-01 would ask for paper inside, but that would look like solid rock dividing the arena.",
+   "applies_to": {
+    "box": [
+     985,
+     675,
+     1150,
+     845
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ground-cracks-drawn",
+   "text": "The branching brown lines in the narrow ways at G-8 and J-9 are flat cracks in the ground, not walls. The data's door _081 stands at the first one. The pictures show no closing there, so nothing marks it.",
+   "applies_to": {
+    "box": [
+     850,
+     1058,
+     1288,
+     1124
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "giant-bones",
+   "text": "The spines with ribs at H-10 and H-11 are two half-buried giant skeletons. They are in the texture map and in the 3D pictures.",
+   "applies_to": {
+    "box": [
+     966,
+     1270,
+     1090,
+     1430
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tall-plants-moved",
+   "text": "The palms stand for the eight tall broad-leaved plants with a trunk. Six are drawn, as eight would cover each other, and they stand up to about 45 px from their true places to stay clear of walls and bones. The palm is the nearest stencil, not an exact likeness.",
+   "applies_to": {
+    "box": [
+     930,
+     1190,
+     1095,
+     1382
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "33b40debcb72484f7115f368e2c660ce1b740365",
+    "edges.geojson": "187dc91565c47f7df542aca2990cea0b4f400b9e",
+    "features.geojson": "05d15e16cb06f9c564fdd5501b404b8b35f40565",
+    "frame.json": "d1e800448f31c86a3044f5c06cb8d800aa0ea5f8",
+    "trim.json": "062d22cbc4e58e53c235f785f92d091f353d1fa7",
+    "walkable.geojson": "9288dbbd3df40bbf945f88e2b8f7c07ac85fa7f5"
+   },
+   "outputs": {
+    "decor.svg": "04549d2842979a91bcc03b0bd271bdadce833248",
+    "labels.json": "9aa301a38238f110ac1dc0c4abb813978d579017"
+   }
+  }
+ ]
+}
