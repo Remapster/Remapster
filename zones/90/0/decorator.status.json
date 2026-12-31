@@ -25,12 +25,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "07e19c463b0d1bba4a75e0fe09822ab687011bab",
+    "drawing.svg": "0f868092cae8a200134658821672497e40d8c66c",
+    "edges.geojson": "40026dbfb1206446995bb1ebe8eba740c4f36a1b",
+    "features.geojson": "df8c975e41f45e5de1fd4d0253f62bcb78ecc9d9",
+    "frame.json": "535f471f1ff80f44a3d28f58aeb8ec0468383b41",
+    "trim.json": "d2a722cc63bbd6ca3edf4b890fab05e14d0fdecf",
+    "walkable.geojson": "25c59ec31de44bf790d4d360baed4f542ab54535"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "outpost-name-removed",
-   "text": "The label Outpost of the original is taken out, with its leader and the fill of its house. The guard house is gone (table row 5), nobody can enter the new tower (N-15), and this zone's game map does not print the name.",
    "applies_to": {
     "box": [
      1390,
@@ -39,6 +56,8 @@
      745
     ]
    },
+   "id": "outpost-name-removed",
+   "text": "The label Outpost of the original is taken out, with its leader and the fill of its house. The guard house is gone (table row 5), nobody can enter the new tower (N-15), and this zone's game map does not print the name.",
    "for": [
     "reviewer"
    ],
@@ -47,11 +66,11 @@
    "at": "2026-12-28"
   },
   {
-   "id": "tower-k6-fill",
-   "text": "outpost.tower is the paper fill and outline of the new broad tower, on the cartographer's wall-11. decor-check names it for that reason. It is meant.",
    "applies_to": {
     "feature": "outpost.tower"
    },
+   "id": "tower-k6-fill",
+   "text": "outpost.tower is the paper fill and outline of the new broad tower, on the cartographer's wall-11. decor-check names it for that reason. It is meant.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gates-drawn",
-   "text": "The four gates are landmarks: two paper blocks each, with the way open at the door. The game map draws none; they are new in the data and stand across the ways to the exits. They lie over the walls on purpose, as the gates run on over the banks, so decor-check names them. The gap is drawn 6 px wide, a little wider than the door (4 px), so that it stays open between the outlines. The round towers beside the gates at I-11 and L-11 are left out as small.",
    "applies_to": {
     "box": [
      820,
@@ -70,6 +87,8 @@
      1448
     ]
    },
+   "id": "gates-drawn",
+   "text": "The four gates are landmarks: two paper blocks each, with the way open at the door. The game map draws none; they are new in the data and stand across the ways to the exits. They lie over the walls on purpose, as the gates run on over the banks, so decor-check names them. The gap is drawn 6 px wide, a little wider than the door (4 px), so that it stays open between the outlines. The round towers beside the gates at I-11 and L-11 are left out as small.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hut-f5",
-   "text": "New in the game at F-5 (table row 9): a round-backed hut of hide at the south bank of the way to Hoaxmarsh, with short spiked fences before it. The hut is drawn as a landmark over wall-3; the fences are left out as small. Whether people can enter it was not checked; it is drawn closed.",
    "applies_to": {
     "box": [
      704,
@@ -88,6 +105,8 @@
      706
     ]
    },
+   "id": "hut-f5",
+   "text": "New in the game at F-5 (table row 9): a round-backed hut of hide at the south bank of the way to Hoaxmarsh, with short spiked fences before it. The hut is drawn as a landmark over wall-3; the fences are left out as small. Whether people can enter it was not checked; it is drawn closed.",
    "for": [
     "reviewer",
     "cartographer"
@@ -97,8 +116,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "boulders-not-seen",
-   "text": "Two small boulders mark door _2i4 on the way to the north area, on the word of boulders-h5. The views I made from 980,658, 990,657, 1012,650 and from above show no boulders there, so their number and shape are a sign, not a trace. When they open is not known.",
    "applies_to": {
     "box": [
      990,
@@ -107,17 +124,17 @@
      670
     ]
    },
+   "id": "boulders-place",
+   "text": "Two small circles mark the boulders of door _2i4, the larger on the largest rock at 998,657.5, in the gap between the two round ends of the bank (F002). The real rocks are about 2 px wide, so the marks are larger than they are, and the smaller circle at 1002,658.5 stands for the small rocks beside it and is no trace. When they open is not known.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "north-road",
-   "text": "road.north-round follows the road the texture shows in the new north area, in the width of the other roads here. The game map does not draw this area at all.",
    "applies_to": {
     "box": [
      1060,
@@ -126,6 +143,8 @@
      602
     ]
    },
+   "id": "north-road",
+   "text": "road.north-round follows the road the texture shows in the new north area, in the width of the other roads here. The game map does not draw this area at all.",
    "for": [
     "reviewer"
    ],
@@ -134,8 +153,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "grauberg-arrows",
-   "text": "The two ways to Grauberg [S] bend west and east past the zone line, while the exits lead south. Each arrow points south from under the end of its drawn road; for that the label anchors stand 25 and 26 px beside the zone lines. The exits are more than 160 px apart, so each has its own name (E-05).",
    "applies_to": {
     "box": [
      804,
@@ -144,6 +161,8 @@
      1660
     ]
    },
+   "id": "grauberg-arrows",
+   "text": "The two ways to Grauberg [S] bend west and east past the zone line, while the exits lead south. Each arrow points south from under the end of its drawn road; for that the label anchors stand 25 and 26 px beside the zone lines. The exits are more than 160 px apart, so each has its own name (E-05).",
    "for": [
     "reviewer"
    ],
@@ -152,8 +171,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "small-new-things-left-out",
-   "text": "Table rows 6 to 8 and 10 to 17: the palisade at E-12 is the cartographer's wall-10, the gate at K-4 is drawn. The rest are towers about 8 px wide on the banks, posts and fences: too small to help, and not on the game map.",
    "applies_to": {
     "box": [
      560,
@@ -162,6 +179,8 @@
      1610
     ]
    },
+   "id": "small-new-things-left-out",
+   "text": "Table rows 6 to 8 and 10 to 17: the palisade at E-12 is the cartographer's wall-10, the gate at K-4 is drawn. The rest are towers about 8 px wide on the banks, posts and fences: too small to help, and not on the game map.",
    "for": [
     "reviewer"
    ],
@@ -170,8 +189,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "exit-e12-gone",
-   "text": "The game map still draws the way at E-12 on past the palisade. It is closed here (E-11), so there is no name, arrow or road behind it.",
    "applies_to": {
     "box": [
      576,
@@ -180,12 +197,45 @@
      1612
     ]
    },
+   "id": "exit-e12-gone",
+   "text": "The game map still draws the way at E-12 on past the palisade. It is closed here (E-11), so there is no name, arrow or road behind it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "road-in-bay",
+   "text": "road.southwest-bay follows the line of road-in-bay-f11, 8 px wide with rounded ends. The texture shows the track about 3 to 5 px wide; the width is the one the remark asks for and that of the other roads. It joins no other road on purpose.",
+   "applies_to": {
+    "feature": "road.southwest-bay"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "maw-name",
+   "text": "The label teleport.maw_present_left:90, Pashhow Marshlands [S], came over from the original and is taken out: on this map it named the zone itself, and its leader ran through the right name. The maw here leads to Pashhow Marshlands (109), as exits.json has it. That name keeps its place and has the original's leader, as it stands 87 px from the maw. Its dot is 5.6 px from wall-4, as on the approved original.",
+   "applies_to": {
+    "box": [
+     1300,
+     885,
+     1440,
+     1045
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -222,6 +272,24 @@
    "outputs": {
     "decor.svg": "fb203e233c6190284653357c050d536a86865f2a",
     "labels.json": "4d55c4db6c0cb5149b6d4951b0219890735e8794"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "07e19c463b0d1bba4a75e0fe09822ab687011bab",
+    "drawing.svg": "0f868092cae8a200134658821672497e40d8c66c",
+    "edges.geojson": "40026dbfb1206446995bb1ebe8eba740c4f36a1b",
+    "features.geojson": "df8c975e41f45e5de1fd4d0253f62bcb78ecc9d9",
+    "frame.json": "535f471f1ff80f44a3d28f58aeb8ec0468383b41",
+    "trim.json": "d2a722cc63bbd6ca3edf4b890fab05e14d0fdecf",
+    "walkable.geojson": "25c59ec31de44bf790d4d360baed4f542ab54535"
+   },
+   "outputs": {
+    "decor.svg": "a81ab00024e670b7bae23439ff3651396cf3e2be",
+    "labels.json": "a6db1171d1b26f0c026747a7eadaf05a018a3715"
    }
   }
  ]
