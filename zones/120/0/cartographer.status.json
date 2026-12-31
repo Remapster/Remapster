@@ -53,6 +53,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "9e29cc235a4e55cabde5bf5b7c0caecf0c5ad3b3",
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -68,8 +86,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "beaches-west",
-   "text": "The two beaches below the bridges are walkable floor in the data and lie past the zone lines. They are drawn as floor, open at y 640, 768, 832 and 928, where the data ends. The game map shows only the south one. Only the bridges are the way past.",
    "applies_to": {
     "box": [
      520,
@@ -78,6 +94,8 @@
      932
     ]
    },
+   "id": "beaches-west",
+   "text": "The two beaches below the bridges are walkable floor in the data and lie past the zone lines. They are drawn as floor, open at y 640, 768, 832 and 928, where the data ends. The game map shows only the south one. Only the bridges are the way past.",
    "for": [
     "decorator",
     "reviewer"
@@ -87,8 +105,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "bridges-west",
-   "text": "Harbor Bridge is drawn to x 448 and Great Jeuno Bridge to (424,973), as far as the data has walkable floor. The two extra bridge arms at the west end of Harbor Bridge are left out: nobody reaches them and the game map does not draw them.",
    "applies_to": {
     "box": [
      420,
@@ -97,6 +113,8 @@
      980
     ]
    },
+   "id": "bridges-west",
+   "text": "Harbor Bridge is drawn to x 448 and Great Jeuno Bridge to (424,973), as far as the data has walkable floor. The two extra bridge arms at the west end of Harbor Bridge are left out: nobody reaches them and the game map does not draw them.",
    "for": [
     "decorator",
     "reviewer"
@@ -107,14 +125,14 @@
   },
   {
    "id": "terrace-ledges",
-   "text": "The short curved lines in the field are terrace steps people cannot walk up. Between them the slope can be walked, so the gaps are meant. The game map does not draw them. Single breaks under 14 px are left out.",
+   "text": "By cartographer:terrace-cliffs-unbroken, the 19 terrace cliffs are whole lines from end to end. The old pieces keep their ids and shape; ledge-300 to ledge-360 fill the gaps and share their end points. A line that ends in the open ends where the cliff runs out into a slope: people go up there. The game map does not draw these cliffs.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "forts",
@@ -139,8 +157,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rampart-arches",
-   "text": "The south rampart crosses the way from Great Jeuno Bridge. Its middle stands on open arches, so only its closed ends are drawn. The middle opening was measured from a 3D view and may be a few px off.",
    "applies_to": {
     "box": [
      704,
@@ -149,6 +165,8 @@
      872
     ]
    },
+   "id": "rampart-arches",
+   "text": "The south rampart crosses the way from Great Jeuno Bridge. Its middle stands on open arches, so only its closed ends are drawn. The middle opening was measured from a 3D view and may be a few px off.",
    "for": [
     "decorator",
     "reviewer"
@@ -158,8 +176,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "north-headland",
-   "text": "The data counts the top of the headland between the two bridges as floor. It is a cliff top nobody reaches and stays out; the wall follows the foot of the cliff.",
    "applies_to": {
     "box": [
      586,
@@ -168,6 +184,8 @@
      858
     ]
    },
+   "id": "north-headland",
+   "text": "The data counts the top of the headland between the two bridges as floor. It is a cliff top nobody reaches and stays out; the wall follows the foot of the cliff.",
    "for": [
     "decorator",
     "reviewer"
@@ -177,18 +195,16 @@
    "at": "2026-12-27"
   },
   {
-   "id": "crystals-and-craters",
-   "text": "Not drawn: the crystal ridges from (1100,1132) to (1156,1292), a thin broken line on the game map, and from (852,836) to (976,976). Also the round craters the game map shows as small circles: (1267,724), (1292,716), (1362,716), (1260,755), (1356,813), (1388,851). They are shallow and can be walked through. The road and fallen logs are not drawn either.",
+   "id": "craters",
+   "text": "Not drawn: the round craters the game map shows as small circles: (1267,724), (1292,716), (1362,716), (1260,755), (1356,813), (1388,851). They are shallow and can be walked through. The road and fallen logs are not drawn either.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "side-cave",
-   "text": "A covered way to a small dead-end chamber, with no exit. The game map does not draw it.",
    "applies_to": {
     "box": [
      1572,
@@ -197,6 +213,8 @@
      1336
     ]
    },
+   "id": "side-cave",
+   "text": "A covered way to a small dead-end chamber, with no exit. The game map does not draw it.",
    "for": [
     "decorator",
     "reviewer"
@@ -204,6 +222,81 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "crystal-ridge-walls",
+   "text": "The walls of cartographer:crystal-chain-walls. compose takes only ids of a kind and a number, so chain-wall-1, chain-wall-2 and chain-wall-3 are the ids of the groups, and the walls in them are wall-300 (854,834 to 940,925), wall-301 (962,955 to 975,977) and wall-302 (1101,1132 to 1155,1291). The decorator lays the chain of crystals over them. The gap between the first and the second is a way: keep it clear. Terrace cliffs end on these walls at (909,885), (975,977), (1112,1166) and (1143,1230).",
+   "applies_to": {
+    "box": [
+     838,
+     818,
+     1172,
+     1308
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-garlaige",
+   "meant": true,
+   "applies_to": {
+    "feature": "z3c8"
+   },
+   "text": "The shelf from I-9 to K-10 before the eastern way to Garlaige Citadel has cliffs all round, as cartographer:terrace-cliffs-unbroken wants. People reach it only through the Citadel and can drop from it to the field, 6 to 8 yalms, with no way back up. For the decorator: one red arrow (E-09) out over its north or east edge would show that; the data has such drops along y 1166, x 1170 to 1328.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pocket-i9",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1103,
+     1165,
+     1144,
+     1233
+    ]
+   },
+   "text": "A narrow pocket between the cliff at x 1104 and the south crystal ridge. No way leads in on foot: people drop in from the terrace west of it, 8 yalms, and drop out over its north edge at (1108,1166), 6 yalms. So it is floor. For the decorator: these are one-way drops (E-09), if arrows fit there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "terrace-i10-unreached",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1142,
+     1226,
+     1206,
+     1295
+    ]
+   },
+   "text": "The terrace east of the south crystal ridge, about 7 yalms above the shelf, is closed by the ridge, two cliffs and the south wall, and the data finds no way onto it. It stays floor, because cartographer:crystal-chain-walls says the ground lies on both sides of the ridge. By F-05 it could be bare paper instead: the editor decides.",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -250,6 +343,22 @@
    },
    "outputs": {
     "drawing.svg": "8c2af05fdab1d82a33a9f66e64d8768cc59716af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "9e29cc235a4e55cabde5bf5b7c0caecf0c5ad3b3",
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   },
+   "outputs": {
+    "drawing.svg": "4bf74a4b215d29a0c9157dacfde046fabe034d38"
    }
   }
  ]
