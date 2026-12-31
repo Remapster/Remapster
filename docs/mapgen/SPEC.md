@@ -2362,6 +2362,26 @@ Added 2026-12-30, asked for by Akaden: our maps in the game's own map window, as
 
 **Brightness.** The game shows its own maps at half the brightness of their pictures. That comes from sixteen colour bytes in the DAT, 7F in every map of the game. mapdat writes FF, so our maps show as the PNG is (Akaden, 2026-12-30). Measured in the game with 100/0 and 230/0: byte / 255 is the brightness, nothing clips at FF, and markers, Wide Scan and the map list look as before. Maps that nobody replaced stay at half, and so look dark beside ours.
 
+## 60. The DAT pack: `datpack.py`
+
+Added 2026-12-31, asked for by Akaden for the beta of 2027-01-01. `mg datpack [--out FOLDER]` makes one zip with all finished maps as map files of the game (section 59), for XIPivot. How to make and release it is in [docs/dat-pack.md](../dat-pack.md). It publishes nothing.
+
+**What is in it.** One folder, `remapster-maps`, which players put into XIPivot's `DATs`: `ROM/<n>/<n>.DAT`, `README.txt` for players (`assets/datpack/`), `MAPS.txt`, which says which file is which map and which maps are not in the pack and why, and `licences/`. XIPivot looks only at folders `ROM*` and `sound*`, so the texts may lie beside them. One zip serves both launchers. The name has the number of this set of maps (`zones/version.txt`), which is the fourth of the addon's version, and the commit, and only a clean checkout can be packed. The same commit gives the same bytes.
+
+**Which maps.** Every map with a `map.svg` that has a file in the game. A map marked `same_as` a finished one gets that picture too, in its own file, when the game has the same scale and offset for both: these are the ships, 47/0, 59/0, 221/0 and 224/0 to 226/0. All other files of the game stay out, with a reason from `zone.json`: `empty`, `part_of`, an overview of several zones, or not finished.
+
+**When it stops.** There is no zip when
+
+- a finished map does not compose, or its file belongs to another map
+- the installed game has other map files than `tools/mapdat/maps.tsv`. Otherwise an update of the game could lose maps without a word
+- a DAT is wrong: its size, its name, its corner against the game's file and against `map.svg`, its brightness, anything else in it that is not the game's own around the picture
+- the picture in a DAT is not the map's: it is decoded and compared with the PNG, on the whole (at most 4 of 255) and in each of 16 by 16 tiles, so that a missing sign counts too
+- two DATs are the same, or the finished zip, read again file by file, is not what was checked
+
+All maps are tried first, and all that is wrong is said at once. The check is written anew and shares no code with `mapdat`, which made the files.
+
+**Markers.** The pack shows only travel and shop markers, none of them from the community's 893 positions (checked on 2026-12-31, 821 markers).
+
 ## Review responses
 
 Round 1 (`v2-round-1.md`, verdict revise). Every finding was applied, except where noted below.
