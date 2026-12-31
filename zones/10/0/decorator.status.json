@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ed3e7d5822260acd475f5aad63fc37d19d319e38",
+    "edges.geojson": "b0e5930869471304e688bd81da9e7f1c55fccb84",
+    "features.geojson": "bfb3c733aeeecfdec2481db35a3245d8ae4d8c96",
+    "frame.json": "c0499e948dda44a659612b8ecad4f6f0b861a8ae",
+    "trim.json": "32094f672c3bc5d78c4b0973bf9b094ad96271bd",
+    "walkable.geojson": "2ada98be9562ead018bf982ef1df2453b4b2d457"
+   }
   }
  ],
  "handoff": [
@@ -53,25 +66,6 @@
     ]
    },
    "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "north-end-open",
-   "text": "The north arm ends in an open arch with nothing behind it and no exit in the data. It has no label and no arrow. Whether it stays open or gets a wall line (E-01) is not settled.",
-   "applies_to": {
-    "box": [
-     1048,
-     408,
-     1072,
-     488
-    ]
-   },
-   "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
