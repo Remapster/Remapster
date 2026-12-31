@@ -1,0 +1,155 @@
+{
+ "format": "remapster-findings/2",
+ "map": "291/104",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:15Z",
+   "reviewed": {
+    "decor.svg": "6ed99cae7b33897e87520ca6bdb78f0ac5407652",
+    "drawing.svg": "bd248ffc0b1d722d381b6ddc0cfe6ca4f2fdd6bd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "30ee18a99294abb612d4527a1299c6fc3efb1f96"
+   },
+   "coverage": {
+    "G-3": "north shore wall-1 runs unbroken on the top of the rise, water fills up to it; the bamboo stops on the slope behind, the open bank between is right",
+    "H-3": "north shore wall-1 runs unbroken on the top of the rise, water fills up to it; the bamboo stops on the slope behind, the open bank between is right",
+    "F-3": "corner of the north shore joins cleanly, bank open below the bamboo",
+    "E-4": "north-west shore follows the data; the tufts stand where the irises and water plants are, clear of the line",
+    "F-4": "north-west shore follows the data; the tufts stand where the irises and water plants are, clear of the line",
+    "I-3": "north shore unbroken, a few px outside the traced foot as the handoff says; bank open, bamboo behind",
+    "J-3": "north shore unbroken, a few px outside the traced foot as the handoff says; bank open, bamboo behind",
+    "J-4": "north-east corner of the shore follows the height map, clean",
+    "K-4": "corner of the east shore joins cleanly, land side empty bank",
+    "D-5": "west shore corner clean; tufts sit in the water beside the shore, where the plants stand in the texture",
+    "E-5": "west shore corner clean; tufts sit in the water beside the shore, where the plants stand in the texture",
+    "D-6": "west shore up to 14 px outside the traced line, but on the top of the rise in the texture; clean",
+    "K-5": "wall-1 stands up to 14 px outside the traced line, but the height map puts the rise right on it; clean",
+    "K-6": "east shore straight and unbroken, on the edge the texture and heights show; bank empty",
+    "K-7": "east shore straight and unbroken, on the edge the texture and heights show; bank empty",
+    "D-7": "west shore unbroken on the edge the texture shows, a few px outside the traced foot; bamboo stays behind the open bank",
+    "D-8": "west shore unbroken on the edge the texture shows, a few px outside the traced foot; bamboo stays behind the open bank",
+    "E-8": "water, the shore only cuts its south-west corner; clean",
+    "K-8": "east shore bulges to its easternmost point as in the texture, line unbroken; the thin walkable strip on the steep bank is rightly not drawn",
+    "K-9": "east shore bulges to its easternmost point as in the texture, line unbroken; the thin walkable strip on the steep bank is rightly not drawn",
+    "E-9": "south-west shore closes the gap the traced lines leave, as the texture shows it; bamboo loosens toward the bank",
+    "E-10": "south-west shore closes the gap the traced lines leave, as the texture shows it; bamboo loosens toward the bank",
+    "F-10": "south shore about 5 px outside the traced foot, on the top of the rise; line and water meet without a gap",
+    "G-10": "south shore about 5 px outside the traced foot, on the top of the rise; line and water meet without a gap",
+    "H-10": "south shore even and unbroken, clean",
+    "I-10": "south shore even and unbroken, clean",
+    "I-11": "headland where the pond narrows to the stream: its corner is where the texture has it",
+    "K-10": "east shore on the edge the texture shows, about 7 px outside the traced foot; unbroken",
+    "K-11": "east shore on the edge the texture shows, about 7 px outside the traced foot; unbroken",
+    "J-11": "west bank of the narrows runs on the edge the texture shows, unbroken",
+    "J-12": "west bank of the narrows runs on the edge the texture shows, unbroken",
+    "K-12": "rock-east lies over the shore line wall-1 from y 1555 on, which turns thin and light there (raised); rock-small and the tufts are where the texture has them",
+    "J-13": "west rim of the large rock wall-2 lies on the bank as in the texture; closed outline, paper inside (F-05)",
+    "K-13": "wall-1 and wall-3 meet wall-2 cleanly, the narrow gap east of the rock stays open as in the data; the south end of rock-east still covers wall-1 (raised at K-12)",
+    "J-14": "both banks of the stream follow the texture, water fills between them",
+    "K-14": "both banks of the stream follow the texture, water fills between them",
+    "I-15": "stream runs out open at the south edge with both banks apart and full colour, as S-05 wants a river at the map's edge; no exit in the data, so no arrow",
+    "J-15": "stream runs out open at the south edge with both banks apart and full colour, as S-05 wants a river at the map's edge; no exit in the data, so no arrow",
+    "K-15": "east bank reaches the south edge open, as the stream runs on; clean inside the frame, the water beyond it is raised for compose"
+   },
+   "remarks": {
+    "decorator:wood-round-the-arena": "followed: the 3D pictures show bamboo on the slope on all sides, and wood.bamboo stands all round the rim with the bamboo stencil, open only where the stream leaves"
+   },
+   "summary": "The map shows a pond and the stream that leaves it to the south, with a closed shore and bamboo all round. Shore, rocks and water agree with the texture and height maps, and nothing misleads. Three blemishes are left: the shore line gives way to the rock on the east bank, the stream's water runs out under the ruler, and there is no title or compass."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "K-12/d4",
+   "box": [
+    1408,
+    1550,
+    1450,
+    1616
+   ],
+   "ids": [
+    "rock-east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "rock-east covers the shore line",
+   "text": "The fill and the straight east side of rock-east (x 1443, y 1555 to 1611) lie over wall-1. For these 56 px the dark 3 px shore turns into a thin light brown line, so the shore seems to break off at the rock. The wall lies on top where a lighter line meets it (W-04). Right: the rock's outline is open on its east side and its two ends stop on wall-1, and its fill ends at the inner edge of the wall, about x 1441, so that the shore runs past it at full strength. Shape and place of the rock are right. Also in: K-13.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "J-15/b4",
+   "box": [
+    885,
+    1984,
+    1345,
+    2048
+   ],
+   "ids": [
+    "water.pond"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the stream's water runs on under the ruler",
+   "text": "wall-1 and wall-3 stop at the frame (y 1984), but the fill of water.pond goes on to y 2048. Below the frame it shows as a green patch without banks under the ruler and the letters I and J, and spreads west to about x 885. Inside the frame all is right. Expected: the water of a stream ends at the frame with its banks. If S-05 means the ruler's strip too when it says the edge of the map, this can be closed.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "O-1",
+   "box": [
+    64,
+    64,
+    1984,
+    1984
+   ],
+   "ids": [
+    "ornaments.gen"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "no title and no compass on the map",
+   "text": "The layer ornaments.gen is empty: the finished map has ruler and grid letters, but neither title nor compass (N-12). wood.bamboo fills the land out to the frame, so no empty corner is left for them; the decorator's handoff title-and-compass-room says that its preview had neither without the wood as well, so the wood may not be the reason. To check: whether they are left out for want of room or for another reason. If it is room, the handoff offers to cut the wood back in the north-east or south-west corner.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
