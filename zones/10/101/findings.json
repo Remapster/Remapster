@@ -92,6 +92,50 @@
     "I-12": "entrance hall's south-east corner, closed, clean"
    },
    "summary": "The map is clear and true to the data: the great hall with its pit, the arena under three arms, the two ramps and the entrance hall all read well, and no wall crosses a way. One arrow is missing: the south arm ends in the same open edge as the other two, but only those have one. The rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T21:07Z",
+   "reviewed": {
+    "decor.svg": "40111a12e384ac12417bf10a44b47cb5e481adad",
+    "drawing.svg": "b77db538c028485d409be8c80f780a7164333da4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "09b62b5d546d8866ca6c07cd004a3d58b97b10ae"
+   },
+   "coverage": {
+    "G-6": "unchanged; arena's corner and the arm's end join",
+    "H-6": "unchanged; channels open onto the arena, doors _0a8 and _0aa are trap panels (R-07)",
+    "G-7": "unchanged; arena's edge dashed under the west arm, door _0af is a trap panel",
+    "H-7": "third arrow stands on the south arm's edge, head on the arena, clear of the other two and of every line; doors are trap panels",
+    "I-6": "unchanged; arena's north-east corner joins the arm, door _0a9 is a trap panel",
+    "I-7": "unchanged; arena's edge dashed under the east arm, solid beside it",
+    "G-8": "unchanged; arena's south-west corner closed against the pit",
+    "H-8": "unchanged; south arm open along its length, the arena's edge stops at it",
+    "G-9": "unchanged; terrace's edge closed, the traced square is a pier at -40",
+    "H-9": "unchanged; terrace and south arm join openly",
+    "I-8": "unchanged; arena's south-east corner closed against the pit",
+    "I-9": "unchanged; terrace's north-east edge closed, the traced square is a pier at -40",
+    "E-9": "unchanged; west wall of the hall, pit filled to it",
+    "D-10": "unchanged; ramp's treads end on the antechamber's wall",
+    "E-10": "the new tread at x 586 makes the flight even and ends on the antechamber's corner",
+    "D-11": "unchanged; ramp's south wall dashed under the antechamber",
+    "E-11": "unchanged; antechamber opens into the passage, wall-t1a78b still closed round it",
+    "F-10": "unchanged; hall's south wall and the ramp's north wall straight",
+    "G-10": "unchanged; frame at y 1252 open, ramp's doorway open",
+    "F-11": "unchanged; ramp and passage each inside its own walls",
+    "G-11": "unchanged; hall's west wall dashed under the passage",
+    "H-10": "speck at 1024,1234 is gone, the terrace's south line is even from corner to corner",
+    "I-10": "wall round the passage unbroken after the merge, frame closed by the door leaf's line, ramp's doorway open",
+    "I-11": "unchanged to the eye; merged wall meets its corners, hall's wall dashed under the passage",
+    "H-11": "dais's stair now has the dais's lighter tone and stays open to the north; the two loose ends of lint are its sides, right",
+    "H-12": "dais is lighter than the hall and has a soft shadow at its foot, reads as raised",
+    "K-10": "unchanged; east ramp's stair still wholly in the low tone (F005, for compose)",
+    "L-10": "unchanged; passage over the ramp, its end closed, ramp's walls dashed under it; tone as in F005",
+    "K-11": "unchanged; two flights side by side, each inside its own walls",
+    "L-11": "merged wall keeps the curved corner and meets everywhere; two flights with a landing"
+   },
+   "summary": "The map is clear and true to the data, and the four findings for the roles are fixed: all three arms have their arrow, the dais reads as raised, the ramp's treads are even and the speck is gone. Only the tone of the east ramp is left, a blemish for compose."
   }
  ],
  "findings": [
@@ -112,7 +156,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south arm's open end has no red arrow",
@@ -134,6 +178,13 @@
      "changed": [
       "drop-south-arm"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop-south-arm crosses the edge at (1024, 918), points north, has the size of the other two and lies clear of them and of the ledge's corners"
     }
    ]
   },
@@ -153,7 +204,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The dais has no floor of its own, so no height tone and no shadow",
@@ -175,6 +226,13 @@
      "changed": [
       "floor-25"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "with floor-25 the dais and its stair are lighter than the hall and a soft shadow lies along its foot; it reads as raised"
     }
    ]
   },
@@ -194,7 +252,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "One tread is missing in the west ramp's lower flight",
@@ -216,6 +274,13 @@
      "changed": [
       "stair-west-foot-13"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "stair-west-foot-13 stands at x 586 from y 1305 to 1340; the flight is even"
     }
    ]
   },
@@ -235,7 +300,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A thick speck where two walls meet in the middle of the terrace's south line",
@@ -258,6 +323,13 @@
       "wall-t1a78b",
       "wall-tfb7dd"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one line now runs from x 971 to 1077 and the speck is gone; the merged wall-t1a78b is unbroken round the passage up to its closed end and leaves no new gap"
     }
    ]
   },
@@ -289,6 +361,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged: the east flight is still wholly dark up to x 1517, the west one light down to x about 647; it is for compose"
     }
    ]
   }
