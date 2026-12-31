@@ -1,6 +1,11 @@
-# Palborough Mines, map 143/3, regeneration run, round r0
+# Palborough Mines, map 143/3, regeneration run, round r1
 
 ## This round
+- F011, fixed: a natural ledge line closes each of the two mouths on the canal's south bank, at x 928 and x 1184. A rock face with an unseen wall stands there. The game map draws both open.
+- F012, fixed: the ledge of the mushroom shelf in G-10 has no gap any more, and the shelf is bare paper, as nobody can get onto it.
+- Nothing else in the drawing changed.
+
+## Round r0
 - closed-gates: six straight built lines, one at each gate, at the places given. All halls are still reached by other ways.
 - cut-ends-closed: the tunnel mouth in L-8 and the two ends of the pale tunnel in G-7 are closed; the two in G-7 are paler. The canal ends stay open.
 - east-rockfall-closed: the tunnel at (1248, 952) now ends in a rounded wall on each side, with no floor between. The curve of the north end reaches down to y 949, two px past the y named, so that it reads as round.
