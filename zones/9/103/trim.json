@@ -1,0 +1,7 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "corridors", "why": "the whole map: its halls and corridors lie side by side, with one platform on top at I-9",
+   "target": [{"source": "main", "level": 0}, {"source": "main", "level": 1}],
+   "ops": [
+    {"op": "cut", "above": 3, "why": "ceilings, domes and the lift shaft's arches over the halls and corridors"},
+    {"op": "notfloor", "box": [218, 174, 298, 298], "h": [-45.2, -31.0], "why": "tops of wall bands, pillar bases, the cornice round the big hall 10 yalms up and the rim of the lift shaft: ornaments with no way up; the highest floor people walk here is the platform at -45.4"},
+    {"op": "notfloor", "box": [286.3, 285.3, 292.5, 290.9], "h": [-48.2, -47.7], "why": "ground sealed inside the solid stone platform at I-9; people walk on its top"}]}]}
