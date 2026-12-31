@@ -53,13 +53,46 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "ca366b213144e978f9ca3653d2d5c8f48916ffaa",
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "ca366b213144e978f9ca3653d2d5c8f48916ffaa",
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "islands-in-the-air",
-   "meant": true,
-   "text": "The main island and the central plateau stand alone in the air and the zone data lists no exits, so the pieces that svgq.py reach reports are meant.",
    "applies_to": {
     "box": [
      870,
@@ -68,17 +101,18 @@
      1420
     ]
    },
+   "id": "islands-in-the-air",
+   "meant": true,
+   "text": "The main island and the central plateau and the two shelves behind the northern hill stand alone and the zone data lists no exits, so the pieces that svgq.py reach reports are meant.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "west-islands-from-game-map",
-   "text": "The four western islands at about (528,785), (496,1003), (408,1168) and (444,1310) have no geometry in this folder. Their outlines are taken from the game map alone, good to a few px. Trace them again when the data is mended, or let an editor decide.",
    "applies_to": {
     "box": [
      360,
@@ -87,6 +121,8 @@
      1340
     ]
    },
+   "id": "west-islands-from-game-map",
+   "text": "The four western islands at about (528,785), (496,1003), (408,1168) and (444,1310) have no geometry in this folder. Their outlines are taken from the game map alone, good to a few px. Trace them again when the data is mended, or let an editor decide.",
    "for": [
     "surveyor",
     "decorator",
@@ -97,8 +133,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "small-islands-outlines-only",
-   "text": "The sixteen small islands are pale outlines without floor on purpose (F004): this map's data has no floor on them, and the zone review says people walk on them on map 29/2. An island at about (1040,750) and the high rocks at about (560-740,1090-1450) are in the data but not on the game map, and are left out.",
    "applies_to": {
     "box": [
      360,
@@ -107,6 +141,8 @@
      1340
     ]
    },
+   "id": "small-islands-outlines-only",
+   "text": "The sixteen small islands are pale outlines without floor on purpose (F004): this map's data has no floor on them, and the zone review says people walk on them on map 29/2. An island at about (1040,750) and the high rocks at about (560-740,1090-1450) are in the data but not on the game map, and are left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -116,8 +152,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hills-and-heights",
-   "text": "The line round each of the five hills is the foot of the slope, as on the game map. The walkable data reaches a few px further up the slopes; the hilltops have no floor data. The southern heights have two lines, foot and top of the cliff, as on the game map: the paler second line, the peaks and the outer coast there are land nobody reaches. They fade out in the south, where the terrain has square gaps.",
    "applies_to": {
     "box": [
      840,
@@ -126,17 +160,17 @@
      1410
     ]
    },
+   "id": "hills-and-heights",
+   "text": "The line round each of the five hills is the foot of the slope, as on the game map. Four of them meet the outer edge of the island on purpose (north-hill-meets-edge, hills-meet-edge): hill and edge are one line there, and no way runs between. The walkable data reaches a few px further up the slopes; the hilltops have no floor data. The southern heights have two lines, foot and top of the cliff, as on the game map: the paler second line, the peaks and the outer coast there are land nobody reaches. They fade out in the south, where the terrain has square gaps.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "central-plateau",
-   "text": "A plateau about 12 yalms high with a lower step about 4 yalms high on its west side, standing free in an open cleft. The cleft is marked as a pit (W-12): nobody can walk on below. It is 3 to 6 px wide in the data; its outer line stands off a little so that the two lines read apart, as on the game map. The few small rocks in it are left out. The data has floor on the plateau, so it is drawn as floor, but no way up was found.",
    "applies_to": {
     "box": [
      1062,
@@ -145,6 +179,8 @@
      1178
     ]
    },
+   "id": "central-plateau",
+   "text": "A plateau about 12 yalms high with a lower step about 4 yalms high on its west side, standing free in an open cleft. The cleft is marked as a pit (W-12): nobody can walk on below. It is 3 to 6 px wide in the data; its outer line stands off a little so that the two lines read apart, as on the game map. The few small rocks in it are left out. The data has floor on the plateau, so it is drawn as floor, but no way up was found.",
    "for": [
     "decorator",
     "reviewer"
@@ -154,8 +190,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "northeast-basin",
-   "text": "No floor here on purpose: the island's edge runs round a bay in which a shelf of land floats about 15 yalms lower, without floor data. The pale closed line is that shelf, drawn a few px smaller than it is so that the cleft round it shows.",
    "applies_to": {
     "box": [
      1388,
@@ -164,6 +198,8 @@
      1076
     ]
    },
+   "id": "northeast-basin",
+   "text": "No floor here on purpose: the island's edge runs round a bay in which a shelf of land floats about 15 yalms lower, without floor data. The pale closed line is that shelf, drawn a few px smaller than it is so that the cleft round it shows.",
    "for": [
     "decorator",
     "reviewer"
@@ -173,8 +209,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "two-caves",
-   "text": "Two short blind caves that the game map does not draw, each going on from the end of a gully. The dashed line closes at the blind end on purpose.",
    "applies_to": {
     "box": [
      1200,
@@ -183,6 +217,8 @@
      1296
     ]
    },
+   "id": "two-caves",
+   "text": "Two short blind caves that the game map does not draw, each going on from the end of a gully. The dashed line closes at the blind end on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -192,8 +228,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "shelves-past-the-ledges",
-   "text": "At about (1525,1265) and (945,1256) the foot of the cliff meets the outer edge of the island, with a ledge of about 4 yalms at the south-east one. The floor closes there. The level shelves beyond have no floor data past about y 1290; only their pale lines are drawn, as on the game map. The walkable data has a narrow strip past each ledge that is left out.",
    "applies_to": {
     "box": [
      1520,
@@ -202,6 +236,8 @@
      1360
     ]
    },
+   "id": "shelves-past-the-ledges",
+   "text": "At about (1525,1265) and (945,1256) the foot of the cliff meets the outer edge of the island, with a ledge of about 4 yalms at the south-east one. The floor closes there. The level shelves beyond have no floor data past about y 1290; only their pale lines are drawn, as on the game map. The walkable data has a narrow strip past each ledge that is left out.",
    "for": [
     "reviewer"
    ],
@@ -210,8 +246,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "markers-off-the-floor",
-   "text": "No marker of this map lies on drawn floor. The home point (672,1036) and the geomagnetic fount (428,1328) lie inside the pale outlines of two small islands, which have no floor since F004, though the brief asks for floor under both. The two markers named zone, at (655,1097) and (1764,1105), lie over empty air. Please check whether these markers belong to map 29/2 before icons are placed here.",
    "applies_to": {
     "box": [
      420,
@@ -220,6 +254,8 @@
      1340
     ]
    },
+   "id": "markers-off-the-floor",
+   "text": "No marker of this map lies on drawn floor. The home point (672,1036) and the geomagnetic fount (428,1328) lie inside the pale outlines of two small islands, which have no floor since F004, though the brief asks for floor under both. The two markers named zone, at (655,1097) and (1764,1105), lie over empty air. Please check whether these markers belong to map 29/2 before icons are placed here.",
    "for": [
     "decorator",
     "reviewer"
@@ -227,6 +263,64 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "north-hill-shelves",
+   "applies_to": {
+    "box": [
+     976,
+     944,
+     1046,
+     1010
+    ]
+   },
+   "meant": true,
+   "text": "Two small shelves behind the northern hill, round (992,956) and (1027,988), keep their floor but are cut off from the main ground by the foot of the hill (north-hill-meets-edge). Their outer edges are pale because nobody gets there on foot; the hill's own line stays dark.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "coast-notches-drawn",
+   "applies_to": {
+    "box": [
+     895,
+     960,
+     1570,
+     1248
+    ]
+   },
+   "text": "The small rounded bays in the island's outer edge are places where the ground has broken away (coast-notches, F006). The loose rocks in them are left out on purpose. Bends of about 3 to 4 px are left out as too small to read, such as at (917,1032), (1194,1013) and (1458,1067). The walkable data may still have floor in the bays.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "two-islands-smaller",
+   "applies_to": {
+    "box": [
+     1246,
+     700,
+     1434,
+     920
+    ]
+   },
+   "text": "The pale islands at J-6 and K-7 have the size the remark two-islands-size gives. The texture map shows their land up to about 10 px wider; that is a known difference.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -273,6 +367,38 @@
    },
    "outputs": {
     "drawing.svg": "8d2b87040aa3f472643a6fc03d3b95e2f53b6160"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "ca366b213144e978f9ca3653d2d5c8f48916ffaa",
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   },
+   "outputs": {
+    "drawing.svg": "d0adb7885f879b75b0bedeb20c857620dc32be38"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "ca366b213144e978f9ca3653d2d5c8f48916ffaa",
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   },
+   "outputs": {
+    "drawing.svg": "c34fe0ba9fd481b1f161e22941b5598e9d2aef85"
    }
   }
  ]

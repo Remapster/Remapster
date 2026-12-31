@@ -42,6 +42,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #215; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ],
  "state": "completed",
@@ -226,6 +246,158 @@
      },
      "decorator": {
       "drawing.svg": "8d2b87040aa3f472643a6fc03d3b95e2f53b6160",
+      "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+      "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+      "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+      "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+      "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+     }
+    }
+   }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #215",
+   "new_remarks": [
+    "cartographer:north-hill-meets-edge",
+    "cartographer:hills-meet-edge",
+    "cartographer:coast-notches",
+    "cartographer:two-islands-size"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "e4582e3d5fb2a91fbd6b461e8a897334bd689a85",
+      "drawing.svg": "d0adb7885f879b75b0bedeb20c857620dc32be38",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "661fbf5874314efa3017fbdaee80abc905f07dbb"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "data",
+       "cell": "C-9/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "four western islands have no geometry in the data"
+      },
+      {
+       "id": "F005",
+       "role": "data",
+       "cell": "E-8/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "home point and geomagnetic fount are listed for this map but lie on land without floor"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "K-8/b2",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "eight more gaps in the coast are drawn as floor"
+      }
+     ],
+     "remarks": {
+      "cartographer:coast-notches": "955910d9ae48",
+      "cartographer:hills-meet-edge": "ebfb01b47bc0",
+      "cartographer:north-hill-meets-edge": "ef35244c032d",
+      "cartographer:two-islands-size": "a28ab4e05cba"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "e4582e3d5fb2a91fbd6b461e8a897334bd689a85",
+      "drawing.svg": "c34fe0ba9fd481b1f161e22941b5598e9d2aef85",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "0833cfeb1ac668262aff4c9bdbe76526bc7e5369"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "data",
+       "cell": "C-9/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "four western islands have no geometry in the data"
+      },
+      {
+       "id": "F005",
+       "role": "data",
+       "cell": "E-8/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "home point and geomagnetic fount are listed for this map but lie on land without floor"
+      }
+     ],
+     "remarks": {
+      "cartographer:coast-notches": "955910d9ae48",
+      "cartographer:hills-meet-edge": "ebfb01b47bc0",
+      "cartographer:north-hill-meets-edge": "ef35244c032d",
+      "cartographer:two-islands-size": "a28ab4e05cba"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:north-hill-meets-edge",
+     "cartographer:hills-meet-edge",
+     "cartographer:coast-notches",
+     "cartographer:two-islands-size"
+    ],
+    "remarks": {
+     "cartographer:north-hill-meets-edge": "ef35244c032d",
+     "cartographer:hills-meet-edge": "ebfb01b47bc0",
+     "cartographer:coast-notches": "955910d9ae48",
+     "cartographer:two-islands-size": "a28ab4e05cba"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+      "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+      "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "ca366b213144e978f9ca3653d2d5c8f48916ffaa",
+      "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+      "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+      "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+      "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+      "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+     },
+     "decorator": {
+      "drawing.svg": "c34fe0ba9fd481b1f161e22941b5598e9d2aef85",
       "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
       "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
       "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -51,12 +51,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "87987d0d6760de7a55756191a86a9fff25ec9098",
+    "edges.geojson": "a385a57a68de345e152b291176f4092a1cb44493",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+    "trim.json": "01169bb82c0bd1f7052f8f4a64aef401815d199d",
+    "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "mound-ring",
-   "text": "The game map draws a small ring at 1231,1206. In the data it is a stepped mound with its top at about 1232,1200, on the central land where nobody walks. The decor draws it at the place of the data, a few px north of the game map's, as rm-s-decoration like the knoll on 29/1 (F010). It is meant to be thinner and paler than the hill lines beside it, which are walls.",
    "applies_to": {
     "box": [
      1218,
@@ -65,6 +81,8 @@
      1215
     ]
    },
+   "id": "mound-ring",
+   "text": "The game map draws a small ring at 1231,1206. In the data it is a stepped mound with its top at about 1232,1200, on the central land where nobody walks. The decor draws it at the place of the data, a few px north of the game map's, as rm-s-decoration like the knoll on 29/1 (F010). It is meant to be thinner and paler than the hill lines beside it, which are walls.",
    "for": [
     "reviewer"
    ],
@@ -73,8 +91,7 @@
    "at": "2026-12-27"
   },
   {
-   "id": "nothing-named",
-   "text": "The game map prints no name here but the title, and the brief lists no exit, so labels.json is empty on purpose. The game map shows no water, tree or building either; below the islands is open air, so nothing is coloured as sea.",
+   "id": "names-from-exits",
    "applies_to": {
     "box": [
      64,
@@ -83,30 +100,49 @@
      1984
     ]
    },
+   "text": "The game map prints no name here but the title. The only labels are the two exits, Monarch Linn and Misareaux Coast, which were set by hand after the last run (F007). The game map shows no water, tree or building either; below the islands is open air, so nothing is coloured as sea.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "zone-markers-unnamed",
-   "text": "The zone markers at 655,1097 (zone 31) and 1764,1105 (zone 25) stand in the open air, and neither the brief nor exits.json has an exit for them. They have no label. If they are to be named as exits, the exits have to come from the data first.",
+   "id": "exit-labels-in-the-air",
    "applies_to": {
     "box": [
-     640,
-     1080,
-     1780,
-     1120
+     540,
+     1040,
+     1970,
+     1190
     ]
    },
+   "text": "Both exit arrows start just outside a closed rim, at island-12 and island-6. This is meant: the game has no zone line here, and the pictures show no opening. The exact spots are not confirmed. The names are in the exit red and the arrows dark brown; both colours come from compose (E-05).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-without-jump",
+   "applies_to": {
+    "box": [
+     488,
+     744,
+     568,
+     824
+    ]
+   },
+   "text": "Of the 16 islands only the one at D-6 has no jump line in the preview, so the map shows no way to it. The lines come from zones/29/jumps.json, which this role cannot see or change. Whether a jump is missing there or the island has none is for the editors to say; nothing is drawn for it here.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -142,6 +178,23 @@
    "outputs": {
     "decor.svg": "ceb28a1e2573df2cbc5d296a693a8ecebbef85c3",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9880c751365ef7d453d1c7afac323fbbf08deb6d",
+    "edges.geojson": "a385a57a68de345e152b291176f4092a1cb44493",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+    "trim.json": "01169bb82c0bd1f7052f8f4a64aef401815d199d",
+    "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+   },
+   "outputs": {
+    "decor.svg": "ceb28a1e2573df2cbc5d296a693a8ecebbef85c3",
+    "labels.json": "8c710f5f234f5d9f5143dcd76a3ee4c53cf3bd84"
    }
   }
  ]
