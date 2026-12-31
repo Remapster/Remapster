@@ -11,6 +11,7 @@
 .rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-jump{fill:none;stroke:#9c2f2a;stroke-width:6;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:12.6 6.9}
 .rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
 .rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
@@ -88,14 +89,9 @@
 <path id="hub-circle-east" data-layer="landmarks" class="rm-s-decoration" d="M1066,984 A58,58 0 0 1 1079,1005"/>
 <path id="hub-circle-south" data-layer="landmarks" class="rm-s-decoration" d="M1064,1066 A58,58 0 0 1 1043,1079"/>
 <path id="hub-circle-west" data-layer="landmarks" class="rm-s-decoration" d="M982,1064 A58,58 0 0 1 969,1043"/>
-</g>
-<g id="north-rooms" data-name="North rooms">
-</g>
-<g id="north-loop" data-name="North-east loop">
-</g>
-<g id="east-rooms" data-name="East rooms">
-</g>
-<g id="east-loop" data-name="South-east loop">
+<use id="wave-north" data-layer="decorations" href="#rm-wave-red" x="979" y="918" width="26" height="20"/>
+<use id="wave-west" data-layer="decorations" href="#rm-wave-blue" x="915" y="1046" width="26" height="20" transform="rotate(90 928 1056)"/>
+<use id="wave-east" data-layer="decorations" href="#rm-wave-green" x="1107" y="982" width="26" height="20" transform="rotate(90 1120 992)"/>
 </g>
 <g id="south-rooms" data-name="South rooms">
 </g>
@@ -126,9 +122,5 @@
 <path id="stair-south-24" data-layer="stairs" class="rm-s-stair" d="M885,1363 L907,1363"/>
 <path id="stair-south-25" data-layer="stairs" class="rm-s-stair" d="M885,1368 L907,1368"/>
 <path id="stair-south-26" data-layer="stairs" class="rm-s-stair" d="M885,1373 L907,1373"/>
-</g>
-<g id="west-rooms" data-name="West rooms">
-</g>
-<g id="west-loop" data-name="North-west loop">
 </g>
 </svg>
