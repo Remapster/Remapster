@@ -16,7 +16,7 @@ use crate::{
     hooks, keys,
     movers::{self, Movers},
     parts::{Core, Folders},
-    people::{self, Watcher},
+    people::{self, Game as _, Watcher},
     present::{Fail, Part, Renderer},
     report, stats, tiles, win,
 };
@@ -890,8 +890,12 @@ impl Session {
         let [w, h] = renderer.screen;
         SCREEN.store(w << 16 | h, Relaxed);
         self.snapshot.mouse = mouse_place(renderer.screen);
-        let table = self.snapshot.visible.then(|| Table::new(d)).flatten();
+        let mut table = self.snapshot.visible.then(|| Table::new(d)).flatten();
         self.snapshot.target = table.as_ref().and_then(Table::target);
+        // On Windower nobody has asked yet. Once for each snapshot.
+        if let (None, Some(table)) = (self.snapshot.map, &mut table) {
+            self.snapshot.map = table.map_at(self.snapshot.at);
+        }
         let place = (self.snapshot.zone, self.snapshot.map);
         if self.listed.0 != place {
             self.listed = (place, client::lists(place.0, place.1));

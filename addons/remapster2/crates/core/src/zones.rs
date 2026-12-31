@@ -18,8 +18,8 @@ pub struct Floor {
 }
 
 impl Floor {
-    /// A new zone counts at once. A new map in the same zone counts when a second snapshot says it too: the game gives a wrong
-    /// number now and then for a moment.
+    /// A new zone counts at once. A new map in the same zone counts when a second snapshot says it too, so a number that is wrong
+    /// in a single one does not show.
     ///
     /// The game says 0 for map 0, but also when there is no floor within reach, as during a jump. When the pack has no
     /// map 0 for the zone, it is taken for the second, and the map that is shown stays. `has` says `None` when nobody knows. Then

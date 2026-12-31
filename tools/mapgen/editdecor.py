@@ -45,7 +45,8 @@ STENCILS = {'tree': 'Broadleaf tree', 'conifer': 'Conifer', 'palm': 'Palm', 'can
             'wave-red': 'Red portal', 'wave-green': 'Green portal', 'wave-blue': 'Blue portal', 'wave-purple': 'Purple portal', 'wave-white': 'White portal',
             'crystal-chain-1': 'Crystal chain, large link', 'crystal-chain-2': 'Crystal chain, small link', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow', 'key': 'Key', 'ship-airship': 'Airship', 'ship-ferry': 'Ferry',
             'ship-manaclipper': 'Manaclipper', 'banner-sandoria': "Banner of San d'Oria", 'banner-bastok': 'Banner of Bastok',
-            'banner-windurst': 'Banner of Windurst'}
+            'banner-windurst': 'Banner of Windurst', 'banner-jeuno': 'Banner of Jeuno', 'banner-ahturhgan': 'Banner of Aht Urhgan',
+            'banner-adoulin': 'Banner of Adoulin', 'banner-tavnazia': 'Banner of Tavnazia'}
 # what a person calls all of a kind (glow.kind_of_stencil) that has several stencils
 FAMILIES = {G.ARROW: 'Red arrow', 'tree-bare': 'Bare tree', 'bush': 'Bushes', 'high-hill': 'High hill', 'bamboo': 'Bamboo', 'grid-edge': 'Grid edge', 'pine': 'Pine', 'crystal-chain': 'Crystal chain'}
 # name, layer, class, closed, more attributes

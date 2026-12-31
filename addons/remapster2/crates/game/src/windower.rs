@@ -148,7 +148,10 @@ unsafe extern "C" fn state(l: State) -> c_int {
     run(Entry::State, (), || {
         // SAFETY: Lua's own state.
         let Some(c) = (unsafe { Call::new(l) }) else { return };
-        let map = c.number(3);
+        // Its number of the map is only for a version of the game that we do not know. The game keeps the floor that it has looked for
+        // last in one place, for whoever that was. Its own thread may look for somebody else's while Windower reads the number here,
+        // so it can be that of another floor. The drawing thread asks for the right one.
+        let map = if client::knows_people() && client::knows_maps() { -1.0 } else { c.number(3) };
         // Windower's x is east, its y north, and its z grows downward. Facing 0 is east and grows clockwise.
         let at = World { east: c.number(4), north: c.number(5), height: -c.number(6) };
         let heading = c.number(7) + std::f32::consts::FRAC_PI_2;

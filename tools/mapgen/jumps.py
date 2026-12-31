@@ -1,5 +1,5 @@
 """The jumps between the places of a zone: zones/<zone>/jumps.json, and the red dashed lines and keys that compose draws for them
-(SPEC 57, style guide E-12 and E-13). Our own code.
+(SPEC 58, style guide E-13 and E-14). Our own code.
 
     {"format": "remapster-jumps/1", "zone": 29, "units": "px", "jumps": [
       {"id": "1a-2h", "ends": [{"map": 1, "at": [947, 976], "key": true}, {"map": 2, "at": [938, 906]}]}, ...]}

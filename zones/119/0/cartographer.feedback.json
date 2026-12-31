@@ -26,6 +26,14 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "road-rock-bridges-edges",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw each of the four rock bridges over the sunken road as a narrow bridge (F-07). First its two edges: on both sides of the bridge one short solid natural ledge across the road, from the end of the road's upper bank to the end of its lower bank. In px: E-6, west edge (680,748) (681,752) (680,757), east edge (690,745) (688,749) (690,753). G-5, west edge (841,683) (842,687) (842,691), east edge (850,686) (848,690) (850,694). I-7, west edge (1194,941) (1193,945) (1194,950), east edge (1202,938) (1200,941) (1202,945). E-10, west edge (648,1259) (649,1263) (648,1268), east edge (656,1262) (656,1266) (656,1270). Then the sides of the road below: on walls-hidden, one short line for the upper bank and one for the lower bank, straight from the end at the west edge to the end at the east edge; compose makes them faint. No solid line runs along the road across the top of a bridge, so the way over it from north to south stays open, and its floor stays. The banks stay as they are. The road runs on under each bridge, so the stretches between the bridges are not closed off. Give the new lines ids from ledge-52 on, since a map made from this one has lines of its own under some lower numbers.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: in the height map the tops of these bridges lie 12 to 15 yalms above the road on both sides, so each side is a drop nobody can walk up (W-05), and a bridge has solid edges (F-07). The 3D view shows the road running on under the rock. Without edges the banks only seem to have gaps where people could leave the road. This adds to the remark road-banks-whole and changes nothing in it: the ways across on top stay open."
   }
  ]
 }

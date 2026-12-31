@@ -8,14 +8,14 @@ zones/water-names.json       where the names of seas, rivers and lakes may stand
 zones/<zone>/                zone-wide files (npcs.json, icons.json: names reserved)
   markers.json               what is placed by hand and is not an exit
   exits.json                 the exits placed by hand, and where they lead
-  jumps.json                 the places that players are carried between, where a zone has them (SPEC 57)
+  jumps.json                 the places that players are carried between, where a zone has them (SPEC 58)
   exits.generated.json       the exits tools/gatherers finds in the game's files; a new run replaces it
   seen.json                  what the old addon's debug mode saw in the game
   floors.json                the floor boxes made by hand
   zone.json                  the zone's maps: the game's id, the level, name, Remapster's number and picture, or none; and the
                              editors' marks, "same_as", "part_of", "empty", "alternate_of", and "frame", a place and scale of our own
                              in place of the game map's (SPEC 32, 46; `mg zones` writes it and keeps what they wrote).
-                             "decks", of a zone, says by boxes which map the player is on where the game has no number for it (SPEC 32).
+                             "decks", of a zone, says by boxes which map the player is on, only where the game's number is wrong or missing (SPEC 32).
                              "level" is the storey a map lies on, 0 the lowest. To correct one: `mg levels 9/2 --set 2`, or type the
                              number and "level_by_hand": true, which no tool changes. Then `mg levels 9` numbers the zone's other maps
                              to fit and names the maps that need `mg title` and `mg compose` (SPEC 43)

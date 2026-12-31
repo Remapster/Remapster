@@ -15,7 +15,7 @@ from .imgio import atomic_write
 FOLDER = os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'targets')
 FORMAT = 1
 # what `leave_out` can name, with its id in map.svg; the last two are more than one element (addon.leave_out)
-PARTS = {'title': 'title', 'compass': 'compass', 'banner': 'ornaments.gen.banner', 'grid-letters': 'grid.letters', 'paper': 'texture',
+PARTS = {'title': 'title', 'compass': 'compass', 'banner': 'ornaments.gen.banner', 'legend': 'ornaments.gen.legend', 'grid-letters': 'grid.letters', 'paper': 'texture',
          'torn-edge': None, 'ships': None}
 ICON_SCALE = 2 / 4          # map units for a px of an icon: two px of the 2048 px map, which a page of the wiki shows at about 800
 COLOURS = 256

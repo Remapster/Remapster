@@ -282,9 +282,11 @@ def _shapes(els, sizes, anchors, water=False):
             yield from SR.lines_of(rings) if not water or 'rm-m-' in ' '.join(cls) else ()
 
 
-def obstacles(bundle, repo='.'):
+def obstacles(bundle, repo='.', signs=None):
     """All that is drawn and written on a map as one shape in map units: floor, walls, ways past the exits, landmarks,
-    symbols, shores, and every label with its leader and arrow. Read as compose reads it."""
+    symbols, shores, and every label with its leader and arrow, and the signs in place of some (`signs`: a signs.json that is not
+    written yet). Read as compose reads it."""
+    from . import signs as SG
     from . import compose as C
     from . import draw as D
     from .gone import _stencil_sizes
@@ -293,9 +295,15 @@ def obstacles(bundle, repo='.'):
     sizes, anchors = _stencil_sizes(repo), SR.stencil_anchors(repo)
     decor = C.read_decor(at('decor.svg'), repo)
     out = [g for els in C.Drawing(at('drawing.svg'), repo).groups.values() for g in _shapes(els, sizes, anchors)]
-    out += [g for k, els in decor.items() for g in _shapes(els, sizes, anchors, k == 'water')]
     labels = at('labels.json')
+    stand = SG.standing(bundle, repo, signs)
+    if stand:
+        stand.take_marks(decor)
+        out += [box(*(v / 4 for v in b)) for i, b in stand.frames().items() if i != 'box']
+    out += [g for k, els in decor.items() for g in _shapes(els, sizes, anchors, k == 'water')]
     for o in C.label_items(C.ornaments(bundle, C.read_labels(labels), repo, removed=C.removed_labels(labels)) or {'generated': [], 'manual': []}):
+        if stand and o['id'] in stand.instead:
+            continue
         text = D.label_box(o, frame, tokens, name)
         if text is not None:
             out.append(text)

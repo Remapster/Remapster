@@ -1,4 +1,4 @@
-"""The jumps of a zone (SPEC 57, style guide E-12 and E-13): the data, the red lines and keys compose draws, and the addon's version."""
+"""The jumps of a zone (SPEC 58, style guide E-13 and E-14): the data, the red lines and keys compose draws, and the addon's version."""
 import json
 import math
 import os

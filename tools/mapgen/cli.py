@@ -6,7 +6,7 @@ POC and survey numbers). `compose` builds map.svg from the cartographer's drawin
 drawing; `compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `compose-addon <map>` makes the addon's
 SVG and its labels from a map.svg (SPEC 41, `compose-addon -h`), and `compose --target bg-wiki <map>` a picture for BG-Wiki (SPEC 56). `title <map or zone>` finds the title's place and writes
 title.json, which compose draws it by; a run does that itself (SPEC 43, `title -h`), and `compass <map or zone>` does the same for
-the compass and compass.json (SPEC 45). `levels <zone>` writes the level of each
+the compass and compass.json (SPEC 45), and `signs` for the signs, their legend and signs.json (SPEC 57). `levels <zone>` writes the level of each
 map into zone.json, and `levels <map> --set N` sets one by hand (`levels -h`). `q` lists the regeneration tickets, `q next N` composes
 the free compose-only ones and starts the runs of the oldest others, and `q regen <maps>` opens some by hand (SPEC 48, `q -h`, `q regen -h`). `check` is a report for the
 editor, made only when asked for; nothing in a run waits on it. `texprobe <map>` runs the texture map
@@ -212,7 +212,8 @@ def addon_line(bundle):
                                                                    ('title_problem', 'the map has no title'),
                                                                    ('level_problem', 'its title has no floor indicator'),
                                                                    ('compass_problem', 'the map has no compass'),
-                                                                   ('compass_on_title', 'the compass stands on the title')) if said.get(k)) + hole_lines(said)
+                                                                   ('compass_on_title', 'the compass stands on the title')) if said.get(k)) \
+        + ''.join(f'\n  warning: signs: {x}' for x in said.get('sign_problems') or ()) + hole_lines(said)
 
 
 def hole_lines(said):
@@ -221,10 +222,10 @@ def hole_lines(said):
 
 
 def final_compose(bundle):
-    """In a run: the places of the title and the compass, then map.svg from the map's files, recorded for the review loop; a
+    """In a run: the places of the signs, the title, the compass and the signs' legend, then map.svg from the map's files, recorded for the review loop; a
     failure is recorded, and the roles it sends round again (review.fail, SPEC 22.7). Returns (ok, line)."""
     from . import compose, review
-    placed = ornament_step(bundle, 'title') + ornament_step(bundle, 'compass')
+    placed = ornament_step(bundle, 'signs') + ornament_step(bundle, 'title') + ornament_step(bundle, 'compass') + ornament_step(bundle, 'legend')
     try:
         r = compose.build(bundle, preview=False, labels=True)
     except SystemExit as e:
@@ -242,12 +243,12 @@ def final_compose(bundle):
 
 
 def ornament_step(bundle, what):
-    """The place of the title or the compass, as lines under compose's own. A map is finished without one too, so a failure stops
+    """The place of the title, the compass, the signs or their legend, as lines under compose's own. A map is finished without one too, so a failure stops
     nothing; a drawing it cannot read stops compose, which says it to the role."""
-    from . import compass, title
+    from . import compass, signs, title
     t0 = time.time()
     lines, ok = title.tried(what, lambda: [f'title: {s}' for s in title.step(bundle)] if what == 'title' else
-                            [s for s in [compass.build(bundle)] if s])
+                            [s for s in [compass.build(bundle) if what == 'compass' else signs.build(bundle, legend=what == 'legend')] if s])
     lines = lines if ok else [lines]
     bundle.log(what, t0, said=json.dumps('; '.join(lines), ensure_ascii=False))
     return ''.join(f'\n  {line}' for line in lines)
@@ -366,6 +367,9 @@ def main(argv=None):
     if argv[:1] == ['compass']:
         from . import compass
         return compass.main(argv[1:])
+    if argv[:1] == ['signs']:
+        from . import signs
+        return signs.main(argv[1:])
     if argv[:1] == ['levels']:
         from . import levels
         return levels.main(argv[1:])

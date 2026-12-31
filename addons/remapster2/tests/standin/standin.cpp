@@ -822,24 +822,15 @@ static void test_cursor() {
 
 static void test_state() {
     state = {true, 111, 7, 1.5f, -2.5f, 8.25f, 0.25f};
-    const float* asked = set_map(7)->asked;
     frame(), frame();
     float s[21];
     snapshot(s);
-    CHECK(s[0] == 1 && s[1] == 111 && s[2] == 7 && s[3] == 1.5f && s[4] == -2.5f && s[5] == 8.25f && fabsf(s[6] - 0.25f - 1.5707964f) < 1e-5f,
-          "zone %g, map %g, east %g, north %g, height %g, heading %g", s[1], s[2], s[3], s[4], s[5], s[6]);
+    CHECK(s[0] == 1 && s[1] == 111 && s[3] == 1.5f && s[4] == -2.5f && s[5] == 8.25f && fabsf(s[6] - 0.25f - 1.5707964f) < 1e-5f,
+          "zone %g, east %g, north %g, height %g, heading %g", s[1], s[3], s[4], s[5], s[6]);
     char me[24];
     get_me(me);
     CHECK(!strcmp(me, "Tester"), "the character is known: %s", me);
     CHECK(s[11] == 754 && s[12] == 6 && s[13] == 3 && s[14] == 7, "minute %g, day %g, moon %g, weather %g", s[11], s[12], s[13], s[14]);
-    if (launcher == Ashita_::self) {
-        CHECK(asked[0] == 1.5f && asked[1] == -8.25f && asked[2] == -2.5f, "the game is asked for the map at the right place");
-        set_map(-1);
-        frame(), frame();
-        snapshot(s);
-        CHECK(s[2] == -1, "no map object: no map");
-    }
-    set_map(1);
     state = {};
     state.facing = -3.14159265f / 2;
 }
@@ -984,6 +975,28 @@ static void add_people() {
 }
 static void clear_people() { std::fill(table, table + 0x900, nullptr), *own_index = 0, *target_object = nullptr; }
 
+// Windower's own answer can be that for somebody else, so the game itself is asked, on the thread that draws.
+static void test_which_map() {
+    const State before = state;
+    *own_index = ME;
+    add(ME, "Myself", 0xD).Distance = 0;
+    state = {true, 111, 5, 1.5f, -2.5f, 8.25f};
+    const float* asked = set_map(7)->asked;
+    float s[21];
+    frame(), frame();
+    snapshot(s);
+    CHECK(s[2] == 7, "the game says which map it is, not its launcher: %g", s[2]);
+    CHECK(asked[0] == 1.5f && asked[1] == -8.25f && asked[2] == -2.5f, "it is asked at the right place");
+    set_map(-1);
+    frame(), frame();
+    snapshot(s);
+    CHECK(s[2] == -1, "no map object: no map");
+    set_map(1);
+    state = before;
+    clear_people();
+    frame();
+}
+
 static void test_people() {
     CHECK(next_list().empty(), "nobody is in the world yet: no dots");
     add_people();
@@ -1020,7 +1033,7 @@ static void test_people() {
     int frames = 0;
     // Not for long: everybody is asked for again after two seconds.
     for (const DWORD start = GetTickCount(); frames < 60 && GetTickCount() - start < 1000; ++frames) frame();
-    CHECK(maps.calls - calls == (launcher == Ashita_::self ? frames : 0), "nobody moves: the game is asked for no map but the player's");
+    CHECK(maps.calls - calls == frames, "nobody moves: the game is asked for no map but the player's, once a frame: %d in %d", maps.calls - calls, frames);
 
     table[1] = nullptr;
     CHECK(!find(next_list(), 1), "somebody goes away");
@@ -2290,6 +2303,11 @@ static void test_unknown_game() {
     float s[21];
     snapshot(s);
     CHECK(s[10] == -1, "and no target");
+    state.map = 5, set_map(5);
+    frame(), frame();
+    snapshot(s);
+    CHECK(s[2] == 5, "the launcher's number of the map counts then: %g", s[2]);
+    state.map = 1, set_map(1);
     const auto it = in_game<int(*)[11]>("settings")[18];
     it[1] = 18, it[2] = 3, it[7] = 7, frame(), frame();
     CHECK(window_type() == 0, "nor the type of the game's windows");
@@ -2369,6 +2387,7 @@ int main(int argc, char** argv) {
     test_mouse();
     test_quiet_frames();
     test_commands();
+    test_which_map();
     test_people();
     test_doors();
     test_lifts();
