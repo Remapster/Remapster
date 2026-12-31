@@ -1,0 +1,134 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (halls 1.000; all floor 0.999); marked not floor, in none of these shares: 3098.7 m.u.² of reached floor: halls.ops[1] 3098.7 (wall cornices (9 yalm), pillar tops, partition tops (6.7 yalm), door frame tops (4 yalm) and the window arcade braces (8 yalm): no stairs lead up, the walked floor is at -4.5 to 1.5 everywhere); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6b72c9ba155a9b8566943dcf7a2231e6c157bd7d",
+    "frame.json": "6a9ce8d0c4cc0b5a36093862b0571f1394add1d4",
+    "walkable.geojson": "6e830002a44d9b875ca086ff9585eb69a773c2d8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "removed-backdrop",
+   "text": "The trim takes away the backdrop west of the two big halls: four cliff banks and 30 far towers in the void, seen through the arcade. No floor is on them. The map has no game map, so nothing says they should be drawn.",
+   "applies_to": {
+    "box": [
+     45,
+     125,
+     143,
+     380
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions",
+   "text": "Eleven of the 21 square rooms, at (231,160), (295,160), (231,192), (327,192), (295,224), (263,256), (295,288), (231,320), (327,320), (231,352) and (295,352), have an inner square of pillars joined by carved partitions about 6.7 yalms high, some with a spur to the outer wall. They are cut at 3 yalms and hardly show in the texture picture, but they are real walls people walk round. They are the red lines inside the rooms in walkable.floor-L0.png and the inner lines in the wall preview; which sides are open differs from room to room.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "level-1-is-no-floor",
+   "text": "All of level 1 in the brief (P3 to P907, 'crosses the floor') is marked as not floor: wall cornices at 9 yalms, partition tops, door frame tops at 4 yalms and ledges in the arcade at 8 yalms. No stairs lead up. Draw no bars and no dashed walls for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-drop",
+   "text": "In both big halls the eastern floor (0 to 0.4 yalm) ends in a rounded stage front. The terrace west of it lies 4.5 yalms lower, with no stairs or ramp. It is one ledge. The data calls the terrace out of reach. The stage edge has no high railing in the 3D view, so whether people can drop down is open: decide between pale lines and full lines for the terrace.",
+   "applies_to": {
+    "box": [
+     138,
+     145,
+     176,
+     355
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "terrace-rim",
+   "text": "The curved terrace has a row of arcade piers, and behind them a narrow outer walk with a low parapet. The grey band outside the parapet is masonry, not floor. The dark streaks across the walk are painted on the surface: no holes, no walls.",
+   "applies_to": {
+    "box": [
+     125,
+     145,
+     158,
+     366
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dead-end-doorways",
+   "text": "The small stubs on the outer sides of rooms, such as at (279,256), (279,384) and (263,112), are doorways with nothing behind: close the wall there. Between rooms, eight shut doors are in the brief as doors. The geometry has a further shut door leaf (ar_dr_dummy_h) at (343,224), (343,288), (263,208), (263,368), (327,176) and (327,336), which the brief does not list. Whether these ever open is not in the data I have.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "centre-pillars",
+   "text": "The rooms at (263,128), (359,224), (359,288) and (263,384) have a great round pillar on a low round base (0.5 to 1.5 yalm) in the middle. The trim cuts the pillar, the base shows.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6b72c9ba155a9b8566943dcf7a2231e6c157bd7d",
+    "frame.json": "6a9ce8d0c4cc0b5a36093862b0571f1394add1d4",
+    "walkable.geojson": "6e830002a44d9b875ca086ff9585eb69a773c2d8"
+   },
+   "outputs": {
+    "trim.json": "230418613ffbef75c75f4a8bd6732fc8f25ce8d1"
+   }
+  }
+ ]
+}

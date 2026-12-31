@@ -1,0 +1,46 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the only storey: the rooms, corridors and both big halls, ceilings off",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and upper walls over the rooms, corridors and halls"
+    },
+    {
+     "op": "notfloor",
+     "h": [
+      4,
+      16.5
+     ],
+     "box": [
+      125,
+      105,
+      385,
+      405
+     ],
+     "why": "wall cornices (9 yalm), pillar tops, partition tops (6.7 yalm), door frame tops (4 yalm) and the window arcade braces (8 yalm): no stairs lead up, the walked floor is at -4.5 to 1.5 everywhere"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ar_kaite00",
+      "ar_kaite01",
+      "ar_tou00",
+      "ar_tou02"
+     ],
+     "why": "backdrop west of the halls, seen through the arcade: four cliff banks and 30 far towers standing in the void, no floor, no way there; cut through they would leave rings and strokes"
+    }
+   ]
+  }
+ ]
+}
