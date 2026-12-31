@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -57,8 +57,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "648911a1420ff90625e9168b0da943ee57205411",
+      "drawing.svg": "e1034f56ea7a41270cc696b390abac98888b673c",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "625a0547aadc0427cd138be63f339171c1e3c412"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-6/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the ledges are cut off square"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "849dc1342def0e2c583645f49e53af5531f2fccb",
+      "frame.json": "7f0ec8f8a92fcb49c64be711d03fd0d33ec27f4d",
+      "walkable.geojson": "375917453ed2d580ddef6b03f585552dc8667f72"
+     },
+     "cartographer": {
+      "edges.geojson": "55274b42278faf59d0c194a4e349f976075e06a4",
+      "features.geojson": "849dc1342def0e2c583645f49e53af5531f2fccb",
+      "frame.json": "7f0ec8f8a92fcb49c64be711d03fd0d33ec27f4d",
+      "trim.json": "55384f0b8d11cfd6e913e937b4e92aab5b621890",
+      "walkable.geojson": "375917453ed2d580ddef6b03f585552dc8667f72"
+     },
+     "decorator": {
+      "drawing.svg": "e1034f56ea7a41270cc696b390abac98888b673c",
+      "edges.geojson": "55274b42278faf59d0c194a4e349f976075e06a4",
+      "features.geojson": "849dc1342def0e2c583645f49e53af5531f2fccb",
+      "frame.json": "7f0ec8f8a92fcb49c64be711d03fd0d33ec27f4d",
+      "trim.json": "55384f0b8d11cfd6e913e937b4e92aab5b621890",
+      "walkable.geojson": "375917453ed2d580ddef6b03f585552dc8667f72"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -71,6 +121,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }

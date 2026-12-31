@@ -56,6 +56,31 @@
     "J-12": "east side of the chamber: the pier at 1237,1514 is missing"
    },
    "summary": "The halls, wings, ramps and doorways follow the data and read well. In both teleporter chambers two solid piers that cut the sloping walkway are missing, so it looks like a full way round. Small things remain: square ledge ends, and the shaft's fill, which depends on what happens to people who fall in."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T19:50Z",
+   "reviewed": {
+    "decor.svg": "648911a1420ff90625e9168b0da943ee57205411",
+    "drawing.svg": "e1034f56ea7a41270cc696b390abac98888b673c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "625a0547aadc0427cd138be63f339171c1e3c412"
+   },
+   "coverage": {
+    "G-6": "unchanged; ledge-1 and ledge-taff22 still end square (F003)",
+    "F-10": "unchanged, corridor wall right",
+    "G-10": "unchanged, doorway open",
+    "F-11": "chamber wall right; the west shaft now has the fill of a hole",
+    "G-11": "railings and shaft edge right; hole fill reaches its line, no strip of floor between",
+    "F-12": "the lower left pier is drawn from the outer wall to the shaft, lines join, no floor in it",
+    "G-12": "the lower right pier is drawn as well; the strip south of the piers is closed, full lines as the data counts it as reached (south-strips)",
+    "I-11": "railings and shaft edge right; the pit fill stays, as only a closed shaft bottom lies below",
+    "J-11": "unchanged, chamber's slanted wall right",
+    "I-12": "the lower left pier of the east chamber is drawn, lines join",
+    "J-12": "the lower right pier is drawn, lines join; the strip south of the piers is closed"
+   },
+   "summary": "Both teleporter chambers now show the two piers that shut the walkway, and the west shaft reads as a hole over the storey below. No fault is left for a role; only the square ledge ends remain, for compose."
   }
  ],
  "findings": [
@@ -79,7 +104,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two solid piers across the walkway of each teleporter chamber are missing",
@@ -110,6 +135,13 @@
       "wall-6",
       "wall-7"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four piers are drawn from the outer wall to the shaft's edge with no floor in them, and the lines join. The strip south of them is closed off with full lines, as the floor data counts it as reached; handoff south-strips asks the editor whether it should be paler."
     }
    ]
   },
@@ -129,7 +161,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The shafts may be holes, not pits",
@@ -151,6 +183,13 @@
      "changed": [
       "wall-6"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "I checked both in 3D. Under the west shaft lies the ring chamber and corridor of the storey below, so a hole is right (W-11). Under the east one is only the dark, closed bottom of the shaft, so a pit is right (W-12). What happens to people who fall in the west is asked of the editor in shaft-west-hole."
     }
    ]
   },
@@ -196,6 +235,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: ledge-1, ledge-taff22 and the railings still end square on the finished map. It is for compose or the editors, not for a role."
     }
    ]
   }
