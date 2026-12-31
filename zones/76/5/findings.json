@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "76/5",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -40,6 +40,28 @@
     "H-10": "unchanged: the south curve is one clean arc, the ring and pit are whole, nothing new lies here"
    },
    "summary": "A small closed arena map with the data's true shapes. The five platforms with their discs are now drawn at their places in the texture, lighter than the walls and clear of every doorway. The rest is unchanged, and no fault is left."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T10:19Z",
+   "reviewed": {
+    "decor.svg": "353e832641dd783d31e893be2d548a9588140116",
+    "drawing.svg": "54541834349e4aa37a0630cdcf220a13260bb03e",
+    "labels.json": "4f5a2fdd397f4eec98d29bd078823664dcb10b85",
+    "map.svg": "4511ba79f2993302ad901742fec83f6c9b102c24"
+   },
+   "coverage": {
+    "G-8": "west hall closed but for its doorway, west teleporter has the stencil; the hall's zone name stands twice, here and in G-9",
+    "H-8": "north hall, both corridors, doorways and stairs open and joined; north teleporter has the stencil, clear of the walls. The 1 yalm drops listed round the west and east teleporters are their low bases, which need no line",
+    "I-8": "east hall closed but for its doorway, east teleporter has the stencil; the hall's zone name stands twice, here and in I-9",
+    "H-9": "both arena teleporters have the stencil; ledge, ring, pit and jetty as before. Door _24x is a lid in the floor and needs no opening; the 4.1 yalm drop at y 1201 is inside the pit, under the jetty's end. The south floor is out of reach but has the floor colour on the game map, so F-03 leaves its lines to an editor",
+    "H-10": "south curve closed and smooth, as on the game map; nothing changed"
+   },
+   "remarks": {
+    "decorator:platform-stencil": "followed: five times teleporter-aht-urhgan, upright, 20 by 20 px, with the middles at (1024,992), (960,1056), (1088,1056), (1066,1162) and (982,1162); the ten old shapes are gone"
+   },
+   "summary": "A small closed arena map with the data's true shapes and clear ways. All five teleporter platforms now have the stencil that platform-stencil asks for. But the name Alzadaal Undersea Ruins stands twice beside each side hall, once from the decorator and once from compose."
   }
  ],
  "findings": [
@@ -100,6 +122,37 @@
    "title": "The five round platforms are missing, all other maps draw them",
    "text": "The texture and the 3D view show the square platform with a blue disc five times: at (1024,992), (960,1056), (1088,1056), (982,1162) and (1066,1162). It is the one drawn on 76/1, 76/2, 76/3 and 76/4, and here nothing is drawn for it, so these rooms look empty. Right for all five maps, as 76/4 has it (platform-centre and platform-centre-disc): a square of 20 by 20 px with a disc of radius 6 at its centre, both rm-s-decoration, no fill. The four pillars round some of them need no drawing.",
    "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "G-8/d3",
+   "box": [
+    682,
+    1031,
+    932,
+    1128
+   ],
+   "ids": [
+    "teleport.west",
+    "teleport.east"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The name Alzadaal Undersea Ruins stands twice beside each side hall",
+   "text": "map.svg has four of these names for two teleporters. Your labels teleport.west and teleport.east stand in two lines beside the halls (y 1031 to 1086). compose also places teleport.teleporter:72 and teleport.teleporter:72-2 from the list names in exits.json, in one line below them (y about 1113). So each side shows the same name twice, and the lower one looks like the name of a second place beside the arena. N-02 asks for one name beside each teleporter. Right: one name for the west hall and one for the east hall. Take teleport.west and teleport.east out of labels.json; the two that compose places are clear of walls and grid lines and name the same teleporters. svgq.py labels checks only your two, so its OK does not show this; look at the finished map. Also in: G-9, I-8, I-9.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

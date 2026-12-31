@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -124,7 +124,37 @@
    "new_remarks": [
     "decorator:platform-stencil"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "353e832641dd783d31e893be2d548a9588140116",
+      "drawing.svg": "54541834349e4aa37a0630cdcf220a13260bb03e",
+      "labels.json": "4f5a2fdd397f4eec98d29bd078823664dcb10b85",
+      "map.svg": "4511ba79f2993302ad901742fec83f6c9b102c24"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "G-8/d3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The name Alzadaal Undersea Ruins stands twice beside each side hall"
+      }
+     ],
+     "remarks": {
+      "decorator:platform-stencil": "3eb9b6fa906f"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -171,6 +201,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #820; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
