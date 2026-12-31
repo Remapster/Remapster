@@ -72,6 +72,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "25bf118be45fa986ad9f1b141c21f44fe24fc496",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -209,14 +227,14 @@
   },
   {
    "id": "towers",
-   "text": "The three octagons are the watchtowers, for a landmark each: Giwahb (784, 591), Ghuluf (432, 1010) and the eastern one (1616, 944), the only one with a door, on its west side. The door _1f0 itself is in the inner wall; the opening is in the outer outline in front of it. The islands inside the two western ones are the towers.",
+   "text": "The three watchtowers have no plan in the drawing any more (F024): the floor runs on under them, and only their upright landmarks show them. Giwahb (784, 591), Ghuluf (432, 1010) and the eastern one (1616, 944). The eastern one has the door _1f0 on its west side, at (1611, 944). With its outline gone, no line and no opening is drawn for that door; this is meant.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -370,6 +388,22 @@
    },
    "outputs": {
     "drawing.svg": "fb87f7761a2e7cacbce8a3a273d1b077894efe50"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "25bf118be45fa986ad9f1b141c21f44fe24fc496",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "drawing.svg": "09cf4664c2f70e08c3ff8bd1cc23cfbc884d54ea"
    }
   }
  ]
