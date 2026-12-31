@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -150,7 +150,44 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #862",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "fadbb8827be894ae8ce2d0ad7995aab6c4526c3e",
+      "drawing.svg": "b91c599e810cfd9fd518679234f7b324f40990ed",
+      "labels.json": "5de64d1c29ee350c1971c8f2750c4dd777e55e1f",
+      "map.svg": "c21aa6823f9e53af09f853c6e785d6d9e543d5b3"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "I-9/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Faint hook at the faded end of the way up to 26/1"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "I-9/a2",
+       "severity": "medium",
+       "category": "design",
+       "title": "The open shaft round Breakaway Bridge is bare paper, not a brown pit"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -195,6 +232,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #862; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
