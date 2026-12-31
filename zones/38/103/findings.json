@@ -1,0 +1,132 @@
+{
+ "format": "remapster-findings/2",
+ "map": "38/103",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:41Z",
+   "reviewed": {
+    "decor.svg": "1724247e2a8ed2399971371a65860534ae7bda6f",
+    "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "66d3da0ee6d3cefb41c4c380cb053a46d75771d3"
+   },
+   "coverage": {
+    "I-3": "the north-west tip of the north-east ground: the rim follows the ragged edge of the texture, closed, clean",
+    "J-3": "rim closed and in place; the crowns of two trees reach over it, their feet stand on the ground where the data has the trees",
+    "I-4": "rim in place; small-ruin-north-east is drawn as a closed box, but all four sides are open (finding)",
+    "J-4": "rim and the notch at c2 match the texture; trees stand for the real group; graves and two pillars of the northern graveyard are at their places",
+    "F-4": "rim in place, closed; two trees with their feet on the ground, crowns over the rim",
+    "E-5": "the western tip, closed, follows the texture",
+    "F-5": "rim and the notch at c2 in place; small-ruin-north-west is a closed box though its sides are open (finding at I-4)",
+    "G-4": "the round northern bay and its neck match the texture; tree feet on the ground",
+    "G-5": "the small gap has a closed line and paper inside, as gap-north-west says; the moss outlines are rightly left out, the ground is level",
+    "I-5": "the western spur is closed and follows the texture; the pillar with short wall stubs at 1187,656 is left out as one small free-standing thing (W-08)",
+    "J-5": "the fences of the graveyard, with their jogs, match the 3D view from above and the barrier data; graves are there",
+    "H-5": "the eastern edge and the start of the tail follow the texture, closed",
+    "G-6": "the southern tail with its tip follows the texture, closed; one tree on it",
+    "H-6": "only the tip of the south-east tail, closed",
+    "K-5": "the edge and the tail follow the texture, closed",
+    "K-6": "only the tip of the tail, closed",
+    "F-7": "rim in place; small-ruin-west is drawn as a closed box though its four sides are open (finding at I-4)",
+    "G-7": "bay, notch at b4 and rim match the texture; tree feet stand on the ground",
+    "F-8": "only the western edge of the ground, in place",
+    "G-8": "trees stand where the data has groups; the moss outlines are left out, level ground; the notch at d4 is right",
+    "H-8": "the eastern bay is closed and follows the texture; two trees stand on it as in the data",
+    "I-7": "the northern spur and the west shoulder follow the texture, closed",
+    "J-7": "rim and the notch at b4 are right; small-ruin-south-east is a closed box though its sides are open (finding at I-4), and the way back to 38/0 lies inside it",
+    "I-8": "western edge right; pillar-9 stands at a broken wall crossing, tall columns nearby are missing (finding at J-8); low wall fragments are left out, the barrier data has none",
+    "J-8": "the large opening has a closed line and paper inside, as gap-south-east says; wall-9 matches the barrier data; the tall columns are missing (finding)",
+    "K-8": "only the eastern edge of the ground, in place",
+    "F-9": "the western edge and the southern tail follow the texture, closed",
+    "G-9": "south-east edge in place; two trees on the tail as in the data",
+    "F-10": "only the lowest edge of the western tail, closed",
+    "G-10": "the tip of the south ground is closed and follows the texture",
+    "I-9": "shoulder and the spur follow the texture; wall fragments are left out",
+    "J-9": "rim in place; pillar-10 stands at a broken wall crossing, the tall columns nearby are missing (finding at J-8)",
+    "I-10": "only the lowest edge of the spur, closed",
+    "J-10": "a corner of the rim, closed",
+    "H-10": "rim of the northern spur in place",
+    "G-11": "only the western edge of the spur, closed",
+    "H-11": "rim and the notch at b2 in place; small-ruin-south is a closed box though its sides are open (finding at I-4); wall-11 and wall-13 stand where the barrier data has walls",
+    "I-11": "rim in place; wall-12 and the arcade pillar match the picture; the stain outlines are left out, level ground",
+    "H-12": "western edge and the notch at d4 follow the texture; wall-13 runs as in the barrier data",
+    "I-12": "arcade pillars and the brick corner wall-14 stand where the 3D view has them; rim in place",
+    "H-13": "the southern lobe is closed and follows the texture"
+   },
+   "remarks": {
+    "decorator:wood-round-the-arena": "followed"
+   },
+   "summary": "The five floating grounds are true in shape, closed all round and easy to tell apart; walls, fences and both openings match the data. The five small ruins are drawn shut although people walk into them, and the tall columns of the south-east ground are nearly all missing."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "I-4/d1",
+   "box": [
+    1174,
+    454,
+    1194,
+    474
+   ],
+   "ids": [
+    "small-ruin-north-east",
+    "small-ruin-north-west",
+    "small-ruin-west",
+    "small-ruin-south-east",
+    "small-ruin-south"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The five small ruins are drawn as closed boxes, but all four sides are open",
+   "text": "Each small ruin is a closed square of thick lines with paper inside, so it reads as a block nobody can enter. In the 3D view (from 1184,482 looking north, and from 1205,485 looking north-west) it is four corner pillars with a low broken wall running out from each. Between the pillars there is only a broken beam about 6 yalms up; under it all four sides are open. The step is half a yalm and floor, the walkable floor runs through, and the barrier data has nothing there. In the south-east ruin the brief puts the way back to 38/0, at (1249,919), so a player must see that they can walk in. Right would be: the four pillars as small corner marks and the four diagonal walls as they are, no line along the four sides, and the ground's colour inside instead of paper. All five alike (Z-01). Also in: F-5, F-7, J-7, H-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "J-8/d3",
+   "box": [
+    1168,
+    970,
+    1325,
+    1115
+   ],
+   "ids": [
+    "pillar-9",
+    "pillar-10"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tall columns of the south-east ground are missing",
+   "text": "In the 3D view (from 1267,1125 looking north, and from 1295,1040) this ground is a field of tall square columns, the thing that tells it from the other four. The map has two squares, pillar-9 and pillar-10, and both stand at low broken wall crossings, while the tall columns are left out. The height map cuts the columns off and shows each only as a faint square ring, about 2 px wide. The rings are near (1171,973), (1174,1014), (1174,1053), (1190,1107), (1232,1091), (1251,1110), (1267,1110), (1270,982), (1290,982), (1302,1037), (1302,1101), (1309,1011) and (1322,1082). I saw the ones at (1267,1110) and (1302,1037) in 3D as tall columns; check the others with mg view. Right would be the same small square as pillar-11 and pillar-12 at the tall columns, fewer where they crowd. Also in: I-8, I-9, J-7, J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

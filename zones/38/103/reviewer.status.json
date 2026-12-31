@@ -1,0 +1,67 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [
+    "decorator:wood-round-the-arena"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "1724247e2a8ed2399971371a65860534ae7bda6f",
+      "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "66d3da0ee6d3cefb41c4c380cb053a46d75771d3"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "I-4/d1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The five small ruins are drawn as closed boxes, but all four sides are open"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "J-8/d3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The tall columns of the south-east ground are missing"
+      }
+     ],
+     "remarks": {
+      "decorator:wood-round-the-arena": "e98bf21fb6e0"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  }
+ ]
+}
