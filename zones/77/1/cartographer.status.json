@@ -1,0 +1,178 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a756816ea1afe9f39489ddebb97caafd074bb31b",
+    "features.geojson": "356d7ad8f387ee8e0571c13fb0136baacec475b7",
+    "frame.json": "edb9ec7db412c77e06871a1f844f35ad0889545d",
+    "trim.json": "56944556b22ea245d822b8515f4e93bb9c01b290",
+    "walkable.geojson": "f239936847aff9df4aa25f78d7f5a1a6cdcae28d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits-one-island",
+   "meant": true,
+   "text": "The map has no exits, so svgq reach reports the whole floor as one island. All 14 areas are joined by 16 open doorways, each 4 yalms wide. The rim has no opening, on purpose. The door-like panels in the walls are ornaments on closed walls.",
+   "applies_to": {
+    "box": [
+     580,
+     540,
+     1470,
+     1510
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions",
+   "text": "In five chambers (F-7, H-7, E-8, F-9, H-9) thin partitions, 6.7 yalms high, make people walk round: a U of three sides and a middle wall from the outer wall to the middle of the chamber. They are drawn without a gap although the traced lines and the height map break at the columns: seen in 3D in all five, they run on from column to column. Their free ends are real; svgq lint lists them as loose ends.",
+   "applies_to": {
+    "box": [
+     592,
+     792,
+     1056,
+     1256
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gates-e8",
+   "text": "Chamber E-8 has two gates inside it, doors _253 at (610, 988) and _254 at (700, 1078), 8 yalms wide. Each fills the gap between the end of a partition and the outer wall. They are drawn open, so E-8 looks like the other four chambers. The data does not say when they are shut. If they open and shut during play, each could become a marker.",
+   "applies_to": {
+    "box": [
+     592,
+     980,
+     708,
+     1098
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "doorway-doors",
+   "text": "Seven of the 16 doorways have a door in the data: _251, _252, _255, _256, _257, _258 and _259. All are drawn open. This folder does not say whether they open one after another or one way only.",
+   "applies_to": {
+    "box": [
+     816,
+     776,
+     1232,
+     1272
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "round-columns",
+   "text": "In the middle of chambers I-7 (1144, 864) and I-9 (1144, 1184) a column about 2 yalms thick stands on a round base of 7 yalms (28 px), 0.5 yalm high, with four struts round it. The floor is left plain there, as the base can be walked up and the column is under 9 square yalms (W-08). It is the one thing that tells these two chambers apart from the others: a landmark would help.",
+   "applies_to": {
+    "box": [
+     1128,
+     848,
+     1160,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-columns",
+   "text": "The 12 small rings in the three halls are free columns, 4 yalms across, with bare paper inside. They are not holes or pits and have no mark. Columns half on the raised border along the walls, about 1 yalm thick, are left out.",
+   "applies_to": {
+    "box": [
+     830,
+     550,
+     1458,
+     1498
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose: the border of 0.5 yalm along the walls of halls, corridors and bends (people walk up it), the 1.5 yalm stubs of floor behind 11 closed chamber walls, wall nooks of about 0.5 yalm, and the 3 yalm jogs at the ends of the two bends (1 yalm deep). There are no stairs.",
+   "applies_to": {
+    "box": [
+     580,
+     540,
+     1470,
+     1510
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a756816ea1afe9f39489ddebb97caafd074bb31b",
+    "features.geojson": "356d7ad8f387ee8e0571c13fb0136baacec475b7",
+    "frame.json": "edb9ec7db412c77e06871a1f844f35ad0889545d",
+    "trim.json": "56944556b22ea245d822b8515f4e93bb9c01b290",
+    "walkable.geojson": "f239936847aff9df4aa25f78d7f5a1a6cdcae28d"
+   },
+   "outputs": {
+    "drawing.svg": "5efea1453b8f1278e75d48dbeb2de99b4b03750d"
+   }
+  }
+ ]
+}
