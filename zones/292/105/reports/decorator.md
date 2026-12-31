@@ -1,7 +1,9 @@
 # Decorator's report, 292/105 Reisenjima Henge, r0
 
-There were no remarks and no findings.
+**bamboo-round-the-rim:** done. The bamboo wood now stands all round the rim, as one wood of bamboo (`wood.rim`). Its outer edge follows the crowns of the grove as the 3D view shows them from above, about 200 px deep on each side. In the preview the ring has no gap, and no bamboo stands on the arena floor or on the rim.
 
-**Drawn:** nothing. `decor.svg` and `labels.json` stay empty on purpose. The arena is one floor of plain grass. The texture map, the height map and the 3D view show no water, stairs, landmark or decoration on it. There are no exits, and neither the data nor a game map names a place in it.
+**Not drawn:** anything on the arena floor, and labels. The floor is plain grass, there are no exits, and the data names no place. The low bushes at the foot of the bamboo are not drawn separately: the remark asks for the bamboo only.
 
-**Unsure of:** the bamboo grove. It stands on the bank all round the arena, with bushes at its foot, and is the only scenery here. T-06 allows only the scenery the game map draws, and this map has no game map, so it is left out. It would show why people cannot walk on past the rim, which is an unseen wall. If an editor wants it, it is one wood of bamboo round the rim.
+**Unsure of:** whether the wood is as deep as on maps 292/104 and 292/106. Those maps are not in this folder, so the depth comes from this map's own data.
+
+There were no findings.
