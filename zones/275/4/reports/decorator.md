@@ -1,10 +1,8 @@
-# Decorator, 275/4, round r2
+# Decorator, 275/4, round r1 (regeneration ticket)
 
-- **F005**, fixed: the root in the northeast hall of the south ring is drawn, with paper fill and a thin brown outline.
-- The floorplan has wider corridors and larger halls now. The platform mark and the two red arrows still fit and stay as they were.
-- There are still no labels: the game map prints none, and no exit leads to another zone.
+- **F006**, fixed: the two red arrows at the terraces of the great hall are gone. The floor between the pillars is a ramp that leads back up, so E-09 asks for none.
+- **F007**, fixed: the thin diamond in the west hall is gone. The platform is only about 1.4 yalms high and the game map does not draw it.
+- **old-root-shape-out**, done in r0: the older root shape is gone, and the cartographer's closed outline alone shows the root.
+- The map now has no decor and no labels, on purpose: the game map draws no landmark and prints no name, and no exit leads to another zone.
 
-Unsure of:
-
-- Whether the root has the same shape as on 275/2 and 275/8. Those drawings are not in this folder, so it follows the finding's words and this map's own pictures.
-- Whether people can really drop from the terraces. The arrows follow the cartographer's note; it was not tested in the game.
+Unsure of: nothing.

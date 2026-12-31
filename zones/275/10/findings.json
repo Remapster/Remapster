@@ -77,6 +77,52 @@
     "K-8": "unchanged: corridor open to 275/12 and fading; ragged shade edge at 1403,992 still there (F002)"
    },
    "summary": "The east hall's south corridor is open at its door again and fades out like the other ways, as the zone review asked, so that it matches the other maps with this door. Nothing else moved: halls and corridors match the data and the walls join. Only the ragged shade changes on the ramps are left, for compose."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T06:46Z",
+   "reviewed": {
+    "decor.svg": "8bb081b8c649d2c0db8040353f440cf86d7ce346",
+    "drawing.svg": "de74fbd3b8cb3fcd1c51aae6ce5b2235e803b35b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "498bd53f52782ff3b32fb281816fc60b167cbe27"
+   },
+   "coverage": {
+    "F-6": "north hall with the piers at 796,730, 796,806 and 758,768 as the remark asks; floor follows them, doorway to the corridor open and as wide as it",
+    "G-6": "east side of the north hall, pier tip at 834,768, corners join",
+    "F-7": "ramp corridor and the north-west octagon, walls join; the shade change on the ramp is now soft",
+    "G-7": "north-east octagon and the corridors to it, clean",
+    "H-7": "north half of the middle hall, pier tip at 1052,922, doorway to 275/11 open and fading",
+    "I-7": "corridor from the middle hall to the east hall, walls join",
+    "H-8": "partition open at door _7m2, pier tip at 1052,1062, west corridor and the doorway to 275/13 open",
+    "I-8": "stepped waist of the hall and the ramp are right; the shade edge at 1147,992 is still a lobed point (F002)",
+    "J-7": "north corner of the east hall, stepped sides as in the data and on the game map",
+    "J-8": "east hall, lowest floor and one tone; the red cross is plain floor, as the handoff red-cross says",
+    "K-8": "corridor to 275/12 open and fading at its end; the shade edge at 1403,992 is still a lobed point (F002)",
+    "F-8": "south-west octagon and its corridors, walls join",
+    "G-8": "south-east octagon, ways west, north and east open",
+    "F-9": "bent ramp and the top of the south hall, pier tip at 796,1178; faint ragged shade change near 828,1120 (F002)",
+    "G-9": "corner of the ramp and of the south hall, clean",
+    "L-8": "only the last px of floor-10, already faded to paper; clean",
+    "H-9": "doorway to 275/13 fades out as it should",
+    "I-9": "west edge of the pit, brown up to its line, as lift-shaft-pit asks",
+    "I-10": "south-west corner of the pit, joined and filled to the line",
+    "J-9": "corridor ends on the north edge of the pit, closed by that line, floor-11 gone, as lift-shaft-pit asks; the shade edge at 1276,1120 is still a lobed point (F002)",
+    "K-9": "north-east corner of the pit, joined",
+    "J-10": "inside of the pit, even brown, no lift, name or arrow, as wanted",
+    "K-10": "south-east corner of the pit, joined",
+    "E-10": "way to 275/0 open past door _7mw and fading; doors flags no line there because the walls end at the cut, which is right",
+    "F-10": "south hall with the pier at 796,1318; west corridor and south doorway open, their true width",
+    "G-10": "stepped east side of the south hall, as the data and the game map have it",
+    "F-11": "doorway to 275/13 runs on and fades"
+   },
+   "remarks": {
+    "cartographer:wall-blocks-in-halls": "followed: all eight points have their tips at the given px, the floor follows them, and the doorways are open",
+    "cartographer:lift-shaft-pit": "followed: wall-1 is one closed square, 1201,1173 to 1351,1323, filled brown to its line; floor-11 is gone and the corridor ends on its north edge",
+    "reviewer:lift-shaft-pit": "followed: the closed end and the brown square are taken as wanted and not raised"
+   },
+   "summary": "The hall piers and the brown lift shaft that the new remarks ask for are drawn as asked, and nothing else is lost. The walls join, and all five ways to the other maps are open and fade out. Only the ragged shade changes on the ramps are left, for compose."
   }
  ],
  "findings": [
@@ -171,6 +217,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "compose draws the same lobed edges as before at 1403,992, 1147,992 and 1276,1120; F-7 and F-9 did not change either."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The lobed shade edges are still there at 1403,992, 1147,992 and 1276,1120, and faintly near 828,1120. At 764,866 in F-7 the change is now soft and hardly shows."
     }
    ]
   },

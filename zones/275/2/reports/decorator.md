@@ -1,20 +1,22 @@
-# Decorator report, 275/2 Outer Ra'Kaznar [U1], round r1
+# Decorator report, 275/2 Outer Ra'Kaznar [U1], regeneration, round r0
 
-## Findings
+## Remarks
 
-- **F002, fixed**: a red one-way arrow crosses each slanting ledge in the north hall, from the raised side to the ramp. Both are the small size (65 %), as the raised side is narrow.
-- **F003, fixed**: the great root in the northwest round chamber is now a brown outline filled with paper, 16 px across, in place of the dot.
+- **old-root-shape-out**, done: the shape `great-root` is out, with nothing in its place and no stencil. The preview shows one root, the cartographer's closed outline.
 
-The cartographer's changes (the open south corridor, the whole floor under the root, the solid sides past the passages) needed nothing else from me.
+## Changed without a remark for this map
 
-## What I left out, and why
+- **The two one-way arrows in the north hall are out.** Finding F002 had asked for them. The style guide now says (E-09, Akaden and Spalose, 2026-12-30) that a ledge in a hall has no arrow where a ramp in the same hall leads back up; its example is 275/5 of this zone. Here the slope between the two pillars is that ramp. The heights along its middle run evenly between 170.3 and 178.7, without a step.
 
-- **Labels**: none. The game map prints only its title, there are no exits, and nothing in the folder names a hall or chamber.
-- **Stairs**: none. The sloping corridors and the way down in the north hall are even slopes without treads.
+## Left as it was
+
+- **Labels**: none. The game map prints only its title, there are no exits, and nothing in the folder names a hall or chamber. The lift shaft gets no name (lift-shaft-pit).
+- **Stairs**: none. All slopes are ramps without treads.
 - **Water**: none on this map.
 - **Lamps, plinths and floor patterns**: the game map does not draw them, and they do not help a player find the way.
 
+So the decor has no shapes at all now.
+
 ## What I am unsure of
 
-- **Shape of the root**: I cannot see 275/8 from here, so the circle follows the words of F003. The two still have to be compared.
-- **Drop at the ledges**: that people can drop there comes from F002. My own data does not show it.
+- **The arrows**: E-09 names 275/5, not this map. I read it as a rule for every such hall. F002 compared this hall with 275/4, which had arrows then; I cannot see from here whether they are still there.

@@ -1,19 +1,24 @@
-# Cartographer's report, 275/13, r2
+# Cartographer's report, 275/13, r0 of the regeneration run
 
-r0 was the first drawing. In r1 the east corridor from the hall at I-7 was closed at x 1297 for F001. In r2 it is open again for F002, which takes the slab at its end for a door, with a short way past it. There are no remarks.
+Only the two new remarks were drawn. There are no open findings, and the rest of the drawing is as it was.
 
-## Drawn
-- The hall at I-7, the hall at I-9, the four eight-sided chambers from F-9 to G-10, and the corridors that join them. All of it is laid floor with straight built walls on `floor-L0`.
-- All four listed doors, and the opening for _7mu, 12 px wide.
-- The ways past the six passages the brief lists, in `context`. Two of the six are the same doorway in the east wall of the hall at I-9.
+## Remarks
+- **lift-shaft-pit**: done. The shaft is one closed square, x 1297 to 1447 and y 821 to 971, marked as a pit; the preview fills it brown. Its west edge closes the east corridor. floor-3 is gone, and the handoff `lift-shaft` replaces `east-passage`.
+- **wall-blocks-in-halls**: done. The west and east walls of the hall at I-9 each have one point, 32 px wide at the wall and 13 px deep, with tips at (1046, 1120) and (1186, 1120). The floor follows them. No doorway changed.
 
-## Moved or left out on purpose
-- Corridor walls stand at the floor's edge, 18 px apart. Some traced lines follow the ribs 3 px further in, and some chamber lines the plinths along the walls.
+## Checks
+- Lint, reach and doors are OK.
+- The drops check is not OK: it lists 8 short drops of 1.5 to 1.7 yalm with no line, four in each hall, and 2 more at door frames with a line just off. None is new ground of this round; I left them without lines as small ornaments, as in the last run.
+
+## Moved or left out on purpose, from the last run
+- Corridor walls stand at the floor's edge, 18 px apart, not on the ribs 3 px further in.
 - The four chambers have one shape.
-- Small door frames (under 1.5 yalm), plinths, wall ornaments and the red floor pattern have no lines. The drops check still lists 31 spots of this kind with no line, up to 7.3 yalm at the middle of the red pattern.
+- Small door frames, plinths, wall ornaments and the red floor pattern have no lines.
 - The dividing wall and the stepped sides of the hall at I-9 differ from the game map and follow the data.
-- The east door's way is marked as not covered, so that its sides are solid like those of the other doors.
+- The way past the east door _7mu is marked as not covered, so that its sides are solid.
 
 ## Unsure
-- The east passage (1296, 896): F001 and F002 read the slab at its end in opposite ways. It is drawn open, as the brief, the surveyor and F002 say. In 3D no floor shows right behind it, and the comparison with 275/5, 275/9 and 275/14 could not be checked from this folder.
+- The pit goes against F002 (settled as fixed: corridor open) and against the brief, which still lists a passage to 275/0 at (1296, 896). The remark, tried in the game, goes before both.
+- This folder's pictures show nothing past x 1297, so the shaft's size and place are the remark's, not measured here.
+- The height map shows the piers' tips where the remark has them (about x 1045 and 1186). Their width at the wall is the remark's.
 - Doors _7mt and _7mv seem to open straight into halls of 275/10. The short way past each is drawn at the door's width.

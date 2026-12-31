@@ -56,12 +56,48 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d68f6e158fa479c68d795c7aaf1a2f0337b705d0",
+    "drawing.svg": "ee185ed82240f35c5d9a9d29fa4d50d9833513f9",
+    "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+    "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+    "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+    "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+    "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d68f6e158fa479c68d795c7aaf1a2f0337b705d0",
+    "drawing.svg": "ee185ed82240f35c5d9a9d29fa4d50d9833513f9",
+    "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+    "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+    "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+    "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+    "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose: the game map prints no name on this map, there are no exits to other zones, and nothing in the brief names a place. Passages get no label (E-04).",
    "applies_to": {
     "box": [
      700,
@@ -70,6 +106,8 @@
      1380
     ]
    },
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name on this map, there are no exits to other zones, and nothing in the brief names a place. Passages get no label (E-04).",
    "for": [
     "reviewer"
    ],
@@ -78,8 +116,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "platform",
-   "text": "Only the raised middle of the stepped platform in the west hall is marked, with a thin unfilled line. People walk over all of it, so the floor shows through. The game map does not draw it.",
    "applies_to": {
     "box": [
      727,
@@ -88,16 +124,16 @@
      997
     ]
    },
+   "id": "platform-out",
+   "text": "The stepped platform in the west hall has no mark, on purpose (F007, W-05): its top is only about 1.4 yalms over the hall's floor and the game map draws nothing there. People walk over it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "terrace-drops",
-   "text": "The red arrows cross both lines of each terrace edge, 178 to 176 to 170 yalms. They rest on the cartographer's handoffs ledge-strips and ledge-strips-south, that people can drop there. The pictures show no railing, but whether the game lets people down was not tested. If it does not, take out drop-north and drop-south. The ramp between the pillars leads to the same floor.",
    "applies_to": {
     "box": [
      925,
@@ -106,31 +142,32 @@
      1060
     ]
    },
-   "for": [
-    "reviewer",
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "root-shape",
-   "text": "The root in the northeast hall of the south ring follows this map's own texture and 3D view. The drawings of 275/2 and 275/8 are not in the decorator's sandbox, so its shape was not compared with theirs (Z-01). The game map does not draw it. People walk round it.",
-   "applies_to": {
-    "box": [
-     1046,
-     1176,
-     1067,
-     1196
-    ]
-   },
+   "id": "terrace-no-arrows",
+   "text": "The two terrace edges have no red arrows, on purpose (F006, E-09): the floor between the pillars is a ramp in the same hall, from 178.1 yalms at u 915 to 170.4 at u 960 along v 988, and leads back up.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1042,
+     1172,
+     1070,
+     1200
+    ]
+   },
+   "id": "root-shape-out",
+   "text": "The decor has no root here any more, on purpose, by the remark old-root-shape-out: the older landmark shape (F005) is gone and no stencil stands in its place. The cartographer's closed line wall-13 with bare paper inside is the whole drawing of the root (W-08).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -182,6 +219,42 @@
    },
    "outputs": {
     "decor.svg": "1c3a0dcdd5e6747201b4ba6986ba04333ac027cd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d68f6e158fa479c68d795c7aaf1a2f0337b705d0",
+    "drawing.svg": "ee185ed82240f35c5d9a9d29fa4d50d9833513f9",
+    "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+    "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+    "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+    "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+    "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+   },
+   "outputs": {
+    "decor.svg": "dcc98a68693156bcb796d58b4d9d4effeca6841f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d68f6e158fa479c68d795c7aaf1a2f0337b705d0",
+    "drawing.svg": "ee185ed82240f35c5d9a9d29fa4d50d9833513f9",
+    "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+    "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+    "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+    "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+    "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+   },
+   "outputs": {
+    "decor.svg": "58f5f21b039f42b4dd38becde101b946c848b442",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

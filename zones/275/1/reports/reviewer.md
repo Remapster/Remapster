@@ -1,18 +1,26 @@
-# Review r0 (loop 2) of map 275/1, Outer Ra'Kaznar [U1]
+# Review r0 (loop 3) of map 275/1, Outer Ra'Kaznar [U1]
 
-F001 and F002 are fixed. Three new findings, all low: one for the cartographer, one for compose, one for data. All 19 cells looked at. Lint, reach, doors, labels and decor-check are clean; the drops check lists the same 14 places as before, none of which needs a line.
+No new findings. F003 is fixed. F004 (compose, low) and F005 (data, low) stay open. The three new remarks on the great root are followed. All 19 cells looked at. Lint, reach, doors, labels, leaders and decor-check are clean.
+
+The drops check lists 13 places. Eight are the low blocks on the big hall's slope, just above the drawn ledge, and two are plinths by its south-east door. Two are plinth ends outside the hall's walls, and one is the broken floor inside the root's outline. None needs a line.
+
+## Routes
+
+- 275/2 (K-7) to the ring's north-east chamber (J-7): open all the way; the door's two ends are now as far apart as the other mouths (F003).
+- Round the ring (I-7, J-7, J-8, J-9, I-9, I-8): every mouth is open. In the south-east chamber the root reads as a thing to walk round, with room on all sides.
+- Ring to 275/5 (J-9): open to the south, fades out. The game map draws it closed; the data has the passage.
+- Ring by the bent corridor and the chamber in H-7 to the big hall (G-7): open and clear.
+- Big hall to the north-west chamber (F-7, F-6): a dead end in a chamber, as on the game map. The tone border in the bend is uneven (F004).
+- Big hall by the south-west corridor to the south chamber and 275/4 (F-8, F-9, G-9): open, fades out in the south.
+- Big hall down the ledge to its south-east corner (G-8): the line and the arrow say down only. The measured step is about 3 yalm (183.1 to 180.0).
+- South-east corner by its door and the south-east corridor to the south chamber (G-8, G-9): open; this is the way back up.
 
 ## For the editors: which edge does a corridor's wall follow?
 
-The corridors are now 18 px wide and the chambers 54 px across, on the edge of the walkable floor. In 3D the visible walls stand further in: a corridor is about 13 px wide between them and a chamber about 44 px. The floor data runs on behind the walls. I measured this in two corridors and one chamber, with the camera standing behind the wall.
-
-The first drawing followed the visible walls. F001 asked for the wider one, because the zone's other maps are drawn so. I ruled it fixed, as one zone should look as if one hand drew it. If walls are to stand where players see them, every map of the zone is affected.
-
-The cartographer's reply says its first measurement was wrong. By my measurements it was right for the visible walls.
+F005 is still without an answer. The last review measured in 3D, in two corridors and one chamber, that the visible walls stand further in than the floor data: a corridor about 13 px wide instead of 18, a chamber about 44 px instead of 54. The map follows the floor data, as F001 asked for the whole zone. If walls are to stand where players see them, every map of the zone is affected. I did not measure it again.
 
 ## Unsure
 
-- **The other maps** are not in this sandbox. That they draw corridors 18 px wide, and the root in this shape, I take from F001 and F002.
-- **The frame ends at every mouth**: the data lists only two doors here, but 3D shows a frame at the mouths I looked at. Whether the other maps draw them, I cannot see.
-- **The root** (1244, 1089) is drawn about 18 px across. That covers the broken floor round it as well as the root.
-- **The ledge in the big hall**: that people can drop down and not climb back is read from the heights, not tried in the game.
+- **The other maps** are not in this sandbox. Whether their five roots have the same outline, I cannot see.
+- **The ledge in the big hall**: that people can drop down and not climb back is read from the heights and `stops.geojson`, not tried in the game.
+- **The frame ends at every mouth**: the data lists only two doors here. Whether the other maps draw them, I cannot see.

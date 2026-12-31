@@ -65,6 +65,44 @@
     "J-9": "The root stands in the middle of the chamber with floor all round it; the way to 275/5 fades on at 18 px"
    },
    "summary": "The corridors and chambers are now as wide as the zone's other maps are said to draw them, everything joins, and the root stands in the ring's south-east chamber. Three low blemishes are left: door gaps of two widths, a ragged tone border in the west corridor, and a question to the editors about which edge a corridor's wall follows."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T06:45Z",
+   "reviewed": {
+    "decor.svg": "10e457685eb32442b343c48b0145cad68579b1c0",
+    "drawing.svg": "0a7682c77f24691210a910643aabc191a53e79bf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "36b4f71ff1f50c83fda3fff215ac3fb3302ff4d8"
+   },
+   "coverage": {
+    "E-6": "empty paper but for the chamber's west wall on its border; right",
+    "F-6": "the north-west chamber is a full octagon, clean",
+    "E-7": "empty paper, right",
+    "F-7": "corridor joins the chamber and the hall, both mouths open; the tone border in the bend is still uneven (F004)",
+    "G-7": "hall north side, ledge and east mouth join and are open where people walk; the small drops the check lists at y 945 are the low blocks on the slope, no line needed",
+    "H-7": "corridor and octagon chamber clean, both mouths open",
+    "G-8": "ledge closed to both walls, one arrow over it pointing down; south-east door open, its ends even; the listed drops at x 849-854 and by the door are the slope blocks and plinths",
+    "H-8": "only the bent corridor along the north border, closed and right",
+    "I-7": "north-west ring chamber and north corridor clean, all mouths open",
+    "J-7": "north-east ring chamber and the corridor to the east clean and open",
+    "I-8": "west ring corridor joins both chambers, its tone changes in one straight line",
+    "J-8": "east ring corridor joins both chambers, straight tone change; top of the root outline shows at the south border",
+    "K-7": "the door to 275/2 is open between two even ends, the way past it fades out",
+    "F-8": "hall west side and its south mouth to the south-west corridor open and joined",
+    "F-9": "south-west corridor runs whole round its bend into the south chamber",
+    "G-9": "south chamber open to both corridors and to 275/4 in the south, the way past it fades out",
+    "H-9": "empty paper but for the ring chamber wall on its border; right",
+    "I-9": "south-west ring chamber closed in the south, open to the south corridor; clean",
+    "J-9": "the root is one closed outline (wall-15) with floor all round it, as root-outline asks; the south side is open to 275/5 and fades out"
+   },
+   "remarks": {
+    "cartographer:root-outline": "followed: wall-15 has exactly the given points, class rm-s-wall, bare paper inside, no hole or pit mark, floor whole on all sides",
+    "decorator:old-root-shape-out": "followed: neither decor.svg nor map.svg has the shape roots or the stencil great-root, and nothing stands in its place",
+    "reviewer:root-outline": "followed: the outline is taken as wanted and is not raised; F002 stays settled"
+   },
+   "summary": "The map is clean and can be read at once: every chamber, corridor and passage is there, joined, and open where people walk. The great root is now one closed outline with bare paper inside and floor all round, and the decorator's old shape is gone, as the remarks ask. No new findings; two low ones stay open, for compose and for the editors."
   }
  ],
  "findings": [
@@ -273,7 +311,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Two door gaps are narrower than the others",
@@ -285,6 +323,29 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Right. At _pm2 the ends stand at y 885 and 899, at the big hall's south-east door at (915, 1000) and (905, 1010): both 14 px apart and about 11 px clear in the preview, like the chamber mouths. With the ends only moved, compose cut them off and the doors became as wide as the corridor. So at _pm2 each end is now a small U of its own (wall-5, wall-6), 4 px wide in ink where the others have 3, and the corridor walls run through behind it. At the hall door the corridor's slanted wall and floor edge moved out by about 1.4 px.",
+     "changed": [
+      "wall-1",
+      "wall-td21ae",
+      "wall-tcbfd7",
+      "wall-5",
+      "wall-6",
+      "wall-ta7180",
+      "floor-18"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At _pm2 the ends stand at y 885 and 899 with 11 px clear between the ink, and the hall's south-east door has its ends at (915, 1000) and (905, 1010), as wide as the chamber mouths. The ends at _pm2 are 1 px thicker, which does not show at normal size."
     }
    ]
   },
@@ -315,6 +376,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at again at zoom 8: the tone still changes in uneven curved patches in the bend, round (728-748, 875-900), not in one straight line across the way. It is faint at normal size."
     }
    ]
   },
@@ -346,6 +414,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The walls still follow the edge of the floor data, as F001 asks. The question is for the editors and has no answer yet; nothing to change on this map alone."
     }
    ]
   }

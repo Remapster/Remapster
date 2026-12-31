@@ -33,20 +33,33 @@
     "trim.json": "2d60e9255f966f29f6fb2668ff558cdc55cbb3b7",
     "walkable.geojson": "b71ee219b13c8ea405ca4c17f1f1895d85084576"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9104124b0a0f57aee422efaac55396c4e45d4b82",
+    "edges.geojson": "f508f6aa93e9d39169e194a0e1888b1436fb1b3d",
+    "features.geojson": "57304ab93431a5f939163b208c708d6cca85e03b",
+    "frame.json": "191bbe3967b6f6f9f07bbad7b31d107f9308aada",
+    "trim.json": "2d60e9255f966f29f6fb2668ff558cdc55cbb3b7",
+    "walkable.geojson": "b71ee219b13c8ea405ca4c17f1f1895d85084576"
+   }
   }
  ],
  "handoff": [
   {
+   "applies_to": {
+    "box": [
+     688,
+     720,
+     1286,
+     1304
+    ]
+   },
    "id": "decor-empty-on-purpose",
    "text": "decor.svg and labels.json are empty on purpose. The game map draws only the outline of the halls and corridors, with no landmark, water or name; the only text on it is the title. brief.md lists no exits and no water, and passages get no label (E-04). West Hall, North Hall and Middle Hall are the names of the drawing's groups, not names from the game.",
-   "applies_to": {
-    "box": [
-     688,
-     720,
-     1286,
-     1304
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -55,16 +68,16 @@
    "at": "2026-12-28"
   },
   {
+   "applies_to": {
+    "box": [
+     688,
+     720,
+     1286,
+     1304
+    ]
+   },
    "id": "corridors-are-ramps",
    "text": "The corridors climb in slopes of about 5 yalms each, between the diamond halls at -110 and the middle hall at -100, and east to -90. They are smooth ramps: the height map rises evenly and the paving has no lines across the climb. So there are no stair lines (F-08).",
-   "applies_to": {
-    "box": [
-     688,
-     720,
-     1286,
-     1304
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -73,8 +86,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "floor-cross-west",
-   "text": "The dark red cross in the floor of the west diamond hall is left out: the game map does not show it, people walk over it, and an outline could be read as a pit.",
    "applies_to": {
     "box": [
      868,
@@ -83,6 +94,8 @@
      1204
     ]
    },
+   "id": "floor-cross-west",
+   "text": "The dark red cross in the floor of the west diamond hall is left out: the game map does not show it, people walk over it, and an outline could be read as a pit.",
    "for": [
     "reviewer"
    ],
@@ -91,8 +104,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "floor-cross-north",
-   "text": "The same cross in the north diamond hall, left out for the same reason.",
    "applies_to": {
     "box": [
      1124,
@@ -101,6 +112,8 @@
      948
     ]
    },
+   "id": "floor-cross-north",
+   "text": "The same cross in the north diamond hall, left out for the same reason.",
    "for": [
     "reviewer"
    ],
@@ -109,8 +122,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "middle-hall-benches",
-   "text": "The low stone benches and wall feet of the middle hall, 1 to 4 yalms high, are left out: the game map does not show them and walkable.geojson counts their place as floor.",
    "applies_to": {
     "box": [
      1062,
@@ -119,12 +130,50 @@
      1266
     ]
    },
+   "id": "middle-hall-benches",
+   "text": "The low stone benches along the walls of the middle hall are left out: the game map does not show them and walkable.geojson counts their place as floor. The solid piers in the middle of its north and south wall are the cartographer's, drawn as part of the wall line (wall-blocks-in-halls).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-shaft-no-decor",
+   "applies_to": {
+    "box": [
+     807,
+     839,
+     977,
+     1009
+    ]
+   },
+   "text": "The brown square is the open lift shaft, the cartographer's wall-1, drawn as lift-shaft-pit asks. It has no lift, platform, name or arrow on purpose. The game map does not show the shaft.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-drop-arrows",
+   "applies_to": {
+    "box": [
+     688,
+     720,
+     1286,
+     1304
+    ]
+   },
+   "text": "The drops in stops.geojson are no ways down: they start on wall tops, roof rims and door ornaments, 6 yalms or more over the floor, which nobody is known to reach. So there is no red arrow (E-09).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [

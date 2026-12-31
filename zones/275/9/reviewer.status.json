@@ -223,6 +223,89 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #849",
+   "new_remarks": [
+    "cartographer:lift-shaft-pit",
+    "reviewer:lift-shaft-pit"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2bff2575d74fc195cd363119f2aea3a096ceb105",
+      "drawing.svg": "1daa7f8a24543d4443794279000e0f6eb54e2f6f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "0b1b4d059ea160c41b5678496a5637c232744e94"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-9/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "The two drop lines beside the ramp are cut off square"
+      }
+     ],
+     "remarks": {
+      "cartographer:lift-shaft-pit": "8035bba918d0",
+      "reviewer:lift-shaft-pit": "0fb23dada57c"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:lift-shaft-pit",
+     "reviewer:lift-shaft-pit"
+    ],
+    "remarks": {
+     "cartographer:lift-shaft-pit": "8035bba918d0",
+     "reviewer:lift-shaft-pit": "0fb23dada57c"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+      "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+      "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "75dfe6fd7c57cb0b1002ed78efa0aa3434b63f8e",
+      "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+      "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+      "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+      "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+      "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+     },
+     "decorator": {
+      "drawing.svg": "1daa7f8a24543d4443794279000e0f6eb54e2f6f",
+      "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+      "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+      "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+      "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+      "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -270,6 +353,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #849; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

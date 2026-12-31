@@ -1,31 +1,19 @@
-# Cartographer, 275/10, round r0
+# Cartographer, 275/10, regeneration run, round r0
 
-There were no remarks and no findings.
+There were two new remarks and no open findings. The rest of the drawing is as the last run left it.
 
-**Drawn.** The north, middle, south and east halls, the west corridors with their four octagonal chambers, and the corridors between them. All floor is laid stone, so every wall is built and straight. Shapes and positions are the data's; the game map agrees to within a few px, apart from the points below.
+**Remarks**
+- wall-blocks-in-halls, done: eight points in the wall lines, each 32 px wide at the wall and 13 px deep, with the tips where the remark puts them. North hall: north, south, west, east. South hall and middle hall: north and south. The floor follows each point. No doorway moved or got narrower. The barrier data shows a solid block at all eight places.
+- lift-shaft-pit, done: the shaft is one closed square, wall-1, x 1201 to 1351, y 1173 to 1323, marked as a pit; compose fills it brown. Its north edge closes the corridor. floor-11 is taken out. This takes the place of F003 of the last run, which had the end open, and of the handoff south-door-end.
 
-**On purpose**
-- The corridor walls stand at the edge of the walkable floor (18 px apart). The traced lines 3 px further in are thin trim over the floor, not walls.
-- The small frames and pillars in the chambers and doorways are left out, as on the game map.
-- The slab ends that stick out of the halls are left out, as the surveyor suggested.
-- The middle hall has its dividing wall, open at door _7m2, and its narrower waist. The game map draws neither.
-- The five ways to other maps are open and run on 32 px. The way west (275/0) is drawn as a straight corridor, though the chamber of the next map begins right behind the door.
+**Kept from the last run, on purpose**
+- The corridor walls stand at the edge of the walkable floor. Small frames, pillars and the slab ends that stick out of the halls are left out.
+- The middle hall has its dividing wall, open at door _7m2. The game map does not draw it.
+- The five ways to other maps are open and run on 32 px.
 - Level 1 has no floor drawn: its pieces are tops of walls, frames and pillars.
 
-**Checks.** `lint` and `reach` are OK. `doors` names _7mw because the corridor is open there over its whole width, and _pmh for the same reason. `drops` still lists 82 drops without a line. I read the whole list: by place, size and symmetry they are frames, pillars, wall and floor ornaments and the red cross, each at most 12 yalm long. I gave none a line. I judged them from the list and a few 3D views, not one by one in 3D.
+**Checks.** `lint` and `reach` are OK. `doors` names _pmh and _7mw. _pmh is closed by the edge of the shaft, as the remark asks; _7mw is open over the whole width of its corridor. `drops` lists 52 drops without a line. I read the first 29 of them in this run: they are small spots, up to 6 yalms long, at places that match the frames and pillars the last run left out. I did not look at them one by one in 3D.
 
 **Unsure**
-- The red cross in the east hall: plain floor on the word of the walkable data and the surveyor, though it looks like a hollow.
-
-**Wall lines.** Walls run as long joined lines from opening to opening, so a line sits in one area group though it also bounds the next hall or corridor.
-
-## Round r1
-
-- F001, fixed: a wall closes the east hall's south corridor at door _pmh, joined to both side walls. Nothing else in the drawing changed.
-- The brief changed only by my own handoffs; nothing to redraw.
-
-## Round r2
-
-- F003, fixed: the east hall's south corridor is open at door _pmh again and runs on 32 px in `context` (floor-11). This undoes F001 of round r1. F003 says the same door is open on 275/5, 275/9 and 275/14; I cannot see those maps from here.
-- Unsure: no floor lies behind that door on any map of the zone, so the way past it stands for the door, not for floor in the data.
-- compose had dashed the sides of floor-11 as covered. I set data-covered to no, as on the other ways of this map; how 275/14 has it I cannot see.
+- The shaft: the 3D view of the whole zone shows four corridors ending round an empty middle, which fits a shaft, but no floor, walls or depth. Its size and the brown fill rest on the remark.
+- The red cross in the east hall is still plain floor, on the word of the walkable data and the surveyor, though it looks like a hollow.

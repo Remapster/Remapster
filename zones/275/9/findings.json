@@ -97,6 +97,45 @@
     "H-10": "unchanged: south passage open and fading"
    },
    "summary": "The map is clean: true shapes, joined walls, every door and way to the other maps open. The long hall now has one clear one-way arrow across its west ledge and no stair lines. Only a blemish for compose is left, the square ends of the two drop lines beside the ramp."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T06:28Z",
+   "reviewed": {
+    "decor.svg": "2bff2575d74fc195cd363119f2aea3a096ceb105",
+    "drawing.svg": "1daa7f8a24543d4443794279000e0f6eb54e2f6f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0b1b4d059ea160c41b5678496a5637c232744e94"
+   },
+   "coverage": {
+    "F-6": "The brown pit wall-4 is closed and filled up to its line, with no lift, name or arrow, as lift-shaft-pit asks. Clean.",
+    "G-6": "The corridor from the north chamber ends at the pit's east edge, a line across it as the sill. No floor runs on past it. Clean.",
+    "H-6": "The north chamber is a plain octagon with its three doorways open, and the corridor to door _7mc is open at its end. All walls join. Clean.",
+    "I-6": "Only the end of the passage to map 3, which fades out open. Clean.",
+    "F-7": "The corridor from the west chamber ends at the pit's south edge, closed by its line. The darker tone toward the pit is the lower end of the slope down to 140 (H-02). Clean.",
+    "G-7": "South edge of the pit and the same corridor, and the west half of the middle chamber. The walls join. Clean.",
+    "F-8": "West chamber and the corridor to door _7mf, open and fading at its end. Clean.",
+    "G-8": "The corridor into the long hall is open at both ends, and the hall's low end narrows between its slanting walls, as the handoff slanting-walls says. Clean.",
+    "H-7": "Middle chamber with door _7me and the two corridors into the square hall, all open; walls join. Clean.",
+    "I-7": "The square hall with its four pointed pedestals (handoff square-hall-points) and open doorways. The two posts at (1101, 896) and (1139, 896) that the drops check lists are about 4 px wide and rightly left out (W-08). Clean.",
+    "H-8": "East side of the corridor and of the long hall's low end; walls join. Clean.",
+    "I-8": "The corridor to door _7mz turns east, open at its end. Clean.",
+    "J-7": "The long corridor east to door _7m5, narrower at the door and open. Clean.",
+    "K-7": "Only the faded end of that passage. Clean.",
+    "J-8": "Only the faded end of the passage at door _7mz. Clean.",
+    "F-9": "Corner of the corridor to door _7mg; walls join. Clean.",
+    "G-9": "The long hall has both ledges and no red arrow; the side strips are open to the top of the ramp in the south, so E-09 is followed. The square line ends at y 1126 are F002. The rest is clean.",
+    "F-10": "The corridor to door _7mg, open and fading at its end. Clean.",
+    "G-10": "South wall of the long hall and the same corridor. Clean.",
+    "H-9": "East side of the long hall and the corridor to door _pm0; the doorway is open and all walls join. Clean.",
+    "H-10": "The passage at door _pm0 is open and fades out. Clean."
+   },
+   "remarks": {
+    "cartographer:lift-shaft-pit": "followed",
+    "reviewer:lift-shaft-pit": "followed"
+   },
+   "summary": "The map is clean: true shapes, joined walls, all eight doors and the six passages open. The long hall has its two ledges without a red arrow, as E-09 now asks, and the lift shaft is a closed brown pit where two corridors end. Only F002 is left, low and for compose: the square ends of the two ledge lines."
   }
  ],
  "findings": [
@@ -194,6 +233,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "wall-taad7e and wall-t2388c still end square at y 1126 in map.svg. compose has not changed them."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-taad7e and wall-t2388c still end square at y 1126 in map.svg, with no taper (W-10)."
     }
    ]
   },

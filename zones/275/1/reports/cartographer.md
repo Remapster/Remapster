@@ -1,25 +1,24 @@
-# Report, map 275/1, round r1
+# Report, map 275/1, regeneration run, round r0
 
-## Finding F001: fixed
-The finding is right. In r0 the corridors were 12 px wide because the walls were measured in 3D from 5 yalms up, where the trim on the walls hides the floor at their feet. Seen from just over the floor, the walls stand at the edge of the walkable floor.
-- All corridors are 18 px wide.
-- All seven chambers are full octagons, 54 px across, with their slanted sides running to the corridor's mouth.
-- The big hall keeps its shape: its diagonals were checked again from just over the floor.
-- Door frames stand at every mouth, so short wall ends narrow each of them.
-- The ways past the three passages are 18 px wide too.
+## Remark root-outline: done
+The great root in the south-east chamber of the ring is one closed natural outline (wall-15) through the eight points of the remark, with bare paper inside. The floor is taken out inside it and goes on all round. It has no hole or pit mark. Nothing else in the chamber changed.
 
-## Drawn
-- The big hall, seven chambers and the corridors. All floor is laid stone, so all walls are built and straight.
-- Three passages, open: east to 275/2, south to 275/4 and south to 275/5. The game map draws the two southern ones closed.
-- A ledge in the big hall along the foot of the slope, x 857 and y 953. The surveyor's note calls this a walkable slope. The heights, the walkable floor and the 3D view all show it ending in an upright face of about 3 yalm, which is more than people can climb (1 yalm).
+## Finding F003: fixed
+- Door _pm2: the ends stand at y 885 and 899.
+- The big hall's south-east door: the ends stand at (915, 1000) and (905, 1010).
+- Both are 14 px apart and about 11 px clear in the preview, like the chamber mouths.
+- With the ends only moved, compose cut them off. So at _pm2 each end is a small U of its own, and at the hall door the corridor's slanted wall moved out by about 1.4 px.
+
+## Kept from the last run
+- The big hall, seven chambers, the corridors and the three open passages.
+- The ledge in the big hall along x 857 and y 953. The new list of drops (stops.geojson) also has a drop here with no way back up near it.
 
 ## Left out on purpose
-- Plinth ends behind the hall's walls, the blocks on the slope, and the edge of the slope's top.
-- The hole with the tree root in the south-east chamber of the ring.
+- Plinth ends behind the hall's walls, the blocks on the slope, and the edge of the slope's top. The check of drops names the blocks.
+- Two edges of 1.4 yalm in the hall's low corner, near (925, 983) and (887, 1020), which the same check names. They run close along the slanted walls.
 
 ## Unsure
-- Door frames: the other maps of the zone are not in this folder, so whether they draw the narrow mouths the same way is not checked. In ink the openings are 9 to 11 px, a little under the door's 12 px: compose removes shorter wall ends at two of the mouths, so those two are the narrower ones.
+- The root is drawn from the remark's points. The other five chambers with the same root are not in this folder, so I could not compare them.
+- The ends at _pm2 are 1 px wider in ink than at the other mouths.
 - The ledge in the hall goes against the surveyor's note and is not on the game map.
-- The root's hole: about 7 px wide and mostly full of roots. The walkable data has a scrap of floor at its bottom, so W-11 could ask for it to be drawn.
-- The three passages have solid sides (`data-covered="no"`); compose dashed the two southern ones by itself.
-- The height tone in the west corridor changes in a small rounded patch at its bend, near (728, 892). That is compose's shading.
+- F004 (the ragged tone border in the west corridor) is compose's and F005 (where walls stand against the floor data) is a question to the editors. I changed nothing for either.

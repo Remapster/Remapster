@@ -1,20 +1,14 @@
-# Decorator's report, 275/13, r0
+# Decorator's report, 275/13, r0 (regeneration ticket)
 
-No remarks and no findings were open.
+No remarks and no findings were open for the decorator. `decor.svg` and `labels.json` are unchanged, and both are empty on purpose.
 
-- **Labels: none.** The game map prints only the title. The brief lists no exits, only passages to other maps of the zone, and those get no label (E-04). The cartographer's group names are not used.
-- **Water, landmarks: none.** Neither the game map nor the brief has any.
-- **Stairs: none.** I measured the sloping corridors and looked at samples of them in 3D. The heights change evenly and there are no treads: they are ramps, so plain floor (F-08).
-- `decor.svg` and `labels.json` are therefore as they were at the start. I looked at the preview of the whole map.
-
-## r1
-
-The cartographer closed the east corridor at (1297, 896) with a wall (F001). Nothing of the decor or the labels was there, so nothing changes. I looked at the new preview: the end is closed and joins both side walls.
-
-## r2
-
-The cartographer opened the east corridor at (1297, 896) again, as a passage to 275/0 (F002, which goes before F001). A passage to another map gets no label (E-04), so the decor and the labels stay as they are. I looked at the new preview: the corridor runs on and fades out like the other passages.
+- **New in the floorplan:** the lift shaft as a brown pit at J-6 to K-8 (remark lift-shaft-pit) and the two piers in the hall at I-9 (remark wall-blocks-in-halls). Neither needs decor. The shaft gets no lift, name or arrow, as its remark asks. This replaces what the last report said about the east corridor as a passage to 275/0.
+- **Labels: none.** The game map prints only the title. The brief lists no exits, only passages to other maps of the zone, and those get no label (E-04).
+- **Water, landmarks: none.** The game map and the brief have none.
+- **Stairs: none.** The sloping corridors are smooth ramps (F-08). Measured again on two of them, at I-7 to J-7 and at F-8 to G-8: 10 yalm each, with no step.
+- **Red arrows: none.** The drops in `stops.geojson` start from ceilings and wall tops, not from floor people walk on.
+- Looked at: the preview of the whole floorplan beside the game map, the texture map, and four 3D views.
 
 ## Unsure
 
-- The dark red cross in the floor of the hall at I-7 is the one striking thing on this map. It is left out because the game map does not draw it, and an outline on level floor could be read as a pit. If other maps of the zone draw such a cross, this one should too; I see only this map.
+- The dark red cross in the floor of the hall at I-7 is left out, because the game map does not draw it and an outline on level floor could be read as a pit. If other maps of the zone draw such a cross, this one should too; only this map is in the folder.

@@ -157,6 +157,94 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #943",
+   "new_remarks": [
+    "cartographer:root-outline",
+    "decorator:old-root-shape-out",
+    "reviewer:root-outline"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2065d3185ea438a139775b36172afd2df16d32d5",
+      "drawing.svg": "ebf974f2ac04b9cf0e369ebbb58d27fef15aaf99",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "b4f2c3c7f5cd94d2d32e72a9a425d57d5ad0945d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "H-9/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "Ragged edge of the height tone in two corridors"
+      }
+     ],
+     "remarks": {
+      "cartographer:root-outline": "668fc8b7d8f8",
+      "decorator:old-root-shape-out": "5c8fd2bd7628",
+      "reviewer:root-outline": "73e606d0cb03"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:root-outline",
+     "decorator:old-root-shape-out",
+     "reviewer:root-outline"
+    ],
+    "remarks": {
+     "cartographer:root-outline": "668fc8b7d8f8",
+     "decorator:old-root-shape-out": "5c8fd2bd7628",
+     "reviewer:root-outline": "73e606d0cb03"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+      "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+      "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "1bf47843b1dde385d473624b3c7864fd9ad5d723",
+      "edges.geojson": "19987f9ab17e567e4184a8ee5841c6e4c90ab82a",
+      "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+      "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+      "trim.json": "cdd3e3b93ae50a00adee61e73aaaf3fdd43bd719",
+      "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+     },
+     "decorator": {
+      "decorator.feedback.json": "80da9a8aa9f6ebf144359f087716c6c7ab4cf7f1",
+      "drawing.svg": "ebf974f2ac04b9cf0e369ebbb58d27fef15aaf99",
+      "edges.geojson": "19987f9ab17e567e4184a8ee5841c6e4c90ab82a",
+      "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+      "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+      "trim.json": "cdd3e3b93ae50a00adee61e73aaaf3fdd43bd719",
+      "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -194,6 +282,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #943; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
