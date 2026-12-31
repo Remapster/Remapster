@@ -234,6 +234,44 @@
     "decorator:giant-clam-stencil": "followed: the stencil stands upright with its foot at (1103, 1268), clear of the pools, and the old paths are gone"
    },
    "summary": "The map reads well and has what the ticket asks for: the sides of all seven ways out are solid and fade. The pit rim, pond colour, steps and clam are done as the feedback asks. What is missing are the red arrows at the ledges people can only drop down."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T07:53Z",
+   "reviewed": {
+    "decor.svg": "a2d3cb653fe6b7e5984854afa1921dbc17970b30",
+    "drawing.svg": "ff726c3c54ad3dcf5f30e8ad86f3dac6bff430da",
+    "labels.json": "8b5d35366d8769aa1945ad9b920b1852da404cab",
+    "map.svg": "71da56f6217540134d698d1fbbe3073a75a35f9d"
+   },
+   "coverage": {
+    "K-6": "as before: solid sides that fade",
+    "L-6": "as before: both tunnels solid, fading",
+    "K-7": "unchanged, hall wall clean",
+    "L-7": "drop-shelf crosses ledge-2, tail on the shelf, head in the hall; clear of the rock point behind it",
+    "M-6": "unchanged, solid side fades",
+    "M-7": "unchanged, wall and north pit clean",
+    "G-7": "unchanged, passage solid and fading",
+    "H-7": "unchanged, likewise",
+    "G-8": "unchanged, ledge joined to the wall",
+    "H-8": "drop-gallery-nw crosses the ledge southwards, gallery floor stays free behind its tail",
+    "I-7": "unchanged, passage solid and fading",
+    "J-7": "unchanged, likewise",
+    "I-8": "drop-gallery-ne crosses the ledge southwards, clear of the bridge and of the gallery's north wall",
+    "J-8": "unchanged, ledge joined to the wall",
+    "K-8": "unchanged, four rock outlines with bare paper",
+    "L-8": "unchanged, south wall clean",
+    "M-8": "unchanged, wall still ends on the south pit's rim",
+    "G-9": "unchanged, steps and ledge clean",
+    "H-9": "drop-gallery-s crosses the ledge northwards into the hall, gallery floor free behind it",
+    "G-10": "unchanged, pool and walls clean",
+    "H-10": "unchanged, two pools, walls joined",
+    "I-9": "unchanged, bridge edge joined to the wall",
+    "J-9": "unchanged, pool and wall clean",
+    "I-10": "unchanged, clam and pools clean; the clam is door _4t2, so no opening is needed"
+   },
+   "summary": "The four ledges people can only drop down now have their red arrows, small and across the line, so F009 is fixed. Nothing else changed, the ticket's solid sides are still there, and there are no new findings."
   }
  ],
  "findings": [
@@ -656,7 +694,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "No red arrow at the ledges people can only drop down",
@@ -681,6 +719,13 @@
       "drop-gallery-ne",
       "drop-gallery-s"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "each of the four ledges has one small red arrow, tail on the upper floor and head in the hall: drop-shelf, drop-gallery-nw, drop-gallery-ne, drop-gallery-s; the gallery floor stays free and the ledge lines are as they were"
     }
    ]
   }
