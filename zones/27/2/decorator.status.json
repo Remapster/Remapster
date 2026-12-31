@@ -56,6 +56,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "30e266cf6aede57d9131302a42a1231b4889e691",
+    "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+    "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+    "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+    "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+    "walkable.geojson": "e9b2100f963a95c45ba71391d805f922dbcc0cd1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -70,14 +88,26 @@
    "at": "2026-12-31"
   },
   {
-   "id": "no-water",
-   "text": "No water is drawn. The brief lists water in the sewer channels and the pits, but the game map shows plain ground there and the 3D views show a dry stone bed (seen in the channel at H-9 and in the pits at F-7). The pits are filled by compose. The sewer channels show by the cartographer's lines and the steps into them.",
+   "id": "ponds",
+   "text": "The ten hollows of the remark hollows-with-water are filled with the pond colour, rm-f-pond (S-03), up to the middle of their lines: pond-9, pond-20, pond-21, pond-29, pond-40, pond-41, pond-54, pond-55, pond-60 and pond-86, each with the number of its wall line. They have no edge of their own, because the wall line is the edge. The game map shows plain ground there; the floor data has deep water. This takes back the older entry no-water, which called them dry pits.",
    "for": [
-    "reviewer"
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sewer-channels-open",
+   "text": "The sewer channels, the low part of the crossing and the beds of the four sewer rooms have no water. The brief lists deep water there too, 1.1 yalm down, and the dry look in 3D is no proof against it. But the remark hollows-with-water names only the ten hollows, the game map shows plain ground, and the drawing has floor over the beds, which would hide a fill. Whether they should be water is a question for the editors. If yes, the cartographer has to take the floor out of the beds first, and 27/1 should be drawn alike.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   },
   {
    "id": "climb-arrows",
@@ -169,6 +199,23 @@
    },
    "outputs": {
     "decor.svg": "5bd7da4f1c47b9840820b280fda18cc4f5a560c2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "30e266cf6aede57d9131302a42a1231b4889e691",
+    "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+    "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+    "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+    "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+    "walkable.geojson": "e9b2100f963a95c45ba71391d805f922dbcc0cd1"
+   },
+   "outputs": {
+    "decor.svg": "de0313e223d8cdd5f900dadf5f6633f13dc14901",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

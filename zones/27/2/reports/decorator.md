@@ -1,19 +1,19 @@
 # Decorator, map 27/2, round r0
 
-There were no findings and no remarks for the decorator. The run follows the cartographer's six new ledge lines and two opened stubs.
+There were no findings and no remarks for the decorator. The cartographer's remark `hollows-with-water` changed the drawing: ten hollows are ponds now, no pits.
 
 **Changed**
-- The six ladders between a hall and a tunnel 6 yalm higher (G-6, I-6, K-5, C-9, G-10, K-10) now have the small red two-way arrow across the new ledge, in place of the brown ladder mark. E-09 asks for it.
+- The ten hollows are filled with the pond colour: D-7, F-7 (two), D-10, F-10 (two), J-7 (two), L-5 and the narrow one in the room at I-5. The wall line round each is its edge. The bridges between two ponds stay floor.
+- The handoff no longer calls these hollows dry.
 
 **Kept**
-- Three short flights at C-8, E-8 and M-8 with their low side walls, and six flights into the channels.
-- The ladder marks in the three narrow stubs. These ladders leave the map, so there is no ledge for an arrow.
+- The six red two-way arrows at the ladders between halls and tunnels, all stairs, and the ladder marks in the three narrow stubs.
 
 **Left out**
 - Labels: the game map prints only the title, and there are no exits to other zones.
-- Water: the channels and pits are dry in 3D and plain ground on the game map.
 - Arrows at the two places where people drop in from map 3 (H-7, J-9).
 
 **Unsure**
+- Whether the sewer channels should be water too. The data has deep water in them, 1.1 yalm down; the game map shows plain ground, and the remark does not name them. The floor lies over them, so the cartographer would have to open it first, here and on 27/1.
 - Whether the editors want the three ladder marks: no rule or stencil covers them.
 - Where the ladder at C-8 leads: its shaft goes up into black in 3D, and the data lists no passage.
