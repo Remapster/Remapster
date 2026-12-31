@@ -1,0 +1,164 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (halls 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b32af19c6cf4485be101a9036425a055401d827c",
+    "frame.json": "bb5234e1f06ce811a44c0058b5d007c03817553d",
+    "walkable.geojson": "e9f6d38575cb39083c2f828116baec3274f53950"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "map-extent",
+   "text": "The map people walk on is one connected piece: the north hall (about -18 yalm), the long stairs south, the main hall (0 yalm), the corridor and the round chamber. Everything else in the pictures is scenery with no floor in the data: the east hall with its fountain and basin (about 39 yalm below), the bridged islands and towers in the north, the loose rocks. The game has no map here, and the style guide says to invent nothing round an arena (T-06), so I suggest leaving the scenery out. My trim leaves it in the pictures, so its wall lines are in the preview and need cutting.",
+   "applies_to": {
+    "box": [
+     184,
+     150,
+     312,
+     356
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-ruins",
+   "text": "The cut also removes the west and south-west ruined halls, which hang about 15 to 54 yalm higher and have no floor in the data, and the large floating island over the main hall. A piece of the west hall's fountain rock stays at the box given: scenery, not a rock on the map. No game map draws any of these.",
+   "applies_to": {
+    "box": [
+     174,
+     188,
+     208,
+     222
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-plants",
+   "text": "Trees, bushes and tufts on the halls' floor are removed. The pale patches under them are bare earth at floor height, walkable, not rocks or holes.",
+   "applies_to": {
+    "box": [
+     203,
+     158,
+     303,
+     350
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-under-chamber",
+   "text": "The green shape at the south-west rim of the round chamber is a floating island outside the wall, not floor of this map.",
+   "applies_to": {
+    "box": [
+     261,
+     335,
+     284,
+     358
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "broken-ends",
+   "text": "Three ways end broken off in the air: the stairs at the north hall's east side (296, 187), the stairs at the main hall's north-west (184, 252), and the bridge stub at its east side (261, 284). The data has no exit or passage at any of them, so by E-01 a wall line closes each. The stairs look as if they once led to the scenery halls.",
+   "applies_to": {
+    "box": [
+     184,
+     182,
+     297,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-parapets",
+   "text": "The walls are low parapets with a wavy outer edge of broken masonry. The straight inner line is where people stop; the preview often has both lines, or gaps. In the round chamber the floor data runs over the parapet (the red faces in the brief at I-10 and I-11): the rim is the inner curve, not the edge of that floor. The two small squares in the main hall at (224, 268) and (224, 300) are pillars.",
+   "applies_to": {
+    "box": [
+     192,
+     150,
+     312,
+     356
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hidden-planes",
+   "text": "The large unreached floor in the brief at -31.95 and -49.95 yalm is an invisible flat plane under the halls with nothing drawn on it. It is not a floor to draw.",
+   "applies_to": {
+    "box": [
+     159,
+     140,
+     321,
+     365
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b32af19c6cf4485be101a9036425a055401d827c",
+    "frame.json": "bb5234e1f06ce811a44c0058b5d007c03817553d",
+    "walkable.geojson": "e9f6d38575cb39083c2f828116baec3274f53950"
+   },
+   "outputs": {
+    "trim.json": "e1b1b20348d35c6b63d5e77e2794dc9bdc44a988"
+   }
+  }
+ ]
+}
