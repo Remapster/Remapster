@@ -39,6 +39,32 @@
     "H-9": "south-east corner follows the face to the way east, joined at both ends; clean"
    },
    "summary": "A cave, an arena and a pale ledge behind a drop, all closed and in the right place, and easy to read. One thing misleads: the rock bench in E-8 looks open at its east end, where a steep face closes it. The boulder's fill is a small matter of style."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T21:17Z",
+   "reviewed": {
+    "decor.svg": "4cf01ba98374ced5356541aad80bfeec483fccf8",
+    "drawing.svg": "c2525317e39bb1a76c1a4c8ac1e37051cf3919a2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f91a2c5362646715f739271bed28504633325aa9"
+   },
+   "coverage": {
+    "D-7": "unchanged; the cave's north wall is clean",
+    "E-7": "unchanged; clean",
+    "D-8": "unchanged open floor; the darker edge along the bench is the soft edge of the ground",
+    "E-8": "the bench is closed: ledge-ta734b ends on wall-t98467 at (684, 1068), bare paper inside, the hall beside it stays wide open",
+    "F-7": "unchanged; the arena's north-west corner is clean",
+    "G-7": "unchanged; north rim is clean",
+    "F-8": "the boulder now has paper inside and still reads as a rock by its two facet lines; hall mouth and corners unchanged",
+    "G-8": "unchanged but for the boulder's east edge; the small rock keeps its stencil fill, as it should",
+    "D-9": "unchanged; the cave's south wall is clean",
+    "E-9": "the bench's south-west tip has no floor any more, its lines meet at (577, 1109) with no gap",
+    "F-9": "unchanged; south-west corner of the arena is clean",
+    "G-9": "unchanged; south rim is clean"
+   },
+   "summary": "A cave, an arena and a pale ledge behind a drop, all closed and in the right place, and easy to read. Both findings are fixed: the rock bench is closed all round and the boulder has bare paper inside. Nothing new was found."
   }
  ],
  "findings": [
@@ -59,7 +85,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The bench looks open at its east end, but a steep face closes it",
@@ -83,6 +109,13 @@
       "wall-t98467",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-ta734b follows the foot of the steep end face and meets wall-t98467 with no gap; the top is out of floor-1 and shows bare paper"
     }
    ]
   },
@@ -101,7 +134,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The boulder's outline is filled with the rock colour instead of paper",
@@ -123,6 +156,13 @@
      "changed": [
       "boulder"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "boulder has rm-f-paper up to its outline, no floor or rock colour is left inside, and boulder-facets is whole"
     }
    ]
   }
