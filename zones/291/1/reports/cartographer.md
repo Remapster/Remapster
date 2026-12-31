@@ -1,29 +1,21 @@
-# Reisenjima (291/1), cartographer, round r1 of the regeneration
+# Reisenjima (291/1), cartographer, round r0 of the regeneration of 2026-12-31
 
-## This round
-- F005, partly: the mouth of the cleft at the shrine is open. Its two lines now end at (1387, 1107) and (1397, 1107), and about 9 px stay free, against 2 before. Only the last points moved, by 2 to 3 px. The line ends still run thin there, as compose tapers them; the finding asked for full width.
+## Remarks
+- **closed-banks**, done: every stretch the remark names as wall is a natural wall, on the points it had. Light, as the lighter shore of S-04, are only the stretches the remark names: the bend in F-5, the pool's shore in F-9, the banks north of the bridge in J-6 and the shore of the glade. The south bank in F-12, the two broken bridge ends and the hidden pieces under the bridges are as they were.
+- **shrine-rock-spike**, done: the rock's line ends at (1414, 1081), on the end of the bamboo wall. The spike is gone.
+- **bamboo-walls**: done in the last run and kept. Only its sentence on the weight of the shore lines is replaced, by closed-banks.
 
-## Round r0
-- **bamboo-walls**, done: the forest is no longer one open floor. Sixteen natural walls follow the remark's ten lines, and the floor is only the path, its clearings, the ruin's meadow, the glade and the strip north of the river. The three thickets have no floor inside, and there is none on the far side of the rivers.
-- Sixteen short retaining walls beside the path became part of the new walls. The arc of the hill at (886, 950) is gone.
-- Unchanged: the rivers and the weight of their shore lines, the bridges, the broken bridge with the floor south of it, the ruin's walls, the long retaining wall and the rock at the shrine.
-- The height tones are set again as the last report has them (lowest 0, main floor 70, highest 150); the drawing had lost them.
+## Small differences from the remark's points
+- In J-5 the light west bank starts at (1258, 660), not 659, so that it meets the end of the bamboo wall there.
+- The bamboo wall and the floor at the pool end at (810, 1132), 2 px farther south than before, where the light shore ends.
+- From (1302, 760) to (1302, 787) the thicket's wall already stood on the bank. It is the one line there now; the light line under it is gone.
+- Bank pieces of one weight that follow each other were joined into one line, so that no joint shows. Fourteen ids are gone; the handoff lists them.
 
-## Moved or added against the remark's points
-- Line ends were moved a few px to meet the shore, a bridge or the rock.
-- Line 3 meets the retaining wall at (915, 840). The wall itself is the edge from there, so that no double line shows.
-- The narrow nook at (755, 833) is drawn wider, so that its portal at (755, 828) stands on floor.
-- The narrow tip at (845, 944) is left out: two lines ran together there.
-- Line 7 starts on the heavy shore line at (1286, 743), as the two ran side by side. The thicket's west side lies on the shore from y 760 to 787.
-- Added, as the remark gives no line there: a wall round the west end of the strip in F-5, behind the small shrine, and a short piece from (1378, 1058) to the rock at the shrine.
-- The retaining wall at the shrine's steps now reaches the walls on both sides; the steps stay open.
-
-## Left out on purpose
-- The ruin's terraces have no floor: they stand 2 to 4 yalms over the meadow and nobody gets onto them.
-- The footpath, the domes and the torii are the decorator's. The handoff has a new centre line for the path that stays between the walls.
+## Unchanged
+- The rest of the drawing: floor, bamboo walls, bridges, ruin, retaining wall, steps, cleft and height tones.
 
 ## Unsure
-- Two portals lie just behind the walls: (802, 1525), 11 px from the floor, and (870, 1087), 5 px. I kept to the remark's lines.
-- The data shows unseen walls along some light shore lines: in F-5 at (745, 670) to (758, 677) and (770, 691) to (783, 691), at the bridge in J-6 at x 1271, and at the bridge in F-8 at x 855. The light lines there may promise a way that is shut. The remark says to keep them.
-- Whether anything closes the floor south of the broken bridge: its south edge is open.
+- The floor south of the broken bridge has no way to it in the drawing now, as the north bank is a wall. Its lines keep their strength, since the remark says to leave them. reachable.geojson does not get there either; F-03 would then make its lines paler. That is for an editor to decide.
+- That floor's south edge is open; whether anything closes it is not known.
+- Two portals lie just behind the bamboo walls: (802, 1525), 11 px from the floor, and (870, 1087), 5 px. The walls follow the remark's points.
 - Whether the shrine's stone door is a way out. The brief lists an exit to Reisenjima Sanctorium there, set by hand and not exact. The cleft is open, but no floor is drawn past the door.
