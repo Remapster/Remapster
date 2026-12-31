@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "749cbdfdc0520b504e6e6df7a05f6fbee157885d",
+    "edges.geojson": "fa51ed77f7c1c434d119a0686290bbb685c0d272",
+    "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+    "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tower-shafts-holes",
-   "text": "The four round shafts are holes (W-11): mg view shows a round room with floor on map 161/15 under each. No red arrows. The markers drop_e to drop_h lie in them.",
    "applies_to": {
     "box": [
      870,
@@ -33,17 +49,17 @@
      1178
     ]
    },
+   "id": "tower-shafts-holes",
+   "text": "The four round shafts are holes (W-11): a round room of map 161/15 lies under each. In each, three ledges (floor-16 to floor-27) stand light between the circle and the dark, as the remark tower-ledges-in-holes asks. These twelve small floors are meant to stand alone: people land on them when they drop in. The corner without a ledge stays dark: north-east in G-7, north-west in H-7, south-east in G-9, south-west in H-9. Each circle gets one red drop arrow, the decorator's. The markers drop_e to drop_h lie in the holes.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "platform-ramps",
-   "text": "The ledge round the raised middle of the ring is open on purpose at eight ramps, two at each tower: x 854 to 867, 925 to 938, 1046 to 1059 and 1117 to 1130, going down from 24 at y 802 to 20 at y 790, and mirrored in the south from y 1182 to 1194. The game map marks each with a faint line across.",
    "applies_to": {
     "box": [
      842,
@@ -52,6 +68,8 @@
      1206
     ]
    },
+   "id": "platform-ramps",
+   "text": "The ledge round the raised middle of the ring is open on purpose at eight ramps, two at each tower: x 854 to 867, 925 to 938, 1046 to 1059 and 1117 to 1130, going down from 24 at y 802 to 20 at y 790, and mirrored in the south from y 1182 to 1194. The game map marks each with a faint line across.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "middle-room-ramps",
-   "text": "Two ramps go down from the raised middle of this room, at x 961 to 973, y 958 to 947 and y 1026 to 1037. The ledge is open there on purpose; the game map marks them.",
    "applies_to": {
     "box": [
      935,
@@ -71,6 +87,8 @@
      1049
     ]
    },
+   "id": "middle-room-ramps",
+   "text": "Two ramps go down from the raised middle of this room, at x 961 to 973, y 958 to 947 and y 1026 to 1037. The ledge is open there on purpose; the game map marks them.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +98,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-hall-slope",
-   "text": "The west hall climbs from both ends to y 992, its walks from 20 to 38 and its middle from 24 to 42; the way to the Keep climbs west from 24 to 48 between x 829 and 750. All are plain floor here. The game map has faint lines across the hall's middle at about y 896, 960, 1024 and 1086.",
    "applies_to": {
     "box": [
      750,
@@ -90,6 +106,8 @@
      1110
     ]
    },
+   "id": "west-hall-slope",
+   "text": "The west hall climbs from both ends to y 992, its walks from 20 to 38 and its middle from 24 to 42; the way to the Keep climbs west from 24 to 48 between x 829 and 750. All are plain floor here. The game map has faint lines across the hall's middle at about y 896, 960, 1024 and 1086.",
    "for": [
     "decorator",
     "reviewer"
@@ -99,8 +117,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-hall-crossing",
-   "text": "Three floors over each other: the way to the Keep at 24 runs under the hall (its walls dashed), the hall's walks join at 38, and a narrow bridge at 42 carries the hall's middle over them. The game map draws only the way, straight through the hall.",
    "applies_to": {
     "box": [
      842,
@@ -109,6 +125,8 @@
      1000
     ]
    },
+   "id": "west-hall-crossing",
+   "text": "Three floors over each other: the way to the Keep at 24 runs under the hall (its walls dashed), the hall's walks join at 38, and a narrow bridge at 42 carries the hall's middle over them. The game map draws only the way, straight through the hall.",
    "for": [
     "decorator",
     "reviewer"
@@ -118,8 +136,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-crossing-edge",
-   "text": "The lower walks end at the raised crossing at y 982 and 1002, 4 px outside the lines of the way itself (986 and 998). That is where the drop lies in the data; the game map draws one straight line.",
    "applies_to": {
     "box": [
      1098,
@@ -128,6 +144,8 @@
      1006
     ]
    },
+   "id": "east-crossing-edge",
+   "text": "The lower walks end at the raised crossing at y 982 and 1002, 4 px outside the lines of the way itself (986 and 998). That is where the drop lies in the data; the game map draws one straight line.",
    "for": [
     "reviewer"
    ],
@@ -136,8 +154,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "side-rooms",
-   "text": "Two small side rooms that the game map leaves out. Floor with walls, not rooms: the game keeps none apart here. They share the wall of the ring, about 4 px from their own wall in the data, so that no double line shows. The opening is 8 px, as the surveyor gives it, though the floor in it measures about 5 px.",
    "applies_to": {
     "box": [
      1043,
@@ -146,6 +162,8 @@
      1100
     ]
    },
+   "id": "side-rooms",
+   "text": "Two small side rooms that the game map leaves out. Floor with walls, not rooms: the game keeps none apart here. They share the wall of the ring, about 4 px from their own wall in the data, so that no double line shows. The opening is 8 px, as the surveyor gives it, though the floor in it measures about 5 px.",
    "for": [
     "decorator",
     "reviewer"
@@ -155,8 +173,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-side-ways",
-   "text": "The two side ways to map 161/1 are marked data-covered no, as the game map draws them open like the way between them. compose took them for covered and dashed them. A faint upright mark at x 1151 is its shading laid twice where floor and context meet; no line is drawn there. The slanted walls at x 1158 to 1180 on the game map belong to map 161/1 and are left out.",
    "applies_to": {
     "box": [
      1142,
@@ -165,12 +181,166 @@
      1024
     ]
    },
+   "id": "east-side-ways",
+   "text": "The two low side ways are the open ways to map 161/1. They are marked data-covered no, as the game map draws them open; compose took them for covered and dashed them. The slanted walls at x 1158 to 1180 on the game map belong to map 161/1 and are left out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-gate-shut",
+   "applies_to": {
+    "box": [
+     1138,
+     980,
+     1210,
+     1004
+    ]
+   },
+   "text": "The raised middle way east ends at a wall at x 1176 (wall-54), by the remark east-gate-middle-shut: a fixed grille stands there. Nothing is drawn behind it, so it is no passage: no arrow, name or link there. The game map draws it open. The ways to 161/1 are the two low ones beside it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "walk-grilles",
+   "applies_to": {
+    "box": [
+     980,
+     836,
+     1016,
+     1148
+    ]
+   },
+   "text": "Fixed grilles close the four low walks at x 998 (wall-49 to wall-52), by the remark low-walk-grilles. They are walls with floor on both sides, not doors. The raised walk over them, the stairs and the ways under the two narrow bridges stay open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "middle-room-grille",
+   "applies_to": {
+    "box": [
+     980,
+     980,
+     994,
+     1004
+    ]
+   },
+   "text": "A fixed grille closes the raised way east of the middle room at x 986 (wall-53), by the remark middle-room-east-grille. It takes the place of the faint edge of the low walk at x 985, which still runs on under the raised way. The 1 px step to the wall at x 985 comes from the place the remark gives.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-east-low-walk",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     997,
+     1001,
+     1118,
+     1112
+    ]
+   },
+   "text": "svgq reach calls this inner low walk an island since wall-51 closes it in the west. It is none: the underpass at (1120,1056) joins it to the outer low walk at 20 yalms, under the narrow bridge. mg view shows it open from both sides. The north walk has the same underpass at (1120,928).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tower-ledges-nw",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     870,
+     806,
+     922,
+     858
+    ]
+   },
+   "text": "The three ledges in this round hole stand alone on purpose: see tower-shafts-holes.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tower-ledges-ne",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1062,
+     806,
+     1114,
+     858
+    ]
+   },
+   "text": "The three ledges in this round hole stand alone on purpose: see tower-shafts-holes.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tower-ledges-sw",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     870,
+     1126,
+     922,
+     1178
+    ]
+   },
+   "text": "The three ledges in this round hole stand alone on purpose: see tower-shafts-holes.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tower-ledges-se",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1062,
+     1126,
+     1114,
+     1178
+    ]
+   },
+   "text": "The three ledges in this round hole stand alone on purpose: see tower-shafts-holes.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -187,6 +357,22 @@
    },
    "outputs": {
     "drawing.svg": "6c913355d5cb9ebd3de3099318d1d167e442f7e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "749cbdfdc0520b504e6e6df7a05f6fbee157885d",
+    "edges.geojson": "fa51ed77f7c1c434d119a0686290bbb685c0d272",
+    "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+    "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+    "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+    "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+   },
+   "outputs": {
+    "drawing.svg": "bd4966b72b99892bf9359bbda8fb5674e3e59f11"
    }
   }
  ]
