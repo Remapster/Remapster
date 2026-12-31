@@ -1,4 +1,4 @@
-# Decorator, map 9/105, round r0
+# Decorator, map 9/105
 
 There is no game map, no feedback and no finding for this map. All shapes come from the texture map, the height map and the 3D views.
 
@@ -14,3 +14,7 @@ No water, trees, one-way arrows or portals: the data shows none.
 - The leader of Elevator crosses the pale rings and the hall's wall, more than the one line N-11 allows. There is no room for the name inside the hall.
 - The warp platform has no name: the data gives none, and I could not tell where it leads.
 - The frame of the west door (_i97) is about 2 px on each side and is not in the floorplan; it is in the handoff.
+
+## Round r1
+- F001, fixed: the lift plate shows the hall's floor and has a light line like the rings.
+- F002, fixed: the leader of Elevator is one straight line, without the hook at its top.
