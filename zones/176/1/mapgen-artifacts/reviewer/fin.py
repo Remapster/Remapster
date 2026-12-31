@@ -1,29 +1,35 @@
 import json
 p='out/review-delta.json'; d=json.load(open(p))
-d['summary']="The eight rock steps in the two climbing tunnels are now ledges on their true edges, each tunnel with one red arrow, and the old stair lines are gone; all doors, exits and passages are open. The main fault left is older: three deep, dry hollows are still filled green as ponds, where the style guide since 2026-12-29 asks for pits. Two low points follow from the rules of 2026-12-30: the line at the low plank stage and the outlines of the low mounds."
-d['remarks']={
-"cartographer:central-steps-ledges":"followed: ledge-44 to ledge-47 stand on the edges of the heights and the texture, three from wall to wall; ledge-45 ends in a point at (1016,1031) and its gap at the east wall is open",
-"cartographer:east-steps-ledges":"followed: ledge-48 to ledge-51 stand on the edges of the heights and the texture, each from wall to wall with no gap",
-"decorator:central-steps-arrow":"followed: the four stair lines are gone and one small red arrow crosses ledge-44 to the north, with floor free on both sides; about 41 px instead of 45 is fine",
-"decorator:east-steps-arrow":"followed: the four stair lines are gone and one small red arrow crosses ledge-51 to the south, with floor free on both sides; the plank steps in C-6 are kept"}
-pit="They are deep hollows with a dry bottom: the 3D view straight down at (1300,1555) and (1045,918) shows bare rock and gravel, no water surface, and nobody gets in (reachable.geojson, and unseen walls round them in stops.geojson). The brief's water flag does not speak against it: in the two hollows its patches are not level (-17.4 to -13.5 at the south chamber, -11.3 to -10.0 at H-7) and lie on the dark gravel, the same ground the map rightly draws as dry floor elsewhere; the deep bottoms have no flag. "
+d['summary']="The three hollows of the new remark are ponds with the edges it asks for, and five more hollows of the brief's table are ponds too; the largest lies across the way to map 2 and still reads as a way. All doors, exits and passages are open, and the ledges and red arrows of the two climbing tunnels are kept. Only two low points are left: the brief's small water in the plank chamber is not drawn, and one pond runs up to 2 px past its shore."
+d['remarks']={"cartographer:hollows-with-water":"followed: the two hollows in J-12 are green ponds inside their old lines; in H-7 the shore is a light line on the asked points and the wall stays in the east and south; no brown, no old rim and no floor on the shelf. The shore starts on the wall at (1060,893), as the first two points lie along that wall, which is fine"}
 d['new']=[
-{"role":"cartographer","cell":"J-12/c3","box":[1229,1512,1330,1617],"ids":["ledge-t25a07","ledge-t5b001","ledge-t295ee","ledge-1","ledge-t68c4f","wall-17"],"severity":"medium","category":"wrong","title":"The three deep dry hollows are ponds, not pits",
-"text":"W-12 (Spalose, 2026-12-29): a deep hollow with a dry bottom that nobody can walk in is a pit, also where the game map tints it like water. Green promises water here. "+pit+"Right: each hollow as one closed line with data-pit=\"1\" and no floor inside, so that compose fills it brown; the walkway keeps its edges and stays floor. The two in the south chamber keep their present outline. In H-7 look at the west part first: the upper gravel shelf, about x 1026 to 1050, lies about 1 to 2 yalm below the floor, and the unseen wall runs only round the deep part, by (1063,896), (1052,918), (1040,928), (1036,947) and (1048,965). If people can stand on that shelf, it is floor and the pit begins at that inner rim; if you cannot tell, keep the present outline and say so in the handoff. The green fills are the decorator's, see the finding on water.central. Also in: J-13, H-7, H-8."},
-{"role":"decorator","cell":"H-7/c4","box":[1026,889,1074,969],"ids":["water.central","water.south-west","water.south-east"],"severity":"medium","category":"wrong","title":"Three green pond fills lie in dry hollows",
-"text":"The decorator's part of the finding on the three dry hollows (W-12, 2026-12-29). "+pit+"Right: take out water.central, water.south-west and water.south-east and add nothing in their place; the cartographer marks the outlines as pits and compose fills them brown. Also in: J-12, J-13, H-8."},
-{"role":"cartographer","cell":"C-5/c3","box":[372,648,420,656],"ids":["ledge-41","ledge-42"],"severity":"low","category":"design","title":"The low plank stage has a line the game map does not draw",
-"text":"W-05 since 2026-12-30: a wooden stage up to about 1.5 yalms high has a line only where the game map draws one, alike on all maps of the zone. This stage is 1.47 yalm high (-25.48 to -26.95), a rope ramp leads up it, and the game map leaves the whole chamber out. I asked for this line myself in F001, before that rule. Right: take out ledge-41 and ledge-42 and leave plain laid floor. ledge-43 along the deck's east edge stays: stops.geojson has unseen walls along part of it and the ground behind is out of reach, so the line shows where people cannot go."},
-{"role":"decorator","cell":"N-14/a1","box":[1702,1725,1764,1796],"ids":["mound-1","mound-2","mound-3","mound-4","mound-5","mound-6"],"severity":"low","category":"design","title":"Low mounds that people can walk over have outlines",
-"text":"W-08 on the dungeon page since 2026-12-30: a free rock people walk round has a closed outline with paper inside, a low mound people can walk over has none. The six mossy mounds are flat discs about 0.5 to 1 yalm above the ground beside them, under the climb of 1 yalm, and reachable.geojson has their tops as reached floor; the 3D view from (755,820) shows mound-6 as such a disc. As drawn they read as rocks or posts in the way. F004 asked for five of them before that rule. Right: take out these six circles, floor stays. 176/4 has the same mounds and falls under the same rule. Also in: M-14, L-11, F-6."}]
-d['changes']=[
-{"id":"F002","status":"fixed","why":"both tunnels have no stair lines any more, so the extra line of compose is gone too; the rock steps are ledges now"},
-{"id":"F006","status":"withdrawn","why":"the decorator is right: stops.geojson has unseen walls along both edges of the walkway at its own height that stop people both ways, and no drop there, so nobody can jump down and E-09 asks for no arrow"}]
-c=d['coverage']
-c['H-7']="central caves open on all sides; the green hollow at the east wall is dry and deep, so a pit and no pond: see the finding"
-c['J-12']="walkway with a ledge on both sides and dashes under the bridge; no arrow, as unseen walls stop people; the two green hollows are dry, see the finding"
-c['C-5']="plank chamber; the line at the 1.5 yalm stage goes by the newer W-05, see the finding"
-c['C-6']="plank steps open and readable; ledge-43 stays, the rock behind it is out of reach"
-c['F-6']="cave corner clean; mound-6 is a low mound people can walk over, see the finding"
+{"role":"cartographer","cell":"C-6/c3","box":[391,691,446,780],"ids":["floor-1","ledge-43","wall-15"],"severity":"low","category":"missing",
+ "title":"The water beside the planks is drawn as floor",
+ "text":"The brief's table 'Hollows with water' lists (397,775), deep water, about 24 by 12 px, and W-12 asks that each hollow of that table is a pond. The map has plain floor there. You asked the editor how far the water goes, and that question stays open: the water mark ends at y 768, where the data is cut, and the ground north of it has no mark and is measured at -27.7, against -28.5 to -28.0 for the water. My reading, which is no proof: it is one pond, as the texture shows the same dark gravel on both sides of y 768 without a break, the same gravel as in the seven other places where the data has water. Nobody gets onto this ground, so a pond closes no way. Right, unless the editor says otherwise: take the floor out of the whole low ground between ledge-43 and the rock wall wall-15, keep both lines as its edge, draw no line at y 768, and tell the decorator to fill it with rm-f-pond. The planks and the steps stay as they are. Also in: C-5."},
+{"role":"cartographer","cell":"H-7/c4","box":[1034,938,1046,960],"ids":["floor-1","wall-41"],"severity":"low","category":"correctness",
+ "title":"The pond runs up to 2 px past its shore",
+ "text":"Between (1032,938) and (1043,959) the floor's edge goes by (1036,945) and (1036,947), but the shore wall-41 by (1038,947). The decorator filled the strip between, so at high zoom a sliver of green shows on the floor side of the line. Right: floor-1 follows the points of wall-41 there, (1032,938), (1038,947), (1043,959). The shore itself is right, as the remark gives it. The edge of the fill pond.central then has to follow the same points; tell the decorator in your handoff."}]
+d['changes']=[]
 json.dump(d,open(p,'w'),indent=1)
-json.load(open(p)); print(len(c))
+r=open('out/report.md').read()
+r=r[r.index('## Routes'):r.index('## Unsure')]
+r=r.replace('Game map beside the map: every way and rock of it is there. Its three green hollows are brown pits here; see below.','Game map beside the map: every way and rock of it is there, and its three green hollows are green here too. The five other ponds are not on it; they come from the floor data (W-12).')
+r=r.replace('door _4w5: K-12, L-12, L-13, M-14, N-14, O-14. Open.','door _4w5: K-12, L-12, L-13, M-14, N-14, O-14. The way leads through the new pond, from shore to shore; both shores are light lines, so it reads as open.')
+r=r.replace('only lead down here.','only lead down here. The new pond at its foot leaves dry floor beside the rock in the middle.')
+r=r.replace('H-6, door _4w0, H-5, G-4','H-6, door _4w0, H-5, G-5, G-4')
+r="""# Review r0 of the regeneration run, map 176/1, Sea Serpent Grotto
+
+All 82 cells are looked at. The new remark hollows-with-water is followed, and the four older remarks still hold. Eight ponds are drawn: the three of the remark and five more from the brief's table. I compared all but the two in J-12 with the texture, and they lie on its dark gravel. Two low findings are new, both for the cartographer; nothing else is open.
+
+"""+r+"""## Unsure
+
+- **Water in the plank chamber (C-6).** The data marks only a small strip as water and stops at a cut. I ask for one pond over the whole low ground, because the gravel is the same on both sides, but its northern part is measured a little higher and has no mark. An editor who knows the place should settle it, for map 176/3 as well.
+- **Small patches in M-13 to N-14.** Five or six patches of the same gravel have the water mark but are not in the brief's table of hollows. The largest is about 25 by 35 px. The cartographer asked the editor; I raise nothing until there is an answer.
+- **The five ponds beyond the remark.** They rest on the floor data and the rule of 2026-12-31. The game map shows plain ground there, and I know of nobody who saw that water in the game.
+- **Pond in M-10.** It is drawn up to the top of the drop, so the rock face between, about 10 px wide, shows as water. The red arrow's head therefore lies on the water. I find it readable.
+- **Plank deck edge, ledge-43.** Kept, as in the last run; map 176/3 should look the same.
+- **Drops listed by the tool.** 24 edges of 1.0 to 1.4 yalm beside walked floor have no line. The six along y 652 are the plank stage and are meant. Several others lie at the rims of the new ponds. I did not measure each one.
+- **Loose end listed by lint.** ledge-45 ends free, as the remark asks.
+"""
+open('out/report.md','w').write(r)
+print(len(d['coverage'])); print(r[:3500])
