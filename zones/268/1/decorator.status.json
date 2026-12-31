@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,12 +38,43 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4beac20a59a9c9809927a0e09e6f3f478a1b81d3",
+    "drawing.svg": "e9ac595a0d2a16db6f8a5e2935491c32fb067528",
+    "edges.geojson": "efe179effd61e96b7ee84ac56bbdcecd5490e4ce",
+    "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+    "frame.json": "8a02010f298cac74c6ea8492b1e09021962ee0ea",
+    "trim.json": "5922349ef4a379531f1fa465c780e8cae236e09e",
+    "walkable.geojson": "70dd01472f5d2a51c904d3d23849546f1d0d82c1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4beac20a59a9c9809927a0e09e6f3f478a1b81d3",
+    "drawing.svg": "3781039905c5a74517651cbc9e602c78d91fef62",
+    "edges.geojson": "efe179effd61e96b7ee84ac56bbdcecd5490e4ce",
+    "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+    "frame.json": "8a02010f298cac74c6ea8492b1e09021962ee0ea",
+    "trim.json": "5922349ef4a379531f1fa465c780e8cae236e09e",
+    "walkable.geojson": "70dd01472f5d2a51c904d3d23849546f1d0d82c1"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "exit-names-twice",
-   "text": "The game map prints Ceizak Battlegrounds and Foret de Hennetiel once each, with two arrows each. Here every exit has its own name, as both pairs lie over 160 px apart (E-05). The two south exits are close to that limit: about 171 px between the ends of the drawn ways, 220 px between the zone lines.",
    "applies_to": {
     "box": [
      580,
@@ -52,6 +83,8 @@
      1592
     ]
    },
+   "id": "exit-names-twice",
+   "text": "The game map prints Ceizak Battlegrounds and Foret de Hennetiel once each, with two arrows each. Here every exit has its own name, as both pairs lie over 160 px apart (E-05). The two south exits are close to that limit: about 171 px between the ends of the drawn ways, 220 px between the zone lines.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +93,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cirdas-name",
-   "text": "The game map draws the way to Cirdas Caverns but prints no name or arrow there. The name comes from exits.json.",
    "applies_to": {
     "box": [
      196,
@@ -70,12 +101,32 @@
      660
     ]
    },
+   "id": "cirdas-name",
+   "text": "The game map draws the way to Cirdas Caverns but prints no name or arrow there. The name comes from exits.json.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "climb-arrows",
+   "applies_to": {
+    "box": [
+     832,
+     1124,
+     944,
+     1252
+    ]
+   },
+   "text": "The two red two-way arrows climb.west (852, 1156) and climb.east (915, 1219) are meant: the remark climbs-two-way-arrows asks for them, size 0.5, and E-09 has them at a climb. This takes the place of the settled finding F001, which had such arrows taken out under an older rule. ledge-tc9130 and ledge-1 are unchanged in the drawing; the light border of the arrow fades the line where it crosses, as E-09 says. The game map draws neither ledge nor arrow.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -111,6 +162,24 @@
    "outputs": {
     "decor.svg": "dfa1b7e4086ea4b67e208161d143418bc37cfcb1",
     "labels.json": "d5864d98ce9c74920287600d331819a813d036e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4beac20a59a9c9809927a0e09e6f3f478a1b81d3",
+    "drawing.svg": "e9ac595a0d2a16db6f8a5e2935491c32fb067528",
+    "edges.geojson": "efe179effd61e96b7ee84ac56bbdcecd5490e4ce",
+    "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+    "frame.json": "8a02010f298cac74c6ea8492b1e09021962ee0ea",
+    "trim.json": "5922349ef4a379531f1fa465c780e8cae236e09e",
+    "walkable.geojson": "70dd01472f5d2a51c904d3d23849546f1d0d82c1"
+   },
+   "outputs": {
+    "decor.svg": "be2df0037aad1405081a33424c0ef334efb3d368",
+    "labels.json": "4cf6dddfe78bf6d9f8a531767efd00dc8b6612a7"
    }
   }
  ]
