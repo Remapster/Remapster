@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -154,7 +154,74 @@
     "cartographer:hut-door-shut",
     "reviewer:hut-door-shut"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2ff061c8d63d8a096f34da6bd4a454845cb9c037",
+      "drawing.svg": "956e1a35f452707bc2e925b82152ce4f65df786c",
+      "labels.json": "58b4dfddcefe97c77e57764afc79b45e1614b11e",
+      "map.svg": "799fbdcacfcd64d7f1aa90e84033176e64a792dd"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "D-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The river's bank lines are cut off square at its three ends"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "H-6/d2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Ragged pale scraps of the higher tone along the walls of the north camp"
+      },
+      {
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "F-9/d4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Two gaps beside the round hut look like ways round to its open west side"
+      },
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "F-7/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "Two rock spurs that nobody gets onto have floor inside"
+      },
+      {
+       "id": "F011",
+       "role": "cartographer",
+       "cell": "I-7/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The ramp's ledge stops under the hanging bridge"
+      }
+     ],
+     "remarks": {
+      "cartographer:blind-cave-under-fort-tunnel": "06c14384063d",
+      "cartographer:hut-door-shut": "d494339837eb",
+      "cartographer:ponds-at-the-rock": "a86db99594e6",
+      "cartographer:river-bank-at-land-bridge": "97845ffaaf78",
+      "reviewer:hut-door-shut": "1aba5c4bbfeb"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -193,6 +260,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #984; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
   }
  ]
 }
