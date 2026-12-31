@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.996; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "23af1880398cc5f43bc2d6e78ac1d5e75607190e",
+    "walkable.geojson": "d550527432af946f444dab0efefc4f466137f2c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-end",
+   "text": "The reached floor stops in the south along a stepped curve, from about (163,262) over (256,341) to (349,262) map units, among crystals and a broken lattice. The lattice is open and has gaps; what stops people there is in the walkable data only, so no traced wall line follows it. Laid floor of the same height goes on behind it to y 367 (a small tip to y 375), and the side walls go on with it: this is ground nobody reaches, only cut off and not raised (F-03). Smooth the steps of the curve: they come from the grid of the floor data.",
+   "applies_to": {
+    "box": [
+     163,
+     255,
+     349,
+     376
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-open-edge",
+   "text": "At y 367 the floor ends without a wall. No exit or passage lies there, so E-01 asks for a closing line at the end of the floor. The hall one sees beyond it (meshes em00 to em26) is see-through scenery, and the pictures leave it out. The short lines the trace has at the tip are the edge of a floor pattern, no walls.",
+   "applies_to": {
+    "box": [
+     163,
+     364,
+     349,
+     402
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "Six free-standing round pillars, centres about (224,202), (288,202), (224,280), (288,280), (224,330), (288,330) map units, each about 11 by 8 map units. They reach the ceiling, so the cut opens them: the texture shows floor inside and two dark slivers at the sides. The traced outlines are right. Two more stand against the north wall at x 224 and 288, and one post on each side wall at y 305.",
+   "applies_to": {
+    "box": [
+     218,
+     198,
+     294,
+     335
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "doors",
+   "text": "Three closed doors: north at (256,115), west at (130,241), east at (382,241) map units. The data has no exit at any of them, so the rim stays closed there (T-06). The dark bars just behind them, with lines of their own in the trace, are the backs of the door frames and not part of the arena.",
+   "applies_to": {
+    "box": [
+     128,
+     102,
+     384,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crystals",
+   "text": "The small grey-green blocks in the south half are upright or leaning crystals up to about 3 yalms high; the strings of small flecks are the lattice seen from above. Neither is wall or a change of floor height. The white bands on the floor are a flat pattern.",
+   "applies_to": {
+    "box": [
+     165,
+     248,
+     349,
+     402
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-above",
+   "text": "The cut takes away the ceiling, the upper walls with their ledge at 516 yalms, the arches and beams between the pillars, and the high parts of the lattice. All of it is over the arena's floor or walls and nobody reaches it. There is no game map to compare with.",
+   "applies_to": {
+    "box": [
+     128,
+     102,
+     384,
+     376
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "23af1880398cc5f43bc2d6e78ac1d5e75607190e",
+    "walkable.geojson": "d550527432af946f444dab0efefc4f466137f2c0"
+   },
+   "outputs": {
+    "trim.json": "58c7756c6b5f7a9bd93e229d887a9451629fd816"
+   }
+  }
+ ]
+}
