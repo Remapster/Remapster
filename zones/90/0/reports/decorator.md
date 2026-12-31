@@ -1,21 +1,20 @@
 # Pashhow Marshlands [S], 90/0, round r0: decorator
 
-There were no remarks and no findings. The map is an alternate of 109/0, so only the listed changes and the exits were touched.
+One remark and two findings, all done. One more fault was found and put right.
 
 ## Changed
-- Outpost (K-6): the fill of the old guard house and the label Outpost with its leader are gone. The new broad tower has a paper fill and an outline.
-- Four gates drawn as landmarks, open at their doors: K-4, F-11, I-11, L-11.
-- North area (H-4, H-5): its road is drawn from the texture, and two boulders mark door _2i4.
-- F-5: the new hut on the way to Hoaxmarsh is drawn.
-- Exits: the arrows start at the ends of the drawn roads. The two Grauberg [S] names stand side by side; Rolanberry Fields [S] starts where the game map prints it; Beadeaux [S] is clear of the grid line.
-- The ponds, the older roads and the five marsh names are as in the original.
+- road-in-bay-f11 and F001: the short road in the bay at F-11 is drawn, 8 px wide with rounded ends, as a piece of its own.
+- F002: the boulders at H-5 now stand in the gap between the two ends of the bank, the larger one at 998,657.5.
+- The maw at K-8: the name Pashhow Marshlands [S] is taken out. It came over from the original and named this zone itself. The right name, Pashhow Marshlands, keeps its place and now has the leader.
+- All else is as it was: ponds, older roads, gates, hut, tower, marsh names and exits.
 
 ## Unsure
-- Outpost: the name is taken out because the house is gone and this game map does not print it. An editor may want it for the new tower.
-- Boulders: I did not see them in the views; the mark rests on the cartographer's handoff.
-- Gates and hut are not on the game map. They are drawn because they are new here and help people find the way.
-- Whether people can enter the hut was not checked.
+- Maw: the regeneration brought the wrong name in, so the next one may bring it again. The dot of the leader is 5.6 px from the wall, as on the original.
+- Boulders: the marks are larger than the real rocks, which are about 2 px wide. When they open is not known.
+- Outpost: the name stays out, because the guard house is gone, nobody can enter the new tower and this game map does not print it. An editor may want it, as the campaign fort marker stands there.
+- Whether people can enter the hut at F-5 was not checked.
 
 ## Checks
-- `svgq.py labels`: all 9 labels clear.
+- `svgq.py labels`: all 10 labels clear.
+- `svgq.py leaders` names the dot of the maw's leader, see above.
 - `svgq.py decor-check` names the gates, the hut and the tower, because they lie on walls. That is meant.
