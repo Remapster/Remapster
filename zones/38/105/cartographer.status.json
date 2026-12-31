@@ -1,0 +1,289 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "82db4d1a20a3f24918d68196117cc2d6b9acfa2a",
+    "features.geojson": "ecc825ee2254f8f56ce095c0110d81331e02d03f",
+    "frame.json": "9f79aa7dadf09a1b1874ff06202cc5b21152d834",
+    "trim.json": "ead9fec23ce3a440ce59ee266550ea20919d0565",
+    "walkable.geojson": "b6979ee37729666b73b4e8320175a1df38fa21f9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "field-north-island",
+   "meant": true,
+   "text": "The north field is an island: empty air lies round it and the data has no way to the other fields. Its rim is closed on purpose, at the tongues too.",
+   "applies_to": {
+    "box": [
+     720,
+     540,
+     1192,
+     930
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "field-east-island",
+   "meant": true,
+   "text": "The east field is an island, its rim closed on purpose, at the tongues too. The brief's exit at (1405, 752) lies inside the field, is set by hand and is no way out through the rim, so no wall is opened for it.",
+   "applies_to": {
+    "box": [
+     1296,
+     638,
+     1678,
+     1020
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "field-west-island",
+   "meant": true,
+   "text": "The west field is an island, its rim closed on purpose, at the tongues too.",
+   "applies_to": {
+    "box": [
+     369,
+     932,
+     718,
+     1500
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "field-south-island",
+   "meant": true,
+   "text": "The south field is an island, its rim closed on purpose, at the tongues too.",
+   "applies_to": {
+    "box": [
+     906,
+     1118,
+     1390,
+     1506
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fields-joined",
+   "text": "How do people get from one field to the next? Nothing in the data says so, and nothing is drawn for it. If they are carried between the tongues, that needs a line or a marker.",
+   "applies_to": {
+    "box": [
+     369,
+     540,
+     1678,
+     1506
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "unseen-walls-rim",
+   "text": "Unseen walls run along the rims, up to 11 px (about 4.5 yalms) inside the drawn line. They have no line of their own: the drawn line is the edge people see, and a second one so close beside it would only confuse. Keep landmarks people walk up to a little inside.",
+   "applies_to": {
+    "box": [
+     369,
+     540,
+     1678,
+     1506
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "inner-traced-lines",
+   "text": "13 traced lines inside the fields are left out on purpose. They run in steps round the grass patches and bones, where the ground is flat or rises softly. The drops that svgq finish lists are bones, rocks, roots under 1 yalm and the arch bases.",
+   "applies_to": {
+    "box": [
+     399,
+     621,
+     1484,
+     1379
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "four-arches-landmark",
+   "text": "A ruined arch on a low square base, one on each field, near (812, 640), (1388, 736), (428, 1024) and (1104, 1216). Best landmarks of the map. The base is under 1 yalm high and has no line; plain floor runs on under it.",
+   "applies_to": {
+    "box": [
+     369,
+     540,
+     1678,
+     1506
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bones-west",
+   "text": "Giant rib cage and skull, up to 10 yalms high. People walk between and under the ribs. Plain floor here, no walls.",
+   "applies_to": {
+    "box": [
+     545,
+     1230,
+     625,
+     1380
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bones-south",
+   "text": "Giant rib cage, as on the west field. Plain floor here, no walls.",
+   "applies_to": {
+    "box": [
+     1160,
+     1318,
+     1228,
+     1420
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bones-east",
+   "text": "Giant bones, as on the west field, lying east to west. Plain floor here, no walls.",
+   "applies_to": {
+    "box": [
+     1378,
+     780,
+     1488,
+     824
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rocks",
+   "text": "Lone rocks people walk round, at (1015, 1289), (1209, 1312), (442, 1130), (520, 1237), (534, 1241) and (939, 677). They are about 3 to 14 px wide and have no wall line; the largest, at (1015, 1289), about 4 yalms high, would suit a small rock stencil.",
+   "applies_to": {
+    "box": [
+     430,
+     670,
+     1220,
+     1320
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "grass-mounds",
+   "text": "Two soft grass mounds, about 2 yalms high, on the west field (middle about (470, 1160)) and the north field (about (955, 690)). People walk over them; they are too low for an arch line (H-03). Grass and the green trees stand here.",
+   "applies_to": {
+    "box": [
+     400,
+     625,
+     1005,
+     1240
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "82db4d1a20a3f24918d68196117cc2d6b9acfa2a",
+    "features.geojson": "ecc825ee2254f8f56ce095c0110d81331e02d03f",
+    "frame.json": "9f79aa7dadf09a1b1874ff06202cc5b21152d834",
+    "trim.json": "ead9fec23ce3a440ce59ee266550ea20919d0565",
+    "walkable.geojson": "b6979ee37729666b73b4e8320175a1df38fa21f9"
+   },
+   "outputs": {
+    "drawing.svg": "b54f9608f30ef74845f4d6ae000ee598b9121ae1"
+   }
+  }
+ ]
+}
