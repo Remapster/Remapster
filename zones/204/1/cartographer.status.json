@@ -24,12 +24,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "81437df214d84b09fee1d73b651d7cf01509d070",
+    "edges.geojson": "cc41d747f100042a3a574585ac838d9c87663404",
+    "features.geojson": "2b33b7cd0d0262a8428fd052d2ca4235d93d6e1b",
+    "frame.json": "7f5506260aaddb5c6c0cef74d58ffde405d5992c",
+    "trim.json": "83041c9a7d0a06af29fad81d7c88f352480e631f",
+    "walkable.geojson": "b902d151e9ea91931a649a485368e44363de9ad0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "basins-seven",
-   "text": "Closed outlines without floor at the corners of the halls: sunken basins about 4 yalms under the floor, with a grate behind them, which nobody reaches. The game map fills seven of them green, as water. The outline is there and no floor lies in it, so the water can fill it whole. The seven: at (917-948, 917-948), (1036-1067, 917-948), (917-948, 1036-1067), (1036-1067, 1036-1067), (725-756, 1228-1259), (908-939, 1228-1259), (725-756, 1301-1332).",
    "applies_to": {
     "box": [
      725,
@@ -38,6 +54,8 @@
      1332
     ]
    },
+   "id": "basins-seven",
+   "text": "Closed outlines without floor at the corners of the halls: sunken basins about 4 yalms under the floor, with a grate behind them, which nobody reaches. The game map fills seven of them green, as water. The outline is there and no floor lies in it, so the water can fill it whole. The seven: at (917-948, 917-948), (1036-1067, 917-948), (917-948, 1036-1067), (1036-1067, 1036-1067), (725-756, 1228-1259), (908-939, 1228-1259), (725-756, 1301-1332).",
    "for": [
     "decorator",
     "reviewer"
@@ -47,8 +65,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "basin-eighth",
-   "text": "The eighth basin is in the data, the same as the other seven, but not on the game map. Drawn like them on purpose; give it the same water. If it is not wanted, its outline and the hall's round it must go together.",
    "applies_to": {
     "box": [
      780,
@@ -57,6 +73,8 @@
      875
     ]
    },
+   "id": "basin-eighth",
+   "text": "The eighth basin is in the data, the same as the other seven, but not on the game map. Drawn like them on purpose; give it the same water. If it is not wanted, its outline and the hall's round it must go together.",
    "for": [
     "decorator",
     "reviewer"
@@ -66,8 +84,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "basin-tails",
-   "text": "The last 8 px of each basin, a flared end behind the grate, are left out on purpose, as on the game map.",
    "applies_to": {
     "box": [
      725,
@@ -76,6 +92,8 @@
      1332
     ]
    },
+   "id": "basin-tails",
+   "text": "The last 8 px of each basin, a flared end behind the grate, are left out on purpose, as on the game map.",
    "for": [
     "reviewer"
    ],
@@ -84,8 +102,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "fountain",
-   "text": "The fountain stands in the middle of the great hall at (992, 992), a ring of about 18 px radius with four points; the floor runs on under it. Without the landmark the hall looks empty. The game map draws its ring green, with a wider thin ring round it.",
    "applies_to": {
     "box": [
      972,
@@ -94,6 +110,8 @@
      1012
     ]
    },
+   "id": "fountain",
+   "text": "The fountain stands in the middle of the great hall at (992, 992), a ring of about 18 px radius with four points; the floor runs on under it. Without the landmark the hall looks empty. The game map draws its ring green, with a wider thin ring round it.",
    "for": [
     "decorator",
     "reviewer"
@@ -103,8 +121,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "stair-room-north",
-   "text": "The two lines in the round room are the sides of a stair block. The way up starts open in the west at x 1336 (floor 24) and reaches the door at x 1374 (floor 28.5). Stairs climb from x 1336 to 1358, between y 826 and 838. The short lines at x 1374 are the sides of the 4 yalm door; lint calls them stubs.",
    "applies_to": {
     "box": [
      1334,
@@ -113,6 +129,8 @@
      840
     ]
    },
+   "id": "stair-room-north",
+   "text": "The two lines in the round room are the sides of a stair block. The way up starts open in the west at x 1336 (floor 24) and reaches the door at x 1374 (floor 28.5). Stairs climb from x 1336 to 1358, between y 826 and 838. The short lines at x 1374 are the sides of the 4 yalm door; lint calls them stubs.",
    "for": [
     "decorator",
     "reviewer"
@@ -122,8 +140,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "stair-room-south",
-   "text": "The same stair block and door as in the northern stair room: stairs from x 1336 to 1358, between y 1146 and 1158.",
    "applies_to": {
     "box": [
      1334,
@@ -132,6 +148,8 @@
      1160
     ]
    },
+   "id": "stair-room-south",
+   "text": "The same stair block and door as in the northern stair room: stairs from x 1336 to 1358, between y 1146 and 1158.",
    "for": [
     "decorator",
     "reviewer"
@@ -141,8 +159,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "ramps",
-   "text": "Long sloping ways with treads in the floor texture, where the game map has thin lines at the ends: (1088-1127, 729-768), (1113-1152, 1024-1063), (1122-1172, 985-999), (1152-1216, 1241-1255), (832-871, 1280-1319), and past the exit (729-743, 1408-1467). Plain floor in the drawing. They are up to 2 px wider on each side in the data; drawn as wide as the corridors on purpose.",
    "applies_to": {
     "box": [
      832,
@@ -151,6 +167,8 @@
      1319
     ]
    },
+   "id": "ramps",
+   "text": "Long sloping ways with treads in the floor texture, where the game map has thin lines at the ends: (1088-1127, 729-768), (1113-1152, 1024-1063), (1122-1172, 985-999), (1152-1216, 1241-1255), (832-871, 1280-1319), and past the exit (729-743, 1408-1467). Plain floor in the drawing. They are up to 2 px wider on each side in the data; drawn as wide as the corridors on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -160,8 +178,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "ledges-left-out",
-   "text": "The brief's level 1 pieces are ledges on leaning walls, so there is no floor-L1. The drops that measure lists are these wall feet, the posts, the fountain and the basin tails.",
    "applies_to": {
     "box": [
      640,
@@ -170,6 +186,8 @@
      1570
     ]
    },
+   "id": "ledges-left-out",
+   "text": "The brief's level 1 pieces are ledges on leaning walls, so there is no floor-L1. The drops that measure lists are these wall feet, the posts, the fountain and the basin tails.",
    "for": [
     "reviewer"
    ],
@@ -178,8 +196,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "corridor-ribs",
-   "text": "The even teeth along corridors and round halls are left out (W-07). Halls are true circles of 28 px radius, corridors 14 px wide.",
    "applies_to": {
     "box": [
      640,
@@ -188,6 +204,8 @@
      1410
     ]
    },
+   "id": "corridor-ribs",
+   "text": "The even teeth along corridors and round halls are left out (W-07). Halls are true circles of 28 px radius, corridors 14 px wide.",
    "for": [
     "reviewer"
    ],
@@ -196,8 +214,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "west-end-open",
-   "text": "The game map closes the corridor's west end. The brief has a passage to 204/14 here, so it is drawn open and runs on.",
    "applies_to": {
     "box": [
      887,
@@ -206,6 +222,8 @@
      743
     ]
    },
+   "id": "west-end-open",
+   "text": "The game map closes the corridor's west end. The brief has a passage to 204/14 here, so it is drawn open and runs on.",
    "for": [
     "decorator",
     "reviewer"
@@ -215,8 +233,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "exit-corridors",
-   "text": "The corridors east of the stair rooms and of the middle notch are floor of this map up to the zone lines at x 1417, 1416 and 1448. The game map does not show them.",
    "applies_to": {
     "box": [
      1372,
@@ -225,6 +241,8 @@
      1210
     ]
    },
+   "id": "exit-corridors",
+   "text": "The corridors east of the stair rooms and of the middle notch are floor of this map up to the zone lines at x 1417, 1416 and 1448. The game map does not show them.",
    "for": [
     "decorator",
     "reviewer"
@@ -234,8 +252,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "south-end",
-   "text": "Floor from the zone line at y 1408 on is context, as far as the game map draws it (y 1467). The data runs on to y 1576; that part is left out on purpose.",
    "applies_to": {
     "box": [
      704,
@@ -244,6 +260,8 @@
      1576
     ]
    },
+   "id": "south-end",
+   "text": "Floor from the zone line at y 1408 on is context, as far as the game map draws it (y 1467). The data runs on to y 1576; that part is left out on purpose.",
    "for": [
     "reviewer"
    ],
@@ -252,8 +270,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "cells",
-   "text": "Twelve small rooms behind doors, each open at its door, 3.8 yalms wide. They have no room id in the data.",
    "applies_to": {
     "box": [
      711,
@@ -262,6 +278,8 @@
      1174
     ]
    },
+   "id": "cells",
+   "text": "Twelve small rooms behind doors, each open at its door, 3.8 yalms wide. They have no room id in the data.",
    "for": [
     "decorator",
     "reviewer"
@@ -269,6 +287,83 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     660,
+     1062,
+     684,
+     1100
+    ]
+   },
+   "id": "ledge-rubble-e8",
+   "text": "rubble-ledges: ledge-46 runs right across the corridor at y 1083, on purpose. Rubble rises slowly from the north and drops 1.5 yalms to the south; it was tried in the game, people get over it one way only. It needs a small red one-way arrow (E-09) pointing south, crossing at (672, 1083). Draw no stones.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     955,
+     850,
+     1000,
+     880
+    ]
+   },
+   "id": "ledge-rubble-h7",
+   "text": "rubble-ledges: ledge-47 runs right across the corridor at x 979, on purpose, and meets the corner of the south wall. High side in the west. It needs a small red one-way arrow (E-09) pointing east, crossing at (979, 864). Draw no stones.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1018,
+     722,
+     1064,
+     752
+    ]
+   },
+   "id": "ledge-rubble-h6",
+   "text": "rubble-ledges: ledge-48 runs right across the corridor at x 1043, on purpose, and meets the corner of the south wall. High side in the west. It needs a small red one-way arrow (E-09) pointing east, crossing at (1043, 736). Draw no stones.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1334,
+     824,
+     1376,
+     1160
+    ]
+   },
+   "id": "broken-stairs",
+   "text": "Question for the editor: can people get up the broken stairs in the two eastern stair rooms, at (1350, 832) and (1350, 1152)? A step is broken out there, with rubble in the gap. The next step up is about 1.5 yalms high in the south and middle, but only about 0.9 on the north side, which is within the climb. stops.geojson has it as a drop to the west with no way back. No ledge is drawn, as it would say that nobody gets from this map up to the exits to Cloister of Frost and Qu'Bia Arena behind them. If people can only come down, each needs a ledge at x 1350 from wall to wall and an arrow to the west.",
+   "for": [
+    "editor",
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -301,6 +396,22 @@
    },
    "outputs": {
     "drawing.svg": "9951b7eeb130850445f3bc7d9ab156051f656f1f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "81437df214d84b09fee1d73b651d7cf01509d070",
+    "edges.geojson": "cc41d747f100042a3a574585ac838d9c87663404",
+    "features.geojson": "2b33b7cd0d0262a8428fd052d2ca4235d93d6e1b",
+    "frame.json": "7f5506260aaddb5c6c0cef74d58ffde405d5992c",
+    "trim.json": "83041c9a7d0a06af29fad81d7c88f352480e631f",
+    "walkable.geojson": "b902d151e9ea91931a649a485368e44363de9ad0"
+   },
+   "outputs": {
+    "drawing.svg": "ed684d95ca6d4be004ea50095c64825f58fb4f31"
    }
   }
  ]
