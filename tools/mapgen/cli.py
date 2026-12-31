@@ -406,7 +406,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog='python -m tools.mapgen', description=__doc__.split('\n\n')[0])
     p.add_argument('stage', metavar='command', choices=STAGES + ['setup', 'debrief', 'regress', 'build-recast', 'texprobe', 'agent-in',
                                                 'agent-out',
-                                                'gallery', 'extract', 'drawsheet', 'picture', 'feedback', 'stale', 'workdir',
+                                                'extract', 'drawsheet', 'picture', 'feedback', 'stale', 'workdir',
                                                 'archive', 'doctor', 'config', 'stop', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'tone', 'filters', 'ui', 'edit',
                                                 'trim', 'zones', 'cut', 'move-names', 'new-terms', 'artifacts', 'compose-addon', 'build', 'patch', 'alternates', 'q'],
                    help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; edit: the map editor, see `edit -h`; compose-addon: see `compose-addon -h`; build, patch: an alternate\'s files, see `build -h`; alternates: see `alternates -h`; q: regeneration tickets, see `q -h`; trim: see `trim -h` (the '
@@ -487,18 +487,18 @@ def main(argv=None):
         from . import zonerun
         if zonerun.is_zone(a.maps[0] if a.stage != 'findings' else a.maps[1]):
             return zone_main(a, p)
-    if a.stage != 'gallery':                      # each map by its one name; what is no key (`add`, F012) stays
-        named = a.maps[:1] if a.stage in ('drawsheet', 'accept') else a.maps
-        a.maps = [zonefile.told(m, build=a.stage not in ('stop', 'workdir')) if zonefile.is_key(m) else m for m in named] + a.maps[len(named):]
-        if a.stage in ('run', 'wait', 'next', 'setup', 'fresh', 'review'):        # before anything is made for it
-            for m in a.maps:
-                why = zonefile.no_such(m) if zonefile.is_key(m) else None
-                if why:
-                    raise SystemExit(why)
-        from . import movenames
+    # each map by its one name; what is no key (`add`, F012) stays
+    named = a.maps[:1] if a.stage in ('drawsheet', 'accept') else a.maps
+    a.maps = [zonefile.told(m, build=a.stage not in ('stop', 'workdir')) if zonefile.is_key(m) else m for m in named] + a.maps[len(named):]
+    if a.stage in ('run', 'wait', 'next', 'setup', 'fresh', 'review'):        # before anything is made for it
         for m in a.maps:
-            if zonefile.is_key(m) and movenames.waits(Bundle(m)):
-                print(movenames.HINT.format(m), file=sys.stderr)
+            why = zonefile.no_such(m) if zonefile.is_key(m) else None
+            if why:
+                raise SystemExit(why)
+    from . import movenames
+    for m in a.maps:
+        if zonefile.is_key(m) and movenames.waits(Bundle(m)):
+            print(movenames.HINT.format(m), file=sys.stderr)
     if a.stage not in ('archive', 'doctor', 'fresh'):                # what an archiving that was stopped left of the run
         from . import archive
         for m in a.maps:
@@ -530,11 +530,6 @@ def main(argv=None):
         return 0
     if a.stage == 'build-recast':
         print(bake.build_recast(force=True))
-        return 0
-    if a.stage == 'gallery':
-        from . import gallery
-        for path in gallery.build():
-            print(path)
         return 0
     if a.stage == 'findings':
         return findings_main(a, p)

@@ -34,7 +34,6 @@ You draw the floorplan: walls and floors, nothing else. The goal is the game map
   - It knows no doors, gates, lifts, cutscenes or rooms, and a line past an exit means nothing. Look at each line yourself: nothing checks your work against it.
 - `gamemap.webp`: the game map. `xi` shows it lined up, as `gamemap`.
 - `rooms.geojson`: the floor of each room. `style/tokens.css`: the classes you may use.
-- `gallery/`: spots in other zones, each as texture, heights and drawn map side by side, with a caption in `gallery.json`. Look through it before you draw, for the style and how far to simplify. It is not a source for this map, and the style guide goes before it.
 - `findings.json`: every finding, with what was said on it. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
 - `changed.svg`, when there: shapes that somebody changed on master in the finished map, in px and with their ids. Your message says which are yours to take over into your drawing.
 - `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: the editors' feedback and what you see yourself rank above it.

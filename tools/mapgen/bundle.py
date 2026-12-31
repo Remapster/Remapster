@@ -40,7 +40,6 @@ Written by tools/mapgen (`python -m tools.mapgen workdir` prints this folder). N
   composed last (compose.py). Delete it whenever you like; `mapgen setup <map>` and `mapgen extract build <map>` rebuild
   it, and compose works the shading out again.
 - cache/<zone>/: what the maps of a zone share (`mapgen cut <zone>`): geometry.json, passages.json, the decoded zone.
-- cache/gallery/: the gallery's texture-map crops (`mapgen gallery`).
 - addon/: what the addon draws maps from (`mapgen compose-addon`, from map.svg alone).
 - targets/<target>/: the finished maps for another use, such as BG-Wiki (`mapgen compose --target <target>`).
 """

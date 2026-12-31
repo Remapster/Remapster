@@ -85,7 +85,7 @@ For a role, feedback ranks first, then the style guide, then the role guide. Fin
 | **game map** | the map the game itself shows | original, client map |
 | **alternate** | a map that shows the place of another map in another time or state, nearly the same: 82/0 of 104/0. Stored as its differences from that one, in `alternate.patch` | variant, copy |
 | **original** | only the map that an alternate is made from, with files of its own | - |
-| **hand-drawn map** | an earlier Remapster map, drawn by an editor. No role ever sees the one of its own map | art |
+| **hand-drawn map** | an earlier Remapster map, drawn by an editor. No role ever sees one | art |
 | **cut** | dividing a zone's geometry into its maps: `mg cut` | split |
 | **trim** | one of the surveyor's versions of a map, with the roofs over its floor cut away: "the street trim". A map has one or several, all in `trim.json` | layer, cutaway |
 | **layer** | one sheet of data of a map, generated or loaded: texturemap, heightmap, navmesh, the drawing. Inside the drawing file: a drawing layer, such as walls or labels | - |
