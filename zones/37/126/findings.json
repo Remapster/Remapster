@@ -1,0 +1,157 @@
+{
+ "format": "remapster-findings/2",
+ "map": "37/126",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:52Z",
+   "reviewed": {
+    "decor.svg": "2980d44d83833c709ba6c9d85692478cd9226d27",
+    "drawing.svg": "f97f98187e988a082e5d4ab6e5e475f7a64386e2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "dc47de037124e043607b62baae0531b519d16a23"
+   },
+   "coverage": {
+    "G-4": "north hall's north-west corner closed and joined; the ledge of the sunken middle stops at the corner ramp",
+    "H-4": "north wall and the north ledge with two columns are clean",
+    "I-4": "north-east corner closed, mirror of G-4; the ledge ends at the corner ramp",
+    "D-5": "corner hall's outer wall clean",
+    "E-5": "ledge-5 and the inner ledge leave the ramp open between them; one end tapers, the other is square",
+    "D-6": "outer wall and ledge-6 join",
+    "E-6": "inner ledge, two columns and the way south are right",
+    "F-5": "corner hall's corner and the corridor's north wall join",
+    "G-5": "ledge-1 stands on its drop, the sunken middle's ledge ends at the ramp",
+    "F-6": "archway open, 20 px; corridor walls straight",
+    "G-6": "ledge-1 and ledge-3 leave the ramp between them open",
+    "H-5": "south ledge of the sunken middle, 1 yalm, with its two columns; right",
+    "I-5": "ledge-2 stands on the 4 yalm drop, columns on the ledge as they stand in the hall",
+    "H-6": "the hall's south wall goes round the closed block, joined",
+    "I-6": "ledge-2 and ledge-4 leave the ramp open, mirror of G-6",
+    "J-5": "corner hall's west wall and ledge-7 join",
+    "K-5": "north wall clean; ledge-7 and the inner ledge leave the ramp open",
+    "J-6": "archway open, 20 px, corridor walls joined",
+    "K-6": "inner ledge, two columns and the way south are right, mirror of E-6",
+    "L-5": "outer wall of the north-east corner hall clean",
+    "L-6": "outer wall closed, shadow lies on the low side of ledge-8",
+    "D-7": "north-west corner of the side chamber, joined",
+    "E-7": "archway 20 px open; hall wall meets the side chamber's block",
+    "D-8": "side chamber's west end is closed: a false door, no floor behind",
+    "E-8": "way between the two blocks is open, 20 px, as in the height map",
+    "F-7": "side hall and central hall walls joined",
+    "G-7": "recess with a false door in the north wall is closed; two columns",
+    "F-8": "archway from the side hall 20 px open between posts",
+    "G-8": "two columns and the way south open",
+    "H-7": "straight north wall, two columns",
+    "I-7": "recess with a false door is closed; two columns",
+    "H-8": "two columns, south wall clean",
+    "I-8": "two columns, the way south open",
+    "J-7": "central hall's north-east corner and the side hall's wall joined",
+    "K-7": "archway 20 px open; walls meet the block",
+    "J-8": "archway between central and east side hall open, 20 px",
+    "K-8": "way between the two blocks open, mirror of E-8",
+    "L-7": "side chamber's north wall and corner closed",
+    "L-8": "side chamber's east end closed, no floor behind",
+    "D-9": "crossing's north wall straight, the shallow door niche left out",
+    "E-9": "archway open; corridor straight, its two false-door niches are left out",
+    "D-10": "crossing's west end closed at its false door",
+    "E-10": "ramp up between two ledges; the ledges start where the drop does",
+    "F-9": "hall and crossing walls joined",
+    "G-9": "archway from the central hall open; hall wall meets the block",
+    "F-10": "archway from the crossing open, 20 px",
+    "G-10": "way between the two blocks into the side chamber open",
+    "H-9": "north walls of the two side chambers, clear gap between them",
+    "I-9": "archway from the central hall open; walls meet the block",
+    "H-10": "the two side chambers' ends are closed and 14 px apart, as in the data",
+    "I-10": "way between the two blocks open, mirror of G-10",
+    "J-9": "hall and crossing walls joined",
+    "K-9": "archway open; corridor straight, shallow false-door niches left out",
+    "J-10": "archway into the crossing open, 20 px",
+    "K-10": "ramp up between two ledges, mirror of E-10",
+    "L-9": "crossing's north-east corner closed",
+    "L-10": "crossing's east end closed at its false door",
+    "E-11": "south room, 6 yalm up, open to the ramp by a 20 px archway; same tone as the main floor, as the map has little height",
+    "F-11": "only the hall's corner, clean",
+    "E-12": "south room's end closed",
+    "F-12": "west tip of the shaft chamber, filled up to its line",
+    "G-11": "door _11l is a 20 px arch like the others, fine; but the pit line (wall-5) crosses floor that slopes on at both sides of the rails",
+    "G-12": "way and disc are floor, right; the pit fill covers the sloping floor round the shaft, see the finding",
+    "H-12": "tips of the two chambers, filled up to the line",
+    "I-11": "as G-11: the pit line crosses walkable floor beside the rails",
+    "I-12": "as G-12: way and arrival disc right, the pit fill covers sloping floor",
+    "J-11": "only the hall's corner, clean",
+    "J-12": "east tip of the chamber, filled up to its line",
+    "K-11": "south room open to the ramp by a 20 px archway, mirror of E-11",
+    "K-12": "south room's end closed"
+   },
+   "summary": "A clean, symmetrical map: walls join, every archway is open at its true 20 px, every ledge in the halls stands on a real drop and leaves its ramp open. The one real fault is at the two shafts, where the pit fill covers sloping floor that people walk onto from the corridor. No exits and no labels is right for this map."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-12/b1",
+   "box": [
+    824,
+    1459,
+    968,
+    1590
+   ],
+   "ids": [
+    "wall-5",
+    "wall-9"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The pits cover sloping floor beside the rails",
+   "text": "wall-5 closes the corridor at y 1460 on both sides of the rails, and all of the chamber behind it is pit. But the corridor's floor goes on there: at x 874 it falls smoothly from -0.1 yalm (y 1460) to -1.4 (y 1474), about 31 degrees, with no step. It turns outward into a shoulder on each side, about -0.1 to -1.8 yalm. The dark shaft begins only at its brink, where the height map falls from -1.8 to -11. reachable.geojson has these shoulders as reached on foot (level 1, boxes 842,1462 to 870,1506 and 922,1462 to 950,1503), stops.geojson has no unseen wall between them and the corridor, and mg view from 874,1445 at yaw 200 shows plain floor leading there. So the handoff shafts-as-pits is not right that these slopes carry no walked floor. Right looks like this: the corridor stays open at y 1460 on both sides of the rails, the six-sided outer wall stays as a plain wall, the shoulders are floor, and the pit's line runs along the brink. Read off the height map, the west brink of the west shaft is near (882,1473), (876,1477), (867,1483), (863,1488), (859,1494); the east side mirrors it at x 896. The rails, the way and the disc stay as they are. The slopes farther round, west, east and south, have the same heights, with their brink near x 850 at y 1514 in the west. The lamp arms at about (854,1498) and (938,1498) seem to cut them off from the shoulders: in mg view from 858,1476 the arm comes down to the brink. They are ground too and not shaft, so draw them as floor outside the pit, with data-unreached where you find no way past the arms. Also in: G-11, F-12, H-12, and the same for wall-9 in I-11, I-12, H-12, J-12, 256 px farther east. The dark shaft itself stays a pit.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "E-5/d3",
+   "box": [
+    684,
+    660,
+    732,
+    668
+   ],
+   "ids": [
+    "ledge-5",
+    "ledge-6",
+    "ledge-7",
+    "ledge-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Ledge ends at one ramp differ: a point and a square end",
+   "text": "In both corner halls each ramp lies between two ledges. The short ones, ledge-5 to ledge-8, narrow to a point at the ramp, while the ledges across from them, ledge-t07779 and ledge-tb8623, end at full width, as do all ledges of the north hall and the crossings. W-10 keeps ends at an opening wide, so the four short ones should end wide too. Also in: D-6, E-6, K-5, K-6, L-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
