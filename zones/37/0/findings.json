@@ -55,6 +55,37 @@
     "J-12": "only the corner of the shaft wall; clean"
    },
    "summary": "The halls, gateways, ledges and corridors are true to the data and easy to follow, and the gates checked in 3D are rightly shut. One fault: the rim round both shafts looks like a free way round the pit, though five supports stand across it in each."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T19:51Z",
+   "reviewed": {
+    "decor.svg": "ab2ccf21a39d4a3b5b89b8326f0d49e1c15be860",
+    "drawing.svg": "b5f950be69625c4f8b2507f4a155a8e6ba463955",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8ea12b4cb1a4bf986ab3a38e3a2a99327af63ca7"
+   },
+   "coverage": {
+    "F-9": "shut bay in the west wall, unchanged; clean",
+    "G-9": "gateway of door _110 still open 24 px after its wall was split; the doors check calls it narrow, but the box ends inside the pillars (R-06)",
+    "H-9": "slanted hall wall only, unchanged; clean",
+    "I-9": "south gateway still open 24 px, wall-1 and wall-18 meet the pillars; clean",
+    "J-9": "shut bay and corridor corner; clean",
+    "F-10": "corridor wall and shoulder of the shaft, unchanged in shape; clean",
+    "G-10": "rails, the way between them and the pit's top edge; the rim beside the rails stays open to the corridor; clean",
+    "I-10": "as G-10, in the east; clean",
+    "J-10": "corridor wall wall-18 and the shoulder of the shaft; clean",
+    "F-11": "supports wall-13 and wall-15 close the rim from wall to pit; the rim behind has paler lines; clean",
+    "G-11": "supports wall-14, wall-16 and wall-17 close the rim, the beams run on from three of them to the ring at the same width. Door _11q is a point on the platform, no door",
+    "I-11": "supports wall-23, wall-25 and wall-27 close the rim as in the west; clean",
+    "J-11": "supports wall-24 and wall-26 close the rim as in the west; clean",
+    "F-12": "foot of the shaft wall, paler as nobody gets there; clean",
+    "G-12": "south wall with the foot of support wall-17, paler; clean",
+    "I-12": "south wall with the foot of support wall-27, paler; clean",
+    "J-12": "corner of the shaft wall, paler; clean"
+   },
+   "summary": "The rim round both shafts is now closed by its five supports, and the pieces behind them have paler lines. The rest of the map is as it was: true to the data and easy to follow. Nothing is open."
   }
  ],
  "findings": [
@@ -78,7 +109,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The supports that close the rim round both shafts are not drawn",
@@ -131,6 +162,13 @@
       "wall-26",
       "wall-27"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "In both shafts all five supports stand across the rim from the outer wall to the pit edge, with no floor inside. The four pieces behind them have paler lines, and the two beside the rails stay open to the corridor. The narrow strip under the three beams, named in the handoff shaft-rim, is under 1 yalm wide by the cartographer's measure; drawing it closed is fine."
     }
    ]
   }
