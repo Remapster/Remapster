@@ -102,7 +102,7 @@ Data and tools:
 | `./mg move-names [--go]` | gives this computer's runs, caches and archives the map names of 2026-12-22 (below) |
 | `./mg new-terms [--go]` | gives a branch's `zones/` files and this computer's caches the terms of 2026-12-22 (below) |
 | `./mg view -h` | a perspective picture (below) |
-| `./mg drawsheet 246 NAME`, `./mg gallery`, `./mg texprobe 246` | a local side-by-side sheet; the gallery of SPEC 9.5; the texture probe of SPEC 7 |
+| `./mg drawsheet 246 NAME`, `./mg texprobe 246` | a local side-by-side sheet; the texture probe of SPEC 7 |
 | `./mg workdir` | print the work root |
 | `./xi crop 246 0 H-8 I-9 --zoom 2 --maps texture,gamemap-overlay` | pictures of any part (SPEC 26) |
 | `./xi crop ... --filter dark`, `--filter detail`, `--gamma 2` | the texture and game map in other tones, to see into dark water and banks, or ledges and paving; also on `./mg view` and `./mg extract view` (SPEC 26) |

@@ -660,7 +660,7 @@ class AgentInTests(Sandbox):
                 fh.write(b'x')
             self.assertEqual([p for p in sandbox.verify(self.folder, self.repo.root, pin=False) if 'art file' in p],
                              [f'scratch/{rel}: an art file in the sandbox'])
-            self.assertEqual(sandbox._bad_names([f'scratch/{rel}'], 900), [(f'scratch/{rel}', 'an art file')])
+            self.assertEqual(sandbox._bad_names([f'scratch/{rel}']), [(f'scratch/{rel}', 'an art file')])
             shutil.rmtree(self.path('scratch', rel.split('/')[0]))
 
     def test_no_role_is_given_a_hand_drawn_map(self):
@@ -1041,6 +1041,29 @@ class RefreshTests(Sandbox):
             json.dump({**doc, 'remarks': []}, fh)
         sandbox.build(self.b, self.repo.root, pin=False)
         self.assertIn('Remarks removed since your last round: cartographer:gate. They no longer hold', self.start())
+
+    def test_the_gallery_of_an_older_sandbox_goes(self):
+        """SPEC 9.5: a run begun before the gallery went loses it at its next refresh, and no copy of its crops stays."""
+        self.assertFalse(os.path.exists(self.path('gallery')))
+        os.chmod(self.folder, 0o755)
+        os.makedirs(self.path('gallery'))
+        with open(self.path('MANIFEST.txt'), encoding='utf-8') as fh:
+            man = fh.read()
+        for name in ('gallery.json', '230-plaza.webp', '230-plaza.texture.png'):
+            p = self.path('gallery', name)
+            with open(p, 'w') as fh:
+                fh.write(name)
+            blob = f'  blob {sandbox.git_blob(p)}' if name.endswith('.webp') else ''      # as mg placed them
+            man = f'{man.rstrip()}\n{sandbox.sha(p)}  {os.path.getsize(p)}  gallery/{name}{blob}\n'
+        os.chmod(self.path('MANIFEST.txt'), 0o644)
+        with open(self.path('MANIFEST.txt'), 'w', encoding='utf-8') as fh:
+            fh.write(man)
+        session.save_manifest(self.b, 'cartographer', 0, man)
+        sandbox.build(self.b, self.repo.root, pin=False)
+        self.assertEqual([n for d, _, files in os.walk(self.folder) if '.git' not in d.split(os.sep) for n in files
+                          if n.startswith(('gallery', '230-'))], [])
+        self.assertNotIn('gallery', self.start())
+        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
 
     def test_peoples_edits_win(self):
         with open(self.path('out', 'drawing.svg'), 'w') as fh:
@@ -1804,46 +1827,6 @@ class SurveyorTests(Sandbox):
         os.remove(os.path.join(folder, 'out', 'trim.json'))
         with self.assertRaises(SystemExit):
             sandbox.take_out(self.b, self.repo.root, role='surveyor')      # nothing in out/
-
-
-class GalleryTests(Sandbox):
-    """SPEC 9.5: agent-in copies the gallery but never a spot from the zone being drawn (the frame's zone 1)."""
-
-    def setUp(self):
-        super().setUp()
-        assets = os.path.join(self.repo.root, 'assets')        # the temp repo links the real assets/: unlink examples
-        os.unlink(assets)
-        os.makedirs(os.path.join(assets, 'examples'))
-        for part in os.listdir(os.path.join(TC.REPO, 'assets')):
-            if part != 'examples':
-                TC.link(os.path.join(TC.REPO, 'assets', part), os.path.join(assets, part))
-        g = os.path.join(assets, 'examples', 'gallery')
-        os.makedirs(g)
-        spots = [{'id': 'own', 'map': '1', 'at': [0, 0], 'size': 8, 'caption': 'x'},
-                 {'id': 'street', 'map': '230', 'at': [0, 0], 'size': 8, 'caption': 'y'}]
-        with open(os.path.join(g, 'gallery.json'), 'w') as fh:
-            json.dump({'spots': spots}, fh)
-        for n in ('1-own', '230-street'):
-            Image.new('RGB', (4, 4)).save(os.path.join(g, f'{n}.webp'))
-        self.folder = sandbox.build(self.b, self.repo.root, force=True, pin=False)
-
-    def test_other_zones_only(self):
-        man = sandbox.read_manifest(self.folder)
-        self.assertIn('gallery/230-street.webp', man)
-        self.assertTrue(man['gallery/230-street.webp']['blob'])               # pinned like the style files
-        self.assertIn('gallery/gallery.json', man)
-        self.assertNotIn('gallery/1-own.webp', man)
-        self.assertFalse(os.path.exists(self.path('gallery', '1-own.webp')))
-        with open(self.path('gallery', 'gallery.json'), encoding='utf-8') as fh:
-            self.assertEqual([s['id'] for s in json.load(fh)['spots']], ['street'])   # nor the left-out one's caption
-        self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
-
-    def test_target_zone_crop_fails_verify(self):
-        os.chmod(self.path('gallery'), 0o755)
-        shutil.copyfile(os.path.join(self.repo.root, 'assets', 'examples', 'gallery', '1-own.webp'),
-                        self.path('gallery', '1-own.webp'))
-        problems = sandbox.verify(self.folder, self.repo.root, pin=False)
-        self.assertTrue(any('zone being drawn' in p for p in problems), problems)
 
 
 class ProcessTests(Sandbox):

@@ -120,7 +120,7 @@ def _text(data):
 
 def _bad_name(rel):
     from .sandbox import _bad_names
-    return bool(_bad_names([rel], None, writable=True)) or DRAWN.search(rel) or len(rel) > NAME_MAX or \
+    return bool(_bad_names([rel], writable=True)) or DRAWN.search(rel) or len(rel) > NAME_MAX or \
         any(WINDOWS_BAD.search(p) or NEVER.search(p) or p.startswith('.') for p in rel.split('/'))
 
 

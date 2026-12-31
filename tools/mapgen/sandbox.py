@@ -35,9 +35,6 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
 - stops.geojson, in px, and stops.png, a picture of it over the floor (SPEC 53), for a map whose setup made it: where
   something unseen stops people and where they can drop. An input too: no check reads it;
 - reachable.geojson, in px, the part of the walkable floor that people reach (SPEC 54), when there. It colours the floor in stops.png;
-- gallery/: the wall-simplification examples of assets/examples/gallery (pinned like the style files) and their
-  texture-map triples from <work root>/cache/gallery, leaving out every spot from the zone being drawn, its caption in
-  gallery.json too (SPEC 9.5);
 - the cartographer: its previous drawing.svg, or the prepared file to start from (layout.prepared: the canvas, the
   styles and an empty group per room; nothing drawn), and walls.svg, the wall lines traced from each layer's trimmed
   geometry (extract/walls.svg, SPEC 30), when the replay has one;
@@ -144,7 +141,6 @@ WALK_KINDS = ('walkable', 'interior')       # of its features: not the floor nob
 STOPS = 'stops.geojson'                     # the unseen walls and the drops (SPEC 53)
 REACHABLE = 'reachable.geojson'             # the part of the floor that people reach (SPEC 54)
 ROOMS = 'rooms.geojson'                     # the rooms' floors from walkable.geojson, no street floor (SPEC 22.8)
-GALLERY = 'assets/examples/gallery'
 SHARED = 'texturemap.'                      # the placed files that the sandboxes of a run have as one file (`_share`)
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
 CHECK_PARAMS = ('art_style', 'client_style')
@@ -639,7 +635,7 @@ def build(bundle, repo='.', force=False, pin=True, role='cartographer', by=None)
     manifest, problems = seal(target, seeded)
     if not fresh:
         clear_torn(folder)
-        problems += _strays(folder, set(placed), bundle.frame().get('zone'), skip={*read_manifest(folder), *LEGACY})
+        problems += _strays(folder, set(placed), skip={*read_manifest(folder), *LEGACY})
     if problems:                                  # nothing touched, no run: the next agent-in finds the same changes
         _remove(target)
         refuse(problems)
@@ -891,9 +887,9 @@ def _share(src, bundle, folder, home, rel):
 
 def _kept(rel, pinned):
     """Whether an old copy of a placed file goes to previous/: the inputs, not the pinned documents, the wrappers,
-    START.md or MANIFEST.txt."""
+    START.md or MANIFEST.txt, nor the gallery that a sandbox from before 2026-12-31 has (SPEC 9.5)."""
     return not (pinned or rel.removesuffix('.cmd') in WRAPPERS or rel in (START, 'MANIFEST.txt', *WITHHELD)
-                or rel.startswith(f'{PREVIOUS}/'))
+                or rel.startswith((f'{PREVIOUS}/', 'gallery/')))
 
 
 def _copy_old(src, dst):
@@ -1198,7 +1194,7 @@ def _lock(folder, placed):
     """Placed files read-only (the wrappers runnable), the pinned folders too; the agent's folders writable."""
     for rel in placed:
         os.chmod(os.path.join(folder, rel), 0o555 if rel.removesuffix('.cmd') in WRAPPERS else 0o444)
-    for d in [os.path.join('guides', r) for r in MAKERS] + ['guides', 'style-guide/sheets', 'style-guide', 'skill', 'style/stencils', 'style', 'gallery']:
+    for d in [os.path.join('guides', r) for r in MAKERS] + ['guides', 'style-guide/sheets', 'style-guide', 'skill', 'style/stencils', 'style']:
         if os.path.isdir(os.path.join(folder, d)):
             os.chmod(os.path.join(folder, d), 0o555)
     for d in WRITABLE:
@@ -1526,8 +1522,8 @@ def _prepare(bundle, R, folder, css, placed):
 
 
 def _drawing_files(bundle, repo, R, folder, placed, link):
-    """The files of the roles in px beyond the common ones: stencils, gallery (the drawing roles), exits, brief,
-    features and the layer maps (and the water, for the decorator and the reviewer)."""
+    """The files of the roles in px beyond the common ones: stencils, exits, brief, features and the layer
+    maps (and the water, for the decorator and the reviewer)."""
     from . import brief
 
     def place(rel, text):
@@ -1557,18 +1553,6 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
         rel = f'style/{os.path.basename(src)}'
         shutil.copyfile(os.path.join(repo, src), os.path.join(folder, rel))
         placed[rel] = src
-    if R.draws:
-        os.makedirs(os.path.join(folder, 'gallery'))
-    for rel, src in gallery_files(bundle.frame()['zone'], repo) if R.draws else []:
-        if src == f'{GALLERY}/gallery.json':       # the captions; where each spot lies is for the script that cut it
-            with open(os.path.join(repo, src), encoding='utf-8') as fh:
-                doc = json.load(fh)
-            from . import gallery as G         # only the captions of the spots placed: none from the zone drawn
-            place(rel, json_text({'spots': [{k: v for k, v in s.items() if k not in ('at', 'size')}
-                                            for s in doc['spots'] if G.zone_of(s['map']) != bundle.frame()['zone']]}))
-            continue
-        shutil.copyfile(os.path.join(repo, src), os.path.join(folder, rel))
-        placed[rel] = src if src.startswith(GALLERY) else None
     place('exits.json', json_text(_px_exits(exits_doc(bundle, repo), bundle.frame(), repo)))
     brief.build(bundle, repo)                     # from the notes and trim as they are now
     link(brief.path(bundle), 'brief.md')
@@ -1637,24 +1621,6 @@ def _review_maps(bundle, folder, placed, repo='.'):
         placed.update({differs.MD: None, 'original.svg': None})
 
 
-def gallery_files(zone, repo='.'):
-    """[(rel in agent-in, repo path)]: gallery.json, each spot's pair and, when built, its texture triple; none from
-    `zone`."""
-    from . import gallery as G
-    textures = G.textures_dir(repo)
-    if not os.path.exists(os.path.join(repo, G.INDEX)):
-        return []
-    out = [('gallery/gallery.json', G.INDEX)]
-    for spot in G.load(repo)['spots']:
-        if G.zone_of(spot['map']) == zone:
-            continue
-        n = G.name_of(spot)
-        out.append((f'gallery/{n}.webp', f'{GALLERY}/{n}.webp'))
-        if os.path.exists(os.path.join(textures, f'{n}.texture.png')):
-            out.append((f'gallery/{n}.texture.png', os.path.join(textures, f'{n}.texture.png')))
-    return out
-
-
 def parse_manifest(text):
     out = {}
     for line in text.splitlines():
@@ -1671,8 +1637,7 @@ def read_manifest(folder):
 
 def pinned_source(R, rel):
     """The repository path a pinned sandbox file was copied from, or None for a placed file that is not a document."""
-    for prefix, src in (('skill/', R.skill), ('style/stencils/', STENCILS), ('gallery/', GALLERY),
-                        ('style-guide/', zonefile.GUIDE)):
+    for prefix, src in (('skill/', R.skill), ('style/stencils/', STENCILS), ('style-guide/', zonefile.GUIDE)):
         if rel.startswith(prefix):
             return f'{src}/{rel[len(prefix):]}'
     m = re.match(r'guides/(\w+)/(.+)$', rel)
@@ -1723,12 +1688,8 @@ def verify(folder, repo='.', pin=True, man=None, role=None):
                 if c != m['blob']:
                     problems.append(f'{rel}: not the committed version of {src} (commit it, then rerun agent-in)')
     grep = [rel for rel, m in man.items() if not m['blob'] and rel.endswith(TEXT)]
-    zone = None
-    if os.path.exists(os.path.join(folder, 'frame.json')):
-        with open(os.path.join(folder, 'frame.json'), encoding='utf-8') as fh:
-            zone = json.load(fh).get('zone')
-    problems += _strays(folder, {*man, 'MANIFEST.txt'}, zone)
-    problems += _git_strays(folder, zone)
+    problems += _strays(folder, {*man, 'MANIFEST.txt'})
+    problems += _git_strays(folder)
     for rel in sorted(grep):
         if rel.endswith('.feedback.json') or rel == FINDINGS:     # signed by anyone: the leak check skips the `by` fields (SPEC 21)
             from .notes import leaks
@@ -1743,9 +1704,9 @@ def verify(folder, repo='.', pin=True, man=None, role=None):
     return problems
 
 
-def _git_strays(folder, zone):
-    """L11 in the sandbox's repository (sandgit): an art file, the checks' floor or a gallery example of the zone
-    under .git/ or anywhere in its history (a deleted file stays there), and a .git that is not its own."""
+def _git_strays(folder):
+    """L11 in the sandbox's repository (sandgit): an art file or the checks' floor under .git/ or anywhere
+    in its history (a deleted file stays there), and a .git that is not its own."""
     why = SG.foreign(folder)
     if why:
         return [f'{SG.GIT}: {why}, not the sandbox\'s own repository']
@@ -1753,15 +1714,15 @@ def _git_strays(folder, zone):
         return []
     names = [os.path.relpath(os.path.join(d, n), folder).replace(os.sep, '/')
              for d, _, files in os.walk(os.path.join(folder, SG.GIT)) for n in files]
-    out = [f'{p[0]}: {p[1]}' for p in _bad_names(names, zone)]
-    out += [f'{rel} (in the {SG.GIT} history): {what}' for rel, what in _bad_names(SG.history_names(folder), zone,
+    out = [f'{p[0]}: {p[1]}' for p in _bad_names(names)]
+    out += [f'{rel} (in the {SG.GIT} history): {what}' for rel, what in _bad_names(SG.history_names(folder),
                                                                                    writable=True)]
     return out
 
 
-def _bad_names(rels, zone, writable=False):
+def _bad_names(rels, writable=False):
     """[(rel, why)] of the paths whose names L11 refuses anywhere: art, the checks' floor (but the agent's own
-    floor.geojson in its folders, or anywhere with `writable`), a gallery example of the zone."""
+    floor.geojson in its folders, or anywhere with `writable`)."""
     out = []
     for rel in rels:
         name = rel.rsplit('/', 1)[-1]
@@ -1769,16 +1730,12 @@ def _bad_names(rels, zone, writable=False):
             out.append((rel, 'an art file'))
         if name in WITHHELD and not (name == 'floor.geojson' and (writable or top_of(rel) in OWN)):
             out.append((rel, 'the checks\' reference floor'))
-        if rel.startswith('gallery/') and name != 'gallery.json' and zone is not None:
-            from . import gallery as GA
-            if GA.from_zone([name], zone):
-                out.append((rel, f'a gallery example from the zone being drawn ({zone})'))
     return out
 
 
-def _strays(folder, listed, zone, skip=()):
+def _strays(folder, listed, skip=()):
     """Problems with the files of a sandbox that agent-in did not place (`listed`), and with their names: art, the
-    checks' floor, a gallery example of the zone being drawn. `skip`: what the refresh at work removes."""
+    checks' floor. `skip`: what the refresh at work removes."""
     problems = []
     for d, dirs, files in os.walk(folder):
         dirs[:] = [x for x in dirs if x != '__pycache__'    # Python's bytecode of ximap.py, imported by a scratch script
@@ -1791,10 +1748,6 @@ def _strays(folder, listed, zone, skip=()):
                 problems.append(f'{rel}: an art file in the sandbox')
             if name in WITHHELD and not (name == 'floor.geojson' and top_of(rel) in OWN):
                 problems.append(f'{rel}: the floor is the checks\' reference only, never in a sandbox')
-            if rel.startswith('gallery/') and name != 'gallery.json':
-                from . import gallery as G
-                if zone is not None and G.from_zone([name], zone):
-                    problems.append(f'{rel}: a gallery example from the zone being drawn ({zone})')
             if rel not in listed and rel.split('/')[0] not in OWN:
                 problems.append(f'{rel}: not placed by agent-in')
     return problems

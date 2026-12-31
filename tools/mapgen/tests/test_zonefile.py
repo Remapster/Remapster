@@ -142,7 +142,7 @@ class Ignored(unittest.TestCase):
         self.assertEqual(set(paths) - self.ignored(paths), set())
 
     def test_nothing_committed_is_ignored(self):
-        got = subprocess.run(['git', 'ls-files', 'zones', 'assets/examples/gallery'], cwd=REPO, capture_output=True, text=True)
+        got = subprocess.run(['git', 'ls-files', 'zones'], cwd=REPO, capture_output=True, text=True)
         paths = got.stdout.split('\n')[:-1]
         self.assertGreater(len(paths), 200)
         self.assertEqual(self.ignored(paths), set())
