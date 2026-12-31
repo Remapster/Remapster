@@ -33,6 +33,19 @@
     "trim.json": "4f5ad2f9660d3fb243d7b80e6cb6dfcf28cdedf8",
     "walkable.geojson": "53a1ba2c6bd0ead586bd592a033a76d12912d0c6"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "26a87e050ec95cb3b43eeb0d918444e6ef1c8731",
+    "edges.geojson": "ed4856dc86a6a86b16dbd26417dd9e23909d06d0",
+    "features.geojson": "4554b5bebd6cfbd7f62da37ff476c26de0fb21fd",
+    "frame.json": "c1d4bee9b07d53d1231325b4ffa2d8d9557deb43",
+    "trim.json": "4f5ad2f9660d3fb243d7b80e6cb6dfcf28cdedf8",
+    "walkable.geojson": "53a1ba2c6bd0ead586bd592a033a76d12912d0c6"
+   }
   }
  ],
  "handoff": [
@@ -76,16 +89,15 @@
    "id": "shelf-no-arrow",
    "applies_to": {
     "box": [
-     1200,
-     1212,
-     1316,
-     1316
+     1220,
+     1140,
+     1346,
+     1306
     ]
    },
-   "text": "stops.geojson has short drops of 1.7 to 2 yalm in J-10, and stops.png shows a patch out of reach round (1254,1242). Both belong to a low, broken rock shelf along the walls: the tunnel runs on beside it, the game map draws plain floor, and the drawing has no ledge there. So I put no red arrow. The data finds no way back up onto the shelf; should a ledge be wanted there, an arrow could follow.",
+   "text": "The four ledges of the rock shelves (ledge-3 to ledge-6) have no red arrow. stops.geojson has one-way drops of 1.7 to 2 yalm at the south-east shelf (ledge-6), but the height map has a slope beside its open end: from (1249,1286) to (1285,1290) the ground climbs from -41 to -37.9 with no step over 1 yalm. By E-09 a ledge with a ramp back up beside it has none. No drop is listed at the other three.",
    "for": [
-    "reviewer",
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
