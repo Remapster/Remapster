@@ -1,4 +1,17 @@
-# Report: 26/2 Tavnazian Safehold, r1
+# Report: 26/2 Tavnazian Safehold, run of 2026-12-31, r0
+
+## This round
+- F005: the open shaft round Breakaway Bridge is now two brown pits (W-12), one on each side. The bridge, the ramp to 26/3 and the stairs to 26/1 stay light and open at the ring.
+- The end of the stairs to 26/1 is slanted now, up to 12 px further north, so that it fades and no line closes it.
+- N-02 (names at teleports and Elevators) asks nothing of the drawing.
+- The four changed floors past the exits (floor-18 to floor-21) are as they were on master.
+
+## Unsure of in this round
+- Pit or hole: the bridge and the planks have rope rails, but the 3D view shows none along the bare rock of the ramp to 26/3. If people can drop from there onto map 26/3, W-11 makes the shaft a hole. The question is in the handoff, for the editor.
+- A dark speck of about 2 px stays where the end of each way meets the ring. It comes from compose.
+- Beside the bridge the edge is up to about 1.5 px thicker than other walls, as the pit's line lies against the planks' line.
+
+# Earlier run (2026-12-24)
 
 ## Round r1
 - F003: opened the ring's wall at the arch and drew the start of the stairs up to 26/1. They turn north-east along the shaft's wall, not north-west as the finding says; the 3D view of the whole zone shows it.

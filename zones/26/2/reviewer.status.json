@@ -143,6 +143,128 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #862",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "fadbb8827be894ae8ce2d0ad7995aab6c4526c3e",
+      "drawing.svg": "b91c599e810cfd9fd518679234f7b324f40990ed",
+      "labels.json": "5de64d1c29ee350c1971c8f2750c4dd777e55e1f",
+      "map.svg": "c21aa6823f9e53af09f853c6e785d6d9e543d5b3"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "I-9/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Faint hook at the faded end of the way up to 26/1"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "I-9/a2",
+       "severity": "medium",
+       "category": "design",
+       "title": "The open shaft round Breakaway Bridge is bare paper, not a brown pit"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "fadbb8827be894ae8ce2d0ad7995aab6c4526c3e",
+      "drawing.svg": "48345e8c941610e47eb464dfed5258443dfab4c8",
+      "labels.json": "02c71a3c6d6537a465e3ed241a678ec84993ca6e",
+      "map.svg": "6fa21705fbf5e4fac281073c47aaa2094e620cb1"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "I-9/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Faint hook at the faded end of the way up to 26/1"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "I-9/b2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The ways to 26/3 and 26/1 end hard against the brown pit"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "H-9/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "The bridge's edges are uneven on the pit side"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "819969321253b985ccac3e9e33f3f069ef6731f4",
+      "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+      "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+     },
+     "cartographer": {
+      "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+      "features.geojson": "819969321253b985ccac3e9e33f3f069ef6731f4",
+      "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+      "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+      "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+     },
+     "decorator": {
+      "drawing.svg": "48345e8c941610e47eb464dfed5258443dfab4c8",
+      "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+      "features.geojson": "819969321253b985ccac3e9e33f3f069ef6731f4",
+      "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+      "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+      "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -175,6 +297,26 @@
    "by": "reviewer",
    "at": "2026-12-24",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #862; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "26/1",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -154,6 +154,64 @@
     "K-10": "unchanged, the south shop opens at its doors only; its inner gates, drops and islands are its two levels (shop-gates, shop-levels)"
    },
    "summary": "The stone pier beside the south ramp is drawn now, in its true place and joined to the ramp's edge. Nothing else changed, and I find no new fault."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T06:03Z",
+   "reviewed": {
+    "decor.svg": "6e8d3e5c282a4c61c93273d26cd68c7dfb5eae46",
+    "drawing.svg": "fe20fc31d764197d4652fe05d9f5a9b80a51f89b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "704dbf4d51a951cd41ba0638d2ff6d4010902ac3"
+   },
+   "coverage": {
+    "G-7": "the ring's outer rock wall, natural and unbroken; clean",
+    "H-7": "the ring's north side: outer wall joined, floor even, top of the shaft stairs open to the ring; clean",
+    "J-6": "north hall and the small room behind _0q8, open only at the door; the 1 yalm steps in the hall floor are too low for a line",
+    "I-7": "north street, both walls joined to ring and hall; clean",
+    "J-7": "ramp with its edge, dashed low way under the hall floor and rock at the foot read right; the free end of wall-tb4f46 at 1294,835 is the top of the ramp (ramp-ends)",
+    "K-6": "small room behind _0q9, open only at the door; clean",
+    "K-7": "northeast hall with two boulders, shop and its small room open at their doors; the islands reach names are the lower part inside the shop (shop-levels)",
+    "L-7": "east side of the shop and the small room behind _0qc, open at the door; clean",
+    "G-8": "ring west side, both walls sound; the shaft edge it shares with H-8 is in the finding on the pit",
+    "H-8": "stairs, treads and the dashed way at their foot are right; the open shaft inside the ring has the paper colour, W-12 asks for a brown pit: raised",
+    "G-9": "wall-22 shuts the southwest way, wall-23 and wall-24 pale, floor-4 from master is there and fades out",
+    "H-9": "ring south side and its outer wall; clean",
+    "I-8": "ring east side with the outer edge of the shaft stairs; clean",
+    "J-8": "low way and low room one shade darker, two boulders, east way beside it; clean",
+    "I-9": "south street, both walls joined to ring and hall; clean",
+    "J-9": "south ramp, dashed low way and the stone pier of F006 all there; the free end of wall-t49ade at 1294,1213 is the top of the ramp (ramp-ends)",
+    "K-8": "east way, outer wall in one line; clean",
+    "K-9": "southeast hall, two boulders, small room behind _0qd open at the door; clean",
+    "J-10": "south hall with the washing place, its small room and the west side of the shop; the low gates have no line on purpose (shop-gates)",
+    "K-10": "south shop, open at its doors; _0qh, _0qi and _0qj are waist-high gates inside the room and need no line (shop-gates)",
+    "K-11": "only the closed end of the small room behind _0qg; clean"
+   },
+   "summary": "Ways, doors, stairs, boulders and the shut southwest gate are as before and clear, and the changed floor-4 is there. One thing of this ticket is missing: the open shaft inside the ring has the paper colour and should be a brown pit (W-12). N-02 asks nothing here: the brief lists no way to another zone."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T06:05Z",
+   "reviewed": {
+    "decor.svg": "6e8d3e5c282a4c61c93273d26cd68c7dfb5eae46",
+    "drawing.svg": "4349a31ab06f933561e96a694a35deb151c7162e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3474948bb304f88e5d681bf52514be3f52ca5c54"
+   },
+   "coverage": {
+    "G-7": "the ring's outer rock wall, as before; clean",
+    "H-7": "ring north side and the open top of the shaft stairs, clear of the pit; clean",
+    "G-8": "ring west side; the pit's brown stops at the line, no strip of floor between; clean",
+    "H-8": "the shaft is a brown pit up to its closed line, the stairs, treads and dashed way at the foot are unchanged; F007 is fixed",
+    "I-7": "north street joined to the ring; clean",
+    "I-8": "ring east side and the outer edge of the stairs, as before; clean",
+    "G-9": "wall-22 shuts the southwest way, pale sides, floor-4 kept and fading; clean",
+    "H-9": "ring south side, the pit ends at its line at the south ledge; clean",
+    "I-9": "south street joined to the ring; clean"
+   },
+   "summary": "The open shaft inside the ring is a brown pit now, filled up to its line, and the stairs beside it read as a way down along a drop (W-12). Nothing else changed, and I find no new fault. N-02 asks nothing here: the brief lists no way to another zone."
   }
  ],
  "findings": [
@@ -512,6 +570,55 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-25 and wall-26 close the pier from (1317,1132) round x 1328 to (1318,1155), as in the view straight down, and the floor inside is gone. It is wider on the game map, but the shape follows the data (M-03). The second pier south of the arch is not on the game map and stays out, like those of the north hall. This is not the point of F002, which was about the floor colour of the short ways behind doors; only their boxes overlap, so F002 stays fixed."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "H-8/b2",
+   "box": [
+    954,
+    963,
+    1070,
+    1089
+   ],
+   "ids": [
+    "wall-t2f772",
+    "wall-2"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 4,
+   "raised": 0,
+   "title": "The open shaft inside the ring has no pit fill",
+   "text": "The space that wall-t2f772 and wall-2 enclose is the open shaft, but it has the plain paper colour, the same as the solid rock outside the ring, so nobody sees that the stairs run down beside a drop. This is the case the ticket names (W-12, railed shaft): a shaft over floor of a lower map is a brown pit where a rim, rail or unseen wall keeps people out. ./mg view 26 1 --at 1015,1020 --of zone --yaw 0 --pitch -90 --height 60 shows the shaft with dark rock and the walked bridge of a lower map in it. stops.geojson has unseen walls along the inner edge of the stairs, (997,967) to (1054,985) and (1067,1002) to (1055,1068), and one at the south ledge, (1010,1081) to (1041,1085); on the west side the ring has a rock face at (955,1020). It lists no drop into the shaft. Right: one closed rm-s-wall with data-pit=\"1\" along the line that is there now, from (998,967) by the points of wall-2 to (1056,1082) and back by those of wall-t2f772, in place of these two lines. The shape stays as it is; the stairs (floor-1), wall-te0eca and the dashed way at the foot stay too. No fill by hand and no red arrow. Also in: G-8, H-9.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The shaft is one closed rm-s-wall with data-pit=\"1\" now, wall-t2f772, through the same points as before; wall-2 is part of it and gone as a line of its own. compose fills it brown up to the line. In 3D the ring has a rock face on the west side, and stops.geojson has unseen walls at the stairs and the south ledge and no drop into the shaft. The stairs' floor, wall-te0eca and the dashed way at the foot are unchanged.",
+     "changed": [
+      "wall-t2f772",
+      "wall-2"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t2f772 is one closed line with data-pit through the same points, wall-2 is part of it, and compose fills it brown (164, 119, 66) with no strip of floor along the line. The stairs, wall-te0eca and the dashed way at the foot are as before, and no arrow was added."
     }
    ]
   }
