@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -413,7 +413,89 @@
     "decorator:watchtowers",
     "decorator:hollow-g9-drops"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "185b823ba2d7f8ef3ab98b64f222a75c1c4912b6",
+      "drawing.svg": "fb87f7761a2e7cacbce8a3a273d1b077894efe50",
+      "labels.json": "93e22079d4b85fd11779f93c9c2225db62b132d1",
+      "map.svg": "9580e8368e083a815129b9eb3ab5c1fb99512242"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F019",
+       "role": "decorator",
+       "cell": "H-7/a2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The land north of Zfech Rise is empty where the game map has bushes and the mountains"
+      },
+      {
+       "id": "F020",
+       "role": "compose",
+       "cell": "F-11/b4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The number 7 of a sign lies across a way and its two walls"
+      },
+      {
+       "id": "F021",
+       "role": "compose",
+       "cell": "I-6/a3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "A sign stands on the bend of its tunnel and opens away from it"
+      },
+      {
+       "id": "F022",
+       "role": "compose",
+       "cell": "D-9/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The back of a sign lies on the coast line"
+      },
+      {
+       "id": "F023",
+       "role": "data",
+       "cell": "D-9/a3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The sign of one tunnel says 3, the list of exits says maps 3 and 4"
+      },
+      {
+       "id": "F024",
+       "role": "cartographer",
+       "cell": "F-5/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The plans of the watchtowers show as dark corners behind the towers"
+      }
+     ],
+     "remarks": {
+      "cartographer:broad-ways": "a10f0f01b7c5",
+      "cartographer:hollow-g9": "be37d72e7818",
+      "cartographer:wood-edge-walls": "01daf817e148",
+      "decorator:hollow-g9-drops": "ed3e19cc6032",
+      "decorator:judenah-signal-tower": "672946c43378",
+      "decorator:leader-beside-wall": "2c7c14882c52",
+      "decorator:leader-hook": "4ed6d1a3f0fc",
+      "decorator:leader-in-tunnel": "45f1dd21df92",
+      "decorator:mamook-clearing-drop": "57c2e7a4ed7b",
+      "decorator:watchtowers": "62f1ab77806f",
+      "decorator:whitegate-exit": "f2ccea4e0c9b",
+      "decorator:woods-not-hills": "de07a0cc9d06"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -482,6 +564,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #263; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   }
  ]
 }

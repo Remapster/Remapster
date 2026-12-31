@@ -1,26 +1,44 @@
 # Review r0 of 51/0, Wajaom Woodlands
 
-All 112 cells were looked at. The remark decorator:mamook-clearing-drop is followed. There are no new findings. The four low ones (F015, F016, F017, F018) are unchanged and stay open.
+All 112 cells were looked at. F015 to F018 are fixed. Of the ten new remarks nine are followed and one, decorator:woods-not-hills, in part. There are six new findings:
 
-## The red arrow at the Mamook clearing
+| for | severity | what |
+|---|---|---|
+| decorator | medium | the land north of Zfech Rise is empty: bushes missing, mountains aside (H-7) |
+| compose | medium | the number 7 lies across a way (F-11) |
+| compose | medium | the sign of z1f8 stands on the bend of its tunnel (I-6) |
+| compose | low | the sign of z1fc touches the coast (D-9) |
+| data | low | the sign of z1fc says 3, the list of exits 3 and 4 (D-9) |
+| cartographer | low | the plans of the watchtowers show behind the towers (F-5, C-8, M-7) |
 
-- It stands across ledge-1 at (705, 1654), at 0.6 of the full size, and points north. Its tail lies on the clearing and its head in the hollow. Floor stays free on both sides, about 3 px at the narrowest place, beside the east wall.
-- The handoff mamook-drop now says what the test in the game showed. The cartographer's older handoff mamook-clearing still says nobody tried it.
-- The height map has a step of 1.9 yalms at the line, and the ground then slopes on down. The test speaks of a drop of about 3.5 yalms. Both are too high to climb.
+## What the ticket asked for
 
-## The open findings
+- **Bush in place of hills, signal tower:** no hill stencil is left. Judenah Signal Tower is tower-aht-urhgan.
+- **Map numbers:** only Aydeewa Subterrane has them, now at its signs. Nine stand clear of walls, landmarks and names; the 7 stands on a way, and the 2 of z1f8 on its own tunnel.
+- **Signs:** all ten tunnels have one, and the box at the bottom left names the zone.
+- **Banner:** the Empire of Aht Urhgan stands on empty paper in the north-east.
 
-The remark allows no other change in this correction, so F015, F016 and F017 (three leaders of exit names) were rightly left alone. The same goes for F018, the thin rim of floor behind the ponds. **An editor has to say when these four may be fixed.** All are blemishes and mislead nobody.
+## Routes
+
+- Bhaflau Thickets to Al Zahbi, by J-6, K-6, K-7, L-7, M-7: open, both ends fade under their arrows.
+- Al Zahbi to Aht Urhgan Whitegate, by L-7, K-7, L-8, M-7: open to the tower, whose name says why the way ends.
+- Bhaflau Thickets to Giwahb Watchtower, by K-7, J-7, I-7, H-6, G-6, F-5: open. The sign in I-6 hides its tunnel: raised.
+- Giwahb Watchtower to Ghuluf Watchtower and Halvung, by F-6, F-7, E-8, D-8, C-8: open; the tunnel lies beside the tower.
+- Halvung to Mamook (z1fs, z1fq), by E-8, E-9, D-9, D-10, D-11, D-12, E-12: open round the closed wood in E-11.
+- Mamook (z1fq) to the hollow in H-13, by E-12, F-11, F-12, G-12, G-11, H-12: open. The number 7 stands on the way in F-11: raised.
+- Mamook (z1fu) north, by E-14, E-13, F-13, F-12: one way over ledge-1, with its red arrow.
+- Hollow in H-13 to K-9, by H-12, H-11, H-10, I-10, J-9, K-9: open; the tunnels to signs 4, 2 and 6 read well.
+- K-9 to Bhaflau Thickets, by K-8, K-7: open, and a second way by J-8, I-8, I-7.
+- E-8 to K-9, by F-8, G-8, G-9, H-8, H-9, I-9: open; the way beside the hollow in G-9 stays free.
+- Sign 3 in F-10 to the way in G-8, by F-9, G-9: one way over two ledges, each with its red arrow.
+- Hazklah Islet, J-13: closed all round, no way on foot.
 
 ## What I am unsure of
 
-Except for the first, these points come from the last review. I did not test them again.
-
-- **"All drawn cells" changed**, says START.md. The drawing and the labels are the same files as those listed as last reviewed. I could not compare the old finished map with the new one, as `previous/` is empty. I saw nothing changed but the arrow.
-- **Can players push through the bushes?** Some walls stand on level ground, where the 3D shows a row of bushes. The game map closes that land too.
-- **Steps inside the ways.** Some hollows have steps of 1.9 yalms on part of their width, such as at (1158, 895) and (537, 1247). They have no line. One can walk round each.
+- **Signs and roles.** No role can move a sign, so the three findings for compose stay until an editor acts.
+- **Giwahb Watchtower** is nearly as wide as its hollow: its foot and its top touch the wall. Place and size come from decorator:watchtowers, so I raised nothing.
+- **The other clusters left out.** The decorator leaves out ten. I checked the three north of Zfech Rise against the game map, not each of the others.
 - **Hazklah Islet.** I do not know how players get there. If nobody can, its lines should have half their opacity (F-03).
-- **The eastern watchtower** covers its small inner floor and the door _1f0, as on the game map (F011).
-- **Zfech Rise.** Its mountains stand east of those on the game map, to leave room for the exit name.
-- **Bhaflau Thickets 52/1**, the example named in broad-ways, is not in my folder, so I could not compare the two.
-- **Drops without a line.** The tool lists 1630, as in the last review. The tallest are at the tunnels, seen through the ground.
+- **Not tested again:** whether people can push through bushes on level ground, and the steps of 1.9 yalms inside some hollows, such as at (1158, 895) and (537, 1247).
+- **Unseen walls.** The lines of stops.geojson were compared with the drawn walls by a script. Most lie within 6 px of one. The few further off are short or at the ponds and close no way that I could see.
+- **Drops without a line.** The tool lists 1626. The tallest are at the tunnels, seen through the ground. I did not go through the rest one by one.
