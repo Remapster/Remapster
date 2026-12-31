@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/5",
- "next_id": 6,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -86,6 +86,53 @@
     "H-11": "column wall-t71df8 stands clear beside the bay; outline and ledge as before; the upper columns wall-tdc3ed and wall-t1bbc3 are not drawn"
    },
    "summary": "The map reads like the game map, with true doorways, ledges and stairs. The one-way arrows, the filled platforms and the court columns are in and clear of the walls. Left are two low points: thick columns on the upper floor are not drawn as those in the courts are, and nobody has confirmed in the game that people can step off the ledges."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T09:31Z",
+   "reviewed": {
+    "decor.svg": "1e8e87fa279c71971748912af44d5a46b2d9c906",
+    "drawing.svg": "e39480accd64831eddd0430f71c28df64004fb49",
+    "labels.json": "c27ce7e4bfcf228231435d57849b4e5f0ac61594",
+    "map.svg": "3b7d6ff51aa6d501ef742fc1ad4c97b844a02353"
+   },
+   "coverage": {
+    "G-6": "west half of the north hall: columns at (936,790) and (936,810) drawn like the one in the court, no arrow, ledge without a gap",
+    "H-6": "columns at (984,790) and (984,810) in, no arrow left, the ledge joins the walls; the court beyond it has full lines, see the question on F-03",
+    "G-7": "corridor and doorways open, stairs-1 whole, walls join; half of the column at (960,896)",
+    "H-7": "column at (960,896) closed and free in the chamber, all doorways open",
+    "F-7": "corridor corner and the doorways of the north-west chamber open, walls join",
+    "E-8": "west chamber closed at its outer walls, open to the corridor south",
+    "F-8": "doorways at wall-17/18 and wall-21/22 open and of true width, corners join",
+    "I-7": "north-east dead-end chamber with its one doorway, stairs-5 inside the corridor, walls join",
+    "J-7": "corridor round the corner open, doorways at wall-108 and wall-111 of true width",
+    "I-8": "corridors and doorways open, stairs-7 in the west corridor, whose end is closed on purpose (west-stair)",
+    "J-8": "doorway _20c open into the hall, no arrow left at the ledge; the two pillar bases are thin decoration, their columns are under the 9 square yalms of W-08",
+    "G-8": "teleporter-nw is the stencil, upright, 20 px, centred at (896,1024); doorways and stairs-3 clear",
+    "H-8": "teleporter-ne is the stencil at (1024,1024), old square gone; north-south corridor open",
+    "G-9": "teleporter-sw and teleporter-west are the stencil at (896,1152) and (832,1088), old shapes gone; ways round open",
+    "H-9": "teleporter-se is the stencil at (1024,1152); doorways and stairs-4 clear",
+    "K-8": "teleporter-east is the stencil at (1349,1088), no arrow, court column and ledge clear of each other; the court has full lines, see the question on F-03",
+    "K-9": "south half of the court alike, column clear of the ledge; the name Aht Urhgan Whitegate is new by N-02, on empty land and clear of the wall",
+    "E-9": "south-west chamber closed outside, open to the corridor north",
+    "F-9": "doorways at wall-19/20 and wall-23/24 open, corridor corners join",
+    "F-10": "corridor turns into the pillar chamber through an open doorway, way south open",
+    "I-9": "south end of the west corridor closed on purpose, stairs-6 and doorways clear",
+    "J-9": "doorway _20d open; the leader to Aht Urhgan Whitegate crosses the hall wall once, about 24 px from the walls beside it, lighter than they are; two pillar bases as in J-8",
+    "I-10": "south-east dead-end chamber with its one doorway, walls join",
+    "J-10": "corridor corner and doorways at wall-110 and wall-114 open",
+    "G-10": "stairs-2 and the doorways of the corridor open, walls join",
+    "H-10": "chamber open to the south hall and east corridor; no column drawn at (960,1280), as no remark names one there",
+    "G-11": "columns at (936,1366) and (936,1386) in, no arrow left, ledge without a gap; court lines full, see the question on F-03",
+    "H-11": "columns at (984,1366) and (984,1386) in, clear of ledge and walls; court as in G-11"
+   },
+   "remarks": {
+    "cartographer:upper-floor-columns": "followed",
+    "decorator:no-drop-halls": "followed",
+    "decorator:platform-stencil": "followed"
+   },
+   "summary": "The map reads like the game map, with true doorways, stairs and ledges. The three changed remarks are followed: nine more thick columns, six teleporter stencils, no arrows at the hall ledges. Two low questions are left for the editors: whether the three window courts nobody can reach get paler lines, and which spot the portals to Aht Urhgan Whitegate stand on."
   }
  ],
  "findings": [
@@ -336,7 +383,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The thick columns on the upper floor are not drawn, those in the courts are",
@@ -367,6 +414,75 @@
       "wall-t2cdf7",
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All nine columns are drawn at the places of remark upper-floor-columns, as small closed built outlines of the size of those beside the balconies, without a hole mark and clear of all lines. The 3D view confirms the thick column at (960, 896) and a thinner one in the twin chamber at (960, 1280), so that one stays undrawn."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "data",
+   "cell": "H-6/a1",
+   "box": [
+    897,
+    709,
+    1023,
+    772
+   ],
+   "ids": [
+    "wall-9",
+    "wall-11",
+    "wall-12"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Do the three window courts nobody can reach get paler lines (F-03)?",
+   "text": "The low end of each great hall, beyond the ledge, is about 2000 square yalms that nobody reaches: the brief lists all three as out of reach, and remark no-drop-halls says that nobody can drop or climb there. With the arrows gone nothing on the map tells a player so, as the courts have walls at full strength. F-03 gives a part nobody can reach lines at half opacity, but only when the game map also leaves it without floor colour. Here the game map colours it like the rest of the hall, so one of the two signs holds and an editor decides. If yes: the walls round each court, in wall-9, wall-12 and wall-11, become pieces of their own with data-unreached, together with the two columns in each; the ledges ledge-119, ledge-120 and ledge-121 and the walls of the upper halls stay full. If no, the map is right as it is. Also in: G-6, G-11, H-11, J-8, J-9, K-8, K-9.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "data",
+   "cell": "K-9/a1",
+   "box": [
+    1312,
+    1055,
+    1360,
+    1135
+   ],
+   "ids": [
+    "teleport-name.whitegate"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Are the portals to Aht Urhgan Whitegate the platform the name points to?",
+   "text": "The leader of the name ends on the platform at (1349, 1088). The table of exits has two Runic Portals to that zone, at (1351, 1061) and (1351, 1129), 27 and 41 px from it. The four teleporters of the same table lie only 5 to 6 px from the middle of their platforms. So the two portals may be other spots than the platform, one on each side. The places are set by hand and not exact, and the data here shows nothing else that settles it. Somebody who knows the hall should say. If the platform is meant, the label is right as it is; if not, its leader ends at the right spot. Also in: J-9, K-8.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
