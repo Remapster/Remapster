@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -216,7 +216,32 @@
    "new_remarks": [
     "cartographer:hollows-with-water"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "f7e1f631ce8bddc1849f7577b0e730a722c61729",
+      "drawing.svg": "006a0b30f3c339e655f6f9527b313399bdf90f91",
+      "labels.json": "560ac2588363f1b288c2ae0cce9a3a98d4e7959c",
+      "map.svg": "2a520c80a1d40200e65c8450400ffbdb01613239"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "F-10/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "Qufim Island has no leader to its teleport"
+      }
+     ],
+     "remarks": {
+      "cartographer:hollows-with-water": "a3fe4fbba2f0"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -227,7 +252,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:hollows-with-water"
+    ],
+    "remarks": {
+     "cartographer:hollows-with-water": "a3fe4fbba2f0"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+      "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+      "walkable.geojson": "c5423ccee3f639dc042c8c614e1aa39719e86073"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "ad4a568a401ae3d0456e102b37fb4c283697feaf",
+      "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+      "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+      "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+      "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+      "walkable.geojson": "c5423ccee3f639dc042c8c614e1aa39719e86073"
+     },
+     "decorator": {
+      "drawing.svg": "006a0b30f3c339e655f6f9527b313399bdf90f91",
+      "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+      "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+      "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+      "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+      "walkable.geojson": "c5423ccee3f639dc042c8c614e1aa39719e86073"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -280,6 +338,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1410; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
