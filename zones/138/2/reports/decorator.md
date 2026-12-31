@@ -1,11 +1,14 @@
 # Report, decorator, 138/2, round r0
 
-There were no remarks and no findings. The decor began as a copy of the original's (161/2).
+There were no remarks for the decorator and no findings. The decor and the label stay as they were; only this report and the handoff are new.
 
-- **Castle wall, I-8:** closed the two gaps where the original's side ways pass through. Both ways are closed on this map, and the 3D view of the whole zone shows solid wall there. The brief's table does not list this change.
-- **Exit label:** "Castle Zvahl Keep [S]" now stands on one line. In two lines a grid line ran through it (N-05). The arrow is as it was.
-- **The three places in the brief's table:** nothing drawn; crates, a jar and a slim pillar are too small.
-- **Stairs:** left as in the original.
+- **Changes of the original (161/2):** what this map took over stays. `castle-wall-mid-n` and `castle-wall-mid-s` stay out: the castle wall here runs on over their place, as both side ways are closed (I-8). Seen from above in 3D, the wall is solid there.
+- **Raised middle way:** nothing of the decor lies across it, at x 987 or at x 1176 (raised-way-doors-open).
+- **The two places in the brief's table:** nothing drawn; a slim pillar, crates and a jar are too small.
+- **Stairs, red arrows and exit label:** looked at in the new preview, left as they are. The label and decor checks are clear.
 - The game map prints no place names, and the brief lists no water.
 
-Unsure of: whether the editors want the castle wall closed here, as it departs from the approved original.
+Unsure of:
+
+- Whether the editors want the castle wall closed here, as it departs from the approved original.
+- What exactly the original changed in its two middle pieces of the castle wall: this folder does not show it.

@@ -1,30 +1,18 @@
-# Decorator, map 158/2, r0
+# Decorator, map 158/2, r0 of the run for the regeneration ticket
 
-No remarks and no findings were open.
+No remarks and no findings were open for the decorator. The changes made on master stay. **The decor and the label are unchanged**: they fit the floorplan as it is now.
 
-- **Water**: none on this map.
-- **Stairs**: treads on the three flights, north-east (160 up to 172 yalm), south-west (160 down to 156) and south-east (160 up to 172). The height map and the 3D view show real steps, not ramps. The level floor in each chamber stays plain.
-- **Tower outline**: the game map's large pale scalloped line, drawn faint. It comes from the game map only; the data has nothing there.
-- **Label**: "Eleventh Floor", where the game map prints it. The game map names nothing else but the title, and the map has no exits.
-- **Left out**: the thin pillars in the hall, which the game map leaves out too, and the four ceiling rims, which belong to 158/3.
+- **South-east stairs**: the line across them at x 1216 is gone (remark south-east-stairs-open). The step lines on both sides of the gap still fit, and I put no line in its place.
+- **No dashes there** (E-03): the stairs do go on to 158/3, but both rims are solid lines on that stretch, so dashes along them would not show.
+- **North-east stairs**: the dashed arc along the inner rim, there from the start of this run, fits E-03: about 60 degrees on from the last step.
+- **South-west stairs**: the step lines end at the rim of the pit and at the wall. The way on to 158/1 is drawn by its floor and needs no dashes.
+- **Also on the map**: the faint tower outline and the name "Eleventh Floor", both where the game map has them. There is no water, and no exit to another zone.
+- **Drops**: the four in the data are the holes in the hall's ceiling, which belong to 158/3. Holes get no arrow.
+
+Checked: the preview of the whole map, the three stairs close up beside the texture, heights and game map, and the reports on decor, labels and leaders, which found nothing.
 
 ## Unsure of
 
+- Whether the editors want some sign at the south-east stairs that they go on. Without dashes only the end of the step lines shows it.
 - Whether the floor's name should be a label or belongs to the title.
-- Whether the tower outline should be centred on the hall. It now stands about 4 px off, as on the game map.
-
-# r1
-
-The floorplan's lines kept their place; its floor and walls are now natural ground, and the way at the south-west chamber reaches its ledge. No remarks and no findings were open for the decorator.
-
-- **Checked in the new preview**: every tread still ends at its walls, also where these are now uneven. The outline and the label are clear.
-- **Changed**: nothing in the decor or the labels.
-- **F002** (compose): with the walls now natural, the free end of ledge-1 tapers in the preview, with the lowest tread, stairs.ne-1, still there.
-
-# r2
-
-The floor and walls are built again (F005); their lines kept their place. The decor and the label are unchanged and clear in the new preview.
-
-- **F006** (step lines on smooth ramps): refused. The 3D view from low down, looking uphill, shows treads and upright faces on all three flights, and the height maps show level stretches with jumps of about 0.25 yalm between them. The answer names the views, so that they can be repeated.
-- **For the zone**: 158/6 is said to leave its turn plain. If that turn has the same steps, the lines are missing there. If the editors or the reviewer want no step lines in this zone, they can come out here.
-- **ledge-1**: its free end is square again now that it is a built wall (F002).
+- The two wells have different fills (pit in the south-west, hole in the south-east). That is the cartographer's open question to the editors.

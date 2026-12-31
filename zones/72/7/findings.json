@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/7",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -44,6 +44,31 @@
     "G-9": "bare paper, unchanged; the hall ends just above"
    },
    "summary": "The hall now shows its drop with a red arrow, the two columns beside the balcony, and its platforms without water. All three open findings are fixed; the corridor, the exit and the label are as before."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T09:27Z",
+   "reviewed": {
+    "decor.svg": "f4aabcbc427f26ad0b2cc65f3f4f5f314d7cf0c9",
+    "drawing.svg": "b37e8caf29c6621f87628c84bd00d54d8c649036",
+    "labels.json": "9f5bdfda7da146bd6421482264867fe2e70c5e46",
+    "map.svg": "36980a4443acbbe4c99978d48f78b053c8b9a286"
+   },
+   "coverage": {
+    "G-7": "bare paper, nothing to draw here",
+    "H-7": "the exit's name is clear of lines; its arrow starts where the way past the exit fades",
+    "G-8": "platform-terrace stands on the half-round balcony at (955, 1024), clear of ledge-t2edbc; both columns there, no arrow, ledge whole; the low court is out of reach but has full lines, a question for the editors",
+    "I-7": "the way past the exit fades out open-ended, the narrow doorway at wall-5 and wall-6 is open; rest of the name clear",
+    "H-8": "platform-south stands at (982, 1066), clear of the walls; doorway _205 open, stairs pale and between the walls, no arrow at the ledge",
+    "I-8": "corridor walls join at every corner, the doorways at wall-2/wall-3, wall-4 and wall-5/wall-6 are open",
+    "G-9": "bare paper; the hall's lowest corner ends just above it"
+   },
+   "remarks": {
+    "decorator:no-drop-low-hall": "followed",
+    "decorator:platform-stencil": "followed"
+   },
+   "summary": "The red arrow at the hall's ledge is gone and the ledge runs on without a gap; both teleporter platforms now carry their stencil at the asked places and size. Ways, doorways, stairs and the exit's name are clear. Nothing for a role to fix; two low questions go to the editors."
   }
  ],
  "findings": [
@@ -209,6 +234,65 @@
    "title": "The columns in the low court are missing",
    "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (954, 996), (954, 1052).",
    "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "role": "data",
+   "cell": "G-8/c3",
+   "box": [
+    900,
+    958,
+    966,
+    1090
+   ],
+   "ids": [
+    "wall-1",
+    "wall-ta28bf",
+    "wall-t61005"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Question to the editors: is the low court a part nobody can reach (F-03)?",
+   "text": "no-drop-low-hall settles that nobody gets down into the low court or up from it, and reachable.geojson and stops.geojson say the same. So F-03 may ask for paler lines there. But the game map gives the court the same floor colour as the hall, and where only one of the two signs holds, F-03 leaves it to an editor. As drawn, its walls have full strength, and the ledge with its shadow is all that sets it apart. If an editor wants it paler: the lines round the court only (wall-1, both columns, and the parts of wall-tfc815 and wall-t70d6d west of px 964, which would have to be split off); ledge-t2edbc keeps its full strength, as it bounds the hall people walk in. Until then nothing is to be changed.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "data",
+   "cell": "H-8/a1",
+   "box": [
+    970,
+    978,
+    990,
+    998
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The marker teleporter_c stands where there is no platform",
+   "text": "The hand-set marker teleporter_c, and with it the way 'Teleport to' 72/5, is at (980, 988). The texture has only a flat dark ornament near there and the height map flat floor. The hall's second platform with a disc is at (982, 1066), where platform-south is drawn, as platform-stencil asks. So the marker would show about 78 px north of the platform it seems to mean. The brief calls its place not exact. Right: the marker on the platform, if an editor agrees that it is the one meant. The drawing is right as it is.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

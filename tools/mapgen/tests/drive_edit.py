@@ -4,10 +4,10 @@ It opens maps of a throwaway checkout and does with the mouse and the keys what 
 undo, switch tabs, reload, save, compose. After each step it looks at the page's state, at what is drawn and at the files, and takes
 screenshots. It needs `chromium` (or $CHROMIUM) and nothing beside Python: a small client of the DevTools protocol is below.
 
-It changes zones/ of CHECKOUT, so give it one that nobody works in, with the maps 230/0, 104/0, 82/0, 151/1 and 245/0. With changes in zones/ it
+It changes zones/ of CHECKOUT, so give it one that nobody works in, with the maps 230/0, 104/0, 82/0, 151/1, 245/0, 61/0, 103/0 and 105/0. With changes in zones/ it
 refuses, unless `--reset` lets it put zones/ back to git and clear the drafts. It never touches the checkout that it is run from.
 
-The steps are in three parts that do not need each other: each begins with zones/ as in git and no drafts. `--part 2` runs one, so that
+The steps are in six parts that do not need each other: each begins with zones/ as in git and no drafts. `--part 2` runs one, so that
 they can run side by side, each in a checkout of its own; without it they run one after the other, and zones/ is put back in between.
 """
 import argparse
@@ -243,7 +243,7 @@ class Drive:
 
     def button(self, words):
         """Click the button with these words, or this tooltip."""
-        find = f"""(() => {{ const root = document.querySelector('dialog[open]') || document, w = {json.dumps(words)};
+        find = f"""(() => {{ const root = [...document.querySelectorAll('dialog[open]')].at(-1) || document, w = {json.dumps(words)};
             const e = [...root.querySelectorAll('button')].find(b => (b.querySelector('.name') || b).textContent.trim() === w || b.title.startsWith(w)); if (!e) return null;
             e.scrollIntoView({{block: 'nearest'}}); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }})()"""
         self.b.click(self.wait(find, f'a button "{words}"'))
@@ -258,7 +258,10 @@ class Drive:
 
     PARTS = (('move', 'edit', 'look', 'alignment', 'leader', 'add', 'remove', 'tabs', 'save', 'compose', 'behind', 'typed', 'typing_on', 'answers'),
              ('title', 'slowly', 'line', 'exits', 'back', 'under', 'numbers', 'many', 'snapping', 'several', 'arrow', 'fields', 'nameless'),
-             ('leaving', 'closed', 'older', 'stopped', 'asked', 'broken', 'sizes'))
+             ('leaving', 'closed', 'older', 'stopped', 'asked', 'broken', 'sizes'),
+             ('two_people', 'filtered', 'together', 'next_map', 'known'),
+             ('ten',),
+             ('signs', 'signs_saved', 'signs_of_two', 'signs_automatic', 'names', 'doors'))
 
     def run(self):
         b, js = self.b, self.js
@@ -272,7 +275,10 @@ class Drive:
         self.ok('the map opens from the start page', js('tab.state.labels.length') >= 21)
         self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
         self.shot('map')
-        for step in self.PARTS[self.part - 1]:
+        steps = self.PARTS[self.part - 1]
+        if not {'two_people', 'remarks'} & {*steps}:       # these are asked who it is
+            js("by = 'Akaden', localStorage.setItem('edit.by', by)")
+        for step in steps:
             getattr(self, step)()
         # the question of `behind` begins with a 409, and the server was away for a while
         b.errors = [e for e in b.errors if not (' 409 ' in e and ('/api/save/' in e or '/api/draft/' in e) or 'ERR_CONNECTION_REFUSED' in e)]
@@ -571,6 +577,178 @@ class Drive:
         self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
         self.shot('after')
 
+    # ---- the list of maps: whose changes, several at once, the next one
+
+    def rows(self):
+        return self.js("[...document.querySelectorAll('dialog.choose .maps button')].map(b => [b.lastChild.textContent, b.querySelector('.work')?.textContent ?? null])")
+
+    def listed(self, what, want):
+        try:
+            until(lambda: self.rows() == want, what, 5)
+        except AssertionError:
+            print(self.rows())
+        self.ok(what, self.rows() == want)
+
+    def chooser(self):
+        self.b.key('o', CTRL)
+        self.wait("!!document.querySelector('dialog.choose')", 'the chooser')
+
+    def nudge(self):
+        self.b.click(self.middle(self.js("tab.state.labels.find(e => e.type !== 'exit' && !e.leader && shownOf(tab, e)).id")))
+        self.b.key('ArrowRight')
+        self.quiet()
+
+    def two_people(self):
+        b, js = self.b, self.js
+        old = os.path.join(self.repo, 'zones/25/0/labels.json')      # saved before the editor kept who it was
+        with open(old, 'a') as fh:
+            fh.write('\n')
+        self.nudge()
+        b.key('s', CTRL)
+        self.wait("!!document.querySelector('dialog[open] h1')?.textContent.startsWith('Who are you')", 'the first save asks who it is')
+        self.button('Spalose')
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.wait("workOf('230/0') === 'saved'", 'it is kept under the name')
+        self.ok('and so is what was not committed before', js("workOf('25/0')") == 'saved')
+        subprocess.run(['git', '-C', self.repo, 'checkout', '-q', '--', 'zones/25/0'], check=True)
+        self.open('104_1', '104/0')
+        self.nudge()
+        b.key('s', CTRL | SHIFT)
+        self.wait("!tab.job && !tab.saving && tab.result?.state === 'done' && workOf('104/0') === 'composed'", 'composed', 180)
+        self.ok('the name is asked for once', not js("document.querySelector('dialog[open]')"))
+        self.chooser()
+        self.button('I am Spalose')                       # the other person, in the same browser
+        self.button('Akaden')
+        self.wait("by === 'Akaden' && document.querySelector('dialog.choose .reset').textContent === 'I am Akaden'", 'the other name')
+        self.ok('nothing is theirs yet', not any(w for _, w in self.rows()))
+        b.key('Escape')
+        self.open('245', '245/0')
+        self.nudge()
+        b.key('s', CTRL)
+        self.wait("!tab.dirty && workOf('245/0') === 'saved'", 'saved by the other')
+
+    def filtered(self):
+        b, js = self.b, self.js
+        self.chooser()
+        self.button('Changed by me')
+        self.listed('the other has one map', [['245/0', 'only saved']])
+        self.button('I am Akaden')
+        self.button('Spalose')
+        self.wait("by === 'Spalose' && document.querySelectorAll('dialog.choose .maps button').length === 2", 'the maps of the first')
+        self.listed('those of the first, with their states', [['104/0', 'composed'], ['230/0', 'only saved']])
+        self.shot('mine')
+        for name, want in (('Only saved', ['230/0', 'only saved']), ('Composed', ['104/0', 'composed'])):
+            self.button(name)
+            self.listed(name, [want])
+        b.type('230')
+        self.listed('the search is within the filter', [])
+        self.ok('and says so', js("document.querySelector('dialog.choose .maps').textContent") == 'No map in this filter has that name or number.')
+        b.key('Escape')
+        self.chooser()
+        self.ok('the filter is kept', [k for k, _ in self.rows()] == ['104/0'])
+        b.call('Page.reload')
+        self.wait("typeof tabs !== 'undefined' && !!tab?.state", 'the page again', 30)
+        self.quiet()
+        self.chooser()
+        self.ok('also over a reload', [k for k, _ in self.rows()] == ['104/0'])
+        self.button('All maps')
+        self.wait("document.querySelectorAll('dialog.choose .maps button').length > 500", 'all maps')
+        self.ok('all maps, with the marks of the two', len(self.rows()) > 500 and sum(w is not None for _, w in self.rows()) == 2)
+        took = js("(() => { const t0 = performance.now(), f = document.querySelector('dialog.choose input'); for (let i = 0; i < 10; i++) f.dispatchEvent(new Event('input')); f.offsetHeight; return (performance.now() - t0) / 10; })()")
+        print(f'         the whole list takes {took:.0f} ms')
+        b.key('Escape')
+
+    def together(self):
+        b, js = self.b, self.js
+        js("tabs.filter(t => t !== tab).forEach(dropTab)")
+        self.nudge()
+        first, state = js('tab.map'), js('tab.state.labels')
+        self.chooser()
+        rows = "JSON.stringify([...document.querySelectorAll('dialog.choose .maps button')].map(e => e.getBoundingClientRect().height))"
+        at_once = js(f"(() => {{ document.querySelector('dialog.choose input').dispatchEvent(new Event('input')); return {rows}; }})()")
+        time.sleep(.3)
+        self.ok('no row of the list moves once it is drawn', at_once == js(rows))
+        b.type('dynamis')
+        self.wait("document.querySelectorAll('dialog.choose .maps button').length < 50", 'the search')
+        keys = [k for k, _ in self.rows()]
+        b.key('Enter', SHIFT)                             # the first two by the keys
+        b.key('Enter', SHIFT)
+        box = js("(() => { const r = document.querySelectorAll('dialog.choose .maps .box')[3].getBoundingClientRect(); return [r.left + 7, r.top + 7]; })()")
+        b.click(box)
+        self.wait("document.querySelectorAll('dialog.choose .maps button.on').length === 3", 'three are ticked')
+        self.shot('several')
+        b.click(box)
+        b.click(box)
+        self.button('Open 3 maps')
+        self.wait('!!tab?.state && tabs.length === 4', 'they are open', 30)
+        self.quiet()
+        want = [keys[0], keys[1], keys[3]]
+        self.ok('in tabs, the first in front, and only that one is loaded', js('tabs.map(t => t.map)') == [first, *want] and js('tab.map') == want[0] and js('tabs.map(t => !!t.doc)') == [True, True, False, False])
+        self.ok('each begins with its number', js("[...document.querySelectorAll('.tab span')].every((e, i) => e.textContent.startsWith(`(${mapOf(tabs[i].map).number}) `))") and js('document.title').startswith(f'({js("mapOf(tab.map).number")}) '))
+        self.shot('tabs')
+        b.click(js("(() => { const r = document.querySelector('.tab').getBoundingClientRect(); return [r.left + 60, r.top + 15]; })()"))
+        self.quiet()
+        self.ok('what was not saved is still there', js('tab.map') == first and js('tab.dirty') and js('tab.state.labels') == state and js('document.title').startswith('• ('))
+        self.keys = keys
+
+    def next_map(self):
+        b, js, keys = self.b, self.js, self.keys
+        shown = lambda key: (self.wait(f"tab?.map === '{key}' && !!tab.state && !openNext.busy", f'{key} is shown', 30), self.quiet())
+        first = js('tab.map')
+        self.ok('the button names the map', js("$('next').textContent") == f"Next: {js(f'tabName(mapOf({json.dumps(keys[0])}))')}")
+        b.key('g')
+        self.wait("!!document.querySelector('dialog[open]')", 'it asks first')
+        self.shot('next-asks')
+        self.button('Cancel')
+        self.ok('Cancel stays', js('tab.map') == first and js('tab.dirty'))
+        self.button('Open the next map')
+        self.button('Save')
+        shown(keys[0])
+        self.wait(f"workOf('{first}') === 'saved'", 'it was saved')
+        self.ok('its tab is closed', not js(f"tabs.some(t => t.map === '{first}')"))
+        b.key('g')
+        shown(keys[1])
+        b.key('g')
+        shown(keys[2])
+        self.ok('one that was not ticked comes in its order, beside the others', js('tabs.map(t => t.map)') == [keys[2], keys[3]])
+        self.nudge()
+        b.key('s', CTRL | SHIFT)
+        self.wait('!!tab.job', 'compose begins')
+        b.key('g')
+        shown(keys[3])
+        self.ok('one that is being composed stays open', js('tabs.map(t => t.map)') == [keys[2], keys[3]])
+        self.wait(f"!tabs[0].job && workOf('{keys[2]}') === 'composed'", 'it ends meanwhile', 180)
+        js(f"openMap('{keys[-1]}')")
+        shown(keys[-1])
+        self.ok('the button says that it is the end', js("$('next').textContent") == 'End of the list')
+        b.key('g')
+        self.ok('and so does the key', js("$('notes').textContent.includes('is the last map of the list')") and js('tab.map') == keys[-1])
+        self.shot('end')
+
+    def known(self):
+        b, js = self.b, self.js
+        os.remove(os.path.join(self.repo, 'build/edit/work.json'))     # as in a folder where an older editor saved these
+        b.call('Page.reload')
+        self.wait("typeof tabs !== 'undefined' && !!tab?.state", 'the page again', 30)
+        self.quiet()
+        self.ok('a name the browser knows gets what is not committed, with its state', js("[by, workOf('230/0'), workOf('245/0'), workOf('104/0')]") == ['Spalose', 'saved', 'saved', 'composed'])
+        self.ok('and the other gets nothing', js('Object.keys(START.work)') == ['Spalose'])
+
+    def ten(self):
+        b, js = self.b, self.js
+        js("(() => { const k = START.maps.map(m => m.map).filter(k => !tabs.some(t => t.map === k)).slice(100, 110); openMaps(k, k); })()")
+        for n in range(-10, 0):
+            js(f'show(tabs.at({n}))')
+            self.wait('!!tab.state && tab.stage?.ready', 'a map of the ten', 60)
+            time.sleep(1)
+            pss = 0
+            for p in filter(str.isdigit, os.listdir('/proc')):
+                with contextlib.suppress(OSError, ValueError):
+                    if b.tmp in open(f'/proc/{p}/cmdline').read():
+                        pss += int(re.search(r'^Pss:\s+(\d+)', open(f'/proc/{p}/smaps_rollup').read(), re.M)[1])
+            print(f'         {n + 11} looked at: the browser has {pss // 1024} MB')
+        self.ok('ten maps are open and looked at', js('tabs.slice(-10).every(t => !!t.state)'))
+
     def behind(self):
         b, js = self.b, self.js
         path = os.path.join(self.repo, 'zones/230/0/labels.json')
@@ -593,6 +771,170 @@ class Drive:
         b.key('s', CTRL)
         self.wait('!tab.saving && !tab.dirty', 'saved')
         self.ok('both are in the file', self.saved('230/0', 'place.westgate')['anchor'] == mine['anchor'] and 'Guard Dog' in self.saved('230/0', 'place.watchdog-alley')['label']['text'])
+
+    def step(self, key, compose=False):
+        """What a run does before it composes: `mg signs`, and then compose."""
+        for what in ('signs', 'compose')[:1 + compose]:
+            subprocess.run([sys.executable, '-m', 'tools.mapgen', what, key], cwd=self.repo, check=True, capture_output=True)
+
+    def signs_drawn(self):
+        self.wait('!tab.drawing && drawn.get(tab.state.signs) !== undefined', 'the signs are drawn')
+        self.quiet()
+
+    def sign(self, i):
+        """The middle of a sign without its number, or of the box, in px of the window."""
+        return self.at(f"(d => add(d.svg ? d.at : d.number_at, signBy(tab, {json.dumps(i)})))(signDrawn(tab, {json.dumps(i)}))")
+
+    def pull(self, i, dx, dy, **how):
+        p = self.sign(i)
+        self.b.drag(p, [p[0] + dx, p[1] + dy], mods=CTRL, **how)
+        self.signs_drawn()
+
+    A, B, C, BOX = 'exit.zone_line:z1p0', 'exit.zone_line:z1p2', 'exit.zone_line:z1p4', 'box'
+
+    def signs(self):
+        b, js = self.b, self.js
+        self.step('61', compose=True)
+        self.auto = self.file('61/0', 'signs.json')
+        self.open('61', '61/0')
+        self.signs_drawn()
+        self.ok('each way has its sign', js('KINDS.sign.ids(tab)') == [*self.auto['generated']['signs'], 'box'])
+        self.ok('the names that they stand for are not on the map', not js(f"KINDS.label.ids(tab).some(i => i in {json.dumps(self.auto['generated']['signs'])})") and js(f"!!entry(tab, '{self.A}')"))
+        self.shot('signs')
+        p, z, was = self.sign(self.A), js('tab.view.z'), self.auto['generated']['signs'][self.A]['at']
+        number = js(f"signDrawn(tab, '{self.A}').number_at")
+        b.click(p)
+        self.ok('a click selects a sign', js('tab.sel') == [f'sign:{self.A}'])
+        self.wait("$('panel').textContent.startsWith('Sign, number')", 'its panel')
+        self.pull(self.A, -40, 30, hold=lambda: self.shot('sign-dragging'))
+        now = js(f"signDrawn(tab, '{self.A}')")
+        by = [now['at'][k] - was[k] for k in (0, 1)]
+        self.ok(f'it moves, by {by}', abs(by[0] + 40 / z) < 3 and abs(by[1] - 30 / z) < 3)
+        self.ok('its number goes along', all(abs(now['number_at'][k] - number[k] - by[k]) < .1 for k in (0, 1)))
+        self.ok('only its place is by hand', js('tab.state.signs') == {'signs': {self.A: {'at': now['at']}}} and js('tab.undo.length') == 1)
+        b.key('ArrowRight')
+        b.key('ArrowDown', SHIFT)
+        self.ok('the arrow keys move it by 1 and 10', js(f"tab.state.signs.signs['{self.A}'].at") == [round(now['at'][0] + 1, 2), round(now['at'][1] + 10, 2)])
+        b.key('z', CTRL)
+        b.key('z', CTRL)
+        self.ok('undo goes back to the start', js('tab.state.signs') == {} and not js('tab.dirty'))
+        b.key('z', CTRL | SHIFT)
+        b.key('z', CTRL | SHIFT)
+        self.signs_drawn()
+        b.key('Delete')
+        self.wait("[...document.querySelectorAll('.note')].some(e => /only be moved/.test(e.textContent))", 'Delete says that a sign stays')
+        self.ok('and it does', js(f"KINDS.sign.ids(tab).includes('{self.A}')") and js('tab.sel') == [f'sign:{self.A}'])
+        hole = js('tab.stage.grid.style.clipPath')
+        self.pull(self.BOX, -190, -60)
+        at = js('tab.state.signs.box.at')
+        self.ok('its size and lines stay as they are, whatever is near', {k: v for k, v in js('tab.state.signs.box').items() if k != 'at'} == {k: self.auto['generated']['box'][k] for k in ('size', 'lines')})
+        self.ok('the box moves', js('signsOf(tab).d.box.at') == at)
+        self.wait("$('panel').textContent.startsWith('Box of the signs')", 'its panel')
+        self.ok('and the lines of the grid make room for it there', js('tab.stage.grid.style.clipPath') != hole and js("(b => tab.stage.grid.style.clipPath.includes(`${b[0]} ${b[1]}`))(signGeom(tab, 'box').box)"))
+        self.shot('box-moved')
+
+    def signs_saved(self):
+        b, js = self.b, self.js
+        self.hand = js('tab.state.signs')
+        b.key('s', CTRL | SHIFT)
+        self.wait("!tab.job && !tab.saving && tab.result?.state === 'done'", 'saved and composed', 180)
+        doc = self.file('61/0', 'signs.json')
+        self.ok('the file has it by hand, and the rest as it was', doc == {**self.auto, 'by_hand': self.hand})
+        self.step('61', compose=True)
+        self.ok('another run of the step and of compose keeps it', self.file('61/0', 'signs.json')['by_hand'] == self.hand)
+        x, y = self.hand['signs'][self.A]['at']
+        svg = data_of(os.path.join(self.repo, 'zones/61/0/map.svg')).decode()
+        self.ok('and the finished map has it there', re.search(rf'id="sign\.{re.escape(self.A)}"[^>]*translate\({x / 4:.6g} {y / 4:.6g}\)|translate\({x / 4:.6g} {y / 4:.6g}\)[^>]*id="sign\.{re.escape(self.A)}"', svg))
+
+    def signs_of_two(self):
+        """A second person moved a sign, and the box, meanwhile."""
+        b, js = self.b, self.js
+        if js('!!tab.compare'):
+            b.key('Escape')
+        b.key('Escape')
+        self.pull(self.B, 30, 0)
+        self.pull(self.BOX, 0, -30)
+        mine, path = js('tab.state.signs'), os.path.join(self.repo, 'zones/61/0/signs.json')
+        doc = self.file('61/0', 'signs.json')
+        doc['by_hand'] = {'signs': {**self.hand['signs'], self.C: {'at': [900, 900]}}, 'box': {'at': [700, 1700]}}
+        with open(path, 'w') as fh:
+            json.dump(doc, fh)
+        b.key('s', CTRL)
+        self.wait("!!document.querySelector('dialog[open]')", 'the files changed: a question')
+        self.button('Put my changes on the new files')
+        self.wait("/Changed by both/.test(document.querySelector('dialog[open] h1')?.textContent)", 'what both changed is named')
+        self.ok('that is the box alone', js("[...document.querySelectorAll('dialog[open] li')].map(e => e.textContent)") == ['Box of the signs'])
+        self.shot('signs-by-both')
+        self.button('All right')
+        self.signs_drawn()
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        want = {'signs': {**mine['signs'], self.C: {'at': [900, 900]}}, 'box': mine['box']}
+        self.ok('both are in the file', self.file('61/0', 'signs.json')['by_hand'] == want)
+
+    def signs_automatic(self):
+        b, js = self.b, self.js
+        self.step('61')                                   # writes the box by hand into `generated` too
+        for i in (self.A, self.B, self.C, self.BOX):
+            js(f"select(tab, ['sign:{i}'])")
+            self.button('Automatic again')
+            self.signs_drawn()
+        self.ok('nothing is by hand', js('tab.state.signs') == {} and js("[...document.querySelectorAll('#panel button')].find(e => e.textContent === 'Automatic again').disabled"))
+        self.ok('the box is where the tools have it', js('signsOf(tab).d.box.at') == self.auto['generated']['box']['at'])
+        b.key('s', CTRL)
+        self.wait("!!document.querySelector('dialog[open]')", 'the step wrote the file meanwhile')
+        self.button('Put my changes on the new files')
+        self.wait("[...document.querySelectorAll('.note')].some(e => /are on the new files/.test(e.textContent)) && !document.querySelector('dialog[open]')", 'on the new files')
+        self.signs_drawn()
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.ok('the file is as the step made it at first', self.file('61/0', 'signs.json') == self.auto)
+
+    def names(self):
+        b, js, i = self.b, self.js, 'teleport.swirling_vortex:24'
+        self.step('103', compose=True)
+        self.open('103', '103/0')
+        was = self.label(i)
+        b.click(self.middle(i))
+        self.ok('the name at a vortex is a label', js('tab.sel') == [f'label:{i}'])
+        self.shot('vortex')
+        p = self.middle(i)
+        b.drag(p, [p[0] + 25, p[1] + 20], mods=CTRL)
+        self.quiet()
+        b.click(self.middle(i), clicks=2)
+        self.wait("!$('typing').hidden", 'a double click opens the text')
+        b.key('a', CTRL)
+        b.type('Lufaise')
+        b.key('Enter', CTRL)
+        self.quiet()
+        mine = self.label(i)
+        self.ok('it is moved and has a new text', mine['anchor'] != was['anchor'] and mine['label']['text'] == 'Lufaise')
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.step('103', compose=True)
+        e = self.saved('103/0', i)
+        self.ok('it stays over the step and compose', e['by_hand'] and (e['anchor'], e['label']) == (mine['anchor'], mine['label']))
+        self.ok('and the finished map has the new text', '>Lufaise<' in data_of(os.path.join(self.repo, 'zones/103/0/map.svg')).decode())
+
+    def doors(self):
+        """Batallia Downs with doors drawn at three of its exits: only the numbers are the signs there."""
+        b, js, i = self.b, self.js, 'exit.zone_line:z2x8'
+        path = os.path.join(self.repo, 'zones/105/0/decor.svg')
+        with open(path, encoding='utf-8') as fh:
+            text = fh.read()
+        doors = ''.join(f'<use id="door.{n}" href="#rm-burrow-door-south-east" x="{x - 12}" y="{y - 19}" width="24" height="20"/>' for n, (x, y) in enumerate([(722, 684), (1138, 845), (905, 1018)]))
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write(text.replace('<g id="downs" data-name="Batallia Downs">', '<g id="downs" data-name="Batallia Downs">' + doors, 1))
+        self.step('105', compose=True)
+        self.open('105', '105/0')
+        self.signs_drawn()
+        self.ok('the number over the door is the sign', js(f"signDrawn(tab, '{i}').svg") == '' and js(f"signDrawn(tab, '{i}').n") is not None)
+        b.key('h')                                        # a remark lies over it
+        self.pull(i, 30, -20)
+        self.ok('it moves alone', list(js(f"tab.state.signs.signs['{i}']")) == ['number_at'])
+        self.ok('an exit without a door keeps its arrow', js("signsOf(tab).d.arrows.length && signsOf(tab).d.arrows.every(i => tab.stage.nodes.get('sign ' + i).children.length && [...tab.stage.nodes.values()].some(n => n.arrow))"))
+        self.shot('doors')
+        b.key('h')
 
     def field(self, name):
         """Click into a field of the panel."""
@@ -1482,7 +1824,7 @@ def main(what=Drive, doc=__doc__):
     def reset():
         git('checkout', '-q', '--', 'zones')
         git('clean', '-fdq', 'zones')
-        for n in ('drafts', 'open.json'):
+        for n in ('drafts', 'open.json', 'work.json'):
             path = os.path.join(repo, 'build/edit', n)
             shutil.rmtree(path) if os.path.isdir(path) else os.path.exists(path) and os.remove(path)
     if a.reset:

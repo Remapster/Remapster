@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a7162c9bcf190f089353f2d6a2bd0642b0e4ab51",
+    "drawing.svg": "60ef26e209394f5793157f0be429f452f248dd36",
+    "edges.geojson": "3afd2a93d641de434a251c0c52e08f0862fb29e6",
+    "features.geojson": "a6d2faef10d7cfc521826df6c719b02c5e2da482",
+    "frame.json": "4059a613177c2e04dcfc8dc381565251a1591afd",
+    "trim.json": "f3dd9876c043408a41dfa01a34c78e98f5a93ff3",
+    "walkable.geojson": "ca9ec4dbe6d3f383c36b1a9154a49ab85e5e0fe9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose. Apart from the title, the game map prints no name, the brief and the data name no hall, and the map has no exits. The teleporters and the assault seal are markers, not places (N-02).",
    "applies_to": {
     "box": [
      736,
@@ -52,16 +69,16 @@
      1378
     ]
    },
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. Apart from the title, the game map prints no name, and the brief and the data name no hall. The brief lists a way to Alzadaal Undersea Ruins at (964, 1387), set by hand and not exact: it has no exit id and lies on no floor, past the closed south end, so it has no label (E-04). The teleporters lead to map 73/2 and are passages, which get no name; they and the assault seal are markers (N-02).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "teleporter-platforms",
-   "text": "The four teleporter platforms, a square round a ring, are not on the game map. They are in the texture, and have the form that F001 gives as common to the zone's maps. They have no fill, as people walk on them.",
    "applies_to": {
     "box": [
      803,
@@ -70,16 +87,16 @@
      1245
     ]
    },
+   "id": "teleporter-platforms",
+   "text": "The four teleporter platforms are the stencil teleporter-aht-urhgan at 20 by 20 px, upright, as the remark platform-stencil asks. That is smaller than the stencil's own 24 px on purpose. The game map does not show them; the texture does.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "hall-discs-left-out",
-   "text": "The low round bases in eight other halls are left out on purpose: they are floor, half a yalm high, and the game map does not draw them.",
    "applies_to": {
     "box": [
      736,
@@ -88,6 +105,8 @@
      1312
     ]
    },
+   "id": "hall-discs-left-out",
+   "text": "The low round bases in eight other halls are left out on purpose: they are floor, half a yalm high, and the game map does not draw them.",
    "for": [
     "reviewer"
    ],
@@ -128,6 +147,24 @@
    },
    "outputs": {
     "decor.svg": "812cda33ca596a2422346952dd9f6c8cf9cf0b8d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a7162c9bcf190f089353f2d6a2bd0642b0e4ab51",
+    "drawing.svg": "60ef26e209394f5793157f0be429f452f248dd36",
+    "edges.geojson": "3afd2a93d641de434a251c0c52e08f0862fb29e6",
+    "features.geojson": "a6d2faef10d7cfc521826df6c719b02c5e2da482",
+    "frame.json": "4059a613177c2e04dcfc8dc381565251a1591afd",
+    "trim.json": "f3dd9876c043408a41dfa01a34c78e98f5a93ff3",
+    "walkable.geojson": "ca9ec4dbe6d3f383c36b1a9154a49ab85e5e0fe9"
+   },
+   "outputs": {
+    "decor.svg": "c592d0958aee32988aee8956ce66247fe8cbe218",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

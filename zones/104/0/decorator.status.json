@@ -76,6 +76,44 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4ec63c1810272215115bdb0b7c1e652ecb9a0110",
+    "drawing.svg": "651772ca3943a15511c93564a91b4d7c68394f01",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4ec63c1810272215115bdb0b7c1e652ecb9a0110",
+    "drawing.svg": "651772ca3943a15511c93564a91b4d7c68394f01",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -199,17 +237,15 @@
     ]
    },
    "id": "tree-count",
-   "text": "The game map has about 120 small trees. The stencil is twice as large, so about half of them are drawn, in the same groups; none stands on the trail or in the water.",
+   "text": "The game map has about 120 small trees. 56 are drawn, the number the remark pine-stencil gives, in the same groups, with the stencils pine-1 and pine-2 at 22 to 26 px width. None stands on the trail or in the water.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
-   "id": "crystal-chains",
-   "text": "Three crystal chains stand in place of the four single crystals, on the points of the remark crystal-ridges-as-chains. The one in J-10 is 45 px long, so compose lays a single link. The game map draws none of the three.",
    "applies_to": {
     "box": [
      1268,
@@ -218,6 +254,8 @@
      1308
     ]
    },
+   "id": "crystal-chains",
+   "text": "Three crystal chains stand in place of the four single crystals, on the points of the remark crystal-ridges-as-chains. The one in J-10 is 45 px long, so compose lays a single link. The game map draws none of the three.",
    "for": [
     "reviewer"
    ],
@@ -226,27 +264,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "ledge-6-beside-chain",
-   "text": "In L-7, ledge-6 runs about 3 px north-west of the chain's middle line, so a short piece of it shows beside the narrow middle link. The remarks fix both lines, so I left it. On the points (1551,842) to (1488,909) the ledge would be hidden.",
-   "applies_to": {
-    "box": [
-     1482,
-     840,
-     1553,
-     911
-    ]
-   },
-   "for": [
-    "reviewer",
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-30"
-  },
-  {
-   "id": "no-arrow-new-ledges",
-   "text": "The ledges new in r0 (ledge-2, ledge-300, ledge-301 and the longer ledge-1 and ledge-3) have no red arrow. In the data nobody gets to the high side of ledge-2, ledge-300 or ledge-301, nor onto the shelf behind ledge-3 or the plateau behind ledge-1, though that shelf and that plateau have ramps (plateau-ramps), and stops.geojson has no drop at any of them.",
    "applies_to": {
     "box": [
      655,
@@ -255,16 +272,16 @@
      1436
     ]
    },
+   "id": "no-arrow-new-ledges",
+   "text": "ledge-1, ledge-2, ledge-3, ledge-300 and ledge-301 have no red arrow. Nobody gets onto the raised grounds behind ledge-1, ledge-2, ledge-3 and ledge-301, which are closed all round (raised-grounds-bare), nor, in the data, onto the high side of ledge-300.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-arrow-trail-banks",
-   "text": "The banks along the trail (ledge-302 to ledge-321) and ledge-322 to ledge-325 have no red arrow. Both sides of each are reached in the data, the ends are open, and every drop that stops.geojson has at them is marked with a way back. Twenty arrows would also cover the trail.",
    "applies_to": {
     "box": [
      740,
@@ -273,6 +290,8 @@
      1490
     ]
    },
+   "id": "no-arrow-trail-banks",
+   "text": "The banks along the trail (ledge-302 to ledge-321) and ledge-322 to ledge-325 have no red arrow. Both sides of each are reached in the data, the ends are open, and every drop that stops.geojson has at them is marked with a way back. Twenty arrows would also cover the trail.",
    "for": [
     "reviewer"
    ],
@@ -281,8 +300,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "trees-left-out-r1",
-   "text": "Three trees of the game map are left out, as they no longer fit beside the new ledges: at F-7 (773,865) by ledge-322, at G-9 (896,1190) by ledge-319 and at K-10 (1401,1315) by ledge-325.",
    "applies_to": {
     "box": [
      755,
@@ -291,12 +308,50 @@
      1340
     ]
    },
+   "id": "trees-left-out-r1",
+   "text": "Three trees of the game map are left out, at F-7 (773,865), G-9 (896,1190) and K-10 (1401,1315). They had no room beside the ledges as conifers. The remark pine-stencil counts 56 trees and says that these three do not exist, so they stay out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "island-pine",
+   "text": "The tip of the pine on the lake's island (tree-island) reaches the islet's north shore line. The remark pine-stencil fixes its foot at 1055,681 and its width at 22 px, and allows the crown over the lake.",
+   "applies_to": {
+    "box": [
+     1038,
+     650,
+     1073,
+     690
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "water-names-kept",
+   "text": "Three of the four water names stay off the middles that water-names.json suggests, by 50 to 95 px. They are smaller than on the game map, so the side that faces the water, or the leader, stays where the game map prints it (N-08). Vadout Brook is on its suggested place.",
+   "applies_to": {
+    "box": [
+     340,
+     465,
+     1430,
+     1650
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -368,6 +423,42 @@
    "outputs": {
     "decor.svg": "9aecaceab02b830cfec29ff43625ededf60df2d0",
     "labels.json": "c06448a9786e938e865b95bbfe17fa2115e8e592"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4ec63c1810272215115bdb0b7c1e652ecb9a0110",
+    "drawing.svg": "651772ca3943a15511c93564a91b4d7c68394f01",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   },
+   "outputs": {
+    "decor.svg": "73574c426f2955352d75f8833cfa2f360a2439bb",
+    "labels.json": "c06448a9786e938e865b95bbfe17fa2115e8e592"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4ec63c1810272215115bdb0b7c1e652ecb9a0110",
+    "drawing.svg": "651772ca3943a15511c93564a91b4d7c68394f01",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   },
+   "outputs": {
+    "decor.svg": "73574c426f2955352d75f8833cfa2f360a2439bb",
+    "labels.json": "0fd7cc1dc780ed5dbd42d77a39b65afb2eb8be1d"
    }
   }
  ]

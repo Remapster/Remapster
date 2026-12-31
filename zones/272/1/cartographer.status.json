@@ -19,13 +19,32 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b5ed8598101296cdffc2a6c66aca79c14fadb2e8",
+    "features.geojson": "5278c493e7d913b4526aa92b43a9af23cd6ddd71",
+    "frame.json": "19a73b44beb59a5945f032a15f849e40ada83ca8",
+    "trim.json": "ba07fe7c902d2a5c9b59c47a88a200ca1acf9597",
+    "walkable.geojson": "c46c900e4245416ed073c0ab1731d11d0c762258"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "western-halls",
-   "meant": true,
-   "text": "The western halls and the west bank of the Stream Hall are reached by climbing the vine at F-8 (floor 29 on the east, 40 on the west), so no walking path reaches them. Full lines on purpose, no data-unreached. This rests on the two climbing markers; the reviewer should confirm it.",
    "applies_to": {
     "box": [
      460,
@@ -34,6 +53,9 @@
      1254
     ]
    },
+   "id": "western-halls",
+   "meant": true,
+   "text": "The western halls and the west bank of the Stream Hall are reached by climbing the vine at F-8 (floor 29 on the east, 40 on the west), so no walking path reaches them. Full lines on purpose, no data-unreached. This rests on the two climbing markers; the reviewer should confirm it.",
    "for": [
     "decorator",
     "reviewer"
@@ -43,9 +65,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "climb-e10",
-   "meant": true,
-   "text": "The dead end south of the ledge at E-10 is reached by a second climbing vine, up from 39 to 50 yalms. The ledge across the way is meant.",
    "applies_to": {
     "box": [
      588,
@@ -54,6 +73,9 @@
      1300
     ]
    },
+   "id": "climb-e10",
+   "meant": true,
+   "text": "The dead end south of the ledge at E-10 is reached by a second climbing vine, up from 39 to 50 yalms. The ledge across the way is meant.",
    "for": [
     "decorator",
     "reviewer"
@@ -63,8 +85,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "climb-f8",
-   "text": "The line across the tunnel is the rock face with the climbing vine: a ledge, not a closed wall. The data ends just beside it and I joined both sides on it.",
    "applies_to": {
     "box": [
      722,
@@ -73,6 +93,8 @@
      1074
     ]
    },
+   "id": "climb-f8",
+   "text": "The line across the tunnel is the rock face with the climbing vine: a ledge, not a closed wall. The data ends just beside it and I joined both sides on it.",
    "for": [
     "decorator",
     "reviewer"
@@ -82,8 +104,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "water-areas",
-   "text": "No floor is drawn where there is water, so these areas are blank until the water is filled in: the pools at (870,1116), (1178,1178), (1054,1508), (1254,1500) and (1306,1500), the basin with a stone rim at (832,1545), and the spring, stream and lower pool of the Stream Hall. Fill each right up to its walls and its thin shore line. The shores come from the texture.",
    "applies_to": {
     "box": [
      800,
@@ -92,6 +112,8 @@
      1600
     ]
    },
+   "id": "water-areas",
+   "text": "No floor is drawn where there is water, so these areas are blank until the water is filled in: the pools at (870,1116), (1178,1178), (1054,1508), (1254,1500) and (1306,1500), the basin with a stone rim at (832,1545), and the spring, stream and lower pool of the Stream Hall. Fill each right up to its walls and its thin shore line. The shores come from the texture.",
    "for": [
     "decorator",
     "reviewer"
@@ -101,8 +123,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "fall",
-   "text": "The line across the south end of the stream is the ledge of the waterfall, from about 18 down to -4 yalms. Below it lies the lower pool with a narrow gully going south-east, where the water runs off; nobody walks in the gully, it is part of the water. Its far end is rounded by hand, as the data is cut off straight there.",
    "applies_to": {
     "box": [
      966,
@@ -111,17 +131,17 @@
      1216
     ]
    },
+   "id": "fall",
+   "text": "The line across the south end of the stream is the ledge of the waterfall, from about 18 down to -4 yalms. Below it wall-110 parts the lower pool on its west side from the narrow gully on its east side, as on the game map. Both hold water, and nobody walks in the gully. Decorator: the water of the lower pool stops at wall-110; the gully is a second water, with the mossy rock at about (1003,1169) to (1020,1183) at its north-west end. The gully's far end is rounded by hand, as the data is cut off straight there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "clefts",
-   "text": "The spikes round the three western halls are narrow clefts in the rock, as on the game map. Two at the south side of the north hall, at (625,988) and (721,988), are cut off flat in the picture; I drew them to a point. The two short spikes at (867,874) and (995,938) are clefts too.",
    "applies_to": {
     "box": [
      460,
@@ -130,17 +150,17 @@
      1210
     ]
    },
+   "id": "clefts",
+   "text": "The narrow clefts round the three western halls and in two tunnels, at (863,867) and (991,931), are left out on purpose (W-07), though the game map draws them as spikes: nobody can enter them. The walls run straight across their mouths. A known difference from the game map and the texture.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "wall-shelves",
-   "text": "Known difference from the traced lines: low rock shelves at the foot of the walls, 1 to 3 yalms high and at most about 24 px long, are part of the floor and have no ledge of their own. The game map shows none either. The outline follows the outer rock wall there, so svgq drops still lists them.",
    "applies_to": {
     "box": [
      790,
@@ -149,6 +169,8 @@
      1570
     ]
    },
+   "id": "wall-shelves",
+   "text": "Known difference from the traced lines: low rock shelves at the foot of the walls, 1 to 3 yalms high and at most about 24 px long, are part of the floor and have no ledge of their own. The game map shows none either. The outline follows the outer rock wall there, so svgq drops still lists them.",
    "for": [
     "reviewer"
    ],
@@ -157,8 +179,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rieve-doors",
-   "text": "The doors _7k0 to _7k3 are the two rieve barriers. The tunnel runs through both without a line. The box of _7k3 is wider than the tunnel, so svgq doors reports the tunnel's own walls as a wall through it.",
    "applies_to": {
     "box": [
      1078,
@@ -167,6 +187,8 @@
      880
     ]
    },
+   "id": "rieve-doors",
+   "text": "The doors _7k0 to _7k3 are the two rieve barriers. The tunnel runs through both without a line. The box of _7k3 is wider than the tunnel, so svgq doors reports the tunnel's own walls as a wall through it.",
    "for": [
     "decorator",
     "reviewer"
@@ -176,8 +198,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ways-past",
-   "text": "The pictures cut the ways past the exits to Marjami Ravine and Foret de Hennetiel short. I drew about 40 to 60 px of each from the box and direction in the brief, so their bends are approximate.",
    "applies_to": {
     "box": [
      770,
@@ -186,6 +206,8 @@
      1204
     ]
    },
+   "id": "ways-past",
+   "text": "The pictures cut the ways past the exits to Marjami Ravine and Foret de Hennetiel short. I drew about 40 to 60 px of each from the box and direction in the brief, so their bends are approximate.",
    "for": [
     "reviewer"
    ],
@@ -208,6 +230,36 @@
    },
    "outputs": {
     "drawing.svg": "5b84e07e8b289b54c9e85e6dc0cefdfcbe485cb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b5ed8598101296cdffc2a6c66aca79c14fadb2e8",
+    "features.geojson": "5278c493e7d913b4526aa92b43a9af23cd6ddd71",
+    "frame.json": "19a73b44beb59a5945f032a15f849e40ada83ca8",
+    "trim.json": "ba07fe7c902d2a5c9b59c47a88a200ca1acf9597",
+    "walkable.geojson": "c46c900e4245416ed073c0ab1731d11d0c762258"
+   },
+   "outputs": {
+    "drawing.svg": "92c5e996dde569a7dc0413441f1ae8a2c07e12fe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b5ed8598101296cdffc2a6c66aca79c14fadb2e8",
+    "features.geojson": "5278c493e7d913b4526aa92b43a9af23cd6ddd71",
+    "frame.json": "19a73b44beb59a5945f032a15f849e40ada83ca8",
+    "trim.json": "ba07fe7c902d2a5c9b59c47a88a200ca1acf9597",
+    "walkable.geojson": "c46c900e4245416ed073c0ab1731d11d0c762258"
+   },
+   "outputs": {
+    "drawing.svg": "614a7a3ca258fe3f5b4e5d408fdec4c83d53915a"
    }
   }
  ]

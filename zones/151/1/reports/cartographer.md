@@ -1,20 +1,15 @@
 # Castle Oztroja, map 151/1, round r0
 
-There were no remarks and no open findings for this role. The ticket asks for the style guide of today; this is what changed.
+The run is for a regeneration ticket: the feedback files changed on master. Two things were asked; the rest of the drawing is as it was.
 
-- **Floors** (F-01): the great hall is natural ground now, with earth, grass and rock walls. Corridors and small rooms stay laid floor. The two meet at the hall's arches.
-- **Walls** (W-01, W-02): the three small rooms are straight-sided octagons with built walls, from the data: square rooms with columns across the corners. They were uneven rings before. The hall's rock wall and the straight corridors are as they were.
-- **Passages** (E-03): the ways to 151/6, 151/2 and 151/5 run on 32 px past the data's edge and fade. They stopped with a hard edge before.
-- **Exit** (E-02): the way beyond the zone line goes straight to x 690, about as far as on the game map. Its bend south is left out.
-- **Exit walls**: marked as not covered, so they are solid as on the game map. compose had dashed them.
-- **Door** (R-06): the door at (1184, 1042) has its true width of 8 px; the corridor behind it is 12 px wide.
-- **Holes and pits** (W-11, W-12): none on this map. The six closed outlines in the hall are solid rock, so they have no mark, and the floor is left out inside them. The trap door at (1184, 1046) is plain floor (R-07).
-- **Styles**: the drawing's own copy of the wall width and the natural floor colour is that of today's tokens.
+- **Remark statue-rock-ledge** (Bev): done. ledge-1 is the front edge of the statue's platform in the middle west arch of the great hall, one natural line through the points of the remark. It ends on the hall's wall at (924,1047) and (924,1065), with no gap, so the arch is shut. The two walls and the hall's floor have a point there now, so that the lines share their ends. The floor on both sides stays.
+- **Finding F004**: fixed. The walls step in by 2 px on both sides of the door at (1184,1042), as part of their own line. The finished map shows the door 8 px wide in the 12 px corridor. The step is at y 1040, not at 1039 as in the example, because a slit of paper 1 px high showed there.
 
-The checks: lint and reach are clean. `doors` still lists five small boxes with no wall line at them: the trap door and four boxes of about 1 px beside the two real doors. Both real doors are open. `drops` still lists 13 drops with no line near. They lie at the thin fire stands and at the rock banks and pillars along the hall's wall, whose line runs between foot and top.
+The last drawing left the platform without a line, so that it would not look like a wall across the way in. The test in the game settles that. The handoff statue-platform says so now.
+
+The checks: lint and reach are clean. `doors` lists five small boxes with no wall line at them, as before: the trap door and four boxes of about 1 px beside the two real doors. Both real doors are open. `drops` lists 16 drops beside walked floor with no line near, at the thin fire stands, the statues' stones and the rock along the hall's wall; none was drawn.
 
 Unsure of:
-- the statue platform's front edge, 2 yalm down over about 2 yalm. It is at the limit of what people can walk up. It has no line, as its sides can be walked and a line would look like a wall across the way in;
-- the solid walls at the exit: compose's own judgement was "covered";
-- the corridors' floor: the pictures show bare brown ground with no paving. Their walls of set stones decided for laid floor;
-- the ways to 151/6 and 151/5: they open into the gardens of those maps soon after the edge, so the last part of the 32 px may be longer than the real corridor.
+- the arch: the data's unseen wall in `stops.geojson` runs only along the platform's south side, x 923 to 929. That the front is shut all along rests on the test in the game that the remark reports;
+- the six rocks in the hall: W-08 now asks for bare paper inside such rocks, while F001 gave them a rock fill. The outlines stay; the handoff hall-pillars asks the decorator and the reviewer to settle the fill;
+- from the last run, not looked at again: the solid walls at the exit, where compose's own judgement was "covered"; laid floor in the corridors, whose ground is bare brown with walls of set stones; and the last part of the 32 px past the passages to 151/6 and 151/5, which may be longer than the real corridor.

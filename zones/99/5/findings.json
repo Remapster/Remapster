@@ -57,6 +57,26 @@
     "whole": "Beside the original only the listed places differ in shape; no road, wall, water or building is missed. The map has no exits and no labels. A pale patch lies at the start of the east bridge, which the original does not have."
    },
    "summary": "The map follows its original as changed on master, the single palm included, and keeps what this zone has otherwise: the platform round the tower with its west bridge, the closed pool and the covered stairway in the south. All ways are open. Only low blemishes are left, all for compose."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T10:43Z",
+   "reviewed": {
+    "decor.svg": "143f6272ba458e33eb1d3d78ecc3749d805724e2",
+    "drawing.svg": "9d6cea297e7e8e29b11c0b1bef6d3915843451a5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "506072353d033aae7653370eac2f197683881383"
+   },
+   "coverage": {
+    "S1": "The three arrows sit at (1056,953), (1056,1031) and (1094,992), point outwards, with the tail on the spur and the head past the end line; the end lines stay and the west bridge has no arrow. stops.geojson has a drop of 21 yalms with no way back at each. The south and east heads cross the pool's edge because the shore is that close; they stay easy to read. Platform, closed pool, covered stairway and its 20 stair lines are right. wall-1 is the pool's small south-east bay, on the original too. F003 and F005 are still so.",
+    "S2": "The bridge, the room and its one fire stand fit the data; door _kr1 is that stand's plate in the middle of the room, so no wall has to open for it. The pale patch of F004 is still there.",
+    "whole": "Beside the original only the listed places differ: the platform with its west bridge and arrows, no bridge to the east shore, the longer south stairway, one fire stand for two braziers. The reached floor shows no other way, wall or water. The game map still has the east bridge's pale gap, but the data has nothing crossing there. No exits to other zones, so no names or exit arrows to check."
+   },
+   "remarks": {
+    "decorator:deck-spur-arrows": "followed"
+   },
+   "summary": "The remark deck-spur-arrows is carried out: a small red one-way arrow stands across the end line of each of the three spurs of the round platform, and nothing else of the map got lost. The map follows its original and shows what this zone has otherwise. Only the three low blemishes for compose are left."
   }
  ],
  "findings": [
@@ -197,6 +217,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "both dashed sides still stop at y 1054 at full strength, with no fade"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-7 and wall-8 still stop at y 1054 at full strength, with no fade; lint names the same loose end. At zoom 10 the floor between them is also a trace darker than the gallery round it"
     }
    ]
   },
@@ -227,6 +254,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the lighter patch with straight edges is still there from about (1140,986) to (1169,1003), faint but visible at zoom 8"
     }
    ]
   },
@@ -257,6 +291,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-t3942e is still two faint, unbroken pieces from x 986 to 1007 and dashed at full strength west of them"
     }
    ]
   }

@@ -7,7 +7,8 @@
 between the two heads. The heads never change. The anchors stay where they were, (44, 21) and (56, 20), so no map's
 decor.svg changes with the tail: a map has the new arrow as soon as it is composed again.
 
-`glow` is the light round the arrow: colour, width_px, softness and strength, as the tokens say.
+`glow` is the light round the arrow: colour, width_px, softness and strength, as the tokens say. The key, `rm-key`, has the same one
+(Spalose, 2026-12-30): its shape is drawn by hand in its file, and `relit` puts the glow round it.
 """
 import re
 
@@ -83,6 +84,7 @@ def drawn(paths, glow):
 
 
 SHAPES = {'one-way': one_way, 'two-way': two_way}
+LIT = ('key',)                    # drawn by hand, with the glow of the arrows
 
 
 def redraw(name, text, red_arrow):
@@ -93,3 +95,13 @@ def redraw(name, text, red_arrow):
     if n != 1:
         raise ValueError(f'{name}.svg has no symbol rm-{name} with a title')
     return new
+
+
+def relit(name, text, red_arrow):
+    """The text of assets/stencils/<name>.svg with the glow of the red arrows round what its symbol has of red. The red stays."""
+    m = re.search(rf'(<symbol id="rm-{name}".*?</title>\n)(.*?)(</symbol>)', text, re.S)
+    red = re.findall(r'    <path class="rm-f-one_way"[^>]*/>', m[2]) if m else []
+    if not red:
+        raise ValueError(f'{name}.svg has no symbol rm-{name} with a title and a red shape')
+    light = drawn([re.search(r' d="([^"]*)"', p)[1] for p in red], red_arrow['glow']).partition('    </g>\n')
+    return text[:m.end(1)] + light[0] + light[1] + '\n'.join(red) + '\n  ' + text[m.start(3):]

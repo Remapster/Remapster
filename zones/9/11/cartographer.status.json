@@ -55,6 +55,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "e101f62b4c444abfeb2e5e8d8df741a56ea17f54",
+    "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+    "features.geojson": "90041aca5cf008fa4261704944cbe3e15a75670f",
+    "frame.json": "2a50c83273e352dd9eb9a8329fc9dac2a39a5b43",
+    "trim.json": "c0d15b5cd57a609d640fd62028ebb5ad29edaebc",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -68,33 +86,33 @@
     ]
    },
    "id": "scope-north-rooms",
-   "text": "Following remark north-rooms-only, the map holds only the two north rooms and their corridors up to the warps. The round hall, its arms, both wings, the south rooms and the glacier passage of round 1 are gone, though the game's map draws them. Any decor or label placed on them goes too, with the label Beaucedine Glacier.",
+   "text": "Following remark north-rooms-only, the map holds only the two north rooms and their corridors up to the warps, with a short fading piece behind each (see open-corridor-ends). The round hall, its arms, both wings, the south rooms and the glacier passage of round 1 are gone, though the game's map draws them. Any decor or label placed on them goes too, with the label Beaucedine Glacier.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
     "box": [
      976,
      848,
-     1140,
-     944
+     1186,
+     978
     ]
    },
    "id": "open-corridor-ends",
-   "text": "Three corridors end open on purpose, at the warps: south at (992, 928), east at (1136, 864) and east at (1136, 928). The style guide (E-02, E-03) asks for a short, faint way past a passage. It is left out here because remark north-rooms-only says to draw only up to the warps and that everything past them goes, and feedback ranks first. This is a reading, for the reviewer to check. If the faint way is wanted, the surveyor's entry way-past-the-warps has its measured sides, 32 px long each.",
+   "text": "By remark corridors-fade-behind-portals, each corridor is drawn in full up to its portal and fades out behind it. The walls in the drawing end at the portals on purpose: south at y 928 (x 979 to 1005), east at x 1136 (y 851 to 877 and y 915 to 941). Behind each lies a 48 px piece of floor in context (floor-5, floor-6, floor-7) with data-covered=\"no\"; compose adds its sides and the fade. Nobody gets behind the portals. Decorator: the coloured waves stand across the corridors at these three lines; the drawing has none.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -106,14 +124,14 @@
     ]
    },
    "id": "loop-end-left-out",
-   "text": "In 3D the two east corridors join east of x 1136. A player meets a warp first from either side, so that end is left out, as in the surveyor's cut loop-end-cut.",
+   "text": "In 3D the two east corridors join east of x 1136. Nobody gets behind the portals there, so the joining piece is left out, and the two corridors fade out side by side by x 1184 without meeting (remarks north-rooms-only and corridors-fade-behind-portals).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-22"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -181,6 +199,22 @@
    },
    "outputs": {
     "drawing.svg": "9197f0f0a25fe8995a1e0a0578bfbfa9f2c117cc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "e101f62b4c444abfeb2e5e8d8df741a56ea17f54",
+    "edges.geojson": "5930a379ebb0edb6b653bdede14200ae5ec990c4",
+    "features.geojson": "90041aca5cf008fa4261704944cbe3e15a75670f",
+    "frame.json": "2a50c83273e352dd9eb9a8329fc9dac2a39a5b43",
+    "trim.json": "c0d15b5cd57a609d640fd62028ebb5ad29edaebc",
+    "walkable.geojson": "0c4396b5e845362cad63af8cf61df624513b0de6"
+   },
+   "outputs": {
+    "drawing.svg": "39e4d378164b506e957c866ff1dedb83257cd47f"
    }
   }
  ]

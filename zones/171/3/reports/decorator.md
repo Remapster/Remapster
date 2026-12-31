@@ -1,12 +1,15 @@
-# Decorator, map 171/3, round r1
+# Decorator, map 171/3, round r0
 
-No remarks and no findings to answer.
+No remarks and no findings to answer. `decor.svg` and `labels.json` are unchanged: both stay empty, as in the last run.
 
-- The cartographer closed the east tunnel at J-8 (F001). I looked at it in the preview: the ring's wall runs on across the mouth, as on the game map, and nothing is drawn behind it. That entry is out of my handoff.
-- Decor and labels stay empty, as the original's are. The game map shows no water, no landmark and no name but its title, which mapgen adds. The map has no exits.
-- The new boulder at G-9 is not drawn: the game map does not show it, and boulders of its size elsewhere on the map are not drawn either.
-- The way up to 171/1 is a ramp, so it has no stair lines.
+- The game map shows no water, no landmark and no name but its title, which mapgen adds. The map has no exits.
+- The boulder at G-9, the one listed difference, is now in the cartographer's drawing, as the remark g9-boulder-outline asks. So are the eighteen free rocks that came over from 197/17. They need nothing from me. My old handoff entry, which said the boulder was left out, is gone.
+- The east tunnel at J-8 is closed by rock, seen again in 3D from the ring. Nothing is drawn or named behind it.
+- The way up to 171/1 is a ramp: no lines across it in the texture, and no steps in 3D. It has no stair lines.
+- The data lists no drops, so there are no red arrows.
+
+I looked at the preview of the whole map beside the game map, the texture and the heights.
 
 ## Unsure of
 
-- An editor may want the boulder at G-9 shown, as it is the one listed difference.
+- The texture has pale web-like patches (H-7, J-9) and purple rings in the ring and the middle chamber. The game map leaves them out, so I did too. An editor may want them.

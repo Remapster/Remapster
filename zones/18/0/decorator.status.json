@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -51,6 +51,25 @@
     "trim.json": "d144fc954555e4371d151f276148620d05859fad",
     "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6bda63bfde05161889df892ab10331c31ce98064",
+    "drawing.svg": "4c3defe02c33f6f42e4c17b73944999cf4f8c7be",
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -65,42 +84,6 @@
    },
    "id": "platforms",
    "text": "The game map does not show the 16 small platform symbols. They are standing structures seen in the texture and height map: 11 square ones with four buttresses, at the memory receptacles, and 5 round ones with four posts, at the promyvion_exit markers. I added them because people find their way by them. They have no fill, as they are part of the floor. To be without them, remove the ids platform-* and round-platform-* in decor.svg.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1028,
-     1092,
-     1148,
-     1212
-    ]
-   },
-   "id": "spire-landmark",
-   "text": "The game map shows the Spire of Dem only as a dark violet stain without lines. Its outline, sixteen sides and about 60 px in radius, comes from the texture and height map; the inner rings are simplified. It is filled with paper, as the game map has no gold there.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     974,
-     1028,
-     1202,
-     1332
-    ]
-   },
-   "id": "spire-label",
-   "text": "The exit arrow stands on the neck before the Spire and not at the faded south end of the island: the way ends at the Spire's door on the north side. It is slanted by 10 degrees on purpose, to keep off the grid line (F006). The name stands under the island, about 200 px from the arrow and without a leader, because on the island it would cross the Spire and the walls.",
    "for": [
     "reviewer"
    ],
@@ -127,7 +110,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "left-out-small",
    "applies_to": {
     "box": [
      450,
@@ -136,6 +118,7 @@
      1760
     ]
    },
+   "id": "left-out-small",
    "text": "Left out on purpose, and not on the game map: seven small round spiky things about 6 px wide, at about (1440,448), (1312,1088), (1568,1216), (800,1088), (480,1088), (995,1475) and (1440,1408); and the bare trees that the 3D view shows standing apart on the floor, such as near (800,1106) and (1485,1015). L-09 would allow the trees, as they grow in the zone itself. If they are wanted, the stencils are tree-bare-1 to -3; I have not measured where each stands.",
    "for": [
     "reviewer"
@@ -145,7 +128,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "transference-exit",
    "applies_to": {
     "box": [
      1296,
@@ -154,6 +136,7 @@
      1236
     ]
    },
+   "id": "transference-exit",
    "text": "The brief lists an exit to the Hall of Transferrence at (1325,1220), set by hand, not exact and without an id. It has no label, as the brief says such an exit has none. The spot is the round platform round-platform-south-east at the promyvion_exit marker, not a door or gate.",
    "for": [
     "reviewer"
@@ -161,6 +144,60 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "spire-landmark",
+   "applies_to": {
+    "box": [
+     1052,
+     1107,
+     1124,
+     1192
+    ]
+   },
+   "text": "The Spire is the stencil spire, seen from the front, in its own size of 71 by 85 px, by the remark spire-tower-from-front. Its foot is at about y 1189 and its middle at about (1088,1149). Its fill is the light floor colour that the stencil brings along, not the paper colour the remark speaks of; I did not change the stencil.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "spire-label",
+   "applies_to": {
+    "box": [
+     974,
+     1310,
+     1202,
+     1360
+    ]
+   },
+   "text": "By the remark spire-no-exit-arrow this one exit has no arrow and no leader, and its name stands under the island with its middle at (1088,1333). There the grid line y 1344 runs through the lower part of the name, against N-04, and svgq.py labels reports that and the distance to the exit. I kept the place because a remark goes before the style guide. To clear the line the name would have to go up to about y 1321, about 2 px from the island's south end.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "grid-signs",
+   "applies_to": {
+    "box": [
+     411,
+     375,
+     1643,
+     1608
+    ]
+   },
+   "text": "The 38 grid signs, ids grid-edge-1 to -38, stand in the order of the remark grid-signs-at-edges and as it gives them, but for one: grid-edge-7 in H-9 has its foot at (1032,1102) and not (1028,1102), because at the given spot its bars reached about 5 px onto the floor at (1003,1081). In the bay it stands in, which is hardly wider than the sign, its bars still touch the outline on both sides. Where the edge slants, one end of a foot lies up to about 3 px inside the edge line. grid-edge-15 in I-9 and grid-edge-38 in J-11 stand about 5 px off a slanted edge, as given; nearer, they would lie on floor.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -196,6 +233,24 @@
    "outputs": {
     "decor.svg": "2c6cc9f1815c54a82dbe02459dacec1f27e9060c",
     "labels.json": "ff1bf239d45b9b80ea15af8927a900124c7bcf6f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6bda63bfde05161889df892ab10331c31ce98064",
+    "drawing.svg": "4c3defe02c33f6f42e4c17b73944999cf4f8c7be",
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   },
+   "outputs": {
+    "decor.svg": "aab98ef11c25d86446fce4b51abd00b86a290542",
+    "labels.json": "b7725f8b1674cf50df1073021b7825baaad83ab3"
    }
   }
  ]

@@ -1,16 +1,17 @@
-# Decorator, map 74/6, r1
+# Decorator, map 74/6, r0
 
-## Findings
+## Remarks
 
-- F001, fixed: the north platform has its four thick corner posts as dots, and the discs of both platforms have the thin brown line and r 5, as on 74/5. The platform in the great hall has corner posts too, but only about 1.6 px wide, so they are left out.
+- platform-stencil, done: both teleporter platforms are now the stencil `teleporter-aht-urhgan`, upright, 20 px square, with their middles at (1024, 928) and (1024, 800). The eight old shapes of them are out. The four round columns round the platform in H-7 are as they were, and so are the other six pillars.
 
 ## The map
 
-- The game map shows only the outline of the halls and no name but the title. So there are no labels, and nothing of the game map is missing.
-- Added from the data: the two raised platforms with a blue disc, at (1024, 800) and (1024, 928), and the ten thick pillars.
-- No water, stairs, exits or rooms on this map.
+- Nothing else changed. There are no open findings.
+- No labels: the game map shows no name but the title, and teleporters inside the zone get none.
+- No water, stairs or rooms on this map.
 
 ## Unsure
 
-- Whether the editors want the platforms and pillars at all, as the game map leaves them out. The pillars are the first to go if the map should be plainer.
-- The platforms can be walked on, but have the paper fill that L-01 asks for.
+- At 20 px the stencil's corner pillars run together with its outline at normal size. The blue disc stays clear.
+- The platform in H-7 has only slim corner posts in the data, about 1.6 px wide; the stencil shows them as thick as those in H-6. The remark asks for one drawing for both.
+- Whether the editors want the ten pillars, as the game map leaves them out.

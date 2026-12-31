@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "boulders-j7-closed",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "J-7, the narrow spot at px (1313, 838): close the tunnel, as at the heap of boulders in J-6. The arm from the north ends in a rounded wall at about y 833, the arm from the south in a rounded wall at about y 844. Leave out the floor between them. This replaces the handoff narrow-spot-east-open. The tunnel at (1277, 800) stays open, so both parts are still joined.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the height map has boulders up to 18.8 yalm across the whole width between y 834 and 843, over a floor of about 16 yalm, the collision data stops a walker from both sides, and the game map ends both arms here. Tried in the game on 2026-12-30: nobody gets through, from the north or from the south.",
+   "applies_to": {
+    "box": [
+     325.0,
+     206.5,
+     332.0,
+     212.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "gallery-north-unreached",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "I-7, the gallery round the mill: nobody can reach its north half. Draw a line of the same kind as the gallery's edge (rm-s-wall) along the fence at both ends of it: in the west from wall-12 at px (1095, 857) by (1100, 856) and (1105, 856) to the inner edge at (1108, 857); in the east from the inner edge at (1136, 857) by (1139, 857) and (1142, 856) to wall-12 at (1146, 855). These two lines have full strength. Cut wall-12 and wall-15 where the two lines meet them, and give the pieces north of the fences data-unreached=\"1\": of wall-12 the arc from (1095, 857) by (1114, 825) and (1126, 825) to (1146, 855), of wall-15 the inner edge from (1108, 857) by (1104, 845) and (1130, 838) to (1136, 857). All other lines keep their full strength, also the inner edge south of the fences and the tunnel that runs under the north half. The floor stays as it is.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: tried in the game on 2026-12-30, nobody gets past the wooden fence at either end, and no other way leads there. A part nobody can reach has paler lines (F-03), and a thin barrier people cannot walk through has a line (W-08).",
+   "applies_to": {
+    "box": [
+     273.0,
+     205.5,
+     287.5,
+     215.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

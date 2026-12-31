@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,12 +33,29 @@
     "trim.json": "813dd534f140b5b65a3e9aa119b05ac79af44eed",
     "walkable.geojson": "4b6ae76ea2d790475125dc7ba4177c35774dcccf"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "bc9bc1b31105e57911305bd510f4bcc7ed8c4f20",
+    "drawing.svg": "543903c56151bb74d74f6d07a19acd894158fb05",
+    "edges.geojson": "b29848b87bf7fec547bbd8fbb66bba44379ee6e9",
+    "features.geojson": "f1e336812e12dbc0ebca64514a87b04523ad6f71",
+    "frame.json": "03d1e2b379dfe414db0e4e3d6b0ae0d207b45086",
+    "trim.json": "813dd534f140b5b65a3e9aa119b05ac79af44eed",
+    "walkable.geojson": "4b6ae76ea2d790475125dc7ba4177c35774dcccf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-decor",
-   "text": "decor.svg is empty on purpose. The game map draws no water, landmark, wood or decoration here, only the cave and two exit names. The slopes north and south-east are earth without steps in the texture and the 3D view, so they have no stairs, though the brief's passage table calls the way to 68/5 stairs.",
    "applies_to": {
     "box": [
      824,
@@ -47,16 +64,16 @@
      1160
     ]
    },
+   "id": "no-decor",
+   "text": "decor.svg holds only the red one-way arrow of way-down-arrow, on purpose. The game map draws no water, landmark, wood or decoration here, only the cave and two exit names. The slopes north and south-east are earth without steps in the texture and the 3D view, so they have no stairs, though the brief's passage table calls the way to 68/5 stairs.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "west-exit-name-lower",
-   "text": "The game map prints the west Wajaom Woodlands with the grid line y 1216 between its two lines. It stands about 40 px lower here, between two grid lines (N-05), and its arrow is 120 px long to reach it.",
    "applies_to": {
     "box": [
      760,
@@ -65,12 +82,51 @@
      1316
     ]
    },
+   "id": "west-exit-name-lower",
+   "text": "The game map prints the west Wajaom Woodlands with the grid line y 1216 between its two lines. It stands about 40 px lower here, between two grid lines (N-05), and its arrow is 120 px long to reach it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "way-down-arrow-no-ledge",
+   "applies_to": {
+    "box": [
+     1036,
+     918,
+     1076,
+     1000
+    ]
+   },
+   "text": "The one-way arrow at (1056, 942) has no ledge under it on purpose, as way-down-arrow asks: the step lies a little further north, where the way has faded out. The arrow is at the smallest size, K 0.3, as the way is only about 16 px wide.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-way-tone-edge",
+   "applies_to": {
+    "box": [
+     1046,
+     966,
+     1068,
+     980
+    ]
+   },
+   "text": "In the preview at zoom 10 the floor tone of the north way changes along a faint straight line at about y 973. Nothing in decor.svg lies there, and I did not look for the cause. It hardly shows at zoom 4.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -89,6 +145,24 @@
    "outputs": {
     "decor.svg": "469f1f0b709752d9a2f754c7c156c28e6937b2fb",
     "labels.json": "86f259b3c8f3de12f3b024a1b2024d33014c5a0c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "bc9bc1b31105e57911305bd510f4bcc7ed8c4f20",
+    "drawing.svg": "543903c56151bb74d74f6d07a19acd894158fb05",
+    "edges.geojson": "b29848b87bf7fec547bbd8fbb66bba44379ee6e9",
+    "features.geojson": "f1e336812e12dbc0ebca64514a87b04523ad6f71",
+    "frame.json": "03d1e2b379dfe414db0e4e3d6b0ae0d207b45086",
+    "trim.json": "813dd534f140b5b65a3e9aa119b05ac79af44eed",
+    "walkable.geojson": "4b6ae76ea2d790475125dc7ba4177c35774dcccf"
+   },
+   "outputs": {
+    "decor.svg": "09a7c3771c6e0c38865f3aae855e038a96f40e9d",
+    "labels.json": "3be07b03fe1120106cb9831d487bbe3b28f518bd"
    }
   }
  ]

@@ -1143,7 +1143,9 @@ class ComposeTests(unittest.TestCase):
         """E-04: what the models say, unless the cartographer says otherwise; without either, what the map had. The walls
         drawn along it are dashed too. The answer stays on the floor of the way."""
         side = '<path id="side" class="rm-m-wall_built" d="M150,60 L300,60"/>'
-        for under, share, want in (('', 0.9, True), ('', 0.3, False), (' data-covered="no"', 0.9, False), (' data-covered="yes"', 0.0, True)):
+        cave, gate = [0.9, 0.0, 0.9], [0.9, 0.0, 0.2]                             # E-02: in a cave the floor before the exit is covered as well
+        for under, share, want in (('', 0.9, True), ('', 0.3, False), (' data-covered="no"', 0.9, False), (' data-covered="yes"', 0.0, True),
+                                   ('', cave, False), ('', gate, True), (' data-covered="yes"', cave, True)):
             root = self.exit_of(under, side, share=[share])
             covered = [e for e in by_id(root, 'walls.gen.hidden') if e.get('id', '').startswith('context.covered')]
             self.assertEqual(len(covered), 2 if want else 0, (under, share))
@@ -1154,6 +1156,9 @@ class ComposeTests(unittest.TestCase):
                 self.assertTrue(all('stroke-dasharray:' in e.get('style') for e in g))
             x = max(c[0] for e in by_id(root, 'side').iter() if e.get('d') for ring, _ in SR.element_rings(e) for c in ring)
             self.assertLess(x, 222) if want else self.assertGreater(x, 299)
+        for near, want in ((301, True), (310, False)):                           # a door of the data at the way is a gate, in a cave too
+            with mock.patch('tools.mapgen.overhead.doors', return_value=shapely.box(near, 60, near + 2, 80)):
+                self.assertEqual(by_id(self.exit_of('', side, share=[cave]), 'way').get('data-covered'), 'yes' if want else 'no')
         b = self.repo.bundle(PLAIN.replace('<g id="walls">', self.WAY.format('built', '') + '<g id="walls">'), {0: street(lambda x, y: 0 * x)})
         svg = os.path.join(b.zone, 'before.svg')
         drawing = compose.Drawing(b.zone + '/drawing.svg', self.repo.root)
@@ -1201,14 +1206,33 @@ class ComposeTests(unittest.TestCase):
             self.assertEqual(by_id(root, 'tint.vec') is not None, faded)                     # the addon has no masks
 
     def test_treads_on_a_way_past_an_exit_fade_with_it(self):
-        """245: they were left standing on the paper. Without any there the stairs of the map get no mask."""
+        """245: they were left standing on the paper. Those on the floor of the same map get no mask."""
+        paths = ''.join(f'<path id="tread-{x}" class="rm-m-stair" d="M{x},62 L{x},78"/>' for x in (290, 120))
+        b = self.repo.bundle(PLAIN.replace('<g id="walls">', self.WAY.format('built', '') + '<g id="walls">'), {0: street(lambda x, y: 0 * x)},
+                             decor=HEAD + f'<g id="stairs">{paths}</g></svg>')
+        with mock.patch('tools.mapgen.overhead.shares', return_value=[None]):
+            root = parse(compose.build(b, self.repo.root))
+        self.assertIsNone(by_id(root, 'steps.gen.stairs').get('mask'))
         for x, faded in ((290, True), (120, False)):
-            b = self.repo.bundle(PLAIN.replace('<g id="walls">', self.WAY.format('built', '') + '<g id="walls">'), {0: street(lambda x, y: 0 * x)},
-                                 decor=HEAD + f'<g id="stairs"><path id="tread" class="rm-m-stair" d="M{x},62 L{x},78"/></g></svg>')
-            with mock.patch('tools.mapgen.overhead.shares', return_value=[None]):
-                root = parse(compose.build(b, self.repo.root))
-            self.assertEqual(by_id(root, 'steps.gen.stairs').get('mask'), 'url(#rm-way-fade)' if faded else None)
-            self.assertEqual(by_id(root, 'tread.vec') is not None, faded)                    # the addon has no masks
+            self.assertEqual(by_id(root, f'tread-{x}').get('mask'), 'url(#rm-way-fade)' if faded else None)
+            self.assertEqual(by_id(root, f'tread-{x}.vec') is not None, faded)               # the addon has no masks
+
+    def test_the_treads_of_a_stairwell_stay_whole(self):
+        """223/0: the stairs down through the deck have the floor all round them, and lost the middle of each tread; those on a way
+        past an exit of the same map still fade."""
+        well = 'M60,50 L60,90 L90,90 L90,50 Z'
+        draw = PLAIN.replace('L20,120 Z"/></g>', f'L20,120 Z {well}"/></g>')
+        draw = draw.replace('<g id="walls">', self.WAY.format('built', '').replace('</g>', f'<path id="well" class="rm-f-floor_built" d="{well}"/></g>')
+                            + '<g id="walls"><path id="rail" class="rm-m-wall_built" d="M60,50 L60,90 L90,90 L90,50"/>')
+        paths = '<path id="deep" class="rm-m-stair" d="M60,80 L90,80"/><path id="out" class="rm-m-stair" d="M290,62 L290,78"/>'
+        b = self.repo.bundle(draw, {0: street(lambda x, y: 0 * x)}, decor=HEAD + f'<g id="stairs">{paths}</g></svg>')
+        with mock.patch('tools.mapgen.overhead.shares', return_value=[None, None]):
+            root = parse(compose.build(b, self.repo.root))
+        fades = [f for f in by_id(root, 'rm-way-fade').iter(f'{{{compose.NS["svg"]}}}image')
+                 if float(f.get('x')) <= 75 <= float(f.get('x')) + float(f.get('width'))]
+        self.assertLess(min(grey_at(fades[0], 75, v) for v in range(75, 88)), 100)           # its floor does fade
+        self.assertEqual([by_id(root, i).get('mask') for i in ('deep', 'out')], [None, 'url(#rm-way-fade)'])
+        self.assertIsNone(by_id(root, 'deep.vec'))
 
     def test_the_sides_of_a_narrow_way_do_not_cross_it(self):
         """104: a way 2 map units wide with a wall on one side only: the other side began on the first one, across the mouth."""

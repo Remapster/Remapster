@@ -1,9 +1,17 @@
-# Review 0 of the regeneration run, map 9/9
+# Review 0 of the run for ticket #1078, map 9/9
 
-No findings. Walls, floor, exit and label follow the style guide of today. Unsure of:
+No findings. The map has what the ticket asks: no floor behind the coloured portals but the fading pieces, and a wave across each of the nine corridors.
 
-- Holes and pits: the ticket names them, but the height and texture pictures show flat floor in every measured room, so there is nothing to mark. The west half of the south double room has no data here; one 3D view into its copy elsewhere in the zone shows flat floor with the same low step and no hole.
-- South-west wing (double room, corridor, exit to Beaucedine Glacier): not in this map's geometry or walkable floor. It was checked against the game map only, which it matches. Of the matching wing elsewhere in the zone data only one 3D view was looked at; its doorway widths were not measured, so narrower doorways there are possible. It was read as the way past the open arch (E-02), not as invented floor (F-04).
-- Round hall: compose draws its wall in short straight pieces, visible only when zoomed in; at normal size it reads as round. The thin arcs across the four arms follow the game map; they are lighter than walls, but a player could still read them as an edge.
-- Doorways: 10 px between the wall lines as measured, about 7 px of floor visible between the thick line ends.
-- The exit label has no link, since exits.json lists no exit there.
+## Routes
+
+- North rooms (H-7): from the red portal through the doorway to the small room, on to the long room and out by its two east doorways to the purple and the white portal (I-7). Clear.
+- West rooms (G-8): from the blue portal to the small room, north to the long room and by its two doorways to the purple and the white portal (G-7). Clear.
+- East rooms (I-8): from the green portal to the small room, south to the long room and by its two doorways to the white and the purple portal (I-9). Clear.
+- Between the three groups there is no way on this map. The remarks want it so; reach lists six exits for this reason, and the cartographer's handoffs name them.
+
+## Unsure of
+
+- Nothing on the map says where a portal leads, or that the groups join by way of other maps. The remark portal-waves wants no name or mark.
+- The colours of the waves were checked against the remark only: the game map and the pictures here show no portals.
+- The title says Map #13, the brief says Remapster map 16. The number comes from zone.json, which is not in this folder, so it was not checked.
+- The game map still prints the hall, the south rooms and the way to Beaucedine Glacier. Leaving them off is Bev's reading of Akaden's words.

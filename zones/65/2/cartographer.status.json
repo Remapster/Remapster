@@ -53,12 +53,33 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "d21b433887521f59ff067ee4b7292eadd1621b0d",
+    "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ledges-full",
-   "text": "ledge-1 (west) and ledge-2 (east) close the junction from wall to wall on purpose: the floor drops about 3.7 yalm there and people can only go down, from northwest to southeast at ledge-1 and from northeast to southwest at ledge-2. The game map leaves both junctions open. Each needs a red one-way arrow (E-09).",
    "applies_to": {
     "box": [
      972,
@@ -67,6 +88,8 @@
      952
     ]
    },
+   "id": "ledges-full",
+   "text": "ledge-1 (west) and ledge-2 (east) close the junction from wall to wall on purpose: the floor drops about 3.7 yalm there and people can only go down, from northwest to southeast at ledge-1 and from northeast to southwest at ledge-2. The game map leaves both junctions open. Each needs a red one-way arrow (E-09).",
    "for": [
     "decorator",
     "reviewer"
@@ -76,8 +99,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ledge-north-chamber",
-   "text": "ledge-3 ends in the open on purpose: it is a drop of about 3 yalm by the south wall that runs out in a ramp along the north side of the chamber. People walk both ways round it, so it is no one-way drop. The game map does not draw it.",
    "applies_to": {
     "box": [
      1186,
@@ -86,6 +107,8 @@
      688
     ]
    },
+   "id": "ledge-north-chamber",
+   "text": "ledge-3 ends in the open on purpose: it is a drop of about 3 yalm by the south wall that runs out in a ramp along the north side of the chamber. People walk both ways round it, so it is no one-way drop. The game map does not draw it.",
    "for": [
     "decorator",
     "reviewer"
@@ -95,8 +118,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ledge-east-chamber",
-   "text": "ledge-4 ends in the open on purpose: a drop of about 3 yalm by the south wall, with a ramp round its north end. People walk both ways round it. The game map does not draw it.",
    "applies_to": {
     "box": [
      1100,
@@ -105,6 +126,8 @@
      1072
     ]
    },
+   "id": "ledge-east-chamber",
+   "text": "ledge-4 ends in the open on purpose: a drop of about 3 yalm by the south wall, with a ramp round its north end. People walk both ways round it. The game map does not draw it.",
    "for": [
     "decorator",
     "reviewer"
@@ -114,8 +137,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ledge-south-chamber",
-   "text": "ledge-5 ends in the open on purpose: a drop of about 3 yalm by the north wall, with a ramp round its south end. People walk both ways round it. The game map does not draw it.",
    "applies_to": {
     "box": [
      974,
@@ -124,6 +145,8 @@
      1256
     ]
    },
+   "id": "ledge-south-chamber",
+   "text": "ledge-5 ends in the open on purpose: a drop of about 3 yalm by the north wall, with a ramp round its south end. People walk both ways round it. The game map does not draw it.",
    "for": [
     "decorator",
     "reviewer"
@@ -133,28 +156,25 @@
    "at": "2026-12-27"
   },
   {
-   "id": "open-mouth",
-   "text": "The data ends at x = 1152 with an open mouth. floor-2 in context is the short piece past it, 34 px, which fades out. Its sides are dashed (data-covered), as rock lies over the way, the same as on 65/1 and 65/3. Where it leads is not known, so it gets no name and no arrow.",
+   "id": "tunnel-end-closed",
    "applies_to": {
     "box": [
-     1114,
-     724,
+     1116,
+     720,
      1172,
-     748
+     752
     ]
    },
+   "text": "The short tunnel west of the chamber at (1184, 736) ends at x = 1152 with a wall on purpose: the closing piece of wall-1, from (1152, 730) to (1152, 742). The remark i6-tunnel-ends asks for it, as the way leads nowhere in the game. floor-2, the piece past the end, is taken out for the same remark, though this run's message lists it as changed on master. This replaces the entry open-mouth and what F007 and F009 asked for. No name, no arrow and no sign here.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-exits",
-   "meant": true,
-   "text": "The data names no exit for this map, so svgq reach calls the whole floor an island. It is all one floor.",
    "applies_to": {
     "box": [
      600,
@@ -163,6 +183,9 @@
      1362
     ]
    },
+   "id": "no-exits",
+   "meant": true,
+   "text": "The data names no exit for this map, so svgq reach calls the whole floor an island. It is all one floor.",
    "for": [
     "reviewer"
    ],
@@ -171,8 +194,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "beyond-the-game-map",
-   "text": "The hall with four dead ends and the round chamber west of the door at (832, 1312), and the chamber south of the door at (1184, 704), are walkable floor the game map leaves out.",
    "applies_to": {
     "box": [
      600,
@@ -181,6 +202,8 @@
      1362
     ]
    },
+   "id": "beyond-the-game-map",
+   "text": "The hall with four dead ends and the round chamber west of the door at (832, 1312), and the chamber south of the door at (1184, 704), are walkable floor the game map leaves out.",
    "for": [
     "decorator",
     "reviewer"
@@ -190,8 +213,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "door-jambs",
-   "text": "The square stubs in the tunnels are the jambs of the seven doors. At _1t0, _1t7, _1t8 and _1t9 the tunnel wall bends out by 1 to 2 px on purpose, so that both jambs show and the opening keeps about the width of the door.",
    "applies_to": {
     "box": [
      1016,
@@ -200,6 +221,8 @@
      1032
     ]
    },
+   "id": "door-jambs",
+   "text": "The square stubs in the tunnels are the jambs of the seven doors. At _1t0, _1t7, _1t8 and _1t9 the tunnel wall bends out by 1 to 2 px on purpose, so that both jambs show and the opening keeps about the width of the door.",
    "for": [
     "reviewer"
    ],
@@ -208,22 +231,23 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-tone",
-   "text": "The tone points are set (main floor -45.4, highest -15), but the floor still has one tone: compose gives each area between walls one tone, and the whole cave is one connected area. Splitting the floor into pieces along the climb did not change that. It needs a change in compose.",
+   "id": "exit-mahogany-door",
    "applies_to": {
     "box": [
-     1140,
-     652,
-     1264,
-     812
+     1120,
+     664,
+     1148,
+     684
     ]
    },
+   "text": "The brief lists an exit to 65/1, 'Mahogany Door', at (1127, 678), set by hand and not exact. The nearest floor is the dead end at (1140, 672), which the drawing keeps closed, as the data shows rock there. If the door is at that dead end, its wall needs an opening. An editor would have to say; F005 is about the same point.",
    "for": [
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -270,6 +294,38 @@
    },
    "outputs": {
     "drawing.svg": "df093281c569c9a1248d789fe88c6242ee3a90fd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "d21b433887521f59ff067ee4b7292eadd1621b0d",
+    "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   },
+   "outputs": {
+    "drawing.svg": "93380ae2145c0c68742fd77eda1a8f3b0cfc689f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "d21b433887521f59ff067ee4b7292eadd1621b0d",
+    "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+    "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+    "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+    "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+    "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+   },
+   "outputs": {
+    "drawing.svg": "5beef943a3bdafd94b5ee739633c8fb2c7a2e03f"
    }
   }
  ]

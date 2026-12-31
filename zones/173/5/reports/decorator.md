@@ -1,21 +1,15 @@
 # Decor report, map 173/5, regeneration, r0
 
-No findings and no feedback for the decorator. Changed for the style guide of today:
+Changed:
 
-- Classes in decor.svg are those of today's tokens.css.
-- Stairs (F-08): the flight of rock steps from the cavern up to the east hall is new, 8 lines.
-- water.pool-17 follows the shore line the cartographer moved for F002.
-- The giant clam in the south chamber has the paper colour inside and the decoration outline.
+- giant-clam-stencil: done. The clam in the south chamber (G-11) is the stencil giant-clam, foot at (912, 1430), 16 px wide in its own proportions, not turned. The circle is taken out. It is clear of both pools beside it.
+- E-09, not asked for by a remark: a small red one-way arrow on each side of the rock bridge, where people can drop about 6 yalms into the cavern.
 
-Checked and left as it was:
-
-- Water: 17 pools in the pond colour, each up to its shore line or the rock wall. They are water, not holes or pits.
-- The one name, Western Altepa Desert: where the game map prints it, in two lines, at the exit type's size. Its arrow starts where the drawn way ends.
-- The game map has no landmarks here. Clam shells, corals and plants along the walls are left out, as on the game map.
+Everything else is as it was: 17 pools, the steps east of the cavern, the exit label. No findings were open.
 
 Unsure:
 
+- Whether the bridge should have an arrow on both sides, or any. The drops come from the data and the 3D view; nobody tried them in the game.
+- The clam's shell lies near (908, 1425) in the texture, a few px north-west of the place the remark gives. I kept to the remark.
 - Whether the 14 small pools should show, since the game map leaves them out.
-- Whether the clam is worth a mark.
-- Whether the rock steps should be stairs: they are broad and natural, and the game map does not show them. compose draws more lines than there are steps.
-- The open south end has no label: it is a passage to another map of the zone, and E-04 (under discussion) says nothing names it.
+- Whether the broad rock steps should be stairs. compose draws more lines than there are steps.

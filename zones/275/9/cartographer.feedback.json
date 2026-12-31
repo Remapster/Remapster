@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "lift-shaft-pit",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "The two corridors that end at G-6 (907,800) and G-7 (832,875) lead nowhere: they end at the edge of an open lift shaft that nobody can walk on. Draw the shaft as a pit, filled brown (W-12): one closed square in the layer walls, rm-s-wall_built with data-pit=\"1\", x 757 to 907, y 725 to 875 (F-6 to G-7), with no floor inside; compose lays on the brown. Its east and south edges run across the ends of the corridors as the line at the sill. Take out floor-19 and floor-18, the short pieces of floor that run on past the end and fade. The corridors and all other lines stay as they are. Draw no lift, no platform, no name and no arrow there. This takes the place of the last sentence of the handoff doorways, on two passages to map 0.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: tried in the game on 2026-12-30: the corridor ends at a low sill, with open space behind it up to a far wall; nobody gets on from there, and there is nothing to use. The game's data has no exit there. It is the great lift shaft in the middle of the building, and it is drawn here as on the maps of Outer Ra'Kaznar (274) and Ra'Kaznar Inner Court (276), where Akaden chose the brown fill (Z-01, W-12). All its sides that people reach on this floor lie on this one square of 150 px.",
+   "applies_to": {
+    "box": [
+     186.75,
+     178.75,
+     229.25,
+     221.25
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

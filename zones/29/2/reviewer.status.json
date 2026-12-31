@@ -42,6 +42,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #216; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ],
  "state": "completed",
@@ -258,6 +273,89 @@
      },
      "decorator": {
       "drawing.svg": "9880c751365ef7d453d1c7afac323fbbf08deb6d",
+      "edges.geojson": "a385a57a68de345e152b291176f4092a1cb44493",
+      "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+      "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+      "trim.json": "01169bb82c0bd1f7052f8f4a64aef401815d199d",
+      "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+     }
+    }
+   }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #216",
+   "new_remarks": [
+    "cartographer:central-land-hills-apart",
+    "cartographer:southeast-lines-run-out"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ceb28a1e2573df2cbc5d296a693a8ecebbef85c3",
+      "drawing.svg": "87987d0d6760de7a55756191a86a9fff25ec9098",
+      "labels.json": "8c710f5f234f5d9f5143dcd76a3ee4c53cf3bd84",
+      "map.svg": "21204219c61c3a13694ee0f59fefaa920ba24691"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F011",
+       "role": "data",
+       "cell": "D-6/c3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "no jump leads to the island at D-6"
+      }
+     ],
+     "remarks": {
+      "cartographer:central-land-hills-apart": "7258fdcb430b",
+      "cartographer:southeast-lines-run-out": "df19a45d7118"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:central-land-hills-apart",
+     "cartographer:southeast-lines-run-out"
+    ],
+    "remarks": {
+     "cartographer:central-land-hills-apart": "7258fdcb430b",
+     "cartographer:southeast-lines-run-out": "df19a45d7118"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+      "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+      "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "ecf6aa88c7a887141df1709d9fbf5ed108c33481",
+      "edges.geojson": "a385a57a68de345e152b291176f4092a1cb44493",
+      "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+      "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",
+      "trim.json": "01169bb82c0bd1f7052f8f4a64aef401815d199d",
+      "walkable.geojson": "a372e89ba0792f81e2d4424fe69327d2921e9e6b"
+     },
+     "decorator": {
+      "drawing.svg": "87987d0d6760de7a55756191a86a9fff25ec9098",
       "edges.geojson": "a385a57a68de345e152b291176f4092a1cb44493",
       "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
       "frame.json": "cae930940f4d58ab93d3a622231c7419b5415d59",

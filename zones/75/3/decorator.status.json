@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "07912c5478e1f0e3219f4a634616e1c051f7af46",
+    "drawing.svg": "6f27d21f86af7157a809e483aa609670c0ddf0b6",
+    "edges.geojson": "432a24bd04416f70847185e65a24b74e95f8801c",
+    "features.geojson": "ddd84108b9ce7c3cff131baa4f9f73429ea20e67",
+    "frame.json": "89b2cb42c8811bc89410adc825b6abb8bb2fbb43",
+    "trim.json": "f569419e6783c5bc3e716dddda9de0344b6c2321",
+    "walkable.geojson": "6b880fae8c4ef590fa3d96a772a3521fcbe97d96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "The map has no labels on purpose: the game map prints no place name (only its title), and the brief has no exits, rooms or named places.",
    "applies_to": {
     "box": [
      768,
@@ -52,6 +69,8 @@
      1312
     ]
    },
+   "id": "no-names",
+   "text": "The map has no labels on purpose: the game map prints no place name (only its title), and the brief has no exits, rooms or named places.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "stairs-from-data",
-   "text": "The two flights beside the middle chamber are not on the game map. They come from the texture map and the height map, 0 to 4 yalm. The lines are 5 px apart, so there are fewer than steps.",
    "applies_to": {
     "box": [
      1012,
@@ -70,6 +87,8 @@
      1034
     ]
    },
+   "id": "stairs-from-data",
+   "text": "The two flights beside the middle chamber are not on the game map. They come from the texture map and the height map, 0 to 4 yalm. The lines are 5 px apart, so there are fewer than steps.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "plinths-traced-here",
-   "text": "The plinths and columns of the four halls are traced from this map's own texture and height maps, as the drawing of 75/1 is not in the decorator's sandbox. Outline class (rm-s-decoration) and column radius (3 px) may differ from 75/1. The game map draws neither these nor the teleporter platforms; findings F002 and F003 ask for them.",
    "applies_to": {
     "box": [
      768,
@@ -88,12 +105,32 @@
      1312
     ]
    },
+   "id": "plinths-traced-here",
+   "text": "The plinths and columns of the four halls are traced from this map's own texture and height maps, as the drawing of 75/1 is not in the decorator's sandbox. Outline class (rm-s-decoration) and column radius (3 px) may differ from 75/1. The game map does not draw them; finding F003 asked for them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-stencil-size",
+   "applies_to": {
+    "box": [
+     818,
+     882,
+     1230,
+     1294
+    ]
+   },
+   "text": "The six teleporter platforms are the stencil teleporter-aht-urhgan at 20 px, not at its own 24 px, on purpose: the remark platform-stencil asks for that size. They replace the squares with a disc that finding F002 asked for. The game map does not draw the platforms.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -128,6 +165,24 @@
    },
    "outputs": {
     "decor.svg": "4abd9a4d0067ae7547845aca441d3d669dddffd8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "07912c5478e1f0e3219f4a634616e1c051f7af46",
+    "drawing.svg": "6f27d21f86af7157a809e483aa609670c0ddf0b6",
+    "edges.geojson": "432a24bd04416f70847185e65a24b74e95f8801c",
+    "features.geojson": "ddd84108b9ce7c3cff131baa4f9f73429ea20e67",
+    "frame.json": "89b2cb42c8811bc89410adc825b6abb8bb2fbb43",
+    "trim.json": "f569419e6783c5bc3e716dddda9de0344b6c2321",
+    "walkable.geojson": "6b880fae8c4ef590fa3d96a772a3521fcbe97d96"
+   },
+   "outputs": {
+    "decor.svg": "3c1a62bafc678555dbccfc6a83ac211ea6e3369d",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

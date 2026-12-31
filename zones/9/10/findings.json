@@ -85,6 +85,28 @@
     "I-7": "both east corridors start at the room's wall, line up with their doorways and fade out before x 1136 with solid sides; nothing is drawn past the warps, as note north-rooms-only asks"
    },
    "summary": "The two north rooms and their three corridors follow the style guide of today: laid floor in one tone, straight built walls that join, three doorways at their measured width, and corridors that fade out before their warps with solid sides. There is no hole, pit, drop or label to draw in this part. No fault found."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2026-12-31T07:35Z",
+   "reviewed": {
+    "decor.svg": "260524cbf686cf8808c2a09902188eb577c6e5fe",
+    "drawing.svg": "60f14632728d7325c1c883c7c975ff02d0bca609",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f9b6b2fd0170afa6bc3f2b44917f0fbd3a1fec38"
+   },
+   "coverage": {
+    "H-7": "both rooms closed, corners join, the link and the three doorways are open at their measured width; the red wave spans the south corridor at y 928 and the walls go on behind it without a seam",
+    "I-7": "both east corridors run in full to x 1136, the purple and the white wave span them there, and behind them floor and solid sides fade out before x 1184",
+    "H-8": "only the end of the south corridor's fade, gone before y 976; no hall drawn, as wanted"
+   },
+   "remarks": {
+    "cartographer:corridors-fade-behind-portals": "followed: floor-2 and the side walls run to y 928 and x 1136; floor-3, floor-4 and floor-5 lie behind them at the asked places, 48 px long and as wide as the corridor, and fade out",
+    "decorator:portal-waves": "followed: red at (992, 928), purple at (1136, 864) and white at (1136, 928), each 26 by 20 px and from wall to wall; the two in I-7 are turned by 90 degrees; no name or mark",
+    "reviewer:corridors-fade-behind-portals": "followed: the waves and the short fading ways are there and are not raised; the floor farther behind the portals is left off"
+   },
+   "summary": "The two north rooms and their three corridors are drawn in full up to the coloured portals. A red, a purple and a white wave stand across the corridors from wall to wall, and behind each the corridor fades out with solid sides. Nothing else is drawn past the portals and no name or mark says where they lead. No fault found."
   }
  ],
  "findings": [

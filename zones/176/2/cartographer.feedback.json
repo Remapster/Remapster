@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "drop-to-map-1-ledge",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Map #2, F-7: the way to the south-west ends in a drop, which has no line. Draw a natural ledge line across it that joins the two walls: (746,870), (752,874), (758,883), (765,899), (773,909), (779,917), (791,931). Let the two walls that now end free there, near (755,878) and (785,918), end on it. The low side is the south-west side. The floor north-east of the ledge is ordinary floor right up to the line and does not fade. South-west of the ledge lies only a strip of the low ground, about 32 px deep, which fades out.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the ground falls about 10 yalms here, from -10 to -20, on to map #1, and a walk simulated in the collision data comes down but not back up. The game's map draws a line across this place, and map #1 draws the same drop as a ledge with a red arrow (W-05, E-09, Z-01).",
+   "applies_to": {
+    "box": [
+     184.5,
+     215.0,
+     201.0,
+     235.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

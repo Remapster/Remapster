@@ -6,6 +6,7 @@
 |---|---|
 | `tools/mapgen/edit.py` | the command, the server, its guard, the compose jobs, the lists |
 | `tools/mapgen/editdoc.py` | a map's files as one state, and back; drafts; bringing a draft onto changed files. No HTTP in it |
+| `tools/mapgen/editwork.py` | who changed which map, and whether it was composed since. No HTTP in it |
 | `tools/mapgen/editpic.py` | the pictures of the map without what is edited live, and the drawing of one label, title or compass, with compose's own code |
 | `tools/mapgen/edit.html` | the page: one file, plain JavaScript |
 | `tools/mapgen/byhand.py` | the marks of what a person edited or removed, and how the agents' tools keep them |
@@ -39,7 +40,7 @@ compose draws no label, and no generated exit label, whose id is in `removed`. T
 
 **`title.json`, `compass.json`**: `by_hand`, as they have it (SPEC 43, 45).
 
-**`signs.json`**: `by_hand` too (SPEC 57). The page does not have it yet: it shows the names that the signs replace, and no signs. A change is made in the file until then.
+**`signs.json`**: `by_hand` too (SPEC 57), without what is empty in it. The page moves the signs and their box, and gives them back to the step. It sets `at`, or `number_at` where a door or an arrow of the map is the sign and only the number moves; for the box also the `size` and `lines` that it has, since the step would otherwise make it smaller where something is near. What a text editor wrote there besides stays. The names at vortices and Maws are labels like any other: `compose.exit_labels` gives them, and the first change writes one into `labels.json`.
 
 **`decor.svg`** (part 3): an element that a person made or changed has `data-by-hand="1"`. One that a person removed stays where it is, with `data-by-hand="removed" display="none"`: no picture shows it, `layout.from_px` leaves it out, so compose never sees it, and an alternate's patch has it like any other line.
 
@@ -50,12 +51,13 @@ compose draws no label, and no generated exit label, whose id is in `removed`. T
 What the page edits, what a draft holds, and what is saved:
 
 ```json
-{"labels": [ ... ], "removed": [ ... ], "title": {"at": [1024, 80]}, "compass": {"size": 0.8}}
+{"labels": [ ... ], "removed": [ ... ], "title": {"at": [1024, 80]}, "compass": {"size": 0.8},
+ "signs": {"signs": {"exit.zone_line:z1f8": {"at": [1110, 812]}}, "box": {"at": [300, 1800], "size": 1, "lines": 1}}}
 ```
 
 - `labels`: the entries of labels.json, in its order, with their extra fields. After them come the exit labels that compose would draw by itself, each with `"_from": "exits"`. The page takes `_from` off an entry when it changes it. The server drops the others on save.
 - `label.text` may be an object (`{"key": "zone.name", ...}`). `drawn[id].text` is what it says. An edit replaces it by a string.
-- `title`, `compass`: `by_hand` of the two files, `{}` when nothing is set. Absent when the map has no such file.
+- `title`, `compass`, `signs`: `by_hand` of the three files, `{}` when nothing is set. Absent when the map has no such file. A rebase takes each sign for itself, and the box; in `both` they are `signs.<id>` and `signs.box`.
 - Later parts add keys of their own: `remarks` (part 2), `decor` (part 3). The server and the page pass on what they do not know.
 
 A new label gets the id `<type>.<slug of its text>`, with `-2`, `-3` when that is taken. Its `note` is `by hand`.
@@ -67,16 +69,17 @@ Every call needs the header `X-Edit-Token`. The server writes the token into the
 | call | body | answer |
 |---|---|---|
 | `GET /` | | the page |
-| `GET /api/start` | | `{"maps": [Map], "open": ["230/0"], "show": "230/0" or null, "styles": Styles, "themes": ..., "css": "<tokens.css>", "drafts": [Draft], "changed": [Changed]}` |
-| `GET /api/lists` | | `{"drafts": [Draft], "changed": [Changed]}` |
+| `GET /api/start` | | `{"maps": [Map], "open": ["230/0"], "show": "230/0" or null, "styles": Styles, "themes": ..., "css": "<tokens.css>", "drafts": [Draft], "changed": [Changed], "work": Work}` |
+| `GET /api/lists` | | `{"drafts": [Draft], "changed": [Changed], "work": Work}` |
+| `POST /api/who` | `{"who": "Spalose"}` | `{}`. Who is at the page: "Whose changes" |
 | `PUT /api/open` | `{"open": ["230/0", "104/0"]}` | `{}`: the tabs, for the next start |
 | `GET /api/map/230/0` | | Doc |
 | `PUT /api/draft/230/0` | `{"state": State, "base": Base, "by": "<window>", "n": 12, "over": "<rev>" or null}` | `{"saved": "<time>"}`; 409 with `{"error": ..., "other": true, "rev": "<rev>"}` when another window wrote the draft since |
 | `DELETE /api/draft/230/0` | | `{}`: moved to `drafts/old/`, not deleted |
 | `POST /api/rebase/230/0` | `{"state": State, "base": Base}` | `{"doc": Doc, "state": State, "both": ["shop.gems"]}`: the person's changes on the files as they are now. `both`: what both changed; the person's stays. A remark is `<role>:<id>` there |
-| `POST /api/draw/230/0` | `{"labels": [entry], "title": {}, "compass": {}}`, each optional | `{"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn}` |
+| `POST /api/draw/230/0` | `{"labels": [entry], "title": {}, "compass": {}, "signs": {}}`, each optional | `{"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn, "signs": Signs}` |
 | `POST /api/crossed/230/0` | `{"stamp": "<of its pictures>", "arrows": [{"id": "one-way", "x": 856, "y": 998, "scale": 1, "transform": "rotate(265 900 1019)", "width_px": 4}]}` | `{"crossed": ["<path data in map units>"]}`: where the walls of that picture fade under each, `""` for none. 404 when the picture is no longer there |
-| `POST /api/save/230/0` | `{"state": State, "base": Base, "compose": true}` | `{"doc": Doc, "job": "7"}`; 409 with `{"error": ..., "files": ["labels.json"]}` when a file is not as in `base.files` |
+| `POST /api/save/230/0` | `{"state": State, "base": Base, "compose": true, "who": "Spalose"}` | `{"doc": Doc, "job": "7"}`; 409 with `{"error": ..., "files": ["labels.json"]}` when a file is not as in `base.files` |
 | `POST /api/compose/230/0` | | `{"job": "8"}` |
 | `GET /api/job/7` | | `{"map": "230/0", "state": "waits" or "runs" or "done" or "failed", "seconds": 5.1, "said": "<lines>", "before": "<url>", "after": "<url>"}` |
 | `GET /pic/230/0/<stamp>/<name>.png` | | a picture (below), cached for good |
@@ -101,7 +104,7 @@ The page's Content-Security-Policy runs its own `<script>` alone: no `onclick=` 
 ```json
 {"map": "230/0", "name": "...", "line": null, "alternate_of": null, "alternates": ["185/0"],
  "base": Base, "draft": {"state": State, "base": Base, "at": "...", "rev": "<rev>"} or null, "behind": [],
- "drawn": {"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn},
+ "drawn": {"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn, "signs": Signs},
  "generated": {"title": {"at": [1024, 80], "size": 1, "title": "..."}, "compass": {"at": [1728, 1728], "size": 1}},
  "pics": {"stamp": "ab12", "size": 4096, "below": "<url>", "below_large": "<url>", "grid": "<url>", "edge": "<url>" or null,
           "paper": {"dark": "<url>", "light": "<url>"} or null, "whole": "<url>", "css": "<tokens.css of the map's theme>", "glow": {"label": Glow, "paper": Glow, "arrow": Glow}, "line_fade": 0.5},
@@ -120,9 +123,11 @@ The page's Content-Security-Policy runs its own `<script>` alone: no `onclick=` 
 
 `box` is the text block before it is turned, `at` the point that it turns about (anchor plus offset), both in px. For a title or compass there are only `svg`, `box`, `at` and `size`; it is null when the map has none or it is hidden. What cannot be drawn is `{"error": "<why>"}`. `arrow_ends` are its tail and its tip.
 
+**Signs**: `{"signs": {"<id of the exit>": {"svg", "number", "box", "number_box", "at", "turn", "width", "n", "number_at", "to"}}, "box": {"svg", "box", "at", "size", "lines"} or null, "instead": ["<id>"], "arrows": ["<id>"]}`, from `signs.drawn`. `svg` is empty where a door or an arrow of the map is the sign. `to` is the name of the zone. The page shows no label whose id is in `instead`; of those in `arrows` it shows the arrow alone. Null for a map without signs, `{"error": ...}` when `by_hand` has a mistake: the page then shows the names, as compose does.
+
 ## The layers of the page
 
-From below: `below` (all under the labels), the glow, leaders and texts (one inline SVG, viewBox 0 0 512 512, with tokens.css and the three fonts of `addons/remapster2/themes/paper/paper/fonts/`), title and compass, `grid` (`mix-blend-mode: multiply`), `paper.dark` (multiply), `paper.light` (color-dodge), `edge` (no blend mode). Handles lie over all of it, in an SVG of screen px. `below` has no paper round the labels: the page draws it as it draws the glow. It shows where trees made way for labels when the map was last composed; that is right again after the next compose.
+From below: `below` (all under the labels), the glow, leaders and texts (one inline SVG, viewBox 0 0 512 512, with tokens.css and the three fonts of `addons/remapster2/themes/paper/paper/fonts/`), signs and their box, title and compass, `grid` (`mix-blend-mode: multiply`; the page cuts the box of the signs out of it), `paper.dark` (multiply), `paper.light` (color-dodge), `edge` (no blend mode). Handles lie over all of it, in an SVG of screen px. `below` has no paper round the labels: the page draws it as it draws the glow. It shows where trees made way for labels when the map was last composed; that is right again after the next compose.
 
 - **The pictures** are made when they are asked for: `editpic.pics` names them at once, and `GET /pic/...` answers with `editpic.path(bundle, stamp, name)`, which makes the picture first where it is missing. So the page asks for all it needs and shows each as it comes: `below` (2048 px, 0.1 to 1 s), and then `below_large` (`size` px, 0.5 to 2.5 s) over it or in its place. `whole` takes 2 to 3 s and is asked for only to compare. The server asks for the old map's `whole` before a compose, since a picture of an older map is no longer made after it. `editpic` gives the paper as a file of the repository (`assets/paper/default-dark.jpg`), for `/asset/`.
 - **Colours**: a map with a theme ([S], Dynamis, Abyssea) has its own. `pics.css` is tokens.css in them, and Drawn's SVG has them too. The page takes the css of the tab that is shown, in place of the one of `/api/start`.
@@ -131,7 +136,19 @@ From below: `below` (all under the labels), the glow, leaders and texts (one inl
 
 ## Files outside git
 
-`build/edit/` of the checkout, whatever `workDir` says, so two checkouts never share a draft: `drafts/<zone>-<id>.json` (`{"map", "at", "state", "base"}`), `drafts/old/`, `open.json`, `show.json` (the map that `mg edit 230` asked for, until the page took it), `pics/<zone>-<id>/<stamp>/`, `composed/<zone>-<id>/job-<n>/` (`before.webp`, `after.webp`), `token` (kept, so that a page that was open goes on when the editor is started again), `server.json` (`{"url", "pid"}`: a second `mg edit` opens the page of the server that is there).
+`build/edit/` of the checkout, whatever `workDir` says, so two checkouts never share a draft: `drafts/<zone>-<id>.json` (`{"map", "at", "state", "base"}`), `drafts/old/`, `open.json`, `show.json` (the map that `mg edit 230` asked for, until the page took it), `pics/<zone>-<id>/<stamp>/`, `composed/<zone>-<id>/job-<n>/` (`before.webp`, `after.webp`), `work.json` (whose changes, below), `token` (kept, so that a page that was open goes on when the editor is started again), `server.json` (`{"url", "pid"}`: a second `mg edit` opens the page of the server that is there).
+
+## Whose changes
+
+Work is `{"Spalose": {"104/0": "saved"}}`: for each name the maps that this person changed, each `saved`, `composed` or `remarks` (nothing but remarks, which need no compose). The list of maps filters by it. The page sends the name of "Who are you?" as `who` with a save. It is in the browser's localStorage as `edit.by`, the same one that remarks take. A save without it is not counted for anybody.
+
+- **Why a file of its own.** `by_hand` has no name, a commit has the name of whoever sent it, and one pull request can hold the work of both editors. So the server keeps it in `work.json`, on this computer, from the first save with a name on.
+- **Work from before.** The page sends the name with `POST /api/who` when somebody says it, and when it opens and knows it already. While `work.json` has no name at all, the server then counts the files that are not committed as that person's, against the last commit. A map is `composed` if its map.svg is not committed either and is no older than the change, by the times of the files. If an uncommitted remark is new and by somebody else, two people worked here, and nobody gets any of it. The name is in `work.json` after that, so this happens once. If the wrong person said it first, delete `work.json` and reload the page as the right one: what is not committed is counted anew, the rest is lost. Work that was committed before stays unknown.
+- **What counts** is read from the files each time. For every file that a person's saves wrote, `work.json` has the git blob from before the first save and from the last. The change counts while the file is not as before. If it is as before, it counts when git has the saved blob: it was committed, and this branch does not have it yet. Otherwise it was undone or dropped.
+- **Composed** means that the editor began a compose after the save, or that map.svg is another one than at the save, by `mg compose` or by a pull. Not so when the drawn change is uncommitted and map.svg is as in git, since that one came without the change. A save after the last compose makes the map `saved` again.
+- **Git is asked once** for all maps, with `cat-file --batch-check` and `GIT_NO_LAZY_FETCH=1`: a clone with `--filter=blob:none` would otherwise fetch each blob it lacks from GitHub.
+
+The page keeps the filter as `edit.filter` and the list for the next map as `edit.queue`, both in localStorage. The queue is what the list showed when maps were last opened from it. If a search left only one map, the queue is the filter without the search.
 
 ## Part 2: remarks
 

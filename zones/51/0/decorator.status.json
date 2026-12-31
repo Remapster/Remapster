@@ -75,100 +75,47 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c72b8d55c6e4fe0d3f6de46c84a834bce62791ff",
+    "drawing.svg": "fb87f7761a2e7cacbce8a3a273d1b077894efe50",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c72b8d55c6e4fe0d3f6de46c84a834bce62791ff",
+    "drawing.svg": "09cf4664c2f70e08c3ff8bd1cc23cfbc884d54ea",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "applies_to": {
-    "box": [
-     1386,
-     1170,
-     1430,
-     1222
-    ]
-   },
-   "id": "judenah-place",
-   "text": "Judenah Signal Tower stands at its place in the data, (1408, 1203). The game map prints its figure about 70 px further east. Its figure is the game map's, made smaller so that it covers neither the wall north of it nor the dashed tunnel beside it.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1598,
-     920,
-     1634,
-     962
-    ]
-   },
-   "id": "tower-octagons",
-   "text": "The watchtowers are now upright figures (F011). They cover the octagons wall-t65229 and wall-329 and the outline of floor-33, so the opening of the eastern one at door _1f0 no longer shows. The octagons are not needed for the figures and can be taken out. decor-check lists them for that reason.",
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "applies_to": {
-    "box": [
-     600,
-     1180,
-     975,
-     1430
-    ]
-   },
-   "id": "aydeewa-names",
-   "text": "The label exit.zone_line:z1f4 stands for five tunnels and has the type building (34 px), as the exit size fits nowhere between them. It keeps its id and link. Its other four leaders are drawn in decor.svg as leader.z1fg, leader.z1fe, leader.z1fi and leader.z1f6, since a label can have one. The label of z1fa has the exit type again.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-29"
-  },
-  {
-   "applies_to": {
-    "box": [
-     340,
-     500,
-     1700,
-     1860
-    ]
-   },
-   "id": "hills",
-   "text": "162 hills are placed anew after the clusters of the game map. Each is moved at most 32 px to stay off floors, walls, tunnels, leaders and names; 14 without room are left out. The game map shows no trees, so no wood is drawn.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-29"
-  },
-  {
-   "applies_to": {
-    "box": [
-     765,
-     850,
-     1140,
-     1050
-    ]
-   },
-   "id": "zfech-place",
-   "text": "The mountains of Zfech Rise stand south-east of the game map's figure, and the name south-west of its printed place. The tunnel of z1fa and its exit name take the room north of them.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-29"
-  },
   {
    "applies_to": {
     "box": [
@@ -179,8 +126,8 @@
     ]
    },
    "id": "mamook-drop",
-   "text": "The drop at ledge-1 is meant: people drop north from the clearing over ledge-1 into the hollow and cannot get back up. It was tried in the game client on 2026-12-29: the drop of about 3.5 yalms worked in 3 of 3 tries, and 0 of 7 lines and 0 of 8 directions led back up. The red one-way arrow drop.mamook-clearing now stands across ledge-1 at (705, 1654) and points north, as mamook-clearing-drop asks. It has 0.6 of the full size, so that floor stays free on both sides. This replaces the earlier note that no arrow is drawn and nobody had tried the drop.",
    "meant": true,
+   "text": "The drop at ledge-1 is meant: people drop north from the clearing over ledge-1 into the hollow and cannot get back up. It was tried in the game client on 2026-12-29: the drop of about 3.5 yalms worked in 3 of 3 tries, and 0 of 7 lines and 0 of 8 directions led back up. The red one-way arrow drop.mamook-clearing now stands across ledge-1 at (705, 1654) and points north, as mamook-clearing-drop asks. It has 0.6 of the full size, so that floor stays free on both sides. This replaces the earlier note that no arrow is drawn and nobody had tried the drop.",
    "for": [
     "reviewer",
     "cartographer"
@@ -190,22 +137,95 @@
    "at": "2026-12-29"
   },
   {
-   "id": "leaders-held",
-   "text": "The three leaders of F015, F016 and F017 are unchanged on purpose. mamook-clearing-drop says to change nothing else on the map in this correction of 2026-12-29. The findings are right and stay open for a later round, once the editors allow more changes.",
+   "id": "aydeewa-signs",
    "applies_to": {
     "box": [
-     600,
-     1180,
-     1510,
-     1475
+     190,
+     560,
+     1820,
+     1480
     ]
    },
+   "text": "Wajaom Woodlands has ten tunnels to Aydeewa Subterrane, so the finished map has a sign at each (E-12) in place of the six names. The decorator's preview still shows the names. In the preview, bushes and the mountains of Zfech Rise lie under the names of z1fa and z1f4 and under the leaders of z1f0, z1f8 and z1fa; that is meant, as none of those names and leaders is on the finished map. svgq.py labels and leaders report them for the same reason. The bushes keep about 26 px clear of the far end of each tunnel, for the signs.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "judenah-place",
+   "applies_to": {
+    "box": [
+     1449,
+     1179,
+     1503,
+     1299
+    ]
+   },
+   "text": "Judenah Signal Tower stands where the game map has it, about 70 px east of its place in the data, as judenah-signal-tower asks.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hollow-g9-arrows",
+   "applies_to": {
+    "box": [
+     820,
+     1070,
+     890,
+     1185
+    ]
+   },
+   "text": "Two red arrows for hollow-g9-drops. The south one crosses the ledge at (830, 1177) in 0.45 of full size. The north-east one crosses at (870, 1087) in 0.36, about 10 px north-west of the spot in the remark: at (874, 1096) the way is only about 10 px wide, and the head would touch its far wall. Nobody gets back up at either.",
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bushes",
+   "applies_to": {
+    "box": [
+     340,
+     500,
+     1700,
+     1860
+    ]
+   },
+   "text": "96 clumps of bushes stand for the clusters of the game map, for woods-not-hills. Only what is on the finished map holds them back, so no longer a name of Aydeewa Subterrane (F019). Each is moved at most 44 px, to stay off floors, walls, tunnels, names and towers. Where the land is narrow the clump is smaller than on the game map. 6 clusters without room are left out, at about (880, 1028), (1340, 805), (1480, 885), (1015, 1700), (965, 1165) and (1435, 1235).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "zfech-place",
+   "applies_to": {
+    "box": [
+     730,
+     840,
+     1140,
+     1050
+    ]
+   },
+   "text": "The mountains of Zfech Rise stand at x 732 to 1087, y 892 to 1004, over the place of the game map's figure (F019). They leave a gap at x 844 to 886 for the sign of z1fa and its number. The name stands under the two eastern mountains, about 35 px below its printed place, clear of the grid line y 960.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -276,6 +296,42 @@
    "outputs": {
     "decor.svg": "451e95b1424bff4c8db7d929048ca8bf86905ac4",
     "labels.json": "1f75d5ac4fbb67e2410dbb9c073e0f8238eadc0e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c72b8d55c6e4fe0d3f6de46c84a834bce62791ff",
+    "drawing.svg": "fb87f7761a2e7cacbce8a3a273d1b077894efe50",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "decor.svg": "185b823ba2d7f8ef3ab98b64f222a75c1c4912b6",
+    "labels.json": "93e22079d4b85fd11779f93c9c2225db62b132d1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c72b8d55c6e4fe0d3f6de46c84a834bce62791ff",
+    "drawing.svg": "09cf4664c2f70e08c3ff8bd1cc23cfbc884d54ea",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "decor.svg": "b541f6a68ad6cd465ee984b1f51c226df13e2d9e",
+    "labels.json": "ec2e08fe5bd6c09d6e24af3757ece49c8483792a"
    }
   }
  ]

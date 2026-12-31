@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "39/0",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -59,7 +59,64 @@
     "whole": "Beside the original only the four exits, their ways, the palisade and the boats differ. Walls, coast, roads, trees, rocks and names are otherwise alike, and the game map and texture map show no other change. No exit label or arrow is left. The grid line at the foot of OF in the sea's name stays, as its position is given (N-14). The Outpost leader ends on its own building, as on the original. The large unreachable ground is cliff top outside the walls and the hill in D-7, which is closed with paper inside."
    },
    "summary": "The map follows its original and shows what this zone has otherwise: four gone exits without label or arrow, three ways closed at their ends, a palisade across the way in G-9 with nothing behind it, and wrecked boats in L-6 and M-10. No fault found."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T09:57Z",
+   "reviewed": {
+    "decor.svg": "4af507fc671fbb281b5540b2b7b87d6fe5d284a5",
+    "drawing.svg": "5b256a6edcbff2ae387b192399160b202e3e1407",
+    "labels.json": "fb00f41b096812c0adbba994012bda5356dbcb31",
+    "map.svg": "45a34ea129cd6c9ee9e9b73c2222bd1cde634ccc"
+   },
+   "coverage": {
+    "S1": "The way north ends at a natural wall from (1461, 704) to (1483, 703) that joins both side walls; nothing is left north of it. The western and eastern boats stand in front, the northern one is gone. Place 4 shows no change: the ground there is continuous in the texture and height maps, with only driftwood on it. The boats are hard to make out, see the finding.",
+    "S2": "The beach ends at a natural wall from the shore at (230, 949) to the cliff at (249, 966), joined at both ends. The tunnel, its dashes and the cliff ends at its mouth are gone. The sea's edge west of it stays and meets the coast at (217, 970); the bare land between is where the mangroves stand, as the remark asks.",
+    "S3": "The palisade wall-133 follows the fence in the texture map from side wall to side wall, built and straight. The road ends just before it, and nothing is drawn behind it.",
+    "S4": "The way southeast ends at a natural wall from (1619, 1302) to (1638, 1302), joined to both side walls. All three boats stand in front of it, and nothing is left of the way through L-11 and M-11.",
+    "whole": "Beside the original only the four closed ways, the four exit names with their arrows, the boats, the title and the compass differ. The other ground, roads, water, tunnels, trees and names are alike, and the texture map shows no other change. The floor data beyond the closings is left out by the remarks and E-11. No exit is left, so there is no arrow to check."
+   },
+   "remarks": {
+    "cartographer:l6-boats-shut": "followed",
+    "cartographer:m10-boats-shut": "followed",
+    "cartographer:b8-tunnel-shut": "followed",
+    "decorator:l6-north-boat": "followed"
+   },
+   "summary": "The map follows its original and shows what this zone has otherwise. The ways in L-6 and M-10 now end at a wall just behind the wrecked boats, the beach in B-8 ends at the mangroves with no tunnel, and the palisade closes the way in G-9. Nothing is drawn behind any of them. Only a blemish at the small boats in L-6 is left."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "L-6/a1",
+   "box": [
+    1463,
+    704,
+    1484,
+    714
+   ],
+   "ids": [
+    "boat-l6-west",
+    "boat-l6-east"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The two boats in L-6 are hard to recognise",
+   "text": "At zoom 2 boat-l6-west reads as a small zigzag and boat-l6-east as a crumb on the wall: the outlines touch the side walls and leave only 1 to 2 px of paper inside. The notch at (1468, 708) breaks up the western hull. Right would be one plain, pointed hull each, like the boats in M-10, still in front of the closing wall and at the same places. If there is no room for that, they can stay as they are; the wall alone already shows that the way ends.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }

@@ -4,13 +4,15 @@ import os
 import re
 import unittest
 
+from lxml import etree
 from shapely.geometry import box
 
-from tools.mapgen import addon, compose, editdecor, title as T, ximap_repo
+from tools.mapgen import addon, byhand, compose, draw, editdecor, title as T, ximap_repo
 from tools.mapgen.tests.test_addon import DRAWING, LABELS, SEA, SVG, THINGS
 from tools.mapgen.tests.test_compose import HAVE_RSVG, REPO, TempRepo, by_id, decor, parse, street
 from tools.mapgen.tests.test_svgq import Folder, Q
 
+parse_text = etree.fromstring
 B = Q.helper('svgbanner')
 BANNER = '<use {id}href="#rm-banner-bastok" x="330" y="125" width="86" height="96.25"/>'
 GUIDE = os.path.join(REPO, '.claude', 'skills', 'remapster-style-guide', 'labels.html')
@@ -32,7 +34,7 @@ class OneTruthTests(unittest.TestCase):
 
     def test_the_maps_are_those_of_the_style_guide(self):
         rule = re.search(r'<article id="N-16">.*?</article>', read(GUIDE), re.S)[0]
-        guide = {name.strip(): nation.replace("San d'Oria", 'sandoria').lower() for nation, names in re.findall(r"<br>([\w' ]+): ([^;.]+)[;.]", rule)
+        guide = {name.partition('(')[0].strip(): nation.replace("San d'Oria", 'sandoria').replace(' ', '').lower() for nation, names in re.findall(r"<br>([\w' ]+): ([^;.]+)[;.]", rule)
                  for name in names.split(',')}
         zones = {z: json.loads(read('zones', str(z), 'zone.json')) for z in B.MAPS}
         self.assertEqual(guide, {zones[z]['name']: nation for z, nation in B.MAPS.items()})
@@ -58,9 +60,39 @@ class PlaceTests(Folder):
     def places(self, text):
         return [tuple(float(v) for v in m) for m in re.findall(r'<use [^>]*x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/>', text)]
 
-    def test_only_the_nine_maps_get_one(self):
+    def test_only_the_maps_of_the_rule_get_one(self):
         self.assertIn('this map gets none', self.banner(self.floor(900, 900, 1100, 1100), '--zone', 104))
         self.assertIn('#rm-banner-bastok', self.banner(self.floor(900, 900, 1100, 1100), '--zone', 106))
+        self.assertIn('#rm-banner-ahturhgan', self.banner(self.floor(900, 900, 1100, 1100), '--zone', '52/1'))
+        self.assertIn('this map gets none', self.banner(self.floor(900, 900, 1100, 1100), '--zone', '52/2'))
+
+    def test_an_alternate_gives_up_the_one_of_its_original(self):
+        use = '<g id="a"><use id="banner" data-layer="decorations" href="#rm-banner-jeuno" x="200" y="200" width="440" height="386"/></g>'
+        self.assertIn('NOT OK: take out banner', self.banner(self.floor(900, 900, 1100, 1100), '--zone', 84, decor=use))
+
+    def test_only_jeunos_may_stand_on_the_sea(self):
+        water = '<g id="a"><path id="{}" data-layer="water" class="rm-f-water" d="M{} Z"/></g>'
+        sea, lake = water.format('sea', '700,0 L2048,0 L2048,2048 L700,2048'), water.format('lake', '700,90 L1960,90 L1960,1960 L700,1960')
+        land = self.floor(0, 0, 640, 2048)
+        got = self.places(self.banner(land, 'jeuno', '--at', 1400, 1000, decor=sea))
+        self.assertTrue(got)
+        for x, y, w, h in got:
+            self.assertGreaterEqual(x, 715)
+        for nation, decor in (('jeuno', lake), ('adoulin', sea)):
+            self.assertIn('leave it out', self.banner(land, nation, decor=decor))
+
+    def test_an_editors_stays_where_and_as_it_is(self):
+        use = '<g id="a"><use id="banner" data-layer="decorations" href="#rm-banner-jeuno" x="800" y="800" width="308" height="270.2" data-by-hand="1"/></g>'
+        for zone, floor in ((126, (700, 700, 1300, 1300)), (126, (80, 80, 1968, 1968)), (84, (700, 700, 1300, 1300))):
+            text = self.banner(self.floor(*floor), '--zone', zone, decor=use)
+            self.assertNotIn('NOT OK', text)
+            self.assertNotIn('leave it out', text)
+
+    def test_the_next_run_keeps_an_editors(self):
+        use = '<use id="banner" data-layer="decorations" href="#rm-banner-jeuno" x="800" y="800" width="308" height="270.2" data-by-hand="1"/>'
+        text, said = byhand.keep_decor(EMPTY.format(f'<g id="sea">{use}</g>'), EMPTY.format('<g id="land"/>'))
+        self.assertIn(use, text)
+        self.assertEqual(len(said), 1)
 
     def test_it_is_near_the_gate_covers_nothing_and_its_words_keep_off_the_grid(self):
         got = self.places(self.banner(self.floor(80, 900, 1968, 1968), 'bastok', '--at', 1700, 900))
@@ -126,15 +158,63 @@ class ComposeTests(unittest.TestCase):
     def test_it_is_an_ornament_on_the_map(self):
         root = parse(self.file(self.with_banner))
         group = by_id(root, compose.BANNER_GROUP)
-        self.assertEqual([e.get('id') for e in group], ['banner.0'])
+        self.assertEqual([e.get('id') for e in group if e.tag == f'{SVG}use'], ['banner.0'])
+        self.assertEqual(group[-1].get('id'), 'banner.0')        # over its glow
         self.assertEqual(group.getparent().get('id'), 'ornaments.gen')
-        self.assertEqual(len([e for e in root.iter(f'{SVG}use') if e.get('href') == '#rm-banner-bastok']), 1)
+        self.assertEqual([e.get('id') for e in root.iter(f'{SVG}use') if e.get('href') == '#rm-banner-bastok'], ['glow.banner.0', 'banner.0'])
         self.assertIsNotNone(by_id(root, 'rm-banner-bastok'))
         self.assertEqual((self.report['banner'], self.banner_report['banner']), (0, 1))
         self.assertNotIn('banner', self.without)
 
+    def test_it_glows_as_the_labels_do(self):
+        root, t = parse(self.file(self.with_banner)), json.loads(read('assets', 'style', 'tokens.json'))['shading']['label_glow']
+        light = by_id(root, compose.BANNER_GROUP)[0]
+        self.assertEqual((float(light.get('opacity')), light.get('style')), (t['opacity'], 'mix-blend-mode:screen'))
+        label, banner = (re.search(rf'<filter id="{n}".*?</filter>', compose.label_filter(n, self.tokens()))[0] for n in ('rm-label-glow', 'rm-banner-glow'))
+        self.assertEqual(label.replace('rm-label-glow', 'rm-banner-glow'), banner)
+        self.assertIsNotNone(by_id(root, 'rm-banner-glow'))
+
+    @staticmethod
+    def tokens():
+        return json.loads(read('assets', 'style', 'tokens.json'))
+
+    def test_the_glow_of_a_worn_one_is_seen_through_its_mask(self):
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs>' + draw.symbol('banner-tavnazia', REPO).replace(' rm:anchor', ' data-anchor')
+               + '</defs><g id="ornaments.gen"/></svg>')
+        root = parse_text(svg)
+        use = parse_text('<use xmlns="http://www.w3.org/2000/svg" id="banner" href="#rm-banner-tavnazia" x="10" y="10" width="106" height="96.5"/>')
+        compose.place_banner(root, [use], self.tokens())
+        light = by_id(root, compose.BANNER_GROUP)[0]
+        self.assertEqual(light.get('mask'), 'url(#rm-wear.banner)')
+        self.assertEqual(by_id(root, 'rm-wear.banner')[0].get('href'), '#rm-banner-tavnazia.wear')
+        self.assertFalse([e for e in by_id(root, 'rm-banner-tavnazia.whole').iter() if e.get('mask') or e.tag == f'{SVG}mask'])
+        self.assertTrue([e for e in by_id(root, 'rm-banner-tavnazia').iter() if e.get('mask')])
+
+    def test_where_the_ground_is_dark_the_paper_shows_instead_of_the_light(self):
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs>' + draw.symbol('banner-jeuno', REPO).replace(' rm:anchor', ' data-anchor')
+               + '</defs><g id="paper.gen"/><g id="water.gen"><g id="water.gen.fill"><rect width="256" height="512" fill="#506040"/></g></g><g id="terrain.gen"/><g id="shading.gen"/>'
+               '<g id="buildings.gen"/><g id="decorations.gen"><g id="decorations.gen.decor"/></g><g id="ornaments.gen"/></svg>')
+        root = parse_text(svg)
+        by_id(root, 'paper.gen').append(parse_text('<rect xmlns="http://www.w3.org/2000/svg" width="512" height="512" fill="#edd08e"/>'))
+        use = parse_text('<use xmlns="http://www.w3.org/2000/svg" id="banner" href="#rm-banner-jeuno" x="201" y="100" width="110" height="96.5"/>')
+        dark = compose.banner_ground(root, [use], self.tokens())
+        n = len(dark[0]) / 512
+        at = lambda x, y: float(dark[0][int(y * n), int(x * n)])
+        self.assertEqual((at(230, 175), at(282, 175), at(50, 175)), (1, 0, 0))
+        compose.halo(root, self.tokens(), banners=[use], dark=dark)
+        self.assertEqual(by_id(root, 'water.gen.fill').get('mask'), 'url(#rm-halo)')
+        compose.place_banner(root, [use], self.tokens(), dark)
+        self.assertEqual(by_id(root, compose.BANNER_GROUP)[0][0].get('mask'), 'url(#rm-light.banner)')
+
     def test_the_addon_gets_the_same_files_as_without_it(self):
-        self.assertEqual(addon.build(self.file(self.with_banner)), addon.build(self.file(self.without)))
+        """Of every nation: Tavnazia's holds a picture, its wear, which its glow is seen through too."""
+        without = addon.build(self.file(self.without))
+        for nation in B.SIZE:
+            with self.subTest(nation):
+                text, report = self.made(BANNER.format(id='').replace('bastok', nation))
+                self.assertIn(f'href="#rm-banner-{nation}', re.search(r'<use [^>]*id="glow\.banner\.0"[^>]*>', text)[0])
+                self.assertIsNone(report['addon_problem'])
+                self.assertEqual(addon.build(self.file(text)), without)
 
     def test_title_and_compass_keep_off_it(self):
         middle = box(332, 127, 414, 219)

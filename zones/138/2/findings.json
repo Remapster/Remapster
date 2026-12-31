@@ -20,6 +20,27 @@
     "whole": "Same as the original but for I-8. The arrow points west out of the Keep way and its name is the nearest to the tip. No other way, wall, road, water or building differs in the game map or texture."
    },
    "summary": "The map matches its approved original except at the east door way, where the two side ways are closed as the 3D view and the floor data show. The middle way, the exit to the Keep and all ways to the other maps are open. Only the hand-set markers map_a and map_b no longer fit the drawing, which is for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T10:56Z",
+   "reviewed": {
+    "decor.svg": "7c4cd77679aea05e1c692d5120a29db16e8c1437",
+    "drawing.svg": "858311db29ed4e3378839ed049945d1758280e70",
+    "labels.json": "d6e01bf7d2e2e8d2b88dbac1200b5ee34e3d762e",
+    "map.svg": "6dbfeb6a535acb605ddb20029074f823f1627756"
+   },
+   "coverage": {
+    "S1": "The way to Castle Zvahl Keep [S] is open and fades out to the west with its stairs; arrow and name follow on its line.",
+    "S2": "Door _3u4 is open, wall-53 is gone and wall-30 shows faintly under the way. The 3D view shows a grille there, but the game lists it as a door, so open is right. Place 1, a slim pillar, and place 2, crates and a jar, are too small to draw; the drops listed in the side rooms are such things too. The low walk at the north-east is drawn as in the original, shut at wall-50 by a grille that the 3D view shows. How people get into that walk is not settled: stops.geojson lists no drop over ledge-9, against the handoff; see the report.",
+    "S3": "The middle way is open at _3u3 and fades out past it. The side ways end at x 1152, where the 3D view shows solid wall across both and the floor data ends. castle-wall-n and castle-wall-s run down to the middle way without a gap and do not cross it.",
+    "whole": "Beside the original, the game map, the texture and the walkable floor nothing else differs: ring, corner halls with their round drops and red arrows, side rooms, north and south stairs and the castle wall are alike. The exit's arrow points west and its name is the nearest to the tip."
+   },
+   "remarks": {
+    "cartographer:raised-way-doors-open": "followed: no wall line crosses the way at x 986 (H-8) or x 1176 (I-8), floor-13 carries it on to x 1206, and the faint covered edge wall-30 is there at x 985"
+   },
+   "summary": "The map matches its approved original but for the east side of I-8 and door _3u4 in H-8. The raised middle way is open at both doors as the remark asks, its floor east of the gate and the faint covered edge under it are there, and the two side ways beside it end at solid wall. Only the hand-set markers map_a and map_b do not fit the drawing, which is for the editors."
   }
  ],
  "findings": [
@@ -51,6 +72,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: both markers are at x 1155, about 3 px behind the walls at x 1152. New 3D views show solid wall across both side ways. Whether the game moves players on from there needs a look in the game by an editor."
     }
    ]
   }

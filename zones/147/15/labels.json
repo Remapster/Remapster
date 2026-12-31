@@ -3,21 +3,16 @@
     {
       "anchor": {
         "map": [
-          1703.2,
-          992.6
+          1665,
+          992
         ]
-      },
-      "arrow": {
-        "angle": 180.0,
-        "gap": 72,
-        "length": 44
       },
       "id": "exit.zone_line:z432",
       "label": {
         "align": "left",
         "offset": [
-          -182,
-          48
+          -140.8,
+          52.6
         ],
         "text": "Qulun Dome",
         "valign": "middle",
@@ -26,34 +21,20 @@
       "link": {
         "zone": 148
       },
-      "note": "exits: name from exits.json. Below its arrow: the south tunnel at x 1510 leaves no room at the tip.",
+      "note": "exits: name from exits.json. One name for z432 and z434, as the remark one-name-below-hole asks; moved 3 px east and 4 px down, to keep 3 px from the rim of the burnt hole. This leader goes to the way from the east; the one to the way in L-8 is that of exit.zone_line:z434.",
       "style": "label.exit",
-      "type": "exit"
-    },
-    {
-      "anchor": {
-        "map": [
-          1504,
-          1021.24
-        ]
-      },
-      "id": "exit.zone_line:z434",
-      "label": {
-        "align": "center",
-        "offset": [
-          6,
-          -119
+      "type": "exit",
+      "leader": {
+        "points": [
+          [
+            0,
+            33
+          ]
         ],
-        "text": "Qulun Dome",
-        "valign": "middle",
-        "wrap": 150
-      },
-      "link": {
-        "zone": 148
-      },
-      "note": "exits: name from exits.json. Wrapped: on one line it would touch the chambers at x 1442 and x 1677. No brown arrow, as people only arrive here (E-09); so the name stands 24 px nearer to the mouth than before.",
-      "style": "label.exit",
-      "type": "exit"
+        "shape": "straight",
+        "start": "dot",
+        "attach": "top"
+      }
     },
     {
       "anchor": {
@@ -84,6 +65,36 @@
       "note": "exits: name from exits.json. Wrapped: on one line it would cross the chamber at (1374, 900); a little above the arrow, so that both lines stay over the grid line at y 960.",
       "style": "label.exit",
       "type": "exit"
+    },
+    {
+      "id": "exit.zone_line:z434",
+      "type": "exit",
+      "style": "label.exit",
+      "link": {
+        "zone": 148
+      },
+      "anchor": {
+        "map": [
+          1515,
+          1026
+        ]
+      },
+      "label": {
+        "text": "",
+        "offset": [
+          19.4,
+          14.2
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "attach": "left",
+        "start": "none"
+      },
+      "note": "exits: Qulun Dome in exits.json. The text is empty on purpose: this exit shares the name of exit.zone_line:z432, as the remark one-name-below-hole asks. The entry has only the slanted leader from that name to the way in L-8; without the entry compose prints the name of exits.json over the tunnels."
     }
   ],
   "units": "px"

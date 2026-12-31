@@ -46,18 +46,31 @@
     "trim.json": "f4e84d0014f95d3c5e24bd1981cf972f75952040",
     "walkable.geojson": "32d88d69e7804fe6849bc4072093a06d90017ee3"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f017e25e598bfed03699f4cb3e00131e4484aea9",
+    "edges.geojson": "7926674dd1b9529a1e6a146ebd4c090505ba9246",
+    "features.geojson": "703f76082242b6509bd72c828a5cfad740e57d86",
+    "frame.json": "1ef4d36990064d3cdc69f2df3c5c9a979575c5f2",
+    "trim.json": "f4e84d0014f95d3c5e24bd1981cf972f75952040",
+    "walkable.geojson": "32d88d69e7804fe6849bc4072093a06d90017ee3"
+   }
   }
  ],
  "handoff": [
   {
    "id": "nothing-to-decorate",
-   "text": "The decor and the labels are empty on purpose. The game map prints no name but the title and draws no landmark, water or symbol; the brief lists no exit and no water. The passages lead to other maps of the zone and get no label (E-04).",
+   "text": "The decor and the labels are empty on purpose. The game map prints no name but the title and draws no landmark, water or symbol; the brief lists no exit and no water. The passages lead to other maps of the zone and get no label (E-04). The lift shaft at J-6 to K-8 has no lift, name or arrow, as the remark lift-shaft-pit asks.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "id": "ramps-no-stairs",
@@ -70,8 +83,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "red-cross-left-out",
-   "text": "The dark red cross in the floor of the hall at I-7 is not drawn. The game map leaves it out, people walk level over it, and an outline there could be read as a pit or an obstacle. If it is wanted as a landmark, it is a plain rm-s-decoration outline.",
    "applies_to": {
     "box": [
      1092,
@@ -80,12 +91,24 @@
      920
     ]
    },
+   "id": "red-cross-left-out",
+   "text": "The dark red cross in the floor of the hall at I-7 is not drawn. The game map leaves it out, people walk level over it, and an outline there could be read as a pit or an obstacle. If it is wanted as a landmark, it is a plain rm-s-decoration outline.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "no-drop-arrows",
+   "text": "No red arrow is drawn for the drops in stops.geojson, at the halls at I-7 and I-9. Their upper sides lie 7 to 26 yalm over the hall floors: they are ceilings, wall tops and ornaments, which the brief lists as not floor (E-09).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [

@@ -1,0 +1,57 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "hall-step-ledge",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw a ledge right across the way between the north hall and the middle hall at G-8, from wall to wall, along the sharp step in the height map: about (888,1047), (895,1044), (904,1042), (908,1037), (912,1032), (916,1024). End both ends on the walls. The north-west side is the high one.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the height map falls here from about -8.5 to -10.9 yalms within 4 px, over the whole width of the way, and the 3D view shows an upright rock face. W-05 asks for a line at a drop people cannot walk up.",
+   "applies_to": {
+    "box": [
+     221.0,
+     254.5,
+     230.5,
+     263.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "stream-shelf-wall",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Make the small shelf beside the south end of the stream at G-6 part of the rock: one wall along the line of ledge-8, from (911,770) to (902,813), and take out the floor behind it and the piece of wall-tc6950 between those two points. The rest of wall-tc6950 stays.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the ground behind the line climbs from about -6 to -3 yalms in 4 yalms and nobody gets onto it, so it reads as a small closed cell. The other banks on this map have one wall along their foot.",
+   "applies_to": {
+    "box": [
+     221.5,
+     192.0,
+     229.5,
+     204.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "cliff-top-bare",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Take the floor out of the cliff top west of the pond (D-10 and D-11), so that bare paper shows inside, and give its outer wall (wall-td4991) full strength: no data-unreached. The line down to the pond (ledge-t474fe) stays.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the ground lies about 28 yalms above the pond and has no way up. F-05: raised ground beside the walked floor that nobody can get onto has a full outline and bare paper inside.",
+   "applies_to": {
+    "box": [
+     117.5,
+     324.5,
+     131.5,
+     347.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

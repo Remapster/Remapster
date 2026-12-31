@@ -53,6 +53,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "58a8ac8a46685659c6c16f0d5d3f02e5a55eb6bf",
+    "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+    "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+    "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+    "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+    "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -105,25 +123,6 @@
    },
    "id": "massifs",
    "text": "The four closed walls inside the fields are rock massifs nobody can climb. The game map fills them with rows of hills: hill stencils belong there.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1324,
-     772,
-     1488,
-     1384
-    ]
-   },
-   "id": "shells",
-   "text": "The long white shapes in the east are half-buried shells. I drew no wall round them and left plain floor under them. The game map shows them as thin pointed outlines: they are landmarks.",
    "for": [
     "decorator",
     "reviewer"
@@ -199,13 +198,13 @@
     ]
    },
    "id": "ledge-gaps",
-   "text": "The ledges across the fields end in the open. Between their ends the bank is a ramp of about 6 yalms that people can walk up. I put no slope line there: each would be only about 30 px long and look like a stray mark (H-03).",
+   "text": "The ledges across the fields end in the open. Between their ends the bank is a ramp of about 6 yalms: the height map shows a smooth slope there with no sharp edge (W-05), looked at again for every gap on 2026-12-31. ledge-tf6445 is the exception and is closed, see partings-ledge. I put no slope line at the ramps: each would be only about 30 px long and look like a stray mark (H-03).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -283,23 +282,64 @@
    "at": "2026-12-23"
   },
   {
+   "id": "partings-ledge",
+   "meant": true,
    "applies_to": {
     "box": [
-     560,
-     1284,
-     624,
-     1332
+     476,
+     1280,
+     630,
+     1466
     ]
    },
-   "id": "fountain-way",
-   "text": "The way to Fountain of Partings and the exit z32a goes through the gap between the west wall and the start of ledge-tf6445, at about (572, 1296). Keep it free of trees and other marks.",
+   "text": "ledge-tf6445 runs from wall to wall on purpose (remark partings-ledge-closed), so the basin of Fountain of Partings and its exit z32a are cut off from the fields. People come in from Crawlers' Nest. This replaces what finding F001 asked for. stops.geojson has the whole ledge as a drop down to the north, out of the basin, with no way back: it needs one red arrow (E-09) pointing from the basin to the fields, for instance across the ledge at about (593, 1316). Its walls keep full strength, as an exit leads in (F-03).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crystal-chains",
+   "applies_to": {
+    "box": [
+     1328,
+     775,
+     1496,
+     1370
+    ]
+   },
+   "text": "The middle lines of the four crystal ridges (remark crystal-chain-walls) are wall-13, wall-14, wall-15 and wall-16, from north to south. The remark calls them chain-wall-1 to chain-wall-4, but compose refuses such ids. Lay the chain of crystals over each. Ends that meet rock stop on the wall line: the south end of wall-14 at (1431, 971) and the north end of wall-15 at (1478, 1078) are up to 9 px shorter than in the remark, as the rest lies in the rock. The ridge at about (1434, 1178) to (1421, 1202) has no line, as the remark says.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chain-pocket",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1340,
+     1284,
+     1424,
+     1392
+    ]
+   },
+   "text": "wall-16 meets the rock at both ends, so the ground behind it in K-10 and K-11 is closed off all round. The remark crystal-chain-walls asks for this line, and the game map draws the chain from wall to wall too. The game map colours the ground behind as floor and the reachable data counts it as reached, so I kept it as floor with walls at full strength. For an editor: can people get in there in the game? If not, its walls should be paler (F-03).",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -346,6 +386,22 @@
    },
    "outputs": {
     "drawing.svg": "bd9b5b45a4ef093bcce5445deb50699817e4e16f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "58a8ac8a46685659c6c16f0d5d3f02e5a55eb6bf",
+    "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+    "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+    "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+    "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+    "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+   },
+   "outputs": {
+    "drawing.svg": "0394a148600e0c50c213a344a9d94951c819f573"
    }
   }
  ]

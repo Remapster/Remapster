@@ -11,7 +11,7 @@ The page of `mg edit` (docs/mapgen/EDITOR.md is the interface with the server). 
   tabs, store          a tab is one open map; its state is immutable, so undo is a list of states; drafts, saving, composing
   drawn                what the server drew of each entry: the page never works out a label's look
   view                 zoom and pan; the layers of the map; the handles over them
-  kinds                what can be selected: label, title, compass. A new kind is one more entry of KINDS with the same functions
+  kinds                what can be selected: label, title, compass, sign, legend (the box of the signs). A new kind is one more entry of KINDS with the same functions
   tools                pointer, keys, typing on the map
   remarks              KINDS.remark, its tools and its panel
   shapes               KINDS.item, stencils and shapes, in a mode of their own: how they are read and written, drawn, reshaped and added
@@ -67,6 +67,7 @@ svg.i { width: 18px; height: 18px; display: block; fill: none; stroke: currentCo
 @keyframes spin { to { transform: rotate(1turn); } }
 #tabs .gap { flex: 1; }
 #tabs .do { display: flex; gap: 6px; align-items: center; padding: 0 10px; flex: none; }
+#next { max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #plus { padding: 0 11px; border-radius: 0; flex: none; }
 
 #tools { background: var(--bar); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 0; }
@@ -152,14 +153,21 @@ dialog p { margin: 0 0 10px; }
 dialog .acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
 dialog.tall .acts { flex-direction: column; } dialog.tall .acts button { text-align: left; padding: 8px 12px; }
 .maps { display: grid; gap: 1px; overflow: auto; }
-.maps button { display: flex; gap: 10px; text-align: left; padding: 6px 9px; align-items: baseline; }
+.maps button { display: flex; gap: 10px; text-align: left; padding: 6px 9px; align-items: baseline; height: 33px; content-visibility: auto; }      /* over 600 rows: only those in sight are laid out. The height is fixed, so that none moves when it comes in sight */
 .maps button.at { background: var(--on); }
 .maps .z { width: 46px; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
 .maps .grow { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.maps .box { width: 14px; height: 14px; border: 1px solid var(--muted); border-radius: 3px; flex: none; align-self: center; position: relative; }
+.maps .box::before { content: ''; position: absolute; inset: -7px -8px -7px -9px; }       /* easy to hit */
+.maps .on .box { background: var(--accent); border-color: var(--accent); }
+.maps .on .box::after { content: ''; position: absolute; left: 4px; top: 1px; width: 3px; height: 7px; border: solid var(--bg); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.maps .work { white-space: nowrap; } .maps .work::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; background: var(--muted); }
+.maps .work.saved::before { background: var(--warn); } .maps .work.composed::before { background: var(--good); }
 .chooser input { width: 100%; font-size: 15px; padding: 8px 11px; margin-bottom: 8px; }
+.chooser .filter { margin-bottom: 8px; } .chooser .seg button { padding: 4px 8px; } .chooser .together { margin-top: 8px; min-height: 32px; }
 dialog.choose { width: 620px; } dialog.choose .maps { height: min(480px, 60vh); align-content: start; }
 #empty .cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
-#empty .maps { height: calc(100vh - 210px); align-content: start; }
+#empty .maps { height: calc(100vh - 290px); align-content: start; }
 .keys kbd { justify-self: start; }
 dialog.wide { max-width: min(1000px, 94vw); }
 .halves { columns: 2; column-gap: 32px; } .halves > div { break-inside: avoid; }
@@ -274,10 +282,12 @@ function note(text, { bad, good, act, stay } = {}) {     // a line at the bottom
 const failed = (what, e) => { if (e.code !== 0) note(`${what} ${e.message}`, { bad: true }); if (!(e instanceof Refused)) console.error(e); };
 
 // ---- tabs and store --------------------------------------------------------------------------------------------------------
-let START = { maps: [], styles: [], drafts: [], changed: [] };
+let START = { maps: [], styles: [], drafts: [], changed: [], work: {} };
 let tabs = [], tab = null;                               // the open maps, and the one that is shown
 const mapOf = key => START.maps.find(m => m.map === key) || { map: key, name: key, zone: +key.split('/')[0] };
 const shortName = m => m.name + (m.line ? ' ' + (m.line.match(/#\d+/) || ['(' + m.line + ')'])[0] : '');
+
+const tabName = m => `(${m.number || m.map.replace('/', '_')}) ${shortName(m)}`;      // the number as the list has it
 
 const newTab = key => ({
   map: key, mode: 'labels', nodes: null, pen: null, stage: null, next: null, made: null, doc: null, base: null, state: null, undo: [], redo: [], before: null, merge: null, sel: [], node: null, homes: {}, slips: new Set(), view: null,
@@ -320,7 +330,7 @@ function step(t, from, to) {                             // undo and redo
   const was = t.state, mode = t.mode;
   t.state = s.state; t.node = null; t.merge = null;
   if (!same(shapesOf(was), shapesOf(s.state))) t.mode = 'shapes';                      // where one sees what came back
-  else if (['labels', 'removed', 'glow', ...ONES].some(k => !same(was[k], s.state[k]))) t.mode = 'labels';
+  else if (['labels', 'removed', 'glow', ...HANDS].some(k => !same(was[k], s.state[k]))) t.mode = 'labels';
   t.sel = s.sel.filter(k => exists(t, k) && ORDER[t.mode].includes(splitKey(k)[0]));
   if (t === tab && t.mode !== mode && tool !== 'select') setTool('select');
   changed(t);
@@ -509,7 +519,7 @@ async function behind(t, files) {
   return false;
 }
 const kindName = k => START.stencils.find(s => s.kind === k)?.kind_name || START.styles.find(s => labelKind(s) === k)?.name || k;
-const nameOf = (t, id) => { const e = t.state.labels.find(e => e.id === id); return e ? said(t, e).replace(/\n/g, ' ') || id : id.startsWith('glow.') ? `The glow of all of a kind: ${kindName(id.slice(5))}` : ONE_NAME[id] || (remark(t, id) ? `Remark ${numberOf(t, id)}: ${remark(t, id).text.slice(0, 60)}` : item(t, id) ? `A shape: ${itemName(item(t, id))}` : id); };
+const nameOf = (t, id) => { const e = t.state.labels.find(e => e.id === id); return e ? said(t, e).replace(/\n/g, ' ') || id : id.startsWith('glow.') ? `The glow of all of a kind: ${kindName(id.slice(5))}` : ONE_NAME[id] || (id.startsWith('signs.') ? signName(t, id.slice(6)) : remark(t, id) ? `Remark ${numberOf(t, id)}: ${remark(t, id).text.slice(0, 60)}` : item(t, id) ? `A shape: ${itemName(item(t, id))}` : id); };
 
 function finish(t) {                                     // what is being typed, on the map or in a field, counts
   endTyping();
@@ -526,6 +536,11 @@ async function save(t, compose) {
   if (!t?.state || t.saving) return;
   soFar(t); endPen(t);
   if (t.job) return note('This map is being composed. Save again when it is done.');
+  if (t.dirty && !EDITORS.includes(by) && !save.asked) {  // once: without a name it is saved all the same
+    save.asked = true;
+    await writer();
+    if (t.saving || t.job || !tabs.includes(t)) return;
+  }
   const held = heldBack(t), wrote = withoutHeld(t, whole(t), held), only = onlyRemarks(t);
   missing?.remove(); missing = null;
   if (held.length && !compose && same(wrote, t.base.state)) return sayMissing(t, held, true);
@@ -534,7 +549,7 @@ async function save(t, compose) {
   t.sent = wrote;
   await hush(t);
   try {
-    const body = signed(t, { state: wrote, base: t.base, compose: !!compose });
+    const body = signed(t, { state: wrote, base: t.base, compose: !!compose, who: by });
     if (held.length) aside.put(t.map, { ...signed(t, { state: whole(t), base: t.base }), sent: wrote });      // the save puts the draft away, and these are not in the files
     const r = await call('POST', `/api/save/${t.map}`, body);
     adopt(t, r.doc, sent, wrote);
@@ -599,10 +614,39 @@ async function watch(t, job) {
   lists(); paint(); paintTabs();
 }
 
-function openMap(key, at) {
+function openMap(key, after) {                           // `after`: the tab that a new one stands beside
   let t = tabs.find(t => t.map === key);
-  if (!t) { t = newTab(key); tabs.push(t); keepTabs(); }
+  if (!t) { t = newTab(key); tabs.splice(after ? tabs.indexOf(after) + 1 : tabs.length, 0, t); keepTabs(); }
   show(t);
+}
+// The list that maps were last opened from, as it was filtered then: a map that leaves the filter by being composed stays in it
+let queue = null;
+try { queue = JSON.parse(localStorage.getItem('edit.queue')); } catch (e) {}
+function openMaps(keys, from) {                          // a tab reads its map when it is shown first, so many of them open at once
+  queue = from;
+  try { localStorage.setItem('edit.queue', JSON.stringify(from)); } catch (e) {}
+  const more = keys.filter(k => !tabs.some(t => t.map === k));
+  if (more.length) { tabs.push(...more.map(newTab)); keepTabs(); }
+  show(tabs.find(t => t.map === keys[0]));
+}
+function nextOf(t) {                                     // the map after it in that list, the first for one that is not in it; undefined at the end
+  const of = nextOf.of;                                  // asked for at every step of a drag
+  if (of?.queue !== queue || of.maps !== START.maps) { const have = new Set(START.maps.map(m => m.map)); nextOf.of = { queue, maps: START.maps, all: (queue || [...have]).filter(k => have.has(k)) }; }
+  const { all } = nextOf.of;
+  return all[all.indexOf(t.map) + 1];
+}
+async function openNext(t) {                             // in the place of `t`. One that is being composed stays open until that is done
+  const key = t && nextOf(t);
+  if (!t || openNext.busy) return;
+  if (!key) return note(`${shortName(mapOf(t.map))} is the last map of the list. ${CTRL}+O opens another one.`);
+  openNext.busy = true;
+  try {
+    finish(t); endPen(t);
+    const stays = t.saving || t.job;
+    if (!stays && !await mayClose(t)) return;
+    openMap(key, t);
+    if (!stays) dropTab(t);
+  } finally { openNext.busy = false; }
 }
 const keepTabs = () => call('PUT', '/api/open', { open: tabs.map(t => t.map) }).catch(() => {});
 function show(t) {
@@ -621,15 +665,18 @@ function show(t) {
 async function closeTab(t) {
   finish(t); endPen(t);
   if (t.saving || t.job) return note('This map is being composed. Close it when that is done.');
+  if (await mayClose(t)) dropTab(t);
+}
+async function mayClose(t) {                             // whether nothing of it is lost: what is not saved is saved now, or the person drops it
   if (t.dirty || !t.doc && START.drafts.some(d => d.map === t.map)) {
     show(t);
     const got = await ask(`Save the changes to ${shortName(mapOf(t.map))}?`, ['Without saving they are dropped.'], [['Save', 'save', 'main'], ['Discard', 'drop'], ['Cancel', null]]);
-    if (!got) return;
+    if (!got) return false;
     while (t.busy) await wait(50);
-    if (got === 'save') { await save(t); if (t.dirty) return; }
-    else { await hush(t); t.touched = false; try { await call('DELETE', `/api/draft/${t.map}`, signed(t, {})); } catch (e) { return failed('The changes could not be dropped.', e); } aside.drop(t.map); lists(); }
+    if (got === 'save') { await save(t); if (t.dirty) return false; }
+    else { await hush(t); t.touched = false; try { await call('DELETE', `/api/draft/${t.map}`, signed(t, {})); } catch (e) { failed('The changes could not be dropped.', e); return false; } aside.drop(t.map); lists(); }
   } else { await hush(t); await keepDraft(t); }
-  dropTab(t);
+  return true;
 }
 function dropTab(t) {
   const i = tabs.indexOf(t);
@@ -652,15 +699,18 @@ function paintTabs() {                                   // built anew only when
       return h('div', { cls: 'tab' + (t === tab ? ' sel' : ''), role: 'tab', 'aria-selected': String(t === tab), tip: `${m.name}${m.line ? ', ' + m.line : ''} (${m.map})`,
         onmousedown: ev => { if (ev.button === 1) { ev.preventDefault(); closeTab(t); } else if (ev.button === 0 && t !== tab) show(t); } },
         t.saving || t.job ? h('i', { cls: 'spin' }) : waits(t) && h('i', { cls: 'dot', tip: 'Not saved yet' }),
-        h('span', {}, shortName(m)),
+        h('span', {}, tabName(m)),
         h('button', { cls: 'x', tip: 'Close this map', onmousedown: ev => ev.stopPropagation(), onclick: () => closeTab(t) }, icon('close')));
     }));
     if (paintTabs.at !== tab) { paintTabs.at = tab; $('tablist').querySelector('.sel')?.scrollIntoView({ inline: 'nearest' }); }
     tabEnds();
   }
-  document.title = (tab ? (tab.dirty ? '• ' : '') + shortName(mapOf(tab.map)) + ' - ' : '') + 'Map editor';
+  document.title = (tab ? (tab.dirty ? '• ' : '') + tabName(mapOf(tab.map)) + ' - ' : '') + 'Map editor';
   const no = !tab?.state || !!tab.saving || !!tab.job;
   $('save').disabled = no || !tab.dirty; $('compose').disabled = no;
+  const next = tab && nextOf(tab), to = next && mapOf(next);
+  $('next').disabled = !tab; $('next').textContent = to ? `Next: ${tabName(to)}` : tab ? 'End of the list' : 'Next map';
+  $('next').title = to ? `Open the next map of the list: ${to.name}${to.line ? ', ' + to.line : ''} (G)` : 'The list you last opened a map from has no more maps';
   const only = onlyRemarks(tab);                         // they are not in the picture, so there is nothing to compose
   $('save').className = only ? 'main' : 'line'; $('compose').className = only ? 'line' : 'main';
   paintStatus();
@@ -668,10 +718,10 @@ function paintTabs() {                                   // built anew only when
 
 // ---- drawn -----------------------------------------------------------------------------------------------------------------
 const drawn = new WeakMap();                             // an entry (or by_hand of a title or compass) -> what the server drew of it
-const ONES = ['title', 'compass'];
+const ONES = ['title', 'compass'], HANDS = [...ONES, 'signs'];      // the keys of the state that are the by_hand of a file
 function remember(t, state, got) {
   for (const e of state.labels || []) if (got.labels?.[e.id]) put(t, e, got.labels[e.id]);
-  for (const k of ONES) if (state[k] && k in got) drawn.set(state[k], got[k]);
+  for (const k of HANDS) if (state[k] && k in got) drawn.set(state[k], got[k]?.error ? null : got[k]);
 }
 function put(t, e, d) { if (d.error) t.wrong.add(e); else drawn.set(e, d); }
 const blank = e => typeof e.label?.text === 'string' && !e.label.text.trim();
@@ -680,21 +730,25 @@ async function drawMissing(t) {                          // one request at a tim
   if (t.drawing || !t.state) return;
   const labels = t.state.labels.filter(e => !drawn.has(e) && !t.wrong.has(e) && (!blank(e) || e.arrow)), ask = {};
   if (labels.length) ask.labels = labels.map(e => without(e, '_from'));
-  const ones = ONES.filter(k => t.state[k] && !drawn.has(t.state[k])).map(k => [k, t.state[k]]);
+  const ones = HANDS.filter(k => t.state[k] && !drawn.has(t.state[k])).map(k => [k, t.state[k]]);
   for (const [k, v] of ones) ask[k] = v;
   if (!labels.length && !ones.length) return;
   t.drawing = true;
   try {
     const got = await call('POST', `/api/draw/${t.map}`, ask);
     for (const e of labels) { const d = got.labels?.[e.id] || { error: 'it did not come' }; if (d.error && !t.before) note(`${said(t, e) || e.id} cannot be drawn: ${d.error}.`, { bad: true }); put(t, e, d); if (!d.error) t.shown.label[e.id] = { e, d }; }
-    for (const [k, v] of ones) { const d = got[k]; if (d?.error) note(`The ${k} cannot be drawn: ${d.error}`, { bad: true }); drawn.set(v, d?.error ? null : d); }
+    for (const [k, v] of ones) { const d = got[k]; if (d?.error) note(`The ${k} cannot be drawn: ${d.error}.`, { bad: true }); drawn.set(v, d?.error ? null : d); }
   } catch (e) {
     if (e.code) { for (const x of labels) t.wrong.add(x); for (const [, v] of ones) drawn.set(v, null); failed('That could not be drawn.', e); } else await wait(1500);
   }
   t.drawing = false;
   if (t === tab) paint();
 }
+// What the server drew of the signs, or the last there was: {v, d}. A label that a sign stands for is on no map, so the page has it nowhere
+const signsOf = t => { const v = t.state?.signs, d = v && drawn.get(v); if (d !== undefined) t.shown.signs = d && { v, d }; return t.shown.signs; };
+const instead = (t, id) => !!signsOf(t)?.d.instead.includes(id);
 function shownOf(t, e) {                                 // {e, d}: the drawing of an entry, or the last one there was of its label
+  if (instead(t, e.id)) return undefined;
   const d = drawn.get(e);
   if (d) return t.shown.label[e.id] = { e, d };
   return t.shown.label[e.id];
@@ -776,10 +830,10 @@ function picture(url, blend) {
 // A stage holds the layers of EDITOR.md, from below, for the pictures `pics`. `hold` has them while they are not on the page. It is shown once
 // `ready`: until its pictures have come, the tab shows the stage that it had, so that nobody sees a map without its land.
 function buildStage(t) {
-  const p = t.doc.pics, s = { pics: p, ready: false, hold: h('div'), own: false, below: picture(p.below), under: layer('svg', 'under', `<defs></defs><g></g><g></g><g></g>`), glow: layer('svg', 'glow', '<g></g>'), tints: layer('svg', 'tints', '<g></g>'), over: layer('svg', 'texts', '<g></g><g></g>'), nodes: new Map(), order: '' };
+  const p = t.doc.pics, s = { pics: p, ready: false, hold: h('div'), own: false, below: picture(p.below), under: layer('svg', 'under', `<defs></defs><g></g><g></g><g></g>`), glow: layer('svg', 'glow', '<g></g>'), tints: layer('svg', 'tints', '<g></g>'), over: layer('svg', 'texts', '<g></g><g></g><g></g>'), grid: picture(p.grid, 'multiply'), nodes: new Map(), order: '' };
   s.glow.style.mixBlendMode = 'screen';
-  s.groups = { paper: s.under.children[1], lines: s.under.children[2], tinted: s.under.children[3], glow: s.glow.children[0], own: s.tints.children[0], text: s.over.children[0], ones: s.over.children[1] };
-  s.hold.append(s.below, s.under, s.glow, s.tints, s.over, picture(p.grid, 'multiply'));
+  s.groups = { paper: s.under.children[1], lines: s.under.children[2], tinted: s.under.children[3], glow: s.glow.children[0], own: s.tints.children[0], text: s.over.children[0], signs: s.over.children[1], ones: s.over.children[2] };
+  s.hold.append(s.below, s.under, s.glow, s.tints, s.over, s.grid);
   if (p.paper) s.hold.append(picture(p.paper.dark, 'multiply'), picture(p.paper.light, 'color-dodge'));
   if (p.edge) s.hold.append(picture(p.edge));
   if (ownShapes(t)) shapeLayers(t, s);
@@ -892,6 +946,7 @@ function paintLabels(t) {
     n.text.style.visibility = typing ? 'hidden' : ''; n.glow.style.visibility = typing ? 'hidden' : '';
     n.lines.style.visibility = got.d.leader && !e.leader ? 'hidden' : '';
   }
+  paintSigns(t);
   for (const k of ONES) {                                // title and compass
     const v = t.state[k], d = v && drawn.get(v), last = t.shown[k];
     if (d) t.shown[k] = { v, d };
@@ -905,6 +960,34 @@ function paintLabels(t) {
       n.setAttribute('transform', got.v === v ? '' : `translate(${g.at[0] / U} ${g.at[1] / U}) scale(${r}) translate(${-got.d.at[0] / U} ${-got.d.at[1] / U})`);
     }
   }
+}
+
+function paintSigns(t) {                                 // the brackets with their numbers, and the box, for which the lines of the grid make room
+  const s = t.stage, all = signsOf(t)?.d, keys = all ? [...Object.keys(all.signs), ...(all.box ? ['box'] : [])] : [];
+  for (const [k, n] of s.nodes) if (k.startsWith('sign ') && !keys.includes(k.slice(5))) { n.remove(); s.nodes.delete(k); }
+  for (const id of keys) {
+    const d = id === 'box' ? all.box : all.signs[id], key = 'sign ' + id;
+    let n = s.nodes.get(key);
+    if (!n) {
+      n = document.createElementNS(NS, 'g');
+      n.append(glowFilter(), ...[0, 1, 2].map(() => document.createElementNS(NS, 'g')));
+      s.groups.signs.append(n); s.nodes.set(key, n);
+    }
+    const [filter, svg, light, number] = n.children;
+    if (n.d !== d) {
+      const arrow = all.arrows.includes(id) && drawn.get(entry(t, id))?.arrow;       // there the arrow of the label stays, and has the number beside it
+      n.d = d; svg.innerHTML = bareIds(d.svg); light.innerHTML = number.innerHTML = bareIds(d.number || '');
+      light.setAttribute('class', 'grown'); light.style.mixBlendMode = 'screen';
+      n.arrow?.remove(); n.arrow = null;
+      if (arrow) { n.arrow = document.createElementNS(NS, 'g'); n.arrow.innerHTML = bareIds(arrow); }
+      if (d.number_box) drawGlow({ filter }, light, s.pics.glow.arrow, U, d.number_box.map(v => v / U));
+    }
+    if (n.arrow && !n.arrow.parentNode) s.groups.signs.prepend(n.arrow);
+    const by = signBy(t, id).map(v => v / U);
+    n.setAttribute('transform', by.some(Boolean) ? `translate(${by})` : '');
+  }
+  const b = all?.box && signGeom(t, 'box').box, hole = b ? `path(evenodd, "M0 0H${SIDE}V${SIDE}H0Z M${b[0]} ${b[1]}H${b[2]}V${b[3]}H${b[0]}Z")` : '';
+  if (s.hole !== hole) { s.hole = hole; s.grid.style.clipPath = hole; }
 }
 
 // All that depends on the state is drawn by paint(), once per frame.
@@ -978,6 +1061,26 @@ function stand(t, k, v) {                                  // where a banner or 
   const side = v.place ? v.place.match(/left|right/)?.[0] : !v.at && auto.align;
   return { at: v.at || drawn.get(v)?.at || auto.at || t.shown[k].d.at, ...(k === 'title' && { align: v.align || side || 'center' }) };
 }
+// A sign or the box (`id` 'box') by hand: {at}, or {number_at} where a door or an arrow of the map is the sign and only the number moves
+const signHand = (state, id) => (id === 'box' ? state.signs?.box : state.signs?.signs?.[id]) || {};
+const signDrawn = (t, id) => { const d = signsOf(t)?.d; return id === 'box' ? d?.box : d?.signs[id]; };
+const signKey = d => d.svg ? 'at' : 'number_at';
+function signBy(t, id, state = t.state) {                // how far it is from where it was drawn
+  const d = signDrawn(t, id), k = signKey(d), at = signHand(state, id)[k];
+  return at && drawn.get(state.signs) === undefined ? sub(at, d[k]) : [0, 0];
+}
+function signGeom(t, id) {
+  const d = signDrawn(t, id);
+  if (!d || !d.svg && !d.number_box) return null;
+  const by = signBy(t, id), box = !d.svg ? d.number_box : d.number_box ? round([d.box, d.number_box]) : d.box;
+  return { box: box.map((v, i) => v + by[i % 2]), at: add(d[signKey(d)], by), turn: 0, size: 1 };
+}
+function setSign(state, id, f) {                         // without an entry of its own it is automatic
+  const hand = state.signs || {}, now = f(signHand(state, id)), own = Object.keys(now).length > 0;
+  if (id === 'box') return { ...state, signs: own ? { ...hand, box: now } : without(hand, 'box') };
+  const signs = own ? { ...hand.signs, [id]: now } : without(hand.signs || {}, id);
+  return { ...state, signs: Object.keys(signs).length ? { ...hand, signs } : without(hand, 'signs') };
+}
 const corners = (g, pad = 0) => { const [a, b, c, d] = g.box; return [[a - pad, b - pad], [c + pad, b - pad], [c + pad, d + pad], [a - pad, d + pad]].map(p => turned(p, g.at, g.turn)); };
 const centre = g => turned([(g.box[0] + g.box[2]) / 2, (g.box[1] + g.box[3]) / 2], g.at, g.turn);
 const inBox = (g, p, pad) => { const q = turned(p, g.at, -g.turn), b = g.box; return q[0] >= b[0] - pad && q[0] <= b[2] + pad && q[1] >= b[1] - pad && q[1] <= b[3] + pad; };
@@ -999,7 +1102,7 @@ function leaderOf(e, s) {
 const KINDS = {};
 KINDS.label = {
   has: (t, id) => !!entry(t, id), tip: 'Drag to move. Double click to change the text',
-  ids: t => t.state.labels.map(e => e.id),
+  ids: t => t.state.labels.map(e => e.id).filter(id => !instead(t, id)),
   geom: (t, id) => { const e = entry(t, id), s = e && shownOf(t, e); return s ? geomOf(e, s) : null; },
   hit(t, p, tol) {
     const all = [...t.state.labels].reverse().filter(e => shownOf(t, e));
@@ -1124,9 +1227,36 @@ for (const k of ONES) KINDS[k] = {                       // the title and the co
   remove: state => ({ ...state, [k]: { ...state[k], hidden: true } }),
   panel: t => onePanel(t, k),
 };
+KINDS.sign = {                                           // the signs at the ways into a zone and their box: they move, and all else about them the exits decide
+  stays: true, has: (t, id) => !!signGeom(t, id), tip: (t, id) => id === 'box' ? 'Drag to move the box' : signDrawn(t, id)?.svg ? 'Drag to move the sign. Its number goes along' : 'Drag to move the number',
+  ids: t => { const d = signsOf(t)?.d; return d ? [...Object.keys(d.signs), ...(d.box ? ['box'] : [])] : []; },
+  geom: signGeom,
+  hit(t, p, tol) {
+    const on = b => p[0] >= b[0] - tol && p[0] <= b[2] + tol && p[1] >= b[1] - tol && p[1] <= b[3] + tol;
+    return this.ids(t).find(id => {                      // the box is the last: a sign on it is hit first
+      const d = signDrawn(t, id), by = signBy(t, id);
+      return [d.svg && d.box, d.number_box].some(b => b && on(b.map((v, i) => v + by[i % 2])));
+    });
+  },
+  move(state, t, id, dx, dy) {
+    const d = (id === 'box' ? drawn.get(state.signs)?.box : drawn.get(state.signs)?.signs[id]) || signDrawn(t, id);      // as `stand`: a drag begins from what its state was drawn as
+    if (!d || !dx && !dy) return state;
+    const go = p => add(p, [dx, dy]).map(r2), k = signKey(d);
+    // the box as it is: with its place alone the next run would make it smaller where something is near
+    return setSign(state, id, was => ({ ...(id === 'box' && { size: d.size, lines: d.lines }), ...was, [k]: go(was[k] || d[k]), ...(k === 'at' && was.number_at && { number_at: go(was.number_at) }) }));
+  },
+  handles: () => [], remove: state => state,
+  panel(t, id) {
+    const d = signDrawn(t, id), own = h('button', { cls: 'line', tip: 'Forget all that was changed here by hand, and put it where the tools have it', onclick: () => commit(t, setSign(t.state, id, () => ({}))) }, 'Automatic again');
+    sync(() => { own.disabled = !Object.keys(signHand(t.state, id)).length; });
+    return [section(signName(t, id), h('p', { cls: 'small muted' }, id === 'box' ? 'It says which zone the signs lead to. Drag it to where it should be.'
+      : `${d.to ? `The way to ${d.to}. ` : ''}${d.svg ? 'Drag it to where it should be. Its number goes along.' : 'Its sign is a part of the map, so only the number moves.'}`), h('div', { cls: 'row' }, own))];
+  },
+};
+const signName = (t, id) => { if (id === 'box') return 'Box of the signs'; const d = signDrawn(t, id); return d?.n != null ? `Sign, number ${d.n}` : 'Sign'; };
 const tipOf = key => { const [K, id] = kindOf(key); return typeof K.tip === 'string' ? K.tip : K.tip(tab, id); };
 const kindOf = key => { const [k, id] = splitKey(key); return [KINDS[k], id]; };
-const ORDER = { labels: ['remark', 'label', 'compass', 'title'], shapes: ['remark', 'item'] };       // what a mode has, and what is hit first: a label under an empty corner of the compass or banner too
+const ORDER = { labels: ['remark', 'label', 'sign', 'compass', 'title'], shapes: ['remark', 'item'] };       // what a mode has, and what is hit first: a label under an empty corner of the compass or banner too
 function hitAt(p) {
   const tol = 7 / tab.view.z;
   for (const k of ORDER[tab.mode]) { const id = KINDS[k].hit(tab, p, tol); if (id !== undefined) return `${k}:${id}`; }
@@ -1397,6 +1527,12 @@ async function newLabel(from, to) {                      // `to`: the drag of a 
 }
 function removeSel(t) {
   if (!t.sel.length) return;
+  const stay = t.sel.filter(k => kindOf(k)[0].stays);
+  if (stay.length) {
+    note('The signs and their box stay on the map: the exits decide on them. They can only be moved.');
+    t.sel = t.sel.filter(k => !stay.includes(k));
+    if (!t.sel.length) { t.sel = stay; return; }
+  }
   if (t.node !== null && t.sel.length === 1) { const [K, id] = kindOf(t.sel[0]); return K.drop(t, id, t.node); }
   const exits = t.sel.filter(k => k.startsWith('label:') && entry(t, k.slice(6))?.type === 'exit').length;
   commit(t, t.sel.reduce((s, key) => { const [k, id] = kindOf(key); return k.remove(s, t, id); }, t.state), []);
@@ -1490,12 +1626,15 @@ function idAfterSave(k, sent, base) {
 const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(v => String(v).padStart(2, '0')).join('-'); };
 const onMap = p => p.map(v => clamp(r2(v), 0, SIDE));
 function newRemarkId(state) { let n = 1; while (remarksOf(state).some(r => r.id === `_${n}`)) n++; return `_${n}`; }
+async function sayWho() {                                // the first name gets what is saved and not committed: before a save has one
+  try { await call('POST', '/api/who', { who: by }); } catch (e) {}
+}
 async function writer(again) {                           // who writes: asked once
   if (EDITORS.includes(by) && !again) return by;
-  const asking = ask('Who are you?', ['Your remarks carry this name. The browser keeps it.'], EDITORS.map(n => [n, n, 'line'])), head = document.querySelector('dialog[open] h1');
+  const asking = ask('Who are you?', ['Your remarks and the maps that you change are kept under this name. The browser remembers it.'], EDITORS.map(n => [n, n, 'line'])), head = document.querySelector('dialog[open] h1');
   head.tabIndex = -1; head.focus();                      // Enter takes neither of the two
   const got = await asking;
-  if (got) { by = got; try { localStorage.setItem('edit.by', by); } catch (e) {} panelSync(); }
+  if (got) { by = got; try { localStorage.setItem('edit.by', by); } catch (e) {} panelSync(); await sayWho(); await lists(); }
   return got;
 }
 async function newRemark(t, p) {
@@ -2579,7 +2718,7 @@ $('typing').addEventListener('keydown', ev => {
 
 // ---- keys ------------------------------------------------------------------------------------------------------------------------
 const KEYS = [
-  ['The map', [['Mouse wheel', 'Zoom towards the mouse'], ['Space + drag, middle button', 'Move the map'], ['0', 'The whole map'], ['1', '100 %'], ['+  -', 'Zoom in, zoom out'], [`${CTRL}+O`, 'Open a map']]],
+  ['The map', [['Mouse wheel', 'Zoom towards the mouse'], ['Space + drag, middle button', 'Move the map'], ['0', 'The whole map'], ['1', '100 %'], ['+  -', 'Zoom in, zoom out'], [`${CTRL}+O,  G`, 'Open maps; go to the next of the list']]],
   ['Labels', [['V', 'Select'], ['T', 'New label: click, or drag for one with a line'], ['Double click, Enter', 'Change the text'], ['Esc', 'End typing, let go of the selection'], ['Arrow keys', 'Move by 1 px, with Shift by 10 px'], ['Shift while dragging', 'Straight across or down; turns in steps of 15 degrees'], ['Shift + click, drag a frame', 'Select several'], ['S', 'Snapping on or off'], [`${CTRL} while dragging`, 'No snapping'], ['Delete', 'Remove what is selected, or only its selected node'], ['Alt + click a node', 'Take the node away']]],
   ['Shapes', [['M', 'From labels to shapes, and back'], ['T', 'New stencil: each click sets one'], ['P', `New shape by its nodes: Enter ends it, ${CTRL}+Z takes a node back`], ['F', 'New shape, drawn freehand'], ['Double click, N', 'Show the nodes of a shape'], ['Click once more', 'What else lies there'], ['Page up, Page down', 'Before or behind what it touches; with Shift to the front or the back']]],
   ['Remarks', [['R', 'New remark: click where it belongs'], ['C  A  B  F', 'Circle, arrow, rectangle or freehand drawing for the chosen remark'], ['H', 'Hide or show all remarks']]],
@@ -2597,6 +2736,7 @@ addEventListener('keydown', ev => {
   if (c && k === '1') { did(); zoomTo(1); return; }
   if (f) return;
   if (k === '?') { did(); help(); return; }
+  if (!c && k === 'g' && !gesture) { did(); if (!ev.repeat) openNext(tab); return; }
   if (!tab?.state) return;
   if (c && k === 'z') { did(); if (!gesture) (ev.shiftKey ? redo : undo)(tab); return; }
   if (c && k === 'y') { did(); if (!gesture) redo(tab); return; }
@@ -2881,7 +3021,7 @@ function filesList(kind) {
 }
 const listParts = () => [section('Maps with unsaved changes', filesList('drafts')), section('Saved, not committed yet', filesList('changed'))];
 function mapPanel(t) {
-  const m = mapOf(t.map), gone = t.state.removed || [], hidden = ONES.filter(k => t.state[k] && drawn.get(t.state[k]) === null), names = keys => keys.map(k => shortName(mapOf(k))).join(', ');
+  const m = mapOf(t.map), gone = (t.state.removed || []).filter(e => !instead(t, e.id)), hidden = ONES.filter(k => t.state[k] && drawn.get(t.state[k]) === null), names = keys => keys.map(k => shortName(mapOf(k))).join(', ');
   return [
     h('section', {}, h('h1', {}, m.name), m.line && h('p', { cls: 'muted' }, m.line),
       t.doc.alternate_of && h('p', { cls: 'small muted' }, `This map is made from ${names([t.doc.alternate_of])}. Its labels are its own.`),
@@ -2925,30 +3065,62 @@ function busy(text) {                                    // nothing else can be 
   document.body.append(d); d.showModal();
   return () => { if (d.isConnected) { d.close(); d.remove(); } };
 }
-function chooser(open) {                                 // the search with its list of maps
+const FILTERS = [['all', 'All maps', 'Every finished map'], ['mine', 'Changed by me', 'Maps that you changed in this editor and saved'], ['saved', 'Only saved', 'Your newest change is saved, but not in the picture of the map yet'], ['composed', 'Composed', 'Your changes are in the picture of the map']];
+const WORK = { saved: ['only saved', 'You changed this map and saved it. It is not composed yet'], composed: ['composed', 'You changed this map, and it was composed since'], remarks: ['remarks', 'You wrote remarks on this map. They need no composing'] };
+let filter = 'all';
+try { const was = localStorage.getItem('edit.filter'); if (FILTERS.some(([k]) => k === was)) filter = was; } catch (e) {}
+const workOf = key => START.work?.[by]?.[key];
+function chooser(open, picked = new Set()) {             // the search with its list of maps. open(maps, the list as it is filtered); `picked`: those that open together
   const field = h('input', { type: 'search', placeholder: 'Search by name or number', 'aria-label': 'Search a map by name or number', autofocus: true }), list = h('div', { cls: 'maps' });
-  let at = 0;
+  const who = h('button', { cls: 'reset', tip: 'Whose changes: Akaden or Spalose', onclick: async () => { await writer(true); fill(); field.focus(); } });
+  const buttons = FILTERS.map(([k, name, tip]) => h('button', { tip, onclick: async () => {
+    if (k !== 'all' && !EDITORS.includes(by) && !await writer()) return field.focus();
+    filter = k;
+    try { localStorage.setItem('edit.filter', k); } catch (e) {}
+    fill(); field.focus();
+  } }, name));
+  const all = h('button', { cls: 'main', onclick: () => go([...picked]) }), none = h('button', { cls: 'line', onclick: () => { picked.clear(); fill(); field.focus(); } }, 'None');
+  const hint = h('span', { cls: 'grow small muted' }, 'Tick several to open them together. Shift+Enter ticks the marked one.');
+  let at = 0, hits = [];
+  const shown = words => START.maps.filter(m => { const s = `${m.name} ${m.line || ''} ${m.number || ''} ${m.map}`.toLowerCase(), w = workOf(m.map), of = whose(); return (of === 'all' || (of === 'mine' ? w : w === of)) && words.every(w => s.includes(w)); });
+  const whose = () => EDITORS.includes(by) ? filter : 'all';
+  // The list for `openNext`. A search that finds one map is only the way to it, so then the filter alone counts
+  const go = keys => open(START.maps.map(m => m.map).filter(k => keys.includes(k)), (hits.length > 1 ? hits : shown([])).map(m => m.map));
+  const count = () => { all.hidden = none.hidden = !picked.size; all.textContent = picked.size === 1 ? 'Open 1 map' : `Open ${picked.size} maps`; };
+  const tick = i => {
+    const key = hits[i].map, on = !picked.has(key);
+    picked[on ? 'add' : 'delete'](key);
+    list.children[i].classList.toggle('on', on); list.children[i].setAttribute('aria-pressed', String(on)); count();
+  };
+  const row = (m, i, have) => {
+    const w = WORK[workOf(m.map)], on = picked.has(m.map);
+    return h('button', { tabIndex: -1, cls: on ? 'on' : '', 'aria-pressed': String(on), onclick: ev => { if (ev.target.closest('.box') || ev.ctrlKey || ev.metaKey || picked.size) { tick(i); mark(i); field.focus(); } else go([m.map]); }, onmousemove: () => mark(i) },
+      h('i', { cls: 'box', tip: `Open this one together with others (${CTRL}+click)` }), h('span', { cls: 'z' }, String(m.number || m.zone)), h('span', { cls: 'grow' }, m.name, m.line && h('span', { cls: 'muted' }, '  ' + m.line)),
+      w && h('span', { cls: 'small work ' + workOf(m.map), tip: w[1] }, w[0]), have.has(m.map) && h('span', { cls: 'muted small' }, 'open'), h('span', { cls: 'muted small', tip: 'Zone and map as the game counts them' }, m.map));
+  };
   const fill = () => {
-    const words = field.value.toLowerCase().split(/\s+/).filter(Boolean), have = new Set(tabs.map(t => t.map));
-    const hits = START.maps.filter(m => { const s = `${m.name} ${m.line || ''} ${m.number || ''} ${m.map}`.toLowerCase(); return words.every(w => s.includes(w)); });
+    const words = field.value.toLowerCase().split(/\s+/).filter(Boolean), have = new Set(tabs.map(t => t.map)), of = whose();
+    hits = shown(words);
     if (words.length === 1 && /^\d+$/.test(words[0])) hits.sort((a, b) => (b.zone === +words[0]) - (a.zone === +words[0]));
-    list.replaceChildren(...hits.map((m, i) => h('button', { tabIndex: -1, onclick: () => open(m.map), onmousemove: () => mark(i) }, h('span', { cls: 'z' }, String(m.number || m.zone)), h('span', { cls: 'grow' }, m.name, m.line && h('span', { cls: 'muted' }, '  ' + m.line)), have.has(m.map) && h('span', { cls: 'muted small' }, 'open'), h('span', { cls: 'muted small', tip: 'Zone and map as the game counts them' }, m.map))));
-    if (!hits.length) list.append(h('p', { cls: 'muted', style: 'padding:8px' }, 'No finished map has that name or number.'));
-    mark(0);
+    list.replaceChildren(...hits.map((m, i) => row(m, i, have)));
+    if (!hits.length) list.append(h('p', { cls: 'muted', style: 'padding:8px' }, of === 'all' ? 'No finished map has that name or number.' : words.length ? 'No map in this filter has that name or number.' : of === 'mine' ? 'You have not saved changes to a map in this editor yet.' : 'None of the maps that you changed.'));
+    buttons.forEach((b, i) => { const on = FILTERS[i][0] === of; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    who.textContent = EDITORS.includes(by) ? `I am ${by}` : 'Who are you?';
+    count(); mark(0);
   };
   const mark = i => { list.children[at]?.classList.remove('at'); at = i; list.children[at]?.classList.add('at'); };
   field.addEventListener('input', fill);
   field.addEventListener('keydown', ev => {
-    const n = list.querySelectorAll('button').length, d = { ArrowDown: 1, ArrowUp: -1, PageDown: 10, PageUp: -10 }[ev.key];
-    if (d && n) { ev.preventDefault(); mark(clamp(at + d, 0, n - 1)); list.children[at].scrollIntoView({ block: 'nearest' }); }
-    if (ev.key === 'Enter' && n) { ev.preventDefault(); list.children[at].click(); }
+    const n = hits.length, d = { ArrowDown: 1, ArrowUp: -1, PageDown: 10, PageUp: -10 }[ev.key], to = i => { mark(clamp(i, 0, n - 1)); list.children[at].scrollIntoView({ block: 'nearest' }); };
+    if (d && n) { ev.preventDefault(); to(at + d); }
+    if (ev.key === 'Enter') { ev.preventDefault(); if (ev.shiftKey) { if (n) { tick(at); to(at + 1); } } else if (picked.size) go([...picked]); else if (n) go([hits[at].map]); }
   });
   fill();
-  return h('div', { cls: 'chooser' }, field, list);
+  return h('div', { cls: 'chooser' }, field, h('div', { cls: 'row filter' }, h('div', { cls: 'seg grow', role: 'group', 'aria-label': 'Which maps' }, buttons), who), list, h('div', { cls: 'row together' }, hint, none, all));
 }
 function choose() {
   endTyping();
-  const d = h('dialog', { cls: 'choose', 'aria-label': 'Open a map' }, chooser(key => { d.close(); openMap(key); }));
+  const d = h('dialog', { cls: 'choose', 'aria-label': 'Open a map' }, chooser((keys, from) => { d.close(); openMaps(keys, from); }));
   d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
   d.addEventListener('close', () => { d.remove(); $('view').focus({ preventScroll: true }); });
   document.body.append(d); d.showModal();
@@ -2956,11 +3128,11 @@ function choose() {
 let startSign = '';
 function paintStart() {
   if ($('empty').hidden) return;
-  const sign = JSON.stringify([START.maps.length, START.drafts, START.changed]);
+  const sign = JSON.stringify([START.maps.length, START.drafts, START.changed, START.work]);
   if (startSign === sign && $('empty').firstChild) return;
   startSign = sign;
   const words = $('empty').querySelector('input')?.value;
-  const c = chooser(openMap), side = h('div', {}, listParts());
+  const c = chooser((keys, from) => { paintStart.picked.clear(); openMaps(keys, from); }, paintStart.picked ||= new Set()), side = h('div', {}, listParts());
   $('empty').replaceChildren(h('div', { cls: 'in' }, h('h1', {}, 'Open a map'), h('div', { cls: 'cols' }, c, side)));
   side.querySelectorAll('section').forEach(s => { s.style.marginBottom = '22px'; });
   if (words) { c.firstChild.value = words; c.firstChild.dispatchEvent(new Event('input')); }
@@ -2971,7 +3143,8 @@ function paintStart() {
 $('plus').append(icon('plus')); $('plus').title = `Open a map (${CTRL}+O)`; $('plus').setAttribute('aria-label', 'Open a map'); $('plus').onclick = choose;
 $('do').append(h('div', { cls: 'seg', id: 'mode', role: 'group', 'aria-label': 'What is edited' }, [['labels', 'Labels', 'Edit labels, banner and compass (M)'], ['shapes', 'Shapes', 'Edit stencils, water and other shapes (M)']].map(([mode, name, tip]) => h('button', { tip, onclick: () => setMode(tab, mode) }, name))),
   h('button', { cls: 'line', id: 'save', disabled: true, tip: `Write your changes to the files of the map (${CTRL}+S)`, onclick: () => save(tab) }, 'Save'),
-  h('button', { cls: 'main', id: 'compose', disabled: true, tip: `Save, then make the finished picture of the map (${CTRL}+Shift+S)`, onclick: () => save(tab, true) }, 'Save and compose'));
+  h('button', { cls: 'main', id: 'compose', disabled: true, tip: `Save, then make the finished picture of the map (${CTRL}+Shift+S)`, onclick: () => save(tab, true) }, 'Save and compose'),
+  h('button', { cls: 'line', id: 'next', disabled: true, onclick: () => openNext(tab) }, 'Next map'));
 for (const [id, name, tip, act] of [['out', '-', 'Zoom out (-)', () => zoomTo(tab?.view.z / 1.25)], ['in', '+', 'Zoom in (+)', () => zoomTo(tab?.view.z * 1.25)], ['fit', 'Fit', 'The whole map (0)', () => fit()], ['full', '100 %', 'One px of the map is one of the screen (1)', () => zoomTo(1)]]) Object.assign($(id), { textContent: name, title: tip, onclick: () => { if (tab?.view) act(); } });
 // Two windows with one map would write over each other's drafts: the window that was opened last has the editor.
 const windows = 'BroadcastChannel' in window ? new BroadcastChannel('edit') : null;
@@ -2995,7 +3168,7 @@ async function takeOver() {
 }
 (async () => {
   await takeOver();
-  try { for (const map of aside.maps()) await bringLeft(map, true); START = await call('GET', '/api/start'); } catch (e) { return failed('The editor could not begin.', e); }
+  try { for (const map of aside.maps()) await bringLeft(map, true); if (EDITORS.includes(by)) await sayWho(); START = await call('GET', '/api/start'); } catch (e) { return failed('The editor could not begin.', e); }
   $('mapcss').textContent = START.css;
   symbols.innerHTML = START.stencils.map(s => s.symbol).join('');
   tabs = START.open.map(newTab);

@@ -133,6 +133,132 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #265",
+   "new_remarks": [
+    "cartographer:bare-islets-paler",
+    "cartographer:drop-f6",
+    "decorator:bushes-not-trees",
+    "decorator:drop-arrow-f6"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4b3cd4922855b6635ba146ace3be7951eb3af992",
+      "drawing.svg": "cc6e44a7d080bf8d7da6d9f87df4bb4b06d0a35f",
+      "labels.json": "03dc13da3caccccc750dd1f1eb1c4bf87a3b00a4",
+      "map.svg": "cd0698b909ad24db70f4c4c5511bfcc713689bb4"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "G-6/b3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The islet's one-way exit to Mamook has no red arrow"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "I-8/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "A bush runs into the northern mountain"
+      }
+     ],
+     "remarks": {
+      "cartographer:bare-islets-paler": "8e2cd79da90d",
+      "cartographer:drop-f6": "6c2598d6bae6",
+      "decorator:bushes-not-trees": "192be4efdf74",
+      "decorator:drop-arrow-f6": "175124668805"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "e469613e766fa9e499a3768d2c6e7a4d896185f1",
+      "drawing.svg": "cc6e44a7d080bf8d7da6d9f87df4bb4b06d0a35f",
+      "labels.json": "03dc13da3caccccc750dd1f1eb1c4bf87a3b00a4",
+      "map.svg": "9579d4f84fc92347e949a28ed19c97f4d0ec6294"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:bare-islets-paler": "8e2cd79da90d",
+      "cartographer:drop-f6": "6c2598d6bae6",
+      "decorator:bushes-not-trees": "192be4efdf74",
+      "decorator:drop-arrow-f6": "175124668805"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:bare-islets-paler",
+     "cartographer:drop-f6",
+     "decorator:bushes-not-trees",
+     "decorator:drop-arrow-f6"
+    ],
+    "remarks": {
+     "cartographer:bare-islets-paler": "8e2cd79da90d",
+     "cartographer:drop-f6": "6c2598d6bae6",
+     "decorator:bushes-not-trees": "192be4efdf74",
+     "decorator:drop-arrow-f6": "175124668805"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+      "frame.json": "91730fc8dcf1aeb3f12bab83c32f7e06421dbd70",
+      "walkable.geojson": "2e2ac7fb3086027e52b790552492a968e0cc6d0d"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "b713a462f43b4fe0f81a1531c6e826de89446351",
+      "edges.geojson": "a0d6b74fc3f9b5afb171d7e4f902b5d5433dfa00",
+      "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+      "frame.json": "91730fc8dcf1aeb3f12bab83c32f7e06421dbd70",
+      "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+      "walkable.geojson": "2e2ac7fb3086027e52b790552492a968e0cc6d0d"
+     },
+     "decorator": {
+      "decorator.feedback.json": "70672647775556731d73a6a2e586bf1ba1a1a9b7",
+      "drawing.svg": "cc6e44a7d080bf8d7da6d9f87df4bb4b06d0a35f",
+      "edges.geojson": "a0d6b74fc3f9b5afb171d7e4f902b5d5433dfa00",
+      "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+      "frame.json": "91730fc8dcf1aeb3f12bab83c32f7e06421dbd70",
+      "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+      "walkable.geojson": "2e2ac7fb3086027e52b790552492a968e0cc6d0d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -165,6 +291,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #265; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

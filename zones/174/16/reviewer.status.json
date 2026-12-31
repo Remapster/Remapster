@@ -52,6 +52,110 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #859",
+   "new_remarks": [
+    "cartographer:ramp-rock-shoulders"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "994c9dd36028cf6ab6b2ecc8067e6121a5bf84a3",
+      "drawing.svg": "2be9b1ef638a02b6522a7e7eeceb3610185de781",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "7fde5fc036b021521e44a3d5e02a531c7bd83b3c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-8/d3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The wall cuts behind the rock at two corners, G-8 and F-9"
+      }
+     ],
+     "remarks": {
+      "cartographer:ramp-rock-shoulders": "440bffff4fcf"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "994c9dd36028cf6ab6b2ecc8067e6121a5bf84a3",
+      "drawing.svg": "e6e9e2a04e2b5fba14851fdef37ca44bc91a239f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "0054acc8270eb1de24e51fd2f2a041807fcf0c32"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:ramp-rock-shoulders": "440bffff4fcf"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:ramp-rock-shoulders"
+    ],
+    "remarks": {
+     "cartographer:ramp-rock-shoulders": "440bffff4fcf"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6b59bf5daec09ecdc5983124b1d9ec35cd5f02f4",
+      "frame.json": "dacb1f0d602db0d2dc1402bee73518a068510254",
+      "walkable.geojson": "d41eb22b034701f9f832abcc009dbb6afeb043a5"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "f79373067639c2e0b0845558957d7859967762f7",
+      "edges.geojson": "66c5e9eaba61107c77d2bc33e13f53767ab69779",
+      "features.geojson": "6b59bf5daec09ecdc5983124b1d9ec35cd5f02f4",
+      "frame.json": "dacb1f0d602db0d2dc1402bee73518a068510254",
+      "trim.json": "ff8a8d7dc9255d62857fb39602464e086687ebc6",
+      "walkable.geojson": "d41eb22b034701f9f832abcc009dbb6afeb043a5"
+     },
+     "decorator": {
+      "drawing.svg": "e6e9e2a04e2b5fba14851fdef37ca44bc91a239f",
+      "edges.geojson": "66c5e9eaba61107c77d2bc33e13f53767ab69779",
+      "features.geojson": "6b59bf5daec09ecdc5983124b1d9ec35cd5f02f4",
+      "frame.json": "dacb1f0d602db0d2dc1402bee73518a068510254",
+      "trim.json": "ff8a8d7dc9255d62857fb39602464e086687ebc6",
+      "walkable.geojson": "d41eb22b034701f9f832abcc009dbb6afeb043a5"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -69,6 +173,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #859; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

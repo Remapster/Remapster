@@ -37,18 +37,35 @@
    "units": "map"
   },
   {
-   "id": "west-way-covered",
-   "by": "Bev",
+   "id": "west-shaft-pit",
+   "by": "Akaden",
    "at": "2026-12-30",
    "kind": "draw",
-   "text": "Mark the floor of the way out at I-7, floor-90 (x 1106 to 1140, y 882 to 894), with data-covered=\"yes\", so that its two sides are dashed under and past the gate. Its shape and its open end stay as they are.",
-   "why": "Bev's check of 2026-12-30; an editor's word counts more: the walkable floor ends at x 1140, where the frame of a great gate begins (its door is at about x 1121), and behind the gate lies the shaft of the Elevator to Outer Ra'Kaznar. E-02 asks for dashed sides where a gate or a building lies over the way out. The same gate on map #2, at I-8, is drawn so (finding F003 of the zone review).",
+   "text": "The large square at H-7 is an open shaft that nobody can walk on: a pit, filled brown (W-12). Draw it as one closed line in the layer walls, rm-s-wall_built with data-pit=\"1\", x 974 to 1118, y 817 to 961, with no floor inside; compose lays on the brown. The corridor at I-7 ends at the shaft's east edge: take away floor-90, the way on past the exit, and carry the corridor's plain floor and its two walls (y 882 and y 894) on from x 1140 to x 1118. The shaft's line runs across the corridor's end there as the edge at the sill. Draw nothing else at the corridor's end round (1120, 888): a sign for the lift comes there later. This takes the place of the handoffs west-square and west-way.",
+   "why": "Akaden, 2026-12-30: yes, this shaft is filled brown; relayed by Bev. In the game's 3D shapes the corridor ends at a low sill below a great gate, with a deep, dark, open shaft behind it and no floor. People leave there by the lift, not on foot, so no floor goes on past the sill. W-12 asks for the brown fill, and the square keeps the size that the game map gives it.",
    "applies_to": {
     "box": [
-     274.0,
-     217.5,
-     287.5,
-     226.5
+     243.0,
+     204.0,
+     286.0,
+     241.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "east-hall-unreached",
+   "by": "Akaden",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Cells K-7 to M-7: nobody can reach the platform, the corridor and the large square hall in the east, so their lines become paler. Put data-unreached=\"1\" on their outline, wall-65, which goes round all three. The shape of the line and the floor (floor-9 and floor-10) stay as they are. The remark east-hall-draw still holds for the shape; this takes the place of its full lines, and of anything in the handoff east-hall that asks for them.",
+   "why": "Akaden, 2026-12-30: yes, these three get paler lines, as ground nobody can reach; relayed by Bev. The data gives no way to them and no way in was found, while the game map has them in its floor colour; where only one of the two holds, an editor decides (F-03).",
+   "applies_to": {
+    "box": [
+     335.0,
+     197.0,
+     414.0,
+     247.0
     ]
    },
    "units": "map"

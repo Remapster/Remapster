@@ -50,7 +50,7 @@ git clone --filter=blob:none https://github.com/Remapster/Remapster.git
 cd Remapster
 ```
 
-*You have a folder from before 2026-12-27?* The repository has moved, and the old folder cannot be updated. Rename it, for example to `Remapster-old`, and make a new one with the lines above. Then copy two things from the old folder to the same place in the new one: `local.settings.json`, and the folder `build/edit/drafts` with the changes you have not saved yet. If `local.settings.json` has a line `editorEmail`, it must be your no-reply address from step 2. Maps that you saved but did not send are not in the drafts: ask Akaden before you delete the old folder.
+*You have a folder from before 2026-12-27?* The repository has moved, and the old folder cannot be updated. Rename it, for example to `Remapster-old`, and make a new one with the lines above. Then copy three things from the old folder to the same place in the new one: `local.settings.json`, the folder `build/edit/drafts` with the changes you have not saved yet, and, if it is there, `build/edit/work.json`, by which the editor knows the maps you changed. If `local.settings.json` has a line `editorEmail`, it must be your no-reply address from step 2. Maps that you saved but did not send are not in the drafts: ask Akaden before you delete the old folder.
 
 **4. Start.** Open the folder:
 
@@ -96,9 +96,21 @@ It says `Already up to date` or lists what came in.
 
 **2. Edit.** Choose a map, move things, and look at the keys behind the button `?`. The editor keeps your changes as a draft every few seconds, so a crash costs nothing. A draft is only on your computer.
 
+**Find your maps.** `+` beside the tabs, or `Ctrl+O`, opens the list of maps. **Changed by me** shows only the maps you changed. **Only saved** shows those of them that still have to be composed, **Composed** those that are done. If you save a map again after composing it, it is back under Only saved. A map where you only wrote remarks is under Changed by me alone, since remarks need no composing. The small mark on a map says the same: *only saved*, *composed* or *remarks*. The list keeps your choice until you change it.
+
+The editor asks who you are when you save for the first time, and the list shows whose maps it looks for: **I am Spalose**. Click that to change the name. It knows what you save on this computer from now on.
+
+*You worked with an older version of the editor?* The first person who says who they are gets the maps that are saved in this folder and not committed yet. If somebody else worked in the folder too, because the editor already knows another name or finds a new remark by somebody else, it leaves these maps out. Work that you committed or sent before stays unknown, because neither the files nor git say who changed a label.
+
+**Several maps at once.** Tick them in the list, with a click on the box, `Ctrl`+click or `Shift+Enter`, then **Open 3 maps**. Each gets a tab, and its number is in front: *(1_1) Phanauet Channel*. You can go from tab to tab without saving. A dot marks a tab with unsaved changes.
+
+**One map after the other.** The button beside Save and compose names the next map of the list, as you last filtered it. It opens that map in place of this one, and so does `G`. With unsaved changes it asks first. A map that is still being composed keeps its tab. After the last map it says *End of the list*.
+
 **Shapes** are the trees, towers, ponds, woods and all else that lies on the land. **Shapes** at the top, or `M`, goes there and back. Click one, then drag it to move it; one more click at the same place chooses what lies under it. Handles turn and size it. Only stencils, such as trees and towers, can be mirrored. Circles, rectangles and straight lines have handles for their size but cannot be turned, and a group only moves. A double click shows the nodes of a pond, a river or a wood. The tools at the left add a stencil or a new shape. The ships (Airship, Ferry, Manaclipper) are stencils too: put one where it docks in the game, and turn it so that it lies as it does there. The addon shows ships by itself, so its map leaves yours out. Most shapes have a width, a road or a river too, so draw all the way round them. What you remove is in the list **Removed** and can be brought back.
 
 **Glow** is in the panel of a label, a red arrow, a tree and most other stencils. Set how wide, soft and strong it is, and its colour, with the slider or by typing a number. **Only this one** changes the one you chose, **All of its kind** every one of that kind on this map. One that has a glow of its own keeps it when you change all of its kind. **Usual** takes back one value, **Usual look** all four. Round a tree or a tower the glow is bare paper: you see it on water and dark ground, hardly on light ground. The glow of a label is as light as the paper too, so on plain paper choose a colour to see it. For an arrow over busy ground try a small width with a high strength. A wall or ledge that a red arrow crosses fades in the arrow's glow, as far as the glow reaches. How strong the glow is does not matter for that, but with a strength or a width of 0 the arrow has no glow, and the wall stays whole. A colour you choose also covers the lines under it, but for the red arrows, and stays the same on [S] and other maps with their own colours. The map in the game has the glow of arrows and stencils, but none round labels.
+
+**Signs.** Where many ways of a map lead into the same zone, each has a sign, a small bracket with a number, and one box names the zone. Drag a sign to move it, and its number goes along. The box moves too. The arrow keys work as for labels. **Automatic again** puts one back where the tools had it. Signs cannot be added or removed here, and the names that they stand for are not shown. On a map whose own doors are the signs, such as Batallia Downs, only the numbers move. **The names at vortices and Cavernous Maws** are labels: move them and change their text like any other.
 
 Walls and floors cannot be changed here: write a [remark](#remarks). Water lies under the floor, so a pond that you draw where people can walk does not show on the finished map. Write a remark for that as well. While you edit, shapes look plainer than on the finished map, and Save and compose shows them as they will be: narrow water away from walls gets faint, and a wood gets its trees where floors, lines and names leave room.
 
@@ -114,7 +126,7 @@ git add zones
 git status
 ```
 
-`git status` lists in green what will be sent. For each map that is `map.svg`, `renders/map.webp` and what you changed, such as `labels.json`, `decor.svg` for shapes, or `alternate.patch` for the shapes of an [S] map. All of it lies in `zones/`. A file that ends in `.feedback.json` holds your [remarks](#remarks). A map you did not touch? See below, before you go on.
+`git status` lists in green what will be sent. For each map that is `map.svg`, `renders/map.webp` and what you changed, such as `labels.json`, `signs.json` for signs, `decor.svg` for shapes, or `alternate.patch` for the shapes of an [S] map. All of it lies in `zones/`. A file that ends in `.feedback.json` holds your [remarks](#remarks). A map you did not touch? See below, before you go on.
 
 ```
 git commit -m "Labels of Port Jeuno and Lower Jeuno moved by hand"
@@ -138,7 +150,7 @@ Edit, save and compose, then `git add zones`, `git commit -m "More labels"` and 
 
 Walls and floors cannot be changed in the editor. A remark tells the agent that draws the map what is wrong there. It is never part of the picture.
 
-**1. Write it.** Press `R` and click where it belongs. Type what should be different, and choose whom it is for. "Walls and floors" is the usual one for what you cannot move yourself. The first time, the editor asks who you are.
+**1. Write it.** Press `R` and click where it belongs. Type what should be different, and choose whom it is for. "Walls and floors" is the usual one for what you cannot move yourself. If the editor does not know yet who you are, it asks.
 
 **2. Show it.** With the remark chosen, draw on the map: `C` a circle, `A` an arrow, `B` a rectangle, `F` a line by hand. `H` hides all remarks and shows them again. The remarks that others wrote are in the same list.
 
@@ -161,6 +173,6 @@ Walls and floors cannot be changed in the editor. A remark tells the agent that 
 | The pull request says `This branch has conflicts` | The same map changed on both sides. Write that in the pull request and leave it to Akaden. Your work is safe there |
 | You want to drop what you saved for a map | `git restore --staged --worktree zones/246/0` (zone 246, map 0) brings back the files as they were last committed. **This cannot be undone** |
 
-Your drafts are in `build/edit` in the folder. Do not delete `build` while you have drafts.
+Your drafts are in `build/edit` in the folder, and so is the list of the maps you changed. Do not delete `build` while you have drafts.
 
 Stuck? Send Akaden the last lines of the black window.

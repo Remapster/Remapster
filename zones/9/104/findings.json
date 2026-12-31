@@ -1,0 +1,62 @@
+{
+ "format": "remapster-findings/2",
+ "map": "9/104",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T06:51Z",
+   "reviewed": {
+    "decor.svg": "cbd0b53dd067614d4e0143d03fb38db104f63f9e",
+    "drawing.svg": "9a9df2e86a5caa1d6a6634ab5e0b427a5c6aa585",
+    "labels.json": "da0056eeb927d762e06e7929a445319e682645b9",
+    "map.svg": "b4e5a5dddbe5e70592a55b912304eb064970856d"
+   },
+   "coverage": {
+    "E-8": "only the west tip of the round room's wall touches it; nothing else, rightly",
+    "F-8": "round room closed but for its corridor, piers as in the data; shrine and floor opening share one outline (raised, low); the 1.9 yalm drop found at 746,1020 is inside the dome, no way",
+    "H-8": "hall round and open west and east, lift circle in its true size, leader crosses one wall only; _i9h stands in the open hall and its way is rightly left open",
+    "I-7": "room, platform and its stairs as in the data; the two free ends at 1146,915 and 1158,915 are right, the drop beside the stairs runs out there; name small and without arrow (N-02)",
+    "I-8": "T-junction open on all three sides, walls join",
+    "G-8": "corridor straight and clear, open at both ends",
+    "G-9": "empty but for the pale west end of the south corridor on its border, closed as the data ends there",
+    "H-9": "rubble line closes the corridor, floor behind it pale and closed; the three drops found at x 1018 to 1036 are the fallen blocks themselves",
+    "I-9": "both flights lie where the heights step down (-48.1 to -51.6 to -55.8), corner rounded as the wall is, nothing across the way"
+   },
+   "summary": "A small, clean map: every way is open from the round room by the lift hall to the platform and down to the rubble, and both labels are clear. Walls, platform, stairs and rubble agree with the heights and the texture. One blemish: the shrine in the round room is one lopsided outline round two different things."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-8/b3",
+   "box": [
+    732,
+    1005,
+    760,
+    1043
+   ],
+   "ids": [
+    "wall-t3e60f"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shrine and the opening in the floor beside it read as one odd shape",
+   "text": "wall-t3e60f runs in one line round two things: the raised half dome east of x 743 (4 yalm high) and the half-round opening in the floor west of it (x 732 to 743, y 1014 to 1034). Seen from above in 3D they meet along a straight edge at x 743. On the map a player sees one lopsided block and cannot tell the raised part from the opening. Right: keep the outline as it is, and add the edge between the two, a built line from (743,1014) to (743,1034) that ends on the outline at both ends, so that the opening has a closed line of its own (W-12). Leave it without fill and without a hole or pit mark until an editor says what one sees there, as shrine-half asks.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

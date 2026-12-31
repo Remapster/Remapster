@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "7351b504526d2c3c0680269940034036d8619c36",
+    "drawing.svg": "13cedd95236ed66244bc3a7a3b6ca4a42cb04980",
+    "edges.geojson": "ac332f601a72fafeb3d90e1d036485551cbe83f8",
+    "features.geojson": "51ddd7fc4d018eeec6f750c33606b3bd926fe8e4",
+    "frame.json": "915a2b5b896641efb605f18dbfe1875e81a38f1a",
+    "trim.json": "e2510a74cbb177a4a67efd453e53e35147066f56",
+    "walkable.geojson": "7bc4f719c39bed867ef9e2fb8a71978901ca6144"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "teleporter-landmarks",
-   "text": "Six landmarks, each a square with a disc in it, stand for the teleporter platforms in the chambers where the way ends. The game map does not draw them; they are added from the texture and height maps because they are how players get on. The blue discs in the texture are not water.",
    "applies_to": {
     "box": [
      803,
@@ -52,24 +69,26 @@
      1181
     ]
    },
+   "id": "teleporter-landmarks",
+   "text": "Six landmarks, the stencil teleporter-aht-urhgan at 20 by 20 px (its own size is 24), stand for the teleporter platforms in the chambers where the way ends. The size, the middles and the stencil are what the remark platform-stencil asks for; it replaces the square with a disc of F001. The game map does not draw the platforms; they are how players get on. The blue discs in the texture are not water.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     752,
+     720,
+     1296,
+     1360
+    ]
+   },
    "id": "no-labels",
    "text": "The map has no labels on purpose. The game map prints no name but the title, and the data gives no exit and no named place.",
-   "applies_to": {
-    "box": [
-     752,
-     720,
-     1296,
-     1360
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "closed-set",
-   "text": "What reach reports as an island is the whole map: it has no exit and no passage.",
    "applies_to": {
     "box": [
      752,
@@ -88,7 +105,9 @@
      1360
     ]
    },
+   "id": "closed-set",
    "meant": true,
+   "text": "What reach reports as an island is the whole map: it has no exit and no passage.",
    "for": [
     "cartographer",
     "reviewer"
@@ -130,6 +149,24 @@
    },
    "outputs": {
     "decor.svg": "85748bf1faf440ee9d9bd96e1458da230d727a3a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "7351b504526d2c3c0680269940034036d8619c36",
+    "drawing.svg": "13cedd95236ed66244bc3a7a3b6ca4a42cb04980",
+    "edges.geojson": "ac332f601a72fafeb3d90e1d036485551cbe83f8",
+    "features.geojson": "51ddd7fc4d018eeec6f750c33606b3bd926fe8e4",
+    "frame.json": "915a2b5b896641efb605f18dbfe1875e81a38f1a",
+    "trim.json": "e2510a74cbb177a4a67efd453e53e35147066f56",
+    "walkable.geojson": "7bc4f719c39bed867ef9e2fb8a71978901ca6144"
+   },
+   "outputs": {
+    "decor.svg": "26849e10036b8670b7df10cb91bda3d4b690d115",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

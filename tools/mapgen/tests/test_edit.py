@@ -23,7 +23,7 @@ PIC = types.SimpleNamespace(
     PICTURES=('below.png',), styles=lambda repo='.': [{'id': 'building'}],
     pics=lambda b: {'stamp': 'ab12', 'size': 4096, 'below': 'below.png', 'edge': None, 'paper': {'dark': 'assets/paper/default-dark.jpg'}, 'css': '.a{}'},
     path=lambda b, stamp, name: os.path.join(b.repo, name) if (stamp, name) == ('ab12', 'below.png') else None,
-    draw=lambda b, labels=(), title=None, compass=None: {'labels': {e['id']: {'says': e['label']['text']} for e in labels}, 'title': title},
+    draw=lambda b, labels=(), title=None, compass=None, signs=None: {'labels': {e['id']: {'says': e['label']['text']} for e in labels}, 'title': title},
     crossed=lambda b, stamp, arrows: [a['id'] for a in arrows] if stamp == 'ab12' else None)
 PAGE = '<!doctype html><style>a{}</style><script>const T = "__TOKEN__"</script>'
 
@@ -206,6 +206,32 @@ class Calls(Served):
         self.assertEqual(self.call('POST', f'/api/save/{MAP}', {'state': got['state'], 'base': got['doc']['base']})[0], 200)
         self.call('PUT', f'/api/draft/{MAP}', {'state': state, 'base': base})
         self.assertEqual((self.call('DELETE', f'/api/draft/{MAP}'), self.call('GET', '/api/lists')[1]['drafts']), ((200, {}), []))
+
+    def test_a_save_and_a_compose_are_kept_under_the_name_of_who_saved(self):
+        work = lambda: self.call('GET', '/api/lists')[1]['work']
+        doc = self.call('GET', f'/api/map/{MAP}')[1]
+        self.assertEqual(work(), {})
+        for who, text, want in ((None, 'A', {}), (7, 'B', {}), ('Spalose', 'C', {'Spalose': {MAP: 'saved'}})):
+            state = json.loads(json.dumps(doc['base']['state']))
+            state['labels'][0]['label']['text'] = text
+            code, got = self.call('POST', f'/api/save/{MAP}', {'state': state, 'base': doc['base'], 'who': who})
+            self.assertEqual((code, work()), (200, want))
+            doc = got['doc']
+        with mock.patch.object(self.editor.jobs, '_compose', lambda job: self.write('map.svg', '<svg n="2"/>') or {}):
+            i = self.call('POST', f'/api/compose/{MAP}')[1]['job']
+            while self.call('GET', f'/api/job/{i}')[1]['state'] != 'done':
+                time.sleep(.01)
+        self.assertEqual(work(), {'Spalose': {MAP: 'composed'}})
+
+    def test_the_first_name_gets_the_maps_that_are_not_committed(self):
+        git(self.repo, 'init', '-q')
+        git(self.repo, 'add', 'zones')
+        git(self.repo, '-c', 'user.name=t', '-c', 'user.email=t@example.com', 'commit', '-qm', 'x')
+        self.write('title.json', '{}')
+        self.assertEqual(self.call('POST', '/api/who', {})[0], 400)
+        for who in ('Spalose', 'Akaden'):
+            self.assertEqual(self.call('POST', '/api/who', {'who': who}), (200, {}))
+            self.assertEqual(self.call('GET', '/api/lists')[1]['work'], {'Spalose': {MAP: 'saved'}})
 
     def test_what_a_tool_says_of_a_broken_file_reaches_the_person(self):
         self.write('labels.json', '{"half')

@@ -61,6 +61,8 @@ NUMBER, OUT = 30, 24                 # the size of a number, and how far its mid
 LETTERS, LINE, ROW, PAD, SAMPLE, GAP = 34, 36, 42, 14, 70, 26           # the legend: its letters, from line to line, a row, the edge, the way in it, to the name
 NOTCH, INNER = 14, 6                 # its cut-in corners, and how far inside the second line runs
 SIZES = 1, 0.85, 0.7
+CORNERS = 'top right', 'bottom right', 'bottom left', 'top left'      # where the legend looks: the first, else the one with the most room
+ASIDE, BELOW = 64, 256               # px: so far from a corner it is still in it. Beside the title there is not always room, below it there is
 CLEAR = 4                            # round a name at a mark
 FAR = 40                             # a name that lies farther from its mark has a leader (style guide N-10)
 CELL = 4
@@ -465,20 +467,38 @@ class Legend:
 
 
 def place_legend(boxes, mask):
-    """{at, size, lines} of the first of `boxes` ({(size, lines): Legend}) that is free somewhere, as near a corner as it can be; {'why'}
-    when none is."""
+    """{at, size, lines} of the first size of `boxes` ({(size, lines): Legend}) that is free somewhere; {'why'} when none is. It stands top right
+    where there is room (Spalose, 2026-12-30), else in the corner with the most room, else as near a corner as it can be."""
     total = np.pad(mask.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
     lo, hi = T.FIELD[0] // T.CELL, T.FIELD[1] // T.CELL
-    for (size, lines), b in boxes.items():
-        x0, y0, x1, y1 = b.box_at((0, 0))
-        w, h = -(-(x1 - x0) // T.CELL) + 1, -(-(y1 - y0) // T.CELL) + 1
-        held = total[h:, w:] - total[:-h, w:] - total[h:, :-w] + total[:-h, :-w]
-        r, c = np.nonzero(held[lo:hi - h + 1, lo:hi - w + 1] == 0)
-        if len(r):
-            side, down = np.minimum(c, hi - w - lo - c), np.minimum(r, hi - h - lo - r)
-            n = np.lexsort((r, -c, side + down))[0]
-            return {'at': [round((c[n] + lo + w / 2) * T.CELL), round((r[n] + lo + h / 2) * T.CELL)], 'size': size, 'lines': lines}
+    for size in dict.fromkeys(s for s, _ in boxes):
+        found = {}                              # {corner: (how far from it, lines, left, top, wide, high)}, in squares, the nearest
+        for lines, b in ((n, b) for (s, n), b in boxes.items() if s == size):
+            x0, y0, x1, y1 = b.box_at((0, 0))
+            w, h = -(-(x1 - x0) // T.CELL) + 1, -(-(y1 - y0) // T.CELL) + 1
+            held = total[h:, w:] - total[:-h, w:] - total[h:, :-w] + total[:-h, :-w]
+            r, c = np.nonzero(held[lo:hi - h + 1, lo:hi - w + 1] == 0)
+            for corner in CORNERS if len(r) else ():
+                side, down = c if 'left' in corner else hi - w - lo - c, r if 'top' in corner else hi - h - lo - r
+                n = np.argmin(side + down)
+                near = side[n] * T.CELL <= ASIDE and down[n] * T.CELL <= BELOW
+                found[corner] = min(found.get(corner, (True, np.inf)), (not near, side[n] + down[n], lines, c[n] + lo, r[n] + lo, w, h))
+        if not found:
+            continue
+        near = [k for k in CORNERS if not found[k][0]]
+        if near:
+            best = near[0] if near[0] == CORNERS[0] else max(near, key=lambda k: room(mask, *found[k][3:]))
+        else:
+            best = min(CORNERS, key=lambda k: found[k][1])
+        *_, lines, x, y, w, h = found[best]
+        return {'at': [round((x + w / 2) * T.CELL), round((y + h / 2) * T.CELL)], 'size': size, 'lines': lines}
     return {'why': f'no place is free for it, at {SIZES[-1]:.0%} neither'}
+
+
+def room(mask, x, y, w, h):
+    """How many squares a box can grow on all sides, the edges of the field aside, before it meets something."""
+    lo, hi = T.FIELD[0] // T.CELL, T.FIELD[1] // T.CELL
+    return next(n for n in range(hi) if n == hi - 1 or mask[max(y - n - 1, lo):min(y + h + n + 1, hi), max(x - n - 1, lo):min(x + w + n + 1, hi)].any())
 
 
 # ---- the step --------------------------------------------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "176/2",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -81,6 +81,51 @@
     "J-12": "unchanged, ring's south-eastern bend whole"
    },
    "summary": "All four open findings are fixed: the pool's shore is rounded, the three drops have red arrows from high to low, and the mounds of the northern chamber are light circles. Every way is open, walls join, and nothing new is wrong."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T06:36Z",
+   "reviewed": {
+    "decor.svg": "93be184b250593ae0d6cbdc4c3e2f40fdaac4b8e",
+    "drawing.svg": "df54627a1c5ddf68fec485e3babd49b583d34b02",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a45929f299f89bab8ce181e32c7d6146d97c1b8f"
+   },
+   "coverage": {
+    "H-3": "wall-t73c4f closes the chamber all round; twelve mounds as paper circles, whole and off the wall; the floor is one shade darker, as it lies lowest",
+    "G-4": "the round north end of the low tunnel is closed and clean",
+    "H-4": "the chamber narrows into the way south, both walls whole; the change of shade at the neck is the ramp's step",
+    "F-5": "the bend of the low way has both walls whole; the faint change of shade at c3 is the ramp's step",
+    "E-6": "the west tunnel's end is closed, rounded and clean",
+    "F-6": "west tunnel and loop touch at one shared wall line and stay apart, as the handoff tunnels-touch says; walls join there without a gap",
+    "G-5": "ledge-1 joins both walls, shadow on the low side, red arrow crosses from the high to the low floor with floor free round its head",
+    "H-5": "the bend and both walls are whole; the door _4w6 at its north edge is open at its true width",
+    "G-6": "the upper way lies on top with solid edges, the lower one's wall is dashed under it and comes out on the east side; no line across either way",
+    "H-6": "the wide bend is clean, both walls whole",
+    "F-7": "ledge-11 runs through all seven points of the remark and joins both walls; full floor up to it, a fading strip below, the arrow's tail near (781,889) and head near (749,921) as asked",
+    "G-7": "the pool has its rounded shore and lies against the wall; no seam where floor-20 meets floor-4; both ways out are open",
+    "G-8": "the bend south of the pool chamber is clean, both walls whole",
+    "H-7": "the long low way north is clean, both walls whole",
+    "H-8": "ledge-8 joins both walls with its shadow on the low side; the red arrow points from the high to the low floor; the junction to the west stays open",
+    "I-8": "the dead end east is closed and clean",
+    "H-9": "the bend is wide and clean, both walls whole",
+    "I-9": "the way turns south and widens; walls join, nothing crosses it",
+    "I-10": "the hall is open to the north, east and south; walls whole",
+    "J-10": "the east arm narrows as on the game map, walls whole",
+    "K-10": "the arm's end is closed and rounded",
+    "G-11": "the passage to 176/1 is open and fades out with solid sides, as a cave's should",
+    "H-11": "the way west is clean, both walls whole, no seam at the passage",
+    "I-11": "ledge-9 joins both walls, shadow on the low side; the red arrow points down to the low floor and is clear of the walls",
+    "J-11": "the loop round wall-10 is open and clean",
+    "I-12": "the west side of the loop is clean, both walls whole",
+    "J-12": "the south side of the loop is clean; the pillar's outline closes"
+   },
+   "remarks": {
+    "cartographer:drop-to-map-1-ledge": "followed",
+    "decorator:drop-to-map-1-arrow": "followed"
+   },
+   "summary": "The map is complete and reads well: every way is open, the walls join, and all four drops have their line and red arrow. Both new remarks at the drop to map 1 in F-7 are followed. Only a blemish for compose is left: that ledge has no shadow at its foot."
   }
  ],
  "findings": [
@@ -339,6 +384,37 @@
    "title": "Draw the mounds of the north chamber as on map 4",
    "text": "The twelve jar circles are 4 px wide and stand inside wall outlines, while 176/4 draws the same mounds as one circle each, mound-1 to mound-11: rm-f-paper with rm-s-decoration, radius 6 to 7. In place of each jar circle, draw one such circle at the mound's own size, at the same spot. The cartographer is asked to take out the wall outlines round them.",
    "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "F-7/b3",
+   "box": [
+    728,
+    868,
+    794,
+    948
+   ],
+   "ids": [
+    "ledge-11",
+    "floor-22"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "ledge-11 has no shadow at its foot",
+   "text": "The three other drops of this map have the soft shadow on their low side; ledge-11, which also falls about 10 yalm, has none (H-06). In map.svg the mask rm-drops is 0 all along its south-west side, but 53 to 100 below ledge-1 and ledge-8. The height data of this map stops at x 832 and y 832, so compose sees no drop there. Right would be the same shadow on floor-22, on the south-west side, fading out with the strip. The line and the red arrow already tell the drop, so nobody goes wrong.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

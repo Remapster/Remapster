@@ -1,15 +1,13 @@
 # Castle Oztroja, map 151/1, round r0
 
-This round brings the decor and the label to the style guide of today.
+This round follows two new remarks, one finding and one newer rule. The label, its arrow and the east stairs are unchanged.
 
-- F001, fixed: the six rocks in the great hall have a flat rock colour inside their outlines, so they no longer read as rings or pits.
-- Stairs: the flight in the east corridor is new, 11 thin lines across the climb from x 1222 to 1272 (F-08).
-- Landmarks: the two statues, at (930, 1056) and (1056, 1124), now have the landmark outline and paper inside (L-01). The game map draws neither.
-- Label: Meriphataud Mountains, the only name the game map prints beside the title, stays where it is printed. Its arrow now starts where the drawn way has faded out (E-05).
+- hall-statue-size and F003, done: the ring of the statue in the middle west arch has a radius of 4 px, its dot 1.5 px. Its place is the same.
+- statue-room-dais, done: in the small room south of the hall the round ring is gone. In its place is the edge of the platform, open to the north, with the points and the class of the remark. The dot stays at (1056,1124). It fits the texture and the height map.
+- W-08, the rocks in the great hall: the six rock fills from F001 are taken out. The rule of 2026-12-30 asks for bare paper inside the outline, and it is newer than F001.
 - Water: none in the data and none on the game map.
-- Holes and pits: none on this map. The trap door at (1184, 1046) is plain floor (R-07).
-- Left out: the thin fire stands, the lamps and the patches of grass in the hall. They are small, and the game map has none.
 
 Unsure of:
+- The statue's ring touches the new ledge line at its lower right, near (934,1060). Both follow their remarks, so neither was moved.
+- F001 was settled with the fills in. The reviewer has to say whether W-08 goes before it, also for the three rocks under about 10 px.
 - The statues have no name in any file here, so they have no label.
-- The statue in the hall stands in the middle of the way in. With its ring it takes up most of the width between the two rock bumps, though people can walk round it.

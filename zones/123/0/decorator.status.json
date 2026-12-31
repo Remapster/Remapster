@@ -76,6 +76,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5c0fe321f8e4de7de9b2c3da9c9be6c9c4d96809",
+    "drawing.svg": "156da91866d96e32e9785ae0124e312d98f8afab",
+    "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+    "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+    "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+    "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+    "walkable.geojson": "c91389f5c09b1473114644921954d43ab4944744"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -108,13 +127,13 @@
     ]
    },
    "id": "exit-labels-moved",
-   "text": "The game map prints one Yhoator Jungle at (1404, 1220) with four arrows. Here each pair of exits within 160 px shares a label; the second arrow of each pair is a shape in decor.svg (arrow.yhoator-2, arrow.yhoator-4), as a label holds only one. Ifrit's Cauldron and Sea Serpent Grotto are exits the game map does not name. Ifrit's Cauldron turns east, because Mount Yuhtunga stands north of it. The label of the two north exits stands south of the wood by Gemini Falls, so that this wood is whole.",
+   "text": "The four ways to Yhoator Jungle end at signs that mapgen makes (E-12), so no name, leader or arrow of ours stands there. The two hand-drawn arrows are gone from decor.svg. The two Yhoator Jungle labels stay in labels.json, as mapgen needs them; the decorator's preview still shows them with their own arrows and shows no sign. Ifrit's Cauldron and Sea Serpent Grotto are exits the game map does not name. Ifrit's Cauldron turns east, because Mount Yuhtunga stands north of it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -172,8 +191,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "outpost-cave-arrow",
-   "text": "The small one-way arrow (drop.outpost-cave) across ledge-20 at (852, 1391) is asked for by the remark outpost-cave-arrow: people who dropped into the cave come out here and cannot get back up. It has 0.35 of its full size, as the remark says, to keep clear of the hole at (878, 1387).",
    "applies_to": {
     "box": [
      826,
@@ -182,6 +199,8 @@
      1404
     ]
    },
+   "id": "outpost-cave-arrow",
+   "text": "The small one-way arrow (drop.outpost-cave) across ledge-20 at (852, 1391) is asked for by the remark outpost-cave-arrow: people who dropped into the cave come out here and cannot get back up. It has 0.35 of its full size, as the remark says, to keep clear of the hole at (878, 1387).",
    "for": [
     "reviewer"
    ],
@@ -190,8 +209,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "woods-tree-jungle",
-   "text": "All 15 woods are filled with tree-jungle in place of canopy, as the remark jungle-trees asks. Their outlines are unchanged. The small wood between the two western streams, about (575, 1385), has room for one tree only, as the covered way to Sea Serpent Grotto runs through it.",
    "applies_to": {
     "box": [
      380,
@@ -200,12 +217,14 @@
      1615
     ]
    },
+   "id": "woods-tree-jungle",
+   "text": "All 14 woods are filled with tree-jungle, as the remark jungle-trees asks. Their outlines are unchanged, but for a notch in wood.south-east at the end of the fourth way to Yhoator Jungle, about (1220, 1454), which keeps trees off that exit. The strip between the maze and the outpost valley, about (958, 1300), is too narrow for a wood: two single tree-jungle stencils at 0.9 of their size stand there, as on the game map, in place of the empty outline wood.maze-gap (F008). South of Hidden Valley the covered ways leave bare strips, most of all between the leader at x 760 and the covered way at x 777. The small wood between the two western streams, about (575, 1385), has room for one tree only, as the covered way to Sea Serpent Grotto runs through it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -277,6 +296,24 @@
    "outputs": {
     "decor.svg": "be86a60e007fba0ad14ccae176895b7e87bec8c5",
     "labels.json": "ffb4a496fce8ba41fa0ca392d98fc251624d8a0d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "5c0fe321f8e4de7de9b2c3da9c9be6c9c4d96809",
+    "drawing.svg": "156da91866d96e32e9785ae0124e312d98f8afab",
+    "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+    "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+    "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+    "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+    "walkable.geojson": "c91389f5c09b1473114644921954d43ab4944744"
+   },
+   "outputs": {
+    "decor.svg": "7094b11d90910e310b0429db646cb1ba800d8c93",
+    "labels.json": "8c6828aada90459c5ca102fb19de5f760f31a3a8"
    }
   }
  ]

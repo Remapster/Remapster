@@ -397,6 +397,155 @@
      }
     }
    }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #918",
+   "new_remarks": [
+    "cartographer:closed-gates",
+    "cartographer:cut-ends-closed",
+    "cartographer:east-rockfall-closed",
+    "cartographer:gallery-north-unreached"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d81b6fb86cbf147fde63a4f0bee16d6d45d054cc",
+      "drawing.svg": "358ef526a2bef12f1bb51262123ec8716d37c4f5",
+      "labels.json": "1f80e4f638c52f6fc54edc22852d6a94f51a20ba",
+      "map.svg": "77c348a3b11472096b9e872dfbadefd98208d601"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The canal's lines end blunt at the data's edge"
+      },
+      {
+       "id": "F011",
+       "role": "cartographer",
+       "cell": "I-8/d4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two tunnel mouths on the south bank look open, but a rock face and an unseen wall close them"
+      },
+      {
+       "id": "F012",
+       "role": "cartographer",
+       "cell": "G-10/a1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The ledge of the mushroom shelf has a gap where nobody can walk up"
+      }
+     ],
+     "remarks": {
+      "cartographer:closed-gates": "05fb031fd891",
+      "cartographer:cut-ends-closed": "6b13e51f09eb",
+      "cartographer:east-rockfall-closed": "2f70a2c07fe9",
+      "cartographer:gallery-north-unreached": "7b482f4fcc14",
+      "decorator:no-river-arrow": "ad4b959d19aa"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d81b6fb86cbf147fde63a4f0bee16d6d45d054cc",
+      "drawing.svg": "c69548c35b8b820f909ef01567039b785903641d",
+      "labels.json": "1f80e4f638c52f6fc54edc22852d6a94f51a20ba",
+      "map.svg": "e57362eea9d798abf4db7d93ec504dd87598053d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The canal's lines end blunt at the data's edge"
+      }
+     ],
+     "remarks": {
+      "cartographer:closed-gates": "05fb031fd891",
+      "cartographer:cut-ends-closed": "6b13e51f09eb",
+      "cartographer:east-rockfall-closed": "2f70a2c07fe9",
+      "cartographer:gallery-north-unreached": "7b482f4fcc14",
+      "decorator:no-river-arrow": "ad4b959d19aa"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:closed-gates",
+     "cartographer:cut-ends-closed",
+     "cartographer:east-rockfall-closed",
+     "cartographer:gallery-north-unreached",
+     "decorator:no-river-arrow"
+    ],
+    "remarks": {
+     "cartographer:closed-gates": "05fb031fd891",
+     "cartographer:cut-ends-closed": "6b13e51f09eb",
+     "cartographer:east-rockfall-closed": "2f70a2c07fe9",
+     "cartographer:gallery-north-unreached": "7b482f4fcc14",
+     "decorator:no-river-arrow": "ad4b959d19aa"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+      "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+      "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "795f072d884e8582a9e23501137ea9f0a82c5a99",
+      "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+      "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+      "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+      "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+      "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+     },
+     "decorator": {
+      "decorator.feedback.json": "384f64ad2e7057065918bc9a6c59e7c6551aefcb",
+      "drawing.svg": "c69548c35b8b820f909ef01567039b785903641d",
+      "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+      "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+      "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+      "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+      "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -469,6 +618,26 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 5 started: regeneration ticket #918; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 completed: r1: no open medium+"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "174/15",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -38,6 +38,65 @@
     "F-10": "lowest chamber closed all round, straight across the mouths of the blind holes, as on the game map; the traced lines outside it belong to those holes and are rightly not drawn"
    },
    "summary": "The map shows the whole tunnel with true shapes: walls are closed all round, every way is open, and the passage to map 174/2 is open and fades out. The blind holes, the level 1 rock tops and the missing decor are left out for good reasons. One blemish: the floor has a single tone although it climbs about 40 yalm."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T07:54Z",
+   "reviewed": {
+    "decor.svg": "d7f65c0d5c8bdedec3f7599e6a0768cec73a68f1",
+    "drawing.svg": "4c2e9e45e0eeea933b5676a55871d6b4b154cab4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "1fc6b79975c1a1ba11153ef6c4ac1ae414a9d07d"
+   },
+   "coverage": {
+    "G-9": "the rock on the west side is walled round as the remark asks; ledge-tbd88e is the line W-05 shows as wrong, raised; the 1.5 yalm step at (876,1105) is low rock at the wall's foot",
+    "H-9": "south wall and the tip of the inner rock are whole, the way between them is open",
+    "G-10": "ledge-1 is the second line W-05 shows as wrong, raised with the one in G-9; the lowest chamber is one shade darker, its wall is closed",
+    "F-10": "lowest chamber closed all round, straight past the blind holes; one shade darker than the main floor",
+    "F-5": "the passage to 174/2 is open and fades out past y 640; its floor is one shade lighter than the main floor",
+    "F-6": "south wall of the climb is whole; the lighter shade blends softly into the main one",
+    "G-5": "north wall of the climb is whole and follows the game map",
+    "G-6": "south wall is whole, the way keeps its width",
+    "H-5": "north wall turns down into H-6 without a gap",
+    "H-6": "both walls of the climb are whole and the way is open; the rock faces the data has here stand along the walls",
+    "I-6": "the junction is open to the north-east chamber and to the south; the rock between them is closed",
+    "J-6": "the north-east chamber is closed all round, its mouth in a4 is open",
+    "I-7": "the way south is open and both walls are whole",
+    "J-7": "only the south wall of the way to the chamber, whole",
+    "G-7": "west chamber's north-west wall is whole, straight past the blind holes",
+    "H-7": "the chamber opens east into the way round the inner rock; walls whole",
+    "G-8": "west chamber and the hall below it are closed on the west",
+    "H-8": "the way between the chamber and the hall is open, the inner rock is closed on its west side",
+    "I-8": "the main hall is open north, west and south; its walls are whole",
+    "J-8": "the east end of the hall is closed, straight past the blind holes",
+    "I-9": "south wall is whole and bends round the rock buttress; the low step at (1196,1109) is rock at the wall's foot",
+    "J-9": "the south-east corner is closed"
+   },
+   "remarks": {
+    "cartographer:slope-rock-shoulder": "followed: wall-t2cf3e runs through all the points of the remark, the floor ends on it, and the way beside it stays open, about 30 px wide"
+   },
+   "summary": "The tunnel is closed all round, every way is open and the passage to map 174/2 fades out. The wall now runs round the rock on the west side of the slope as the remark asks, and the floor has a darker and a lighter shade at its two ends. The slope in G-9 and G-10 still has the two shelf lines that the picture of W-05 shows as wrong."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T07:56Z",
+   "reviewed": {
+    "decor.svg": "d7f65c0d5c8bdedec3f7599e6a0768cec73a68f1",
+    "drawing.svg": "8212524d0b23ec331ff7336d5e64fb977e96afd9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "dc343fe7e3ae7b9a38e267732e9c3ac58d74c59a"
+   },
+   "coverage": {
+    "G-8": "unchanged: the west chamber and the hall below it are closed on the west",
+    "H-8": "unchanged: the way between the chamber and the hall is open, the inner rock is closed",
+    "G-9": "ledge-tbd88e is gone, the slope is open floor from the walled rock on the west to the whole east wall",
+    "H-9": "unchanged: south wall whole, the way round the tip of the inner rock is open",
+    "F-10": "unchanged: the lowest chamber is closed all round, one shade darker",
+    "G-10": "ledge-1 is gone and the east wall is whole where it ended; the 1.7 yalm step at (886,1243) is the shelf W-05 leaves without a line; the edge of the darker shade follows the foot of the slope"
+   },
+   "summary": "The tunnel is closed all round, every way is open and the passage to map 174/2 fades out. The slope to the lowest chamber is now plain floor between its two walls, as the picture of W-05 shows it. Nothing is left open."
   }
  ],
  "findings": [
@@ -56,7 +115,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The climb to the north-west passage has no height tone",
@@ -68,6 +127,69 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "Set mg tone to lowest -57, main floor -20.07 (as it was), highest 63. In the preview the lowest chamber is now one shade darker (#e3c27e at (830,1280)) and the climb one shade lighter from about 0 yalm up (#f0d9a8 at (800,690) and (768,650), a blend at (830,705)); the main floor stays #eac883. The spot at (940,706), -9 yalm, still has the main colour. The suggested -30 and 10 are not taken as given: compose widens them to -50.07 and 69.93, which makes the light part of the climb shorter. It wants at least 120 yalm from lowest to highest, so more than one shade each way is not possible on this map. That is in the handoff tone-scale, for compose."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The lowest chamber is now one shade darker and the end of the climb at the passage one shade lighter, both plain to see on the finished map. The middle of the climb keeps the main colour because the tone needs at least 120 yalm from lowest to highest and this map has 42; the cartographer cannot do more, and H-01 lets a map with little height change little."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "G-9/c4",
+   "box": [
+    880,
+    1168,
+    922,
+    1270
+   ],
+   "ids": [
+    "ledge-tbd88e",
+    "ledge-1"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The two shelf lines on the slope are the ones W-05 shows as wrong",
+   "text": "W-05 names this map and cell (174/15, G-9) for the shelf at the foot of a wall that has no line of its own. Its picture on the sheet walls.png shows this slope twice: right with only the east wall, wrong with two more lines, which have the shape and place of ledge-tbd88e and ledge-1. Both are still on the map. The handoff slope-shelves keeps them because the shelves are wider than 10 px. Measured from line to wall, square to it, that is true in part: ledge-tbd88e is 21 px off at its north end, 12 to 15 px along its middle and under 10 px at its south end; ledge-1 is 10 to 15 px off and under 10 px at its south end. But the picture is of this very place and settles it, and the game map draws neither line. Right: take out ledge-tbd88e and ledge-1, and leave the east wall wall-t3f34b and the floor as they are, so that the slope is plain floor from wall to wall. Only these two lines are meant. If you read the rule otherwise, say so in a handoff for the editor. Also in: G-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Took out ledge-tbd88e and ledge-1. The picture of W-05 shows this place with the east wall only, and that goes before my reading of the 10 px. wall-t3f34b and the floor are unchanged; the slope is plain floor from wall to wall. The handoff slope-shelves now says that the lines are left out on purpose.",
+     "changed": [
+      "ledge-tbd88e",
+      "ledge-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both lines are gone from the finished map, the east wall and the floor are unchanged, and the place now looks like the right half of the W-05 picture."
     }
    ]
   }

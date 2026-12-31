@@ -7,16 +7,11 @@
           735.96
         ]
       },
-      "arrow": {
-        "angle": 90.0,
-        "gap": 54,
-        "length": 30
-      },
       "id": "exit.zone_line:z0k0",
       "label": {
         "align": "left",
         "offset": [
-          92,
+          106,
           160
         ],
         "text": "Spire of Mea",
@@ -26,9 +21,35 @@
       "link": {
         "zone": 21
       },
-      "note": "exits: the name of z0k0; stands beside the tower the exit leads to, as the first place lay on the tower",
+      "note": "exits: the name of z0k0; stands right of the tower, without arrow or leader, by the remark spire-no-exit-arrow",
       "style": "label.exit",
       "type": "exit"
+    },
+    {
+      "id": "teleport-hall-of-transferrence",
+      "type": "door",
+      "anchor": {
+        "map": [
+          832,
+          704
+        ]
+      },
+      "label": {
+        "text": "Hall of Transferrence",
+        "align": "right",
+        "valign": "middle",
+        "offset": [
+          -33,
+          17
+        ]
+      },
+      "note": "brief: the table of exits, Hall of Transferrence (14); the teleport stands on the round platform at (832, 704). The game map prints no name. On the bare paper west of the arm, as the arm is too narrow for it, with a leader, as it stands between two islands",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "attach": "right",
+        "start": "dot"
+      }
     }
   ],
   "units": "px"

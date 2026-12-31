@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "158/5",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -34,6 +34,24 @@
     "I-8": "The foot passage has straight built sides that join the ring, is open, and fades out past x 1088 in the same floor colour."
    },
    "summary": "The spiral stairs are now a clean built ring in the plain floor colour round a filled shaft, with the foot passage open to the east, and read as on the game map. The step lines are right: the ramp has real steps. Only a blemish is left: the outer circle comes out with slight corners."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T06:56Z",
+   "reviewed": {
+    "decor.svg": "9d9ed0c3f27ed821cb380b655b0ea9fd44a3bb91",
+    "drawing.svg": "1ba7a2b638ee8138734cc9699924495d332b1fe1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "bb30685d7eb0f0e59c34b7d8d90a152356ec89af"
+   },
+   "coverage": {
+    "H-8": "The ring is closed and round, with no rest of the passage. The step lines reach both walls and fit the real steps. The shaft is filled up to its line; whether as hole or pit is a question for the editors. The floor at 143 yalm, out of reach by the data, is left out for a good reason: it would hide the stairs, and the game map does not show it. No name or arrow is missing: both zone lines lie across the stairs and lead inside this zone."
+   },
+   "remarks": {
+    "cartographer:close-the-ring": "followed: floor and side walls of the passage are gone, in I-8 too, and wall-tb3560 is closed in the east on the same circle, centre (1024,1024), radius 53. Ring and shaft are unchanged; the step lines now run on round the east side, up to the new wall."
+   },
+   "summary": "The map shows the spiral stairs of the tower as one closed ring round the shaft, inside the faint tower outline of the game map. The passage in the east is gone and the outer wall is one smooth circle, as the remark asks. Nothing is left for a role; one question about the shaft's fill goes to the editors."
   }
  ],
  "findings": [
@@ -272,7 +290,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The outer circle of the ring is drawn with corners",
@@ -280,6 +298,43 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The outer wall is a closed circle now and comes out smooth at zoom 6, as round as the shaft's."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "data",
+   "cell": "H-8",
+   "box": [
+    1003,
+    1003,
+    1045,
+    1045
+   ],
+   "ids": [
+    "wall-t69881"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "For the editors: is the shaft a pit (W-12) and not a hole?",
+   "text": "wall-t69881 has data-hole, and the remark close-the-ring says that the shaft stays as it is, so no role should change it without an editor's word. But W-12 makes a shaft with a rim that keeps people out a pit, with 158/2 (G-10) of this tower as its example. That seems to hold here: the parapet along the inner edge stands about 1.3 yalm over the steps beside it (at (1024,1043): 49.4 over 48.1 yalm on L4, 97.4 over 96.0 on L7), more than the 1 yalm people can walk up, and stops.geojson has no drop into the shaft. By the remark nobody gets to its bottom on this map either. Nobody has tried it in the game. If an editor agrees, data-pit=\"1\" takes the place of data-hole=\"1\" on wall-t69881, and the shaft of 158/6 should be looked at for the same.",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",

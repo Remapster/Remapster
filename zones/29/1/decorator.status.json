@@ -46,12 +46,36 @@
     "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
     "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d0adb7885f879b75b0bedeb20c857620dc32be38",
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c34fe0ba9fd481b1f161e22941b5598e9d2aef85",
+    "edges.geojson": "9ad85e62f775e9aa4c52bf0f8c054b47d1f672f6",
+    "features.geojson": "59968d8c7a642ac351f19f7ab203ad9bd4a9063b",
+    "frame.json": "37f0ec949a8bb3afc4c482172324065cb491bd7d",
+    "trim.json": "dad0d570900ab568f160ebb1eda9defaa425cef6",
+    "walkable.geojson": "e374b36773a0c884240bf567ed49ab668c7fab5a"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "knoll-over-west-cave",
-   "text": "The small ring in the southern heights is a knoll, about 10 yalms higher than the ground round it. The game map draws it and the height map shows it at (1232,1200). The blind end of the west cave runs under it, so its outline crosses the dashed lines of the cave on purpose.",
    "applies_to": {
     "box": [
      1218,
@@ -60,6 +84,8 @@
      1216
     ]
    },
+   "id": "knoll-over-west-cave",
+   "text": "The small ring in the southern heights is a knoll, about 10 yalms higher than the ground round it. The game map draws it and the height map shows it at (1232,1200). The blind end of the west cave runs under it, so its outline crosses the dashed lines of the cave on purpose.",
    "for": [
     "reviewer"
    ],
@@ -68,8 +94,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-names-no-water",
-   "text": "labels.json is empty on purpose. The game map prints no name but its title, the brief lists no exits, and no file here gives a place name. The map has no water, and the game map draws no trees, so none are drawn. There are no stairs: no flight shows in the texture.",
    "applies_to": {
     "box": [
      340,
@@ -78,12 +102,32 @@
      1420
     ]
    },
+   "id": "no-names-no-water",
+   "text": "labels.json is empty on purpose. The game map prints no name but its title, the brief lists no exits, and no file here gives a place name. The map has no water, and the game map draws no trees, so none are drawn. There are no stairs: no flight shows in the texture.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "jump-key-on-corner",
+   "text": "The red key at the northwest tip of the main island, about (946,977), covers the corner of the outer edge there. It and the seven red dashed lines are set by compose from jumps.json (E-13, E-14), not by the decorator. No label or shape of the decor is near them.",
+   "applies_to": {
+    "box": [
+     928,
+     960,
+     966,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [

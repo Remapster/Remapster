@@ -1,32 +1,40 @@
 import json
 p='out/review-delta.json';d=json.load(open(p))
-d['summary']="The camp, its terraces, bridges and tunnels stand where the data has them, and the tunnels agree with the game map. Every way is open, the passages fade out as they should, and the closed north-east tunnel is right. Only small ink blemishes at the bridges are left."
+d['summary']="The new ledge lines of both remarks lie on the edges the heights show, and the three ways changed on master kept their solid sides. Every way and door is open, bridges and terraces are unchanged and right, and there are no findings."
+d['remarks']={"cartographer:cave-room-ledge-i9":"followed: ledge-76 runs from the wall corner at (1173, 1172) to (1177, 1187) on the sheer step, and the slope south of it is open",
+"cartographer:terrace-banks":"followed: ledge-71 to ledge-75 lie on the bank edges in the three places, with gaps only at the smooth slopes near (930, 914), (935, 979) and (1043, 985)"}
 c=d['coverage']
-c['G-7']="west chamber, terraces and ledges follow the heights, small bridges open; the low bank below the terrace point rightly has no line"
-c['G-8']="west and south-west terraces and the west tunnel agree with the heights; wall-tabdbb pokes past its ledge; the loose end lint names at wall-65 is trimmed in the finished map"
-c['H-7']="tunnel mouth open, ramp gap in the ledge agrees with the heights, high bridge in place; small ink loop where it meets the north rock hill"
-c['I-7']="north-east tunnel closed as in the data, east tunnel open; wall-68 pokes past its ledge; the loose end lint names at wall-61 is trimmed in the finished map"
-c['I-8']="south-east terrace, long tunnel and hut cave follow the data; wall-60 and wall-67 poke past their ledges; the drops listed in the cave are its tank and jars, rightly left out"
-d['new']=[
- {"role":"cartographer","cell":"I-8/b1","box":[1096,962,1126,999],"ids":["wall-67","wall-60","wall-68","wall-tabdbb"],"severity":"low","category":"correctness",
-  "title":"Edge lines of four small bridges poke past the ledge",
-  "text":"The open-side line of these small bridges runs 2 to 4 px past the ledge it joins and shows as a square or round stub: wall-67 at its north end (1122, 965), wall-60 at its west end (1099, 996), wall-68 at its south end (1122, 890), wall-tabdbb at its north end (862, 968). W-04: a line that meets another ends inside it. Right: end each of the four on the ledge line it meets there, with a shared end point, and leave the decks as they are. Also in: I-7, G-8."},
- {"role":"cartographer","cell":"H-8/a2","box":[966,987,976,1000],"ids":["ledge-45.4","ledge-47.1"],"severity":"low","category":"readability",
-  "title":"Two faint lines lie on each other under the west plank bridge",
-  "text":"At (971, 992) ledge-45.4 and ledge-47.1 both cross under the deck, less than 2 px apart, and overlap to a dark blot. F-07 asks for one short, faint line under a narrow bridge. In the heights the two ledges have run together here. Right: keep ledge-45.4 across the deck and let ledge-47.2 end on ledge-45.1 at the north edge of the bridge, so that ledge-47.1 is not needed."},
- {"role":"cartographer","cell":"H-7/d3","box":[1042,901,1054,911],"ids":["ledge-46.3","ledge-48.1","wall-49"],"severity":"low","category":"readability",
-  "title":"Small ink loop where the plank bridge meets the north rock hill",
-  "text":"North-east of the bridge's end ledge-46.3, ledge-48.1 and wall-49 close round a sliver of floor about 1 px wide at (1048, 906), which reads as a blot. The lower step there is only 4 to 5 px wide in the heights, a nook that can go (W-07). Right: one line from (1052, 907) to the end of wall-49 at (1046, 907), without the second one beside it. The bridge stays open onto the terrace."}]
+c['H-6']="north tunnel and its bay follow the data; the bank in the bay is a shelf along the wall, about 10 px wide, so no line (W-05)"
+c['G-7']="terraces, small bridges and cave as in the heights; ledge-71 lies on the bank edge; west of (926, 945) the bank is about 10 px wide and rightly goes on without a line"
+c['I-9']="ledge-76 stands on the sheer step and leaves the slope south of it open; its free end is meant; tunnels follow the data"
+d['new']=[];d['changes']=[]
 json.dump(d,open(p,'w'),indent=1)
-open('out/report.md','w').write("""# Review r0 of map 66/4
+open('out/report.md','w').write("""# Review r0 of map 66/4, regeneration ticket
 
-The map is sound: every way is open and nothing is on the wrong level. Three low findings, all for the cartographer, are about ink where bridges meet ledges.
+No findings. Both changed remarks are followed, and the change made on master is still there.
 
-What I am unsure of:
+- **cave-room-ledge-i9:** ledge-76 lies on the sheer step; the way round to the south is open.
+- **terrace-banks:** ledge-71 to ledge-75 lie on the edges in the height map. The gaps are where the ground slopes smoothly.
+- **Change on master:** floor-2, floor-3 and floor-4 (to 66/3, 66/6 and 66/5) have solid sides.
 
-- **Trees.** Five large conifers grow in the camp. L-09 allows trees in a dungeon where they really grow, but the game map has none. The stencil is 32 by 56 px, and at each of the five places it would cover a terrace, a bridge or the south rock hill. I accept leaving them out; an editor may want them after all.
-- **Height tone.** The terraces lie about 8 yalms above the camp floor and have almost the same tone. mapgen's own minimum range causes this, so I raised no finding. Ledges and shadows alone show which side is high.
-- **Low banks.** Three banks of 1.0 to 1.2 yalms below the terrace points have no line. That is just over the climb of 1 yalm. I agree with the cartographer: the game map shows nothing there, and a line would crowd the bridges.
-- **Small bridges.** Their decks are drawn up to the cliff, though the data leaves a gap of about 3 px behind them. At this scale that is fine.
-- **West tunnel.** The brief lists stairs to 66/1 there. I saw no steps in this map's heights, and did not look at map 66/1.
+## Routes
+
+I walked these on the finished map, from way to way:
+
+- 66/1 to the camp: F-8, G-8. Clear; the small bridges lead on along the terraces.
+- 66/3 to the camp: G-6, G-7. Clear, through the cave onto the west terrace.
+- 66/6 to the camp: I-6, H-6, H-7. Clear.
+- 66/2 (south) to the camp: H-10, H-9, H-8. Clear; the side way to G-9 ends in a closed cave.
+- 66/5 to the camp: J-7, J-8, I-8, I-7. Clear, through the east tunnel.
+- 66/2 (south-east) to the camp: J-10, J-9, I-9, then north by I-8 and I-7, or west by H-9 to the terrace in H-8. ledge-76 in I-9 could look like half a wall; the heights show a step there, and the way round is open.
+- Camp floor to the terraces: the ramp in H-7, the gap between the two tapering ledges. Clear.
+- Dead ends: the north-east tunnel (I-7) and the hut cave (I-8) are closed, as in the data and on the game map.
+
+## What I am unsure of
+
+- **Sides of the ways.** Three ways are solid and three dashed (to 66/1 and both to 66/2), though all six are tunnels with a door. E-02 now asks for solid sides in caves, and dashes only under a gate, a building or an upper floor. I raised nothing: the solid ones are a wanted change, and the dashed ones were settled with F004. An editor may want all six alike.
+- **End of ledge-71.** It stops at (926, 945), as the remark has it, but the 2 yalm edge goes on west to about (900, 929). The bank is about 10 px wide there, right at the limit of W-05.
+- **Banks in the caves.** They have no line. In the seven caves I measured (all but I-8), the steps over 1 yalm lie mostly within 10 px of the wall, so I agree with the cartographer.
+- **Trees.** The five conifers stand 12 to 19 px from their real trunks (settled with F005). I cannot compare their size with 66/9 from here.
+- **West tunnel.** The brief lists stairs to 66/1; earlier sessions saw no steps in this map's heights, and I did not measure there again.
 """)

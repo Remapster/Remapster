@@ -38,12 +38,34 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "249b12ff4b6df7f7674f5e54e9edfca2312d4bc0",
+    "drawing.svg": "6f6c3fe1001464cecd5622ab782fc93b7092471d",
+    "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+    "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+    "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+    "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+    "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "arrows-along-tunnels",
-   "text": "The one-way arrows are longer than the tunnels are wide. Each is turned along the tunnels, not square to its ledge, so that its tail lies on the high floor and its head on the low floor. They keep the stencil's own size (L-06), so their wings and light border touch the walls.",
    "applies_to": {
     "box": [
      950,
@@ -52,16 +74,16 @@
      1295
     ]
    },
+   "id": "arrows-along-tunnels",
+   "text": "The six one-way arrows at the ledges are turned along the tunnels, not square to their ledges, so that the tail lies on the high floor and the head on the low floor. They have 0.5 to 0.65 of the stencil's size, as the ways are narrow (L-06).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "two-north-names",
-   "text": "The game map prints one Wajaom Woodlands for both north exits. They are 386 px apart, more than the 160 px within which exits share a label (E-05), so each has its own, both at the height of the printed name.",
    "applies_to": {
     "box": [
      615,
@@ -70,6 +92,8 @@
      830
     ]
    },
+   "id": "two-north-names",
+   "text": "The game map prints one Wajaom Woodlands for both north exits. They are 386 px apart, more than the 160 px within which exits share a label (E-05), so each has its own, both at the height of the printed name.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +102,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-stairs",
-   "text": "The brief calls three passages to 68/5 stairs. The height map shows an even slope and the texture no lines across it, so they are ramps and stay plain floor (F-08).",
    "applies_to": {
     "box": [
      530,
@@ -88,6 +110,8 @@
      1200
     ]
    },
+   "id": "no-stairs",
+   "text": "The brief calls three passages to 68/5 stairs. The height map shows an even slope and the texture no lines across it, so they are ramps and stay plain floor (F-08).",
    "for": [
     "reviewer"
    ],
@@ -96,8 +120,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "round-chamber-dry",
-   "text": "The mossy round chamber has no water, though the data flags some: the surveyor found plain ground there, and the game map shows none.",
    "applies_to": {
     "box": [
      732,
@@ -106,12 +128,50 @@
      1060
     ]
    },
+   "id": "round-chamber-dry",
+   "text": "The mossy round chamber has no water, though the data flags some: the surveyor found plain ground there, and the game map shows none.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "way-down-arrows-small",
+   "text": "Remark way-down-arrows: the three red arrows at the ways down to 68/5 (D-8, E-9, F-9) are at size 0.3 and at the places the remark gives. They cross no ledge on purpose: the step lies a little further on, past the fade. Their tips lie where the way fades out.",
+   "applies_to": {
+    "box": [
+     530,
+     1000,
+     815,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "light-patch-is-rock",
+   "text": "The game map has a light patch between the tunnels here that looks like a chamber. The texture and the floor data have nothing there, so it is left as rock.",
+   "applies_to": {
+    "box": [
+     868,
+     996,
+     924,
+     1056
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -147,6 +207,42 @@
    "outputs": {
     "decor.svg": "cdea42b35043c32d09b1f098e24554f2654732db",
     "labels.json": "e43366d1d13a2b8b3fa5364229387291ce4e0bc4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "249b12ff4b6df7f7674f5e54e9edfca2312d4bc0",
+    "drawing.svg": "462e221178e8a38f498d63ed9c4025add2b1baa3",
+    "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+    "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+    "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+    "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+    "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+   },
+   "outputs": {
+    "decor.svg": "2ab9e0054bb4332e3831d12b20d2093ba33428bc",
+    "labels.json": "e43366d1d13a2b8b3fa5364229387291ce4e0bc4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "249b12ff4b6df7f7674f5e54e9edfca2312d4bc0",
+    "drawing.svg": "6f6c3fe1001464cecd5622ab782fc93b7092471d",
+    "edges.geojson": "669b5ccd9bd64c62a01e72eff16da0a6bdd4f6c4",
+    "features.geojson": "fbeb3f73858b1698d8f0c31c7cfb52288e3a8f90",
+    "frame.json": "e3de7c55b5d4ab2c554ad4ea2411d42947de84c6",
+    "trim.json": "97b5a462d329588f8ad7c67559c7451a41935633",
+    "walkable.geojson": "3e3e1748cbc8bf3eb5af85c49fed73faca20c2b4"
+   },
+   "outputs": {
+    "decor.svg": "b8239c4b4762ed427180f8d28c4086b08b1c4765",
+    "labels.json": "871d29663ac9e24797ba81b498c92f5ea5629ca0"
    }
   }
  ]

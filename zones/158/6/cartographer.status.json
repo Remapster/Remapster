@@ -53,31 +53,67 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "cd3b1fe6f56334cc5790c5d9c2de04ad86230347",
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "one-ring",
-   "text": "The tower's eight turns lie over each other. They are drawn as one ring round the shaft, as on the game map, with floor-2 on floor-L1. The round chamber at the foot lies under the ring and is not drawn apart. No line marks where the ramp starts in the south-east, nor the seam in the north (x 1024, y 976 to 1005).",
+   "id": "hall-left-out",
    "applies_to": {
     "box": [
-     970,
-     970,
-     1078,
-     1078
+     1200,
+     820,
+     1612,
+     1178
     ]
    },
+   "text": "For the remark hall-behind-exit the hall and its five corridors are taken out, floor and walls. The data still has walkable floor and traced lines there, and measure.py drops lists drops there: all of it belongs to the map of Lower Delkfutt's Tower. The game map draws a fork past x 1258 without floor colour; it is left out too. Anything drawn or lettered for the hall has no floor under it now.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "shaft-hole",
-   "text": "The shaft is marked data-hole because walked floor of level 0 lies at its bottom. A curb 1.2 to 1.4 yalm high runs round it on the ramp's side, more than the 1.0 yalm climb. If the curb is held to stop people from dropping in, data-pit would be the mark.",
+   "id": "exit-lower-delkfutt",
+   "applies_to": {
+    "box": [
+     1210,
+     1004,
+     1262,
+     1044
+    ]
+   },
+   "text": "The door _4e1 at (1216, 1024) is the exit to Lower Delkfutt's Tower, by the remark hall-behind-exit. The brief's table of exits and exits.json do not have it, so no label is there by itself: it needs one. floor-3 is the short way on, in context, from x 1216 to 1258; compose dashes its sides, as it lies behind a door, and fades it out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-pit",
    "applies_to": {
     "box": [
      1004,
@@ -86,7 +122,27 @@
      1044
     ]
    },
+   "text": "The shaft is now marked data-pit, no longer data-hole, by W-12 as of 2026-12-30: a shaft over lower floor is a pit where a rim keeps people out, with 158/2 of this same tower as the example. mg view from (1052, 1024), height 30, yaw 270, shows the curb as a parapet. Measured every 15 degrees on turns 1 to 8 it mostly stands 0.9 to 1.6 yalm over the step beside it, at a few spots 0.7 to 0.8, so by height alone it is close to the 1 yalm people can climb. Nobody has tried it in the game as far as the data here says.",
    "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     970,
+     970,
+     1078,
+     1078
+    ]
+   },
+   "id": "one-ring",
+   "text": "The tower's eight turns lie over each other. They are drawn as one ring round the shaft, as on the game map, with floor-2 on floor-L1. The round chamber at the foot lies under the ring and is not drawn apart. No line marks where the ramp starts in the south-east, nor the seam in the north (x 1024, y 976 to 1005).",
+   "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -94,8 +150,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tower-mouth-open",
-   "text": "The ring is open to the corridor in the east, where people walk in at the foot. On the higher turns rock closes this spot. The game map draws a line across it.",
    "applies_to": {
     "box": [
      1066,
@@ -104,6 +158,8 @@
      1044
     ]
    },
+   "id": "tower-mouth-open",
+   "text": "The ring is open to the corridor in the east, where people walk in at the foot. On the higher turns rock closes this spot. The game map draws a line across it.",
    "for": [
     "decorator",
     "reviewer"
@@ -113,8 +169,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tower-wall-foot",
-   "text": "The ring's outer line is a circle of 51 px, as on the game map. The foot of the wall beside the ramp swings between 47 and 53 px from the centre, so the line lies up to 4 px off it. The traced lines follow the shelves above and lie further out.",
    "applies_to": {
     "box": [
      968,
@@ -123,6 +177,8 @@
      1080
     ]
    },
+   "id": "tower-wall-foot",
+   "text": "The ring's outer line is a circle of 51 px, as on the game map. The foot of the wall beside the ramp swings between 47 and 53 px from the centre, so the line lies up to 4 px off it. The traced lines follow the shelves above and lie further out.",
    "for": [
     "reviewer"
    ],
@@ -131,8 +187,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "way-up-passage",
-   "text": "The zone line z4e6 lies across the ramp at about 42 yalms and leads inside this zone; z4e5 beside it is an arrival. The ring goes on there, so there is no opening and no way beyond in context.",
    "applies_to": {
     "box": [
      986,
@@ -141,6 +195,8 @@
      1010
     ]
    },
+   "id": "way-up-passage",
+   "text": "The zone line z4e6 lies across the ramp at about 42 yalms and leads inside this zone; z4e5 beside it is an arrival. The ring goes on there, so there is no opening and no way beyond in context.",
    "for": [
     "decorator",
     "reviewer"
@@ -150,64 +206,24 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-shown",
-   "text": "The game map draws only the start of the hall, as a fork near x 1260 to 1290. The whole hall and its five corridors are drawn because the data has walkable floor there, joined to the corridor.",
-   "applies_to": {
-    "box": [
-     1212,
-     828,
-     1604,
-     1170
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "open-corridor-ends",
-   "text": "The five corridors end open where the data ends: (1408, 832), (1600, 896), (1600, 1024), (1216, 1152), (1472, 1152). The brief names no exit or passage there, so nothing is drawn beyond and they need no label. The loose ends lint lists are these.",
-   "applies_to": {
-    "box": [
-     1212,
-     828,
-     1604,
-     1170
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "pillars-left-out",
-   "text": "The small round pillars along the hall's wall, the shallow scallops of the corridors and the widening of the corridor by up to 6 px near x 1110 to 1130 are left out on purpose: the walls run straight or in one curve past them.",
+   "id": "corridor-straight",
    "applies_to": {
     "box": [
      1073,
-     832,
-     1600,
-     1166
+     1000,
+     1216,
+     1050
     ]
    },
+   "text": "The shallow scallops of the corridor and its widening by up to 6 px near x 1110 to 1130 are left out on purpose: the walls run straight past them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "corridor-steps",
-   "text": "The corridor climbs from -19 to -16 yalms going east, between about x 1090 and x 1132. For F003: these are low steps, not a smooth slope. The base heights rise by about 0.25 yalm every 4 px with flat treads between, and mg view from (1080, 1024) at yaw 90, pitch -5 shows some ten steps across the corridor. The floor is plain in the drawing. The game map has lines across the corridor near x 1095, 1138 and 1216; the last is where the door _4e1 stands.",
    "applies_to": {
     "box": [
      1088,
@@ -216,6 +232,8 @@
      1044
     ]
    },
+   "id": "corridor-steps",
+   "text": "The corridor climbs from -19 to -16 yalms going east, between about x 1090 and x 1132. For F003: these are low steps, not a smooth slope. The base heights rise by about 0.25 yalm every 4 px with flat treads between, and mg view from (1080, 1024) at yaw 90, pitch -5 shows some ten steps across the corridor. The floor is plain in the drawing. The game map has lines across the corridor near x 1095, 1138 and 1216; the last is where the door _4e1 stands.",
    "for": [
     "decorator",
     "reviewer"
@@ -225,54 +243,54 @@
    "at": "2026-12-27"
   },
   {
-   "id": "door-4e1",
-   "text": "The doorway of _4e1 is drawn as two short jambs at x 1216, with 18 px open between them, about the width of the door. The corridor on both sides is 28 px wide. The game map draws a line across it there; the way is open, so none is drawn.",
    "applies_to": {
     "feature": "_4e1"
    },
+   "id": "door-4e1",
+   "text": "The doorway of _4e1 is drawn as two short jambs at x 1216, with 18 px open between them, about the width of the door. The corridor is 28 px wide on both sides of it. The game map draws a line across it there; the way is open, so none is drawn. lint calls the two jambs stubs; they are meant.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "even-tone",
-   "text": "The tone's points are set to -1000, -16 and 1000 yalms on purpose, so that the whole map has one shade. With narrower points a jagged edge of tone lies across the ring, where the levels are divided and not where the ramp has a step.",
    "applies_to": {
     "box": [
      970,
      970,
-     1600,
-     1166
+     1260,
+     1080
     ]
    },
+   "id": "even-tone",
+   "text": "The tone's points are set to -1000, -16 and 1000 yalms on purpose, so that the whole map has one shade. With narrower points a jagged edge of tone lies across the ring, where the levels are divided and not where the ramp has a step.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "one-outline",
-   "text": "wall-1 is one line from the north corridor round the hall's west side, the corridor and the ring to the south-west corridor. Cut into several lines, compose breaks its curves into short straight pieces.",
    "applies_to": {
     "box": [
      970,
-     832,
-     1396,
-     1140
+     970,
+     1218,
+     1080
     ]
    },
+   "text": "wall-1 is one line from the door along the corridor, round the ring and back to the door. Cut into several lines, compose breaks its curve into short straight pieces.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -319,6 +337,22 @@
    },
    "outputs": {
     "drawing.svg": "dfeb6171e45f07f7335f4627a7aa32f16c932601"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "cd3b1fe6f56334cc5790c5d9c2de04ad86230347",
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   },
+   "outputs": {
+    "drawing.svg": "455cfa11edc49ca2c97b8f6b6c120ba7f5f118b9"
    }
   }
  ]

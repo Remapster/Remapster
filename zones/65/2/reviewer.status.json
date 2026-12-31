@@ -281,6 +281,102 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #972",
+   "new_remarks": [
+    "cartographer:i6-tunnel-ends",
+    "decorator:arrows-across-ledge",
+    "reviewer:tunnel-end-i6"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "9ec1247bb8a6d8ad0442c1baba9ecf02542c6ea3",
+      "drawing.svg": "5beef943a3bdafd94b5ee739633c8fb2c7a2e03f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "4789f9fdfc149d6a3157e841e61eceef5b071988"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "data",
+       "cell": "I-5/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Marker map_d lies off the floor"
+      },
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "J-6/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Light slivers along both walls where the climb changes tone"
+      }
+     ],
+     "remarks": {
+      "cartographer:i6-tunnel-ends": "93237320fec0",
+      "decorator:arrows-across-ledge": "c309da8b52b6",
+      "reviewer:tunnel-end-i6": "d1431eb32f07"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:i6-tunnel-ends",
+     "decorator:arrows-across-ledge",
+     "reviewer:tunnel-end-i6"
+    ],
+    "remarks": {
+     "cartographer:i6-tunnel-ends": "93237320fec0",
+     "decorator:arrows-across-ledge": "c309da8b52b6",
+     "reviewer:tunnel-end-i6": "d1431eb32f07"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+      "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+      "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "d21b433887521f59ff067ee4b7292eadd1621b0d",
+      "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+      "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+      "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+      "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+      "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+     },
+     "decorator": {
+      "decorator.feedback.json": "61576dae0c3c38bdad7ef18b048934aa45971ceb",
+      "drawing.svg": "5beef943a3bdafd94b5ee739633c8fb2c7a2e03f",
+      "edges.geojson": "663beb0efab874a1ab262ac5be6693af78588879",
+      "features.geojson": "6790f2efa865d7505d6750b1413a74c22fa14136",
+      "frame.json": "3324657f91a1c418d061a1720f291fec2ee3516e",
+      "trim.json": "4d768e4589c051330e7e6dad1a9ce5e253a43f6a",
+      "walkable.geojson": "c05543e2f09e782d3e0c1b919a99e456c8a925e2"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -328,6 +424,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #972; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

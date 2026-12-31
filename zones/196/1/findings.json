@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "196/1",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -56,6 +56,40 @@
     "I-8": "nothing changed; both tunnels and their join open"
    },
    "summary": "The map is clear and true, and the changes of this round are all good: both chambers have their corners, the pools a soft shore, and the three ways under the north deck their real width. Only two low matters of tone in the great cavern are left, both for compose."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T09:26Z",
+   "reviewed": {
+    "decor.svg": "d4c022082d470b33d7bf9d7e0815df0941176a58",
+    "drawing.svg": "06854778ef15c0c854d9df4531bec7916dcd3d6f",
+    "labels.json": "8341fcb0cc1543cf621e5e9cb7ea2ba0a5e6db09",
+    "map.svg": "5c9ce998553caa5b5bebf6a6aae71cb6dc309da5"
+   },
+   "coverage": {
+    "F-7": "tunnel and west pool as on the game map, soft shore, wall closed round the pool",
+    "G-6": "north-west chamber keeps its corner, tunnel opens onto the deck; the west covered way bends outwards under the deck wall as asked and ends on bare paper",
+    "G-7": "tunnel clean; west mound, side platform and rock bank are bare paper in full outlines",
+    "H-6": "three covered ways run on to y 760, the outer two bent outwards, sides dashed under the deck and paler past it; mounds are bare paper; the line at y 810 is the deck edge, 20 yalm high, so the doors check is no fault",
+    "H-7": "bridge at half strength with its floor kept; platforms and mounds bare paper; the four loose ends are the turns of the stairs",
+    "I-6": "north-east chamber keeps its width and corner; tunnel opens onto the deck; clean",
+    "I-7": "tunnel and fork as on the game map, clean",
+    "J-7": "east pool mirrors the west one, soft shore, wall closed round it",
+    "G-8": "west tunnel, fork and west chamber as on the game map; clean",
+    "H-8": "crossing and east chamber as on the game map; clean",
+    "G-9": "south-west corner chamber and tunnel clean",
+    "H-9": "crossing and the bends of the entrance tunnel clean",
+    "I-8": "east tunnel, bends and fork as on the game map; clean",
+    "I-9": "exit to Oldton Movalpolos open, sides solid and fading past the zone line, arrow starts at the end of the road; clean",
+    "H-10": "entrance tunnel and the exit to Konschtat Highlands open and fading, name and arrow beside it; clean"
+   },
+   "remarks": {
+    "cartographer:hall-raised-ground-paper": "followed: the four mounds, both side platforms and the west rock bank hold bare paper, with full outlines",
+    "cartographer:north-ways-bend": "followed in course, width, dashes and length to y 760; the fade at the ends is missing, paler dashes stand in for it. That is compose's, see F001",
+    "cartographer:bridge-out-of-reach": "followed: the bridge has half-strength lines and keeps its place, shape and floor"
+   },
+   "summary": "The three changed remarks are drawn: raised ground in the great hall is bare paper, the ways to the three doors bend and run on past the deck, and the bridge steps back. Every tunnel, chamber and fork of the game map is there, and both exits are open and named. Only low matters of tone and fading are left, all for compose."
   }
  ],
  "findings": [
@@ -95,6 +129,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The ways are wider now, and the strips still lie on the deck in another tone; strip and dashes still stop at full strength at y 778."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The strips still lie on the north deck in another tone. The ways now run on to y 760, past the deck's wall, with paler dashes there, but floor and dashes still stop hard at y 760 and do not fade out, as E-02 and north-ways-bend ask."
     }
    ]
   },
@@ -110,7 +151,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "lighter patches with hard edges inside the two middle mounds",
@@ -129,6 +170,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Both middle mounds still show the lighter patch with its angular edge; nothing changed there. A fainter one shows in the west mound, near (938, 835)."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The mounds have no floor any more, only bare paper of one tone; the patches are gone in all of them."
     }
    ]
   },
@@ -355,6 +403,33 @@
    "title": "The two pools end in a hard corner; the same pool on 196/15 has a curved shore",
    "text": "The tunnel with a pool at its end is on 196/1 twice and on 196/15 once (water.pool, at (1245,1120)). On 196/15 the shore is one bowed line from wall to wall. Here it starts with a level piece and a square corner, at (1296,918) and (752,919), and goes on in straight pieces, which looks cut out. One drawing for one landmark (Z-01). Right: one bowed shore from wall to wall, as on 196/15, with the water filled up to it. Also in: F-7.",
    "status": "fixed"
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "H-7/a3",
+   "box": [
+    946,
+    896,
+    1040,
+    906
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "faint lighter patches on the hall floor at the foot of both terraces",
+   "text": "On the hall floor just north of the terraces lies a slightly lighter patch with an angular edge that follows no line: in the west from about (948, 900) by (953, 897) to (968, 896), in the east from about (1020, 903) to (1038, 902). In the data the steep rock at the terraces' foot starts there, at 52 yalm in the west against 40 on the hall floor, so its height seems to have got into the tone. The hall floor is one area and should keep one flat tone up to the terrace edge (H-02), apart from the soft shadow. Also in: G-7.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

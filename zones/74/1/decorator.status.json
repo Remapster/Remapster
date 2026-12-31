@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "584e20b9ff527f5192b35c75b73a3f4093e60fb7",
+    "drawing.svg": "10faefbc0e498f6b09972deed0d33cb26ba061ab",
+    "edges.geojson": "af2f75a5341bbff180241359618a6738a42a63e7",
+    "features.geojson": "26ee55adb65dd9c0599bb0e7ecaaa626e6349872",
+    "frame.json": "6177a846571df3996b310e29d7e616dae4d671d1",
+    "trim.json": "1be89680c292d72fe7a3dbb2f4e898e2140faf12",
+    "walkable.geojson": "88b1fd4b967da8df977a6765a6d144984e0ca24c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "The game map prints no name inside the map, only its title, and the brief has no exits, so labels.json is empty on purpose. The area names in the drawing (Northwest Halls and so on) are only group names and are not printed.",
    "applies_to": {
     "box": [
      736,
@@ -52,24 +69,26 @@
      1312
     ]
    },
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints no name inside the map, only its title. The brief's exit table, set by hand, lists Alzadaal Undersea Ruins (72) at (965, 816), the marker assault_seal in the closed north end of the north corridor. It has no name here: it has no exit id, mg placed no label for it, and I take it for the starting point, which has none (N-02). If it is a teleport out to that zone, N-02 wants the zone's name beside it, small. The four teleporters lead to 74/2, inside the zone, and have none. The area names in the drawing (Northwest Halls and so on) are only group names.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     736,
+     796,
+     1184,
+     1312
+    ]
+   },
    "id": "stairs-narrow",
    "text": "The stair lines are 14 px wide in corridors 24 px wide on purpose: in 3D the treads fill only the middle, and the strips beside them are smooth ramps, which stay plain floor (F-08).",
-   "applies_to": {
-    "box": [
-     736,
-     796,
-     1184,
-     1312
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "teleporters-added",
-   "text": "The four teleporters at (832, 960), (1088, 960), (832, 1216) and (1088, 1216) are drawn though the game map leaves them out, in the drawing F002 asks for: square, disc and four posts. The blue round is no water.",
    "applies_to": {
     "box": [
      800,
@@ -88,16 +105,16 @@
      1248
     ]
    },
+   "id": "teleporters-added",
+   "text": "The four teleporters at (832, 960), (1088, 960), (832, 1216) and (1088, 1216) are drawn though the game map leaves them out. Each is the stencil teleporter-aht-urhgan at 20 by 20 px, below its own 24, as the remark platform-stencil asks. This replaces the square, disc and posts of F002. The blue round is no water.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "columns-added",
-   "text": "The columns in the middle of twelve halls are drawn as F003 asks, though the game map leaves them out: r 6 for the eight on a wide round base, r 4 for the four plain ones. The four halls without a circle, at (768, 896), (1152, 896), (768, 1280) and (1152, 1280), have no column in the middle.",
    "applies_to": {
     "box": [
      736,
@@ -106,6 +123,8 @@
      1312
     ]
    },
+   "id": "columns-added",
+   "text": "The columns in the middle of twelve halls are drawn as F003 asks, though the game map leaves them out: r 6 for the eight on a wide round base, r 4 for the four plain ones. The four halls without a circle, at (768, 896), (1152, 896), (768, 1280) and (1152, 1280), have no column in the middle.",
    "for": [
     "reviewer"
    ],
@@ -146,6 +165,24 @@
    },
    "outputs": {
     "decor.svg": "602dd0df33e3d41446e10d5f80528fc5e58f5350",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "584e20b9ff527f5192b35c75b73a3f4093e60fb7",
+    "drawing.svg": "10faefbc0e498f6b09972deed0d33cb26ba061ab",
+    "edges.geojson": "af2f75a5341bbff180241359618a6738a42a63e7",
+    "features.geojson": "26ee55adb65dd9c0599bb0e7ecaaa626e6349872",
+    "frame.json": "6177a846571df3996b310e29d7e616dae4d671d1",
+    "trim.json": "1be89680c292d72fe7a3dbb2f4e898e2140faf12",
+    "walkable.geojson": "88b1fd4b967da8df977a6765a6d144984e0ca24c"
+   },
+   "outputs": {
+    "decor.svg": "cfffd23d3531bb30df2d23ad8068d0e2b341d756",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

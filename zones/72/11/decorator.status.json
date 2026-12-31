@@ -43,12 +43,31 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the feedback of 2026-12-27 from the tries in the game is carried out by hand, at the request of Akaden"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f8a64ea92284a66c5ce6ad0da4e40fa61a4f3cbc",
+    "drawing.svg": "2e9614944b3c30643e3badbbadbd3b5a768d6215",
+    "edges.geojson": "85022b2576b23713c8aa0db99fd1ddfc97ea29b2",
+    "features.geojson": "81609a5ec14e165c21836fe0eea9cb219fd9cebe",
+    "frame.json": "f624bddb7d4bb7e6c98fb42d8e97f57770b91183",
+    "trim.json": "ac16014072ffc18c3f0c4c75e7d1833bd8bc9e5f",
+    "walkable.geojson": "9948b46fc490bd6706c68efd0231c9ef1c860ba9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "platforms-added",
-   "text": "The two paper squares are the platforms of the data: the teleporter at (982, 982) and one on the balcony at (1024, 955). The game map does not draw them; they are drawn as F003 asks.",
+   "text": "The two teleporter platforms, at (982, 982) and on the balcony at (1024, 955), are the stencil teleporter-aht-urhgan at 20 px instead of its own 24 px, as the remark platform-stencil asks. The game map does not draw them. This replaces the plain squares of F003.",
    "applies_to": {
     "box": [
      970,
@@ -62,17 +81,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "drop-arrow-anchor",
-   "text": "The anchor of the red arrow lies 15 px south of the ledge on purpose: at its own size, with the anchor on the ledge, its head would cross the north wall. The shaft still crosses the ledge. The arrow stands on F002; whether people can jump down is still open in F001.",
+   "id": "no-drop-arrow",
+   "text": "No red arrow stands at the edge between the hall and the lower hall, on purpose: the remark no-drop-low-hall says that nobody can drop there. The ledge line stays whole.",
    "applies_to": {
     "box": [
-     1043,
-     912,
-     1085,
-     1021
+     960,
+     900,
+     1088,
+     966
     ]
    },
    "for": [
@@ -80,7 +99,26 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lower-hall-unreached",
+   "text": "The lower hall counts as out of reach: the remark no-drop-low-hall says nobody can drop in, and F001 notes that no other way down was found. Its walls (wall-1, wall-tc6f88, wall-t3059b and the two columns) are drawn at full strength. F-03 has paler lines for a part nobody can reach, and F001 named that as the next step. Please decide whether they become paler. The ledge ledge-t87428 stays as it is, by the remark.",
+   "applies_to": {
+    "box": [
+     960,
+     900,
+     1088,
+     966
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -134,6 +172,24 @@
    "outputs": {
     "decor.svg": "80c7a51610d9734c7e833962df5e32f69f32ef05",
     "labels.json": "c5b17268bf0d4806922697829cf1614276d7c48e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f8a64ea92284a66c5ce6ad0da4e40fa61a4f3cbc",
+    "drawing.svg": "2e9614944b3c30643e3badbbadbd3b5a768d6215",
+    "edges.geojson": "85022b2576b23713c8aa0db99fd1ddfc97ea29b2",
+    "features.geojson": "81609a5ec14e165c21836fe0eea9cb219fd9cebe",
+    "frame.json": "f624bddb7d4bb7e6c98fb42d8e97f57770b91183",
+    "trim.json": "ac16014072ffc18c3f0c4c75e7d1833bd8bc9e5f",
+    "walkable.geojson": "9948b46fc490bd6706c68efd0231c9ef1c860ba9"
+   },
+   "outputs": {
+    "decor.svg": "9c159103e88c093f6207cc729599593655db2804",
+    "labels.json": "91b6273ce6b6b7b73bfebc8ab2c806aa338c6fd4"
    }
   }
  ]

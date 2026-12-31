@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "2fcaaa077d7521f463029a0ea10e4b8ba2250ef6",
+    "edges.geojson": "6b429bb516b7370b4d6643e59e980a54cbcd64e6",
+    "features.geojson": "9eaa04eed473bff88eb40d32e3f362f22953f189",
+    "frame.json": "d33c8fa928d21b2619cae51a07366f93ba5c2f00",
+    "trim.json": "87e5c49679bbd951290fa86beef0eb8dc0793d4f",
+    "walkable.geojson": "c112cfa9b376864d200dd2d2525ae6c63a5775a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "hall-ledge",
-   "text": "The big hall has a ledge at the foot of its slope, along x 857 and y 953. The slope falls from 189 to about 183.2 and then ends in an upright face down to 180, about 3 yalm. The walkable floor has the same step, so people can drop down here and not walk back up. This differs from the surveyor's hall-lower-floor note, which calls the whole of it a walkable slope, and the game map draws no line here. Way back up: round by the south chamber. A one-way arrow (E-09) from the north or west side to the south-east corner fits here. There are no stairs.",
    "applies_to": {
     "box": [
      844,
@@ -50,6 +66,8 @@
      1030
     ]
    },
+   "id": "hall-ledge",
+   "text": "The big hall has a ledge at the foot of its slope, along x 857 and y 953. The slope falls from 189 to about 183.2 and then ends in an upright face down to 180, about 3 yalm. The walkable floor has the same step, so people can drop down here and not walk back up. This differs from the surveyor's hall-lower-floor note, which calls the whole of it a walkable slope, and the game map draws no line here. Way back up: round by the south chamber. A one-way arrow (E-09) from the north or west side to the south-east corner fits here. There are no stairs.",
    "for": [
     "decorator",
     "reviewer",
@@ -60,27 +78,25 @@
    "at": "2026-12-28"
   },
   {
-   "id": "root-hole-left-out",
-   "text": "The hole in the floor of the south-east chamber of the ring is not drawn. It is about 7 px wide between tilted slabs and tree roots fill most of it. Its bottom is at 156, and the walkable data has a scrap of floor there. The game map does not draw it. If it should show, it is one closed line round (1240-1247, 1085-1092) with data-hole or data-pit.",
    "applies_to": {
     "box": [
-     1232,
+     1230,
      1076,
-     1256,
-     1100
+     1258,
+     1104
     ]
    },
+   "id": "root-outline-drawn",
+   "text": "The great root in the south-east chamber of the ring is now wall-15, one closed natural outline about 12 px across with bare paper inside and the floor taken out, as the remark root-outline asks. It is no hole and no pit, so it has no mark. The cartographer draws it now, so a root shape from the decorator (id roots, from F002) on the same spot would draw it twice. The floor goes on all round it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "corridor-mouths",
-   "text": "Corridors are 18 px wide and chambers 54 px across, on the edge of the walkable floor (F001). In 3D a door frame stands at every mouth of a corridor, also where the data lists no door, so short wall ends of 2 to 3 px stick out on both sides there. The clear opening is 9 to 11 px in ink, for a door of about 12 px.",
    "applies_to": {
     "box": [
      704,
@@ -89,16 +105,16 @@
      1176
     ]
    },
+   "id": "corridor-mouths",
+   "text": "Corridors are 18 px wide and chambers 54 px across, on the edge of the walkable floor (F001). In 3D a door frame stands at the corridor mouths, also where the data lists no door, so short wall ends stick out on both sides there. The two doors of F003 now have ends 14 px apart and about 11 px clear in the preview, like the chamber mouths. At _pm2 each short end is a small U (wall-5, wall-6), 1 px wider than the others: compose cuts a plain 2 px end there, and makes a 3 px one too long. At the hall's south-east door the corridor's slanted wall (wall-ta7180) lies about 1.4 px further out, so that its short end stays.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "hall-diagonals",
-   "text": "The big hall's stepped floor edges are drawn as diagonals, as on the game map. Seen in 3D from just over the floor, the foot of the wall runs close to them, about (815,873), (828,879), (835,885) in the north. The floor in the pictures runs on behind the wall there. The plinth ends outside the hall are left out.",
    "applies_to": {
     "box": [
      770,
@@ -107,6 +123,8 @@
      1045
     ]
    },
+   "id": "hall-diagonals",
+   "text": "The big hall's stepped floor edges are drawn as diagonals, as on the game map. Seen in 3D from just over the floor, the foot of the wall runs close to them, about (815,873), (828,879), (835,885) in the north. The floor in the pictures runs on behind the wall there. The plinth ends outside the hall are left out.",
    "for": [
     "reviewer"
    ],
@@ -115,8 +133,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "south-passages",
-   "text": "The two chambers' south sides are open to maps 275/4 and 275/5, though the game map draws them closed.",
    "applies_to": {
     "box": [
      846,
@@ -125,6 +141,8 @@
      1206
     ]
    },
+   "id": "south-passages",
+   "text": "The two chambers' south sides are open to maps 275/4 and 275/5, though the game map draws them closed.",
    "for": [
     "decorator",
     "reviewer"
@@ -134,8 +152,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "game-map-shift",
-   "text": "The game map lies about 7 px east and 8 px south of the data, judged by eye. The drawing follows the data.",
    "applies_to": {
     "box": [
      704,
@@ -144,6 +160,8 @@
      1176
     ]
    },
+   "id": "game-map-shift",
+   "text": "The game map lies about 7 px east and 8 px south of the data, judged by eye. The drawing follows the data.",
    "for": [
     "decorator",
     "reviewer"
@@ -182,6 +200,22 @@
    },
    "outputs": {
     "drawing.svg": "d8a9aeed323a1393acc723cc503e4fcc68a096d4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "2fcaaa077d7521f463029a0ea10e4b8ba2250ef6",
+    "edges.geojson": "6b429bb516b7370b4d6643e59e980a54cbcd64e6",
+    "features.geojson": "9eaa04eed473bff88eb40d32e3f362f22953f189",
+    "frame.json": "d33c8fa928d21b2619cae51a07366f93ba5c2f00",
+    "trim.json": "87e5c49679bbd951290fa86beef0eb8dc0793d4f",
+    "walkable.geojson": "c112cfa9b376864d200dd2d2525ae6c63a5775a5"
+   },
+   "outputs": {
+    "drawing.svg": "0a7682c77f24691210a910643aabc191a53e79bf"
    }
   }
  ]

@@ -1,12 +1,23 @@
-# Review r0 of 72/6, after the zone review
+# Review r0 of 72/6, regeneration ticket #787
 
-F001, F002 and F003 are fixed. No new findings.
+No new findings; none were open. Both changed remarks are followed:
 
-My last review passed the two discs as water. That was wrong: they are the turquoise tops of low platforms.
+- **no-drop-west-hall**: no red arrow is left on the map, and the ledge runs without a gap from the north wall round the half circle to the south wall. `stops.geojson` has an unseen wall along it that stops people both ways, which agrees with the remark.
+- **platform-stencil**: both platforms are `teleporter-aht-urhgan`, upright, 20 px square, with their middles at (982, 982) and (955, 1024). The four old shapes are gone. `gone.md` lists only these.
 
-What I am unsure of:
+## Routes
 
-- **The red arrow into the west hall.** The heights (4.5 yalms) and the 3D view, with a low rim and no railing, say that people can drop there. Nobody tried it in the game. If they cannot, the arrow is wrong and the west hall is a part nobody can reach (F-03).
-- **The room round the arrow's head.** It now passes between the south column and the south wall with about 3 px on either side, and its light border pales both a little. The hall leaves no wider place, so I let it stand.
-- **Names of shapes.** The rings still have ids that say water (basin-round-water, basin-north-water). It does not show on the map.
-- **Doors.** _20r and _20s, at x 1642, lie far from any drawn floor. _208 is an open doorway; the tool flags it only because no wall line crosses it.
+- Exit to Bhaflau Thickets to the entrance hall, by I-9, I-8, H-8: open all the way, through four narrow doorways and up or down the stairs. Nothing raised.
+- Entrance hall to both teleporter platforms, H-8 and G-8: open floor; the balcony of the round one is open to the hall.
+- Entrance hall to the west hall, H-8 to G-8: closed by the ledge, and the picture says so. Nobody gets in, as the remark says.
+
+## What I am unsure of
+
+- **The west hall's lines.** F-03 makes the lines of a part nobody can reach paler. Here they have full strength. I raised nothing, as no-drop-west-hall says the west hall stays as it is drawn. If the editors want it paler, that is theirs to say.
+- **The blue-grey discs.** They could be taken for water at a glance, but the colour belongs to the stencil the remark asks for.
+
+## Flags of the tools, looked at
+
+- reach: exit z20c and the cut-off west hall are both meant. The exit's doorway is 10 px wide in the data; the west hall is settled by no-drop-west-hall.
+- doors: _208 is an open doorway between two short walls. _20r and _20s, at x 1642, lie far from any drawn floor.
+- drops: five edges of 1 yalm are the rim of the north platform, which the stencil shows. The sixth is the south wall of the entrance hall, drawn 3 yalms off.

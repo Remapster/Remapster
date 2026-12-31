@@ -58,6 +58,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "03dcdc5e7a3c8cf39d916340629b9d8c31443002",
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "8199b580208cdbbd76d28202303746815760d520",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -109,8 +127,8 @@
     ]
    },
    "id": "way-9-13-hall-wall",
-   "text": "svgq reach reports no drawn floor at the way to 9/13 at (902, 928). That way is a door on map 9/13 at -16, far above this level; here the hall's west wall is solid, seen in 3D. No floor or opening belongs there.",
    "meant": true,
+   "text": "svgq reach reports no drawn floor at the way to 9/13 at (902, 928). That way is a door on map 9/13 at -16, far above this level; here the hall's west wall is solid, seen in 3D. No floor or opening belongs there.",
    "for": [
     "reviewer"
    ],
@@ -147,37 +165,36 @@
     ]
    },
    "id": "rubble",
-   "text": "A heap of fallen blocks lies across the southeast corridor. It has no wall lines on purpose, though svgq drops lists two drops there, and its small slabs of level 1 floor are left out: the game map draws the corridor through. It wants a landmark.",
+   "text": "A heap of fallen blocks lies across the southeast corridor. It has no wall lines on purpose, though svgq drops lists three drops there, and its small slabs of level 1 floor are left out: remark southeast-corridor-closed keeps the corridor and the blocks as they are. It wants a landmark. For the editor: E-01 (walls page) makes a heap that fills a way from side to side a wall line. This one fills most of the width with lower blocks at its north side; whether people get past it is not tested in the game. If they cannot, the wall belongs at the heap.",
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
     "box": [
      1264,
-     1139,
-     1314,
-     1165
+     1130,
+     1320,
+     1175
     ]
    },
    "id": "corridor-end",
-   "text": "The southeast corridor is open at its east end on purpose. The data stops at x 1280 with an open end and nothing beyond it in the zone. The context floor past it runs to x 1314 and has faded out by about x 1308; the game map's corridor fades out a little before that.",
+   "text": "The southeast corridor is closed at its east end by a wall line at x 1280, and the short way past it is gone (remark southeast-corridor-closed, E-01). The game map lets the corridor run on a little and fade out: a known difference. Nothing leaves the map here: no exit, name or arrow.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "floor-holes",
-   "text": "The eight small squares in the rooms are holes where people drop to the map below. Each is now marked as a hole and has its floor taken out (W-11), so compose fills it. The eight drop markers lie in the holes, not on floor, and that is right. By E-09 a hole has no red arrow: the arrows of the last map go. The game map leaves the holes out.",
    "applies_to": {
     "box": [
      774,
@@ -186,6 +203,8 @@
      826
     ]
    },
+   "id": "floor-holes",
+   "text": "The eight small squares in the rooms are holes where people drop to the map below. Each is now marked as a hole and has its floor taken out (W-11), so compose fills it. The eight drop markers lie in the holes, not on floor, and that is right. By E-09 a hole has no red arrow: the arrows of the last map go. The game map leaves the holes out.",
    "for": [
     "decorator",
     "reviewer"
@@ -195,8 +214,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-stairs",
-   "text": "Stairs to draw on plain floor. On the south terrace two flights go down from its middle, one west (about x 946 to 972) and one east (about x 1076 to 1102), each from the parapet to the south wall (y 1053 to 1082), treads running north to south. North of each corner landing a flight goes on down to map 9/15 in the context floor (x 902 to 928 and 1120 to 1146, y 1037 northward), treads running west to east.",
    "applies_to": {
     "box": [
      902,
@@ -205,26 +222,10 @@
      1082
     ]
    },
+   "id": "hall-stairs",
+   "text": "Stairs to draw on plain floor. On the south terrace two flights go down from its middle, one west (about x 946 to 972) and one east (about x 1076 to 1102), each from the parapet to the south wall (y 1053 to 1082), treads running north to south. North of each corner landing a flight goes on down to map 9/15 in the context floor (x 902 to 928 and 1120 to 1146, y 1037 northward), treads running west to east.",
    "for": [
     "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "hall-wall-fade",
-   "text": "In the preview the hall's west and east walls have a gap at about y 995 to 1012, just past the stairs' faded ends. The walls are unbroken in drawing.svg (wall-t61025, wall-t744f1): compose's fade mask reaches past the end of the way and also takes the wall that runs on there. It is for compose, not for the drawing.",
-   "applies_to": {
-    "box": [
-     894,
-     990,
-     1154,
-     1040
-    ]
-   },
-   "for": [
-    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -290,6 +291,22 @@
    },
    "outputs": {
     "drawing.svg": "892cb5a68d429ccafab2e6d4ece1f5cb6ad805e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "03dcdc5e7a3c8cf39d916340629b9d8c31443002",
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "8199b580208cdbbd76d28202303746815760d520",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   },
+   "outputs": {
+    "drawing.svg": "389486fed618e8f2c6a2a215910711eead97158a"
    }
   }
  ]

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "surveyor",
@@ -27,9 +27,61 @@
     "frame.json": "7325b41bc4e6a78e134171717180a099e8c19240",
     "walkable.geojson": "a3cff1aa1131ec0cff5d44d63897f2793565c562"
    }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (halls 0.994, shaft-floor 1.000; all floor 0.994); marked not floor, in none of these shares: 485.8 m.u.² of reached floor: halls.ops[1] 212.4 (tops of the wall mouldings (4 to 6), ceiling ledges (14) and the ledge under the dome of the round hall (18): no stair or ramp leads up to any of them); halls.ops[3] 175 (invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below); halls.ops[4] 23.3 (invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below); halls.ops[5] 23.3 (invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below); halls.ops[6] 22.4 (invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below); halls.ops[7] 5.6 (invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below); halls.ops[8] 5.6 (invisible collision sheet in the open shaft beside the walkway: no mesh of any map of the zone is drawn at this height, only the hall floor 16 yalms below); halls.ops[11] 3.9 (corner of the invisible collision sheet at 0.05 outside the round ring platform: nothing is drawn there down to the hall floor 16 yalms below; the ring itself, at 0.35, stays counted); halls.ops[12] 5.2 (corner of the invisible collision sheet at 0.05 outside the round ring platform: nothing is drawn there down to the hall floor 16 yalms below; the ring itself, at 0.35, stays counted); halls.ops[13] 3.9 (corner of the invisible collision sheet at 0.05 outside the round ring platform: nothing is drawn there down to the hall floor 16 yalms below; the ring itself, at 0.35, stays counted); halls.ops[14] 5.2 (corner of the invisible collision sheet at 0.05 outside the round ring platform: nothing is drawn there down to the hall floor 16 yalms below; the ring itself, at 0.35, stays counted); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9aa7456ef12a2150ea3ebbcadfc495babf5f721e",
+    "frame.json": "1f7ee4010b1e0f2172baad88a16ff6cefc96b3b3",
+    "surveyor.feedback.json": "641960c36baadb21e47dc4144130e4b0de72bb8b",
+    "walkable.geojson": "6dec145c65f3e46fb6a0fc21a215f3555d3d4492"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
+  {
+   "id": "portal-ends",
+   "applies_to": {
+    "box": [
+     271,
+     212,
+     300,
+     236
+    ]
+   },
+   "text": "By remark only-the-floor-players-reach the two east corridors end at their coloured portals, at x 284: the north one at y 216, the south one at y 232. The bend that joined them, x 284 to 300, is out of the halls trim and out of the floor count. The picture runs on 0.8 map units past each portal, to x 284.8, because the floor triangles there reach over the line; that strip is no floor of this map. The portals' own shapes are not in the pictures. The wall preview ends all four side walls at x 284; the last 0.75 of each slants inward along the half pillar that stands at the portal, and is no closing wall. walkable.geojson and the walkable pictures still have the bend. The earlier note loop-zone-lines, to draw the loop whole, no longer holds.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "portal-bend-removed",
+   "applies_to": {
+    "box": [
+     284,
+     212,
+     300,
+     236
+    ]
+   },
+   "text": "The game map draws the bend that joins the two east corridors; the halls trim removes it on purpose, by remark only-the-floor-players-reach: nobody can reach it. The cover lists it under floor no picture shows and says players reach it, because its walker passes the portals as if they were open. Without the bend the south-east room, its corridor and the balcony have no way to the rest on this map. The zone line at the south portal still leads there, so they count as reached and stay at full strength (F-03).",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
   {
    "applies_to": {
     "box": [
@@ -94,12 +146,12 @@
     ]
    },
    "id": "invisible-collision",
-   "text": "The walkable data has flat sheets at heights -0.8 and 0.1 in the open air beside the walkway and ring platform. No mesh of the zone is drawn there: seen in 3D it is open down to the deep floor. They are marked notfloor in halls. Four small corners of the 0.1 sheet around the ring platform are not covered by the boxes and show as empty in the cover: the square outline they give the ring in the walkable data is not its shape, the ring is round. Whether a player can stand on the sheets in the game was not tested.",
+   "text": "The walkable data has flat sheets at heights -0.8 and 0.05 in the open air beside the walkway and ring platform. No mesh of the zone is drawn there: seen in 3D it is open down to the deep floor. They are marked notfloor in halls, since this run also in the four corners round the ring platform: the square outline they give the ring in the walkable data is not its shape, the ring is round. Whether a player can stand on the sheets in the game was not tested.",
    "for": [
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -120,8 +172,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "shaft-kerb",
-   "text": "The four short arcs in the preview of shaft-floor, about 4.8 map units from the middle, are parts of one closed low kerb round the lift shaft, not of the lift's frame as noted before. It rises 0.9 yalm over the deep floor and 0.5 over the strip inside it, less than a step of 1 yalm. Draw it whole or not at all, not as four pieces. Inside it stand the four columns that carry the ring platform, at (253.1, 253.1), (258.9, 253.1), (253.1, 258.9) and (258.9, 258.9), about 1.3 wide; the bent bars between them in the height map are cut arches.",
    "applies_to": {
     "box": [
      250,
@@ -130,6 +180,8 @@
      262
     ]
    },
+   "id": "shaft-kerb",
+   "text": "The four short arcs in the preview of shaft-floor, about 4.8 map units from the middle, are parts of one closed low kerb round the lift shaft, not of the lift's frame as noted before. It rises 0.9 yalm over the deep floor and 0.5 over the strip inside it, less than a step of 1 yalm. Draw it whole or not at all, not as four pieces. Inside it stand the four columns that carry the ring platform, at (253.1, 253.1), (258.9, 253.1), (253.1, 258.9) and (258.9, 258.9), about 1.3 wide; the bent bars between them in the height map are cut arches.",
    "for": [
     "cartographer",
     "reviewer"
@@ -138,8 +190,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "parapets",
-   "text": "A stone parapet, 1 yalm high as drawn, runs along the open edge of the walkway and round the balcony; the bridge has a low kerb on both sides. In the walkable data all three stand up to 2 yalms, over the climb of 1. The ring platform has none, but the unseen sheets lie beside it. So the data gives no sign that people jump down from here, and no one-way arrow is called for. Not tested in the game.",
    "applies_to": {
     "box": [
      241,
@@ -148,6 +198,8 @@
      271
     ]
    },
+   "id": "parapets",
+   "text": "A stone parapet, 1 yalm high as drawn, runs along the open edge of the walkway and round the balcony; the bridge has a low kerb on both sides. In the walkable data all three stand up to 2 yalms, over the climb of 1. The ring platform has none, but the unseen sheets lie beside it. So the data gives no sign that people jump down from here, and no one-way arrow is called for. Not tested in the game.",
    "for": [
     "cartographer",
     "decorator",
@@ -169,6 +221,20 @@
    },
    "outputs": {
     "trim.json": "c31b6f51372bd262cba874b199ffd71bf405d0b5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9aa7456ef12a2150ea3ebbcadfc495babf5f721e",
+    "frame.json": "1f7ee4010b1e0f2172baad88a16ff6cefc96b3b3",
+    "surveyor.feedback.json": "641960c36baadb21e47dc4144130e4b0de72bb8b",
+    "walkable.geojson": "6dec145c65f3e46fb6a0fc21a215f3555d3d4492"
+   },
+   "outputs": {
+    "trim.json": "5e95790df81283302d36b33020269c7db0514c50"
    }
   }
  ]

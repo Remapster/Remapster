@@ -43,12 +43,50 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the feedback of 2026-12-27 from the tries in the game is carried out by hand, at the request of Akaden"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "26039861183d4fe2f04e9a8602998341a754d90b",
+    "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "7a43355ccd0abe73eba94c76dcacb3dda046aa9a",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "26039861183d4fe2f04e9a8602998341a754d90b",
+    "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "7a43355ccd0abe73eba94c76dcacb3dda046aa9a",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "name-and-title",
-   "text": "Silver Sea Remnants is now a label at (1024, 384), as F005 asks. F004 asks compose for the same name in the line under the title. Only one of the two is needed.",
+   "text": "Silver Sea Remnants is a label at (1024, 384), as F005 asks. If compose ever puts the same name in the line under the title (F004), only one of the two is needed.",
    "applies_to": {
     "box": [
      830,
@@ -62,28 +100,51 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "drop-arrow-place",
-   "text": "The one-way arrow at the low court leans to the left and its anchor lies about 6 px off the ledge on purpose: this is the place found where its full size crosses the ledge once and clears platforms, column bases, pillars and the outer wall. Whether the game lets people jump down there is not shown in the files.",
+   "id": "no-drop-arrow",
+   "text": "The ledge between the hall and the low court has no one-way arrow on purpose: remark no-drop-low-hall says nobody can drop there, and stops.geojson has an unseen wall along the whole ledge. It replaces what F006 asked for.",
    "applies_to": {
-    "feature": "drop-1"
+    "box": [
+     956,
+     874,
+     1092,
+     954
+    ]
    },
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-width",
+   "text": "The five stair lines run from x 1014 to 1034, nearly wall to wall, as remark stairs-full-width asks. It goes before F002, which had them at x 1018 to 1030. In the texture the treads fill only the middle, about x 1018 to 1030; the height map climbs over the full width.",
+   "applies_to": {
+    "box": [
+     1008,
+     1104,
+     1040,
+     1136
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   },
   {
    "id": "hall-landmarks",
-   "text": "The three teleporter platforms and the four column bases are not on the game map. They come from the texture and height maps. The west and east markers lie about 4 px beside the middle of their platforms; the platforms stand where the data has them.",
+   "text": "The three teleporter platforms and the four column bases are not on the game map. They come from the texture and height maps. The platforms are the stencil teleporter-aht-urhgan at 20 px, below its own 24 px, as remark platform-stencil asks. The west and east markers lie about 4 px beside the middle of their platforms; the platforms stand where the data has them.",
    "applies_to": {
     "box": [
      968,
-     912,
+     909,
      1080,
      1024
     ]
@@ -93,7 +154,25 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "name-at-south-way",
+   "text": "Silver Sea Remnants stands twice on purpose: map.name is the name the game map prints for the whole map, teleport-remnants names the way to zone 76 (F010). It has no exit arrow, as F010 asks.",
+   "applies_to": {
+    "box": [
+     795,
+     1100,
+     1040,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -147,6 +226,42 @@
    "outputs": {
     "decor.svg": "b03fdfb4f44cee95ef373ad9c4dcf35ed740b224",
     "labels.json": "16209617b17f11b379440bb0ef45b1b597806a96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "26039861183d4fe2f04e9a8602998341a754d90b",
+    "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "7a43355ccd0abe73eba94c76dcacb3dda046aa9a",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   },
+   "outputs": {
+    "decor.svg": "f571a689d5ec08c9f26a446dd6795df30cc84d0a",
+    "labels.json": "6375a0604fe3078ac402a6fc7a382850c6d67c9e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "26039861183d4fe2f04e9a8602998341a754d90b",
+    "drawing.svg": "09bbf271683304ffbc5f5750ddcfa790cfeba5b1",
+    "edges.geojson": "6ccff8f11d0a66079ee376d8ecdcc0741cca39b6",
+    "features.geojson": "7a43355ccd0abe73eba94c76dcacb3dda046aa9a",
+    "frame.json": "c70152c92f294cd4dbd857b30462587cee270cc3",
+    "trim.json": "2d6f444dec6f63305b1fdabc793ff1d3958585d1",
+    "walkable.geojson": "415be6dfed66dd5be4b5f8e683faba0ff266b6f8"
+   },
+   "outputs": {
+    "decor.svg": "f571a689d5ec08c9f26a446dd6795df30cc84d0a",
+    "labels.json": "72b3160d93bdc53850b1c58415268aa6643d529f"
    }
   }
  ]

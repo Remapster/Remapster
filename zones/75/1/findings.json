@@ -39,6 +39,46 @@
     "I-11": "only the corridor corner at a1, walls join"
    },
    "summary": "The map matches the game map and the data: every chamber, corridor and stair is there, all doorways are open, and the walls join. One blemish for compose: the free ends of the three cross screens are cut off square."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T09:35Z",
+   "reviewed": {
+    "decor.svg": "df09fde22aa0c2698bc0421df41381c9bf8e4f6b",
+    "drawing.svg": "ec89eb8f2e25689a11256c18537d5d8b43275cb5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "883ff2053b6fed9616e28e1e960ba81f1144c5e4"
+   },
+   "coverage": {
+    "F-7": "west corridor corner and north-west chamber closed, doorway open; the screen wall-15/16 has square free ends (F001)",
+    "G-7": "north hall west and its corridor join, joint wall-7/8 open; the screen's free ends are square (F001)",
+    "F-8": "chamber's south doorway, both flights and the joint at wall-23/24 are open; screen as in F001",
+    "G-8": "dead-end chamber closed but for its south doorway, stairs faint and between the walls; screen as in F001",
+    "H-7": "north chamber has its three doorways open, stairs to the south faint; screen wall-84/85 has square free ends (F001)",
+    "I-7": "north hall east mirrors the west one, joint wall-11/12 open, all corners meet",
+    "H-8": "corridor joint wall-87/89 open, the great hall's walls join; the plinths are brown decoration and read as things to walk round",
+    "I-8": "dead-end chamber open only to its corridor, its stairs faint, all joined",
+    "J-7": "east corridor corner and north-east chamber joined, doorway open; the screen wall-19/20 has square free ends (F001)",
+    "J-8": "south doorway, flights and the joint wall-27/28 open, mirror of F-8; screen as in F001",
+    "F-9": "the three western chambers join by open gaps at wall-33 to 36, doorways north and south open, stairs faint",
+    "G-9": "east chamber of the three closed at its end, both north doorways open; joints wall-63/65 and 64/66 open",
+    "F-10": "far west corridor turns to its chamber, joint wall-53/54 and the chamber's west doorway open",
+    "G-10": "corridor turns south into the south-west chamber through an open doorway, stairs between the walls, corners meet",
+    "H-9": "great hall's south way and the teleporter chamber's doorway open, plinths clear of the walls; the platform stencil's upper half stands clear in the room",
+    "I-9": "chamber and joints wall-42/44, 70/72 and 69/71 open, stairs faint, mirror of G-9",
+    "H-10": "teleporter-aht-urhgan stands upright, box 1014-1034 by 1206-1226, middle (1024, 1216), as platform-stencil asks; the old base and disc are gone; false door at (1024, 1248) rightly closed",
+    "I-10": "corridor turns into the south-east chamber through an open doorway, far chamber's west side rightly closed",
+    "J-9": "far east chamber and joint wall-41/43 open, its south doorway leads to the faint stairs, all joined",
+    "J-10": "far east corridor turns west into its chamber, joint wall-57/58 and the east doorway open",
+    "G-11": "only the corridor's corner at wall-77, which meets",
+    "H-11": "south chamber's west, east and south doorways open; the entry corridor is closed at wall-94 as on the game map, the listed way out at (1024, 1450) lies on no floor, so no label (E-04)",
+    "I-11": "only the corridor's corner at wall-79, which meets"
+   },
+   "remarks": {
+    "decorator:platform-stencil": "followed"
+   },
+   "summary": "The new platform stencil stands where platform-stencil asks for it, and the old drawing is gone. The rest of the map still matches the game map and the data: every way is open, the walls join, the stairs are there. Only the square ends of the three cross screens stay, a low finding for compose."
   }
  ],
  "findings": [
@@ -74,6 +114,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at again at zoom 12: wall-84 and wall-85 still end square at full width on all four sides, and wall-15, 16, 19 and 20 look the same at zoom 5. It is for compose; the roles have nothing to do."
     }
    ]
   }

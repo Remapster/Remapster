@@ -28,6 +28,7 @@ from types import SimpleNamespace
 
 from . import alternate, compass, editdecor, editremarks, osys, zonefile
 from . import glow as G
+from . import signs as S
 from . import title as T
 from .bundle import Bundle
 from .imgio import atomic_write, json_text
@@ -227,8 +228,40 @@ class Ornament:
         return got
 
 
+class Signs(Ornament):
+    """signs.json: `by_hand` is the key of the state, {"signs": {id: {...}}, "box": {...}}, each only when something is in it."""
+    def __init__(self):
+        super().__init__('signs', S)
+
+    def load(self, bundle, data):
+        got = super().load(bundle, data)
+        return {k: _said(v) for k, v in got.items()}
+
+    def save(self, bundle, data, state):
+        name, hand = self.files[0], state.get(self.key)
+        if data[name] is not None and hand is not None and _said(parsed(name, data[name]).get('by_hand', {})) == _said(hand):
+            return {}
+        return super().save(bundle, data, {**state, **({self.key: _said(hand)} if hand is not None else {})})
+
+    def automatic(self, bundle, doc, hand):
+        """The step writes a box by hand into `generated` too. The signs there are always its own."""
+        was, now, got = doc.get('by_hand', {}).get('box') or {}, hand.get('box') or {}, doc.get('generated', {})
+        if any(k in was and k not in now and (got.get('box') or {}).get(k) == was[k] for k in ('at', 'size', 'lines')):
+            return {**got, 'box': S.work_out(bundle, bundle.repo, hand=hand)[0]['generated'].get('box', got['box'])}
+        return got
+
+
+def _said(hand):
+    """The by_hand of signs.json without what is empty; as it is when it has another form, for signs.read to name."""
+    if not isinstance(hand, dict) or not isinstance(hand.get('signs', {}), dict):
+        return hand
+    out = {**hand, 'signs': {i: v for i, v in hand.get('signs', {}).items() if v != {}}}
+    return {k: v for k, v in out.items() if v != {}}
+
+
 # Each has `files`, `keys`, load(bundle, {file: its bytes or None}) -> its keys, and save(bundle, the same, state) -> {file: new bytes}
-PARTS = [Labels, Ornament('title', T), Ornament('compass', compass), editremarks, editdecor]
+SIGNS = Signs()
+PARTS = [Labels, Ornament('title', T), Ornament('compass', compass), SIGNS, editremarks, editdecor]
 
 
 def _data(bundle):
@@ -251,7 +284,7 @@ def generated(bundle):
     """{title, compass}: what the tools work out for them without anything by hand, where there is a file."""
     out = {}
     for part in PARTS:
-        if isinstance(part, Ornament):
+        if type(part) is Ornament:
             data = data_of(os.path.join(bundle.zone, part.files[0]))
             if data:
                 out[part.key] = part.automatic(bundle, parsed(part.files[0], data), {})
@@ -345,6 +378,12 @@ def _merge(name, was, mine, new):
         if 'removed' in out:                      # what one side removed and the other changed is there
             out['removed'] = [x for x in out['removed'] if not any(x['id'] == y['id'] for k, v in out.items() if k != 'removed' for y in v)]
         return out, list(dict.fromkeys(i for _, both in got.values() for i in both))
+    if name == S.FILE.partition('.')[0]:          # each sign for itself, and the box
+        flat_ = [{**{('signs', i): v for i, v in ((x or {}).get('signs') or {}).items()}, **({('box', 'box'): x['box']} if (x or {}).get('box') else {})} for x in three]
+        got = {k: _three(*(x.get(k) for x in flat_), lambda a, b: a == b) for k in dict.fromkeys(k for x in (flat_[2], flat_[1]) for k in x)}
+        signs, box = {i: v for (of, i), (v, _) in got.items() if of == 'signs' and v}, got.get(('box', 'box'), (None,))[0]
+        out = {**({'signs': signs} if signs else {}), **({'box': box} if box else {})}
+        return out if any(x is not None for x in three) else None, [f'{name}.{i}' for (_, i), (_, clash) in got.items() if clash]
     if name == G.KEY:                             # each kind for itself
         got = {k: _three(*((x or {}).get(k) for x in three), lambda a, b: a == b) for k in dict.fromkeys(k for x in (new, mine) for k in x or {})}
         return {k: v for k, (v, _) in got.items() if v}, [f'{name}.{k}' for k, (_, clash) in got.items() if clash]

@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "central-steps-ledges",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Map #1, H-8: draw the four rock steps in this tunnel as four natural ledge lines, three of them across the whole way. From north to south: (1007,1006), (1015,1009), (1031,1008), (1038,1003); (986,1017), (995,1027), (1005,1031), (1016,1031), and there it ends in a point, about 10 px before the east wall; (970,1041), (976,1046), (986,1050), (998,1049), (1005,1043); and (975,1056), (979,1065), (986,1070), (992,1070), (1002,1066), (1006,1056). The low side is the north side of each. The second line from the north keeps that gap at its east end: beside the wall people walk round this step, up and down. The three others end on the walls on both sides, with no gap. The decorator takes out the thin stair lines that lie there now and adds the arrow.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: these are no stairs but four upright rock faces of about 2 yalms, with flat ground between them, by the height map and the 3D view. Tried in the game on 2026-12-30: at three of them people get down and never back up. The second one from the north can be walked both ways: the collision data has a gentle slope beside the east wall, at most about 25 degrees steep, from about (1030,1015) by (1028,1024) to (1023,1032). A ledge has a gap where the slope is smooth (W-05). A step of more than 1 yalm in a tunnel is a one-way drop with a ledge line and a red arrow (W-05, E-09). Map #5 draws the same kind of steps in H-9 with ledges and one arrow (Z-01).",
+   "applies_to": {
+    "box": [
+     240.0,
+     248.0,
+     261.5,
+     270.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "east-steps-ledges",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Map #1, K-7 and the top of K-8: draw the four rock steps in this tunnel as four natural ledge lines, each across the whole way. From north to south: (1427,926), (1429,918), (1440,914), (1448,914), (1454,918), (1457,928); (1425,943), (1434,936), (1445,934), (1455,938), (1462,948); (1408,953), (1415,951), (1426,952), (1437,956), (1446,967); and (1397,979), (1407,975), (1417,975), (1427,979). The low side is the south side of each. Each line ends on the walls on both sides, with no gap. The decorator takes out the thin stair lines that lie there now and adds the arrow.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: these are no stairs but four upright rock faces of about 2 yalms, from wall to wall, with flat ground between them, by the height map and the 3D view. A walk simulated in the collision data comes down here and is stopped at the first face on the way up. A step of more than 1 yalm in a tunnel is a one-way drop with a ledge line and a red arrow (W-05, E-09). Map #5 draws the same kind of steps in H-9 with ledges and one arrow (Z-01). Tried in the game on 2026-12-30: over the four steps people get down and never back up.",
+   "applies_to": {
+    "box": [
+     347.5,
+     226.0,
+     367.5,
+     246.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

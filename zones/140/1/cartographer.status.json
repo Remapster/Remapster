@@ -36,13 +36,51 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "bece1dde13fd3dc8e27eabeaf3cf001cf74c7963",
+    "edges.geojson": "4f71687e9d00cc0faf0c5ec5d22956d1207a56ca",
+    "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+    "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+    "trim.json": "a38745bedda0293c2dc3f0db274963e0c2faac3d",
+    "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "bece1dde13fd3dc8e27eabeaf3cf001cf74c7963",
+    "edges.geojson": "4f71687e9d00cc0faf0c5ec5d22956d1207a56ca",
+    "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+    "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+    "trim.json": "a38745bedda0293c2dc3f0db274963e0c2faac3d",
+    "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "plateau-tunnels",
-   "meant": true,
-   "text": "Tunnels under the plateau, about 20 yalms below it, drawn as a covered way. The game map does not draw them. The plateau's edge crosses their lines on purpose: it lies above. Open mouths at (931,935), (1004,792) and (1114,864).",
    "applies_to": {
     "box": [
      928,
@@ -51,6 +89,9 @@
      952
     ]
    },
+   "id": "plateau-tunnels",
+   "meant": true,
+   "text": "Tunnels under the plateau, about 20 yalms below it, drawn as a covered way. The game map does not draw them. The plateau's edge crosses their lines on purpose: it lies above. Open mouths at (931,935), (1004,792) and (1114,864).",
    "for": [
     "decorator",
     "reviewer"
@@ -60,9 +101,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "north-tunnel",
-   "meant": true,
-   "text": "A tunnel from the low ground at (1120,721) under the upper path to a round cave. The data says people reach it; the game map does not draw it. The upper path's edges cross it on purpose.",
    "applies_to": {
     "box": [
      1090,
@@ -71,6 +109,9 @@
      725
     ]
    },
+   "id": "north-tunnel",
+   "meant": true,
+   "text": "A tunnel from the low ground at (1120,721) under the upper path to a round cave. The data says people reach it; the game map does not draw it. The upper path's edges cross it on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,9 +121,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-bowl",
-   "meant": true,
-   "text": "Nobody reaches this bowl: a palisade closes it from (785,1232) to (816,1264), drawn as a straight built line. The game map shows the ground open there. Its walls are marked data-unreached. The pond in it is left out of the floor.",
    "applies_to": {
     "box": [
      724,
@@ -91,18 +129,18 @@
      1324
     ]
    },
+   "id": "south-bowl",
+   "meant": true,
+   "text": "Nobody reaches this bowl: a palisade closes it from (785,1232) to (816,1264), drawn as a straight built line. The game map shows the ground open there. Its walls are marked data-unreached. The pond in it lies at the wall, with no floor behind it (ponds-at-the-rock).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "blind-caves",
-   "meant": true,
-   "text": "Eleven short dead ends in the hillsides, drawn as covered ways closed at the end. They lead nowhere and need no label. The one at (1052,1008) lies under the plateau, the one at (1184,788) under the round hill.",
    "applies_to": {
     "box": [
      1034,
@@ -111,17 +149,18 @@
      1017
     ]
    },
+   "id": "blind-caves",
+   "meant": true,
+   "text": "Eleven short dead ends in the hillsides, drawn as covered ways closed at the end. They lead nowhere and need no label. The one at (1052,1008) lies under the plateau, the one at (1184,788) under the round hill. The one at (1126,1037) ends at y 1048, short of the covered way to Fort Ghelsba, which lies about 26 yalms higher: they do not join (blind-cave-under-fort-tunnel).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "river-banks",
-   "text": "The river is drawn as a channel: a wall line where people walk beside it, a lighter water edge on the other bank. Bank strips under about 8 px on the far side are not drawn as floor, as the game map shows none. The water fills the space between the two lines. The river is drawn to x 1408 in the east, where the game map ends it.",
    "applies_to": {
     "box": [
      556,
@@ -130,6 +169,8 @@
      1206
     ]
    },
+   "id": "river-banks",
+   "text": "The river is drawn as a channel: a wall line where people walk beside it, a lighter water edge on the other bank. Bank strips under about 8 px on the far side are not drawn as floor, as the game map shows none. The water fills the space between the two lines. The river is drawn to x 1408 in the east, where the game map ends it.",
    "for": [
     "decorator",
     "reviewer"
@@ -139,8 +180,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "bank-below-west-camp",
-   "text": "The strips between the camp's ledge and the river are steep bank nobody walks, drawn as floor. The way down from the camp to the plank bridge is the open ground at (868,972).",
    "applies_to": {
     "box": [
      744,
@@ -149,36 +188,37 @@
      992
     ]
    },
+   "id": "bank-below-west-camp",
+   "text": "The strips between the camp's ledge and the river are steep bank nobody walks, drawn as floor. The way down from the camp to the plank bridge is a ramp that turns back once: from the camp at (846,967) east between two ledges to (878,974), then west below the lower ledge to the bridge at (848,986). The game map leaves both ledges out. The upper one is ledge-26, the lower one the east end of wall-1; its free end at (872,975) and that of ledge-26 at (855,965) are meant.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "huts",
-   "text": "Two round huts, at (813,1223) and (1068,1012), are drawn as built walls with two open doors each: people walk through them. The hut at (1068,1012) is the way to Fort Ghelsba. A landmark there must not close the doors. Ramps of planks lead up to the doors.",
    "applies_to": {
     "box": [
-     796,
-     1205,
+     784,
+     1196,
      832,
-     1241
+     1248
     ]
    },
+   "id": "huts",
+   "text": "The round hut at (813,1223) is open on its west side only. Its east door, the Hut Door, is shut: a built wall line closes it from (827,1215) to (828,1225) (remark hut-door-shut). The round hut at (1068,1012) is open on both sides, as people walk through it on the way to Fort Ghelsba; a landmark there must not close it. Ramps of planks lead up to the huts. Beside the hut at (813,1223), palisades close the ground to its north and south, drawn as two short built lines, wall-27 and wall-28. So nobody reaches the hut's west side or its inside from the camp, and what reach reports there is meant. The lines keep their full strength (hut-door-shut).",
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "rocks",
-   "text": "The game map draws rocks at (848,1207), (907,1274) and (1268,1213). They are low mounds on walked floor and have no wall here. The ponds are at (809,680) and (744,1303), each a gap in the floor. Rows of palisades in both northern camps and the south woods are left out.",
    "applies_to": {
     "box": [
      836,
@@ -187,16 +227,16 @@
      1222
     ]
    },
+   "id": "rocks",
+   "text": "The game map draws rocks at (848,1207), (907,1274) and (1268,1213). They are low mounds on walked floor and have no wall here. The ponds are at (809,680) and (744,1303), with the same place and size as before. Each is a notch in the floor's edge now: the wall runs along the back of the pond, and the water must reach that wall and not go past it. Rows of palisades in both northern camps and the south woods are left out.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "east-ravine",
-   "text": "The plateau's east edge stands about 12 px east of the game map's line: the data has a sloping strip there that nobody walks, drawn as floor.",
    "applies_to": {
     "box": [
      1100,
@@ -205,6 +245,8 @@
      1016
     ]
    },
+   "id": "east-ravine",
+   "text": "The plateau's east edge stands about 12 px east of the game map's line: the data has a sloping strip there that nobody walks, drawn as floor.",
    "for": [
     "reviewer"
    ],
@@ -213,9 +255,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "spurs",
-   "meant": true,
-   "text": "The rock spur at (742,930) is a lookout on the hillside, 3 to 6 yalms and more above the camp. The line goes all round it, as on the game map, and its floor stays. The data lets people climb its steep side.",
    "applies_to": {
     "box": [
      724,
@@ -224,18 +263,17 @@
      950
     ]
    },
+   "id": "spurs",
+   "text": "The rock spur at (742,930) rises steeply from 10 to about 20 yalms, and nobody gets onto it. It has a line all round and bare paper inside (F-05), like the mounds at (920,1238) and (1112,1302). The game map bends its wall round it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "spur-by-the-hut",
-   "meant": true,
-   "text": "The same kind of lookout at (806,1190), north of the round hut. The line goes all round it and its floor stays. The data lets people climb its steep side.",
    "applies_to": {
     "box": [
      786,
@@ -244,6 +282,28 @@
      1210
     ]
    },
+   "id": "spur-by-the-hut",
+   "text": "The same kind of spur at (806,1190), north of the round hut: a line all round and bare paper inside.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1112,
+     1026,
+     1146,
+     1058
+    ]
+   },
+   "id": "plateau-tongue",
+   "meant": true,
+   "text": "The plateau's tongue at its south-east corner lies about 34 yalms over the low ground and over the mouth of the blind cave at (1126,1037). The low ground's wall under its south side has no dashed line: it would run on the tongue's own edge.",
    "for": [
     "decorator",
     "reviewer"
@@ -253,15 +313,14 @@
    "at": "2026-12-27"
   },
   {
-   "id": "plateau-tongue",
-   "meant": true,
-   "text": "The plateau's tongue at its south-east corner lies about 34 yalms over the low ground and over the mouth of the blind cave at (1126,1037). The low ground's wall under its south side has no dashed line: it would run on the tongue's own edge.",
+   "id": "river-end-at-land-bridge",
+   "text": "The river's south bank now runs straight to the land bridge at y 999 on both sides (river-bank-at-land-bridge). The water must end at the new bank: the ground south of it, down to y 1012, is dry. Water drawn for the old bank reaches too far there.",
    "applies_to": {
     "box": [
-     1112,
-     1026,
-     1146,
-     1058
+     680,
+     984,
+     782,
+     1014
     ]
    },
    "for": [
@@ -270,7 +329,26 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramp-ledge-under-bridge",
+   "text": "The ledge of the ramp from the tunnel's east mouth, about 7 yalms high, runs on dashed under the hanging bridge to the hill's wall at (1127,879). It is drawn 2 to 3 px inside the bridge's south-east edge, so that it shows beside that line.",
+   "applies_to": {
+    "box": [
+     1126,
+     834,
+     1150,
+     880
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -302,6 +380,54 @@
    },
    "outputs": {
     "drawing.svg": "b6b0be671f118dbfa269c03bc69b4fd2e67dcc3b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "bece1dde13fd3dc8e27eabeaf3cf001cf74c7963",
+    "edges.geojson": "4f71687e9d00cc0faf0c5ec5d22956d1207a56ca",
+    "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+    "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+    "trim.json": "a38745bedda0293c2dc3f0db274963e0c2faac3d",
+    "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+   },
+   "outputs": {
+    "drawing.svg": "4d6c6ba960bbd32e317b07ca7b720c14d7babf85"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "bece1dde13fd3dc8e27eabeaf3cf001cf74c7963",
+    "edges.geojson": "4f71687e9d00cc0faf0c5ec5d22956d1207a56ca",
+    "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+    "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+    "trim.json": "a38745bedda0293c2dc3f0db274963e0c2faac3d",
+    "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+   },
+   "outputs": {
+    "drawing.svg": "956e1a35f452707bc2e925b82152ce4f65df786c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "bece1dde13fd3dc8e27eabeaf3cf001cf74c7963",
+    "edges.geojson": "4f71687e9d00cc0faf0c5ec5d22956d1207a56ca",
+    "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+    "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+    "trim.json": "a38745bedda0293c2dc3f0db274963e0c2faac3d",
+    "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+   },
+   "outputs": {
+    "drawing.svg": "ecd40ea9e1a57dcdc9896d373114302886f870b7"
    }
   }
  ]

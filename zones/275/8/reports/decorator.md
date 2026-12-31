@@ -1,15 +1,8 @@
 # Outer Ra'Kaznar [U1], map 275/8, round r0
 
-- There were no remarks and no findings.
-- Drawn: the roots in the north-west round chamber, as one small uneven shape. The game map does not have them, but people walk round them.
-- Not drawn: water and gold buildings (there are none), stairs (every slope is a ramp without treads), and the shrine in the south niche (a relief on the wall; the game map shows only the niche).
-- No labels: the game map prints no names but the title, and there are no exits to other zones.
+- old-root-shape-out: done. The shape `roots` is out and nothing stands in its place. The cartographer's outline of the great root shows alone, with bare paper inside.
+- F005: fixed by taking `drop-north` out, not by mirroring it. E-09 has a rule of 2026-12-30: no arrow at a ledge where a ramp in the same hall leads back up. The height map shows such a ramp in both halls.
+- For the same reason the other three arrows (`drop-south`, `drop-south-west`, `drop-south-east`) are out. F003 had asked for them on 2026-12-29, before that rule. The ledge lines stay.
+- The map now has no decor and no labels. The game map prints no name but the title, there are no exits to other zones, no water and no gold buildings, and the ramps have no treads.
 
-Unsure of: whether the roots should be there. L-09 leaves out roots that hang into a dungeon; these stand in the floor and block it.
-
-## Round r1
-
-- F003: fixed. Four small one-way arrows, one across each ledge beside the ramps of the south hall and the north-west hall.
-- The new floorplan (wider corridors and chambers) touches none of the earlier decor; the roots still stand clear in their chamber.
-
-Unsure of: the two arrows in the north-west hall. The raised strips are too narrow for an arrow square to the ledge, so they cross it at a flat angle.
+Unsure of: the finding asked only about `drop-north`; taking out all four follows from the rule, not from the finding. F003 names an arrow pair on 275/4 as its model. I cannot see that map from here, so whether the rule reaches it too is for the reviewer of the zone.

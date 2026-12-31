@@ -1,15 +1,27 @@
-# Review r0 of 73/1, Zhayolm Remnants, after the zone review
+# Review r0 of 73/1, Zhayolm Remnants, regeneration ticket #797
 
-F001 (teleporter platforms) and F002 (width of the stairs) are fixed. No new findings. All 18 cells were looked at again; only the platforms and the stairs changed.
+No findings. The remark platform-stencil is followed: the four teleporter platforms are the stencil `teleporter-aht-urhgan`, upright, 20 by 20 px, with their middles at (832, 960), (1088, 960), (1088, 1216) and (832, 1216). The old drawing of them is gone. That is also all that `gone.md` lists. All 18 cells were looked at.
 
-What the checks still print, and why it is fine:
+## Routes
+
+The map has no exit on its floor, so the walk starts at the closed south end.
+
+- South end (H-11) to the middle hall in H-9, by G-10/H-10 and G-9/H-9: three narrow doorways and two flights; the way reads as open. The end is closed on the game map too.
+- H-9 to the platform in I-10, by I-9, I-10 and H-10: clear, round three halls and a corner corridor.
+- H-9 to the platform in I-8, by H-8, H-7, I-7 and I-8: clear.
+- H-8 to the platform in G-8, by G-8, F-8, F-7 and G-7: clear.
+- G-8 to the platform in G-10, by G-9, G-10, F-10 and F-9: clear.
+
+Each teleporter hall has one way in. The game map, laid beside the map, has the same halls and corridors.
+
+## What the checks still print, and why it is fine
 
 - **lint, 8 loose ends**: the two sides of the doorway of each teleporter hall. The openings are real.
-- **doors, 5 with "no line"**: all five openings are there, 9.6 px between the line ends for a door of 6.4 px. The door stands in the thick wall, a little off the drawn line.
-- **drops, 68**: those of 1.4 yalm are column bases and trim, those of 6 yalm door frames beside a drawn wall. None is a ledge.
+- **doors, 5 with "no line"**: all five are open, 9.6 px for a door of 6.4 px. The door stands in the thick wall, a little off the drawn line.
+- **drops, 45 with a line just off**: column bases, door frames and trim beside a drawn wall. None is a ledge. `stops.geojson` has no line at all.
 
-For the editors, where I am unsure:
+## Where I am unsure
 
-- **Teleporter platforms**: the game map does not draw them. They are in the texture and now have the form F001 asks for. I see only this map, so I could not compare them, or the stairs, with maps 73/2, 73/3 and 73/6 myself.
-- **Height tone**: the halls lie between about 8 and 20 yalm, yet all have the same tone; only the low south corridor is darker. This comes from mapgen's minimum range of 120 yalm (`mg tone`), and the style guide says a map with little height hardly changes colour. The stairs show the climbs, but not which way they go up.
-- **South end**: the marker `assault_seal` lies just past the closed end. The data has no exit or floor there and the game map closes it, so the wall is right by what we have.
+- **South end**: the brief lists a way to Alzadaal Undersea Ruins at (964, 1387), set by hand and not exact, about 13 px past the closed end. The data has no floor there and the game map closes it, so there is no opening and no name (E-04). An editor who knows the place may want to say so.
+- **Teleporter platforms**: in the texture each has a small step towards its doorway. The stencil has none, and the remark wants it upright and not turned, so I raise nothing. I see only this map and cannot compare the platforms with those of the other maps.
+- **Height tone**: the halls lie between about 8 and 20 yalm, yet have one tone; only the low end of the south corridor is darker. This comes from the minimum range of 120 yalm (`mg tone`), and H-01 allows it. The stairs do not show which way they climb.

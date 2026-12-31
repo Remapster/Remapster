@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -51,48 +51,70 @@
     "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
     "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5c4446737f1725195098a3d204301743adfad9f2",
+    "drawing.svg": "c695a35c9cd1399a9ab8cbef1b2c324bb3dd11bb",
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "one-label-three-exits",
-   "text": "The three ways to Wajaom Woodlands share one label, as on the game map, though they are a little over the 160 px of E-05 apart (the road ends are about 190 and 275 px apart). There is no room for a label of its own beside the two western ones. exit.zone_line:z1wc and exit.zone_line:z1wi therefore have an arrow and an empty text on purpose; the text is on exit.zone_line:z1wg.",
    "applies_to": {
     "box": [
      920,
-     740,
+     780,
      1450,
-     970
+     1010
     ]
    },
+   "id": "one-label-three-exits",
+   "text": "The three ways to Wajaom Woodlands share one label, as on the game map, though they are a little over the 160 px of E-05 apart (the road ends are about 190 and 295 px apart). Remark exit-arrows-along-roads keeps the shared name where it is. exit.zone_line:z1wc and exit.zone_line:z1wi therefore have an arrow and an empty text on purpose; the text is on exit.zone_line:z1wg.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "exit-arrow-directions",
-   "text": "The arrows of the three Wajaom Woodlands exits start at the open ends of their roads and point at the shared label, not west and east as on the game map. That of exit.zone_line:z1wc is steep, to pass clear of the round hall.",
    "applies_to": {
     "box": [
-     920,
-     740,
-     1260,
-     970
+     590,
+     700,
+     1320,
+     1010
     ]
    },
+   "id": "exit-arrow-directions",
+   "text": "Remark exit-arrows-along-roads: each exit arrow starts about 4 px past the new end of its road and goes straight on: z1wc east, z1wi west, z1wg east, z1wo (Halvung) north with its name above. The three Wajaom Woodlands arrows do not point at the shared name, on purpose. Those of z1wc and z1wi are short, to end about 10 px before the caves; that of z1wo is short, so that the name fits under the grid line at y 704.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "one-way-drops",
-   "text": "Four red arrows, at the ledges that run the full width: (1055,1117), (1378,1056), (927,668), (1049,739). The heights and the 3D view show a bank of about 2 to 3.5 yalms at each. That people cannot get up again is judged from the height, not tested in the game. The two half-width ledges have a way past and so no arrow. The stencil is wider than the tunnels, so its head overlaps their walls; it keeps its own size as L-06 asks.",
    "applies_to": {
     "box": [
      880,
@@ -101,16 +123,16 @@
      1190
     ]
    },
+   "id": "one-way-drops",
+   "text": "Four red arrows, at the ledges that run the full width: (1055,1117), (1378,1056), (927,668), (1049,739). The heights and stops.geojson show a drop of about 2 to 3.5 yalms at each. That people cannot get up again comes from the height and a simulated walker, not from the game. The two half-width ledges and the banks by the shrine have a way past and so no arrow. The three in the tunnels are smaller (L-06), 0.6 to 0.65 of the full size; the one in the round hall has the full size.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "shrine-tower",
-   "text": "The game map does not draw the tower. It is added as a landmark, because it is the end of the stairway. Its flat back at x 861 is where the data stops, not a measured wall. Its front lies on wall-2 on purpose; decor-check reports that.",
    "applies_to": {
     "box": [
      858,
@@ -119,6 +141,8 @@
      1302
     ]
    },
+   "id": "shrine-tower",
+   "text": "The game map does not draw the tower. It is added as a landmark, because it is the end of the stairway. Its flat back at x 861 is where the data stops, not a measured wall. Its front lies on wall-2 on purpose; decor-check reports that.",
    "for": [
     "reviewer"
    ],
@@ -127,8 +151,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "end-pond",
-   "text": "The east half of the end chamber is drawn as a pond: the 3D view shows a level waterline, lily pads and reeds. The game map does not have this chamber.",
    "applies_to": {
     "box": [
      1050,
@@ -137,6 +159,8 @@
      1326
     ]
    },
+   "id": "end-pond",
+   "text": "The east half of the end chamber is drawn as a pond: the 3D view shows a level waterline, lily pads and reeds. The game map does not have this chamber.",
    "for": [
     "reviewer"
    ],
@@ -145,8 +169,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "chamber-pools",
-   "text": "The dark hollows in the great chamber hold a little shallow water with lily pads in the 3D view. They are not drawn: the game map shows plain ground there, and brief.md does not list them as water. The two round chambers stay plain for the same reason.",
    "applies_to": {
     "box": [
      880,
@@ -155,12 +177,33 @@
      1380
     ]
    },
+   "id": "chamber-pools",
+   "text": "The dark hollows in the great chamber hold a little shallow water with lily pads in the 3D view. They are not drawn: the game map shows plain ground there, and brief.md does not list them as water. The two round chambers stay plain for the same reason.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "pale-patch-round-chamber",
+   "text": "The finished map has a pale, square-edged patch in the north round chamber, about (944,864) to (983,900). It is in neither the drawing nor the decor: compose lightens the floor there. The likely cause is the height map, which has no height in the middle of the chamber and three bits of roots at about 5 yalms beside it. The ground is level (h about -8.5), so the chamber should be one plain tone.",
+   "applies_to": {
+    "box": [
+     924,
+     860,
+     996,
+     932
+    ]
+   },
+   "for": [
+    "surveyor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -196,6 +239,42 @@
    "outputs": {
     "decor.svg": "b195352f726dd8fed343806b89ac766053cc76c2",
     "labels.json": "c39a9f9496ee0e304cc6417da066f2188dad5b40"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "5c4446737f1725195098a3d204301743adfad9f2",
+    "drawing.svg": "6ffe34bcf4b9191cbf221210ffbac3d3d86c6228",
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   },
+   "outputs": {
+    "decor.svg": "232ef9a6cc2a18d69e06899ce4dccd73d0bb3241",
+    "labels.json": "c39a9f9496ee0e304cc6417da066f2188dad5b40"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "5c4446737f1725195098a3d204301743adfad9f2",
+    "drawing.svg": "c695a35c9cd1399a9ab8cbef1b2c324bb3dd11bb",
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   },
+   "outputs": {
+    "decor.svg": "232ef9a6cc2a18d69e06899ce4dccd73d0bb3241",
+    "labels.json": "808e5e4bb891991745bbd0d9e766cbaa77cb4a3e"
    }
   }
  ]

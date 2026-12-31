@@ -1,4 +1,5 @@
 """What lies over a way past an exit (overhead.py)."""
+import tempfile
 import unittest
 from unittest import mock
 
@@ -46,6 +47,26 @@ class OverheadTests(unittest.TestCase):
         self.assertEqual(begins(plate(2, 0, 40, 4, 5)), 0)
         self.assertEqual(begins(plate(0, 0, 40, 4, 5)), 0)
         self.assertEqual(begins(plate(10, 0, 40, 4, 5), floor=plate(10, 0, 40, 4, 0)), 0)      # no models before it: not known to be open
+
+    def test_a_way_on_from_covered_floor_is_told_apart(self):
+        """173/1: in a cave the floor before the exit is under the same rock as the way. A roof that begins at the exit is not."""
+        way, floor = box(20, 0, 40, 4), box(0, 0, 20, 4)
+        ground = floor.buffer(0.5)
+        self.assertEqual([round(v) for v in O.before(way, ground, 0.5).bounds], [10, 0, 20, 4])
+        self.assertIsNone(O.before(way, box(100, 0, 120, 4), 0.5))
+        frame = {'s': 1.0, 'record': {'off_x': 0.0, 'off_y': 0.0}}
+        def got(cave, *roofs):
+            def near(bundle, ways):
+                tris = [t for p in (plate(0, 0, 40, 4, 0), *roofs) for t in p]
+                return [tuple(np.array([[p[n] for p in t] for t in tris], float) for n in (0, 1)) for _ in ways]
+            with tempfile.TemporaryDirectory() as tmp, mock.patch.object(O, 'triangles', near), mock.patch.object(O, 'floor_beside', return_value=0.0):
+                bundle = mock.Mock(frame=lambda: frame, cache=tmp)
+                first = O.shares(bundle, [(way, ground)], {}, 0.5, cave)
+                self.assertEqual(O.shares(bundle, [(way, ground)], {}, 0.5, cave), first)        # and from the file
+                return first
+        self.assertEqual(got(True, plate(0, 0, 40, 4, 5)), [[1.0, 0.0, 1.0]])
+        self.assertEqual(got(True, plate(20, 0, 40, 4, 5)), [[1.0, 0.0, 0.0]])
+        self.assertEqual(got(False, plate(0, 0, 40, 4, 5)), [[1.0, 0.0]])
 
     def test_leaves_are_no_roof(self):
         """241, 104: a road under trees is open. Leaves and branches are the alpha-tested meshes."""

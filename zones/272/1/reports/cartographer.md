@@ -1,4 +1,17 @@
-# Dho Gates, 272/1, r0
+# Dho Gates, 272/1, r0 of the run for the regeneration ticket (#756)
+
+## Findings
+- F004, fixed: the clefts round the three western halls and in two tunnels are left out, as W-07 asks. Walls and floor run straight across their mouths. One more small notch of the same kind, at (741,1132), went with them.
+- F003, fixed: a wall line (wall-110) now parts the pool under the fall from the gully.
+
+There were no remarks. The changed way to Cirdas Caverns (floor-12) is kept as it was on master. Everything else is untouched.
+
+## Unsure
+- That nobody can enter the clefts rests on the pictures and the surveyor's handoff; nobody has tried it in the game.
+- South of the rock wall-110 crosses open water: the pool and the gully join there in the texture. The line follows the game map.
+- `svgq finish` still lists three of the rieve barriers' doors and nine low drops of up to 1.4 yalms. Neither comes from this round; the handoffs rieve-doors and wall-shelves are about them.
+
+# The run of 2026-12-27, for the record
 
 There were no remarks and no findings to answer.
 

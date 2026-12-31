@@ -1,21 +1,25 @@
 # 276/2 Ra'Kaznar Inner Court, cartographer, r0
 
-There were no remarks and no findings.
+A run for a regeneration ticket. One remark, no findings.
 
-## What I drew
-- Six separate parts, each one floor with its walls. All ground is laid stone, so all lines are built and straight.
-- The zone repeats a few shapes: halls, chambers, square end rooms, small end chambers and corridors. I measured one of each from the data and drew every one the same, on whole px. They match the walkable floor to about 3 px and sit on the game map's lines.
-- The floor behind the doors is street, not rooms: people walk on through it and the game map draws it that way.
-- The passage to 276/0 is open, with 32 px of floor past it.
-- Height tones: lowest -156, main -100, highest -36. With the values worked out by mapgen, the chamber at (1052, 712) lay right on a border between two shades and came out in patches.
+## The remark
+- central-shaft-pit: done. The large square at H-8 to I-9 is one closed built line with the pit mark (wall-9), x 1014 to 1158, y 992 to 1136, and compose fills it brown. The way on past the exit (floor-7) is gone. The corridor's floor and its two walls (y 1058 and y 1070) end at x 1158, on the shaft's line. Nothing else is drawn there. The square lies on the thin square of the game map.
 
-## Left out on purpose
-- The bars at the five doors, the pillar tops and feet, the carved stones and the loose scenery, as the surveyor says.
-- Nubs of 2 px at the halls' sides and the small lamps along the corridors. The small end chambers are plain diamonds, as on the game map; the data has notches about 2 yalms deep.
-- The large thin square of the game map: it is the central shaft, not floor. See the handoff.
-- The walls are new lines round each part, so no traced ids are kept. The traced lines with nothing drawn along them are mostly pillars, door bars and pieces inside the chambers, where the height map shows no drop.
+## The ticket's reason
+- Solid sides past an exit in a cave (E-02): this map has no such way left. The only one was floor-7, which the remark takes away. Nothing else to change.
+
+## Left as it was
+- The other five parts of the map, their walls, floors and the three heights. I compared every part of the preview with the game map again.
+- The bars at the five doors, the pillars, the carved stones and the loose scenery stay left out.
+
+## Checks
+- lint and reach: nothing open. What reach lists is meant, see the handoff.
+- doors: _7oc is called "wall through", as before. The corridor is narrower than the door's box and runs through it open.
+- drops: 16 short ones beside walked floor have no line. By their places they are at the door frames and at pillar tops, which the brief lists as not floor. I did not look at each one again.
+
+## Handoff
+- central-square is taken out; central-shaft takes its place. passage-shaft and centre-island now speak of the lift.
+- gate-ends and red-plates are put right: the brief now lists a teleport to 276/1 at all ten of these places. The walls there stay closed, as nobody walks out.
 
 ## Unsure
-- Whether the four corridors with a gate frame at their end lead anywhere. The data lists no way on, so they are closed.
-- Whether the editors want the thin square of the central shaft.
-- The nubs on the square end rooms have their true size, smaller than on the game map.
+- The decor of the last run had an outline of the square, and an arrow at (1124, 1064) where the old way ended. I cannot see the decor now; if they are still there, they clash with the pit. The handoff tells the decorator.

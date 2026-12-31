@@ -1,28 +1,43 @@
 import json
 p='out/review-delta.json'; d=json.load(open(p))
-d['summary']="The map has the shape of the game map, and adds the north-west field, the tunnels and the ledges it leaves out; coast, cliffs, landmarks and names are right. One drop that shuts the way west of the northern hill has no one-way arrow. The rest is small: two rocks, the fit of the other red arrow, and two points for compose."
+d['summary']="The map has the shape, names and landmarks of the game map, and the beach tunnel now has its brown arrow. One thing misleads: the two rock steps at the east passage are drawn with open east ends, but the rock runs on to the cliff there. They need their full lines and red arrows. Three small rocks still stand about 3 px off."
+d['remarks']={"decorator:valley-arrow-beach-tunnel":"followed"}
+d['coverage'].update({
+ "I-7":"ledge-3 tapers from the cliff; ledge-5 stops short of the east cliff (new finding); wall-17 about 3 px off its rock (F006)",
+ "H-8":"hills closed with bare paper; ledge-6 stops short of the east cliff (new finding); wall-18 about 3 px off its rock (F006)",
+ "H-7":"hills closed, ledge-2 joins hill and cliff with its red arrow; ledge-5 begins here and has no arrow (new finding)",
+ "I-8":"east field clean, wall-16 and wall-19 clear of the cliffs; ledge-6 ends open at the cell's west edge (new finding)"})
 d['new']=[
-{"role":"decorator","cell":"H-7/a3","box":[948,884,1020,925],"ids":["ledge-2"],"severity":"medium","category":"missing","title":"No one-way arrow at ledge-2",
-"text":"ledge-2 runs from the west cliff to the hill and shuts the whole way between them, so the map reads as closed there. It is a drop of about 3 to 5 yalm, from the north side (about 5 to 8 yalm high) to the south side (about 1 to 3). At 11 places I measured along it, its steepest px is 55 to 66 degrees. The cartographer gives 55 to 57 degrees at the gentlest for ledge-4, which has an arrow. So people can jump down here to the south and must walk back round the hill. E-09 asks for a red arrow across the edge: one rm-one-way pointing south, tail on the north side, head on the low ground. About (966, 916) has room, between the rock wall-10 and the hill and west of the rock wall-12; keep head and tail clear of those lines. As at ledge-4, the walkable data counts the step as connected, so nobody has confirmed it in the game."},
-{"role":"decorator","cell":"I-6/b3","box":[1112,752,1132,776],"ids":["one-way.north-ledge"],"severity":"low","category":"readability","title":"Head of the north arrow touches the cliff",
-"text":"The east wing of the head of one-way.north-ledge lies on the cliff line at about (1128, 773), and its tip stands right under the rock wall-15. E-09 wants room around the head. Make this arrow a little smaller, or move it a few px west and south, so that the head stands clear between the two cliffs and still lies north of ledge-4."},
-{"role":"compose","cell":"I-6/b3","box":[1108,748,1134,824],"ids":["one-way.north-ledge","ledge-4"],"severity":"low","category":"readability","title":"The arrow's light border pales the ledge and the cliffs",
-"text":"The soft border round one-way.north-ledge lies over the lines: ledge-4 and the cliffs on both sides are washed out to a pale brown there, so the drop the arrow explains is the faintest line in the passage. The border should take from the floor only and leave the lines at full strength, as L-06 has it for the halo of symbols."},
-{"role":"compose","cell":"J-9/a4","box":[1200,1160,1226,1176],"ids":["exit.zone_line:z352"],"severity":"medium","category":"missing","title":"The beach tunnel's exit has no arrow",
-"text":"The tunnel from the beach leads to the Valley of Sorrows, but it fades out at about (1216, 1168) with no arrow, and the name stands over 200 px north of it. Both exits share one label, as E-05 asks, but its picture shows an arrow from the end of each road. The decorator reports that a label holds one arrow only. Let a shared exit label have a second arrow, here from the end of the beach tunnel."},
-{"role":"cartographer","cell":"G-9/a4","box":[854,1186,866,1198],"ids":["wall-20","wall-19"],"severity":"low","category":"correctness","title":"Two small rocks are square on two sides and off their place",
-"text":"wall-20 has a straight right side and a flat foot that meet in a square corner. The texture shows a round rock, about (855, 1187) to (861, 1196), some 3 px farther west. wall-19 is the same: the rock is an oval, about (1174, 1012) to (1181, 1021), and the outline lies some 2 px too far east. Draw both as small rounded outlines at the rocks. Also in: I-8."}]
+{"role":"cartographer","cell":"H-8/d1","box":[1077,940,1102,984],"ids":["ledge-5","ledge-6"],"severity":"medium","category":"wrong",
+ "title":"ledge-5 and ledge-6 have openings that are not there",
+ "text":"Both ledges stop in the open, ledge-5 at (1091, 945) and ledge-6 at (1090, 977), with about 6 px of plain floor to the east cliff, so the map shows a way round them. The texture and the 3D view (from (1090, 958) to the north, from (1086, 996) to the north) show both rock faces running on to that cliff. ledge-5: the height map falls from 1.0 to -0.6 yalm at x 1092, 1.6 to 0.0 at x 1096 and 2.2 to 0.3 at x 1097, with a sharp edge each time. ledge-6: 1.5 to -1.2 at x 1092 and 1.5 to -0.9 at x 1094; right at the cliff, x 1096 to 1097, the step is lower (about 0.5 to 1 yalm), but it is rock too and no smooth slope. stops.geojson has a drop along both, from (1081, 945) to (1097, 944) and from (1072, 973) to (1097, 981). W-05 allows a gap only where a smooth slope leads from top to foot; the handoff east-passage-ledges calls these openings a choice, not measured. Run ledge-5 on along about y 944 to the east cliff at about x 1098, and ledge-6 on by about (1094, 978) to the cliff at about (1098, 980), each ending on the cliff's line. If reach then calls a part cut off, say in the handoff that the ledges are meant. Also in: H-7, I-7, I-8."},
+{"role":"decorator","cell":"H-8/d1","box":[1077,925,1102,1000],"ids":["ledge-5","ledge-6"],"severity":"medium","category":"missing",
+ "title":"No one-way arrows at ledge-5 and ledge-6",
+ "text":"Both rock steps cross the whole way at the east passage: a rock face of about 2 to 4 yalm, high side north, low side south. stops.geojson lists both as drops with down_to S. ledge-2 and ledge-4 are drops of the same kind and have their red arrow; without one here the reader takes the steps for a closed way once the lines reach the cliff. E-09: one rm-one-way pointing south across each, at about (1086, 944) and (1092, 977). The ledges are only about 32 px apart, so the arrows must be small, about 0.3 to 0.35 of the stencil's size, and side by side so that the head of the first and the tail of the second keep apart; keep both clear of the cliffs. Nobody has tried the drops in the game: say so in the handoff. Also in: H-7, I-7, I-8."}]
+d['changes']=[
+{"id":"F003","status":"fixed","why":"The arrow's light border is now narrow and bright. ledge-4 and ledge-2 are dark right up to it and fade only where the arrow crosses them, as E-09 has it; the cliffs beside it keep their strength."},
+{"id":"F004","status":"fixed","why":"A brown arrow starts at about (1252, 1200), where the beach tunnel ends, and runs east as the tunnel does; the name stands once, at the north tunnel. Its shaft crosses the coast line wall-38, its head lies clear on the sea. No name or line touches the head."},
+{"id":"F006","status":"open","why":"Still so, the cartographer has not run since. At zoom 16 the outlines of wall-18, wall-3 and wall-17 lie about 2 to 3 px west of their rocks in the texture."}]
 json.dump(d,open(p,'w'),indent=1)
-open('out/report.md','w').write("""# Review r0 of Cape Teriggan (113/0)
+open('out/report.md','w').write('''# Review r0 of Cape Teriggan (113/0), regeneration ticket
 
-The map is close to finished. One finding sends it back: the one-way arrow at ledge-2.
+The remark valley-arrow-beach-tunnel is followed: the beach tunnel has its own brown arrow, and the name stands once. F003 and F004 are fixed. F006 (three small rocks, low) stays open. Two new medium findings send the map back: the rock steps at the east passage (ledge-5, ledge-6) are drawn with openings that are not there, and they lack red arrows.
 
-What I am unsure of:
+## Routes
 
-- Are ledge-2 (west of the northern hill) and ledge-4 (the northern passage) one way in the game? I measured ledge-2 at 55 degrees or steeper, and the cartographer gives the same for ledge-4, but the walkable data counts them as connected. If people can walk up ledge-4, the way to Gustav Tunnel is open both ways and its arrow is wrong. Somebody who knows the zone should say.
-- The two steps at the east passage (ledge-5, ledge-6) are drawn with open ends. The height map has a gentler place beside ledge-5 (about 45 degrees); at ledge-6 it is less clear.
-- The coast beyond the data is taken from the game map by eye. It fits the game map in the pictures.
-- Twilight Beach stands on the land beside the beach, because the beach is too narrow for it. The game map prints it partly there too.
+- Cloister of Gales to the main field, by F-5, G-5, G-6, F-6, F-7, G-7: clear; both tunnels read as covered ways. The dead-end tunnel in G-5 is closed at its end.
+- Main field north to Gustav Tunnel, by I-7, I-6, I-5, J-5: clear; the red arrow says that ledge-4 is one way.
+- Main field south, west of the hills, to the Outpost, by G-7, H-7, H-8, G-8: clear; the red arrow at ledge-2 shows the drop.
+- Main field south, east of the hills, by I-7, H-8: raised. The map shows a way round ledge-5 and ledge-6, but rock runs from cliff to cliff.
+- East passage to the Valley of Sorrows, by I-8, J-8, K-8: clear, arrow and name at the end.
+- Outpost to Kuftal Tunnel, by G-8, G-9, G-10, F-10: clear.
+- Outpost to Twilight Beach and its tunnel to the Valley of Sorrows, by G-8, H-8, H-9, I-9, J-9: clear; the new arrow shows the exit.
 
-The drops check lists 2393 places with no line. I did not go through them one by one. The tallest ones it names are cliff faces, hilltops and tile edges outside the field, which are left out on purpose, and I saw no drop without a line on the drawn floor.
-""")
+## What I am unsure of
+
+- Are ledge-2, ledge-4, ledge-5 and ledge-6 one way in the game? If all are, nobody gets from the south of the map to the north on foot. The simulated walker finds a way back up at all but ledge-4, and I did not find where. The likeliest place I measured is the east end of ledge-6, where the step is only about 0.5 to 1 yalm; at ledge-5 I found none. Somebody who knows the zone should try them.
+- My last review let the openings at ledge-5 and ledge-6 pass on the cartographer's word. The rule on gaps in W-05 (2026-12-29) and the finer heights and 3D views are why I raise them now.
+- The beach tunnel's arrow crosses the coast and its head lies on the sea. It does what the remark asks, but it may look as if the way led into the water. An editor should say whether that is fine.
+- The coast beyond the data is taken from the game map by eye.
+- The drops check lists 119 places beside walked floor with no line. I read the tallest 40, not all: by their positions they are cliff faces, hilltops, tile edges and the ground over the tunnels.
+''')

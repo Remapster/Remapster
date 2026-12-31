@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f64713acd594a52cf88e8029bd3e07c06fef1fb5",
+    "drawing.svg": "fa34b011815ee6e49b200407ad2cf709232185cb",
+    "edges.geojson": "27e23ba524cd31f328e1759ae85f360516cf6c7c",
+    "features.geojson": "a4290fe6f45a8ff6876bad8d7228dc3e425ec5c9",
+    "frame.json": "108b0e895080bda1f14bdf0e4c1de86bc053f4c8",
+    "trim.json": "1bd057b31011b676531975db4411d9165ca9f08c",
+    "walkable.geojson": "e5b230b00c3f380dc3a9e5124c85ed29804896d4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "sea-name-type",
-   "text": "water-names.json gives Senroh Sea as water_name on one line. It is drawn as type sea with one word to a line (N-14), its middle on the given point. On one line the sea capitals are 670 px wide and would run over the beach.",
    "applies_to": {
     "box": [
      1500,
@@ -34,6 +51,8 @@
      1030
     ]
    },
+   "id": "sea-name-type",
+   "text": "water-names.json gives Senroh Sea as water_name on one line. It is drawn as type sea with one word to a line (N-14), its middle on the given point. On one line the sea capitals are 670 px wide and would run over the beach.",
    "for": [
     "reviewer"
    ],
@@ -42,9 +61,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "exit-arrows-long",
-   "meant": true,
-   "text": "The arrows to Ceizak Battlegrounds are 180 to 210 px long: they start where each road ends (E-05) and run through the woods, so that the names stand below the woods as on the game map. The three exits are over 160 px apart, so each has its own name; the game map prints one for all three.",
    "applies_to": {
     "box": [
      630,
@@ -53,6 +69,9 @@
      1720
     ]
    },
+   "id": "exit-arrows-long",
+   "meant": true,
+   "text": "The arrows to Ceizak Battlegrounds are 180 to 210 px long: they start where each road ends (E-05) and run through the woods, so that the names stand below the woods as on the game map. The three exits are over 160 px apart, so each has its own name; the game map prints one for all three.",
    "for": [
     "reviewer"
    ],
@@ -61,8 +80,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "moh-gates-not-on-game-map",
-   "text": "The game map does not name Moh Gates. Both names come from exits.json.",
    "applies_to": {
     "box": [
      330,
@@ -71,6 +88,8 @@
      1090
     ]
    },
+   "id": "moh-gates-not-on-game-map",
+   "text": "The game map does not name Moh Gates. Both names come from exits.json.",
    "for": [
     "reviewer"
    ],
@@ -79,8 +98,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-stairs",
-   "text": "No stairs are drawn: the texture shows earth paths and sand with no lines across the climb. The five barriers in the list of doors are colonization reives that come and go, and the game map shows none, so nothing is drawn for them.",
    "applies_to": {
     "box": [
      620,
@@ -89,12 +106,51 @@
      1420
     ]
    },
+   "id": "no-stairs",
+   "text": "No stairs are drawn: the texture shows earth paths and sand with no lines across the climb. The five barriers in the list of doors are colonization reives that come and go, and the game map shows none, so nothing is drawn for them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "exit-on-water",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1405,
+     1100,
+     1840,
+     1205
+    ]
+   },
+   "text": "The exit label Eastern Adoulin and its arrow lie on the sea on purpose: the remark exit-eastern-adoulin gives the place. svgq.py labels reports it as over water. The data has no zone line there; the id exit.eastern-adoulin is mine.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "banner-in-the-west",
+   "applies_to": {
+    "box": [
+     144,
+     1219,
+     544,
+     1605
+    ]
+   },
+   "text": "The banner of Adoulin (N-16) stands in the west, at full size, though the exit to Eastern Adoulin is in the east: the east is sea, where this banner may not stand. It is the first place svgq.py banner gives, about 1100 px from that exit.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -113,6 +169,24 @@
    "outputs": {
     "decor.svg": "f5f2d59cdcc6b5a9cb7f1381c3c5f7c1a008a2f9",
     "labels.json": "63f988254625a292cff2c025b1b03fc6b9210a9b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f64713acd594a52cf88e8029bd3e07c06fef1fb5",
+    "drawing.svg": "fa34b011815ee6e49b200407ad2cf709232185cb",
+    "edges.geojson": "27e23ba524cd31f328e1759ae85f360516cf6c7c",
+    "features.geojson": "a4290fe6f45a8ff6876bad8d7228dc3e425ec5c9",
+    "frame.json": "108b0e895080bda1f14bdf0e4c1de86bc053f4c8",
+    "trim.json": "1bd057b31011b676531975db4411d9165ca9f08c",
+    "walkable.geojson": "e5b230b00c3f380dc3a9e5124c85ed29804896d4"
+   },
+   "outputs": {
+    "decor.svg": "cd7ba82778800baf7d3bf7cf8fa5097123aa37d2",
+    "labels.json": "ecf3c0d703ed789c78a1ff6de495123c73d0f9be"
    }
   }
  ]

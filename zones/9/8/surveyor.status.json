@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "surveyor",
@@ -27,44 +27,62 @@
     "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
     "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
    }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (tower 1.000; all floor 1.000); marked not floor, in none of these shares: 256.2 m.u.² of reached floor: tower.ops[1] 233 (no floor above 2 yalms here: the back of the dome over the hub, wall cornices at 4, pillar tops and ceiling edges at 14 to 16; the floor of hub, rooms and halls is all at 0, and the ramp starts south of this box); tower.ops[2] 2.7 (wall cornice and pillar tops about 4 yalms over the staircase, no floor: floor up to 2 here); tower.ops[3] 1.6 (wall cornice and pillar tops about 4 yalms over the staircase, no floor: steps 1.5 to 4.8 here); tower.ops[4] 1.8 (wall cornice and pillar tops about 4 yalms over the staircase, no floor: steps 4.5 to 7.6 here); tower.ops[5] 6.6 (wall cornice and pillar tops about 4 yalms over the staircase, no floor: steps 7.3 to 10.1 here); tower.ops[6] 2.7 (wall cornice and pillar tops about 4 yalms over the staircase, no floor: steps 9.6 to 12 here); tower.ops[7] 3.4 (wall cornice and pillar tops about 4 yalms over the staircase, no floor: landing and steps 11.2 to 13.7 here); tower.ops[8] 4.4 (wall cornice and pillar tops about 4 yalms over the staircase, no floor: steps 13.2 to 16 here); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "16a137f912ceaed478a88277516ab9ddd82b1635",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "surveyor.feedback.json": "b3667718824379318ba69d0ca5aef32a4652d0d4",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "behind-the-portals",
    "applies_to": {
     "box": [
      209,
      209,
-     303,
-     303
+     303.5,
+     300
     ]
    },
-   "id": "loops-not-in-data",
-   "text": "The game's map draws three corridor loops and three long rooms that this map's own geometry lacks: its rooms there are 12.8 map units square and end at a wall, and the pictures and wall lines of this map end at the doors. The trim did not remove them. New in this run: another copy of the tower in the same zone has all of them, see loops-measured. The earlier note, that no geometry of them exists, held only for this place in the zone.",
+   "text": "By remark only-the-floor-players-reach the trim takes away all that lies behind the three coloured portals: the ends of the north, east and west corridors and the two square rooms behind each. The game map draws them, with three long rooms and three corridor loops; all of that is left off on purpose, so its absence is no gap. The loops were never in this map's own data. The earlier notes on the loops, their measures and the three doors to them are withdrawn. The round hall, the south rooms and the way to Beaucedine Glacier are unchanged.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "id": "corridors-end-at-portals",
    "applies_to": {
     "box": [
-     209,
-     209,
-     303,
-     273
+     232,
+     232,
+     280,
+     267.5
     ]
    },
-   "id": "three-open-doors",
-   "text": "Three doorways open on nothing, each with a small strip of floor behind it: east of the second north room (271, 216), north of the upper west room (216, 240), south of the lower east room (296, 272). They are the ways to the loops the game's map draws. Leave the wall open there.",
+   "text": "The pictures and wall lines end at the portals, open, with no line across. In px: north (red) at y 928, corridor x 979-1005; east (green) at x 1120, corridor y 979-1005; west (blue) at x 928, corridor y 1043-1069. Two wall lines stop 6 px short of their portal, the north side of the east corridor at x 1114 and the south side of the west corridor at x 934: the real walls run on, so draw them to 1120 and 928. The pictures are empty behind the portals: the short pieces that fade out there have no ground in them, but in the data the corridor runs on straight, at the same width and height 0, for about 36 px more, to a doorway; the 48 px of the fade are set by the feedback, not by the data.",
    "for": [
     "cartographer",
+    "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-22"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -137,25 +155,6 @@
    "at": "2026-12-22"
   },
   {
-   "id": "loops-measured",
-   "applies_to": {
-    "box": [
-     209,
-     209,
-     303,
-     303
-    ]
-   },
-   "text": "Measured shapes for the three loops and long rooms, from the copy of the tower with its hub at (352, 128) in the whole zone (./mg extract view 9/8 --trim none --of zone --box 301 77 403 179). Its hub, halls and other rooms are the same as here, moved by (+96, -128), and moved back its loops lie on those of the game's map. Its floor is at height 0 too. In map units of this map, read from the picture to about 0.3, as x0-x1, y0-y1. North-west: room 209.6-238.4, 241.6-254.4; loop outside 212.9-235.2, 212.8-241; block inside 219.2-228.8, from 219.2 south; doors in the room's north wall at x 214.8-217.2 and 230.8-233.2. North-east: room 257.6-270.4, 209.6-238.4; loop outside 271-299.2, 212.8-235.2; block inside from the room to 292.8, 219.2-228.8; doors in the room's east wall at y 214.8-217.2 and 230.8-233.2. South-east: room 273.6-302.4, 257.6-270.4; loop outside 276.8-299.2, 271-299.2; block inside 283.2-292.8, south to 292.8; doors in the room's south wall at x 278.8-281.2 and 294.8-297.2. So the far leg of each loop also has a narrow doorway, about 10 px, like the near one. Feedback narrow-doorways says to leave the loops as they are because they have no measured geometry; the style guide wants a doorway at its true width. The feedback ranks first: whether the three far doorways change is for the editors, so name it in the report.",
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "no-holes-or-pits",
    "applies_to": {
     "box": [
      205,
@@ -164,17 +163,17 @@
      356
     ]
    },
-   "text": "The ticket names holes and pits: this map has none in its data. The floor is closed, and everything but the staircase lies within 0.3 yalm of height 0. The small round bites in the corridor sides are pillars at the wall, not holes. All floor is laid stone and all walls are built.",
+   "id": "no-holes-or-pits",
+   "text": "This map has no holes or pits in its data. The floor is closed, and everything but the staircase lies within 0.3 yalm of height 0. The small round bites in the corridor sides are pillars at the wall, not holes. All floor is laid stone and all walls are built.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "stair-flights",
    "applies_to": {
     "box": [
      220,
@@ -183,6 +182,7 @@
      356
     ]
    },
+   "id": "stair-flights",
    "text": "The way south is a real staircase with steps, not a ramp. In map units: level floor to y 307, first flight y 307-332 (0 to about 7 yalms), landing y 332-336, second flight y 336-349, corner landing, then a last flight east x 228-239. Steps run across the whole width, x 221-227. The zone line at y 340 lies in the second flight.",
    "for": [
     "decorator",
@@ -204,6 +204,20 @@
    },
    "outputs": {
     "trim.json": "2bec7ba165fe573215f4d8b4303f5bd038c95e39"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "16a137f912ceaed478a88277516ab9ddd82b1635",
+    "frame.json": "a5e6c752672c713f9e30fbf6d80bdb86354e9d88",
+    "surveyor.feedback.json": "b3667718824379318ba69d0ca5aef32a4652d0d4",
+    "walkable.geojson": "10cca959e1e73fe63486d461bdeabfaff02ca9e2"
+   },
+   "outputs": {
+    "trim.json": "2722e2c5c5cbcf8de1643a2f887f0ad857e4dcb4"
    }
   }
  ]

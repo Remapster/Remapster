@@ -35,6 +35,23 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "hall-drop-k10",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "K-10, the timber hall: the upper floor ends at x 1427, and people fall from it to the east into the lower hall. End floor-1 there: M1408,1304 L1416,1304 L1416,1300 L1427,1300 L1427,1322 L1408,1322 Z. From x 1427 to 1456 the lower hall at -20 shows, floor-21, down to its south wall at y 1328. Draw a ledge (rm-s-wall_built) at the edge, from (1427, 1300) to (1427, 1322). ledge-3 goes between x 1427 and 1456, where the hall and its south strip are one floor, and stays from x 1420 to 1427 and from x 1456 to 1472. ledge-7 at x 1456 becomes a plain line on walls, as no floor lies over it any more. The dashed ledge-8 stays, for the lower floor goes on under the platform. wall-43, wall-44 and their pits stay as they are. This takes the place of the handoff hall-trap-doors, which draws the three gratings as upper floor with a way through to the east exit, and of what hall-lower-floor says about the strip and the dashed east end.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: tried in the game on 2026-12-30: people fall from the platform into the lower hall, 8 yalms, from west to east, and none gets back up; a search from the foot found no way. In the floor data too, nothing leads from the lower hall back to the platform. So the gratings are no way across, and the drop is a ledge (W-05).",
+   "applies_to": {
+    "box": [
+     351.0,
+     324.0,
+     369.0,
+     333.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }

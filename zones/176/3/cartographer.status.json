@@ -36,12 +36,27 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+    "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+    "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+    "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+    "walkable.geojson": "eb4ffb436874c66faee18810d5ab4cec5cd77243"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "west-pool-cut",
-   "text": "The deep pit and the low tunnel going west from it have no floor on purpose. The game map draws both as one greenish shape: the decorator should fill it with water, up to the rock outline on the west and the ledge on the east. Without water it shows bare paper. The brief's water table calls this spot plain ground; its box lies mostly east of the shape.",
    "applies_to": {
     "box": [
      456,
@@ -50,17 +65,17 @@
      1196
     ]
    },
+   "id": "west-pool-cut",
+   "text": "The deep hollow and the low tunnel going west from it are a dry pit (W-12, F004): wall-10 is one closed outline with data-pit, and compose fills it brown. No floor in it on purpose. Draw no water here, though the game map tints it greenish: the 3D view shows bare rock at the bottom.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "two-drops",
-   "text": "Both diagonal lines are drops of about 10 yalm from the middle chamber (near -10) to the low tunnels (near -19.7). The game map has no line there. By the floor data nobody walks up; whether people jump down is not checked.",
    "applies_to": {
     "box": [
      648,
@@ -69,6 +84,8 @@
      1192
     ]
    },
+   "id": "two-drops",
+   "text": "Both diagonal lines are drops of about 10 yalm from the middle chamber (near -10) to the low tunnels (near -19.7). The game map has no line there. By the floor data nobody walks up; whether people jump down is not checked.",
    "for": [
     "decorator",
     "reviewer"
@@ -78,8 +95,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "deck",
-   "text": "Chamber the game map leaves out. Wooden deck as laid floor, its holes left out; rock ground about 1.4 yalm lower in the south-east. The line at x 397 is the 1.6 yalm rise to the west platform, open at its north end, where a crate or step makes the climb smaller. The ledge runs on along the south side of the ramp to the wall. It stops at (435, 1320) on purpose: south of that the rock rises to the deck and people can walk up from the low ground. The ramp of planks at x 512 to 536 may be steps.",
    "applies_to": {
     "box": [
      356,
@@ -88,17 +103,17 @@
      1342
     ]
    },
+   "id": "deck",
+   "text": "Chamber the game map leaves out. Wooden deck (-17.0) as laid floor, its holes left out; rock ground 0.8 yalm lower in the south-east as natural floor. No line between them, nor at the 1.5 yalm rise to the west platform at x 396, on purpose (W-05 for low stages, F003): only the floor colour changes at the deck's edge. The drops check still lists the platform. Rope fences stand along parts of the deck's edge, and the data calls the low ground out of reach; it is drawn as plain floor. The short line wall-18 beside the ramp stays: the drop there is 1.6 to 2.2 yalm. Its west end is open on purpose, where the drop falls to about 1.5. The ramp of planks at x 512 to 536 may be steps.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "door-4w7",
-   "text": "Door _4w7: two short wall pieces leave its true width open. The game keeps no room behind it, so the chamber is floor with walls and no room outline.",
    "applies_to": {
     "box": [
      600,
@@ -107,6 +122,8 @@
      1300
     ]
    },
+   "id": "door-4w7",
+   "text": "Door _4w7: two short wall pieces leave its true width open. The game keeps no room behind it, so the chamber is floor with walls and no room outline.",
    "for": [
     "decorator",
     "reviewer"
@@ -116,8 +133,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "dark-patches",
-   "text": "Dark low ground flagged as water (near -20 to -21.5) stays floor, as the game map shows plain ground at each.",
    "applies_to": {
     "box": [
      1150,
@@ -126,6 +141,8 @@
      1182
     ]
    },
+   "id": "dark-patches",
+   "text": "Dark low ground flagged as water (near -20 to -21.5) stays floor, as the game map shows plain ground at each.",
    "for": [
     "decorator",
     "reviewer"
@@ -135,8 +152,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "small-rocks",
-   "text": "Small rocks and lips at the cave walls, such as at (1335, 997), (1232, 1117) and (940, 868), are left out as too small; the wall runs past them.",
    "applies_to": {
     "box": [
      930,
@@ -145,6 +160,8 @@
      1124
     ]
    },
+   "id": "small-rocks",
+   "text": "Small rocks and lips at the cave walls, such as at (1335, 997), (1232, 1117) and (940, 868), are left out as too small; the wall runs past them.",
    "for": [
     "reviewer"
    ],
@@ -153,8 +170,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-passage",
-   "text": "The way to map 176/1 is open at x 1632 and runs on 44 px. A rock door, _4w3, fills its whole width there.",
    "applies_to": {
     "box": [
      1600,
@@ -163,6 +178,8 @@
      930
     ]
    },
+   "id": "east-passage",
+   "text": "The way to map 176/1 is open at x 1632 and runs on 44 px. A rock door, _4w3, fills its whole width there.",
    "for": [
     "decorator",
     "reviewer"
@@ -172,8 +189,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "boulders",
-   "text": "A boulder stands at the wall here and another, alike, in the box 1147, 758 to 1172, 792. Each has a line along its steep foot. The line ends open on purpose at the gentle side (north here, south at the other), where the walkable floor goes on up.",
    "applies_to": {
     "box": [
      1322,
@@ -182,6 +197,8 @@
      1160
     ]
    },
+   "id": "boulders",
+   "text": "A boulder stands at the wall here and another, alike, in the box 1147, 758 to 1172, 792. Each has a line along its steep foot. The line ends open on purpose at the gentle side (north here, south at the other), where the walkable floor goes on up.",
    "for": [
     "decorator",
     "reviewer"
@@ -220,6 +237,21 @@
    },
    "outputs": {
     "drawing.svg": "b7f1c005c4a3bb77fbb02a8fc1480ac27b5e0096"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+    "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+    "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+    "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+    "walkable.geojson": "eb4ffb436874c66faee18810d5ab4cec5cd77243"
+   },
+   "outputs": {
+    "drawing.svg": "77ee4f4f8bdc46224a39cd5d4c7451657fdf4ce8"
    }
   }
  ]

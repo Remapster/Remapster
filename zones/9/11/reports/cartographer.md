@@ -2,23 +2,22 @@
 
 ## Remarks answered
 
-- north-rooms-only: still followed. The map holds the two north rooms and their three corridors, each up to its warp: south at (992, 928), east at (1136, 864) and (1136, 928). Nothing is drawn past a warp.
+- corridors-fade-behind-portals: done. Behind each of the three portals lies a piece of floor in `context`, as wide as the corridor and 48 px long, with data-covered="no": south x 979 to 1005, y 928 to 976 (floor-5); east x 1136 to 1184, y 851 to 877 (floor-6) and y 915 to 941 (floor-7). The corridors and their six side walls already reached the portals and are unchanged. In the preview all three fade out with solid sides and no seam.
+- north-rooms-only: still followed, but for the ends above. The map holds the two north rooms and their three corridors. The hall, wings, south rooms and glacier passage stay out.
 
-## Checked against the style guide of today
+## Changed
 
-- Walls: all laid stone, so built and straight, 3 px. The shapes needed no change. The styles inside drawing.svg were old and now have the values of tokens.css.
-- Floors: laid floor at one height. No ledge is needed.
-- Holes and pits: the data shows none on this part of the map, so there is no mark.
-- Rooms: people walk through both north rooms to get on, so they stay floor with walls (R-01, R-02). The three narrow doorways keep their true width (R-06).
-- Exits: open at all three warps. The short, faint way past a passage (E-02, E-03) is not drawn, see below.
-- Labels are the decorator's.
+- Only the three new pieces of floor. All else is as in the last run.
 
 ## Left out on purpose
 
+- The far end of the north-east loop, which joins the two east corridors behind their portals: nobody gets there.
 - Pilasters along the corridors, as small bumps (W-07).
-- The far end of the north-east loop, east of x 1136.
+
+## For the decorator
+
+- The coloured waves across the three corridors, at the portals.
 
 ## Unsure
 
-- The faint way past the three warps. The style guide asks for at least 32 px. Remark north-rooms-only says "up to the warps" and "Everything past it goes", and feedback ranks before the style guide, so I left it out. The remark is older than the rule and may mean only the hall and wings it names. If so, three pieces of floor in `context` add it; the surveyor measured their sides.
-- The remark does not name the far end of the loop. Leaving it out is a reading of "up to the warps".
+- The south piece ends at y 976, as the remark says. In the texture the corridor starts to bend into the round hall at about y 960. The fade is almost gone by there, so it does not show in the preview.

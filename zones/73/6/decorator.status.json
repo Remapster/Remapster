@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "92c224a723508c708abba72521362da7a2746eaf",
+    "drawing.svg": "572d4b5b9e798c9c14881fb6f7f48cbc2fa2becc",
+    "edges.geojson": "29566e3b912924d28f7d09837930f96894fc654b",
+    "features.geojson": "7fb230168eeab58b6a600cd7600254ad5b4c0eb6",
+    "frame.json": "a56a6667f00b8f5d023c9d496171000650692877",
+    "trim.json": "594ee5c5f5f36bbc209aa115dcbdbf9005224426",
+    "walkable.geojson": "377de50564e420c9b56918b28b2614d9232684e5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "The game map prints no name on this map but the title, and the brief lists no exit or passage, so labels.json is empty on purpose.",
    "applies_to": {
     "box": [
      860,
@@ -34,16 +51,16 @@
      1156
     ]
    },
+   "id": "no-names",
+   "text": "The game map prints no name on this map but the title. The brief lists two ways to other maps of the zone, the teleporters from 73/5 and to 73/7; such ways get no label (E-04, N-02), so labels.json is empty on purpose.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "teleporter-platforms",
-   "text": "The two squares with a disc at (1024, 992) and (1024, 1120) are the low teleporter platforms of the data. The game map does not draw them; they are added because people arrive and leave by teleporter. They have no fill, as people walk on them. The blue discs in the texture are not water. The short ramp on the north side of the south platform has no lines across it in the texture, so it stays plain floor.",
    "applies_to": {
     "box": [
      1012,
@@ -52,16 +69,16 @@
      1132
     ]
    },
+   "id": "teleporter-platforms",
+   "text": "The two platforms at (1024, 992) and (1024, 1120) are the stencil teleporter-aht-urhgan, upright, at 20 px in place of its own 24 px, as the remark platform-stencil asks. The game map does not draw them. The blue disc is the top of the platform, not water. The short ramp on the north side of the south platform has no lines across it in the texture, so it stays plain floor.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "columns-left-out",
-   "text": "The eight large columns in the hall and the one in the middle of the west and of the east chamber are left out, as the game map draws none of them.",
    "applies_to": {
     "box": [
      860,
@@ -70,6 +87,8 @@
      1156
     ]
    },
+   "id": "columns-left-out",
+   "text": "The eight large columns in the hall and the one in the middle of the west and of the east chamber are left out, as the game map draws none of them.",
    "for": [
     "reviewer"
    ],
@@ -93,6 +112,24 @@
    },
    "outputs": {
     "decor.svg": "ab5021e3cc791068eec48c876b87539bdfc6d73b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "92c224a723508c708abba72521362da7a2746eaf",
+    "drawing.svg": "572d4b5b9e798c9c14881fb6f7f48cbc2fa2becc",
+    "edges.geojson": "29566e3b912924d28f7d09837930f96894fc654b",
+    "features.geojson": "7fb230168eeab58b6a600cd7600254ad5b4c0eb6",
+    "frame.json": "a56a6667f00b8f5d023c9d496171000650692877",
+    "trim.json": "594ee5c5f5f36bbc209aa115dcbdbf9005224426",
+    "walkable.geojson": "377de50564e420c9b56918b28b2614d9232684e5"
+   },
+   "outputs": {
+    "decor.svg": "d167a6c4b0bd400a8b10bce55d79bda27a41259d",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

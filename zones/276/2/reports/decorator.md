@@ -1,13 +1,14 @@
-# Report, decorator, map 276/2, rounds r0 and r1
+# Report, decorator, map 276/2, round r0
 
-This run is for the ticket on exits without a name (#177, E-04). There were no remarks. All three findings are done.
+This run is for a regeneration ticket. There were no open findings and one remark.
 
-- F001: the west way at I-8 has the name Ra'Kaznar Turris and an arrow west from the end of the drawn way. The name stands below the square of the shaft, because it is wider than the square.
-- F002: the small chamber at J-8 has the name Cirdas Caverns. It is a teleport, so it has no arrow.
-- F003 (r1): the name Cirdas Caverns could be read as that of the chamber in J-7. It now stands farther east, with a leader to the middle of the chamber in J-8.
-- `decor.svg` is unchanged: the thin square of the central shaft (`shaft.outline`) is still the only decor. The map has no water and no stairs.
+- central-shaft-label: done.
+  - `shaft.outline` is gone, so the square has one line, the cartographer's. `decor.svg` is now empty.
+  - Ra'Kaznar Turris has no arrow. Its name is where it was, below the square. A straight, upright leader joins it to a dot at (1205, 1064) on the corridor's floor. The leader is 46 px from (1159, 1064) and clear of the brown, and it crosses only the corridor's south wall.
+  - No sign for the lift is drawn. The handoff `shaft-outline` is gone; `turris-no-arrow` takes its place.
+- Cirdas Caverns is now small and pale, type `door`. No remark asked for this: N-02 does since 2026-12-30, for a teleport to another zone. Its place and leader are as before.
+- The ticket's reason, the solid sides of the way past an exit (E-02), needs nothing from the decorator. This map no longer has a way on past an exit.
 
 Unsure:
-- E-04 names doors, gates and boats, not teleports. I named Cirdas Caverns because the ticket asks for every exit in the zone's list. If teleports are to stay without a name, take out `exit.cirdas-caverns`.
-- The brief also lists the west way as a passage to map 276/0. The 3D view shows a large closed gate there, and the ticket names it as the way to Ra'Kaznar Turris, so I followed the ticket.
-- From the last run: the dark red diamonds in the six small end chambers are plain floor here. Neither the game map nor the data says what they are.
+- N-02 also makes the zone name at a lift small and pale, beside the word Elevator. Ra'Kaznar Turris keeps the exit lettering, because the remark says that the name stays and that no sign comes now. If the sign comes later, the lettering may have to change with it.
+- From earlier runs: the dark red diamonds in the six small end chambers are plain floor here. The brief now lists a teleport to 276/1 in each. Teleports inside the zone get no name (N-02).

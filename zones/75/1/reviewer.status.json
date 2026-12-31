@@ -61,6 +61,83 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #811",
+   "new_remarks": [
+    "decorator:platform-stencil"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "df09fde22aa0c2698bc0421df41381c9bf8e4f6b",
+      "drawing.svg": "ec89eb8f2e25689a11256c18537d5d8b43275cb5",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "883ff2053b6fed9616e28e1e960ba81f1144c5e4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-7/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "The free ends of the cross screens are cut off square"
+      }
+     ],
+     "remarks": {
+      "decorator:platform-stencil": "2d01b6d286ca"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:platform-stencil"
+    ],
+    "remarks": {
+     "decorator:platform-stencil": "2d01b6d286ca"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b6b2a867f193823bc48e329bbd126b80aa66aae0",
+      "frame.json": "dfa15eea2e7aae567300384e56d25ef5723c6d98",
+      "walkable.geojson": "02758e374481b99fbdbd78e638d03ab8a08c03b7"
+     },
+     "cartographer": {
+      "edges.geojson": "66dbe428aac42b2a9eeb7d0bd8b7befceecbba14",
+      "features.geojson": "b6b2a867f193823bc48e329bbd126b80aa66aae0",
+      "frame.json": "dfa15eea2e7aae567300384e56d25ef5723c6d98",
+      "trim.json": "6582f8633e1633baab00dd9e5ce4c749f3d39dad",
+      "walkable.geojson": "02758e374481b99fbdbd78e638d03ab8a08c03b7"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c1a0940e2c87bcda33f8bdbbc851e993fe6b12cc",
+      "drawing.svg": "ec89eb8f2e25689a11256c18537d5d8b43275cb5",
+      "edges.geojson": "66dbe428aac42b2a9eeb7d0bd8b7befceecbba14",
+      "features.geojson": "b6b2a867f193823bc48e329bbd126b80aa66aae0",
+      "frame.json": "dfa15eea2e7aae567300384e56d25ef5723c6d98",
+      "trim.json": "6582f8633e1633baab00dd9e5ce4c749f3d39dad",
+      "walkable.geojson": "02758e374481b99fbdbd78e638d03ab8a08c03b7"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -78,6 +155,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #811; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

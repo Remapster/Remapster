@@ -197,6 +197,110 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #866",
+   "new_remarks": [
+    "cartographer:garden-pond-outline",
+    "cartographer:garden-bank-ledge",
+    "decorator:arrow-to-map-1"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "6ca6487dd87d4bd10e0322c34a4d56a975b5d746",
+      "drawing.svg": "6aef9728dd0090f0a87e06ac73c21a631a666846",
+      "labels.json": "c03335aaa5f79810679c4a35b13d8c2f6c376bcb",
+      "map.svg": "63cb6a219cc874fd2c2d732bde39e4a23beb43af"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "E-10/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "A pale strip along the inner cave walls"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "I-7/c3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A faint dark patch on the flat floor of the long hall"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "K-8/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "Den of Rancor stands twice for two exits 93 px apart"
+      }
+     ],
+     "remarks": {
+      "cartographer:garden-bank-ledge": "c2642a0a45b6",
+      "cartographer:garden-pond-outline": "550f3042c940",
+      "decorator:arrow-to-map-1": "35a7bd1c883a"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:garden-pond-outline",
+     "cartographer:garden-bank-ledge",
+     "decorator:arrow-to-map-1"
+    ],
+    "remarks": {
+     "cartographer:garden-pond-outline": "550f3042c940",
+     "cartographer:garden-bank-ledge": "c2642a0a45b6",
+     "decorator:arrow-to-map-1": "35a7bd1c883a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+      "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+      "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "4ee20456144b2d164b7d205750c8f9ed3e01c3c7",
+      "edges.geojson": "f310ba1929268c8dcc4025d4bdb4dba8252ab0ec",
+      "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+      "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+      "trim.json": "dace92d4ec4822dd845bdb56d6ee2d478844c39f",
+      "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+     },
+     "decorator": {
+      "decorator.feedback.json": "47c0b41e24e920e835bfbb89e7672f10cf7fd08f",
+      "drawing.svg": "6aef9728dd0090f0a87e06ac73c21a631a666846",
+      "edges.geojson": "f310ba1929268c8dcc4025d4bdb4dba8252ab0ec",
+      "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+      "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+      "trim.json": "dace92d4ec4822dd845bdb56d6ee2d478844c39f",
+      "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -229,6 +333,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #866; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

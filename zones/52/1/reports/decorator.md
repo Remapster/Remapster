@@ -1,22 +1,27 @@
 # Decorator, map 52/1 Bhaflau Thickets, r1
 
-## Findings
-- F002, fixed: the east watchtower stands north of its room; the room and its west opening show. Its south door is gone.
-- F003, fixed: thicket-12 moved south of the arrow to Halvung; its trees show.
-- The two new rock steps in the big field touch nothing of the decor.
+## This round
+- The way to the east watchtower is now open floor with plain walls (F004). Nothing of the decor lies on it, and no bush stands on it in the preview. decor.svg and labels.json are as in r0.
+- compose spreads the bushes anew when the drawing changes, so some stand a little elsewhere than in r0. Every thicket still shows at least one.
 
-## Drawn
-- Water: the sea (Cyan Deep and Sicklemoon Straits are one shape), the sea in the south-east, the pond in the pit.
-- Landmarks: Ahmibi Watchtower, the unnamed watchtower in the east, Ulhaba Signal Tower. Outlines on paper, as the game map fills none with gold.
-- Thickets: one small wood per clump of the game map, with leafy trees, as the 3D data shows them.
-- No stairs: the texture map shows none on the ways.
-- Names: all of the game map (Cyan Deep, Sicklemoon Straits, Cape Mazklah, Ahmibi Watchtower, Ulhaba Signal Tower) and six exit labels.
+## Remarks
+- alzadaal-name-at-cave-mouth: done. The name stands on the sea in two lines, with a straight leader to a dot in the cave's mouth at (816,768). The arrow is gone.
+- whitegate-exit: done. New exit label "Aht Urhgan / Whitegate" with a link to zone 50, with place and leader as asked, and no arrow.
+- ulhaba-signal-tower: done, stencil tower-aht-urhgan, its foot at (1144,901). The leader's dot moved up 6 px, off a line of the new tower. The name stays.
+- bushes-not-trees: done, all 44 thickets are filled with bushes. thicket-37 stayed empty at its old place, so it moved 34 px east and 14 px south, nearer to the clump of the game map there.
+- watchtowers: done, watchtower-aht-urhgan at (782,1164) and watchtower-whitegate at (1264,1119). The name Ahmibi Watchtower stays.
+
+## The ticket
+- The banner of Aht Urhgan (N-16) stands south of Al Zahbi, in I-11 to K-13, at 80 % of its size: the free place nearest to the exits that `svgq.py banner` gives. It names no small label to take out.
+- The water, the pond and the other names are unchanged. The narrower road to Al Zahbi and the new lane at the west cave touch nothing of the decor.
 
 ## Unsure
-- The east watchtower stands about 35 px north of its true place, so that its room shows.
-- The exits to Aydeewa Subterrane have leaders in place of arrows. The west leader crosses the cave's dashes, the pale beach line and the coast, one line more than N-11 allows.
-- Aydeewa Subterrane, Halvung and Alzadaal Undersea Ruins stand on the sea, for want of room on the land. `svgq.py labels` reports that.
-- Ulhaba Signal Tower's name stands on the sea, as on the game map.
+- The bush of thicket-11 stands close above the name Cape Mazklah, about 2 px clear of it.
+- The leader to Aht Urhgan Whitegate crosses the room's outline, the field's wall and the coast, one line more than N-11 allows. The remark gives this course. It passes 15 px beside the name Ulhaba Signal Tower.
+- The dot of Ahmibi Watchtower lies in the tower's arch and touches the arch's thin line. The tower has no larger free spot at that height, and the name was to stay.
+- The dot of Alzadaal Undersea Ruins nearly fills the cave, which is only 8 px wide.
+- The west leader to Aydeewa Subterrane crosses the cave's dashes, the pale beach line and the coast, one line more than N-11 allows.
+- Aydeewa Subterrane, Halvung, Alzadaal Undersea Ruins, Aht Urhgan Whitegate and Ulhaba Signal Tower stand on the sea. `svgq.py labels` reports that.
+- The east watchtower stands north of its true place, so that its room shows.
 - Cape Mazklah is one type smaller (door) to fit on the narrow land.
-- Both named towers are drawn smaller than on the game map, so that they stand at their true places.
 - The pond is as small as the cartographer's outline of it; the game map draws it larger and further south.

@@ -53,23 +53,39 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "9adc842aa10d38673a6905872433719b13e26f9f",
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "ledges",
-   "text": "Lines across the tunnels are banks 2 to 3.5 yalms high, measured in the height map, not stray walls. Full width: (1052,1118), (1378,1055), (928,668), (1053,744); the game map draws the first two. Half width, with a way past beside them: (1111,1178), (1303,1061). People can probably only drop down the full-width ones: high side north-east at (1052,1118), south-east at (1378,1055), north-east at (928,668) and at (1053,744). E-09 may ask for a red arrow there; that they work one way only is judged from the height, not tested in the game.",
+   "text": "Lines across the tunnels are banks 2 to 3.5 yalms high, measured in the height map, not stray walls. Full width: (1052,1118), (1378,1055), (928,668), (1053,744); the game map draws the first two. Half width, with a way past beside them: (1111,1178), (1303,1061). stops.geojson has all four full-width ones as drops people get down but not up: down to the south-west at (1052,1118), (928,668) and (1053,744), down to the north-west at (1378,1055). At (1052,1118) another way leads back round. E-09 asks for a red arrow at each. From a simulated walker, not tried in the game.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "pond",
-   "text": "The east half of the end chamber is left without floor on purpose: in 3D it shows a level waterline on the rock, lily pads and reeds, so it reads as a pond (about 182 yalm2, ground 2 to 3 yalms under the bank). The surveyor calls it a pit. Water belongs between the thin edge ledge-t504f0 and the outer wall. If the reviewer finds it dry, it becomes a pit instead.",
    "applies_to": {
     "box": [
      1050,
@@ -78,17 +94,17 @@
      1326
     ]
    },
+   "id": "pond",
+   "text": "The east half of the end chamber is left without floor on purpose: in 3D it shows a level waterline on the rock, lily pads and reeds, so it reads as a pond (about 182 yalm2, ground 2 to 3 yalms under the bank). The surveyor calls it a pit. Water belongs between the thin edge ledge-t504f0 and the outer wall. If the reviewer finds it dry, it becomes a pit instead. stops.geojson has an unseen wall along that edge, (1053,1296) to (1063,1322), which stops people both ways: nobody gets into the east half.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "shrine-drawn",
-   "text": "Laid floor: a stairway climbs west from x 914 to a narrow platform in front of a solid round tower. The chamber's wall ends on the tower's front, so the chamber is about 10 px shorter in the west than on the game map. The platform is drawn some 3 px wider than it is, so that it stays open between its lines. Stairs run from about x 884 to 918, y 1274 to 1286; the tower stands west of x 874 and may be a landmark.",
    "applies_to": {
     "box": [
      860,
@@ -97,6 +113,8 @@
      1304
     ]
    },
+   "id": "shrine-drawn",
+   "text": "Laid floor: a stairway climbs west from x 914 to a narrow platform in front of a solid round tower. The chamber's wall ends on the tower's front, so the chamber is about 10 px shorter in the west than on the game map. The platform is drawn some 3 px wider than it is, so that it stays open between its lines. Stairs run from about x 884 to 918, y 1274 to 1286; the tower stands west of x 874 and may be a landmark.",
    "for": [
     "decorator",
     "reviewer"
@@ -106,8 +124,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "columns-drawn",
-   "text": "The five closed outlines in the great chamber are thick stone columns, about 5 yalms across, not holes. The game map has none of them. The thinner ones (at the foot of the stairway, in the north-east round hall) are left out as too small.",
    "applies_to": {
     "box": [
      944,
@@ -116,6 +132,8 @@
      1354
     ]
    },
+   "id": "columns-drawn",
+   "text": "The five closed outlines in the great chamber are thick stone columns, about 5 yalms across, not holes. The game map has none of them. The thinner ones (at the foot of the stairway, in the north-east round hall) are left out as too small.",
    "for": [
     "decorator",
     "reviewer"
@@ -125,8 +143,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "chamber-hollows",
-   "text": "Not drawn in the great chamber: the dark shallow hollows with a few lily pads, and the fallen trunks and roots, which svgq reports as tall drops.",
    "applies_to": {
     "box": [
      880,
@@ -135,6 +151,8 @@
      1380
     ]
    },
+   "id": "chamber-hollows",
+   "text": "Not drawn in the great chamber: the dark shallow hollows with a few lily pads, and the fallen trunks and roots, which svgq reports as tall drops.",
    "for": [
     "decorator",
     "reviewer"
@@ -144,19 +162,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "bent-exits",
-   "text": "Two ways past an exit bend east; the game's data has nothing past either cut, so the bends are chosen. At (928,768) the lower tunnel lies 24 px north of the cut; the bend points where the game map's arrow points. At (928,960) the round chamber lies 30 px north (F001); the way runs east between chamber and tunnel, open end at about (973,949). The game map's arrow for this exit points west.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "hall-corner",
-   "text": "The way past the passage at (1055,736) is approximate: on 68/5 the floor there is a strip along the edge of a large hall.",
    "applies_to": {
     "box": [
      1040,
@@ -165,6 +170,8 @@
      750
     ]
    },
+   "id": "hall-corner",
+   "text": "The way past the passage at (1055,736) is approximate: on 68/5 the floor there is a strip along the edge of a large hall.",
    "for": [
     "reviewer"
    ],
@@ -176,20 +183,71 @@
    "id": "banks",
    "applies_to": {
     "box": [
-     900,
-     1230,
-     950,
-     1340
+     895,
+     1222,
+     956,
+     1344
     ]
    },
-   "text": "Two raised banks beside the shrine have a ledge along their foot (ledge-5, ledge-6), about 2 yalms high. One end of each stays open on purpose: there the ground rises gently and people can walk up, at (936,1227) onto the north bank and at (906,1302) onto the south bank. So these are no one-way drops and need no red arrow. A second, inner step on each bank, also about 2 yalms, has no line, to keep the chamber simple.",
+   "text": "Remark bank-upper-step: the two raised banks beside the shrine now have two ledges each, the lower one along the foot (ledge-5, ledge-6, unchanged) and the upper step inside it (ledge-7, ledge-8), each about 2 yalms high. One end of each line stays open on purpose, where the slope turns gentle: lower at (941,1232) and (913,1297), upper at (913,1249) and (929,1327). People can walk up there, so these are no one-way drops and need no red arrow. lint reports the open ends as loose.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-roads",
+   "text": "Remark exit-roads-shorter: the ways past the four exits run straight on and end open where the game map ends them. The bends behind, though the data has floor there, are left out on purpose. This replaces the bends that finding F001 asked for. Open ends, for the exit arrows: G-6 (z1wc) at (922,799), going east; H-8 into G-8 (z1wi) at (942,991), going west; I-8 into J-8 (z1wg) at (1238,993), going east; E-7 into E-6 (z1wo, Halvung) at (673,806), going north. Arrows and names placed for the old ends no longer fit.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-roads-context",
+   "text": "The context floor of three of these roads starts 9 to 15 px before the exit (floor-3 at y 841, floor-5 at x 977, floor-6 at x 1204). With 20 to 26 px of context, compose drew no sides past the exit; with about 33 px it does. The open ends are where the remark puts them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-banks",
+   "text": "No line on purpose: the low grassy banks at the wall of three chambers, (870,985), (1062,1050) and (1370,987), which reachable.geojson has as out of reach. They are about 2 yalms high in all. Where they fall in one step they are at most about 10 px wide; where they are wider, the fall is split in two steps of about 1 yalm or less (W-05). The game map draws none of them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pale-patch",
+   "applies_to": {
+    "box": [
+     944,
+     864,
+     984,
+     900
+    ]
+   },
+   "text": "The preview shades a pale, blocky patch in the north round chamber, as if the floor were higher there. The drawing has one plain floor. The height map has no value at the six points I measured in the chamber, (940,900) to (980,910), in any trim; that may be the cause, but I have not proved it. It was there before this round's changes.",
+   "for": [
+    "surveyor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -236,6 +294,22 @@
    },
    "outputs": {
     "drawing.svg": "6ffe34bcf4b9191cbf221210ffbac3d3d86c6228"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "9adc842aa10d38673a6905872433719b13e26f9f",
+    "edges.geojson": "0746e4ebb72c1ee098f22bd25e6b345db86b22a9",
+    "features.geojson": "d9f66ce6de0d6bb76e4819c4834b75416f8e1ea2",
+    "frame.json": "881f4df3361fb4a21908913d5e359f9af98f90af",
+    "trim.json": "b7fe7126f30b5e1f941849b5b04c65ae9b5f7599",
+    "walkable.geojson": "87ca3d34f52a8a78c75e79aff9603197248d3c44"
+   },
+   "outputs": {
+    "drawing.svg": "c695a35c9cd1399a9ab8cbef1b2c324bb3dd11bb"
    }
   }
  ]

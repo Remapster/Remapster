@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "944687f3d6eebffd52cfc1da0b048a0edd13d7a9",
+    "drawing.svg": "e02a08621d4599f4dded8e851748d258b4b1ef85",
+    "edges.geojson": "3bdbadbf0a41e2eb1e4763a6c904dcfc0ef2c1c9",
+    "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+    "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+    "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b",
+    "walkable.geojson": "5b41dc4c87f7dd18c82626093fb44252ca28c530"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "trees-on-trunks",
-   "text": "Six conifer stencils stand on the six trunks of the floorplan, base on the trunk. The trees are real, very large evergreens in the yards; the game map does not draw them. All are 10 % smaller than the stencil, the least L-07 allows, to keep clear of the bridges. Those at 918,895; 1153,897; 1139,963 and 955,1217 still pass over a piece of ledge behind them. If that hides too much, take out these four stencils and leave the trunks.",
    "applies_to": {
     "box": [
      903,
@@ -34,6 +51,8 @@
      1222
     ]
    },
+   "id": "trees-on-trunks",
+   "text": "Six conifer stencils stand on the six trunks of the floorplan, base on the trunk. The trees are real, very large evergreens in the yards; the game map does not draw them. All are 10 % smaller than the stencil, the least L-07 allows, to keep clear of the bridges. Those at 918,895; 1153,897; 1139,963 and 955,1217 still pass over a piece of ledge behind them. If that hides too much, take out these four stencils and leave the trunks.",
    "for": [
     "reviewer"
    ],
@@ -42,26 +61,24 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hut-not-drawn",
-   "text": "A large Mamool Ja hut on stilts stands against the south cliff of the north yard, with a small open stall below it. Neither is drawn, since the game map shows neither and the floor runs on under them.",
+   "id": "hut-drawn",
    "applies_to": {
     "box": [
-     1014,
-     1037,
-     1105,
-     1096
+     1017,
+     1055,
+     1101,
+     1092
     ]
    },
+   "text": "The hut is drawn for remark hut-on-deck-h8: long front, round tower with its chimney, and the wooden deck at its east end. The remark wants it as on 66/3 and 66/7, but those drawings are not in this sandbox, so the shape comes from this map's texture and 3D view only and was NOT compared with them. Please compare; if they differ, send me the shapes of the hut from one of them. The hut lies over the cliff wall wall-4 on purpose (decor-check names it): it stands on stilts in front of the cliff and hides that piece. The terrace way runs on under the deck, so the deck has no fill; its two short sides are no walls. The small stall below the hut is still not drawn: no remark asks for it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "north-pool-water",
-   "text": "The pool is drawn as a pond. The brief says the game map shows plain ground here, but it has a shore line and a greenish tone there, and the texture and 3D view show dark water. Its edge is the floorplan's shore line and wall, so it has no second edge.",
    "applies_to": {
     "box": [
      1115,
@@ -70,6 +87,8 @@
      687
     ]
    },
+   "id": "north-pool-water",
+   "text": "The pool is drawn as a pond. The brief says the game map shows plain ground here, but it has a shore line and a greenish tone there, and the texture and 3D view show dark water. Its edge is the floorplan's shore line and wall, so it has no second edge.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game map prints only its title, the brief lists no exits, and passages to other maps have no name (E-04).",
    "applies_to": {
     "box": [
      712,
@@ -88,6 +105,8 @@
      1386
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only its title, the brief lists no exits, and passages to other maps have no name (E-04).",
    "for": [
     "reviewer"
    ],
@@ -96,8 +115,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-one-way-arrows",
-   "text": "The terrace ledges of both yards have no red arrows: people can drop off nearly anywhere along them, and ramps lead back up, so no single spot is a one-way path. The mound has none either, as nobody can get onto it.",
    "applies_to": {
     "box": [
      844,
@@ -106,6 +123,8 @@
      1266
     ]
    },
+   "id": "no-one-way-arrows",
+   "text": "The terrace ledges of both yards have no red arrows: people can drop off nearly anywhere along them, and ramps lead back up, so no single spot is a one-way path. The mound has none either, as nobody can get onto it.",
    "for": [
     "reviewer"
    ],
@@ -129,6 +148,24 @@
    },
    "outputs": {
     "decor.svg": "2e2ed2ee1e6ee95a27295347b6b002c1715cebaf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "944687f3d6eebffd52cfc1da0b048a0edd13d7a9",
+    "drawing.svg": "e02a08621d4599f4dded8e851748d258b4b1ef85",
+    "edges.geojson": "3bdbadbf0a41e2eb1e4763a6c904dcfc0ef2c1c9",
+    "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+    "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+    "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b",
+    "walkable.geojson": "5b41dc4c87f7dd18c82626093fb44252ca28c530"
+   },
+   "outputs": {
+    "decor.svg": "a2dee5660b7dc557e6f3b9eea43be972311fab2c",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

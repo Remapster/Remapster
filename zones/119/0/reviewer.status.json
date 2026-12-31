@@ -188,6 +188,143 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #921",
+   "new_remarks": [
+    "cartographer:road-rock-bridges-edges",
+    "decorator:road-under-rock-bridges"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "93175f786a9967501ce8139f2e3bf36f1692ff23",
+      "drawing.svg": "09abf65c168f23393faa9df5995c29d0865b0209",
+      "labels.json": "a85516d09eac313212656ca4ba4929bded348b40",
+      "map.svg": "dd49ef1a351496137e270dcfdef91714fa4203fc"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-6/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Faint shadows lie on the high ground beside the ends of the road banks"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "K-6/d3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The name Meriphataud Mountains [S] stands twice beside the Cavernous Maw"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "87dcdfca5f5c",
+      "cartographer:road-banks-whole": "636a218b0a31",
+      "cartographer:road-rock-bridges-edges": "ba935d707fc9",
+      "decorator:crystal-ridges-as-chains": "cda20ff2c1cc",
+      "decorator:road-under-rock-bridges": "d4dd05a8de6f"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "93175f786a9967501ce8139f2e3bf36f1692ff23",
+      "drawing.svg": "09abf65c168f23393faa9df5995c29d0865b0209",
+      "labels.json": "3b4736ee3a59b50c91915d61cc29f2d205b7f6d2",
+      "map.svg": "670358b3a538ecd94179a93dbbcbc1d34a6a2be7"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-6/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Faint shadows lie on the high ground beside the ends of the road banks"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "87dcdfca5f5c",
+      "cartographer:road-banks-whole": "636a218b0a31",
+      "cartographer:road-rock-bridges-edges": "ba935d707fc9",
+      "decorator:crystal-ridges-as-chains": "cda20ff2c1cc",
+      "decorator:road-under-rock-bridges": "d4dd05a8de6f"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:road-banks-whole",
+     "cartographer:crystal-chain-walls",
+     "cartographer:road-rock-bridges-edges",
+     "decorator:crystal-ridges-as-chains",
+     "decorator:road-under-rock-bridges"
+    ],
+    "remarks": {
+     "cartographer:road-banks-whole": "636a218b0a31",
+     "cartographer:crystal-chain-walls": "87dcdfca5f5c",
+     "cartographer:road-rock-bridges-edges": "ba935d707fc9",
+     "decorator:crystal-ridges-as-chains": "cda20ff2c1cc",
+     "decorator:road-under-rock-bridges": "d4dd05a8de6f"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+      "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+      "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "6ec1628d80e125f466b7b2525318fcad95808b78",
+      "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+      "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+      "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+      "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+      "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+     },
+     "decorator": {
+      "decorator.feedback.json": "2571ebb38016bc30297c08aaa4b94e6bac245e07",
+      "drawing.svg": "09abf65c168f23393faa9df5995c29d0865b0209",
+      "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+      "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+      "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+      "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+      "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -225,6 +362,26 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #921; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

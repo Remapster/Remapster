@@ -1,13 +1,11 @@
 # Crawlers' Nest, map 197/16, round r0
 
-- **Findings and remarks:** none for this round.
-- **Water, landmarks, woods:** none. The game map shows none, and there is no water in the data.
-- **Stairs:** none. The tunnels climb without lines across them in the texture, so they are ramps.
-- **One-way drops:** a red arrow at each of the three lips, from the tunnel into the northern, western and southern round chamber (E-09).
-- **Labels:** the game map has one name, Rolanberry Fields. It stands on two lines as there, a little lower, clear of the grid line. Its arrow starts just past the end of the way.
+- **Findings:** none open.
+- **Remark tunnel-step-arrows:** done. A small red arrow crosses the step in the tunnel at each of the three places: G-6 (size 0.35, north-east), G-9 (0.45, south-east) and H-9 (0.45, south-east). 2.1 to 2.5 px of floor stay free to the nearest wall line, and no arrow touches a wall.
+- **The three older red arrows**, at the lips of the northern, western and southern round chamber: made smaller (0.6 of the stencil's size) and turned. The floorplan now has the boulders in these chambers, and the arrows at full size lay on them.
+- **Water, landmarks, woods, stairs:** none, as before. The game map shows none, and the tunnels are ramps.
+- **Labels:** unchanged. The game map's one name, Rolanberry Fields, stands clear.
 
 ## Unsure
 
-- The red arrows are large for these small chambers. They are the stencil's own size and mirrored to follow the tunnels. The heads come within about 6 px of a wall.
-- The hole in the west chamber has no arrow, as nobody knows whether people get up there.
-- The hanging column in the west chamber and the mounds in the south chamber are left out, as on the game map.
+- The western lip's arrow runs between two boulders, with about 2.7 px free.

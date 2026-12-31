@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Use: the banner of Jeuno (N-16); svgq.py banner places it -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster"
+     width="440" height="386" viewBox="0 0 440 386">
+  <style id="rm-tokens">
+/* Generated from assets/style/tokens.json by tools/style/build.py. Change the tokens, not this block. */
+/* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-jump{fill:none;stroke:#9c2f2a;stroke-width:6;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:12.6 6.9}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+/* The same strokes in map units (512 viewBox), for generated map geometry: rm-m-NAME */
+.rm-m-wall{fill:none;stroke:#432206;stroke-width:0.75;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-wall_built{fill:none;stroke:#432206;stroke-width:0.75;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-m-step{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-stair{fill:none;stroke:#432206;stroke-width:0.375;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-m-building{fill:none;stroke:#432206;stroke-width:0.625;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-m-room{fill:none;stroke:#432206;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-m-water_edge{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-m-decoration{fill:none;stroke:#7e522e;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-detail{fill:none;stroke:#7e522e;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-slope{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-m-wood{fill:none;stroke:#7e522e;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-m-jump{fill:none;stroke:#9c2f2a;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:3.15 1.725}
+.rm-m-room_below{fill:none;stroke:#432206;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:1.25 0.75}
+.rm-m-grid{fill:none;stroke:#d9d0bb;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-m-ruler{fill:none;stroke:#b0888a;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-m-leader{fill:none;stroke:#6e4523;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-m-trail{fill:none;stroke:#7e522e;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:1.25 0.75}
+.rm-m-ripple{fill:none;stroke:#5f6a4c;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round}
+.rm-m-highlight{fill:none;stroke:#edd08e;stroke-width:0.25;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+/* Fills: rm-f-NAME. Stroke colour only: rm-c-NAME (combine with an rm-s class). */
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-floor_edge{fill:#e3bd73}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-edge_glow{fill:#926332;fill-opacity:0.8}
+.rm-f-pit{fill:#926332;fill-opacity:0.8}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_city{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-mountain_wash{fill:#856438;fill-opacity:0.5}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-margin{fill:#541f07}
+.rm-f-ruler{fill:#b4a38f}
+.rm-f-ruler_line{fill:#b0888a}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-wave_red{fill:#c2604c}
+.rm-f-wave_green{fill:#86c06c}
+.rm-f-wave_blue{fill:#4672bc}
+.rm-f-wave_purple{fill:#9a6fa8}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-floor_edge{stroke:#e3bd73}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-edge_glow{stroke:#926332}
+.rm-c-pit{stroke:#926332}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_city{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-mountain_wash{stroke:#856438}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-margin{stroke:#541f07}
+.rm-c-ruler{stroke:#b4a38f}
+.rm-c-ruler_line{stroke:#b0888a}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-wave_red{stroke:#c2604c}
+.rm-c-wave_green{stroke:#86c06c}
+.rm-c-wave_blue{stroke:#4672bc}
+.rm-c-wave_purple{stroke:#9a6fa8}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+/* Labels in px at 2048: rm-t-NAME */
+.rm-t-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:38px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
+.rm-t-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:82px;fill:#6e4523;font-weight:500;font-style:normal;text-transform:uppercase}
+.rm-t-nation_of{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:52px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-t-exit{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-t-exit_city{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:48px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-t-area{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:36px;fill:#6e4523;fill-opacity:0.75;font-weight:500;font-style:italic}
+.rm-t-building{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:34px;fill:#6e4523;fill-opacity:0.85;font-weight:600;font-style:normal}
+.rm-t-region{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:32px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
+.rm-t-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:26px;fill:#6e4523;fill-opacity:0.5;font-weight:500;font-style:italic}
+.rm-t-water{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:28px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
+.rm-t-sea{font-family:'Uncial Antiqua', serif;font-size:36px;fill:#6e4523;fill-opacity:0.6;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:0.4em}
+.rm-t-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#541f07;font-weight:500;font-style:normal}
+/* The same labels in map units (512 viewBox), for generated maps: rm-mt-NAME */
+.rm-mt-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:9.5px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
+.rm-mt-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:20.5px;fill:#6e4523;font-weight:500;font-style:normal;text-transform:uppercase}
+.rm-mt-nation_of{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:13px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-mt-exit{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:10.5px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-mt-exit_city{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:12px;fill:#6e4523;font-weight:600;font-style:normal}
+.rm-mt-area{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:9px;fill:#6e4523;fill-opacity:0.75;font-weight:500;font-style:italic}
+.rm-mt-building{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:8.5px;fill:#6e4523;fill-opacity:0.85;font-weight:600;font-style:normal}
+.rm-mt-region{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:8px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
+.rm-mt-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:6.5px;fill:#6e4523;fill-opacity:0.5;font-weight:500;font-style:italic}
+.rm-mt-water{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:7px;fill:#6e4523;fill-opacity:0.6;font-weight:500;font-style:italic}
+.rm-mt-sea{font-family:'Uncial Antiqua', serif;font-size:9px;fill:#6e4523;fill-opacity:0.6;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:0.4em}
+.rm-mt-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:10.5px;fill:#541f07;font-weight:500;font-style:normal}
+/* Layers */
+#shading{mix-blend-mode:multiply}
+#grid{mix-blend-mode:multiply}
+  </style>
+  <symbol id="rm-banner-jeuno" viewBox="0 0 440 386" rm:anchor="220 193" style="overflow:visible">
+    <title>The Grand Duchy of Jeuno: a sun in a triangle of three bridges.</title>
+    <text class="rm-t-nation_of" x="220" y="36" text-anchor="middle">The Grand Duchy of</text>
+    <text class="rm-t-nation" transform="matrix(1.17 0 0 1 220 122)" text-anchor="middle">JEUNO</text>
+    <g transform="translate(220 278.5)">
+      <path class="rm-f-ink_deco" d="M-107.5 -107.5L-107.5 107.5L107.5 107.5L107.5 -107.5L-107.5 -107.5zM105.5 105.5L-105.5 105.5L-105.5 -105.5L105.5 -105.5L105.5 105.5z"/>
+      <path class="rm-f-compass_light" d="M105.5 -105.5L105.5 105.5L-105.5 105.5L-105.5 -105.5L105.5 -105.5z"/>
+      <path class="rm-f-ink_deco" d="M100.5 -100.5L100.5 100.5L-100.5 100.5L-100.5 -100.5L100.5 -100.5z"/>
+      <path class="rm-f-floor_built" d="M98.5 -98.5L98.5 98.5L-98.5 98.5L-98.5 -98.5L98.5 -98.5z"/>
+      <path class="rm-f-compass" d="M-81 59L-74 66L-81 72L-57 80L-57 67L-81 59zM57 80L81 72L74 66L81 59L57 67L57 80z"/>
+      <path class="rm-f-compass_light" d="M-66 62C-60.4 63.3 -54.8 64.9 -49.1 66C-44.6 66.9 -40.1 67.7 -35.5 68.4C-29.9 69.2 -24.3 69.8 -18.6 70.3C-13 70.7 -7.3 71 -1.7 71C4 71 9.6 70.9 15.2 70.5C20.9 70.2 26.5 69.6 32.2 68.9C37.8 68.1 43.5 67.2 49.1 66C54.8 64.9 60.4 63.3 66 62L66 75C59.2 76.6 52.5 78.4 45.7 79.7C42.3 80.3 38.9 80.9 35.5 81.4C31 82.1 26.5 82.6 22 83C17.5 83.4 13 83.7 8.5 83.9C5.1 84 1.7 84 -1.7 84C-5.1 84 -8.5 83.9 -11.8 83.7C-16.4 83.5 -20.9 83.1 -25.4 82.7C-32.2 82 -39 81 -45.7 79.7C-52.5 78.4 -59.2 76.6 -66 75L-66 62z"/>
+      <path class="rm-f-floor_built" d="M-92.2 -74.4L0 80.7L92.2 -74.4L-92.2 -74.4zM-36.3 -56.6L36.3 -56.6L48.6 -35.9L12.6 24.8L-12.6 24.8L-48.6 -35.9L-36.3 -56.6z"/>
+      <path class="rm-f-compass_light" d="M-88 -72L0 76L88 -72L29.9 -72C-9.4 -72 -48.7 -72 -88 -72zM-37.6 -59L37.6 -59L51.4 -35.9L13.9 27.2L-13.9 27.2L-51.4 -35.9L-37.6 -59z"/>
+      <path class="rm-f-label" d="M0 76L-29 27.2L-26 27.2L-29.1 22L-22.4 18.1L-16.9 27.2L-13.9 27.2C-18.7 19.1 -23.4 11.1 -28.2 3.1C-35.9 -9.9 -43.7 -22.9 -51.4 -35.9L-52.9 -33.3L-47.8 -24.7L-54.5 -20.7L-57.4 -25.7L-59 -23.2L-88 -72L-24.3 35.1C-16.2 48.7 -8.1 62.4 0 76zM-39.7 -11.1L-46.4 -7.1L-53.3 -18.8L-46.6 -22.8L-39.7 -11.1zM-31.6 2.5L-38.3 6.5L-45.3 -5.2L-38.5 -9.2L-31.6 2.5zM-23.5 16.2L-30.2 20.1L-37.2 8.4L-30.5 4.4L-23.5 16.2zM29 27.2C30.2 25.3 31.3 23.4 32.4 21.5C50.9 -9.7 69.5 -40.8 88 -72L59 -23.2L57.4 -25.7L54.5 -20.7L47.8 -24.7L52.9 -33.3L51.4 -35.9L13.9 27.2L16.9 27.2L22.4 18.1L29.1 22L26 27.2L29 27.2zM37.2 8.4L30.2 20.1L23.5 16.2L30.5 4.4L37.2 8.4zM45.3 -5.2L38.3 6.5L31.6 2.5L38.5 -9.2L45.3 -5.2zM53.3 -18.8L46.4 -7.1L39.7 -11.1L46.6 -22.8L53.3 -18.8zM29.9 -72L-29.9 -72L-31.5 -69.4L-25.4 -69.4L-25.4 -61.6L-36.1 -61.6L-37.6 -59L37.6 -59L36.1 -61.6L25.4 -61.6L25.4 -69.4L31.5 -69.4L29.9 -72zM9.2 -69.4L23.2 -69.4L23.2 -61.6L9.2 -61.6L9.2 -69.4zM-7 -69.4L7 -69.4L7 -61.6L-7 -61.6L-7 -69.4zM-23.2 -61.6L-23.2 -69.4L-9.2 -69.4L-9.2 -61.6L-23.2 -61.6z"/>
+      <path class="rm-f-label" d="M-59 -23.2L-29.9 -72L-88 -72L-59 -23.2zM88 -72L29.9 -72L59 -23.2L88 -72zM29 27.2L-29 27.2L0 76L29 27.2z"/>
+      <path class="rm-f-compass_light" d="M-59 -32.2L-38 -67.4L-79.9 -67.4L-59 -32.2zM79.9 -67.4L38 -67.4L59 -32.2L79.9 -67.4zM21 31.8L-21 31.8L0 67L21 31.8z"/>
+      <path class="rm-f-label" d="M-59 -41.6L-46.4 -62.6L-71.5 -62.6L-59 -41.6zM71.5 -62.6L46.4 -62.6L59 -41.6L71.5 -62.6zM12.5 36.6L-12.5 36.6L0 57.6L12.5 36.6z"/>
+      <path class="rm-f-floor_built" d="M8.3 -26.4L1.8 -88.8L-1.8 -88.8L-8.3 -26.4L8.3 -26.4z"/>
+      <path class="rm-f-label" d="M-7.4 -43.2L-9.1 -42.1L-23.3 -52.3L-13.1 -38.1L-14.2 -36.4L-23.1 -38.6L-15.3 -33.8L-15.7 -32L-36 -29L-15.7 -26L-15.3 -24.2L-23.1 -19.4L-14.2 -21.6L-13.1 -19.9L-23.3 -5.7L-9.1 -15.9L-7.4 -14.8L-9.6 -5.9L-4.8 -13.7L-3.7 -13.5L0 21L3.7 -13.5L4.8 -13.7L9.6 -5.9L7.4 -14.8L9.1 -15.9L23.3 -5.7L13.1 -19.9L14.2 -21.6L23.1 -19.4L15.3 -24.2L15.7 -26L36 -29L15.7 -32L15.3 -33.8L23.1 -38.6L14.2 -36.4L13.1 -38.1L23.3 -52.3L9.1 -42.1L7.4 -43.2L9.6 -52.1L4.8 -44.3L3.8 -44.5L0 -81L-3.8 -44.5L-4.8 -44.3L-9.6 -52.1L-7.4 -43.2z"/>
+      <path class="rm-f-road" d="M10.5 -29C10.5 -30.4 10.2 -31.8 9.7 -33C9.2 -34.3 8.4 -35.5 7.4 -36.4C6.5 -37.4 5.3 -38.2 4 -38.7C2.8 -39.2 1.4 -39.5 0 -39.5C-1.4 -39.5 -2.8 -39.2 -4 -38.7C-5.3 -38.2 -6.5 -37.4 -7.4 -36.4C-8.4 -35.5 -9.2 -34.3 -9.7 -33C-10.2 -31.8 -10.5 -30.4 -10.5 -29C-10.5 -27.6 -10.2 -26.2 -9.7 -25C-9.2 -23.7 -8.4 -22.5 -7.4 -21.6C-6.5 -20.6 -5.3 -19.8 -4 -19.3C-2.8 -18.8 -1.4 -18.5 0 -18.5C1.4 -18.5 2.8 -18.8 4 -19.3C5.3 -19.8 6.5 -20.6 7.4 -21.6C8.4 -22.5 9.2 -23.7 9.7 -25C10.2 -26.2 10.5 -27.6 10.5 -29z"/>
+    </g>
+  </symbol>
+  <use href="#rm-banner-jeuno" xlink:href="#rm-banner-jeuno" width="440" height="386"/>
+</svg>

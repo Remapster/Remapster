@@ -1,10 +1,16 @@
-# Review r0, second loop, map 72/10
+# Review r0, third loop, map 72/10
 
-F001 is fixed: the red one-way arrow has the stencil's own size and its ink is clear of every line. One new finding, low, for compose: the arrow's light border pales the wall, the ledge and the pillar beside it.
+No findings. Both changed remarks are followed: the red arrow in the hall is gone and the ledge is whole (no-drop-low-hall); the three platforms are the stencil teleporter-aht-urhgan, 20 px, at the middles asked for (platform-stencil). F002 stays fixed.
 
-What I am unsure of:
+## Routes
 
-- **The light border.** E-09 asks for a soft light border and does not say what it does to lines. I judged by L-06, whose halo takes away from no line. An editor may see it otherwise.
-- **The arrow's size.** At its own size it is the strongest thing in this small hall, and its head has only a few px to the pillar and the east wall. I counted L-06 and Z-01 first, as F001 does. I could not compare it with 72/9, which is not in the sandbox.
-- **The two pillars** (wall-t854ff, wall-ta004d) are over the limit of W-08 and stay, though their lines nearly fill them.
-- **The height tones** hardly differ between the three levels; H-01 allows that on a map with little height.
+- Caedarva Mire to the hall, by G-7, H-7, H-8: open through all four doorways; the stairs read as stairs. The reach check calls the exit shut only because its zone line is wider than the true doorway.
+- Hall to the side teleporters, H-8: free floor all round both platforms.
+- Hall to the south teleporter on the round tongue, H-8, H-9: open from the north.
+- Upper hall to the low south part, H-8, H-9: closed by the ledge from wall to wall, as in the game. No way in is known from anywhere else either.
+
+## What I am unsure of
+
+- **For an editor: should the low south part of the hall have paler lines (F-03)?** Nobody reaches it: an unseen wall stands along the whole ledge. But the game map gives it the same floor colour as the upper hall. F-03 leaves the case where only one of the two holds to an editor, so I raised nothing. If yes, the cartographer marks wall-tc3dc1, wall-t95597, wall-9 and the pillars wall-t854ff and wall-ta004d; the ledge belongs to the reached floor and stays full. The same hall may be on other maps of the zone (72/9), which I cannot see here.
+- **The marker map_to_k**, set by hand at (1030, 1131), lies in that low part. I take it for the south teleporter's, set inexactly like the two others, and not for a way in.
+- **The two pillars** nearly fill with their own lines. They are over the limit of W-08 and stay.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/6",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -102,6 +102,37 @@
     "K-9": "way runs on past the zone line and fades; arrow starts where it ends; name stands where the game map prints it"
    },
    "summary": "The map is brought to today's style guide: laid floor, straight walls, four large holes and the small one filled as holes, the lift shaft filled as a pit, faint stair lines, a fading exit with its arrow, and the exit's name where the game map prints it. Every way is open and nothing is missing. Two faults are left, both for compose: the label Elevator can hardly be read on the brown pit, and the shaft's wall is angular along the balcony."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T06:46Z",
+   "reviewed": {
+    "decor.svg": "4f1855b8ef2645c4ccd7ac44f5532bac9c9ed690",
+    "drawing.svg": "f5a6183822a4d648b77440cb881675224a63ab3c",
+    "labels.json": "1c2d0d6098fe82606d884bf4b1b10e1039d76e43",
+    "map.svg": "3e444b5e032f7fa37c4683706cfa783fb1f3ccf0"
+   },
+   "coverage": {
+    "G-7": "north-west passage open at its end and fading, stairs faint and in place; clean",
+    "H-7": "four doorways open, both holes filled to their line; red bar on the closed west wall at (965,864) with its short arrow, as the remark asks",
+    "G-8": "doorways (891,992) and (891,1056) closed by the wall line, necks kept as floor; other doorways open; both holes filled; a very faint shadow on flat floor at (880,1005), raised",
+    "H-8": "shaft filled as a pit, balcony light with its line; the leader from Elevator ends in the shaft",
+    "I-7": "corridor from the north hall to the east hall, both ends open, walls join; clean",
+    "I-8": "east hall with its lighter staircase, foot and north door open; both east rooms open at their doors; clean",
+    "G-9": "two corridors round the south-west corner, open at both ends, walls join; clean",
+    "H-9": "doorway (992,1157) closed, neck kept; red bar fills the gap at (1030,1184), its arrow clear of the square hole; Elevator beside the shaft with the leader E-10 asks for; a very faint shadow at (1007,1165), raised",
+    "I-9": "way from the east hall turns east towards the exit, open all along, walls join; clean",
+    "J-9": "way to the exit with faint stair lines, both walls straight and unbroken; clean",
+    "K-9": "way open and fading past the zone line, arrow starts at its end, name where the game map prints it; clean"
+   },
+   "remarks": {
+    "cartographer:false-doors-closed": "followed: the wall runs straight across (891,992), (891,1056) and (992,1157), the necks stay as floor, the other doorways are open",
+    "decorator:one-way-south-rooms": "followed: bar 3 by 7 px in the gap at (1030,1184), arrow pointing east, its head clear of the square hole",
+    "decorator:one-way-north-room": "followed: bar 3 by 7 px on the closed wall line at (965,864), arrow pointing east into the room",
+    "reviewer:one-way-doorways": "followed: both bars and arrows are there as described, and not raised"
+   },
+   "summary": "The map has what the ticket asks for: the three false doorways are closed by the wall line, and the two one-way doorways have a red bar and a short red arrow. All other doorways are open, holes and shaft are filled, and Elevator now stands readable beside the shaft. One blemish is left, for compose: a very faint shadow on flat floor in two rooms."
   }
  ],
  "findings": [
@@ -329,7 +360,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "the label Elevator can hardly be read on the pit",
@@ -341,6 +372,12 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-31T07:17Z",
+     "text": "The label stands clear of the pit now, in the room below, with a leader to the shaft.",
+     "status": "fixed"
     }
    ]
   },
@@ -367,6 +404,33 @@
    "history": [
     {
      "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "G-8/b2",
+   "box": [
+    868,
+    998,
+    890,
+    1016
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "a faint shadow lies on flat floor in two rooms",
+   "text": "In the north-west part of the west rooms, about (872..890, 1000..1015), the floor is #f0d8a2 beside #f1daa4 in the rest of the room. The height map shows flat floor there and no drop, so the tone should be even (H-01). The step is very small and hardly shows at normal size. It looks like the soft shadow of a drop; the cause was not traced. Also in: H-9, about (1000..1015, 1160..1175).",
+   "history": [
+    {
+     "loop": 4,
      "round": 0,
      "by": "reviewer",
      "status": "open",

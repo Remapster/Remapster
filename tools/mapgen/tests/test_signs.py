@@ -131,6 +131,27 @@ class Step(Case):
         c = S.compass_box(compass, self.b, self.repo.root)
         self.assertTrue(x1 <= c[0] or c[2] <= x0 or y1 <= c[1] or c[3] <= y0)
 
+    def test_the_box_stands_top_right_else_in_the_corner_with_the_most_room(self):
+        boxes = {(s, n): S.Legend([('Aydeewa Subterrane', '#78aae6')], S.Sign(REPO), s, n) for s in S.SIZES for n in (1, 2)}
+        lo, hi = T.FIELD
+
+        def corner(*full):
+            """Where the box stands on a map with something in these boxes, in px."""
+            mask = np.zeros((2048 // T.CELL,) * 2, bool)
+            for b in full:
+                mask[T.cells(b)] = True
+            got = S.place_legend(boxes, mask)
+            at = boxes[got['size'], got['lines']].box_at(got['at'])
+            self.assertTrue(T.free(mask, at))
+            return ('top' if at[1] - lo <= S.BELOW + 4 else 'bottom' if hi - at[3] <= 4 else '') + (' left' if at[0] - lo <= 4 else ' right' if hi - at[2] <= S.ASIDE + 4 else ''), got
+        title, right = (400, lo, 1950, 300), (1400, lo, hi, 900)
+        self.assertEqual(corner()[0], 'top right')
+        self.assertEqual(corner(title)[0], 'top right')                                           # below the title
+        self.assertEqual(corner(right, (lo, 200, 700, 900), (1300, 1000, hi, 1750))[0], 'bottom left')
+        self.assertEqual(corner(right, (lo, 200, 700, 1800))[0], 'bottom right')
+        self.assertEqual(corner(right, (lo, 1000, hi, hi))[0], 'top left')
+        self.assertEqual(corner((lo, lo, hi, 1000), (lo, 1100, hi, hi))[1]['size'], 1)             # no corner, but a free strip
+
     def test_a_second_run_changes_nothing(self):
         first = self.step()
         self.assertEqual(self.step(), first)

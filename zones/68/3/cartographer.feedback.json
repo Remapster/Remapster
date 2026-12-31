@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "exit-roads-shorter",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Shorten the ways past the four exits, so that each runs straight on past the exit and ends open. G-6: along y 798 to about x 922, no bend north. G-8: along y 991 to about x 942, no bend north. J-8: along y 992 to about x 1238, no bend north. E-6, Halvung: straight up along x 673 to about y 806, no bend west. Take out the floor and walls behind these ends.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the exits lie at x 888, x 962, x 1215 and y 832; players change zone there. The game map ends each road about 10 to 35 px further on, and the way past an exit is drawn as far as the game map draws it (E-02). The bends behind look like more tunnels beside the caves.",
+   "applies_to": {
+    "box": [
+     150.0,
+     186.25,
+     315.0,
+     251.25
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "bank-upper-step",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw the upper step of the raised banks as a ledge, inside the lower one that is there. North bank: from the wall at (926,1231) by (930,1234) (934,1239) (934,1249) (928,1254) (925,1254) (922,1251) (915,1251) to (913,1249). South bank: from the wall at (912,1313) by (918,1306) (925,1305) (930,1307) (934,1312) (934,1316) (931,1319) (931,1324) to (929,1327). Each starts on the wall and ends in the open, where the slope turns gentle; the lower ledge stays as it is.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the height map shows a second steep face of about 2 yalms on the bank, more than people can walk up (W-05); maps 4 and 5 of this zone draw both steps of the same bank (Z-01).",
+   "applies_to": {
+    "box": [
+     223.75,
+     305.5,
+     239.0,
+     336.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

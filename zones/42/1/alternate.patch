@@ -1,36 +1,53 @@
 alternate 42/1 of 26/1, layout 1
-drawing.svg   from db2c4e827887449e6fab29b7f20d64a1ffa46431 gives 315332a447a79947d57612a8713b7f15ce7fd72d
+drawing.svg   from 4349a31ab06f933561e96a694a35deb151c7162e gives 752c79129275aa8f4c6440e16c07a9f87ecd291a
 decor.svg     from 6e8d3e5c282a4c61c93273d26cd68c7dfb5eae46 gives 654b818f4c392e8d2a21aa0a33c8532adc85eb36
 labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
 --- 26/1/drawing.svg
 +++ 42/1/drawing.svg
-@@ -207,11 +207,16 @@ <polyline id="wall-23" data-layer="walls" class="rm-s-wall" data-unreached="1" p
- 939,1094
- 930,1100
- 912,1117
-+882,1146
-+888,1160
- "/>
- <polyline id="wall-24" data-layer="walls" class="rm-s-wall" data-unreached="1" points="
- 954,1108
- 944,1122
- 930,1137
-+914,1152
-+898,1166
-+888,1160
- "/>
- <path id="floor-3" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="evenodd" d="
- M930,1100
-@@ -222,7 +227,7 @@ <path id="floor-3" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+@@ -126,7 +126,6 @@ <path id="floor-2" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L935,1061
+ L942,1080
  L939,1094
+-L930,1100
+ L954,1108
  Z
- "/>
--<path id="floor-4" data-layer="context" class="rm-f-floor_field" data-covered="yes" fill-rule="evenodd" d="
-+<path id="floor-4" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="evenodd" d="
- M912,1117
- L882,1146
- L888,1160
-@@ -599,6 +604,14 @@ <path id="floor-21" data-layer="interiors" class="rm-s-room" data-sub-area="back
+ M1036,1081
+@@ -200,34 +199,6 @@ <polyline id="wall-4" data-layer="walls-hidden" class="rm-s-wall" points="1071,1
+ </g>
+ <g id="west-way" data-name="West Way">
+ <polyline id="wall-22" data-layer="walls" class="rm-s-wall_built" points="939,1094 954,1108"/>
+-<polyline id="wall-23" data-layer="walls" class="rm-s-wall" data-unreached="1" points="
+-939,1094
+-930,1100
+-912,1117
+-"/>
+-<polyline id="wall-24" data-layer="walls" class="rm-s-wall" data-unreached="1" points="
+-954,1108
+-944,1122
+-930,1137
+-"/>
+-<path id="floor-3" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="evenodd" d="
+-M930,1100
+-L912,1117
+-L930,1137
+-L944,1122
+-L954,1108
+-L939,1094
+-Z
+-"/>
+-<path id="floor-4" data-layer="context" class="rm-f-floor_field" data-covered="no" fill-rule="evenodd" d="
+-M912,1117
+-L882,1146
+-L888,1160
+-L898,1166
+-L914,1152
+-L930,1137
+-Z
+-"/>
+ </g>
+ <g id="north-street" data-name="North Street">
+ <polyline id="wall-tfb249" data-layer="walls" class="rm-s-wall" points="
+@@ -596,6 +567,14 @@ <path id="floor-21" data-layer="interiors" class="rm-s-room" data-sub-area="back
  L1357,831
  L1354,831
  "/>
@@ -45,7 +62,7 @@ labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
  </g>
  <g id="southeast-hall" data-name="Southeast Hall">
  <polyline id="wall-25" data-layer="walls" class="rm-s-wall_built" points="
-@@ -703,6 +716,14 @@ <path id="floor-22" data-layer="interiors" class="rm-s-room" data-sub-area="back
+@@ -700,6 +679,14 @@ <path id="floor-22" data-layer="interiors" class="rm-s-room" data-sub-area="back
  L1422,1165
  L1398,1165
  L1398,1162
@@ -60,7 +77,7 @@ labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
  "/>
  </g>
  <g id="east-way" data-name="East Way">
-@@ -836,76 +857,4 @@ <path id="floor-18" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="ev
+@@ -833,76 +820,4 @@ <path id="floor-18" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="ev
  Z
  "/>
  </g>

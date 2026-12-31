@@ -115,6 +115,78 @@
     "E-13": "way past the south gate, dashed and fading below the new bars; clean"
    },
    "summary": "The ten bars of the five gates are now paper with an outline, as the zone review asked, and every way between them is open. Nothing else on the map changed. One low finding stays open: the ends of the south footbridge are solid, those of its northern twin dashed."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T06:45Z",
+   "reviewed": {
+    "decor.svg": "b65e2b1f2e2b36e6123d13dd7d47c808dab6bbe6",
+    "drawing.svg": "5173b3d906ef266b59c5b8945be231f2905741f0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "1984791b0326ae9eb1910f1716da9d2c4c40f4c1"
+   },
+   "coverage": {
+    "E-4": "north gate: paper bar each side, way open and fading past it",
+    "D-5": "only the dashed, fading end of the north footbridge; right",
+    "E-5": "way, channel walls and footbridge join; floor-5 dashed from the side wall, solid over the chamber",
+    "F-5": "east end of the north footbridge (floor-6) dashed and fading, side wall reaches it",
+    "F-6": "stepped platform and its channel closed, way in from the west open",
+    "G-6": "channel corner and way corner join; rest is empty rock",
+    "H-5": "northeast gate: two paper bars, way open, dashed and fading beyond",
+    "H-6": "way from the gate runs into the chamber deck, west and east ways open; _p7p lies on the way without a line across",
+    "I-6": "way into the north hall open, opening at its corner closed all round, hall wall joins",
+    "D-6": "only the last dashes of the footbridge's west end; right",
+    "E-6": "way runs on under the bridge and turns east; channel walls and the narrow neck join",
+    "E-7": "outer corner of the bend's channel closed",
+    "J-6": "north edge of the hall deck and the hall's outer wall, joined",
+    "K-6": "corner of the hall's outer wall, closed",
+    "J-7": "hall deck steps as on the game map; way out at the southeast is open; the low drops named here are timber and crates",
+    "K-7": "straight east wall of the hall",
+    "F-7": "way south from the stepped platform turns east, open all along",
+    "G-7": "ways from north and west open into the chamber deck, edges join",
+    "F-8": "west chamber's deck open to the way on both sides, walls closed",
+    "G-8": "chamber deck's south edge and the straight way below it, both clean",
+    "H-7": "chamber deck closed to the south; way from the west turns south, open",
+    "I-7": "hall's west edge steps out to the southwest landing, open to the deck",
+    "H-8": "way south enters the central stepped platform, west and east ways open",
+    "I-8": "way from the hall's landing runs south and meets the way from the centre, no line across",
+    "E-8": "west gate: way open between the bars, dashed and fading beyond; stands where the data has the door",
+    "E-9": "southern bar of the west gate meets the channel wall",
+    "J-8": "way from the north hall into the east chamber, open; walls join at the neck",
+    "K-8": "outer walls of hall and chamber turn in between them, joined",
+    "J-9": "east chamber's deck open to the south way; edges join",
+    "K-9": "outer walls of chamber and south hall, joined",
+    "F-9": "west chamber closed to the south; bend of the way below it clean",
+    "G-9": "chamber deck open to the west and east ways, tunnel wall above it straight",
+    "F-10": "way south enters the stepped platform, west way open, walls join at the neck",
+    "G-10": "way south from the chamber turns east, open",
+    "H-9": "way leaves the central platform south and turns west, open",
+    "I-9": "way south reaches the south hall's landing, open",
+    "H-10": "southeast stepped platform open to west and east; _p7q lies on the way without a line across",
+    "I-10": "south hall's west walk, openings closed all round, landing joins the walk",
+    "E-10": "outer corner of the southwest bend, way open round it",
+    "D-11": "dashed, fading west end of the south footbridge, as in the north now",
+    "E-11": "south footbridge: floor-32 dashed past the side wall, solid over the chamber; way runs on under it",
+    "J-10": "south hall's walks round and between the four openings all open, as on the game map",
+    "K-10": "straight east wall of the south hall",
+    "J-11": "south wall of the hall, joined",
+    "K-11": "corner of the hall's outer wall closed",
+    "F-11": "stepped platform closed to the south; floor-33 dashed and fading like floor-6",
+    "G-11": "channel corners closed, rest is empty rock",
+    "F-12": "side wall of the south chamber reaches the footbridge and its corner",
+    "H-11": "way from the platform to the southeast gate open between the bars; _77q has no line because it is this open passage",
+    "I-11": "way into the south hall's southwest landing, closed to the south, right",
+    "H-12": "dashed, fading way past the southeast gate",
+    "D-12": "last dashes of the south footbridge's west end; right",
+    "E-12": "way runs on from under the footbridge to the southwest gate, open between the bars",
+    "E-13": "dashed, fading way past the southwest gate",
+    "C-14": "empty, right: the game map's shapes here are only its compass, ours stands in the southeast"
+   },
+   "remarks": {
+    "cartographer:south-footbridge-ends-dashed": "followed"
+   },
+   "summary": "The map is true to the data and to the game map: every way is open, walls join, and all five gates, both halls and both footbridges are there. The south footbridge's ends are now dashed like the north one's, as the remark asks. No finding is open."
   }
  ],
  "findings": [
@@ -134,7 +206,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south footbridge's ends are solid, the north one's dashed",
@@ -153,6 +225,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "The cartographer has not run since: floor-32 and floor-33 still have solid sides past the side walls, floor-5 and floor-6 dashed ones. It is a blemish and misleads nobody."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-32 and floor-33 now have data-covered=\"yes\"; floor-5 and floor-6 already had it from master and keep it. In the preview all four ends have dashed sides, and the sides over both chambers (wall-43 to wall-46) are solid. mg view from above both decks shows the same at all four ends: a framed opening in the side wall with a covered way behind it.",
+     "changed": [
+      "floor-32",
+      "floor-33"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-5, floor-6, floor-32 and floor-33 all have data-covered=\"yes\", and in the finished map all four ends are dashed from the side wall on and fade out. The sides over both chambers, x 596 to 708, are solid."
     }
    ]
   },

@@ -1,17 +1,24 @@
-# Review r0 of map 74/1, Arrapago Remnants (after the zone review)
+# Review r0 of map 74/1, Arrapago Remnants (regeneration ticket)
 
-All five open findings, F001 to F005, are fixed. There is no new finding. All 18 cells were looked at.
+No finding. All 18 cells were looked at. The remark platform-stencil is followed: the stencil teleporter-aht-urhgan stands upright at (832, 960), (1088, 960), (832, 1216) and (1088, 1216), 20 by 20 px each. None of the old ids it lists is left in map.svg. The four spots in gone.md are this wanted change.
 
 ## Checks
 
-- lint, doors, labels, leaders and decor-check found nothing.
-- reach names one island. The map has no exits, so that is right (handoff no-exits).
-- drops lists 48 places with no line, up to 1.4 yalm. The one viewed closely in 3D, at (952, 818), is the round foot of a corridor column. The others have like sizes and places and were not each viewed.
-- The four halls without a circle, at (768, 896), (1152, 896), (768, 1280) and (1152, 1280), have no centre column in 3D.
+- lint, reach, doors, drops, labels, leaders and decor-check are clear. reach names one island, which the handoff no-exits explains.
+- drops lists 42 places with a line just off. They were not each viewed.
+
+## Routes
+
+Walked on the finished picture at zoom 1 and 2, then held against the game map and the texture.
+
+- North end (960, 800) to the north-west teleporter: H-6, H-7, H-8, G-8, F-8, F-7, G-7, G-8. Three door frames and all stairs read as open. The closed north end is a shut door in 3D and a wall on the game map.
+- Hall (896, 1024) to the south-west teleporter: G-8, G-9, G-10, F-10, F-9, G-10. Clear.
+- Hall (896, 1152) to the north-east teleporter: G-9, H-9, H-8, H-7, I-7, I-8. Clear.
+- Hall (1024, 1152) to the south-east teleporter: H-9, I-9, I-10, H-10, I-10. Clear.
 
 ## Unsure
 
-- F002 and F003 ask for the drawing of 74/5. That map is not in this folder, so the shapes were held against the words of the findings, not against 74/5 itself.
-- Teleporters: people walk on them, but they have the paper colour inside, as F002 asks.
-- Height: neighbouring halls differ by about 4 yalms, but one step of tone is 15, so only the low north corridor is darker. The stairs show the climbs. An editor may want more difference.
-- Blind niches and dummy doors: most are drawn as wall on the word of the surveyor and the game map. They were not checked one by one in 3D.
+- North end: the brief's table lists Alzadaal Undersea Ruins (72) at (965, 816), set by hand, with no exit id. I take it for the starting point, as the decorator does, so it has no name (N-02). If people can leave to that zone there, its name is missing. An editor who knows the game can settle it.
+- Stencil size: 20 px is below its own 24 px. The remark asks for that, so it is no finding.
+- Height: neighbouring halls differ by about 4 yalms, but one step of tone is 15, so only the low north corridor is darker. The stairs show the climbs.
+- Blind niches and dummy doors are drawn as wall on the word of the surveyor and the game map. They were not checked one by one in 3D.

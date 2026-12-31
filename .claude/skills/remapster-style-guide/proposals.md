@@ -22,7 +22,7 @@ By Akaden and Spalose on 2026-12-30, from the second check:
 | page | criterion and picture |
 |---|---|
 | `walls.html` | W-11 `round-drop`, W-05 `low-shelf`, `low-stage` and `tunnel-ledge`, W-07 `burrows`, W-12 `railed-shaft` and `tiny-gap`, E-01 `grille`, E-02 `cave-way` |
-| `exits.html` | E-09 `drop-both-maps`, `tunnel-drop` and `hall-ledge` |
+| `exits.html` | E-09 `drop-both-maps`, `tunnel-drop`, `hall-ledge` and `one-way-door` |
 | `labels.html` | N-02 `teleport-name`, N-15 `tower-nameless` |
 | `dungeon.html` | L-01 `spire`, W-08 `free-rock` |
 | `world.html` | L-01 `glacier-tower` |
@@ -31,9 +31,7 @@ Decided on the same day, and in the guide once they are built: the sign and box 
 
 ## 2. Suggested, not in the guide
 
-| near | rule | waits for |
-|---|---|---|
-| E-09 | A door people can pass from one side only stays open and has the red arrow through it, the way they can go. Seen on 9/1 (16 stone doors), 9/2, 9/6, 9/7 and 9/12. | a try in the game: whether the 16 doors of 9/1 work one way, and which way they open |
+None is left.
 
 ## 3. Questions for the editors (53)
 

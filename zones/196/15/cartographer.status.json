@@ -53,31 +53,48 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c6eaa421cff0bbf25f65961b11cc8573d35b7a03",
+    "edges.geojson": "f193dbd807c7d1d992dcab8f4511e88a7c8236a6",
+    "features.geojson": "7c1e807940b6d173e19579848a1cf461c9464c64",
+    "frame.json": "10281ead7a0824380fe5e83d420c5f6b96138c6d",
+    "trim.json": "120cc274c1191c44c17b301232c398d13c51e526",
+    "walkable.geojson": "de6a68082ca0502eff5d1d21c1c05651ec6fc00a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "north-deck-ways",
-   "text": "The three rail tracks of the hall floor (20 yalms) run through doors _5g5, _5g4 and _5g3 under the north deck (40 yalms) to map 196/16. The deck's edge crosses above the doors, so its line is closed on purpose; the three strips in the land's colour with dashed sides are the ways under it. The game map does not show them. Links to 196/16 belong at their ends.",
    "applies_to": {
     "box": [
-     944,
-     778,
-     1040,
+     920,
+     744,
+     1064,
      814
     ]
    },
+   "id": "north-deck-ways",
+   "text": "The three rail tracks of the hall floor (20 yalms) run through doors _5g5, _5g4 and _5g3 under the north deck (40 yalms) to map 196/16. The deck's edge crosses above the doors and its north wall above the ways, so both lines are closed on purpose and svgq.py calls the doors shut and the pieces past the wall islands. The outer two ways turn outwards as the real tunnels do (remark north-ways-bend). Under the deck they are floor-16 to floor-18, past its wall floor-19 to floor-21 in context, which compose dashes and fades. These run to y 746, not 760: compose does not fade the middle way when it is shorter. The game map does not show the ways. Links to 196/16 belong at their ends.",
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "rock-mounds",
-   "text": "Four rock mounds, about 5 yalms high, stand between the tracks. Their steep sides are ledges, and nobody gets on them except by dropping from the deck. The game map leaves them out.",
    "applies_to": {
     "box": [
      930,
@@ -86,17 +103,17 @@
      856
     ]
    },
+   "id": "rock-mounds",
    "meant": true,
+   "text": "Four rock mounds, about 5 yalms high, stand between the tracks. Full outline and bare paper inside, on purpose (remark hall-raised-ground-paper). The game map leaves them out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "side-ledges",
-   "text": "Two plank ledges at 32 yalms on the hall's west and east wall; no way leads to them. The blocked caves behind them are left out, as on the game map.",
    "applies_to": {
     "box": [
      928,
@@ -105,18 +122,18 @@
      882
     ]
    },
+   "id": "side-ledges",
    "meant": true,
+   "text": "Two plank platforms at 32 yalms on the hall's west and east wall; no way leads to them. Full outline and bare paper inside, on purpose (remark hall-raised-ground-paper). The hall floor that runs on under the west one is not drawn. The blocked caves behind them are left out, as on the game map.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "hall-stairs",
-   "text": "Stairs, left as plain floor. From the hall floor up: x 978-989, y 881-886, climbs east; x 977-990, y 888-893, climbs west; x 984-1000, y 894-899, climbs east; x 990-1000, y 901-907, climbs west to the upper deck. The long lines between them are the flights' sides.",
    "applies_to": {
     "box": [
      966,
@@ -125,6 +142,8 @@
      910
     ]
    },
+   "id": "hall-stairs",
+   "text": "Stairs, left as plain floor. From the hall floor up: x 978-989, y 881-886, climbs east; x 977-990, y 888-893, climbs west; x 984-1000, y 894-899, climbs east; x 990-1000, y 901-907, climbs west to the upper deck. The long lines between them are the flights' sides.",
    "for": [
     "decorator"
    ],
@@ -133,8 +152,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "under-upper-deck",
-   "text": "The upper deck (40 yalms) crosses over a way at 34 yalms between the west and the east deck. The dashes under it are that way's rock sides.",
    "applies_to": {
     "box": [
      980,
@@ -143,6 +160,8 @@
      930
     ]
    },
+   "id": "under-upper-deck",
+   "text": "The upper deck (40 yalms) crosses over a way at 34 yalms between the west and the east deck. The dashes under it are that way's rock sides.",
    "for": [
     "decorator",
     "reviewer"
@@ -152,8 +171,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pool",
-   "text": "The floor stops at the pool's shore and the cave wall runs round the pool. The pool and its edge are the decorator's; the dark water tunnel east of it is left out, as on the game map.",
    "applies_to": {
     "box": [
      1230,
@@ -162,6 +179,8 @@
      1136
     ]
    },
+   "id": "pool",
+   "text": "The floor stops at the pool's shore and the cave wall runs round the pool. The pool and its edge are the decorator's; the dark water tunnel east of it is left out, as on the game map.",
    "for": [
     "decorator",
     "reviewer"
@@ -171,8 +190,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pillars",
-   "text": "The 15 small closed outlines in the caverns are rock pillars of 18 to 28 square yalms that reach the ceiling, not holes: each was looked at from the cavern floor. The game map leaves them out. The hole at (1192, 741) is not one of them, see shaft.",
    "applies_to": {
     "box": [
      740,
@@ -181,6 +198,8 @@
      1110
     ]
    },
+   "id": "pillars",
+   "text": "The 15 small closed outlines in the caverns are rock pillars of 18 to 28 square yalms that reach the ceiling, not holes: each was looked at from the cavern floor. The game map leaves them out. The hole at (1192, 741) is not one of them, see shaft.",
    "for": [
     "reviewer"
    ],
@@ -189,8 +208,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-passage",
-   "text": "The way to 196/17 goes down under the north-west cavern and stops short of the cavern's wall. The map's own floor ends at x 695, 9 px before the passage at x 704: compose adds and fades walls only for a way past of about 28 px or more, and only 23 px fit between x 704 and the cavern.",
    "applies_to": {
     "box": [
      690,
@@ -199,6 +216,8 @@
      746
     ]
    },
+   "id": "west-passage",
+   "text": "The way to 196/17 goes down under the north-west cavern and stops short of the cavern's wall. The map's own floor ends at x 695, 9 px before the passage at x 704: compose adds and fades walls only for a way past of about 28 px or more, and only 23 px fit between x 704 and the cavern.",
    "for": [
     "reviewer"
    ],
@@ -207,8 +226,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "shaft",
-   "text": "An open round shaft, about 5 px across, in the floor of the north-east cavern. People can drop through it to a tunnel with rail tracks about 20 yalms below, on map 196/16. The game map does not show it.",
    "applies_to": {
     "box": [
      1188,
@@ -217,6 +234,8 @@
      746
     ]
    },
+   "id": "shaft",
+   "text": "An open round shaft, about 5 px across, in the floor of the north-east cavern. People can drop through it to a tunnel with rail tracks about 20 yalms below, on map 196/16. The game map does not show it.",
    "for": [
     "decorator",
     "reviewer"
@@ -226,8 +245,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-slope",
-   "text": "Steep rock between the hall's west wall and the west deck, closed off by the deck's railing and ledge. Nobody walks there.",
    "applies_to": {
     "box": [
      934,
@@ -236,18 +253,18 @@
      929
     ]
    },
+   "id": "west-slope",
    "meant": true,
+   "text": "Steep rock between the hall's west wall and the west deck, closed off by the deck's railing and ledge. Bare paper inside, on purpose (remark hall-raised-ground-paper).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "terrace-ledges",
-   "text": "Eleven short ledges stand at the wide bays of the rock terrace along the cavern walls (a step of about 2 yalms). Each starts on the wall and ends open on purpose, where the terrace narrows. The narrow strips between the bays have no line.",
    "applies_to": {
     "box": [
      726,
@@ -256,6 +273,27 @@
      1130
     ]
    },
+   "id": "terrace-ledges",
+   "text": "Eleven rock shelves stand at the wide bays along the cavern walls (a step of about 2 yalms). Each ledge meets the wall at both ends and the shelf behind it is bare paper, on purpose (remark shelf-outlines-closed). The narrow strips between the bays have no line.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     946,
+     1120,
+     1038,
+     1140
+    ]
+   },
+   "id": "south-doorways",
+   "text": "The three tunnels narrow to 6 px at y 1128: doors _5g2, _5g1 and _5g0. The way past them widens again.",
    "for": [
     "decorator",
     "reviewer"
@@ -265,23 +303,24 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-doorways",
-   "text": "The three tunnels narrow to 6 px at y 1128: doors _5g2, _5g1 and _5g0. The way past them widens again.",
+   "id": "platform-chest",
    "applies_to": {
     "box": [
-     946,
-     1120,
-     1038,
-     1140
+     1037,
+     854,
+     1054,
+     881
     ]
    },
+   "text": "The brief has a chest marker at (1050, 860), on the east side platform, which is now bare paper by remark hall-raised-ground-paper. The reachable floor does not include the platform. If players do get to that chest, the platform is floor after all; an editor may know.",
    "for": [
+    "editor",
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -328,6 +367,22 @@
    },
    "outputs": {
     "drawing.svg": "ed2d4dd3187efea9508b1ffeac00aa3d5ce92f49"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c6eaa421cff0bbf25f65961b11cc8573d35b7a03",
+    "edges.geojson": "f193dbd807c7d1d992dcab8f4511e88a7c8236a6",
+    "features.geojson": "7c1e807940b6d173e19579848a1cf461c9464c64",
+    "frame.json": "10281ead7a0824380fe5e83d420c5f6b96138c6d",
+    "trim.json": "120cc274c1191c44c17b301232c398d13c51e526",
+    "walkable.geojson": "de6a68082ca0502eff5d1d21c1c05651ec6fc00a"
+   },
+   "outputs": {
+    "drawing.svg": "ea039c147828c5209e3304b065dde775e51f838a"
    }
   }
  ]

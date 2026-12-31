@@ -66,6 +66,41 @@
     "J-10": "corridor turns west cleanly below its neck"
    },
    "summary": "Every doorway is now a short neck with the true shape of the data, and the corridors have their own end walls. All halls can still be reached, the floor follows the walls, and the two halves mirror each other. One low blemish is left: the corners of the necks look slightly heavier than the other corners."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T10:19Z",
+   "reviewed": {
+    "decor.svg": "f29d83eac272f876301403495c4e3c8d4e3b876c",
+    "drawing.svg": "2d704c221fe7028b72d6e479f3861b8eda189408",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ee0643be3630b2f0cf887050143fcd1957a0c8ad"
+   },
+   "coverage": {
+    "F-7": "West half of the platform hall: closed outline, the new teleporter stencil upright in the middle, well clear of the walls. Clean.",
+    "G-7": "Both halls, the bent corridor and the stairs corridor join through open necks. teleporter-west stands at (832, 928); nothing of the old drawing is left. Only F003 at the neck corners.",
+    "G-8": "Bent corridor and the upper arm of the large west hall, both necks open. Only F003 at the neck corners.",
+    "H-7": "The two northern halls and both stairs corridors: outlines closed, necks open, stair lines faint and across the climb. Only F003 at the neck corners.",
+    "H-8": "Centre hall with teleporter-centre upright at (1024, 1056), clear of the walls and of the open neck in the south; the old drawing is gone. The two halls in the north are clean. Only F003 at the neck corners.",
+    "I-7": "Mirror of G-7: halls, bent corridor and stairs corridor join through open necks. Only F003 at the neck corners.",
+    "J-7": "teleporter-east stands upright at (1216, 928) in the middle of its hall, nothing of the old drawing is left. Closed outline, clean.",
+    "I-8": "Bent corridor and the upper arm of the large east hall, both necks open. Only F003 at the neck corners.",
+    "F-9": "West half of the south-west hall, closed but for its open neck in the south. Only F003 at that neck.",
+    "G-9": "Lower arm of the large west hall, bent corridor and the hall join through open necks. Only F003 at the neck corners.",
+    "F-10": "Bent corridor south of the hall, outline whole, neck open. Only F003 at the neck.",
+    "G-10": "Stairs corridor with five faint lines across the climb, open at both ends into the bent corridor and the hall. Only F003 at the neck corners.",
+    "H-9": "Centre stairs corridor, the hall below it and both bent corridors: all necks open, doors _24t and _24u too. Only F003 at the neck corners.",
+    "I-9": "Lower arm of the large east hall and the bent corridors, necks open. Only F003 at the neck corners.",
+    "H-10": "Two southern halls with nothing between them, as on the game map. Outlines closed but for their necks. Only F003 there.",
+    "I-10": "Stairs corridor with five faint lines, open at both ends. Only F003 at the neck corners.",
+    "J-9": "East half of the south-east hall, closed but for its open neck in the south. Only F003 at that neck.",
+    "J-10": "Bent corridor south of the hall, outline whole, neck open. Only F003 at the neck."
+   },
+   "remarks": {
+    "decorator:platform-stencil": "followed"
+   },
+   "summary": "The three teleporter platforms are now the stencil the remark asks for, at the right places and size, and the old drawing of them is gone. Walls, floors, stairs and doorways are as in the last review: every hall can be reached and matches the game map and the texture. Only the low finding F003 is still open."
   }
  ],
  "findings": [
@@ -358,6 +393,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The cartographer did not run and the walls are the same as before. At normal size the soft edge of the hall's south wall is still darker for about 3 px at the neck, x 1017 to 1019 and x 1028 to 1030 at y 1083, than along the rest of the wall. It stays a low blemish; the ways read as open."
     }
    ]
   }

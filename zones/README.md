@@ -8,6 +8,7 @@ zones/water-names.json       where the names of seas, rivers and lakes may stand
 zones/<zone>/                zone-wide files (npcs.json, icons.json: names reserved)
   markers.json               what is placed by hand and is not an exit
   exits.json                 the exits placed by hand, and where they lead
+  jumps.json                 the places that players are carried between, where a zone has them (SPEC 58)
   exits.generated.json       the exits tools/gatherers finds in the game's files; a new run replaces it
   seen.json                  what the old addon's debug mode saw in the game
   floors.json                the floor boxes made by hand
