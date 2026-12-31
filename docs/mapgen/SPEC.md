@@ -106,7 +106,7 @@ zones/
       frame.json                   the map's frame: record, transform, bounds, grids, levels, tiers
       heightmap.L0.webp .json      8-bit height per level (height grid), that level's min and max in the sidecar
       heightmap.L1.webp .json
-      walkable.geojson             pieces, interiors, water and unreached components per level, in map units
+      walkable.geojson             pieces, interiors, water, water beds (section 52) and unreached components per level, in map units
       edges.geojson                outline and inner edges with their side (rise, drop, water, void)
       features.geojson             doors, zone lines (exits), lifts, sub-area boxes, markers
       stops.geojson                unseen walls and drops (section 53)
@@ -2146,6 +2146,12 @@ Added 2026-12-29. A check of 100 zones found 65 rock faces on 10 maps that read 
 
 Measured on 2026-12-29 against the faults known by eye. All 67 rock faces tried have barriers along them, on average along 96% of their length and never under 67%; so have the bamboo rows of 291/1, the palisades of 82/0 and the edge of the wood of 51/0. Of what the list has without a drawn line within 8 px: 0 to 5 on each of the cities and dungeons 230, 236, 245, 259/1, 75/1, 140/1, 5 and 197/15 to 17; more on fields (141 of 440 on 119/0), where the long ones we looked at are cliffs that the map lacks, and the short ones partly rough ground.
 
+**Hollows with water** (2026-12-31, `walkable.water_beds`). The floor data tells water from ground by its terrain: 9 is deep water, 8 shallow. The 3D view does not have this water, so roles saw bare ground at the bottom of a hollow and called it a pit, and `walkable.geojson` left the water out, as it touches no floor people reach. Now it has it as features of a kind of their own, `water_bed`, with the height of the water (`water`; `h`: its lowest and highest), of the floor beside it (`rim`) and the `terrain`. The kinds `walkable`, `interior` and `water` stay as they were, and everything that reads the file asks for its kinds by name, so no cover, ledge or reach check counts a bed.
+- A bed is deep water, or shallow water nobody reaches, more than a step under the floor beside it, which is at most 12 yalms away. People may wade into it: such water is there as `water` too. What lies under the ground round the hollow is cut off: the water of the data is often one flat sheet that runs on there. Of sheets over each other, which make a hole look deep, the uppermost counts, and patches up to 2 yalms apart are one.
+- Sheets of water up to 6 yalms apart that have more than 3,000 yalm² together are a lake, a river or the sea, and no bed. Under 2 yalm² is none either.
+- With `reach` off all dry floor counts as reached. There shallow water is a bed when it is most of its piece of floor; the piece stays in `walkable` too.
+- The brief has "Hollows with water": cell, a point in px, size, depth and deep or shallow. Nothing refuses a role's work for it.
+
 **Ground wrongly out of reach.** The flood of the walkable floor starts at doors, lifts, rooms and events. On 125/0 all of these are in the ruin in the middle, so 1.9 million yalm² of open desert counted as reached by no path. Now a zone line starts the flood too when there is floor within 4 yalms of its box and none of it is reached (`reach.shut_out`): on the largest piece of floor there, when that has 1,000 yalm² or more. The box still stops the flood, so what lies past an exit stays out.
 
 Of the maps whose reach is `on`, this changes 10: 125/0, and by 0.3% to 36% of their floor 7/0, 52/2, 61/0, 83/0, 84/0, 96/1, 268/1, 270/1 and 273/1. All nine but 84/0, which has no drawing, were finished, and their drawings have the new ground as floor already (87 to 99%, 83/0 67%), so they need no new run.
@@ -2283,7 +2289,7 @@ These are all there are (`targets.PARTS`), and a name that nobody knows stops th
 
 **The markers** lie over the drawing and under the names, with the paper on top. Their places are those the addon has (`tools/addon/rules.py`). For BG-Wiki they have twice the px of their icons, since a page of the wiki shows the map at about 800 px. Nothing moves out of the way of a marker: of 469 chests and coffers 9 touch a name, its line or an arrow, on 4 maps, and the name stays readable.
 
-**BG-Wiki** gets the vortices, the Cavernous Maws, and the chests and coffers, also those whose places come from the community mapping effort (Akaden, 2026-12-30). ART-LICENCE.md still says that we do not claim these. The icons of a chest and a coffer are the first addon's, in `assets/markers/`. It is a PNG because the wiki takes no SVG and makes no previews of WebP. Its admins are asked for SVG.
+**BG-Wiki** gets the vortices, the Cavernous Maws, and the chests and coffers, also those whose places come from the community mapping effort (Akaden, 2026-12-30). The icons of a chest and a coffer are the first addon's, in `assets/markers/`. It is a PNG because the wiki takes no SVG and makes no previews of WebP. Its admins are asked for SVG.
 
 ## 57. Signs at many ways into one zone, their box, and names at vortices and Maws: `signs.py`
 

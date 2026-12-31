@@ -97,6 +97,17 @@ class OwnFrameTests(unittest.TestCase):
         self.assertEqual(zonefile.load(900, self.repo)['decks'], decks)
         self.assertEqual(zonefile.build(900, self.client, self.repo)['decks'], decks)
 
+    def test_a_zone_the_old_addon_never_had_gets_its_exits(self):
+        """201 has no file in the old addon's metadata/zones: setup stopped there (2026-12-31)."""
+        b = bundle.Bundle('900/0', self.repo)
+        f = {'zone': 900, 'map_id': 0, 'remapster_map': None, 'record': {**self.OURS, 'file_id': None}}
+        self.assertEqual(features.save_ornaments(b, f, [], '2026-11-27', self.repo)['theme'], 'default')
+        old = os.path.join(self.repo, frame.ZONES_DIR)
+        os.makedirs(old)
+        with open(os.path.join(old, '900.json'), 'w', encoding='utf-8') as fh:
+            fh.write('{ "style": "woe", "maps": [], }')
+        self.assertEqual(features.save_ornaments(b, f, [], '2026-11-27', self.repo)['theme'], 'woe')
+
     def test_no_game_map_is_left_to_compare_with(self):
         self.zone(frame=self.OURS)
         b = bundle.Bundle('900/0', self.repo)
