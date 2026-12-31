@@ -27,3 +27,8 @@ There were no remarks and no findings. The map has no game map, so everything co
 ## Checks
 
 `svgq.py finish` still lists the drops under the ice and at the rock behind the rim, the closed parts above, the two narrow ways at G-9 and I-11, the reached cave itself as an island (it has no exit), and door _062, whose box is wider than the tunnel. I looked at each and left them.
+
+## Round r1
+
+- F002: fixed. The dark wall-17 ends at (746, 1023), and the pale wall-18 of the alcove starts there. Nothing else in the drawing changed.
+- The brief changed only by taking in my own handoff notes, so it asked for nothing new.
