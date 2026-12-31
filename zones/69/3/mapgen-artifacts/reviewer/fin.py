@@ -1,9 +1,10 @@
 import json
 p='out/review-delta.json';d=json.load(open(p))
-d['coverage'].update({"F-10":"both tunnels and the loop follow the data, clean","F-11":"dead end, closed in the data and on the game map",
-"J-7":"ledge and arrow right, high north to low south; ice-column.east sits a few px too far north, raised",
-"I-7":"tunnel, hall edge and ledge follow the data; west half of ice-column.east, raised under J-7"})
-d['summary']="The map follows the data and the game map closely: every way is open, the three hall drops have their ledges and arrows, and the six passages run on and fade. One blemish: the ice column of the east hall is drawn too far north and nearly touches the wall."
-d['new']=[{"role":"decorator","cell":"J-7/a2","box":[1200,868,1230,902],"ids":["ice-column.east"],"severity":"low","category":"correctness","title":"ice-column.east nearly touches the north wall",
-"text":"The outline runs from y 875.5 to 896, so only about 2 px of floor show between its line and the north wall of the hall (y 871 to 873), and the way round the north side looks shut. In the data the ice lies about 4 px farther south: the texture shows it from y 877 to 900 and x 1202 to 1227, and the steep part in the height map runs from y 880 to 897 and x 1205 to 1223. Right is the same column moved about 4 px south, centre near (1214,889), and no wider than now, so that floor shows all round it. The tail of one-way.east at (1224,898) then comes close: keep it clear of the column's line. Also in: I-7."}]
+d['summary']="The map follows the data and the game map closely: every way is open, the three hall drops have their ledges and arrows, and the passage at J-7 now has the small red arrow the remark asks for. The ice column of the east hall stands clear of the walls. One blemish is left, for compose: one side line of the passage at I-5 hooks round its open end."
+d['remarks']={"decorator:drop-behind-passage-j7":"followed"}
+d['coverage']['I-5']="passage to 69/4 is open, bends and fades out, but its east side line hooks round the open end, raised; the door flagged there is only the two side walls; behind the ring the way goes down in low rock steps, no single high drop seen, so no arrow asked for"
+d['new']=[{"role":"compose","cell":"I-5/b3","box":[1138,658,1149,674],"ids":["floor-5"],"severity":"low","category":"design",
+"title":"The side line of the I-5 passage hooks round its open end",
+"text":"The way past the passage (floor-5) ends open between (1141,654) and (1146,669). Its east side line does not stop at the corner (1146,669): it turns there and runs on north-west along the open end to about (1143,661), fading. The other five passages have two side lines that simply fade out. Right is the same here: the line fades out at the corner and nothing lies across the open end (E-02). It is pale and leaves most of the end open, so nobody is misled."}]
+d['changes']=[{"id":"F001","status":"fixed","why":"The outline of ice-column.east now runs from y 879.5 to 900 and x 1205 to 1225, on the ice of the texture. Floor shows all round it, also to the north wall and the rock corner at (1198,887), and the tail of one-way.east starts about 10 px south of it."}]
 json.dump(d,open(p,'w'),indent=1)
