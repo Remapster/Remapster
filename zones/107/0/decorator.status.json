@@ -57,6 +57,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "ce3a9498aafb4ca31306a4d4e68b98483bde40f0",
+    "drawing.svg": "5a1f994e72f47aed724f3d5600dbba90211d9f8f",
+    "edges.geojson": "a98477bee9b018d507ccdae085e8752d9ae49051",
+    "features.geojson": "c4bb8917be3eeccd59743d55307373b6eac4b24d",
+    "frame.json": "23a6ed0a9678643966d642490967749749236a13",
+    "trim.json": "30019ca8b44b76df644e29dfe1ed7f4407a345ee",
+    "walkable.geojson": "24942343fa6c9a926f60f8cb277181f9a567a32c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -88,14 +107,15 @@
      1160
     ]
    },
-   "id": "fumaroles-dry",
-   "text": "No water in the pits of The Fumaroles, though the brief flags some: the texture and the game map show dark holes only.",
+   "id": "fumarole-ponds-filled",
+   "text": "The 14 hollows of The Fumaroles are ponds, as hollows-with-water asks (W-12): each is filled right up to its line with rm-f-pond (water.fumarole-1 to -14). The line in walls is their edge, so they have no second one. The rocks beside them stay plain. The texture, the 3D view and the game map do not show this water; the floor data does. This takes back the older note fumaroles-dry.",
    "for": [
-    "reviewer"
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -132,6 +152,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1488,
+     975,
+     1565,
+     1108
+    ]
+   },
+   "id": "coast-drops",
+   "text": "stops.geojson has 53 drops along the east coast, all from the bank down towards the sea. They have no red arrow: the drawing has no floor below them, only the sea.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -185,6 +223,24 @@
    "outputs": {
     "decor.svg": "949702eabc016ff5767af87b3e4339e482aa1fd6",
     "labels.json": "57147e269ed64794bad63fb75a1c26e2b813fe01"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "ce3a9498aafb4ca31306a4d4e68b98483bde40f0",
+    "drawing.svg": "5a1f994e72f47aed724f3d5600dbba90211d9f8f",
+    "edges.geojson": "a98477bee9b018d507ccdae085e8752d9ae49051",
+    "features.geojson": "c4bb8917be3eeccd59743d55307373b6eac4b24d",
+    "frame.json": "23a6ed0a9678643966d642490967749749236a13",
+    "trim.json": "30019ca8b44b76df644e29dfe1ed7f4407a345ee",
+    "walkable.geojson": "24942343fa6c9a926f60f8cb277181f9a567a32c"
+   },
+   "outputs": {
+    "decor.svg": "b78553e9699545aaf59d4349f6bdf04fd78120c6",
+    "labels.json": "ee26c4e8bffc5923392f43c6eb3265a6963f8cd8"
    }
   }
  ]
