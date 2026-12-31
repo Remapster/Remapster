@@ -33,7 +33,7 @@ import urllib.parse
 import urllib.request
 import webbrowser
 
-from . import alternate, editdecor, editdoc, editwork, osys, paper, picture, zonefile
+from . import alternate, editdecor, editdoc, editmarkers, editwork, osys, paper, picture, zonefile
 from .bundle import Bundle
 from .imgio import atomic_write
 
@@ -284,10 +284,15 @@ class Editor:
         m = next(m for m in maps if m['map'] == key)
         base, draft = editdoc.read(b), editdoc.draft(b)
         problems += editdoc.problems(b)
+        try:
+            markers = editmarkers.shown(b, editdoc.data_of(editmarkers.path(b)))
+        except (SystemExit, Exception) as e:
+            markers = None
+            problems.append(f'The markers cannot be shown: {e}')
         return {**{k: m[k] for k in ('map', 'name', 'line', 'alternate_of')}, 'alternates': [x['map'] for x in maps if x['alternate_of'] == key],
                 'base': base, 'draft': draft and {**{k: draft[k] for k in ('state', 'base', 'at')}, 'rev': editdoc.rev(draft)},
                 'behind': editdoc.behind(b, draft['base']) if draft else [],
-                'drawn': self.drawn(b, base['state']), 'generated': editdoc.generated(b), 'pics': self.pics(b), 'problems': problems}
+                'drawn': self.drawn(b, base['state']), 'generated': editdoc.generated(b), 'pics': self.pics(b), 'markers': markers, 'problems': problems}
 
     def drawn(self, bundle, what):
         return pic().draw(bundle, labels=what.get('labels') or [], title=what.get('title'), compass=what.get('compass'), signs=what.get('signs'))

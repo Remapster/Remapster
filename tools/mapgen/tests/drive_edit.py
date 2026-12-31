@@ -4,10 +4,10 @@ It opens maps of a throwaway checkout and does with the mouse and the keys what 
 undo, switch tabs, reload, save, compose. After each step it looks at the page's state, at what is drawn and at the files, and takes
 screenshots. It needs `chromium` (or $CHROMIUM) and nothing beside Python: a small client of the DevTools protocol is below.
 
-It changes zones/ of CHECKOUT, so give it one that nobody works in, with the maps 230/0, 104/0, 82/0, 151/1, 245/0, 61/0, 103/0 and 105/0. With changes in zones/ it
+It changes zones/ of CHECKOUT, so give it one that nobody works in, with the maps 230/0, 104/0, 82/0, 151/1, 245/0, 246/0, 61/0, 103/0, 105/0, 138/1, 161/1, 238/1 and 238/2. With changes in zones/ it
 refuses, unless `--reset` lets it put zones/ back to git and clear the drafts. It never touches the checkout that it is run from.
 
-The steps are in six parts that do not need each other: each begins with zones/ as in git and no drafts. `--part 2` runs one, so that
+The steps are in seven parts that do not need each other: each begins with zones/ as in git and no drafts. `--part 2` runs one, so that
 they can run side by side, each in a checkout of its own; without it they run one after the other, and zones/ is put back in between.
 """
 import argparse
@@ -156,6 +156,10 @@ class Browser:
             fh.write(base64.b64decode(self.call('Page.captureScreenshot', format='png')['data']))
 
 
+def same_labels(js):
+    return js('same(tab.state.labels, tab.base.state.labels)')
+
+
 def until(test, what, seconds=10):
     end = time.time() + seconds
     while time.time() < end:
@@ -261,7 +265,8 @@ class Drive:
              ('leaving', 'closed', 'older', 'stopped', 'asked', 'broken', 'sizes'),
              ('two_people', 'filtered', 'together', 'next_map', 'known'),
              ('ten',),
-             ('signs', 'signs_saved', 'signs_of_two', 'signs_automatic', 'names', 'doors'))
+             ('signs', 'signs_saved', 'signs_of_two', 'signs_automatic', 'names', 'doors'),
+             ('markers', 'markers_crowded', 'markers_saved', 'markers_floors', 'markers_of_two', 'markers_alternate'))
 
     def run(self):
         b, js = self.b, self.js
@@ -935,6 +940,171 @@ class Drive:
         self.ok('an exit without a door keeps its arrow', js("signsOf(tab).d.arrows.length && signsOf(tab).d.arrows.every(i => tab.stage.nodes.get('sign ' + i).children.length && [...tab.stage.nodes.values()].some(n => n.arrow))"))
         self.shot('doors')
         b.key('h')
+
+    def marker(self, i):
+        """The middle of a marker's picture, in px of the window."""
+        return self.at(f"centre(KINDS.marker.geom(tab, {json.dumps(i)}))")
+
+    def carry(self, i, dx, dy, mods=CTRL, **how):
+        p = self.marker(i)
+        self.b.drag(p, [p[0] + dx, p[1] + dy], mods=mods, **how)
+
+    def text(self, zone):
+        return data_of(os.path.join(self.repo, 'zones', str(zone), 'markers.json')).decode()
+
+    def lines(self, zone, was):
+        """[(line as it was, line now)] of a zone's markers.json."""
+        a, b = was.split('\n'), self.text(zone).split('\n')
+        assert len(a) == len(b)
+        return [x for x in zip(a, b) if x[0] != x[1]]
+
+    def markers(self):
+        b, js = self.b, self.js
+        i, z, shown = 'auctionhouse', js('tab.view.z'), "getComputedStyle(tab.stage.marks).display !== 'none' && tab.stage.marks.childElementCount"
+        table = json.loads(data_of(os.path.join(self.repo, 'assets/targets/dat.json')))['icon_size']
+        self.ok('the markers are on the map, and those that the target leaves out are not', js(shown) >= 10 and not js("KINDS.marker.ids(tab).some(i => /inn|gobbie|synergy/.test(i))"))
+        self.ok('as large as the target has them', js(f"(b => b[2] - b[0])(tab.doc.markers.markers.{i}.box)") == 78 * table['layer:shops'])
+        r = js(f"(e => {{ const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }})(tab.stage.marker.get('{i}'))")
+        self.ok('and the picture is where one takes hold of it', all(abs(a - c) < .6 for a, c in zip(r, self.marker(i))))
+        self.shot('markers')
+        b.key('k')
+        self.wait(f"!({shown})", 'K hides them')
+        b.click(self.marker(i)) if js(f"!!KINDS.marker.geom(tab, '{i}')") else None
+        self.ok('none can be chosen then', not js("tab.sel.some(k => k.startsWith('marker:'))"))
+        self.shot('markers-hidden')
+        self.button('Show the shop and travel markers')
+        self.wait(shown, 'the button at the left shows them again')
+        b.click(self.marker(i))
+        self.ok('a click selects one', js('tab.sel') == [f'marker:{i}'])
+        self.wait("$('panel').textContent.startsWith('Auction House')", 'its panel has its name')
+        back = "[...document.querySelectorAll('#panel button')].find(e => e.textContent === 'Back to its saved place')"
+        self.ok('it is at its saved place', js(f'{back}.disabled'))
+        was = js(f'markerAt(tab, "{i}")')
+        self.carry(i, 40, -30, hold=lambda: self.shot('marker-dragging'))
+        now = js(f'markerAt(tab, "{i}")')
+        self.ok('it moves with the mouse', abs(now[0] - was[0] - 40 / z) < 2 and abs(now[1] - was[1] + 30 / z) < 2)
+        self.ok('in one step', js('tab.undo.length') == 1 and js('tab.dirty'))
+        b.key('ArrowRight')
+        b.key('ArrowDown', SHIFT)
+        by = [v - w for v, w in zip(js(f'markerAt(tab, "{i}")'), now)]
+        self.ok(f'the arrow keys move it by 1 and 10: {by}', abs(by[0] - 1) < .02 and abs(by[1] - 10) < .02)
+        self.shot('marker-moved')
+        end = js('tab.state.markers')
+        b.key('z', CTRL)
+        b.key('z', CTRL)
+        self.ok('undo goes back to the start', js(f'markerAt(tab, "{i}")') == was and not js('tab.dirty'))
+        b.key('z', CTRL | SHIFT)
+        b.key('z', CTRL | SHIFT)
+        self.ok('redo brings it all again', js('tab.state.markers') == end)
+        b.key('Delete')
+        self.wait("[...document.querySelectorAll('.note')].some(e => /Markers can only be moved/.test(e.textContent))", 'Delete says that a marker stays')
+        self.ok('and it does', js('tab.state.markers') == end)
+        self.button('Back to its saved place')
+        self.ok('the button puts it back', not js('tab.dirty') and js(f'{back}.disabled'))
+        b.key('z', CTRL)
+        self.ok('which undo takes back too', js('tab.state.markers') == end)
+        far = js("(() => { let n = 0; for (const id of KINDS.marker.ids(tab)) { const at = markerAt(tab, id), f = tab.doc.markers.frame; for (const p of [at, [0, 0], [1234.56, 78.9], [2048, 2048]]) n = Math.max(n, dist(toPx(f, toGame(f, p)), p)); } return n; })()")
+        self.ok(f'from the map to the game and back is the same place, to {far:.4f} px', far < .01)
+
+    def markers_crowded(self):
+        """Port Jeuno: a marker that lies under a name or another marker can be had."""
+        b, js = self.b, self.js
+        self.open('246', '246/0')
+        self.shot('markers-crowded')
+        n = js('KINDS.marker.ids(tab).length')
+        for i in js('KINDS.marker.ids(tab)'):
+            js(f"select(tab, ['marker:{i}'])")
+            self.carry(i, 12, 0)
+            self.ok(f'{i} moves alone', js(f"Object.keys(tab.state.markers).filter(k => !same(tab.state.markers[k], tab.base.state.markers[k]))") == [i] and same_labels(js))
+            b.key('z', CTRL)
+        self.ok(f'all {n} are where they were', not js('tab.dirty'))
+        b.key('Escape')
+        self.carry(js('KINDS.marker.ids(tab)')[0], 5000, 0)
+        self.ok('none leaves the map', js("KINDS.marker.ids(tab).every(i => markerAt(tab, i).every(v => v >= 0 && v <= 2048))"))
+        b.key('z', CTRL)
+
+    def markers_saved(self):
+        b, js = self.b, self.js
+        self.open('230', '230/0')
+        was = self.text(230)
+        self.ok('what was moved is still there', js('tab.dirty'))
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        got, at = self.lines(230, was), js('tab.state.markers.auctionhouse')
+        self.ok('one line of the file is another one', len(got) == 1 and '"auctionhouse"' in got[0][0])
+        a, c = (json.loads(x.strip().rstrip(',')) for x in got[0])
+        self.ok('by its place alone', {**a, 'x': at[0], 'y': at[1]} == c and list(a) == list(c))
+        self.wait("[...document.querySelectorAll('.note')].some(e => /nothing to compose/.test(e.textContent))", 'it says that there is nothing to compose')
+        self.wait("START.work.Akaden?.['230/0'] === 'markers'", 'and so does the list of maps')
+        b.key('z', CTRL)
+        b.key('z', CTRL)
+        b.key('z', CTRL)
+        b.key('z', CTRL)
+        self.ok('undo goes back over the save', js('tab.dirty'))
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.ok('the file is as it was, byte for byte', self.text(230) == was)
+
+    def markers_floors(self):
+        """Two floors of Windurst Walls open at once: each has its own, in one file."""
+        b, js = self.b, self.js
+        was = self.text(238)
+        self.open('238/1', '238/1')
+        self.open('238/2', '238/2')
+        ids = js('KINDS.marker.ids(tab)')
+        self.shot('markers-upstairs')
+        self.carry(ids[0], 20, 20)
+        js("show(tabs.find(t => t.map === '238/1'))")
+        self.quiet()
+        down = js('KINDS.marker.ids(tab)')
+        self.ok('no marker of one is on the other', len(down) > 3 and not {*down} & {*ids})
+        self.shot('markers-downstairs')
+        self.carry(down[0], -20, 20)
+        for key in ('238/1', '238/2'):
+            js(f"show(tabs.find(t => t.map === '{key}'))")
+            b.key('s', CTRL)
+            self.wait('!tab.saving && !tab.dirty', f'{key} is saved, without a question')
+        got = [json.loads(new.strip().rstrip(',')) for _, new in self.lines(238, was)]
+        self.ok('one line for each floor', sorted((e['map'], e['marker']) for e in got) == [(1, down[0]), (2, ids[0])])
+
+    def markers_of_two(self):
+        """A second person moved the same marker, and another, meanwhile."""
+        b, js = self.b, self.js
+        one, two = js('KINDS.marker.ids(tab)')[:2]
+        self.carry(one, 15, 0)
+        mine, text = js(f"tab.state.markers['{one}']"), self.text(238)
+        doc = json.loads(text)
+        for e in doc['markers']:
+            if e['map'] == 2 and e['marker'] in (one, two):
+                e['x'] += 2
+        with open(os.path.join(self.repo, 'zones/238/markers.json'), 'w') as fh:
+            json.dump(doc, fh)
+        b.key('s', CTRL)
+        self.wait("!!document.querySelector('dialog[open]')", 'the file changed: a question')
+        self.button('Put my changes on the new files')
+        self.wait("/Changed by both/.test(document.querySelector('dialog[open] h1')?.textContent)", 'what both changed is named')
+        self.ok('by its name', js("[...document.querySelectorAll('dialog[open] li')].map(e => e.textContent)") == [js(f"markerName(tab, '{one}')")])
+        self.button('All right')
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        want = [{**e, 'x': mine[0], 'y': mine[1]} if e['map'] == 2 and e['marker'] == one else e for e in doc['markers']]
+        self.ok('both are in the file', json.loads(self.text(238))['markers'] == want)
+
+    def markers_alternate(self):
+        b, js = self.b, self.js
+        was = self.text(161), self.text(138)
+        self.open('161/1', '161/1')
+        i = js("KINDS.marker.ids(tab).find(i => tab.doc.markers.markers[i].also.length)")
+        b.click(self.marker(i))
+        self.wait("/It is on .*138.* too, and moves there as well/.test($('panel').textContent)", 'the panel says that another map has it too')
+        self.shot('marker-on-two-maps')
+        self.carry(i, 25, 10)
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        new = [[json.loads(n.strip().rstrip(',')) for _, n in self.lines(z, w)] for z, w in zip((161, 138), was)]
+        self.ok('it moved on both', [len(x) for x in new] == [1, 1] and all(new[0][0][k] == new[1][0][k] for k in ('marker', 'x', 'y')))
+        self.open('138/1', '138/1')
+        self.ok('and shows there', js(f"tab.state.markers['{i}']") == [new[0][0]['x'], new[0][0]['y']])
 
     def field(self, name):
         """Click into a field of the panel."""
