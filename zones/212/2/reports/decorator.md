@@ -1,14 +1,16 @@
 # Decorator, map 212/2 (Gustav Tunnel), r0
 
-Nothing is added to this map: `decor.svg` and `labels.json` stay empty.
+The 14 corners of the caves are now ponds. Nothing else is added.
 
-- **Remarks and findings:** none this round.
-- **Names:** the game map prints only the title, which mapgen sets. The brief lists no exit to another zone. The passage south goes to map 212/1 of the same zone and gets no label (E-04).
-- **Water:** none. The 14 spots the data calls water are the dark pits in the cave corners. The cartographer drew them and compose fills them; they get no water and no arrow (W-12).
+- **Remarks and findings:** none for the decorator. The cartographer's remark hollows-with-water asks for the ponds.
+- **Water:** each of the 14 hollows is filled with the pond colour, on the exact points of its wall line (wall-1 to wall-14). That line is the edge, so there is no second one.
+- **Boulders:** the 14 new outlines in the caves are rock and stay unfilled.
+- **Names:** the game map prints only the title, which mapgen sets. There is no exit to another zone, and the passage south to map 212/1 gets no label (E-04).
 - **Landmarks and trees:** the game map shows none.
-- **Stairs:** none. I checked the seven climbs in the tunnels in the texture and the height map, and all but the one at 962,908 px in 3D.
+- **Stairs:** none. The last run checked the tunnel climbs and found ramps; I did not measure them again.
+- **Arrows:** none. The four drops in the data are edges of low rock shelves along the tunnel walls, with open floor beside them.
 
 ## Unsure of
 
-- **Ramps or stairs:** in six of the climbs the texture has bands of rock across part of the way, which can look like steps from above. The heights rise evenly there, so I left them as ramps. If the editors want them shown as steps, they are listed in `handoff.json`.
-- **Rock mounds:** a few on the cave floors are large enough to walk round. I left them out because the game map does. The rock stencil could show them if the editors want more than the game map has.
+- **Ramps or stairs:** six climbs have bands of rock across part of the way, which can look like steps from above. The last run measured an even rise, so they stay ramps. They are listed in `handoff.json`.
+- **Rock shelves:** in some tunnels a shelf 1.6 to 1.7 yalm high runs along the wall. The game map draws none, and neither does the floorplan. An editor may want the ledges shown.

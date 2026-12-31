@@ -34,6 +34,42 @@
     "D-11": "the exit to Cape Teriggan is open, its way fades out, the arrow starts just past it"
    },
    "summary": "The map shows the whole tunnel as the data has it: both exits and the passage to 212/2 are open, the walls join, the four pits are closed and filled, and the names stand where the game map prints them. The one finding is for compose: the floor has one tone over a climb of about 40 yalm."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T22:22Z",
+   "reviewed": {
+    "decor.svg": "cae60fbeccc736dd5d5ac91b8ccb47e6f166a9b9",
+    "drawing.svg": "747e2af2ef5de747828a9ed03d86628dcfce5452",
+    "labels.json": "6f14f934c9f9fef287dba986f6e3b396b9b1d3a5",
+    "map.svg": "b97d410ef320ad721df08860df6784d9884cced1"
+   },
+   "coverage": {
+    "K-6": "the way to Valkurm Dunes is open and fades out, solid sides, lightest shade at the top of the climb; clean",
+    "K-7": "both bends follow the data; the end chamber past the exit is left out on purpose; the floor changes shade twice along the climb",
+    "L-7": "the outer bend keeps its width, walls whole, one shade lighter than the chambers; clean",
+    "H-8": "the climb and its low shelves at the walls (W-05) are plain floor, wall-8 rings the boulder, both walls whole",
+    "I-8": "wall-6 and wall-7 ring the two boulders with paper inside, the walls follow the rock; the darker spots in the texture near the south wall are low",
+    "H-9": "wall-2 is the small pond wedge the remark asks for, filled green to its line, floor up to it; walls join it",
+    "I-9": "only the west wall of the J-9 chamber touches the corner, clean",
+    "J-8": "the long tunnel and its foot in the chamber follow the rock; the two free rocks at (1298,983) and (1321,988) are left out: one is under 10 px across, the other a mound about 1.3 yalm high with a gentle south side (W-08)",
+    "K-8": "the corner of the tunnel keeps its width, walls join, clean",
+    "J-9": "wall-1 is the small pond wedge the remark asks for, filled green to its line; both chamber walls end on it",
+    "F-9": "only the rounded north-west corner of the chamber, clean",
+    "G-9": "wall-4 is the small pond wedge the remark asks for, filled green; the passage to 212/2 is open and fades out; wall-9 rings the boulder",
+    "F-10": "tunnel and chamber meet at an open mouth, the spur of wall-5 is there in the texture too",
+    "G-10": "wall-3 is the small pond wedge the remark asks for, filled green; the narrow high holes are left out, wall runs past them",
+    "H-10": "the rounded south-east corner of the chamber follows the rock, clean",
+    "E-10": "both walls run on evenly beside the tunnel, clean",
+    "E-11": "the double bend keeps its width, no gap, clean",
+    "D-11": "the way to Cape Teriggan is open and fades out with solid sides, the arrow starts just past it"
+   },
+   "remarks": {
+    "cartographer:pits-smaller": "followed",
+    "cartographer:hollows-with-water": "followed"
+   },
+   "summary": "The map shows the whole tunnel as the data has it: both exits and the passage to 212/2 are open, the walls join, and the names stand where the game map prints them. The four corner hollows are now small green ponds, as both remarks ask, and four boulders have outlines. The climb to Valkurm Dunes now gets lighter in shades; nothing new was found."
   }
  ],
  "findings": [
@@ -52,7 +88,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The long climb to Valkurm Dunes has no height tone",
@@ -64,6 +100,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "map.svg now has three tone shapes, tone.L0.b0, b1 and b2: the floor turns lighter in K-7 at about 25 yalm and again near the border of K-7 and L-7 at about 40, and stays light to the Valkurm Dunes exit."
     }
    ]
   }

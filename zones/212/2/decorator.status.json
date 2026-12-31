@@ -20,18 +20,57 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7d00886cb6d967c42f65775541da511e8a17038e",
+    "edges.geojson": "7ba7848a74b0a0867eff3d79d6ab4f07c2bfa19e",
+    "features.geojson": "fa48ec50fec4babbb423ac1dda18d946ac544288",
+    "frame.json": "bcaf8cb7853949c14cd94405006f150ce248bedb",
+    "trim.json": "d00c86bd46c14da7d1bdae8bdf3a2ff8f6db2e0d",
+    "walkable.geojson": "494aecddd44f3fc188852d13f8c1431d4fc8ffbb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "empty-decor-meant",
-   "text": "decor.svg and labels.json are empty on purpose. The game map shows bare caves and tunnels: no name but the title, no water, no landmark, no gold building, no tree. The brief lists no exit to another zone, and the passage to map 212/1 gets no label (E-04).",
+   "id": "corner-ponds-filled",
+   "text": "The 14 corners of the caves are ponds (remark hollows-with-water, W-12, S-03): water.pond-1 to water.pond-14, each on the exact points of wall-1 to wall-14 and filled with rm-f-pond. The wall line is their edge, so they have no thin water edge of their own. The game map and the 3D view show no water there; that is known. If a wall line moves, its pond has to move with it. This takes back what my last run said of an empty decor.svg and dry pits.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels-meant",
+   "text": "labels.json is empty on purpose. The game map prints only the title, the brief lists no exit to another zone, and the passage to map 212/1 gets no label (E-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-drops-no-arrow",
+   "text": "The four drops in stops.geojson, at about 1078,904; 1109,884; 1032,1142 and 1016,1226 px, have no red arrow. Texture, height map and 3D show the edges of low rock shelves along the tunnel wall, 1.6 to 1.7 yalm high, with open floor beside them. No way leads over them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   },
   {
    "id": "ramps-not-stairs",
@@ -45,13 +84,13 @@
   },
   {
    "id": "rock-mounds-left-out",
-   "text": "The rock mounds on the cave floors are not drawn. The largest, such as that at 928,737 px, stand out in 3D, but the game map shows none of them.",
+   "text": "The low rock mounds on the cave floors are not drawn: the game map shows none of them. The 14 boulders with a closed outline (wall-15 to wall-28) are the cartographer's and stay unfilled, bare paper (W-08).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -69,6 +108,23 @@
    },
    "outputs": {
     "decor.svg": "b577314fcdf685f45fca253b7e103886b285d509",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7d00886cb6d967c42f65775541da511e8a17038e",
+    "edges.geojson": "7ba7848a74b0a0867eff3d79d6ab4f07c2bfa19e",
+    "features.geojson": "fa48ec50fec4babbb423ac1dda18d946ac544288",
+    "frame.json": "bcaf8cb7853949c14cd94405006f150ce248bedb",
+    "trim.json": "d00c86bd46c14da7d1bdae8bdf3a2ff8f6db2e0d",
+    "walkable.geojson": "494aecddd44f3fc188852d13f8c1431d4fc8ffbb"
+   },
+   "outputs": {
+    "decor.svg": "887d722fe44c3b6c2044c78dd48d1db2476a9ab0",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
