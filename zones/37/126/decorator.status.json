@@ -1,0 +1,122 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f97f98187e988a082e5d4ab6e5e475f7a64386e2",
+    "edges.geojson": "5a93488afaabcc71991fe1551c11148e0fb8477f",
+    "features.geojson": "445069a48185332187ad8340c1dc2e4b5f276240",
+    "frame.json": "f8b459ef571581a089a21ae7239aa7d58a2c055e",
+    "trim.json": "9f40db94c1f0b38a0c514cb1238260c08eac5bc4",
+    "walkable.geojson": "62c3585f47c1e8e0994263af5f1b369800e43a49"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "meant": true,
+   "text": "The map has no labels on purpose. There is no game map, and the data names no hall and no zone line. The way from Temenos (37/127) is a place of arrival inside the zone, which gets no name (N-02 and the rule on teleports in labels.html).",
+   "applies_to": {
+    "box": [
+     510,
+     450,
+     1540,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrows-no-stairs",
+   "meant": true,
+   "text": "No red arrow and no stairs. Every ledge has a ramp back up in the same hall, and the slopes show no treads in the texture. The east platform is a place of arrival by transport, not a drop.",
+   "applies_to": {
+    "box": [
+     510,
+     450,
+     1540,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "columns",
+   "meant": true,
+   "text": "The columns are landmarks here: eight on the rim of the sunken middle of the north hall, lying on its ledges, twelve in two rows in the central hall, two in each corner hall. Those of the corner halls are drawn 1 px farther from the ledge than they stand, so that light stays between.",
+   "applies_to": {
+    "box": [
+     600,
+     505,
+     1450,
+     1030
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-question",
+   "text": "The open question of the cartographer in shafts-as-pits still stands: whether players can drop into the shafts and walk on. Nothing in the decor depends on it.",
+   "applies_to": {
+    "box": [
+     820,
+     1458,
+     1228,
+     1592
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f97f98187e988a082e5d4ab6e5e475f7a64386e2",
+    "edges.geojson": "5a93488afaabcc71991fe1551c11148e0fb8477f",
+    "features.geojson": "445069a48185332187ad8340c1dc2e4b5f276240",
+    "frame.json": "f8b459ef571581a089a21ae7239aa7d58a2c055e",
+    "trim.json": "9f40db94c1f0b38a0c514cb1238260c08eac5bc4",
+    "walkable.geojson": "62c3585f47c1e8e0994263af5f1b369800e43a49"
+   },
+   "outputs": {
+    "decor.svg": "2980d44d83833c709ba6c9d85692478cd9226d27",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
