@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b5f950be69625c4f8b2507f4a155a8e6ba463955",
+    "edges.geojson": "ed6da345a45aa97883b44d5dd51bcefcb8c48d0f",
+    "features.geojson": "308a8ce2d70d51b806f9d044e19b314bcbcd560f",
+    "frame.json": "bd19be06f17216ba14ae4ab49788ff2b0281c665",
+    "trim.json": "745b1f3693f8c741fb2aeb6efa5f966651d42888",
+    "walkable.geojson": "a025a89124006d97cc14a1f72ceede432743b8af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +61,7 @@
   },
   {
    "id": "shaft-beams",
-   "text": "The three light bars from the ring to the rim of each pit are the supports that carry the round platform, drawn in paper colour because nobody walks on them. They are simplified: in 3D they are tall supports that rise past the ring. The other two supports of each shaft are pillars at the wall that do not carry the ring at its height, and are left out.",
+   "text": "The three light bars over each pit are the beams that run on from three of the five supports to the ring. They are as wide as the cartographer's supports and have the same paper colour, because nobody walks on them. Their edges are the thinner decoration line, so they read as scenery and not as a way across. In 3D they are part of tall supports that rise past the ring. The other two supports of each shaft have no beam to the ring, so none is drawn there.",
    "applies_to": {
     "box": [
      770,
@@ -112,6 +130,23 @@
    },
    "outputs": {
     "decor.svg": "2fe1ff962d0e3fa6a985acf4192cfae49d2254a5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b5f950be69625c4f8b2507f4a155a8e6ba463955",
+    "edges.geojson": "ed6da345a45aa97883b44d5dd51bcefcb8c48d0f",
+    "features.geojson": "308a8ce2d70d51b806f9d044e19b314bcbcd560f",
+    "frame.json": "bd19be06f17216ba14ae4ab49788ff2b0281c665",
+    "trim.json": "745b1f3693f8c741fb2aeb6efa5f966651d42888",
+    "walkable.geojson": "a025a89124006d97cc14a1f72ceede432743b8af"
+   },
+   "outputs": {
+    "decor.svg": "ab2ccf21a39d4a3b5b89b8326f0d49e1c15be860",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

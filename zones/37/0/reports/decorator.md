@@ -1,8 +1,10 @@
-# Decorator, map 37/0 (Temenos), round r0
+# Decorator, map 37/0 (Temenos), round r1
 
 There were no findings and no feedback to answer.
 
-**Drawn**, alike in both shafts: the inner edge of the ring round each platform, and the three supports that carry it across the pit.
+**Changed in r1**: the cartographer now draws the five supports across the rim of each shaft. The three beams over each pit are moved and widened by 1 to 2 px, so that they run on from those supports edge to edge. Nothing else changed.
+
+**Drawn**, alike in both shafts: the inner edge of the ring round each platform, and the three beams that run from the supports to it across the pit.
 
 **Left out, on purpose**
 - Water: the data has none.
