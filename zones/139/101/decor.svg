@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-jump{fill:none;stroke:#9c2f2a;stroke-width:6;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:12.6 6.9}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-margin{fill:#541f07}
+.rm-f-ruler{fill:#b4a38f}
+.rm-f-ruler_line{fill:#b0888a}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-margin{stroke:#541f07}
+.rm-c-ruler{stroke:#b4a38f}
+.rm-c-ruler_line{stroke:#b0888a}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="valley" data-name="Valley">
+</g>
+<g id="cave" data-name="Cave">
+<circle id="cave-disc" data-layer="landmarks" class="rm-s-building" cx="728" cy="678" r="23"/>
+</g>
+<g id="arena" data-name="Arena">
+<polygon id="spire-1" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="767,760 763,769 753,772 746,765 745,755 753,748 763,751"/>
+<polygon id="spire-2" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="839,754 833,761 824,762 818,755 820,746 828,741 836,745"/>
+<polygon id="spire-3" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="897,757 887,770 871,770 858,761 857,745 868,734 883,731 896,741"/>
+<polygon id="spire-4" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="936,754 929,762 917,761 911,752 911,741 919,734 930,736 938,743"/>
+<polygon id="spire-5" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="971,794 960,800 949,798 942,788 946,776 955,769 967,772 973,783"/>
+<polygon id="spire-6" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="996,781 993,787 986,788 981,784 981,778 986,774 993,775"/>
+<polygon id="spire-7" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="1016,809 1010,821 997,824 987,816 983,804 990,793 1002,791 1014,797"/>
+<polygon id="spire-8" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="1023,848 1014,855 1002,855 996,844 1001,834 1012,829 1022,836"/>
+<polygon id="spire-9" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="1042,912 1032,919 1021,914 1016,904 1022,893 1034,893 1043,900"/>
+<polygon id="spire-10" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="1040,938 1034,942 1027,938 1026,931 1031,925 1038,925 1042,932"/>
+<polygon id="spire-11" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="1041,962 1035,974 1023,980 1010,975 1006,962 1010,949 1023,944 1035,950"/>
+<polygon id="spire-12" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="1021,1011 1015,1020 1005,1019 997,1012 999,1002 1008,998 1018,1001"/>
+<polygon id="spire-13" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="997,1031 992,1037 984,1036 980,1029 982,1021 990,1019 997,1024"/>
+<polygon id="spire-14" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="984,1049 979,1051 973,1050 971,1044 974,1040 980,1038 984,1043"/>
+<polygon id="spire-15" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="997,1093 990,1096 983,1092 981,1085 986,1079 994,1080 999,1085"/>
+<polygon id="spire-16" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="1019,1120 1015,1130 1004,1132 996,1125 995,1114 1004,1108 1014,1111"/>
+<polygon id="spire-17" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="721,792 714,801 703,802 695,793 698,783 707,777 718,781"/>
+<polygon id="spire-18" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="753,796 744,804 733,802 726,792 730,781 742,778 752,784"/>
+<polygon id="spire-19" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="682,822 675,830 663,829 657,820 657,809 665,802 676,804 684,811"/>
+<polygon id="spire-20" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="733,833 722,839 711,837 704,827 708,815 717,808 729,811 735,822"/>
+<polygon id="spire-21" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="716,854 712,865 701,868 690,865 686,854 691,844 701,839 712,843"/>
+<polygon id="spire-22" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="683,882 676,896 661,899 648,890 644,876 652,862 667,860 681,867"/>
+<polygon id="spire-23" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="717,906 709,913 698,913 692,903 697,893 707,889 716,895"/>
+<polygon id="spire-24" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="689,935 677,946 661,943 649,932 651,915 664,906 680,906 691,918"/>
+<polygon id="spire-25" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="699,968 689,973 680,968 678,957 685,948 696,949 702,958"/>
+<polygon id="spire-26" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="711,987 707,995 697,998 690,992 690,982 697,976 707,978"/>
+<polygon id="spire-27" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="706,1013 701,1019 694,1018 689,1013 690,1006 697,1003 704,1005"/>
+<polygon id="spire-28" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="738,1037 730,1048 716,1049 707,1040 705,1026 714,1016 727,1016 738,1024"/>
+<polygon id="spire-29" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="661,995 652,1000 641,997 637,987 643,978 654,976 662,983"/>
+<polygon id="spire-30" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="765,1043 758,1047 751,1042 749,1034 754,1028 762,1029 768,1035"/>
+<polygon id="spire-31" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="783,1062 779,1073 767,1076 758,1068 757,1056 767,1048 778,1052"/>
+<polygon id="spire-32" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="739,1072 732,1080 722,1081 715,1073 718,1063 726,1058 736,1062"/>
+<polygon id="spire-33" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="785,1104 777,1113 765,1113 756,1106 755,1094 763,1086 775,1084 784,1092"/>
+<polygon id="spire-34" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="804,1085 797,1091 787,1088 784,1079 789,1070 799,1069 805,1076"/>
+<polygon id="spire-35" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="886,1106 874,1111 862,1110 855,1099 859,1087 869,1079 882,1082 887,1094"/>
+<polygon id="spire-36" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="855,1112 850,1124 838,1128 826,1124 821,1112 827,1101 838,1095 850,1100"/>
+<polygon id="spire-37" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="881,1145 876,1154 865,1155 859,1146 860,1136 869,1130 879,1135"/>
+<polygon id="spire-38" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="909,1146 901,1152 892,1152 887,1143 891,1134 900,1131 908,1136"/>
+<polygon id="spire-39" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="883,1186 877,1190 871,1187 868,1181 872,1175 878,1175 883,1179"/>
+<polygon id="spire-40" data-layer="decorations" class="rm-f-paper rm-s-decoration" points="897,1179 893,1181 888,1179 887,1173 890,1169 896,1169 899,1174"/>
+<polygon id="floor-plate-1" data-layer="decorations" class="rm-s-detail" points="848,834 870,834 893,847 886,870 866,866 847,860"/>
+<polygon id="floor-plate-2" data-layer="decorations" class="rm-s-detail" points="897,880 920,866 936,884 950,905 932,922 914,914"/>
+<polygon id="floor-plate-3" data-layer="decorations" class="rm-s-detail" points="932,925 947,938 933,960 906,978 890,960 905,938"/>
+<polygon id="floor-plate-4" data-layer="decorations" class="rm-s-detail" points="825,973 842,963 874,966 878,992 858,996 827,995"/>
+<polygon id="floor-plate-5" data-layer="decorations" class="rm-s-detail" points="785,920 811,920 821,945 821,968 803,968 787,950"/>
+<polygon id="floor-plate-6" data-layer="decorations" class="rm-s-detail" points="804,845 831,862 831,880 816,899 788,890 793,865"/>
+<circle id="floor-ring-outer" data-layer="decorations" class="rm-s-detail" cx="860" cy="916" r="33"/>
+<circle id="floor-ring-inner" data-layer="decorations" class="rm-s-detail" cx="860" cy="916" r="16"/>
+<polygon id="statue" data-layer="landmarks" class="rm-f-paper rm-s-building" points="774,772 812,755 820,773 782,790"/>
+</g>
+</svg>
