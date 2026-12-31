@@ -63,6 +63,29 @@
     "decorator:wood-round-the-arena": "followed: the texture map and the 3D views show no wood round any of the five areas, the ground ends in the open, so there is nothing to draw"
    },
    "summary": "Five separate areas of natural ground, each closed all round, with rocks, firs and five pavilions drawn alike; all of it matches the heights and the texture. One fault: the long wall of the southern ruin is drawn closed across an open doorway and a break people can walk through. What one sees in the western hole is still a question for the editors."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T20:48Z",
+   "reviewed": {
+    "decor.svg": "c9f73e279d794c163a4eb55305d27d92f8a2d747",
+    "drawing.svg": "5297b31f4749be44f63e09b91e142830de609dc8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "1d2e5e82b7bd62359c408d7b18d617315e538493"
+   },
+   "coverage": {
+    "G-10": "unchanged, tip of the western area closed, clean",
+    "H-10": "unchanged, clean",
+    "G-11": "unchanged; edge and wall-33 clean",
+    "H-11": "the doorway in the ruin's eastern wall is open now, about 5 px of clear floor between square ends; the rest is clean",
+    "I-10": "unchanged, both tips closed, clean",
+    "I-11": "unchanged, clean",
+    "G-12": "unchanged, edge and wall-36 clean",
+    "H-12": "wall-37 ends at the break at y 1507 and runs to a point; the stub south of it has no line, which is right (W-08); edge clean",
+    "H-13": "unchanged, southern end closed, clean"
+   },
+   "summary": "The ruin's eastern wall is open now at its doorway and at its break, and nothing else changed. No finding is open. What one sees in the western hole, and whether the ruin's open door ever shuts, are questions for the editors."
   }
  ],
  "findings": [
@@ -81,7 +104,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-35 closes an open doorway and a break in the ruin's wall",
@@ -104,6 +127,13 @@
       "wall-35",
       "wall-37"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-35 ends at (982,1465) and wall-37 runs from (982,1473) to the break at (982,1507); on the finished map about 5 px of clear floor stay at the doorway, and the short stub south of the break is left out, which W-08 allows"
     }
    ]
   }
