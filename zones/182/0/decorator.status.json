@@ -1,0 +1,110 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f30b7d4c497dd638eb01502321f58c3e81ef543d",
+    "edges.geojson": "8754654fbd1143352dde57de813204c0c4fb3044",
+    "features.geojson": "15c2fbf57de714b08f797ed838edf7c5ddbe4652",
+    "frame.json": "10d46058a13f7d216ac53d9343932a08090348b5",
+    "trim.json": "0f20bbe48003e91c90fc66cd1cc56e348d9bf7a3",
+    "walkable.geojson": "d65e82149775b27d41ff7f1f49970b7966306c96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ramps",
+   "text": "The bridge to the south arena (y 1504 to 1600) and the north walkway (y 318 to 370) climb, but their texture and the 3D view show smooth paving with no treads. They are ramps and have no stair lines (F-08), against the cartographer's note on the bridge. The west and east flights have treads and are drawn.",
+   "applies_to": {
+    "box": [
+     1008,
+     318,
+     1104,
+     1618
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gate-building",
+   "text": "The gate building is drawn as a landmark on purpose: two halves with paper inside, its walls at y 1080 and y 1182 with their piers, traced from the texture map from x 340 to x 1481. Its west part really runs farther than its east part. Nobody walks inside but in the passage. The lines across the way south of it are the drawbridge, not a barrier and not stairs.",
+   "applies_to": {
+    "box": [
+     338,
+     1068,
+     1483,
+     1293
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "plants",
+   "text": "The trees and bushes stand where the 3D view shows real ones, on the earth patches at the broken rims (L-09). They are not on the texture map, as the trim takes them away. The six small circles are braziers.",
+   "applies_to": {
+    "box": [
+     828,
+     380,
+     1300,
+     1850
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "conflux-names",
+   "text": "Only the conflux at (1056, 556) has a name, as it alone leads to another zone. The 15 others lead into this zone and have none (N-02). No area has a name in the data, and there is no game map, so none is given.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f30b7d4c497dd638eb01502321f58c3e81ef543d",
+    "edges.geojson": "8754654fbd1143352dde57de813204c0c4fb3044",
+    "features.geojson": "15c2fbf57de714b08f797ed838edf7c5ddbe4652",
+    "frame.json": "10d46058a13f7d216ac53d9343932a08090348b5",
+    "trim.json": "0f20bbe48003e91c90fc66cd1cc56e348d9bf7a3",
+    "walkable.geojson": "d65e82149775b27d41ff7f1f49970b7966306c96"
+   },
+   "outputs": {
+    "decor.svg": "60ff5c0b840b1b29e74bd56b9c89262c9d43aae5",
+    "labels.json": "62d8ee2904d98997d4faa61db63e38fee9f7ffb2"
+   }
+  }
+ ]
+}
