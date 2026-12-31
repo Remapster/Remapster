@@ -21,6 +21,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+    "edges.geojson": "8efd2d4c86de50529e9e62309f19228d3ec1dcba",
+    "features.geojson": "4e04df8438d91d06ade4c61cc68dc1ce58326091",
+    "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+    "trim.json": "3c399da7d5d0146a8e50e57614ad14bfa4beff34",
+    "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -80,6 +99,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "south-columns",
+   "text": "The south ground has a few tall square columns like those of F002 that are not drawn. Seen in 3D: (1162,1427) and (1181,1427). Rings in the height map, not checked in 3D: (1123,1517), (1046,1542) and (1066,1619). No finding asks for them, so they were left; say if they should be drawn too.",
+   "applies_to": {
+    "box": [
+     1040,
+     1420,
+     1190,
+     1625
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -98,6 +135,24 @@
    },
    "outputs": {
     "decor.svg": "1724247e2a8ed2399971371a65860534ae7bda6f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+    "edges.geojson": "8efd2d4c86de50529e9e62309f19228d3ec1dcba",
+    "features.geojson": "4e04df8438d91d06ade4c61cc68dc1ce58326091",
+    "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+    "trim.json": "3c399da7d5d0146a8e50e57614ad14bfa4beff34",
+    "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+   },
+   "outputs": {
+    "decor.svg": "8317788f5a6275b3ef4301fe74d77e0477f246ce",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
