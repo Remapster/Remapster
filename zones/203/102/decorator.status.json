@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e6248806ec9c986019dee7377667150c10e7687a",
+    "edges.geojson": "ddd95e707fa263c077a7d22014896c9d513ed8ed",
+    "features.geojson": "a3c5e14583bd56c8b7944942ceeff454feb7e06b",
+    "frame.json": "5f981cf1c7765148ed51bdae42ceff2681f8b88d",
+    "trim.json": "f2ef2beb05571383eb107ad17da2dace5f90b2de",
+    "walkable.geojson": "50d4c005baf11bcf1c2cb00e19ad7dbada179cb7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "paving-joints",
+   "text": "The lines in the arena are the joints of the six-sided stones, traced from the texture map at their true places. The stones at the rim are cut off by the edge of the paving there too. They are laid floor, level with the ground round them: no wall, no step.",
+   "applies_to": {
+    "box": [
+     1303,
+     743,
+     1527,
+     969
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-crystal",
+   "text": "No crystal or other object stands in the arena in the zone's geometry (3D views from three spots), and there is no game map that shows one, so none is drawn.",
+   "applies_to": {
+    "box": [
+     1181,
+     616,
+     1655,
+     1096
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e6248806ec9c986019dee7377667150c10e7687a",
+    "edges.geojson": "ddd95e707fa263c077a7d22014896c9d513ed8ed",
+    "features.geojson": "a3c5e14583bd56c8b7944942ceeff454feb7e06b",
+    "frame.json": "5f981cf1c7765148ed51bdae42ceff2681f8b88d",
+    "trim.json": "f2ef2beb05571383eb107ad17da2dace5f90b2de",
+    "walkable.geojson": "50d4c005baf11bcf1c2cb00e19ad7dbada179cb7"
+   },
+   "outputs": {
+    "decor.svg": "ab70ec73f032d6d162b9ff13002df0a8474ebc79",
+    "labels.json": "371ac50f37af85f55133f7c1899eca03affa200b"
+   }
+  }
+ ]
+}
