@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "ebb6004e7cf91d26b70d399927d6a3db6314bd32",
+    "edges.geojson": "efe179effd61e96b7ee84ac56bbdcecd5490e4ce",
+    "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+    "frame.json": "8a02010f298cac74c6ea8492b1e09021962ee0ea",
+    "trim.json": "5922349ef4a379531f1fa465c780e8cae236e09e",
+    "walkable.geojson": "70dd01472f5d2a51c904d3d23849546f1d0d82c1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -109,14 +127,14 @@
     ]
    },
    "id": "rock-columns",
-   "text": "The big chambers hold rock columns from floor to roof, 6 to 8 px wide, for example at (905, 784), (880, 811), (1264, 995), (1464, 1124), (1507, 1064), (1270, 1241). The game map leaves them out and so does the drawing: plain floor, their traced lines dropped on purpose.",
+   "text": "The big chambers hold rock columns from floor to roof. Only the largest, in the junction at (1010, 1201), about 10 by 13 px, is drawn: wall-20, a closed wall line with bare paper inside (W-08); it is rock, no hole. The others are at most about 10 by 8 or 8 by 10 px, for example at (905, 784), (880, 811), (1264, 995), (1464, 1124), (1507, 1064), (1270, 1241), and stay out on purpose, as on the game map: plain floor.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -187,6 +205,22 @@
    },
    "outputs": {
     "drawing.svg": "e9ac595a0d2a16db6f8a5e2935491c32fb067528"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "ebb6004e7cf91d26b70d399927d6a3db6314bd32",
+    "edges.geojson": "efe179effd61e96b7ee84ac56bbdcecd5490e4ce",
+    "features.geojson": "46322265c84e0b80083946bd284cd291e319f370",
+    "frame.json": "8a02010f298cac74c6ea8492b1e09021962ee0ea",
+    "trim.json": "5922349ef4a379531f1fa465c780e8cae236e09e",
+    "walkable.geojson": "70dd01472f5d2a51c904d3d23849546f1d0d82c1"
+   },
+   "outputs": {
+    "drawing.svg": "3781039905c5a74517651cbc9e602c78d91fef62"
    }
   }
  ]
