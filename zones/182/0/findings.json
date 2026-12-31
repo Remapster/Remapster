@@ -79,6 +79,53 @@
     "G-14": "west rim whole, straight run of the paving colour; clean"
    },
    "summary": "The map is complete, true to the texture and heights, and easy to follow from the north walkway to the south arena. One thing misleads: the drawbridge is drawn as closed frames across the only way south of the gate. The broken ends of the two stair flights and the north walkway are too dark where they cross ledges nobody reaches."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T19:57Z",
+   "reviewed": {
+    "decor.svg": "31e7b6405604b63d833cfdddcfdf6cec393b2e26",
+    "drawing.svg": "ef4ed32f9be7fb61bc9f99b8d084e75fb15c2100",
+    "labels.json": "62d8ee2904d98997d4faa61db63e38fee9f7ffb2",
+    "map.svg": "df980e26fe75bb979064b009ad17faecb16ac230"
+   },
+   "coverage": {
+    "H-1": "tip of the walkway: full line between the parapets, joined; clean",
+    "I-1": "wall-19 across the ledge is pale now and joins; clean",
+    "H-2": "wall-3 full only between the parapets, wall-18 pale over the ledge; no gap at the joints",
+    "I-2": "pale ledge end meets the pale outer edge; clean",
+    "G-2": "unchanged: empty paper and the tower corner; clean",
+    "G-3": "unchanged parapet and pale ledge; clean",
+    "H-3": "unchanged: foot of the walkway open, tower and corner join; clean",
+    "I-3": "unchanged: parapets, tower and brazier right; clean",
+    "J-3": "unchanged: straight parapet, pale ledge; clean",
+    "D-3": "broken end full only across the stairs; joins the parapet; clean",
+    "E-3": "wall-14 pale across the ledge, joined to its outer edge; stairs unchanged",
+    "D-4": "wall-15 pale across the south ledge; corner closed; clean",
+    "E-4": "unchanged: parapet, pale ledge and stairs; clean",
+    "F-3": "unchanged: parapet and pale ledge; clean",
+    "F-4": "unchanged: terrace corner joined, ledge pale; clean",
+    "K-3": "unchanged: stairs begin where the texture has treads; clean",
+    "L-3": "broken end full across the stairs, wall-16 pale over the ledge; joined",
+    "K-4": "unchanged: parapet and pale ledge; clean",
+    "L-4": "wall-17 pale over the ledge, corner closed; clean",
+    "K-5": "unchanged: end of the pale ledge, closed; clean",
+    "G-8": "unchanged: arc, parapet and gate front; clean",
+    "H-8": "unchanged: gate opening as wide as its door; clean",
+    "H-9": "passage and deck are plain open floor now, no line across; side walls whole",
+    "I-8": "unchanged: terrace floor and east jamb; clean",
+    "I-9": "east side of the passage and piers whole after the deck was cleared; clean",
+    "G-10": "unchanged: rim and earth patch; clean",
+    "H-10": "deck runs open onto the arena, frames gone, west side wall joins the rim; clean",
+    "G-11": "unchanged: earth patch with tree and bush; clean",
+    "H-11": "unchanged: open floor, pillar foot; clean",
+    "I-10": "east side wall of the deck joins the rim, no line across; earth patch unchanged",
+    "J-10": "unchanged: rim and tree on the patch; clean",
+    "I-11": "unchanged: pillar foot and rim; clean",
+    "J-11": "unchanged: east rim with its earth strip; clean"
+   },
+   "summary": "Both findings are fixed and nothing new came up. The way from the north walkway through the gate to the south arena is open and reads at once, and the ledges nobody reaches step back all the way round."
   }
  ],
  "findings": [
@@ -97,7 +144,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The drawbridge reads as a barrier across the only way south",
@@ -119,6 +166,13 @@
      "changed": [
       "drawbridge"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The frames and all lines across the way are gone; the deck is plain floor between its two side walls, which meet the arena's rim (H-9, H-10)."
     }
    ]
   },
@@ -139,7 +193,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Broken ends are full dark across the unreached ledges",
@@ -169,6 +223,13 @@
       "wall-18",
       "wall-19"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The end lines stay full only between the parapets; the six pieces across the ledges (wall-14 to wall-19) are pale and join both ways with no gap (D-3, D-4, E-3, L-3, L-4, H-1, H-2, I-1, I-2)."
     }
    ]
   }
