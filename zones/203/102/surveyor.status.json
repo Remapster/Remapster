@@ -1,0 +1,132 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a3c5e14583bd56c8b7944942ceeff454feb7e06b",
+    "frame.json": "5f981cf1c7765148ed51bdae42ceff2681f8b88d",
+    "walkable.geojson": "50d4c005baf11bcf1c2cb00e19ad7dbada179cb7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "double-lines-corridor",
+   "text": "Both sides of the corridor show two lines about 16 px apart. Between them the walkable floor slopes up from 20.0 to about 20.5 yalm, then the wall rises. The outer line (y 782 and y 930 px on the straight part) is the wall. The inner line (y 798 and 914) is only the foot of that slope and is no wall, except at the three pairs of ribs (x 590-642, 846-898, 1102-1154 px): there the inner line runs round the rib and is the wall.",
+   "applies_to": {
+    "box": [
+     94,
+     192,
+     300,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-projections",
+   "text": "The rim of the arena has three wall projections, north, south and east. They are solid rock standing into the arena, not doorways: no exit or passage lies there. The rim is closed. The lines at each projection leave small gaps at its corners (about 23 px or less); join them.",
+   "applies_to": {
+    "box": [
+     340,
+     150,
+     416,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-past-exit",
+   "text": "The only way out is west, to Fei'Yin (z5n2, at 411,856 px). The pictures and wall lines run on past it, round two bends to the west edge of the map. That is the way beyond the zone line, not floor of this map, and there is no game map to say how far to draw it: a short piece is enough (E-02).",
+   "applies_to": {
+    "box": [
+     0,
+     190,
+     103,
+     366
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bank-tops",
+   "text": "The pale strips along the walls and on the ribs and projections, about 22 to 23.5 yalm high, are the walls cut off 3 yalm over the floor. The data has some ground on them; nobody gets there. Not floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-paving",
+   "text": "The round field of six-sided stones in the arena is paving, flat at 20.0 yalm like the ground round it: no step, no wall line.",
+   "applies_to": {
+    "box": [
+     325,
+     185,
+     382,
+     243
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes only the ceiling and the upper walls, everything more than 3 yalm over the floor. There is no game map, so nothing it draws is lost.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a3c5e14583bd56c8b7944942ceeff454feb7e06b",
+    "frame.json": "5f981cf1c7765148ed51bdae42ceff2681f8b88d",
+    "walkable.geojson": "50d4c005baf11bcf1c2cb00e19ad7dbada179cb7"
+   },
+   "outputs": {
+    "trim.json": "f2ef2beb05571383eb107ad17da2dace5f90b2de"
+   }
+  }
+ ]
+}
