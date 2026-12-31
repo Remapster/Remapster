@@ -75,6 +75,55 @@
     "decorator:wood-round-the-arena": "followed: the 3D views of the west, south and east areas from outside, and of the north area from above and within, show bare grass edges over open air and no wood, so there is nothing to draw"
    },
    "summary": "The four areas have the right shape: every rim lies on the edge of the ground, is closed all round, and all floor inside is open. Windmills, towers, pillars and platforms are at their places and read well. One windmill in the east touches the rim and looks like a wall there; the rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T20:46Z",
+   "reviewed": {
+    "decor.svg": "658e486918670c4e6adaf548a619f107dc5668a0",
+    "drawing.svg": "e982db0566eefaaa6cc6d9dad5a8c0c393beefed",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a6d921cbc2925f36a6f674f64a6cab2e1d522b5a"
+   },
+   "coverage": {
+    "H-4": "unchanged, rim clean",
+    "H-5": "unchanged, rim and columns clean",
+    "I-5": "the platform's outline is gone, its light floor and two pillars stay",
+    "J-4": "unchanged, tip closed",
+    "J-5": "platform without outline, pillars whole; rim clean",
+    "D-5": "unchanged, clean",
+    "E-5": "unchanged, clean",
+    "D-6": "unchanged, windmill reads well",
+    "E-6": "platform without outline, four pillars whole",
+    "F-5": "unchanged, tip closed",
+    "F-6": "unchanged, clean",
+    "H-6": "unchanged, clean",
+    "I-6": "unchanged, clean",
+    "D-7": "unchanged, clean",
+    "E-7": "unchanged, clean",
+    "J-7": "unchanged, tip closed",
+    "K-7": "unchanged, clean",
+    "J-8": "unchanged, clean",
+    "K-8": "windmill now stands clear of the rim, about 12 px of floor above its arm; the way past it is open on both sides",
+    "K-9": "unchanged, clean",
+    "L-9": "unchanged, clean",
+    "L-8": "platform without outline; second windmill as before",
+    "M-8": "platform without outline, pillars whole; rim clean",
+    "M-9": "unchanged, clean",
+    "E-9": "rim unchanged and clean, the tree stays inside the arm",
+    "F-9": "rim shows whole, only two branch tips touch it; rock clear of the tree",
+    "E-10": "unchanged, clean",
+    "F-10": "unchanged, clean",
+    "G-9": "platform without outline; only branches of south-tree-5 cross the rim",
+    "H-9": "unchanged, tip closed",
+    "G-10": "platform's south half without outline; rest unchanged",
+    "H-10": "unchanged, clean",
+    "F-11": "unchanged, clean",
+    "G-11": "unchanged, clean",
+    "H-11": "unchanged, clean"
+   },
+   "summary": "All three findings are fixed and nothing new came up. The four areas have the right shape, their floor is open from end to end, and the windmills, towers, pillars, trees and rocks each read alone. Only the question to the editors about the hole in K-8 remains."
   }
  ],
  "findings": [
@@ -102,7 +151,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The north-west windmill's upper arm joins the rim and reads as a wall",
@@ -133,6 +182,13 @@
       "east-windmill-1-sail-4",
       "east-windmill-1-arm-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the whole windmill stands 10 px farther south, about 12 px of floor show between its upper arm and the rim, and it keeps clear of the hole and the rocks"
     }
    ]
   },
@@ -153,7 +209,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "One tree hides the rim, the next one runs into a rock",
@@ -176,6 +232,13 @@
       "south-tree-1",
       "south-rock-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the rim shows whole, only two thin branch tips of south-tree-1 touch it, and south-rock-1 is clear of south-tree-2"
     }
    ]
   },
@@ -197,7 +260,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The four low platforms have an outline",
@@ -222,6 +285,13 @@
       "south-platform",
       "east-platform"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the outlines are gone on all four platforms; the light floor and the four pillars of each stay"
     }
    ]
   }
