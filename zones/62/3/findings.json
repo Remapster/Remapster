@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "62/3",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -93,6 +93,54 @@
     "G-12": "door open between wall-12 and wall-13, unchanged"
    },
    "summary": "The lava is now drawn as brown pits all over the map: two lakes with their rocks, the twin pools and seventeen small pools, each at its place in the texture. All ways round them and both doors are open, and no gold is left. Only the ragged tone step in the north tunnel remains, which is compose's."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T08:57Z",
+   "reviewed": {
+    "decor.svg": "914503a9bb1030b7eba2c3f0fd311d76665e11e1",
+    "drawing.svg": "e26dbc9c370b8e30a53dbd1ddcc68774ef217d72",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4a37f4cd84a78433f07bbba5cf8de8fe021b4200"
+   },
+   "coverage": {
+    "K-4": "north side of the short way past the gate, dashed and fading; clean",
+    "J-5": "empty now: the chamber and the blind tunnel are gone as asked; clean",
+    "K-5": "gate open, 32 px of way go on west and fade out; tunnel sides whole; the tone step of F002 looked at",
+    "J-6": "three pools closed and filled to their lines, way round them open on all sides, hall walls join; clean",
+    "K-6": "south side of the tunnel into the north hall, joins the hall wall; clean",
+    "H-6": "corner of the tunnel wall only, joins; clean",
+    "I-6": "round chamber with its pool, way round it open, both tunnels open; clean",
+    "H-7": "west wall of the tunnel, whole; clean",
+    "I-7": "tunnel fork round the two rock blocks, all ways open, walls closed; clean",
+    "F-7": "north wall of the west tunnel, whole; clean",
+    "G-7": "north wall of the tunnel, meets wall-5 without a gap; clean",
+    "F-8": "bend of the west tunnel, both sides whole, way open; clean",
+    "G-8": "south wall of the tunnel into the centre hall, way open; clean",
+    "J-7": "round chamber with its pool, both tunnels open into it, walls whole; clean",
+    "I-8": "round chamber with its pool, both tunnels open into it, walls join; clean",
+    "J-8": "only the corner of the tunnel wall; clean",
+    "E-8": "tunnel runs down into the west hall, open and whole; clean",
+    "E-9": "west hall with two closed pools, room to walk round both, tunnels north and south open; clean",
+    "F-9": "only the east wall of the west hall touches it; clean",
+    "H-8": "centre hall: four pools and the crescent closed, the hall stays open west of the crescent, north and east tunnels open; clean",
+    "H-9": "south end of the hall, the east way open between wall-18 and wall-19, way open past the pools; clean",
+    "I-9": "round chamber with its pool, way round it open; clean",
+    "E-10": "small chamber at the tunnel bend with its pool, way round it open; clean",
+    "F-10": "tunnel north of the lava hall open, west lake and its rocks closed, way onto the path open; the lake's brown is in the new finding",
+    "G-9": "empty paper; clean",
+    "G-10": "tunnel along the lava hall open to the twin pools, east lake closed; the lake's brown is in the new finding",
+    "H-10": "twin pools filled up to the cave wall, the rock bridge between them open; clean",
+    "F-11": "west lake with its rocks, the path beside it open and its wall whole; the lake's brown is in the new finding",
+    "G-11": "east lake with its rocks, the path open at its narrowest by the leaning rock; the lake's brown is in the new finding",
+    "F-12": "round south chamber, closed where the ground ends, no exit there in the data; clean",
+    "G-12": "door at 832,1504 open between its frames, tunnel sides whole; clean"
+   },
+   "remarks": {
+    "cartographer:passage-at-gate-k5": "followed"
+   },
+   "summary": "The passage at the gate in K-5 is as the remark asks: the chamber and the blind tunnel are gone, and a short open way goes on west and fades out. All ways and both doors are open, walls join, and every pool lies where the texture has it. Two low points are left: the two lava lakes are filled as pits, which W-12 no longer wants, and the ragged tone step in the north tunnel."
   }
  ],
  "findings": [
@@ -194,6 +242,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the tone's edge at y = 628 to 633 and the light scrap at the east wall are as they were; compose has not changed them"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "softer in the middle of the tunnel now, but the tone still breaks off in a hard edge at the west wall, 1401-1403, 633, and the light scrap at the east wall, 1420-1423, 630-637, is still there"
     }
    ]
   },
@@ -386,6 +441,37 @@
    "title": "Lava is drawn as gold, and is a brown pit in the matching hall of 62/2",
    "text": "The two lakes and the twin pools have the gold of a building (rm-f-building). They are lava, as the texture shows, and M-04 keeps lava ochre. The hall of 62/2 at (1380, 1210) has the same shape, a winding way between two lakes of lava, and is drawn there with brown pits (W-12); a player who sees both maps takes them for different things (Z-01). Right: take these six shapes out of decor.svg. The cartographer has a finding of its own to draw them as pits, and compose fills them. Also in: G-11, H-9, H-10.",
    "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "F-11",
+   "box": [
+    708,
+    1272,
+    958,
+    1469
+   ],
+   "ids": [
+    "wall-8",
+    "wall-9"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The two lava lakes are filled as pits",
+   "text": "wall-8 and wall-9 have data-pit=\"1\", so both lakes are dark brown. W-12 says since 2026-12-29 that a lake of lava is no pit, M-04 keeps lava ochre, and the game map tints both lakes a light gold. They became pits by F004 of 2026-12-27, which is older than that rule and wanted them like the matching hall of 62/2. Their lines, their rocks and the path between them are right and stay. Right would be both lakes without the pit's brown, and the hall of 62/2 changed with them (Z-01). The style guide does not say which fill a lake of lava gets instead, nor whether the small pools count as lakes, so an editor's word is needed first; the handoff lava-lake-rule asks for it. Low, because nobody can walk there and no way is misread. Also in: F-10, G-10, G-11.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
