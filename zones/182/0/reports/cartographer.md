@@ -1,6 +1,8 @@
-# Walk of Echoes, 182/0, round r0
+# Walk of Echoes, 182/0, round r1
 
-There were no remarks and no findings.
+## Findings
+
+- F002, fixed: the broken ends of the west flight, the east flight and the north walkway are full lines only between the parapets, and pale across the ledges nobody reaches. Nothing else changed since r0.
 
 ## What I drew
 
