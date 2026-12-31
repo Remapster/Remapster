@@ -1,0 +1,204 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "all halls and corridors, and the two six-sided chambers at the south end with their ring platform at 2.4 yalm",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      204,
+      340,
+      308,
+      400
+     ],
+     "h": [
+      -3,
+      3
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      204,
+      364,
+      308,
+      400
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "ceilings and upper walls over the halls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      222,
+      320,
+      270
+     ],
+     "h": [
+      6,
+      14.2
+     ],
+     "why": "tops of the arches, beams and hanging lamps between the columns of the central hall, over 6 yalm up: ornaments nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      128,
+      150,
+      384,
+      192
+     ],
+     "h": [
+      13,
+      14.2
+     ],
+     "why": "tops of the window frames high on the walls of the two corner halls: ornaments nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      204,
+      364,
+      308,
+      400
+     ],
+     "h": [
+      3,
+      10
+     ],
+     "why": "tops of the lamps and their arms round the two ring platforms, 4 and 7.5 yalm up: ornaments nobody can reach"
+    }
+   ]
+  },
+  {
+   "name": "shafts",
+   "why": "what lies under the ring platforms: the pit of each shaft. The data has a flat floor at -4 (west) and -20 yalm (east) with nothing drawn at that height; the target is its part inside the shaft opening, the rest lies behind the chamber walls where no trim can show it",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      217,
+      370,
+      231,
+      376
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      214,
+      376,
+      234,
+      381
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      217.5,
+      381,
+      230.5,
+      387
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      281,
+      370,
+      295,
+      376
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      278,
+      376,
+      298,
+      381
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      281.5,
+      381,
+      294.5,
+      387
+     ],
+     "h": [
+      -30,
+      -3.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "ring platforms, beams and chamber walls over the shafts"
+    },
+    {
+     "op": "drop",
+     "box": [
+      120,
+      100,
+      392,
+      341
+     ],
+     "h": [
+      -40,
+      40
+     ],
+     "why": "the halls north of the two shafts, which the cut leaves in pieces: this trim shows the shafts only"
+    }
+   ]
+  }
+ ]
+}
