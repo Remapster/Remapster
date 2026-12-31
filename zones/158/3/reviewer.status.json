@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -185,7 +185,44 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #864",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "de1b15b3840cc09a5481f00610e378a45da24863",
+      "drawing.svg": "9ce162f4345823a2b439c20d366bb187e6ef730c",
+      "labels.json": "ba83a85546534bbade4926cdea961693435a6e5d",
+      "map.svg": "7077085b1bb5d4a44ab4df7186e1a08feb3a2f7d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "I-6/d4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The wells of both stairs are filled as holes, not as pits"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "F-10/d1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The teleport to Stellar Fulcrum has no name"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -245,6 +282,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #864; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 2 medium, sent back from the cartographer"
   }
  ]
 }
