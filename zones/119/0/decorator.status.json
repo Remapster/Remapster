@@ -71,6 +71,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2571ebb38016bc30297c08aaa4b94e6bac245e07",
+    "drawing.svg": "09abf65c168f23393faa9df5995c29d0865b0209",
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -169,24 +188,6 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
-  },
-  {
-   "id": "maw-name",
-   "applies_to": {
-    "box": [
-     1370,
-     785,
-     1692,
-     820
-    ]
-   },
-   "text": "New label teleport.maw, Meriphataud Mountains [S], beside the Cavernous Maw at (1377, 801), as N-02 asks since 2026-12-30. The game map prints no name there. The place is the marker of the brief, which is set by hand and not exact.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -241,6 +242,24 @@
    "outputs": {
     "decor.svg": "93175f786a9967501ce8139f2e3bf36f1692ff23",
     "labels.json": "a85516d09eac313212656ca4ba4929bded348b40"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2571ebb38016bc30297c08aaa4b94e6bac245e07",
+    "drawing.svg": "09abf65c168f23393faa9df5995c29d0865b0209",
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   },
+   "outputs": {
+    "decor.svg": "93175f786a9967501ce8139f2e3bf36f1692ff23",
+    "labels.json": "3b4736ee3a59b50c91915d61cc29f2d205b7f6d2"
    }
   }
  ]
