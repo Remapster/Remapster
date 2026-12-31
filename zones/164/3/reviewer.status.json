@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -160,7 +160,32 @@
    "new_remarks": [
     "cartographer:north-way-covered"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "8ee25fddbd58514be22f2423a1b903a973f140bb",
+      "drawing.svg": "0ef085a5e66353e4beba2b17d2898c58de184c58",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "d35ce518530052fce430f193c756d3172016bf29"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "G-8/d1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The free rock in the west part of the cave is not drawn"
+      }
+     ],
+     "remarks": {
+      "cartographer:north-way-covered": "6e97d2ec6000"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -171,7 +196,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:north-way-covered"
+    ],
+    "remarks": {
+     "cartographer:north-way-covered": "6e97d2ec6000"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+      "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+      "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "42d41f9642e8ed72526c388ac3406964d107d265",
+      "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+      "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+      "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+      "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+      "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+     },
+     "decorator": {
+      "drawing.svg": "0ef085a5e66353e4beba2b17d2898c58de184c58",
+      "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+      "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+      "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+      "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+      "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -209,6 +267,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #842; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
