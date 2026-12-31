@@ -1,16 +1,13 @@
-# Qu'Bia Arena, 206/0 (Entrance): surveyor, r0
+# Qu'Bia Arena, 206/0 (Entrance): surveyor, r1
 
-**One trim, `hall`.** The map has one floor, a rock hall 24 yalms up, with no rooms and nothing over other floor.
-One operation: a cut 2 yalms over the floor. At 3 yalms the rock leaning over the hall's edge hid 4% of the floor (cover 96.2%, not passed); at 2 the cover is 100% and passes.
+**What changed.** In r0 I took the hall west of the gate for the map. F003 is right that it is the other side: people arrive in the corridor east of the zone line, and the corridor and the round chamber are the map. The handoff now says so.
 
-**Remarks and findings:** none.
+**One trim, `hall`,** with one cut 2 yalms over the floor. Its geometry is as in r0; it shows corridor, chamber and hall. Only its texts changed. The name is a poor fit now, but the wall lines take their ids from it and F001 cites them, so it stays.
 
-**What the pictures do not say by themselves** (in `handoff.json`)
-- The preview lines on the east side follow the back of the rock; the wall is its front.
-- The gate in the east is shut in the data, but the exit to Fei'Yin lies behind it.
-- The corridor and round chamber behind the gate are past the exit.
+**Cover.** It passes with 100%, but counts only the hall, since the data has the wrong side as walked (F004). For corridor and chamber I checked by hand: nothing at floor height is hidden, only rock ledges 2 yalms or more up.
+
+**Findings.** F003: fixed.
 
 **Unsure of**
-- The north and south ends: the ground stops there with no exit in the data. I suggest a closing wall by E-01, but the 3D view shows open sky, not a wall.
-- The exit's direction: the data gives 180 degrees (west), while the exit lies east of the hall. It may be the direction people face on arriving.
-- The corridor and chamber: I took them as outside this map, because the data has them past the exit. An editor may want them.
+- When F004 is fixed, the cut is measured from other floor. I expect the same picture, as both sides lie at about 24 yalms, but the cover must be run again.
+- The points of the chamber's floor edge in `chamber-rim` are read off the height picture, to about 4 px.

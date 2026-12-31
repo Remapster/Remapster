@@ -136,6 +136,21 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "surveyor",
+     "reply": "fixed",
+     "text": "You are right: the arrival box lies east of the zone line, so corridor and chamber are the map. beyond-gate, gate-east and removed are corrected; open-ends and rock-front-east are gone, and hall-behind-gate says why; chamber-rim and wrong-side-data are new. Trim: the cut is unchanged, both whys are corrected. The name `hall` no longer fits, but I kept it: with the name `arena` every wall line got another id, among them those F001 cites. Cover: the chamber's floor does NOT count in it. The data holds it as unreached (F004), and a target set by box and height on corridor and chamber selects 0 square map units, so the target stays level 0. By the cover's list and by points probed along corridor and chamber, all their floor at 24.25 to 24.7 yalms is visible. Once F004 is fixed the cover has to be run again.",
+     "changed": [
+      "beyond-gate",
+      "gate-east",
+      "hall-behind-gate",
+      "chamber-rim",
+      "wrong-side-data",
+      "removed"
+     ]
     }
    ]
   },
