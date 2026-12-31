@@ -1,4 +1,8 @@
-# Decorator report, 120/0, regeneration of 2026-12-31, r0
+# Decorator report, 120/0, regeneration of 2026-12-31, r1
+
+r1: F007 fixed. The name Sauromugue Champaign [S], new from exits.json, stands south-east of the field in two lines. Its leader goes round the red arrow and passes no fort. Nothing else changed.
+
+r0:
 
 - decorator:crystal-ridges-as-chains: done. Three crystal chains through the points given, in place of the four outlines.
 - decorator:garlaige-shelf-one-way: done. One red arrow, about 28 px long, at (1362, 1212), pointing east.

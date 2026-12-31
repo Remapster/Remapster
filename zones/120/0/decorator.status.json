@@ -75,6 +75,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "443a28e45d9310737e7591d5305b923528875cc8",
+    "drawing.svg": "4bf74a4b215d29a0c9157dacfde046fabe034d38",
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -187,6 +206,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "maw-name-leader",
+   "text": "The leader of Sauromugue Champaign [S] crosses the cliff beside its dot, the road and wall-16, as F007 allows. svgq.py leaders still counts the red arrow too, by its box: the drawn line passes behind the arrow's tail and does not touch it.",
+   "applies_to": {
+    "box": [
+     1335,
+     1195,
+     1690,
+     1415
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -258,6 +295,24 @@
    "outputs": {
     "decor.svg": "72ec9fd06938e36d0954a0b46129d89b8fa0bf57",
     "labels.json": "43b397375036ecd37ba9283b1c6956b78d3411e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "443a28e45d9310737e7591d5305b923528875cc8",
+    "drawing.svg": "4bf74a4b215d29a0c9157dacfde046fabe034d38",
+    "edges.geojson": "23618afa9d3c4764a3d721e431854c655920fa5b",
+    "features.geojson": "4c56b357172f2e3a2a4765d9fdd0b4d5d7514351",
+    "frame.json": "6b8de913cd251ee42bc75a449fa2b36c93816b1a",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "147a444acac92d0e1cce3d4e7bea22db8b05ff41"
+   },
+   "outputs": {
+    "decor.svg": "72ec9fd06938e36d0954a0b46129d89b8fa0bf57",
+    "labels.json": "707f9aad49566c4127c4995bb9b7bac9a04b5dcd"
    }
   }
  ]
