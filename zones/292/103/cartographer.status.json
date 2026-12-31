@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d28afa3ea1eef6c55b9e71b39e2f332ddf6a63e5",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "aee5d560533d75242119b0f529a490ec1c138822",
+    "trim.json": "345b0d54de42172f5a270b1258cb84771374ea2a",
+    "walkable.geojson": "7cb0788cda7f003428165b5a2cd46a0fcc7b8ce3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-unseen",
+   "text": "The rim is an unseen wall on a gentle slope: no rock, bank or drop stands there, so no traced line exists. It is drawn by hand from the surveyor's corners and the edge of the reached floor. The data has no exit, so it is closed (T-06). The same grass goes on up behind it; that ground is left out on purpose.",
+   "applies_to": {
+    "box": [
+     440,
+     420,
+     1592,
+     1510
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "notches",
+   "text": "The notches of walkable.geojson along the west, east, south and north edges are left out on purpose: the ground runs on there without a step, only leaves of the undergrowth lie over it. The rim passes outside them.",
+   "applies_to": {
+    "box": [
+     440,
+     420,
+     1592,
+     1510
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-rock",
+   "text": "A grey rock with a sloping top. The line is the ledge along its south and east faces, about 1 to 3 yalm high. The rim crosses its north tip. It is open on the west on purpose: the top meets the ground there and the data has it as reached floor. It is the only rock in the clearing. People can drop down the ledge and walk back round it in a few steps, so a red arrow would say little; the decorator decides (E-09).",
+   "applies_to": {
+    "box": [
+     548,
+     548,
+     618,
+     616
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo",
+   "text": "Bamboo stands all round the clearing outside the rim, with low undergrowth on both sides of it. The pictures do not show the bamboo, as the surveyor took it away; mg view does. There is no water.",
+   "applies_to": {
+    "box": [
+     380,
+     380,
+     1660,
+     1560
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d28afa3ea1eef6c55b9e71b39e2f332ddf6a63e5",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "aee5d560533d75242119b0f529a490ec1c138822",
+    "trim.json": "345b0d54de42172f5a270b1258cb84771374ea2a",
+    "walkable.geojson": "7cb0788cda7f003428165b5a2cd46a0fcc7b8ce3"
+   },
+   "outputs": {
+    "drawing.svg": "e8cdc558d65745ffdfec3ad4487ed465b69ac856"
+   }
+  }
+ ]
+}

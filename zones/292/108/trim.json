@@ -1,0 +1,25 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the grass ring floor and the openings between its pillars",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the stone ring of lintels and arches over the rim of the floor"
+    }
+   ],
+   "tracing": {
+    "city_shortest_line_yalm": 2
+   }
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "201e4b8f3f5aa328728a3adae10a77816e934a57",
+      "drawing.svg": "19ccf9d549cfbc63f8dde5a4592d29c08dcfa3f8",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "111013d41ef97d8565b99de23fe7857436bf7340"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "E-9/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "No shadow at the foot of the stone wall"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "623411292dae07ade92d700a8df498a520a8fe2f",
+      "walkable.geojson": "8f774d1fd12567f025ed60716987948bc44ace91"
+     },
+     "cartographer": {
+      "edges.geojson": "a3322fd21d6a20d6bf4b08f1d6f9b796de076daf",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "623411292dae07ade92d700a8df498a520a8fe2f",
+      "trim.json": "93db04b43d94d00dfd301112bad7ca5c28f53c3d",
+      "walkable.geojson": "8f774d1fd12567f025ed60716987948bc44ace91"
+     },
+     "decorator": {
+      "drawing.svg": "19ccf9d549cfbc63f8dde5a4592d29c08dcfa3f8",
+      "edges.geojson": "a3322fd21d6a20d6bf4b08f1d6f9b796de076daf",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "623411292dae07ade92d700a8df498a520a8fe2f",
+      "trim.json": "93db04b43d94d00dfd301112bad7ca5c28f53c3d",
+      "walkable.geojson": "8f774d1fd12567f025ed60716987948bc44ace91"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

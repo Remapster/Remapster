@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the round arena floor inside the henge, the only walkable floor of this map",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the lintels and cross beams of the henge, over the rim of the arena floor; the pillar bases stay"
+    }
+   ]
+  }
+ ]
+}

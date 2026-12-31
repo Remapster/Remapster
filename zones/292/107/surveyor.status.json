@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "9ffc04cb01ad2a78d8c73e3fda76482601d9582f",
+    "walkable.geojson": "2fbdd03bede33e38df44daf19773a374a51745ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "henge-cut",
+   "text": "The arena trim cuts everything more than 3 yalms over the floor: the lintels and rocks on top of the henge (4 to 8.8 yalms high), its cross beams (1.5 to 3) and the upper part of the pillars. Nobody gets up there, and in the west and east they hide the rim of the floor. There is no game map that draws them. The plinths and pillar feet stay in the picture.",
+   "applies_to": {
+    "box": [
+     80,
+     80,
+     432,
+     432
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "plinths",
+   "text": "Sixteen stone plinths stand on the rim, their inner part about 1 yalm over the floor: people walk round them, not onto them. Eight carry a whole pillar, at about (105,225), (105,285), (128,170), (128,341), (407,225), (407,285), (384,341) and (287,105). Three carry a broken pillar, at (227,105), (384,170) and (341,384). One has only a low stump, at (285,407). Four are empty, near (172,131), (340,131), (172,381) and (227,400). Map units.",
+   "applies_to": {
+    "box": [
+     80,
+     80,
+     432,
+     432
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "plinth-edges-missing",
+   "text": "The wall lines leave the inner edge of five plinths open, as the step is only about 1 yalm; no tracing setting I tried closes it. The edge is really there, as on the other eleven, so the rim is closed. About, in map units: (169,138) to (181,131); (331,131) to (343,138); (169,374) to (181,381); (221,398) to (234,401); (278,401) to (291,398). Their short sides back to the rim are missing too. walkable.geojson has the notch at each; its tiny extra notches at the diagonal plinths' corners are no real shape.",
+   "applies_to": {
+    "box": [
+     165,
+     128,
+     347,
+     402
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim",
+   "text": "The floor is one flat arena (-5.5 to -5.25), grass inside and a ring of stone paving along the rim. The paving and its short arms towards the middle are at most 0.25 yalm high: no wall and no ledge. Outside the rim the ground falls about 11 yalms to grass and hills that nobody reaches. From above it looks like the same grass, but it is not floor of this arena. The data has no exit, so the rim has no opening.",
+   "applies_to": {
+    "box": [
+     80,
+     80,
+     432,
+     432
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "9ffc04cb01ad2a78d8c73e3fda76482601d9582f",
+    "walkable.geojson": "2fbdd03bede33e38df44daf19773a374a51745ba"
+   },
+   "outputs": {
+    "trim.json": "ad22ebe70911556ced6cef808bb8ecfbcff36bf3"
+   }
+  }
+ ]
+}

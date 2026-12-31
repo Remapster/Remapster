@@ -1,0 +1,37 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the one floor of the arena, open to the sky",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "crowns of the bamboo round the arena: they hang over its rim, 4 yalms and more up"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:0",
+      "0:3",
+      "0:4",
+      "0:9",
+      "0:10",
+      "0:22",
+      "0:24",
+      "0:51",
+      "0:52"
+     ],
+     "why": "the ground itself: outside the arena it rises over the cut, which would leave false edges to nothing"
+    }
+   ]
+  }
+ ]
+}

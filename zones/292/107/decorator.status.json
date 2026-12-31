@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2e63a90ee20dc78a7bc469baa7fb2c88a5b3653e",
+    "edges.geojson": "416f466e9625b1f4403527516abe19bbbd93e924",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "9ffc04cb01ad2a78d8c73e3fda76482601d9582f",
+    "trim.json": "ad22ebe70911556ced6cef808bb8ecfbcff36bf3",
+    "walkable.geojson": "2fbdd03bede33e38df44daf19773a374a51745ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "henge-top-left-out",
+   "text": "The lintels, cross beams and rocks that lie on the whole pillars in the west, east and north are left out on purpose. They hang 7 to 14 yalms over the floor, nobody gets up there, and from above they would hide the rim and read as walls. The pillars that carry them are drawn.",
+   "applies_to": {
+    "box": [
+     320,
+     320,
+     1728,
+     1728
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillar-signs",
+   "text": "On the inner blocks: two octagons one in the other are a whole pillar (8), an octagon with a jagged line is a broken one (3), a plain octagon is the low stump (1, at 1141,1629). Four blocks are empty in the game too: near (688,524), (1360,524), (688,1524) and (908,1600). The octagons are the shaft, 42 px across; the foot of about 52 px is left out, as its line would nearly touch the edge of the block.",
+   "applies_to": {
+    "box": [
+     320,
+     320,
+     1728,
+     1728
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: there is no game map, the data has no exit, and nothing names a place inside the arena (T-06, N-02).",
+   "applies_to": {
+    "box": [
+     320,
+     320,
+     1728,
+     1728
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2e63a90ee20dc78a7bc469baa7fb2c88a5b3653e",
+    "edges.geojson": "416f466e9625b1f4403527516abe19bbbd93e924",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "9ffc04cb01ad2a78d8c73e3fda76482601d9582f",
+    "trim.json": "ad22ebe70911556ced6cef808bb8ecfbcff36bf3",
+    "walkable.geojson": "2fbdd03bede33e38df44daf19773a374a51745ba"
+   },
+   "outputs": {
+    "decor.svg": "e2014070505cd6c50126b1ed2854af6c75f24882",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

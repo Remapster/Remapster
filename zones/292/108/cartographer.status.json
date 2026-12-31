@@ -1,0 +1,172 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "df062f5cd8937e83cf8c3920cb639fb9272b3722",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "e0e77ecd97e308553963dbcb4860397af201fac3",
+    "trim.json": "0193e1b7e9d728f89d0c737ff628bb24bc11e8a4",
+    "walkable.geojson": "2e65c38c1fabe4a048e613cfae0236b5db7d5c57"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-arena",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     380,
+     380,
+     1668,
+     1668
+    ]
+   },
+   "text": "The arena has no exit in the data, so its rim is closed all round (T-06). What reach reports as an island is the arena itself.",
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillar-bases",
+   "applies_to": {
+    "box": [
+     380,
+     380,
+     1668,
+     1668
+    ]
+   },
+   "text": "The 16 small closed outlines on the rim are the stone bases of the pillars, 1 yalm over the floor. Nobody gets onto them, so they are bare paper inside (F-05) and no holes. Their round shafts are not drawn: a ring in each base is the decorator's choice. All bases are drawn alike.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "two-stumps",
+   "applies_to": {
+    "box": [
+     384,
+     1112,
+     458,
+     1181
+    ]
+   },
+   "text": "The pillars at 421,1142 and 1366,1536 are broken off as low stumps. The brief lists the tops of these two bases as floor nobody walks. They are left without floor on purpose, as the other 14 bases have the same height and shape.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "two-grounds",
+   "applies_to": {
+    "box": [
+     380,
+     380,
+     1668,
+     1668
+    ]
+   },
+   "text": "The floor has two colours: laid stone along the rim with 16 slabs that reach inwards, and grass inside. The edge between them is a change of ground with a step of about a quarter yalm at the slabs, so it has no wall line.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "foot-left-out",
+   "applies_to": {
+    "box": [
+     208,
+     208,
+     1840,
+     1840
+    ]
+   },
+   "text": "Left out on purpose: the foot of the platform about 20 yalm below, with its traced lines, the slab ends behind the pillars, and the top stones overhead. Nobody gets there, and T-06 wants nothing round an arena.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "water-below",
+   "applies_to": {
+    "box": [
+     208,
+     208,
+     1840,
+     1840
+    ]
+   },
+   "text": "The brief lists water and four hollows with water (J-14, N-6, F-14, B-5). All of it lies outside the rim, on the foot about 22 yalm below the floor, and the pictures show dry stone there. No pond edges are drawn, as that ground is not on the map.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ask-foot-and-stones",
+   "applies_to": {
+    "box": [
+     208,
+     208,
+     1840,
+     1840
+    ]
+   },
+   "text": "There is no game map here. Should the map show the foot of the platform or the two arcs of top stones in the north and east? They are left out now.",
+   "for": [
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "df062f5cd8937e83cf8c3920cb639fb9272b3722",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "e0e77ecd97e308553963dbcb4860397af201fac3",
+    "trim.json": "0193e1b7e9d728f89d0c737ff628bb24bc11e8a4",
+    "walkable.geojson": "2e65c38c1fabe4a048e613cfae0236b5db7d5c57"
+   },
+   "outputs": {
+    "drawing.svg": "8705efea30382500c5d7243e9ac1ab3a85cf8b3b"
+   }
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the one clearing of the map, with the ground under its trees",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the crowns and stems of the bamboo over the clearing and its rim; the undergrowth along the rim stays"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "pl_slb_coo1_m",
+      "pl_slb_st1_m",
+      "pl_fla_4"
+     ],
+     "why": "the ground itself: its slope goes on up behind the clearing, and the cut would end it in an edge that is not there"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.997; all floor 0.997); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "319a8e7168a9462583cbc0a1f84bd2075aba7ef1",
+    "walkable.geojson": "14ed663fc1b96636cd072ded845464beda2fb295"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-is-unseen-wall",
+   "text": "The wall preview finds no line at all (0 lines, also with waist_yalm 0.3 and 0.5, reach_yalm 4 and 8, cliff_drop_yalm 0.5). The arena's edge has no rock or step: people are stopped by what looks like an unseen wall at the foot of a grass bank that rises too gently for the tracer. Take the rim from the edge of walkable.geojson (map units 218.8-291.4 east, 93.0-419.8 south; about x 224 to 288 where it is straightest). A single arena without exits: one closed rim, no opening. The small saw teeth on its long sides, up to about 5 map units, come with the floor data; the ground shows nothing there.",
+   "applies_to": {
+    "box": [
+     218,
+     92,
+     292,
+     421
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bank-outside",
+   "text": "The grass outside the rim is a bank nobody reaches. It starts level with the arena floor and rises to about 15 yalms. It shows in the same colour as the arena, so the picture alone does not tell where the arena ends. The stepped corner of the ground north-east and its straight outer sides are the ends of the terrain data, no edges of the place.",
+   "applies_to": {
+    "box": [
+     160,
+     0,
+     352,
+     477
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo-crowns-removed",
+   "text": "Removed: the crowns of the bamboo grove (_bah_f2_h, _ba_hst_fl_h), 9 to 26 yalms up. They hid 22 % of the arena floor along its edge. The grove surrounds the whole arena on the bank, crowns from about x 168 to 344 and y 38 to 474 (map units). Its stems and the bushes at their foot are kept, and show as thin strokes and dark patches along the rim: plants, not walls or rocks. No game map exists for this map, so none tells whether the grove is to be drawn.",
+   "applies_to": {
+    "box": [
+     168,
+     38,
+     344,
+     474
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "319a8e7168a9462583cbc0a1f84bd2075aba7ef1",
+    "walkable.geojson": "14ed663fc1b96636cd072ded845464beda2fb295"
+   },
+   "outputs": {
+    "trim.json": "dbb525a9024b75122a9c8257788c546a43a99fb2"
+   }
+  }
+ ]
+}

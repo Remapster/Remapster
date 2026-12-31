@@ -1,0 +1,95 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e8cdc558d65745ffdfec3ad4487ed465b69ac856",
+    "edges.geojson": "d28afa3ea1eef6c55b9e71b39e2f332ddf6a63e5",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "aee5d560533d75242119b0f529a490ec1c138822",
+    "trim.json": "345b0d54de42172f5a270b1258cb84771374ea2a",
+    "walkable.geojson": "7cb0788cda7f003428165b5a2cd46a0fcc7b8ce3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "There are no labels on purpose: the map has no game map, no exit, and the data names no place inside it. The zone's name is the title.",
+   "applies_to": {
+    "sub_area": "henge"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo-ring",
+   "text": "The bamboo round the rim is in the game: mg view shows it on every side of the clearing, straight down from 480 yalm as well. In the game it goes on to the end of the terrain; the wood is drawn as a belt of about 200 px, enough to show why the clearing ends. The texture map does not show it, as the surveyor took it away.",
+   "applies_to": {
+    "box": [
+     230,
+     200,
+     1800,
+     1750
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slab-rock-no-arrow",
+   "text": "The ledge of the slab rock has no red arrow on purpose: people who drop down walk back round it in a few steps, on the open west side. The rock has a fill and thin brown lines so that the ledge reads as a rock; the thin west edge is no wall, people walk onto the top there.",
+   "applies_to": {
+    "box": [
+     548,
+     548,
+     618,
+     616
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e8cdc558d65745ffdfec3ad4487ed465b69ac856",
+    "edges.geojson": "d28afa3ea1eef6c55b9e71b39e2f332ddf6a63e5",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "aee5d560533d75242119b0f529a490ec1c138822",
+    "trim.json": "345b0d54de42172f5a270b1258cb84771374ea2a",
+    "walkable.geojson": "7cb0788cda7f003428165b5a2cd46a0fcc7b8ce3"
+   },
+   "outputs": {
+    "decor.svg": "eeae5233d9f583274be8aa179fcc93408349d70f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

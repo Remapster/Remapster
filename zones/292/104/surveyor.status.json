@@ -1,0 +1,129 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "623411292dae07ade92d700a8df498a520a8fe2f",
+    "walkable.geojson": "8f774d1fd12567f025ed60716987948bc44ace91"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-has-no-wall-line",
+   "text": "Except at the stone wall in the south-west, the rim of the arena has no traced line. The ground rises there as a gentle bank (it would be walkable by slope), and people are stopped by an unseen wall along the front of the bamboo. The edge of walkable.geojson is where the rim lies; the bushes and low plants left in the pictures stand along it. A waist_yalm of 0.4 or 0.6 gave no more lines.",
+   "applies_to": {
+    "box": [
+     90,
+     130,
+     425,
+     380
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo-removed",
+   "text": "The trim removes all bamboo, stems and crowns. It closes the arena in on every side and leans 10 to 20 map units over its floor. The ground outside the rim in the pictures is a bank under dense bamboo that nobody reaches: it is no open field and no part of the arena.",
+   "applies_to": {
+    "box": [
+     0,
+     50,
+     495,
+     512
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-terraces",
+   "text": "Low retaining walls of rough stone. The front one, about 117 to 249 east at 304 south, is the south edge of the arena there, its top at 3.4 yalms. Behind it stand higher terraces: one of 129 to 166 east with its top at 7.4 yalms, and one of 166 to 216 east from 320 south, at 6.4. Nobody gets onto them: raised ground beside the floor. The short traced lines from 336 south on are the hidden back edges of the terraces, not walls one sees; the visible side walls end in the bank.",
+   "applies_to": {
+    "box": [
+     116,
+     302,
+     250,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pocket-behind-terraces",
+   "text": "A low hollow at about the arena's height (0 to 0.4 yalms) lies behind the terraces, closed in by them, the bank and bamboo. The data gives no way to it and it has no exit. I take it for ground left over behind the scenery, not for a part of the arena.",
+   "applies_to": {
+    "box": [
+     160,
+     338,
+     200,
+     400
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "straight-ends",
+   "text": "The straight outer ends of the ground in the pictures are the ends of the game's ground tiles, far behind the bamboo. They are no edges of the map.",
+   "applies_to": {
+    "box": [
+     0,
+     50,
+     495,
+     512
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "623411292dae07ade92d700a8df498a520a8fe2f",
+    "walkable.geojson": "8f774d1fd12567f025ed60716987948bc44ace91"
+   },
+   "outputs": {
+    "trim.json": "93db04b43d94d00dfd301112bad7ca5c28f53c3d"
+   }
+  }
+ ]
+}
