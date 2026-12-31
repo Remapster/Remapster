@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "79/2",
- "next_id": 16,
+ "next_id": 18,
  "rounds": [
   {
    "loop": 1,
@@ -612,6 +612,53 @@
     "O-13": "wall-7 thins out from about x 1900 to the frame, as in F005."
    },
    "summary": "The ticket's signs are on the map: the four ways to Arrapago Reef end at a bracket with the map's number, and one box names the zone. What is left from before is not cleared up: the hand-drawn arrow of z27c stands alone between two signs, and bushes run under the 9. The runic portal in I-9 has no name, which N-02 asks for since 2026-12-30. The walked ground, drops, tunnels and coasts read well in all 108 cells."
+  },
+  {
+   "loop": 5,
+   "round": 1,
+   "at": "2026-12-31T08:03Z",
+   "reviewed": {
+    "decor.svg": "0b1c513c402c3d04b2317c584109d06d489c03d2",
+    "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+    "labels.json": "b365b438482c002199d18cf23f9a8ac9ea3a868d",
+    "map.svg": "6cb76f94bf9150acc58ccaf0bf90cbe3a493c9f5"
+   },
+   "coverage": {
+    "G-7": "The clump at the south edge is smaller and ends well before the 9; basin walls and tunnel mouth unchanged and clean.",
+    "G-8": "The loose arrow is gone. The 5 of z27e stands below its bracket now, right above the other 5. Bushes 23 and 24 are clear of the sign.",
+    "H-8": "The 9 stands on bare land, nothing touches it or its bracket; pond, walls and tunnels as before.",
+    "F-5": "Open sea and the north-west cape of Dvucca Isle, unchanged.",
+    "G-5": "Coast unchanged and whole.",
+    "F-6": "Basin, ledge-1 and bush clump unchanged; one-way-1 crosses the drop.",
+    "G-6": "bush-6 is a few px clear of the sign 3 now; the sign itself still sits on the bend and opens south (F014).",
+    "J-7": "Bay and shore unchanged, whole.",
+    "I-8": "Aht Urhgan Whitegate stands on bare land, small and pale; its leader runs down between the two bush clumps and touches neither.",
+    "J-8": "The name's last letters are on bare land; bush-22 keeps about 5 px off the inlet.",
+    "I-9": "The leader crosses the north wall once and its dot lies on the floor west of the tent, about 11 px from the walls on both sides; the way south stays open.",
+    "J-9": "Bush clumps and coast unchanged, clear of each other.",
+    "I-10": "Basin end, tunnel of z27q and bushes unchanged.",
+    "J-10": "Open sea and the east tips, unchanged.",
+    "E-7": "Open sea and pale islet, unchanged.",
+    "F-7": "Basin, one-way-2 and bushes unchanged.",
+    "E-8": "Islets wall-59 and wall-61 unchanged.",
+    "F-8": "bush-23 has moved west with bush-24, and its top leaf touches the coast at 818,1045 now; the rest of the coast is clean.",
+    "E-9": "Pale islet and the land's west tip, unchanged.",
+    "F-9": "West basin unchanged; bush-24 at the north edge keeps off the dashed way.",
+    "F-10": "Bush clumps and coast unchanged.",
+    "G-9": "The sign 5 of z27c is clear of bush-24 now; one-way-3 at x 928 on ledge-7 is untouched.",
+    "H-9": "Pond, ledges and bushes unchanged.",
+    "G-10": "Springs, pond and the way of z27s unchanged.",
+    "H-10": "Short tunnel, ledges and pond unchanged.",
+    "H-5": "Coasts unchanged and whole.",
+    "I-5": "The strait is unchanged, open sea from end to end.",
+    "H-6": "bush-6 is smaller and still clear of the bay's shore; bay and islet unchanged.",
+    "I-6": "Dvucca Isle's name unchanged on bare land.",
+    "K-7": "East coast and pale islets unchanged.",
+    "K-8": "Coast and islet wall-46 unchanged.",
+    "K-9": "Open sea and islet wall-52, unchanged.",
+    "O-1": "wall-2 is still a pale trace below and gone above (F005); nothing else changed."
+   },
+   "summary": "The two medium findings are fixed: the loose arrow of z27c is gone, and Aht Urhgan Whitegate stands at the portal with a clear leader. The four signs stand free of bushes. What is left is low: a bush that made way touches the coast now, the 5 of z27e stands under its bracket, and compose has the sign 3 and the fading coasts."
   }
  ],
  "findings": [
@@ -941,6 +988,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked at again: wall-2 is still a pale trace below and cannot be seen above in O-1, and wall-7 still thins out in O-13 from about x 1900. This is for compose."
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at again: wall-2 is still a pale trace below and cannot be seen above in O-1. No line of the coasts changed since the last review, so wall-7 in O-13 is as it was. This is for compose."
     }
    ]
   },
@@ -1347,7 +1401,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 5,
    "raised": 0,
    "title": "The hand-drawn arrow of z27c still stands beside its new sign",
@@ -1370,6 +1424,13 @@
       "exit-arrow-z27c",
       "exit-arrow-z27c-head"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both shapes of the hand-drawn arrow are gone from decor.svg and from the map. It is no duplicate of F009, which was about mountains, or of F010, which was about the distance between that arrow and a name."
     }
    ]
   },
@@ -1392,7 +1453,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 5,
    "raised": 0,
    "title": "Bushes run under the number 9 and touch three signs",
@@ -1419,6 +1480,13 @@
       "bush-23",
       "bush-24"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The 9 stands on bare land, and bush-6, bush-23 and bush-24 are clear of the borders of the signs 3 and 5. That bush-23 touches the coast now is a finding of its own. It is no duplicate of F009 (mountains) or F010 (distance of an arrow)."
     }
    ]
   },
@@ -1450,6 +1518,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The sign 3 still stands at 904,819 on the bend of floor-8, opens to the south, and the last piece of the way to 911,834 cannot be seen. compose has not changed it."
     }
    ]
   },
@@ -1465,7 +1540,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 5,
    "raised": 0,
    "title": "The runic portal to Aht Urhgan Whitegate has no name",
@@ -1490,6 +1565,74 @@
       "bush-21",
       "bush-22"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Aht Urhgan Whitegate stands on two lines, small and pale, on bare land in I-8 and J-8. Its leader runs clear between the bushes, crosses the wall once and ends in a dot on the floor west of the tent. It is no duplicate of F006, which was about the missing tent."
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "role": "decorator",
+   "cell": "F-8/d4",
+   "box": [
+    806,
+    1040,
+    826,
+    1056
+   ],
+   "ids": [
+    "bush-23"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 5,
+   "raised": 1,
+   "title": "bush-23 touches the coast since it moved",
+   "text": "bush-23 moved 8 px west to make way for the sign 5 of z27c. The tip of its top leaf at 818,1046 now touches the coast wall-44, and its soft border lightens the sea beyond. The remark bushes-not-hills wants the bushes clear of walls. Right: bush-23 stands about 5 px lower, or is a little smaller, so that a few px of land stay between leaf and coast, and it still keeps clear of the sign, whose west corner is at about 862,1091.",
+   "history": [
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "role": "compose",
+   "cell": "G-8/b3",
+   "box": [
+    864,
+    1028,
+    892,
+    1078
+   ],
+   "ids": [
+    "sign.exit.zone_line:z27e.number",
+    "sign.exit.zone_line:z27c.number"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 5,
+   "raised": 1,
+   "title": "The two numbers 5 stand one above the other between their signs",
+   "text": "In the last review the 5 of z27e stood east of its bracket, at about 889 to 903, 985 to 1003, behind it as E-12 asks. It is now below the bracket, at 868 to 882, 1032 to 1050, close above the 5 of z27c at 879 to 893, 1059 to 1077. Two equal numbers stand in a column between two brackets, and one has to look twice to see which belongs to which. Both say 5, so nobody goes wrong. The old place is free on the finished map: bush-10 above it ends at y 979 and bush-12 beside it begins at x 906. Right: the 5 of z27e stands behind its bracket again.",
+   "history": [
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
