@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "edcb685df78a6c7ba19207ed3fc3b807fcdbc6a8",
+    "features.geojson": "7da607d4069bf0fb92ef3a21e76e516f3b6484f8",
+    "frame.json": "d7ddb6476d93389f4577865f1888861b19b4d07d",
+    "trim.json": "f1793c1f8668d39955cdb694c9c79e02ecd1f31b",
+    "walkable.geojson": "85c0774d5f7e55e57f1ddbb0e0050ae49184be48"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -241,7 +258,7 @@
   },
   {
    "id": "dais",
-   "text": "The dais in the entrance hall (the mesh is named warp) is 2.4 yalm high, so it has a ledge, open at its stair in the north. The two side lines of the stair end there on purpose.",
+   "text": "The dais in the entrance hall (the mesh is named warp) is 2.4 yalm high, so it has a floor of its own on floor-L1 and a ledge, open at its stair in the north. The two side lines of the stair end there on purpose.",
    "applies_to": {
     "box": [
      986,
@@ -276,6 +293,19 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "one-south-wall",
+   "text": "wall-t1a78b is one line round both upper passages, the south-west antechamber and the terrace's south side; it takes in the former wall-tfb7dd, so that no two ends meet at a corner there.",
+   "applies_to": {
+    "feature": "wall-t1a78b"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -292,6 +322,21 @@
    },
    "outputs": {
     "drawing.svg": "da4cc81ae0e0de875eafce52390e6c4b9795193b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "edcb685df78a6c7ba19207ed3fc3b807fcdbc6a8",
+    "features.geojson": "7da607d4069bf0fb92ef3a21e76e516f3b6484f8",
+    "frame.json": "d7ddb6476d93389f4577865f1888861b19b4d07d",
+    "trim.json": "f1793c1f8668d39955cdb694c9c79e02ecd1f31b",
+    "walkable.geojson": "85c0774d5f7e55e57f1ddbb0e0050ae49184be48"
+   },
+   "outputs": {
+    "drawing.svg": "b77db538c028485d409be8c80f780a7164333da4"
    }
   }
  ]

@@ -1,4 +1,4 @@
-# Report, 10/101 The Shrouded Maw, r0
+# Report, 10/101 The Shrouded Maw, r0 and r1
 
 First round: no remarks, no findings, and the game has no map of this place. Shapes come from the texture and height maps and the 3D views.
 
@@ -17,3 +17,8 @@ First round: no remarks, no findings, and the game has no map of this place. Sha
 - Whether the closed east door of the upper storey opens in the game.
 - Whether the upper southern parts should have paler lines, as the data finds no way there.
 - Whether players can step on the channels.
+
+## Round r1
+- F002: the dais has a floor of its own on floor-L1; it now shows its height tone and a shadow.
+- F004: the walls of the two upper passages are one line, wall-t1a78b; the speck is gone. wall-tfb7dd went into it.
+- The brief only gained our own handoff; nothing else changed.
