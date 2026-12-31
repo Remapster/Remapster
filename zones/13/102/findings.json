@@ -1,0 +1,69 @@
+{
+ "format": "remapster-findings/2",
+ "map": "13/102",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:19Z",
+   "reviewed": {
+    "decor.svg": "28196d13610ece983f28a769e0f93f08c39660f7",
+    "drawing.svg": "ed1f50cd9aecda011269ebdcaa4c161d7fca9891",
+    "labels.json": "92c427ced016b50681b77d0c78c565f4983603a7",
+    "map.svg": "e76cb03c4397bca97fc8e1b62f3053bf7f0a567f"
+   },
+   "coverage": {
+    "K-7": "both tunnel walls follow the rock edge of the height map, the way is open, the rails lie where the texture has them",
+    "L-6": "the tunnel ends at the edge of the data with no exit or passage there; the wall line across it is right (E-01)",
+    "L-7": "the bend follows the rock on both sides; the two drops the drops check lists here are the overturned carts, which are drawn, and the way past them is open",
+    "M-6": "only the corner of the tunnel's end, closed and on the rock edge",
+    "M-7": "the east wall of the bend follows the rock, clean",
+    "G-7": "rock tunnel and planks meet where the texture changes from earth to wood, walls join at both sides, the way is open",
+    "H-7": "deck edges lie on the edge of the planks and on the unseen walls of stops.geojson; the traced box wall-tec1c7 is a metal plate on the deck, rightly left out; both barriers of the brief are these edges",
+    "G-8": "both tunnel walls follow the rock, rails as in the texture, the way is open",
+    "H-8": "only the join of wall-tbbe43 and wall-2 in the corner, closed; the rest is outside the floor",
+    "I-7": "the deck widens at the palisade at x 1166; its gate _0d0 is as wide as the narrow deck, so the opening from y 898 to 942 is right and needs no sign (R-03, R-07); traced boxes are plates and crates, no walls",
+    "J-7": "the wide deck is open to the east tunnel from y 896 to 941, as in the texture; crates and table stand where the height map has them",
+    "I-8": "nothing but the south edge of the deck; the rock column below is out of reach and rightly not drawn",
+    "J-8": "no floor here, rightly empty; only the deck's south edge at the top",
+    "F-9": "exit z0d0 is open, the short way past it fades out with solid sides (E-02), arrow and name point west along the way; the tunnel farther west is rightly left out",
+    "G-9": "the bend follows the rock on both sides, the cart lies on the rails as in the texture, the way is open"
+   },
+   "summary": "The map is sound: the way from the exit through the west tunnel, over the deck and into the east tunnel is open and easy to follow, and walls and floor lie where the data has them. Only one blemish: two small things touch the wall lines."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "J-7/d4",
+   "box": [
+    1320,
+    938,
+    1339,
+    956
+   ],
+   "ids": [
+    "crates-south-east",
+    "cart-east-1"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "crates-south-east and cart-east-1 touch the wall lines",
+   "text": "The corner of crates-south-east at (1335, 942) runs into the end of wall-2 at (1337, 941), right at the opening to the east tunnel, so the two lines merge into a blot. It also touches the table beside it. What right looks like: the same crates, 2 to 3 px smaller or farther in, with a little floor visible between them, the wall and the table. Also in: L-7, where the corner of cart-east-1 at (1567, 909) touches the wall wall-t107fe, about 2.5 px from its middle line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
