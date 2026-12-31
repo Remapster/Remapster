@@ -393,6 +393,49 @@
     "decorator:crystal-ridges-as-chains": "followed"
    },
    "summary": "The banner of Jeuno is there and stands clear on the open sea, and the five new remarks are followed. Ways, coasts, tower and the three exits are right. Open are four things: a crystal link that nearly shuts the only way to Port Jeuno, a missing name for the outpost, and the leaders of the two teleport names."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T06:38Z",
+   "reviewed": {
+    "decor.svg": "8e41a87e83fcb2861be0d25b0ce4d872d528ef0b",
+    "drawing.svg": "5a03b466af03c780e4936f423840a3e3ed4691a0",
+    "labels.json": "a7e7e1b333f1ecc2d0329a55868f0a71a3bad3f1",
+    "map.svg": "541d3f8f5534003d99f546e347ecb7a6646ecf6a"
+   },
+   "coverage": {
+    "E-4": "unchanged, coast and name clean",
+    "D-5": "covered way clean, Misareaux Coast's words clear of it",
+    "E-5": "the leader of Misareaux Coast is slanted now and only crosses the cave's sides (F011)",
+    "F-4": "unchanged, coast clean",
+    "F-5": "unchanged, cave dashed, dead-end arm closed",
+    "G-5": "unchanged, cave's mouth open",
+    "D-6": "unchanged, coast clean",
+    "E-6": "the dot of Misareaux Coast stands in the middle of the cave's arm (F011); chain and arrow unchanged",
+    "D-7": "unchanged, coast clean",
+    "E-7": "unchanged, label and ledge-2 clean",
+    "F-6": "tower and way in unchanged; the buttresses keep clear of the word Outpost",
+    "G-6": "Outpost stands on the snow between the buttresses and the plateau, its letters touch no line (F009)",
+    "F-7": "unchanged, ledges join the walls",
+    "G-7": "unchanged, way round the chain open",
+    "H-6": "unchanged, ways open",
+    "H-7": "unchanged, water hole and ways clean; Dynamis - Qufim still without a name, for the editors (F012)",
+    "I-7": "unchanged, walls whole",
+    "D-8": "open sea, coast's corner clean",
+    "E-8": "the name on the sea is gone, coast clean, water still full at the shore (F010)",
+    "F-8": "no leader over the coast any more, field and islets clean",
+    "G-8": "Escha - Zi'Tah in two lines on the plateau, dot on the open snow, its leader crosses wall-t4e779 only (F010)",
+    "F-9": "unchanged, sea stacks clean",
+    "G-9": "unchanged, coast clean",
+    "H-8": "unchanged, ways open; the name Escha - Zi'Tah stays clear of wall-t4e779",
+    "I-8": "unchanged, covered way with open mouth",
+    "H-9": "unchanged, coast and sea stacks clean",
+    "I-9": "unchanged, chains as asked, cave open",
+    "J-8": "chain-corner lies beside the way now, which is open at its full width with both walls whole (F008)",
+    "K-8": "unchanged, coast clean; banner clear below it"
+   },
+   "summary": "The four findings for the decorator are fixed: the way into the south cave is open, the outpost has its name, and both teleport names have clear leaders. The banner of Jeuno stands as before. Only the question of a name for Dynamis - Qufim is left, for the editors."
   }
  ],
  "findings": [
@@ -773,7 +816,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The crystal link nearly shuts the way into the south cave",
@@ -795,6 +838,13 @@
      "changed": [
       "chain-corner"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 14 the link lies north-east of the way, along the ridge in the texture. The way is open at its full drawn width between two whole walls."
     }
    ]
   },
@@ -813,7 +863,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The outpost has no name",
@@ -835,6 +885,13 @@
      "changed": [
       "place.outpost"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Outpost stands on the snow between the buttresses and the plateau. At zoom 7 its letters are about 5 px or more from every line; the 2 px that labels reports are from its box. The smaller type is allowed where a building label does not fit (N-03)."
     }
    ]
   },
@@ -853,7 +910,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The leader of Escha - Zi'Tah ends on a wall and crosses the coast",
@@ -875,6 +932,13 @@
      "changed": [
       "teleport.undulating_confluence:288"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The dot stands on the open snow at (866, 968), the name on the plateau, and the leader crosses only wall-t4e779."
     }
    ]
   },
@@ -893,7 +957,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The leader of Misareaux Coast runs along the cave's side",
@@ -915,6 +979,13 @@
      "changed": [
       "teleport.swirling_vortex:25"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The leader is slanted and runs along no line; its dot is in the middle of the arm. It still crosses the cave's sides three times, which no leader from the north avoids. The arm is too narrow for more room round the dot."
     }
    ]
   },
@@ -942,6 +1013,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed here. It waits for the editors: N-02 does not say whether the hieroglyphics of Dynamis count as a teleport."
     }
    ]
   }
