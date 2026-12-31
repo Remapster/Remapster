@@ -6,6 +6,7 @@
 |---|---|
 | `tools/mapgen/edit.py` | the command, the server, its guard, the compose jobs, the lists |
 | `tools/mapgen/editdoc.py` | a map's files as one state, and back; drafts; bringing a draft onto changed files. No HTTP in it |
+| `tools/mapgen/editwork.py` | who changed which map, and whether it was composed since. No HTTP in it |
 | `tools/mapgen/editpic.py` | the pictures of the map without what is edited live, and the drawing of one label, title or compass, with compose's own code |
 | `tools/mapgen/edit.html` | the page: one file, plain JavaScript |
 | `tools/mapgen/byhand.py` | the marks of what a person edited or removed, and how the agents' tools keep them |
@@ -67,8 +68,9 @@ Every call needs the header `X-Edit-Token`. The server writes the token into the
 | call | body | answer |
 |---|---|---|
 | `GET /` | | the page |
-| `GET /api/start` | | `{"maps": [Map], "open": ["230/0"], "show": "230/0" or null, "styles": Styles, "themes": ..., "css": "<tokens.css>", "drafts": [Draft], "changed": [Changed]}` |
-| `GET /api/lists` | | `{"drafts": [Draft], "changed": [Changed]}` |
+| `GET /api/start` | | `{"maps": [Map], "open": ["230/0"], "show": "230/0" or null, "styles": Styles, "themes": ..., "css": "<tokens.css>", "drafts": [Draft], "changed": [Changed], "work": Work}` |
+| `GET /api/lists` | | `{"drafts": [Draft], "changed": [Changed], "work": Work}` |
+| `POST /api/who` | `{"who": "Spalose"}` | `{}`. Who is at the page: "Whose changes" |
 | `PUT /api/open` | `{"open": ["230/0", "104/0"]}` | `{}`: the tabs, for the next start |
 | `GET /api/map/230/0` | | Doc |
 | `PUT /api/draft/230/0` | `{"state": State, "base": Base, "by": "<window>", "n": 12, "over": "<rev>" or null}` | `{"saved": "<time>"}`; 409 with `{"error": ..., "other": true, "rev": "<rev>"}` when another window wrote the draft since |
@@ -76,7 +78,7 @@ Every call needs the header `X-Edit-Token`. The server writes the token into the
 | `POST /api/rebase/230/0` | `{"state": State, "base": Base}` | `{"doc": Doc, "state": State, "both": ["shop.gems"]}`: the person's changes on the files as they are now. `both`: what both changed; the person's stays. A remark is `<role>:<id>` there |
 | `POST /api/draw/230/0` | `{"labels": [entry], "title": {}, "compass": {}}`, each optional | `{"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn}` |
 | `POST /api/crossed/230/0` | `{"stamp": "<of its pictures>", "arrows": [{"id": "one-way", "x": 856, "y": 998, "scale": 1, "transform": "rotate(265 900 1019)", "width_px": 4}]}` | `{"crossed": ["<path data in map units>"]}`: where the walls of that picture fade under each, `""` for none. 404 when the picture is no longer there |
-| `POST /api/save/230/0` | `{"state": State, "base": Base, "compose": true}` | `{"doc": Doc, "job": "7"}`; 409 with `{"error": ..., "files": ["labels.json"]}` when a file is not as in `base.files` |
+| `POST /api/save/230/0` | `{"state": State, "base": Base, "compose": true, "who": "Spalose"}` | `{"doc": Doc, "job": "7"}`; 409 with `{"error": ..., "files": ["labels.json"]}` when a file is not as in `base.files` |
 | `POST /api/compose/230/0` | | `{"job": "8"}` |
 | `GET /api/job/7` | | `{"map": "230/0", "state": "waits" or "runs" or "done" or "failed", "seconds": 5.1, "said": "<lines>", "before": "<url>", "after": "<url>"}` |
 | `GET /pic/230/0/<stamp>/<name>.png` | | a picture (below), cached for good |
@@ -131,7 +133,19 @@ From below: `below` (all under the labels), the glow, leaders and texts (one inl
 
 ## Files outside git
 
-`build/edit/` of the checkout, whatever `workDir` says, so two checkouts never share a draft: `drafts/<zone>-<id>.json` (`{"map", "at", "state", "base"}`), `drafts/old/`, `open.json`, `show.json` (the map that `mg edit 230` asked for, until the page took it), `pics/<zone>-<id>/<stamp>/`, `composed/<zone>-<id>/job-<n>/` (`before.webp`, `after.webp`), `token` (kept, so that a page that was open goes on when the editor is started again), `server.json` (`{"url", "pid"}`: a second `mg edit` opens the page of the server that is there).
+`build/edit/` of the checkout, whatever `workDir` says, so two checkouts never share a draft: `drafts/<zone>-<id>.json` (`{"map", "at", "state", "base"}`), `drafts/old/`, `open.json`, `show.json` (the map that `mg edit 230` asked for, until the page took it), `pics/<zone>-<id>/<stamp>/`, `composed/<zone>-<id>/job-<n>/` (`before.webp`, `after.webp`), `work.json` (whose changes, below), `token` (kept, so that a page that was open goes on when the editor is started again), `server.json` (`{"url", "pid"}`: a second `mg edit` opens the page of the server that is there).
+
+## Whose changes
+
+Work is `{"Spalose": {"104/0": "saved"}}`: for each name the maps that this person changed, each `saved`, `composed` or `remarks` (nothing but remarks, which need no compose). The list of maps filters by it. The page sends the name of "Who are you?" as `who` with a save. It is in the browser's localStorage as `edit.by`, the same one that remarks take. A save without it is not counted for anybody.
+
+- **Why a file of its own.** `by_hand` has no name, a commit has the name of whoever sent it, and one pull request can hold the work of both editors. So the server keeps it in `work.json`, on this computer, from the first save with a name on.
+- **Work from before.** The page sends the name with `POST /api/who` when somebody says it, and when it opens and knows it already. While `work.json` has no name at all, the server then counts the files that are not committed as that person's, against the last commit. A map is `composed` if its map.svg is not committed either and is no older than the change, by the times of the files. If an uncommitted remark is new and by somebody else, two people worked here, and nobody gets any of it. The name is in `work.json` after that, so this happens once. If the wrong person said it first, delete `work.json` and reload the page as the right one: what is not committed is counted anew, the rest is lost. Work that was committed before stays unknown.
+- **What counts** is read from the files each time. For every file that a person's saves wrote, `work.json` has the git blob from before the first save and from the last. The change counts while the file is not as before. If it is as before, it counts when git has the saved blob: it was committed, and this branch does not have it yet. Otherwise it was undone or dropped.
+- **Composed** means that the editor began a compose after the save, or that map.svg is another one than at the save, by `mg compose` or by a pull. Not so when the drawn change is uncommitted and map.svg is as in git, since that one came without the change. A save after the last compose makes the map `saved` again.
+- **Git is asked once** for all maps, with `cat-file --batch-check` and `GIT_NO_LAZY_FETCH=1`: a clone with `--filter=blob:none` would otherwise fetch each blob it lacks from GitHub.
+
+The page keeps the filter as `edit.filter` and the list for the next map as `edit.queue`, both in localStorage. The queue is what the list showed when maps were last opened from it. If a search left only one map, the queue is the filter without the search.
 
 ## Part 2: remarks
 

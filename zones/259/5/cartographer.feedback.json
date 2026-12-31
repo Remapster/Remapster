@@ -9,6 +9,23 @@
    "kind": "draw",
    "text": "Where a walkway goes through the wall between two basins, the channel runs on along both sides of it, as a strip about 7 px wide and 16 px long. Now the two lines of the wall run right up to the walkway and close the channel there. End both lines 7 px before the edge of the walkway (16 px from its middle) and join them there with a short line across, on both sides of the walkway, so that the channels of the two basins join. Do it at all 15 places, given by the middle of the walkway in px. Walkway from north to south: (960, 736), (1344, 864), (832, 992), (832, 1120), (960, 1120). Walkway from west to east: (896, 800), (896, 928), (1152, 928), (1280, 928), (640, 1056), (768, 1056), (1152, 1056), (1280, 1056), (1024, 1312), (1152, 1312). The walkway itself stays as it is. The strips are channel, not floor: tell the decorator in your handoff that the water now goes on through them.",
    "why": "Bev's check of 2026-12-30; an editor's word counts more: the ground of the channel goes on beside the walkway at each of these places in the ground texture, about 2.2 yalms wide and 5 yalms long, more than W-07 lets go, and the twelve maps of this zone without the numbers 5, 7 and 9 draw it (Z-01)."
+  },
+  {
+   "id": "south-stairs-shut",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "J-9, the corridor east of the south room: nobody can go up the stairs at its east end. End the corridor at their foot: one built wall line (rm-s-wall_built) at x 1248, y 1175 to 1193, joined to the walls on both sides. Draw no floor and no walls east of it: the last part of the corridor, x 1248 to 1280, and the fading piece from 1280 to 1316 go. The room and the corridor up to x 1248 stay. If the map's data puts the foot of the stairs a few px elsewhere, close it there. Draw no name and no arrow. This takes the place of the handoff south-room-stairs.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: tried in the game on 2026-12-30: nobody gets onto the first step, three times out of three, and nothing happens there. The floor of the game's data ends at the foot of the stairs too. A way that leads nowhere is closed by a wall; an open, fading end is for a way that goes on (E-01, E-02).",
+   "applies_to": {
+    "box": [
+     310.0,
+     292.0,
+     330.0,
+     300.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }
