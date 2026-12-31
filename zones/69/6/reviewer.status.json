@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -124,7 +124,54 @@
    "new_remarks": [
     "decorator:drop-behind-passage-j9"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "b4acb6a005d32786651b5df37ae24a04d14dcaa2",
+      "drawing.svg": "4beecdf98bd8d7a52ede241b8d03211dde93e370",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "17dc588c5cf5fceb539a5e04d20cf2204c4639b7"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-8",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Seven solid rocks in the big cave are drawn as open floor"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-8",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The rock spur at the west end of the big cave is cut 15 px short"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "I-8",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The head of the red arrow in the big cave lies on a rock"
+      }
+     ],
+     "remarks": {
+      "decorator:drop-behind-passage-j9": "6f2c02f3929a"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -171,6 +218,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #898; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
   }
  ]
 }
