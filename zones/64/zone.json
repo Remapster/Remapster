@@ -1,0 +1,19 @@
+{
+ "format": "remapster-zone/1",
+ "zone": 64,
+ "name": "Navukgo Execution Chamber",
+ "type": "battlefield",
+ "look": "dungeon",
+ "wade": false,
+ "maps": [
+  {"id": 0, "level": 0, "level_by_hand": true, "visual_id": 1, "name": "Entrance", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 3, "off_x": -620, "off_y": -241}},
+  {"id": 101, "level": 0, "level_by_hand": true, "visual_id": 2, "name": "Arena", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 4, "off_x": -298, "off_y": -240}},
+  {"id": 102, "name": "Arena 2", "remapster": null, "image": null, "linked_by": null, "same_as": "64/101", "frame": {"scale": 4, "off_x": 22, "off_y": 80}},
+  {"id": 103, "name": "Arena 3", "remapster": null, "image": null, "linked_by": null, "same_as": "64/101", "frame": {"scale": 4, "off_x": 22, "off_y": -560}}
+ ],
+ "decks": [
+  {"map": 101, "x": [-230.0, 124.0], "n": [-204.0, 164.0], "h": [null, null]},
+  {"map": 102, "x": [170.0, 524.0], "n": [-604.0, -236.0], "h": [null, null]},
+  {"map": 103, "x": [170.0, 524.0], "n": [196.0, 564.0], "h": [null, null]}
+ ]
+}
