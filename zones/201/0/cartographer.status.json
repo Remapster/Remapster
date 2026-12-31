@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "09f1e450c45ca907dd9648cc4346ea8a7c9b0730",
+    "features.geojson": "b52e06e06425d552d1ba9e46d8349cc140150bb5",
+    "frame.json": "70454ac4ed82070fbd9beaf745a008e0d9e4511a",
+    "trim.json": "b1f2a8f3574b5113628bb51677e6907d5a7fc784",
+    "walkable.geojson": "67848e0f7552b5aded8d9fe010b91f5e2cbfcb5c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -134,6 +151,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "west-shelf-ledge",
+   "text": "ledge-t125e8 is the east edge of a rock shelf at the tunnel's west wall, up to about 1.5 yalm high. It starts on wall-1 and ends open near y = 1256 on purpose, where the shelf runs down to the floor. That slope leads back up, so it needs no red arrow.",
+   "applies_to": {
+    "box": [
+     784,
+     1160,
+     824,
+     1262
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -150,6 +186,21 @@
    },
    "outputs": {
     "drawing.svg": "c12e28e0d8d37ec60c9fa7b3ec8b035a14cae953"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "09f1e450c45ca907dd9648cc4346ea8a7c9b0730",
+    "features.geojson": "b52e06e06425d552d1ba9e46d8349cc140150bb5",
+    "frame.json": "70454ac4ed82070fbd9beaf745a008e0d9e4511a",
+    "trim.json": "b1f2a8f3574b5113628bb51677e6907d5a7fc784",
+    "walkable.geojson": "67848e0f7552b5aded8d9fe010b91f5e2cbfcb5c"
+   },
+   "outputs": {
+    "drawing.svg": "c204a2ba1c997fd7ff1e13be82933dd0868f15ef"
    }
   }
  ]
