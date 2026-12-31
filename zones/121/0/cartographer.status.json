@@ -72,6 +72,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "9c99ec88afab9166cc9d636df5aece7fa8913fcb",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "fb97f3a1e1e214582484a5b6a6bc7335a1aef419"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -118,11 +136,10 @@
   },
   {
    "id": "small-pools",
-   "text": "The three small pools at (714, 975), (882, 1163) and (1007, 1355) lie in narrow ways that run through. The brief's table of hollows with water lists them too, with deep water about 1.1 to 1.2 yalms under the ground, but hollows-with-water does not name them. I left them as floor: each pool fills its way from side to side, so an edge round it would make the way look shut, and water under the floor would be hidden. Question for the editor: is plain floor right there, or should the water show?",
+   "text": "F016: the three small pools in narrow ways are water now, from wall to wall, and floor-1 has no floor there: F-8 (714, 975) between wall-11 and wall-12, G-9 (882, 1163) between wall-13 and wall-14, H-11 (1007, 1355) between wall-15 and wall-16. Decorator: please fill each with rm-f-pond (S-03), from shore to shore and wall to wall, with no edge of its own. The pale lines across the way are the shores (data-landing, S-04): people walk through, so the ways are open. In H-11 tree-15 stays where it is and may cover a part of the pool. This takes back the older handoffs that suggested no water there.",
    "for": [
     "decorator",
-    "reviewer",
-    "editor"
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -137,15 +154,15 @@
      782
     ]
    },
-   "id": "north-arm-ledges",
-   "text": "ledge-1 and ledge-2 are the steep banks between the low ground and a higher strip along each side. The game map draws only the outer line. ledge-1 stands a few px inside its place, so that floor shows on both sides. ledge-2 ends in the open where the bank gets too narrow to show.",
+   "id": "north-arm-shelves",
+   "text": "F017: ledge-1 and ledge-2 are gone. The narrow shelves along both sides of the arm to Ro'Maeve, about 2 to 3 yalms over the low ground, have no line of their own (W-05), and their floor runs out to the outer walls. This replaces north-arm-ledges.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "id": "high-banks",
@@ -302,6 +319,22 @@
    },
    "outputs": {
     "drawing.svg": "12d5621d2935285897e78b0a6dff5714100dcd28"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "9c99ec88afab9166cc9d636df5aece7fa8913fcb",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "fb97f3a1e1e214582484a5b6a6bc7335a1aef419"
+   },
+   "outputs": {
+    "drawing.svg": "da86424c030918fd197e13148c90e23c5f69aa75"
    }
   }
  ]
