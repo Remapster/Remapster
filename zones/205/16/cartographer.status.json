@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "98da0ee77bdcbe55b738ce55b1fd25602a02c354",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -157,10 +175,10 @@
    },
    "id": "side-cave-west",
    "meant": true,
-   "text": "Low side cave at about -29, reached from the bottom of the west pit. The game map leaves it out. The line across its mouth is the chamber wall above and the pit's edge.",
+   "text": "F005: low side cave at about -29, open to the bottom of the west pit. The game map leaves it out. Nobody gets there, as unseen walls keep people out of the pit, so its wall is paler. The line across its mouth is the chamber wall above and the pit's edge.",
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -173,10 +191,10 @@
    },
    "id": "side-cave-east",
    "meant": true,
-   "text": "Low side cave at about -29, reached from the bottom of the east pit. The game map leaves it out. The line across its mouth is the chamber wall above and the pit's edge.",
+   "text": "F005: low side cave at about -29, open to the bottom of the east pit. The game map leaves it out. Nobody gets there, as unseen walls keep people out of the pit, so its wall is paler. The line across its mouth is the chamber wall above and the pit's edge.",
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -239,14 +257,14 @@
     ]
    },
    "id": "small-pits",
-   "text": "F004: the five small pockets at J-4, K-4, J-9 and I-10 are pits, with no way on from their bottom. The two large ones at E-10 are holes: side caves lead on from them.",
+   "text": "F004: the five small pockets at J-4, K-4, J-9 and I-10 are pits, with no way on from their bottom. The two large ones at E-10 are pits too since F005.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "ring-dips-east",
@@ -275,25 +293,6 @@
     ]
    },
    "text": "Please try in the game whether people can walk round the crater ring past its west and east dips, at (860,1050) and (1188,1050). The data says no, both ways, so the north and south halves of the ring are now drawn apart. If they can, take out ledge-912, ledge-913, wall-914 and wall-915.",
-   "for": [
-    "editor",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "pits-e10-editor",
-   "applies_to": {
-    "box": [
-     590,
-     1244,
-     818,
-     1316
-    ]
-   },
-   "text": "The two pits at E-10 are still marked as holes, as settled with F004. stops.geojson now has unseen walls round both, also along the bridge, that keep people from dropping in, and the side caves are out of reach. By W-12 they would then be pits (brown), and the side caves' walls paler. Not changed, as the data is a simulation and the earlier review kept them. Please decide.",
    "for": [
     "editor",
     "reviewer"
@@ -332,6 +331,45 @@
     ]
    },
    "text": "Remark tunnel-drop-i11: ledge-911 crosses the tunnel from wall to wall on purpose. It is a one-way drop: the red arrow (E-09) goes across it, from the west to the deeper ground in the east. The shelves along the walls east of it have no line.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pits-e10",
+   "applies_to": {
+    "box": [
+     590,
+     1244,
+     818,
+     1316
+    ]
+   },
+   "text": "F005: the two large pits at E-10 are pits, not holes, though there is floor at their bottom: stops.geojson has unseen walls round both and along the bridge that keep people from dropping in. Not tried in the game at this spot; if people can drop in, they are holes again and the side caves get full lines.",
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bank-j11",
+   "applies_to": {
+    "box": [
+     1270,
+     1374,
+     1318,
+     1432
+    ]
+   },
+   "text": "F006: ledge-916 is the edge of a bank 1.5 to 2 yalms high in the corner at J-11. Its west end is open on purpose, as the step falls to about a yalm there and people find a way back up; so it gets no red arrow.",
    "for": [
     "decorator",
     "reviewer"
@@ -386,6 +424,22 @@
    },
    "outputs": {
     "drawing.svg": "684fa805b37021b01aa9681d54b630a25dd5e441"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "98da0ee77bdcbe55b738ce55b1fd25602a02c354",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   },
+   "outputs": {
+    "drawing.svg": "1ef843d25077a623d64db241326d401d52dacaae"
    }
   }
  ]
