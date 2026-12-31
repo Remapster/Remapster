@@ -1,0 +1,195 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fd06f92c4aabb9e93a7f5b5d61987cbad75ee85d",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "789202166fc3ec4a3f813e49db3bda94444cee0e",
+    "trim.json": "d3a5a83c0e573175e732bc24da3b923d473ada80",
+    "walkable.geojson": "6629a6a767b50da23fceb0c8c39e4ba54bd43a56"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "basins",
+   "text": "The six closed fields round the hall (wall-1 to wall-6) are the basins with deep water in the floor data, 1 yalm under the hall. They are ponds (W-12), no pits: the drawing leaves the floor out and they need the pond fill. The pictures show bare dark stone there. Unseen walls keep people out of them.",
+   "applies_to": {
+    "box": [
+     672,
+     876,
+     1376,
+     1580
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "half-domes",
+   "text": "The bridges to the north-west, west, south-west and south end at a solid stone half dome, 4 yalms high. The small closed half rounds there are these domes: not floor, no water, no way through. The south-east bridge ends at a plain parapet; the ramp behind it lies about 4 yalms lower and an unseen wall closes the edge, so no red arrow.",
+   "applies_to": {
+    "box": [
+     672,
+     962,
+     1290,
+     1580
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramps",
+   "text": "Both ramps have steps all the way, drawn as plain floor. West ramp: starts at the line x 1024 in the north (26 yalms), runs round the west and goes on up to 242/104 at (735,1513), 41 yalms. East ramp: starts at the line y 1228 in the east (26 yalms) and goes on down to 242/102 at (1310,1514), 21 yalms. Both are open at the top step and at the cut.",
+   "applies_to": {
+    "box": [
+     568,
+     772,
+     1480,
+     1610
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "alcove",
+   "text": "The two curved lines in the north-east are the low wall, 1 yalm high, round the alcove with three beds and a round table. It is open in the middle and at both ends by the outer wall, on purpose. Beds, table, curtains, the four mats and the pedestal in the middle of the hall are left to the decorator. Room 427 is only this furniture and has no outline.",
+   "applies_to": {
+    "box": [
+     1108,
+     792,
+     1440,
+     1108
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-102-below",
+   "meant": true,
+   "text": "No floor is drawn at the door to 242/102 near (1160,1614): it lies at 17 yalms, under this map, and belongs to 242/102.",
+   "applies_to": {
+    "box": [
+     1096,
+     1550,
+     1224,
+     1680
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-104-above",
+   "meant": true,
+   "text": "No floor is drawn at the door to 242/104 near (1024,691): it lies at 49 yalms, above this map, and belongs to 242/104.",
+   "applies_to": {
+    "box": [
+     960,
+     630,
+     1090,
+     760
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose, as the surveyor advises: the roofs of 242/102 in the north and south-west, the slab at 45 yalms in the south (top landing, on 242/104), the wedge over the stairs in the south, and the recesses in the inner wall of the west ramp.",
+   "applies_to": {
+    "box": [
+     704,
+     712,
+     1260,
+     1690
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-ramp-side",
+   "text": "Past the cut of the east ramp the floor of the way stands about 12 px off the basin's edge, where the parapet's ramp side is. Laid right along the basin, compose's fade wiped out a piece of the basin's edge.",
+   "applies_to": {
+    "box": [
+     1220,
+     1470,
+     1350,
+     1610
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fd06f92c4aabb9e93a7f5b5d61987cbad75ee85d",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "789202166fc3ec4a3f813e49db3bda94444cee0e",
+    "trim.json": "d3a5a83c0e573175e732bc24da3b923d473ada80",
+    "walkable.geojson": "6629a6a767b50da23fceb0c8c39e4ba54bd43a56"
+   },
+   "outputs": {
+    "drawing.svg": "b5f73bc107776dea2533ad7aa038c5e0516a696a"
+   }
+  }
+ ]
+}
