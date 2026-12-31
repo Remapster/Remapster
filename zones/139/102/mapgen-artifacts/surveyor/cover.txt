@@ -1,0 +1,28 @@
+trim: out/trim.json
+Floor no picture shows: 10 places of 20 m.u.² or more, 13201.8 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+10 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 895,990 px (box [386, 743, 1632, 1309]): 12315.5 m.u.², height -160.6 to -157.1, under it nothing; the data says players reach it
+  at 477,952 px (box [408, 917, 534, 1009]): 363.7 m.u.², height -158.2 to -157.1, under it nothing; the data says players reach it
+  at 1545,990 px (box [1450, 948, 1636, 1001]): 183.2 m.u.², height -157.5 to -156.4, under it nothing; the data says players reach it
+  at 1510,788 px (box [1453, 762, 1586, 807]): 111 m.u.², height -157.9 to -155.8, under it nothing; the data says players reach it
+  at 1651,898 px (box [1640, 841, 1659, 952]): 87.5 m.u.², height -157.2 to -156.4, under it nothing; the data says players reach it
+  at 1370,784 px (box [1339, 769, 1389, 800]): 35.2 m.u.², height -159 to -158, under it nothing; the data says players reach it
+  at 1613,822 px (box [1590, 811, 1636, 834]): 29.8 m.u.², height -157 to -156.2, under it nothing; the data says players reach it
+  at 1233,925 px (box [1206, 914, 1252, 933]): 28.9 m.u.², height -159.4 to -158.5, under it nothing; the data says players reach it
+  at 1301,803 px (box [1275, 796, 1320, 807]): 26.2 m.u.², height -159.4 to -158.4, under it nothing; the data says players reach it
+  at 1408,914 px (box [1389, 906, 1419, 921]): 20.8 m.u.², height -158.1 to -157.1, under it nothing; the data says players reach it
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+peak | 13508.6 | 88.4 | 0.0110 | 0.9890 | 0.0000 | 0.0000 | 0.0
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 13440.0 m.u.² (bare 88.4 left out), visible in a layer 0.0109, in no trim's target 0.0015; by bake {'main': 0.0109}; unreached floor visible in a trim 0.0000
+
+peak: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:194 gel_13 4570.3 [96.4, 229.4, 171.5, 326.3] floor [-160.5, -157.1] surface [-155.7, -152.0]
+  0:195 gel_09n 3330.2 [324.4, 185.7, 414.7, 250.3] floor [-160.0, -154.6] surface [-155.8, -149.9]
+  0:193 gel_00 2176.8 [248.4, 199.0, 323.5, 239.8] floor [-160.6, -157.3] surface [-156.8, -154.0]
+  0:191 gel_05 1602.8 [172.4, 251.2, 221.8, 302.5] floor [-160.0, -157.7] surface [-156.0, -154.0]
+  0:192 gel_05 1592.9 [199.0, 199.9, 247.5, 250.3] floor [-160.0, -157.8] surface [-156.0, -154.0]
+passed (each layer and all floor at least 0.98): False
+cover run 1 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 1` brings it back); this text is in scratch/cover-history/001/cover.txt: read or grep it there rather than run cover again

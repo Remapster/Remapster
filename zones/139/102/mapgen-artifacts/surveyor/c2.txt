@@ -1,0 +1,15 @@
+trim: out/trim.json
+Floor no picture shows: 1 places of 20 m.u.² or more, 38.8 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+1 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 465,1126 px (box [458, 1111, 477, 1142]): 38.8 m.u.², height -158.7 to -158.1, under it nothing; the data says players reach it
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+peak | 13508.6 | 88.4 | 0.9970 | 0.0001 | 0.0030 | 0.0000 | 0.0
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 13440.0 m.u.² (bare 88.4 left out), visible in a layer 0.9955, in no trim's target 0.0015; by bake {'main': 0.9955}; unreached floor visible in a trim 0.0000
+
+peak: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:194 gel_13 0.9 [102.1, 237.0, 102.1, 237.0] floor [-157.7, -157.7] surface [-155.5, -155.5]
+passed (each layer and all floor at least 0.98): True
+cover run 3 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 3` brings it back); this text is in scratch/cover-history/003/cover.txt: read or grep it there rather than run cover again
