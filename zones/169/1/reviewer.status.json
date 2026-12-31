@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -304,7 +304,64 @@
    "new_remarks": [
     "decorator:fountain-arrive-only"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2ab98540a2ce5ecc9877e288d1408beb31e24323",
+      "drawing.svg": "2c434469d983fa6b3b7bec56527963514abf5d68",
+      "labels.json": "7a08537e3412be9193361e00209608b52365fb7e",
+      "map.svg": "5e70a83ee7d3d999e5702a10cdeb3905ca2e93b4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "H-9/d4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The canal's shadow spills onto the higher landing"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "F-5/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Walls past two exits have a small kink at the corner"
+      },
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "G-7/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The outer wall past z4p4 is pale up to its corner, the inner one is not"
+      },
+      {
+       "id": "F014",
+       "role": "decorator",
+       "cell": "F-6/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The northern name Full Moon Fountain hangs loose without its arrow"
+      },
+      {
+       "id": "F015",
+       "role": "decorator",
+       "cell": "F-5/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The head of the red arrow touches both walls of the corridor"
+      }
+     ],
+     "remarks": {
+      "decorator:fountain-arrive-only": "9624f2d4795d"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -313,7 +370,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:fountain-arrive-only"
+    ],
+    "remarks": {
+     "decorator:fountain-arrive-only": "9624f2d4795d"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+      "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+      "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+     },
+     "cartographer": {
+      "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+      "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+      "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+      "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+      "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+     },
+     "decorator": {
+      "decorator.feedback.json": "e7886da87cd62e74f659cb66a2c448adbf6eb7c3",
+      "drawing.svg": "2c434469d983fa6b3b7bec56527963514abf5d68",
+      "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+      "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+      "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+      "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+      "walkable.geojson": "0670b60a276662d89fe2b379933e294c5b549bbf"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -356,6 +446,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #906; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "169/1",
- "next_id": 14,
+ "next_id": 16,
  "rounds": [
   {
    "loop": 1,
@@ -112,6 +112,47 @@
     "H-10": "only the south wall of the landing from H-9; clean"
    },
    "summary": "The map is sound. The two pillars are now circles as on map 169/2, and the hall's channel and the canal ends have their step lines where the height map shows the steps. Only five small blemishes for compose are left."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T10:27Z",
+   "reviewed": {
+    "decor.svg": "2ab98540a2ce5ecc9877e288d1408beb31e24323",
+    "drawing.svg": "2c434469d983fa6b3b7bec56527963514abf5d68",
+    "labels.json": "7a08537e3412be9193361e00209608b52365fb7e",
+    "map.svg": "5e70a83ee7d3d999e5702a10cdeb3905ca2e93b4"
+   },
+   "coverage": {
+    "E-5": "brown arrow of Inner Horutoto Ruins starts past the end of the way at x 698 and points west; clear of the name",
+    "F-5": "brown arrow of z4p6 is gone, upper way whole, lower way fades south; the red arrow crosses ledge-9 but its head touches the corridor's walls",
+    "F-6": "only the name Full Moon Fountain on clear paper; without its arrow it stands 70 px below the way it belongs to",
+    "G-5": "corridor from the drop east and round the corner is open, walls join; clean",
+    "G-6": "sunk canal end keeps its ledge as the handoff says, gate alcove open; the name Full Moon Fountain ends 26 px under this alcove",
+    "H-6": "canal and both walkways run through, small bridge at y 795 drawn over the bed; clean",
+    "I-6": "dead-end canal with its stairs to the bed open at the top, two step lines at the end; clean",
+    "I-7": "canal junction open, small bridge at (1120,928) over the bed, walkways whole round it; clean",
+    "J-7": "ring's east side and the canal to the passage are open; the landing's edges cross the bed only as the walkway above it",
+    "G-7": "way past z4p4 open and fading west; its outer wall is still pale up to the corner (F010) and the inner corner still slants (F008)",
+    "H-7": "canal, stairs to the bed and the walkways round the end are open, gate alcove open at _4p9; clean",
+    "G-8": "tunnel at bed level goes on under the walkway to the west canal, stairs open; clean",
+    "H-8": "narrow tunnel and round chamber open, pillar a circle as settled; clean",
+    "K-7": "only the end of the passage to 169/2, open and fading out east; clean",
+    "F-8": "way up from the hall to z4p4 open with its stairs; no jambs at door _4pb, settled as too small to show; clean",
+    "E-9": "west round chamber open to the hall, pillar a circle as settled; clean",
+    "F-9": "hall as settled: walkways, cross walkways, stairs into the basins and the channel lines all there, every opening free",
+    "I-8": "ring's south side and the canal south open, step lines bend round the corner as settled; clean",
+    "J-8": "octagon chamber open to the north, ring corner closed all round; clean",
+    "I-9": "sunk canal end keeps its ledge as the handoff says, gate alcove open at _4pa, passage at (1088,1184) fades out; clean",
+    "J-9": "stairs down to the bed open, both passages to 169/2 open and fading; the bar of F007 is gone",
+    "G-9": "canal west to the hall and the walkway south of it open, the landing's edges are the walkway above; clean",
+    "H-9": "stairs to the bed open, two step lines at the canal's end; the landing south of the stairs is still in shadow (F006)",
+    "H-10": "only the closed south rim of the landing from H-9; clean"
+   },
+   "remarks": {
+    "decorator:fountain-arrive-only": "followed"
+   },
+   "summary": "The map is sound and the one wanted change is in it: the northern Full Moon Fountain has lost its brown arrow and kept its name and the red arrow. Every way is open and no wall, stair or landmark got lost. Two small points at that spot are for the decorator, three old blemishes for compose."
   }
  ],
  "findings": [
@@ -397,6 +438,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "no change: the landing round (1056,1206) is 236,211,156 against 241,218,164 on the walkways"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change: the landing south of the stairs, round (1056,1206), is still in the shadow of the bed below it"
     }
    ]
   },
@@ -415,7 +463,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A darker bar lies across the floor where the passage begins",
@@ -441,6 +489,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "no change: the bar at x 1278 to 1280 is still there, 203,170,116 against 221,192,136 beside it. With the two real step lines now at x 1261 and 1265 it is easily taken for a third; the height map has no step there, and the decorator says it is not theirs. The fainter one past z4p4 at y 951 is there too"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at zoom 16 no bar is left at x 1278 to 1280, only a very slight change of tone; none at y 951 past z4p4 either"
     }
    ]
   },
@@ -486,6 +541,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "gone in F-5; the inner corner past z4p4 at (858,934) in G-7 still slants from x 852 on"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change in G-7: the inner corner past z4p4 still slants from x 852 to the corner at (858,934)"
     }
    ]
   },
@@ -504,7 +566,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The light border of the red arrow washes out the walls and the ledge",
@@ -530,6 +592,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "no change: the border still turns the walls of the corridor and ledge-9 grey"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "the corridor's walls now keep their colour, only ledge-9 fades right under the arrow, and E-09 asks for that: a line the arrow crosses fades there"
     }
    ]
   },
@@ -567,6 +636,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "no change: the outer side of floor-20 is pale up to its corner, the inner side is at full strength"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "no change: the outer side of floor-20 is pale from its corner (870,922) on, the inner side is at full strength up to about x 852"
     }
    ]
   },
@@ -731,6 +807,66 @@
    "title": "The hall's middle channel has no step lines, the same hall on map 2 has them",
    "text": "The great hall here and the west hall of map 169/2 are the same building: the height maps show the same low, broad steps down to the bridge in the middle channel. Map 2 draws them (stair.west-hall-bed.1 to .4), this map draws none. Right: the same four lines across the channel, at x 755, 759, 777 and 781, from y 1112 to 1128. Map 2 also has two such lines at the lower end of each canal bed (stair.bed-west.1 and .2 and the like), and map 1 has none there: its height map shows the steps at the end of the west canal, at x 1069 and 1073. Look at the ends of the other canals too. Also in: H-9.",
    "status": "fixed"
+  },
+  {
+   "id": "F014",
+   "role": "decorator",
+   "cell": "F-6/b3",
+   "box": [
+    560,
+    712,
+    912,
+    827
+   ],
+   "ids": [
+    "exit.zone_line:z4p6"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The northern name Full Moon Fountain hangs loose without its arrow",
+   "text": "The brown arrow filled the space between the end of the way, (736,712), and the name, whose top is at y 782. With the arrow rightly gone (fountain-arrive-only), 70 px of bare paper lie between them, and the name's right end is only 26 px under the gate alcove in G-6, so it can be read as that alcove's name. The distance is within the 80 px of N-10, but its check, clear without guessing, is hardly met. Right: the same name in the same type, close under the end of the way, its top at about y 724, between the grid lines at y 704 and 832. It must then move left as well, its right end at about x 845, to keep clear of the corridor wall at x 858. No arrow and no leader. Also in: E-6, G-6.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "role": "decorator",
+   "cell": "F-5/c4",
+   "box": [
+    757,
+    661,
+    813,
+    681
+   ],
+   "ids": [
+    "drop-fountain"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The head of the red arrow touches both walls of the corridor",
+   "text": "At half size the head of drop-fountain is about 10 px wide, and only about 9 px of floor lie between the two wall lines, so its wings lie on the walls. E-09 asks for a smaller arrow in a narrow corridor, with floor free on both sides. The remark fountain-arrive-only keeps the arrow, it says nothing on its size. Right: the smallest size L-06 allows, 0.3, still across ledge-9 at (779,672): width 33.6, height 12, x 765.8, y 665.7. The head is then about 6 px wide.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
