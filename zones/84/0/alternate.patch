@@ -1,5 +1,5 @@
 alternate 84/0 of 105/0, layout 1
-drawing.svg   from 80c86a0b631bf105360fa668f4bf9a88cdf09078 gives ea7d5fd44d43967e259484724b54279849701270
+drawing.svg   from 80c86a0b631bf105360fa668f4bf9a88cdf09078 gives 7598fcb15787e7b6bea46b90b050d76c8cafd7c2
 decor.svg     from 7febb3baf51ec040f0e93dfc5fa33ce3a2716892 gives 8221c0f571cc4fe27eb1fca64772d95036a5d4bf
 labels.json   from d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae
 --- 105/0/drawing.svg
@@ -277,7 +277,7 @@ labels.json   from d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae
  <g id="beaucedine-tunnel" data-name="Beaucedine Tunnel">
  <path id="floor-6" data-layer="floor-L0" class="rm-f-paper" d="
  M697,567
-@@ -1646,52 +1542,43 @@ <path id="ledge-tffff2" data-layer="walls" class="rm-s-wall" data-joined="ledge-
+@@ -1646,52 +1542,49 @@ <path id="ledge-tffff2" data-layer="walls" class="rm-s-wall" data-joined="ledge-
  L752,590
  L751,586
  "/>
@@ -314,7 +314,10 @@ labels.json   from d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae
 -L786,713
 -L784,701
 +<path id="ledge-t47c7f" data-layer="walls" class="rm-s-wall" d="
-+M814,609
++M821,596
++L819,600
++L815,603
++L814,609
 +L816,617
 +L817,625
 +L817,636
@@ -359,10 +362,13 @@ labels.json   from d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae
 +L694,785
 +L684,783
 +L675,784
++L667,784
++L663,788
++L660,789
  "/>
  <path id="ledge-t2d929" data-layer="walls" class="rm-s-wall" data-joined="ledge-t111f8" d="
  M886,628
-@@ -1751,49 +1638,187 @@ <path id="ledge-ta2d24" data-layer="walls" class="rm-s-wall" data-joined="ledge-
+@@ -1751,49 +1644,191 @@ <path id="ledge-ta2d24" data-layer="walls" class="rm-s-wall" data-joined="ledge-
  L847,809
  "/>
  </g>
@@ -571,7 +577,11 @@ labels.json   from d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae
 +L757,763
 +"/>
 +<path id="wall-108" data-layer="walls" class="rm-s-wall_built" d="M754,755 L766,755"/>
-+<path id="wall-109" data-layer="walls" class="rm-s-wall_built" d="M709,783 L709,787"/>
++<path id="wall-109" data-layer="walls" class="rm-s-wall_built" d="
++M709,783
++L709,787
++L717,787
++"/>
 +<path id="wall-110" data-layer="walls" class="rm-s-wall_built" d="
 +M701,785
 +L701,795
@@ -593,7 +603,7 @@ labels.json   from d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae
  </g>
  <g id="coast" data-name="Coast">
  <path id="wall-67" data-layer="walls" class="rm-s-wall" d="
-@@ -1810,6 +1835,35 @@ <path id="wall-67" data-layer="walls" class="rm-s-wall" d="
+@@ -1810,6 +1845,35 @@ <path id="wall-67" data-layer="walls" class="rm-s-wall" d="
  L1252,626
  L1258,664
  L1257,692
@@ -629,7 +639,7 @@ labels.json   from d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae
  "/>
  <path id="wall-68" data-layer="walls" class="rm-s-wall" d="
  M1417,872
-@@ -1825,6 +1879,11 @@ <path id="wall-68" data-layer="walls" class="rm-s-wall" d="
+@@ -1825,6 +1889,11 @@ <path id="wall-68" data-layer="walls" class="rm-s-wall" d="
  L1536,1010
  L1556,1024
  L1552,1043
@@ -641,7 +651,7 @@ labels.json   from d4f8a5911abd28c2fa7cd0281ec9d62e73abcdae
  "/>
  <path id="wall-69" data-layer="walls" class="rm-s-wall" d="
  M1543,1102
-@@ -1933,13 +1992,4 @@ <path id="floor-26" data-layer="context" class="rm-f-floor_built" data-covered="
+@@ -1933,13 +2002,4 @@ <path id="floor-26" data-layer="context" class="rm-f-floor_built" data-covered="
  Z
  "/>
  </g>

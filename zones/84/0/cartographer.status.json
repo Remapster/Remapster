@@ -24,12 +24,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "4e7bbdc9963a0c0a3a93710451bfb9cf1061d129",
+    "edges.geojson": "ab0f69cc824d18710086715f8449af52f8a21d80",
+    "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+    "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "2bb4dbe995f8ab02c14f479c438b04defb70b92e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "east-shore-left-out",
-   "text": "New fort wall from (1233,694) to (1355,888) has no gate, and the walkable floor ends at it. The strip of ground between it and the sea is left out (E-11); only the coast line stays. The old rock edge there is gone too. Nothing goes behind the wall: no trees, no names.",
    "applies_to": {
     "box": [
      1233,
@@ -38,6 +54,8 @@
      890
     ]
    },
+   "id": "east-shore-left-out",
+   "text": "New fort wall from (1233,694) to (1355,888) has no gate, and the walkable floor ends at it. The strip of ground between it and the sea is left out (E-11); only the coast line stays. The old rock edge there is gone too. Nothing goes behind the wall: no trees, no names.",
    "for": [
     "decorator",
     "reviewer"
@@ -47,8 +65,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "jeuno-road-closed",
-   "text": "The exit to Upper Jeuno and the Artisan Bridge are gone. The floor runs on to x 1504, where the walkable floor ends, and a wall line closes it. The ground behind it shows in the texture but nobody can walk it. The coast is one line now where the bridge began. No bridge, name or arrow here, although the game map still shows Artisan Bridge.",
    "applies_to": {
     "box": [
      1482,
@@ -57,6 +73,8 @@
      1215
     ]
    },
+   "id": "jeuno-road-closed",
+   "text": "The exit to Upper Jeuno and the Artisan Bridge are gone. The floor runs on to x 1504, where the walkable floor ends, and a wall line closes it. The ground behind it shows in the texture but nobody can walk it. The coast is one line now where the bridge began. No bridge, name or arrow here, although the game map still shows Artisan Bridge.",
    "for": [
     "decorator",
     "reviewer"
@@ -66,8 +84,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "burrows-short",
-   "text": "The chambers under all fifteen mounds are gone in this zone. Each mound has only a covered way of about 14 px. Seven lead to The Eldieme Necropolis [S], with a door at the mouth, and are open at the inner end; the other eight are closed at the end. No extra piece past the exits: it showed as a pale bar on the mound. The mounds and their arches stay.",
    "applies_to": {
     "box": [
      515,
@@ -76,17 +92,17 @@
      1300
     ]
    },
+   "id": "burrows-gone",
+   "text": "By the remark burrows-taken-out the fifteen covered ways and the arches over the mounds are out of the drawing; the floor runs on there as open ground. The hills with their entrances are the decorator's. The chambers are gone in this zone, and the ways open at the outer side of each mound. Seven are exits to The Eldieme Necropolis [S], with the door at: z2ci (746,662), z2ce (886,822), z2ca (1162,822), z2cc (1011,941), z2cg (877,1043), z2ck (563,851), z2c6 (1226,1290). Eight have a mouth but no exit in the data, at about: (907,907), (1076,1012), (1003,1044), (779,852), (651,1012), (1268,971), (1172,1140), (1099,747). The way runs from the mouth into the mound, so the entrance goes on that side of the hill.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "j7-tower",
-   "text": "A closed walled square nobody can enter, with the campaign fort marker. Plain outline with floor inside. A landmark or label would help.",
    "applies_to": {
     "box": [
      1256,
@@ -95,7 +111,9 @@
      953
     ]
    },
+   "id": "j7-tower",
    "meant": true,
+   "text": "A closed walled square nobody can enter, with the campaign fort marker. Plain outline with floor inside. A landmark or label would help.",
    "for": [
     "decorator",
     "reviewer"
@@ -105,8 +123,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "k9-wall-walk",
-   "text": "The fort walls in K-8 and K-9 are wall walks, drawn as two lines about 6 px apart, wider than the true 4 px so that both show. This western piece has no ramp of its own; the way onto it runs over the gate, which is not drawn.",
    "applies_to": {
     "box": [
      1329,
@@ -115,7 +131,9 @@
      1114
     ]
    },
+   "id": "k9-wall-walk",
    "meant": true,
+   "text": "The fort walls in K-8 and K-9 are wall walks, drawn as two lines about 6 px apart, wider than the true 4 px so that both show. This western piece has no ramp of its own; the way onto it runs over the gate, which is not drawn.",
    "for": [
     "decorator",
     "reviewer"
@@ -125,8 +143,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "k8-ramps",
-   "text": "The fort walls have three ramps up to the wall walk, at (1342,1076), (1399,1054) and (1398,1130). They have no steps in the pictures. Each is a pocket open at its foot. The towers beside the gates are not drawn.",
    "applies_to": {
     "box": [
      1328,
@@ -135,6 +151,8 @@
      1140
     ]
    },
+   "id": "k8-ramps",
+   "text": "The fort walls have three ramps up to the wall walk, at (1342,1076), (1399,1054) and (1398,1130). They have no steps in the pictures. Each is a pocket open at its foot. The towers beside the gates are not drawn.",
    "for": [
     "decorator",
     "reviewer"
@@ -144,8 +162,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ledge-ramps",
-   "text": "Four new paved ramps cross the ledges of F-5 and F-6: at (820,642), (788,706), (766,756) and (706,788). They are open at both ends; the floor falls about 8 yalms along each. No steps show in the pictures.",
    "applies_to": {
     "box": [
      698,
@@ -154,17 +170,17 @@
      797
     ]
    },
+   "id": "ledge-ramps",
+   "text": "Four paved ramps cross the ledges of F-5 and F-6: at (820,642), (788,706), (766,756) and (706,788). They are open at both ends; the floor falls about 8 yalms along each. No steps show in the pictures. By the remark plateau-ledge-ramps the ledge is closed only at its two ends, on the rock at (660,789) and (821,596). The short gaps beside the ramps, at about (816,660), (786,724) and (749,753), stay open too: the ground falls about 5 yalms there, more gently than at the ends. No red arrows at any of them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "fort-gates",
-   "text": "The gaps in the long walls are gates with doors (_2c0 to _2ca), not mistakes.",
    "applies_to": {
     "box": [
      660,
@@ -173,6 +189,8 @@
      1195
     ]
    },
+   "id": "fort-gates",
+   "text": "The gaps in the long walls are gates with doors (_2c0 to _2ca), not mistakes.",
    "for": [
     "decorator",
     "reviewer"
@@ -182,8 +200,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "d6-gatehouse",
-   "text": "A closed stone gatehouse stands in the rock at the north-west corner of D-6. Its front is the short straight wall. It is no exit in the data.",
    "applies_to": {
     "box": [
      496,
@@ -192,6 +208,8 @@
      805
     ]
    },
+   "id": "d6-gatehouse",
+   "text": "A closed stone gatehouse stands in the rock at the north-west corner of D-6. Its front is the short straight wall. It is no exit in the data.",
    "for": [
     "decorator",
     "reviewer"
@@ -201,8 +219,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "rolanberry-bridge",
-   "text": "Row 7 lists gone ground along the Rolanberry bridge. The bridge still stands in this zone's pictures and in 3D, so it stays as in the original.",
    "applies_to": {
     "box": [
      1440,
@@ -211,6 +227,8 @@
      1550
     ]
    },
+   "id": "rolanberry-bridge",
+   "text": "Row 7 lists gone ground along the Rolanberry bridge. The bridge still stands in this zone's pictures and in 3D, so it stays as in the original.",
    "for": [
     "decorator",
     "reviewer"
@@ -220,8 +238,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "mound-ruins",
-   "text": "Small bits of curved brick wall stand on top of some mounds, at about (721,688), (918,848), (1077,720), (1140,848) and (1200,1265). Left out as too small to draw; they could be a small ruin landmark.",
    "applies_to": {
     "box": [
      712,
@@ -230,6 +246,8 @@
      1273
     ]
    },
+   "id": "mound-ruins",
+   "text": "Small bits of curved brick wall stand on top of some mounds, at about (721,688), (918,848), (1077,720), (1140,848) and (1200,1265). Left out as too small to draw; they could be a small ruin landmark.",
    "for": [
     "decorator",
     "reviewer"
@@ -239,8 +257,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "small-things",
-   "text": "Rows 25 to 29 (small pillars gone) and the buttresses on the walls are too small to draw. The free walls of the original in G-6, H-7 and G-7 that this zone lacks are taken out; the others are moved to their places here.",
    "applies_to": {
     "box": [
      738,
@@ -249,6 +265,8 @@
      1052
     ]
    },
+   "id": "small-things",
+   "text": "Rows 25 to 29 (small pillars gone) and the buttresses on the walls are too small to draw. The free walls of the original in G-6, H-7 and G-7 that this zone lacks are taken out; the others are moved to their places here.",
    "for": [
     "decorator",
     "reviewer"
@@ -256,6 +274,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "plateau-gaps-ask",
+   "text": "Please try in the game: can people walk up at (816,660), (786,724) and (749,753), beside the ramps? No paving leads up there and the picture shows some rock. The heights fall 4 to 5 yalms over about 6 to 8 yalms, close to the steepest slope people can climb. The remark plateau-ledge-ramps keeps this map's gaps, so they are open.",
+   "applies_to": {
+    "box": [
+     740,
+     650,
+     822,
+     762
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -288,6 +325,22 @@
    },
    "outputs": {
     "drawing.svg": "ea7d5fd44d43967e259484724b54279849701270"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "4e7bbdc9963a0c0a3a93710451bfb9cf1061d129",
+    "edges.geojson": "ab0f69cc824d18710086715f8449af52f8a21d80",
+    "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+    "frame.json": "2d812a56fb164151d13fd8d261d711329e9fd16b",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "2bb4dbe995f8ab02c14f479c438b04defb70b92e"
+   },
+   "outputs": {
+    "drawing.svg": "7598fcb15787e7b6bea46b90b050d76c8cafd7c2"
    }
   }
  ]
