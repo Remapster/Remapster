@@ -47,9 +47,14 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #215; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ],
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -251,7 +256,57 @@
     "cartographer:coast-notches",
     "cartographer:two-islands-size"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "e4582e3d5fb2a91fbd6b461e8a897334bd689a85",
+      "drawing.svg": "d0adb7885f879b75b0bedeb20c857620dc32be38",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "661fbf5874314efa3017fbdaee80abc905f07dbb"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "data",
+       "cell": "C-9/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "four western islands have no geometry in the data"
+      },
+      {
+       "id": "F005",
+       "role": "data",
+       "cell": "E-8/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "home point and geomagnetic fount are listed for this map but lie on land without floor"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "K-8/b2",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "eight more gaps in the coast are drawn as floor"
+      }
+     ],
+     "remarks": {
+      "cartographer:coast-notches": "955910d9ae48",
+      "cartographer:hills-meet-edge": "ebfb01b47bc0",
+      "cartographer:north-hill-meets-edge": "ef35244c032d",
+      "cartographer:two-islands-size": "a28ab4e05cba"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
