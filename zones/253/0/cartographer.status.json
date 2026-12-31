@@ -46,12 +46,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "580925e9fd4ae2f8fa41dc4cdce451c251f9b2a9",
+    "edges.geojson": "504ee41a5f39a8c7165e8453d03116fabe44696e",
+    "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+    "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+    "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
+    "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "gone-i5",
-   "text": "The tunnels under this field are gone, and the six holes that dropped into them are closed: the ground is even there. Take away anything drawn for them (names, arrows).",
    "applies_to": {
     "box": [
      1032,
@@ -60,6 +76,8 @@
      760
     ]
    },
+   "id": "gone-i5",
+   "text": "The tunnels under this field are gone, and the six holes that dropped into them are closed: the ground is even there. Take away anything drawn for them (names, arrows).",
    "for": [
     "decorator",
     "reviewer"
@@ -69,8 +87,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "j5-k6-arm",
-   "text": "The tunnel from J-5 to K-6 is there still. Its loop of the original is gone: only a short closed arm north of the way is left, drawn closed on purpose.",
    "applies_to": {
     "box": [
      1300,
@@ -79,6 +95,8 @@
      750
     ]
    },
+   "id": "j5-k6-arm",
+   "text": "The tunnel from J-5 to K-6 is there still. Its loop of the original is gone: only a short closed arm north of the way is left, drawn closed on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -88,8 +106,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gone-k7",
-   "text": "The tunnels under this field and their three holes are gone. The side way behind the field's south-east corner (L-8) is under solid high land now and is left out; the wall closes there.",
    "applies_to": {
     "box": [
      1340,
@@ -98,6 +114,8 @@
      1052
     ]
    },
+   "id": "gone-k7",
+   "text": "The tunnels under this field and their three holes are gone. The side way behind the field's south-east corner (L-8) is under solid high land now and is left out; the wall closes there.",
    "for": [
     "decorator",
     "reviewer"
@@ -107,8 +125,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gone-j10",
-   "text": "The tunnels along J-9 to J-11, their two holes and the way out in J-9 are gone.",
    "applies_to": {
     "box": [
      1276,
@@ -117,6 +133,8 @@
      1372
     ]
    },
+   "id": "gone-j10",
+   "text": "The tunnels along J-9 to J-11, their two holes and the way out in J-9 are gone.",
    "for": [
     "decorator",
     "reviewer"
@@ -126,8 +144,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gone-h8",
-   "text": "Everything past this field is gone: the way behind the frozen waterfall, the way south of the field and all tunnels of the pinnacle with their three ways out. In 3D the rock stands closed behind the ice and along the south side, so the wall is closed there. Door _718 of the brief stands at the waterfall and gets no opening for that reason; the original had one there.",
    "applies_to": {
     "box": [
      996,
@@ -136,6 +152,8 @@
      1120
     ]
    },
+   "id": "gone-h8",
+   "text": "Everything past this field is gone: the way behind the frozen waterfall, the way south of the field and all tunnels of the pinnacle with their three ways out. In 3D the rock stands closed behind the ice and along the south side, so the wall is closed there. Door _718 of the brief stands at the waterfall and gets no opening for that reason; the original had one there.",
    "for": [
     "decorator",
     "reviewer"
@@ -145,8 +163,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gone-g9",
-   "text": "The tunnel from the way out in G-9 south to the ridge's upper storey is gone: this map has no floor at 880,1090 nor at 848,1120 below the snow. The other ridge tunnels are where the original has them.",
    "applies_to": {
     "box": [
      840,
@@ -155,6 +171,8 @@
      1140
     ]
    },
+   "id": "gone-g9",
+   "text": "The tunnel from the way out in G-9 south to the ridge's upper storey is gone: this map has no floor at 880,1090 nor at 848,1120 below the snow. The other ridge tunnels are where the original has them.",
    "for": [
     "decorator",
     "reviewer"
@@ -164,8 +182,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gone-f12",
-   "text": "The way south-west out of this field and its exit are gone. The field's own cliff closes it.",
    "applies_to": {
     "box": [
      776,
@@ -174,6 +190,8 @@
      1580
     ]
    },
+   "id": "gone-f12",
+   "text": "The way south-west out of this field and its exit are gone. The field's own cliff closes it.",
    "for": [
     "decorator",
     "reviewer"
@@ -183,8 +201,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ridge-doors",
-   "text": "Not settled: whether players get into the ridge tunnels depends on the doors _711 to _717, which the data cannot tell. Their lines stay pale as on the original. If they are shut, the high fields from F-5 to H-8 may have no way up on this map; they stay, as the game map shows them.",
    "applies_to": {
     "box": [
      682,
@@ -193,6 +209,8 @@
      1240
     ]
    },
+   "id": "ridge-doors",
+   "text": "Not settled: whether players get into the ridge tunnels depends on the doors _711 to _717, which the data cannot tell. Their lines stay pale as on the original. If they are shut, the high fields from F-5 to H-8 may have no way up on this map; they stay, as the game map shows them.",
    "for": [
     "reviewer"
    ],
@@ -201,8 +219,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ridge-tone",
-   "text": "The height tone has hard edges on top of the ridge. They are not lines of the drawing: this map's data has the ridge top partly on level 0, together with the tunnels, partly on level 1. Moving the two floor pieces to level 0 made it worse, so they keep the original's level. It is for compose or the data to solve.",
    "applies_to": {
     "box": [
      682,
@@ -211,6 +227,8 @@
      1240
     ]
    },
+   "id": "ridge-tone",
+   "text": "The height tone has hard edges on top of the ridge. They are not lines of the drawing: this map's data has the ridge top partly on level 0, together with the tunnels, partly on level 1. Moving the two floor pieces to level 0 made it worse, so they keep the original's level. It is for compose or the data to solve.",
    "for": [
     "reviewer"
    ],
@@ -219,8 +237,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "high-fields",
-   "text": "The high fields are cut off for svgq reach by ledges and by covered ways it does not follow; that is the lie of the land, as on the original.",
    "applies_to": {
     "box": [
      674,
@@ -229,7 +245,9 @@
      1238
     ]
    },
+   "id": "high-fields",
    "meant": true,
+   "text": "The high fields are cut off for svgq reach by ledges and by covered ways it does not follow; that is the lie of the land, as on the original.",
    "for": [
     "reviewer"
    ],
@@ -238,8 +256,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "k9-mouth",
-   "text": "svgq reach says the ink closes the mouth of this tunnel. It is narrow but open, and its lines are the approved original's, unchanged.",
    "applies_to": {
     "box": [
      1456,
@@ -248,6 +264,8 @@
      1146
     ]
    },
+   "id": "k9-mouth",
+   "text": "svgq reach says the ink closes the mouth of this tunnel. It is narrow but open, and its lines are the approved original's, unchanged.",
    "for": [
     "reviewer"
    ],
@@ -256,8 +274,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gully-end",
-   "text": "The gully ends in J-10 here, with a rounded foot. On the original it ran on into J-11 to a tunnel that is gone; the ground there is flat now, so anything drawn for that part goes.",
    "applies_to": {
     "box": [
      1264,
@@ -266,6 +282,8 @@
      1370
     ]
    },
+   "id": "gully-end",
+   "text": "The gully ends in J-10 here, with a rounded foot. On the original it ran on into J-11 to a tunnel that is gone; the ground there is flat now, so anything drawn for that part goes.",
    "for": [
     "decorator",
     "reviewer"
@@ -273,6 +291,63 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "small-hollows-west",
+   "text": "Left out on purpose, as the remark small-hollows-out asks: the small hollows in the snow here have no line and no hole in the floor, though the ground still dips. Draw no pond, fill or other mark for them.",
+   "applies_to": {
+    "box": [
+     568,
+     1034,
+     662,
+     1110
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-hollows-south",
+   "text": "Left out on purpose, as the remark small-hollows-out asks: the small hollows in the snow here have no line and no hole in the floor, though the ground still dips. Draw no pond, fill or other mark for them.",
+   "applies_to": {
+    "box": [
+     792,
+     1290,
+     902,
+     1366
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "f9-end",
+   "text": "The lowest ridge tunnel that comes up from the south ends closed at 816,1193 here, on purpose: this zone has an end piece there (row 8 of the brief's table) and solid rock up to the tunnel at y 1172. On the original it runs through.",
+   "applies_to": {
+    "box": [
+     806,
+     1168,
+     828,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -335,6 +410,22 @@
    },
    "outputs": {
     "drawing.svg": "6dfdadce991f18853c77eae8a50fbcdc06cb457c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "580925e9fd4ae2f8fa41dc4cdce451c251f9b2a9",
+    "edges.geojson": "504ee41a5f39a8c7165e8453d03116fabe44696e",
+    "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+    "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+    "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
+    "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+   },
+   "outputs": {
+    "drawing.svg": "ec8a0ed59399ffcd49a401f433ce70b855f160f0"
    }
   }
  ]
