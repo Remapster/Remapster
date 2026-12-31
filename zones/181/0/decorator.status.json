@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "767fa9bdd4af79844271c9037e1f49a9eb6bb8f4",
+    "edges.geojson": "da5a8e6924be982862b5e4a7cec143dcb985ce20",
+    "features.geojson": "7cd28c934d73e95cf8e01fdc70215912ccf1eff0",
+    "frame.json": "1151b6181fcacf891b6dfbe677c172898a73f903",
+    "trim.json": "a939e797c3d49ad8cf3b32a7ef0b05f22b2716a5",
+    "walkable.geojson": "9f336314900c7c93f76ac8f6e925497e5bd9bb80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names-no-landmarks",
+   "text": "The map has no game map, no water and no named area in its data, so the exit's name is the only label. No landmarks are drawn: the pillars and gates are in the floorplan already.",
+   "applies_to": {
+    "box": [
+     655,
+     838,
+     1619,
+     940
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "entrance-steps-drawn",
+   "text": "The two pale lines across the first chamber are two real low steps of about 0.45 yalm, up to the east (F-08). They stand 20 px apart, not 4 to 6, because these are the only two treads. Their bends follow the height map. The dark strips across them in the texture are flat inlays in the floor and are left out.",
+   "applies_to": {
+    "box": [
+     860,
+     838,
+     900,
+     940
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "767fa9bdd4af79844271c9037e1f49a9eb6bb8f4",
+    "edges.geojson": "da5a8e6924be982862b5e4a7cec143dcb985ce20",
+    "features.geojson": "7cd28c934d73e95cf8e01fdc70215912ccf1eff0",
+    "frame.json": "1151b6181fcacf891b6dfbe677c172898a73f903",
+    "trim.json": "a939e797c3d49ad8cf3b32a7ef0b05f22b2716a5",
+    "walkable.geojson": "9f336314900c7c93f76ac8f6e925497e5bd9bb80"
+   },
+   "outputs": {
+    "decor.svg": "5b9390a95ae5e08f413140891838b7a473862d13",
+    "labels.json": "a5d2cab46c459e85e7bc555e0025357bac9c1e27"
+   }
+  }
+ ]
+}
