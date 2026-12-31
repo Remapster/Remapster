@@ -14,3 +14,7 @@ There were no remarks and no findings for the decorator. The decor of the last r
 - The data lets people drop about 2 yalms from the low ground into the river, and get out again somewhere. I drew no arrows for it, as the game map shows no way there. I did not look for the place where they get out.
 - Tents and trees go beyond the game map. They stand in the game and are easy to take out: ids `tent.*` and `tree.*`.
 - The river's bank lines still end square in the west, north and east (F007). That finding is for compose.
+
+## Round r1
+
+There were no findings and no new feedback for the decorator. The drawing changed at the round hut in F-9, at the two rock spurs and at the ramp's ledge under the hanging bridge. None of these changes touches the decor or the labels, so both stay as they were in r0.
