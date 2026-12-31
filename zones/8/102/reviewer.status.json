@@ -1,0 +1,63 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "c8315a62c47b4d8a540dc308a490d8f28262a413",
+      "drawing.svg": "f9c440eca7f91f37a42d7f49444fa43d2842689e",
+      "labels.json": "df5769c702a944b976cf5e77ca63761cfb12a4e9",
+      "map.svg": "53db9893e1278018d3b995b9d718e4e6c99cb604"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "J-9/b2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The four loose ribs in J-9 look like steps"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "J-8/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Three plants in J-8 stand in one tangle"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  }
+ ]
+}
