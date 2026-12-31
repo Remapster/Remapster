@@ -1,0 +1,41 @@
+trim: out/trim.json
+Floor no picture shows: 10 places of 20 m.u.² or more, 2011 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+10 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 863,1231 px (box [843, 1211, 885, 1253]): 96.5 m.u.², height 82.4, under it other floor at 60; the data says players reach it
+  at 1183,1231 px (box [1163, 1211, 1205, 1253]): 96.5 m.u.², height 82.4, under it other floor at 76; the data says players reach it
+  at 863,1177 px (box [851, 1155, 877, 1199]): 78.5 m.u.², height 81 to 82.4, under it other floor at 60; the data says players reach it
+  at 1183,1177 px (box [1171, 1155, 1197, 1199]): 78.5 m.u.², height 81 to 82.4, under it other floor at 76; the data says players reach it
+  at 863,1229 px (box [805, 1171, 923, 1287]): 885 m.u.², height 60, under it nothing; the data says players reach it; marked as not floor
+  at 1185,1227 px (box [1127, 1171, 1241, 1285]): 514.8 m.u.², height 76, under it nothing; the data says players reach it; marked as not floor
+  at 1137,1267 px (box [1125, 1229, 1159, 1287]): 71.8 m.u.², height 76, under it nothing; the data says players reach it; marked as not floor
+  at 1231,1267 px (box [1209, 1229, 1243, 1287]): 71.8 m.u.², height 76, under it nothing; the data says players reach it; marked as not floor
+  at 1137,1187 px (box [1125, 1171, 1163, 1219]): 58.8 m.u.², height 76, under it nothing; the data says players reach it; marked as not floor
+  at 1231,1187 px (box [1205, 1171, 1243, 1219]): 58.8 m.u.², height 76, under it nothing; the data says players reach it; marked as not floor
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+halls | 10813.0 | 28.0 | 0.9905 | 0.0095 | 0.0000 | 0.0000 | 1188.2
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 10785.0 m.u.² (bare 28.0 left out), visible in a layer 0.9905, in no trim's target 0.0000; by bake {'main': 0.9905}; unreached floor visible in a trim 0.5996
+
+halls: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:38 si_tua_co3 49.5 [256.8, 184.2, 319.8, 259.2] floor [80.0, 80.2] surface [82.6, 83.4]
+  0:37 si_tua_co3 42.5 [180.2, 192.2, 255.2, 259.2] floor [78.1, 80.2] surface [82.6, 83.4]
+  0:646 si_tua_gate01_h 2.5 [208.8, 257.2, 222.8, 259.2] floor [80.1, 80.5] surface [83.2, 83.4]
+  0:659 si_tua_gate01_h 2.5 [288.8, 257.2, 302.8, 259.2] floor [80.1, 80.5] surface [83.2, 83.4]
+  0:660 si_tua_gate01_h 1.8 [256.8, 213.2, 258.8, 226.8] floor [80.1, 80.5] surface [83.2, 83.2]
+  0:645 si_tua_gate01_h 1.5 [253.2, 213.2, 255.2, 226.8] floor [80.1, 80.5] surface [83.2, 83.2]
+  0:680 si_wp_ed2 0.2 [211.8, 292.8, 211.8, 292.8] floor [78.2, 78.2] surface [81.8, 81.8]
+  0:683 si_wp_sn01 0.2 [214.8, 317.8, 214.8, 317.8] floor [82.5, 82.5] surface [84.0, 84.0]
+  0:694 si_wp_sn03 0.2 [205.2, 301.8, 205.2, 301.8] floor [78.6, 78.6] surface [82.0, 82.0]
+  0:696 si_wp_sn03 0.2 [226.8, 301.8, 226.8, 301.8] floor [78.6, 78.6] surface [82.0, 82.0]
+  0:744 si_wp_ed2 0.2 [291.8, 292.8, 291.8, 292.8] floor [78.2, 78.2] surface [81.8, 81.8]
+  0:747 si_wp_sn01 0.2 [294.8, 317.8, 294.8, 317.8] floor [82.5, 82.5] surface [84.0, 84.0]
+  0:758 si_wp_sn03 0.2 [285.2, 301.8, 285.2, 301.8] floor [78.6, 78.6] surface [82.0, 82.0]
+  0:760 si_wp_sn03 0.2 [306.8, 301.8, 306.8, 301.8] floor [78.6, 78.6] surface [82.0, 82.0]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  halls.ops[1] | box [190, 285, 242, 332] h [59, 61] | 885.0 | west shaft: an unseen flat plane at 60 yalms in the open shaft under the platform; no surface is drawn there, the shaft goes on down to about 52
+  halls.ops[2] | box [270, 285, 322, 332] h [75, 77] | 778.0 | east shaft: the same unseen plane at 76 yalms; the shaft goes on down to about 68
+  halls.ops[3] | box [170, 175, 342, 335] h [83.2, 101] | 318.8 | tops of door arches, lamps, pillars, window ledges, crystal posts and their arms: all stand over the walked floor, whose highest part is the platforms at 82.7
+passed (each layer and all floor at least 0.98): True
+cover run 5 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 5` brings it back); this text is in scratch/cover-history/005/cover.txt: read or grep it there rather than run cover again
