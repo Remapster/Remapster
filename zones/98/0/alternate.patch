@@ -1,6 +1,6 @@
 alternate 98/0 of 120/0, layout 1
 drawing.svg   from 4bf74a4b215d29a0c9157dacfde046fabe034d38 gives 7ded7e38f4d3c670a975325398c6d358c83552ec
-decor.svg     from 72ec9fd06938e36d0954a0b46129d89b8fa0bf57 gives 9349cac5cba5e35fcde4812aa86bbf36921342ab
+decor.svg     from 72ec9fd06938e36d0954a0b46129d89b8fa0bf57 gives 89de606ef957cab1e7561e8e6a3a40c5580147fe
 labels.json   from 707f9aad49566c4127c4995bb9b7bac9a04b5dcd
 --- 120/0/drawing.svg
 +++ 98/0/drawing.svg
@@ -838,13 +838,49 @@ labels.json   from 707f9aad49566c4127c4995bb9b7bac9a04b5dcd
  </svg>
 --- 120/0/decor.svg
 +++ 98/0/decor.svg
-@@ -294,12 +294,10 @@ <path id="road" data-layer="decorations" class="rm-f-road" fill-rule="evenodd" d
- L750,754
- Z
- "/>
+@@ -87,8 +87,10 @@ <style id="rm-tokens">
+ </defs>
+ <g id="field" data-name="Sauromugue Champaign">
+ <path id="road" data-layer="decorations" class="rm-f-road" fill-rule="evenodd" d="
+-M765,756
+-L790,754
++M763,761
++L774,761
++L784,758
++L794,754
+ L808,754
+ L822,755
+ L850,754
+@@ -283,23 +285,22 @@ <path id="road" data-layer="decorations" class="rm-f-road" fill-rule="evenodd" d
+ L850,747
+ L822,748
+ L808,746
+-L790,746
+-L765,749
+-L750,748
+-L749,748
+-L747,749
+-L747,751
+-L747,752
+-L748,754
+-L750,754
+-Z
+-"/>
 -<circle id="crater-1" data-layer="landmarks" class="rm-s-decoration" cx="1267" cy="724" r="8"/>
 -<circle id="crater-2" data-layer="landmarks" class="rm-s-decoration" cx="1292" cy="716" r="8"/>
 -<circle id="crater-3" data-layer="landmarks" class="rm-s-decoration" cx="1362" cy="716" r="8"/>
++L794,746
++L784,750
++L774,753
++L763,753
++L749,753
++L747,754
++L747,756
++L747,758
++L748,760
++L750,761
++Z
++"/>
 +<circle id="crater-1" data-layer="landmarks" class="rm-s-decoration" cx="1264" cy="731" r="8"/>
  <circle id="crater-4" data-layer="landmarks" class="rm-s-decoration" cx="1260" cy="755" r="8"/>
  <circle id="crater-5" data-layer="landmarks" class="rm-s-decoration" cx="1356" cy="813" r="8"/>
@@ -853,7 +889,7 @@ labels.json   from 707f9aad49566c4127c4995bb9b7bac9a04b5dcd
  <use id="hill-27" data-layer="decorations" height="36.7" href="#rm-hill" width="38.9" x="772.6" y="843.4"/>
  <use id="hill-28" data-layer="decorations" height="32" href="#rm-hill" width="33.8" x="832.1" y="883.9"/>
  <use id="hill-29" data-layer="decorations" height="35.7" href="#rm-hill" width="37.8" x="882.1" y="918.4" transform="translate(1802,0) scale(-1,1)"/>
-@@ -423,6 +421,48 @@ <path id="tower-6" data-layer="landmarks" class="rm-f-ink_deco" d="
+@@ -423,6 +424,48 @@ <path id="tower-6" data-layer="landmarks" class="rm-f-ink_deco" d="
  "/>
  </g>
  <g id="forts" data-name="Forts">
@@ -902,7 +938,7 @@ labels.json   from 707f9aad49566c4127c4995bb9b7bac9a04b5dcd
  </g>
  <g id="old-walls" data-name="Old walls">
  </g>
-@@ -470,11 +510,22 @@ <path id="water.sea" data-layer="water" class="rm-f-water" d="
+@@ -470,11 +513,22 @@ <path id="water.sea" data-layer="water" class="rm-f-water" d="
  L1425,610
  L1405,645
  L1390,661
@@ -930,3 +966,10 @@ labels.json   from 707f9aad49566c4127c4995bb9b7bac9a04b5dcd
  L1237,662
  L1226,645
  L1215,620
+@@ -599,6 +653,5 @@ <path id="water.sea" data-layer="water" class="rm-f-water" d="
+ L0,2048
+ Z
+ "/>
+-<use id="banner" data-layer="decorations" height="308.8" href="#rm-banner-jeuno" width="352" x="160" y="323"/>
+ </g>
+ </svg>

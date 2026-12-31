@@ -25,12 +25,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7ded7e38f4d3c670a975325398c6d358c83552ec",
+    "edges.geojson": "53f6eeba64e50dbf65c2d8c5c850de69f60aebe0",
+    "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+    "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "rampart-ramps",
-   "text": "The two ways up the west rampart (feet at 761,731 and 765,783) are smooth paved ramps in the 3D view, with no steps and only the paving of the walk itself. By F-08 they stay plain floor, so no stair lines are drawn.",
    "applies_to": {
     "box": [
      755,
@@ -39,6 +55,8 @@
      799
     ]
    },
+   "id": "rampart-ramps",
+   "text": "The two ways up the west rampart (feet at 761,731 and 765,783) are smooth paved ramps in the 3D view, with no steps and only the paving of the walk itself. By F-08 they stay plain floor, so no stair lines are drawn.",
    "for": [
     "reviewer",
     "cartographer"
@@ -48,8 +66,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "craters-north-shore",
-   "text": "The game map draws six craters. Two of them, at 1292,716 and 1362,716, lie behind the new north wall and are left out (E-11). crater-1 crossed that wall and moved 8 px to the crater in the texture, now at 1264,731. crater-6 moved 9 px east, off the short wall at 1361-1383,855, towards its crater in the texture.",
    "applies_to": {
     "box": [
      1250,
@@ -58,6 +74,8 @@
      870
     ]
    },
+   "id": "craters-north-shore",
+   "text": "The game map draws six craters. Two of them, at 1292,716 and 1362,716, lie behind the new north wall and are left out (E-11). crater-1 crossed that wall and moved 8 px to the crater in the texture, now at 1264,731. crater-6 moved 9 px east, off the short wall at 1361-1383,855, towards its crater in the texture.",
    "for": [
     "reviewer"
    ],
@@ -66,8 +84,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "harbor-bridge-gone",
-   "text": "The label Harbor Bridge is taken out with the closed way to Port Jeuno (E-11), though the game map still prints it.",
    "applies_to": {
     "box": [
      270,
@@ -76,6 +92,8 @@
      780
     ]
    },
+   "id": "harbor-bridge-gone",
+   "text": "The label Harbor Bridge is taken out with the closed way to Port Jeuno (E-11), though the game map still prints it.",
    "for": [
     "reviewer"
    ],
@@ -84,8 +102,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "north-shore-water",
-   "text": "The sea now ends at the shore line wall-113. Before, it ran up to 13 px past it, which the original's floor had covered.",
    "applies_to": {
     "box": [
      1230,
@@ -94,6 +110,8 @@
      710
     ]
    },
+   "id": "north-shore-water",
+   "text": "The sea now ends at the shore line wall-113. Before, it ran up to 13 px past it, which the original's floor had covered.",
    "for": [
     "reviewer"
    ],
@@ -102,8 +120,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "campaign-fort-mark",
-   "text": "The campaign fort has a landmark that the game map lacks: four corner towers and the keep, from the texture and height maps, on paper colour as nobody can enter. The corner towers lie on the corners of wall-133 on purpose. It has no name: no source here gives one.",
    "applies_to": {
     "box": [
      993,
@@ -112,6 +128,8 @@
      863
     ]
    },
+   "id": "campaign-fort-mark",
+   "text": "The campaign fort has a landmark that the game map lacks: four corner towers and the keep, from the texture and height maps, on paper colour as nobody can enter. The corner towers lie on the corners of wall-133 on purpose. It has no name: no source here gives one.",
    "for": [
     "reviewer"
    ],
@@ -121,21 +139,75 @@
   },
   {
    "id": "exit-names-on-sea",
-   "text": "Rolanberry Fields [S] and the western Garlaige Citadel [S] stand on the sea. The first does so on the game map too. The second has no room on the land beside its arrow. The arrow of the second crosses the coast line with its shaft, not its head. The two Garlaige exits are 294 px apart, too far for one shared label (E-05).",
    "applies_to": {
     "box": [
      120,
      970,
-     1070,
+     1290,
      1600
     ]
    },
+   "text": "Three exit names stand on the sea. Rolanberry Fields [S] does so on the game map too. Both Garlaige Citadel [S] names moved so that their map numbers stand clear (#92): Map #2 was crossed by the coast line, Map #1 by the grid line at y 1600. For the eastern one the land has no room for three lines between its arrow, the way to Meriphataud and the coast. Both names now stand left of their arrows, between the grid lines at 1472 and 1600. The eastern arrow is longer, 146 px, so that it ends beside its name; both arrows cross the coast line with the shaft, not the head. svgq labels reports the eastern name as crossing wall-111 and its arrowhead as on the label: that is the empty corner of the text box, the letters are clear in the preview. The two exits are 294 px apart, too far for one shared label (E-05).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "jeuno-banner-gone",
+   "applies_to": {
+    "box": [
+     160,
+     323,
+     512,
+     632
+    ]
+   },
+   "text": "The banner of Jeuno came over from the original and is taken out: N-16 names Sauromugue Champaign but not its [S] map, and alternates not named leave it out. svgq banner asked for it too.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "maw-name",
+   "applies_to": {
+    "box": [
+     1335,
+     1195,
+     1680,
+     1410
+    ]
+   },
+   "text": "The Cavernous Maw's label came over from the original with the name of this map and a link to zone 98. By the brief it leads to Sauromugue Champaign (120), so its text and link now say that (N-02). Its id, teleport.maw_present_left:98, is unchanged and still has the original's wording.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "road-through-gate",
+   "applies_to": {
+    "box": [
+     745,
+     744,
+     796,
+     764
+    ]
+   },
+   "text": "The road leaves the original's line west of x 794 to pass through the middle of the gate _2q2 (F002). East of there it is unchanged.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -171,6 +243,23 @@
    "outputs": {
     "decor.svg": "9349cac5cba5e35fcde4812aa86bbf36921342ab",
     "labels.json": "324233abc90fe4f4f701fc37ab97015130827092"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7ded7e38f4d3c670a975325398c6d358c83552ec",
+    "edges.geojson": "53f6eeba64e50dbf65c2d8c5c850de69f60aebe0",
+    "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+    "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+   },
+   "outputs": {
+    "decor.svg": "89de606ef957cab1e7561e8e6a3a40c5580147fe",
+    "labels.json": "d9e2d9d5ecebd9466d4b080914e817341b0a4ddb"
    }
   }
  ]
