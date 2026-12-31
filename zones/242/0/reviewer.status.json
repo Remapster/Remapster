@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -49,8 +49,66 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "f9c57b8957c45c5c8674571e1393e2a467fcccff",
+      "drawing.svg": "de200c913d120ad8160b11cd5d1691b41f79fcd6",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "63b9c314d4e66260d72e30ad8ba403d9f40b42b5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "K-9/c4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The fade at the top of the stairs is blotchy"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "K-10/a3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A pale sliver of the stairs' tone shows on the hall side of the wall"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+      "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+      "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+     },
+     "cartographer": {
+      "edges.geojson": "92d9f706f6fe1e7719780fa76be7e5519456c937",
+      "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+      "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+      "trim.json": "5aa5f0ea26b8333aec855565861c3ff6688f20a7",
+      "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+     },
+     "decorator": {
+      "drawing.svg": "de200c913d120ad8160b11cd5d1691b41f79fcd6",
+      "edges.geojson": "92d9f706f6fe1e7719780fa76be7e5519456c937",
+      "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+      "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+      "trim.json": "5aa5f0ea26b8333aec855565861c3ff6688f20a7",
+      "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -63,6 +121,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }

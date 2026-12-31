@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "242/0",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -74,6 +74,72 @@
     "J-13": "last corner of the outer wall; clean"
    },
    "summary": "The basement is true to the data and reads well: hall, terrace, paved way and winding stairs are easy to tell apart. One spot misleads: at K-10 the top of the stairs, the only way to the Ground Floor, ends at a dashed line and seems to join the terrace, which lies 26 yalms lower. The rest is clean."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T21:06Z",
+   "reviewed": {
+    "decor.svg": "f9c57b8957c45c5c8674571e1393e2a467fcccff",
+    "drawing.svg": "de200c913d120ad8160b11cd5d1691b41f79fcd6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "63b9c314d4e66260d72e30ad8ba403d9f40b42b5"
+   },
+   "coverage": {
+    "E-7": "stairs and outer wall as before; clean",
+    "F-7": "stairs open onto the terrace, tone alike at the joint; clean",
+    "E-8": "stairs, even treads and tone; clean",
+    "F-8": "hall wall and ground edge; clean",
+    "G-7": "terrace and planter-1; unchanged, clean",
+    "H-7": "plain terrace floor; clean",
+    "G-8": "ledge-1, planter-3, tree-1; unchanged, clean",
+    "H-8": "opening of the round step onto the paved way; clean",
+    "I-7": "bed-3 and planter-2; unchanged, clean",
+    "J-7": "terrace edge over the hall; clean",
+    "I-8": "ledge-2 and crate-1; clean",
+    "J-8": "tree-2 and the root's north line; clean",
+    "K-7": "north-east mound and planter-5; clean",
+    "K-8": "terrace edge and planters; clean",
+    "L-8": "planter-7 and chest-1 clear of the wall; clean",
+    "D-9": "outer wall of the stairs; clean",
+    "E-9": "stairs and west mound; clean",
+    "D-10": "outer wall; clean",
+    "E-10": "tone steps up softly here; a pale sliver of it shows on the hall side of the wall: raised for compose",
+    "F-9": "tree-3; clean",
+    "G-9": "plain hall ground; clean",
+    "F-10": "tree-5; clean",
+    "G-10": "tree-6 and crate-2; clean",
+    "H-9": "paved way; clean",
+    "I-9": "tree-4 and stones; clean",
+    "H-10": "paved way with planter-4; clean",
+    "I-10": "hall ground and stone-2; clean",
+    "J-9": "west foot and fork of the root, stone-1; unchanged",
+    "K-9": "stairs go on past the cut and fade, terrace closed off from them; the fade is blotchy: raised for compose",
+    "J-10": "stone-3 and tree-7; clean",
+    "K-10": "way on reads now; uneven tone just past the cut and a pale sliver west of the wall: raised for compose",
+    "L-9": "terrace strip closed towards the stairs by wall-3; clean",
+    "L-10": "terrace ends at its real wall, corner with the stairs closed; clean",
+    "E-11": "stairs lighter, soft change; pale sliver at the hall wall: with E-10",
+    "F-11": "south-west mound and stairs; clean",
+    "E-12": "stairs; clean",
+    "F-12": "stairs and mound's corner; clean",
+    "G-11": "tree-9; clean",
+    "H-11": "paved way; clean",
+    "G-12": "one soft step of tone; faint sliver at the wall: with E-10",
+    "H-12": "south mound closes the paved way; faint sliver beside it: with E-10",
+    "I-11": "tree-8; clean",
+    "J-11": "south-east mound; faint sliver in its corner: with E-10",
+    "I-12": "stairs and hall wall; clean",
+    "J-12": "stairs change tone softly; clean",
+    "K-11": "stairs, lightest tone; clean",
+    "K-12": "stairs and outer wall; clean",
+    "F-13": "outer wall; clean",
+    "G-13": "tone changes in soft steps now; clean",
+    "H-13": "stairs; clean",
+    "I-13": "stairs; clean",
+    "J-13": "outer wall's corner; clean"
+   },
+   "summary": "Both findings of r0 are fixed: the stairs go on past the cut at K-10 and fade, the terrace strip is closed off from them, and the climb shows in several soft steps of tone. What is left is shading by compose: a blotchy fade at K-9 and K-10, and a thin pale edge along the hall wall."
   }
  ],
  "findings": [
@@ -94,7 +160,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The top of the stairs does not read as the way on, and seems to join the terrace",
@@ -123,6 +189,13 @@
       "wall-tba19b",
       "wall-t5bd6c"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The stairs now run 44 px past the cut between their two side walls and fade, so they read as going on. The terrace strip is closed against them by wall-3 at its side and end; nothing suggests a step across any more. The strip's hidden corner under the stairs is a fair price. The uneven tone in the fade is compose's and has its own finding."
     }
    ]
   },
@@ -141,7 +214,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The long climb of the stairs shows in one step of tone only",
@@ -160,6 +233,74 @@
      "by": "cartographer",
      "reply": "fixed",
      "text": "Highest point set with mg tone, main floor left as it was. -4 is not possible: the scale keeps 30 yalms over the main floor, so it uses -1.19, and I set that. One step of tone is now 7.5 yalms, and the stairs climb through four shades, changing in the west, south-west and south-east. At K-10 the stairs are clearly lighter than the terrace."
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The stairs climb from the terrace's tone to clearly lighter in soft steps along their length, and at K-10 they stand apart from the terrace. -1.19 for the highest point is fine, as the scale allows no lower one."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "K-9/c4",
+   "box": [
+    1377,
+    1182,
+    1478,
+    1230
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The fade at the top of the stairs is blotchy",
+   "text": "On floor-5, the short way past the cut, the tone does not go on from the stairs. West, near px 1385,1213, lies a brown patch; in the middle, near 1410,1210, a bright one; east, near 1460,1215, a yellow one with a seam at y 1229. Under wall-3, near 1460,1185, a pale strip comes back beyond the end of the fade. It shows at zoom 1 too, at the only way to the Ground Floor. The cartographer's handoff stairs-end gives the cause: the height map there has the hall and the terrace, about 26 yalms lower. What right looks like: floor-5 takes the tone of floor-4 at the cut, about -4, and fades evenly to paper (E-02), without the hall's shadow or ground tone on it. Also in: K-10, L-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "K-10/a3",
+   "box": [
+    1366,
+    1258,
+    1378,
+    1310
+   ],
+   "ids": [
+    "wall-t1fadc",
+    "wall-tcef30"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A pale sliver of the stairs' tone shows on the hall side of the wall",
+   "text": "Along the wall between hall and stairs a thin pale edge, about 1 to 2 px wide, lies on the hall's ground outside the line, clearest near px 1373,1280. The shading should stop under the wall line, so that no corner of it shows on the other side (W-01). Also in: E-10, E-11, G-12, H-12, J-11, J-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
