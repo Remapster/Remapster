@@ -317,6 +317,27 @@ class Pack(unittest.TestCase):
         self.assertEqual(json.loads(files['index.json'])['names'], {'7': 'Z', '10': "Dragon's Aery"})
         self.assertEqual(atlas.notes['zones without a name'], ['6', '8', '9'])
 
+    def test_the_numbers_of_many_ways_into_one_zone(self):
+        """A number in place of an exit's name leads where that did, also where labels.json has no name for its way (SPEC 57)."""
+        def line(i, u, v, to):
+            return {'marker': f'zone_{i}', **{k: a for k, a in mark('zone', u, v, 8, to, off=(-3, 4)).items() if k != 'marker'}}
+        ways = {'exit.zone_line:a': (20, 20), 'exit.zone_line:b': (90, 20), 'exit.zone_line:c': (20, 90), 'exit.zone_line:d': (90, 90)}
+        self.repo.hand(7, *(line(n, *at, n) for n, at in enumerate(ways.values(), 1)))
+        # The name of `b` stands far from it, `c` has none, and the sign of `d` is hidden.
+        names = [label('exit.zone_line:a', 80, 80, 8), label('exit.zone_line:b', 80, 360, 8), label('exit.zone_line:d', 360, 360, 8)]
+        self.repo.drawn(7, 1, square(0, 0, 100, 100), off=(-3, 4), labels=names)
+        signs = {i: {'zone': 8, 'n': 5, 'at': [4 * v for v in at], 'kind': 'arrow'} for i, at in ways.items()}
+        self.repo.put('zones/7/1/signs.json', {'generated': {'signs': signs}, 'by_hand': {'signs': {'exit.zone_line:b': {'at': [0, 0]}, 'exit.zone_line:d': {'hidden': True}}}})
+        numbers = [{**text(f'sign.{i}.number'), 'lines': [{'text': '5', 'x': ways[i][0], 'y': ways[i][1] - 5}]} for i in list(ways)[:3]]
+        self.compose([*numbers, text('legend.1')])
+        arrow = '<path class="rm-m-leader stroke-way_out" d="M20,20 L20,24"/><path class="rm-f-label fill-way_out" d="M20,25 L1,1 Z"/>'
+        self.repo.text('composed/7-1.svg', SVG.replace('/>', f'>{arrow}</svg>'))        # the addon would move the number past its tip
+        data = json.loads(self.build()['7-1.json'])
+        self.assertEqual({(e['label'], e['kind'], e['x'], e['y'], e['zone'], e['map'], 'arrow' in e) for e in data['exits']}, {
+            ('sign.exit.zone_line:a.number', None, 20, 20, 8, 1, False), ('sign.exit.zone_line:b.number', None, 90, 20, 8, 2, False),
+            ('sign.exit.zone_line:c.number', None, 20, 90, 8, 3, False), (None, 'zone_4', 90, 90, 8, 4, False)})
+        self.assertIn('legend.1', [a['id'] for a in data['labels']])        # the box says it, and no click on it leads anywhere
+
     def test_what_it_does_not_take(self):
         for why, labels, more in (('has no priority', [text('exit', 'rm-mt-new')], {}), ('nothing says where', [text('exit.2')], {}),
                                   ('another frame', [], {'off_x': 0}), ('not format 2', [], {'format': 1})):
