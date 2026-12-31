@@ -92,6 +92,110 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #858",
+   "new_remarks": [
+    "cartographer:more-rock-shoulders"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "201f24a53678bf2e5a5f9509fd8d58f4d7a71aae",
+      "drawing.svg": "49a72189576ef27637afbb4e2b734fb42c723239",
+      "labels.json": "a2a450796ca2667e1117f2ea7824d79616f8796d",
+      "map.svg": "83e43a113f935e550f64a9d7f817afc83e066df7"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "K-8/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The free-standing rock in the low cave has no outline"
+      }
+     ],
+     "remarks": {
+      "cartographer:more-rock-shoulders": "6cd540df0a1c"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "201f24a53678bf2e5a5f9509fd8d58f4d7a71aae",
+      "drawing.svg": "d5581e8c1bbf2f072af3ad84deeced4a110d44e6",
+      "labels.json": "a2a450796ca2667e1117f2ea7824d79616f8796d",
+      "map.svg": "fb0d6fa76a9ecd2f0d6a11cb1c5fd15531a84617"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:more-rock-shoulders": "6cd540df0a1c"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:more-rock-shoulders"
+    ],
+    "remarks": {
+     "cartographer:more-rock-shoulders": "6cd540df0a1c"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+      "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+      "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "ce250e8272f328b1a947d920cb9854d8f37133d9",
+      "edges.geojson": "fa2284edcf6c94785c6ba823a133f8f929f7da3b",
+      "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+      "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+      "trim.json": "26f35e7acc77a5c842f547dfc563a469f89ed1a3",
+      "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+     },
+     "decorator": {
+      "drawing.svg": "d5581e8c1bbf2f072af3ad84deeced4a110d44e6",
+      "edges.geojson": "fa2284edcf6c94785c6ba823a133f8f929f7da3b",
+      "features.geojson": "c50cae2e7fe7fb711958d08f52be56ab90338802",
+      "frame.json": "30797f6735dbdebef3b888b2dba23553672ca55b",
+      "trim.json": "26f35e7acc77a5c842f547dfc563a469f89ed1a3",
+      "walkable.geojson": "3053e6ae4ea07330be211239c6384f7d0ebaccd0"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -114,6 +218,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #858; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }
