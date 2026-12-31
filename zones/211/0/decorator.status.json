@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5e53b3327a24ab570ebd6937c5bb35425989d7f9",
+    "edges.geojson": "0af6a66dbda113b2dc0463db9c68ba833e633c15",
+    "features.geojson": "464ce4924d7c78fa7133dd9d821087c79b61756a",
+    "frame.json": "ea9863418ce269bbec239b2d66c756f58cd4ed23",
+    "trim.json": "023acc94a9109c0ee42434448b1f0b3d3e92a974",
+    "walkable.geojson": "1c0fc710e553ff492a2a01c251dbae113211da61"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "water-not-drawn",
+   "text": "No water is drawn. The data and the brief call the bed deep water, and W-12 would have it filled as a pond, but the cartographer drew it as floor, and water would lie hidden under that floor. The exit z5v0 and the protocrystal stand on the bed, so I kept to the floor. The 3D view shows stony ground and no water, which by W-12 proves nothing. If it is to be water, the floor has to come off the bed first; then I fill it. An editor who knows the place should decide.",
+   "applies_to": {
+    "box": [
+     736,
+     430,
+     1412,
+     1760
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-stones-left-out",
+   "text": "The three stones at (884,756), (948,588) and (1116,652) have no outline: on the height map they rise only about 0.6 yalm, and in 3D the one at (884,756) looks like a low mound of the bed (W-08).",
+   "applies_to": {
+    "box": [
+     872,
+     576,
+     1128,
+     764
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "protocrystal-not-drawn",
+   "text": "The protocrystal is a marker of Remapster and has no shape in the 3D view, so nothing is drawn for it. Its marker (1028,908) lies about 20 px from the ledge at the south rim, not in the middle of the chamber. It was set by hand: worth a check.",
+   "applies_to": {
+    "box": [
+     996,
+     876,
+     1060,
+     940
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5e53b3327a24ab570ebd6937c5bb35425989d7f9",
+    "edges.geojson": "0af6a66dbda113b2dc0463db9c68ba833e633c15",
+    "features.geojson": "464ce4924d7c78fa7133dd9d821087c79b61756a",
+    "frame.json": "ea9863418ce269bbec239b2d66c756f58cd4ed23",
+    "trim.json": "023acc94a9109c0ee42434448b1f0b3d3e92a974",
+    "walkable.geojson": "1c0fc710e553ff492a2a01c251dbae113211da61"
+   },
+   "outputs": {
+    "decor.svg": "d9f2ba047b9b81ed1d6d359ac8a3cccd5c45d5ed",
+    "labels.json": "22114b57a97e2668cb577208a05f1d4ddeed65c0"
+   }
+  }
+ ]
+}
