@@ -1,0 +1,139 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f47ab52e794e1b683850dd952f4526417d7acd49",
+    "features.geojson": "967d07bd5e5a0eb6f6b52d24a464d5e64fda42de",
+    "frame.json": "b860ff30b5259ccb5140c8f6d2ff3555d14a526e",
+    "trim.json": "a63f5c3b211644e675df3d0882060bf9bdf21ee7",
+    "walkable.geojson": "2a17385e114ac2e829f44627761a77559c6caeb1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-closed",
+   "text": "The rim is closed all round on purpose. The way to Al'Taieu is a spot inside the west ruin, (824, 1140), not an opening in the rim, so the floor is one island for svgq reach.",
+   "applies_to": {
+    "box": [
+     456,
+     520,
+     1592,
+     1528
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-smoothed",
+   "text": "The rim follows the visible ground of the texturemap and heightmap; tufts and notches narrower than about 3 yalms are cut off. Unseen walls stop people inside it, before the visible edge. They have no line of their own: a second line close inside the rim would only confuse. No drop leads down here.",
+   "applies_to": {
+    "box": [
+     456,
+     520,
+     1592,
+     1528
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-ruin-dais",
+   "text": "The light square is the stone dais of the ruin, about 1 yalm high in three low steps, climbed from every side: no ledge. For the decorator: the steps run round all four sides (squares of about 92, 76 and 62 px, middle 824, 1140), and four pillars stand on bases of about 16 px, 1 yalm high, at (824, 1087), (771, 1140), (878, 1140) and (824, 1194). The pillars have no wall line, as they are posts, and need a landmark. The worn paving beyond the dais breaks up into earth and is drawn as natural ground.",
+   "applies_to": {
+    "box": [
+     748,
+     1064,
+     900,
+     1216
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-ruin-walls",
+   "text": "The light square is the dais, half a yalm high in two low steps. The four short diagonal lines are the ruin's broken walls and end in the open on purpose. For the decorator: a pillar of about 9 px, set as a diamond, stands at the inner end of each: (1181, 729), (1235, 729), (1181, 781), (1235, 781). The worn paving beyond the dais is drawn as natural ground.",
+   "applies_to": {
+    "box": [
+     1132,
+     680,
+     1284,
+     832
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lone-wall",
+   "text": "A broken wall, about 5 yalms long, stands alone here; it is drawn, though short, because the open ground has few things to find one's way by. Both ends are free on purpose. For the decorator: a pillar stands at its north end (748, 716), and a single one at (824, 680).",
+   "applies_to": {
+    "box": [
+     736,
+     668,
+     832,
+     780
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f47ab52e794e1b683850dd952f4526417d7acd49",
+    "features.geojson": "967d07bd5e5a0eb6f6b52d24a464d5e64fda42de",
+    "frame.json": "b860ff30b5259ccb5140c8f6d2ff3555d14a526e",
+    "trim.json": "a63f5c3b211644e675df3d0882060bf9bdf21ee7",
+    "walkable.geojson": "2a17385e114ac2e829f44627761a77559c6caeb1"
+   },
+   "outputs": {
+    "drawing.svg": "09bbc152a1c57fdf1d5c385d0a27146ecc163ad9"
+   }
+  }
+ ]
+}
