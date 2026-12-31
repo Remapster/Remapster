@@ -110,6 +110,8 @@ The editor asks who you are when you save for the first time, and the list shows
 
 **Glow** is in the panel of a label, a red arrow, a tree and most other stencils. Set how wide, soft and strong it is, and its colour, with the slider or by typing a number. **Only this one** changes the one you chose, **All of its kind** every one of that kind on this map. One that has a glow of its own keeps it when you change all of its kind. **Usual** takes back one value, **Usual look** all four. Round a tree or a tower the glow is bare paper: you see it on water and dark ground, hardly on light ground. The glow of a label is as light as the paper too, so on plain paper choose a colour to see it. For an arrow over busy ground try a small width with a high strength. A wall or ledge that a red arrow crosses fades in the arrow's glow, as far as the glow reaches. How strong the glow is does not matter for that, but with a strength or a width of 0 the arrow has no glow, and the wall stays whole. A colour you choose also covers the lines under it, but for the red arrows, and stays the same on [S] and other maps with their own colours. The map in the game has the glow of arrows and stencils, but none round labels.
 
+**Signs.** Where many ways of a map lead into the same zone, each has a sign, a small bracket with a number, and one box names the zone. Drag a sign to move it, and its number goes along. The box moves too. The arrow keys work as for labels. **Automatic again** puts one back where the tools had it. Signs cannot be added or removed here, and the names that they stand for are not shown. On a map whose own doors are the signs, such as Batallia Downs, only the numbers move. **The names at vortices and Cavernous Maws** are labels: move them and change their text like any other.
+
 Walls and floors cannot be changed here: write a [remark](#remarks). Water lies under the floor, so a pond that you draw where people can walk does not show on the finished map. Write a remark for that as well. While you edit, shapes look plainer than on the finished map, and Save and compose shows them as they will be: narrow water away from walls gets faint, and a wood gets its trees where floors, lines and names leave room.
 
 **3. Save and compose.** This writes the files of the map and draws it anew, with a picture before and after. The first time for a large outdoor map can take a minute or two. Do this for every map you want to send. A map that was only saved still has its old picture.
@@ -124,7 +126,7 @@ git add zones
 git status
 ```
 
-`git status` lists in green what will be sent. For each map that is `map.svg`, `renders/map.webp` and what you changed, such as `labels.json`, `decor.svg` for shapes, or `alternate.patch` for the shapes of an [S] map. All of it lies in `zones/`. A file that ends in `.feedback.json` holds your [remarks](#remarks). A map you did not touch? See below, before you go on.
+`git status` lists in green what will be sent. For each map that is `map.svg`, `renders/map.webp` and what you changed, such as `labels.json`, `signs.json` for signs, `decor.svg` for shapes, or `alternate.patch` for the shapes of an [S] map. All of it lies in `zones/`. A file that ends in `.feedback.json` holds your [remarks](#remarks). A map you did not touch? See below, before you go on.
 
 ```
 git commit -m "Labels of Port Jeuno and Lower Jeuno moved by hand"

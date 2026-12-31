@@ -23,7 +23,7 @@ PIC = types.SimpleNamespace(
     PICTURES=('below.png',), styles=lambda repo='.': [{'id': 'building'}],
     pics=lambda b: {'stamp': 'ab12', 'size': 4096, 'below': 'below.png', 'edge': None, 'paper': {'dark': 'assets/paper/default-dark.jpg'}, 'css': '.a{}'},
     path=lambda b, stamp, name: os.path.join(b.repo, name) if (stamp, name) == ('ab12', 'below.png') else None,
-    draw=lambda b, labels=(), title=None, compass=None: {'labels': {e['id']: {'says': e['label']['text']} for e in labels}, 'title': title},
+    draw=lambda b, labels=(), title=None, compass=None, signs=None: {'labels': {e['id']: {'says': e['label']['text']} for e in labels}, 'title': title},
     crossed=lambda b, stamp, arrows: [a['id'] for a in arrows] if stamp == 'ab12' else None)
 PAGE = '<!doctype html><style>a{}</style><script>const T = "__TOKEN__"</script>'
 
