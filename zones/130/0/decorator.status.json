@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5ebf4d6b200b10bebceae0af1d2236e40d1ba936",
+    "edges.geojson": "0cda1797cbc7fffb609d7d0463d33941e9f9bfe1",
+    "features.geojson": "3edc0d60b2cc1f9b1bdb5bd66d11675e7982d492",
+    "frame.json": "5802e1bbb719fcfb1b05b66fdf2680b55ff7a214",
+    "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+    "walkable.geojson": "3417844f10342eee2587176bd56aedaf5dd2ca9f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -108,16 +126,16 @@
      1351
     ]
    },
-   "id": "no-water",
+   "id": "basins-are-ponds",
    "meant": true,
-   "text": "No water is drawn. The basins the data flags as water are dark pits in the pictures and filled shapes on the game map.",
+   "text": "All 60 basins are filled with the pond colour, rm-f-pond (S-03), each in the exact shape of the cartographer's closed line, as remark hollows-with-water asks. The ids are pond-<group>-<number>. The cartographer's line is the edge, so there is no second, thin water edge. The game map and the 3D view show no water there; the floor data does. This takes back the older entry no-water.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -172,6 +190,23 @@
    "outputs": {
     "decor.svg": "ba958a4f5a0d7e0fac5c1eb272b90198d16ad9b2",
     "labels.json": "ea283e1f3062830d49bf5662a6c00912c33869d5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5ebf4d6b200b10bebceae0af1d2236e40d1ba936",
+    "edges.geojson": "0cda1797cbc7fffb609d7d0463d33941e9f9bfe1",
+    "features.geojson": "3edc0d60b2cc1f9b1bdb5bd66d11675e7982d492",
+    "frame.json": "5802e1bbb719fcfb1b05b66fdf2680b55ff7a214",
+    "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+    "walkable.geojson": "3417844f10342eee2587176bd56aedaf5dd2ca9f"
+   },
+   "outputs": {
+    "decor.svg": "4caa76d9497fe5226fa0f850e5b302e05fc43072",
+    "labels.json": "0d16698bcac38757b50e851cfdc407676bb692a3"
    }
   }
  ]
