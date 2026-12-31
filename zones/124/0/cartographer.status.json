@@ -90,6 +90,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "f7d36b752251aafec0769ddb248d13fef2918f4a",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "6fac40a2c29f3a69c47d98ab4f36ecc9aa436bf8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -103,14 +121,14 @@
     ]
    },
    "id": "caves-trail",
-   "text": "Two caves (8 to 14 yalms down) run under the clearings and are not on the game map. They are drawn as covered ways: paper floor, dashed sides. The clearing above them is on floor-L0 as one piece, not split into floor-L1. Each has an open trench as its mouth, at (1200, 1072) and (1328, 1360). The south-eastern cave runs on past the clearing's wall. Each ends in a pit (cave-pits).",
+   "text": "Two caves (8 to 14 yalms down) run under the clearings and are not on the game map. They are drawn as covered ways: paper floor, dashed sides. The clearing above them is on floor-L0 as one piece, not split into floor-L1. Each has an open trench as its mouth, at (1200, 1072) and (1328, 1360). The south-eastern cave runs on past the clearing's wall. Each ends in a pond and has another at its west side (cave-ponds, side-pond-east, side-pond-south-east).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -284,25 +302,6 @@
   {
    "applies_to": {
     "box": [
-     750,
-     998,
-     766,
-     1014
-    ]
-   },
-   "id": "dead-ends",
-   "text": "The ways to (758, 1006), (626, 1142), (974, 1163), (1110, 1455), (1354, 1298) and (1458, 1270) end in two small open shafts each, about 17 yalms down, with no floor in the data below. Each pair is one pit outline (data-pit) on the end wall (F001). The far ends of the two caves have the same: see cave-pits.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-30"
-  },
-  {
-   "applies_to": {
-    "box": [
      884,
      930,
      948,
@@ -414,23 +413,157 @@
   {
    "applies_to": {
     "box": [
-     1130,
-     1072,
-     1146,
-     1087
+     957,
+     1034,
+     1060,
+     1104
     ]
    },
-   "id": "cave-pits",
-   "text": "Each of the two caves ends in two open shafts at about 13 yalms down, drawn as one pit outline (data-pit), wall-240 at (1392, 1386) and wall-242 at (1138, 1079) (F006). The eastern pit lies in the cave, under the clearing's ground, which people walk over; it is no hole in the clearing. It is drawn 1 to 3 px larger than the shafts, so that the fill shows.",
+   "id": "h8-sides",
+   "text": "The west and east walls of the H-8 clearing stand at the foot of the step now (h8-clearing-sides). The strips outside them, x 960 to 976 and x 1041 to 1056, are raised ground nobody gets onto: bare paper (F-05), though the texture map shows ground there. The west tunnel crosses the western strip with dashed sides: keep trees and other stencils off it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
+   "id": "pond-76",
+   "applies_to": {
+    "box": [
+     749,
+     999,
+     764,
+     1013
+    ]
+   },
+   "text": "Pond at the end of the tunnel in F-8, outline wall-76 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry dead-ends, which called it a dry pit: the data has deep water about 8 yalms down, which the 3D view does not show.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-77",
+   "applies_to": {
+    "box": [
+     618,
+     1133,
+     634,
+     1149
+    ]
+   },
+   "text": "Pond at the end of the tunnel in E-9, outline wall-77 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry dead-ends, which called it a dry pit: the data has deep water about 8 yalms down, which the 3D view does not show.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-78",
+   "applies_to": {
+    "box": [
+     967,
+     1155,
+     981,
+     1171
+    ]
+   },
+   "text": "Pond at the end of the tunnel in H-9, outline wall-78 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry dead-ends, which called it a dry pit: the data has deep water about 8 yalms down, which the 3D view does not show.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-79",
+   "applies_to": {
+    "box": [
+     1101,
+     1447,
+     1116,
+     1461
+    ]
+   },
+   "text": "Pond at the end of the tunnel in I-11, outline wall-79 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry dead-ends, which called it a dry pit: the data has deep water about 8 yalms down, which the 3D view does not show.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-80",
+   "applies_to": {
+    "box": [
+     1348,
+     1290,
+     1362,
+     1306
+    ]
+   },
+   "text": "Pond at the end of the tunnel in K-10, outline wall-80 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry dead-ends, which called it a dry pit: the data has deep water about 8 yalms down, which the 3D view does not show.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-81",
+   "applies_to": {
+    "box": [
+     1450,
+     1261,
+     1466,
+     1277
+    ]
+   },
+   "text": "Pond at the end of the tunnel in K-10, outline wall-81 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry dead-ends, which called it a dry pit: the data has deep water about 8 yalms down, which the 3D view does not show.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cave-ponds",
+   "applies_to": {
+    "box": [
+     1130,
+     1072,
+     1146,
+     1087
+    ]
+   },
+   "text": "Pond at the end of the eastern cave in I-8, outline wall-242 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry cave-pits, which called it a dry pit. The clearing's floor is cut out inside the line, though the ground above the cave goes on there. The south-eastern cave has the same: see cave-pond-south-east.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cave-pond-south-east",
    "applies_to": {
     "box": [
      1383,
@@ -439,27 +572,45 @@
      1395
     ]
    },
-   "id": "cave-pit-south-east",
-   "text": "The pit at the end of the south-eastern cave: see cave-pits. The solid line just west of it is the clearing's wall, above the cave; the cave runs on under it to the pit.",
+   "text": "Pond at the end of the south-eastern cave in K-11, outline wall-240 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. This takes back the older entry cave-pit-south-east. The solid line just west of it is the clearing's wall, above the cave; the cave runs on under it to the pond.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
-   "id": "h8-sides",
+   "id": "side-pond-east",
    "applies_to": {
     "box": [
-     957,
-     1034,
-     1060,
-     1104
+     1151,
+     1092,
+     1163,
+     1110
     ]
    },
-   "text": "The west and east walls of the H-8 clearing stand at the foot of the step now (h8-clearing-sides). The strips outside them, x 960 to 976 and x 1041 to 1056, are raised ground nobody gets onto: bare paper (F-05), though the texture map shows ground there. The west tunnel crosses the western strip with dashed sides: keep trees and other stencils off it.",
+   "text": "New pond at the west side of the eastern cave in I-9, outline wall-245 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. The clearing's floor is cut out inside it. The two small round outlines beside it (wall-65, wall-66) are holes, not ponds: leave them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-pond-south-east",
+   "applies_to": {
+    "box": [
+     1311,
+     1380,
+     1323,
+     1398
+    ]
+   },
+   "text": "New pond at the west side of the south-eastern cave in J-11, outline wall-246 (hollows-with-water). Fill it with the pond colour, rm-f-pond (S-03), up to the line; no arrow. The clearing's floor is cut out inside it. The two small round outlines beside it (wall-67, wall-68) are holes, not ponds: leave them.",
    "for": [
     "decorator",
     "reviewer"
@@ -546,6 +697,22 @@
    },
    "outputs": {
     "drawing.svg": "3cb2f59fad22b0b35a049075d411116e4ad68e38"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "f7d36b752251aafec0769ddb248d13fef2918f4a",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "6fac40a2c29f3a69c47d98ab4f36ecc9aa436bf8"
+   },
+   "outputs": {
+    "drawing.svg": "692ad6e812e7a047e79e9974203a027d391be178"
    }
   }
  ]
