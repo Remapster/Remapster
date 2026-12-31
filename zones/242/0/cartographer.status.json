@@ -1,0 +1,213 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "92d9f706f6fe1e7719780fa76be7e5519456c937",
+    "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+    "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+    "trim.json": "5aa5f0ea26b8333aec855565861c3ff6688f20a7",
+    "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-end",
+   "text": "The winding stairs go on north to the Ground Floor here, 26 yalms above the hall and the terrace. The way is open: the dashed line across it is the end wall of the hall and terrace far below, on walls-hidden, and stops nobody. No floor is drawn past the cut, on purpose: a short way on would lie over the root's foot, the hall and the terrace, and a trial of it could not be read. Please put the passage's arrow or link at this end, and draw the stairs right up to it.",
+   "applies_to": {
+    "box": [
+     1370,
+     1190,
+     1490,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-flight",
+   "text": "Steps run the whole way round outside the hall, from the terrace in the north-west (about -30), by the west, south and east, to the cut at K-10 (about -4). One wall line stands between hall and stairs: it is the parapet and the hall's wall in one, as they are only 6 to 10 px apart. The only way between hall and stairs is over the terrace.",
+   "applies_to": {
+    "box": [
+     563,
+     840,
+     1486,
+     1690
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-m6q4",
+   "text": "The brief's passage 'door m6q4' lies in the middle of the stairs. The 3D views show open steps and no door, so no wall and no gap is drawn for it.",
+   "applies_to": {
+    "box": [
+     1300,
+     1376,
+     1446,
+     1500
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "root-feet",
+   "text": "The two uneven outlines are the feet of one great forked root that goes up through the hall. Solid, so no floor inside. The east foot leans on the wall and closes off the small corner behind it. It needs its landmark to make sense: the fork joins the two feet overhead.",
+   "applies_to": {
+    "box": [
+     1200,
+     1130,
+     1450,
+     1228
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-ponds",
+   "text": "The brief's table of hollows with water has K-9, J-11 and E-10. W-12 would make each a pond. I drew none: the first is the inside of the root's east foot, the other two are the insides of closed brick mounds. In 3D all three are solid things seen from outside, and nobody can see or reach their inside. Outlines are there, with bare paper; please add no water unless an editor decides otherwise.",
+   "applies_to": {
+    "box": [
+     660,
+     1130,
+     1450,
+     1510
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "mounds",
+   "text": "The six small half-round outlines at the walls are solid brick mounds: four in the hall (W, SW, S, SE), two on the terrace (N, NE). No doors or alcoves.",
+   "applies_to": {
+    "box": [
+     664,
+     714,
+     1412,
+     1586
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-edges",
+   "text": "No line on purpose along both sides of the paved way: its sloped kerb is under 1 yalm and people walk over it. The step of the terrace beside it is 1.2 yalms high and has its ledge. The hall floor is bare soil with trees, so natural ground; way, terrace and stairs are paved.",
+   "applies_to": {
+    "box": [
+     986,
+     1060,
+     1062,
+     1584
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-room",
+   "text": "Room 425 has no outline: the data's pieces of it are only the trees, planters and crates in the hall, and people walk through the hall to get on, so it is street (R-01).",
+   "applies_to": {
+    "box": [
+     771,
+     724,
+     1527,
+     1469
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trees",
+   "text": "Nine trees, planters, crates and three cut stones stand on plain floor and have no wall lines.",
+   "applies_to": {
+    "box": [
+     760,
+     720,
+     1528,
+     1472
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "92d9f706f6fe1e7719780fa76be7e5519456c937",
+    "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+    "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+    "trim.json": "5aa5f0ea26b8333aec855565861c3ff6688f20a7",
+    "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+   },
+   "outputs": {
+    "drawing.svg": "b9f076a112c84f172f3624256f60a30d8ad8a49e"
+   }
+  }
+ ]
+}
