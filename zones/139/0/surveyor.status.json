@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.997; all floor 0.997); marked not floor, in none of these shares: 65.2 m.u.² of reached floor: arena.ops[1] 65.2 (the flat top of the rock lip over the cave mouth, 8 yalms up a cliff face; no bridge, nobody gets onto it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3f826c2f50cf049ab96c647a3abfa460c120d55b",
+    "frame.json": "327d935843c27c35103372c2d065b15116fe5173",
+    "walkable.geojson": "db7a547f798aab492152bf5486e7806d5843f4f0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "few-wall-lines",
+   "text": "The wall lines of this trim are nearly empty: 4 lines, all built ones, and no natural line round the arena or the cave. No natural-wall setting tried changed that (waist, reach, cliff drop and run, gap, jump, shortest line), nor did other cut heights, so the natural tracer seems to give nothing on this map; the cause is not known. Draw the rim and the cave walls from walkable.geojson, the heightmap and the texturemap.",
+   "applies_to": {
+    "box": [
+     185,
+     95,
+     340,
+     425
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "straight-terrain-edge",
+   "text": "The two straight wall lines at y 351 (map units), west and east of the peak, are the cut end of the far land about 20 yalms below. They are no wall.",
+   "applies_to": {
+    "box": [
+     0,
+     345,
+     512,
+     356
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lip-over-cave-mouth",
+   "text": "Piece P4 of the brief (level 1, crosses the floor) is no bridge. It is the flat top of the rock lip over the cave mouth, about 8 yalms up a cliff face. The trim cuts it away and marks it as not floor: draw no bar there. The cave lies under rock north of it and is open to the sky south of it.",
+   "applies_to": {
+    "box": [
+     257,
+     247,
+     281,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-bed",
+   "text": "The dark stony hollow in the south of the arena is the bed of the pond in the brief. The pictures show the dry bed, as they have no water surface.",
+   "applies_to": {
+    "box": [
+     230,
+     350,
+     313,
+     401
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-rock-shelves",
+   "text": "The small floor patches on the west side lie at 43 to 47 yalms on the rock, above the arena floor at 38 to 41. The data has the large one joined to the arena floor and the two small ones cut off. I found no clear way up in the 3D pictures, but did not prove there is none.",
+   "applies_to": {
+    "box": [
+     212,
+     327,
+     234,
+     358
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-rim",
+   "text": "South of the pond the ground is a low, uneven rim, and beyond it the peak falls to land about 20 yalms below. The outer brown slope in the texture is cliff side, not floor.",
+   "applies_to": {
+    "box": [
+     185,
+     385,
+     336,
+     425
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "3f826c2f50cf049ab96c647a3abfa460c120d55b",
+    "frame.json": "327d935843c27c35103372c2d065b15116fe5173",
+    "walkable.geojson": "db7a547f798aab492152bf5486e7806d5843f4f0"
+   },
+   "outputs": {
+    "trim.json": "4ea449e920b519d8170f1f7658d72bddda8bc4bd"
+   }
+  }
+ ]
+}
