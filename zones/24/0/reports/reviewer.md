@@ -1,6 +1,8 @@
-# Review r0 for regeneration ticket #208, Lufaise Meadows (24/0)
+# Review r1 for regeneration ticket #208, Lufaise Meadows (24/0)
 
-All 69 cells looked at. One finding, medium, for the decorator: **Valkurm Dunes stands on the map twice**. The decorator named the vortex under an id of its own, and compose draws the name from exits.json as well, with a long leader out to the sea.
+F002 is fixed: Valkurm Dunes stands once, beside the vortex, and the name on the sea is gone with its leader. All 14 cells of this review looked at, nothing new found, nothing left open.
+
+The notes below are from r0 and still hold, brought up to date where F002 changed them.
 
 What the ticket asked for:
 
@@ -14,7 +16,7 @@ What the ticket asked for:
 - West meadow (F-7) round the inner hill by G-6 and H-7 to H-8: open both ways. The north end of G-6 is a closed dead end.
 - H-8 by the narrow way to the lagoon meadow (I-8), and on through J-9 to the south-east valley (K-9, L-10): open. The ramps in I-9 and J-9 are clear.
 - J-8 through the dashed tunnel to the north-east valley (K-7, J-6): both mouths open. The valley is closed at its head.
-- K-9 north to the vortex (K-8): the way ends in a dashed dead end. Its name stands there twice; raised.
+- K-9 north to the vortex (K-8): the way ends in a dashed dead end. Its name stands beside it, once (F002, fixed).
 - I-9 to the bay valley (H-9, H-10), over the bridge (G-9) to the other Tavnazian Safehold (F-9): open.
 
 ## What the checks list, and why it is no finding
@@ -27,7 +29,6 @@ What the ticket asked for:
 
 ## What I am unsure of
 
-- **The id**: from svgq.py I take it that a label in labels.json with the id of the generated name takes its place. I could not run compose to see it.
 - **Fewer hills**: the decorator left out six hills of the game map for want of room. The ranges can still be recognised, so I raised nothing.
 - **Banner**: its upper line is very faint at the right. The stencil is drawn so.
 - **Trees**: the game map draws more than this map, most of all on the west meadow. The stencils are much larger than its trees, so I raised nothing.

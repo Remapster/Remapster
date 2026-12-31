@@ -212,6 +212,34 @@
     "decorator:river-name-beside-river": "followed"
    },
    "summary": "The map has both changes of the ticket: every hill outside the floor is a high-hill, and Tavnazia's banner stands on empty paper by the exits. Rafeloux River now stands beside its river, and all ways, exits, coast and water are right. One fault: the vortex's name Valkurm Dunes is on the map twice, once with a long leader out to the sea."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T09:39Z",
+   "reviewed": {
+    "decor.svg": "2944b01617e8ff7474aafe142fcf9b81935104ca",
+    "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+    "labels.json": "200a8d940b666582066f7788834a0795d6e951a8",
+    "map.svg": "c12d6c927bde4f3581be5fdcb231c06c5ccb18a5"
+   },
+   "coverage": {
+    "K-6": "closed dead end and high-hill-57 to -60 as before, clean",
+    "J-7": "valley open, hills west of its walls, unchanged",
+    "K-7": "ramp between ledge-12 and ledge-13 open, high-hill-17 below the valley, no leader left here",
+    "L-6": "coast clean, start of Oceaneade on the water",
+    "M-6": "Oceaneade is the only name on this water now, clear of the coast",
+    "L-7": "the leader across the coast is gone, coast line whole",
+    "M-7": "the second Valkurm Dunes is gone from the sea, water even where it stood",
+    "J-8": "covered tunnel dashed, both mouths open, unchanged",
+    "K-8": "leader and dot gone; the dashed dead end is whole and lies free",
+    "J-9": "ramp and narrow way open, unchanged",
+    "K-9": "valley open to both ways, unchanged",
+    "M-8": "coast, high-hill-73 and -12 inland, unchanged",
+    "L-9": "high-hill-76 to -79 and the valley's tail unchanged",
+    "M-9": "coast only, clean"
+   },
+   "summary": "The map has both changes of the ticket, the high-hills and Tavnazia's banner, and Rafeloux River stands beside its river. The vortex's name Valkurm Dunes now stands once, beside its place. All ways, exits, coast and water are right; nothing is open."
   }
  ],
  "findings": [
@@ -279,7 +307,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Valkurm Dunes stands on the map twice",
@@ -302,6 +330,13 @@
       "teleport.swirling_vortex:103",
       "teleport.valkurm-dunes"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Valkurm Dunes stands once, beside the vortex at x 1469 to 1562, as teleport.swirling_vortex:103; the name on the sea, its leader and its dot are gone, and coast and water are whole there"
     }
    ]
   }
