@@ -1,0 +1,164 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "gully",
+   "why": "the whole gully in one picture: its open floor, the floor under the rock arch and the two tunnels",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      252,
+      168.5,
+      276,
+      192
+     ],
+     "why": "the rock arch over the open floor at H-6 and I-6, 15 yalms and more up at its middle, people walk below it: its north leg and middle"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      244,
+      187.5,
+      266,
+      203
+     ],
+     "why": "the rock arch over the open floor at H-6 and I-6, 15 yalms and more up at its middle, people walk below it: its west leg"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      264,
+      190,
+      284.5,
+      211.5
+     ],
+     "why": "the rock arch over the open floor at H-6 and I-6, 15 yalms and more up at its middle, people walk below it: its south leg, down to its foot"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      270,
+      181.5,
+      287.5,
+      194
+     ],
+     "why": "the rock arch over the open floor at H-6 and I-6, 15 yalms and more up at its middle, people walk below it: its east leg"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      117,
+      298,
+      204,
+      345
+     ],
+     "why": "the roof of the west tunnel to Attohwa Chasm, D-10 to F-11"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      204,
+      323.5,
+      231,
+      352
+     ],
+     "why": "the last bend of the west tunnel and the hill over it, G-11"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      366,
+      325,
+      394,
+      354
+     ],
+     "why": "the south-east tunnel and the hill over it, K-10 to L-11"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:230",
+      "0:231",
+      "0:232",
+      "0:233",
+      "0:234",
+      "0:235",
+      "0:236",
+      "0:264"
+     ],
+     "why": "eight tall plants with wide leaves at H-10 and I-10 that hide the ground they stand on"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:230",
+      "0:231",
+      "0:232",
+      "0:233",
+      "0:234",
+      "0:235",
+      "0:236",
+      "0:264"
+     ],
+     "why": "the leaves of those plants, 5 to 14 yalms up: canopy tops"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      226,
+      149,
+      235.2,
+      221.6
+     ],
+     "h": [
+      0,
+      25
+     ],
+     "why": "ground of the terrain tile inside the solid cliff west of the arena, G-5 to G-7: the rock face closes it off, nobody gets in"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      235,
+      148,
+      267.2,
+      161.4
+     ],
+     "h": [
+      14,
+      25
+     ],
+     "why": "the same buried ground inside the north cliff, H-5"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      298.8,
+      192.5,
+      308.5,
+      217.6
+     ],
+     "h": [
+      1,
+      12
+     ],
+     "why": "ground of the terrain tile inside the solid cliff at I-6 and I-7, east of the arena"
+    }
+   ]
+  }
+ ]
+}

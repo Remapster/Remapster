@@ -1,0 +1,219 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (gully 0.996; all floor 0.995); marked not floor, in none of these shares: 1184.5 m.u.² of reached floor: gully.ops[8] 269.8 (the leaves of those plants, 5 to 14 yalms up: canopy tops); gully.ops[9] 482.2 (ground of the terrain tile inside the solid cliff west of the arena, G-5 to G-7: the rock face closes it off, nobody gets in); gully.ops[10] 266.1 (the same buried ground inside the north cliff, H-5); gully.ops[11] 168.5 (ground of the terrain tile inside the solid cliff at I-6 and I-7, east of the arena); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "05d15e16cb06f9c564fdd5501b404b8b35f40565",
+    "frame.json": "d1e800448f31c86a3044f5c06cb8d800aa0ea5f8",
+    "walkable.geojson": "9288dbbd3df40bbf945f88e2b8f7c07ac85fa7f5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-arch",
+   "text": "A natural rock arch with four legs stands over the open floor at H-6 and I-6. The trim cuts it away because it hides about 500 square map units of floor (it is 15 yalms and more up at its middle, about -3 to 0 yalms below). Nobody walks on it. It is the strongest landmark of the map: the untrimmed view (--trim none) shows its shape. There is no game map to say whether it is to be drawn.",
+   "applies_to": {
+    "box": [
+     242,
+     163,
+     290,
+     222
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arch-cut-edges",
+   "text": "Empty patches at the ends of the cut arch are inside rock, no floor and no holes in the ground: north (252-270, 168-171), west (244-248, 192-201), east (285-288, 183-194) and the foot of the south leg (270-284, 205-212). The straight edges beside them come from the cut boxes. The foot of the south leg is one closed rock on the floor with the rock south of it, down to about y 221.",
+   "applies_to": {
+    "box": [
+     242,
+     163,
+     290,
+     222
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "buried-ground",
+   "text": "The straight strips of floor in walkable.geojson at G-5 to G-7 with H-5, and at I-6 to I-7, are ground of the terrain tiles inside solid cliff. From the arena the cliff in front of them is unbroken. Draw no floor there: the arena's wall is the cliff face, about y 222 in the west and y 217 in the east. The brief calls most of it out of reach; the cover report says players reach it, which the 3D pictures do not bear out.",
+   "applies_to": {
+    "box": [
+     226,
+     148,
+     309,
+     222
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ledges-on-cliffs",
+   "text": "Small square pieces of floor on the cliffs all round, such as at 219-228 in x beside the west cliff, are flat spots on the rock faces, not ways. They still show in the pictures and give small closed wall lines.",
+   "applies_to": {
+    "box": [
+     180,
+     145,
+     382,
+     366
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tall-plants",
+   "text": "The trim removes eight tall plants with a trunk and wide blue-green leaves, in three groups: at (250, 309), (256, 332) and (271, 321). Their leaves are 5 to 14 yalms up. The upper-level pieces P5, P11, P25, P45, P46 and P70 of the brief are these leaves and no bridges: draw no upper floor for them.",
+   "applies_to": {
+    "box": [
+     243,
+     303,
+     274,
+     340
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "other-upper-pieces",
+   "text": "The other upper-level pieces of the brief are no bridges either: P71 (299-303, 213-219), P79 and P121 (232-237, 212-222) are rock of the cliffs, P128 (276-281, 215-221) is a bush on the rock at the south leg of the arch. They are in no trim's target.",
+   "applies_to": {
+    "box": [
+     232,
+     199,
+     303,
+     222
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnels",
+   "text": "Two real tunnels, closed all round, with their roofs cut away: the west one from (228, 330) to its end at (123, 330), and the south-east one from (373, 328) to its end at (380, 352). The hills over their inner ends (G-11 and K-10 to L-11) are cut with them, so the empty land beside the bends there is hill, with straight cut edges at y 323 and x 231, and at y 325 and x 366.",
+   "applies_to": {
+    "box": [
+     117,
+     298,
+     394,
+     354
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "The data's exit to Attohwa Chasm (z080) stands in the west tunnel at about (145, 306), before the tunnel's own end at (123, 330). The south-east tunnel ends open at (380, 352) with nothing behind it, and the data has no exit there.",
+   "applies_to": {
+    "box": [
+     117,
+     298,
+     394,
+     354
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ground-cracks",
+   "text": "The two black branching shapes across the passages, at (219, 268) and (315, 278), are cracks in the ground. They lie flat and are no walls. The data's door _081 is at the first one.",
+   "applies_to": {
+    "box": [
+     210,
+     260,
+     325,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "far-cliffs",
+   "text": "The three separate bands of cliff far out (north-east, west and south-east of the gully) are background with no walkable floor. Their few wall lines are stray.",
+   "applies_to": {
+    "box": [
+     80,
+     32,
+     512,
+     470
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "05d15e16cb06f9c564fdd5501b404b8b35f40565",
+    "frame.json": "d1e800448f31c86a3044f5c06cb8d800aa0ea5f8",
+    "walkable.geojson": "9288dbbd3df40bbf945f88e2b8f7c07ac85fa7f5"
+   },
+   "outputs": {
+    "trim.json": "062d22cbc4e58e53c235f785f92d091f353d1fa7"
+   }
+  }
+ ]
+}

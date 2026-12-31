@@ -1,0 +1,185 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (ground 0.997; all floor 0.997); marked not floor, in none of these shares: 1385.7 m.u.² of reached floor: ground.ops[6] 409.9 (tops of the leaves of the giant plants (F-05)); ground.ops[7] 565.4 (a shelf of the cliff mesh buried 6 to 13 yalms inside the solid rock west of the arena; no way in); ground.ops[8] 346 (the same buried shelf north of the arena); ground.ops[9] 129 (the buried shelf inside the rock east of the arena; no way in); ground.ops[10] 20.6 (south end of the same buried shelf, under the rock's slope); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "5306b2d239bcefb7060fee57d6e91e8674c591d3",
+    "frame.json": "b817186dfbcf59199ffc1f6d8f163f7555944838",
+    "walkable.geojson": "3760542e4fb855dc75962ea8f54d74d8ef378d46"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-arch",
+   "text": "A natural rock arch spans the northern arena, 9 to 20 yalms over the floor. Its legs stand on the arena's rim at north, west and east and on the hillock in the south-east. The trim cuts it, as people walk under it; nobody can walk on it. The view with no trim shows its shape. It is the arena's landmark; whether to hint at it over the floor is open.",
+   "applies_to": {
+    "box": [
+     197,
+     131,
+     242,
+     181
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arch-cut-edges",
+   "text": "White slivers and straight edges in the pictures at the arena's north rim, at its west and east side and in the hillock at (227,177) are where the arch and the rock beside it were cut: solid rock, no hole. Straight edges of the land beside both tunnel mouths are from the cut too, no walls.",
+   "applies_to": {
+    "box": [
+     196,
+     131,
+     242,
+     181
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnels",
+   "text": "Both ways out of the hollows are real rock tunnels, their roofs cut: south-west from (182,295) to its end at (156,305); south-east from (323,295) to its end at (364,395), falling from about -8 to -31 yalms. The far mountains stood over the second. The data has no exit at either end; the south-west tube is cut off open at its end, the south-east one ends at a rock wall.",
+   "applies_to": {
+    "box": [
+     321,
+     293,
+     370,
+     397
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "buried-shelf",
+   "text": "The floor data has long straight strips west and north (u 172 to 188, v 114 to 191, and v 114 to 131) and east (u 252 to 261, v 162 to 187) of the arena. They are the cliff mesh inside solid rock, up to 17 yalms under its surface, with no way in: marked as not floor. Draw no floor there; the small ledges beside them (u 173 to 180 and 261 to 268) are out of reach as well.",
+   "applies_to": {
+    "box": [
+     172,
+     114,
+     268,
+     191
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gates",
+   "text": "The two thin black webs at (171,238) and (268,246) are the doors _084 and _085 of the brief, across the necks between the northern arena and the two southern hollows. They lie over the floor and hide next to nothing, so they stay in the picture. The floor runs through under them; they are no walls.",
+   "applies_to": {
+    "box": [
+     163,
+     231,
+     278,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "giant-plants",
+   "text": "Twelve giant plants with broad leaves are dropped, since they hide floor. They stand in five groups, at about (202,278), (209,301), (224,290), (317,260) and (321,274). They are landmarks of the two southern hollows.",
+   "applies_to": {
+    "box": [
+     196,
+     254,
+     325,
+     309
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bones",
+   "text": "Fossil skeletons lie on the ground: in the arena at (203,146), (215,139) and (234,150), and in the hollows at (203,289) and (218,316) and beside (248,227) and (312,287). They stay in the picture.",
+   "applies_to": {
+    "box": [
+     195,
+     137,
+     316,
+     321
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "far-mountains",
+   "text": "The three ranges of far mountains round the gully are dropped: scenery out of reach. Nothing else of the trimmed map is left out but the arch, the tunnel roofs and the giant plants.",
+   "applies_to": {
+    "box": [
+     33,
+     2,
+     472,
+     439
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "5306b2d239bcefb7060fee57d6e91e8674c591d3",
+    "frame.json": "b817186dfbcf59199ffc1f6d8f163f7555944838",
+    "walkable.geojson": "3760542e4fb855dc75962ea8f54d74d8ef378d46"
+   },
+   "outputs": {
+    "trim.json": "a6aa883b1f29e7df3c03e6884edaeab08cf9e521"
+   }
+  }
+ ]
+}

@@ -1,0 +1,249 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b8c26b7e54fe89639c147a5002af84beee5a9db0",
+    "features.geojson": "806e2e34b8dc3378b38bbfabec5e39f4c33f73c6",
+    "frame.json": "b32ec6616188225a652c9a0f0ca7e2fc9b763425",
+    "trim.json": "de8e259ef0250cd0156ded82cdd59c6fcc2d7649",
+    "walkable.geojson": "2f747ecff06e1d5c0e81cf0a5ce99b9468a91cd4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gully-outline",
+   "text": "The walls follow the foot of the rock, not the traced lines, many of which run along the top edges of the niches in it. The niches and shelves above the foot are not climbable (over 45 degrees, up to about 8 yalms high) though walkable.geojson has floor in them. They are left out on purpose, as in F-05 and W-07.",
+   "applies_to": {
+    "box": [
+     575,
+     520,
+     1320,
+     1330
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arch-leg",
+   "text": "The leg of the rock arch: a full outline with no floor inside (F-05). The rock arch itself, high over the arena, is not drawn; whether it becomes a landmark is open, and it would lie over floor people fight on.",
+   "applies_to": {
+    "box": [
+     888,
+     692,
+     960,
+     764
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arch-landmark",
+   "text": "A natural rock arch spans the arena about 21 yalms up. No game map says whether to show it. Should the map show it, and how?",
+   "applies_to": {
+    "box": [
+     752,
+     528,
+     984,
+     760
+    ]
+   },
+   "for": [
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-pinnacle",
+   "text": "A steep rock about 10 yalms wide that nobody can climb: closed outline, no floor, not a hole and not a hillock arch.",
+   "applies_to": {
+    "box": [
+     1216,
+     1054,
+     1253,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-shelf",
+   "text": "A shelf about 1 to 2 yalms over the arena floor. Its ledge ends in the open on purpose: the ground slopes down to the arena in the south, and people walk up there. No red arrow, as the ramp is right beside it.",
+   "applies_to": {
+    "box": [
+     800,
+     686,
+     862,
+     757
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-spur",
+   "text": "A short ledge that starts at the north wall. The ground above it is walked onto from the west, so its west end is open on purpose.",
+   "applies_to": {
+    "box": [
+     1198,
+     1006,
+     1236,
+     1022
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-west-tunnel",
+   "text": "A tunnel under rock that people can walk into. Its model stops at x 625 with no exit in the data, so a dashed line of the covered way closes its end (E-01). Does it lead anywhere in the game?",
+   "applies_to": {
+    "box": [
+     622,
+     1183,
+     738,
+     1281
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-east-tunnel",
+   "text": "A covered way to the exit to Attohwa Chasm. The zone line lies partway along it at x 1363. Past it only a short way of about 50 px is drawn; the model goes on to about (1456, 1578), which is left out (E-02).",
+   "applies_to": {
+    "box": [
+     1289,
+     1176,
+     1476,
+     1584
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pass-door",
+   "text": "The data has a door, _088, across the narrow pass. The 3D view shows no gate there, only open ground under the sky. It may be a barrier that closes for a time, so the way is drawn open. What is it in the game, and should it have a marker?",
+   "applies_to": {
+    "box": [
+     1040,
+     952,
+     1104,
+     1016
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bones",
+   "text": "Large bones for landmarks: a rib cage along the north wall near (862, 560), a spine near (920, 612) and small ones near (810, 578). Four giant broad-leaved plants stand in the east part, three round (1268, 1040) and one at (1284, 1096). The floor runs on under the plants and the free-standing bones.",
+   "applies_to": {
+    "box": [
+     800,
+     548,
+     940,
+     630
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "far-cliffs",
+   "text": "The far bands of cliff round the gully are left out: they are feet of cliffs nobody gets to, their tops cut away, and no game map asks for them.",
+   "applies_to": {
+    "box": [
+     120,
+     0,
+     1900,
+     1760
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b8c26b7e54fe89639c147a5002af84beee5a9db0",
+    "features.geojson": "806e2e34b8dc3378b38bbfabec5e39f4c33f73c6",
+    "frame.json": "b32ec6616188225a652c9a0f0ca7e2fc9b763425",
+    "trim.json": "de8e259ef0250cd0156ded82cdd59c6fcc2d7649",
+    "walkable.geojson": "2f747ecff06e1d5c0e81cf0a5ce99b9468a91cd4"
+   },
+   "outputs": {
+    "drawing.svg": "f9c440eca7f91f37a42d7f49444fa43d2842689e"
+   }
+  }
+ ]
+}

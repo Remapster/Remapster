@@ -1,0 +1,91 @@
+{
+ "format": "remapster-findings/2",
+ "map": "8/101",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:46Z",
+   "reviewed": {
+    "decor.svg": "f82799f30d846ccbdfa2f6bc4329cc4039736d20",
+    "drawing.svg": "94c770791c42bd27599b3b7a351b3529adf90b00",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7efc588bee10f0db31119603c252ec7fe89068e6"
+   },
+   "coverage": {
+    "F-4": "the north-west rim follows the foot of the cliff, clean",
+    "G-4": "rim closed at the foot of the cliff; the rib cage on the rock at (858,560) is not drawn, raised",
+    "F-5": "rim meets the ledge at (802,692), joined; the small bones at (812,584) are not drawn, named in the finding of G-4",
+    "G-5": "bones-arena lies where the texture has it, floor clean under the arch",
+    "H-4": "only the east rim touches this cell; the ledges beyond are in the rock, rightly bare",
+    "H-5": "the east rim runs on without a gap; the shelf at (980,675) is up in the cliff and left out",
+    "E-6": "the way narrows to about 25 px as in the height map; both sides solid",
+    "F-6": "rim at the foot of the cliff; the step at (825,808) is cliff, rightly closed",
+    "E-7": "west bend open from the neck to door _084, which lies across the way and stays open",
+    "F-7": "rock between the two ways; only the rim cuts the corner",
+    "G-6": "hillock closed with bare paper (F-05); the ledge ends rightly at (854,751): south of it the ground falls evenly from 2.8 to -0.7 yalms, a slope people walk up",
+    "H-6": "east rim closed, the shelves in the cliff left out",
+    "G-7": "rock, only the rim cuts the corner",
+    "H-7": "way south open; the shelf of the three stops.geojson drops at (970,895) lies behind the rim",
+    "H-8": "neck under door _085 drawn open, about 20 px wide, its sides are rock; the cartographer handed the door on (E-01)",
+    "E-8": "neck south of door _084, only the rim passes; the ledges beside it are in the rock",
+    "F-8": "hollow widens as in the height map, both rims closed",
+    "E-9": "far end of the west tunnel, dashed line across it where the data ends and no exit lies",
+    "F-9": "tunnel mouth open between the two rim ends (725,1176) and (734,1187); plant-1 and bones-west clear of the walls",
+    "E-10": "west tunnel as a covered way (E-08), its bend as in the texture",
+    "F-10": "tunnel side clear of the hollow; rim round plant-2 closed",
+    "G-9": "plant-3 and the ribs of bones-west do not touch, rim closed",
+    "G-10": "south end of the hollow closed at the foot of the cliff; bones-south lies as in the texture",
+    "I-8": "way on from the neck open, both rims at the foot of the cliff",
+    "J-8": "round rock closed with bare paper, about 6 yalms and steep all round; plant-4 clear of rim and rock",
+    "I-9": "rock, only the rim cuts the corner",
+    "J-9": "tunnel mouth open between (1291,1176) and (1289,1183); plant-5 stands about 45 px from its group, as the decorator explains",
+    "K-9": "covered way, both dashed sides even",
+    "J-10": "covered way goes on south; the notch at (1323,1320) is in the texture",
+    "K-10": "bend of the tunnel as in the texture",
+    "J-11": "covered way runs on evenly, no step in it along its middle",
+    "K-11": "covered way bends east as in the texture",
+    "J-12": "only the tunnel side cuts the corner",
+    "K-12": "tunnel comes down to -32 yalms by a slope and ends at the rock, dashed line across its end",
+    "L-12": "bare paper; only the east side of the tunnel touches the edge at x 1472"
+   },
+   "remarks": {
+    "decorator:wood-round-the-arena": "followed: there is no such wood. The 3D views from the arena and both hollows show bare rock cliffs all round, with a few single trees on ledges in the cliff of the arena; the rock stops people, not the trees. So nothing is to be drawn"
+   },
+   "summary": "The arena, its two necks, the two southern hollows and both tunnels are drawn as the height map has them, with every way open and the rim closed. The names are rightly none, and no wood stands round the gully. One blemish: the largest skeleton of the arena, on its north rim, is left out while three others are drawn."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "G-4/b4",
+   "box": [
+    832,
+    550,
+    888,
+    570
+   ],
+   "ids": [
+    "bones-arena"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The large rib cage on the arena's north rim is not drawn",
+   "text": "A fossil rib cage hangs on the rock face of the north rim: a spine of about six vertebrae from (834,556) to (884,556), with ribs that come down to about y 568. In the texture map it is the clearest skeleton of the arena, and in the 3D view from (860,600), yaw 0, it is the first thing a player sees there. bones-arena, bones-west and bones-south are drawn, all flatter than this one, and no handoff says why it is left out. Right would be one more shape in the same style as bones-arena, on the bare paper just north of the rim, moved up a few px so that no rib touches wall-1 (its line is at y 572 at x 854 and y 565 at x 883). Also in: F-5, where a small curved piece lies at (812,584); draw it too if it reads, or say in a handoff why not.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

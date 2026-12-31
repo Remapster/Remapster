@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cca66e735b3e816d4d69dc443026873f287eb6e8",
+    "features.geojson": "5306b2d239bcefb7060fee57d6e91e8674c591d3",
+    "frame.json": "b817186dfbcf59199ffc1f6d8f163f7555944838",
+    "trim.json": "a6aa883b1f29e7df3c03e6884edaeab08cf9e521",
+    "walkable.geojson": "3760542e4fb855dc75962ea8f54d74d8ef378d46"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gates",
+   "text": "The doors _084 and _085 lie across the two necks between the northern arena and the southern hollows. In the pictures each is a web of black cracks in the ground, with no gate leaf. They seem to be moving obstacles that shut the necks for a time (E-01), which nothing in the data confirms. The necks are drawn open, with rock on both sides, so 'wall through' in svgq.py doors is only the two sides of the neck. Editor: does something close here in the game, and should it have a marker?",
+   "applies_to": {
+    "box": [
+     652,
+     924,
+     1112,
+     1012
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "terrace-ledge",
+   "text": "The low terrace in the west of the arena is walked onto from the west and up its south slope; its north and east sides drop 1.5 to 4 yalms. The ledge ends in the open at the south-east corner on purpose, as the south side is a slope of about 40 degrees. People can jump down the north and east sides and walk round again in the open.",
+   "applies_to": {
+    "box": [
+     796,
+     686,
+     866,
+     760
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-rocks",
+   "text": "Two rocks inside the floor are closed outlines with bare paper: the hillock under the south-east leg of the rock arch, and the round rock in the south-east hollow, about 6 yalms high. Their sides are too steep to climb. They are no holes and no pits.",
+   "applies_to": {
+    "box": [
+     884,
+     690,
+     1254,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnels",
+   "text": "Both ways out of the hollows are real rock tunnels, drawn as covered ways (E-08): paper floor, dashed sides. The data has no exit at either, so the dashed line runs across each far end. The south-west tube is cut off open to the sky at its end and the south-east one ends at a rock wall about 32 yalms down. Editor: there is no game map to say whether the tunnels should show at all.",
+   "applies_to": {
+    "box": [
+     620,
+     1170,
+     1480,
+     1584
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-arch",
+   "text": "A natural rock arch spans the arena 9 to 20 yalms up. The floor runs on under it and no line shows it. Its feet stand on the closed hillock and on the rim; it is the arena's main landmark.",
+   "applies_to": {
+    "box": [
+     788,
+     524,
+     968,
+     724
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-at-foot",
+   "text": "The rim follows the foot of the cliffs, where the height map gets too steep to walk, and not the traced lines, which are pieces at several heights. Shelves in the cliff that walkable.geojson has as floor lie above steep rock and are left out, also the one at (968,895) that stops.geojson has a drop from: nothing shows a way up to it. The drops that svgq.py finish still lists are in the rock outside the rim, in the two closed rocks, or slopes.",
+   "applies_to": {
+    "box": [
+     590,
+     530,
+     1306,
+     1322
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-steps",
+   "text": "Two low rock steps in the arena, at (910 to 950, 555 to 585) and (822 to 862, 665 to 692), rise about 0.6 to 1 yalm and have no line (W-05).",
+   "applies_to": {
+    "box": [
+     818,
+     552,
+     954,
+     694
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cca66e735b3e816d4d69dc443026873f287eb6e8",
+    "features.geojson": "5306b2d239bcefb7060fee57d6e91e8674c591d3",
+    "frame.json": "b817186dfbcf59199ffc1f6d8f163f7555944838",
+    "trim.json": "a6aa883b1f29e7df3c03e6884edaeab08cf9e521",
+    "walkable.geojson": "3760542e4fb855dc75962ea8f54d74d8ef378d46"
+   },
+   "outputs": {
+    "drawing.svg": "94c770791c42bd27599b3b7a351b3529adf90b00"
+   }
+  }
+ ]
+}
