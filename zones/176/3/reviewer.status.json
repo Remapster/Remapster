@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -206,7 +206,38 @@
    "new_remarks": [
     "cartographer:hollows-with-water"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "880ae9ae70d1179bbf2d80f10ee967eef614c908",
+      "drawing.svg": "15cb5232a5299b01cfd72fcc9d4b2a32a99007dd",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a5a11fbe98c010341ae2145d8867d783f304353e"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "D-9/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "the water bed east of the pond in D-9 is drawn as dry floor"
+      }
+     ],
+     "remarks": {
+      "cartographer:hollows-with-water": "41671a132b60"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -265,6 +296,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1404; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
