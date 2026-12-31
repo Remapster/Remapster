@@ -37,17 +37,12 @@
           1300.88
         ]
       },
-      "arrow": {
-        "angle": 35,
-        "gap": 63,
-        "length": 84
-      },
       "id": "exit.zone_line:z4fe",
       "label": {
         "align": "left",
         "offset": [
-          140.88,
-          93.12
+          60.88,
+          69.12
         ],
         "text": "Den of Rancor",
         "valign": "middle",
@@ -56,7 +51,7 @@
       "link": {
         "zone": 160
       },
-      "note": "exits.json: the exit label compose generates (rid:z4fe>z4g5); moved so that its arrow starts at the end of the drawn way",
+      "note": "exits.json: the exit label compose generates (rid:z4fe>z4g5); no exit arrow, as the data marks that people only arrive here (E-09); moved near the cave's end, as no arrow leads to it now",
       "style": "label.exit",
       "type": "exit"
     },
@@ -91,9 +86,6 @@
       "type": "exit"
     },
     {
-      "id": "exit.zone_line:z4fg",
-      "type": "exit",
-      "style": "label.exit",
       "anchor": {
         "map": [
           1300.04,
@@ -105,20 +97,23 @@
         "gap": 56,
         "length": 48
       },
+      "id": "exit.zone_line:z4fg",
       "label": {
-        "text": "Den of\nRancor",
         "align": "center",
-        "valign": "middle",
         "offset": [
           73.96,
           165.2
         ],
+        "text": "Den of\nRancor",
+        "valign": "middle",
         "wrap": 320
       },
       "link": {
         "zone": 160
       },
-      "note": "exits.json: rid:z4fg>z4g7; a label of its own, as one label holds one arrow (F006); on two lines to fit beside the other"
+      "note": "exits.json: rid:z4fg>z4g7; a label of its own, as one label holds one arrow (F006); on two lines to fit beside the other",
+      "style": "label.exit",
+      "type": "exit"
     },
     {
       "anchor": {
