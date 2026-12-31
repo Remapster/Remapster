@@ -317,8 +317,10 @@ def exits_doc(bundle, repo='.'):
         doc = {'generated': []}
     keep = [o for o in doc.get('generated', []) if str(o.get('source', {}).get('rule', '')).startswith('exit.')]
     from .mapnumbers import with_lines
+    from .signs import names
+    called = names(bundle)                        # in px, as signs.json has them
     return {'about': 'the exit labels compose draws on this map: the anchor, the text, its second line and the arrow',
-            'zone': doc.get('zone'), 'map': doc.get('map'), 'exits': with_lines(bundle.map, keep, repo)}
+            'zone': doc.get('zone'), 'map': doc.get('map'), 'exits': with_lines(bundle.map, keep, repo), **({'names': called} if called else {})}
 
 
 def _px_frame(frame):

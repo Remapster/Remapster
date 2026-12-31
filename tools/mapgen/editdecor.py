@@ -43,9 +43,10 @@ STENCILS = {'tree': 'Broadleaf tree', 'conifer': 'Conifer', 'palm': 'Palm', 'can
             'watchtower-aht-urhgan': 'Watchtower of Aht Urhgan', 'watchtower-whitegate': 'Watchtower with the way to Whitegate', 'crag': 'Crag', 'bamboo-1': 'Bamboo, large', 'bamboo-2': 'Bamboo, small', 'bamboo-3': 'Bamboo leaves', 'spire': 'Spire of Promyvion', 'grid-edge-1': 'Grid edge, two bars', 'grid-edge-2': 'Grid edge, large', 'grid-edge-3': 'Grid edge, three bars across',
             'giant-clam': 'Giant clam', 'tower-beaucedine': 'Tower of Beaucedine', 'gate-reisenjima': 'Gate of Reisenjima', 'pine-1': 'Pine', 'pine-2': 'Pine, low', 'great-root': "Great root of Ra'Kaznar", 'teleporter-aht-urhgan': 'Teleporter platform',
             'wave-red': 'Red portal', 'wave-green': 'Green portal', 'wave-blue': 'Blue portal', 'wave-purple': 'Purple portal', 'wave-white': 'White portal',
-            'crystal-chain-1': 'Crystal chain, large link', 'crystal-chain-2': 'Crystal chain, small link', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow', 'ship-airship': 'Airship', 'ship-ferry': 'Ferry',
+            'crystal-chain-1': 'Crystal chain, large link', 'crystal-chain-2': 'Crystal chain, small link', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow', 'key': 'Key', 'ship-airship': 'Airship', 'ship-ferry': 'Ferry',
             'ship-manaclipper': 'Manaclipper', 'banner-sandoria': "Banner of San d'Oria", 'banner-bastok': 'Banner of Bastok',
-            'banner-windurst': 'Banner of Windurst'}
+            'banner-windurst': 'Banner of Windurst', 'banner-jeuno': 'Banner of Jeuno', 'banner-ahturhgan': 'Banner of Aht Urhgan',
+            'banner-adoulin': 'Banner of Adoulin', 'banner-tavnazia': 'Banner of Tavnazia'}
 # what a person calls all of a kind (glow.kind_of_stencil) that has several stencils
 FAMILIES = {G.ARROW: 'Red arrow', 'tree-bare': 'Bare tree', 'bush': 'Bushes', 'high-hill': 'High hill', 'bamboo': 'Bamboo', 'grid-edge': 'Grid edge', 'pine': 'Pine', 'crystal-chain': 'Crystal chain'}
 # name, layer, class, closed, more attributes

@@ -1730,10 +1730,12 @@ It stops with a message, and makes the other maps, when a map was composed befor
 - The map editor lists the three as stencils, gives a new one its mark and refuses a ship without it. `svgq.py decor-check` names one without it to the decorator and the reviewer. `reach` does not take a ship for a wall.
 - The addon's own pictures of them are made from the same stencils: `python -m tools.addon.ships` ([`tools/addon/README.md`](../../tools/addon/README.md)). So Spalose draws each ship once.
 
-**The nation's banner** (2026-12-29, asked for by Akaden; style guide N-16). "The Kingdom of San d'Oria" with its crest, and the same for Bastok and Windurst, on the nine maps that have it in the hand-drawn set.
-- The stencils `banner-sandoria`, `banner-bastok` and `banner-windurst` hold the words too, in the classes `rm-t-nation_of` and `rm-t-nation`, so that Spalose draws each banner in one file. Their crests are redrawn as vectors after the hand-drawn ones.
-- The decorator puts it in `decor.svg` as a `<use>`. `svgq.py banner` (`agent/svgbanner.py`) knows the nine maps and says where it fits, at 100, 80 or 70 % of its size, and whether one that is there covers something. Nothing asks for a banner: a map without one is complete.
+**The nation's banner** (2026-12-29, asked for by Akaden; style guide N-16). "The Kingdom of San d'Oria" with its crest, and the same for Bastok and Windurst, on the nine maps that have it in the hand-drawn set. Jeuno, Aht Urhgan, Adoulin and Tavnazia have theirs on the ten outdoor maps next to them (asked for by Spalose), which no hand-drawn map has.
+- The stencils `banner-sandoria`, `banner-bastok` and `banner-windurst` hold the words too, in the classes `rm-t-nation_of` and `rm-t-nation`, so that Spalose draws each banner in one file. Their crests are redrawn as vectors after the hand-drawn ones. `banner-jeuno`, `banner-ahturhgan`, `banner-adoulin` and `banner-tavnazia` are our own drawings after what the flags in the game show.
+- The decorator puts it in `decor.svg` as a `<use>`. `svgq.py banner` (`agent/svgbanner.py`) knows the maps and says where it fits, at 100, 80 or 70 % of its size, and whether one that is there covers something. Nothing asks for a banner: a map without one is complete. An alternate takes the banner over from its original; where the rule gives it none (84 and 98, for example), the command says to take it out. Only Jeuno's may stand on the open sea (`ON_SEA`): of a water that reaches the edge of the grid, only the shore is in its way.
+- An editor places one in the map editor as any stencil: a `<use>` with `x`, `y`, `width` and `height` in px, no `transform`, and `data-by-hand="1"`. compose draws it where it is and `byhand.keep_decor` puts it back after a run. `svgq.py banner` calls it OK on any map, at any size and place.
 - compose takes it out of the decor (`take_banner`), makes the map as if it were not there, and lays it on last, in `ornaments.gen.banner`. `compose.json` counts it as `banner`. The title and the compass look for their places round it (`title.obstacles`).
+- **It glows as a label does** (Spalose, 2026-12-30), words and crest: on plain paper the light of `shading.label_glow` under it (`place_banner`, the filter of the labels), on darker ground such as the sea the paper through `rm-halo` (`halo`). A label has the one or the other; a banner is so large that the sea may end under it, so it has each where its ground is (`banner_ground`). Tavnazia's is worn: a mask in its stencil, a small picture of noise, takes from words and crest alike. Its glow is that of the whole shape, seen through the same mask, so it fades where the banner does.
 - `compose-addon` leaves the banner out (`banner` in section 56), so its files are the same with and without the banner (`test_banner.py`).
 
 **compose checks it at once** (2026-12-24, asked for by Akaden). After each `map.svg` that is not a preview, `compose` runs the same code (`addon.build`) on it and saves none of what it makes. A problem is a warning: a line under compose's own in `mg compose` and `mg run`, and `addon_problem` in `compose.json` (null for a good map). `map.svg` is written and compose succeeds, as with `contract_missing`: a failed compose sends the roles round again (section 22.7), and none of them can take a picture out of an `.art` layer. `mg compose-addon` still checks for itself, because `map.svg` can be edited by hand after compose.
@@ -1967,12 +1969,13 @@ Added 2026-12-24. When something that a finished map is composed from changes on
 - **It is worked out when it is asked for, from the ticket and all its comments that count** (members and the workflow, below): the larger one wins, in whatever order they came, and a smaller one never lowers it. It is read from the markers and those lines. The label and the line "Kind of work" of the text show it; they are brought up to date when mg next writes on the ticket or claims it.
 - Every open ticket has the label `mapgen-queue`, a compose-only one too (Akaden, 2026-12-29). `mg q` also finds a ticket that has only `mapgen-compose-only`, as they were opened before. Below full-regeneration the marker carries the reason as `note`, since code from before the kinds reads a `why` as "all roles".
 
-**Which files count** is in `rendered.py` and nowhere else; `test_rendered.py` compares the list with what compose opens. In a map's folder: `drawing.svg`, `decor.svg`, `labels.json`, `title.json`, `compass.json`, `heightmap.L*`, `map.svg`, `alternate.patch`, `frame.json`, `ornaments.json`, `settings.json`. The editors' feedback, `<role>.feedback.json`, counts too, for a finished map: a remark that is new, gone or says something else. Who wrote it and when does not count, and what a run records about feedback is in other files. Pictures, findings, status files, histories, reports and `mapgen-artifacts/` do not count. Files that several maps share are looked into:
+**Which files count** is in `rendered.py` and nowhere else; `test_rendered.py` compares the list with what compose opens. In a map's folder: `drawing.svg`, `decor.svg`, `labels.json`, `title.json`, `compass.json`, `signs.json`, `heightmap.L*`, `map.svg`, `alternate.patch`, `frame.json`, `ornaments.json`, `settings.json`. The editors' feedback, `<role>.feedback.json`, counts too, for a finished map: a remark that is new, gone or says something else. Who wrote it and when does not count, and what a run records about feedback is in other files. Pictures, findings, status files, histories, reports and `mapgen-artifacts/` do not count. Files that several maps share are looked into:
 
 | file | who gets a ticket |
 |---|---|
 | `zones/<zone>/zone.json` | the finished maps of the zone whose title or floor indicator it changes: the zone's name, a map's name, its `visual_id` or level. Also the finished maps of other zones with an exit that shows a number it changes (section 51). A map whose `title.json` has a map line by hand does not count for a new number. Types, marks and pictures change no finished map |
 | `zones/<zone>/exits.generated.json` | the finished maps of the zone with another number at an exit |
+| `zones/<zone>/jumps.json` | the finished maps of the zone that show a jump which is new, gone or another (section 58) |
 | `zones/world.json` | the finished maps of the zones whose `theme` changed |
 | an original's `drawing.svg`, `decor.svg`, `labels.json`, feedback | also its finished alternates (section 46) |
 | `assets/`, the code | nobody. Whoever changes them opens the tickets by hand (`mg q regen`, below) |
@@ -2251,6 +2254,7 @@ Added 2026-12-30, decided by Akaden. `mg compose` draws the whole map into `map.
 | `title` | `title` | 43 |
 | `compass` | `compass` | 45 |
 | `banner` | `ornaments.gen.banner` | 41 |
+| `legend` | `ornaments.gen.legend`, with the clip that ends the grid at it | 57 |
 | `grid-letters` | `grid.letters` | 44 |
 | `paper` | `texture` | 47 |
 | `torn-edge` | the clip and all else that `edge.off` takes away | 49 |
@@ -2261,6 +2265,70 @@ These are all there are (`targets.PARTS`), and a name that nobody knows stops th
 **The markers** lie over the drawing and under the names, with the paper on top. Their places are those the addon has (`tools/addon/rules.py`). They have twice the px of their icons, since a page of the wiki shows the map at about 800 px. Nothing moves out of the way of a marker: of 469 chests and coffers 9 touch a name, its line or an arrow, on 4 maps, and the name stays readable.
 
 **BG-Wiki** gets the vortices, the Cavernous Maws, and the chests and coffers, also those whose places come from the community mapping effort (Akaden, 2026-12-30). ART-LICENCE.md still says that we do not claim these. The icons of a chest and a coffer are the first addon's, in `assets/markers/`. It is a PNG because the wiki takes no SVG and makes no previews of WebP. Its admins are asked for SVG.
+
+## 57. Signs at many ways into one zone, their box, and names at vortices and Maws: `signs.py`
+
+Added 2026-12-30, decided by Akaden and Spalose. How it looks is in the style guide (E-12, N-02).
+
+**A step of its own.** `mg signs <map or zone>` (or `--finished`, and `--dry` to write nothing) finds the places and writes the map's `signs.json`; compose reads that file and draws, and looks for no place itself. A run takes the step before it composes the finished map, in this order: signs, title, compass, box, so that title and compass keep off the signs and the box off all of them. A map without the file is composed as before. `map.svg` and the stencils say nothing of places, and no role gets the file.
+
+**Which ways.** `signs.FROM`, four, is the one place with the threshold. The ways counted are the entries `zone`, `zone_1` ... of `exits.json`, those of one map into one zone. Ids and places come from the zone lines (`exits.generated.json`). Where only the zone lines reach the threshold, or an entry of `exits.json` has no place, the step says so and makes no sign: the editors' list decides.
+
+**Where a sign stands.** At the end of the way past its exit, the point where the way has faded out, turned as people walk out, as wide as the way. compose then draws the way whole up to the sign and nothing behind it. A zone line without a way of its own has its sign where its label has the place and the arrow, and the step names it: somebody should look. It also names a sign on a symbol or a name.
+
+**The number** is the one of the exit label (section 51), under the same condition. compose takes it as it is on that day, not from the file.
+
+**The box** stands top right wherever there is room for it (Spalose, 2026-12-30): up to 256 px down the edge, so also below the title, and up to 64 px in from it (`signs.BELOW`, `signs.ASIDE`). Else it takes the corner with the most room round it, by the same limits, else the free place nearest to any corner. It keeps off the floor, the drawing, the names, the title and the compass. A name is on one line or on two, whichever brings the box nearer to its corner. Only if it fits nowhere does it get 85 %, then 70 %. A box moved by hand stays where it is. If none is free there is none, and the file says why. The lines of the grid end at it. In `map.svg` it is `ornaments.gen.legend`, a target's part `legend` (section 56).
+
+**The names in place of which the signs stand** stay in `labels.json`. compose does not draw them, nor their arrows, nor leaders and arrows in the decor with the id `leader.<zone line>`, `arrow.<zone line>` or `exit-arrow.<zone line>`. `signs.replaced(bundle)` gives their ids. Taking the file away brings them back.
+
+**Landmarks that are the signs** (`signs.DOORS`). On Batallia Downs (105, 84) these are the mounds with their `burrow-door` stencils; on Beaucedine Glacier (111) the towers, `tower-beaucedine`, since a sign never covers a landmark (proposed, 2026-12-30). The step takes the one nearest to a zone line and puts only the number over it, `"kind": "door"`. An exit with no door near, that on the island, keeps the arrow of its label, `"kind": "arrow"`, with the number beside it. Before these stencils are in `decor.svg` the step makes no signs there and says so.
+
+**Names at vortices and Maws.** The step gives every marker of `signs.MARKS` in `exits.json` that leads to another zone a label of the type `door` beside it, `teleport.<marker>:<zone>`, `-2` for a second one. It also does so for the markers `teleporter` and `undulating_confluence`, in the same lettering. Teleports that `exits.json` does not have, and Elevators to another zone, are the decorator's, in the same type. `compose.exit_labels` seeds these names into `labels.json` like the exit labels: from then on that entry counts, or that an editor removed it. The map has only the name; the addon draws the marker, and the BG-Wiki target too.
+
+**`signs.json`**, everything in px of the 2048 px map:
+
+```json
+{"format": "remapster-signs/1", "units": "px",
+ "generated": {
+  "signs": {"exit.zone_line:z1f8": {"zone": 68, "n": 2, "at": [1104, 806], "turn": 90, "width": 15, "number_at": [1104, 830]}},
+  "zones": {"68": {"colour": "#78aae6"}},
+  "box": {"at": [1700, 200], "size": 1, "lines": 1},
+  "names": {"teleport.swirling_vortex:24": {"...": "an entry of labels.json"}}},
+ "by_hand": {
+  "signs": {"exit.zone_line:z1f8": {"at": [1110, 812], "turn": 80}},
+  "box": {"at": [300, 1800]}}}
+```
+
+| key | of | what it says |
+|---|---|---|
+| `at` | sign, box | the middle of the end of the way; the middle of the box; the foot of a door |
+| `turn` | sign | which way people walk out there, in degrees: 0 east, 90 south |
+| `width` | sign | px between the arms of the bracket, 15 to 72 |
+| `number_at` | sign | the middle of the number. A sign moved or turned by hand takes its number along, unless this is set by hand too |
+| `size`, `lines` | box | a share of the full size, above 0 and up to 2; 1 or 2 lines for a name |
+| `hidden` | sign, box | `true`: not drawn. The name of a hidden sign does not come back |
+| `zone`, `n`, `kind` | sign, generated only | the zone it leads to, the number on the day of the step, and what it is when it is no bracket |
+
+- `generated` is the step's alone, `by_hand` the editors' alone. `by_hand` counts first, key by key: with only `at` there, the rest stays as generated. With nothing by hand it is `{}`.
+- To change something in a text editor: write it under `by_hand`, then `mg compose <map>`. A new run of the step keeps it, and so does `mg fresh`. An alternate has a `signs.json` of its own.
+- A sign by hand whose exit the map no longer has stays in the file and is not drawn; compose warns.
+- What is wrong in `by_hand` (an unknown key, a word for a number) is named, and the map is composed without signs.
+- The colour is the exit's `color` in `exits.json`. Without one a zone gets the first colour of `signs.COLOURS` that the map does not have yet. An editor sets it in `exits.json`.
+
+**For the map editor** (remy): `signs.read(bundle)` gives the file, `signs.work_out(bundle, repo, hand)` what the step would write for this `by_hand`, and `signs.drawn(bundle, tokens, repo)` each sign, number and the box as SVG with its frame in px. Until the editor uses them, its page shows the names in `labels.json` and no signs; the composed map has them.
+
+**The addon** gets the brackets as shapes and the numbers and the box's names as label data (section 41).
+## 58. The jumps: `jumps.py`, `zones/<zone>/jumps.json`
+
+Added 2026-12-30, chosen by Spalose for the two Riverne sites (29, 30; style guide E-13, E-14). There players get from island to island only by displacements, and the maps did not say which island each leads to.
+
+- **Data of the zone, not a drawing.** `jumps.json` has each jump once, with its two ends: the map and the px of each, `key` at an end where one needs an item, and `bend` where a line has to lie another way. compose draws both maps from it, so the lines are the same on both, survive a run from nothing, and no role traces them. `jumps.py` says what each field means. Whoever wants another line edits the file and composes the maps again; the workflow counts the file for the maps it changes (section 48).
+- **Where it is drawn:** `decorations.gen.jumps`, over all decorations and under the names, once all that takes a place of its own is made. So nothing moves out of the way of a line, no paper goes round it, and a map of a zone without the file comes out as before. The decorator's previews have the lines, the cartographer's do not.
+- **The line** is the stroke `jump`, multiplied; its dashes are fitted, so that it begins and ends on a dash. **The glow** (`jumps` in the tokens) is made of 8 areas one inside the other, cut out where the dashes of any line lie: the red would sink into the light if it lay on it. They are shapes and no blur, so the addon draws the same ones and there is no vector version (section 41).
+- **The key** is the common stencil `key`, its middle on the end of the line. It has the glow of the red arrows (Spalose, 2026-12-30): `tools/style/build.py` makes it from `red_arrow.glow` (`arrows.relit`), compose lays it under every line and fades a wall that the key's middle crosses (`light_under`, `arrowfade.py`), and an editor's glow for the red arrows counts for the keys too.
+- **An end on another map** is drawn at the same px, where the pale island of that map lies. That is right only for a zone whose game maps lie over one another px for px.
+- **Nothing blocks.** `compose.json` has how many jumps the map shows (`jumps`) and what of the file could not be drawn (`jump_problems`).
 
 ## Review responses
 
