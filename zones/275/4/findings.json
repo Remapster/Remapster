@@ -138,6 +138,34 @@
     "reviewer:root-outline": "followed: the outline is as described and is not raised; the other five roots of the zone cannot be seen from this sandbox"
    },
    "summary": "The root in H-9 is drawn as the remarks ask, and the older shape is gone. Every way is open and every wall joins. Two marks of the decorator go against rules of 2026-12-30: the red arrows in the great hall, which has a ramp back up, and the outline of the low platform in the west hall."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T06:55Z",
+   "reviewed": {
+    "decor.svg": "58f5f21b039f42b4dd38becde101b946c848b442",
+    "drawing.svg": "ee185ed82240f35c5d9a9d29fa4d50d9833513f9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8ecb702f4671b0e65baeb298139690e1a6bad11a"
+   },
+   "coverage": {
+    "G-6": "unchanged, corridor bend clean",
+    "F-7": "unchanged, only the hall's northwest corner, joined",
+    "G-7": "drop-north is gone, nothing in its place; both ledge lines and the pillar stand whole and join",
+    "H-6": "unchanged, chamber and corridors open, walls join",
+    "I-6": "unchanged, low chamber in the darker tone, open to all its corridors",
+    "H-7": "the arrowhead of drop-north is gone; corner of the hall and corridor east clean",
+    "I-7": "unchanged, both ways to 275/5 open and fading",
+    "F-8": "platform-top is gone, the west hall is plain floor; door _7mk open",
+    "G-8": "drop-south is gone, nothing in its place; ledge line and pillar stand whole, mouths open",
+    "G-9": "unchanged, corridor and chamber open and joined",
+    "H-8": "both arrowheads are gone; east side of the hall and corridor mouth open, walls join",
+    "I-8": "unchanged, corridor bend and door _pm5 open",
+    "H-9": "unchanged, the root's outline wall-13 stands as root-outline asks",
+    "I-9": "unchanged, way east to 275/8 open and fading"
+   },
+   "summary": "Both findings of the last review are fixed: the red arrows in the great hall and the outline of the low platform are gone, and nothing else moved. Every way is open, every wall joins, and the root is drawn as the remarks ask. No new findings."
   }
  ],
  "findings": [
@@ -457,7 +485,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Red arrows in the great hall, though a ramp leads back up",
@@ -480,6 +508,13 @@
       "drop-north",
       "drop-south"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop-north and drop-south are gone with nothing in their place; the ledge lines and walls of both terraces stand whole, and the ramp between the pillars reads as open floor"
     }
    ]
   },
@@ -498,7 +533,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The low platform in the west hall has an outline",
@@ -520,6 +555,13 @@
      "changed": [
       "platform-top"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "platform-top is gone and the west hall is plain floor. It is no duplicate of F001: that one was about the paper fill and dark outline that looked like a block, and it allowed this thin line; F007 rests on W-05 as decided on 2026-12-30, after F001 was closed. F001 stays fixed"
     }
    ]
   }
