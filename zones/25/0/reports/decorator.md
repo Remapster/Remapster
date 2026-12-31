@@ -2,28 +2,21 @@
 
 ## This round
 
-The regeneration ticket asks for the water names at the places of `water-names.json`, with the sea drawn on under them to the edge of the map.
+- **high-hills**: done. All 111 pointed hills and 15 mountains are gone. 65 high hills, the three variants mixed, stand where the game map draws its round hills, clear of walls, dashed ways, names and arrows. They are about 74 to 106 px wide. The trees and the waterfall are unchanged.
+- **riverne-exit-names**: done. "Riverne - Site #A01" and "Riverne - Site #B01" stand on the sea below the headland, each on one line, with one arrow west from the tip of the ledge.
+- **The nation's banner** (N-16): the banner of Tavnazia stands at full size in the north-east, at (1400, 323) to (1824, 709). There was no small label of that name to take out.
+- **Teleport names** (N-02), which no remark asked for: "Qufim Island" by the swirling vortex, and "Escha - Ru'Aun" by the undulating confluence, with a leader.
+- **From the cartographer's handoff**: the hand-made fill of the ravine is out, so the pit is brown with the rope bridge on top. The sea follows the new coast at E-11.
 
-- **Sea of Zafmlug** and **Cascade Edellaine** stand exactly at the given places, with the given line breaks.
-- **Rafeloux River** is on two lines as given, but 6 px west and 21 px north of its place: the river bank ran through its lower corner there.
-- The three labels took over the ids of `water-names.json`.
-- **The sea** needed no change: it was already drawn to the edge of the map and follows the coast in this drawing point for point. In the preview it has colour under the whole name and past it.
-- Nothing else in `decor.svg` or the exit labels changed. There were no findings and no feedback to answer.
-
-## The whole map
-
-
-- **Water**: the sea along the cartographer's coast, out to the edge of the map, with the big islet and two small ones left open; the Cascade Edellaine pool and the Rafeloux River between their banks, in the one water colour.
-- **Landmarks**: the brown ravine at J-9 as a flat fill, the broken rope bridge over it, the lookout on the beach at L-12, and a waterfall stencil at the Cascade Edellaine (seen in 3D).
-- **Decorations**: mountains and hills where the game map draws its ranges, moved a little to stay clear of floor, walls, water and labels; conifers on the valley floors where it draws trees.
-- **Labels**: Cascade Edellaine, Rafeloux River, Sea of Zafmlug and the four exits. The exit arrows start where the drawn roads end.
+There were no findings to answer. The other names and exits are as they were.
 
 ## Unsure
 
-- The label check still names Sea of Zafmlug, since the empty corner of its box lies over the shore. The letters are clear of it. It is in the handoff as meant.
-- The last run had moved the sea's name clear of the compass. The preview shows no compass, so I could not see whether it finds room beside the name's new place.
-- The sea north of (586,396) and south of (1634,1853) has no shore in the data; it ends there in the fade, without a line.
-- The game map shows no sea at all north of about y 995. The coast in the data goes on, so the sea follows it.
-- Trees are thinner than on the game map, above all in I-11 to K-11 and at H-8: at stencil size they covered each other and the ledges. A few hills had no free place either. The range south of the Sacrarium label (H-4) is hills, since a mountain does not fit between the two labels.
-- `decor-check` names the ravine fill and the bridge on the ravine's outline. Both are meant.
-- I drew no stairs: I saw none in the crops I looked at, but did not search every slope. I drew no one-way arrows at the ledges, since I did not check which drops people can jump down.
+- The remark gives about 60 to 90 px for a hill. The two wide variants are up to about 106 px in their own size, and I made them no more than 10 % smaller (L-07), so some are wider than 90 px.
+- The pocket at (1216, 1380) and the ground south of the pool at (765, 664) have no hill, though the game map draws one at each.
+- The leader of Escha - Ru'Aun crosses the river. No place without a leader was free, unless a tree moves.
+- The label check still names three labels: the two Riverne names, over water as asked, and Sea of Zafmlug, of which only the empty corner of the box lies over the shore.
+- I drew no red arrows: the four drops in the data are 4 to 7 px long and have a way back up. The drop at D-6 is the Riverne exit.
+- I did not search the slopes for stairs again.
+- The preview shows no title or compass, so I could not see how they make way for the banner.
+- The sea north of (586, 396) and south of (1634, 1853) has no shore in the data; it ends there in the fade.

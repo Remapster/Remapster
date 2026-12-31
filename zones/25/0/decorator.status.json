@@ -61,29 +61,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "7a12b39a2e84a1b2134bf8e21f4949826e6d97a2",
+    "drawing.svg": "250eead0aa2fda3f641980c4f480ccd41689d496",
+    "edges.geojson": "be752c3e59406637d856ab4f1f2fd670372d99b8",
+    "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+    "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "applies_to": {
-    "box": [
-     1212,
-     1084,
-     1286,
-     1130
-    ]
-   },
-   "id": "rope-bridge",
-   "meant": true,
-   "text": "The broken rope bridge over the ravine at J-9 is drawn from the texture. Its deck crosses the ravine's outline on purpose and nobody can walk on it. It lies on the decorations layer, since the brown fill of the ravine would hide it on landmarks.",
-   "for": [
-    "reviewer",
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-24"
-  },
   {
    "applies_to": {
     "box": [
@@ -175,6 +174,99 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "rope-bridge",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1212,
+     1084,
+     1286,
+     1130
+    ]
+   },
+   "text": "The broken rope bridge over the pit at J-9 is drawn from the texture. Its deck crosses the line of the pit on purpose and nobody can walk on it. The hand-made fill ravine-ground is gone, so the brown of compose shows.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "riverne-names",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     90,
+     755,
+     600,
+     955
+    ]
+   },
+   "text": "The two Riverne names stand on the open sea with one arrow for both, as riverne-exit-names asks. The label check reports them as over water, and the lower one as far from its place without a leader. Both are meant.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "high-hills",
+   "applies_to": {
+    "box": [
+     480,
+     480,
+     1620,
+     1620
+    ]
+   },
+   "text": "65 high hills stand in place of the 126 pointed signs, as high-hills asks. The spots come from the game map. Five moved 25 to 39 px to keep clear of walls, ways and names. In the pocket at (1216,1380) and south of the pool at (765,664) the game map draws a hill, but none stands there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "teleport-names",
+   "applies_to": {
+    "box": [
+     730,
+     585,
+     925,
+     960
+    ]
+   },
+   "text": "Escha - Ru'Aun and Qufim Island are new: N-02 asks for the zone's name beside a teleport to another zone, and the brief lists both. No remark asks for them. Escha - Ru'Aun has a leader over the river, since the valley is too narrow for the name.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "banner",
+   "applies_to": {
+    "box": [
+     1400,
+     323,
+     1824,
+     709
+    ]
+   },
+   "text": "The banner of Tavnazia stands at full size (N-16). It is the second place of svgq.py banner, 21 px farther from the gates than the first, so that it does not crowd the name Sacrarium. Its worn, faded look is the stencil's own.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -244,6 +336,24 @@
    "outputs": {
     "decor.svg": "98a558d26e57b9bd42cbc1ea208ec37a7ab540dc",
     "labels.json": "2ebe12f5c0da251a3a726ee44cecf76f9d5b106d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "7a12b39a2e84a1b2134bf8e21f4949826e6d97a2",
+    "drawing.svg": "250eead0aa2fda3f641980c4f480ccd41689d496",
+    "edges.geojson": "be752c3e59406637d856ab4f1f2fd670372d99b8",
+    "features.geojson": "da94f014be1732b5524ca2d72b766718c06ff074",
+    "frame.json": "35b0d7d150fa41d2680e84bf0ad1266c557cbc45",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "6d05bee27180ae51879fc4f3c5a0a20f4eb9bfb3"
+   },
+   "outputs": {
+    "decor.svg": "062b1847cb6bfdd1e1584fd51c9d01e383621a3b",
+    "labels.json": "bf243d2ce74334a8b824e1c7bd26491a251370aa"
    }
   }
  ]
