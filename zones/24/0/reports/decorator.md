@@ -32,3 +32,7 @@ There were no remarks or findings.
 - Six hills of the game map are left out, because the stencil does not fit between the ways there. Two pockets beside the ways in K-7 are now empty. A seventh, at the vortex, made way for its name.
 - The vortex's position is not exact in the data, so its name may stand a little off.
 - This replaces what the first report says about hills and about the place of Rafeloux River.
+
+## Round r1
+
+- F002: the name Valkurm Dunes has the id and link that `exits.json` gives it, so the second one on the sea is gone. Its text, place and type are the same. Nothing else changed.

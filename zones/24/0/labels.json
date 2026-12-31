@@ -188,7 +188,7 @@
       "type": "relief_name"
     },
     {
-      "id": "teleport.valkurm-dunes",
+      "id": "teleport.swirling_vortex:103",
       "type": "door",
       "anchor": {
         "map": [
@@ -205,7 +205,10 @@
         "align": "left",
         "valign": "middle"
       },
-      "note": "brief: exit \"Teleport to\" Valkurm Dunes (103), the swirling vortex; beside it as N-02 asks. Two lines, to keep clear of the hills"
+      "note": "exits.json: the zone that the swirling vortex here leads to; beside it as N-02 asks, so no leader. Two lines, to keep clear of the hills",
+      "link": {
+        "zone": 103
+      }
     }
   ],
   "units": "px"
