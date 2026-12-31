@@ -74,6 +74,47 @@
     "J-10": "way past the door to 275/6 now with solid sides that fade; clean"
    },
    "summary": "The corridors now have their true width with narrow doorways, the round chambers are even octagons, and the ways past the passages are solid as on the other maps. All ways are open and all walls join. Only two low blemishes are left, both at the ledges of the north-west hall."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T06:26Z",
+   "reviewed": {
+    "decor.svg": "25f3e1aa7620b920749b907fce782fa563f38aec",
+    "drawing.svg": "dfb51d5382eb917b670cd6f182f2a9d9826661f7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e09cca721b65332a26314696fac89e72e2a5976b"
+   },
+   "coverage": {
+    "F-5": "the north-west hall's north doorway is open and its way to 275/4 fades out; walls join",
+    "G-5": "north wall of the hall meets ledge-tbb82f and the bay in the corner, nothing pokes out",
+    "F-6": "west wall closed, south doorway open to the corridor, way to 275/4 fades out",
+    "G-6": "both ledges stand without arrows and narrow at their west ends; east doorways open",
+    "H-5": "only the end of the way to 275/5, which fades out",
+    "H-6": "chamber closed but for its two doorways, corridors join; its darker tone is right, the floor falls from 160 to 150 yalms (H-02)",
+    "F-7": "south side of the corridor to 275/4 closed, the way fades out",
+    "G-8": "wall-1 is the root's closed outline as root-outline asks, bare paper inside, floor whole all round; both doorways open, corridors join",
+    "H-7": "middle hall closed, its bulges as measured, north and west doorways open, corridor joins",
+    "I-7": "way to 275/9 open and fading, east wall whole with its bulge",
+    "H-8": "chamber with three open doorways, corner of the corridor to the middle hall joins, tone follows the height",
+    "I-8": "south doorway of the middle hall open, corridor sides straight and whole",
+    "F-9": "north side of the way to 275/7, open and fading",
+    "G-9": "chamber with three open doorways, corridors join on all sides",
+    "F-10": "south side of the way to 275/7, fades out",
+    "G-10": "the corridor's corner is closed, nothing else here",
+    "H-9": "chamber with three open doorways, corridors join",
+    "I-9": "ledge-t4f4e6 runs from the hall's wall to the west pillar without an arrow, the ramp beside it leads back up (E-09); way to 275/9 open",
+    "H-10": "corner of the corridor to the south hall closed and whole",
+    "I-10": "west pillar closed with paper inside, west doorway open, south niche closed",
+    "J-9": "ledge-t528c0 mirrors the west one and joins wall and pillar, no arrow, the ramp leads back up (E-09)",
+    "J-10": "east pillar closed with paper inside, way to 275/6 open and fading"
+   },
+   "remarks": {
+    "cartographer:root-outline": "followed: wall-1 has exactly the eight points given, closed, paper inside, no hole or pit mark, floor whole all round",
+    "decorator:old-root-shape-out": "followed: the old shape is out and no stencil stands in its place",
+    "reviewer:root-outline": "followed: the outline is as described and is not raised"
+   },
+   "summary": "The map is clean: every way is open, all walls join, and halls, chambers and corridors agree with the data and the game map. The great root is now a closed outline with bare paper inside, and the four red arrows are gone, as the remarks and the newer rule want. No finding is left open."
   }
  ],
  "findings": [
@@ -93,7 +134,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the free ends of the two ramp ledges are cut off square",
@@ -112,6 +153,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Not changed: in map.svg ledge-tbb82f and ledge-t2e697 still end square, at full width, at 858,714 and 858,758. It is for compose."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "In map.svg both ledges now narrow over their last 11 px or so to half their width at 858,714 and 858,758. That is what W-10 asks of a short built wall."
     }
    ]
   },
@@ -328,7 +376,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "drop-north runs along its ledge instead of across it",
@@ -340,6 +388,26 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "drop-north no longer hides its ledge: it is taken out, not mirrored. E-09 now says (Akaden and Spalose, 2026-12-30) that a ledge has no arrow where a ramp in the same hall leads back up, and its picture shows this shape of hall. The height map shows that both ramps here do: the north-west one from 160 to 168 yalms, the south one from 170 to 178. So the other three arrows, which F003 had asked for before that rule, are out too. The ledge lines stay.",
+     "changed": [
+      "drop-north",
+      "drop-south",
+      "drop-south-west",
+      "drop-south-east"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop-north is gone and no longer hides its ledge. Taking it out is right: E-09 wants no arrow where a ramp in the same hall leads back up. The heights show it for both halls: 160 to 168 yalms in the north-west, 170 to 178 in the south. The same reason covers the other three arrows, which F003 had asked for."
     }
    ]
   }

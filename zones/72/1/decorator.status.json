@@ -43,12 +43,49 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the feedback of 2026-12-27 from the tries in the game is carried out by hand, at the request of Akaden"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "13201bdd574ffe13f9d543a8988762ca4c15aa2b",
+    "drawing.svg": "8b90ff9dc5466e26fc6d29d8ae9b7f6d96f86ae5",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "13201bdd574ffe13f9d543a8988762ca4c15aa2b",
+    "drawing.svg": "8b90ff9dc5466e26fc6d29d8ae9b7f6d96f86ae5",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "platforms-no-water",
-   "text": "The three basins are drawn as platforms, a square with a disc, without water colour: neither the game map nor the water data has water there. The game map draws neither them nor the four large pillars; they are added because people find their way by them, and the brief has its teleporters at the two in the corners.",
+   "id": "platforms-stencil",
    "applies_to": {
     "box": [
      968,
@@ -57,16 +94,52 @@
      1138
     ]
    },
+   "text": "The three teleporter platforms are the stencil teleporter-aht-urhgan at 20 px instead of its own 24, as the remark platform-stencil asks. Their blue-grey disc belongs to the stencil and is no water. The game map draws neither them nor the four large pillars, which are added because people find their way by them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "north-stairs-drawn",
-   "text": "The stairs behind the door at (1024, 960) climb from 0 to 4 yalms between y 938 and 918. The game map leaves this hall out; the data has it as walkable floor.",
+   "id": "no-arrow-at-ledge",
+   "applies_to": {
+    "box": [
+     960,
+     1076,
+     1088,
+     1160
+    ]
+   },
+   "text": "No red arrow at the drop to the south terrace, on purpose: the remark no-drop-low-hall says nobody can drop there, and stops.geojson has an unseen wall along the whole ledge. F004 is withdrawn. Older notes in the brief (south-ledge, south-terrace-drop) still speak of a possible drop or count the terrace as reached; that is out of date.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "terrace-out-of-reach",
+   "applies_to": {
+    "box": [
+     957,
+     1116,
+     1091,
+     1180
+    ]
+   },
+   "text": "To decide: as nobody can drop down, the south terrace is out of reach, also in reachable.geojson, yet its outer walls and pillars have full lines. F-03 asks for paler lines round a part nobody can reach. The ledge itself borders floor people walk on and stays full, without a gap (no-drop-low-hall).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      1008,
@@ -75,6 +148,8 @@
      964
     ]
    },
+   "id": "north-stairs-drawn",
+   "text": "The stairs behind the door at (1024, 960) climb from 0 to 4 yalms between y 938 and 918. The game map leaves this hall out; the data has it as walkable floor.",
    "for": [
     "reviewer"
    ],
@@ -83,26 +158,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-way-slanted",
-   "text": "The red arrow at the drop to the south terrace (F004) is turned 55 degrees and its anchor lies about 14 px before the edge, on purpose: at its fixed size this keeps the arrow itself off the platforms, the pillars, the balcony's edge and the arc.",
-   "applies_to": {
-    "box": [
-     1010,
-     1070,
-     1090,
-     1160
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "name-under-title",
-   "text": "Zhayolm Remnants is now a label at (1024, 384), for F003. If the title gets the same line for F002, the name would stand there twice: then take one away.",
    "applies_to": {
     "box": [
      830,
@@ -111,12 +166,32 @@
      430
     ]
    },
+   "id": "name-under-title",
+   "text": "Zhayolm Remnants is a label at (1024, 384), for F003. If the title ever gets the same line, the name would stand there twice: then take one away.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "remnants-door-exit",
+   "applies_to": {
+    "box": [
+     848,
+     836,
+     1200,
+     1000
+    ]
+   },
+   "text": "For F007 the door at (1024,960) has the exit label Zhayolm Remnants above the stair hall and a short arrow in the hall's north corridor, pointing at the door. The whole arrow stands before the door, on purpose: the opening is about 7 px wide between the ink and the arrowhead about 15, so an arrow through it would lie on the door's walls. The name is on the map twice, as F007 wants: place.zhayolm-remnants tells which map this is (F003), exit.zhayolm-remnants names the door.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -170,6 +245,42 @@
    "outputs": {
     "decor.svg": "1f6abe02a5c14b9f958a58005631e39047c9a2d1",
     "labels.json": "a48151c86aeb3b5d2a3f590bc05cc30f61b5cd36"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "13201bdd574ffe13f9d543a8988762ca4c15aa2b",
+    "drawing.svg": "8b90ff9dc5466e26fc6d29d8ae9b7f6d96f86ae5",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   },
+   "outputs": {
+    "decor.svg": "9da0d75b761e7f6e1ee01b1f14c6e1d0736df2c6",
+    "labels.json": "e0f50f568ebd72b82d2938f49058479fdd602366"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "13201bdd574ffe13f9d543a8988762ca4c15aa2b",
+    "drawing.svg": "8b90ff9dc5466e26fc6d29d8ae9b7f6d96f86ae5",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "9685c54e2ef4424438b539f742e53cd676f25cc0",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   },
+   "outputs": {
+    "decor.svg": "9da0d75b761e7f6e1ee01b1f14c6e1d0736df2c6",
+    "labels.json": "70d1b67f59105f762add84452f02e292811c19d0"
    }
   }
  ]

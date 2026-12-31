@@ -66,6 +66,45 @@
     "I-10": "the way past _pmb now has solid sides that go on from the south door and fade out, no dashes left"
    },
    "summary": "The three ways past the doors to 275/12, 275/13 and 275/15 now have solid sides that fade out, like the other three of this map. Nothing else changed: walls join and every way is open. No finding is left."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T06:42Z",
+   "reviewed": {
+    "decor.svg": "230aca90dd635faa12d8795c3a9175fe7b0b10f7",
+    "drawing.svg": "9104124b0a0f57aee422efaac55396c4e45d4b82",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5d9f58341b8c506aa646964696636a2bb4fe2ced"
+   },
+   "coverage": {
+    "I-6": "corridor to _pm9 has the shape of the height map, open at the door, sides solid and fading; no line at the door is right, it is an opening",
+    "J-6": "east side of the same corridor, joins its corner and fades; clean",
+    "I-7": "diamond hall outline fits the texture and the game map; the dark cross is walked floor, rightly without a line",
+    "J-7": "east tip of the diamond hall, closed and joined",
+    "F-7": "north-west corner of the brown lift shaft, closed, filled up to its line, at the place lift-shaft-pit gives",
+    "G-7": "inside of the lift shaft: even brown, no floor, lift, name or arrow, as lift-shaft-pit asks",
+    "F-8": "south-west corner of the lift shaft, closed; nothing else here",
+    "G-8": "the corridor ends at the shaft's south edge with a line across, as lift-shaft-pit asks; its sides meet that edge and no floor runs on past it",
+    "H-7": "the corridor ends at the shaft's east edge with a line across, as lift-shaft-pit asks; its sides join that edge and the diamond hall",
+    "H-8": "south-east corner of the shaft closed; the corridor corner to _7mq joins and fits the height map",
+    "E-9": "the way past _7mu to 275/13 has solid sides and fades out",
+    "F-9": "corridor from _7mu to the west diamond hall fits the data, corners joined; no line at _7mu is right, it is a passage",
+    "H-9": "west side of the middle hall steps in as the height map shows, _7mq is open into the hall, and the corridor to the west diamond hall joins; clean",
+    "I-8": "south end of the north diamond hall and its corridor to _7mq fit the data; clean",
+    "I-9": "north pier has its tip at (1116, 1110) as wall-blocks-in-halls asks, floor follows it, doorways beside it keep their width; the wall with doorway _7m1 is open in the middle; the posts are too small for a line",
+    "G-9": "west diamond hall fits the texture and the game map; the dark cross is walked floor, rightly without a line",
+    "G-10": "south tip of the west diamond hall, closed and joined; no way there on the game map",
+    "H-10": "corridor into the south-west of the middle hall is open and joins; clean",
+    "I-10": "south pier has its tip at (1116, 1250) as wall-blocks-in-halls asks, floor follows it; the way past _pmb to 275/15 is open, solid and fades; the stops lines here lie on wall tops",
+    "J-9": "the way east to 275/16 is open, its sides solid and fading like the others"
+   },
+   "remarks": {
+    "cartographer:wall-blocks-in-halls": "followed: both points are in the wall line, 32 px wide and 13 px deep, tips at (1116, 1110) and (1116, 1250), the floor follows them and the doorways are unchanged",
+    "cartographer:lift-shaft-pit": "followed: wall-1 is one closed square with data-pit, x 817 to 967, y 849 to 999, filled brown up to its line; floor-2 and floor-5 are gone, both corridors end at its edge",
+    "reviewer:lift-shaft-pit": "followed: the shaft and the closed corridor ends are wanted and not raised"
+   },
+   "summary": "The brown lift shaft and the two hall piers are drawn as the new remarks ask, and nothing else of the map got lost. The two diamond halls, the middle hall and their corridors fit the data, every wall joins, and the four passages are open. No findings."
   }
  ],
  "findings": [

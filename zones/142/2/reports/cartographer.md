@@ -1,21 +1,18 @@
 # Yughott Grotto, 142/2: cartographer, r0
 
-A run for the regeneration ticket: bring the drawing to the style guide of today. There were no remarks and one finding.
+A run for the regeneration ticket on the sides of the ways past the exits (E-02), with one remark and no open finding.
 
-**F001, fixed.** The pillar at (876, 921) is roundish and uneven, on the edge of the hole in the texture map.
+**burrows-out, done.** The five burrows are out, floor and walls: floor-2 to floor-6 and wall-1 to wall-5. The cave wall was already one line past each mouth and runs on closed there. `walkable.geojson` has no floor in any of the five, and the game map draws none of them. The remark is Bev's; no editor's remark speaks against it, and W-07 asks for the same. The group "Side tunnels" was empty after that and is gone.
 
-**Changed for the style guide.**
-- Walls: the other pillar and two of the low rocks had the same corners from the tracing; they are redrawn on the edge of the rock (W-01). The styles in the file are those of today's tokens.
-- Side tunnels: the five that nobody reaches have paler lines (F-03).
-- Exits: the west way runs 8 px further, to where the game map lets it fade. The end of the south way is cut at a slant, to get rid of a stray dash across it (E-02).
-- Holes and pits: there are none. Each gap in the floor is a rock pillar, so nothing has a mark (W-11, W-12).
-- Floors: all natural ground, as before.
+**The ways past the exits (E-02).** Their sides are solid now and fade out at all three exits. compose does this by itself in a cave, so nothing had to change in the drawing. No gate, building or upper floor lies over them here, so no floor has `data-covered`.
 
-**Left as it was.** The cave walls, the six side tunnels people can walk into, the rocks at (1044, 1002) and (1239, 1043), and what lies past the exits. Two pillars of about 5 square yalms and one hump have no line (W-08).
+**Changed for the style guide.** Four low rocks nobody can climb, at (1040, 744), (1129, 930), (1044, 1002) and (1239, 1043), have bare paper inside now, like the two pillars (W-08 of 2026-12-30: rocks from about 10 px across). Their lines are the same; only the floor inside is cut out.
 
-**Checks.** `lint` finds nothing and all exits are reached. The drops without a line that `svgq drops` lists were looked at by their positions: they lie past the exits, or beside a line already drawn. Labels are the decorator's.
+**Left as it was.** The cave walls, the floor past the exits, and the six side tunnels people can walk into.
+
+**Checks.** `svgq finish` is clear: no loose end, all three exits reached, no island, no drop without a line. The preview of the whole cave and of the three exits was looked at, the east exits beside the game map.
 
 **Unsure.**
-- The ways past the exits have dashed sides, as compose judges that rock lies over them. The whole cave lies under rock, and the game map draws these sides like its other walls. `data-covered="no"` would make them solid.
-- Whether the editors want the eleven side tunnels, which the game map does not have.
-- Whether the four low rocks need their ledges.
+- Two pillars, (920, 871) and (1064, 921), and the hump at (1004, 816) are 8 to 10 px across, just at the limit of W-08. They have no line, as before.
+- The six side tunnels people can walk into are not on the game map. The remark does not name them and people reach their floor, so they stay (F-02).
+- The decorator's fill of the four rocks (F002) may no longer be needed. The handoff says so.

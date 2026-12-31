@@ -61,6 +61,94 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #732",
+   "new_remarks": [
+    "cartographer:boulder-row-closes-hall",
+    "decorator:no-drop-terrace",
+    "decorator:no-single-boulders"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "3c86c1372eb38edf401cb5be8067b50e73ab643e",
+      "drawing.svg": "f869d17b6ff9de6aca1b0055379254ba1adcd05d",
+      "labels.json": "5e2867bab66064ea5d32911237c9f342064e541e",
+      "map.svg": "63bc712f0239ea727d1aaa3b1218a4ed16cdeb9f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-9/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "A hard-edged light patch along the west wall of the south tunnel"
+      }
+     ],
+     "remarks": {
+      "cartographer:boulder-row-closes-hall": "4d45f6ad0362",
+      "decorator:no-drop-terrace": "48f9bb9ec763",
+      "decorator:no-single-boulders": "bff6f385ae2a"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:boulder-row-closes-hall",
+     "decorator:no-drop-terrace",
+     "decorator:no-single-boulders"
+    ],
+    "remarks": {
+     "cartographer:boulder-row-closes-hall": "4d45f6ad0362",
+     "decorator:no-drop-terrace": "48f9bb9ec763",
+     "decorator:no-single-boulders": "bff6f385ae2a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d9c0cf91d119abb179f32a7c7a99a1af5100dd68",
+      "frame.json": "eb138f63571a08d00ea54940f7c296e45d13de74",
+      "walkable.geojson": "7ffb6cc080f33291af04cb3daf1794157bfc4c2a"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "345784900c166176bac2290d14921495358c6ccd",
+      "edges.geojson": "5daeb436b3e2c9ec9b0dfdbceda4561f6d2f7d1e",
+      "features.geojson": "d9c0cf91d119abb179f32a7c7a99a1af5100dd68",
+      "frame.json": "eb138f63571a08d00ea54940f7c296e45d13de74",
+      "trim.json": "4e7c120ca338f6098673517d0ab4649745840693",
+      "walkable.geojson": "7ffb6cc080f33291af04cb3daf1794157bfc4c2a"
+     },
+     "decorator": {
+      "decorator.feedback.json": "ff062f7fe9b28cdfe2024e81d9d8a99acb4d3020",
+      "drawing.svg": "f869d17b6ff9de6aca1b0055379254ba1adcd05d",
+      "edges.geojson": "5daeb436b3e2c9ec9b0dfdbceda4561f6d2f7d1e",
+      "features.geojson": "d9c0cf91d119abb179f32a7c7a99a1af5100dd68",
+      "frame.json": "eb138f63571a08d00ea54940f7c296e45d13de74",
+      "trim.json": "4e7c120ca338f6098673517d0ab4649745840693",
+      "walkable.geojson": "7ffb6cc080f33291af04cb3daf1794157bfc4c2a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -78,6 +166,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #732; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

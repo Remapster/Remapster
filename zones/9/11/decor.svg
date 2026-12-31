@@ -11,6 +11,7 @@
 .rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-jump{fill:none;stroke:#9c2f2a;stroke-width:6;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:12.6 6.9}
 .rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
 .rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
@@ -86,7 +87,10 @@
 <g id="north-rooms" data-name="North Rooms">
 </g>
 <g id="south-corridor" data-name="South Corridor">
+<use id="portal-red" data-layer="decorations" href="#rm-wave-red" x="979" y="918" width="26" height="20"/>
 </g>
 <g id="east-corridors" data-name="East Corridors">
+<use id="portal-purple" data-layer="decorations" href="#rm-wave-purple" x="1123" y="854" width="26" height="20" transform="rotate(90 1136 864)"/>
+<use id="portal-white" data-layer="decorations" href="#rm-wave-white" x="1123" y="918" width="26" height="20" transform="rotate(90 1136 928)"/>
 </g>
 </svg>

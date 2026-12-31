@@ -46,12 +46,23 @@
     "trim.json": "21e55a6f45397b19bd0f7442f462c9943bf47951",
     "walkable.geojson": "2f4020e588f634f8b3fa88ef87d665d4d636be02"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "de74fbd3b8cb3fcd1c51aae6ce5b2235e803b35b",
+    "edges.geojson": "0083d68f74b279ed91d95d7d88cd88c2f95b6ca3",
+    "features.geojson": "d0632785f5672b40c0aff714302f5815e14f6f07",
+    "frame.json": "4c3d9bcf1b7414ee38f7fd5fbcfafdf034a547c4",
+    "trim.json": "21e55a6f45397b19bd0f7442f462c9943bf47951",
+    "walkable.geojson": "2f4020e588f634f8b3fa88ef87d665d4d636be02"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "decor-empty",
-   "text": "decor.svg has no shapes and labels.json no labels, on purpose. The game map draws only walls here, with the banner and the compass that mapgen adds. The brief lists no water and no exits, and no source here names a place.",
    "applies_to": {
     "box": [
      631,
@@ -60,6 +71,8 @@
      1368
     ]
    },
+   "id": "decor-empty",
+   "text": "decor.svg has no shapes and labels.json no labels, on purpose. The game map draws only walls here, with the banner and the compass that mapgen adds. The brief lists no water and no exits, and no source here names a place.",
    "for": [
     "reviewer"
    ],
@@ -68,8 +81,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "red-cross",
-   "text": "The dark red cross in the middle of the east hall is left out: the game map does not draw it, and the data has walkable floor across it. If it is wanted as a landmark, it is the decorator's to add.",
    "applies_to": {
     "box": [
      1252,
@@ -78,6 +89,8 @@
      1016
     ]
    },
+   "id": "red-cross",
+   "text": "The dark red cross in the middle of the east hall is left out: the game map does not draw it, and the data has walkable floor across it. If it is wanted as a landmark, it is the decorator's to add.",
    "for": [
     "reviewer"
    ],
@@ -86,8 +99,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "corridor-ramps",
-   "text": "The corridors that climb between the halls are ramps, so there are no stair lines (F-08). The texture shows only paving there, the height map changes evenly, and the 3D views show no treads.",
    "applies_to": {
     "box": [
      755,
@@ -96,12 +107,32 @@
      1173
     ]
    },
+   "id": "corridor-ramps",
+   "text": "The corridors that climb between the halls are ramps, so there are no stair lines (F-08). The texture shows only paving there, the height map changes evenly, and the 3D views show no treads.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "lift-shaft-bare",
+   "text": "The brown pit south of the east hall has no lift, platform, name or arrow on purpose: the remark lift-shaft-pit asks for none.",
+   "applies_to": {
+    "box": [
+     1191,
+     1163,
+     1361,
+     1333
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [

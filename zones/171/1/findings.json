@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "171/1",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -26,6 +26,29 @@
     "whole": "Beside the original only the listed places differ, and the passage at J-10, which is dashed here and solid there, see the finding. No other way, wall or water on the game map or in the texture is missing. The arrow points north and its name is the nearest to the tip. The 7 doors are open, as the ways are on the original."
    },
    "summary": "The map follows the game's changes well: the boulders are gone, the decks of three chambers are drawn, and the shelf, loft and ramp of the middle chamber join and lie where the data has them. Every way can be walked, and the exit is right. Two blemishes are left: a deck edge with no line, and a passage that is dashed without need."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T10:12Z",
+   "reviewed": {
+    "decor.svg": "cdb285391f9754211b7e45d4586f6cce79c07a54",
+    "drawing.svg": "02a4c3e5f72f1eb8810305ee9e2f3aef2b63d9cc",
+    "labels.json": "e01e1075f3920103e07bde90d6973ea0243c04c4",
+    "map.svg": "b7bd5b75edb5f8c03a175aa3bdc164c0747e941f"
+   },
+   "coverage": {
+    "S1": "North-west chamber: outline closed, way south open. Its deck is 1.7 yalm at the tallest edge and slopes to the floor elsewhere; the game map draws none, so plain floor is right (W-05).",
+    "S2": "North chamber: boulder gone. Deck at 34.1 to 34.4 over floor at 32.1, up to 2 yalm, so its lines stay; the gap at the north corner is the ramp.",
+    "S3": "Crossing: all ways open. The original's ledge and one-way arrow at (1375, 1085) are rightly gone: the height map falls smoothly from 40 to 32 yalm there, about 0.2 yalm per px. The niche's thin hook is as on the original.",
+    "S4": "Exit way open, sides solid and fading, as on the original (E-02). The deck at (1505, 1027) slopes or is about 1.5 yalm high: plain floor is right.",
+    "S5": "West chamber: both boulders gone, ways open. The deck has lines at 1.0 to 1.6 yalm, raised as new. Both loose ends lint names are the sides of its ramp.",
+    "S6": "The four decks run into the rock and are low; walls are as on the original and follow the cave. Nothing to draw.",
+    "S7": "Shelf, loft, wine press and ramp read as upper floor, the ramp is open at its foot, all tunnels open. The original's boulder at (1220, 1137) is gone, so its change there is not needed. The lower deck stays plain, see F001.",
+    "S8": "South-east chamber: boulder gone, deck 1.8 to 1.9 yalm high with lines and an open ramp. The passage to 171/3 has solid sides that fade, see F002.",
+    "whole": "Same ways, passages and exit as the original and the game map; no way, wall or water of this zone is missing. The exit's arrow starts at the end of its way and points at Rolanberry Fields [S], the only name. The seven doors stand in open tunnels and no line crosses them."
+   },
+   "summary": "The sides of the way past the exit and past both passages are solid and fade out, as the ticket asks (E-02). The game's changes are followed: boulders gone, shelf, loft and ramp of the middle chamber drawn, the slope at K-9 open. One blemish is left: the deck of the west chamber has lines, though the style guide now leaves decks of about that height plain."
   }
  ],
  "findings": [
@@ -44,7 +67,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "The lower deck of the middle chamber has no line at its tallest edge",
@@ -56,6 +79,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "W-05 leaves a wooden stage up to about 1.5 yalm plain where the game map draws none. This deck is 1.6 yalm high at its tallest edge, the one in L-8 1.5 or less, and the game map shows neither. No line is right."
     }
    ]
   },
@@ -74,7 +104,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The passage to 171/3 is dashed, the one to 171/2 is not",
@@ -82,6 +112,44 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 8 both sides past (1248, 1313) are solid and fade out, as at the passage to 171/2, at the exit and on the original."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "G-9/a1",
+   "box": [
+    832,
+    1088,
+    864,
+    1126
+   ],
+   "ids": [
+    "ledge-4",
+    "ledge-t77362"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The low deck of the west chamber has lines",
+   "text": "The wooden deck lies at 33.7 yalm, the floor beside it at 32.1 to 32.7, so its edges are 1.0 to 1.6 yalm high. W-05 gives a wooden stage up to about 1.5 yalm a line only where the game map draws one, and the game map shows an empty chamber here. The deck of the middle chamber, at the same height, has no line either. Right: plain floor, without ledge-4 and ledge-t77362. The decks of the north chamber (up to 2.0 yalm) and the south-east chamber (1.8 to 1.9 yalm) are higher and keep their lines.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",

@@ -19,12 +19,27 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "90f9ce4128aa2b759cee34bac107ea7c4bc0b5d4",
+    "features.geojson": "9be192cab293c4b97b6176505d86d7e541edd830",
+    "frame.json": "d9e7dcf7e8b90548d0dc2158e69764fc7c200687",
+    "trim.json": "62b72861717fe573a7a998cce69e0bac9b5cbe30",
+    "walkable.geojson": "1df586d3347bb5a6f57c609eb3bf247391a48a80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ledge-big-cave",
-   "text": "ledge-te43a8 is a rock face of about 4 yalms across the big cave, high in the west (about 7.4), low in the east (about 3). The game map does not draw it. By the heights the way across is down only, west to east; no line is missing or closed by mistake.",
    "applies_to": {
     "box": [
      1108,
@@ -33,6 +48,8 @@
      1058
     ]
    },
+   "id": "ledge-big-cave",
+   "text": "ledge-te43a8 is a rock face of about 4 yalms across the big cave, high in the west (about 7.4), low in the east (about 3). The game map does not draw it. By the heights the way across is down only, west to east; no line is missing or closed by mistake.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +59,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ledge-east-tunnel",
-   "text": "ledge-1 is a second rock face, about 3.5 yalms, high in the east (about 7), low in the west (about 3.5). Neither the game map, the traced lines nor the brief has it; the height map and the 3D view show it. By the heights the way across is down only, east to west, from the passage to 69/4 into this map.",
    "applies_to": {
     "box": [
      1314,
@@ -52,6 +67,8 @@
      946
     ]
    },
+   "id": "ledge-east-tunnel",
+   "text": "ledge-1 is a second rock face, about 3.5 yalms, high in the east (about 7), low in the west (about 3.5). Neither the game map, the traced lines nor the brief has it; the height map and the 3D view show it. By the heights the way across is down only, east to west, from the passage to 69/4 into this map.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +78,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ice-columns",
-   "text": "wall-1 and wall-2 are the two solid ice columns that stand from floor to ceiling. The game map does not draw them. The outline runs where the flank gets steep, about 1.5 yalms up; the foot spreads a little wider. They are no holes and no pits, so they have no mark.",
    "applies_to": {
     "box": [
      758,
@@ -71,6 +86,8 @@
      903
     ]
    },
+   "id": "ice-columns",
+   "text": "wall-1 and wall-2 are the two solid ice columns that stand from floor to ceiling. The game map does not draw them. The outline runs where the flank gets steep, about 1.5 yalms up; the foot spreads a little wider. They are no holes and no pits, so they have no mark.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ice-column-big-cave",
-   "text": "The second ice column, wall-2: see ice-columns.",
    "applies_to": {
     "box": [
      1153,
@@ -90,6 +105,8 @@
      1046
     ]
    },
+   "id": "ice-column-big-cave",
+   "text": "The second ice column, wall-2: see ice-columns.",
    "for": [
     "decorator",
     "reviewer"
@@ -121,8 +138,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ramps",
-   "text": "The two ramps in the bends are uneven rock shelves, with no step over 1 yalm along the middle of the way: plain floor, no ledge. They are natural, not built stairs.",
    "applies_to": {
     "box": [
      920,
@@ -131,6 +146,8 @@
      1064
     ]
    },
+   "id": "ramps",
+   "text": "The two ramps in the bends are uneven rock shelves, with no step over 1 yalm along the middle of the way: plain floor, no ledge. They are natural, not built stairs.",
    "for": [
     "decorator",
     "reviewer"
@@ -138,6 +155,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "rocks-big-cave",
+   "applies_to": {
+    "box": [
+     1122,
+     986,
+     1190,
+     1062
+    ]
+   },
+   "text": "wall-3 to wall-9 are seven solid rocks that stand free in the big cave, 2 to 7 yalms high (W-08, F002). The game map leaves them out. They have bare paper inside and are no holes or pits, so they have no mark. People walk round each, also between the rock and the cave wall. The slim rocks elsewhere, 4 to 6 px thick, such as at (1034, 1011), and the ice spikes have no line on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "spur-big-cave",
+   "applies_to": {
+    "box": [
+     1014,
+     1025,
+     1034,
+     1044
+    ]
+   },
+   "text": "The rock spur of wall-t40790 now reaches east to x 1032 (F003). The way south of it, into the south tunnel, is narrow, about 6 px of floor, but open: keep it free.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -154,6 +209,21 @@
    },
    "outputs": {
     "drawing.svg": "4beecdf98bd8d7a52ede241b8d03211dde93e370"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "90f9ce4128aa2b759cee34bac107ea7c4bc0b5d4",
+    "features.geojson": "9be192cab293c4b97b6176505d86d7e541edd830",
+    "frame.json": "d9e7dcf7e8b90548d0dc2158e69764fc7c200687",
+    "trim.json": "62b72861717fe573a7a998cce69e0bac9b5cbe30",
+    "walkable.geojson": "1df586d3347bb5a6f57c609eb3bf247391a48a80"
+   },
+   "outputs": {
+    "drawing.svg": "2425c1f00c5ab0a7668afd48256a0613a69dc359"
    }
   }
  ]

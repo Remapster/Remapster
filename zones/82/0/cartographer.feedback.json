@@ -34,6 +34,57 @@
    "kind": "draw",
    "text": "Close the river at four places where the drawing has a crossing and this zone has none. I-9, near 1168,1115: join wall-11 and wall-13. I-9, near 1178,1199: join wall-13 and wall-10. J-11, near 1242,1359: join wall-9 and wall-8. J-11, near 1265,1388: join wall-8 and wall-7. At each place both banks run on and the hole in the floor goes through, as wide as the river beside it. All other crossings stay open.",
    "why": "Bev's check of 2026-12-29; an editor's word counts more: the data of the walkable floor has no floor across the river at these four places, and the height map shows the river bed without a break. The logs that lie there in Jugner Forest (104) do not exist in this zone."
+  },
+  {
+   "id": "no-ledges-on-filled-road",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "I-8: take out ledge-314 and ledge-315, the two ledges north and south of the road between x 1129 and 1175 (y 995 to 1020). Nothing takes their place: the floor stays open from the meadow over the road to the river. The pair west of them, ledge-312 and ledge-313, which ends at x 1111, stays, and so do all other ledges.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: these two lines came from Jugner Forest (104), where the road is sunk 3 to 7 yalms here. This zone's own height map has the hollow filled: the ground between x 1129 and 1175 is nearly level, the road at most about 2 yalms lower, on a smooth slope (W-05, E-11).",
+   "applies_to": {
+    "box": [
+     280.5,
+     247.0,
+     295.5,
+     256.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "rock-spike-steps",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "J-10, on both sides of the rock spike that points south to 1278,1300: draw two ledges, same class as ledge-325. West side: from an open end at 1262,1270 by 1263,1276, 1263,1284, 1261,1291 and 1260,1297 to an open end at 1259,1303. East side: from the rock wall at 1297,1271 by 1296,1276, 1296,1284 and 1298,1289 to an open end at 1299,1292. The high ground is the strip next to the spike, and the floor on both sides stays. tree-43 and tree-44 stand over these two lines: tell the decorator in your handoff to move them clear, or to leave them out.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the height map of this zone drops here by about 2 to 2.5 yalms within 1.5 px along both courses. A drop over about 1 yalm has a line (W-05). Past the open ends the step falls under 1 yalm or turns into a slope, so people can walk round. Jugner Forest (104) has level ground here, so its map has no such line (E-11).",
+   "applies_to": {
+    "box": [
+     313.0,
+     315.5,
+     326.5,
+     327.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "raised-grounds-bare",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Take the floor out of the four raised grounds that nobody can get onto, so that bare paper shows inside: (1) H-9, the plateau between ledge-2 and the hill (wall-td312e); (2) G-9 to H-10, the plateau between its ledges (ledge-t8a06a, ledge-tc9679, ledge-t9022c, ledge-1) and wall-t6e3e3; (3) E-8 to F-10, the ground between its ledges (ledge-ta08ec, ledge-3) and the outer wall wall-t3813d, with its narrow north end at 676,1057; (4) F-8, the terrace between ledge-301 and wall-t3813d. Do it in this map's own floor-1, and do not take over the floor of Jugner Forest (104) as a whole: it has the land behind the palisades and river crossings that do not exist here. The ledges round these grounds have no gap: where one is still open, at 784,1168 to 783,1176, 943,1168 to 952,1168, 1007,1200 to 1017,1200 or 1040,1231 to 1040,1240, close it with a straight piece of the same class. All other lines, the trees on the four grounds and the floor below the ledges stay.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: in this zone's own collision data rock faces of 50 to 69 degrees cross the four gaps, cliffs close all four grounds, and the data of the ground people can reach has none of them. Raised ground beside the walked floor that nobody can get onto has a full outline and bare paper inside, and all such ground on one map looks the same (F-05, W-05). Tried in the game on 2026-12-30 in this zone, at the four gaps (784,1172), (948,1168), (1012,1200) and (1040,1235): nobody gets up at any of them, also not beside them, and people only come down. In today's Jugner Forest it is the same at the four gaps, the plateau in H-9 and the terrace in F-8.",
+   "applies_to": {
+    "box": [
+     163.75,
+     249.0,
+     286.25,
+     333.75
+    ]
+   },
+   "units": "map"
   }
  ]
 }

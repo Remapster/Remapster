@@ -76,6 +76,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5f5c10605f382d89f04f9356a051e8c712391e5e",
+    "drawing.svg": "c2e6baac2949e40d98548db4bfd55ca16ca136f3",
+    "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -116,8 +135,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "footpath-at-walls",
-   "text": "The footpath follows the cartographer's new centre line (handoff path), 6 px wide. Between the bamboo walls some ways are only 7 to 8 px wide, so its soft edge meets the wall lines there, and decor-check lists it on wall-67, wall-68, wall-69 and wall-75. Moving the line did not make it better. It still stops on both stubs of the collapsed south bridge.",
    "applies_to": {
     "box": [
      680,
@@ -126,6 +143,8 @@
      1564
     ]
    },
+   "id": "footpath-at-walls",
+   "text": "The footpath follows the cartographer's new centre line (handoff path), 6 px wide. Between the bamboo walls some ways are only 7 to 8 px wide, so its soft edge meets the wall lines there, and decor-check lists it on wall-67, wall-68, wall-69 and wall-75. Moving the line did not make it better. It still stops on both stubs of the collapsed south bridge.",
    "for": [
     "reviewer"
    ],
@@ -134,44 +153,42 @@
    "at": "2026-12-30"
   },
   {
-   "id": "torii-place",
-   "text": "The upright torii is the game map's symbol. It is whole, and moved 40 px west of the cleft to make room for the exit's arrow (remark sanctorium-exit). The gate itself is the pair of pillars at (1387, 1062) and (1397, 1062); the ten bars across the path north of it are the ten torii of the data.",
    "applies_to": {
     "box": [
-     1328,
+     1364,
      980,
-     1418,
-     1160
+     1420,
+     1210
     ]
    },
+   "id": "gates",
+   "text": "The gate of the game map is the stencil gate-reisenjima, 45 px wide, on the way below the open end of the cleft, with the exit's arrow below it (remark gate-on-the-way). It stands outside the floor on purpose. Three small ones, 14 px wide, stand for the ten gates over the path (remark gates-over-the-steps); the thin lines are gone. The two pillars at (1387, 1062) and (1397, 1062) stay, with the way between them open.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
-   "id": "exit-sanctorium",
-   "text": "The exit label Reisenjima Sanctorium is added by hand after remark sanctorium-exit; exits.json has none, as the data has no zone line. Its link is zone 293, from the brief. It is the only name: the game map prints none but its title.",
    "applies_to": {
     "box": [
      1380,
      1100,
      1830,
-     1170
+     1210
     ]
    },
+   "id": "exit-sanctorium",
+   "text": "The exit label Reisenjima Sanctorium is added by hand after remark sanctorium-exit; exits.json has none, as the data has no zone line. Its link is zone 293, from the brief. It is the only name: the game map prints none but its title. The arrow starts 47 px below the cleft on purpose, below the gate (remark gate-on-the-way).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
-   "id": "bamboo-drawn",
-   "text": "The wood is bamboo and fills the land behind the walls (remark bamboo-between-paths). Its outline has a hole round each of the 20 large bamboos, joined to the outside by a thin slit, because compose otherwise sets its own plants over them. The large bamboos of the game map that would stand on floor or a wall are moved onto the land behind, most by up to about 30 px; the farthest is the one of the glade, by 82 px, west over the river to (1220, 915). Two bamboo leaves stand in clearings, at (881, 920) and (1291, 921). The narrow thickets inside the path have no plants, as none fits. Checked with the leaves that the stencil draws past its own box: each stands clear of walls, floor and water (F006).",
    "applies_to": {
     "box": [
      576,
@@ -180,6 +197,8 @@
      1690
     ]
    },
+   "id": "bamboo-drawn",
+   "text": "The wood is bamboo and fills the land behind the walls (remark bamboo-between-paths). Its outline has a hole round each of the 20 large bamboos, joined to the outside by a thin slit, because compose otherwise sets its own plants over them. The large bamboos of the game map that would stand on floor or a wall are moved onto the land behind, most by up to about 30 px; the farthest is the one of the glade, by 82 px, west over the river to (1220, 915). Two bamboo leaves stand in clearings, at (881, 920) and (1291, 921). The narrow thickets inside the path have no plants, as none fits. Checked with the leaves that the stencil draws past its own box: each stands clear of walls, floor and water (F006).",
    "for": [
     "reviewer"
    ],
@@ -188,8 +207,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "drop-retaining-wall",
-   "text": "The red arrow over the retaining wall points west, from the ruin's meadow down into the clearing, at half size. It crosses the footpath, which runs right below the wall there. stops.geojson says there is a way back up: that is the way round the wall's south end.",
    "applies_to": {
     "box": [
      880,
@@ -198,6 +215,8 @@
      895
     ]
    },
+   "id": "drop-retaining-wall",
+   "text": "The red arrow over the retaining wall points west, from the ruin's meadow down into the clearing, at half size. It crosses the footpath, which runs right below the wall there. stops.geojson says there is a way back up: that is the way round the wall's south end.",
    "for": [
     "reviewer"
    ],
@@ -206,8 +225,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "small-drop-to-river",
-   "text": "stops.geojson has a drop of 5 to 9 yalms from the small strip of floor south of the river at E-10 down into the river bed, with no way back found. It has no arrow: the river is 11 px wide there and an arrow would cover it.",
    "applies_to": {
     "box": [
      700,
@@ -216,6 +233,8 @@
      1252
     ]
    },
+   "id": "small-drop-to-river",
+   "text": "stops.geojson has a drop of 5 to 9 yalms from the small strip of floor south of the river at E-10 down into the river bed, with no way back found. It has no arrow: the river is 11 px wide there and an arrow would cover it.",
    "for": [
     "reviewer"
    ],
@@ -293,6 +312,24 @@
    "outputs": {
     "decor.svg": "28d2b2b89326706eb978f17922188ebde51b7abd",
     "labels.json": "44ead946f0d311268ad25ffc525edaa62a771c75"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "5f5c10605f382d89f04f9356a051e8c712391e5e",
+    "drawing.svg": "c2e6baac2949e40d98548db4bfd55ca16ca136f3",
+    "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   },
+   "outputs": {
+    "decor.svg": "197a6c0f770cac531f9f5d1827698b3406414c77",
+    "labels.json": "d0f68512b7418117dc09ce55a4536f337931cfbc"
    }
   }
  ]

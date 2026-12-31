@@ -69,43 +69,60 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "52a6b3fc247519d2de99b702e735b45928507864",
+    "drawing.svg": "455cfa11edc49ca2c97b8f6b6c120ba7f5f118b9",
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tower-outline-open",
-   "text": "The large scalloped line is the outline of the whole tower, as the game map draws it. It is open where the two east corridors cross it near x 1530 and x 1557, because a line across the floor would read as a wall. It stands 2 px north-west of the game map's line, so that its centre is that of the tower in the data (1024, 1024).",
+   "id": "tower-outline-closed",
    "applies_to": {
     "feature": "tower-outline"
    },
+   "text": "The large scalloped line is the outline of the whole tower, as the game map draws it. It is one closed line now, by the remark close-tower-outline; tower-outline-east is gone, as it is part of it. It stands 2 px north-west of the game map's line, so that its centre is that of the tower in the data (1024, 1024).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose. The game map prints no name but the title, the brief names no exit to another zone, and z4e5 and z4e6 lead inside this zone.",
+   "id": "exit-label-by-hand",
    "applies_to": {
     "box": [
-     968,
-     968,
-     1604,
-     1172
+     1258,
+     960,
+     1540,
+     1092
     ]
    },
+   "text": "The exit to Lower Delkfutt's Tower comes from the remark exit-lower-delkfutts. The data has no zone line for it, so exits.json does not list it. It is the only label: the game map prints no name but the title, and z4e5 and z4e6 lead inside this zone. svgq.py labels reports the grid line at y 1088 because it counts the empty space under the last line; the letters themselves end above it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "corridor-stairs",
-   "text": "The corridor has real steps from x 1090 to 1132, 12 low rises in the height map, also seen in 3D. See the reply to F003. They replace the game map's two lines near x 1095 and 1138. Its line at x 1216 is the door _4e1, now drawn by the cartographer as a doorway with two jambs, without a symbol.",
    "applies_to": {
     "box": [
      1088,
@@ -114,16 +131,16 @@
      1044
     ]
    },
+   "id": "corridor-stairs",
+   "text": "The corridor has real steps from x 1090 to 1132, 12 low rises in the height map, also seen in 3D. See the reply to F003. They replace the game map's two lines near x 1095 and 1138. Its line at x 1216 is the door _4e1, drawn by the cartographer as a doorway with two jambs, without a symbol.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "ring-stairs",
-   "text": "The spiral way up is stairs, not a ramp as this handoff said before (F006). The ring has 36 step lines, one every 10 degrees, on the stairs layer. The data has 64 low rises in a full turn, 0.16 to 0.34 yalm each; one line for each would stand under 2 px apart at the shaft.",
    "applies_to": {
     "box": [
      968,
@@ -132,6 +149,8 @@
      1080
     ]
    },
+   "id": "ring-stairs",
+   "text": "The spiral way up is stairs, not a ramp as this handoff said before (F006). The ring has 36 step lines, one every 10 degrees, on the stairs layer. The data has 64 low rises in a full turn, 0.16 to 0.34 yalm each; one line for each would stand under 2 px apart at the shaft.",
    "for": [
     "reviewer"
    ],
@@ -190,6 +209,24 @@
    "outputs": {
     "decor.svg": "77754d53469a27f072cf5190be6589bb40da42e4",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "52a6b3fc247519d2de99b702e735b45928507864",
+    "drawing.svg": "455cfa11edc49ca2c97b8f6b6c120ba7f5f118b9",
+    "edges.geojson": "36bde6f5127942a1e51be259241b189d037eb790",
+    "features.geojson": "842029fd88af58135bfdcbd1e9d2f32259072659",
+    "frame.json": "ce8146cdcf194f1d67130bef8680698c31dfff80",
+    "trim.json": "5a5cebf78d57cc6977e3f89e356368e914824ee1",
+    "walkable.geojson": "dcb88d6eae960c07b787a2c3e840cb85bf85e193"
+   },
+   "outputs": {
+    "decor.svg": "0de07e0956f42ed8a2c9f42e6e6fa59100714e9e",
+    "labels.json": "ac760768919e5a4f372dbe8f69fe96c1fa01fe57"
    }
   }
  ]

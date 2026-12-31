@@ -70,6 +70,42 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "795f072d884e8582a9e23501137ea9f0a82c5a99",
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "795f072d884e8582a9e23501137ea9f0a82c5a99",
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -84,33 +120,14 @@
    },
    "id": "west-tunnel-end",
    "meant": true,
-   "text": "The game map ends this tunnel at the rockfall near (865, 951), so it is closed there. The tunnel behind it is drawn with data-unreached (F-03), open where the data is cut at (832, 928) and (864, 896). That players cannot pass the rocks is not proven.",
+   "text": "The game map ends this tunnel at the rockfall near (865, 951), so it is closed there. The tunnel behind it is drawn paler with data-unreached (F-03). Its two far ends, at (858 to 870, 896) and (832, 922 to 934), are closed with paler lines, as the remark cut-ends-closed asks.",
    "for": [
     "reviewer",
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1238,
-     942,
-     1262,
-     962
-    ]
-   },
-   "id": "east-rockfall",
-   "text": "The same kind of rockfall lies here, but the game map draws this tunnel through, so it stays open. Whether players can pass is not proven.",
-   "for": [
-    "reviewer",
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -190,42 +207,6 @@
   {
    "applies_to": {
     "box": [
-     1490,
-     1018,
-     1516,
-     1034
-    ]
-   },
-   "id": "canal-stub",
-   "text": "A tunnel mouth cut off by the data at y 1024, with nothing behind it in the zone. It is open on purpose (E-01); the two loose ends lint names are its sides.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     840,
-     1227,
-     882,
-     1267
-    ]
-   },
-   "id": "mushroom-shelf",
-   "text": "The shelf in the west of this cave has a line only where the step is over 1 yalm; in the middle, about y 1240 to 1249, it is about 1 yalm and taken as walkable.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
      985,
      1032,
      1255,
@@ -289,18 +270,16 @@
     ]
    },
    "id": "north-gallery",
-   "text": "The round cave past the passage at (1120, 829) belongs to map 143/2. Its shape is taken from the game map and agrees with the 3D view; this map has no height data there. It is on floor-L0 with its own walls because compose fades a ring in context to pieces; only the two side ways are context. The middle is no floor: rock falls away there to a deep space with machinery. It is marked as a hole (W-11): floor people walk on map 143/2 lies below, so compose fills it. The mill stands over its south edge. The small upright bar the game map draws south of the middle is left out.",
+   "text": "The round cave past the passage at (1120, 829) belongs to map 143/2. Its shape is taken from the game map and agrees with the 3D view; this map has no height data there. It is on floor-L0 with its own walls because compose fades a ring in context to pieces; only the two side ways are context. The middle is no floor: rock falls away there to a deep space with machinery. It is marked as a hole (W-11): floor people walk on map 143/2 lies below, so compose fills it. The mill stands over its south edge. The small upright bar the game map draws south of the middle is left out. Its north half is cut off by two fences: see gallery-north.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "south-step",
-   "meant": true,
    "applies_to": {
     "box": [
      1112,
@@ -309,6 +288,8 @@
      1208
     ]
    },
+   "id": "south-step",
+   "meant": true,
    "text": "ledge-27 crosses the south tunnel from wall to wall on purpose: rubble makes a step here, about 1.1 to 1.5 yalm over most of the width, higher on the south side. People only arrive by exit z3z4 (Waughroon Shrine) and drop down to the north, so svgq.py reach calls that exit shut. The red one-way arrow (E-09) goes across this line and points north, from the south side to the north side. The tunnel is about 12 px wide between the middles of its walls, so the arrow has to be small. By the west wall the step is lower, about 0.8 yalm, but still a sharp edge.",
    "for": [
     "decorator",
@@ -317,6 +298,120 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-30"
+  },
+  {
+   "id": "east-rockfall",
+   "applies_to": {
+    "box": [
+     1238,
+     940,
+     1262,
+     964
+    ]
+   },
+   "text": "The tunnel is closed at the rocks, as the remark east-rockfall-closed asks: the north arm ends at about y 949, the south arm at about y 957, with no floor between. The game map draws it through; that is wrong. Both arms are reached and keep full lines.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-gates",
+   "applies_to": {
+    "box": [
+     984,
+     894,
+     1218,
+     1154
+    ]
+   },
+   "text": "Six short straight lines across corridors are wooden gates that stay shut (remark closed-gates): wall-28 (992, 896), wall-29 (1056, 896), wall-30 (1024, 960), wall-31 (1152, 928), wall-32 (1216, 992), wall-33 (992, 1152). The game map does not show most of them. The floor goes on at both sides on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gallery-north",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1088,
+     758,
+     1152,
+     796
+    ]
+   },
+   "text": "Nobody reaches the north half of the gallery (remark gallery-north-unreached). The fences wall-39 and wall-40 close it at y 793 with full lines; the arc wall-23 north of them is paler. The rim of the hole, wall-25, stays one full closed line.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "canal-stub",
+   "applies_to": {
+    "box": [
+     1490,
+     1018,
+     1516,
+     1034
+    ]
+   },
+   "text": "The tunnel mouth at y 1024 is closed with wall-36, as the remark cut-ends-closed asks: the ground ends there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "mushroom-shelf",
+   "applies_to": {
+    "box": [
+     840,
+     1227,
+     870,
+     1267
+    ]
+   },
+   "text": "The shelf in the west of this cave is raised ground nobody can get onto: a closed outline with bare paper inside and no floor (F-05). ledge-tba459 runs along its lower step, 1.1 yalm or more, from wall to wall. The higher step inside it is left out. The game map draws no shelf.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-bank-mouths",
+   "applies_to": {
+    "box": [
+     912,
+     1074,
+     1198,
+     1085
+    ]
+   },
+   "text": "ledge-41 (928, 1076) and ledge-42 (1184, 1076) close two mouths on the south bank of the canal on purpose: a rock face 1.9 yalm high with an unseen wall stops people both ways. No red arrow there. The game map draws both mouths open. The mouths at the three bridges stay open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -378,6 +473,38 @@
    },
    "outputs": {
     "drawing.svg": "14518f9e07f46451b108d7234368a43ecaefff93"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "795f072d884e8582a9e23501137ea9f0a82c5a99",
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   },
+   "outputs": {
+    "drawing.svg": "358ef526a2bef12f1bb51262123ec8716d37c4f5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "795f072d884e8582a9e23501137ea9f0a82c5a99",
+    "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+    "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+    "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+    "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+    "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+   },
+   "outputs": {
+    "drawing.svg": "c69548c35b8b820f909ef01567039b785903641d"
    }
   }
  ]

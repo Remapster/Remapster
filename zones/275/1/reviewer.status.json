@@ -142,6 +142,102 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #938",
+   "new_remarks": [
+    "cartographer:root-outline",
+    "decorator:old-root-shape-out",
+    "reviewer:root-outline"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "10e457685eb32442b343c48b0145cad68579b1c0",
+      "drawing.svg": "0a7682c77f24691210a910643aabc191a53e79bf",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "36b4f71ff1f50c83fda3fff215ac3fb3302ff4d8"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "F-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The tone border in the west corridor's bend is ragged"
+      },
+      {
+       "id": "F005",
+       "role": "data",
+       "cell": "J-8/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The floor data runs on behind the visible walls"
+      }
+     ],
+     "remarks": {
+      "cartographer:root-outline": "734c6888edb5",
+      "decorator:old-root-shape-out": "4e3f6e890a51",
+      "reviewer:root-outline": "750b6c542526"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:root-outline",
+     "decorator:old-root-shape-out",
+     "reviewer:root-outline"
+    ],
+    "remarks": {
+     "cartographer:root-outline": "734c6888edb5",
+     "decorator:old-root-shape-out": "4e3f6e890a51",
+     "reviewer:root-outline": "750b6c542526"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9eaa04eed473bff88eb40d32e3f362f22953f189",
+      "frame.json": "d33c8fa928d21b2619cae51a07366f93ba5c2f00",
+      "walkable.geojson": "c112cfa9b376864d200dd2d2525ae6c63a5775a5"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "2fcaaa077d7521f463029a0ea10e4b8ba2250ef6",
+      "edges.geojson": "6b429bb516b7370b4d6643e59e980a54cbcd64e6",
+      "features.geojson": "9eaa04eed473bff88eb40d32e3f362f22953f189",
+      "frame.json": "d33c8fa928d21b2619cae51a07366f93ba5c2f00",
+      "trim.json": "87e5c49679bbd951290fa86beef0eb8dc0793d4f",
+      "walkable.geojson": "c112cfa9b376864d200dd2d2525ae6c63a5775a5"
+     },
+     "decorator": {
+      "decorator.feedback.json": "967c8cfb7e95941f09ffee497f57d43e99951959",
+      "drawing.svg": "0a7682c77f24691210a910643aabc191a53e79bf",
+      "edges.geojson": "6b429bb516b7370b4d6643e59e980a54cbcd64e6",
+      "features.geojson": "9eaa04eed473bff88eb40d32e3f362f22953f189",
+      "frame.json": "d33c8fa928d21b2619cae51a07366f93ba5c2f00",
+      "trim.json": "87e5c49679bbd951290fa86beef0eb8dc0793d4f",
+      "walkable.geojson": "c112cfa9b376864d200dd2d2525ae6c63a5775a5"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -174,6 +270,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #938; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

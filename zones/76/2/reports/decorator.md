@@ -1,12 +1,12 @@
-# Silver Sea Remnants, map 76/2, decorator, r1
+# Silver Sea Remnants, map 76/2, decorator, r0
 
-- **F001**, fixed: the five platforms are now a square with a disc, as on the other maps of the zone. Nothing else changed in this round.
-
-- **Stairs**: five flights, five treads each, where the height map climbs 4 yalms and the texture shows lines across: centre north, west, east, south-west, south-east.
-- **Teleporter platforms**: a square of 20 px with a disc of radius 6 in five rooms. The game map does not draw these.
-- **Water, landmarks, labels, exits**: none. The game map shows and names none, and the brief lists no exits.
+- **platform-stencil**, done: the five teleporter platforms are now the stencil `teleporter-aht-urhgan`, upright, 20 by 20 px, with their middles at the five places the remark gives. The ten old shapes are out. The new ids are `teleporter-<room>`.
+- **Stairs**: unchanged, five flights of five treads.
+- **Water, landmarks, labels, exits**: none. The game map shows and names none, and the brief lists no exit to another zone.
+- **Round south ends**: still no arrow. The data now has an unseen wall along the edge that stops people both ways, so nobody jumps down there.
 
 Unsure of:
 
-- Whether people can jump from the halls down into the round south ends. No arrow is drawn there.
+- The size. At 20 px the stencil's painted edge is about 19 px across, and its disc about 10.5 px; in the texture the platform is about 20 px and the disc 12. At 22 px the disc would be nearer, but the remark says about 20.
+- The round south ends count as out of reach now, but their walls are drawn at full strength. That is the cartographer's to decide; it is in the handoff.
 - The low plinths with columns in the large halls are left out, as on the game map.

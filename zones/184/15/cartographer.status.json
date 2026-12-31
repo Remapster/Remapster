@@ -71,27 +71,45 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "f77779680aa878bbbf5d84ad67d025d6734771e9",
+    "edges.geojson": "ed54fa03d244b07d1fde5320984acc752e2cbb74",
+    "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+    "frame.json": "24ef241da656f0690d15b1f7daeb2bbb287d478e",
+    "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+    "walkable.geojson": "1ff79f68b3045509c355ea9e3a10f9e97bcac857"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "west-door-exit",
    "applies_to": {
     "box": [
-     968,
-     968,
-     1084,
-     1080
+     960,
+     960,
+     1232,
+     1090
     ]
    },
-   "id": "stairs-top",
-   "text": "The top turn of the spiral stairs (floor-2, -7.75 to -4) lies over the way in from the corridor. A ledge closes its end at y 1024, x 1043 to 1080: the floor below is about 15 yalms lower. The stairs look like the way up to 184/1, but the brief lists no passage there and no floor joins the last step in the data. Below, people come in from the corridor at y 1024 to 1037 and climb clockwise from the south-east. The dashed line is the wall below the top turn.",
+   "text": "The door across the west corridor at x 1216 is an exit to Upper Delkfutt's Tower, as the remark west-door-exit asks: two short walls with an opening from y 1015 to 1033, and behind it only the start of the way (floor-5, context, to x 1174), which fades out. The rest of the corridor and the spiral stairs at H-8 are left out on purpose, though the data has floor there and the game map draws them pale. No steps, dashes or door symbol belong there. The brief's exit table and exits.json do not list this exit, so its label and arrow do not come by themselves.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -172,23 +190,23 @@
   },
   {
    "id": "stairs-seen",
-   "text": "Floor that climbs, left plain here. Steps show in the bends F-9, H-9 and J-10, in the way from K-6 to K-7, in the short flight at I-8 on the way in to the spiral stairs (x 1088 to 1130, y 1009 to 1039), and round the spiral stairs at H-8. The steps behind the gate _543 are left out with their floor.",
+   "text": "Floor that climbs, left plain here. Steps show in the bends F-9, H-9 and J-10, and in the way from K-6 to K-7. The steps behind the gate _543 and those behind the west door (I-8, H-8) are left out with their floor.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "id": "plain-walls",
-   "text": "The walls bulge by about 1 yalm every few steps, small pillars stand along the halls, and the short flight at I-8 is up to 3 yalms wider than the corridor on each side. All of that is ruled straight or round on purpose. The reports of low drops along the bends are the foot of the leaning wall.",
+   "text": "The walls bulge by about 1 yalm every few steps, and small pillars stand along the halls. All of that is ruled straight or round on purpose. The reports of low drops along the bends are the foot of the leaning wall.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -251,6 +269,22 @@
    },
    "outputs": {
     "drawing.svg": "184fb6838f614998eef75b5398f8ca8b8802bceb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "f77779680aa878bbbf5d84ad67d025d6734771e9",
+    "edges.geojson": "ed54fa03d244b07d1fde5320984acc752e2cbb74",
+    "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+    "frame.json": "24ef241da656f0690d15b1f7daeb2bbb287d478e",
+    "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+    "walkable.geojson": "1ff79f68b3045509c355ea9e3a10f9e97bcac857"
+   },
+   "outputs": {
+    "drawing.svg": "b8650b3fe17540f48b8ee9c1ecd4c2aef23cb86e"
    }
   }
  ]

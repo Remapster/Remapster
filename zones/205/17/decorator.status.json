@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,36 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "43ff8866975882ef38a8a5aca9fbe4b49beae80d",
+    "edges.geojson": "ed4856dc86a6a86b16dbd26417dd9e23909d06d0",
+    "features.geojson": "4554b5bebd6cfbd7f62da37ff476c26de0fb21fd",
+    "frame.json": "c1d4bee9b07d53d1231325b4ffa2d8d9557deb43",
+    "trim.json": "4f5ad2f9660d3fb243d7b80e6cb6dfcf28cdedf8",
+    "walkable.geojson": "53a1ba2c6bd0ead586bd592a033a76d12912d0c6"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "26a87e050ec95cb3b43eeb0d918444e6ef1c8731",
+    "edges.geojson": "ed4856dc86a6a86b16dbd26417dd9e23909d06d0",
+    "features.geojson": "4554b5bebd6cfbd7f62da37ff476c26de0fb21fd",
+    "frame.json": "c1d4bee9b07d53d1231325b4ffa2d8d9557deb43",
+    "trim.json": "4f5ad2f9660d3fb243d7b80e6cb6dfcf28cdedf8",
+    "walkable.geojson": "53a1ba2c6bd0ead586bd592a033a76d12912d0c6"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "decor-empty",
-   "text": "decor.svg holds no shapes on purpose. The game map shows no water, building or landmark besides the three pits, which compose fills. The climbs at the north-west bend and in the east tunnel are bare rock slopes without treads, so they are ramps (F-08). Lava shows only as thin cracks in the rock everywhere, and the game map draws none.",
    "applies_to": {
     "box": [
      354,
@@ -34,34 +58,16 @@
      1384
     ]
    },
+   "id": "decor-empty",
+   "text": "decor.svg holds no shapes on purpose. The game map shows no water, building or landmark besides its three pits; compose fills those and the fourth, in the west of the hall. A pit gets no arrow (E-09). The climbs at the north-west bend and in the east tunnel are bare rock slopes without treads, so they are ramps (F-08). Lava shows only as thin cracks in the rock everywhere, and the game map draws none.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "hollow-no-arrow",
-   "text": "The two ledges at the hollow in the west of the hall have no red arrow. By the brief the ground slopes down between them at about (806,1124), so the drop is not the only way in or out; an arrow of 112 px would also cover the hollow, which is about 50 px wide.",
-   "applies_to": {
-    "box": [
-     762,
-     1100,
-     816,
-     1158
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "exit-label-place",
-   "text": "Yuhtunga Jungle stands on two lines as on the game map, but about 70 px higher and centred under the arrow: at the printed place the grid line y 1088 runs between its two lines.",
    "applies_to": {
     "box": [
      298,
@@ -70,12 +76,32 @@
      1061
     ]
    },
+   "id": "exit-label-place",
+   "text": "Yuhtunga Jungle stands on two lines as on the game map, but about 70 px higher and centred under the arrow: at the printed place the grid line y 1088 runs between its two lines.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "shelf-no-arrow",
+   "applies_to": {
+    "box": [
+     1220,
+     1140,
+     1346,
+     1306
+    ]
+   },
+   "text": "The four ledges of the rock shelves (ledge-3 to ledge-6) have no red arrow. stops.geojson has one-way drops of 1.7 to 2 yalm at the south-east shelf (ledge-6), but the height map has a slope beside its open end: from (1249,1286) to (1285,1290) the ground climbs from -41 to -37.9 with no step over 1 yalm. By E-09 a ledge with a ramp back up beside it has none. No drop is listed at the other three.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [

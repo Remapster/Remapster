@@ -43,25 +43,66 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the feedback of 2026-12-27 from the tries in the game is carried out by hand, at the request of Akaden"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f490d284bdc0127beb1b9cb2a631f04be45fa68c",
+    "drawing.svg": "b37e8caf29c6621f87628c84bd00d54d8c649036",
+    "edges.geojson": "408a157aae12396ca12b579b2b83a1ba851cc6e4",
+    "features.geojson": "0b819bb9d3179aa6d9386d2d470e94736357ee21",
+    "frame.json": "90d2e278a9d796056db50f990d6e6646f283d9ca",
+    "trim.json": "d7de90bbfc9faf9c349f361f9584b9bd13ffa000",
+    "walkable.geojson": "8a1570f1f95e16d8e196388e0b79038244dbd3f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "drop-arrow-anchor",
-   "text": "The anchor of the red arrow is 16 px east of the ledge on purpose. The low court is only about 55 px wide there, and the head reaches 60 px past the anchor. The shaft crosses the ledge.",
+   "id": "no-arrow-at-hall-ledge",
    "applies_to": {
-    "feature": "drop-court"
+    "box": [
+     900,
+     958,
+     968,
+     1090
+    ]
    },
+   "text": "The ledge in the hall has no red arrow on purpose (no-drop-low-hall): an unseen wall stops people there, in the game and in stops.geojson. The cartographer's hall-ledge note still says an arrow may fit; that no longer holds. The ledge line stays, without a gap.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-size",
+   "applies_to": {
+    "box": [
+     941,
+     1010,
+     996,
+     1080
+    ]
+   },
+   "text": "The two teleporter platforms are the stencil teleporter-aht-urhgan at 20 px, smaller than its own 24 px, on purpose (platform-stencil). The pale blue disc is the stencil's own, no water.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "exit-arrow-place",
-   "text": "The game map prints the exit's arrow above the corridor, at about y 921. Here it starts at the end of the way past the exit (E-05), and is short to keep clear of the hall. It lies on the grid line at y 960, because the exit does.",
    "applies_to": {
     "box": [
      1020,
@@ -70,6 +111,8 @@
      976
     ]
    },
+   "id": "exit-arrow-place",
+   "text": "The game map prints the exit's arrow above the corridor, at about y 921. Here it starts at the end of the way past the exit (E-05), and is short to keep clear of the hall. It lies on the grid line at y 960, because the exit does.",
    "for": [
     "reviewer"
    ],
@@ -128,6 +171,24 @@
    },
    "outputs": {
     "decor.svg": "273fe02333835e263ce156015390f16833de8601",
+    "labels.json": "9f5bdfda7da146bd6421482264867fe2e70c5e46"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f490d284bdc0127beb1b9cb2a631f04be45fa68c",
+    "drawing.svg": "b37e8caf29c6621f87628c84bd00d54d8c649036",
+    "edges.geojson": "408a157aae12396ca12b579b2b83a1ba851cc6e4",
+    "features.geojson": "0b819bb9d3179aa6d9386d2d470e94736357ee21",
+    "frame.json": "90d2e278a9d796056db50f990d6e6646f283d9ca",
+    "trim.json": "d7de90bbfc9faf9c349f361f9584b9bd13ffa000",
+    "walkable.geojson": "8a1570f1f95e16d8e196388e0b79038244dbd3f8"
+   },
+   "outputs": {
+    "decor.svg": "f4aabcbc427f26ad0b2cc65f3f4f5f314d7cf0c9",
     "labels.json": "9f5bdfda7da146bd6421482264867fe2e70c5e46"
    }
   }

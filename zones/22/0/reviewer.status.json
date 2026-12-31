@@ -69,6 +69,149 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #885",
+   "new_remarks": [
+    "cartographer:close-ruin-wall-gap",
+    "cartographer:close-shut-ruin-door",
+    "cartographer:spire-ground-plain-floor",
+    "decorator:no-rock-symbols",
+    "decorator:spire-tower-from-front",
+    "decorator:spire-no-exit-arrow",
+    "decorator:grid-signs-at-edges"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "dd2801adfe50b45c23d616f1f537f8ee5482b4e4",
+      "drawing.svg": "b88b24841e0a54d662178a0581ebd97e3d96f6c3",
+      "labels.json": "2af51fd2af6331e8fe92969ff869fb486255f5c1",
+      "map.svg": "c008ef4765831ff4ae700d6382f5813b644e0dee"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "H-9/b3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "the way out to Pso'Xja has no name"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "K-9/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "the rock wall-28 looks like a square box"
+      }
+     ],
+     "remarks": {
+      "cartographer:close-ruin-wall-gap": "018030c61345",
+      "cartographer:close-shut-ruin-door": "f98c71a0f130",
+      "cartographer:spire-ground-plain-floor": "8dee94ca1b79",
+      "decorator:grid-signs-at-edges": "0ca8f09fe5df",
+      "decorator:no-rock-symbols": "d2c5b2d6a9ae",
+      "decorator:spire-no-exit-arrow": "f7ff670db240",
+      "decorator:spire-tower-from-front": "4a36b30621b6"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "dd2801adfe50b45c23d616f1f537f8ee5482b4e4",
+      "drawing.svg": "ab153e84cbadbdb30d775eaa21f12caf33b1932c",
+      "labels.json": "9a4d56ae9c33c2305d59a259cbc8d6928ebedeae",
+      "map.svg": "2cc15ae3b41c88293279453d33e6beb923102a42"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:close-ruin-wall-gap": "018030c61345",
+      "cartographer:close-shut-ruin-door": "f98c71a0f130",
+      "cartographer:spire-ground-plain-floor": "8dee94ca1b79",
+      "decorator:grid-signs-at-edges": "0ca8f09fe5df",
+      "decorator:no-rock-symbols": "d2c5b2d6a9ae",
+      "decorator:spire-no-exit-arrow": "f7ff670db240",
+      "decorator:spire-tower-from-front": "4a36b30621b6"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:close-ruin-wall-gap",
+     "cartographer:close-shut-ruin-door",
+     "cartographer:spire-ground-plain-floor",
+     "decorator:no-rock-symbols",
+     "decorator:spire-tower-from-front",
+     "decorator:spire-no-exit-arrow",
+     "decorator:grid-signs-at-edges"
+    ],
+    "remarks": {
+     "cartographer:close-ruin-wall-gap": "018030c61345",
+     "cartographer:close-shut-ruin-door": "f98c71a0f130",
+     "cartographer:spire-ground-plain-floor": "8dee94ca1b79",
+     "decorator:no-rock-symbols": "d2c5b2d6a9ae",
+     "decorator:spire-tower-from-front": "4a36b30621b6",
+     "decorator:spire-no-exit-arrow": "f7ff670db240",
+     "decorator:grid-signs-at-edges": "0ca8f09fe5df"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+      "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+      "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "63a3c9d33e7e60a5b2a94c839b569cb1b147d9f1",
+      "edges.geojson": "e6ee4e03a24ed3f3a6be0c88be4ac491513c16a9",
+      "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+      "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+      "trim.json": "0a8522b14e97e51a1bb8002d92f94c0183a32dd3",
+      "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+     },
+     "decorator": {
+      "decorator.feedback.json": "9d1fbf40a4cf88d732ee599c6c98a8d865de3a16",
+      "drawing.svg": "ab153e84cbadbdb30d775eaa21f12caf33b1932c",
+      "edges.geojson": "e6ee4e03a24ed3f3a6be0c88be4ac491513c16a9",
+      "features.geojson": "047de9a2aa36b140d10e092c0dc2e334fb457645",
+      "frame.json": "0cc024b2ba281e3de23b1e8d57c6edbae23b415f",
+      "trim.json": "0a8522b14e97e51a1bb8002d92f94c0183a32dd3",
+      "walkable.geojson": "4c39fabbef552377d89400507b42d45bef67fab7"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -86,6 +229,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #885; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

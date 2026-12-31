@@ -1,21 +1,21 @@
-# Decorator, map 158/5, round r1
+# Decorator, map 158/5, round r0 (regeneration ticket)
 
-## Findings
-- **F003, refused**: the ramp has real steps. A low view up the flight shows the risers, and the floor heights stay level on each tread and jump 0.2 to 0.3 yalm about every 6 degrees. The stair lines stay, and are fitted to the new round walls.
+No findings and no feedback for the decorator. The floorplan changed by the remark close-the-ring: the passage in the east is gone and the outer wall is closed.
 
-The new floorplan touches nothing else of the decor. The tower outline is unchanged.
+## Changed
+- **Stairs** (`stairs-spiral`): the four step lines in the east stopped 1 to 2 px short, fitted to the old gap. They now run to the closed wall like the other 36.
+- The empty group `foot-passage` is out of `decor.svg`, and its entry out of the handoff.
 
-## Drawn
-- **Stairs** on the whole spiral ramp: 40 fanned treads (`stairs-spiral`). The height map shows flat steps of about 0.27 yalm, some 60 a turn, so it is stairs and not a smooth ramp.
-- **Tower outline** (`tower-outline`): the large scalloped line of the game map, faint, at half opacity. Only the game map has it.
+## Kept
+- **Stairs** on the whole spiral: 40 fanned lines. The steps are real (F003, withdrawn by the reviewer).
+- **Tower outline** (`tower-outline`): the large scalloped line of the game map, faint. Only the game map has it.
 
 ## Left out
 - Water: there is none.
-- Labels: the game map prints only the title, and the data gives no exit label.
+- Labels: the game map prints only its title, and the data gives no exit label.
 - The label "Elevator": the floor with the possible lift is not drawn, and no file names a lift.
+- Dashes for stairs that go on (E-03): the ring shows all turns at once between two closed walls, so there is no last step to start from.
 
 ## Unsure of
-- Where the east passage at the foot leads. It has no name or arrow until somebody knows.
 - Whether the editors want the scalloped outline, as nobody can reach anything there. It is one element and easy to take out.
-- Whether the ramp of 158/6 has steps as well. The views from here did not show it clearly. If it has, that map lacks its stair lines.
-- Two stair lines end free at the mouth of the east passage. They are right for the turns above, while the foot is flat there.
+- Whether the ramp of 158/6 has steps as well. If it has, that map may lack its step lines. Not checked in this round.

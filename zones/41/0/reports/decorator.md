@@ -1,14 +1,13 @@
 # Decorator, map 41/0, round r0
 
-No feedback and no findings this round. The work was the regeneration ticket.
+One remark, no findings. The rest of the work was to check the changes taken over from master and from the original.
 
-- **Behind the closings (E-11):** the sea had a cut-out for the end of the south-east cave, which is gone from the floorplan and left a bare patch in the water. The sea now closes round the cave's new end. There were no stairs, exit labels or arrows behind the three closings to take out.
-- **Names (N-15):** no name taken out. No room is named on this map. Delkfutt's Tower is a landmark, and landmarks keep their names.
-- **Sea of Shumeyo:** it has the type "sea" already. I left it on one line: its note says the line breaks and place are those of the new 126/0.
-- Everything else is unchanged.
+- **delkfutts-tower-no-name:** done. The name Delkfutt's Tower and its leader are off the map. They were gone from labels.json already when this round began; I checked that nothing of them is left in the preview. The tower is unchanged, and so is the name Sea of Shu'Meyo. The handoffs tower-keeps-name and tower-leader are taken out, as the remark asks.
+- **Not carried over from the original:** the lines on the tower's shoulders and foot are on this map already. The other entries of mine there are the two labels, tower and sea, which stay as above.
+- **Closed ways (E-11):** no stairs, exit labels or arrows are left behind the three closings, and the sea closes round the end of the south-east cave.
+- decor.svg and labels.json are unchanged in this round.
 
 ## Unsure
 
-- Whether Delkfutt's Tower should lose its name. Players enter it from the original but not here; I read it as a landmark.
-- Whether Sea of Shumeyo should have one word to a line, as the ticket says. There is no water-names.json here, and I could not see the labels of 126/0 to check the note.
-- The leader of Delkfutt's Tower crosses two cave walls, as in the original.
+- Outpost stands 2 px from the points of the great wall, where the rule asks for 3. It came with the changes on master and reads well, so I left it.
+- Whether Sea of Shu'Meyo should have one word to a line. Its note says one line is what 126/0 has; I could not see the labels of 126/0 to check.

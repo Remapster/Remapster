@@ -1,22 +1,19 @@
 # Report: Rala Waterways [U], map 259/2, round r0
 
-First drawing. There were no remarks and no findings.
+A run for a regeneration ticket: one remark, no open findings. The rest of the drawing is as the last run left it.
 
-## Drawn
-- All walkways, chambers and the large hall as one laid floor on level 0. Every line is a built wall.
-- Two sets of lines: the edges of the walkways, and the canal walls round them. The canal between them is left as paper for the decorator's water.
-- The way through at the three doors where the picture lacks planks (_77r, _p72, _p73).
-- A short fading way past each of the six passages and up the west stairway, all with dashed sides, as a gate or a vault lies over each.
+## Remarks
+- **west-stairs-shut** (D-6): done. The west corridor is closed at the foot of the stairs, at x 576 from y 759 to y 777. Its two walls and the end are one built wall line (`wall-tcb257`; `wall-tc9b82` is now part of it). `floor-8`, the fading piece to x 544, is gone. The handoff `west-end-closed` takes the place of `west-stairs`.
 
 ## Moved or left out on purpose
-- Walkway edges are straightened to the walkable floor, 18 px wide throughout. Traced lines were 1 to 2 px off in places.
-- Left out: gate slots 4 px deep beside the doors, wall brackets, pillar feet, crates, barrels and loose planks. The drops that the check still lists are such things.
+- Walkway edges are straightened to the walkable floor, 18 px wide in the corridors.
+- Left out: gate slots 4 px deep beside the doors, wall brackets, pillar feet, crates, barrels and loose planks.
 - Nothing on level 1: the one piece there is a leaning plank.
 
 ## Different from the game map
+- The small box at the west end is left out, as nobody can go up the stairs there.
 - The north way runs on to y 640 and has a canal basin. The game map stops it at about y 700.
 - The south basin is a canal with a walkway. The game map shows it as plain floor.
 
 ## Unsure
-- The canal ends at a wall line at the five round gates, as on the game map. If the neighbouring maps draw the canal open there, the two should be made alike. `svgq.py doors` still reports these gates.
-- The west stairway fades out. The game map closes it with a small box, but the stairs are open at the top and the data has nothing beyond.
+- The canal ends at a wall line at the five round gates, as on the game map. If the neighbouring maps draw the canal open there, the two should be made alike.

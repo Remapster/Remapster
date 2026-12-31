@@ -2,20 +2,23 @@
 
 The run is for the changes on master: three new remarks, and what came in from the original (104/0). No open findings.
 
-## Remarks
-- **palisades-to-the-rock**: done. `wall-61` (J-8), `wall-66` (G-6) and `wall-62` (I-6) run on through the given points to the rock, and `wall-62` to the lake's shore. The south end of `wall-61` now ends on the rock line too; it was 3 px short.
-- **southeast-bank-ledge**: the line had already come in from the original as `ledge-300`, with exactly the given points and the class of `ledge-1`. It meets the rock and the river's west shore, so I left it as it is.
-- **river-gaps-closed**: done at all four places, banks and floor hole. `wall-11` now holds the old `wall-11`, `wall-13` and `wall-10`; `wall-9` holds the old `wall-9`, `wall-8` and `wall-7`. All other crossings stay open.
+## New remarks
+- **no-ledges-on-filled-road**: done. `ledge-314` and `ledge-315` are removed; `ledge-312` and `ledge-313` stay.
+- **rock-spike-steps**: done. `ledge-326` (west) and `ledge-327` (east) run through the given points. They lie on the steps of the height map to about 1 px. The handoff asks the decorator to move `tree-43` and `tree-44` clear, or to leave them out.
+- **raised-grounds-bare**: done. The floor is taken out of all four grounds in this map's own `floor-1`, and its edge runs exactly on the ledges. The four gaps were already closed in the drawing as I got it, so no line had to be added there.
+
+## Earlier remarks
+- **palisades-to-the-rock**, **southeast-bank-ledge** and **river-gaps-closed** are still drawn as asked; nothing to do.
 
 ## From the original
-- Kept: the new ledges (`ledge-301` to `ledge-325`). On an overview of the whole map, the height map and the barriers show the same drops here.
-- Removed: `wall-300`, `wall-301` and `wall-302`. They stood in the land behind the palisades at K-7 and J-9, which this map leaves out (E-11). The rest of `wall-301` doubled `wall-36` and `wall-37`, and shut the exit to Vunkerl Inlet [S] at L-6.
-- The brief's list "Not carried over": nothing brought over. `floor-1` at K-7 and `floor-2` lie in land that is left out, `floor-10` belonged to a cave exit that is gone here, and `wall-36` already has the line at K-6.
+- What it changed is kept, except the two ledges that the first remark takes out.
 
 ## Checks
-- The check of ways calls Batallia Downs [S] and the northern Vunkerl Inlet [S] unreachable, as the remark expects. The other four exits are reachable.
-- The check of drops still lists drops beside walked floor with no line. I did not go through them: this round draws only what the remarks and the original's change ask for.
+- The check of ways calls Batallia Downs [S] and the northern Vunkerl Inlet [S] unreachable, as palisades-to-the-rock expects. The other four exits are reachable. The four raised grounds no longer show as islands.
+- The check of loose ends names the three open ends of the new ledges, which the remark asks for.
+- The check of drops still lists drops beside walked floor with no line. I did not go through that list: this round draws only what the remarks ask for.
 
 ## Unsure
-- `wall-66` at G-6 has a platform like the one at `wall-61`, with its ramp on the south-west side. So people probably get over it, from south-west to north-east only. The remark does not say so; the handoff asks the editor.
-- Spore Hollow: the game map prints the name between the valley at L-6, which is open, and the land at K-7, which is left out. The data does not say which of the two it names.
+- East of the tip of the rock spike, about 1288,1292 to 1286,1304, the height map shows one more short step of over 1 yalm, within 8 px of the rock. The remark does not name it, so it has no line.
+- `wall-66` at G-6: people probably get over its platform from south-west to north-east only. The handoff still asks the editor.
+- Spore Hollow: the data does not say whether the name belongs to the open valley at L-6 or to the land at K-7 that is left out.

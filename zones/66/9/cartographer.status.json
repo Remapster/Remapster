@@ -19,12 +19,33 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "b7cc4dd923f91a1baa9dfd829e5b8bd13b7c0758",
+    "edges.geojson": "3bdbadbf0a41e2eb1e4763a6c904dcfc0ef2c1c9",
+    "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+    "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+    "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b",
+    "walkable.geojson": "5b41dc4c87f7dd18c82626093fb44252ca28c530"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "corner-planks",
-   "text": "Short wooden planks join the terraces at every corner of both yards, two at each of 13 corners. They are plain floor on floor-L1. Each lies about 2 yalms from the cliff; that strip is too narrow to show, so the plank is drawn up to the outer wall and has an edge line on its open side only. The floor in the corner between them lies 3 to 4 yalms lower.",
    "applies_to": {
     "box": [
      844,
@@ -33,6 +54,8 @@
      1266
     ]
    },
+   "id": "corner-planks",
+   "text": "Short wooden planks join the terraces at every corner of both yards, two at each of 13 corners. They are plain floor on floor-L1. Each lies about 2 yalms from the cliff; that strip is too narrow to show, so the plank is drawn up to the outer wall and has an edge line on its open side only. The floor in the corner between them lies 3 to 4 yalms lower.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,9 +65,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "mound",
-   "meant": true,
-   "text": "The mound in the north yard stands on a terrace of its own at about 5 yalms, 8 yalms over the yard, with a lower shelf on its west side. As drawn people can only drop off it. The game map does not draw it. The closed line in the middle is its rock and no pit.",
    "applies_to": {
     "box": [
      1093,
@@ -53,6 +73,9 @@
      952
     ]
    },
+   "id": "mound",
+   "meant": true,
+   "text": "The mound in the north yard stands on a terrace of its own at about 5 yalms, 8 yalms over the yard, with a lower shelf on its west side. As drawn people can only drop off it. The game map does not draw it. The closed line in the middle is its rock and no pit.",
    "for": [
     "decorator",
     "reviewer"
@@ -62,8 +85,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "tree-trunks",
-   "text": "The six small closed outlines stand for the trunks of very large trees, each about 4 to 5 yalms across, at 918,895; 1153,897; 1139,963; 1023,974; 1086,1020 and 955,1217. They really grow in the yards. They are no pits. The game map does not draw them.",
    "applies_to": {
     "box": [
      911,
@@ -72,6 +93,8 @@
      1224
     ]
    },
+   "id": "tree-trunks",
+   "text": "The six small closed outlines stand for the trunks of very large trees, each about 4 to 5 yalms across, at 918,895; 1153,897; 1139,963; 1023,974; 1086,1020 and 955,1217. They really grow in the yards. They are no pits. The game map does not draw them.",
    "for": [
     "decorator",
     "reviewer"
@@ -81,8 +104,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "yard-ramps",
-   "text": "The ledge of the terrace is open where a ramp of earth leads down to the yard: at 936,871 and 1128,871 in the north, 1049,1048 in the south, and 1000,1192 in the south yard. They are slopes, not stairs, and stay plain floor.",
    "applies_to": {
     "box": [
      915,
@@ -91,6 +112,8 @@
      1204
     ]
    },
+   "id": "yard-ramps",
+   "text": "The ledge of the terrace is open where a ramp of earth leads down to the yard: at 936,871 and 1128,871 in the north, 1049,1048 in the south, and 1000,1192 in the south yard. They are slopes, not stairs, and stay plain floor.",
    "for": [
     "decorator",
     "reviewer"
@@ -100,8 +123,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "north-pool",
-   "text": "The room at the north end holds a sunken pool against its east wall, 2 to 3 yalms under the floor. The floor stops at its shore; the shore line is drawn here as a ledge, since it is a drop, so it needs no second edge. The space east of it is for the water.",
    "applies_to": {
     "box": [
      1115,
@@ -110,6 +131,8 @@
      687
     ]
    },
+   "id": "north-pool",
+   "text": "The room at the north end holds a sunken pool against its east wall, 2 to 3 yalms under the floor. The floor stops at its shore; the shore line is drawn here as a ledge, since it is a drop, so it needs no second edge. The space east of it is for the water.",
    "for": [
     "decorator",
     "reviewer"
@@ -119,8 +142,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "low-banks",
-   "text": "Low banks run out from the terraces of the north yard. Where they drop 1.5 yalms or more they have a line; five short bits of 1.1 to 1.2 yalms, 3 yalms long and going over into plain slopes, have none: near 922,909; 1075,922; 997,947; 987,973 and 1101,997.",
    "applies_to": {
     "box": [
      912,
@@ -129,6 +150,8 @@
      1006
     ]
    },
+   "id": "low-banks",
+   "text": "Low banks run out from the terraces of the north yard. Where they drop 1.5 yalms or more they have a line; five short bits of 1.1 to 1.2 yalms, 3 yalms long and going over into plain slopes, have none: near 922,909; 1075,922; 997,947; 987,973 and 1101,997.",
    "for": [
     "reviewer"
    ],
@@ -137,22 +160,41 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cave-steps",
-   "text": "The drops of 1.3 yalms that the report finds in the cave rooms are creases in a rising floor people walk up, and those at the west room are its furniture. No line is drawn.",
    "applies_to": {
     "box": [
      715,
-     788,
-     1120,
-     1132
+     650,
+     1126,
+     1006
     ]
    },
+   "id": "cave-steps",
+   "text": "The low platforms at the walls of four cave rooms, near 1112,662; 1114,804; 870,988 and 730,922, rise 1.6 to 2 yalms, mostly in two steps of about 0.8 yalm that people walk up. No line is drawn. The tall drops reported at 727,922 are furniture.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "winding-way-ledges",
+   "applies_to": {
+    "box": [
+     980,
+     1096,
+     1070,
+     1142
+    ]
+   },
+   "text": "Remark winding-way-ledges-h9: two short ledges, ledge-172 and ledge-173, in the bends of the cave way. The ground falls about 2 to 4 yalms there, to the north at the first and to the south at the second. Each starts at the wall and ends free on purpose, where the drop goes over into the slope people walk; the way round it is open. People can walk back up by that slope, so no red arrow seems needed (E-09).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -169,6 +211,38 @@
    },
    "outputs": {
     "drawing.svg": "f46ea838f5a6224007536f7c1501328b7841250a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "b7cc4dd923f91a1baa9dfd829e5b8bd13b7c0758",
+    "edges.geojson": "3bdbadbf0a41e2eb1e4763a6c904dcfc0ef2c1c9",
+    "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+    "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+    "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b",
+    "walkable.geojson": "5b41dc4c87f7dd18c82626093fb44252ca28c530"
+   },
+   "outputs": {
+    "drawing.svg": "7bfb363e3bcae8ecd87c603de91b428c8a8edfd0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "b7cc4dd923f91a1baa9dfd829e5b8bd13b7c0758",
+    "edges.geojson": "3bdbadbf0a41e2eb1e4763a6c904dcfc0ef2c1c9",
+    "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+    "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+    "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b",
+    "walkable.geojson": "5b41dc4c87f7dd18c82626093fb44252ca28c530"
+   },
+   "outputs": {
+    "drawing.svg": "e02a08621d4599f4dded8e851748d258b4b1ef85"
    }
   }
  ]

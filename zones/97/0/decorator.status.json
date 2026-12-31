@@ -43,12 +43,34 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "bb4c32169a460c691f4a2817275253ab7d83042f",
+    "drawing.svg": "4730005ddfc8d43bb3bedc888f38c39525a9ab84",
+    "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+    "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+    "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "outpost-name",
-   "text": "The label Outpost and its leader are taken out: the guard house of the original is gone here, a Yagudo tower nobody can enter stands in its place, and the game map of this zone does not print the name.",
    "applies_to": {
     "box": [
      655,
@@ -57,6 +79,8 @@
      692
     ]
    },
+   "id": "outpost-name",
+   "text": "The label Outpost and its leader are taken out: the guard house of the original is gone here, a Yagudo tower nobody can enter stands in its place, and the game map of this zone does not print the name.",
    "for": [
     "reviewer"
    ],
@@ -65,11 +89,11 @@
    "at": "2026-12-28"
   },
   {
-   "id": "yagudo-posts",
-   "text": "The small brown rings are the low Yagudo platforms (15, larger rings) and the round watchtowers (13, smaller rings) that are new here. The game map does not draw them; places and rough sizes are from the texture. The watchtower at F-9 is drawn 3 px north of its true place, to keep it off the ledge.",
    "applies_to": {
     "sub_area": "yagudo-posts"
    },
+   "id": "yagudo-posts",
+   "text": "The small brown rings are the low Yagudo platforms (15, larger rings) and the round watchtowers (13, smaller rings) that are new here. The game map does not draw them; places and rough sizes are from the texture. The watchtower at F-9 is drawn 3 px north of its true place, to keep it off the ledge.",
    "for": [
     "reviewer"
    ],
@@ -88,8 +112,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "west-exits",
-   "text": "The ways at C-7 and C-8 share one name (E-05), but a label holds only one arrow. The entry exit.zone_line:z2p6 has an empty text and carries the arrow of C-7. It is meant.",
    "applies_to": {
     "box": [
      230,
@@ -98,6 +120,8 @@
      1020
     ]
    },
+   "id": "west-exits",
+   "text": "The ways at C-7 and C-8 share one name (E-05), but a label holds only one arrow. The entry exit.zone_line:z2p6 has an empty text and carries the arrow of C-7. It is meant.",
    "for": [
     "reviewer"
    ],
@@ -116,9 +140,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "spine-way",
-   "meant": true,
-   "text": "The way down to the ramp at I-8 runs more than 20 yalm below Drogaroga's Spine. The lines of the bone cross it on the map, and two short dashed lines show its sides (F002).",
    "applies_to": {
     "box": [
      1134,
@@ -127,12 +148,14 @@
      1020
     ]
    },
+   "id": "spine-way",
+   "text": "The way down to the ramp at I-8 runs more than 20 yalm below Drogaroga's Spine. The links of the crystal chain cross it on the map, and nothing marks the way under them: L-06 wants only the links there, and spine-way-ticks-out and F003 took the two dashed lines out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -184,6 +207,42 @@
    },
    "outputs": {
     "decor.svg": "56c899bf0c8bf58c70cf9b33a079bcacdab31155",
+    "labels.json": "8a20d9185ac5be2637db8d5f07f2743c546af6bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "bb4c32169a460c691f4a2817275253ab7d83042f",
+    "drawing.svg": "915f5267fdfe34abff106043a5820222cffcbb1f",
+    "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+    "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+    "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+   },
+   "outputs": {
+    "decor.svg": "3d4839a28d4006b75ada4fd3a3e1b9d951e92e49",
+    "labels.json": "8a20d9185ac5be2637db8d5f07f2743c546af6bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "bb4c32169a460c691f4a2817275253ab7d83042f",
+    "drawing.svg": "4730005ddfc8d43bb3bedc888f38c39525a9ab84",
+    "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+    "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+    "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+   },
+   "outputs": {
+    "decor.svg": "d4be7b7c73ada69d630d2da0dc77f195ac0a3769",
     "labels.json": "8a20d9185ac5be2637db8d5f07f2743c546af6bc"
    }
   }

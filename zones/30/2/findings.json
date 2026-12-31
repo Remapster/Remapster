@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "30/2",
- "next_id": 9,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -222,6 +222,92 @@
     "cartographer:central-land-unreached": "followed"
    },
    "summary": "The central land is drawn as the remark asks: outlines only, all pale, with no floor and no pit fill, and it steps back behind the 16 islands. The islands are dark, closed and filled to their lines. Only the small dark dots where pale lines meet are open, for compose; they show at more joins now, as more lines are pale."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T08:03Z",
+   "reviewed": {
+    "decor.svg": "75fd60a1ba23ac28a699fd31c49fd6040851ebad",
+    "drawing.svg": "1504e86f953a74f4b00e7b44eac5cb1444810095",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "83f3459395d7541753efc2d1e3e76bc5618ec484"
+   },
+   "coverage": {
+    "G-6": "pale wall-13 closed below, both north ends taper where the data stops; no dark dots at the joins",
+    "H-6": "only the tip of wall-13, clean",
+    "G-7": "pale lines join evenly at wall-19, wall-17 and wall-2; free end of wall-7 tapers",
+    "H-7": "wall-9 pale, both north ends taper, as on the game map",
+    "C-7": "north tip of the island, closed, floor up to its line",
+    "D-7": "north rim of the island, clean",
+    "C-8": "west side of the island closed, high tone even",
+    "D-8": "jump line leaves the island at its south corner and reads clearly; the wall fades under its glow as meant",
+    "I-7": "north end of wall-12 tapers where the data ends",
+    "H-8": "top and foot of the cliffs pale, side by side, no floor, clean",
+    "I-8": "wall-7 and wall-4 keep their gap, wall-12 is the end of the terrain, clean",
+    "K-7": "wall-10 closed and pale, clean",
+    "L-7": "wall-14, wall-23 and wall-42 join in one even tone, the dark dots of F005 are gone; north ends taper",
+    "K-8": "pale top and foot run on without a break, clean",
+    "L-8": "joins of wall-5, wall-23, wall-42 even; jump line runs from the central land to the corner of the island at L-9",
+    "E-8": "island closed, jump line clear; the exit to Monarch Linn at (621, 1010) has no name: raised",
+    "F-8": "jump line ends on the pale west tip of the central land, clean",
+    "E-9": "island closed and lighter as it is higher; the jump line to F-9 starts at its south corner, readable",
+    "F-9": "both islands closed, three jump lines end on them, clean",
+    "G-8": "pale cliff pairs run on without a break, clean",
+    "G-9": "wall-18 joins both ends in one even tone, dots gone; wall-43 and wall-11 alike",
+    "H-9": "wall-20 and wall-22 meet their lines evenly; no floor on the central land",
+    "J-8": "wall-12 and the cliff pairs pale and whole, clean",
+    "I-9": "wall-41, wall-21 and wall-22 join evenly, dots gone; the closed valleys are as the handoff two-valleys-closed says",
+    "J-9": "wall-6 two pale lines without fill, as the handoff pillar-k9 says",
+    "D-9": "island closed, two jump lines end inside it, clean",
+    "E-10": "key stands at the end of the jump line on the west corner of the island F-10; it lies over the corner but the outline stays readable",
+    "G-10": "jump line to the central land crosses the pale line there with its glow, clean",
+    "H-10": "island closed and filled to its line; no jump line leads to it, see the report",
+    "K-9": "wall-5, wall-6 and wall-7 pale and whole, clean",
+    "L-9": "west side of the high island closed; its exit to Misareaux Coast has no name, see M-9",
+    "K-10": "wall-16 on wall-15 in one even tone, dots gone; jump line ends inside the island",
+    "L-10": "both islands closed, clean",
+    "M-9": "island closed; the exit to Misareaux Coast at (1613, 1105) has no name: raised; free paper east of it for the name",
+    "M-10": "small island closed, jump line ends at its north-east corner, clean",
+    "F-10": "mound shows bare paper; the thin strip of floor by (716, 1298) stays as in the last reviews, see the report",
+    "G-11": "island closed, jump line ends at its north-west corner, clean",
+    "I-10": "pale edge of the central land, clean",
+    "J-10": "jump line ends inside the small island, wall-15 pale, clean",
+    "I-11": "island closed, jump line leaves at its south-east corner, clean",
+    "J-11": "key on the small island at the jump to K-11, on the side that needs it; fills half of the island but reads well",
+    "K-11": "island closed; key at the end of the jump line lies over its north-east corner, which stays readable",
+    "L-11": "jump line ends inside both islands, outline closed, clean",
+    "M-11": "island closed and filled to its line, clean"
+   },
+   "summary": "The new drawing by compose is sound: islands dark and closed, central land pale without floor, jump lines and keys readable, and the dark dots where pale lines met are gone. What is missing are the two names the ticket asks for: labels.json is empty, so neither Monarch Linn nor Misareaux Coast is on the map."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T08:07Z",
+   "reviewed": {
+    "decor.svg": "75fd60a1ba23ac28a699fd31c49fd6040851ebad",
+    "drawing.svg": "1504e86f953a74f4b00e7b44eac5cb1444810095",
+    "labels.json": "c6f9e0daef4b9194f5b4c1a65dfe4695b7ec3d4b",
+    "map.svg": "cf4de6f46eaea5aa71391b259e622564266e4f9d"
+   },
+   "coverage": {
+    "C-7": "as before, tip of the island closed",
+    "D-7": "as before, clean",
+    "C-8": "as before, clean",
+    "D-8": "Monarch Linn begins here on free paper, clear of the island and both jump lines",
+    "E-8": "Monarch Linn stands close above its island, whole, between the grid lines and clear of wall-37",
+    "D-9": "as before, clean",
+    "E-9": "as before, clean",
+    "F-8": "as before; the name ends well short of the pale tip of wall-2",
+    "F-9": "as before, clean",
+    "L-8": "as before, pale joins even, jump line clear",
+    "L-9": "as before; the island is named from its east side now",
+    "M-9": "Misareaux Coast stands right of its island, level with the exit, clear of wall-28 and the jump line",
+    "L-10": "as before, clean",
+    "M-10": "as before, small island closed, clean"
+   },
+   "summary": "Both names the ticket asks for are on the map: Monarch Linn above its island at E-8 and Misareaux Coast beside its island at M-9, lettered alike and clear of every line. Nothing else changed, and nothing is left for a role to fix."
   }
  ],
  "findings": [
@@ -437,7 +523,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Dark dots where pale lines meet",
@@ -470,6 +556,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "compose has not changed: the dots still show at (1497, 974), (1521, 951) and (1523, 943). As wall-1 to wall-6, wall-17 and wall-18 are pale now, they show at more joins: also in G-7, G-9 (both ends of wall-18), H-9, I-9, K-10 and L-8 (wall-5 on wall-23). Still a blemish for the editors to decide on."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at every join named: (1497, 974), (1521, 951) and (1523, 943) in L-7 and L-8, and those in G-7, G-9, H-9, I-9 and K-10. Pale lines now meet in one even tone, with no dark dot."
     }
    ]
   },
@@ -653,6 +746,94 @@
      "at": "2026-12-29T10:50Z",
      "text": "Answered by the tries in the game client on 2026-12-29. The walkable data is right: the central land has no collision floor and nobody walks there. Home point 1 is on the land of 30/1. F007 is open again for the change.",
      "status": "accepted"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "decorator",
+   "cell": "E-8/b2",
+   "box": [
+    577,
+    964,
+    770,
+    1051
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 4,
+   "raised": 0,
+   "title": "The way to Monarch Linn has no name",
+   "text": "The regeneration ticket asks for a label at the exit to Monarch Linn, px (621, 1010), and the brief lists it there. The point lies on the island inside wall-37, but labels.json is empty and the map shows nothing, so a player sees a dead end. What right looks like: the text exactly as in the table of exits in brief.md, which is its source for the note. No way leads off this closed island, and people get about here by being carried (E-13), so it reads as a teleport to another zone: type door, small and pale, beside the place, with no exit arrow (N-02). If your data shows a door, gate or boat there, it is an exit label instead (E-04); say so in your handoff. The handoff zone-markers-without-exit, which left the names out for want of exits and zone names, no longer holds: the brief now has both. There is free paper above and to the right of the island, between the grid lines at y 960 and 1088; keep 3 px from wall-37, and clear of the jump lines and of the pale tip of the central land from x 777 on.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Monarch Linn stands above its island, type door, one line, no arrow; text from the brief's table of exits. To the right it would have run into the pale tip of the central land (wall-2). It keeps 3.4 px from wall-37. The data has no door, gate or boat there, so it is a teleport's name.",
+     "changed": [
+      "door.monarch-linn"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Monarch Linn stands close above the island, small and pale, whole and between the grid lines at y 960 and 1088. It keeps clear of wall-37 and the jump lines, and it is plain which island it names."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "decorator",
+   "cell": "M-9/a1",
+   "box": [
+    1549,
+    1071,
+    1830,
+    1171
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 4,
+   "raised": 0,
+   "title": "The way to Misareaux Coast has no name",
+   "text": "The regeneration ticket asks for a label at the exit to Misareaux Coast, px (1613, 1105), and the brief lists it there. The point lies in the north-east corner of the island inside wall-28, but labels.json is empty and the map shows nothing. A player cannot see that a way leads out here. What right looks like: the text exactly as in the table of exits in brief.md, which is its source for the note. No way leads off this closed island, and people get about here by being carried (E-13), so it reads as a teleport to another zone: type door, small and pale, beside the place, with no exit arrow (N-02). If your data shows a door, gate or boat there, it is an exit label instead (E-04); say so in your handoff. The handoff zone-markers-without-exit, which left the names out for want of exits and zone names, no longer holds: the brief now has both. There is free paper to the right of the island, from about x 1625, between the grid lines at y 1088 and 1216; keep clear of the jump line that leaves the south-east corner at (1614, 1164). Also in: L-9. Letter both names of this map alike.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Misareaux Coast stands to the right of its island, level with the place, type door, one line, no arrow, lettered like Monarch Linn; text from the brief's table of exits. It keeps 12 px from wall-28 and is clear of the jump line. The data has no door, gate or boat there.",
+     "changed": [
+      "door.misareaux-coast"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Misareaux Coast stands right of the island, level with the exit at (1613, 1105), 12 px from wall-28 and clear of the jump line. It is lettered as Monarch Linn is."
     }
    ]
   }

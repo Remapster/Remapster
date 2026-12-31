@@ -159,6 +159,94 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1006",
+   "new_remarks": [
+    "cartographer:ramp-foot-ledges",
+    "cartographer:bank-upper-step",
+    "decorator:ramp-foot-arrows"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "74d7a36314e802c95c41d775e167c7eaca28e33e",
+      "drawing.svg": "48f75bf9b38d89bcd039028d9418dc4c10b5d03f",
+      "labels.json": "2ac3ffc55c488855f6085f4eb79963e9129713bc",
+      "map.svg": "b4f987067fee8b9a6abe7c97017d35bcb8a2918d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "H-8/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "The height tone of the ramps has blotches and hard edges"
+      }
+     ],
+     "remarks": {
+      "cartographer:bank-upper-step": "74bd190c5bd1",
+      "cartographer:ramp-foot-ledges": "413e5b2c26c8",
+      "decorator:ramp-foot-arrows": "5be8431b614d"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ramp-foot-ledges",
+     "cartographer:bank-upper-step",
+     "decorator:ramp-foot-arrows"
+    ],
+    "remarks": {
+     "cartographer:ramp-foot-ledges": "413e5b2c26c8",
+     "cartographer:bank-upper-step": "74bd190c5bd1",
+     "decorator:ramp-foot-arrows": "5be8431b614d"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8f0df66a9e79b86ee94a4bb3378fc88dcd2fdfbe",
+      "frame.json": "b09b510affcf5243dac2c610d754faf71b636602",
+      "walkable.geojson": "fb4bb58c32556b111c21462f1dd8041a653b60b8"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "9a93c6ad547ca811201e2a7a349d63cda95f896a",
+      "edges.geojson": "6021178040815f972db4f5a6b5bafe3c521c333e",
+      "features.geojson": "8f0df66a9e79b86ee94a4bb3378fc88dcd2fdfbe",
+      "frame.json": "b09b510affcf5243dac2c610d754faf71b636602",
+      "trim.json": "c577c697f39fb3e91137bbb0826db6ed38a60c46",
+      "walkable.geojson": "fb4bb58c32556b111c21462f1dd8041a653b60b8"
+     },
+     "decorator": {
+      "decorator.feedback.json": "7ebff3d3bd78a65a43956d3380a63a25300e80e2",
+      "drawing.svg": "48f75bf9b38d89bcd039028d9418dc4c10b5d03f",
+      "edges.geojson": "6021178040815f972db4f5a6b5bafe3c521c333e",
+      "features.geojson": "8f0df66a9e79b86ee94a4bb3378fc88dcd2fdfbe",
+      "frame.json": "b09b510affcf5243dac2c610d754faf71b636602",
+      "trim.json": "c577c697f39fb3e91137bbb0826db6ed38a60c46",
+      "walkable.geojson": "fb4bb58c32556b111c21462f1dd8041a653b60b8"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -191,6 +279,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1006; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

@@ -1,16 +1,14 @@
-# Pso'Xja, map 9/8: decorator, r0 of the run for the regeneration ticket
+# Pso'Xja, map 9/8: decorator, r0 of the run for the regeneration ticket (pull request 716)
 
-There are no remarks and no open findings for the decorator. What the ticket asks for, as far as it concerns these files:
+There are no open findings.
 
-- **Stairs (new, F-08)**: the staircase to Beaucedine Glacier has thin lines across the climb: 20 for the first flight, a gap for the level landing, 6 for the second flight. They stop where the way past the exit fades. The game's map draws none; the height map shows the steps.
-- **Exit**: "Beaucedine Glacier" stays where the game's map prints it, on two lines, between two grid lines. The arrow starts where the drawn way ends. The exit data now has the right spelling, so the old handoff on it is gone.
-- **Hub**: the four thin arcs across the hall mouths stay. With them the hub is the closed circle of the game's map.
-- **Holes and pits**: the map has none.
-- **Classes**: the style block in decor.svg is the one of today.
-- **Nothing else drawn**: no water, and no other landmark or name on the game's map. The title and compass are mapgen's (N-12).
+- **Remark portal-waves (done)**: a wave lies across each corridor at its portal: red at (992, 928) in H-7, blue at (928, 1056) in G-8, green at (1120, 992) in I-8. Each has its own size, 26 by 20 px. Blue and green are turned by 90 degrees, red is not. In the preview each reaches from wall to wall, and the corridor fades out behind it.
+- **Behind the portals**: nothing is drawn or named there. The six groups in decor.svg for the rooms and loops left off were empty and are taken out.
+- **Unchanged**: the four thin arcs across the hall mouths, the stairs to the south, and the name Beaucedine Glacier with its arrow.
+- **Classes**: the style block in decor.svg is brought up to today's tokens.css.
+
+Checked: the preview beside the game's map; `decor-check`, `labels` and `leaders` report nothing.
 
 Unsure of:
 
-- Whether the hub arcs could be read as something that closes the halls. They are lighter and thinner than the walls to avoid that.
-- The step ring in the hub floor (radius about 40 px, 0.25 yalm high) is left out, as the game's map does not draw it.
-- For the editors: the far leg of each loop stays open at full width by remark narrow-doorways, though the surveyor has now measured narrow doorways there in another copy of the tower. This is the cartographer's part; nothing in the decor depends on it.
+- Whether the arc across a hall mouth could be read as closing the hall, now that a wave stands a little farther on in three of the four corridors. The arcs are lighter and thinner than the walls, and the game's map draws the closed circle.

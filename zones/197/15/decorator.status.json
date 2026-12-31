@@ -20,12 +20,34 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "ab7e478e647c00c0547af2fa2c6c6ee3651b4604",
+    "drawing.svg": "e9f2575b03341845f14637198b445f58c2d4a4e8",
+    "edges.geojson": "b91f845dbedd676a3d0d3de54c690e94dea3a945",
+    "features.geojson": "bd1ee31dd7aae03133347dd23fe1d956a5aee70a",
+    "frame.json": "86fa85051585b118d90b7ab6c45a787ded5c4e84",
+    "trim.json": "59f8122bcd2d34ce05348bbd999904b0d94fa17e",
+    "walkable.geojson": "029c9c6511fe8ccdff50d8347e486b876110916f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "one-way-drop",
-   "text": "The red one-way arrow at ledge-1 is meant: the way from the north-east ends at a lip 6 to 8 yalms over the floor of the middle chamber. That people can jump down and not climb back is read from the heights, not tested in the game. The game map draws no arrow. The arrow is nearly as long as the chamber: its tail starts in the bend of the corridor and its head ends between the boulder and the west wall, so its light border lies over some wall lines.",
    "applies_to": {
     "box": [
      1180,
@@ -34,17 +56,35 @@
      1150
     ]
    },
+   "id": "one-way-drop",
+   "text": "The red one-way arrow at ledge-1 is meant: the way from the north-east ends at a lip 6 to 8 yalms over the floor of the middle chamber. That people can jump down and not climb back is read from the heights, not tested in the game. The game map draws no arrow. It is at 0.7 of its full size; its light border pales the ledge where it crosses.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-stairs",
-   "text": "No stairs are drawn. The ways to 197/16 and 197/17, which the brief calls stairs, and the other climbs are smooth moss in the texture and the 3D view, with no lines across: ramps, so plain floor (F-08).",
+   "id": "tunnel-step-arrow-drawn",
+   "applies_to": {
+    "box": [
+     1350,
+     1072,
+     1392,
+     1100
+    ]
+   },
+   "text": "The small red arrow one-way-2 across ledge-2 is asked for by the remark tunnel-step-arrow: at 0.3, the smallest size, from the high floor in the west down to the east. The game map draws no arrow and no step there. About 3 px of floor stay free between its head and the wall behind the step.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      1040,
@@ -53,6 +93,8 @@
      1360
     ]
    },
+   "id": "no-stairs",
+   "text": "No stairs are drawn. The ways to 197/16 and 197/17, which the brief calls stairs, and the other climbs are smooth moss in the texture and the 3D view, with no lines across: ramps, so plain floor (F-08).",
    "for": [
     "reviewer"
    ],
@@ -61,8 +103,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-arrow-north",
-   "text": "The exit arrow points north, as on the game map, though the drawn way bends east past the zone line. It starts over the end of the drawn way.",
    "applies_to": {
     "box": [
      1550,
@@ -71,6 +111,8 @@
      984
     ]
    },
+   "id": "exit-arrow-north",
+   "text": "The exit arrow points north, as on the game map, though the drawn way bends east past the zone line. It starts over the end of the drawn way.",
    "for": [
     "reviewer"
    ],
@@ -79,8 +121,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "bare-chambers",
-   "text": "The game map draws no landmark, no water and no place name here, so there is none. The webs, cocoons and mounds seen in the texture are left out; the boulders are the cartographer's outlines.",
    "applies_to": {
     "box": [
      780,
@@ -89,6 +129,8 @@
      1290
     ]
    },
+   "id": "bare-chambers",
+   "text": "The game map draws no landmark, no water and no place name here, so there is none. The webs, cocoons and mounds seen in the texture are left out; the boulders are the cartographer's outlines.",
    "for": [
     "reviewer"
    ],
@@ -112,6 +154,42 @@
    },
    "outputs": {
     "decor.svg": "628d700053d525cfe2621acc4a82f4c625b3b596",
+    "labels.json": "25c709b6f45e458a00b6b1fbbef05ffb12aa0fae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "ab7e478e647c00c0547af2fa2c6c6ee3651b4604",
+    "drawing.svg": "b7af18225581c584297bec7ea9af999bebe8ae6c",
+    "edges.geojson": "b91f845dbedd676a3d0d3de54c690e94dea3a945",
+    "features.geojson": "bd1ee31dd7aae03133347dd23fe1d956a5aee70a",
+    "frame.json": "86fa85051585b118d90b7ab6c45a787ded5c4e84",
+    "trim.json": "59f8122bcd2d34ce05348bbd999904b0d94fa17e",
+    "walkable.geojson": "029c9c6511fe8ccdff50d8347e486b876110916f"
+   },
+   "outputs": {
+    "decor.svg": "3fcab6b91c39f05b6394ddb505ef552da8c1a88a",
+    "labels.json": "25c709b6f45e458a00b6b1fbbef05ffb12aa0fae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "ab7e478e647c00c0547af2fa2c6c6ee3651b4604",
+    "drawing.svg": "e9f2575b03341845f14637198b445f58c2d4a4e8",
+    "edges.geojson": "b91f845dbedd676a3d0d3de54c690e94dea3a945",
+    "features.geojson": "bd1ee31dd7aae03133347dd23fe1d956a5aee70a",
+    "frame.json": "86fa85051585b118d90b7ab6c45a787ded5c4e84",
+    "trim.json": "59f8122bcd2d34ce05348bbd999904b0d94fa17e",
+    "walkable.geojson": "029c9c6511fe8ccdff50d8347e486b876110916f"
+   },
+   "outputs": {
+    "decor.svg": "3292edad7e01e6f896744cb424e89fcfa5845cd7",
     "labels.json": "25c709b6f45e458a00b6b1fbbef05ffb12aa0fae"
    }
   }

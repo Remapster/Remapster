@@ -24,142 +24,120 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "4ea3878f8f01e2791961fd873dd9cb37d4e0836b",
+    "edges.geojson": "99ba5d5675d882e6fdf89afccf7bd14f878db34b",
+    "features.geojson": "5257b1b266d9679f1d4b9c91d814324036b1ba20",
+    "frame.json": "27388d01dfe692a181a43cfc98894899cd0ccbe8",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "f3244204fa52cd19b0512a4017203bff188010d2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "island-main",
-   "text": "This map has no exits, so reach has nothing to start from and calls the whole map an island. That is right here.",
-   "applies_to": {
-    "box": [
-     213,
-     640,
-     1646,
-     1422
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-25"
-  },
-  {
    "id": "g9-palisade",
-   "text": "G-9: a palisade with a shut gate stands across the way to the gone exit (wall-133, built). The brief's table does not list it; I saw it in the texture map and in 3D. The gate is at about (916, 1088). The floor behind it stays as on the original, with paler lines (F-03).",
    "applies_to": {
     "box": [
      880,
-     1084,
+     1080,
      942,
      1182
     ]
    },
-   "meant": true,
+   "text": "G-9: a palisade with a shut gate stands across the way to the gone exit (wall-133, a built wall on purpose). The gate is at about (916, 1088). The brief's table does not list it. The map ends at the palisade and nothing is drawn behind it (E-11): no floor, lines, name or arrow belongs there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-31"
   },
   {
-   "id": "k5-way",
-   "text": "Gone exit K-5: the floor goes on as far as the walkable floor does, round the bend to the data's edge at y 640, and a wall closes it there. The game map shows only the start of this way. In the data the ground is open at that edge: the closing wall is the rule for a gone exit, not a cliff.",
+   "id": "l6-closed",
    "applies_to": {
     "box": [
-     1455,
-     636,
-     1553,
-     700
+     1450,
+     632,
+     1556,
+     718
     ]
    },
+   "text": "L-6, by the remark l6-boats-shut: the way north ends at a natural wall from (1461, 704) by (1472, 703) to (1483, 703), just behind the two wrecked boats that lie side by side at about (1468, 709) and (1477, 708). Everything north of it is left out, though the data has floor there. The two boats are in front of the wall and have no line of their own; as a landmark they would show why the way ends. A third boat at about (1475, 701) lies behind the wall: leave it out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-31"
   },
   {
-   "id": "l11-way",
-   "text": "Gone exit L-11: the floor goes on to the data's edge at x 1632, and a wall closes it there. The ground is open at that edge in the data: the wall is the rule for a gone exit, not a cliff.",
+   "id": "m10-closed",
    "applies_to": {
     "box": [
-     1584,
-     1374,
-     1636,
+     1580,
+     1280,
+     1652,
      1426
     ]
    },
+   "text": "M-10, by the remark m10-boats-shut: the way southeast ends at a natural wall from (1619, 1302) by (1629, 1303) to (1638, 1302), just behind the two southern wrecked boats at about (1625, 1295) and (1634, 1296). Everything south of it is left out, though the data has floor there. All three boats, the third at about (1630, 1287), are in front of the wall and have no line of their own; as a landmark they would show why the way ends.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-31"
   },
   {
-   "id": "b8-tunnel",
-   "text": "Gone exit B-8: the tunnel ends at a rock face near (277, 1000), closed with its own dashed line. The shape of its last part comes from the data. It leads nowhere, although its group is still named Tunnel to Gustav Tunnel: no label should say it leads there.",
+   "id": "b8-closed",
    "applies_to": {
     "box": [
-     210,
-     974,
-     280,
-     1016
+     205,
+     942,
+     342,
+     1040
+    ]
+   },
+   "text": "B-8, by the remark b8-tunnel-shut: the beach ends at a natural wall along the mangroves, from the shore at (230, 949) by (235, 956) and (245, 957) to the cliff at (249, 966). The tunnel, its group tunnel-gustav and the corner of the beach before it are left out: no name or arrow for the tunnel. The edge of the sea west of the wall (wall-112) stays on purpose, so between it and the new wall lies land without floor, where the mangroves stand. The cliff has a gap there from (217, 970) to (249, 966), also on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "narrow-mouths",
+   "text": "C-7 (364, 874) and K-9 (1422, 1172): the mouths of the two tunnels are only about 4 px wide, so reach names them. They are open, and as on the approved original; I left them.",
+   "applies_to": {
+    "box": [
+     355,
+     864,
+     375,
+     886
     ]
    },
    "for": [
-    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
-  },
-  {
-   "id": "boats-l6",
-   "text": "L-6: wrecked boats, new in this zone, lie nearly from wall to wall. No line is drawn: they are things, not floor or wall, and the height map shows a gap of about 4 yalms between them, at about (1474, 707), with only low rocks in it. A landmark here would tell players why the way is narrow.",
-   "applies_to": {
-    "box": [
-     1462,
-     697,
-     1484,
-     714
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-25"
-  },
-  {
-   "id": "boats-m10",
-   "text": "M-10: wrecked boats, new in this zone, lie nearly from wall to wall. No line is drawn, for the same reason as in L-6. The gap is at about (1629, 1296), beside two low rocks. A landmark here would help too.",
-   "applies_to": {
-    "box": [
-     1620,
-     1284,
-     1640,
-     1301
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -191,6 +169,22 @@
    },
    "outputs": {
     "drawing.svg": "6806ce9aba3ebc22f5b1d031e3866391ba68c12f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "4ea3878f8f01e2791961fd873dd9cb37d4e0836b",
+    "edges.geojson": "99ba5d5675d882e6fdf89afccf7bd14f878db34b",
+    "features.geojson": "5257b1b266d9679f1d4b9c91d814324036b1ba20",
+    "frame.json": "27388d01dfe692a181a43cfc98894899cd0ccbe8",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "f3244204fa52cd19b0512a4017203bff188010d2"
+   },
+   "outputs": {
+    "drawing.svg": "5b256a6edcbff2ae387b192399160b202e3e1407"
    }
   }
  ]

@@ -19,12 +19,33 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "dc876ad9ea8a59a5f62abbd7ecdf6930b5f208f4",
+    "edges.geojson": "53f6eeba64e50dbf65c2d8c5c850de69f60aebe0",
+    "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+    "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "jeuno-way-closed",
-   "text": "The exit to Port Jeuno is gone. The floor ends at x 672, where the walkable floor ends, with a natural wall across. The data shows no wall there: the line marks the end of the walkable floor. The neck behind and the bridge are left out (E-11); the coast is closed where the bridge began. The game map still draws the bridge and its name: add neither.",
    "applies_to": {
     "box": [
      440,
@@ -33,6 +54,8 @@
      780
     ]
    },
+   "id": "jeuno-way-closed",
+   "text": "The exit to Port Jeuno is gone. The floor ends at x 672, where the walkable floor ends, with a natural wall across. The data shows no wall there: the line marks the end of the walkable floor. The neck behind and the bridge are left out (E-11); the coast is closed where the bridge began. The game map still draws the bridge and its name: add neither.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +65,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "north-shore-closed",
-   "text": "A new wall without a gate closes the north shore. The land behind it is left out (E-11). The line along the sea stays, as coast.",
    "applies_to": {
     "box": [
      1230,
@@ -52,6 +73,8 @@
      740
     ]
    },
+   "id": "north-shore-closed",
+   "text": "A new wall without a gate closes the north shore. The land behind it is left out (E-11). The line along the sea stays, as coast.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +84,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "west-rampart",
-   "text": "New rampart from cliff to cliff, with a walk on top that players reach, drawn as a strip on floor-L1. It is about 3 px wider than in the data, so that the walk shows. The gate (door _2q2) is at 769,757. Two flights of stairs lead up on the west side, their feet as I read them at 761,731 and 765,783: the outline is open there and the stairs are yours to draw. The hollow floor the data has inside the rampart is left out: no picture shows it.",
    "applies_to": {
     "box": [
      755,
@@ -71,17 +92,17 @@
      845
     ]
    },
+   "id": "west-rampart",
+   "text": "New rampart from cliff to cliff, with a walk on top that players reach, drawn as a strip on floor-L1. It is about 3 px wider than in the data, so that the walk shows. The gate (door _2q2) is at 769,757. Two ramps lead up on the west side. They are smooth, without steps, so they are plain floor: draw no stairs. Only their feet are open, at about 760,730 and 764,783. Each ramp climbs south, turns, and comes back north to the walk. The hollow floor the data has inside the rampart is left out: no picture shows it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "new-gates",
-   "text": "Three more new walls, each drawn as one line and open at its gate: H-7 (_2q3), H-9 (_2q4), K-11 (_2q5). The ledge at 1007,1072 crosses the H-9 wall on purpose: the ground drops on both sides of it.",
    "applies_to": {
     "box": [
      970,
@@ -90,17 +111,17 @@
      1375
     ]
    },
+   "id": "new-gates",
+   "text": "Three more new walls, each drawn as one line and open at its gate: H-7 (_2q3), H-9 (_2q4), K-11 (_2q5). In H-9 the cliff from the west and the ledge from the south both end on the wall at 1007,1072.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "campaign-fort",
-   "text": "The campaign fort: a new closed building nobody can enter. Its floor is an island on purpose. A landmark could help here.",
    "applies_to": {
     "box": [
      995,
@@ -109,7 +130,9 @@
      861
     ]
    },
+   "id": "campaign-fort",
    "meant": true,
+   "text": "The campaign fort: a new closed building nobody can enter. Its floor is an island on purpose. A landmark could help here.",
    "for": [
     "decorator",
     "reviewer"
@@ -119,12 +142,51 @@
    "at": "2026-12-28"
   },
   {
-   "id": "side-cave-gone",
-   "text": "The covered way at the end of the L-10 valley is gone, so the valley ends in a wall. The valley itself stays, though the data finds no path into it: a step of about 1.1 yalm at 1526,1273 is all that is in the way, and the game map shows the valley.",
    "applies_to": {
     "box": [
-     1525,
-     1262,
+     576,
+     832,
+     694,
+     928
+    ]
+   },
+   "id": "rolanberry-zone-line",
+   "text": "The zone line now lies at 689,860, a little east of the original's. The land and bridge beyond it are drawn as on the original.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     850,
+     830,
+     1165,
+     1295
+    ]
+   },
+   "id": "white-strips",
+   "text": "The long white shapes on the texture map are not drawn, as on the original: the table of differences does not list them. The game map has a thin crack at the southern one.",
+   "for": [
+    "decorator",
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-valley-closed",
+   "text": "By remark east-valley-blocked the L-10 valley is closed at its mouth, x 1525, and all behind it is left out (E-11), the old covered way too. Fallen stones lie across the mouth. The game map still shows the valley: that is on purpose. Take out anything of yours that stood behind it.",
+   "applies_to": {
+    "box": [
+     1520,
+     1260,
      1602,
      1336
     ]
@@ -135,17 +197,17 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "rolanberry-zone-line",
-   "text": "The zone line now lies at 689,860, a little east of the original's. The land and bridge beyond it are drawn as on the original.",
+   "id": "ground-behind-wall-gone",
+   "text": "By remark ground-behind-wall-h9 the ground west of the new wall is left out (E-11). The map ends on the cliff in the north and on the new wall. The walkable data runs across the cliff, but it is 4 to 8 yalms high. Take out anything of yours that stood there.",
    "applies_to": {
     "box": [
-     576,
-     832,
-     694,
-     928
+     950,
+     1070,
+     1007,
+     1139
     ]
    },
    "for": [
@@ -154,27 +216,25 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "white-strips",
-   "text": "The long white shapes on the texture map are not drawn, as on the original: the table of differences does not list them. The game map has a thin crack at the southern one.",
+   "id": "exit-names-coast",
+   "text": "In my preview the coast line runs through the name of exit z2q6 (Garlaige Citadel [S], Map #2). The coast is the original's and stays, so the name has to move (ticket #92).",
    "applies_to": {
     "box": [
-     850,
-     830,
-     1165,
-     1295
+     1170,
+     1500,
+     1370,
+     1660
     ]
    },
    "for": [
-    "decorator",
-    "reviewer",
-    "surveyor"
+    "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -191,6 +251,38 @@
    },
    "outputs": {
     "drawing.svg": "a80912cd308a26e12867e68ee3d923a689f75246"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "dc876ad9ea8a59a5f62abbd7ecdf6930b5f208f4",
+    "edges.geojson": "53f6eeba64e50dbf65c2d8c5c850de69f60aebe0",
+    "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+    "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+   },
+   "outputs": {
+    "drawing.svg": "649d4c475c4a22968981e97c689be77f15f143db"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "dc876ad9ea8a59a5f62abbd7ecdf6930b5f208f4",
+    "edges.geojson": "53f6eeba64e50dbf65c2d8c5c850de69f60aebe0",
+    "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+    "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+   },
+   "outputs": {
+    "drawing.svg": "7ded7e38f4d3c670a975325398c6d358c83552ec"
    }
   }
  ]

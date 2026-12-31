@@ -189,6 +189,98 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #205",
+   "new_remarks": [
+    "cartographer:partings-ledge-closed",
+    "cartographer:crystal-chain-walls",
+    "decorator:partings-drop-arrow",
+    "decorator:crystal-ridges-as-chains"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "0f0b386a7861b4aced760f87747cb43d9501d7c0",
+      "drawing.svg": "0394a148600e0c50c213a344a9d94951c819f573",
+      "labels.json": "8b3dcf91ee2a9c6e38123507b988aec34ecfe7ab",
+      "map.svg": "f4b398d5330c829c2d8a39567e4e911c92d8ce29"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "M-4/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "Two of the three bridges have the colour of natural ground"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "932efe8839f8",
+      "cartographer:partings-ledge-closed": "fd9818a4fc24",
+      "decorator:crystal-ridges-as-chains": "ec6a53a0fa33",
+      "decorator:partings-drop-arrow": "fa7aa3f5daa8"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:partings-ledge-closed",
+     "cartographer:crystal-chain-walls",
+     "decorator:partings-drop-arrow",
+     "decorator:crystal-ridges-as-chains"
+    ],
+    "remarks": {
+     "cartographer:partings-ledge-closed": "fd9818a4fc24",
+     "cartographer:crystal-chain-walls": "932efe8839f8",
+     "decorator:partings-drop-arrow": "fa7aa3f5daa8",
+     "decorator:crystal-ridges-as-chains": "ec6a53a0fa33"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+      "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+      "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "58a8ac8a46685659c6c16f0d5d3f02e5a55eb6bf",
+      "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+      "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+      "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+      "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+      "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+     },
+     "decorator": {
+      "decorator.feedback.json": "b990beafdf8e83dbfc1106f1135234e5eb32a828",
+      "drawing.svg": "0394a148600e0c50c213a344a9d94951c819f573",
+      "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+      "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+      "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+      "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+      "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -226,6 +318,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #205; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

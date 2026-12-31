@@ -1,17 +1,26 @@
-# Decorator, 54/10, round r2
+# Decorator, 54/10, regeneration run, round r0
 
-- **F008**, fixed: the outer coast has full strength, as on the maps beside it. The short piece by the eastern wreck's stern (`coast.stern`) too. The short lines beside reef nobody reaches stay pale.
+## The remarks
 
-## The decor as a whole
+- **no-drop-banks**: both arrows were already out of the decor. None is drawn there again, and the ledges have no gap. The handoff no longer speaks of drops there.
+- **ilrusi-atoll-name**: "Ilrusi Atoll" stands at (992,470), one line, type region, no arrow. It is clear of the chamber, the hall, the tunnel and the grid line at y 448.
+- **east-inlet-open**: the north bank ends at (1562,1262), the south bank at (1565,1281). The gap is open and the water fades out through it.
 
-- **Water**: the sea between the reefs, and the pools in the land. Rocks and land stay paper.
-- **Coast**: the outer coast of the game map, as strong as the walls, because the floorplan has none there.
-- **Stairs**: seven short flights on the decks of the three wrecks, from the texture map.
-- **Drops**: two one-way arrows at the high ledges by the footbridge.
-- **Labels**: none. The game map prints only its title, and the map has no exits.
+## Changed without a remark
 
-Unsure:
+- **South-west inlet** at (513,1520): opened in the same way, as S-05 asks and the game map shows.
+- **Aht Urhgan Whitegate**: small, pale name beside the Runic Portal at (920,532), as N-02 asks since 2026-12-30.
 
-- Whether people can really jump down at the two ledges. The ground there is open, but the data does not say it.
-- The north-west sea ends at about y 450, not at the edge of the map (S-05). See `north-water-ends` in the handoff.
-- Three inlets are closed where the game map lets them fade out.
+All else is as it was: sea, coast, steps on the wrecks.
+
+## Unsure
+
+- At both open inlets compose pales the banks together with the water, from about 60 px before the gap. By the gap itself little colour is left.
+- The place of the Runic Portal is set by hand in the data, not exact.
+- The south-east inlet at (1350,1530) stays closed, though the game map lets it fade: the data has reef there.
+- The north-west sea still ends at about y 450, not at the edge of the map (S-05). See `north-water-ends` in the handoff.
+
+# Round r1
+
+- The new rocks of the floorplan, at (684,1023), (670,1277) and the arch foot at (1005,800), are paper on the map, with no water in them. The water beside the first two is trimmed by a px or two to their walls.
+- No new remarks or findings. All else is as in r0.

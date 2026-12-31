@@ -54,6 +54,39 @@
     "J-10": "Unchanged: the way south to map 6 is open and fades; _1xk is no shut way."
    },
    "summary": "The tall rock in the east chamber now has its wall, and the ways round it stay open. The map follows the data and the game map, with all six ways to other maps open. Only a low blemish for compose is left: one way past fades unevenly."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T06:28Z",
+   "reviewed": {
+    "decor.svg": "48009e315391a2d6837a57dc3cf396dc1c3a3140",
+    "drawing.svg": "ac0258b1c24778097f8284930e9e91762f4338b9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d34d62fd70753dd89561bd17416d3fb3973ac34a"
+   },
+   "coverage": {
+    "F-7": "the dead-end tunnel and the top of the west chamber are closed and joined, clean",
+    "G-7": "the dead-end tunnel and the north chamber are closed, the way south is open, clean",
+    "F-8": "the red arrow stands in the way to map 8, points west along it and keeps about 3 px free on both sides; the way stays open and fades",
+    "G-8": "all tunnels join and stay open, walls meet at the corners",
+    "H-7": "the third dead-end tunnel tapers to its closed end, clean",
+    "H-8": "both chambers are closed where the rock is, the tunnels between them join, the way north to map 10 at its east edge is open and fades",
+    "I-8": "the way to map 10 fades evenly on both sides, the chamber's east corner is closed",
+    "H-9": "the chamber and its three tunnels join, no wall across a way",
+    "I-9": "tunnel to the east chamber open, the second way to map 10 starts open at its north-east",
+    "J-8": "the way north to map 10 is open and fades",
+    "J-9": "rock pillar and ice pillar closed with paper inside (W-08), the rock on the east spur is walled (F001), all ways round them open",
+    "K-9": "the way east to map 10 is open, both sides fade evenly",
+    "F-9": "the way to map 5 is open and bends south; its outer side still fades before the inner one (F002)",
+    "G-9": "both inner rock blocks closed, the tunnels round them open, clean",
+    "F-10": "only the faded end of the way to map 5, open, no line across",
+    "J-10": "the way south to map 6 bends and fades with both sides, open at its end"
+   },
+   "remarks": {
+    "decorator:drop-behind-passage-f8": "followed"
+   },
+   "summary": "The way to map 8 now has its red one-way arrow, and the rest of the map holds: walls join, all six ways to other maps are open, both pillars and the rock on the east spur are closed. Only the low blemish for compose is left, the uneven fade on the way to map 5."
   }
  ],
  "findings": [
@@ -140,6 +173,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked again: the outer side is still pale at the corner (768,1184) and gone before the inner one. It is for compose, low, and holds nothing up."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked again at zoom 6: the outer side of the way to map 5 is pale from (768,1184) and gone at about y 1205, the inner one still full beside it. Low, for compose, and holds nothing up."
     }
    ]
   }

@@ -54,6 +54,47 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1113293d1fb23560b7be79ceb41dc752fbf4bb55",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1113293d1fb23560b7be79ceb41dc752fbf4bb55",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -163,25 +204,6 @@
    "at": "2026-12-27"
   },
   {
-   "applies_to": {
-    "box": [
-     1586,
-     600,
-     1618,
-     728
-    ]
-   },
-   "id": "loop-end",
-   "text": "The tunnel behind the gate at (1568,608) drops to -20 and ends in the dark below the main way at 0. The line between the two is a drop of 20 yalm. The game map leaves this tunnel out.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
    "id": "gates",
    "text": "The short straight stubs across the tunnels are brick walls with a gate in the middle: 13 of them, each open as wide as its door.",
    "for": [
@@ -224,25 +246,23 @@
   {
    "applies_to": {
     "box": [
-     1221,
-     850,
-     1247,
-     884
+     1230,
+     853,
+     1259,
+     878
     ]
    },
    "id": "exit-j7-short",
-   "text": "The way past the exit z1q8 is only 22 px long: the lower tunnel lies right beyond it.",
+   "text": "The way past the exit z1q8 (floor-15) is only 25 px long, from x 1257 to 1232: the lower tunnel lies right beyond it, and a longer way would fade into that tunnel's wall (F013). It begins 12 px before the exit line at x 1245, as compose gives a shorter piece no sides and no fade.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "step-b7",
-   "meant": true,
    "applies_to": {
     "box": [
      238,
@@ -251,6 +271,8 @@
      876
     ]
    },
+   "id": "step-b7",
+   "meant": true,
    "text": "B-7: ledge-76 is a ledge right across the tunnel, asked for in tunnel-steps. It is a drop of 4.5 to 5.5 yalms and no closed wall: people jump down towards the east and cannot get back up it. It needs the red one-way arrow (E-09), pointing east, small enough for the narrow tunnel. On the high side lies the way to 62/2.",
    "for": [
     "decorator",
@@ -261,8 +283,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "step-e7",
-   "meant": true,
    "applies_to": {
     "box": [
      641,
@@ -271,6 +291,8 @@
      876
     ]
    },
+   "id": "step-e7",
+   "meant": true,
    "text": "E-7: ledge-75 is a ledge right across the tunnel, asked for in tunnel-steps. It is a drop of 4.5 to 5.5 yalms and no closed wall: people jump down towards the west and cannot get back up it. It needs the red one-way arrow (E-09), pointing west, small enough for the narrow tunnel. Tried in the game: down only. On the high side lies the way to 62/2.",
    "for": [
     "decorator",
@@ -281,8 +303,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "step-h5",
-   "meant": true,
    "applies_to": {
     "box": [
      1068,
@@ -291,6 +311,8 @@
      684
     ]
    },
+   "id": "step-h5",
+   "meant": true,
    "text": "H-5: ledge-77 is a ledge right across the tunnel, asked for in tunnel-steps. It is a drop of 4.5 to 5.5 yalms and no closed wall: people jump down towards the east and cannot get back up it. It needs the red one-way arrow (E-09), pointing east, small enough for the narrow tunnel. The high side leads to H-6.",
    "for": [
     "decorator",
@@ -301,8 +323,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "step-m6",
-   "meant": true,
    "applies_to": {
     "box": [
      1644,
@@ -311,6 +331,8 @@
      759
     ]
    },
+   "id": "step-m6",
+   "meant": true,
    "text": "M-6: ledge-78 is a ledge right across the tunnel, asked for in tunnel-steps-m6-g12. It is a drop of 4.5 to 5.5 yalms and no closed wall: people jump down towards the east and cannot get back up it. It needs the red one-way arrow (E-09), pointing east, small enough for the narrow tunnel. By the floor data another way leads back round, a long one.",
    "for": [
     "decorator",
@@ -321,8 +343,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "step-g12",
-   "meant": true,
    "applies_to": {
     "box": [
      832,
@@ -331,6 +351,8 @@
      1516
     ]
    },
+   "id": "step-g12",
+   "meant": true,
    "text": "G-12: ledge-79 is a ledge right across the tunnel, asked for in tunnel-steps-m6-g12. It is a drop of 4.5 to 5.5 yalms and no closed wall: people jump down towards the west and cannot get back up it. It needs the red one-way arrow (E-09), pointing west, small enough for the narrow tunnel. By the floor data another way leads back round.",
    "for": [
     "decorator",
@@ -341,23 +363,53 @@
    "at": "2026-12-30"
   },
   {
-   "id": "way-e7-covered",
+   "id": "passage-l5",
    "applies_to": {
     "box": [
-     668,
-     850,
-     708,
-     878
+     1560,
+     594,
+     1612,
+     634
     ]
    },
-   "text": "The way to 62/2 at E-7 is marked as covered, so its sides are dashed: rock closes over it, as at B-7, where the same tunnel piece had dashes already.",
+   "text": "L-5, asked for in passage-at-gate-l5: the gate at (1568,608) is the passage to 62/3. Only a short way of about 35 px is drawn behind it (floor-20), open at its end; compose dashes its sides, as it lies behind a gate. The rest of that tunnel, down to (1605,725), is left out on purpose: it belongs to the next map. The marker for 62/3 at (1612,614) now lies just past the open end.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-m5-closed",
+   "applies_to": {
+    "box": [
+     1574,
+     676,
+     1612,
+     730
+    ]
+   },
+   "text": "The line from (1590,686) to (1609,726) is now the plain north wall of the main way (wall-tf6c94), no longer a ledge. The data has the tunnel of 62/3 about 20 yalms lower behind it; people cannot get there from here, so it needs no arrow.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ways-solid",
+   "text": "The ways past the map at B-7, E-7, C-11, I-7, F-9 and J-7 have data-covered=\"no\", set on master: their sides are solid, as in a cave (E-02). Keep them so.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -405,6 +457,54 @@
    },
    "outputs": {
     "drawing.svg": "e915ca9eb7651bb6d4cfef5da590a9e49b6f0cee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1113293d1fb23560b7be79ceb41dc752fbf4bb55",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   },
+   "outputs": {
+    "drawing.svg": "e8a23f1aea6b05be0301d287daf7b264d294990c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1113293d1fb23560b7be79ceb41dc752fbf4bb55",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   },
+   "outputs": {
+    "drawing.svg": "82d6fe838a34548178858451cd533b7bf80ec9a3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1113293d1fb23560b7be79ceb41dc752fbf4bb55",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   },
+   "outputs": {
+    "drawing.svg": "1201463beb878a857b9a138ab7ef02d8e29d0b16"
    }
   }
  ]

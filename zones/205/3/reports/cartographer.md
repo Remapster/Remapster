@@ -1,22 +1,21 @@
-# Cartographer, 205/3, round r1
+# Cartographer, 205/3, round r1 of the regeneration run
 
-## F001, ledges round the two chambers: fixed
+## Findings
 
-In r0 I left the shelf fronts without a line on purpose, to keep to the game map's single wall line. That was wrong: they are drops people cannot climb (W-05). Both big chambers now have ledges, ledge-1 to ledge-16. Walls, floor and pits are unchanged.
+- **F002, rock in the north chamber: fixed.** wall-18 is a closed outline round the rock near (1047, 828), with no floor inside and no mark.
+- **F003, ledges that stop short: fixed.** ledge-7, ledge-8, ledge-9 and ledge-10 run on to the end of their drop. The tunnel mouths stay open.
+- **More than F003 names**: six other ends had the same fault, so I ran them on too: ledge-15 at both ends, ledge-13, ledge-16, ledge-4 and ledge-5 at one end each.
 
-- **Where they stand**: at the drop, about half way between shelf and floor. I measured the slope about every 5 px along each front.
-- **Where they are open**: where the front eases to about 50 degrees or less, as beside the tunnels. A few places are close to that limit, such as (1005, 955).
-- **Closed**: the shelves at (965, 770) and (710, 1155) are steep all along. Reach lists both as islands; the handoff marks them as meant.
-- **Left out**: a short, narrow piece near (826, 1236), 5 to 7 px from the wall, where a line would only thicken it.
+## From r0 of this run
 
-## Still as in r0
+- **tunnel-drop-g7: done.** ledge-17 crosses the tunnel at G-7 on the points of the remark. The handoff asks the decorator for the red arrow.
 
-- The small hollows and cracks in the floor have no line, as on the game map. They are the tallest places the drops check still names. The picture has them about 3 yalm deep, the floor data about 1 at the five I checked.
-- The two brown patches are pits, and the rock pillar near (1085, 797) is drawn.
+## Left as it was
+
+- The hollows in the floor have no line, as on the game map.
 - Door _5p4 lies far below this map; the doors check names it.
 
 ## Unsure
 
-- Whether the openings match where the game lets people climb. They come from the height map, not from walking it.
-- Whether the ledges look like those of map 5. I have not seen its drawing.
-- Whether people can walk over the pits, and whether the hollows deserve a line.
+- **Eased parts of the ledges**: in a few short places, such as (1205, 787), the front is about 1 yalm high and near the 50 degrees people can walk up. I drew the ledge through. Someone may be able to climb there in the game.
+- **Hollows**: the data has unseen walls round three hollows in the chambers, near (1179, 804), (804, 1126) and (805, 1181), and along two at the tunnel walls, near (1263, 828) and (828, 1040). If people cannot walk there, the three in the chambers may have to be pits (W-12). The handoff asks.

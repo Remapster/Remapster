@@ -173,6 +173,102 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #776",
+   "new_remarks": [
+    "cartographer:low-walk-grilles",
+    "cartographer:middle-room-east-grille",
+    "cartographer:east-gate-middle-shut",
+    "cartographer:tower-ledges-in-holes",
+    "decorator:tower-drop-arrows"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "76b4b3640717377c9ef3bdda615382815b20a96e",
+      "drawing.svg": "bd4966b72b99892bf9359bbda8fb5674e3e59f11",
+      "labels.json": "dc088f01c88232880f88cbd137596db07b297818",
+      "map.svg": "470800735d1823883dde89b88dbe474926fa4404"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-8/b1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The long climbs have no height tone"
+      }
+     ],
+     "remarks": {
+      "cartographer:east-gate-middle-shut": "3ecea0d2acfa",
+      "cartographer:low-walk-grilles": "9cd0f4308984",
+      "cartographer:middle-room-east-grille": "37e069d37592",
+      "cartographer:tower-ledges-in-holes": "706d721bf9f7",
+      "decorator:tower-drop-arrows": "e324363f95eb"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:low-walk-grilles",
+     "cartographer:middle-room-east-grille",
+     "cartographer:east-gate-middle-shut",
+     "cartographer:tower-ledges-in-holes",
+     "decorator:tower-drop-arrows"
+    ],
+    "remarks": {
+     "cartographer:low-walk-grilles": "9cd0f4308984",
+     "cartographer:middle-room-east-grille": "37e069d37592",
+     "cartographer:east-gate-middle-shut": "3ecea0d2acfa",
+     "cartographer:tower-ledges-in-holes": "706d721bf9f7",
+     "decorator:tower-drop-arrows": "e324363f95eb"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+      "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+      "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "749cbdfdc0520b504e6e6df7a05f6fbee157885d",
+      "edges.geojson": "fa51ed77f7c1c434d119a0686290bbb685c0d272",
+      "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+      "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+      "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+      "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+     },
+     "decorator": {
+      "decorator.feedback.json": "898a4d4a30304efcf9ca3f2184a07320b8f0789c",
+      "drawing.svg": "bd4966b72b99892bf9359bbda8fb5674e3e59f11",
+      "edges.geojson": "fa51ed77f7c1c434d119a0686290bbb685c0d272",
+      "features.geojson": "242b32e0e7265da7f52e2d8068a249d1cc990725",
+      "frame.json": "9680c7226f4a012ee9a4e901accc62dfdc3577bf",
+      "trim.json": "1f79fb56faea9b0838e38b4853e3d988feb03f4e",
+      "walkable.geojson": "c2e0dfb599a3cd984139f627dc241491b45516a1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -205,6 +301,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #776; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

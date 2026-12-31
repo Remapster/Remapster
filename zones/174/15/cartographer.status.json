@@ -19,12 +19,46 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "cc8605185dae38983dbfe6b0282932e7956796c2",
+    "edges.geojson": "96aea80d4dc2a79f60559ee241ffc9e6ac82cd43",
+    "features.geojson": "b80f09fa630adbc49eb4930811880f978c52fb65",
+    "frame.json": "1a61dde2b0dcc8c40636a9b6d40536c12caa9eff",
+    "trim.json": "79ec0336cd24f8dd855face66795afd96bcc40da",
+    "walkable.geojson": "07fc8dc2a6f58ddca83c75b9808fb9f9b35fab65"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "cc8605185dae38983dbfe6b0282932e7956796c2",
+    "edges.geojson": "96aea80d4dc2a79f60559ee241ffc9e6ac82cd43",
+    "features.geojson": "b80f09fa630adbc49eb4930811880f978c52fb65",
+    "frame.json": "1a61dde2b0dcc8c40636a9b6d40536c12caa9eff",
+    "trim.json": "79ec0336cd24f8dd855face66795afd96bcc40da",
+    "walkable.geojson": "07fc8dc2a6f58ddca83c75b9808fb9f9b35fab65"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "burrows-closed",
-   "text": "The ten narrow blind holes high in the chamber walls (two at the west chamber, two at the east, six round the lowest chamber) are left out on purpose. The wall runs straight across their mouths, as on the game map.",
    "applies_to": {
     "box": [
      756,
@@ -33,6 +67,8 @@
      1356
     ]
    },
+   "id": "burrows-closed",
+   "text": "The ten narrow blind holes high in the chamber walls (two at the west chamber, two at the east, six round the lowest chamber) are left out on purpose. The wall runs straight across their mouths, as on the game map.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "level-1-left-out",
-   "text": "The five small level 1 pieces P8 to P12 are tops of rock bulges on the wall. There is no floor-L1 for them, and the wall runs along the foot of each bulge.",
    "applies_to": {
     "box": [
      966,
@@ -52,6 +86,8 @@
      1058
     ]
    },
+   "id": "level-1-left-out",
+   "text": "The five small level 1 pieces P8 to P12 are tops of rock bulges on the wall. There is no floor-L1 for them, and the wall runs along the foot of each bulge.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-pillar",
-   "text": "The wall bends north round the rock buttress at the south wall, as on the game map. The traced line ran straight behind it.",
    "applies_to": {
     "box": [
      1160,
@@ -70,6 +104,8 @@
      1126
     ]
    },
+   "id": "south-pillar",
+   "text": "The wall bends north round the rock buttress at the south wall, as on the game map. The traced line ran straight behind it.",
    "for": [
     "decorator",
     "reviewer"
@@ -79,8 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "slope-shelves",
-   "text": "The two short ledges on the east side of the slope mark rock shelves 1.3 to 2.7 yalm over the way. The game map does not draw them. Their north ends are open on purpose: there the shelf meets the slope. The slope is natural, not stairs.",
    "applies_to": {
     "box": [
      882,
@@ -89,6 +123,27 @@
      1268
     ]
    },
+   "id": "slope-shelves",
+   "text": "The two rock shelves along the east wall of the slope have no line, on purpose: W-05 shows this place with the wall only, and the game map draws none. They are up to 2.8 yalm high and in part wider than 10 px, so the drops list names them. The slope is plain floor from wall to wall, natural, not stairs.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     742,
+     602,
+     794,
+     664
+    ]
+   },
+   "id": "passage-174-2",
+   "text": "The only way out of this map: the passage to map 174/2, open at its north end. The floor beyond y 640 is in context, 36 px long.",
    "for": [
     "decorator",
     "reviewer"
@@ -98,14 +153,14 @@
    "at": "2026-12-27"
   },
   {
-   "id": "passage-174-2",
-   "text": "The only way out of this map: the passage to map 174/2, open at its north end. The floor beyond y 640 is in context, 36 px long.",
+   "id": "slope-rock-shoulder",
+   "text": "The wall runs out round a block of rock on the west side of the slope, as the remark slope-rock-shoulder asks. The way beside it stays open to the east wall.",
    "applies_to": {
     "box": [
-     742,
-     602,
-     794,
-     664
+     844,
+     1168,
+     890,
+     1220
     ]
    },
    "for": [
@@ -114,7 +169,25 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tone-scale",
+   "text": "The tone heights are set to lowest -57, main floor -20.07, highest 63 (F001). The lowest chamber is one shade darker and the end of the climb, from about 0 yalm up, one shade lighter. More shades are not possible from here: compose wants at least 120 yalm from lowest to highest, and this map has 42. If the climb should go through more shades, that minimum is for compose to change.",
+   "applies_to": {
+    "box": [
+     742,
+     602,
+     1010,
+     1335
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -131,6 +204,38 @@
    },
    "outputs": {
     "drawing.svg": "3b3809630d35bcfb290922604be025fff4606930"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "cc8605185dae38983dbfe6b0282932e7956796c2",
+    "edges.geojson": "96aea80d4dc2a79f60559ee241ffc9e6ac82cd43",
+    "features.geojson": "b80f09fa630adbc49eb4930811880f978c52fb65",
+    "frame.json": "1a61dde2b0dcc8c40636a9b6d40536c12caa9eff",
+    "trim.json": "79ec0336cd24f8dd855face66795afd96bcc40da",
+    "walkable.geojson": "07fc8dc2a6f58ddca83c75b9808fb9f9b35fab65"
+   },
+   "outputs": {
+    "drawing.svg": "4c2e9e45e0eeea933b5676a55871d6b4b154cab4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "cc8605185dae38983dbfe6b0282932e7956796c2",
+    "edges.geojson": "96aea80d4dc2a79f60559ee241ffc9e6ac82cd43",
+    "features.geojson": "b80f09fa630adbc49eb4930811880f978c52fb65",
+    "frame.json": "1a61dde2b0dcc8c40636a9b6d40536c12caa9eff",
+    "trim.json": "79ec0336cd24f8dd855face66795afd96bcc40da",
+    "walkable.geojson": "07fc8dc2a6f58ddca83c75b9808fb9f9b35fab65"
+   },
+   "outputs": {
+    "drawing.svg": "8212524d0b23ec331ff7336d5e64fb977e96afd9"
    }
   }
  ]

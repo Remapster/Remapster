@@ -1,0 +1,5 @@
+./mgpy svgq.py add north-room '<path id="stairs-platform" data-layer="stairs" class="rm-s-stair" d="M1148,905 L1156,905 M1148,909 L1156,909 M1148,913 L1156,913 M1148,917 L1156,917"/>'
+./mgpy svgq.py add east-corridor '<path id="stairs-east" data-layer="stairs" class="rm-s-stair" d="M1141,1094 L1163,1094 M1141,1099 L1163,1099 M1141,1104 L1163,1104 M1141,1109 L1163,1109 M1141,1114 L1163,1114 M1141,1119 L1163,1119 M1141,1124 L1163,1124 M1141,1129 L1163,1129 M1141,1134 L1163,1134 M1141,1139 L1163,1139"/>'
+./mgpy svgq.py add south-corridor '<path id="stairs-south" data-layer="stairs" class="rm-s-stair" d="M1094,1141 L1094,1163 M1099,1141 L1099,1163 M1104,1141 L1104,1163 M1109,1141 L1109,1163 M1114,1141 L1114,1163 M1119,1141 L1119,1163 M1124,1141 L1124,1163 M1129,1141 L1129,1163 M1134,1141 L1134,1163 M1139,1141 L1139,1163"/>'
+./mgpy svgq.py add lift-hall '<circle id="lift-platform" data-layer="landmarks" class="rm-s-decoration" cx="1024" cy="1024" r="12"/>'
+./mgpy svgq.py add south-corridor '<use id="rubble-rock" data-layer="decorations" href="#rm-rock" x="1012" y="1142" width="28" height="20"/>'

@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "0ad71be94aaef4b5f52527126d4a46dc095d17d6",
+    "drawing.svg": "fdc696e4b464e637a02e9596d035655ddc904751",
+    "edges.geojson": "2383e8c2f8c4c2f7deed80caa95aab8ca8a0f4ed",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "1c2e60722bbb0c0b548d2a36eaf09f8e89b9b616",
+    "trim.json": "7eeb60bab80a5f1a2fc5f41007644c1d11ce6f32",
+    "walkable.geojson": "43572c2296388a415d84dc8115882022c136021e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "water-without-data",
-   "text": "The water beside the walkways is drawn on purpose, though the data of this map has no water surface there: finding F002 asks for it, as the zone's 14 other maps draw it and the game map has the same green. water.webp holds only eight single pixels round (1036, 960), at -4.2 to -3.3 yalm.",
    "applies_to": {
     "box": [
      724,
@@ -52,6 +69,8 @@
      1272
     ]
    },
+   "id": "water-without-data",
+   "text": "The water beside the walkways is drawn on purpose, though the data of this map has no water surface there: finding F002 asks for it, as the zone's 14 other maps draw it and the game map has the same green. water.webp holds only eight single pixels round (1036, 960), at -4.2 to -3.3 yalm.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-labels",
-   "text": "The map has no labels on purpose: the game map prints no name, and the data lists no exit or named place. The west walkway is a passage to map 1 of the same zone, and has no label either.",
    "applies_to": {
     "box": [
      692,
@@ -70,6 +87,8 @@
      1272
     ]
    },
+   "id": "no-labels",
+   "text": "The map has no labels on purpose: the game map prints no name, and the data lists no exit or named place. The west walkway is a passage to map 1 of the same zone, and has no label either.",
    "for": [
     "reviewer"
    ],
@@ -78,22 +97,22 @@
    "at": "2026-12-28"
   },
   {
-   "id": "east-stairs",
-   "text": "The flight has five treads, x 1198 to 1218. The stairs go on to 1228, but the floor fades out there, and a tread past the fade would stand alone on the paper. The game map closes the flight with a line; here it fades, as the cartographer drew it.",
    "applies_to": {
     "box": [
-     1196,
-     1208,
-     1228,
-     1224
+     1188,
+     1200,
+     1236,
+     1232
     ]
    },
+   "id": "east-end-bare",
+   "text": "Nothing is drawn behind the wall at x 1196 on purpose: no stairs, name or arrow, by remark east-stairs-out. The game map and the 3D view do show stairs there. This takes the place of the handoff east-stairs.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -128,6 +147,24 @@
    },
    "outputs": {
     "decor.svg": "4efa314707d485802956393f0fe5f1bc7ce3a980",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "0ad71be94aaef4b5f52527126d4a46dc095d17d6",
+    "drawing.svg": "fdc696e4b464e637a02e9596d035655ddc904751",
+    "edges.geojson": "2383e8c2f8c4c2f7deed80caa95aab8ca8a0f4ed",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "1c2e60722bbb0c0b548d2a36eaf09f8e89b9b616",
+    "trim.json": "7eeb60bab80a5f1a2fc5f41007644c1d11ce6f32",
+    "walkable.geojson": "43572c2296388a415d84dc8115882022c136021e"
+   },
+   "outputs": {
+    "decor.svg": "18350313d38ade6dbfdedf0370dca647951b092f",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

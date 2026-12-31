@@ -1,16 +1,16 @@
 # Report: Yughott Grotto, map 142/2, round r0
 
-A regeneration run, to bring the map to the style guide of today. There were no remarks and no findings for the decorator.
+A regeneration run, for the solid sides of the ways past the exits (E-02) and new feedback.
 
-- **Exits:** the three arrows now start where the drawn way ends (E-05). Before, they started past the zone markers, 26 to 38 px from the way. The names moved with them. The Fort Ghelsba arrow also moved up about 10 px, to the middle of its way.
-- **Decorations:** the rock fills of the four low rocks, (1040, 744), (1129, 930), (1044, 1002) and (1239, 1043), now fill their ledge. Before, they covered only a part of it and looked like shading (L-04).
-- **Classes:** the style block in `decor.svg` is that of today's `tokens.css`.
-- **Holes and pits:** none on this map, so nothing to draw.
-- **Water, landmarks, stairs, names:** none. The game map shows none inside the caves, and the brief lists none.
+- **free-rocks-bare-paper:** done. The four free rocks, (1040, 743), (1129, 930), (1043, 1002) and (1238, 1044), show the bare paper colour; their outlines stay. The grey-brown fills are taken out of `decor.svg`. No paper fill replaces them, because the cartographer has cut the floor out there and the paper shows by itself.
+- **F002:** fixed by the same change. Without a fill there is no sliver beside the line.
+- **Sides of the ways past the exits:** these are the cartographer's and compose's. In the preview they are solid and fade out at all three exits. Nothing of the decorator's had to change for it.
+- **Burrows taken out by the cartographer:** nothing of the decorator's stood in them.
+- **Exit names and arrows:** unchanged; they still fit the ends of the ways.
+- **Water, landmarks, stairs, names inside the caves:** none. The game map shows none.
 
-The label, leader and decor checks are clean.
+`decor.svg` now holds no shapes. The label, leader and decor checks are clean.
 
 ## Unsure
 
 - In Remapster the zone markers may cover the tail of the exit arrows. The style guide says where an arrow starts and does not mention markers.
-- The game map draws none of the four rocks. If the editors want it as plain as the game map, the fills can go.

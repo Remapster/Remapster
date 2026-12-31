@@ -1,6 +1,6 @@
-# Review of map 94/2, Windurst Waters [S], regeneration run for ticket #251, r0
+# Review of map 94/2, Windurst Waters [S], regeneration run for ticket #901, r0
 
-All 45 cells looked at. The four new remarks are followed: islet-paler-line, grove-yard-paler-lines, pond-green-water and river-name-on-water. F002 is fixed. One new finding, low, for the cartographer: a line closes the south end of the Blacktea River.
+All 45 cells looked at. The new remark blacktea-south-end-open is followed and F007 is fixed: the river's banks stop apart in the south and the water fades out between them. The earlier remarks (islet-paler-line, grove-yard-paler-lines, pond-green-water, river-name-on-water, west-gate-one-way, south-gate-one-way) still hold. No new finding.
 
 ## Routes
 
@@ -13,19 +13,21 @@ All 45 cells looked at. The four new remarks are followed: islet-paler-line, gro
 - South road to the street: G-11, G-10, H-10, H-9, H-8. One way through the south gate, shown by the red arrow. The road fades out in the south where the data ends.
 - Street to the shops on the pond: G-8, G-7, H-7. Only the west shop has a walkway. The game map draws one to each of the others, the data has none.
 - Grove yard and islet: D-6 to E-7, H-7, I-7. No way to either; their paler lines say so.
+- Blacktea River: L-3, L-4, L-5, M-5, L-6, M-6. No way for people; both ends are open and fade out.
 
 ## What I am unsure of
 
-- **The river's south end.** Our river ends about 80 to 135 px north of where the game map ends it, and ground lies over it there. I read S-05 as an open end for it. It is a small thing that nobody walks to, so I rated it low.
+- **The river's south end.** It ends about 80 to 135 px north of where the game map ends it, because ground lies over it in the data. The east bank turns inward for its last 20 px, as the water's edge does in the data, so the open end is narrower than the river. I took this as right.
 - **The grove yard.** The cartographer asks an editor to confirm it (handoff paler-parts-ask): the floor data is missing in an exact rectangle there, which may be a gap in the data. I judged only that the remark is followed.
 - **The roads behind the gates.** The data calls both out of reach. The remarks keep them as drawn, so their full strength is no finding.
-- **Colour of 94/1.** The remark says its waters turn green as well. That map cannot be seen from here.
+- **Colour of 94/1.** The remark pond-green-water says its waters turn green as well. That map cannot be seen from here.
 - **What else changed.** The sandbox has no copy of the last run's files, so I could not compare the shapes one by one. `gone.md` lists nothing gone.
 
 ## The checks
 
 - labels, leaders and doors: nothing listed.
-- lint: three free ends, all meant (the river's open north end, the ledge beside the Rhinostery's stairs).
+- lint: five free ends, all meant (the four ends of the river's banks, the ledge beside the Rhinostery's stairs).
 - reach: ten places, all with a handoff; I agree with the reasons.
-- drops: 19 beside walked floor. By their places they lie under the gold houses, at the gate towers, on wooded ground nobody gets to, or are short pieces of a few yalms. I did not crop each one.
+- drops: 19 beside walked floor with no line. I cropped two places: at (944,986) it is a small raised thing on the street, about 14 by 7 px, and at (1250,928) a small platform; neither is a ledge. The others I judged by place and size only: under the gold houses, at the gate towers, on wooded ground nobody gets to, or short pieces.
 - decor-check: the four towers and the two beds on walls, all meant.
+- For the cells I read the map pictures, not the data sheets beside them. I compared the river's south end and the two drops above with the data.

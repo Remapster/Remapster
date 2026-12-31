@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "98844db643d47f9101c8d08d6c461a250aff967b",
+    "drawing.svg": "827f683289f8d7aeec7ee85578fba92341b282d6",
+    "edges.geojson": "0e09b502633b93e37a146156e5089969b43be878",
+    "features.geojson": "42fbf35da03b0f8820c9fbffb8e0de30096230c1",
+    "frame.json": "26d3b745ab543491e581594317ca03bb103f5c36",
+    "trim.json": "92061efd57637078f5749e78842893466a586455",
+    "walkable.geojson": "f5703c4b2ea84689563b6fa56607c155ce0fbda5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names-no-water",
-   "text": "The game map prints no names, landmarks or water inside its frame, and the brief lists no exits, so labels.json is empty on purpose. The rooms' names in the SVG groups are working names, not names from the game.",
    "applies_to": {
     "box": [
      736,
@@ -52,6 +69,8 @@
      1408
     ]
    },
+   "id": "no-names-no-water",
+   "text": "The game map prints no names, landmarks or water inside its frame, and the brief lists no exits, so labels.json is empty on purpose. The rooms' names in the SVG groups are working names, not names from the game.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "teleporter-platforms",
-   "text": "The square with a disc in each of five rooms is the raised platform there, drawn the same on all maps of this zone (F001). The game map does not draw it. It has no fill, as people walk on it.",
    "applies_to": {
     "box": [
      888,
@@ -70,16 +87,16 @@
      1160
     ]
    },
+   "id": "teleporter-platforms",
+   "text": "The raised platform in each of five rooms is the stencil teleporter-aht-urhgan at 20 px, a little under its own 24 px, as the remark platform-stencil asks. The game map does not draw it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "stair-width",
-   "text": "The five flights are 12 px wide in corridors drawn 24 px wide: the bands on both sides are raised borders with columns, not treads. The treads stop short of the walls on purpose.",
    "applies_to": {
     "box": [
      756,
@@ -88,6 +105,8 @@
      1226
     ]
    },
+   "id": "stair-width",
+   "text": "The five flights are 12 px wide in corridors drawn 24 px wide: the bands on both sides are raised borders with columns, not treads. The treads stop short of the walls on purpose.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +115,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "apse-no-arrow-west",
-   "text": "The round south end lies about 4.5 yalms under the hall and its balcony. No one-way arrow is drawn: the data does not show whether people can jump down.",
    "applies_to": {
     "box": [
      832,
@@ -106,16 +123,16 @@
      1404
     ]
    },
+   "id": "apse-no-arrow-west",
+   "text": "The round south end of the west hall lies about 4.5 yalms under the hall and its balcony. No one-way arrow is drawn: stops.geojson has an unseen wall along the whole edge that stops people both ways.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "apse-no-arrow-east",
-   "text": "As apse-no-arrow-west, in the east hall.",
    "applies_to": {
     "box": [
      1088,
@@ -124,12 +141,14 @@
      1404
     ]
    },
+   "id": "apse-no-arrow-east",
+   "text": "The round south end of the east hall lies about 4.5 yalms under the hall and its balcony. No one-way arrow is drawn: stops.geojson has an unseen wall along the whole edge that stops people both ways.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "id": "plinths-left-out",
@@ -140,6 +159,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "apse-out-of-reach",
+   "text": "reachable.geojson and stops.geojson now put the round south ends of both halls out of reach: an unseen wall runs along the balcony's edge and stops people both ways. The drawing has their walls at full strength, from when this was not known. Please check whether they should have the paler lines of F-03 (data-unreached). The east end is the same, box 1085,1340 to 1219,1402.",
+   "applies_to": {
+    "box": [
+     829,
+     1340,
+     963,
+     1402
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -174,6 +212,24 @@
    },
    "outputs": {
     "decor.svg": "dd6d6ca30f013a2baa0ec3e571ad5e9a73dc8eee",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "98844db643d47f9101c8d08d6c461a250aff967b",
+    "drawing.svg": "827f683289f8d7aeec7ee85578fba92341b282d6",
+    "edges.geojson": "0e09b502633b93e37a146156e5089969b43be878",
+    "features.geojson": "42fbf35da03b0f8820c9fbffb8e0de30096230c1",
+    "frame.json": "26d3b745ab543491e581594317ca03bb103f5c36",
+    "trim.json": "92061efd57637078f5749e78842893466a586455",
+    "walkable.geojson": "f5703c4b2ea84689563b6fa56607c155ce0fbda5"
+   },
+   "outputs": {
+    "decor.svg": "41fdab605dd6c89ae4f7c046cfb88d586fd31013",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

@@ -1,16 +1,17 @@
-import re
-p='out/drawing.svg'; t=open(p).read()
-tok={m[1]:m[0] for m in re.finditer(r'\.(rm-[\w-]+)\{[^}]*\}',open('style/tokens.css').read())}
-a,b=t.split('</style>',1)
-a=re.sub(r'\.(rm-[\w-]+)\{[^}]*\}',lambda m:tok[m[1]],a); t=a+'</style>'+b
-def sub(o,n,c=1):
-    global t
-    assert t.count(o)==c,(o,t.count(o)); t=t.replace(o,n)
-sub('M872,918 L875,915 L879,917 L881,923 L881,927 L870,927 Z','M873,916 L878,915 L881,918 L882,922 L880,926 L875,927 L871,925 L870,920 Z',2)
-sub('M1125,975 L1132,975 L1132,980 L1129,984 L1125,985 L1121,984 L1121,979 Z','M1123,975 L1127,974 L1131,976 L1132,981 L1130,985 L1126,986 L1122,984 L1121,979 Z',2)
-sub('M1037,739 L1043,736 L1045,746 L1043,751 L1037,748 L1033,743 Z','M1036,737 L1041,735 L1045,738 L1047,744 L1045,750 L1040,752 L1036,749 L1034,743 Z')
-sub('M1133,923 L1136,922 L1137,925 L1134,932 L1126,937 L1121,937 L1121,935 L1122,932 Z','M1131,922 L1136,920 L1139,925 L1136,932 L1129,936 L1124,940 L1118,939 L1117,934 L1121,930 L1127,927 Z')
-for i in range(1,6): sub(f'<path id="wall-{i}" ',f'<path id="wall-{i}" data-unreached="1" ')
-sub('L712,843 L712,864 L720,867','L712,843 L704,840 L704,861 L712,864 L720,867')
-sub('L1323,1131 L1325,1168 L1298,1168 L1299,1151','L1323,1131 L1325,1150 L1325,1172 L1299,1172 L1299,1151')
-open(p,'w').write(t)
+import re,json
+p='out/drawing.svg'; s=open(p).read()
+g=re.search(r'<g id="side-tunnels".*?</g>\n',s,re.S); assert g and g[0].count('<path')==10
+s=s.replace(g[0],'')
+m=re.search(r'<path id="floor-1"[^>]*? d="([^"]*)"',s); d=m[1]
+for i in ('ledge-t10658','ledge-t7fd9f','ledge-1','ledge-2'):
+    d+=' '+re.search(r'<path id="%s"[^>]*? d="([^"]*)"'%i,s)[1]
+s=s.replace(m[1]+'" fill-rule',d+'" fill-rule'); assert d in s
+open(p,'w').write(s)
+h=[e for e in json.load(open('out/handoff.json')) if not e['id'].startswith('closed-') and e['id']!='side-tunnels-closed']
+for e in h:
+    if e['id']=='exit-ways':
+        e['text']=e['text'].replace('compose dashes its sides, as rock lies over it.','compose lets its sides go on solid and fade, as this is a cave (E-02).'); assert 'solid' in e['text']
+    if e['id']=='rocks-and-pillars':
+        e['text']="No hole or pit is on this map, so no outline has data-hole or data-pit. Six rocks people walk round have a closed outline with bare paper inside, by W-08 of 2026-12-30: the pillars (876,921) and (1127,980), as before, and now also the four low rocks nobody can climb, about 2 yalms high: (1040,744), (1129,930), (1044,1002) and (1239,1043). The floor used to run on inside those four; it is cut out along their lines, so a fill that covers it is no longer needed (see F002). Two pillars, (920,871) and (1064,921), and the hump at (1004,816) are under 10 px across and have no line. The game map draws none of the nine."
+h.append({'id':'burrows-gone','for':['decorator','reviewer'],'applies_to':{'box':[934,678,1290,1096]},'text':"The five burrows nobody can enter are taken out, floor and walls (burrows-out, W-07): round (968,700), (1168,824), (1008,950), (1274,956) and (956,1080). The cave wall runs on closed past each. The texture map still shows them; that is no gap in the drawing. Anything the decorator placed in them would now stand on the land outside."})
+json.dump(h,open('out/handoff.json','w'),indent=1)

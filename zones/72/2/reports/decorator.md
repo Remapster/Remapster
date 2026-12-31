@@ -1,19 +1,19 @@
-# Decorator report, map 72/2, r1
+# Decorator report, map 72/2, r0
 
-There are no remarks. Five findings, all answered in replies.json.
+Regeneration run. Two remarks, no open findings.
 
-- F001: the cartographer drew the two columns of the low court as walls (F006). I did not draw them again.
-- F002, F004: the three platforms are plain brown squares with a ring, without water.
-- F003: a red arrow crosses the north ledge west of the balcony. It leans to the upper left, because straight up it would run over a platform or a column.
-- F005: the stair lines go from wall to wall.
+## Remarks
+- no-drop-north-ledge: done. The red arrow was already gone from the file as I got it; I drew no other. The ledge line is whole.
+- platform-stencil: done. The six old shapes (basin-...) are out. Three stencils `teleporter-aht-urhgan` stand upright at (982, 950), (1066, 950) and (1024, 923). They are placed at 22 px, which makes the drawn square about 20 px.
 
-The new floorplan (doorways as gaps in one wall, two columns) touches nothing else of mine.
+## Added without a remark
+- A small, pale "Arrapago Remnants" beside the south door, where the brief lists the exit to that zone (N-02).
 
 ## As before
-- Four round columns in the great hall, and the name Arrapago Remnants where the game map prints it. There are no exits.
-- Left out: the platforms' posts and small steps, wall columns, flat floor ornaments, and the view north of the arches.
+- Four round columns in the great hall, the south stairs, and the name Arrapago Remnants where the game map prints it.
+- Left out: wall columns, flat floor ornaments, and the view north of the arches.
 
 ## Unsure
-- Whether the finished title already carries Arrapago Remnants. The preview shows no title. If it does, the label should go.
-- The columns of the low court are dark outlines and those of the hall brown circles. The reviewer may want one style.
-- That the drop works one way comes from the data and F003, not from a try in the game.
+- "About 20 px square" may mean the stencil's width and height instead of the drawn square. Then 22 becomes 20, and the platforms look about 18 px wide.
+- Whether the name at the south door is wanted, as the map now has it twice. The exit's place was set by hand, and that it works as a teleport is my reading.
+- Whether the finished title already carries Arrapago Remnants. The preview shows no title. If it does, the upper label should go.

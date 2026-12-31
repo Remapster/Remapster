@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "176/3",
- "next_id": 3,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -88,6 +88,80 @@
     "E-11": "unchanged, clean"
    },
    "summary": "Both findings of the last review are fixed and nothing new came up. The map follows the data and the game map, every way is open, and the ledges stand where the drops are."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T06:33Z",
+   "reviewed": {
+    "decor.svg": "1051119a6bf4460c785be8af1ec3711d14b9e494",
+    "drawing.svg": "b7f1c005c4a3bb77fbb02a8fc1480ac27b5e0096",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a140d236900341e706f8f343ed201329044a1fa6"
+   },
+   "coverage": {
+    "C-10": "ledge-17 and the west part of ledge-16 stand on low wooden stages the game map does not draw: raised (W-05). Cave wall and laid floor follow the texture.",
+    "D-10": "ledge-16 stands on a step of 0.8 yalm: raised. The low ground south-east of it (out of reach in reachable.geojson) stays floor: the step is under the climb of 1 yalm and the rope fence has gaps. wall-18 beside the ramp is over 1.5 yalm and may stay. Steps, tunnel and wall are right.",
+    "D-9": "The green hollow is dry rock behind an unseen wall: raised as a pit (W-12). ledge-12 is a rock lip of over 2 yalm, right. Walls join.",
+    "J-5": "Dead end closed by wall-1, clean.",
+    "I-6": "wall-20 runs along the steep foot of the boulder (about 3 yalm, natural rock, so no low stage); its open end is the gentle side. Rest clean.",
+    "J-6": "Chamber, neck and the top of the pillar wall-6 are clean and open.",
+    "F-6": "Dead end, closed and clean.",
+    "E-7": "Tunnel corner, both walls continuous, open.",
+    "F-7": "Tunnel with the dead end going north; wall-4 runs on without a gap. Clean.",
+    "G-6": "North chamber and its neck, one closed wall, clean.",
+    "H-6": "Only the east corner of the chamber; clean.",
+    "G-7": "Junction open to all three sides, walls continuous.",
+    "H-7": "West end of the dead-end tunnel, closed and clean.",
+    "K-6": "East edge of the chamber only, clean.",
+    "K-7": "Wide junction, open west, south and east; walls join.",
+    "L-7": "Way to the passage is open, both walls run on without a gap.",
+    "I-7": "Two tunnels side by side with rock between them, both open and clean.",
+    "J-7": "Way round the pillar wall-6 is open; bare paper inside it. Clean.",
+    "I-8": "Tunnel going south and the tip of the chamber from H-8, no gap.",
+    "J-8": "Hall round the pillar wall-7, open on both sides, bare paper inside.",
+    "M-7": "Passage to 176/1 open, sides solid and fading as E-02 has it in a cave, no label (E-04).",
+    "E-8": "Tunnel and its fork are open, walls join. Clean.",
+    "F-8": "Curved tunnel between wall-4 and wall-5, open at both ends.",
+    "E-9": "ledge-8 meets wall-5 and wall-2; drop of 9.7 yalm in stops.geojson. The arrow stays though a way leads back round (E-09, drop in a tunnel).",
+    "F-9": "ledge-9 meets wall-4 and wall-3; drop of 9.9 yalm, arrow points down to the south-east, right.",
+    "G-8": "Tunnel with the open way east to the chamber, walls continuous.",
+    "H-8": "Side chamber, its neck open, closed all round otherwise.",
+    "G-9": "Tunnel bend, open to the drop in the west; the arrow's tip has room.",
+    "H-9": "Tunnel bend going south, both walls continuous.",
+    "K-8": "Wide way from the north joins the hall, open; walls continuous.",
+    "L-8": "East dead end, closed and clean.",
+    "K-9": "Only the hall's east wall at the cell's edge; continuous.",
+    "I-9": "Tunnel opens into the hall round the rock spur of wall-1; open on both sides.",
+    "J-9": "wall-19 follows the steep foot of the boulder, like wall-20 in I-6 (rock of about 3 yalm, no low stage); its open end is the gentle side. Pillar and walls clean.",
+    "E-10": "Door _4w7 open in its true width between wall-14 and wall-15; tunnel and side way open.",
+    "F-10": "West bend of the south hall, closed and clean.",
+    "E-11": "South dead end, closed and clean.",
+    "G-10": "South hall, walls continuous, open east and west.",
+    "H-10": "The hall narrows into the tunnel going north, open; walls join."
+   },
+   "summary": "The map reads well and every way is open. The wooden stages of the west deck chamber still have lines that the game map does not draw, and the dry hollow in D-9 is filled as a pond."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T06:36Z",
+   "reviewed": {
+    "decor.svg": "ae665156381634bb8fc170bf88ac435ba202d46d",
+    "drawing.svg": "77ee4f4f8bdc46224a39cd5d4c7451657fdf4ce8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "465f650afdd73d6dff9af20a9d412f8f6e714cb0"
+   },
+   "coverage": {
+    "D-9": "The hollow is a closed pit, brown right up to its line, no water left; wall-1, wall-2 and ledge-12 end on it. F004 and F005 fixed.",
+    "E-8": "Unchanged, tunnel open, clean.",
+    "E-9": "Unchanged, ledge-8 and its arrow are right (E-09, drop in a tunnel).",
+    "C-10": "ledge-17 and the west part of ledge-16 are gone; the platform is plain laid floor, as W-05 has it for a low stage. Cave wall unchanged.",
+    "D-10": "ledge-16 is gone; only the floor colour changes at the deck's edge. wall-18 stays as a short spur beside the ramp, where the drop is 1.6 to 2.2 yalm. Steps and tunnel are right.",
+    "E-10": "Unchanged; door _4w7 and all ways open.",
+    "E-11": "Unchanged dead end, clean."
+   },
+   "summary": "All three findings are fixed and nothing new came up. The low wooden stages of the deck chamber have no lines any more, as the new W-05 asks, and the dry hollow in D-9 is a brown pit."
   }
  ],
  "findings": [
@@ -184,6 +258,151 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-19 and wall-20 follow the steep foot of both boulders and are drawn alike. The open ends are right: measured, the ground rises there in steps of a few tenths of a yalm, so a closed line would shut a slope people can walk."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "D-10/b3",
+   "box": [
+    395,
+    1281,
+    518,
+    1322
+   ],
+   "ids": [
+    "ledge-16",
+    "ledge-17"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "ledge-16 and ledge-17 line low wooden stages that the game map does not draw",
+   "text": "W-05 (low stage, 2026-12-30): a wooden stage or platform up to about 1.5 yalms high has a line only where the game map draws one. The game map leaves this whole chamber out, so it draws neither. Measured in trim L0: the deck at -17.0 stands 0.8 yalm over the rock ground at -17.8 all along ledge-16 (x 450, 465, 480, 490 across y 1305; x 500, 510 across y 1286). The west platform at -15.45 stands 1.5 yalm over the deck at -17.0 along ledge-17 (y 1290 across x 396). The 3D view shows both as plank stages on posts. Right: take out ledge-16 and ledge-17; the floor stays as it is, laid floor on the deck and natural ground in the south-east. The rope fence on parts of the deck's edge (unseen walls in stops.geojson) has gaps, about x 454 to 481, and is no reason for a line. wall-18 may stay: beside the ramp the drop grows from about 1.6 to 2.2 yalm, and F001 asked for it. Look whether it still reads well without ledge-16, and end it where the drop falls to about 1.5. Also in: C-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "ledge-16 and ledge-17 are out; the floor is as it was. wall-18 stays unchanged: its open end at (516, 1286) is already where the drop falls to about 1.5 (ramp -16.2 over ground at -17.8 is 1.6 yalm; at x 514 the ramp is at -16.4, 1.4 yalm). Without ledge-16 it reads as a short spur of about 11 px on the wall. I kept it for the drop and for F001; if you find it stray, it can go without harm to the rest.",
+     "changed": [
+      "ledge-16",
+      "ledge-17"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-16 and ledge-17 are gone and the floor is as it was. No duplicate of F001: that one asked for the ledge to run on beside the ramp (now wall-18, which stays), this one takes out the lines of the low stages by the newer rule W-05. wall-18 as a short spur is fine: the drop there is 1.6 to 2.2 yalm."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "D-9/c3",
+   "box": [
+    457,
+    1131,
+    536,
+    1195
+   ],
+   "ids": [
+    "wall-10",
+    "ledge-11"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "the dry hollow in D-9 is no pit yet",
+   "text": "W-12 (dry hollow, 2026-12-29): a deep hollow with a dry bottom that nobody can walk in is a pit, also where the game map tints it like water. The 3D views from (530, 1175), yaw 285, and (520, 1180), straight down, show bare rock at the bottom and in the low tunnel, with no water. The surveyor puts the bottom near -25; stops.geojson has an unseen wall along its east edge from (511, 1147) to (535, 1199), and no walkable floor lies in it. The brief's water box (512 to 570, 1144 to 1206) is mostly the gravel east of it. Right: one closed rm-s-wall outline with data-pit=\"1\" round the hollow and its low tunnel, on the course that wall-10 and ledge-11 have now, in place of these two. Its floor is out already. wall-1 and wall-2 go on ending on it. The decorator has a finding of its own to take the water out.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-10 is now one closed rm-s-wall outline with data-pit=\"1\" round the hollow and its low tunnel, on the old course of wall-10 and ledge-11; ledge-11 is out. wall-1 and wall-2 still end on it, and so does ledge-12. The preview fills it brown up to the line. My own 3D view from (530, 1175) shows bare rock too. The handoff no longer asks for water there.",
+     "changed": [
+      "wall-10",
+      "ledge-11"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-10 is one closed outline with data-pit, filled brown right up to its line; wall-1, wall-2 and ledge-12 end on it without a gap."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "D-9/b3",
+   "box": [
+    457,
+    1131,
+    536,
+    1195
+   ],
+   "ids": [
+    "water.west-pool"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "water.west-pool fills a dry hollow",
+   "text": "The hollow and the low tunnel west of it are bare rock in the 3D views from (530, 1175), yaw 285, and (520, 1180), straight down. The green of the game map does not count here: W-12 (dry hollow, 2026-12-29) makes such a hollow a brown pit. Right: take out water.west-pool. The cartographer marks the outline with data-pit, and compose fills it brown; add no fill by hand.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "water.west-pool is out, and no fill was added by hand. My own 3D views from (520, 1180), straight down, and (530, 1175), yaw 285, show bare rock in the hollow and at the mouth of the low tunnel. The preview fills the cartographer's data-pit outline brown up to its line.",
+     "changed": [
+      "water.west-pool"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "water.west-pool is out of decor.svg and no green shows in D-9; the brown comes from the pit outline alone."
     }
    ]
   }

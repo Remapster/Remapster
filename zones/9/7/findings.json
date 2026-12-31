@@ -46,6 +46,32 @@
     "I-9": "foot of the east corridor: corner joined, open to the south-east room"
    },
    "summary": "The map follows the style guide of today: straight built walls that join, laid floor in one tone, doorways at their true width, thin stairs in the corridor, a fading passage to 9/6 and a plain lift platform with the label Elevator. Every way is open and no drop lacks its line. One blemish: the leader of Elevator stops right at the hall's wall."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T06:34Z",
+   "reviewed": {
+    "decor.svg": "e2b4c9e7d3fbf245bb42abb79e2df25b1c2dbaa4",
+    "drawing.svg": "09e48db468e0041bf336246d0801d345aa9f9cb0",
+    "labels.json": "f8b98bc1db5e80eb1639c2b79bc8b3b9aa943a0f",
+    "map.svg": "277504bc6e07d33192ca430690ec965292a50277"
+   },
+   "coverage": {
+    "G-7": "the red arrow stands on the landing, about x 875 to 890, y 861 to 867, points east, keeps floor on both sides and is clear of the first tread at x 905; both flights and the fade at the passage to 9/6 are unchanged and right; no bar, as the remark wants",
+    "H-7": "both north rooms open at their doors, the dais has its two side lines and an open flight of steps, the wide room is open to the hall and to the east corridor; clean",
+    "G-8": "two west rooms and their hall, doorways at true width, all corners join, open to the stair corridor and to the round hall; clean",
+    "H-8": "round hall open to the north and to the west, lift ring plain inside as E-10 asks; the leader comes out of the hall's wall by about 13 px. svgq.py leaders flags two lines crossed: the ring is the lift's own outline, so only the hall's wall counts, which N-11 allows",
+    "I-7": "the east corridor leaves the wide room by its doorway and turns south; both sides join, clean",
+    "I-8": "two straight sides of the east corridor, even floor, nothing across; clean",
+    "H-9": "Elevator stands clear of the grid line and of the south-east room, and the leader points at it; the room has its one doorway to the east. People also drop into this room from map 9/6; it is only the foot of that drop, so no arrow is due here",
+    "I-9": "the east corridor turns west into the south-east room, both sides join; clean"
+   },
+   "remarks": {
+    "decorator:one-way-stairs-up": "followed",
+    "reviewer:one-way-stairs-up": "followed: no bar is wanted here, none raised"
+   },
+   "summary": "The new red arrow stands on the landing of the north-west corridor as the remark asks: small, pointing east, clear of the walls and the stairs. The leader of Elevator now comes out of the hall's wall and points at the word. The rest of the map reads clearly, every way is open, and there are no new findings."
   }
  ],
  "findings": [
@@ -64,7 +90,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The leader of Elevator stops at the hall's wall",
@@ -76,6 +102,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Moved the label down, to offset (0, 90). The leader now ends at y 1097, about 13 px past the outer side of the hall's wall, and points at the word. I used 90 instead of 94 because the label has had the smaller type door since the finding, so its leader already came out farther. The text lies at y 1102 to 1130, clear of the grid line at y 1088 and of the south-east room.",
+     "changed": [
+      "lift"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the leader now ends at y 1097, about 13 px past the outer side of the hall's wall, and visibly points at the word; the text at y 1102 to 1130 is clear of the grid line and of the south-east room"
     }
    ]
   }

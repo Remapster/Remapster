@@ -2,9 +2,11 @@
 
 ## This round
 
-- east-gate-closed-from-west, done: wall-107, a built wall line at x 1408 from y 1117 to 1127, closes the opening of the gate over the road east (K-9). The walls beside the road and the road's floor east of the gate are unchanged. The two gate walls it joins are the decorator's (east-gate-posts), so the preview shows the line alone in the road.
-- east-gate-from-east-open-question: nothing changed for it. No arrow is asked for, and the handoff says so.
-- Nothing else in the drawing changed. The handoff entry east-road is rewritten to match.
+The drawing is unchanged; the handoff and this report are.
+
+- blacktea-south-end-open: the drawing already has what it asks for. The two banks end apart, at (1312, 1568) and (1370, 1568), with no line across, and taper there in the preview. The line at about y 1587 is not in this drawing: by the replies to F006 it is the decorator's (bank.blacktea-end). The finished map is only right once the decorator takes it out and lets the water fade; the handoff entry river-banks asks for that, and says that the remark goes before F006.
+- east-gate-closed-from-west: done in the last run, kept. wall-107 closes the gate at x 1408, y 1117 to 1127. The handoff entry east-road now says that the decorator's gate walls meet it (F010).
+- east-gate-from-east-open-question: asks for nothing; no arrow, no change.
 
 ## What is drawn
 
@@ -21,10 +23,11 @@
 
 ## Unsure
 
-- Whether the land behind the shores should stay out. The data calls it reached; I did not find where people would get up there.
+- Whether the land behind the shores should stay out. The brief now lists the largest parts of it as out of reach, which speaks for leaving it out; I did not check every smaller part.
 - The Blacktea River south of y 1387: the banks follow the data, not the game map, and stop at y 1568.
 - The road east: the brief names no exit or passage at its end. With the gate closed from the west, no drawn way leads to it. It keeps its full lines, not the paler ones for floor nobody reaches (F-03), as the remark wants the road left as drawn.
-- Whether wall-107 meets the two gate walls without a step: they end at x 1409, the line stands at x 1408 as asked, and I cannot see them here.
+- The south end of the river on 94/2, which blacktea-south-end-open names as the model: this folder does not show that map, so I could not compare the two.
+- This folder has no walls.svg, so I could not check the drawing against the traced lines again.
 - The low fences left out in the glade close off its two side parts; a reviewer may want them drawn.
 
 ## Checks

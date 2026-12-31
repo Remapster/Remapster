@@ -178,6 +178,85 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #878",
+   "new_remarks": [
+    "cartographer:elevator-rooms-one-door"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "f59e69f24d24b4dd1a6047c36eb2f7a9b1b8290a",
+      "drawing.svg": "0c930597715b9caa8bdf82215eaf9c9de25ee12a",
+      "labels.json": "6e76020f1b47eed520862280b235664fb5cc12bf",
+      "map.svg": "0680e01fe625d295e5ea622d84fab7431322bf58"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-8/b4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "False drop shadow inside three lift rooms"
+      }
+     ],
+     "remarks": {
+      "cartographer:elevator-rooms-one-door": "579767b58a5e"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:elevator-rooms-one-door"
+    ],
+    "remarks": {
+     "cartographer:elevator-rooms-one-door": "579767b58a5e"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+      "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+      "walkable.geojson": "7ca80b590b3932256d99adb24797ff1a01975868"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "3e108db1268226885d6cc7154b7ed72947cb787e",
+      "edges.geojson": "6c6b9771485cdf5113d826adce3551f7551c1d17",
+      "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+      "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+      "trim.json": "9b6431b22baee288efc9327091755f8e45e45d76",
+      "walkable.geojson": "7ca80b590b3932256d99adb24797ff1a01975868"
+     },
+     "decorator": {
+      "drawing.svg": "0c930597715b9caa8bdf82215eaf9c9de25ee12a",
+      "edges.geojson": "6c6b9771485cdf5113d826adce3551f7551c1d17",
+      "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+      "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+      "trim.json": "9b6431b22baee288efc9327091755f8e45e45d76",
+      "walkable.geojson": "7ca80b590b3932256d99adb24797ff1a01975868"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -225,6 +304,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #878; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

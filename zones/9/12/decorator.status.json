@@ -61,30 +61,52 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c187fef1890e08c82be9b50b5b92b79c77d5cb4f",
+    "drawing.svg": "aa2df111d3d4e8274c8500e4608cc6f11c65d117",
+    "edges.geojson": "bb9e47ea13c49e2160dccc1a84e8a284767952bc",
+    "features.geojson": "5760ca09ab0b0c87f968d8341e70021e217a5554",
+    "frame.json": "e9f6e1419a331e1f21ad2867750696ca0b741f54",
+    "trim.json": "8ded7e2b7202254ecb134fbd92bac4fcfd6a993c",
+    "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "applies_to": {
     "box": [
-     1028,
-     928,
-     1100,
+     946,
+     946,
+     1102,
      1010
     ]
    },
-   "id": "east-room-openings",
-   "text": "The openings at (1056, 965) and (1082, 992) are still unproved. Seen in 3D from (1060, 990) in the East Room, plain brick fills the north and the east side without a gap, while the real door _i98 of the West Room shows as a carved door. The game's map draws both places closed. For passing speaks the floor data, which runs through, and the West Room's west opening at (966, 992): the cartographer finds the same brick there, yet the game's map opens it. Nothing in the decor depends on it.",
+   "id": "one-way-doorways-drawn",
+   "text": "The doorways at (966, 992), (1056, 965) and (1082, 992) are proved: by remark one-way-doorways they were tried in the game, and people get into the square rooms there and never back out. Each has a red bar in its gap and a small red arrow into the room (E-09). The gaps in the walls stay open on purpose, though the game's map draws the two east ones closed. The doorway at (992, 965) works both ways and has none. This replaces the earlier entry east-room-openings.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-31"
   },
   {
-   "id": "lift-platforms",
-   "text": "The platform circles (radius 9, from finding F002) and the two names are not on the game's map. The names now read Elevator, as E-10 asks. By F002, 9/4, 9/13 and 9/15 say Lift: Z-01 wants one name in the zone, so those maps need Elevator too when they are next made. The names have no leader: one would cross the round wall, the edge of the shaft and the ring (N-11).",
    "applies_to": {
     "box": [
      790,
@@ -93,16 +115,16 @@
      956
     ]
    },
+   "id": "lift-platforms",
+   "text": "The platform circles (radius 9, from finding F002) and the two names are not on the game's map. The names now read Elevator, as E-10 asks. By F002, 9/4, 9/13 and 9/15 say Lift: Z-01 wants one name in the zone, so those maps need Elevator too when they are next made. Each name now has a leader to its platform, as E-10 asks for a lift in a dark shaft. It crosses the round wall and the rings of the lift.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "floor-holes-no-arrow",
-   "text": "The two square holes in the side rooms have no red arrow on purpose (W-11, E-09); compose fills them. The game's map shows neither hole.",
    "applies_to": {
     "box": [
      902,
@@ -111,6 +133,8 @@
      1082
     ]
    },
+   "id": "floor-holes-no-arrow",
+   "text": "The two square holes in the side rooms have no red arrow on purpose (W-11, E-09); compose fills them. The game's map shows neither hole.",
    "for": [
     "reviewer"
    ],
@@ -119,8 +143,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-corridor-end",
-   "text": "The corridor's stairs climb on past the zone line at y 1360 in the data, to about y 1396. The treads stop at the zone line on purpose: past it is only the fading piece of the way (E-02).",
    "applies_to": {
     "box": [
      1075,
@@ -129,6 +151,8 @@
      1421
     ]
    },
+   "id": "stairs-corridor-end",
+   "text": "The corridor's stairs climb on past the zone line at y 1360 in the data, to about y 1396. The treads stop at the zone line on purpose: past it is only the fading piece of the way (E-02).",
    "for": [
     "reviewer"
    ],
@@ -204,6 +228,42 @@
    "outputs": {
     "decor.svg": "59f954383e197a026d7cc4f9deec9da47f23b751",
     "labels.json": "5c2b9917a3956e072ae66141203e47f6ed694b06"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c187fef1890e08c82be9b50b5b92b79c77d5cb4f",
+    "drawing.svg": "aa2df111d3d4e8274c8500e4608cc6f11c65d117",
+    "edges.geojson": "bb9e47ea13c49e2160dccc1a84e8a284767952bc",
+    "features.geojson": "5760ca09ab0b0c87f968d8341e70021e217a5554",
+    "frame.json": "e9f6e1419a331e1f21ad2867750696ca0b741f54",
+    "trim.json": "8ded7e2b7202254ecb134fbd92bac4fcfd6a993c",
+    "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
+   },
+   "outputs": {
+    "decor.svg": "59f954383e197a026d7cc4f9deec9da47f23b751",
+    "labels.json": "5153f9404e473f9e6e8fdc397fd3037d33359790"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c187fef1890e08c82be9b50b5b92b79c77d5cb4f",
+    "drawing.svg": "aa2df111d3d4e8274c8500e4608cc6f11c65d117",
+    "edges.geojson": "bb9e47ea13c49e2160dccc1a84e8a284767952bc",
+    "features.geojson": "5760ca09ab0b0c87f968d8341e70021e217a5554",
+    "frame.json": "e9f6e1419a331e1f21ad2867750696ca0b741f54",
+    "trim.json": "8ded7e2b7202254ecb134fbd92bac4fcfd6a993c",
+    "walkable.geojson": "a1bfd7adeb8741d55381c20af3d70c5a27b876f2"
+   },
+   "outputs": {
+    "decor.svg": "cccf50b23e301bfbe84b152c427707ef660c487e",
+    "labels.json": "9eaff667554150461be00f2f2f3302e6fb477c65"
    }
   }
  ]

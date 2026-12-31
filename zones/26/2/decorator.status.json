@@ -38,12 +38,28 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "48345e8c941610e47eb464dfed5258443dfab4c8",
+    "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+    "features.geojson": "819969321253b985ccac3e9e33f3f069ef6731f4",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-second-arrows",
-   "text": "Each exit name serves two roads, as on the game map (E-05). A label holds one arrow only, so the arrows of the two southern roads are entries of their own with an empty text: exit.zone_line:z0q2 and exit.zone_line:z0q6. They have the same link as the named one. Meant, not labels whose text got lost.",
    "applies_to": {
     "box": [
      760,
@@ -52,6 +68,8 @@
      815
     ]
    },
+   "id": "exit-second-arrows",
+   "text": "Each exit name serves two roads, as on the game map (E-05). A label holds one arrow only, so the arrows of the two southern roads are entries of their own with an empty text: exit.zone_line:z0q2 and exit.zone_line:z0q6. They have the same link as the named one. Meant, not labels whose text got lost.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "bridge-leader",
-   "text": "The leader of Breakaway Bridge crosses the bridge's own edge and both walls of the ring hall, which is more than N-11 allows. The bridge lies wholly inside the ring, so any leader from outside crosses both walls. The game map runs the same leader on the same line, and the name does not fit inside the ring.",
    "applies_to": {
     "box": [
      1088,
@@ -70,16 +86,16 @@
      1152
     ]
    },
+   "id": "bridge-leader",
+   "text": "The leader of Breakaway Bridge crosses the bridge's own edge and both walls of the ring hall, which is more than N-11 allows. The bridge lies wholly inside the ring, so any leader from outside crosses both walls. The game map runs the same leader on the same line, and the name does not fit inside the ring. Since the shaft is a brown pit (W-12), the leader also runs over the brown of the east pit, and is still readable there. svgq leaders reports it as running along wall-42 too: I read that as its two slanted crossings of that outline added up, as it runs beside no line in the preview.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-31"
   },
   {
-   "id": "west-tunnel-dry",
-   "text": "The game map gives the west tunnel of the fishing cave a faint green too. The data has dry floor there, about 4.6 yalm above the water, and the drawing has floor, so no water is drawn west of x 787. In the east tunnel, water is drawn to x 934 as on the game map, though water.webp marks none there.",
    "applies_to": {
     "box": [
      718,
@@ -88,6 +104,8 @@
      1163
     ]
    },
+   "id": "west-tunnel-dry",
+   "text": "The game map gives the west tunnel of the fishing cave a faint green too. The data has dry floor there, about 4.6 yalm above the water, and the drawing has floor, so no water is drawn west of x 787. In the east tunnel, water is drawn to x 934 as on the game map, though water.webp marks none there.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +114,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "door-steps-left-out",
-   "text": "The one or two low steps in front of the shop doors are left out: they are only about 4 px deep, too little for a flight of lines. Crates, shelves and tables of the shops are left out too, as on the game map.",
    "applies_to": {
     "box": [
      700,
@@ -106,12 +122,32 @@
      1396
     ]
    },
+   "id": "door-steps-left-out",
+   "text": "The one or two low steps in front of the shop doors are left out: they are only about 4 px deep, too little for a flight of lines. Crates, shelves and tables of the shops are left out too, as on the game map.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-24"
+  },
+  {
+   "id": "no-teleport-names",
+   "applies_to": {
+    "box": [
+     1018,
+     1085,
+     1161,
+     1218
+    ]
+   },
+   "text": "N-02 asks for no new name here: the brief, exits.json and the markers list no teleport and no Elevator to another zone. The only ways to other zones are the four roads, which have their names. The ramp and the stairs in the shaft lead to maps 26/3 and 26/1 of this zone, and passages get no name (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -147,6 +183,23 @@
    "outputs": {
     "decor.svg": "fadbb8827be894ae8ce2d0ad7995aab6c4526c3e",
     "labels.json": "5de64d1c29ee350c1971c8f2750c4dd777e55e1f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "48345e8c941610e47eb464dfed5258443dfab4c8",
+    "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+    "features.geojson": "819969321253b985ccac3e9e33f3f069ef6731f4",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "9a991509ed770c16e560f83a6cf00a210b442ffe"
+   },
+   "outputs": {
+    "decor.svg": "fadbb8827be894ae8ce2d0ad7995aab6c4526c3e",
+    "labels.json": "02c71a3c6d6537a465e3ed241a678ec84993ca6e"
    }
   }
  ]

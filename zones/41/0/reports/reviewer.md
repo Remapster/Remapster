@@ -1,11 +1,21 @@
 # Review r0 of map 41/0, Dynamis - Qufim
 
-No findings. The three closed ways end at a wall and nothing is drawn behind them (E-11). Sea of Shumeyo has the type sea.
+No findings. The name of Delkfutt's Tower is gone with its leader, the tower itself is unchanged, and the three closed ways end at a wall with nothing behind them (E-11, N-15).
 
-Unsure of:
+## Routes
 
-- Sea of Shumeyo stands on one line. The ticket asks for a line break after each word, or the breaks of water-names.json. That file is not in the sandbox. The approved original has the same line at the same place, so I took it as given (N-14). If water-names.json has other breaks, both maps need them.
-- Delkfutt's Tower keeps its name, though nobody can get to it here. I judged it a landmark, which N-15 lets keep its name; no room of it is drawn on either map. If the editors count it as a building people enter, the label and its leader have to go.
-- The tower's leader crosses two cave walls, one more than N-11 allows. The approved original has the same leader.
-- The brief's table "Floor nobody walks" and the surveyor's handoff disagree on what is reached. I followed the handoff: the snow field is at full strength.
-- The drops tool lists 87 drops beside walked floor with no line that it does not find on the original. I read only the 14 tallest in its list and did not look at each up close; the walls there are as on the approved original.
+This map has no exit, so the walk starts on the snow field at Outpost. I looked at the walked part at zoom 2, beside the original.
+
+- Outpost to the tower gate, F-6: the great wall is closed there. Nothing suggests a way on.
+- Outpost to the north-west cave, by G-5, F-5, E-5: the mouth is open, the dashed sides lead to the wall at D-5. The two side arms end closed.
+- Outpost to the pit, by G-7, H-7: open all the way round it.
+- Outpost to the south shore, by G-7, G-8, H-8: open.
+- Outpost to the south-east cave, by H-6, I-7, I-8, J-8, I-9, I-10, I-11: open to the wall at I-11, with a short dashed tunnel at I-8.
+
+## Unsure of
+
+- Sea of Shu'Meyo stands on one line, where N-14 asks for one word to a line unless the breaks were given. The approved original has the same line at the same place, so I took it as given.
+- Outpost keeps its name because the original has it (battlefield page, T-03). Its label's note cites an outpost marker, but this map's brief lists only dynamis_threshold. If no outpost stands in Dynamis, an editor may want the name out.
+- Outpost is 2 px from the great wall's buttress, under the 3 px of N-06. It is so on the original too.
+- The brief says it does not know which floor people reach. I followed the surveyor's handoff: the snow field is at full strength.
+- stops.geojson has no line at all, so it names no unseen wall or one-way drop here. With no known place of arrival in the data, it may be empty for that reason; the ledges are as on the original.

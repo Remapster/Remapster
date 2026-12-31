@@ -1,19 +1,22 @@
 # Bhaflau Remnants, map 75/4, decorator, r0
 
-There were no remarks and no findings.
+## Remarks
 
-- **Stairs**: five flights, at the places the cartographer named. The height map climbs about 4 yalms at each, and the texture shows lines across the climb. Five lines each, 5 px apart.
-- **Landmarks**: three teleporters, at (832, 1184), (1216, 1184) and (1024, 1056), a square platform with a round disc. The posts are left out, too small to read.
+- **platform-stencil** (Bev), done: the three teleporter platforms are now the stencil `teleporter-aht-urhgan`, upright, 20 px square, with their middles at (832, 1184), (1216, 1184) and (1024, 1056). The six old shapes are taken out. The new ids are `teleporter-platform-west`, `-east` and `-middle`.
+
+There were no open findings.
+
+## Unchanged
+
+- **Stairs**: five flights, five lines each, 5 px apart.
 - **Water**: none. The blue discs in the texture are the teleporters.
-- **Labels**: none. The game map prints only the title, and the map has no exits.
+- **Labels**: none. The game map prints only the title, and teleporters inside the zone get no name (N-02).
+
+## Checked
+
+- In the preview, the platforms lie on those of the texture and clear of all walls. `decor-check` reports nothing.
 
 ## Unsure
 
-- The game map does not draw the teleporters. They are there because the halls look like dead ends without them.
-- Their paper colour follows L-01, but may read as a thing people walk round, while they step onto it.
-- "Teleporter" is not written on the game map, so they have no label. An editor may want one.
-
-## Round r1
-
-- **F001**, fixed: the three teleporter discs have radius 6 and the paper fill, as the finding gives them for 75/1. The squares are unchanged.
-- The cartographer drew the doorways anew, each as one wall with a gap. No stairs or teleporter is touched by it, so the rest of the decor stays.
+- At 20 px the four corner pillars are small, and at the size of the whole map they run together with the outline. The disc stays clear.
+- A grid line runs through the middle of the west and the east platform and shows faintly over the disc. The positions are the true ones, so they stay.

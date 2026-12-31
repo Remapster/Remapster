@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,30 +33,46 @@
     "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
     "walkable.geojson": "eb4ffb436874c66faee18810d5ab4cec5cd77243"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "77ee4f4f8bdc46224a39cd5d4c7451657fdf4ce8",
+    "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+    "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+    "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+    "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+    "walkable.geojson": "eb4ffb436874c66faee18810d5ab4cec5cd77243"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "west-pool-water",
-   "text": "The deep pit and the low tunnel west of it are filled as a pond, because the game map draws them as one greenish shape. The water data also marks the lower ground east of the ledge; the game map shows plain ground there, so it stays floor.",
    "applies_to": {
     "box": [
      456,
      1130,
-     572,
-     1208
+     538,
+     1196
     ]
    },
+   "id": "west-pool-dry",
+   "text": "No water on this map, on purpose (F005, W-12). The hollow in D-9 and the low tunnel west of it are bare rock in the 3D views, so the pond is out and compose fills the cartographer's data-pit outline brown. This differs from the game map, which tints the shape greenish. The other places the water data marks are plain ground on the game map and stay floor.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "one-way-drops",
-   "text": "Both diagonal ledges have a one-way arrow, from the middle chamber down to the low tunnels. Measured: the floor runs open to the edge, then the rock falls from about -10.5 to -20 within some 6 to 8 yalm. That people really can drop down here is read from the shape and was not tested in the game. The game map shows neither ledge nor arrow. If the drops are not usable, take out drop.west and drop.east.",
    "applies_to": {
     "box": [
      610,
@@ -65,16 +81,16 @@
      1192
     ]
    },
+   "id": "one-way-drops",
+   "text": "Both diagonal ledges have a one-way arrow, from the middle chamber down to the low tunnels. Measured: the floor runs open to the edge, then the rock falls from about -10 to -20. stops.geojson lists both as drops of 9.9 and 9.7 yalm, down to the same sides the arrows point to, with a way back round; a drop in a tunnel keeps its arrow all the same (E-09). Nobody has tested them in the game itself. The game map shows neither ledge nor arrow.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "deck-steps",
-   "text": "The way down to the deck is separate planks with gaps between them, across a climb of about 3 yalm, so it is drawn as stairs. The lines are as long as the planks; the strip north of them is rock.",
    "applies_to": {
     "box": [
      510,
@@ -83,6 +99,8 @@
      1288
     ]
    },
+   "id": "deck-steps",
+   "text": "The way down to the deck is separate planks with gaps between them, across a climb of about 3 yalm, so it is drawn as stairs. The lines are as long as the planks; the strip north of them is rock.",
    "for": [
     "reviewer"
    ],
@@ -91,8 +109,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game map prints no name here, the brief gives none, and the map has no exit to another zone. The passage to map 176/1 gets no label (E-04).",
    "applies_to": {
     "box": [
      340,
@@ -101,6 +117,8 @@
      1420
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name here, the brief gives none, and the map has no exit to another zone. The passage to map 176/1 gets no label (E-04).",
    "for": [
     "reviewer"
    ],
@@ -124,6 +142,23 @@
    },
    "outputs": {
     "decor.svg": "1051119a6bf4460c785be8af1ec3711d14b9e494",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "77ee4f4f8bdc46224a39cd5d4c7451657fdf4ce8",
+    "edges.geojson": "4e4f7961aa0bf4bf523924b73f5b2b7632569ba7",
+    "features.geojson": "552bb42ca004aaada575156bd48b8f9a47a4d20e",
+    "frame.json": "4eccf21a51cdb522324b1671938470a9d8a5b00f",
+    "trim.json": "3507ce9fa3ec81a2d8a6a998a6657bdfea7acc60",
+    "walkable.geojson": "eb4ffb436874c66faee18810d5ab4cec5cd77243"
+   },
+   "outputs": {
+    "decor.svg": "ae665156381634bb8fc170bf88ac435ba202d46d",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

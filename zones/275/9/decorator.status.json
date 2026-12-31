@@ -56,18 +56,36 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1daa7f8a24543d4443794279000e0f6eb54e2f6f",
+    "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+    "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+    "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+    "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+    "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "no-landmarks-no-labels",
-   "text": "labels.json is empty on purpose, and decor.svg holds only one one-way arrow in the long hall. The game map draws only walls and floor here: no landmark, no water and no name. The brief lists no exit to another zone, so there is no exit label either, and passages get no name (E-04).",
+   "text": "labels.json and decor.svg are empty on purpose. The game map draws only walls and floor here: no landmark, no water and no name. The brief lists no exit to another zone, so there is no exit label either, and passages get no name (E-04). The lift shaft gets no lift, name or arrow (remark lift-shaft-pit).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "id": "climbs-are-ramps",
@@ -80,8 +98,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "band-long-hall",
-   "text": "The V-shaped band south of the ramp is plain floor on purpose. F001 asked for stair lines there and F006 asked for them to go. Seen from the side in 3D, from (903, 1128) looking west, the band is one smooth slope of about 1.4 yalm: its lines are only in the texture, with no risers. The same hall on the zone's other maps is plain floor there too, by F006 (Z-01).",
    "applies_to": {
     "box": [
      890,
@@ -90,6 +106,8 @@
      1165
     ]
    },
+   "id": "band-long-hall",
+   "text": "The V-shaped band south of the ramp is plain floor on purpose. F001 asked for stair lines there and F006 asked for them to go. Seen from the side in 3D, from (903, 1128) looking west, the band is one smooth slope of about 1.4 yalm: its lines are only in the texture, with no risers. The same hall on the zone's other maps is plain floor there too, by F006 (Z-01).",
    "for": [
     "reviewer"
    ],
@@ -98,8 +116,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "side-strip-arrows",
-   "text": "Only the west ledge of the long hall has a one-way arrow, as F005 asks. The two ledges are alike, but two arrows at this angle would cross in the middle of the ramp. The arrow is the small size, at 45 degrees, as the strip is only 15 px wide.",
    "applies_to": {
     "box": [
      890,
@@ -108,16 +124,16 @@
      1128
     ]
    },
+   "id": "side-strips-no-arrow",
+   "text": "The two ledges of the long hall have no one-way arrow on purpose. The south end of each side strip is open to the top of the ramp, so the ramp leads back up in the same hall, and E-09 now leaves the arrow out there. This takes the place of F004 and F005, which asked for one.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "hall-pedestals-left-out",
-   "text": "The two small pedestals in the square hall, at (1101, 896) and (1139, 896), are left out: about 4 px across, and not on the game map.",
    "applies_to": {
     "box": [
      1097,
@@ -126,6 +142,8 @@
      900
     ]
    },
+   "id": "hall-pedestals-left-out",
+   "text": "The two small pedestals in the square hall, at (1101, 896) and (1139, 896), are left out: about 4 px across, and not on the game map.",
    "for": [
     "reviewer"
    ],
@@ -183,6 +201,23 @@
    },
    "outputs": {
     "decor.svg": "4c9b9adaca93ee6bec1484d65dbec4fb8883f11b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1daa7f8a24543d4443794279000e0f6eb54e2f6f",
+    "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+    "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+    "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+    "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+    "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+   },
+   "outputs": {
+    "decor.svg": "2bff2575d74fc195cd363119f2aea3a096ceb105",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

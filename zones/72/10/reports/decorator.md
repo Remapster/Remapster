@@ -1,22 +1,22 @@
-# Decorator, map 72/10, round r1
+# Decorator, map 72/10, round r0 (regeneration ticket)
 
-There are no remarks.
+## Remarks
 
-## Findings
+- no-drop-low-hall: done. The arrow one-way-hall was already gone from the files I got. I drew no other, and the ledge line runs through without a gap.
+- platform-stencil: done. The three platforms are the stencil `teleporter-aht-urhgan`, upright, 20 px square, with their middles at (1066, 1066), (982, 1066) and (1024, 1093). The six old shapes are out.
 
-- F001, fixed: the one-way arrow has the stencil's own size. In r0 I halved it after one try at the west side; a search over places and directions shows that the full size does fit on the east side.
+There are no open findings.
 
-## Drawn
+## Unchanged
 
-- Stairs in the corridor: five treads from x 950 to 970, running north to south, where the texture shows ribs and the floor climbs from 0 to 4 yalm.
-- Three teleporters in the hall, each a square base with a disc.
-- One red one-way arrow over the hall's ledge, on the east side.
-- Exit label Caedarva Mire, with its arrow starting where the way fades out.
+- Stairs in the corridor: five treads from x 950 to 970.
+- Exit label Caedarva Mire with its arrow. The game map names nothing else, and there is no water.
 
-There is no water on this map. The game map names nothing but the exit, so there are no other labels.
+## Checked
+
+The preview beside the game map and the texture: the platforms lie on those of the texture and touch no wall or ledge. `decor-check`, `labels` and `leaders` report nothing.
 
 ## Unsure of
 
-- The one-way arrow fits tightly, about 1.5 px clear of the nearest lines, and the ledge crosses it 20 px past the stencil's anchor. Its light border pales the column and the wall beside the head a little.
-- The teleporters are not on the game map. They have the paper colour inside (L-01), though people can step onto them.
-- The exit's name is on one line and about 70 px lower than the game map prints it.
+- Nobody can reach the low south part of the hall, by the remark and by the data. Its walls still have full lines; F-03 may ask for paler ones. That is the cartographer's, and it is in the handoff.
+- The exit's name is on one line and about 70 px lower than the game map prints it, to keep off a grid line (N-05).

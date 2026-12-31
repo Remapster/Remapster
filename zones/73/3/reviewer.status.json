@@ -52,6 +52,83 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #799",
+   "new_remarks": [
+    "decorator:platform-stencil"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "c2fa160b830bad0c3a51cbafd31e4fbe613cd4c8",
+      "drawing.svg": "570bc6089eb5702a0fe891d22dce752eedf0d6c3",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "1c509bc61cd95a9901e4c4188543fd33e40c7ee7"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-8/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The walls between the three middle rooms run too close together"
+      }
+     ],
+     "remarks": {
+      "decorator:platform-stencil": "e9ffd0ab6af8"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:platform-stencil"
+    ],
+    "remarks": {
+     "decorator:platform-stencil": "e9ffd0ab6af8"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "70a035fa3dd529c847dd6473481b85500bf71127",
+      "frame.json": "344452e7ddc9939fec3bbe4c8ace3319b3670c41",
+      "walkable.geojson": "40e49baeb2ba15161baca48c10cef16bbac701b8"
+     },
+     "cartographer": {
+      "edges.geojson": "fb7058966a0da6348973a6a5523966a30faa83b4",
+      "features.geojson": "70a035fa3dd529c847dd6473481b85500bf71127",
+      "frame.json": "344452e7ddc9939fec3bbe4c8ace3319b3670c41",
+      "trim.json": "d2a04797e48b15394c9415b0bdd0d24b783d381c",
+      "walkable.geojson": "40e49baeb2ba15161baca48c10cef16bbac701b8"
+     },
+     "decorator": {
+      "decorator.feedback.json": "d781daf1aed66e4cfb9981bb6f4f5605452acecd",
+      "drawing.svg": "570bc6089eb5702a0fe891d22dce752eedf0d6c3",
+      "edges.geojson": "fb7058966a0da6348973a6a5523966a30faa83b4",
+      "features.geojson": "70a035fa3dd529c847dd6473481b85500bf71127",
+      "frame.json": "344452e7ddc9939fec3bbe4c8ace3319b3670c41",
+      "trim.json": "d2a04797e48b15394c9415b0bdd0d24b783d381c",
+      "walkable.geojson": "40e49baeb2ba15161baca48c10cef16bbac701b8"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -69,6 +146,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #799; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

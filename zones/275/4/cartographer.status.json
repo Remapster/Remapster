@@ -53,13 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "920632a2b672b12aa7dc8ecdf49121b39b8e4c4b",
+    "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+    "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+    "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+    "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+    "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ledge-strips",
-   "meant": true,
-   "text": "Two drops lie side by side here: from the terrace beside the pillar (178 yalms) down to a narrow ledge (176) and from there to the low floor (170). The strip between the two lines is that ledge. People can only drop onto it, so nothing walks into it.",
    "applies_to": {
     "box": [
      930,
@@ -68,6 +83,9 @@
      952
     ]
    },
+   "id": "ledge-strips",
+   "meant": true,
+   "text": "Two drops lie side by side here: from the terrace beside the pillar (178 yalms) down to a narrow ledge (176) and from there to the low floor (170). The strip between the two lines is that ledge. People can only drop onto it, so nothing walks into it.",
    "for": [
     "decorator",
     "reviewer"
@@ -77,9 +95,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ledge-strips-south",
-   "meant": true,
-   "text": "The same narrow ledge on the south side of the hall, mirrored.",
    "applies_to": {
     "box": [
      930,
@@ -88,6 +103,9 @@
      1060
     ]
    },
+   "id": "ledge-strips-south",
+   "meant": true,
+   "text": "The same narrow ledge on the south side of the hall, mirrored.",
    "for": [
     "decorator",
     "reviewer"
@@ -97,8 +115,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hall-outline",
-   "text": "The game map draws the great hall as a plain box. The data has slanted corners, a north and a south wall set 13 px in between u 899 and u 972, and two solid pillars. The drawing follows the data. The floor the pictures show behind the slanted walls is hidden and is left out.",
    "applies_to": {
     "box": [
      824,
@@ -107,6 +123,8 @@
      1073
     ]
    },
+   "id": "hall-outline",
+   "text": "The game map draws the great hall as a plain box. The data has slanted corners, a north and a south wall set 13 px in between u 899 and u 972, and two solid pillars. The drawing follows the data. The floor the pictures show behind the slanted walls is hidden and is left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -116,8 +134,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "corridor-width",
-   "text": "Corridors are 18 px wide, on the edge of the walkable floor, as on the other maps of the zone (F004). The thin wall faces in the data stand about 12 px apart; that difference is known.",
    "applies_to": {
     "box": [
      704,
@@ -126,6 +142,8 @@
      1340
     ]
    },
+   "id": "corridor-width",
+   "text": "Corridors are 18 px wide, on the edge of the walkable floor, as on the other maps of the zone (F004). The thin wall faces in the data stand about 12 px apart; that difference is known.",
    "for": [
     "decorator",
     "reviewer"
@@ -135,8 +153,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "south-door",
-   "text": "Open on purpose: door _7mi leads south to 275/7. The game map shows a closed wall.",
    "applies_to": {
     "box": [
      915,
@@ -145,6 +161,8 @@
      1372
     ]
    },
+   "id": "south-door",
+   "text": "Open on purpose: door _7mi leads south to 275/7. The game map shows a closed wall.",
    "for": [
     "decorator",
     "reviewer"
@@ -154,8 +172,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "east-door",
-   "text": "Open on purpose: door _pm6 leads east to 275/8. The game map shows a closed wall.",
    "applies_to": {
     "box": [
      1079,
@@ -164,6 +180,8 @@
      1193
     ]
    },
+   "id": "east-door",
+   "text": "Open on purpose: door _pm6 leads east to 275/8. The game map shows a closed wall.",
    "for": [
     "decorator",
     "reviewer"
@@ -173,27 +191,25 @@
    "at": "2026-12-28"
   },
   {
-   "id": "root",
-   "text": "A big root comes up through broken floor in the middle of this hall, with a gap of a few px round it. The game map shows nothing, and neither does the drawing: plain floor. A small landmark is possible.",
    "applies_to": {
     "box": [
-     1046,
-     1174,
-     1068,
-     1194
+     1042,
+     1172,
+     1070,
+     1200
     ]
    },
+   "id": "root",
+   "text": "The great root is a solid thing people walk round: the closed natural line wall-13, about 12 px across, with bare paper inside, as the remark root-outline asks. It is no hole and no pit, so it has no mark. The game map shows nothing here. The line is the whole drawing of the root: the older landmark shape for it (F005) is no longer needed on top. By the remark, all six chambers with this root in the zone get the same outline.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "west-platform",
-   "text": "A stepped, diamond-shaped platform about 1.5 yalms high stands in the middle of the west hall, with steps on its east side. People walk over it, so the drawing has plain floor and no ledge (F001).",
    "applies_to": {
     "box": [
      722,
@@ -202,6 +218,8 @@
      1002
     ]
    },
+   "id": "west-platform",
+   "text": "A stepped, diamond-shaped platform about 1.5 yalms high stands in the middle of the west hall, with steps on its east side. People walk over it, so the drawing has plain floor and no ledge (F001).",
    "for": [
     "decorator",
     "reviewer"
@@ -211,8 +229,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hall-steps",
-   "text": "The west part of the great hall goes down in low steps of about half a yalm, from 181 to 178 yalms, at about u 872 and u 886 on the middle line. East of u 912 the floor is a ramp down to 170. The sloping corridors are ramps too, without steps, as seen in the west one and in the north ring.",
    "applies_to": {
     "box": [
      826,
@@ -221,6 +237,8 @@
      1071
     ]
    },
+   "id": "hall-steps",
+   "text": "The west part of the great hall goes down in low steps of about half a yalm, from 181 to 178 yalms, at about u 872 and u 886 on the middle line. East of u 912 the floor is a ramp down to 170. The sloping corridors are ramps too, without steps, as seen in the west one and in the north ring.",
    "for": [
     "decorator"
    ],
@@ -229,8 +247,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "door-jambs",
-   "text": "The pairs of 3 px lines at the six passages and at the west hall's door are door jambs: the doorway is 12 px wide, the corridor 18 px. lint calls them stubs.",
    "applies_to": {
     "box": [
      704,
@@ -239,6 +255,8 @@
      1372
     ]
    },
+   "id": "door-jambs",
+   "text": "The pairs of 3 px lines at the six passages and at the west hall's door are door jambs: the doorway is 12 px wide, the corridor 18 px. lint calls them stubs.",
    "for": [
     "decorator",
     "reviewer"
@@ -292,6 +310,22 @@
    },
    "outputs": {
     "drawing.svg": "e5f716e1c5080545543de8a3b5ada26c857279f0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "920632a2b672b12aa7dc8ecdf49121b39b8e4c4b",
+    "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+    "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+    "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+    "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+    "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+   },
+   "outputs": {
+    "drawing.svg": "ee185ed82240f35c5d9a9d29fa4d50d9833513f9"
    }
   }
  ]

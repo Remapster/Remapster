@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,30 +38,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5173b3d906ef266b59c5b8945be231f2905741f0",
+    "edges.geojson": "df74ef15895c55f5a8bec80df7a0d6c7ed4e5030",
+    "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+    "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+    "trim.json": "6a9a556acab5d24f7f9cdd23203c092d1c6a3614",
+    "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "south-footbridge-sides",
-   "text": "The runs of the two footbridges past the side walls look different in the preview: at (652, 696) their sides are dashed, at (652, 1464) they are solid. They are the same footbridge. Please give floor-5 and floor-6 (north) and floor-32 and floor-33 (south) the same data-covered.",
-   "applies_to": {
-    "box": [
-     560,
-     1452,
-     744,
-     1476
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "channel-colour",
-   "text": "The ground of the channels, the four openings of the south hall included, has the river colour (rm-f-water), because the game map tints all of it green. The data has only dry dark ground there at -5 yalms, no water surface. The colour of rivers was taken as the zone is one of waterways; the pond colour would be nearer to the game map's green. Whichever is chosen should be the same on the zone's other maps.",
    "applies_to": {
     "box": [
      592,
@@ -70,6 +63,8 @@
      1596
     ]
    },
+   "id": "channel-colour",
+   "text": "The ground of the channels, the four openings of the south hall included, has the river colour (rm-f-water), because the game map tints all of it green. The data has only dry dark ground there at -5 yalms, no water surface. The colour of rivers was taken as the zone is one of waterways; the pond colour would be nearer to the game map's green. Whichever is chosen should be the same on the zone's other maps.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +73,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gate-bars",
-   "text": "The five great gates are drawn as on the zone's other maps (F002): a paper bar with an outline, 39 by 8 px, on each side of the way, which stays open (E-01). The bars lie on the end walls on purpose, so svgq.py decor-check may name them. They stand where the data has the gates; the game map prints the west one about 12 px further east.",
    "applies_to": {
     "box": [
      600,
@@ -88,6 +81,8 @@
      1600
     ]
    },
+   "id": "gate-bars",
+   "text": "The five great gates are drawn as on the zone's other maps (F002): a paper bar with an outline, 39 by 8 px, on each side of the way, which stays open (E-01). The bars lie on the end walls on purpose, so svgq.py decor-check may name them. They stand where the data has the gates; the game map prints the west one about 12 px further east.",
    "for": [
     "reviewer"
    ],
@@ -96,16 +91,16 @@
    "at": "2026-12-28"
   },
   {
+   "applies_to": {
+    "box": [
+     592,
+     564,
+     1352,
+     1596
+    ]
+   },
    "id": "no-labels",
    "text": "labels.json is empty on purpose: the game map prints no name but the title, and the brief has no exits, only passages, which get no label.",
-   "applies_to": {
-    "box": [
-     592,
-     564,
-     1352,
-     1596
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -114,8 +109,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-stairs",
-   "text": "The ways climb and fall by 2 to 6 yalms at the crossings, the stone platforms and the halls. Seen in 3D the two checked, at (652, 700) and at the north hall's west way, are smooth plank ramps, and the texture shows only planks elsewhere, so no stairs are drawn.",
    "applies_to": {
     "box": [
      592,
@@ -124,6 +117,8 @@
      1596
     ]
    },
+   "id": "no-stairs",
+   "text": "The ways climb and fall by 2 to 6 yalms at the crossings, the stone platforms and the halls. Seen in 3D the two checked, at (652, 700) and at the north hall's west way, are smooth plank ramps, and the texture shows only planks elsewhere, so no stairs are drawn.",
    "for": [
     "reviewer"
    ],

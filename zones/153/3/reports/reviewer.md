@@ -1,20 +1,34 @@
-# Review r0 after the zone review, map 153/3 (The Boyahda Tree)
+# Review r0, map 153/3 (The Boyahda Tree), regeneration ticket of 2026-12-31
 
-All 43 cells asked for were looked at. Five findings are fixed (F001, F002, F005, F006, F007), two for compose stay open (F003, F004), and one is new.
+All 45 drawn cells were looked at. The four remarks are followed, F003, F004 and F008 are fixed, and one low finding for compose is new. Nothing is open for a role.
+
+## The remarks
+
+- `hall-step-ledge`: `ledge-15` runs from wall to wall. The heights fall there from -8.4 to -10.9 yalm. Its east end is at 920,1029, not at 916,1024, so that it meets the wall.
+- `stream-shelf-wall`: `wall-28`, with bare paper behind it.
+- `cliff-top-bare`: no floor inside, outline at full strength, the line to the pond kept.
+- `two-more-one-way-drops`: both arrows are there at 0.65 of the size, pointing the right way, with floor free beside them.
 
 ## New
 
-- cartographer, low: the small shelf at the stream (`ledge-8`, G-6) is still a closed cell. The cartographer asked whether it should go the way of the other banks: yes.
+- compose, low: thin pale slivers along the wall in I-8, where the tone changes.
 
-## Still open, for compose
+## Routes
 
-- F003, medium: the north-east tunnels, 28 yalm higher, have the same tone as the chambers.
-- F004, low: a tiny pale sliver beside `ledge-8`. It goes if the new finding is followed.
+- Map 4 (F-3) to the north hall, by F-4: open.
+- Map 2 (I-5) to the pool, by H-5: one way in, shown by the red arrow. The line at the pool is the shore. On to the hall only through the water.
+- North hall to the middle hall, by G-8: down only, shown by ledge and arrow.
+- North hall to the west chamber, by F-8 and F-9: open. On to the south-west chamber only through the pond (E-10, F-10, E-11, F-11).
+- South-west chamber to the south tunnel, by F-12, G-12 and G-11: down only, shown by ledge and arrow.
+- Middle hall to the blind south chamber, by G-10, G-11, H-11 and H-12: open.
+- Middle hall to map 2 (J-7), by H-9, I-9, I-8 and J-8: open; the climb shows in the tone. The branch to J-9 is a blind end.
+- Cloister of Storms (K-12) to the middle hall, by J-12, J-11 and I-11 or J-10, then I-10: down only, shown by ledge and arrow. No way in the other direction shows on this map.
+- The game map has no landmark, wood or hill that is missing here.
 
 ## What I am unsure of
 
-- **Side tunnel (F002).** Whether people can walk up the bank is a judgement from the heights and the 3D picture. Part of the evidence in the cartographer's reply looks like the cut edge of the roof, not the floor. It is a blind end, so little hangs on it.
-- **Map 153/1.** Its files are not in my folder. That the ledges, walls and pond edges now match it I can only judge from the zone review's words.
-- **Narrow bank in F-6.** The west wall there still has a thin strip of steep bank inside it, with no line. I took it as too narrow to matter.
-- **Water.** Nothing in the data says whether players can wade the pond and the stream. The way east to map 2 and the south-west chamber can only be reached through water on this map.
-- **The way to the Cloister of Storms.** From the middle chamber people cannot climb the bank at I-10, and I found no other way to the exit on this map. Someone who knows the zone should confirm both.
+- **Water.** Nothing in the data says whether people can wade the stream and the pond. The way from map 2 in H-5 and the south-west chamber hang on it.
+- **The way to the Cloister of Storms.** From the middle hall people cannot climb the bank at I-10, and I found no other way to the exit on this map. Someone who knows the zone should confirm it.
+- **The way back over the step in G-8.** `stops.geojson` says there is some way back up. The arrow is still right by E-09, as it is a drop in a passage.
+- **The jog at 902,813 (G-6).** A small sharp notch in the wall is left. It is the end point the remark gives, so I did not raise it.
+- **Side tunnel (J-11).** That nobody can walk up its bank is still a judgement from the heights and the 3D picture.

@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6a1a46ae084ded4f4a6661d2a97da721c6afc90d",
+    "edges.geojson": "240a14cb265df1ad3536e61714225e49dedcdbc5",
+    "features.geojson": "3934297a92ab52b83e6ad8c7fe7fc51b73b8ecfa",
+    "frame.json": "34e264c594ac0eb329045043cf8b598878a55ef6",
+    "trim.json": "0bc21428194ef9b7772c0f7eff43090a96b160ba",
+    "walkable.geojson": "2eeffe462ed0a0b6323aa7111bdfc30aced9850f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "spiral-stairs",
-   "text": "The stairway down to map 157/4. Its steps north of y 832 belong to that map, so there is no data floor there; the game map draws the whole curl, so the floor goes on and the round wall stays solid. It is on the map's floor and not in context on purpose: in context the fade broke the round wall. The S-shaped line with the round core, and the outer kerb (1214, 890) to (1271, 845), are drops. Steps for the decorator: from the top step, about (1205, 851) to (1214, 890), counterclockwise round the core, down to 60 yalms at (1253, 832) and on along the north side. The game map draws the top step as a line; I left it to the stairs.",
    "applies_to": {
     "box": [
      1190,
@@ -33,7 +49,9 @@
      896
     ]
    },
+   "id": "spiral-stairs",
    "meant": true,
+   "text": "The stairway down to map 157/4. Its steps north of y 832 belong to that map, so there is no data floor there; the game map draws the whole curl, so the floor goes on and the round wall stays solid. It is on the map's floor and not in context on purpose: in context the fade broke the round wall. The S-shaped line with the round core, and the outer kerb (1214, 890) to (1271, 845), are drops. Steps for the decorator: from the top step, about (1205, 851) to (1214, 890), counterclockwise round the core, down to 60 yalms at (1253, 832) and on along the north side. The game map draws the top step as a line; I left it to the stairs.",
    "for": [
     "decorator",
     "reviewer"
@@ -43,8 +61,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "spiral-shadow",
-   "text": "compose lays a faint shadow on the upper floor west and south of the spiral's core, the higher side, because this map has no heights inside the curl. I tried the stairs as a floor piece of their own and with a context piece as well: no change. Only context alone avoids it, and that fades the round wall.",
    "applies_to": {
     "box": [
      1165,
@@ -53,6 +69,8 @@
      890
     ]
    },
+   "id": "spiral-shadow",
+   "text": "compose lays a faint shadow on the upper floor west and south of the spiral's core, the higher side, because this map has no heights inside the curl. I tried the stairs as a floor piece of their own and with a context piece as well: no change. Only context alone avoids it, and that fades the round wall.",
    "for": [
     "reviewer"
    ],
@@ -61,8 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stair-ends",
-   "text": "Two lines end free on purpose: the core of the spiral at (1235, 823) and the outer kerb at (1214, 890), at the top step. Both end so on the game map.",
    "applies_to": {
     "box": [
      1196,
@@ -71,7 +87,9 @@
      894
     ]
    },
+   "id": "stair-ends",
    "meant": true,
+   "text": "Two lines end free on purpose: the core of the spiral at (1235, 823) and the outer kerb at (1214, 890), at the top step. Both end so on the game map.",
    "for": [
     "reviewer"
    ],
@@ -80,8 +98,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "dark-arms",
-   "text": "The three dark arms are outlined with no floor and no pit mark. The game map paints them grey-green and the data flags them as water, so they are for the decorator to fill as water; until then they show as paper. The textures show a dark stone bottom about 3 yalms down and no water surface. If the reviewer wants pits, put data-pit on the three closed lines (W-12).",
    "applies_to": {
     "box": [
      736,
@@ -90,6 +106,8 @@
      1184
     ]
    },
+   "id": "dark-arms",
+   "text": "The three dark arms are outlined with no floor and no pit mark. The game map paints them grey-green and the data flags them as water, so they are for the decorator to fill as water; until then they show as paper. The textures show a dark stone bottom about 3 yalms down and no water surface. If the reviewer wants pits, put data-pit on the three closed lines (W-12).",
    "for": [
     "decorator",
     "reviewer"
@@ -99,8 +117,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "arm-ends",
-   "text": "The arms end at the honeycomb wall, a little short of the game map's rounder ends. The small flared pieces behind that wall are out of sight and left out.",
    "applies_to": {
     "box": [
      736,
@@ -109,6 +125,8 @@
      1184
     ]
    },
+   "id": "arm-ends",
+   "text": "The arms end at the honeycomb wall, a little short of the game map's rounder ends. The small flared pieces behind that wall are out of sight and left out.",
    "for": [
     "reviewer"
    ],
@@ -117,8 +135,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hole-north",
-   "text": "The round hole in the north chamber is real and drops to the map below; the game map does not show it. It is marked data-hole.",
    "applies_to": {
     "box": [
      1012,
@@ -127,6 +143,8 @@
      780
     ]
    },
+   "id": "hole-north",
+   "text": "The round hole in the north chamber is real and drops to the map below; the game map does not show it. It is marked data-hole.",
    "for": [
     "decorator",
     "reviewer"
@@ -136,8 +154,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-stairs",
-   "text": "Stairs, left as plain floor: the south corridor climbs from 64 yalms at y 1216 to 72 at x 960 on the west and x 1088 on the east side, round both bends; and the way north climbs from y 1262 to 76 at y 1216 and on to map 157/6. The game map draws lines across at y 1216 and at x 960 and 1088.",
    "applies_to": {
     "box": [
      872,
@@ -146,6 +162,8 @@
      1310
     ]
    },
+   "id": "south-stairs",
+   "text": "Stairs, left as plain floor: the south corridor climbs from 64 yalms at y 1216 to 72 at x 960 on the west and x 1088 on the east side, round both bends; and the way north climbs from y 1262 to 76 at y 1216 and on to map 157/6. The game map draws lines across at y 1216 and at x 960 and 1088.",
    "for": [
     "decorator"
    ],
@@ -154,8 +172,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "plain-walls",
-   "text": "Left out on purpose (W-07, W-08), as on the game map: the half pillars in the chamber walls, 2 yalms deep, the zigzag of the corridor walls, and the rings of the thin pipes. In the south stairs the walls run along the foot of the sloping wall base, inside the edge of the texture.",
    "applies_to": {
     "box": [
      740,
@@ -164,12 +180,35 @@
      1312
     ]
    },
+   "id": "plain-walls",
+   "text": "Left out on purpose (W-07, W-08), as on the game map: the half pillars in the chamber walls, 2 yalms deep, the zigzag of the corridor walls, and the rings of the thin pipes. In the south stairs the walls run along the foot of the sloping wall base, inside the edge of the texture.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "south-corridor-wall",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1050,
+     1264,
+     1078,
+     1306
+    ]
+   },
+   "text": "wall-17 closes the south corridor east of the way north on purpose, from side to side, as the remark cartographer:south-corridor-barrier asks. The game map does not draw it. It is a solid base with an open lattice on top, not a door: no opening, symbol or arrow. It replaces the surveyor's note lattice-removed, which says to draw the corridor open. The floor is flat at 72 yalms on both sides, so no stair tread belongs at it. The way to 157/6 is reached from the west side only; the east side is reached through the east chambers.",
+   "for": [
+    "decorator",
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -186,6 +225,22 @@
    },
    "outputs": {
     "drawing.svg": "f652bda8a43cafe705f75961c3c0671ac4c1dcfe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6a1a46ae084ded4f4a6661d2a97da721c6afc90d",
+    "edges.geojson": "240a14cb265df1ad3536e61714225e49dedcdbc5",
+    "features.geojson": "3934297a92ab52b83e6ad8c7fe7fc51b73b8ecfa",
+    "frame.json": "34e264c594ac0eb329045043cf8b598878a55ef6",
+    "trim.json": "0bc21428194ef9b7772c0f7eff43090a96b160ba",
+    "walkable.geojson": "2eeffe462ed0a0b6323aa7111bdfc30aced9850f"
+   },
+   "outputs": {
+    "drawing.svg": "13f7b5b69272c479d01618113932d7034c4e4827"
    }
   }
  ]

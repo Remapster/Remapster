@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,43 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6010d256c4f1df72f219e32455a4ee953f484a18",
+    "drawing.svg": "b2e7e24dfeaa78ba784affb1232ee60466941a40",
+    "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+    "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+    "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+    "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+    "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6010d256c4f1df72f219e32455a4ee953f484a18",
+    "drawing.svg": "7364469c774fbc193b83ae71eab82cf67bafd802",
+    "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+    "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+    "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+    "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+    "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "ponds-not-on-game-map",
-   "text": "The game map shows no water here. The two streams with their pools are drawn as ponds because the data flags them as water and the dark beds show in the texture map. The floorplan leaves the floor open for them.",
    "applies_to": {
     "box": [
      455,
@@ -34,6 +65,8 @@
      780
     ]
    },
+   "id": "ponds-not-on-game-map",
+   "text": "The game map shows no water here. The two streams with their pools are drawn as ponds because the data flags them as water and the dark beds show in the texture map. The floorplan leaves the floor open for them.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +75,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ponds-not-on-game-map-south",
-   "text": "The same for the stream and pool of the south hall.",
    "applies_to": {
     "box": [
      879,
@@ -52,6 +83,8 @@
      1210
     ]
    },
+   "id": "ponds-not-on-game-map-south",
+   "text": "The same for the stream and pool of the south hall.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +93,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "great-trees",
-   "text": "One canopy stencil stands in each closed trunk outline. The great trees grow in the cave itself (L-09) and explain why nobody walks there. The game map does not draw them. The south tree is at 1019,1155.",
    "applies_to": {
     "box": [
      482,
@@ -70,6 +101,8 @@
      658
     ]
    },
+   "id": "great-trees",
+   "text": "One canopy stencil stands in each closed trunk outline. The great trees grow in the cave itself (L-09) and explain why nobody walks there. The game map does not draw them. The south tree is at 1019,1155.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +111,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "crossing-arrow-angle",
-   "text": "The ledge runs south-west to north-east, so the drop goes south-east. The one-way arrow points nearly east on purpose: turned square to the ledge, its tail or head would lie on a wall, as the way is narrow.",
    "applies_to": {
     "box": [
      1226,
@@ -88,6 +119,8 @@
      918
     ]
    },
+   "id": "crossing-arrow-angle",
+   "text": "The ledge runs south-west to north-east, so the drop goes south-east. The one-way arrow points nearly east on purpose: turned square to the ledge, its tail or head would lie on a wall, as the way is narrow.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +129,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "north-east-exit",
-   "text": "The game map has neither this tunnel nor its exit; the name comes from exits.json. The label stands beside the arrow because the north crossing lies right below it.",
    "applies_to": {
     "box": [
      1515,
@@ -106,6 +137,8 @@
      842
     ]
    },
+   "id": "north-east-exit",
+   "text": "The game map has neither this tunnel nor its exit; the name comes from exits.json. The label stands beside the arrow because the north crossing lies right below it.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +147,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tunnels-are-ramps",
-   "text": "The brief calls the three ways to map 153/2 stairs. The texture map shows no lines across the climb and the height changes evenly, so they are ramps with no stair lines (F-08). The other two are at 512,805 and 858,1150.",
    "applies_to": {
     "box": [
      69,
@@ -124,12 +155,32 @@
      953
     ]
    },
+   "id": "tunnels-are-ramps",
+   "text": "The brief calls the three ways to map 153/2 stairs. The texture map shows no lines across the climb and the height changes evenly, so they are ramps with no stair lines (F-08). The other two are at 512,805 and 858,1150. Those two have a steep face on the way, where people only slide down; the red arrows stand there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arrivals-arrows",
+   "applies_to": {
+    "box": [
+     496,
+     785,
+     888,
+     1168
+    ]
+   },
+   "text": "Remark arrivals-from-map-2: oneway.map-2-west and oneway.map-2-south stand across ledge-7 and ledge-8 at 0.65 of the full size. Each is turned 5 degrees off straight north or east, and the south one stands 3 px north of the spot in the remark, so that the head keeps floor free on both sides.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -147,6 +198,24 @@
    },
    "outputs": {
     "decor.svg": "14b944c5c996908dbc572f3d310fba68f5f91999",
+    "labels.json": "1b82742a83db88c439944868b89b01fdd1fd6279"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6010d256c4f1df72f219e32455a4ee953f484a18",
+    "drawing.svg": "b2e7e24dfeaa78ba784affb1232ee60466941a40",
+    "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+    "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+    "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+    "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+    "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+   },
+   "outputs": {
+    "decor.svg": "7defca337bb4ecd5348d9d8b8817c6c4ba76f6a9",
     "labels.json": "1b82742a83db88c439944868b89b01fdd1fd6279"
    }
   }

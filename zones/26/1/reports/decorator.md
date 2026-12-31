@@ -1,15 +1,15 @@
-# Decorator, map 26/1, regeneration run of 2026-12-30, round r1
+# Decorator, map 26/1, regeneration run of 2026-12-31, round r0
 
-There were no remarks and no open findings for the decorator. The decor and labels are those of the last run, unchanged.
+There were no remarks and no open findings for the decorator. The decor and labels are those of the last run, unchanged; only this report and the handoff are new.
 
-## Round r1
-The cartographer drew the stone pier beside the south ramp (F006). Nothing of the decor touches it, so the decor and labels stayed as they were. The pier is a wall outline of the floorplan and needs nothing from me.
+## The ticket (#756)
+- W-12, the pit: the cartographer closed the shaft in the ring as a pit, and the preview shows it brown up to its line. It needs no fill, edge or arrow from me. The treads beside it still fit the walls and the planks in the texture.
+- N-02, names of teleports and Elevators to another zone: the brief and `exits.json` list none on this map, so there is no name to add.
 
-## Checked in r0
-- The cartographer closed the southwest way with a shut gate (remark southwest-gate-shut). No decor or label of mine lies there. It needs no name and no arrow: the gate never opens and the brief lists no exit behind it.
-- The preview of the whole drawn area beside the game map, and the shaft and the south hall beside the texture: stairs and washing place still fit the walls.
-- `stops.geojson` has no drops, so there is no red arrow.
-- `decor-check`, `labels` and `leaders` report nothing.
+## Checked
+- The preview of the whole drawn area beside the game map, and the ring's shaft beside the texture.
+- `stops.geojson` has unseen walls only and no drops, so there is no red arrow.
+- `decor-check`, `labels` and `leaders` report nothing. `decor-vs-drawing` could not run, as there is no older drawing in the folder; I compared by eye.
 
 ## Drawn
 - Stairs: the two wooden flights in the shaft, 7 and 8 treads, fanned with the bend.

@@ -67,6 +67,21 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 5 started: regeneration ticket #901; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ],
  "state": "completed",
@@ -404,6 +419,95 @@
      "decorator": {
       "decorator.feedback.json": "1c90fc861ca4ec3bb23599c6c615d1bb6268d43b",
       "drawing.svg": "22999d520b0925ea874d4f9cc03b3019adf84627",
+      "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+      "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+      "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+      "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+      "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+     }
+    }
+   }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #901",
+   "new_remarks": [
+    "cartographer:blacktea-south-end-open"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4030bd1b2c9c02a8f944c1742f0aa364714e87d2",
+      "drawing.svg": "b27613391311f817c33daae4e903a91fcf235b1a",
+      "labels.json": "d2ab9cf2754f7c0cf71be4916e8449d35fd22be2",
+      "map.svg": "801654189f8fb21d6245f9c51b28edfe2c7a39ec"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:blacktea-south-end-open": "3878da24637f",
+      "cartographer:grove-yard-paler-lines": "ad97b0323362",
+      "cartographer:islet-paler-line": "4ded4bb7a45d",
+      "decorator:pond-green-water": "370b58b5088d",
+      "decorator:river-name-on-water": "e945be65f08b",
+      "decorator:south-gate-one-way": "822f68f4faaf",
+      "decorator:west-gate-one-way": "79dd1b1294ae"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:islet-paler-line",
+     "cartographer:grove-yard-paler-lines",
+     "cartographer:blacktea-south-end-open",
+     "decorator:west-gate-one-way",
+     "decorator:south-gate-one-way",
+     "decorator:pond-green-water",
+     "decorator:river-name-on-water"
+    ],
+    "remarks": {
+     "cartographer:islet-paler-line": "4ded4bb7a45d",
+     "cartographer:grove-yard-paler-lines": "ad97b0323362",
+     "cartographer:blacktea-south-end-open": "3878da24637f",
+     "decorator:west-gate-one-way": "79dd1b1294ae",
+     "decorator:south-gate-one-way": "822f68f4faaf",
+     "decorator:pond-green-water": "370b58b5088d",
+     "decorator:river-name-on-water": "e945be65f08b"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+      "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+      "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "70c90002dca4f72df8e87b4caae90417a491a837",
+      "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+      "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+      "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+      "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+      "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+     },
+     "decorator": {
+      "decorator.feedback.json": "1c90fc861ca4ec3bb23599c6c615d1bb6268d43b",
+      "drawing.svg": "b27613391311f817c33daae4e903a91fcf235b1a",
       "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
       "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
       "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",

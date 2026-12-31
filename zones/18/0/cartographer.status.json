@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "bcde180cb82be1c523c050281ecd2498439d58cc",
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -143,14 +161,14 @@
     ]
    },
    "id": "spire-way",
-   "text": "Past the exit the neck and the island of the Spire of Dem are drawn by hand from the texture, as context floor from y 996. compose fades it near y 1265, so the small round end south of that does not show. The island is plain floor and needs the Spire as a landmark, centre about (1088,1152), radius about 62 px. The exit label crosses the island's edge near y 1205.",
+   "text": "By the remark spire-ground-plain-floor the way to the Spire of Dem and the ground round it are ordinary floor: part of floor-5 on floor-L0, with a natural wall of full strength all round (wall-25), closed at the south end. Nothing fades and nothing is in context any more. That the data has no walkable floor south of y 1056 is known: the floor there is an editor's wish, not a mistake. The floor goes on whole under the Spire, which stands at about (1088,1152), radius about 62 px in the texture. In my preview the old exit arrow still stands on this floor and the name Spire of Dem crosses wall-25 near y 1205: both are the decorator's to settle (L-01 on the dungeon page: the tower from the front, the zone's name, no arrow).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -180,18 +198,16 @@
     ]
    },
    "id": "spire-gate",
-   "text": "The gate at the exit to the Spire now has two short built walls at y 992, as at the three doors (F008). The opening between them is 10 px from line end to line end, about 7 px of it clear once the ends are drawn square, the same as at the doors. Keep the arrow and label clear of it.",
+   "text": "The gate on the way to the Spire has two short built walls at y 992 (wall-23, wall-24), as at the three doors. The opening is 10 px from line end to line end, about 7 px of it clear, and the remark spire-ground-plain-floor keeps it. Keep it clear of anything drawn.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
-   "id": "tiny-openings-closed",
-   "text": "By the remark no-tiny-openings the four tiny pits at (875,752), (1360,949), (725,1104) and (747,1264) are gone and the floor is closed there. The pictures do not bear out its reason: in the 3D views the ground has a small ragged gap at all four. Empty air shows through at the first three, ground some way below at the fourth. Whether people can fall in is not known. W-08 says that a hole people can fall through is drawn, however small, so an editor may want to look at these in the game.",
    "applies_to": {
     "box": [
      720,
@@ -200,13 +216,15 @@
      1268
     ]
    },
+   "id": "tiny-openings-closed",
+   "text": "By the remark no-tiny-openings there is plain floor at (875,752), (1360,949), (725,1104) and (747,1264). The last run saw a small ragged gap in the 3D views at all four. W-12 now says that a small gap one can look through but nobody can fall into stays plain floor. Whether people can fall in here has not been tried in the game.",
    "for": [
     "editor",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -254,6 +272,22 @@
    },
    "outputs": {
     "drawing.svg": "ef9ce606bdc8ccbb1e58d3142a78b0890de6ecfb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "bcde180cb82be1c523c050281ecd2498439d58cc",
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   },
+   "outputs": {
+    "drawing.svg": "4c3defe02c33f6f42e4c17b73944999cf4f8c7be"
    }
   }
  ]

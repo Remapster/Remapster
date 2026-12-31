@@ -181,6 +181,199 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #253",
+   "new_remarks": [
+    "cartographer:south-islet-full",
+    "cartographer:covered-way-step-c7",
+    "cartographer:covered-way-step-j8",
+    "decorator:lebros-cavern-name",
+    "decorator:covered-way-arrow-c7",
+    "decorator:covered-way-arrow-j8"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "183773593ad49510ac0997e1c9119cd91a8385d6",
+      "drawing.svg": "ce3716fd094f3a292063697c23efdddd48968e3f",
+      "labels.json": "4ce5216904d42f0f037b55283ac6298f13c30da7",
+      "map.svg": "c31774a092ad368d89bd97d4257b0503dbf23f7a"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "G-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The five ramp walls beside the turrets end square in the open"
+      },
+      {
+       "id": "F013",
+       "role": "decorator",
+       "cell": "K-6/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The teleport to Aht Urhgan Whitegate has no name"
+      },
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "G-7/d4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The map numbers of the signs z1p6 and z1p0 lie on a wall and on the coast"
+      },
+      {
+       "id": "F015",
+       "role": "compose",
+       "cell": "H-7/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "Three entrance signs lie on walls"
+      },
+      {
+       "id": "F016",
+       "role": "data",
+       "cell": "I-10/c4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The jump from the south tip to the south islet is not shown"
+      }
+     ],
+     "remarks": {
+      "cartographer:covered-way-step-c7": "b5ad69cecc0d",
+      "cartographer:covered-way-step-j8": "db13becbb79d",
+      "cartographer:south-islet-full": "7f7306cf2e95",
+      "decorator:covered-way-arrow-c7": "5c452eadbff0",
+      "decorator:covered-way-arrow-j8": "f02697dd9f2d",
+      "decorator:lebros-cavern-name": "b7bcc2eef8fa"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "183773593ad49510ac0997e1c9119cd91a8385d6",
+      "drawing.svg": "ce3716fd094f3a292063697c23efdddd48968e3f",
+      "labels.json": "e827cea635e7f134f8a84ec3ecf389ce37eef6a8",
+      "map.svg": "02c929b9225fd10b9215ba273062fb5afc6e390e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "G-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The five ramp walls beside the turrets end square in the open"
+      },
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "G-7/d4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The map numbers of the signs z1p6 and z1p0 lie on a wall and on the coast"
+      },
+      {
+       "id": "F015",
+       "role": "compose",
+       "cell": "H-7/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "Three entrance signs lie on walls"
+      },
+      {
+       "id": "F016",
+       "role": "data",
+       "cell": "I-10/c4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The jump from the south tip to the south islet is not shown"
+      }
+     ],
+     "remarks": {
+      "cartographer:covered-way-step-c7": "b5ad69cecc0d",
+      "cartographer:covered-way-step-j8": "db13becbb79d",
+      "cartographer:south-islet-full": "7f7306cf2e95",
+      "decorator:covered-way-arrow-c7": "5c452eadbff0",
+      "decorator:covered-way-arrow-j8": "f02697dd9f2d",
+      "decorator:lebros-cavern-name": "b7bcc2eef8fa"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:south-islet-full",
+     "cartographer:covered-way-step-c7",
+     "cartographer:covered-way-step-j8",
+     "decorator:lebros-cavern-name",
+     "decorator:covered-way-arrow-c7",
+     "decorator:covered-way-arrow-j8"
+    ],
+    "remarks": {
+     "cartographer:south-islet-full": "7f7306cf2e95",
+     "cartographer:covered-way-step-c7": "b5ad69cecc0d",
+     "cartographer:covered-way-step-j8": "db13becbb79d",
+     "decorator:lebros-cavern-name": "b7bcc2eef8fa",
+     "decorator:covered-way-arrow-c7": "5c452eadbff0",
+     "decorator:covered-way-arrow-j8": "f02697dd9f2d"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+      "frame.json": "b00bfbd0b5954628c2cfda9bcce17d91edfa7cdc",
+      "walkable.geojson": "dfbea29dbdf522bec07329c229fedad3c6ff7ed1"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "9e47b213466289f2224b2ad7679fa81c72d2e58c",
+      "edges.geojson": "8c8c00b775b878debf9536b7dae79e7ab958eac5",
+      "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+      "frame.json": "b00bfbd0b5954628c2cfda9bcce17d91edfa7cdc",
+      "trim.json": "9208ba65d11aa7286896cfd1875b3aa8fe05ddb9",
+      "walkable.geojson": "dfbea29dbdf522bec07329c229fedad3c6ff7ed1"
+     },
+     "decorator": {
+      "decorator.feedback.json": "f50b8260d314e8766b182ee41ccfdebb3e413d44",
+      "drawing.svg": "ce3716fd094f3a292063697c23efdddd48968e3f",
+      "edges.geojson": "8c8c00b775b878debf9536b7dae79e7ab958eac5",
+      "features.geojson": "e735d7501f85f5705b1eabd96dfdff140cf92c88",
+      "frame.json": "b00bfbd0b5954628c2cfda9bcce17d91edfa7cdc",
+      "trim.json": "9208ba65d11aa7286896cfd1875b3aa8fe05ddb9",
+      "walkable.geojson": "dfbea29dbdf522bec07329c229fedad3c6ff7ed1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -203,6 +396,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #253; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

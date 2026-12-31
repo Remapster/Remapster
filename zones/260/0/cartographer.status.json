@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "cartographer",
@@ -19,12 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "cdf8accce695fb7ce72a7a1878ce092288618f21",
+    "edges.geojson": "27e23ba524cd31f328e1759ae85f360516cf6c7c",
+    "features.geojson": "a4290fe6f45a8ff6876bad8d7228dc3e425ec5c9",
+    "frame.json": "108b0e895080bda1f14bdf0e4c1de86bc053f4c8",
+    "trim.json": "1bd057b31011b676531975db4411d9165ca9f08c",
+    "walkable.geojson": "e5b230b00c3f380dc3a9e5124c85ed29804896d4"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "paths-only",
-   "text": "The floor is the sunken paths, the clearings and the three beaches, as on the game map. The data also counts the grass above them, up to about 13 yalms, as walkable: the rock step beside the paths is about 1.3 yalms high, but it tapers to under 1 yalm at some 20 short spots (about 5 px each, for instance at (850, 1047) and (1135, 1065)), and the walkable floor runs up there. Whether the game lets players up is not proven. The grass is left out on purpose, so svgq drops and the traced lines of the second, higher step show nothing drawn there.",
    "applies_to": {
     "box": [
      680,
@@ -33,6 +44,8 @@
      1410
     ]
    },
+   "id": "paths-only",
+   "text": "The floor is the sunken paths, the clearings and the three beaches, as on the game map. The data also counts the grass above them, up to about 13 yalms, as walkable: the rock step beside the paths is about 1.3 yalms high, but it tapers to under 1 yalm at some 20 short spots (about 5 px each, for instance at (850, 1047) and (1135, 1065)), and the walkable floor runs up there. Whether the game lets players up is not proven. The grass is left out on purpose, so svgq drops and the traced lines of the second, higher step show nothing drawn there.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +55,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "markers-on-the-bank",
-   "text": "A few gathering points and waypoint_3 stand on the grass bank just outside the wall, up to about 7 px off: harvesting (998, 1097), (1254, 925), (1016, 851), (1186, 763); logging (1200, 745), (1057, 1172); rieve_lair (812, 1049); waypoint_3 (984, 1227). I take them as used from the path (not proven), not as a gap in the floor. Put an icon beside the wall on the path if one is drawn.",
    "applies_to": {
     "box": [
      800,
@@ -52,6 +63,8 @@
      1240
     ]
    },
+   "id": "markers-on-the-bank",
+   "text": "A few gathering points and waypoint_3 stand on the grass bank just outside the wall, up to about 7 px off: harvesting (998, 1097), (1254, 925), (1016, 851), (1186, 763); logging (1200, 745), (1057, 1172); rieve_lair (812, 1049); waypoint_3 (984, 1227). I take them as used from the path (not proven), not as a gap in the floor. Put an icon beside the wall on the path if one is drawn.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +74,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "walls-redrawn",
-   "text": "The walls have ids of their own and not those of the traced lines. The traced lines follow the step beside the path only in pieces and jump to the second step, so each wall was drawn along the height at the first step (contour at 0.8 yalm, moved 0.7 px out to the top of the step) and checked over the texture. svgq diff --traced therefore lists most traced lines as dropped.",
    "applies_to": {
     "box": [
      680,
@@ -71,6 +82,8 @@
      1410
     ]
    },
+   "id": "walls-redrawn",
+   "text": "The walls have ids of their own and not those of the traced lines. The traced lines follow the step beside the path only in pieces and jump to the second step, so each wall was drawn along the height at the first step (contour at 0.8 yalm, moved 0.7 px out to the top of the step) and checked over the texture. svgq diff --traced therefore lists most traced lines as dropped.",
    "for": [
     "reviewer"
    ],
@@ -79,8 +92,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "shore",
-   "text": "wall-4, wall-6 and wall-8 are the shore of the three bays, at -4 yalms, where the walkable floor and the data's shallow water meet. The game map paints the beach of the middle and south bay about 15 px farther east. Sea begins at these lines. The three narrow strips the brief lists as water lie just east of them and are sea.",
    "applies_to": {
     "box": [
      1400,
@@ -89,6 +100,8 @@
      1200
     ]
    },
+   "id": "shore",
+   "text": "wall-4, wall-6 and wall-8 are the shore of the three bays, at -4 yalms, where the walkable floor and the data's shallow water meet. The game map paints the beach of the middle and south bay about 15 px farther east. Sea begins at these lines. The three narrow strips the brief lists as water lie just east of them and are sea.",
    "for": [
     "decorator",
     "reviewer"
@@ -98,8 +111,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "coast",
-   "text": "The coast round the headlands follows the cliffs at -4 yalms, so the two headlands end near x 1484, about 30 px short of the game map's rounder ones. The data ends at (1516, 832) in the north and (1484, 1248) in the south: from there the coast follows the game map alone, and its ends at (1599, 718) and (1572, 1416) are open on purpose, where the game map's line fades out. All of it is the edge of the Senroh Sea.",
    "applies_to": {
     "box": [
      1405,
@@ -108,6 +119,8 @@
      1420
     ]
    },
+   "id": "coast",
+   "text": "The coast round the headlands follows the cliffs at -4 yalms, so the two headlands end near x 1484, about 30 px short of the game map's rounder ones. The data ends at (1516, 832) in the north and (1484, 1248) in the south: from there the coast follows the game map alone, and its ends at (1599, 718) and (1572, 1416) are open on purpose, where the game map's line fades out. All of it is the edge of the Senroh Sea.",
    "for": [
     "decorator",
     "reviewer"
@@ -117,8 +130,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "islet",
-   "text": "The small closed line in the middle bay is an islet nobody reaches, as on the game map: land, not a hole. Leave the sea out of it.",
    "applies_to": {
     "box": [
      1444,
@@ -127,17 +138,18 @@
      1020
     ]
    },
+   "id": "islet",
+   "text": "The small closed line in the middle bay (wall-29) is an islet: land, not a hole. Leave the sea out of it. Its line has full strength on purpose, without data-unreached, as the remark islet-line-full asks: players' guides, by that remark, tell of an island in K-8 reached by watercraft, and the watercraft marker stands on the beach across from it at (1409, 1010). This replaces the earlier note that nobody reaches it. Not proven: nobody has tried it in the game, and the data has no walkable floor on the islet, so none is drawn there. For the editor: can players land on it? If so, should it have floor?",
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "rocks",
-   "text": "Low rocks stand on the floor at (970, 707), (1079, 1248), (981, 1219) and (848, 1037), 5 px or less across. As walls they close up into blots and the game map has none, so they are not drawn.",
    "applies_to": {
     "box": [
      840,
@@ -146,6 +158,8 @@
      1255
     ]
    },
+   "id": "rocks",
+   "text": "Low rocks stand on the floor at (970, 707), (1079, 1248), (981, 1219) and (848, 1037), 5 px or less across. As walls they close up into blots and the game map has none, so they are not drawn.",
    "for": [
     "decorator"
    ],
@@ -154,8 +168,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "moh-gates-caves",
-   "text": "Both ways to Moh Gates are cave tunnels under the bank: covered from the mouths on, (1004, 686) in the north and (709, 1101) in the west. The first labels for these exits lie over the paths and need moving.",
    "applies_to": {
     "box": [
      640,
@@ -164,6 +176,8 @@
      1115
     ]
    },
+   "id": "moh-gates-caves",
+   "text": "Both ways to Moh Gates are cave tunnels under the bank: covered from the mouths on, (1004, 686) in the north and (709, 1101) in the west. The first labels for these exits lie over the paths and need moving.",
    "for": [
     "decorator",
     "reviewer"
@@ -173,8 +187,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "rieve-barriers",
-   "text": "The paths run open through all doors of the brief. They look like barriers that come and go, as rieve_colonization markers stand at them. svgq doors says 'no line' for the small boxes in the middle of a path: nothing is missing there.",
    "applies_to": {
     "box": [
      850,
@@ -183,6 +195,8 @@
      1175
     ]
    },
+   "id": "rieve-barriers",
+   "text": "The paths run open through all doors of the brief. They look like barriers that come and go, as rieve_colonization markers stand at them. svgq doors says 'no line' for the small boxes in the middle of a path: nothing is missing there.",
    "for": [
     "reviewer"
    ],

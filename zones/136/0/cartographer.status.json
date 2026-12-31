@@ -72,6 +72,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "8b81fca1e1b9ca865795478cfbe103318bdd0e5d",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "35da89c4eadbabbe9044f1895f8103b49914ca2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -222,154 +240,116 @@
   {
    "applies_to": {
     "box": [
-     743,
-     880,
-     761,
-     925
+     738,
+     898,
+     766,
+     926
     ]
    },
    "id": "tower-1",
-   "text": "Stone tower, a landmark the game map draws in white. Drawn: its round room, open to the south (entrance) and to the stairs, and the flight under the snow as a covered way. The snow above the flight is walked too (level 1 in the data); it has no piece of its own, as that would hide the way. Stairs lead down inside. A tower drawn over the room should leave the entrance clear.",
+   "text": "Stone tower on the west plateau, ground at 100 yalms. Its foot is centred at (752, 912) in the data, about 24 px wide with its buttresses. Nothing of its plan is drawn, on purpose: no round room, no stairs (remark tower-rings-out). The snow runs on under it as plain floor, with no hole and no line. The cliff line north of it is at about y 885, 27 px above the centre. The data has a room and stairs below the snow here, and drops of about 11 yalms along them; these are left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
     "box": [
-     749,
-     881,
-     755,
-     885
-    ]
-   },
-   "id": "tower-1-end",
-   "meant": true,
-   "text": "The last bit of the covered flight lies under the cliff edge, so the cliff line crosses it.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1095,
-     880,
-     1113,
-     925
+     1090,
+     898,
+     1118,
+     926
     ]
    },
    "id": "tower-2",
-   "text": "Stone tower, a landmark the game map draws in white. Drawn: its round room, open to the south (entrance) and to the stairs, and the flight under the snow as a covered way. The snow above the flight is walked too (level 1 in the data); it has no piece of its own, as that would hide the way. Stairs lead down inside. A tower drawn over the room should leave the entrance clear.",
+   "text": "Stone tower in the north, ground at 20 yalms. Its foot is centred at (1104, 912) in the data, about 24 px wide with its buttresses. Nothing of its plan is drawn, on purpose: no round room, no stairs (remark tower-rings-out). The snow runs on under it as plain floor, with no hole and no line. The cliff line north of it is at about y 887, 25 px above the centre. The data has a room and stairs below the snow here, and drops of about 11 yalms along them; these are left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
     "box": [
-     999,
-     1040,
-     1017,
-     1085
+     994,
+     1058,
+     1022,
+     1086
     ]
    },
    "id": "tower-3",
-   "text": "Stone tower, a landmark the game map draws in white. Drawn: its round room, open to the south (entrance) and to the stairs, and the flight under the snow as a covered way. The snow above the flight is walked too (level 1 in the data); it has no piece of its own, as that would hide the way. Stairs lead down inside. A tower drawn over the room should leave the entrance clear.",
+   "text": "Stone tower in the middle, ground at 60 yalms. Its foot is centred at (1008, 1072) in the data, about 24 px wide with its buttresses. Nothing of its plan is drawn, on purpose: no round room, no stairs (remark tower-rings-out). The snow runs on under it as plain floor, with no hole and no line. The cliff line north of it is at about y 1043, 29 px above the centre. The data has a room and stairs below the snow here, and drops of about 11 yalms along them; these are left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
     "box": [
-     1200,
-     1031,
-     1245,
-     1049
+     1218,
+     1026,
+     1246,
+     1054
     ]
    },
    "id": "tower-4",
-   "text": "Stone tower, a landmark the game map draws in white. Drawn: its round room, open to the east (entrance) and to the stairs, and the flight under the snow as a covered way. The snow above the flight is walked too (level 1 in the data); it has no piece of its own, as that would hide the way. Stairs lead down inside. A tower drawn over the room should leave the entrance clear.",
+   "text": "Stone tower in the east, ground at 0. Its foot is centred at (1232, 1040) in the data, about 24 px wide with its buttresses. Nothing of its plan is drawn, on purpose: no round room, no stairs (remark tower-rings-out). The snow runs on under it as plain floor, with no hole and no line. The cliff line north of it is at about y 1010, 30 px above the centre. The data has a room and stairs below the snow here, and drops of about 11 yalms along them; these are left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
     "box": [
-     848,
-     1191,
-     893,
-     1209
+     866,
+     1186,
+     894,
+     1214
     ]
    },
    "id": "tower-5",
-   "text": "Stone tower, a landmark the game map draws in white. Drawn: its round room, open to the east (entrance) and to the stairs, and the flight under the snow as a covered way. The snow above the flight is walked too (level 1 in the data); it has no piece of its own, as that would hide the way. Stairs lead down inside. A tower drawn over the room should leave the entrance clear.",
+   "text": "Stone tower in the south-west, ground at 40 yalms. Its foot is centred at (880, 1200) in the data, about 24 px wide with its buttresses. Nothing of its plan is drawn, on purpose: no round room, no stairs (remark tower-rings-out). The snow runs on under it as plain floor, with no hole and no line. The cliff line north of it is at about y 1177, 23 px above the centre. The data has a room and stairs below the snow here, and drops of about 11 yalms along them; these are left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
     "box": [
-     1063,
-     1283,
-     1081,
-     1328
+     1058,
+     1282,
+     1086,
+     1310
     ]
    },
    "id": "tower-6",
-   "text": "Stone tower, a landmark the game map draws in white. Drawn: its round room, open to the north (entrance) and to the stairs, and the flight under the snow as a covered way. The snow above the flight is walked too (level 1 in the data); it has no piece of its own, as that would hide the way. Stairs lead down inside. A tower drawn over the room should leave the entrance clear.",
+   "text": "Stone tower in the south, ground at 0. Its foot is centred at (1072, 1296) in the data, about 24 px wide with its buttresses. Nothing of its plan is drawn, on purpose: no round room, no stairs (remark tower-rings-out). The snow runs on under it as plain floor, with no hole and no line. No cliff line is close to the north of it. The data has a room and stairs below the snow here, and drops of about 11 yalms along them; these are left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1070,
-     1324,
-     1075,
-     1328
-    ]
-   },
-   "id": "tower-6-end",
-   "meant": true,
-   "text": "The last bit of the covered flight lies under the cliff edge, so the cliff line crosses it.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -511,25 +491,6 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1100,
-     880,
-     1108,
-     891
-    ]
-   },
-   "id": "tower-2-end",
-   "meant": true,
-   "text": "The last bit of the covered flight lies under the cliff edge, so the cliff line crosses it.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -593,6 +554,22 @@
    },
    "outputs": {
     "drawing.svg": "b75de65931de5c3ac6308db53a1aadf161d52671"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "8b81fca1e1b9ca865795478cfbe103318bdd0e5d",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "35da89c4eadbabbe9044f1895f8103b49914ca2b"
+   },
+   "outputs": {
+    "drawing.svg": "e33713f6f2942872a51327d2c89e21140b3c17f1"
    }
   }
  ]

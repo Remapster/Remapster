@@ -14,10 +14,59 @@
     "version": "4",
     "rules": "docs/ornaments/ornament-rules.yaml",
     "client": "2026-11-27",
-    "date": "2026-12-29",
+    "date": "2026-12-31",
     "orphans": []
   },
-  "generated": [],
+  "generated": [
+    {
+      "id": "agent:door.monarch-linn",
+      "type": "door",
+      "anchor": {
+        "map": [
+          155.25,
+          252.5
+        ]
+      },
+      "label": {
+        "text": "Monarch Linn",
+        "offset": [
+          -3.75,
+          -6
+        ],
+        "align": "center"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "door.monarch-linn",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:door.misareaux-coast",
+      "type": "door",
+      "anchor": {
+        "map": [
+          403.25,
+          276.25
+        ]
+      },
+      "label": {
+        "text": "Misareaux Coast",
+        "offset": [
+          4,
+          2
+        ],
+        "align": "left"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "door.misareaux-coast",
+        "confidence": "medium"
+      }
+    }
+  ],
   "manual": [],
   "overrides": {}
 }

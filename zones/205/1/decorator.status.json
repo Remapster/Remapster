@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,12 +38,43 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "fbb11c51fc14e04417dca60ac81eea57de66c08e",
+    "drawing.svg": "0a3b69d80f92abc8f4bcc450e4187f9d88064f44",
+    "edges.geojson": "90472146d016fe823a2f5efc0f195c6666870c7a",
+    "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+    "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+    "trim.json": "7f7b8e90ca0b67ca7c7961a949b0f41c26963cd2",
+    "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "fbb11c51fc14e04417dca60ac81eea57de66c08e",
+    "drawing.svg": "2e0071967924ded897bb36ec3dbd92b588fa9751",
+    "edges.geojson": "90472146d016fe823a2f5efc0f195c6666870c7a",
+    "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+    "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+    "trim.json": "7f7b8e90ca0b67ca7c7961a949b0f41c26963cd2",
+    "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-stairs",
-   "text": "The tunnels that fall by about 8 yalm (I-7, J-7, H-8, I-8, H-9, H-10, I-10) are ramps: the texture shows no lines across the climb. No stairs are drawn.",
    "applies_to": {
     "box": [
      990,
@@ -52,12 +83,32 @@
      1300
     ]
    },
+   "id": "no-stairs",
+   "text": "The tunnels that fall by about 8 yalm (I-7, J-7, H-8, I-8, H-9, H-10, I-10) are ramps: the texture shows no lines across the climb. No stairs are drawn.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "drop-h7",
+   "text": "The red one-way arrow at H-7 is there on purpose, from the remark tunnel-drop-h7. stops.geojson does not list this drop; the remark's trial in the game counts.",
+   "applies_to": {
+    "box": [
+     972,
+     876,
+     1008,
+     910
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -92,6 +143,24 @@
    },
    "outputs": {
     "decor.svg": "93c8d447c0d5b03b98999faad2590afac6e154c5",
+    "labels.json": "a85dc736bf16505b5326b45f5549a6cabddef1cc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "fbb11c51fc14e04417dca60ac81eea57de66c08e",
+    "drawing.svg": "0a3b69d80f92abc8f4bcc450e4187f9d88064f44",
+    "edges.geojson": "90472146d016fe823a2f5efc0f195c6666870c7a",
+    "features.geojson": "baabbdda322f49d1b024a32a147dde8e76ce7437",
+    "frame.json": "c237308c91d39f31174c38ea547d3ffe5f0b641c",
+    "trim.json": "7f7b8e90ca0b67ca7c7961a949b0f41c26963cd2",
+    "walkable.geojson": "646d93f6f2d8e468ebe4a67ad5d5caad5c092779"
+   },
+   "outputs": {
+    "decor.svg": "45f8f937571f7bf690cecfaeb58072b616aad6d9",
     "labels.json": "a85dc736bf16505b5326b45f5549a6cabddef1cc"
    }
   }

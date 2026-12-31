@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9a9df2e86a5caa1d6a6634ab5e0b427a5c6aa585",
+    "edges.geojson": "c4bc5281e9c8975f8b916c92a4aa946ef26e3abf",
+    "features.geojson": "a9c262c343d641f6476e8db448bba97cee8babec",
+    "frame.json": "0591e9dbb5f86229e2d2a34a0cc416565154f02e",
+    "trim.json": "c740bbd9c6260679e043811a6a8a8c835f8d5aae",
+    "walkable.geojson": "7d8641a9adf7b9eccb95256b6c0adcf74e82e71d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shrine-open",
+   "text": "Seen in 3D from the west, the data of the shrine in the west room is a half dome with fanned spiral treads inside, and a round opening before it with nothing under it. No passage from it is in the data. No stairs, dashes, arrow or name are drawn there, on purpose. An editor should say what stands there in the game.",
+   "applies_to": {
+    "box": [
+     732,
+     1004,
+     761,
+     1044
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "beaucedine-small",
+   "text": "Beaucedine Glacier has the small, pale lettering and no arrow on purpose (N-02): the exit is on top of the platform, no wall opens, and people seem to be carried from there. That is read from the data (event e093), not tested in the game. If it counts as an ordinary exit, the label becomes the type exit.",
+   "applies_to": {
+    "box": [
+     1136,
+     874,
+     1390,
+     918
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rubble-rock",
+   "text": "One boulder stands for the fallen blocks that close the south corridor. It lies on the side nobody reaches, just west of the wall line.",
+   "applies_to": {
+    "box": [
+     1010,
+     1139,
+     1056,
+     1165
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-plain",
+   "text": "The circle in the hall is the carved round of the lift platform, seen in the texture. The four columns round it, the two low rings in the floor and the lift gate _i9h are left out: small, or steps under half a yalm.",
+   "applies_to": {
+    "box": [
+     1007,
+     1007,
+     1041,
+     1041
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9a9df2e86a5caa1d6a6634ab5e0b427a5c6aa585",
+    "edges.geojson": "c4bc5281e9c8975f8b916c92a4aa946ef26e3abf",
+    "features.geojson": "a9c262c343d641f6476e8db448bba97cee8babec",
+    "frame.json": "0591e9dbb5f86229e2d2a34a0cc416565154f02e",
+    "trim.json": "c740bbd9c6260679e043811a6a8a8c835f8d5aae",
+    "walkable.geojson": "7d8641a9adf7b9eccb95256b6c0adcf74e82e71d"
+   },
+   "outputs": {
+    "decor.svg": "cbd0b53dd067614d4e0143d03fb38db104f63f9e",
+    "labels.json": "da0056eeb927d762e06e7929a445319e682645b9"
+   }
+  }
+ ]
+}

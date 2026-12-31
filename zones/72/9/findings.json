@@ -38,6 +38,28 @@
     "H-9": "both columns stand where the data has them, with floor to walk all round; the arrow clears the west column and the middle pool. Its tip is only about 2 px from the south wall, but the hall gives it no more room. The lower hall is cut off for reach because of the ledge, which is right"
    },
    "summary": "The two columns in the lower hall are now drawn, on their true places, and the red arrow has moved to pass between the west column and the middle pool. The rest of the map is as before and right. Only the paling of lines by the arrow's light border is left, for compose."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T09:26Z",
+   "reviewed": {
+    "decor.svg": "d63403735b13294f0a16e9561188c20115c2b307",
+    "drawing.svg": "716a77b1bb8eccdd113cc8e3c17121102556a7a3",
+    "labels.json": "3c06239d092a781629027b7044c08380f6d62b94",
+    "map.svg": "c8b51ffd7e8829391bbd3688a1ca18e76bb2bcba"
+   },
+   "coverage": {
+    "H-7": "Corridor, both doorways, the stairs and the open end to Caedarva Mire are clean; the sides past the exit fade out. reach calls z202 shut only because the zone line is wider than the corridor (exit-doorway): the 8 px doorway is open.",
+    "I-7": "The exit arrow starts just past the faded end and points east at its name; nothing in the way.",
+    "H-8": "Corridor joins the hall cleanly and doorway _201 is open. platform-west and platform-east stand upright on the platforms of the texture; the drops listed there are their 1 yalm bases, which the stencil shows.",
+    "H-9": "The ledge is whole and at full strength, no arrow; platform-middle and both columns are clear of it. The low hall is out of reach by the data, but the game map gives it floor colour, so by F-03 an editor decides on paler lines; full lines stay until then. Doors _20r and _20s lie far off this map and need nothing."
+   },
+   "remarks": {
+    "decorator:no-drop-low-hall": "followed: no red arrow is left on the map, and ledge-t0d5c8 runs whole from the west wall to the east wall",
+    "decorator:platform-stencil": "followed: three upright stencils, 20 px square, with their middles at (982, 1066), (1066, 1066) and (1024, 1093); the old pool shapes are gone"
+   },
+   "summary": "A small, clean map with the composition of the game map and the true shapes of the data. Both remarks of this run are followed: the red arrow in the hall is gone with the ledge whole, and the three teleporter platforms are the stencil at their given places. No new finding; whether the low south of the hall should have paler lines is a question for an editor."
   }
  ],
  "findings": [
@@ -84,6 +106,13 @@
      "at": "2026-12-27T20:14Z",
      "text": "The red arrow is taken out, since the game lets nobody drop here (tried on 2026-12-27). With it goes its light border, and the ledge has its full colour.",
      "status": "fixed"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The red arrow and its light border are gone; ledge-t0d5c8, the south wall and the columns have their full colour at zoom 6."
     }
    ]
   },

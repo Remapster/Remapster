@@ -61,6 +61,85 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #828",
+   "new_remarks": [
+    "cartographer:north-gate-closed"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "662445b22750c89746f7a0ed299f8340f535fdd5",
+      "drawing.svg": "7c396e8d6bcfb0647c9eaa48ae508f4065da41fe",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "d85105bd81c999b93a866f06fcf6f5ce61c3058f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "H-9/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The south tunnel may be one-way at y 1099"
+      }
+     ],
+     "remarks": {
+      "cartographer:north-gate-closed": "785afbb6c106"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:north-gate-closed"
+    ],
+    "remarks": {
+     "cartographer:north-gate-closed": "785afbb6c106"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ddddbe4a6c24618faa7f3c2197f2268f28a13f78",
+      "frame.json": "e788a88a4e3959039a3542d92fd706e661700e79",
+      "walkable.geojson": "8a74f8525b1cc47849e066ad7daf3d9a80466a10"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "5ac2bf2681b042cdfeb0ea7bd8c7c111309c39ff",
+      "edges.geojson": "1c42f388917c49c1308be1861b376f05f1dff3b3",
+      "features.geojson": "ddddbe4a6c24618faa7f3c2197f2268f28a13f78",
+      "frame.json": "e788a88a4e3959039a3542d92fd706e661700e79",
+      "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+      "walkable.geojson": "8a74f8525b1cc47849e066ad7daf3d9a80466a10"
+     },
+     "decorator": {
+      "drawing.svg": "7c396e8d6bcfb0647c9eaa48ae508f4065da41fe",
+      "edges.geojson": "1c42f388917c49c1308be1861b376f05f1dff3b3",
+      "features.geojson": "ddddbe4a6c24618faa7f3c2197f2268f28a13f78",
+      "frame.json": "e788a88a4e3959039a3542d92fd706e661700e79",
+      "trim.json": "a115f075bc7e0d213b2d0d985223b4585d0c7b91",
+      "walkable.geojson": "8a74f8525b1cc47849e066ad7daf3d9a80466a10"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -78,6 +157,21 @@
    "by": "reviewer",
    "at": "2026-12-25",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #828; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

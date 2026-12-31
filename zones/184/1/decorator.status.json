@@ -74,12 +74,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "353e2a2caf088dbfa19f095ee7c6b7429011e01e",
+    "drawing.svg": "fe7d3e289efb92f4795f1b36c3ec9633f3cc3637",
+    "edges.geojson": "0e7743f92cf9b2a8d4d1db87ae3b7092b84db289",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "65247e290de3c83035ccfe42d0b02cdfc35b577d",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "986bc5d340f55b2b0b028814b25fe91d0ede9f34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "pits-water-drawn",
-   "text": "The four grated pits have the water colour on purpose: the game map fills them grey-green and water.webp has water there. The brief's column 'no water: plain ground' is wrong for all four.",
    "applies_to": {
     "box": [
      855,
@@ -88,6 +105,8 @@
      1431
     ]
    },
+   "id": "pits-water-drawn",
+   "text": "The four grated pits have the water colour on purpose: the game map fills them grey-green and water.webp has water there. The brief's column 'no water: plain ground' is wrong for all four.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tower-outside-line",
-   "text": "The faint lobed line round the whole floor is the outside of the tower as the game map draws it. The data has no shape for it, so its only source is the game map; it is drawn as a part nobody reaches. The exit arrow crosses it, as on the game map.",
    "applies_to": {
     "box": [
      486,
@@ -106,6 +123,8 @@
      1554
     ]
    },
+   "id": "tower-outside-line",
+   "text": "The faint lobed line round the whole floor is the outside of the tower as the game map draws it. The data has no shape for it, so its only source is the game map; it is drawn as a part nobody reaches. The exit arrow crosses it, as on the game map.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +133,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "spirals-differ",
-   "text": "The game map closes the ring of both spirals and draws a line at the east side. In the data the stairs fill three quarters only: the south-east quarter in the north-west and the north-east quarter in the south-west are level hall floor. The treads follow the data. They end at the cartographer's line at u 704, the edge of the stairs 12 yalms up; the way in from the hall is the open foot on the east side.",
    "applies_to": {
     "box": [
      644,
@@ -124,12 +141,32 @@
      1276
     ]
    },
+   "id": "spirals-differ",
+   "text": "The game map closes the ring of both spirals and draws a line at the east side. In the data the stairs fill three quarters only: the south-east quarter in the north-west and the north-east quarter in the south-west are level hall floor. The treads follow the data. They end at u 704, 12 yalms up, where the stairs go on to map 2: no line crosses that end, by the remark spirals-open, and dashes along the rims carry it on, by the remark spirals-go-on. The way in from the hall is the open foot on the east side.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "spiral-dashes-outer",
+   "applies_to": {
+    "box": [
+     716,
+     858,
+     756,
+     890
+    ]
+   },
+   "text": "The north-west spiral has dashes along its outer rim too, from (719,887) to (753,861), because the remark spirals-go-on asks for them there. The dungeon page wants outer dashes only where nobody walks through (E-03), and here people do: the hall floor runs on under this arc at height 0, and the open foot at v 832 is reached across the rim. About 30 px between the dashes and the foot stay free. I followed the remark. If the rule should count, take out stairs-on.nw-outer alone; the south-west has the inner arc only.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -198,6 +235,24 @@
    },
    "outputs": {
     "decor.svg": "b83159eb9220d13eab1a3fc1971a54d4dd4d04ab",
+    "labels.json": "bd7c56a78f52dd243ea453e742816bc716d42814"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "353e2a2caf088dbfa19f095ee7c6b7429011e01e",
+    "drawing.svg": "fe7d3e289efb92f4795f1b36c3ec9633f3cc3637",
+    "edges.geojson": "0e7743f92cf9b2a8d4d1db87ae3b7092b84db289",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "65247e290de3c83035ccfe42d0b02cdfc35b577d",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "986bc5d340f55b2b0b028814b25fe91d0ede9f34"
+   },
+   "outputs": {
+    "decor.svg": "f4b9ef381232e7ab9f2141ffb31d55fbc5aaa726",
     "labels.json": "bd7c56a78f52dd243ea453e742816bc716d42814"
    }
   }

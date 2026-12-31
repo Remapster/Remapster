@@ -14,13 +14,11 @@
     "version": "4",
     "rules": "docs/ornaments/ornament-rules.yaml",
     "client": "2026-11-27",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "orphans": []
   },
   "generated": [
     {
-      "id": "agent:exit.reisenjima-sanctorium",
-      "type": "exit",
       "anchor": {
         "map": [
           348,
@@ -29,20 +27,22 @@
       },
       "arrow": {
         "angle": 90,
-        "gap": 0.75,
+        "gap": 11.75,
         "length": 10
       },
+      "id": "agent:exit.reisenjima-sanctorium",
       "label": {
-        "text": "Reisenjima Sanctorium",
+        "align": "center",
         "offset": [
           58,
           8.5
         ],
-        "align": "center"
+        "text": "Reisenjima Sanctorium"
       },
       "link": {
         "zone": 293
       },
+      "type": "exit",
       "source": {
         "kind": "generated",
         "rule": "mapgen.agent",

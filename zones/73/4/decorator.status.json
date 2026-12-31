@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "19b62f4c87b66fb4855ad31f6db3d6fa3ffe7570",
+    "drawing.svg": "c0ac0d12adbf52310d52426e72c0caa5c79b4e4c",
+    "edges.geojson": "efdd148ca21f25d720418a8db1745a55f0d39135",
+    "features.geojson": "132e1e2b2aad97fa2f8c77ab9f2aa26242adf347",
+    "frame.json": "707fa41cd682981573838a1e404dc5c8d16cc599",
+    "trim.json": "c64d2a17bea6a4a68af316a5d0ff1d76638230cd",
+    "walkable.geojson": "6d7d95143bb0427e966e637e66a4aae82219bf0b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose: the game map prints no place name on this map, and the brief lists no exit. The teleporters have no label, as neither the game map nor a remark names them.",
    "applies_to": {
     "box": [
      820,
@@ -52,6 +69,8 @@
      1288
     ]
    },
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no place name on this map, and the brief lists no exit. The teleporters have no label, as neither the game map nor a remark names them.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "more-than-game-map",
-   "text": "The game map draws only walls and floor. The stairs and the four platforms come from the texture, the height map and the 3D view. The blue discs are platforms, not water, so they have no water colour. Columns are left out, as on the other maps of the zone (F002).",
    "applies_to": {
     "box": [
      820,
@@ -70,12 +87,32 @@
      1288
     ]
    },
+   "id": "more-than-game-map",
+   "text": "The game map draws only walls and floor. The stairs and the four platforms come from the texture, the height map and the 3D view. The blue discs are part of the platform stencil, not water. Columns are left out, as on the other maps of the zone (F002).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platforms-stencil",
+   "applies_to": {
+    "box": [
+     946,
+     882,
+     1102,
+     1166
+    ]
+   },
+   "text": "The four platforms are now the stencil teleporter-aht-urhgan at 20 by 20 px, as the remark platform-stencil asks. This replaces the square with a ring that F001 settled on. The size below the stencil's own 24 px is meant: the remark gives it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -110,6 +147,24 @@
    },
    "outputs": {
     "decor.svg": "a54e6c5d81878fbff7fd0c58804328ce696a6e55",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "19b62f4c87b66fb4855ad31f6db3d6fa3ffe7570",
+    "drawing.svg": "c0ac0d12adbf52310d52426e72c0caa5c79b4e4c",
+    "edges.geojson": "efdd148ca21f25d720418a8db1745a55f0d39135",
+    "features.geojson": "132e1e2b2aad97fa2f8c77ab9f2aa26242adf347",
+    "frame.json": "707fa41cd682981573838a1e404dc5c8d16cc599",
+    "trim.json": "c64d2a17bea6a4a68af316a5d0ff1d76638230cd",
+    "walkable.geojson": "6d7d95143bb0427e966e637e66a4aae82219bf0b"
+   },
+   "outputs": {
+    "decor.svg": "0b5bf56bf40b7cec90dfd1b48e2fe0a22133f942",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

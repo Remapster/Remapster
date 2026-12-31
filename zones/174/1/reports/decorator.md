@@ -1,15 +1,13 @@
 # Decorator, map 174/1 (Kuftal Tunnel), r0
 
-There were no remarks and no findings.
+A run for a regeneration ticket, with two remarks and no findings for this role.
 
-- **Game map**: it shows no water and no landmarks, and one name, Western Altepa Desert.
-- **Exit**: the arrow starts where the drawn tunnel ends (E-05) and points south-east. The name is on two lines as printed, about 85 px east of its printed place.
-- **Drop**: a one-way arrow leads from the upper terrace down to the lower way (E-09).
-- **Boulders**: the three large ones in the north hall are plain rocks with the hall open between them. The game map has none; they help people know the place.
-- **Stairs**: none. The climbing way is a sand slope with no lines across it.
+- **no-drop-terrace**: done. The arrow drop.terrace was already gone from the decor.svg this round started with. No other arrow is drawn there, and the ledge line is whole.
+- **no-single-boulders**: done. boulder.west, boulder.middle and boulder.east are taken out, with nothing in their place. No editor's remark says otherwise.
+- **Exit**: unchanged. The arrow starts where the drawn tunnel ends (E-05), and the name stands about 85 px east of its printed place.
+- **Game map**: it shows no water and no landmarks, and one name, Western Altepa Desert. The map now has no decorations.
+- **Handoff**: the entries on the drop arrow and the boulders are replaced, as they no longer hold.
 
 ## Unsure
 
-- Whether the rope fence on the terrace stops people. The walkable floor runs past it to the edge, but nobody has tried it in the game.
-- Whether the boulders are wanted, as the game map leaves them out.
 - Whether the exit arrow should point straight south, as on the game map.

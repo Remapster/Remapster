@@ -175,6 +175,93 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1028",
+   "new_remarks": [
+    "cartographer:wall-blocks-in-halls",
+    "cartographer:lift-shaft-pit",
+    "reviewer:lift-shaft-pit"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "8bb081b8c649d2c0db8040353f440cf86d7ce346",
+      "drawing.svg": "de74fbd3b8cb3fcd1c51aae6ce5b2235e803b35b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "498bd53f52782ff3b32fb281816fc60b167cbe27"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "K-8/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Shade changes on the ramps end in ragged points"
+      }
+     ],
+     "remarks": {
+      "cartographer:lift-shaft-pit": "826249b00c17",
+      "cartographer:wall-blocks-in-halls": "fc566e90aa8d",
+      "reviewer:lift-shaft-pit": "1a9f06ddd560"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:wall-blocks-in-halls",
+     "cartographer:lift-shaft-pit",
+     "reviewer:lift-shaft-pit"
+    ],
+    "remarks": {
+     "cartographer:wall-blocks-in-halls": "fc566e90aa8d",
+     "cartographer:lift-shaft-pit": "826249b00c17",
+     "reviewer:lift-shaft-pit": "1a9f06ddd560"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d0632785f5672b40c0aff714302f5815e14f6f07",
+      "frame.json": "4c3d9bcf1b7414ee38f7fd5fbcfafdf034a547c4",
+      "walkable.geojson": "2f4020e588f634f8b3fa88ef87d665d4d636be02"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "1713734f1ccf0668c63f24c33e7917a05eb4b5a1",
+      "edges.geojson": "0083d68f74b279ed91d95d7d88cd88c2f95b6ca3",
+      "features.geojson": "d0632785f5672b40c0aff714302f5815e14f6f07",
+      "frame.json": "4c3d9bcf1b7414ee38f7fd5fbcfafdf034a547c4",
+      "trim.json": "21e55a6f45397b19bd0f7442f462c9943bf47951",
+      "walkable.geojson": "2f4020e588f634f8b3fa88ef87d665d4d636be02"
+     },
+     "decorator": {
+      "drawing.svg": "de74fbd3b8cb3fcd1c51aae6ce5b2235e803b35b",
+      "edges.geojson": "0083d68f74b279ed91d95d7d88cd88c2f95b6ca3",
+      "features.geojson": "d0632785f5672b40c0aff714302f5815e14f6f07",
+      "frame.json": "4c3d9bcf1b7414ee38f7fd5fbcfafdf034a547c4",
+      "trim.json": "21e55a6f45397b19bd0f7442f462c9943bf47951",
+      "walkable.geojson": "2f4020e588f634f8b3fa88ef87d665d4d636be02"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -212,6 +299,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1028; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

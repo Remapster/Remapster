@@ -285,6 +285,103 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #884",
+   "new_remarks": [
+    "cartographer:landing-hollow",
+    "cartographer:neighbour-caves-west-south",
+    "cartographer:north-east-land-unreached"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "dbe5ff5eb045362fbc079ae8b3d3fc273f713f60",
+      "drawing.svg": "3a554859f34288dc3b964bf6580126abbb702057",
+      "labels.json": "703b62d93e4893973a33fcb77d18e6ab05911440",
+      "map.svg": "b084c2f1e3ee4c589ec6a97554091d84032e06b4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F013",
+       "role": "cartographer",
+       "cell": "H-10/a1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A corner of floor-5 lies on the water beside the plank"
+      }
+     ],
+     "remarks": {
+      "cartographer:landing-hollow": "19ee3d0bf132",
+      "cartographer:neck-steps": "0710515ba974",
+      "cartographer:neighbour-caves-west-south": "f42f93a9d8f4",
+      "cartographer:north-east-land-unreached": "4030f5d8b7f5",
+      "decorator:neck-step-arrows": "cfe0e932ea34",
+      "decorator:no-drop-banks": "67e2a6e4e88c"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:neck-steps",
+     "cartographer:landing-hollow",
+     "cartographer:neighbour-caves-west-south",
+     "cartographer:north-east-land-unreached",
+     "decorator:no-drop-banks",
+     "decorator:neck-step-arrows"
+    ],
+    "remarks": {
+     "cartographer:neck-steps": "0710515ba974",
+     "cartographer:landing-hollow": "19ee3d0bf132",
+     "cartographer:neighbour-caves-west-south": "f42f93a9d8f4",
+     "cartographer:north-east-land-unreached": "4030f5d8b7f5",
+     "decorator:no-drop-banks": "67e2a6e4e88c",
+     "decorator:neck-step-arrows": "cfe0e932ea34"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+      "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+      "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "9b5830305a53733a4fe8dcfbef2a5d85d79ed8a6",
+      "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+      "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+      "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+      "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+      "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+     },
+     "decorator": {
+      "decorator.feedback.json": "47c658681d2db27eadc557cfa816da384cadbe28",
+      "drawing.svg": "3a554859f34288dc3b964bf6580126abbb702057",
+      "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+      "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+      "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+      "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+      "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -337,6 +434,21 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #884; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

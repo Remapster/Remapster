@@ -19,13 +19,33 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c4a6f2f33e19a70ba758f72fd26a4092d6210a9b",
+    "edges.geojson": "df74ef15895c55f5a8bec80df7a0d6c7ed4e5030",
+    "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+    "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+    "trim.json": "6a9a556acab5d24f7f9cdd23203c092d1c6a3614",
+    "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "footbridges",
-   "meant": true,
-   "text": "Footbridge of map 259/4 over this map's way, about 5 yalms or more above it. The game map draws it (F-06), so it is on floor-L1 with solid edges; the way runs on under it. Nobody reaches it from this map. It goes on through the side walls to 259/4: no exit of this map, no label or arrow.",
    "applies_to": {
     "box": [
      560,
@@ -34,18 +54,18 @@
      708
     ]
    },
+   "id": "footbridges",
+   "meant": true,
+   "text": "Footbridge of map 259/4 over this map's way, about 5 yalms or more above it. The game map draws it (F-06), so it is on floor-L1 with solid edges over the chamber (x 596 to 708); the way runs on under it. Past the side walls its two short ends (floor-5, floor-6) go through an opening in the wall into a covered way of 259/4, so they have data-covered=\"yes\" and dashed sides, as the remark south-footbridge-ends-dashed asks. Nobody reaches it from this map: no exit of this map, no label or arrow.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "footbridges-south",
-   "meant": true,
-   "text": "The same footbridge over the south way. See footbridges.",
    "applies_to": {
     "box": [
      560,
@@ -54,17 +74,18 @@
      1476
     ]
    },
+   "id": "footbridges-south",
+   "meant": true,
+   "text": "The same footbridge over the south way, drawn the same: solid over the chamber, dashed at its two ends (floor-32, floor-33). See footbridges.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "south-crossing-chamber",
-   "text": "The outer walls of this chamber are not in the traced lines or pictures (their mesh belongs to 259/4). They are copied from the twin chamber 768 px further north, and agree with the game map.",
    "applies_to": {
     "box": [
      588,
@@ -73,6 +94,8 @@
      1528
     ]
    },
+   "id": "south-crossing-chamber",
+   "text": "The outer walls of this chamber are not in the traced lines or pictures (their mesh belongs to 259/4). They are copied from the twin chamber 768 px further north, and agree with the game map.",
    "for": [
     "reviewer"
    ],
@@ -81,8 +104,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "green-ground",
-   "text": "Between the outer walls and the edges of the ways lies the ground of the channels, about 6 to 11 yalms below the planks. Nobody walks there, so it has no floor. The game map tints all of it green, up to the outer walls and between the ways. The data has no water surface there. Without the tint the two sets of lines are hard to tell apart: please tint it as the game map does.",
    "applies_to": {
     "box": [
      592,
@@ -91,6 +112,8 @@
      1596
     ]
    },
+   "id": "green-ground",
+   "text": "Between the outer walls and the edges of the ways lies the ground of the channels, about 6 to 11 yalms below the planks. Nobody walks there, so it has no floor. The game map tints all of it green, up to the outer walls and between the ways. The data has no water surface there. Without the tint the two sets of lines are hard to tell apart: please tint it as the game map does.",
    "for": [
     "decorator",
     "reviewer"
@@ -100,8 +123,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "south-hall-openings",
-   "text": "Four openings in the deck of the south hall, down to the same ground as round the hall. Left without data-pit on purpose: the brown fill of W-12 would set them apart from the ground beside the deck, and the game map gives both the same green. Tint them like the rest.",
    "applies_to": {
     "box": [
      1178,
@@ -110,6 +131,8 @@
      1322
     ]
    },
+   "id": "south-hall-openings",
+   "text": "Four openings in the deck of the south hall, down to the same ground as round the hall. Left without data-pit on purpose: the brown fill of W-12 would set them apart from the ground beside the deck, and the game map gives both the same green. Tint them like the rest.",
    "for": [
     "decorator",
     "reviewer"
@@ -119,8 +142,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gates",
-   "text": "The five ways out are great gates to the neighbouring maps (259/11, 12, 4, 5, 14). The game map draws each as a thick bar across the end, wider than the way. The drawing leaves the way open there (E-01); all five are marked as covered, as the gate lies over the way.",
    "applies_to": {
     "box": [
      592,
@@ -129,6 +150,8 @@
      1628
     ]
    },
+   "id": "gates",
+   "text": "The five ways out are great gates to the neighbouring maps (259/11, 12, 4, 5, 14). The game map draws each as a thick bar across the end, wider than the way. The drawing leaves the way open there (E-01); all five are marked as covered, as the gate lies over the way.",
    "for": [
     "decorator",
     "reviewer"
@@ -138,8 +161,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "left-out",
-   "text": "Left out on purpose: wall niches and corner posts of the channels, the eight square pillars that stand in the ground at the halls' corners (the game map draws none), crates, timber stacks and roof beams. The drops that svgq.py finish still names beside walked floor are such things, not ledges.",
    "applies_to": {
     "box": [
      592,
@@ -148,6 +169,8 @@
      1596
     ]
    },
+   "id": "left-out",
+   "text": "Left out on purpose: wall niches and corner posts of the channels, the eight square pillars that stand in the ground at the halls' corners (the game map draws none), crates, timber stacks and roof beams. The drops that svgq.py finish still names beside walked floor are such things, not ledges.",
    "for": [
     "reviewer"
    ],
@@ -170,6 +193,38 @@
    },
    "outputs": {
     "drawing.svg": "9b3b402c9ae31cd8b67cb6d7e271f85ad0044b17"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c4a6f2f33e19a70ba758f72fd26a4092d6210a9b",
+    "edges.geojson": "df74ef15895c55f5a8bec80df7a0d6c7ed4e5030",
+    "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+    "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+    "trim.json": "6a9a556acab5d24f7f9cdd23203c092d1c6a3614",
+    "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+   },
+   "outputs": {
+    "drawing.svg": "ce4625e75df0eacb6b5afc327df1aa2d90eb7069"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c4a6f2f33e19a70ba758f72fd26a4092d6210a9b",
+    "edges.geojson": "df74ef15895c55f5a8bec80df7a0d6c7ed4e5030",
+    "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+    "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+    "trim.json": "6a9a556acab5d24f7f9cdd23203c092d1c6a3614",
+    "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+   },
+   "outputs": {
+    "drawing.svg": "5173b3d906ef266b59c5b8945be231f2905741f0"
    }
   }
  ]

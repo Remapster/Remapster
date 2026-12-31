@@ -72,6 +72,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "a8e5b0a2a2f71e89480f8e51958d67e4dfb612de",
+    "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -104,14 +122,14 @@
     ]
    },
    "id": "river-banks",
-   "text": "The channel between the two bank lines is free of floor, about 11 px wide. Filling the whole channel with water matches the game map. Heavy bank line: people cannot get through there. Thin line (water edge): the data lets people wade across. The remark bamboo-walls asks to keep these weights, so thin lines also stand where there is now no floor on the far side. The banks run on past the floor to where the game map ends the river.",
+   "text": "Remark closed-banks: the banks people cannot get over are heavy walls now, and only a few stretches stay light, the lighter shore of S-04 (data-landing). They are the places where people step into the water: in F-5 (800,678) to (810,671) and (801,689) to (821,673); the pool's shore in F-9, (842,1087) to (810,1132); in J-5 x 1258 from y 660 to 711 and x 1268 from y 662 to 669; and the shore of the glade in J-7, (1302,787) round to (1279,934). The south bank in F-12 and the two broken bridge ends keep the thin edge they had, as the remark asks. The course of the rivers is unchanged: the channel is about 11 px wide, free of floor, and filling all of it with water matches the game map. Many bank pieces were joined into longer lines, so wall-12, 15, 17, 18, 21, 22, 31, 34, 35, 37, 38, 41, 48 and 49 are gone and their course is in the lines beside them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -124,13 +142,13 @@
    },
    "id": "north-bank-by-wading",
    "meant": true,
-   "text": "The floor north-west of the river has no bridge. The data lets people wade there, across the thin bank lines.",
+   "text": "The floor north-west of the river has no bridge. People wade there, at the bend, across the two light bank lines from (801,689)-(821,673) to (800,678)-(810,671).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -143,13 +161,13 @@
    },
    "id": "south-bank-by-wading",
    "meant": true,
-   "text": "The floor south of the collapsed bridge is cut off from the rest in the drawing. The data lets people wade there, across the thin bank lines.",
+   "text": "The floor south of the collapsed bridge is cut off from the rest. Remark closed-banks makes the north bank a wall and leaves the south bank with its thin edge, so the drawing shows no way across. This is meant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -198,14 +216,14 @@
     ]
    },
    "id": "shrine",
-   "text": "The path climbs a flight of steps (x 1389 to 1395, y 1052 to 1062) through a stone gate at (1392, 1062) into a cleft in the rock, which ends at a carved stone door at (1392, 1107). The cleft is left open at the door, since the brief lists an exit to Reisenjima Sanctorium there, set by hand and not exact. No floor is drawn past the door. The mouth is 10 px wide between its two lines, x 1387 to 1397 at y 1107, a little more than the real 6 px, so that it reads as open. compose tapers the two line ends there. Ten torii stand over the path from y 987 to 1040 and big boulders at (1403, 1057), (1408, 1072), (1374, 1073) and (1380, 1057): the floor runs on under them. The two short lines at y 1055 are the retaining wall on both sides of the steps; they now reach the bamboo walls, and only the steps are open.",
+   "text": "The path climbs a flight of steps (x 1389 to 1395, y 1052 to 1062) through a stone gate at (1392, 1062) into a cleft in the rock, which ends at a carved stone door at (1392, 1107). The cleft is left open at the door, since the brief lists an exit to Reisenjima Sanctorium there, set by hand and not exact. No floor is drawn past the door. The mouth is 10 px wide between its two lines, x 1387 to 1397 at y 1107, a little more than the real 6 px, so that it reads as open. compose tapers the two line ends there. Ten torii stand over the path from y 987 to 1040 and big boulders at (1403, 1057), (1408, 1072), (1374, 1073) and (1380, 1057): the floor runs on under them. The two short lines at y 1055 are the retaining wall on both sides of the steps; they now reach the bamboo walls, and only the steps are open. The rock's line east of the cleft now ends at (1414,1081), in one corner with the bamboo wall (remark shrine-rock-spike).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -254,17 +272,16 @@
     ]
    },
    "id": "south-bridge-broken",
-   "text": "The south bridge has collapsed. Two stubs are drawn, y 1538 to 1545 and y 1550 to 1557, with a thin edge at each broken end and open water between them. Stones lie in the river there. The data lets people wade across.",
+   "text": "The south bridge has collapsed. Two stubs are drawn, y 1538 to 1545 and y 1550 to 1557, with a thin edge at each broken end and open water between them. Stones lie in the river there. The north bank on both sides of the stub is a closed wall (remark closed-banks): do not show a way across.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "bamboo-walls",
    "applies_to": {
     "box": [
      660,
@@ -273,6 +290,7 @@
      1545
     ]
    },
+   "id": "bamboo-walls",
    "text": "Remark bamboo-walls: the floor is now only the path and its clearings, closed by natural walls along the bamboo rows. walkable.geojson has floor behind them on purpose not drawn. All the land outside is free for the bamboo wood of the game map; keep it off the narrow ways. Three thickets are closed outlines with no floor inside: (697,1376), (836,1080) and (1318,800).",
    "for": [
     "decorator",
@@ -283,7 +301,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "one-way-retaining-wall",
    "applies_to": {
     "box": [
      911,
@@ -292,6 +309,7 @@
      914
     ]
    },
+   "id": "one-way-retaining-wall",
    "text": "The retaining wall ledge-td7d4c is a one-way drop, about 12 yalms: from the ruin's meadow in the east down into the clearing in the west, not back. It needs a red arrow pointing west, for example at (915,880). The way round its south end at (941,912) is open both ways.",
    "for": [
     "decorator",
@@ -302,7 +320,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "river-bed-way",
    "applies_to": {
     "box": [
      1255,
@@ -311,17 +328,17 @@
      855
     ]
    },
-   "text": "People can walk down the river bed from the bridge in J-6 to the glade: by (1271,747), (1295,756) and (1294,836) to (1289,850). The light shore lines show where they step in and out. From y 760 to 787 the heavy line on the east shore is the thicket's wall, which stands right on it.",
+   "id": "river-bed-way",
+   "text": "People can walk down the river bed from the bridge in J-6 to the glade: by (1271,747), (1295,756) and (1294,836) to (1289,850). They step in north of the bridge, over the light shore lines there, and out over the light shore of the glade, which starts at (1302,787). Between them both banks are walls. From y 760 to 787 the wall on the east shore is the thicket's own (wall-75), which stands right on it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
-   "id": "portals-at-walls",
    "applies_to": {
     "box": [
      755,
@@ -330,6 +347,7 @@
      1530
     ]
    },
+   "id": "portals-at-walls",
    "text": "Two portals of the data lie just behind the new walls: (802,1525), 11 px from the floor, and (870,1087), 5 px. Their walls follow the remark's points and were not moved. If a marker is drawn there, set it beside the wall on the floor side. The portals at (755,828), (732,670) and (1373,1063) are on the floor.",
    "for": [
     "decorator",
@@ -340,7 +358,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "south-floor-edge",
    "applies_to": {
     "box": [
      729,
@@ -349,6 +366,7 @@
      1573
     ]
    },
+   "id": "south-floor-edge",
    "text": "The small floor south of the broken bridge stays as it was, as the remark asks, and ends in the south without a wall line: nothing is known to stand there. The path goes on south into the third dome.",
    "for": [
     "decorator",
@@ -420,6 +438,22 @@
    },
    "outputs": {
     "drawing.svg": "f7be271a9948ec4eea5673c0ed2551d4b7be4a86"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "a8e5b0a2a2f71e89480f8e51958d67e4dfb612de",
+    "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   },
+   "outputs": {
+    "drawing.svg": "c2e6baac2949e40d98548db4bfd55ca16ca136f3"
    }
   }
  ]

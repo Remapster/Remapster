@@ -1,11 +1,25 @@
 import json
 p='out/review-delta.json'; d=json.load(open(p))
-d['summary']="The three changed remarks are all in the map: the water has the greener pond colour, the name Blacktea River lies on the river, and the guild houses have pale lines and no walkway. The posts of the east gate now stand in one line with the closing wall. One new blemish, low, at the link between the two guild houses."
-d['remarks']={"decorator:pond-green-water":"followed","decorator:river-name-on-water":"followed","decorator:guild-houses-unreached":"followed"}
-d['coverage']['E-8']="east guild house pale as asked, no walkway, dot in the middle of the gold; the link's two ends show as double lines, raised as a low finding"
-d['new']=[{"role":"decorator","cell":"E-8/a4","box":[586,1076,608,1098],"ids":["culinarians-link"],"severity":"low","category":"design","title":"The link's ends double the pale lines of the guild houses",
-"text":"culinarians-link is a closed outline, and its two short ends lie along the sides of culinarians-west and culinarians-east. As all three now have lines at half opacity, the lines add up there: at (590, 1088) a dark double line shows, and the corners at (588, 1083), (593, 1096), (602, 1079) and (607, 1091) are dark spots, while the rest is evenly pale. Right is one pale line on each shared side. Keep the paper fill as it is, but draw as lines only the link's two long sides, from house to house, and end them on the houses' outlines (M-02). data-unreached stays on all three, and the two houses stay as they are. Also in: E-9."}]
-d['changes']=[
-{"id":"F008","status":"fixed","why":"the name now lies on the river at (1281, 1355), turned along it and clear of both banks, as the remark river-name-on-water asks; nothing stands on the bare paper south of the river any more"},
-{"id":"F010","status":"fixed","why":"at zoom 12 both posts stand at x 1408 and share their ends with wall-107; the jog is gone. The middle piece is wider by about 0.25 px on each side, as the two classes differ in width; that is fine"}]
+d['summary']="The south end of the Blacktea River is open now: its banks stop apart and the water fades out between them. The pale link between the guild houses has lost its dark ends. All ways read as they should, and nothing new was found."
+d['remarks']={"cartographer:blacktea-south-end-open":"followed"}
+d['new']=[]
+d['changes']=[{"id":"F011","status":"fixed","why":"at zoom 16 each side that the link shares with a house has one evenly pale line, and the dark strip and corners are gone; the houses are pale and whole as before"}]
 json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
+r=open('out/report.md').read()
+i=r.index('## Routes')
+head='''# Review r0 for regeneration ticket #900, 94/1, Windurst Waters [S]
+
+All 78 cells looked at. The new remark blacktea-south-end-open is followed: no line crosses the river's south end, the two banks end apart at y 1568 and the water fades out between them. F011 is fixed. No new findings, and none is open.
+
+## Unsure
+
+- **The river's end** lies at the edge of the data, y 1568; the game map draws the river on to about y 1700. I did not compare the end with map 94/2, which is not in this folder.
+- **The name Culinarians' Guild** stays at full strength though nobody can get to the houses. No remark asks to take it out, and the rule on names of closed buildings (N-15) is for alternates only.
+- **The gate from the east.** Nobody knows yet whether people can come out to the west (east-gate-from-east-open-question). The map shows it closed from both sides.
+- **The road east** ends at the edge of the data with no name; I do not know where it leads.
+
+'''
+r=head+r[i:]
+r=r.replace("the river's banks, which the drawn end of the river joins","the river's two banks, which end apart on purpose")
+r=r.replace("- drops: the list is the same as in the last run, and the drawing did not change there.","- drops: the list is the same as in the last run.")
+open('out/report.md','w').write(r)
