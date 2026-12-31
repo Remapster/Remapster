@@ -1,6 +1,6 @@
-# Review r0 of 98/0
+# Review r1 of 98/0
 
-One medium finding for the decorator: the Cavernous Maw has its name and leader twice. F001 and F002 are fixed, both new remarks are followed, and the map numbers of ticket #92 stand clear.
+No finding is open. F003 is fixed: the Cavernous Maw has one name and one leader. F001 and F002 were fixed in r0, both new remarks are followed, and the map numbers of ticket #92 stand clear.
 
 ## Routes
 
@@ -9,7 +9,7 @@ One medium finding for the decorator: the Cavernous Maw has its name and leader 
 - West field to the middle: along the road through gate _2q2 in F-6. The road now goes through the gate. The two ramps up to the rampart's walk can be told from the gate.
 - Middle to the east field: along the road through gate _2q3 in H-7. Clear. The north shore in J-6 reads as shut.
 - Middle to the south-west: H-8, gate _2q4, H-9, then south to H-10 and the western Garlaige Citadel [S] exit in H-11. Clear.
-- East field to Meriphataud Mountains [S]: K-9, K-10, gate _2q5 in K-11, L-11. The way is clear, but two leaders cross it: raised.
+- East field to Meriphataud Mountains [S]: K-9, K-10, gate _2q5 in K-11, L-11. The way is clear. One leader crosses it, as on the original; the second one is gone (F003).
 - East field to the valley in L-10: it ends at a wall, with nothing behind.
 - The eastern Garlaige Citadel [S] exit in J-10 to the east field: over the ledge at the red arrow in K-9. As on the original.
 

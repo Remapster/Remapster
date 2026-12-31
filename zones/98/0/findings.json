@@ -84,6 +84,32 @@
     "cartographer:ground-behind-wall-h9": "followed: the cliff runs unbroken from 954,1071 to the new wall at 1007,1072, the new wall goes on to 978,1139, bare paper lies behind, and the gate and the ledge to the south are as before"
    },
    "summary": "The map shows the zone as it is in the past, and both new remarks and the wish of ticket #92 are carried out: both map numbers stand clear beside their own names. One fault sends it back: the Cavernous Maw has its name and its leader twice, because the decorator's label still has the original's id. The two findings at the west rampart are fixed."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T09:19Z",
+   "reviewed": {
+    "decor.svg": "89de606ef957cab1e7561e8e6a3a40c5580147fe",
+    "drawing.svg": "7ded7e38f4d3c670a975325398c6d358c83552ec",
+    "labels.json": "35e6098c51babbfd65329d03f26a6293ede92534",
+    "map.svg": "089e61d5136a58c59c46ef29fb9c231f0bafa660"
+   },
+   "coverage": {
+    "J-8": "unchanged and clean",
+    "K-8": "unchanged and clean",
+    "J-9": "unchanged: ledges and huts as before",
+    "K-9": "only one leader leaves the maw's dot now, and the red arrow is free of it",
+    "L-8": "unchanged and clean",
+    "L-9": "unchanged and clean",
+    "J-10": "unchanged: the exit is open, its way dashed",
+    "J-11": "unchanged: the arrow starts past the dashed way",
+    "K-10": "the second leader is gone; the one left crosses the field once, as on the approved original",
+    "K-11": "unchanged: the wall is open at gate _2q5, the pass is clear",
+    "L-10": "the second name is gone; the valley stays closed at its mouth with bare paper behind",
+    "L-11": "one name for the maw, its leader ends beside the first line, clear of the pass"
+   },
+   "summary": "The map shows the zone as it is in the past, with its closed ways, the rampart and the gated walls, and every exit's name and map number stands clear. The Cavernous Maw now has one name and one leader. Nothing is open."
   }
  ],
  "findings": [
@@ -203,7 +229,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The Cavernous Maw has its name and leader twice",
@@ -225,6 +251,13 @@
      "changed": [
       "teleport.maw_past_left:120"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "map.svg has one label and one leader for the maw, under the id teleport.maw_past_left:120; its place and leader are the approved original's, going round the red arrow. svgq leaders flags the leader only because it knows it by the old id"
     }
    ]
   }

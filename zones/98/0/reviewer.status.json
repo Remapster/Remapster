@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -112,6 +112,22 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "89de606ef957cab1e7561e8e6a3a40c5580147fe",
+      "drawing.svg": "7ded7e38f4d3c670a975325398c6d358c83552ec",
+      "labels.json": "35e6098c51babbfd65329d03f26a6293ede92534",
+      "map.svg": "089e61d5136a58c59c46ef29fb9c231f0bafa660"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:east-valley-blocked": "509bf2219d1c",
+      "cartographer:ground-behind-wall-h9": "2554b147a311"
+     }
     }
    ],
    "ticket": true,
@@ -124,7 +140,42 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:east-valley-blocked",
+     "cartographer:ground-behind-wall-h9"
+    ],
+    "remarks": {
+     "cartographer:east-valley-blocked": "509bf2219d1c",
+     "cartographer:ground-behind-wall-h9": "2554b147a311"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+      "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+      "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "dc876ad9ea8a59a5f62abbd7ecdf6930b5f208f4",
+      "edges.geojson": "53f6eeba64e50dbf65c2d8c5c850de69f60aebe0",
+      "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+      "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+      "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+      "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+     },
+     "decorator": {
+      "drawing.svg": "7ded7e38f4d3c670a975325398c6d358c83552ec",
+      "edges.geojson": "53f6eeba64e50dbf65c2d8c5c850de69f60aebe0",
+      "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+      "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+      "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+      "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -152,6 +203,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 2 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }
