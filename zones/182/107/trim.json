@@ -1,0 +1,111 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the floor people walk on, the only level of this map",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the floating rocks, the high terrace over K-8 and the tree crowns over the floor"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:3941",
+      "0:3942"
+     ],
+     "why": "the fountain at J-8 with its statue and corner pillars, a landmark; it stands in and round the pond and hides no floor people walk on"
+    },
+    {
+     "op": "drop",
+     "box": [
+      140,
+      225,
+      184,
+      440
+     ],
+     "h": [
+      -250,
+      90
+     ],
+     "why": "broken walkways and floating rocks in the west: the data has no floor on them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      184,
+      363,
+      200,
+      440
+     ],
+     "h": [
+      -250,
+      90
+     ],
+     "why": "the rest of the same walkway and rock, south of where the arena's walkway breaks off: the data has no floor on them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      336,
+      300,
+      425,
+      445
+     ],
+     "h": [
+      -250,
+      90
+     ],
+     "why": "floating islands in the south-east, far below or above the arena: the data has no floor on them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      366,
+      118,
+      405,
+      250
+     ],
+     "h": [
+      -250,
+      90
+     ],
+     "why": "the separate terrace at L-6 to L-8 and a floating rock north of it: the data has no floor on them"
+    },
+    {
+     "op": "drop",
+     "box": [
+      314,
+      118,
+      366,
+      170
+     ],
+     "h": [
+      -250,
+      90
+     ],
+     "why": "floating rocks in the north-east: the data has no floor on them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:3396",
+      "0:3397",
+      "0:3400",
+      "0:3402",
+      "0:3403"
+     ],
+     "why": "floating rocks 40 yalms and more under the north-east corner, which looked like more floor at its edge"
+    }
+   ]
+  }
+ ]
+}
