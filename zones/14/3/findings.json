@@ -35,6 +35,29 @@
     "I-12": "south-east end of the wall closed and joined; clean"
    },
    "summary": "The ways, walls, stairs and heights agree with the data, and the way from the platform to Promyvion - Mea reads at once. One fault: Tahrongi Canyon is named twice for the same teleport, and the second leader runs out through the hall's wall."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T18:57Z",
+   "reviewed": {
+    "decor.svg": "305268d77df9dc2c1e40f8a5077eca7b137f404b",
+    "drawing.svg": "6d5dfbdee568bc9787397d85700c81bd65c97dec",
+    "labels.json": "7b8c2b37b64ee1fc2c8a5d646fe336847709f513",
+    "map.svg": "b9ac22e294efd75fff20a821ac25d2b7a5733bdc"
+   },
+   "coverage": {
+    "G-10": "unchanged; west wall and pillar ring closed and clean",
+    "H-10": "one Tahrongi Canyon, clear between the pillars, its leader clear of the pillar and the steps",
+    "I-10": "unchanged but for the label's id; its end stands clear of the pillars and the east wall",
+    "G-11": "unchanged; west wall clean",
+    "H-11": "one leader from the middle of the disc, over the platform's ledge only; the second one is gone",
+    "I-11": "the second name and its leader through the wall are gone; east wall closed and clean",
+    "G-12": "unchanged; wall closed and joined",
+    "H-12": "unchanged; wall closed behind the platform",
+    "I-12": "unchanged; wall closed and joined"
+   },
+   "summary": "The map is clean: Tahrongi Canyon now stands once, with one leader to the teleport on the south platform. Ways, walls, stairs and heights agree with the data, and nothing is open."
   }
  ],
  "findings": [
@@ -54,7 +77,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Tahrongi Canyon is named twice for one teleport",
@@ -76,6 +99,13 @@
      "changed": [
       "teleport.teleporter:117"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The finished map has the name once, at about (1052,1300), with one leader to the disc that crosses only ledge-tacde2. Nothing crosses the east wall any more."
     }
    ]
   }

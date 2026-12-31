@@ -1,10 +1,10 @@
-# Review r0 of map 14/3, Hall of Transference
+# Review r1 of map 14/3, Hall of Transference
 
-One finding: Tahrongi Canyon is named twice (decorator, medium). All 19 cells were looked at.
+No finding is open. F001 (Tahrongi Canyon named twice) is fixed. r0 looked at all 19 cells, r1 at the 9 round the change.
 
 ## Routes
 
-- South platform to Promyvion - Mea: H-11, H-10, H-9, H-8, H-7, H-6, H-5, H-4. Down the short steps, through the hall, up the wide stairs, through door _0e2, along the corridor to the arrow. Open and clear all the way. Raised: the second Tahrongi Canyon and its leader through the east wall.
+- South platform to Promyvion - Mea: H-11, H-10, H-9, H-8, H-7, H-6, H-5, H-4. Down the short steps, through the hall, up the wide stairs, through door _0e2, along the corridor to the arrow. Open and clear all the way. Raised in r0 and fixed in r1: the second Tahrongi Canyon and its leader through the east wall (F001). Walked again in r1 from the platform through the hall: one name, one leader.
 - Promyvion - Mea to Tahrongi Canyon: the same way back. The stage and its parapets read as closed to the hall, the stairs as the way down.
 - Round the hall: G-9, G-10, G-11, H-12, I-11, I-10, I-9. The wall is closed all round and has no opening that is none. Pillars and columns read as solid.
 - Side recesses: G-8 and I-8. Closed by a ledge to the hall. In the 3D view it is a rock step with no way up, as the handoff side-recesses says.
