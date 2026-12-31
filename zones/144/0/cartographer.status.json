@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8c9d7b1aa7aa80addc64b5e8c8741fcafa1912b4",
+    "features.geojson": "298c5b4574faa1c912152c710576366e266908b6",
+    "frame.json": "1fd3f608cbf2490f50448062c27efbe415e882b5",
+    "trim.json": "7f4b41d5133a42ec38a0d7362c34d7119bfef696",
+    "walkable.geojson": "0315617d0d066aa018252d5326648950991a2603"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "fence",
+   "text": "A tall plank fence with posts and lanterns stands round the hall inside the rock, and along both sides of the way in (x 640 to 890). People cannot get behind it. The drawn wall is the rock rim; the strip between fence and rock is left as plain floor, as the brief asks. The fence needs its own line or posts from the decorator, or the strip looks walkable.",
+   "applies_to": {
+    "box": [
+     632,
+     784,
+     1424,
+     1292
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dark-disc",
+   "text": "The dark stone disc, about 0.5 yalm high, is left as plain floor without a line. It is the landmark of the hall: centre about 1159,1033, radius about 98 px. It is no hole and no water.",
+   "applies_to": {
+    "box": [
+     1060,
+     934,
+     1258,
+     1132
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "four-rocks",
+   "text": "Four free rocks, 0.6 to 1 yalm high with steep sides, are drawn closed with bare paper inside (W-08, F-05). The floor data runs over their tops, and in the height map the low edges of three of them (not the south-west one) are under half a yalm, so people may be able to step onto those. Not tried in the game.",
+   "applies_to": {
+    "box": [
+     987,
+     886,
+     1339,
+     1199
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-past-exit",
+   "text": "Past the exit to Palborough Mines the floor goes on for 80 px and then stops on purpose. The bend to the south-west and the tunnel in the north-west belong to the way on and are left out, with their traced lines. Low steps down begin at about x 430 to 485.",
+   "applies_to": {
+    "box": [
+     0,
+     512,
+     528,
+     1504
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8c9d7b1aa7aa80addc64b5e8c8741fcafa1912b4",
+    "features.geojson": "298c5b4574faa1c912152c710576366e266908b6",
+    "frame.json": "1fd3f608cbf2490f50448062c27efbe415e882b5",
+    "trim.json": "7f4b41d5133a42ec38a0d7362c34d7119bfef696",
+    "walkable.geojson": "0315617d0d066aa018252d5326648950991a2603"
+   },
+   "outputs": {
+    "drawing.svg": "566db791501ceaca38522d2341bc4c9a04415f2b"
+   }
+  }
+ ]
+}
