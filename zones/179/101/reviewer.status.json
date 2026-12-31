@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "ad47643dcc56137d45ea0d287db39a260d67c569",
+      "drawing.svg": "fe14552331d30333554d4835ff9d6c20a5f5b29d",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "e5aeb8c7317021741862fec821f134aa82023cb9"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-5/c2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The ring and the arena have the same tone, 11 yalms apart"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4886eb6cfc176f4f82cdbfbebcf1ac3237f1c621",
+      "frame.json": "5d70997f919ee9b2f6dc968085881a1a49777692",
+      "walkable.geojson": "093fab8bbde8e4e5d575b7a201d122a1e8f5ca97"
+     },
+     "cartographer": {
+      "edges.geojson": "9f0cda7d91faf77ac036425dbc6fe65352af2301",
+      "features.geojson": "4886eb6cfc176f4f82cdbfbebcf1ac3237f1c621",
+      "frame.json": "5d70997f919ee9b2f6dc968085881a1a49777692",
+      "trim.json": "03551aebab329802e697ae0f1a9630ccf9c8d0b7",
+      "walkable.geojson": "093fab8bbde8e4e5d575b7a201d122a1e8f5ca97"
+     },
+     "decorator": {
+      "drawing.svg": "fe14552331d30333554d4835ff9d6c20a5f5b29d",
+      "edges.geojson": "9f0cda7d91faf77ac036425dbc6fe65352af2301",
+      "features.geojson": "4886eb6cfc176f4f82cdbfbebcf1ac3237f1c621",
+      "frame.json": "5d70997f919ee9b2f6dc968085881a1a49777692",
+      "trim.json": "03551aebab329802e697ae0f1a9630ccf9c8d0b7",
+      "walkable.geojson": "093fab8bbde8e4e5d575b7a201d122a1e8f5ca97"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
