@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "afe71ffafab056d03894fa158ad1fc566da74859",
+    "edges.geojson": "5a9ea42c223601a11928ef8adbf4cb0d54173c01",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "319a8e7168a9462583cbc0a1f84bd2075aba7ef1",
+    "trim.json": "dbb525a9024b75122a9c8257788c546a43a99fb2",
+    "walkable.geojson": "14ed663fc1b96636cd072ded845464beda2fb295"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "meant": true,
+   "text": "decor.svg and labels.json are empty on purpose. The arena floor is plain grass within about 2 yalms of height: the pictures and the data show no water, stairs, landmark, exit or named place on it (T-06, N-01). The floor that `svgq.py reach` lists as an island is the arena itself: it has no exits, so its rim is closed.",
+   "applies_to": {
+    "box": [
+     872,
+     360,
+     1176,
+     1690
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bamboo-left-out",
+   "text": "A bamboo grove with bushes at its foot stands on the bank all round the rim, plain to see in the 3D view. It is not drawn: T-06 allows only the scenery the game map draws, and this map has no game map. It would explain the unseen wall at the rim (L-03), so an editor may want it. It would then be one rm-s-wood outline with data-tree=\"bamboo\" round the rim, within the box.",
+   "applies_to": {
+    "box": [
+     672,
+     152,
+     1376,
+     1896
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "afe71ffafab056d03894fa158ad1fc566da74859",
+    "edges.geojson": "5a9ea42c223601a11928ef8adbf4cb0d54173c01",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "319a8e7168a9462583cbc0a1f84bd2075aba7ef1",
+    "trim.json": "dbb525a9024b75122a9c8257788c546a43a99fb2",
+    "walkable.geojson": "14ed663fc1b96636cd072ded845464beda2fb295"
+   },
+   "outputs": {
+    "decor.svg": "911f59b07e764515a4bd5b4e15fac320729f4243",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
