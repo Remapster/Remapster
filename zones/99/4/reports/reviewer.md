@@ -1,16 +1,26 @@
-# Review r0 (loop 3) of 99/4, Castle Oztroja [S]
+# Review r0 (loop 4) of 99/4, Castle Oztroja [S]
 
-Open:
-- F004 (`cartographer`, low, as first raised), open again: the walls past the north drop end square at y 576 instead of fading out. The walls now have the original's length, but `floor-2` kept its old place.
-- F001 (`data`, medium): this map's data lacks the arena, so its drops have no shadow. It needs the editors' decision on the cut.
-- F005 (`compose`, low): the light border of the one-way arrow pales the drop line and walls. The original has the same fault.
-- New (`decorator`, low): the name Trap Floor is gone from the original and should go here too (R-07).
+The regeneration ticket is met: the arena is in this map's data in two trims, the drawing fits it, and its drops are shaded. All three remarks of 2026-12-30 are followed.
 
-The statue of the original is rightly left out: the 3D view shows two fire stands in the trap room and no statue.
+- Fixed: F004 (the north way fades out) and F006 (the name Trap Floor is gone).
+- Accepted: F005. The style guide (E-09) lets a line fade where the arrow's border crosses it.
+- New (`cartographer`, low): a pale strip of the lower corridor shows inside the new rock wall at the north end of the terrace, (986, 656) to (998, 663).
 
-What I am unsure of:
-- **How far the north way should go.** I asked for the original's shape, which ends at y 544. The cartographer's handoff says map 99/2's corridor turns east at y 556, so the faded end may run about 12 px past the turn. I did not check this against 99/2.
-- **Trap Floor.** I take its absence from the original as meant, because it fits R-07. I did not see who removed it or why.
-- **The cut.** That the arena is in none of the zone's other maps is the surveyor's finding. I saw only that it stands in the view of the whole zone.
-- **The way into the arena.** That people fall in through the trap door _2r8 comes from the geometry and was not tested in the game.
-- **The weight of F004.** It keeps its low severity: it is a small flaw and misleads nobody. So no finding for a role is medium, and the loop may end with F004 and the Trap Floor name unfixed. Both are small, exact changes.
+No finding is medium or worse.
+
+## Routes
+
+Walked near the five spots only, as this is an alternate.
+
+- Passage to 99/3 (H-9) to the trap room (H-7), by H-9, H-8, H-7: clear. The four side rooms open off the cross halls.
+- Trap room (H-7) to the arena (H-6): the dashed corridor under the room shows the way below. That people fall in through the trap door is not said on the map; R-07 wants plain floor and no name there.
+- Arena (H-6) to the passage to 99/2 (H-4), by H-5: the corridor runs dashed under the terrace, then open to the drop with its red arrow, then fades. Raised the pale strip where it passes under the rock wall.
+- Arena platform (H-6) to the terrace (H-5), by the bridges and the ring in G-6 and H-6: readable, as on the original.
+
+## What I am unsure of
+
+- **Water in the channels.** The floor data says deep water, the pictures show dark, dry ground. I followed W-12. The original still has the same channels without water, so the two maps now differ; an editor may want to look at 151/4.
+- **The rock blocks (wall-12).** They stand in this zone's 3D view. I cannot see from this folder whether the present-day zone has them too and the original only leaves them out.
+- **Two fire stands on the terrace**, about (987, 669) and (997, 669), are in the 3D view but not drawn. The brief does not list them as new and the original has none, so I raised nothing.
+- **The arrow at the north drop** touches both corridor walls, where E-09 asks for about 2 px free. The original has the same arrow, so I raised nothing.
+- **The way into the arena**, the fall through the trap door, comes from the data and was not tried in the game.
