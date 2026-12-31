@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "c68311f8f89a3d40b5b0fc3a7db4c130589ca2b5",
+      "drawing.svg": "4c46ccd891c061d33b2426b14c05ebbd49521dcb",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f3209e1a0603a0c2e53f914dbf5191951e188a3c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-8/b4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Two braziers nearly touch the terrace rim"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "218739143ac969e69579fcc6abe74a94a9446253",
+      "frame.json": "4bce3b1f34318a9a98e7bc2f716f8a21d4ab0217",
+      "walkable.geojson": "d01a5cbd9c593f376d5f6f17d1a8df9ab341f7ed"
+     },
+     "cartographer": {
+      "edges.geojson": "99f5f1a1ad54a8ea38d93154525d902087f9ae3c",
+      "features.geojson": "218739143ac969e69579fcc6abe74a94a9446253",
+      "frame.json": "4bce3b1f34318a9a98e7bc2f716f8a21d4ab0217",
+      "trim.json": "9fed8dd81eed3efe353b1a01a762862c48f03623",
+      "walkable.geojson": "d01a5cbd9c593f376d5f6f17d1a8df9ab341f7ed"
+     },
+     "decorator": {
+      "drawing.svg": "4c46ccd891c061d33b2426b14c05ebbd49521dcb",
+      "edges.geojson": "99f5f1a1ad54a8ea38d93154525d902087f9ae3c",
+      "features.geojson": "218739143ac969e69579fcc6abe74a94a9446253",
+      "frame.json": "4bce3b1f34318a9a98e7bc2f716f8a21d4ab0217",
+      "trim.json": "9fed8dd81eed3efe353b1a01a762862c48f03623",
+      "walkable.geojson": "d01a5cbd9c593f376d5f6f17d1a8df9ab341f7ed"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
