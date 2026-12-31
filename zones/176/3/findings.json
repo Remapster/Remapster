@@ -218,6 +218,26 @@
     "cartographer:hollows-with-water": "followed: wall-10 has no pit mark, keeps its place and size with no floor inside, and is filled with the pond colour; the handoffs on a dry pit are taken back"
    },
    "summary": "The hollow in D-9 is a pond again, as the remark asks, and five more hollows with water are ponds too. Every way stays open, and the map reads well. One bed of the same kind, right beside the pond in D-9, is still drawn as dry floor."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T22:30Z",
+   "reviewed": {
+    "decor.svg": "9d87e94f1f9d9131d3637228d726620cbee8cdb5",
+    "drawing.svg": "513ea7b91abd133fe7881de699a6daaf03dfaba0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "147e64ddb4e4e28f451c44c2200556995b70e5dd"
+   },
+   "coverage": {
+    "E-8": "tunnel and curved side way open, unchanged, clean",
+    "D-9": "the east bed is a pond up to its light shore, wall-10 unchanged between the two waters, ledge-12 joins the shore; floor north and east stays open to E-9",
+    "E-9": "way west into D-9 open, wall-2 meets the new shore without a gap; pond, ledge-8 and arrow unchanged",
+    "C-10": "deck chamber, west end unchanged, clean",
+    "D-10": "deck, planks and small pool wall-25 unchanged, clean",
+    "E-10": "door _4w7 open between wall-14 and wall-15, unchanged, clean"
+   },
+   "summary": "F006 is fixed: the bed east of the pond in D-9 is water now, with a light shore. Nothing new came up. Every way is open, and all hollows with water are ponds."
   }
  ],
  "findings": [
@@ -480,7 +500,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "the water bed east of the pond in D-9 is drawn as dry floor",
@@ -504,6 +524,13 @@
       "wall-26",
       "wall-2"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The bed is out of floor-1, and wall-26 closes it on the course asked for, filled with the pond colour up to its line; wall-10 is unchanged, and the floor north and east of the bed stays open. That the dry bank near (500, 1180) went under too is right: it would be a cut-off strip. No duplicate of F004: that one was about the deep hollow inside wall-10 and its pit mark, this one is about the shallow bed beside it, outside wall-10."
     }
    ]
   }
