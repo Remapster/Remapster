@@ -1,4 +1,4 @@
-"""The game's map files (datfiles.py), SPEC 57. On a made-up client: nothing here is the game's."""
+"""The game's map files (datfiles.py), SPEC 59. On a made-up client: nothing here is the game's."""
 import os
 import stat
 import tempfile

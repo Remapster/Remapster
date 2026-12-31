@@ -2244,10 +2244,10 @@ Added 2026-12-30, decided by Akaden. `mg compose` draws the whole map into `map.
 |---|---|
 | `format` | 1 |
 | `about` | for people: who uses it, and why it leaves out what it does |
-| `output` | `addon`: the two files of section 41. `png`: one picture of 2048 px with 256 colours, 0.7 to 1.4 MB, transparent outside the torn edge. `dat`: the same in all its colours, and the game's map file made from it (section 57). Another kind is one more function in `targets.OUTPUTS` |
+| `output` | `addon`: the two files of section 41. `png`: one picture of 2048 px with 256 colours, 0.7 to 1.4 MB, transparent outside the torn edge. `dat`: the same in all its colours, and the game's map file made from it (section 59). Another kind is one more function in `targets.OUTPUTS` |
 | `leave_out` | what of the finished map it does without, by the names below |
 | `markers` | the kinds of markers drawn on the map, by their names in `markers.json` and the exits' files. `layer:travel` and `layer:shops` are all that the addon shows on that layer, with its pictures. None for the addon, which draws them itself |
-| `icon_size` | px of the 2048 px map for one of an icon, 2 without it. Or one size for each name in `markers`: `{"layer:shops": 1}` |
+| `icon_size` | px of the 2048 px map for one of an icon, 2 without it. Or one size for each name in `markers`, and for single kinds of a layer by their names in `markers.toml`, which come first: `{"layer:travel": 1.5, "airship": 1}` |
 | `icons` | pictures for kinds that the addon has none for, with the px that is on the place. The others come from the addon's own table, `addons/remapster2/data/markers.toml` |
 
 | name | in `map.svg` | section |
@@ -2331,7 +2331,7 @@ Added 2026-12-30, chosen by Spalose for the two Riverne sites (29, 30; style gui
 - **An end on another map** is drawn at the same px, where the pale island of that map lies. That is right only for a zone whose game maps lie over one another px for px.
 - **Nothing blocks.** `compose.json` has how many jumps the map shows (`jumps`) and what of the file could not be drawn (`jump_problems`).
 
-## 57. The target dat: `datfiles.py`, `tools/mapdat/`
+## 59. The target dat: `datfiles.py`, `tools/mapdat/`
 
 Added 2026-12-30, asked for by Akaden: our maps in the game's own map window, as in our DAT packs of 2022, without the Windows programs that made those. `mg compose --target dat <map>` writes into `targets/dat/` of the work root:
 
@@ -2346,9 +2346,11 @@ Added 2026-12-30, asked for by Akaden: our maps in the game's own map window, as
 
 **Not in git:** PNGs and DATs. A DAT has 272 bytes of the game's file around our picture: names, sizes and the corner.
 
-**The look** starts from the packs of 2022: the whole map with title, compass, letters and torn edge, and the addon's travel and shop markers. Akaden decided on 2026-12-30: the travel markers have 1.5 px for one of an icon, and the shop signs 1 px, as at 1.5 they hid much of a town. The torn edge stays see-through. The watermark that those packs had at the bottom is gone. Finished DATs may be published.
+**The look** starts from the packs of 2022: the whole map with title, compass, letters and torn edge, and the addon's travel and shop markers. Akaden decided on 2026-12-30: the travel markers have 1.5 px for one of an icon. The shop signs have 1 px, as at 1.5 they hid much of a town, and so do the large blue signs of the travel markers: Residential Area, chocobo stables and porter, airship and ferry. The sizes stand in `dat.json` only. The torn edge stays see-through. The watermark that those packs had at the bottom is gone. Finished DATs may be published.
 
-**Tested in the game** on 2026-12-30 in a copy of the client: 230/0, 100/0 (a palette in the game's own file) and 259/15. The map lies on the window to a tenth of a px, and its colours are those of the PNG at half brightness (correlation 0.99). At 29 places in the three zones the marker was at most 6 px of 2048 off. That is the game's rounding to 512 px: with its own files it puts the marker on the same spot of the screen, to one px.
+**Tested in the game** on 2026-12-30 in a copy of the client: 230/0, 100/0 (a palette in the game's own file) and 259/15. The map lies on the window to a tenth of a px, with the colours of the PNG (correlation 0.99). At 29 places in the three zones the marker was at most 6 px of 2048 off. That is the game's rounding to 512 px: with its own files it puts the marker on the same spot of the screen, to one px.
+
+**Brightness.** The game shows its own maps at half the brightness of their pictures. That comes from sixteen colour bytes in the DAT, 7F in every map of the game. mapdat writes FF, so our maps show as the PNG is (Akaden, 2026-12-30). Measured in the game with 100/0 and 230/0: byte / 255 is the brightness, nothing clips at FF, and markers, Wide Scan and the map list look as before. Maps that nobody replaced stay at half, and so look dark beside ours.
 
 ## Review responses
 

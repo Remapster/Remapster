@@ -8,6 +8,7 @@ use crate::{Result, u16_at};
 pub const LARGEST: u32 = 2048;
 const PART: usize = 61; // bytes of one part of an element
 const FIRST: usize = 16 + 1 + 16 + 3; // before it: the element's name, one texture and its name, one picture of one part
+const COLOURS: std::ops::Range<usize> = FIRST + 25..FIRST + 41; // red, green, blue and alpha at each of the four corners
 
 pub struct MapDat {
     bytes: Vec<u8>,
@@ -69,6 +70,7 @@ impl MapDat {
     }
 
     /// This DAT with another picture. `start` is where the drawn part begins; None keeps it at the same place of the map.
+    /// The game multiplies the picture by the element's colours: with FF in all of them it shows as it is.
     /// Names, the map's corner and every other chunk stay as they are.
     pub fn with(&self, picture: &Picture, kind: Kind, start: Option<(u16, u16)>) -> Result<MapDat> {
         let scaled = |v: u16| (u32::from(v) * picture.size / self.size) as u16;
@@ -77,9 +79,17 @@ impl MapDat {
         for (at, v) in [(16, scaled(self.drawn.0)), (18, scaled(self.drawn.1)), (20, start.0), (22, start.1)] {
             element[FIRST + at..FIRST + at + 2].copy_from_slice(&v.to_le_bytes());
         }
+        element[COLOURS].fill(0xFF);
         // the element keeps its length, so the texture is still where it was
         let bytes = chunk::replace(&self.bytes, &self.element, &element)?;
         let texture = texture::with(&bytes[self.texture.content()], picture, kind);
         MapDat::parse(chunk::replace(&bytes, &self.texture, &texture)?)
+    }
+
+    /// This DAT as dark as the game's own maps, which have 7F in all colours.
+    pub fn half_bright(mut self) -> MapDat {
+        let element = self.element.content();
+        self.bytes[element][COLOURS].fill(0x7F);
+        self
     }
 }

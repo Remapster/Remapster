@@ -6,6 +6,7 @@ import base64
 import io
 import json
 import os
+import re
 
 from PIL import Image
 
@@ -67,14 +68,14 @@ class Icons:
     def __init__(self, target, repo):
         from tools.addon import kinds
         self.repo, self.kinds, self.own = repo, kinds.Kinds(repo), {}
-        size = target.get('icon_size', ICON_SIZE)
-        self.sizes = size if isinstance(size, dict) else dict.fromkeys(target['markers'], size)
-        if unknown := set(self.sizes) - set(target['markers']):
-            raise SystemExit(f'icon_size has {", ".join(sorted(unknown))}, which is not in markers')
         self.layers = {m[len(LAYER):] for m in target['markers'] if m.startswith(LAYER)}
         if unknown := self.layers - set(kinds.LAYERS):
             raise SystemExit(f'the addon has no layer {", ".join(sorted(unknown))}; there are {", ".join(kinds.LAYERS)}')
         table, icons = self.kinds.table, target.get('icons', {})
+        size = target.get('icon_size', ICON_SIZE)
+        self.sizes = size if isinstance(size, dict) else dict.fromkeys(target['markers'], size)
+        if unknown := set(self.sizes) - set(target['markers']) - {k for k, e in table.items() if e['layer'] in self.layers}:
+            raise SystemExit(f'icon_size has {", ".join(sorted(unknown))}, which the target does not show')
         for kind in (m for m in target['markers'] if not m.startswith(LAYER)):
             if kind in icons:
                 self.own[kind] = self.read(icons[kind]['file']), icons[kind]['anchor']
@@ -92,13 +93,14 @@ class Icons:
         from tools.addon import kinds
         if doc['marker'] in self.own:
             return *self.own[doc['marker']], self.sizes.get(doc['marker'], ICON_SIZE)
-        entry = self.kinds.find(zone, doc)[0] if self.layers else None
+        entry, kind = self.kinds.find(zone, doc) if self.layers else (None, None)
         if not entry or entry['layer'] not in self.layers:
             return None
         data = self.read(f'{kinds.ICONS}/{entry["icon"]}.png')
         w, h = Image.open(io.BytesIO(data)).size
         x, y = entry.get('anchor', (0.5, 0.5))
-        return data, (x * w, y * h), self.sizes.get(LAYER + entry['layer'], ICON_SIZE)
+        names = kind, re.sub(r'_(\d+|[a-z])$', '_N', kind), LAYER + entry['layer']        # the nearest one counts
+        return data, (x * w, y * h), next((self.sizes[n] for n in names if n in self.sizes), ICON_SIZE)
 
 
 def add_markers(root, zone, markers, icons):

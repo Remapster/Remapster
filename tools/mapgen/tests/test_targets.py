@@ -89,8 +89,24 @@ class Targets(unittest.TestCase):
             self.assertAlmostEqual(x + w / 2, 100, delta=.01)
             self.assertAlmostEqual(y + h / 2, 200, delta=.01)
             self.assertAlmostEqual(w / one, small[1][2])
-        with self.assertRaisesRegex(SystemExit, 'icon_size has layer:shop, which is not in markers'):
-            drawn({'layer:shop': 1})
+        for wrong in ('layer:shop', 'airshp', 'chest'):
+            with self.assertRaisesRegex(SystemExit, f'icon_size has {wrong}, which the target does not show'):
+                drawn({wrong: 1})
+
+    def test_a_kind_can_have_a_size_of_its_own(self):
+        icons = targets.Icons({'markers': ['layer:travel'], 'icon_size': {'layer:travel': 1.5, 'airship': 1, 'homepoint_N': 3, 'waypoint_fs': 4, 'waypoint_N': 5}}, REPO)
+        self.assertEqual([icons.of(230, {'marker': k})[2] for k in ('ferry', 'airship', 'homepoint_2', 'homepoint', 'waypoint_fs', 'waypoint_5')], [1.5, 1, 3, 1.5, 4, 5])
+        with self.assertRaisesRegex(SystemExit, 'icon_size has auctionhouse, which the target does not show'):
+            targets.Icons({'markers': ['layer:travel'], 'icon_size': {'auctionhouse': 1}}, REPO)
+
+    def test_the_large_signs_of_the_target_dat_are_all_of_one_size(self):
+        icons = targets.Icons(targets.load('dat'), REPO)
+        for kind, entry in icons.kinds.table.items():
+            if '{N}' in entry['icon'] or 'marker' in entry:
+                continue
+            data, _, size = icons.of(230, {'marker': kind})
+            with self.subTest(kind):
+                self.assertEqual(size, 1 if entry['layer'] == 'shops' or Image.open(io.BytesIO(data)).width > 70 else 1.5)
 
     def run_mg(self, *args):
         """What `mg <args>` wrote into a work root of its own: (its code, what it printed, {file: bytes})."""

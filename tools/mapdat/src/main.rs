@@ -19,6 +19,7 @@ mapdat puts a PNG into a map DAT of FINAL FANTASY XI, and takes one out.
 replace never changes the original, and does not write into the game's folder. Its options:
   --size <px>       the size of the map in the DAT: 512, 1024 or 2048. Without it: the largest that your PNG fills
   --kind <kind>     dxt3 (without it) or palette, which has 256 colours for the whole map
+  --brightness <b>  full (without it) shows the colours of your PNG, half is as dark as the game's own maps
   --start <x>,<y>   the px of your picture that is drawn at the map's corner. Without it: at the same place of the map as in the
                     original. In most of the game's DATs that is one px of 512 down. 0,0 for a picture drawn from the zone's own data
 ";
@@ -126,7 +127,7 @@ fn extract(dat: &Path, png: &Path) -> Result<String> {
 }
 
 fn replace(args: &[OsString]) -> Result<String> {
-    let (mut files, mut size, mut kind, mut start) = (Vec::new(), None, Kind::Dxt3, None);
+    let (mut files, mut size, mut kind, mut start, mut half) = (Vec::new(), None, Kind::Dxt3, None, false);
     let mut rest = args.iter();
     while let Some(arg) = rest.next() {
         let Some(a) = arg.to_str().filter(|a| a.starts_with("--")) else {
@@ -148,6 +149,13 @@ fn replace(args: &[OsString]) -> Result<String> {
                     .into_iter()
                     .find(|k| k.name() == v)
                     .ok_or(format!("no kind {v}: there are dxt3 and palette"))?
+            }
+            "--brightness" => {
+                half = match v {
+                    "full" => false,
+                    "half" => true,
+                    _ => return Err(format!("no brightness {v}: there are full and half")),
+                }
             }
             "--start" => {
                 let two = v.split_once(',').and_then(|(x, y)| Some((x.trim().parse().ok()?, y.trim().parse().ok()?)));
@@ -172,6 +180,7 @@ fn replace(args: &[OsString]) -> Result<String> {
         return Err(format!("--start lies outside the picture of {size} px"));
     }
     let new = old.with(&picture, kind, start)?;
+    let new = if half { new.half_bright() } else { new };
     let apart = put(out, new.bytes(), &[original, png], |file| {
         // what the file holds now, not what it should hold
         let written = load(file)?;
