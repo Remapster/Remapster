@@ -147,6 +147,12 @@ FILLS = {False: ('floor_built',), True: ('floor_field', 'floor_edge')}    # floo
 MIN_DROP = 1.0            # yalm: a lower raise gets no tone of its own, whatever people step over (params.py)
 MIN_PATCH = 40.0          # square yalm: nor does a smaller patch inside a region, whatever its height. On 230 and
                           # 245 the scraps reach 31, the one real patch (230's sunken street) is 1,095
+STEEP = 1.2               # yalm for each yalm: floor steeper than this over about a yalm is the side of something
+CLIFF_LONG = 12.0         # yalm: a shorter drop with no line, of less than a tone step, is a bump in the floor, no edge of a terrace
+TONE_STRAIGHT = 5.0       # yalm: over this the edges of the tones are drawn straight
+SCRAP = 2.0               # yalm: heights in a strip no wider than this on the wrong side of a wall are those of the floor behind it
+STRAY_SLOPE = 0.5         # yalm for each yalm: so much may a floor climb between two pieces of it that the data parts
+NEAR_EDGE = 0.5           # yalm: a level this near the edge between two tones, and flatter than this, has one of the two
 LEVEL_FLAT = 0.5          # yalm: a patch whose heights lie within this (10th to 90th percentile) and within a third of
                           # a tone step is a level, not a slope
 ROOF_EDGE = 3.0           # yalm: how far past its room's outline a roof may reach (239's manors: 1.6 to 2.8)
@@ -184,6 +190,7 @@ HALO_GRID = 2048          # px: the mask of the paper round the symbols
 WAY_BEHIND = 2.0          # map units: floor beside a way behind a wall of its own is not where it starts, when that makes any part of it this much nearer
 WAY_WALL = 0.625          # map units: about half a wall's line, which stands on the edge of that floor
 WAY_ON = 8.0              # map units: a wall that goes on for longer than this past the end of a way is not only its side
+PIT_END = 0.5             # share of the edge where a way has faded out: with so much of it at a pit it leads into that
 WAY_RIM = 2.0             # map units: the fade of a way reaches this far past its sides, over the lines there
 TONE_GRID = 1024         # px: the grid of the smooth tone in the open
 TONE_EVEN = 2.0          # yalm: over this the heights of a town or dungeon are evened out before they are parted in steps
@@ -668,6 +675,8 @@ class Heights:
                     continue
                 rest = m & ~under[win] & np.isfinite(self.h[k][win])
                 own, mine = self.h[k][win], raster[win]
+                piece, count = pieces(own, rest, MIN_DROP)
+                whole = (count[piece] >= MIN_PATCH * (Y * self.size / 512) ** 2) & ~above[win] & rest
                 lab, n = ndimage.label(m & under[win], np.ones((3, 3), bool))
                 for i, sl in enumerate(ndimage.find_objects(lab), 1):
                     sl = tuple(slice(max(s.start - ring_px, 0), s.stop + ring_px) for s in sl)
@@ -679,17 +688,18 @@ class Heights:
                             mine[sl][part] = over
                             changed += int(part.sum())
                         continue
-                    ref = float(np.median(own[sl][ring]))
-                    meds = {}
-                    for j in [k] + upper:
-                        v = data[j][win][sl][part]
-                        v = v[np.isfinite(v)]
-                        if v.size:
-                            meds[j] = float(np.median(v))
-                    if k in meds and abs(meds[k] - ref) <= UPPER_DH:
+                    large = ring & whole[sl]             # not the scraps of its own low storey beside it, nor what an upper floor hides (62/1)
+                    round_it = own[sl][large if large.any() else ring]
+                    ref = float(np.median(round_it))
+                    middle = lambda ref: {j: float(np.median(v)) for j in [k] + upper if (v := (data[j][win][sl][part] - ref)[np.isfinite(data[j][win][sl][part])]).size}
+                    meds = middle(ref)
+                    if min(map(abs, meds.values()), default=0) > UPPER_DH and np.ptp(np.percentile(round_it, (10, 90))) > 4 * UPPER_DH:           # a long strip down a slope: by the floor beside each part of it (5/0)
+                        ref = nearest(own[sl], large if large.any() else ring, part)[part]
+                        meds = middle(ref)
+                    if k in meds and abs(meds[k]) <= UPPER_DH:
                         continue                         # its own heights join its region: a ramp, a step
-                    best = min(meds, key=lambda j: (abs(meds[j] - ref), j != k), default=k)
-                    if best != k and abs(meds[best] - ref) <= UPPER_DH:
+                    best = min(meds, key=lambda j: (abs(meds[j]), j != k), default=k)
+                    if best != k and abs(meds[best]) <= UPPER_DH:
                         sub, take = mine[sl], data[best][win][sl][part]
                         for j in [k] + upper:
                             v = data[j][win][sl][part]
@@ -697,6 +707,44 @@ class Heights:
                         sub[part] = take                 # no floor there of any such level: filled from beside
                         changed += int(part.sum())
             self.h[k] = raster
+        for k in sorted(set(self.h) & set(drawn)):
+            lower = [data[j] for j in sorted(data) if j < k and data[j].shape == self.h[k].shape]
+            changed += self.from_lower(k, functools.reduce(lambda a, j: a & ~drawn[j], [j for j in drawn if j > k], drawn[k]), regions.get(k, []), lower, ring_px, Y * self.size / 512)
+        return changed
+
+    def from_lower(self, k, shows_, regions, lower, ring_px, yalm):
+        """Drawn floor of level k that the data has on a lower level, a part of a court (190/1) or of a hall (178/15), has no height in level k's
+        raster: it takes that of the lower level within UPPER_DH of the floor round it, where the middle of it lies within MIN_DROP: else
+        it is another floor (122/0) or the way down from this one (143/2);
+        not a strip along an edge or a patch under MIN_PATCH. Returns how many pixels."""
+        changed = 0
+        if lower:
+            self.h[k] = self.h[k].copy()
+        for reg in regions if lower else ():
+            win, m = poly_part(reg, self.size)
+            m = m & shows_[win]
+            mine = self.h[k][win].copy()
+            known = np.isfinite(mine)
+            lab, _ = ndimage.label(m & ~known, np.ones((3, 3), bool))
+            count = np.bincount(lab.ravel())
+            for i, sl in enumerate(ndimage.find_objects(lab), 1):
+                if count[i] < MIN_PATCH * yalm ** 2 or not ndimage.binary_erosion(np.pad(lab[sl] == i, 1), iterations=max(int(yalm), 1)).any():
+                    continue
+                sl = tuple(slice(max(s.start - ring_px, 0), s.stop + ring_px) for s in sl)
+                part = lab[sl] == i
+                ring = ndimage.binary_dilation(part, iterations=ring_px) & m[sl] & known[sl]
+                if not ring.any() or not any(np.isfinite(low[win][sl][part]).any() for low in lower):
+                    continue
+                lo, hi = np.percentile(mine[sl][ring], (5, 95))
+                for low in reversed(lower):
+                    v = low[win][sl]
+                    there = v[part & np.isfinite(v)]
+                    if not there.size or not lo - MIN_DROP <= np.median(there) <= hi + MIN_DROP:
+                        continue                         # another floor, or the way down from this one
+                    take = part & ~np.isfinite(mine[sl]) & (v >= lo - UPPER_DH) & (v <= hi + UPPER_DH)
+                    mine[sl][take] = v[take]
+                    changed += int(take.sum())
+            self.h[k][win] = np.where(m, mine, self.h[k][win])
         return changed
 
     def beyond(self, folder, drawing, Y):
@@ -774,6 +822,13 @@ class Heights:
         down, up = (s if s >= 1e-3 else np.inf for s in self.sides())
         b = np.clip(np.trunc(d / np.where(d < 0, down, up) * n), -n, n).astype(int)
         return b if np.ndim(v) else int(b)
+
+    def edges(self):
+        """[(the height at which one tone step goes over to the next, the step under it, the step over it)]."""
+        n = self.bands - 1
+        down, up = self.sides()
+        return [(self.main - down * i / n, -i, 1 - i) for i in range(1, n + 1) if down >= 1e-3] + \
+               [(self.main + up * i / n, i - 1, i) for i in range(1, n + 1) if up >= 1e-3]
 
     def sides(self):
         """How far the lowest and the highest point lie from the main floor, in yalm."""
@@ -1016,20 +1071,123 @@ def sure_cliffs(h, inside, sure, climb, least):
     return cliffs(h, inside, max(climb, least)) | cliffs(h, inside & sure, climb)
 
 
-def seen_through(h, known, deep, small):
-    """The pixels of `known` that show a storey below, through a shaft or a gap in the floor (158/1's lift): pieces of fewer
-    than `small`, more than `deep` lower than the largest piece of floor, with drops as high all round and no line there."""
-    out, n, near, far = np.zeros(h.shape, bool), np.cumsum(known.ravel()).reshape(h.shape) - 1, [], False
+def pieces(h, known, jump):
+    """(a number for each pixel of `known`, 0 elsewhere; how many pixels each number has, that of 0 aside): the parts of a floor in which
+    no step from one pixel to the next is higher than `jump`."""
+    out, n, near = np.zeros(h.shape, int), np.cumsum(known.ravel()).reshape(h.shape) - 1, []
+    if not known.any():
+        return out, np.zeros(1, int)
     for a, b in ((np.s_[1:], np.s_[:-1]), (np.s_[:, 1:], np.s_[:, :-1])):
-        both, same = known[a] & known[b], np.abs(h[a] - h[b]) <= deep
-        far |= (both & ~same).any()
-        near.append(np.stack([n[a][both & same], n[b][both & same]]))
-    if not far:
-        return out
+        same = known[a] & known[b] & (np.abs(np.where(known[a], h[a], 0) - np.where(known[b], h[b], 0)) <= jump)
+        near.append(np.stack([n[a][same], n[b][same]]))
     pairs = np.concatenate(near, axis=1)
     _, part = connected_components(coo_matrix((np.ones(pairs.shape[1], bool), pairs), (known.sum(),) * 2), directed=False)
-    count, med = np.bincount(part), ndimage.median(h[known], part, np.arange(part.max() + 1))
-    out[known] = ((count < small) & (med < med[count.argmax()] - deep))[part]
+    out[known] = part + 1
+    count = np.bincount(out[known])
+    return out, count
+
+
+def strays(h, known, apart, small, yalm):
+    """The pixels of `known` that are not the floor's: pieces of fewer than `small` pixels, or thinner than PROP_WIDE with no drawn line (`apart`)
+    toward the floor, that lie over or under the nearest larger piece by more than MIN_DROP and a slope up to there. Pieces end at gaps and where it
+    is steeper than people walk. A storey below seen through a shaft (158/1's lift), a root or a rock where the floor has no height (68/3,
+    99/5), the foot of a rock along a wall (140/1). Such a piece stood for the floor round it."""
+    none, by = np.zeros(h.shape, bool), max(int(round(yalm / 2)), 1)
+    steep = np.zeros(h.shape, bool)
+    for axis in (0, 1):                                  # over about a yalm
+        n = np.arange(h.shape[axis])
+        up = np.abs(h.take(n - by, axis, mode='clip') - h.take(n + by, axis, mode='clip'))
+        steep |= np.isfinite(up) & (up > STEEP * 2 * by / yalm)
+    part, count = pieces(h, known & ~steep, MIN_DROP)
+    if len(count) < 2:
+        return none
+    deep = ndimage.distance_transform_edt(np.pad(part > 0, 1))[1:-1, 1:-1]
+    wide = np.zeros(len(count))
+    np.maximum.at(wide, part.ravel(), 2 * deep.ravel())
+    large = (count >= small) & (wide > PROP_WIDE * yalm)
+    large[0] = False
+    floor = large[part]
+    if not floor.any() or (floor == (part > 0)).all():
+        return none
+    r, c = np.nonzero((part > 0) & ~floor)
+    far, at = ndimage.distance_transform_edt(~floor, return_indices=True)
+    far, to, own = far[r, c], at[:, r, c], part[r, c]
+    first = np.lexsort((far, own))                       # of each piece the pixel nearest to the floor
+    first = first[np.r_[True, np.diff(own[first]) > 0]]
+    own, far, to, r, c = own[first], far[first], to[:, first], r[first], c[first]
+    off = np.abs(ndimage.median(h, part, own) - h[to[0], to[1]]) > MIN_DROP + STRAY_SLOPE * far / yalm
+    thin = (count[own] < small) & (wide[own] <= SCRAP * yalm)
+    for i in np.flatnonzero(off & (count[own] >= small) | ~off & thin):
+        n = int(far[i]) * 2 + 2                          # a long one behind a line is a walk, a scrap there is the floor of the other side (275/2)
+        behind = apart[np.linspace(r[i], to[0, i], n).round().astype(int), np.linspace(c[i], to[1, i], n).round().astype(int)].any()
+        off[i] = behind if thin[i] else not behind
+    gone = np.zeros(len(count), bool)
+    gone[own[off]] = True
+    steep = known & (part == 0)
+    out = gone[nearest(part, part > 0, steep)] & known
+    return out | steep & ndimage.binary_dilation(out, np.ones((3, 3), bool), iterations=2 * by)       # its corners too: one pixel left stood for it all
+
+
+def long_ones(mask, least):
+    """The connected parts of a mask that reach over at least `least` pixels."""
+    part, n = ndimage.label(mask, np.ones((3, 3), bool))
+    keep = np.zeros(n + 1, bool)
+    for i, (r, c) in enumerate(ndimage.find_objects(part), 1):
+        keep[i] = math.hypot(r.stop - r.start, c.stop - c.start) >= least
+    return keep[part]
+
+
+def straightened(bands, inside, apart, yalm):
+    """The steps with their edges drawn straight over TONE_STRAIGHT: a pixel takes the step that has the most of the floor round it, on its own side of
+    `apart`, the drawn walls and the cliffs. So an edge runs across a way from wall to wall, whatever rises along its sides (62/1, 205/17)."""
+    steps = np.unique(bands[inside])
+    if len(steps) < 2:
+        return bands
+    k = max(int(round(yalm)), 1)                         # about a yalm for each square of a coarser grid
+    rows, cols = (-n % k for n in bands.shape)
+    coarse = lambda m: np.pad(m, ((0, rows), (0, cols))).reshape((bands.shape[0] + rows) // k, k, -1, k).sum((1, 3))
+    free = inside & ~apart
+    n = coarse(free)
+    shut = (coarse(apart & inside) > 0) | (n == 0)
+    if shut.all():
+        return bands
+    at = [np.clip((np.arange(m) + 0.5) / k - 0.5, 0, None) for m in bands.shape]
+    sure = free & ~np.kron(shut, np.ones((k, k), bool))[:bands.shape[0], :bands.shape[1]]
+    out = np.full(bands.shape, steps[0])
+    for step in steps[1:]:
+        share = evened(coarse(free & (bands >= step)) / np.maximum(n, 1), shut, TONE_STRAIGHT * yalm / k)
+        out[ndimage.map_coordinates(share, np.meshgrid(*at, indexing='ij'), order=1, mode='nearest') >= 0.5] = step
+    return np.where(inside, nearest_side(out, sure, inside, apart), bands)
+
+
+def whole_levels(bands, h, inside, edges, apart):
+    """The steps with each level that lies just at the height of one of the `edges` between two of them in one step, that of most of it and of
+    the floor it goes on as, up to three times as far from the edge (195/16: a hall 1 yalm under the edge keeps the way that leads into it): a
+    landing 0.1 yalm under an edge had a ragged nose of the darker tone (274/1). A slope that passes an edge stays as it is. A smaller piece of floor beside the
+    level, over or under the edge by no more than that, goes with it (274/2)."""
+    out = bands
+    for e, under, over in edges:
+        free = inside & ~apart
+        part, n = ndimage.label(free & (np.abs(h - e) < NEAR_EDGE))
+        if not n:
+            continue
+        round_, k = ndimage.label(free & (np.abs(h - e) < 3 * NEAR_EDGE))
+        around = ndimage.find_objects(round_)
+        share = np.bincount(round_[bands >= over], minlength=k + 1) / np.maximum(np.bincount(round_.ravel(), minlength=k + 1), 1)
+        for i, sl in enumerate(ndimage.find_objects(part), 1):
+            mine = part[sl] == i
+            v = h[sl][mine]
+            lo, hi = np.percentile(v, (25, 75))
+            if hi - lo < NEAR_EDGE / 2:              # a slope has them evenly spread, half as far apart as it goes here
+                out = out.copy() if out is bands else out
+                on = round_[sl][mine][0]
+                take, other = (over, under) if share[on] >= .5 else (under, over)
+                out[sl][mine & (np.abs(h[sl] - np.median(v)) <= NEAR_EDGE / 2)] = take      # not the foot of a ramp beside it (231/0)
+                rest, _ = ndimage.label(free & (out >= over if other == over else out <= under))
+                for j in np.setdiff1d(rest[around[on - 1]][round_[around[on - 1]] == on], [0]):          # its highest or lowest part, not a floor or a way of its own (274/2)
+                    whole = rest == j
+                    if whole.sum() < mine.sum() and (round_[whole] == on).mean() > .9:
+                        out[whole] = take
     return out
 
 
@@ -1246,7 +1404,10 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
         clear = known                            # heights on and beside a wall are noise: the tone changes on its line
         if lines.any():
             clear = known & ~grow(lines, WALL_CLEAR * Y * size / 512)
-        regions, h = [], np.full(raster.shape, np.nan)
+        regions, h, hidden = [], np.full(raster.shape, np.nan), np.zeros(raster.shape, bool)
+        for j, upper in drawing.floors.items():
+            if j > k and town and not upper.is_empty:
+                hidden |= poly_part(upper, size, frm)[1]
         raw, mask = np.zeros(raster.shape, int), np.zeros(raster.shape, bool)
         for reg in tone_regions(floor, walls, Y) if town else [floor]:
             v = heights.values(k, reg)
@@ -1258,13 +1419,15 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
             m = poly_part(grown, size, frm)[1]
             win = window(m, 0)
             inside = m[win]
-            use = next((u for u in (clear[win] & inside, known[win] & inside) if u.any()), None)
+            seen = inside & ~hidden[win]         # floor that an upper one hides lends its height to none that shows (9/2)
+            use = next((u for u in (clear[win] & seen, known[win] & seen, clear[win] & inside, known[win] & inside) if u.any()), None)
             apart = lines[win]                   # a tone ends at a drawn wall, also where its region goes on past the end
             if town and use is not None:
-                use = use & ~seen_through(raster[win], use & ~apart, heights.step(), MIN_PATCH * (Y * size / 512) ** 2)
+                use = use & ~strays(raster[win], use & ~apart, apart, MIN_PATCH * (Y * size / 512) ** 2, Y * size / 512)
             filled = np.full(inside.shape, np.median(v)) if use is None else nearest_side(raster[win], use, inside, apart)
             b = heights.band(float(np.median(v)))
-            lowest, highest = [heights.band(float(t)) for t in np.percentile(v, (1, 99))]     # a climb may be a small part
+            some = min(int(MIN_PATCH * (Y * size / 512) ** 2), v.size // 100)      # a climb may be a small part of all the floor that hangs together
+            lowest, highest = [heights.band(float(t)) for t in np.partition(v, (some, v.size - 1 - some))[[some, v.size - 1 - some]]]
             split = not town or lowest != highest
             h[win][inside] = filled[inside]      # holes and the pixels beside walls: the nearest height in the region
             raw[win][inside] = b
@@ -1272,13 +1435,18 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
             cliff = None
             if town:
                 cliff = sure_cliffs(filled, inside, known[win] | grow(apart, 3 * Y * size / 512), MIN_DROP, heights.step() / 3)
+                cliff = long_ones(cliff, CLIFF_LONG * Y * size / 512) | cliffs(filled, inside, heights.step())
             if split or (town and cliff.any()):
                 small = MIN_PATCH * (Y * size / 512) ** 2
                 if town:                         # else a step's edge follows every bump, and the rise along the walls
                     even = evened(np.nan_to_num(filled), apart | cliff | ~inside, TONE_EVEN * Y * size / 512)
                     filled = np.where(inside, even, filled)
                 low = max(heights.step() / 3, MIN_DROP) if town else MIN_DROP    # a mound much lower than a step has none
-                steps = level_low_raises(heights.band(filled), filled, inside, small, apart, low)
+                steps = heights.band(filled)
+                if town:
+                    steps = whole_levels(steps, filled, inside, heights.edges(), apart | cliff)
+                    steps = straightened(steps, inside, apart | cliff, Y * size / 512)
+                steps = level_low_raises(steps, filled, inside, small, apart, low)
                 # levels joined by a stair or a ramp with no wall between (and decks over a street, parted from it by
                 # a cliff no wall follows) keep their own tone: the region is shaded step by step, as in fields
                 levels = town and len(level_bands(steps, filled, inside, cliff, small, level_flat)) > 1
@@ -3187,11 +3355,44 @@ def hole_problems(drawing):
     return out
 
 
-def place_holes(root, drawing, lines, tokens):
+def pits_of(drawing):
+    """The pits nobody can enter (`data-pit`) as they are in the drawing, one shape."""
+    rings = [Polygon(ln.coords) for el, lns in drawing.lines('walls') if hole_mark(el) == 'data-pit' for ln in lns if len(ln.coords) > 3]
+    return functools.reduce(shapely.symmetric_difference, [shapely.make_valid(p) for p in rings], Polygon())
+
+
+def ways_into_pits(drawing, found, fades, floor, near):
+    """([(the id of a way's floor, what of the way fades)], the fades of the ways' floors) of the ways past an exit or passage that end at a pit (W-12), by PIT_END of the edge
+    where they have faded out: the pit's colour lies under them there, so that they fade out into it. To the paper's colour they looked like
+    platforms over the shaft (26/2). `fades` are full under a wall that stays and on the floor behind it, within `near`: the floor of such a way
+    has its own, which goes on to under the walls and the pit's edge. With one for both a pale line was left along them."""
+    pits, out, floors = pits_of(drawing), [], list(fades)
+    if pits.is_empty:
+        return out, floors
+    for n, ((way, els), (win, grey)) in enumerate(zip(found, fades)):
+        if way.distance(pits) > LINE_NEAR:
+            continue
+        inside = poly_part(way, WAY_GRID, win)[1]
+        shape = lambda m: mask_polygons(m, WAY_GRID, (win[0].start, win[1].start)).buffer(LINE_NEAR)
+        end = way.boundary.intersection(shape(inside & (grey == 0)))
+        if end.length and end.intersection(pits.buffer(LINE_NEAR)).length >= PIT_END * end.length:
+            core = inside & ndimage.binary_erosion(inside, iterations=int(math.ceil(near * WAY_GRID / 512)) + 1)
+            ink = shapely.union_all([ln.buffer(LINE_NEAR) for _, lns in drawing.lines('walls') for ln in lns if ln.distance(way) < near])
+            known = next((m for m in (core & ~poly_part(ink, WAY_GRID, win)[1], core, inside) if m.any()))        # no wall's own ink, where the fade is full too
+            grey = nearest(grey, known)
+            floors[n] = win, grey
+            pale = way.buffer(WAY_WALL).intersection(shape(inside & (grey < 255))).difference(floor.difference(pits))      # to under the walls and the pit's edge, where the map's floor goes on under it
+            out.append((els[0].get('id') or 'way', shapely.union_all(polygons(pale))))
+    return [(i, g) for i, g in out if not g.is_empty], floors
+
+
+def place_holes(root, drawing, lines, tokens, into=()):
     """The inside of every hole people can drop through (`data-hole`, style guide W-11) and of every pit nobody can enter (`data-pit`,
     W-12): the floor's own colour in `terrain.gen.holes` and over it the hole's shade, multiplied, in `shading.gen.holes`, or the pit's
     fill, which hide the darker edge and the height tones there. Both go to the middle of the outline as it is drawn, uneven as that is,
     so no gap shows. An outline inside another of the same line is an island, such as the platform in a lift's shaft, and stays free.
+    `into`: ways_into_pits. A pit they end at and what lies under them are one shape, below the ways' floors: two would leave a line where they
+    meet, pale between them or, as the fill lets the floor through, dark where they overlap.
     (How many holes, how many pits)."""
     field, built = shows(drawing, 'rm-f-floor_field'), shows(drawing, 'rm-f-floor_built')
     n = {'data-hole': 0, 'data-pit': 0}
@@ -3202,13 +3403,14 @@ def place_holes(root, drawing, lines, tokens):
         inside = functools.reduce(shapely.symmetric_difference, [shapely.make_valid(p) for p in rings], Polygon())
         if inside.is_empty:
             continue
-        rim = inside.buffer(LINE_NEAR * 2)
+        rim, under = inside.buffer(LINE_NEAR * 2), [g for _, g in into if mark == 'data-pit' and g.distance(inside) <= LINE_NEAR]
         cls = 'rm-f-floor_built' if rim.intersection(built).area > rim.intersection(field).area else 'rm-f-floor_field'
-        d, ground, shade = f'fill-rule="evenodd" d="{D.poly_d(inside)}"', by_id(root, 'terrain.gen.holes'), by_id(root, 'shading.gen.holes')
+        d, all_d = (f'fill-rule="evenodd" d="{D.poly_d(g)}"' for g in (inside, shapely.union_all([inside, *under])))
+        ground, shade = by_id(root, 'terrain.gen.tone' if under else 'terrain.gen.holes'), by_id(root, 'shading.gen.holes')
         name = lambda end: quoteattr(f'{el.get("id")}.{mark[5:]}{end}')
-        ground.extend(fragment(f'<path id={name(".ground")} class="{cls}" {d}/>'))
+        ground.extend(fragment(f'<path id={name(".ground")} class="{cls}" {all_d}/>'))
         if mark == 'data-pit':                    # the shading is multiplied over the ground: white there leaves the fill as it is
-            ground.extend(fragment(f'<path id={name("")} class="rm-f-pit" {d}/>'))
+            ground.extend(fragment(f'<path id={name("")} class="rm-f-pit" {all_d}/>'))
             shade.extend(fragment(f'<path id={name(".clear")} fill="#ffffff" {d}/>'))
         else:
             shade.extend(fragment(f'<path id={name("")} fill="{colour_of(tokens, tokens["shading"]["hole"]["colour"])}" {d}/>'))
@@ -3671,6 +3873,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         way_fade = SG.end_ways(signs.signs.values(), exits, way_fade, floor_all, way_near(frame))
     (heights, upper_px, (tone_paths, light_paths, tone_info), grey), kept = shading(
         bundle, drawing, walls, frame, tokens, src, floor_all, preview, repo, PA.open_ways(exits, exit_sides))
+    into_pits, floor_fade = ways_into_pits(drawing, exits, way_fade, floor_all, way_near(frame))
     labels_path = os.path.join(decor_folder, 'labels.json')
     labels = read_labels(labels_path) if with_labels else []
 
@@ -3709,11 +3912,12 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         defs.append('<mask id="rm-water-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
                     f'<rect x="0" y="0" width="512" height="512" fill="#ffffff"/>'
                     f'<image {image_at(fade[0], fine)} href="{png_uri(fade[1])}"/></mask>')
-    if way_fade:
-        defs.append('<mask id="rm-way-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
-                    '<rect x="0" y="0" width="512" height="512" fill="#ffffff"/>'
-                    + ''.join(f'<image {image_at(win, WAY_GRID)} href="{png_uri(grey)}"/>' for win, grey in way_fade)
-                    + '</mask>')
+    for name, fades in (('rm-way-fade', way_fade), ('rm-way-fade.floor', floor_fade if into_pits else ())):
+        if fades:
+            defs.append(f'<mask id="{name}" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
+                        '<rect x="0" y="0" width="512" height="512" fill="#ffffff"/>'
+                        + ''.join(f'<image {image_at(win, WAY_GRID)} href="{png_uri(grey)}"/>' for win, grey in fades)
+                        + '</mask>')
     defs += [D.symbol(s, repo) for s in sorted(drawing.stencils() | stencils_of(decor) | stencils_of({'live': live, 'banner': banner}))]
     with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
         css = fh.read()
@@ -3776,7 +3980,6 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     fade_landings(root, tokens)
     roads = place_roads(root, tokens, frame['params']['theme_kind'] == 'field')
     dashed = fit_dashes(root, tokens, water_of(decor))
-    (holes, pits), bad_holes = place_holes(root, drawing, lines, tokens), hole_problems(drawing)
     if grey['edge']:
         add('terrain.gen.edge', '<rect id="ground.edge" class="rm-f-floor_edge" x="0" y="0" width="512" height="512" '
             'mask="url(#rm-edge)" clip-path="url(#rm-clip-natural)"/>')
@@ -3786,7 +3989,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     if way_fade:
         outside = shapely.union_all([way for way, _ in exits]).difference(floor_all)
         for gid in ('terrain.gen.context', 'walls.gen'):
-            by_id(root, gid).set('mask', 'url(#rm-way-fade)')
+            by_id(root, gid).set('mask', 'url(#rm-way-fade.floor)' if into_pits and gid == 'terrain.gen.context' else 'url(#rm-way-fade)')
         fade_treads(by_id(root, DECOR_MAP['stairs']), [way for way, _ in exits], floor_all, way_near(frame))
         fade_tints(by_id(root, DECOR_MAP['decorations']), outside)
     if tone_paths:
@@ -3796,6 +3999,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         add('terrain.gen.tone', f'<rect id="tone.light" x="0" y="0" width="512" height="512" '
             f'fill="{colour_of(tokens, sh["light"])}" opacity="{sh["light_opacity"]}" mask="url(#rm-tone-light)" '
             f'clip-path="url(#{clip})"/>')
+    (holes, pits), bad_holes = place_holes(root, drawing, lines, tokens, into_pits), hole_problems(drawing)      # over the tones
     if fade:
         by_id(root, 'water.gen').set('mask', 'url(#rm-water-fade)')
         for i in coast_ends(drawing.lines('walls') + coast, tapers, decor, floor_all, fade, fine):
@@ -3867,6 +4071,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         missing = apply_hidden(root, hidden)
         shades = {f'rm-{k}': [V.Shade(g[2] / 255, RL.GRID, g[0])] for k, g in grey.items() if g}
         shades['rm-way-fade'] = [V.Shade(g / 255, WAY_GRID, win) for win, g in way_fade]
+        if into_pits:
+            shades['rm-way-fade.floor'] = [V.Shade(g / 255, WAY_GRID, win) for win, g in floor_fade]
         shades |= {k: [v] for k, v in (('rm-tone-light', heights.light), ('rm-water-fade', fade and V.Shade(fade[2], fine, fade[0])),
                                        ('rm-sea-fade', sea and V.Shade(sea[1], SEA_GRID)), *symbols.items()) if v}
         V.add(root, {**shades, 'ways': seams}, tokens)            # last: from what is there, hidden or not
@@ -3903,7 +4109,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'ways_covered': sum(c is not None for c in exits_covered), 'dashed': dashed, 'holes': holes, 'pits': pits, 'hole_problems': bad_holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'chains': laid, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'live': len(live), 'banner': len(banner), 'jumps': jumps, 'jump_problems': bad_jumps, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(bool(e) for v in tapers.values() for e in v),
+            'ways': len(way_fade), 'ways_covered': sum(c is not None for c in exits_covered), 'dashed': dashed, 'holes': holes, 'pits': pits, 'ways_into_pits': len(into_pits), 'hole_problems': bad_holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'chains': laid, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'live': len(live), 'banner': len(banner), 'jumps': jumps, 'jump_problems': bad_jumps, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(bool(e) for v in tapers.values() for e in v),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:

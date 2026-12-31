@@ -234,7 +234,7 @@ def add(root, shades, tokens):
     floor = rgb(doc.css['rm-f-floor_field']['fill'])
     drop = doc.ids.get('drops')
     coast, halo = shades.get('rm-water-fade'), shades.get('rm-halo')
-    fades = {'ways': shades.get('rm-way-fade', ()), 'coast': coast or (), 'halo': halo or ()}
+    fades = {'ways': shades.get('rm-way-fade', ()), 'floors': shades.get('rm-way-fade.floor', ()), 'coast': coast or (), 'halo': halo or ()}
     jobs = []
     for name, against in (('ground.edge', None), ('tone.light', None), ('drops', 'multiply')):
         el = doc.ids.get(name)
@@ -260,7 +260,7 @@ def add(root, shades, tokens):
         steps = {k: pool.submit(gone, [s._replace(share=1 - s.share) for s in v]) for k, v in fades.items()}
     for (el, name, fill, *_), body in zip(jobs, bodies):
         doc.put(el, name, body.result(), more=f' fill="{fill}"')
-    ways, open_, soft = (steps[k].result() for k in ('ways', 'coast', 'halo'))
+    ways, floors, open_, soft = (steps[k].result() for k in ('ways', 'floors', 'coast', 'halo'))
     drawn = lambda top: [e for e in top.iter() if e.tag in DRAWN]
     faded = [e for e in root.iter() if e.tag in DRAWN and e.get('mask')]
     if coast:
@@ -274,10 +274,10 @@ def add(root, shades, tokens):
         doc.cut(drawn(doc.ids['walls.gen']), ways, True)
         if (stairs := doc.ids.get('steps.gen.stairs')) is not None:
             doc.cut([e for e in drawn(stairs) if e.get('mask') == 'url(#rm-way-fade)'], ways, True)      # the treads on them
-        doc.cut(drawn(doc.ids['terrain.gen.context']), ways, False)
+        doc.cut(drawn(doc.ids['terrain.gen.context']), floors or ways, False)
         doc.cut([e for e in drawn(doc.ids['decorations.gen.decor']) if e.get('mask') == 'url(#rm-way-fade)'], ways, False)      # the tints on them
     for name, colours in shades.get('ways', {}).items():
-        carry_on(doc, doc.ids[name], colours, ways)
+        carry_on(doc, doc.ids[name], colours, floors or ways)
     roads(doc)
     return len(root.findall(f'.//{SVG}g[@{FOR}="{ADDON}"]'))
 

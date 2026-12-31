@@ -851,19 +851,79 @@ class ComposeTests(unittest.TestCase):
         self.assertTrue(found(3.0, inside))                                 # measured on both sides
         self.assertTrue(found(8.0, sure))                                   # so high, it is one all the same
 
-    def test_a_storey_seen_through_a_shaft_has_no_tone(self):
-        """158/1: a dark patch on flat floor, where the floor far below shows through the shaft of a lift."""
-        h, known = np.full((20, 20), 100.0), np.ones((20, 20), bool)
-        h[5:9, 5:9] = 60.0
-        self.assertEqual(np.argwhere(compose.seen_through(h, known, 15.0, 40)).tolist(), [[r, c] for r in range(5, 9) for c in range(5, 9)])
-        self.assertFalse(compose.seen_through(h, known, 45.0, 40).any())    # not so deep: a pit or a lower part of the floor
-        self.assertFalse(compose.seen_through(h, known, 15.0, 10).any())    # larger: floor of its own
-        for i in range(9, 13):                                              # a stair leads down to it
-            h[7, i] = 60 + 10 * (i - 8)
-        self.assertFalse(compose.seen_through(h, known, 15.0, 40).any())
-        h[5:9, 5:9] = 140.0                                                 # what stands higher is floor of its own
-        h[7, 9:13] = 100
-        self.assertFalse(compose.seen_through(h, known, 15.0, 40).any())
+    def test_strays_are_not_the_floors_heights(self):
+        """A storey far below in the shaft of a lift (158/1), a root over a place without heights (68/3), the foot of a rock along a wall (140/1)."""
+        flat, none = np.full((40, 40), 100.0), np.zeros((40, 40), bool)
+        def gone(h, apart=none, small=60):
+            return compose.strays(h, np.isfinite(h), apart, small, 1.0)
+        def same(got, a, b):                                                # all of the square, and beside it no more than a rim of the floor
+            square, far = np.zeros((40, 40), bool), np.zeros((40, 40), bool)
+            square[a:b, a:b], far[a - 2:b + 2, a - 2:b + 2] = True, True
+            return bool(got[square & np.isfinite(h)].all() and not got[~far].any())
+        for off in (-40.0, 3.0):                                            # deep under the floor, or a little over it
+            h = flat.copy()
+            h[5:13, 5:13] += off
+            self.assertTrue(same(gone(h, small=80), 5, 13), off)
+            self.assertFalse(gone(h, small=20)[7:11, 7:11].any(), off)        # as large as that it is floor of its own
+        h = flat.copy()
+        h[15:25, 15:25] = np.nan
+        h[18:21, 18:21] = 105.0                                             # in the middle of a gap: it would have stood for all of it
+        self.assertTrue(same(gone(h), 18, 21))
+        h[18:21, 18:21] = 100.6
+        self.assertFalse(gone(h).any())
+        h = flat.copy()
+        h[:, 36:] = 104.0                                                   # long, thin, and with no line between: a rim
+        self.assertTrue(gone(h)[:, 39].all())
+        self.assertFalse(gone(h, np.arange(40)[None, :].repeat(40, 0) == 35)[:, 39].any())       # behind a drawn line it is a walk
+
+        h = flat.copy()
+        h[:, 20:] = 105.0
+        h[:, 21:23] = 100.0                                                 # the low floor's heights reach past the wall (275/2)
+        wall = np.arange(40)[None, :].repeat(40, 0) == 20
+        self.assertTrue(gone(h, wall, 200)[:, 21:23].all())
+
+    def test_floor_reached_by_a_stair_is_no_stray(self):
+        h = np.full((40, 40), 100.0)
+        h[5:9, 5:9] = 96.0
+        h[7, 9:18] = np.linspace(96.4, 100, 9)
+        self.assertFalse(compose.strays(h, np.isfinite(h), h < 0, 60, 1.0)[5:9, 5:9].any())
+
+    def test_a_tones_edge_runs_straight_across_a_way(self):
+        """What rises along the sides of a way, or a bump in it, gave the edge between two tones teeth (62/1, 205/17)."""
+        y, x = np.mgrid[:80, :60]
+        inside, apart = (x >= 10) & (x < 50), np.zeros((80, 60), bool)
+        teeth = 40 + 4 * ((x // 3) % 2) + 6 * (x < 14)
+        out = compose.straightened((y > teeth).astype(int), inside, apart, 2.0)
+        edge = np.array([(out[:, c] == 0).sum() for c in range(12, 48)])
+        self.assertLessEqual(edge.max() - edge.min(), 3)
+        self.assertAlmostEqual(edge.mean(), 43, delta=2)
+        apart[:, 30] = True                                                 # a wall: each side has an edge of its own
+        out = compose.straightened(np.where(x < 30, y > 20, y > 60).astype(int), inside, apart, 2.0)
+        self.assertEqual([int((out[:, c] == 0).sum()) for c in (20, 40)], [21, 61])
+
+    def test_a_level_just_at_an_edge_between_two_tones_has_one_of_them(self):
+        """274/1: a landing 0.1 yalm under an edge; the slope beside it goes through the edge as before."""
+        h = np.full((20, 40), 4.9) + np.random.default_rng(1).uniform(-.15, .15, (20, 40))
+        h[:, 20:] = np.linspace(4, 9, 20)
+        inside, apart = np.ones(h.shape, bool), np.zeros(h.shape, bool)
+        apart[:, 20] = True
+        bands = (h >= 5).astype(int)
+        self.assertEqual(len(np.unique(bands[:, :20])), 2)
+        out = compose.whole_levels(bands, h, inside, [(5.0, 0, 1)], apart)
+        self.assertEqual(np.unique(out[:, :20]).tolist(), [0])
+        self.assertEqual(out[:, 21:].tolist(), bands[:, 21:].tolist())
+        h = np.full((20, 60), 4.9)                                    # 274/2: one end of the platform, not much, lies higher over the edge
+        h[:, :12] = 5.8
+        self.assertFalse(compose.whole_levels((h >= 5).astype(int), h, np.ones(h.shape, bool), [(5.0, 0, 1)], np.zeros(h.shape, bool)).any())
+        ramp = h.copy()                                                     # 231/0: a way that goes on up from it keeps its foot, too
+        ramp[:, :12] = np.linspace(9, 5.2, 12)
+        self.assertTrue(compose.whole_levels((ramp >= 5).astype(int), ramp, np.ones(h.shape, bool), [(5.0, 0, 1)], np.zeros(h.shape, bool))[:, :12].all())
+        h[:, :40] = 5.8                                                     # most of it: a floor of its own
+        self.assertTrue(compose.whole_levels((h >= 5).astype(int), h, np.ones(h.shape, bool), [(5.0, 0, 1)], np.zeros(h.shape, bool))[:, :40].all())
+        h = np.full((20, 60), 15.1)                                         # 195/16: a hall a yalm under the edge, and the way from it just over it
+        h[:, 45:] = 16.2
+        flat = np.ones(h.shape, bool), np.zeros(h.shape, bool)
+        self.assertFalse(compose.whole_levels((h >= 16.1).astype(int), h, flat[0], [(16.1, 0, 1)], flat[1]).any())
 
     def test_field(self):
         """A 6-yalm natural drop in a field: the natural wall wobbled, and no light on slopes (H-03)."""
@@ -963,6 +1023,16 @@ class ComposeTests(unittest.TestCase):
         _, b = self.shades(lambda x, y: np.where(x < 140, 3.0, 0.0))
         png = os.path.join(b.zone, 'map.png')
         self.assertGreater(lum(png, 137, 70), lum(png, 147, 70) + 10)
+
+    def test_floor_under_an_upper_one_lends_no_height_to_what_shows(self):
+        """9/2: a low hall under a drawn upper floor gave the street beside it its own tone, up to the next edge."""
+        deck = PLAIN.replace('<g id="walls">', '<g id="floor-L1"><path id="deck" class="rm-f-floor_built" d="M100,40 L140,40 L140,100 L100,100 Z"/></g><g id="walls">')
+        x, y = grid_xy()
+        on = (x >= 100) & (x <= 140) & (y >= 40) & (y <= 100)
+        b = self.repo.bundle(deck, {0: street(lambda x, y: np.where((x > 100) & (x < 140) & (y > 40) & (y < 100), -9.0, 0.0)), 1: np.where(on, 0.0, np.nan).astype(np.float32)})
+        compose.build(b, self.repo.root)
+        png = os.path.join(b.zone, 'map.png')
+        self.assertAlmostEqual(lum(png, 97, 70), lum(png, 60, 70), delta=2)
 
     def test_long_slope_keeps_its_bands(self):
         """A slope of 1 in 15 that climbs 6 yalm to the street shades in steps, each darker than the next."""
@@ -1377,6 +1447,27 @@ class ComposeTests(unittest.TestCase):
         self.assertIsNone(by_id(root, 'both.hole'))
         self.assertEqual(len(info['hole_problems']), 1)
         self.assertIn('open has data-pit but is not closed', info['hole_problems'][0])
+
+    def test_a_way_that_ends_at_a_pit_fades_out_into_it(self):
+        """26/2: a stair down to the edge of a lift's shaft stood pale and hard against the brown; beside a pit, or away from it, it is as before."""
+        way = '<g id="context"><path id="stair" class="rm-f-floor_built" d="M220,60 L300,60 L300,80 L220,80 Z"/></g>'
+        for name, pit, into in (('end', 'M299,50 L340,50 L340,90 L299,90 Z', True), ('side', 'M230,80 L330,80 L330,110 L230,110 Z', False), ('off', 'M330,50 L340,50 L340,90 L330,90 Z', False)):
+            src = PLAIN.replace('<g id="walls">', way + '<g id="walls">').replace('</g>\n</svg>', f'<path id="shaft" data-pit="1" class="rm-m-wall_built" d="{pit}"/></g>\n</svg>')
+            b = self.repo.bundle(src, {0: street(lambda x, y: 0 * x)})
+            root = parse(compose.build(b, self.repo.root))
+            under, floor = by_id(root, 'shaft.pit'), by_id(root, 'terrain.gen.context').get('mask')
+            self.assertEqual((parent_id(root, 'shaft.pit') == 'terrain.gen.tone', b.read_json('compose', 'compose.json')['ways_into_pits']), (into, int(into)), name)
+            self.assertEqual((floor, by_id(root, 'walls.gen').get('mask')), ('url(#rm-way-fade.floor)' if into else 'url(#rm-way-fade)', 'url(#rm-way-fade)'))
+            if into:                                                                 # one shape with the pit: no line where they meet
+                self.assertEqual(under.get('d'), by_id(root, 'shaft.pit.ground').get('d'))
+                got = shapely.make_valid(SR.area_of(SR.element_rings(under), True))
+                self.assertEqual(got.geom_type, 'Polygon')
+                self.assertGreater(got.bounds[0], 240)                               # only where the way fades
+                self.assertGreater(got.intersection(box(280, 60, 300, 80)).area, 399)
+                png = os.path.join(b.zone, 'map.png')
+                self.assertGreater(lum(png, 230, 70), lum(png, 296, 70) + 30)
+                brown = lum(png, 310, 70)
+                self.assertLess(max(lum(png, x / 2, y) for x in range(2 * 294, 2 * 310) for y in (62, 70, 78)), brown + 1.5)      # no pale line at its edge
 
     def test_a_hole_that_is_not_closed_is_said(self):
         """W-11 (review of #350): an open outline, a mark on a group, on a water's edge and outside the walls; a closed one is fine."""
@@ -2629,6 +2720,42 @@ class UnderUpperTests(unittest.TestCase):
         h = self.heights(-9.0, 0.0)
         self.assertEqual(self.run_it(h, {0: box(100, 100, 400, 400), 1: box(200, 200, 260, 260)}), 0)
         self.assertEqual(self.patch(h), -9.0)
+
+    def test_scraps_of_a_low_storey_beside_it_do_not_stand_for_the_floor(self):
+        """62/1: round the patch most heights of the level are a pit's bottom, in scraps; the hall it belongs to lies on, larger, one step off."""
+        h = self.heights(-9.0, 0.0)
+        for i in range(196, 264, 4):
+            h.h[0][i:i + 3, 190:199] = h.h[0][190:199, i:i + 3] = h.h[0][i:i + 3, 261:270] = h.h[0][261:270, i:i + 3] = -9.0
+        self.run_it(h, {0: box(100, 100, 400, 400)})
+        self.assertEqual(self.patch(h), 0.0)
+
+    def test_an_upper_floor_that_the_data_has_a_level_lower(self):
+        """178/15, 190/1: a part of a hall drawn on level 1, whose heights are in level 0, where they go on from the hall."""
+        for low, want in ((2.0, 2.0), (-20.0, None)):                          # a storey below is none of it
+            h = self.heights(low, np.nan)
+            h.h[1][120:380, 120:380] = 1.0
+            h.h[1][200:260, 200:260] = np.nan
+            self.run_it(h, {1: box(120, 120, 380, 380)})
+            got = h.h[1][205:255, 205:255]
+            self.assertTrue(np.isnan(got).all() if want is None else (got == want).all(), low)
+
+    def test_an_upper_floor_does_not_take_the_foot_of_a_climb(self):
+        """143/2: beside the arch the level below has the way that goes down from it. A strip of it is as high as the arch."""
+        h = self.heights(0.0, np.nan)
+        h.h[1][120:380, 120:380] = 20.0
+        h.h[1][200:260, 200:260] = np.nan
+        h.h[0][200:260, 200:260] = np.linspace(20, -9, 60)[:, None]
+        self.assertEqual(self.run_it(h, {1: box(120, 120, 380, 380)}), 0)
+
+    def test_a_long_strip_down_a_slope_goes_by_the_floor_beside_it(self):
+        """5/0: under a seam that runs down 25 yalm of snow the level has a storey 30 lower. One height round all of it is that of no part."""
+        slope = np.repeat(np.linspace(0, 100, 512)[:, None], 512, axis=1)
+        h = self.heights(0.0, np.nan)
+        h.h[0], h.h[1] = slope.copy(), np.full((512, 512), np.nan)
+        h.h[0][150:350, 250:258] -= 30
+        h.h[1][150:350, 250:258] = slope[150:350, 250:258]
+        self.assertEqual(self.run_it(h, {0: box(100, 100, 400, 400)}), 200 * 8)
+        np.testing.assert_allclose(h.h[0][100:400, 100:400], slope[100:400, 100:400])
 
     def test_a_floor_whose_heights_lie_on_two_upper_levels(self):
         """253's ridge: level 1 has a strip of a tunnel, or nothing, where level 2 has the ridge."""

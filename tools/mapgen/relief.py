@@ -33,6 +33,9 @@ SMALL = 120.0                                # square yalm: raised floor closed 
                                              # on the floor or a stall, no drop (235's stalls: 100)
 LOW = 2.5                                    # yalm: in a dungeon only if it is lower than this too (142's stones). What is higher
                                              # there is a balcony, a platform or the head of a stair (161/15, 164/3, 174/1)
+TOP_WIDE = 1.5                               # yalm: a strip of height narrower than this is the top of a wall or of a door's frame, no floor (9/3, 9/1)
+GUESS = 1.5                                  # yalm: a drop to a side the data has no height for counts from here on: beside it the floor
+                                             # may slope a little (157/5, 184/3)
 LINE_WIDE = 0.75                             # map units: a wall's line is about this wide
 AHEAD = 40.0                                 # degrees: how far off a line's own direction the other side of an opening may lie
 
@@ -101,6 +104,15 @@ def surface(drawing, heights):
     return out
 
 
+def wall_tops(high, known, yalm):
+    """The pixels of `known` that are strips narrower than TOP_WIDE with a drop on both sides."""
+    part, count = CO.pieces(high, known, CO.MIN_DROP)
+    deep = ndimage.distance_transform_edt(np.pad(known & ~CO.cliffs(np.where(known, high, 0), known, CO.MIN_DROP), 1))[1:-1, 1:-1]
+    wide = np.zeros(len(count))
+    np.maximum.at(wide, part.ravel(), deep.ravel())
+    return known & (2 * wide <= TOP_WIDE * yalm)[part]
+
+
 def drawn_lines(drawing):
     return [ln for g in ('walls', 'walls-hidden', 'interiors', 'buildings') for _, lns in drawing.lines(g) for ln in lns]
 
@@ -126,12 +138,15 @@ def beside(pts, normals, high, blocked, floor, clear, far):
 def drops(drawing, heights, frame, tokens):
     """Where the drawn walls stand on a drop: (points on GRID, the unit normals to the low side, the drop in yalm, how
     much of its shadow it has there: less toward an open end and along a short drop, whether a small raised floor such as a
-    balcony stands there), one row per place."""
+    balcony stands there, the height of the floor on its high side), one row per place."""
     Y = frame['s'] * GRID / 512
     high = surface(drawing, heights)
     known = np.isfinite(high)
+    none = np.zeros((0, 2)), np.zeros((0, 2)), np.zeros(0), np.zeros(0), np.zeros(0, bool), np.zeros(0)
     if not known.any():
-        return np.zeros((0, 2)), np.zeros((0, 2)), np.zeros(0), np.zeros(0), np.zeros(0, bool)
+        return none
+    high[wall_tops(high, known, Y)] = np.nan
+    known = np.isfinite(high)
     floor = CO.poly_mask(shapely.union_all(list(drawing.floors.values())), GRID)
     lines = [ln for el, lns in drawing.lines('walls') if set(CO.cls_of(el)) & set(WALLS) for ln in lns if ln.length > 0]
     blocked = CO.line_mask(lines, GRID)
@@ -142,7 +157,7 @@ def drops(drawing, heights, frame, tokens):
     tree = shapely.STRtree(lines)
     clear, far = (max(px, y * Y) for px, y in zip(BESIDE, BESIDE_YALM))
     least = next(h for h, share in reversed(tokens['shading']['drops']['strength']) if not share)
-    got = [(np.zeros((0, 2)), np.zeros((0, 2)), np.zeros(0), np.zeros(0), np.zeros(0, bool))]
+    got = [none]
     for ln in lines:
         whole = LineString(np.asarray(ln.coords) * GRID / 512)
         n = max(int(whole.length / STEP), 2)
@@ -158,8 +173,10 @@ def drops(drawing, heights, frame, tokens):
             v, r, c = beside(pts, way, high, blocked, floor, clear, far)
             sides.append((v, beside(pts, way, filled, blocked, floor, clear, far)[0], small[part[r, c]]))
         (a, a2, _), (b, b2, _) = sides
-        d = np.where(np.isfinite(a), a, a2) - np.where(np.isfinite(b), b, b2)     # > 0: the low side is along `normal`
-        d[np.isnan(a) & np.isnan(b)] = 0                           # the data has neither
+        guess = np.isnan(a) | np.isnan(b)
+        a, b = np.where(np.isfinite(a), a, a2), np.where(np.isfinite(b), b, b2)
+        d, top = a - b, np.fmax(a, b)                              # > 0: the low side is along `normal`
+        d[guess & ((np.abs(d) < GUESS) | np.isnan(sides[0][0]) & np.isnan(sides[1][0]))] = 0         # the data has neither, or it is a guess
         raised = np.where(d > 0, sides[0][2], sides[1][2])
         thing = np.isnan(d) | raised & (np.abs(d) < stands)
         d[thing], raised = 0, raised & ~thing                      # what stands on the floor casts none
@@ -173,21 +190,21 @@ def drops(drawing, heights, frame, tokens):
         runs, count = ndimage.label(np.abs(d) > least)
         much *= np.minimum(np.bincount(runs, minlength=count + 1) * whole.length / n / LONG, 1)[runs]
         keep = runs > 0
-        got.append((pts[keep], (normal * np.sign(d)[:, None])[keep], np.abs(d)[keep], much[keep], raised[keep]))
+        got.append((pts[keep], (normal * np.sign(d)[:, None])[keep], np.abs(d)[keep], much[keep], raised[keep], top[keep]))
     return tuple(np.concatenate(x) for x in zip(*got))
 
 
 def drop_shadow(drawing, heights, frame, tokens):
     """(window, greys) on GRID of the share of drops.colour that lies on the ground: along the foot of each drop, on its
-    low side only, as strong as the drop is high, and never past another drawn line, off the floor, in a room or on a
+    low side only, as strong as the drop is high, never on ground as high as its top and never past another drawn line, off the floor, in a room or on a
     covered way. None when the map has no drop, or its look none (drops.looks)."""
     t = tokens['shading']['drops']
     if frame['params']['theme_kind'] not in t['looks']:
         return None
-    pts, low, fall, much, raised = drops(drawing, heights, frame, tokens)
+    pts, low, fall, much, raised, top = drops(drawing, heights, frame, tokens)
     high, share = zip(*t['strength'])
     share = np.interp(fall, high, share) * much
-    pts, low, raised, share = pts[share > 0], low[share > 0], raised[share > 0], share[share > 0]
+    pts, low, raised, top, fall, share = (v[share > 0] for v in (pts, low, raised, top, fall, share))
     if not len(pts):
         return None
     far = t['reach_px'] + 2.4 * t['blur_px']
@@ -199,6 +216,7 @@ def drop_shadow(drawing, heights, frame, tokens):
     lines = CO.line_mask(drawn_lines(drawing), GRID, 3)[win]
     free = ground & ~lines
     of, grey = np.array([win[1].start, win[0].start]), np.zeros(free.shape)
+    level = surface(drawing, heights)[win]                               # where the ground is as high as the drop's top it is none of its foot
     begin = np.full((len(pts), 2), -1)                                   # each place's first px on the low side
     # beside a balcony it is gone before the middle of the room, else several fill a small one
     near = np.where(raised, np.minimum(t['reach_px'], across(pts, low, free, of, 4 * far) * t['room_share']), t['reach_px'])
@@ -221,7 +239,8 @@ def drop_shadow(drawing, heights, frame, tokens):
         d = np.hypot(*away.T)
         side = np.clip((away * low[i]).sum(axis=1) / np.maximum(d, 1e-9) / 0.4, 0, 1)      # round a line's end it fades out
         part = share[i] * side * side * (3 - 2 * side) * 0.5 * erfc((d - near[i]) / (t['blur_px'] * near[i] / t['reach_px']) / math.sqrt(2))
-        grey[r, c] = np.maximum(grey[r, c], part)
+        up = np.clip(2 * (top[i] - level[r, c]) / np.maximum(fall[i], 1e-9), 0, 1)       # up a stair beside it, say (169/1)
+        grey[r, c] = np.maximum(grey[r, c], part * np.where(np.isfinite(up), up, 1))
     if not grey.any():
         return None
     weight = ndimage.gaussian_filter(free.astype(float), 2.5)            # softens the seam between two drops, not the foot
