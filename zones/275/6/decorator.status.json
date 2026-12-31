@@ -51,12 +51,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "80da9a8aa9f6ebf144359f087716c6c7ab4cf7f1",
+    "drawing.svg": "ebf974f2ac04b9cf0e369ebbb58d27fef15aaf99",
+    "edges.geojson": "19987f9ab17e567e4184a8ee5841c6e4c90ab82a",
+    "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+    "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+    "trim.json": "cdd3e3b93ae50a00adee61e73aaaf3fdd43bd719",
+    "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ramps-not-stairs",
-   "text": "The corridors that climb 5 to 15 yalms are smooth ramps: the texture has no treads, heights rise evenly, and the 3D views looked at show plain paving. By F-08 they stay plain floor.",
    "applies_to": {
     "box": [
      664,
@@ -65,6 +82,8 @@
      1257
     ]
    },
+   "id": "ramps-not-stairs",
+   "text": "The corridors that climb 5 to 15 yalms are smooth ramps: the texture has no treads, heights rise evenly, and the 3D views looked at show plain paving. By F-08 they stay plain floor.",
    "for": [
     "reviewer"
    ],
@@ -73,8 +92,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "few-decor",
-   "text": "The decor is only the two roots and the one-way arrow, and there are no labels, on purpose. The game map draws no landmark, water or name besides its title; the data has no zone exit, no water and no rooms.",
    "applies_to": {
     "box": [
      624,
@@ -83,16 +100,16 @@
      1312
     ]
    },
+   "id": "few-decor",
+   "text": "The decor is only the one-way arrow in the great hall, and there are no labels, on purpose. The game map draws no landmark, water or name besides its title; the data has no zone exit, no water and no rooms. The two great roots are the cartographer's walls (wall-97, wall-98): by remark old-root-shape-out the decor has nothing there, and F005 no longer asks for a shape from the decorator.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "great-hall-bank",
-   "text": "The bank above ledge-t651b4 is a plain paved slope without steps, so it has no stairs. The one-way arrow across the ledge follows F004. That the game lets people drop there is not proven by the data of this map.",
    "applies_to": {
     "box": [
      1080,
@@ -101,30 +118,14 @@
      1176
     ]
    },
+   "id": "great-hall-bank",
+   "text": "The bank above ledge-t651b4 is a plain paved slope without steps, so it has no stairs. The one-way arrow across the ledge follows F004. stops.geojson has drops from the bank down to the lower corner, west and north, with no way back up. E-09 leaves an arrow out only where stairs or a ramp in the same hall lead back up; none do here, the way round is by the corridors of the middle hall.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "roots-outline",
-   "text": "The roots (F005) are on this map though the game map omits them, as on 275/2 and 275/8. Their outline was drawn without sight of those maps, so it may differ from theirs (Z-01). The second one is roots-north at (960, 773).",
-   "applies_to": {
-    "box": [
-     882,
-     1015,
-     910,
-     1044
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -159,6 +160,24 @@
    },
    "outputs": {
     "decor.svg": "2ba877df0f4439ccd3eab0c905854b99140aba7d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "80da9a8aa9f6ebf144359f087716c6c7ab4cf7f1",
+    "drawing.svg": "ebf974f2ac04b9cf0e369ebbb58d27fef15aaf99",
+    "edges.geojson": "19987f9ab17e567e4184a8ee5841c6e4c90ab82a",
+    "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+    "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+    "trim.json": "cdd3e3b93ae50a00adee61e73aaaf3fdd43bd719",
+    "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+   },
+   "outputs": {
+    "decor.svg": "2065d3185ea438a139775b36172afd2df16d32d5",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
