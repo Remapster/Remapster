@@ -1,18 +1,19 @@
 # Qufim Island, map 126/0: decorator, round r0
 
-No feedback and no open findings. The work is for the two points of the regeneration ticket.
+No open findings. The work is for the banner of the regeneration ticket and two remarks.
 
 ## Changed
-- Sea of Shumeyo stands where `water-names.json` puts it, (1414, 386), in one line instead of three. That is also where the game map prints it. It is clear of the coast and of the grid lines.
+- tower-front-view: Delkfutt's Tower is drawn from the front, with five spires, the shoulders, two arches and the marks at the foot. It is 688 to 774 wide, its tips stay below y 692, and it covers the ends of both faint ledges and of the way in. The leader of its name now goes in between two spires and ends in the upper body, at (723, 737). The name itself has not moved.
+- crystal-ridges-as-chains: the seven ridges are chains through the given points. The old outlines and the two bands are gone.
+- Banner of Jeuno (N-16): on the open sea east of the way to Port Jeuno, at full size, the first place `svgq.py banner` gives. There was no small label of that name to take out.
 
-## Looked at and left
-- The sea was already drawn to the edge of the map on all sides, so `decor.svg` is unchanged. In the preview the name stands on full colour, and the water fades softly beside the land in the north and at the east edge.
-- Pit fill (W-12): no case for it among the decorator's shapes. The hole at (1008, 944) is water in the data and on the game map, and keeps its water (F005).
-- F002 and F006 are kept: nothing stands between Behemoth's Dominion and its arrow, and the grid line runs between the first two lines of Lower Delkfutt's Tower.
+## Kept
+- Sea, pit, great wall and all other labels. F002 and F006 hold: nothing stands between Behemoth's Dominion and its arrow, and the grid line runs between the first two lines of Lower Delkfutt's Tower.
 
 ## Unsure
-- North of the coast ends at (296, 346) and (586, 304) the water stops beside the land with no shore line. Neither the data nor the game map shows one.
-- The game map draws the tower from the side. From above it has its true place and leaves the north-west cave visible, but it looks less like the game map.
+- The tail of the J in the banner's JEUNO reaches over the grid line y 1216. The place is the tool's own.
+- J-8: the chain, on its given points, lies over the north-east corner of the bend at the end of the covered way. The floor beside it stays open, but it is narrow there.
+- The leader of Delkfutt's Tower crosses both dashed sides of the cave.
 - `svgq.py labels` still marks two labels. Lower Delkfutt's Tower: its box touches the tower, the coast and a grid line, but in the preview the letters are clear of them. Port Jeuno lies on the sea.
-- The leader of Delkfutt's Tower crosses both sides of the cave corridor.
-- The conduits have the thin brown line of decorations, not the landmark outline: at 5 to 10 px wide the thicker line fills them.
+- `svgq.py decor-check` marks the great wall on its own wall lines and the tower on the end of a ledge. Both are meant.
+- North of the coast ends at (296, 346) and (586, 304) the water fades beside the land with no shore line, as neither the data nor the game map shows one.
