@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -409,7 +409,58 @@
     "cartographer:east-rockfall-closed",
     "cartographer:gallery-north-unreached"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d81b6fb86cbf147fde63a4f0bee16d6d45d054cc",
+      "drawing.svg": "358ef526a2bef12f1bb51262123ec8716d37c4f5",
+      "labels.json": "1f80e4f638c52f6fc54edc22852d6a94f51a20ba",
+      "map.svg": "77c348a3b11472096b9e872dfbadefd98208d601"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The canal's lines end blunt at the data's edge"
+      },
+      {
+       "id": "F011",
+       "role": "cartographer",
+       "cell": "I-8/d4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two tunnel mouths on the south bank look open, but a rock face and an unseen wall close them"
+      },
+      {
+       "id": "F012",
+       "role": "cartographer",
+       "cell": "G-10/a1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The ledge of the mushroom shelf has a gap where nobody can walk up"
+      }
+     ],
+     "remarks": {
+      "cartographer:closed-gates": "05fb031fd891",
+      "cartographer:cut-ends-closed": "6b13e51f09eb",
+      "cartographer:east-rockfall-closed": "2f70a2c07fe9",
+      "cartographer:gallery-north-unreached": "7b482f4fcc14",
+      "decorator:no-river-arrow": "ad4b959d19aa"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -498,6 +549,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 5 started: regeneration ticket #918; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   }
  ]
 }
