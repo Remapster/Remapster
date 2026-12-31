@@ -77,6 +77,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1113293d1fb23560b7be79ceb41dc752fbf4bb55",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -228,21 +246,21 @@
   {
    "applies_to": {
     "box": [
-     1221,
-     850,
-     1247,
-     884
+     1230,
+     853,
+     1259,
+     878
     ]
    },
    "id": "exit-j7-short",
-   "text": "The way past the exit z1q8 is only 22 px long: the lower tunnel lies right beyond it.",
+   "text": "The way past the exit z1q8 (floor-15) is only 25 px long, from x 1257 to 1232: the lower tunnel lies right beyond it, and a longer way would fade into that tunnel's wall (F013). It begins 12 px before the exit line at x 1245, as compose gives a shorter piece no sides and no fade.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -471,6 +489,22 @@
    },
    "outputs": {
     "drawing.svg": "82d6fe838a34548178858451cd533b7bf80ec9a3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1113293d1fb23560b7be79ceb41dc752fbf4bb55",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   },
+   "outputs": {
+    "drawing.svg": "1201463beb878a857b9a138ab7ef02d8e29d0b16"
    }
   }
  ]

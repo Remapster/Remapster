@@ -1,6 +1,12 @@
-# Halvung 62/1, regeneration, round r0
+# Halvung 62/1, regeneration, rounds r0 and r1
 
-## This round
+## Round r1
+
+- F013, fixed: the way past the exit to Mount Zhayolm at J-7 (`floor-15`) no longer cuts into the wall of the lower tunnel. It runs from x 1257 to 1232 now, with solid sides, and fades out clear of that wall.
+- The finding asked for an end at about x 1235 and a start at x 1245. compose draws no sides and no fade on a piece that short, so the way begins 12 px before the exit line instead. `floor-1`, `wall-19` and `wall-t57753` end there.
+- `floor-15` was changed on master. Its solid sides (`data-covered="no"`) stay; only its shape is new, as the finding asked.
+
+## Round r0
 
 The drawing goes on from the version on master. One place changed.
 
@@ -31,6 +37,7 @@ The tunnel walls follow the edge of the rock in the trim halls, eased and with f
 
 ## Unsure
 
+- J-7: the way past the exit is short, 13 px beyond the exit line. The lower tunnel leaves no room for more.
 - L-5: the sides of the short way are dashed because of the gate, while the other ways in this cave are solid. This is compose's own choice; `data-covered="no"` on `floor-20` would make them solid.
 - Only the step at E-7 was tried in the game. The other four rest on the remarks and on the height map, which shows the same sharp step.
 - The narrow upper strips over the mouths of the lower ways in both chasms. They are left out.
