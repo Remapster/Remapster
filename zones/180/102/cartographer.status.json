@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4a66173431c3223c22cc18ae6a4bf01fd79862f0",
+    "features.geojson": "102532731baa8901f4a3ad2b34d72f03574c9a4f",
+    "frame.json": "abad3c48f2bc1796c9b191a5bf187d812caa47db",
+    "trim.json": "7e8c2e3f8e6a75251163c2519b67cd1d468273f2",
+    "walkable.geojson": "b89893f30892d9f1d923c7700b41dd17ec04d0ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-door",
+   "text": "The way out to Ru'Aun Gardens (z502) is the closed stone double door at the corridor's west end. The wall is open there, as wide as the door, and a short way runs on behind it. The data puts the exit's position at (580,1205), about 200 px inside the corridor: place the exit's label and arrow at the door, not at that position.",
+   "applies_to": {
+    "box": [
+     336,
+     1232,
+     412,
+     1310
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-stairs",
+   "text": "Two flights of low, uneven steps across the corridor, down from west to east (174.7 to 173.2 yalm), with a landing under the arch between them. Edges of the steps: about x 700 to 750 and x 780 to 835, square to the corridor's walls. The floor is left plain.",
+   "applies_to": {
+    "box": [
+     690,
+     1084,
+     850,
+     1212
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-stage",
+   "text": "The middle of the arena is a round stage, centre about (1477,914), radius about 99 px, 0.4 yalm above the floor round it, with two low steps on its west between two low round rails (ends about (1336,934) to (1377,921) and (1351,980) to (1392,966)). People walk over its edge, so it has no wall line. It is what people know the arena by: a thin landmark ring fits.",
+   "applies_to": {
+    "box": [
+     1332,
+     812,
+     1580,
+     1016
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "three-pillars",
+   "text": "The three narrow bays in the rim are pillars standing against the wall. The rim runs round their fronts on purpose; the floor the data shows behind them is hollow inside and nobody gets there.",
+   "applies_to": {
+    "box": [
+     1328,
+     724,
+     1672,
+     1108
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "base-moulding",
+   "text": "The walls stand at the inner edge of a sloped base moulding (0.4 yalm high, under 1 yalm wide) that runs along the foot of the corridor's and the arena's walls. walkable.geojson counts its top as floor, so it reaches about 11 to 18 px past the lines all round. The second traced lines further out are the mouldings above it and are left out on purpose.",
+   "applies_to": {
+    "box": [
+     376,
+     716,
+     1676,
+     1324
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4a66173431c3223c22cc18ae6a4bf01fd79862f0",
+    "features.geojson": "102532731baa8901f4a3ad2b34d72f03574c9a4f",
+    "frame.json": "abad3c48f2bc1796c9b191a5bf187d812caa47db",
+    "trim.json": "7e8c2e3f8e6a75251163c2519b67cd1d468273f2",
+    "walkable.geojson": "b89893f30892d9f1d923c7700b41dd17ec04d0ea"
+   },
+   "outputs": {
+    "drawing.svg": "7aa65f9faf8152d387a8ddf3acfa3a6ce1460ae8"
+   }
+  }
+ ]
+}
