@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -71,6 +71,44 @@
     "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
     "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "41a79c38bc3b45a67201e7b7691b933b5c67c2fb",
+    "drawing.svg": "0df07619134ef873d5222e5adad0e5c93308a00a",
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "41a79c38bc3b45a67201e7b7691b933b5c67c2fb",
+    "drawing.svg": "0df07619134ef873d5222e5adad0e5c93308a00a",
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -85,13 +123,13 @@
    },
    "id": "no-exits",
    "meant": true,
-   "text": "No exits are in the data for this map: people come and go by teleporter. The north part has no opening to the outside on purpose.",
+   "text": "The data has no zone lines on this map: people come and go by teleporter. The map has no opening to the outside on purpose. mapgen places the zone's name for the two teleporters to Alzadaal Undersea Ruins (handoff teleport-names).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -115,20 +153,20 @@
   {
    "applies_to": {
     "box": [
-     924,
-     828,
-     1124,
-     1120
+     690,
+     960,
+     1370,
+     1000
     ]
    },
-   "id": "no-names",
-   "text": "labels.json is empty on purpose: the game map prints only the zone's title, and neither the brief nor the data names a room or exit.",
+   "id": "teleport-names",
+   "text": "labels.json is empty on purpose. The names of the teleporters in the west and east chamber, Alzadaal Undersea Ruins (N-02), are placed by mapgen from the list names in exits.json: teleport.teleporter:72 and teleport.teleporter:72-2. They lie on nothing, so they stay where mapgen puts them, a little below the chambers. The game map prints only the zone's title. The platform in the north chamber is a place of arrival, and the data gives no other zone for the two in the great hall, so these three have no name.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -140,17 +178,15 @@
     ]
    },
    "id": "teleporter-platforms",
-   "text": "The five squares with a circle are the teleporter platforms of the texture map, drawn as on 74/5 (F001): three have four posts, two have none. The game map does not draw them.",
+   "text": "The five teleporter platforms are the stencil teleporter-aht-urhgan at 20 by 20 px, smaller than its own 24 px on purpose: remark platform-stencil asks for it. It takes the place of the drawing F001 asked for. All five have the same four pillars, though the texture shows posts at three only. The game map does not draw the platforms.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "pale-line-ends",
-   "text": "Small dark spots show where the pale outlines of the south part meet another line: at (962, 1088) and (1086, 1088), where wall-1 meets wall-tc656e and wall-t0442f, and just below the ledge at (971, 1054) and (1077, 1054). It looks as if the see-through ends lie over each other. They show only at high zoom; I changed nothing, as the lines are not mine.",
    "applies_to": {
     "box": [
      958,
@@ -159,6 +195,8 @@
      1092
     ]
    },
+   "id": "pale-line-ends",
+   "text": "Small dark spots show where the pale outlines of the south part meet another line: at (962, 1088) and (1086, 1088), where wall-1 meets wall-tc656e and wall-t0442f, and just below the ledge at (971, 1054) and (1077, 1054). It looks as if the see-through ends lie over each other. They show only at high zoom; I changed nothing, as the lines are not mine.",
    "for": [
     "cartographer",
     "reviewer"
@@ -218,6 +256,42 @@
    },
    "outputs": {
     "decor.svg": "0952e01c5f0af76049be999c8d9f5f499415917a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "41a79c38bc3b45a67201e7b7691b933b5c67c2fb",
+    "drawing.svg": "0df07619134ef873d5222e5adad0e5c93308a00a",
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   },
+   "outputs": {
+    "decor.svg": "80d117bbaa090251c11a851b088df955a995b52b",
+    "labels.json": "74c10a52b8a33619ef949b267704ab54dcde4a27"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "41a79c38bc3b45a67201e7b7691b933b5c67c2fb",
+    "drawing.svg": "0df07619134ef873d5222e5adad0e5c93308a00a",
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   },
+   "outputs": {
+    "decor.svg": "80d117bbaa090251c11a851b088df955a995b52b",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

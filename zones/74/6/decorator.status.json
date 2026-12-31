@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f399aba96380d94eb888988d2597ba8d9f6fab01",
+    "drawing.svg": "b74ecd3d96095489a51ccec170cfa4743bec05a5",
+    "edges.geojson": "8f131e8e555e47ed04b28dd22ba7f13a257e3ccc",
+    "features.geojson": "98da4e48b8e09522f1cb209e94c2eb4bf9ea9472",
+    "frame.json": "617081ba51cf59517cb3d26aeb835211692473ff",
+    "trim.json": "4a2be106f22310fd06f74a99d95e72444bfba62e",
+    "walkable.geojson": "ae2e11d27e09b1c8736d190c98b6dfbce12b8c2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game map prints no name but the zone's title, and the brief lists no exit, passage or named area (N-01, N-02). Great Hall, North Hall, West Hall and East Hall are only the cartographer's group names.",
    "applies_to": {
     "box": [
      860,
@@ -52,16 +69,16 @@
      1062
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the zone's title. The two ways the brief lists, from 74/5 and to 74/7, are teleporters inside the zone, which get no label (N-02). Great Hall, North Hall, West Hall and East Hall are only the cartographer's group names.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "platforms-and-pillars",
-   "text": "The game map draws none of these. From the texture, heights and 3D view: two raised platforms with a blue disc (squares with a ring, landmarks; the north one with its four thick corner posts as dots) and ten thick pillars that people walk round (circles, decorations). Added because they help people find their way in plain square halls. People can walk onto the platforms; their paper fill follows L-01.",
    "applies_to": {
     "box": [
      889,
@@ -70,16 +87,16 @@
      1017
     ]
    },
+   "id": "platforms-and-pillars",
+   "text": "The game map draws none of these. The two teleporter platforms, at (1024, 928) and (1024, 800), are the stencil teleporter-aht-urhgan, 20 px square instead of its own 24, as platform-stencil asks. It replaces the old squares, discs and the four posts of F001; the stencil has its own corner pillars. The ten thick pillars that people walk round (circles, decorations) are as before.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "left-out",
-   "text": "Left out on purpose as too small or level with the floor: the dark floor grilles (no pits), the pillars along the walls, the slim corner posts of the platform at (1024, 928), about 1.6 px wide, the four low rings on the floor round the north platform, and its short ramp, which is 3 px long. The brief lists no water, and the blue discs are platform tops, not pools.",
    "applies_to": {
     "box": [
      860,
@@ -88,12 +105,14 @@
      1062
     ]
    },
+   "id": "left-out",
+   "text": "Left out on purpose as too small or level with the floor: the dark floor grilles (no pits), the pillars along the walls, the four low rings on the floor round the north platform, and its short ramp, which is 3 px long. The brief lists no water, and the blue discs are platform tops, not pools.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -128,6 +147,24 @@
    },
    "outputs": {
     "decor.svg": "f6635a92de1fbaffc75f860a6aa3eb7850b1ddf3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f399aba96380d94eb888988d2597ba8d9f6fab01",
+    "drawing.svg": "b74ecd3d96095489a51ccec170cfa4743bec05a5",
+    "edges.geojson": "8f131e8e555e47ed04b28dd22ba7f13a257e3ccc",
+    "features.geojson": "98da4e48b8e09522f1cb209e94c2eb4bf9ea9472",
+    "frame.json": "617081ba51cf59517cb3d26aeb835211692473ff",
+    "trim.json": "4a2be106f22310fd06f74a99d95e72444bfba62e",
+    "walkable.geojson": "ae2e11d27e09b1c8736d190c98b6dfbce12b8c2d"
+   },
+   "outputs": {
+    "decor.svg": "949ccc7dca61a219c388b20f1637475a42635770",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
