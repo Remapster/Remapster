@@ -1,0 +1,48 @@
+{
+  "units": "px",
+  "labels": [
+    {
+      "id": "door.beaucedine",
+      "type": "door",
+      "anchor": {
+        "map": [
+          890,
+          896
+        ]
+      },
+      "label": {
+        "text": "Beaucedine\nGlacier",
+        "offset": [
+          -38,
+          0
+        ],
+        "align": "right"
+      },
+      "note": "brief: Exits, the teleport on the platform (Beaucedine Glacier, 111); no zone line, so a name in the door type (N-02)"
+    },
+    {
+      "id": "door.elevator",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1024,
+          1024
+        ]
+      },
+      "label": {
+        "text": "Elevator",
+        "offset": [
+          -76,
+          -15
+        ],
+        "align": "right"
+      },
+      "note": "brief: Exits, 'Elevator to' Pso'Xja 9/2; E-10",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
+    }
+  ]
+}
