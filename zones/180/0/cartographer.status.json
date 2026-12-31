@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2cfed07b0c5920a03975fe5bed207f0747ea079b",
+    "features.geojson": "f503658d9628d4480a65e8093ad5e59c19174bf6",
+    "frame.json": "979320b2054ef9685a91cabe42f41317d052b396",
+    "trim.json": "9c7c99edbcdac000280c03abb87213fe53fc9dcd",
+    "walkable.geojson": "50f0e790f72b17e8542c3ffd0209a2b759fb3b2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-mid-corridor",
+   "text": "The way out to Ru'Aun Gardens (z500) is a line across the corridor between the first pair of piers, at (692, 592). The map's floor ends there and a short way on fades out to the north-west. In the geometry the corridor runs on about 210 px to a closed double stone door at (552, 404); people are taken to the other zone before they get there, so that end and its door are left out on purpose (E-02).",
+   "applies_to": {
+    "box": [
+     500,
+     370,
+     760,
+     640
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-line",
+   "text": "The walls stand where the wall rises steeply, about 14 px outside the traced foot in the corridor and about 20 px on the arena's rim. The sloping base between the two is 0.5 yalm high and people can walk on it, so it is floor. The outer traced lines are the back of the wall and are left out. West of the lower steps the wall is drawn straight, as in the other bays; the height map has a bulge there.",
+   "applies_to": {
+    "box": [
+     600,
+     540,
+     1540,
+     1680
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-pillars-closed",
+   "text": "The three wedges that come in from the rim are pillars. Paper inside them is right; the floor the pictures show there is the inside of the pillar.",
+   "applies_to": {
+    "box": [
+     1110,
+     1270,
+     1460,
+     1625
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "round-stage",
+   "text": "The round stage has no ledge: it is only 0.4 yalm high (W-05). It is a twelve-sided floor about 226 px across with its centre near (1318, 1455), and could be drawn as a landmark. A short ramp leads onto it from the north-west between two low kerbs, from (1201, 1341) to (1231, 1382) and from (1246, 1308) to (1276, 1349).",
+   "applies_to": {
+    "box": [
+     1195,
+     1300,
+     1435,
+     1572
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "steps",
+   "text": "Two flights of broad steps cross the corridor and go down to the south-east, from 39.3 to 38.6 and from 38.6 to 37.8 yalm. Edges of the upper flight, west to east: (740, 738) to (816, 683), (752, 756) to (828, 700), (765, 773) to (841, 717). Lower flight: (801, 823) to (878, 768), (814, 840) to (890, 784), (826, 857) to (902, 801). The steps are plain floor in the drawing.",
+   "applies_to": {
+    "box": [
+     730,
+     680,
+     910,
+     860
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2cfed07b0c5920a03975fe5bed207f0747ea079b",
+    "features.geojson": "f503658d9628d4480a65e8093ad5e59c19174bf6",
+    "frame.json": "979320b2054ef9685a91cabe42f41317d052b396",
+    "trim.json": "9c7c99edbcdac000280c03abb87213fe53fc9dcd",
+    "walkable.geojson": "50f0e790f72b17e8542c3ffd0209a2b759fb3b2d"
+   },
+   "outputs": {
+    "drawing.svg": "971b7118b14284316ba9ea82d066f4ca749fb1f4"
+   }
+  }
+ ]
+}
