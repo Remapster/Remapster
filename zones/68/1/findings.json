@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "68/1",
- "next_id": 10,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -64,6 +64,42 @@
     "J-10": "unchanged: the dead end is closed"
    },
    "summary": "Everything the roles were asked to fix is fixed: three one-way sills have their ledge and red arrow, the six pillars, the bank and the pond's edge are right, and the platform's blocks are lighter. Two things are left, both for compose: the height tone, now lighter in one of the three upper caves only, and the arrows' light border, which pales the ledges they cross."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T07:16Z",
+   "reviewed": {
+    "decor.svg": "74d7a36314e802c95c41d775e167c7eaca28e33e",
+    "drawing.svg": "48f75bf9b38d89bcd039028d9418dc4c10b5d03f",
+    "labels.json": "2ac3ffc55c488855f6085f4eb79963e9129713bc",
+    "map.svg": "b4f987067fee8b9a6abe7c97017d35bcb8a2918d"
+   },
+   "coverage": {
+    "F-7": "exit way open and fading, arrow starts at its end; walls join",
+    "G-7": "north-west way whole, its upper part now lighter than the foot (H-02); no gap",
+    "F-8": "pond with thin edge to the floor, all junctions open",
+    "G-8": "west chamber: ledge-t86552 on its sill with the red arrow to the north-west, mouths open",
+    "H-7": "north cave and its loop of tunnels closed and joined, lighter tone as it lies high",
+    "I-7": "dead end and the north cave east wall clean",
+    "H-8": "ledge-2 crosses the foot of the ramp with a small red arrow south; tone of the ramp has jagged steps",
+    "I-8": "both sills have ledge and arrow to the north-west, chamber and mouths open",
+    "J-7": "exit way open, fades, arrow starts past its end",
+    "J-8": "way to the exit and the east cave closed and joined; terrace ends without a ledge as the handoff says",
+    "F-9": "tunnel corner clean, walls joined",
+    "G-9": "south tunnels and their junctions open, pillar wall-2 closed, dead end in d3 clean",
+    "H-9": "ledge-4 is there as asked, inside ledge-1, from the wall to an open tapered end; platform, basin and pillars unchanged; dead end closed",
+    "I-9": "ledge-3 closes the foot of the ramp from wall to wall, arrow west and clear of pillar wall-5; tone of the ramp blotchy at its top",
+    "J-9": "south-east cave wall whole, lighter tone right for its height",
+    "I-10": "south ramp open all the way; its tone goes up in one hard edge in b2",
+    "J-10": "dead end closed and clean"
+   },
+   "remarks": {
+    "cartographer:ramp-foot-ledges": "followed: ledge-2 at (1057, 1051) and ledge-3 at (1125, 1120) run from wall to wall on the step in the height map, with floor on both sides",
+    "cartographer:bank-upper-step": "followed: ledge-4 has the asked course, starts on the wall at (976, 1122) and ends open at (994, 1135), on the seam in the height map; ledge-1 is still there",
+    "decorator:ramp-foot-arrows": "followed: both arrows are there in the small size, south across ledge-2 and west across ledge-3, heads in the great cave and clear of pillar wall-5"
+   },
+   "summary": "The three changes that the editors asked for are in the map: a ledge and a small red arrow at the foot of both steep ways, and the upper step of the bank. The upper caves are now lighter than the great cave, so the heights can be read. All ways, exits and names are right; one low blemish in the tone of the ramps is left for compose."
   }
  ],
  "findings": [
@@ -83,7 +119,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Upper and lower caves have the same tone, though about 28 yalm apart",
@@ -102,6 +138,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still so, and it now misleads: the north-east chamber and the way to the east exit are one step lighter (#edd095), as the new ledges close them off, while the north cave and the south-east cave at the same 25 to 27 yalm keep the tone of the great cave at -2 (#eac883). The chamber looks far higher than its neighbours, though the sills are only 1.5 to 1.9 yalm. Areas joined by a ramp need a tone each."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The north cave, the north-east chamber, the south-east cave and both exit ways are now clearly lighter than the great cave and the west tunnels, and alike among themselves. What is left, blotches and a hard edge on the ramps, is a new low finding."
     }
    ]
   },
@@ -498,7 +541,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "accepted",
    "loop": 2,
    "raised": 0,
    "title": "The red arrows' light border pales the ledges and wall corners",
@@ -506,6 +549,44 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "Looked again at (1175, 1052) and the other sills: the ledge still pales under the border of the arrow, but E-09 now says that a line it crosses fades there (Spalose, 2026-12-29). The ledge ends stay dark at the wall and the arrow shows the drop."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "compose",
+   "cell": "H-8/d2",
+   "box": [
+    1044,
+    990,
+    1066,
+    1016
+   ],
+   "ids": [
+    "tone.L0.b0",
+    "tone.L0.b1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The height tone of the ramps has blotches and hard edges",
+   "text": "At the top of the north ramp the change from light to dark is not one step across the way: near (1050, 1003) and (1050, 1011) there are round and notched patches, and strips along both walls change at another place, about y 1008, than the middle. The height map rises evenly there; only roots over the way stand out of it, at the same spots. H-02 asks for a ramp that goes from shade to shade along its length. Right would be clean steps straight across the way, without the roots. Also in: I-9 (the same patches near (1165, 1115) and (1173, 1116)), I-10 (the long south ramp climbs about 28 yalm, but has a single hard edge near (1128, 1258) and no shade between).",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",
