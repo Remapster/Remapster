@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e653dabe20095d4b5ab2c45d6133f09d5e7bcff9",
+    "drawing.svg": "3d154a01bc24e17ea6e0314048917ffa7519497d",
+    "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+    "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+    "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+    "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-drop-arrows",
-   "text": "The four ledges round the cross are drops of about 3.5 to 4 yalms, measured on all four quarters, and by E-09 they would each get a red arrow. I left the arrows out on purpose: the stencil is 112 px long and the aisles are 24 px wide. In a preview with two of them the tails stuck out of the hall, and the heads covered the ledges and each other at the crossing. The game map has no arrow here. The ledge lines and the darker aisle floor show the drop. If arrows are wanted, a smaller stencil is needed.",
    "applies_to": {
     "box": [
      918,
@@ -52,16 +69,16 @@
      1130
     ]
    },
+   "id": "drop-arrows",
+   "text": "The four ledges round the cross each have a red one-way arrow (rm-one-way, size 0.5) at the spots and in the directions of the remark cross-ledge-arrows. The game map has none. This replaces the earlier entry no-drop-arrows.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game map prints no name but the title, the map has no exit to another zone, and passages to other maps of the zone get no label (E-04).",
    "applies_to": {
     "box": [
      800,
@@ -70,6 +87,8 @@
      1258
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the map has no exit to another zone, and passages to other maps of the zone get no label (E-04).",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pillars-left-out",
-   "text": "The pillars and the rock heaps are not drawn: the game map shows none. The five daises of the main hall are drawn as circles since r1 (F002), though the game map has none, to match map 4.",
    "applies_to": {
     "box": [
      854,
@@ -88,16 +105,16 @@
      1258
     ]
    },
+   "id": "pillars-left-out",
+   "text": "The pillars and the rock heaps are not drawn: the game map shows none. The five daises of the main hall are drawn as circles since r1 (F002), though the game map has none, to match map 4. They are teleporters, one way each; by the remark teleporters-one-way they have no name, sign or arrow, and nothing is drawn where people arrive.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "west-stairs-treads",
-   "text": "Three flights with a flat landing at both corners. The treads in the data are only 1 to 2 px apart, so there are fewer lines than steps. The single lines the game map draws at the ends of the flights are part of the flights here. The top flight ends at x 832, where this map's data ends.",
    "applies_to": {
     "box": [
      832,
@@ -106,6 +123,8 @@
      998
     ]
    },
+   "id": "west-stairs-treads",
+   "text": "Three flights with a flat landing at both corners. The treads in the data are only 1 to 2 px apart, so there are fewer lines than steps. The single lines the game map draws at the ends of the flights are part of the flights here. The top flight ends at x 832, where this map's data ends.",
    "for": [
     "reviewer"
    ],
@@ -146,6 +165,24 @@
    },
    "outputs": {
     "decor.svg": "92c72a0fc4f2306d759e3f15ef1c9e8d2d1d4732",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e653dabe20095d4b5ab2c45d6133f09d5e7bcff9",
+    "drawing.svg": "3d154a01bc24e17ea6e0314048917ffa7519497d",
+    "edges.geojson": "a4509ae244f058515636b4bca52bf8e1dbe6176e",
+    "features.geojson": "95a1475c355b982b4dac11c8477002564f8352af",
+    "frame.json": "51ad18f0dd43e1a7de588c6d4653441821ccab33",
+    "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+    "walkable.geojson": "2d271df3a988eab58cf153b37e3db4f3067bae6c"
+   },
+   "outputs": {
+    "decor.svg": "44f4aa13b7363b827eb1bdae8efb8b46c4617a0e",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
