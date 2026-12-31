@@ -1,12 +1,10 @@
-# Korroloka Tunnel, map 173/3, regeneration for ticket #350
+# Korroloka Tunnel, map 173/3, regeneration, round r0
 
-- Taken out: my four pit fills with their edges (pit-1 to pit-4). There were no red arrows on this map. compose now fills the pits from the floorplan's lines.
-- F002 (pale slivers beside the pits) stays fixed: none shows in the preview at zoom 6 with the new fill.
-- Left as it was: 13 pools and the free-standing clam (door _4t1) as a small circle.
-- No labels: the game's map prints none, and the brief has no exits or names.
-- `decor-check` lists nothing any more.
+- pools-pond-colour, F004: the thirteen pools (pool-w1 to pool-w7, pool-m1 to pool-m3, pool-n1 to pool-n3) have the class rm-f-pond in place of rm-f-water. Shapes and edges are unchanged.
+- giant-clam-stencil: the circle `clam` is out. The stencil giant-clam stands at K-6, 16 px wide in its own proportions, upright, the middle of its foot at (1391,757). In the preview it is clear of the pools beside it.
+- Left as it was: everything else. There are still no labels: the game's map prints none, and the brief names no exits to other zones.
+- Looked at: the whole map beside the game map, and the north-east chamber at zoom 6 beside the texture. `decor-check` and the label check list nothing.
 
 Unsure of:
-- The ticket asks for data-hole="1" on the pits; the cartographer set data-pit="1" on purpose. The two may get different fills. That is for the reviewer to decide; nothing of mine depends on it.
-- The clam is not on the game's map. The circle can go if it distracts.
-- The two shelf lines in the lower tunnel have no decor. The walkable floor runs over the shelves, so a fill could wrongly read as blocked.
+- The remark's foot point puts the shell a few px south of the clam in the texture map, which is centred near (1391,747). I followed the remark.
+- The two shelf lines in the lower tunnel still have no decor. The walkable floor runs over the shelves, so a fill could wrongly read as blocked.
