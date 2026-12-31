@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "efeea88a5690937a70e1fd21be40ded40f6a83b6",
+      "drawing.svg": "06316ed0687c6e3b935762ee9590dec9d8db2a3e",
+      "labels.json": "303c736525cdcea60bd7771020df23b00464cb14",
+      "map.svg": "f479e2cb9c5daf1389181f493b39a15ed2b83dc7"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "G-9/b1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The eight sunken paving squares read as pillars"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "J-9/c1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The great root reads as a stepped mound"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "J-9/a1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The low slab beside the root is drawn, the high one is not"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "K-10/b1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A slanting band of shade on the way down to the Basement"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "J-12/a1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Two tones meet in an arc on the way up to the Second Floor"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "H-13/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The long spiral stairs climb 21 yalm with only one change of tone"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "format": "remapster-findings/2",
+ "map": "242/102",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:57Z",
+   "reviewed": {
+    "decor.svg": "efeea88a5690937a70e1fd21be40ded40f6a83b6",
+    "drawing.svg": "06316ed0687c6e3b935762ee9590dec9d8db2a3e",
+    "labels.json": "303c736525cdcea60bd7771020df23b00464cb14",
+    "map.svg": "f479e2cb9c5daf1389181f493b39a15ed2b83dc7"
+   },
+   "coverage": {
+    "F-6": "west corner of the north room, wall joins at its corners, bare paper outside",
+    "G-6": "north wall of the room follows the data; the drops found near (954,775) and at the counter are the raised floor and counter inside the room, which need no ledge",
+    "F-7": "top of the spiral stairs; outer and inner wall join, flight starts at the landing",
+    "G-7": "door _6q1 is open at its full width, the wall beside it is closed round; plant in the corner as in the texture",
+    "H-6": "the bay in the north wall and its low cabinet are at their place; counter as in the texture",
+    "I-6": "north-east corner of the room joins, wall straight as in the data",
+    "H-7": "door _6q0 is open, 48 px, both jambs full width",
+    "I-7": "east wall of the room and the hall wall beside it leave solid paper between; steps end at the wall",
+    "J-6": "north corner of the landing joins",
+    "J-7": "outer wall follows the outer edge of the data in long straight pieces",
+    "K-7": "outer wall goes on without a gap",
+    "E-7": "outer wall of the spiral, stair lines end at it",
+    "E-8": "spiral stairs even and faint, both walls whole",
+    "F-8": "hall wall with the soft shadow at its foot; the ring step is one faint line",
+    "F-9": "plain floor, ring step runs on faintly",
+    "G-8": "plain floor, porch corner joins; the paving square is judged with G-9",
+    "G-9": "the two diamonds are sunken paving, but read as pillars: finding; basin rim and its line are clear",
+    "H-8": "the porch corners at the north door join, the way in is free",
+    "I-8": "plain floor, porch corner joins, ring step faint",
+    "H-9": "basin filled as a pond with a closed edge and its rim; the round light in it reads as a fountain",
+    "I-9": "clean but for paving.2 and paving.6, see the finding at G-9",
+    "J-8": "the stairs down start open from the landing, the ledge tapers where it begins, as the handoff says; steps by the root match the data",
+    "K-8": "stairs to the Basement even, shadow on the low side of the ledge",
+    "J-9": "the root cannot be recognised, and its broken slabs are mixed up: two findings",
+    "K-9": "ledge and outer wall whole, stairs between them clear",
+    "D-9": "outer wall of the spiral whole, bare paper outside",
+    "D-10": "outer wall goes on, nothing missing",
+    "E-9": "stairs even, hall wall joins the turret",
+    "E-10": "turret closed with paper inside, as a solid thing should be; the wall joins the west basin",
+    "L-9": "outer wall whole down to the cut",
+    "L-10": "way on to the Basement open, its outer side dashed under the building and fading",
+    "F-10": "floor plain, west basin joins the hall wall",
+    "F-11": "basin closed and filled, turret beside it closed; ring step ends short of them",
+    "G-10": "basin and rim clear; paving.7 see the finding at G-9",
+    "G-11": "plain floor but for paving.3, see the finding at G-9",
+    "H-10": "basin round and closed, one even fill",
+    "I-10": "basin rim clear; paving.8 see the finding at G-9",
+    "H-11": "plain floor as in the data",
+    "I-11": "plain floor but for paving.4, see the finding at G-9",
+    "J-10": "hall floor plain; basin joins the wall",
+    "K-10": "way down to the Basement is open and fades; a faint slanting band of shade lies in it, finding for compose",
+    "J-11": "basin closed and filled; the hall wall is paler for a few px beside the way up, as the handoff fade-spot says, and still reads as a wall",
+    "K-11": "nothing to draw: the door box here is on the Basement's own stairs at -8.4 (handoff basement-door)",
+    "E-11": "spiral stairs run on evenly, basin and wall share one line",
+    "E-12": "outer wall in long straight pieces, joins",
+    "F-12": "turret closed, stairs and both walls whole",
+    "F-13": "outer wall follows the data, bare paper outside",
+    "G-12": "hall wall with the shadow at its foot; steps before the gate faint",
+    "G-13": "spiral runs on without a seam in its lines",
+    "H-12": "the way in from the gate is open under the spiral stairs, the vault's ends are closed wedges with paper inside",
+    "I-12": "hall wall and shadow right, steps faint",
+    "H-13": "stairs over the way in with solid edges, the sides below dashed as under a bridge; the floor's tone jumps here, finding",
+    "I-13": "upper stairs one shade lighter, both walls whole",
+    "J-12": "stairs up end open at the cut, the way on fades; its tone has an arc in it, finding for compose",
+    "K-12": "outer wall fades out with the way up, no line across",
+    "J-13": "outer wall joins, bare paper outside",
+    "H-14": "the gate is open, its sides dashed and fading, the arrow points out to Windurst Walls and is clear of the name"
+   },
+   "summary": "The hall, the north room, both stairs and the way in are at their true place, and every way is open. Walls join, the basins are ponds, and the one exit has its name and arrow. What sends the map back is the great root, which reads as a stepped mound; the rest are blemishes in the paving squares, the broken slabs and the tone."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "G-9/b1",
+   "box": [
+    872,
+    1076,
+    1176,
+    1380
+   ],
+   "ids": [
+    "paving.1",
+    "paving.2",
+    "paving.3",
+    "paving.4",
+    "paving.5",
+    "paving.6",
+    "paving.7",
+    "paving.8"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The eight sunken paving squares read as pillars",
+   "text": "paving.1 to paving.8 have the paper fill and a full outline, which is how the map shows things people walk round (L-01, R-05). In the data they are squares of paving sunk 0.57 yalm (height -1.19, the floor beside them -0.62), and the 3D view has no pillar there. Right looks like floor: take the paper fill off these eight, so that the hall's floor shows through, and keep at most a fainter outline as a pattern in the paving. Also in: G-8, I-8, I-9, G-10, I-10, G-11, I-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "J-9/c1",
+   "box": [
+    1255,
+    1076,
+    1342,
+    1172
+   ],
+   "ids": [
+    "root.bark"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The great root reads as a stepped mound",
+   "text": "root.bark puts two smaller angular rings inside the root's outline (wall-t2539b). Rings inside each other look like terraces of a mound or the steps of a well, and nothing says root. In the 3D view (from 1180,1080, yaw 100) it is a thick, round, upright trunk with rough bark that goes up and leans out to the east over the stairs. Right looks like wood seen at a glance: bark as uneven strokes that follow the trunk, or a trunk drawn from the front that rises from this foot, in place of the two even rings. The outline of the foot stays, and no floor people walk on is hidden.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "J-9/a1",
+   "box": [
+    1222,
+    1074,
+    1270,
+    1186
+   ],
+   "ids": [
+    "root.crack"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The low slab beside the root is drawn, the high one is not",
+   "text": "The closed four-sided part of root.crack at (1229,1077) to (1256,1118) is a loose slab only about 0.3 yalm high, which people step over; alone on the floor it is a shape nobody can explain. The block that stands up from the floor on the other side of the crack, about (1256,1150) to (1280,1186), is higher (1.10 at (1262,1160), the floor beside it -0.33) and has nothing. Right looks like broken paving round the root: draw the standing block with the paper colour inside, and keep the low slab only if it then reads as rubble with it. The crack itself, from (1259,1128) to (1222,1162), is right.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "K-10/b1",
+   "box": [
+    1384,
+    1228,
+    1450,
+    1276
+   ],
+   "ids": [
+    "floor-6"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A slanting band of shade on the way down to the Basement",
+   "text": "On the short way past the passage, floor-6, a faint darker band runs from the hall wall slantwise to the south-east, about (1386,1230) to (1440,1270). No edge or step lies there: the way goes on level across its width. It looks like the end of the shadow of the ledge ledge-t3de65 and wall-t667fd. Right is an even tone that only fades out.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "J-12/a1",
+   "box": [
+    1286,
+    1440,
+    1386,
+    1530
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two tones meet in an arc on the way up to the Second Floor",
+   "text": "On the short way past the passage, floor-5, the light tone of the high stairs stops at a curved edge from about (1287,1465) to (1340,1476), and the part north of it has the plain tone of the hall. No edge lies there: it is one way at one height, about 21. Right is the light tone of the stairs up to where the way fades out. Also in: J-11, K-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "H-13/a1",
+   "box": [
+    570,
+    823,
+    1385,
+    1682
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3",
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The long spiral stairs climb 21 yalm with only one change of tone",
+   "text": "The stairs rise steadily from 0.5 at the north room to about 21 at (1312,1518). On the map they keep the hall's plain tone up to about 15 yalm and change to the lighter one at the west side of the way in, x about 970, so the climb does not show and the stairs over the gate look like a separate piece. A long ramp goes from shade to shade along its length (H-02). mg tone shows the reason: lowest -60.48 and highest 59.52 are in use, one step of tone is 15 yalm, and none is set. Set a highest point nearer the top of these stairs, as far as mg tone allows, with the main floor left at the hall's height, so that more shades fall on the climb. Also in: F-7, E-8, E-9, E-10, E-11, F-12, G-13, I-13.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
