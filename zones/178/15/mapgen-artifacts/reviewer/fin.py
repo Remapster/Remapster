@@ -1,31 +1,35 @@
 import json
 p='out/review-delta.json'; d=json.load(open(p))
-d['summary']="The halls, round rooms, alcoves and corridors are simple, closed and true to the data and the game map. One thing misleads: the top of the spiral ramp is walled off, though people walk on there to 178/1. The end of the way to The Celestial Nexus has two small blemishes."
-d['coverage']['H-7']="The low way ends open at the zone line, just before the round room's wall. The floor and walls stop there with a seam, and the arrow starts above the wall instead of at the open end: two low findings. The platform is as on the game map."
-d['coverage']['H-8']="The low way opens into the spiral room without a line across. The upright part of ledge-tec311 closes the passage to 178/1 at the top of the ramp: a finding. The faint line at the ramp's foot is lighter than a wall and on the game map, so it is fine."
-d['new']=[
-{"role":"cartographer","cell":"H-8/c3","box":[988,1028,1030,1072],"ids":["ledge-tec311","floor-7"],"severity":"medium","category":"wrong",
-"title":"ledge-tec311 closes the passage to 178/1 at the top of the ramp",
-"text":"The upright part of ledge-tec311, from (1024, 1031) to (1024, 1069), runs across the whole passage to 178/1, so the ramp ends at a wall and nothing shows that people walk on there. The brief has the passage at (1024, 1051), 11.5 yalms (37 px) wide, at height -36. In the 3D view of the whole zone, from (1040, 1050) looking west, the ramp's floor runs on west at that spot with no edge. The drop to the low floor is there only because this map's data is cut at x 1024. E-01 asks for an open wall at every passage, and E-02 for a short piece of the way past it, at least 32 px where the game map draws none. Right would be: no line across the ramp's top, and a short piece of its floor going on west in context, over the low floor, fading out. It should leave the mouth of the low way at (971 to 984, 1047 to 1067) clear. The round part of ledge-tec311, from (1024, 1069) on, is a true drop and stays. The game map does draw this line, and your handoff passage-178-1 gives the reason for it. If the piece over the low floor reads worse than the line, say so with a picture of it, and the editors can decide."},
-{"role":"compose","cell":"H-7/c3","box":[1020,878,1036,914],"ids":["floor-6","wall-te4075"],"severity":"low","category":"design",
-"title":"The way to The Celestial Nexus stops with a seam instead of fading",
-"text":"At x 1024 the low way's darker tone ends in a hard upright edge, and the piece past it, floor-6, is so pale that it looks like paper. The two walls are cut off square there and do not go on along floor-6. E-02 asks for a floor that goes on without a seam and sides that go on and fade. Only about 10 px are free before the wall of the north round room. Right would be the low tone and both walls fading out over those 10 px, with nothing drawn over the round room."},
-{"role":"decorator","cell":"H-7/b2","box":[990,824,1036,882],"ids":["exit.zone_line:z4ye"],"severity":"low","category":"correctness",
-"title":"The arrow to The Celestial Nexus starts above the wall, not at the way's open end",
-"text":"The arrow's tail is at about (1013, 871), above the upper wall of the low way and west of its open end at x 1024. It looks as if the way out went north through the wall. E-05 has the arrow start where the drawn road ends. Pointing up instead of east is right, as your handoff nexus-arrow says, because the round room lies to the east. Right would be a tail just past the open end, at about (1028, 874), with the arrow going up from there between the wall's end and the round room. An angle of about -80 and a gap of about 22 should do it. The label can stay where it is."}]
+d["summary"]="The spiral stairs now show that they go on up: a short dashed arc runs on along the inner rim past the line at x 1024, and that line stays. The rest of the map is simple, closed and true to the data and the game map. Only the two low blemishes for compose are left."
+d["remarks"]={"decorator:spiral-goes-on-up":"followed"}
+d["changes"]=[
+ {"id":"F002","status":"open","why":"The end of the low way is as before: a hard seam at x 1024 and both walls cut off square."},
+ {"id":"F008","status":"open","why":"The shadow is as before: nearly gone south of the north platform, even all round the south one."}]
 json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
-open('out/report.md','w').write("""# Review r0 of 178/15, The Shrine of Ru'Avitau
+open('out/report.md','w').write("""# Review r0 for the regeneration ticket, 178/15, The Shrine of Ru'Avitau
 
-All 27 cells are looked at. Three findings: one medium, two low.
+All 27 cells are looked at. The remark spiral-goes-on-up is followed, and there is no new finding. F002 and F008 (both compose, low) are as they were. Nothing sends the map back.
+
+## The remark
+
+The dashed arc runs from the line at x 1024 along the inner rim to about (1007, 1078), some 55 degrees. The line stays. The outer rim has no dashes, and that is right: a wall stands there up to (984, 1047), and after it the low way opens, where people walk through.
+
+## Routes
+
+- The Celestial Nexus to 178/1: from the open end at (1024, 896) by H-7, G-7, G-8 and H-8 to the foot of the stairs at the west, round by H-9 to the top at (1024, 1051). It reads well. The dashes say that the stairs go on past the line.
+- From the top of the stairs to the low floor (H-8): the line shows the 12 yalm drop. It needs no red arrow, as the stairs in the same room lead back up (E-09).
+- East hall to the north warp platform: K-8, J-8, J-7, I-7, H-7. Open all the way, and the steps show the way up.
+- West hall to the south warp platform: E-8, F-9, F-10, G-10, H-10. Open all the way, and the steps show the way up.
+- The two halls have no walked way to the rest of the map. The handoffs west-hall-apart and east-hall-apart say so; people come and go by the warp platforms.
+
+## For the editors, from compose
+
+- F002: the way to The Celestial Nexus stops at x 1024 with a hard seam and walls cut off square, instead of fading out (E-02).
+- F008: the shadow round the north warp platform is nearly gone at its south side, though the drop is the same all round (H-06).
 
 ## Unsure
 
-- **The line across the passage to 178/1 (medium, cartographer).** E-01 wants every passage open, but the game map draws this line, and the cartographer drew it on purpose. The 3D view of the whole zone shows the ramp's floor going on west without an edge. An open passage would lie over the low floor, which may read worse than the line. If so, it is a question for the editors.
-- **The four alcoves as water.** The game map gives them a grey-green of their own and the data flags water, but the 3D view shows only a dark floor. I left them as water.
-
-## Looked at and left
-
-- The two halls with their round rooms have no walked way to the rest of the map. The handoffs say so, and the reach check finds the same.
-- The faint line at the foot of the ramp is on the game map and lighter than a wall.
-- The drops with no line that the check lists: the largest group is the rims of the two platforms, which their outlines cover. The rest are short bits at the alcoves' edges and at the walls.
+- The Dungeon page wants spiral stairs open at their end, with no line across (E-03). Here the line at x 1024 stays, as the remark by Bev asks and the game map draws it. An editor's word would settle it for good.
+- Whether the dashes and stair lines match those on 178/1: this folder shows only this map.
+- The spiral's stair lines are evenly spaced; the real steps were not counted.
 """)
