@@ -1,0 +1,73 @@
+{
+ "format": "remapster-findings/2",
+ "map": "14/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T18:56Z",
+   "reviewed": {
+    "decor.svg": "305268d77df9dc2c1e40f8a5077eca7b137f404b",
+    "drawing.svg": "6d5dfbdee568bc9787397d85700c81bd65c97dec",
+    "labels.json": "6ca4a3dd2ee7a38cfd911f97f4d96424c63eccd9",
+    "map.svg": "2e6a46cb5d03dcf2725fc477e4688e1597e1f10c"
+   },
+   "coverage": {
+    "H-4": "the north end is open and fades out; arrow and name Promyvion - Mea clear of the walls",
+    "H-5": "plain corridor, both walls straight and closed; no line across at y 608, as handoff corridor-door says",
+    "H-6": "plain corridor, both walls run on straight; nothing crosses the way",
+    "H-7": "plain corridor, both walls run on straight; nothing crosses the way",
+    "G-8": "west recess closed by the wall and by ledge-1 to the hall; joins are clean",
+    "H-8": "_0e2 is open between the jambs and the stage joins the corridor; parapets close the stage to the hall. svgq doors says narrow, but the stone jambs in the height map leave 22 px",
+    "G-9": "west wall follows the data, its bumps are the ribs of the hall; machine arm clear of the wall",
+    "H-9": "stairs open at top and foot, parapets on both sides; machine with its plate open to the south. svgq doors says _0e7 is shut, but it is half a yalm wide on the rock face, no doorway",
+    "I-8": "east recess closed by the wall and by ledge-2 to the hall; mirror of the west one, joins clean",
+    "I-9": "east wall follows the data; machine with its plate open to the south. svgq doors says the wall runs through _0e8, but it is half a yalm wide on the rock face, no doorway",
+    "H-10": "open floor; the decorator's Tahrongi Canyon stands clear between the pillars, but it is one of two",
+    "I-10": "east wall follows the data; pillar drawn as a closed ring, size checked against the height map",
+    "G-10": "west wall follows the data; pillar ring closed, bare paper inside",
+    "G-11": "west wall follows the data, ribs drawn as bumps; clean",
+    "H-11": "platform, steps, ledge and columns fit the height map; but two leaders for Tahrongi Canyon start on the same disc",
+    "G-12": "south-west end of the wall closed and joined; clean",
+    "H-12": "hall wall closed behind the platform, as the height map has it; no opening",
+    "I-11": "east wall follows the data, but the second Tahrongi Canyon stands outside it and its leader crosses the wall",
+    "I-12": "south-east end of the wall closed and joined; clean"
+   },
+   "summary": "The ways, walls, stairs and heights agree with the data, and the way from the platform to Promyvion - Mea reads at once. One fault: Tahrongi Canyon is named twice for the same teleport, and the second leader runs out through the hall's wall."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-11/c3",
+   "box": [
+    960,
+    1284,
+    1318,
+    1450
+   ],
+   "ids": [
+    "teleport.tahrongi",
+    "teleport.teleporter:117"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Tahrongi Canyon is named twice for one teleport",
+   "text": "The finished map has two labels Tahrongi Canyon with two leaders, both from the disc at (1024,1412). teleport.tahrongi, from labels.json, stands in the hall at about (1052,1300). teleport.teleporter:117, from the list names in exits.json, stands outside the hall east of (1140,1434); its leader crosses ledge-tacde2 and then the hall's wall wall-t876f8 at about (1132,1430), two lines where N-11 allows one more than its own. It looks like two places, or like a way out through the east wall, which is closed there. Right: one name with one leader. The place in the hall is the better one: it keeps clear of all lines and its leader crosses only the platform's ledge. Give that label the id teleport.teleporter:117, so that it stands for the one from exits.json, and see in the preview that only one is left. If both still show, say so in the handoff for compose. svgq labels and leaders do not show the fault, as they read labels.json only. Also in: H-10, I-10, I-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

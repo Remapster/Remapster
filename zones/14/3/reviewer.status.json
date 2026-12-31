@@ -1,0 +1,55 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "305268d77df9dc2c1e40f8a5077eca7b137f404b",
+      "drawing.svg": "6d5dfbdee568bc9787397d85700c81bd65c97dec",
+      "labels.json": "6ca4a3dd2ee7a38cfd911f97f4d96424c63eccd9",
+      "map.svg": "2e6a46cb5d03dcf2725fc477e4688e1597e1f10c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-11/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Tahrongi Canyon is named twice for one teleport"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the decorator"
+  }
+ ]
+}
