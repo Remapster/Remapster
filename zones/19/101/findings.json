@@ -1,0 +1,97 @@
+{
+ "format": "remapster-findings/2",
+ "map": "19/101",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T22:14Z",
+   "reviewed": {
+    "decor.svg": "333458140ef35e5a8256264d94f9b85497ead136",
+    "drawing.svg": "27be920bd3da7057f22c797e84e0cb6888279a40",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f7af2fef87116165cae356e8ef6729b6af0968e9"
+   },
+   "coverage": {
+    "H-3": "the walkway ends at y 384 with a wall across, as the floor data does; no exit or passage there (E-01, T-06)",
+    "H-4": "two straight side lines on the edges of the walkway, floor plain; clean",
+    "H-5": "door _0j1 at y 637 left open and the editor asked, as E-01 has it for a door in the data; the checker only counts the walkway side lines at the ends of the door box, nothing crosses the way",
+    "G-6": "corner of the north stage on the floor edge, corners join",
+    "H-6": "walkway meets the stage, its side lines run on as the 2 yalm drop with shadow, way open; the 1 yalm notch in the back edge is left out by W-07",
+    "I-6": "mirror corner of the north stage, corners join; clean",
+    "E-8": "north-west corner of the west stage on the floor edge, corners join; clean",
+    "F-8": "rim wall-4 joins the stage wall at 768,1024 and follows the walked floor, not the ragged fringe; the stage edge is a step under 1 yalm and rightly has no line; slanting wall wall-20 is on its place, its open end cut square (finding on tapers)",
+    "G-7": "stage corner, rim and slanting wall on their places; the 0.75 yalm step down to the crust rightly has no line; the open end of wall-6 is cut square (finding on tapers)",
+    "H-7": "flight and its two side lines read as a stair down onto the stage; pillars closed with bare paper; the side lines end square (finding on tapers)",
+    "G-8": "rim closed round the corner, tone soft along it; west steps begin cleanly",
+    "H-8": "low steps read as stairs, way to the middle open; the seam of the middle square is rightly left out",
+    "I-7": "rim follows the walked floor and joins the stage corner; the open end of wall-8 is cut square (finding on tapers)",
+    "I-8": "rim closed down to the next corner, middle ground plain; clean",
+    "J-8": "rim joins the east stage at 1306,1024; the 1.1 yalm bit of step at 1280,1048 is 2 yalms long, a line there would be a stub; wall-10 on its place, its open end cut square (finding on tapers)",
+    "K-8": "north-east corner of the east stage, corners join; clean",
+    "E-9": "back wall of the west stage, small notches left out by W-07; clean",
+    "F-9": "both pillars at their data place, closed, steps begin at the stage edge; clean",
+    "E-10": "south-west corner of the west stage, corners join; clean",
+    "F-10": "rim wall-3 joins the stage at 742,1280 and follows the walked floor; the open end of wall-22 is cut square (finding on tapers); 1.1 yalm step only 2 yalms long, no line is fine",
+    "G-9": "west steps read as stairs, up to 1 yalm off at a corner, as the handoff says; clean",
+    "H-9": "open flat middle; the painted dark ring has no edge and is rightly left out (T-06)",
+    "G-10": "rim corner on the walked floor, south steps begin at 947; clean",
+    "H-10": "south steps read as stairs, the way up is open; seam of the middle square left out",
+    "I-9": "east steps read as stairs, the way up is open; clean",
+    "J-9": "both pillars at their data place and closed; clean",
+    "I-10": "rim corner at the edge of the walked floor, south steps at their corner; clean",
+    "J-10": "rim wall-2 joins the east stage at 1280,1280; the open end of wall-12 is cut square (finding on tapers)",
+    "K-9": "back wall of the east stage, small notches left out by W-07; clean",
+    "K-10": "south-east corner of the east stage, corners join; the 1.3 yalm drop the brief lists at 1352,1266 lies along this wall, with no reached floor beyond, so no arrow",
+    "G-11": "rim joins the south stage at 896,1408; the open end of wall-14 is cut square (finding on tapers)",
+    "H-11": "both pillars closed; walls 17 and 18 stand on the thin wall of the data and the gap between them is real (height map, walkable floor, 3D), so the gap and stub lint names are right; full width at an opening is W-10",
+    "G-12": "south-west corner of the south stage, corners join; clean",
+    "H-12": "back wall of the south stage straight, 1 yalm notch left out by W-07; clean",
+    "I-11": "rim joins the south stage at 1152,1434; the 0.9 yalm step at 1126,1392 to 1126,1434 is under about 1 yalm, no line (W-05); the open end of wall-16 is cut square (finding on tapers)",
+    "I-12": "south-east corner of the south stage, corners join; clean"
+   },
+   "summary": "A single closed arena: four laid stages with low steps round a natural middle, and a walkway from the north with a flight down. Walls, rim, pillars and steps lie on the data and every way is open. Only the open wall ends are cut square where they should taper."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-7/c4",
+   "box": [
+    916,
+    934,
+    926,
+    944
+   ],
+   "ids": [
+    "wall-6",
+    "wall-8",
+    "wall-10",
+    "wall-12",
+    "wall-14",
+    "wall-16",
+    "wall-20",
+    "wall-22",
+    "wall-t32f97"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Open wall ends are cut square, with no taper",
+   "text": "W-10 lets a wall line that ends in the open taper, a short built wall over a quarter of its length to half its width, and the end of a ledge narrow to a point where a stair only runs beside it. In map.svg the eight slanting walls beside the pillars (wall-6, 8, 10, 12, 14, 16, 20, 22) keep their full 3 px to the open end and stop with a square cut, as at 919,940. The two lower ends of wall-t32f97 at 998,876 and 1050,876, beside the flight, do so too. Right: each slanting wall narrows to about half its width at its open end, and the two side lines of the flight narrow to a point. The gap ends of wall-17 and wall-18 stand at an opening and stay wide. The drawing has plain lines, as the rule asks, so nothing is to change there. Also in: H-7, I-7, F-8, J-8, F-10, J-10, G-11, I-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
