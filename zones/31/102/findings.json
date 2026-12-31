@@ -1,0 +1,93 @@
+{
+ "format": "remapster-findings/2",
+ "map": "31/102",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:12Z",
+   "reviewed": {
+    "decor.svg": "d015e5c67a87ff1900d82d74e706a16603a70589",
+    "drawing.svg": "e0bbe21adbd0ddff5a82205f8c22c3757ff2205b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "08cbbb492b01c36098ff6a00f18a9c958faf4f63"
+   },
+   "coverage": {
+    "H-7": "shelf pale (F-03), ledge-te9abb on the 4 yalm drop with its shadow, clefts left out (W-07); two lighter spots at the shelf's south corners",
+    "G-8": "north-west rim follows the foot of the rock, no gap",
+    "H-8": "neck opens freely into the arena; boulder at its place, rest clean",
+    "G-9": "west rim closed along the rock foot, clean",
+    "H-9": "open arena floor, even tone, south-east corner follows the rock",
+    "I-8": "north-east rim on the foot of the wall at u 1104; the strip behind it is leaning rock, rightly left out",
+    "I-9": "east rim closed, corner joins, clean",
+    "G-10": "south-west corner of the rim joins the tunnel wall, clean",
+    "H-10": "tunnel opens freely from the arena, both walls on the rock",
+    "H-11": "ledge-1 on the 3.6 yalm step, full width; north of it full lines, south of it pale; no arrow, see the south-step-arrow handoff",
+    "H-12": "tunnel out of reach from the arena, pale lines on the rock, flat floor at height 4, clean",
+    "H-13": "tunnel closed at v 1640 where the ground ends; no exit in the data (E-01), clean"
+   },
+   "summary": "The map shows the arena, its closed rim, the north shelf and the south tunnel in their true shape. Both drops have their ledge where the height map has the step. Two low points are left, both for the editors: patchy tone on the north shelf, and a subtitle that names an entrance the map does not show."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-7/b3",
+   "box": [
+    966,
+    904,
+    1062,
+    930
+   ],
+   "ids": [
+    "floor-3",
+    "ledge-te9abb"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two light patches on the flat north shelf",
+   "text": "At the south corners of the shelf, round (982, 914) and (1048, 918), the floor is lighter than between them. The height map is flat there: -4.0 to -3.8 yalm along v 916 from u 962 to 1068. So neither patch is a height. The shadow at the foot of ledge-te9abb is strong in the middle and nearly gone toward both corners, though the drop is about 4 yalms along the whole ledge. Right would be one even shadow along the whole foot (H-06), with no lighter patch in the corners.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "H-7/b4",
+   "box": [
+    966,
+    920,
+    1064,
+    944
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Check the subtitle 'Map #3 - North Entrance'",
+   "text": "The subtitle under the title names a north entrance, but this map shows none: the data has no exit or passage, the north end is a 4 yalm drop behind an unseen wall at v 939, and beyond it is open sky. A player may look for a way in at the north. The sandbox has nothing that says where the name comes from, so this is a question: is it the right name for this map in zone.json? If it names the entrance outside from which people get to this battlefield, it can stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
