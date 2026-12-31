@@ -191,6 +191,40 @@
       "note": "exits.json: rid:z2q6>z4k3; beside its arrow, on the land",
       "style": "label.exit",
       "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1352,
+          1205
+        ]
+      },
+      "id": "teleport.maw_present_left:98",
+      "label": {
+        "align": "left",
+        "offset": [
+          166,
+          172
+        ],
+        "text": "Sauromugue\nChampaign [S]",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "left",
+        "points": [
+          [
+            -10,
+            19
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "link": {
+        "zone": 98
+      },
+      "note": "exits: exits.json, the zone that the maw present left here leads to. Moved to the bare land south-east of the field, in two lines, so that its leader passes no fort and goes round the tail of the red arrow (F007)",
+      "type": "door"
     }
   ],
   "units": "px"
