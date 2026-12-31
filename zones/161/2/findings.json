@@ -60,6 +60,42 @@
     "F-8": "unchanged and still right; way to the Keep has one tone (F001)"
    },
    "summary": "The castle's outer wall in the east is now a 3 px ink line that narrows to a point at both ends, and it joins the ways cleanly. Every way is open and nothing else changed. Three findings stay open, all for compose: no height tone on the long climbs, a faint seam and a pale strip at the side ways east."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T08:47Z",
+   "reviewed": {
+    "decor.svg": "76b4b3640717377c9ef3bdda615382815b20a96e",
+    "drawing.svg": "bd4966b72b99892bf9359bbda8fb5674e3e59f11",
+    "labels.json": "dc088f01c88232880f88cbd137596db07b297818",
+    "map.svg": "470800735d1823883dde89b88dbe474926fa4404"
+   },
+   "coverage": {
+    "G-6": "north-west ring corner closed, two flights open at the tower, upper half of the round hole with one light ledge, north-east corner dark, one red arrow over the rim",
+    "H-6": "north way open and fading out past its end, stairs drawn, north-east tower flight open; arrow drop-ne points into the dark",
+    "G-7": "two lower ledges in the hole light with the circle whole behind them; west hall flight and inner walks clean",
+    "H-7": "wall-49 and wall-50 close both low walks at x 998 from line to line; the bridge and the way under it stay open; side room open to the ring",
+    "I-6": "north-east tower corner and its flight clean; ledge floor-21 light, circle whole; the castle wall in the east runs straight",
+    "I-7": "ledge floor-19 light in the hole; narrow bridge with the open way under it, both walks beside it open; castle wall bends towards the gate",
+    "E-8": "the exit arrow starts where the way to the Keep fades out and points west to its name",
+    "F-8": "way to the Keep open with stairs across, sides solid and fading out at the west end",
+    "G-8": "west hall bridge over the way to the Keep reads, its walks join; middle room walk runs on under its west bridge, all open",
+    "H-8": "wall-53 closes the raised way east of the middle room at x 986, the low walk still runs under it; both flights of the room open",
+    "G-9": "three light ledges in the hole, south-east corner dark, one arrow over the rim, flights at the tower open",
+    "H-9": "wall-51 and wall-52 close both low walks at x 998; south stairs, bridge and the way under it open; arrow drop-se points into the dark",
+    "I-8": "wall-54 closes the raised way at x 1176 with nothing drawn behind it; both low side ways east open and fading out",
+    "I-9": "two light ledges in the hole with the circle whole, tower flight and outer walk clean, castle wall straight",
+    "H-10": "south way open, stairs drawn, fades out past its end like the north one"
+   },
+   "remarks": {
+    "cartographer:low-walk-grilles": "followed: wall-49 to wall-52 cross the four low walks at x 998 from line to line, floor on both sides; stairs, underpasses and the raised walk stay open",
+    "cartographer:middle-room-east-grille": "followed: wall-53 crosses the raised way at x 986, y 986 to 998; the low walk under it, both stairs and the way west stay open",
+    "cartographer:east-gate-middle-shut": "followed: wall-54 shuts the way at x 1176, its side walls and floor reach it, nothing is drawn behind; both low side ways are open",
+    "cartographer:tower-ledges-in-holes": "followed: three light ledges in each hole, the dark only between them, the circles whole, the corner without a ledge is the one named for each",
+    "decorator:tower-drop-arrows": "followed: one red arrow at each hole, from the ring's floor over the rim into the dark, clear of the ledges"
+   },
+   "summary": "All five remarks of this ticket are on the map: the low walks, the raised way east of the middle room and the middle gate are shut with clean wall lines, and the four round holes show their ledges and one red arrow each. Every other way is open and nothing else got lost. Only one older finding for compose stays open: the way to the Keep has no height tone."
   }
  ],
  "findings": [
@@ -97,6 +133,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Nothing changed here: the west hall, the way to the Keep and the ways north and south still have the one plain tone from end to end."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Fixed in part. The top of the west hall is now lighter, going shade by shade, and the low ends of the north and south ways are darker. The way to the Keep (F-8, x 750 to 829) still has the plain tone #f1daa4 from end to end, though it climbs from 24 to 47 yalm, higher than the hall's lighter middle at 42. Right: it gets lighter towards the west in the same shades."
     }
    ]
   },
@@ -117,7 +160,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Faint upright seam across both side ways east",
@@ -136,6 +179,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The darker band at x 1151 still crosses both side ways."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 12 no darker band is left at x 1151 on either side way; the colours beside each other differ by 2 of 255 at most."
     }
    ]
   },
@@ -154,7 +204,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Pale strip and hard edge at the end of the north side way",
@@ -173,6 +223,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The pale strip at x 1201 to 1206, y 977, and the sharp upper edge of the wall beside it are still there."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The wall at y 977 to 979 now fades evenly to the paper colour by x 1201, and no pale strip lies past it."
     }
    ]
   },
