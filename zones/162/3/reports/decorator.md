@@ -1,17 +1,14 @@
-# Castle Zvahl Keep, map 162/3, decorator, r1
+# Castle Zvahl Keep, map 162/3, decorator, r0
 
-No remarks.
+**cross-ledge-arrows, done:** four red one-way arrows at size 0.5 across the ledges of the main hall, at the places and in the directions the remark gives: north-west pointing east, north-east south, south-east west, south-west north. Each tail is on the raised corner and each head in the sunken cross. In the preview the heads stop short of the opposite ledge, and the arrows keep clear of the five circles.
 
-**F002, fixed:** the five daises of the main hall are drawn as plain circles, r 7, each centred on its flat top in the height map. Map 4 is not in this folder, so the match with it rests on the finding's description.
+**teleporters-one-way, kept:** the five circles are unchanged and all alike. No name, sign or arrow stands at them, and nothing is drawn where people arrive. The only red arrows are the four at the ledges.
 
-**New floorplan:** the nine sealed corridor ends need nothing from the decorator, and touch none of the decor.
-
-**Drawn in r0:** the three flights of the west stairs, 22 lines, 5 to 6 px apart. The height map shows small steps along each flight, with flat landings at both corners.
+**Unchanged from the last run:** the three flights of the west stairs.
 
 **Left out:**
 - Labels: the game map prints only the title, and there is no exit to another zone.
 - Water and landmarks: the game map and the data show none.
 - Pillars and rock heaps: not on the game map.
-- Red arrows at the four ledges round the cross: see below.
 
-**Unsure of:** the ledges are drops of about 3.5 to 4 yalms, so E-09 asks for arrows. I tried two in the preview. The stencil is 112 px long and the aisles 24 px wide, so the arrows ran out of the hall and hid the crossing. The reviewer or the editors may want a smaller arrow. That people can drop down there comes from the heights and the handoff; it was not tried in the game.
+**Unsure of:** the south-west circle stands at x 950, while the remark names x 949. I left it, as the remark says to keep the circles as they are.
