@@ -931,6 +931,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The link is now two shapes. culinarians-link has only the paper fill; I moved its west end by about 3 px, under the west house, so that no water shows between them. culinarians-link-sides has the two long sides and nothing along the houses. Each side is a closed path that runs there and back: compose moves the open ends of a line onto the middle of the house's outline, and there the corners came out dark again. At zoom 16 there is one evenly pale line on each shared side and no dark corner. Both have data-unreached; the two houses are unchanged.",
+     "changed": [
+      "culinarians-link",
+      "culinarians-link-sides"
+     ]
     }
    ]
   }

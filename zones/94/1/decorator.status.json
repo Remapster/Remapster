@@ -93,6 +93,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "b87e9886ff918806ccc6043d5df52c27e66597b3",
+    "drawing.svg": "f7f9f687f99e0ae02a3bc3e7b5ee0d1a8c92ff35",
+    "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+    "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+    "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+    "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+    "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -178,13 +197,13 @@
     ]
    },
    "id": "guild-houses-unreached",
-   "text": "The two houses of the Culinarians' Guild and the small link between them have the pale lines of a part nobody reaches, as the remark guild-houses-unreached asks. The game map draws walkways from the deck to both houses; they are left out on purpose, as the zone has none. The link is only on the game map.",
+   "text": "The two houses of the Culinarians' Guild and the small link between them have the pale lines of a part nobody reaches, as the remark guild-houses-unreached asks. The game map draws walkways from the deck to both houses; they are left out on purpose, as the zone has none. The link is only on the game map. Since F011 the link is a paper fill (culinarians-link) and its two long sides (culinarians-link-sides). Each side is a closed path that runs there and back on purpose: compose pulls open ends onto the houses' outlines, which makes dark corners.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "id": "leaders-over-water",
@@ -260,6 +279,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "blacktea-south-end-open",
+   "applies_to": {
+    "box": [
+     1290,
+     1500,
+     1385,
+     1605
+    ]
+   },
+   "text": "The south end of the Blacktea River is open on purpose, as the remark blacktea-south-end-open asks: the line at y 1587 (bank.blacktea-end) and the rounded end of the water are gone. The water stops at the edge of the data, y 1568, between the ends of the cartographer's two banks, and compose fades it out there. The remark is newer than F006, which asked for the closed end, and goes before it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -347,6 +384,24 @@
    "outputs": {
     "decor.svg": "e6a22dc51b87a51f73ae8224a76d744e6afed7d4",
     "labels.json": "3f13a70497f4ac75e4be6fcdc6b641b64f1dd79d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "b87e9886ff918806ccc6043d5df52c27e66597b3",
+    "drawing.svg": "f7f9f687f99e0ae02a3bc3e7b5ee0d1a8c92ff35",
+    "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+    "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+    "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+    "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+    "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+   },
+   "outputs": {
+    "decor.svg": "bf95ff55b9e7159f219b6ee399714bb2cae90d9b",
+    "labels.json": "7142926fae1833fec92d1b6a8a295313332a0f3e"
    }
   }
  ]
