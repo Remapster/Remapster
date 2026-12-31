@@ -264,6 +264,47 @@
     "decorator:east-inlet-open": "followed"
    },
    "summary": "All five changes the editors asked for are in the map: the cave ledge, the two pale ways through the neighbour's caves, the red arrows taken out, the name Ilrusi Atoll and the open east inlet. The ways, water and names are right. Three solid rocks are still drawn as floor, two of them so that the map shows ground or a way that is not there: the isle's southern tip in E-8 and the neck in E-10."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T07:33Z",
+   "reviewed": {
+    "decor.svg": "78d39c08215511d565272217a7e184d6ec978436",
+    "drawing.svg": "b64fdd8c2ff6e93236f592a1a603b8207c478c85",
+    "labels.json": "74118a5311a94feaa8b54876cc65ea3182b016b7",
+    "map.svg": "f0f22a9e612524f01db4f70596acf95f06cc0ea2"
+   },
+   "coverage": {
+    "E-7": "unchanged: wreck, plank ways and shores as before",
+    "F-7": "unchanged: landing with ledge-21 and shores as before",
+    "E-8": "the southern rock is paper now, wall-176 closes it from shore to shore and joins both; no water in it",
+    "F-8": "unchanged: isle and plank ways joined and open",
+    "H-6": "wall-32 goes round the foot of the arch and joins wall-41 again; the way west of it stays open",
+    "I-6": "unchanged: headland and pale point as before",
+    "H-7": "unchanged: the gap across the long rock stays open",
+    "I-7": "unchanged: pale lone isle, sea full",
+    "D-10": "unchanged: way to 54/11 open",
+    "E-10": "the rock is paper from shore to shore, closed by wall-177 and wall-178, both joined; the northern rock is reached by the plank way only",
+    "D-11": "unchanged: pale corner and coast joined",
+    "E-11": "unchanged: ledge-175 as the remark has it, cave open to the east",
+    "F-6": "unchanged: shore, solid rocks and plank way joined",
+    "G-6": "wall-32 is the same line, only its wobble differs; ways and plank way open",
+    "G-7": "unchanged: plank ways open at both ends",
+    "F-4": "unchanged: Whitegate label clear of all lines",
+    "G-4": "unchanged: portal chamber and both names clear",
+    "F-5": "unchanged: shore and pillar cave closed",
+    "G-5": "wall-32 runs as before, only its wobble differs; tunnel and tent chamber clean, door _jib open in its tunnel",
+    "H-4": "unchanged: Ilrusi Atoll over the closed end of its tunnel",
+    "I-4": "unchanged: north hall closed, the pillars' feet stay a question to the editor",
+    "H-5": "wall-32 runs as before, only its wobble differs; the cave's tunnel is open",
+    "I-5": "unchanged: way round the pillar open on both sides",
+    "F-9": "unchanged: landing by the second wreck and both shores as before",
+    "F-10": "unchanged: pale way and door frame as the remark has them; plank way to the northern rock joined and open",
+    "F-11": "unchanged: pale cave open to the south at y 1400",
+    "D-12": "inlet open to the south as before; the small sea corners of F012 still stick out at (431,1474) and (602,1470)"
+   },
+   "summary": "The three rocks that were drawn as floor are put right: the isle's southern tip, the foot of the arch and the neck at E-10 are closed and paper, and every way beside them stays open. The editors' five changes are still in the map. Only one blemish for compose is left, small corners of the sea outside the coast."
   }
  ],
  "findings": [
@@ -691,7 +732,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "the rock at the isle's southern tip is drawn as floor",
@@ -715,6 +756,13 @@
       "floor-5",
       "wall-66"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the tail is paper inside its outline, and wall-176 closes it from the west shore to the east shore; floor-5 ends there and wall-66 is gone"
     }
    ]
   },
@@ -733,7 +781,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "the wall runs behind the foot of the rock arch",
@@ -756,6 +804,13 @@
       "wall-32",
       "floor-15"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-32 and the floor's edge go round the foot of the arch, and the way west of it stays open"
     }
    ]
   },
@@ -777,7 +832,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "two ways past the rock wall-65 that are none",
@@ -802,6 +857,13 @@
       "floor-9",
       "wall-65"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the rock is paper from shore to shore between wall-177 and wall-178, no strip of floor is left beside it, and the plank way to the northern rock is open"
     }
    ]
   },
@@ -833,6 +895,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose has not changed it: the water still shows 2 to 4 px outside the rounded coast at the sharp corners"
     }
    ]
   }
