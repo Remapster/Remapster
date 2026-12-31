@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "58febc5aea12ab3609de4e5628e7d340156a60d2",
+    "edges.geojson": "0333a1fb2e34dcfdea49238e6a70086f8ba70df9",
+    "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+    "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+    "trim.json": "e1dcd3708e72e37340fcb51b149d8d1222f1e03e",
+    "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -283,7 +301,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-arm-closed",
    "applies_to": {
     "box": [
      712,
@@ -292,6 +309,7 @@
      1408
     ]
    },
+   "id": "west-arm-closed",
    "text": "Remark west-cave-closed: the west arm of the field ends at a wall (wall-69) at the foot of the rock. The dashed cave behind it is taken out on purpose, though walkable.geojson has floor there. The covered way farther south stays.",
    "for": [
     "decorator",
@@ -302,8 +320,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "snow-bank",
-   "meant": true,
    "applies_to": {
     "box": [
      1188,
@@ -312,6 +328,8 @@
      836
     ]
    },
+   "id": "snow-bank",
+   "meant": true,
    "text": "Remark snow-bank-closed: the way over the snow bank is closed by a wall at both feet (wall-70, wall-71). The piece between them is drawn as a part nobody can reach, with paler sides (wall-te7b6f.2, wall-tc954e.2). No one-way arrow at either wall.",
    "for": [
     "decorator",
@@ -322,8 +340,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "field-behind-ice",
-   "meant": true,
    "applies_to": {
     "box": [
      1234,
@@ -332,6 +348,8 @@
      918
     ]
    },
+   "id": "field-behind-ice",
+   "meant": true,
    "text": "The field behind the ice is closed all round in the drawing on purpose (remark snow-bank-closed). The only way in is over the ice line from the south, and there is no way out on foot. People do get in, so its walls have full strength.",
    "for": [
     "decorator",
@@ -342,7 +360,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "way-past-z7f2",
    "applies_to": {
     "box": [
      730,
@@ -351,6 +368,7 @@
      1458
     ]
    },
+   "id": "way-past-z7f2",
    "text": "The way past the passage z7f2 runs on to x 733 (F002). The data has cave rock only to about x 755; the rest is the short piece that E-02 asks for.",
    "for": [
     "decorator",
@@ -359,6 +377,85 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-30"
+  },
+  {
+   "id": "cave-drop-ledges",
+   "applies_to": {
+    "box": [
+     804,
+     908,
+     1178,
+     1356
+    ]
+   },
+   "text": "F004, W-05: a ledge line runs across each of the eleven cave mouths that end in a drop (wall-72 to wall-82), under the red arrow. The arrows of remark cave-drops-one-way stay. All other cave mouths are level and stay open. svgq reach does not count one-way drops, so it calls exit z7f2 and two fields cut off. With the drops in their direction, each of these parts can be entered and left: see the three entries drop-only-*.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "drop-only-north",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     968,
+     684,
+     1198,
+     967
+    ]
+   },
+   "text": "Closed by ledges on purpose (F004). People drop in from the cave at H-7 (wall-74) and drop out at I-8 (wall-76). Its walls have full strength.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "drop-only-west",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     792,
+     990,
+     875,
+     1133
+    ]
+   },
+   "text": "Closed by ledges on purpose (F004). People drop in from the cave at F-8 (wall-72) and drop out at G-9 (wall-73). Its walls have full strength.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "drop-only-southwest",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     728,
+     1218,
+     875,
+     1460
+    ]
+   },
+   "text": "Exit z7f2 and the fields by it are closed by ledges on purpose (F004). People drop in from the cave at G-10 (wall-79) and drop out at G-10 farther south (wall-80). The exit is in use.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -391,6 +488,22 @@
    },
    "outputs": {
     "drawing.svg": "d81cec0beac98a93308c52f603410bbe4adaccd5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "58febc5aea12ab3609de4e5628e7d340156a60d2",
+    "edges.geojson": "0333a1fb2e34dcfdea49238e6a70086f8ba70df9",
+    "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+    "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+    "trim.json": "e1dcd3708e72e37340fcb51b149d8d1222f1e03e",
+    "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+   },
+   "outputs": {
+    "drawing.svg": "a861c0d61a11568f89bf310fa67e0e958fe6a0cc"
    }
   }
  ]
