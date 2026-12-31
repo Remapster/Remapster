@@ -14,3 +14,7 @@ There are no remarks and no findings. The run is for the new rule W-08: free roc
 
 - F-08 says that lines across the climb mean stairs. I went by the heights instead. If the editors want these climbs marked, they are listed in `handoff.json`.
 - The data says there is no way back up at the two small drops. The height map shows a slope, and I went by that.
+
+## Round r1
+
+The cartographer added a twelfth free rock, wall-12 in the low cave at (1394, 995). In the preview it is closed, with bare paper inside. Nothing of the decor or the label is near it, so both stay as they were. The handoff now counts twelve rocks.
