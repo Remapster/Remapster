@@ -273,6 +273,47 @@
     "cartographer:hollows-with-water": "followed"
    },
    "summary": "Both changes of the ticket are in the map as asked: the central hollow is a green pond with its line as the edge, and each tunnel has its short ledge with the way beside it open. All ways, exits and labels are clear. One thing sends it back: the four sunken channels that the floor data has as water, the one under the stone bridge above all, are still plain floor."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T21:56Z",
+   "reviewed": {
+    "decor.svg": "2ef330c74cf891079983a6766fb9a37154ad61d1",
+    "drawing.svg": "669d6188667a1c9b67688e3c68d893176fa8fb37",
+    "labels.json": "a084bc7d48ac9f3fd96074d86dda40f1835cb1c6",
+    "map.svg": "17b0c15a3d0832eaf49b8ee3a2d495b4fe7d2749"
+   },
+   "coverage": {
+    "G-3": "unchanged, way to West Sarutabaruta open and fading",
+    "F-4": "channel is water now, up to the cave wall, light shores where the texture has the banks",
+    "G-4": "unchanged, ways open",
+    "F-5": "channel green to the south wall, shores end in the wall, way west open beside it",
+    "G-5": "unchanged, clean",
+    "H-5": "unchanged, clean",
+    "I-5": "unchanged, clean",
+    "H-6": "channel green from the north wall on, light shores, strip behind it stays floor",
+    "I-6": "unchanged, way into the camp open",
+    "F-6": "channel green between light shores that follow the texture's banks, strip west of it stays floor",
+    "G-6": "unchanged, clean",
+    "F-7": "channel widens to the cave wall as in the texture, no gap",
+    "G-7": "unchanged, way south open",
+    "F-8": "unchanged, passage open and fading",
+    "G-8": "unchanged, hole and ways as before",
+    "H-7": "channel green to the south wall, shores end in it; hole as before",
+    "I-7": "unchanged, ledge-5 with its open ends",
+    "H-8": "unchanged, ledge-6 with its open ends",
+    "I-8": "unchanged, clean",
+    "G-9": "unchanged, ledge-1 and its arrow as before",
+    "H-9": "unchanged, clean",
+    "G-10": "channel under the bridge is water with light shores, bridge floor on top, central pond as before",
+    "H-10": "unchanged, ledge-1 and its arrow as before",
+    "F-10": "unchanged, bridge ramp and way west open",
+    "F-11": "unchanged, clean",
+    "G-11": "unchanged, both tower huts as before",
+    "H-11": "unchanged, way between the camps open"
+   },
+   "summary": "The map is ready. The four sunken channels are water now, with light shores, and the bridge lies on top; both changes of the ticket are still in place. Nothing new came up and no finding is open."
   }
  ],
  "findings": [
@@ -549,7 +590,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The sunken channels with water are drawn as plain floor",
@@ -586,6 +627,13 @@
       "wall-ta3b55",
       "wall-t3f29b"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four channels have the pond colour from cave wall to cave wall, with no floor or bare gap left, at (849,1280), (820,575), (820,830) and (1012,830). Their banks follow the texture, the shores are light so that no way looks shut, and the bridge floor lies on top. The two strips of floor behind the water are islands only for the reach check; reachable.geojson has them as reached."
     }
    ]
   }
