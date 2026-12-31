@@ -66,6 +66,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "b990beafdf8e83dbfc1106f1135234e5eb32a828",
+    "drawing.svg": "0394a148600e0c50c213a344a9d94951c819f573",
+    "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+    "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+    "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+    "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+    "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -143,24 +162,6 @@
   },
   {
    "applies_to": {
-    "box": [
-     1324,
-     772,
-     1488,
-     1384
-    ]
-   },
-   "id": "shells-thin",
-   "text": "The five shells have the 2 px decoration line, not the 3 px landmark line: they are 6 to 15 px wide and read as walls with the thick one. shell-3 and shell-4 stand over the foot of the cliff in the texture, so they lie on its wall here too.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "applies_to": {
     "feature": "road.main"
    },
    "id": "road-width",
@@ -191,7 +192,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "fountain-names",
    "applies_to": {
     "box": [
      210,
@@ -200,6 +200,7 @@
      1400
     ]
    },
+   "id": "fountain-names",
    "text": "Fountain of Promises and Fountain of Partings stand at the places of water-names.json, with its type water_name. Partings is 19 px lower, as the grid line at y 1216 would run through it. Both keep the leader of the game map, though names of ponds usually have none: they stand about 200 px from their pond. The leaders end in the pond, so svgq.py leaders reports no floor there.",
    "for": [
     "reviewer"
@@ -207,6 +208,86 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "banner-on-sea",
+   "applies_to": {
+    "feature": "banner"
+   },
+   "text": "The banner of Jeuno (N-16) stands on the open sea east of the coast, at 80 % of its size: the place nearest to the exit to Lower Jeuno that svgq.py banner gives. No place at full size was offered. The exit label Lower Jeuno stays, as it names the zone; the tool names no label to take out.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crystal-chains-laid",
+   "applies_to": {
+    "box": [
+     1324,
+     772,
+     1488,
+     1384
+    ]
+   },
+   "text": "Five crystal chains in place of the five shells, through the points of remark crystal-ridges-as-chains. The south end of crystal-chain-2, the north end of crystal-chain-3 and part of crystal-chain-4 lie over the rock wall, as the remark's points do.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partings-arrow",
+   "applies_to": {
+    "feature": "drop-partings"
+   },
+   "text": "One small red arrow across ledge-tf6445 at (579, 1297), pointing north, as remark partings-drop-arrow asks. The cartographer's handoff suggests about (593, 1316); the remark's place was kept.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "maw-name",
+   "applies_to": {
+    "box": [
+     900,
+     670,
+     1140,
+     785
+    ]
+   },
+   "text": "New: the name Rolanberry Fields [S] for the Cavernous Maw (N-02). The brief has the Maw at (960, 772), set by hand and not exact, which is on the rock wall here. The dot stands on the floor about 20 px east of it, clear of both walls. The name stands outside the wall, as trees and road fill the floor there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "brutus-beside-chain",
+   "applies_to": {
+    "box": [
+     1270,
+     1270,
+     1370,
+     1340
+    ]
+   },
+   "text": "svgq.py labels reports Brutus's Field on wall-16 and crystal-chain-5. Only the empty lower right corner of its box lies there; the letters are clear of the chain in the preview.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -294,6 +375,24 @@
    "outputs": {
     "decor.svg": "cb802077162adcd89dd3abcbd82fe3bdc6e45a28",
     "labels.json": "55cbdadda902c96e75ea0ccc9fe3cd50cb725427"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "b990beafdf8e83dbfc1106f1135234e5eb32a828",
+    "drawing.svg": "0394a148600e0c50c213a344a9d94951c819f573",
+    "edges.geojson": "d80d4c02f400e8367d83a38757b4df45907c5b84",
+    "features.geojson": "f2931c7e95b591a9fd2387e8a55584b2d30d7bed",
+    "frame.json": "a321d404d8a8307329b1f7b4622e1d52fcf72174",
+    "trim.json": "b37cd94ebaa8a46ab4aca11085e1150c0b1c9557",
+    "walkable.geojson": "37536fe82963db5bef7fa53860e09ab81f71d206"
+   },
+   "outputs": {
+    "decor.svg": "0f0b386a7861b4aced760f87747cb43d9501d7c0",
+    "labels.json": "8b3dcf91ee2a9c6e38123507b988aec34ecfe7ab"
    }
   }
  ]
