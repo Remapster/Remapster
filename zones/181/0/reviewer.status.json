@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "5b9390a95ae5e08f413140891838b7a473862d13",
+      "drawing.svg": "767fa9bdd4af79844271c9037e1f49a9eb6bb8f4",
+      "labels.json": "a5d2cab46c459e85e7bc555e0025357bac9c1e27",
+      "map.svg": "868dfb0434d1c432b08b85cd8f3dc10eb4a26cdf"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "L-7/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Dark wall ends poke past the last gate"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "7cd28c934d73e95cf8e01fdc70215912ccf1eff0",
+      "frame.json": "1151b6181fcacf891b6dfbe677c172898a73f903",
+      "walkable.geojson": "9f336314900c7c93f76ac8f6e925497e5bd9bb80"
+     },
+     "cartographer": {
+      "edges.geojson": "da5a8e6924be982862b5e4a7cec143dcb985ce20",
+      "features.geojson": "7cd28c934d73e95cf8e01fdc70215912ccf1eff0",
+      "frame.json": "1151b6181fcacf891b6dfbe677c172898a73f903",
+      "trim.json": "a939e797c3d49ad8cf3b32a7ef0b05f22b2716a5",
+      "walkable.geojson": "9f336314900c7c93f76ac8f6e925497e5bd9bb80"
+     },
+     "decorator": {
+      "drawing.svg": "767fa9bdd4af79844271c9037e1f49a9eb6bb8f4",
+      "edges.geojson": "da5a8e6924be982862b5e4a7cec143dcb985ce20",
+      "features.geojson": "7cd28c934d73e95cf8e01fdc70215912ccf1eff0",
+      "frame.json": "1151b6181fcacf891b6dfbe677c172898a73f903",
+      "trim.json": "a939e797c3d49ad8cf3b32a7ef0b05f22b2716a5",
+      "walkable.geojson": "9f336314900c7c93f76ac8f6e925497e5bd9bb80"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

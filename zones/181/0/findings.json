@@ -1,0 +1,63 @@
+{
+ "format": "remapster-findings/2",
+ "map": "181/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T22:21Z",
+   "reviewed": {
+    "decor.svg": "5b9390a95ae5e08f413140891838b7a473862d13",
+    "drawing.svg": "767fa9bdd4af79844271c9037e1f49a9eb6bb8f4",
+    "labels.json": "a5d2cab46c459e85e7bc555e0025357bac9c1e27",
+    "map.svg": "868dfb0434d1c432b08b85cd8f3dc10eb4a26cdf"
+   },
+   "coverage": {
+    "E-7": "The short way past z510 fades out without a seam, open end, arrow starts just past it; the side nooks of the tunnel are about 1.5 yalms at most and are rightly left out (W-07).",
+    "F-7": "Exit z510 open, both tunnel walls straight and joined to the first chamber; follows the height map.",
+    "G-7": "First chamber: walls follow the slant of the height map and close at the gate posts; the slab behind them is rightly left out. Both low steps lie where the height map has them, faint (F-08). Door _510 at x 940 is open.",
+    "H-7": "Plain corridor, both walls straight and unbroken, door _511 at x 1060 open; its posts stand out under 1 yalm and are rightly left out (W-07).",
+    "I-7": "Door _512 at x 1183 open, the corridor walls meet the end wall of the second chamber; the slab squares beside the gate are behind solid wall and rightly left out.",
+    "J-7": "Side walls stand at the foot of the sloping wall, where the height map has it; both pairs of pillars are at their place and joined to the walls. The strips behind are wall, no floor. The middle of the floor is only about 0.2 yalm lower and needs no line.",
+    "K-7": "East end of the second chamber joins the corridor on both sides; door _513 at x 1384 is open, with no line across.",
+    "L-7": "The last gate at x 1508 is a wall line from side to side, as the data has no door or exit there (E-01); the corridor behind it has paler lines (F-03), with the second gate at x 1585 paler too.",
+    "M-7": "The unreached corridor ends in a plain closed wall where the data's floor ends (x 1619), with paler lines and no gap at the corners (F-03, E-01)."
+   },
+   "summary": "A short, straight map that reads at once: exit in the west, two steps, first chamber, four open gates, pillared chamber, and a shut last gate with a paler corridor behind it. Walls, floor, steps and the exit's name agree with the height and texture maps. Only one blemish was found, at the last gate."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "L-7/b2",
+   "box": [
+    1504,
+    864,
+    1516,
+    914
+   ],
+   "ids": [
+    "wall-4",
+    "wall-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Dark wall ends poke past the last gate",
+   "text": "wall-4 and wall-5 end on the gate line wall-t0ceb8 at x 1508, but in map.svg their dark ends run on to about x 1511, nearly 2 px past the gate's east edge, along the paler wall-6. At zoom 1 this shows as two small dark nubs at the gate's corners. Right: the full-strength lines stop at the east edge of the gate line (about x 1509.5) and the paler lines start there (W-04). In drawing.svg the lines end at the right point, so the cartographer has nothing to change.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
