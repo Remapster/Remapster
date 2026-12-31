@@ -1,18 +1,17 @@
 # Decorator, map 42/3 (Dynamis - Tavnazia), r0
 
-There were no remarks and no findings.
+This run is for a regeneration ticket. There were no remarks and no findings for me.
 
-This map is an alternate of 26/3. I changed nothing in `decor.svg` or `labels.json`: the three rocks of the original match the game map, and the game map prints no names here.
+I changed nothing in `decor.svg` or `labels.json`. The three rocks match the game map, which prints no place names here. I rewrote the handoff and this report, as the old ones described the older floorplan.
 
-What I decided at the places in the brief's table:
+The places in the brief's table:
 
-- **Row 1, banner (H-8):** not drawn. In 3D it is a banner on ropes hanging above the hall. It touches no floor, and the game map does not show it.
-- **Row 2, south tunnel (H-9):** the exit is gone, so no label or arrow. The floorplan closes the tunnel at y 1280.
-- **Row 3, north tunnel (I-7):** the exit is gone, so no label or arrow. The floorplan closes the tunnel at its north end.
+- **Row 1, south tunnel (H-9):** the exit is gone, so no label or arrow. The tunnel ends at y 1280.
+- **Row 2, north tunnel (I-7):** the exit is gone, so no label or arrow. The floorplan now ends at the gate at y 877. The 3D view shows a wooden gate shut across the whole tunnel. None of my work lies north of it.
 
-Checks: I made the preview and compared all of it with the game map. `decor-check` is clean. `svgq reach` reports four passages without drawn floor.
+Checks: I made the preview and compared all of it with the game map and the texture. `decor-check`, `labels` and `leaders` report nothing. `reach` lists only four passages that the approved original has too.
 
 Unsure of:
 
-- Those four passages are on the rim, at about 22 yalm, above the hall and ramp. I take them for no mistake; the reviewer decides. See `rim-passages` in the handoff.
-- The wall across the north tunnel rests on the rule that a way whose exit is gone is closed (E-01). Neither the 3D view nor the game map shows a clear wall there.
+- In the south tunnel at y 1099 the data has an unseen wall that stops people only on the way south. Nothing is visible there in 3D. I drew no one-way sign; an editor would have to say whether people are really stopped there.
+- The four passages without drawn floor are on the rim, about 22 yalm high. I take them for no mistake.
