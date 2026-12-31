@@ -1,0 +1,32 @@
+trim: out/trim.json
+Floor no picture shows: 1 places of 20 m.u.² or more, 38.6 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+1 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1152,889 px (box [1140, 877, 1164, 905]): 38.6 m.u.², height -48 to -47.9, under it nothing; the data says players reach it; marked as not floor
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+halls | 2151.7 | 19.9 | 0.9905 | 0.0094 | 0.0000 | 0.0000 | 21.6
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 2131.8 m.u.² (bare 19.9 left out), visible in a layer 0.9905, in no trim's target 0.0000; by bake {'main': 0.9905}; unreached floor visible in a trim 0.3701
+
+halls: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:102 cw_tua_ed1 6.8 [240.3, 284.9, 269.1, 290.9] floor [-56.6, -53.7] surface [-54.4, -51.1]
+  0:3009 syo_room01c 2.4 [175.9, 247.1, 181.9, 255.9] floor [-47.6, -42.1] surface [-44.0, -39.6]
+  0:359 syo_room01 2.2 [175.9, 256.1, 181.9, 264.9] floor [-47.6, -47.6] surface [-44.0, -39.7]
+  0:3011 syo_souti00b 1.6 [185.9, 256.3, 188.3, 258.7] floor [-48.8, -48.8] surface [-46.6, -45.8]
+  0:3012 syo_souti00d 1.6 [185.7, 253.3, 188.3, 255.7] floor [-48.8, -48.8] surface [-46.5, -45.8]
+  0:3010 syo_room01d 1.3 [189.3, 247.1, 191.3, 248.5] floor [-47.6, -47.6] surface [-43.9, -39.7]
+  0:127 rift_waku 0.8 [257.5, 252.7, 259.3, 259.7] floor [-48.0, -48.0] surface [-40.0, -40.0]
+  0:3008 syo_room01b 0.5 [189.3, 263.7, 191.3, 264.9] floor [-47.6, -47.6] surface [-43.9, -39.9]
+  0:94 cw_tua_br1_00 0.4 [276.9, 251.3, 285.1, 258.9] floor [-48.0, -44.9] surface [-43.5, -42.3]
+  0:101 cw_tua_sco1 0.4 [275.5, 284.9, 285.3, 290.9] floor [-55.0, -52.0] surface [-51.6, -48.4]
+  0:102 cw_tua_ed1 0.4 [257.9, 285.1, 260.9, 285.7] floor [-55.3, -54.1] surface [-52.4, -51.1]
+  0:363 cw_tua_br1_01 0.4 [285.1, 242.9, 285.1, 268.9] floor [-48.0, -48.0] surface [-43.5, -43.5]
+  0:359 syo_room01 0.2 [175.9, 256.5, 176.9, 257.3] floor [-47.6, -47.6] surface [-44.3, -44.1]
+  0:2696 syo_panel_main 0.2 [186.7, 258.1, 187.1, 258.5] floor [-48.8, -48.8] surface [-46.3, -45.7]
+  0:2697 syo_panel_main 0.2 [188.1, 255.9, 188.3, 256.1] floor [-48.8, -48.8] surface [-46.1, -45.7]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  halls.ops[1] | box [284.9, 219.3, 291.1, 226.5] h [-48.1, -47.85] | 39.6 | the room floor inside the solid stone block of the stair platform: walled in on all sides, nobody can stand there; the platform top at -45.5 and its stairs are the floor
+  halls.ops[3] | box [251.5, 251.5, 260.5, 260.5] h [-46.5, -39.5] | 18.8 | the top of the stone ring that stands on four columns round the lift: a roof ornament nobody gets onto; the lift floor is under it
+passed (each layer and all floor at least 0.98): True
+cover run 3 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 3` brings it back); this text is in scratch/cover-history/003/cover.txt: read or grep it there rather than run cover again
