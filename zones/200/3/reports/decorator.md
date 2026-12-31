@@ -1,4 +1,4 @@
-# Decorator, map 200/3, round r0
+# Decorator, map 200/3, round r1
 
 One remark was open, no findings. This run adds the arrow; the rest is as in the last run.
 
@@ -19,3 +19,6 @@ One remark was open, no findings. This run adds the arrow; the rest is as in the
 - The furnace is not on the game map. It is there because people walk round it; it can go if the game map alone counts.
 - The cartographer noted the west flight up to x 896. The pictures show level paving from about x 882, so the lines stop at 880.
 - The east passage to 200/14 is drawn open by the cartographer, though a wall stands there in the zone's geometry. Nothing of mine depends on it.
+
+## Round r1
+The cartographer added the rock column at (947, 990) in the cave. It touches nothing of mine, and I changed no decor or labels.
