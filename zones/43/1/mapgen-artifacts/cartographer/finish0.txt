@@ -1,0 +1,106 @@
+finish: NOT OK, 3 of 4 checks to look at
+  lint: NOT OK, 1 gap, 1 loose end
+  reach: NOT OK, 1 problem: island 73244.7 yalm² at F-8/b2 (on the brief's floor behind a door (1866.9 yalm² at 726 1233 814 1322)); 7 more a handoff says is meant
+  doors: OK: all 2 doors open
+  drops: NOT OK, 64 beside walked floor with no drawn line, the tallest 8.9 yalm (17 more with a line just off, 0 elsewhere)
+
+== lint ==
+gap: wall-te65b9.4 ends 3.2 px from wall-te65b9.1: they nearly meet (join them, or open it to a door's width)  at 1135,629
+loose end: ledge-tb89e5.1: a free end at 1149,784, no other wall within 13 px and no exit, door or walkway join near it  at 1149,784
+out/drawing.svg: 1 gap, 1 loose end
+
+== reach ==
+reach: NOT OK, 1 problem: island 73244.7 yalm² at F-8/b2 (on the brief's floor behind a door (1866.9 yalm² at 726 1233 814 1322)); 7 more a handoff says is meant
+  meant: island 943.4 yalm² at I-5/b2 (meant: north-tunnel-drawn)
+  meant: island 611.5 yalm² at J-11/b4 (meant: palisade-east)
+  meant: island 608.0 yalm² at H-11/d4 (meant: palisade-west)
+  meant: island 573.9 yalm² at F-8/c1 (meant: river-bank-terrace)
+  meant: island 244.3 yalm² at E-8/b2 (meant: river-banks)
+  meant: island 146.3 yalm² at F-8/a1 (meant: river-banks)
+  meant: island 38.7 yalm² at F-8/b2 (meant: river-banks)
+out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  island 73244.7 yalm² at F-8/b2, box 724 641 1320.5 1452.5, cells F-5 G-5 H-5 I-5 J-5 F-6 G-6 H-6 I-6 J-6 F-7 G-7 H-7 I-7 J-7 F-8 G-8 H-8 I-8 J-8 F-9 G-9 H-9 I-9 J-9 F-10 G-10 H-10 I-10 J-10 F-11 G-11 H-11 I-11 J-11; walls round it: floor-200, floor-201, floor-202, floor-203, ledge-13, ledge-t4f154.2, ledge-tb89e5.1, ledge-tfa91e.1, wall-10, wall-17, wall-18, wall-19 and 82 more; on the brief's floor behind a door (1866.9 yalm² at 726 1233 814 1322)
+  island 943.4 yalm² at I-5/b2, box 1094 585 1145.5 665.5, cells I-5; walls round it: wall-t5213e.1, wall-t5213e.2, wall-te65b9.1, wall-te65b9.2, wall-te65b9.4
+  island 611.5 yalm² at J-11/b4, box 1243 1383 1272.5 1536.5, cells J-11 J-12; walls round it: wall-6, wall-7, wall-tfcd61.2
+  island 608.0 yalm² at H-11/d4, box 961 1435 1111.5 1464.5, cells H-11 I-11; walls round it: wall-4, wall-5, wall-t9bb95.5, wall-tfcd61.1
+  island 573.9 yalm² at F-8/c1, box 748 966 840.5 988.5, cells F-8 G-8; walls round it: ledge-13, wall-10
+  island 244.3 yalm² at E-8/b2, box 556 996 730 1008, cells D-8 E-8 F-8; walls round it: wall-t674ad.1, wall-t90857.2, wall-t90857.3
+  island 146.3 yalm² at F-8/a1, box 555 980.5 730.5 993.5, cells D-8 E-8 F-8; walls round it: wall-t004e8.1, wall-t004e8.2, wall-t674ad.1, wall-t90857.2, wall-t96fa5.1
+  island 38.7 yalm² at F-8/b2, box 745 1000 757.5 1010.5, cells F-8; walls round it: wall-t1e0aa.2, wall-t68f59.1, wall-tee829.2
+  ink: judged by the width each line gets (no finished map here yet; ./mg compose <map> --preview makes one); 2 gaps no wider than a line closed too (--json lists them)
+  the ink also closes gaps under 4 px wide and floor of under 400 px², often a strip between two lines, now and then part of a way: G-9/d2 (939,1130)
+  not a split: wall-14, the edge of an upper floor drawn over lower floor
+  not a split: wall-15, the edge of an upper floor drawn over lower floor
+  not a split: wall-t4f154.5, the edge of an upper floor drawn over lower floor
+  not a split: wall-16, the edge of an upper floor drawn over lower floor
+  0 exits, 0 not reachable; 8 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 4 lines of another level split nothing
+
+== doors ==
+doors: OK: all 2 doors open
+door _170 at 823.2,1219.8 F-10/d1: open, opening 5.8 of 5.1 px; floor-200 (interiors, along), floor-201 (interiors, along)
+door _171 at 789.6,1233.6 F-10/c1: open, opening 13.6 of 10.4 px; wall-t90857.1 (walls, across)
+out/drawing.svg: 2 doors: 2 open
+
+== drops ==
+layers L0, L1, box 0 0 2048 2048: 81 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 81, 17 of them with a line just off, the tallest other 8.9 yalm
+beside walked floor, tallest first:
+    8.9 yalm down (10.0 to 1.1), 8.4 long  (744, 1011) -> (731, 1011)  L0
+    3.6 yalm down (33.6 to 30.1), 2.3 long  (1189, 714) -> (1186, 716)  L0
+    3.4 yalm down (3.4 to -0.0), 2.6 long  (1289, 836) -> (1286, 838)  L0
+    3.4 yalm down (3.4 to -0.0), 2.5 long  (1297, 1219) -> (1299, 1222)  L0
+    3.4 yalm down (3.4 to -0.0), 1.8 long  (1271, 1229) -> (1274, 1229)  L0
+    3.4 yalm down (13.4 to 10.0), 1.3 long  (828, 870) -> (830, 871)  L0
+    3.4 yalm down (3.4 to -0.0), 1.2 long  (1283, 1235) -> (1282, 1236)  L0
+    3.4 yalm down (3.4 to -0.0), 1.0 long  (1151, 960) -> (1151, 961)  L0
+    3.4 yalm down (35.4 to 32.0), 1.0 long  (1086, 977) -> (1087, 978)  L0
+    3.3 yalm down (13.4 to 10.0), 2.0 long  (786, 873) -> (787, 876)  L0
+    3.2 yalm down (3.2 to -0.0), 2.3 long  (1295, 1229) -> (1293, 1232)  L0
+    3.1 yalm down (13.1 to 10.0), 5.6 long  (846, 1216) -> (854, 1216)  L0
+    3.0 yalm down (3.0 to -0.0), 1.9 long  (1272, 1230) -> (1273, 1232)  L0
+    2.7 yalm down (34.8 to 32.0), 4.5 long  (1092, 969) -> (1090, 975)  L0
+    2.7 yalm down (22.8 to 20.0), 1.6 long  (857, 696) -> (859, 698)  L0
+    2.7 yalm down (22.8 to 20.0), 1.0 long  (839, 677) -> (838, 678)  L0
+    2.6 yalm down (12.6 to 10.0), 4.1 long  (832, 873) -> (836, 877)  L0
+    2.6 yalm down (2.6 to -0.0), 1.6 long  (1160, 958) -> (1160, 960)  L0
+    2.6 yalm down (22.6 to 20.0), 1.2 long  (832, 676) -> (833, 676)  L0
+    2.6 yalm down (22.6 to 20.0), 1.0 long  (831, 679) -> (832, 679)  L0
+    2.6 yalm down (2.6 to -0.0), 1.0 long  (1158, 953) -> (1159, 954)  L0
+    2.5 yalm down (36.6 to 34.0), 3.5 long  (1020, 863) -> (1015, 864)  L1
+    2.5 yalm down (2.5 to -0.0), 2.0 long  (1269, 1216) -> (1266, 1217)  L0
+    2.4 yalm down (12.4 to 10.0), 4.8 long  (778, 886) -> (775, 892)  L0
+    2.4 yalm down (2.4 to -0.0), 4.1 long  (1293, 1223) -> (1292, 1229)  L0
+    2.4 yalm down (22.5 to 20.0), 3.6 long  (854, 697) -> (858, 701)  L0
+    2.4 yalm down (12.4 to 10.0), 3.1 long  (845, 1210) -> (845, 1214)  L0
+    2.4 yalm down (2.4 to -0.0), 2.5 long  (1273, 1210) -> (1273, 1213)  L0
+    2.4 yalm down (12.8 to 10.3), 1.7 long  (794, 870) -> (792, 871)  L0
+    2.4 yalm down (13.1 to 10.7), 1.6 long  (934, 892) -> (934, 894)  L0
+    2.3 yalm down (22.3 to 20.0), 2.8 long  (839, 681) -> (835, 682)  L0
+    2.3 yalm down (13.9 to 11.6), 2.8 long  (809, 1221) -> (809, 1225)  L0
+    2.3 yalm down (2.3 to -0.0), 2.5 long  (1276, 1229) -> (1280, 1229)  L0
+    2.3 yalm down (12.3 to 10.0), 2.3 long  (829, 877) -> (832, 878)  L0
+    2.3 yalm down (12.3 to 10.0), 2.2 long  (870, 1286) -> (870, 1289)  L0
+    2.3 yalm down (12.4 to 10.2), 1.6 long  (796, 874) -> (794, 876)  L0
+    2.3 yalm down (12.3 to 10.0), 1.6 long  (842, 1207) -> (844, 1208)  L0
+    2.1 yalm down (37.3 to 35.2), 2.6 long  (1065, 1015) -> (1068, 1016)  L0
+    2.1 yalm down (2.1 to -0.0), 1.2 long  (1150, 961) -> (1150, 962)  L0
+    1.9 yalm down (1.9 to -0.0), 3.1 long  (1149, 951) -> (1154, 951)  L0
+  and 24 more, 1.9 yalm down or less (--top 0: all)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   34.4 yalm down (34.7 to 0.2), 1.2 long  (1119, 1032) -> (1120, 1033)  L0  a drawn line 2.3 yalm off
+   32.3 yalm down (33.9 to 1.4), 5.5 long  (1053, 1001) -> (1045, 1005)  L0  a drawn line 2.6 yalm off
+   31.0 yalm down (32.3 to 1.3), 1.6 long  (1182, 795) -> (1184, 794)  L0  a drawn line 2.3 yalm off
+   31.0 yalm down (32.3 to 1.3), 1.2 long  (1182, 789) -> (1183, 788)  L0  a drawn line 2.3 yalm off
+   26.7 yalm down (34.8 to 8.1), 1.6 long  (960, 935) -> (958, 936)  L0  a drawn line 2.4 yalm off
+   25.2 yalm down (32.5 to 7.3), 1.2 long  (1068, 908) -> (1069, 909)  L0  a drawn line 2.3 yalm off
+   24.4 yalm down (32.2 to 7.8), 1.3 long  (1075, 942) -> (1077, 941)  L0  a drawn line 2.2 yalm off
+   23.6 yalm down (24.9 to 1.3), 2.8 long  (1130, 1056) -> (1130, 1060)  L0  a drawn line 2 yalm off
+   23.4 yalm down (33.9 to 10.5), 1.2 long  (1024, 864) -> (1023, 865)  L0  a drawn line 2.3 yalm off
+   23.1 yalm down (32.0 to 8.9), 3.0 long  (1048, 893) -> (1052, 896)  L0  a drawn line 2.5 yalm off
+   22.2 yalm down (30.1 to 7.9), 1.9 long  (1130, 868) -> (1128, 870)  L0  a drawn line 2.2 yalm off
+   12.9 yalm down (9.9 to -3.1), 3.4 long  (734, 989) -> (739, 989)  L0  a drawn line 2 yalm off
+    4.2 yalm down (14.2 to 10.0), 3.4 long  (789, 1232) -> (794, 1234)  L0  a drawn line 2.9 yalm off
+    4.2 yalm down (14.2 to 10.0), 3.3 long  (788, 1234) -> (793, 1236)  L0  a drawn line 2.9 yalm off
+    3.5 yalm down (35.5 to 32.0), 1.3 long  (1041, 894) -> (1041, 896)  L0  a drawn line 2.3 yalm off
+    3.2 yalm down (37.4 to 34.1), 1.0 long  (1010, 865) -> (1009, 866)  L1  a drawn line 2.7 yalm off
+    2.4 yalm down (3.0 to 0.3), 1.2 long  (1053, 1186) -> (1052, 1187)  L0  a drawn line 2.3 yalm off
+  189.5 yalm in all
