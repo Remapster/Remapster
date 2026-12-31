@@ -1,0 +1,103 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d194a207d6fd308b2b930a10ed15cb0d1232d7a6",
+    "edges.geojson": "bc585f0099b611f6fa2f2d9bd2c8f3e3ebbd6d89",
+    "features.geojson": "369797635d96df201442445f17a66afaeb63a7e8",
+    "frame.json": "a90ab0bd387f3e8b7ca1420a29971605a297e9a7",
+    "trim.json": "12f27eede7d6177be821a4a9b69df56a1bfa867d",
+    "walkable.geojson": "54483e7d1cf53924c46a49be32978313ddc230db"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bamboo-round-rim",
+   "text": "Meant: the band of bamboo outside the rim. This map has no game map, so T-06 cannot say which scenery to show; the 3D pictures show a dense bamboo grove right behind the rim on all sides, and it is why people stop there (L-03). The grove goes on much farther than the band; only its inner strip is drawn. If bare paper is wanted, remove wood-bamboo; nothing else depends on it.",
+   "applies_to": {
+    "feature": "wood-bamboo"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gap-at-stone-wall",
+   "text": "Meant: no bamboo behind the straight line on the west. The ruined stone wall stands there, and the cartographer left the rest of it out on purpose.",
+   "applies_to": {
+    "box": [
+     200,
+     563,
+     425,
+     843
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tree-in-notch",
+   "text": "The single tree at the notch of the rim in the northeast is the blossoming tree of the 3D pictures, its foot at about (1472, 594). There is no stencil of a blossoming tree, so it is the broadleaf one. The bamboo keeps a bay free round it.",
+   "applies_to": {
+    "feature": "tree-blossom"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "Meant: labels.json is empty. There is no exit, no game map and no place name in the data. The Eschan portal is a marker and is not drawn or named (N-02).",
+   "applies_to": {
+    "sub_area": "arena"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d194a207d6fd308b2b930a10ed15cb0d1232d7a6",
+    "edges.geojson": "bc585f0099b611f6fa2f2d9bd2c8f3e3ebbd6d89",
+    "features.geojson": "369797635d96df201442445f17a66afaeb63a7e8",
+    "frame.json": "a90ab0bd387f3e8b7ca1420a29971605a297e9a7",
+    "trim.json": "12f27eede7d6177be821a4a9b69df56a1bfa867d",
+    "walkable.geojson": "54483e7d1cf53924c46a49be32978313ddc230db"
+   },
+   "outputs": {
+    "decor.svg": "86c9cd525f2f0878faedb9c4c36743f160112237",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
