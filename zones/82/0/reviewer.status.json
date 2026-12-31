@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -292,6 +292,26 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #851",
+   "new_remarks": [
+    "cartographer:no-ledges-on-filled-road",
+    "cartographer:rock-spike-steps",
+    "cartographer:raised-grounds-bare",
+    "decorator:tree-off-the-gate"
+   ],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -344,6 +364,11 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #851; first the cartographer"
   }
  ]
 }
