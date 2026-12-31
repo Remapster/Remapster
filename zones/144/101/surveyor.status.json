@@ -1,0 +1,200 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1adec4ead0477ed46c1c909fc718d6ab4aa1e0e",
+    "walkable.geojson": "45bba4a9686480aa0b10de1a1b0959cb7cd1d022"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-natural-lines",
+   "text": "The wall lines hold only what the built-wall tracer found: the natural tracer gives no line on this map, with any setting tried. Missing and to be drawn from the texture and height maps: the cave wall of the west chamber, both sides of the tunnel, the edge of the round platform, and parts of the outer cave wall.",
+   "applies_to": {
+    "box": [
+     99,
+     140,
+     438,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-edge",
+   "text": "The round platform (about 288-388 by 206-308) has a raised rim of rock, up to about 3 yalm, round a floor near 0. Outside the rim the ground lies at about -1. The walkway to it from the west (about 246-288 by 246-268) has a low parapet with pillars on each side.",
+   "applies_to": {
+    "box": [
+     246,
+     204,
+     390,
+     310
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hollow-rocks",
+   "text": "The rings and four-pointed stars round the platform are stone spikes and pillars, up to 25 yalm high, cut open 3 yalm over the nearest floor. The ground seen inside a ring is the cave floor under the hollow rock, not floor: each is one solid rock with bare paper inside.",
+   "applies_to": {
+    "box": [
+     218,
+     164,
+     414,
+     342
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "statue",
+   "text": "The hollow U at the east end of the platform is the foot of the great statue (two mirrored halves, up to 25 yalm high) that faces the arena. The trim removes its body and arms, as they lie over ground. Solid, no way behind it.",
+   "applies_to": {
+    "box": [
+     384,
+     246,
+     408,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-ground",
+   "text": "The cave ground between the platform and the outer cave wall shows in the trim, but the data calls it out of reach. The two lines along the outer wall are banks of rising ground in front of it.",
+   "applies_to": {
+    "box": [
+     224,
+     141,
+     438,
+     363
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gap-north-of-tunnel-mouth",
+   "text": "Unsure: at about (225, 234), between the cave wall and the first rock north of the tunnel mouth, the ground runs on from the reached floor to the ground round the platform with no step, both near 1.0 to 1.2 yalm. The slot is about 1 map unit (0.4 yalm) wide between steeper faces. The data gives no way through, and I found no wall there. Whether the ground beyond has full or half-strength lines hangs on this. On the south side, at about (221, 275), a rock fills the gap.",
+   "applies_to": {
+    "box": [
+     221,
+     230,
+     229,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-chamber-fence",
+   "text": "The thin line inside the west chamber is a fence of posts and boards, in front of the cave wall and also along the first part of the tunnel. The reached floor ends at the fence; the strip behind it, about 2 to 3 yalm, is out of reach. The four grey blocks are low rocks, the dark disc a flat round stone in the floor.",
+   "applies_to": {
+    "box": [
+     99,
+     222,
+     184,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map to compare with. The trim removes the cave roof, the timber beams over the tunnel, the upper parts of the spikes and pillars with their side branches (the cover lists these at 9 to 12 and 16 to 18 yalm), and the statue's arms (19 to 22 yalm). None is floor anybody walks on. The large patch the cover lists under the platform, at -1.9 to -0.1 yalm, is the cave floor hidden beneath it.",
+   "applies_to": {
+    "box": [
+     99,
+     140,
+     438,
+     364
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-exit",
+   "text": "The data has no exit here, and the cave is closed all round: no opening in the outer wall.",
+   "applies_to": {
+    "box": [
+     99,
+     140,
+     438,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1adec4ead0477ed46c1c909fc718d6ab4aa1e0e",
+    "walkable.geojson": "45bba4a9686480aa0b10de1a1b0959cb7cd1d022"
+   },
+   "outputs": {
+    "trim.json": "236766343372dd4a1eb72bdd77ab3c3398b7486c"
+   }
+  }
+ ]
+}
