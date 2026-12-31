@@ -1,0 +1,324 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the arena as people see it: the lake, the island, the rocks and the cliffs round it. Its target is the floor inside the cliffs; the floor data under the cliffs and the large rocks is in lakebed",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      169,
+      152,
+      336,
+      164
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      139,
+      164,
+      359,
+      176
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      134,
+      176,
+      368,
+      188
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      138,
+      188,
+      373,
+      200
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      139,
+      200,
+      377,
+      212
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      139,
+      212,
+      377,
+      224
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      127,
+      224,
+      378,
+      236
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      121,
+      236,
+      380,
+      248
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      118,
+      248,
+      391,
+      260
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      120,
+      260,
+      396,
+      272
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      125,
+      272,
+      396,
+      284
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      137,
+      284,
+      392,
+      296
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      145,
+      296,
+      383,
+      308
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      142,
+      308,
+      365,
+      320
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      138,
+      320,
+      366,
+      332
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      143,
+      332,
+      364,
+      344
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      155,
+      344,
+      350,
+      356
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      176,
+      356,
+      298,
+      368
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      182,
+      368,
+      221,
+      380
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      265,
+      157,
+      329,
+      186
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      176,
+      157,
+      215,
+      191
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      139,
+      266,
+      170,
+      299
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      303,
+      182,
+      336,
+      211
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      210,
+      174,
+      234,
+      200
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      192,
+      198,
+      210,
+      214
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      342,
+      191,
+      361,
+      207
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      175,
+      248,
+      185
+     ]
+    }
+   ],
+   "ops": []
+  },
+  {
+   "name": "lakebed",
+   "why": "the flat floor data that runs on under the cliffs and the rocks, for the record: the rim to draw is in arena",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "ids": [
+      "0:9",
+      "0:10",
+      "0:11",
+      "0:12",
+      "0:13",
+      "0:14",
+      "0:15",
+      "0:16",
+      "0:17",
+      "0:18",
+      "0:19"
+     ],
+     "why": "the cliffs round the lake (eka1_sum03 to eka1_sum12): the floor data runs on under them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:95",
+      "0:96",
+      "0:97"
+     ],
+     "why": "the large rocks in the lake (eka1_ro03a to c): the floor data runs on under them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:98",
+      "0:204",
+      "0:205",
+      "0:206"
+     ],
+     "why": "the four pairs of small rocks (eka1_ro03d): floor nobody reaches lies under them"
+    }
+   ]
+  }
+ ]
+}
