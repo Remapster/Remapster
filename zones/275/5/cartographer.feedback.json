@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "wall-blocks-in-halls",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw the solid piers in the middle of the hall walls as part of the wall line: at each place one shallow point into the hall, about 32 px wide at the wall and 13 px deep, with the floor following it. The tips: north (860, 1047); south (860, 1122); west (823, 1084); east (898, 1084). Leave all doorways as wide and where they are.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the collision data has a solid pier at each of these places, still wall 3 yalms above the floor and reaching about 8 yalms into the hall, the same as in the halls of 275/8, 275/9, 275/11, 275/12 and 275/16, which are drawn with these points (W-07, Z-01).",
+   "applies_to": {
+    "box": [
+     202.0,
+     258.0,
+     228.0,
+     284.25
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "lift-shaft-pit",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "The corridor that ends at H-9 (1073,1180) leads nowhere: it ends at the edge of an open lift shaft that nobody can walk on. Draw the shaft as a pit, filled brown (W-12): one closed square in the layer walls, rm-s-wall_built with data-pit=\"1\", x 1073 to 1223, y 1105 to 1255 (H-9 to J-10), with no floor inside; compose lays on the brown. Its west edge runs across the end of the corridor as the line at the sill. Take out floor-20, the short piece of floor that runs on past the end and fades. The corridor and all other lines stay as they are. Draw no lift, no platform, no name and no arrow there. This takes the place of the handoff east-gate.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: tried in the game on 2026-12-30: the corridor ends at a low sill, with open space behind it up to a far wall; nobody gets on from there, and there is nothing to use. The game's data has no exit there. It is the great lift shaft in the middle of the building, and it is drawn here as on the maps of Outer Ra'Kaznar (274) and Ra'Kaznar Inner Court (276), where Akaden chose the brown fill (Z-01, W-12). All its sides that people reach on this floor lie on this one square of 150 px.",
+   "applies_to": {
+    "box": [
+     265.75,
+     273.75,
+     308.25,
+     316.25
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

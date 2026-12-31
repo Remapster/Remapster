@@ -1,0 +1,57 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "wall-blocks-in-halls",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw the solid piers in the middle of the hall walls as part of the wall line: at each place one shallow point into the hall, about 32 px wide at the wall and 13 px deep, with the floor following it. The tips: north (992, 1079); south (992, 1154); west (955, 1116); east (1030, 1116). Leave all doorways as wide and where they are.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the collision data has a solid pier at each of these places, still wall 3 yalms above the floor and reaching about 8 yalms into the hall, the same as in the halls of 275/8, 275/9, 275/11, 275/12 and 275/16, which are drawn with these points (W-07, Z-01).",
+   "applies_to": {
+    "box": [
+     235.25,
+     266.0,
+     261.0,
+     292.25
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "root-outline",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw the great root as a solid thing that people walk round (W-08): one closed natural outline (rm-s-wall), smooth and a little uneven, about 12 px across, with bare paper inside. In px, I-7, middle (1088, 898): (1088,892) (1092,893) (1094,897) (1093,902) (1089,904) (1084,903) (1082,899) (1083,894). Take the floor out inside the line. It is no hole and no pit, so it gets no data-hole and no data-pit. The floor round it stays whole on all sides, about 12 px wide to the nearest wall, so the chamber stays passable all round. Nothing else in the chamber changes. This takes the place of findings F003 and F004 and the handoff root, which left the root to the decorator.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: tried in the game on 2026-12-30 at all six roots of the zone: nobody can climb one, a click finds nothing, and walks from all sides stop about 4 yalms from the middle. Akaden said on the same day that the stencil stands only at the roots people climb. A free-standing rock from about 10 px across has a closed outline with bare paper inside (W-08). The game's data has the same root, in the same size and turn, in six chambers on 275/1, 275/2, 275/4, 275/6 and 275/8, so all six get this one outline (Z-01).",
+   "applies_to": {
+    "box": [
+     268.5,
+     221.0,
+     275.5,
+     228.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "lift-shaft-pit",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "The corridor that ends at G-10 (896,1330) leads nowhere: it ends at the edge of an open lift shaft that nobody can walk on. Draw the shaft as a pit, filled brown (W-12): one closed square in the layer walls, rm-s-wall_built with data-pit=\"1\", x 821 to 971, y 1330 to 1480 (F-10 to H-12), with no floor inside; compose lays on the brown. Its north edge runs across the end of the corridor as the line at the sill. Take out floor-23, the short piece of floor that runs on past the end and fades. The corridor and all other lines stay as they are. Draw no lift, no platform, no name and no arrow there. This takes the place of the handoff south-corridor-door and the surveyor's handoff south-corridor-end.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: tried in the game on 2026-12-30: the corridor ends at a low sill, with open space behind it up to a far wall; nobody gets on from there, and there is nothing to use. The game's data has no exit there. It is the great lift shaft in the middle of the building, and it is drawn here as on the maps of Outer Ra'Kaznar (274) and Ra'Kaznar Inner Court (276), where Akaden chose the brown fill (Z-01, W-12). All its sides that people reach on this floor lie on this one square of 150 px.",
+   "applies_to": {
+    "box": [
+     202.75,
+     330.0,
+     245.25,
+     372.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
