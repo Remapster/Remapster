@@ -1,0 +1,129 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (cave 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b52e06e06425d552d1ba9e46d8349cc140150bb5",
+    "frame.json": "70454ac4ed82070fbd9beaf745a008e0d9e4511a",
+    "walkable.geojson": "67848e0f7552b5aded8d9fe010b91f5e2cbfcb5c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "natural-lines-missing",
+   "text": "The wall lines are far from complete: 6 short lines, 786 px in all, every one from the city-wall-tracer. The ray-tracer (natural walls) gave no line, whatever the tracing settings, though the cave is natural rock all round. Draw the rim yourself, along the edge of the floor in the texture and height pictures and walkable.geojson; the missing lines do not mean the cave is open there.",
+   "applies_to": {
+    "box": [
+     40,
+     105,
+     410,
+     415
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-past-exit",
+   "text": "West of the zone line to Cape Teriggan (x = 101 map units) the tunnel climbs and goes on past the edge of the map. The trim shows its first part only and ends in a ragged edge near x = 60: that is where the cut meets the rising floor, no wall. Draw a short piece past the exit, open at its end.",
+   "applies_to": {
+    "box": [
+     0,
+     330,
+     101,
+     410
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-middle",
+   "text": "walkable.geojson has a small hole in the middle of the hall, at the passage to map 201/101 (326, 181, set by hand). The geometry there is plain floor at -1.25 yalm: no pit, no rock. Draw it as floor.",
+   "applies_to": {
+    "box": [
+     320,
+     172,
+     332,
+     190
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-in-bend",
+   "text": "The six-sided shape in the bend of the tunnel is a low rock mound, separate from the sand, its top at about 1.8 yalm and its foot at 0.3 to 1.5. The floor data counts its top as reached: a low mound people walk over, no free-standing rock (W-08).",
+   "applies_to": {
+    "box": [
+     180,
+     340,
+     202,
+     362
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "high-ledges",
+   "text": "A large rock stands against the south wall of the hall, its top at 6 to 6.4 yalm, out of reach. The cut takes its top off, so the pictures show only its foot, with a gap behind it. It is rock, no floor and no opening (F-05).",
+   "applies_to": {
+    "box": [
+     280,
+     225,
+     312,
+     246
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b52e06e06425d552d1ba9e46d8349cc140150bb5",
+    "frame.json": "70454ac4ed82070fbd9beaf745a008e0d9e4511a",
+    "walkable.geojson": "67848e0f7552b5aded8d9fe010b91f5e2cbfcb5c"
+   },
+   "outputs": {
+    "trim.json": "b1f2a8f3574b5113628bb51677e6907d5a7fc784"
+   }
+  }
+ ]
+}
