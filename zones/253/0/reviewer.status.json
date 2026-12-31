@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -230,7 +230,48 @@
    "new_remarks": [
     "cartographer:small-hollows-out"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "41b1b8207efa4b494e854a5e2d713b03c065bf86",
+      "drawing.svg": "ec8a0ed59399ffcd49a401f433ce70b855f160f0",
+      "labels.json": "3dbc3293e4bb356dd9dd3c61f884b172a73b3860",
+      "map.svg": "39f7bd127d12d4fe747ee71c2f16fcbfb606079b"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "F-9/d1",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "Hard tone seams on the flat top of Thousandfall Ridge"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "K-9/d2",
+       "severity": "low",
+       "category": "readability",
+       "title": "The tunnel's mouth in K-9 is nearly shut by its own lines"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "H-9/b3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The game map's small range in H-9 is not drawn"
+      }
+     ],
+     "remarks": {
+      "cartographer:small-hollows-out": "26bfc5e5a2e7"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -241,7 +282,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:small-hollows-out"
+    ],
+    "remarks": {
+     "cartographer:small-hollows-out": "26bfc5e5a2e7"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+      "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+      "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "580925e9fd4ae2f8fa41dc4cdce451c251f9b2a9",
+      "edges.geojson": "504ee41a5f39a8c7165e8453d03116fabe44696e",
+      "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+      "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+      "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
+      "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+     },
+     "decorator": {
+      "drawing.svg": "ec8a0ed59399ffcd49a401f433ce70b855f160f0",
+      "edges.geojson": "504ee41a5f39a8c7165e8453d03116fabe44696e",
+      "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+      "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+      "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
+      "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -289,6 +363,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1412; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
