@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2ff08d7ead9f3e5b5025e2d5c18dad976a6e2d5f",
+    "frame.json": "e988bbcdc1c676d446cca9cec58ca8e34bfa67cb",
+    "walkable.geojson": "3b8535aa275b199cf7f60ea8ee299746c103db80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "seam-square",
+   "text": "The wall lines have a closed square in the middle of the arena. It is only the seam of a separate floor piece: the floor is at -0.75 yalm on both sides. No wall and no ledge there: cut it. The dark round pattern inside it is painted on the floor.",
+   "applies_to": {
+    "box": [
+     230,
+     197,
+     283,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corner-rims",
+   "text": "The four corners between the platforms have no wall line. The floor (-0.75) ends there in a ragged, web-like edge, and a dark gap lies between it and the brick wall of the tower behind. Draw the rim there yourself, along the floor's edge in walkable.geojson and the picture. Trying reach_yalm 6 and waist_yalm 0.5 changed no line. The same holds at all four: boxes [180,150,232,192], [282,145,330,192], [180,255,232,300], [282,255,330,300].",
+   "applies_to": {
+    "box": [
+     180,
+     145,
+     332,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platforms",
+   "text": "Four platforms at 0 yalm stand round the middle floor at -0.75. Broad steps lead up on the side to the middle and round its corners; the other sides are a ledge of 0.75 yalm. The lines along the front of the steps are the foot of the steps, not a wall: leave the way open there.",
+   "applies_to": {
+    "box": [
+     166,
+     134,
+     346,
+     315
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "columns",
+   "text": "On each platform two columns with a square foot stand free, with a thin web or wing going outward from each. The trim cuts them at 3 yalm, so the picture shows stumps. The gaps in the walkable floor are these columns and wings. On the north platform a torn web also hangs between the two columns, at y 166; the data lets people through and it is no wall.",
+   "applies_to": {
+    "box": [
+     195,
+     160,
+     320,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bridge",
+   "text": "The way in is a bridge at 2 yalm with solid edges. A flight of steps at [250,288,262,300] leads from it down to the south platform. Door _0h1 crosses it at y 353. South of the door the bridge runs on to y 416 and simply ends; the data has no exit there. The data lets people walk it with the door open. Whether they can in the game is not known.",
+   "applies_to": {
+    "box": [
+     248,
+     288,
+     264,
+     417
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "outer-ring",
+   "text": "The ring of square piers and thin walls far outside the arena, and the arc south of it, is the outer shell of the tower. There is no reached floor there. The trim leaves its lower part standing as it hides nothing; it needs no drawing.",
+   "applies_to": {
+    "box": [
+     126,
+     92,
+     388,
+     380
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "There is no game map to compare with. The trim removes only what is more than 3 yalm over the floor: upper columns, arches, beams, the four long diagonal ribs and the arch over the bridge at the door. The unreached floor in the brief at 9 to 16 yalm is the tops of these. The unreached floor at -1.25 is a sheet under the arena, also below the bridge: nobody gets there, and it is no second level.",
+   "applies_to": {
+    "box": [
+     126,
+     92,
+     388,
+     417
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2ff08d7ead9f3e5b5025e2d5c18dad976a6e2d5f",
+    "frame.json": "e988bbcdc1c676d446cca9cec58ca8e34bfa67cb",
+    "walkable.geojson": "3b8535aa275b199cf7f60ea8ee299746c103db80"
+   },
+   "outputs": {
+    "trim.json": "8617f8cc0d34b007e286714d9b1bf9eacac98fdb"
+   }
+  }
+ ]
+}

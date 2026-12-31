@@ -1,0 +1,195 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "88b9cb8bb3b370b3344308bb4faa4982cf4e30f8",
+    "features.geojson": "2ff08d7ead9f3e5b5025e2d5c18dad976a6e2d5f",
+    "frame.json": "e988bbcdc1c676d446cca9cec58ca8e34bfa67cb",
+    "trim.json": "8617f8cc0d34b007e286714d9b1bf9eacac98fdb",
+    "walkable.geojson": "3b8535aa275b199cf7f60ea8ee299746c103db80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-rim",
+   "text": "The rim is closed all round and so is the south end of the bridge: the data has no exit on this map (T-06, E-01). The whole arena is one island for svgq.py reach, and that is meant.",
+   "applies_to": {
+    "box": [
+     640,
+     520,
+     1400,
+     1680
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-steps",
+   "text": "Broad steps lead from the middle floor (-0.75 yalm) up to each of the four platforms (0 yalm), on the front and round its two corners. The floor is left plain there. Boxes: north 934 691 1113 742, west 819 819 870 973, south 947 1050 1101 1101, east 1178 819 1229 973.",
+   "applies_to": {
+    "box": [
+     819,
+     691,
+     1229,
+     1101
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bridge-steps",
+   "text": "A flight of steps leads from the bridge (2 yalm) north down to the south platform (0 yalm), x 998 to 1050, y 1152 to 1203. The floor is left plain there.",
+   "applies_to": {
+    "box": [
+     998,
+     1152,
+     1050,
+     1203
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bridge-ledges",
+   "text": "The two lines running north from the rim are the sides of the bridge, a drop of up to 2 yalms to the platform. They end free at y 1178, where the drop falls under about 1 yalm beside the steps. The steps between them lead back up, so by E-09 no red arrow is needed.",
+   "applies_to": {
+    "box": [
+     990,
+     1170,
+     1058,
+     1254
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "columns",
+   "text": "Two columns with a square foot (about 16 px) stand on each platform, each with a thin wing about 3 yalms long going outward. They are left out of the walls as small free-standing things (W-08) and the floor runs on under them. They need landmarks to be seen. Feet at about (972,665), (1075,665), (794,845), (794,947), (1254,845), (1254,947), (972,1126), (1075,1126).",
+   "applies_to": {
+    "box": [
+     780,
+     640,
+     1280,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-sides",
+   "text": "The sides of the platforms beside the corners drop 0.75 yalm, up to 1.0 at the outer ends. They have no line: W-05 gives a platform up to about 1.5 yalms one only where the game map draws it, and this map has no game map. People cannot walk up there, only by the steps. If the editor wants the platforms to stand out, the traced lines are in walls.svg.",
+   "applies_to": {
+    "box": [
+     666,
+     538,
+     1382,
+     1254
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corner-rims",
+   "text": "The four uneven corner lines are drawn by hand along the visible ragged edge of the web floor, spikes left out. People are stopped by an unseen wall up to about 40 px further in; the strip between is floor nobody walks, drawn as floor as the brief asks. The four corners differ in the game too.",
+   "applies_to": {
+    "box": [
+     737,
+     602,
+     1318,
+     1190
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-0h1",
+   "text": "The data has a door, _0h1, across the bridge at (1024,1411), where it passes through the outer shell of the tower. The way is left open there. svgq.py doors reports the two sides of the bridge, which run along the way and do not shut it. The pictures show no door leaf. Not known: whether it opens in the game, and so whether players ever walk the bridge south of it. If they never do, the editor may want the bridge to end at the door.",
+   "applies_to": {
+    "box": [
+     982,
+     1400,
+     1066,
+     1664
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "88b9cb8bb3b370b3344308bb4faa4982cf4e30f8",
+    "features.geojson": "2ff08d7ead9f3e5b5025e2d5c18dad976a6e2d5f",
+    "frame.json": "e988bbcdc1c676d446cca9cec58ca8e34bfa67cb",
+    "trim.json": "8617f8cc0d34b007e286714d9b1bf9eacac98fdb",
+    "walkable.geojson": "3b8535aa275b199cf7f60ea8ee299746c103db80"
+   },
+   "outputs": {
+    "drawing.svg": "f08fd68044620467d226ad72b016255b6633a6d0"
+   }
+  }
+ ]
+}

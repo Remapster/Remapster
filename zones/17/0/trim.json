@@ -1,0 +1,34 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the one floor of the spire: the arena, its entrance at the south and the way north",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "beams, wall tops, pillars and hanging growth high over the arena floor"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "_et_wall_up00",
+      "_et_sied_up00",
+      "_et_pill_up00",
+      "_et_out_up00",
+      "_et_outd_up01",
+      "ent_dai00"
+     ],
+     "why": "the high walls and towers round the arena, its rim, and the platforms with the feet of their four pillars (tops at 6 yalm): they hide no floor people walk on"
+    }
+   ]
+  }
+ ]
+}
