@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "20/0",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -211,6 +211,34 @@
     "decorator:grid-signs-at-edges": "followed: all 37 pieces at the given places, six moved 1 to 3 px to meet the edge; none covers floor, a gate or the name"
    },
    "summary": "The map reads well: five islands with closed outlines, open gates, brown pits, and the Spire of Mea as a tower on plain floor at the end of its way. All eight new remarks are followed, and the four older findings are settled. What is left is the exit to the Hall of Transferrence, which has no name, and a row of six pillars missing in the ruin."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T08:32Z",
+   "reviewed": {
+    "decor.svg": "dc8a1552e8a2cb5b5b78e5d6f9c1b29df38b56ce",
+    "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+    "labels.json": "7497ca21704146fbae807b155705719cb562ce6f",
+    "map.svg": "7da83f757de4fadbde273de5140973ea8f97d1d1"
+   },
+   "coverage": {
+    "D-5": "unchanged and clean",
+    "E-5": "unchanged; the new name keeps well below the edge and grid-22",
+    "E-6": "the name Hall of Transferrence stands on bare paper, small and pale, clear of the bay below it",
+    "F-5": "unchanged and clean",
+    "G-5": "unchanged; platform at 832,704 on the arm below, floor open to it",
+    "F-6": "end of the name stands 4 px above the west island's bay and reads as the bay's name too, raised",
+    "G-6": "arm with the platform unchanged; its name stands just west of it",
+    "D-7": "unchanged and clean",
+    "E-7": "row of eight pillars beside wall-8 and two single ones drawn like the others, clear of the walls; the strip still reads as open floor",
+    "D-8": "unchanged and clean",
+    "E-8": "unchanged but for the foot of the last pillar at its top edge",
+    "F-7": "unchanged and clean",
+    "G-7": "unchanged and clean",
+    "F-8": "unchanged and clean"
+   },
+   "summary": "The map is right in all its ways, outlines and landmarks. The ruin has its missing pillars, and the exit to the Hall of Transferrence has its name. What is left is that this name stands between two islands and does not show which one it belongs to."
   }
  ],
  "findings": [
@@ -421,7 +449,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The exit to the Hall of Transferrence has no name",
@@ -443,6 +471,13 @@
      "changed": [
       "teleport-hall-of-transferrence"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The name is there, type door, spelled as in the brief, without an arrow and clear of every line. That it can be read as the name of another place is a new fault, raised on its own."
     }
    ]
   },
@@ -462,7 +497,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "A row of six pillars is missing in the ruin",
@@ -493,6 +528,43 @@
       "pillar-35",
       "pillar-36"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The row at x 627 is drawn. The decorator's further pillars are right: the 3D view shows those at y 937 and 947 and the worn one at 665,950 standing on the floor, and the texture shows the one at 646,918."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "decorator",
+   "cell": "F-6/c1",
+   "box": [
+    588,
+    704,
+    846,
+    742
+   ],
+   "ids": [
+    "teleport-hall-of-transferrence"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The name Hall of Transferrence does not show which island it belongs to",
+   "text": "The name stands in the gap between two islands. Its last letters lie about 4 px above the top of the west island's bay at 767,741, and the platform it names, at 832,704 on the northwest island, has no mark of its own. On the whole map it reads as the name of that bay just as well, and people cannot walk from one island to the other. The place keeps the distance of N-10, and I named it myself in F005, but the check of N-10 fails: it is not clear without guessing what the name belongs to. Right is a short leader from the right end of the name to the platform, its dot in the middle at about 832,704. It crosses only the island's outline, which N-11 allows. The name itself can stay where it is. No arrow.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
