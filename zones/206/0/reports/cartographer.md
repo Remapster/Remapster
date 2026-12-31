@@ -1,23 +1,22 @@
-# Qu'Bia Arena (206/0), cartographer, round r0
+# Qu'Bia Arena (206/0), cartographer, round r1
 
-There were no findings and no feedback. There is no game map, so shapes come from the traced lines, the height map and the 3D view.
+## Finding F001: fixed
+In r0 I drew the wrong side of the exit. People arrive east of the zone line and leave westward, so the map is the corridor and the round chamber, not the hall behind the gate. I had seen the exit arrow point west and took the arrow for the mistake.
 
 ## Drawn
-- One rock hall with natural walls and natural ground.
-- The east wall along the front of the rock, as the surveyor asked. The traced lines ran along its back.
-- The gate open between its stone jambs, 72 px wide, and a short way on to the zone line of Fei'Yin.
-- A wall line across the north and south ends, where the ground stops (E-01).
+- The corridor from the zone line at x 829 px to the chamber, and the chamber with its three rock pillars.
+- One wall line along the edge of the flat floor, at the foot of the sloping base.
+- A short way past the exit, ending before the shut gate.
 
 ## Left out on purpose
-- The corridor and round chamber east of the exit, with their traced lines.
-- The ground inside the east rock, though the brief lists it as floor nobody walks.
-- The low step before the gate (about 0.3 yalm), and small jogs in the rock.
+- The hall west of the gate, and the gate itself (E-02).
+- The corridor's wall ribs, about 0.5 yalm deep (W-07).
+- A line round the platform in the middle, about 0.4 yalm high (W-05).
 
 ## Unsure
-- The north and south ends: the data does not say what stops people there.
-- The gate is shut in the data. It is drawn open because the exit lies behind it.
-- The generated exit arrow points west into the hall. The way out leads east. This is handed to the decorator.
-- The map covers the entrance hall only, so most of the sheet is empty. No battle arena is in the data I was given.
+- Walls and floor are drawn as natural, since the stone looks like rock in the 3D view. The shapes are regular, so an editor may prefer built ones.
+- The sloping base outside the wall line is 12 to 18 px wide. The data does not say whether people can stand on it.
+- The walkable data covers only the hall, so nothing measured confirms this floor. It rests on the height map and the 3D view.
 
 ## Checks
-`svgq.py finish`: lint, reach, doors and drops all clear. Three drops it lists elsewhere are in the chamber past the exit.
+`svgq.py finish`: lint, reach and doors are clear. It lists 13 drops with no line, all in the hall or at the gate, where nothing is drawn now.
