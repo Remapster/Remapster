@@ -1,28 +1,25 @@
 # Yhoator Jungle, 124/0, decorator, r0
 
-A run for a regeneration ticket. No findings were open. Water, Mount Yuhtunga, stairs and wood outlines are as they were.
+A run for a regeneration ticket: this map gets entrance signs (E-12). No findings were open.
+
+## Changed
+
+- The hand-drawn exit arrow on the lower road to Yuhtunga Jungle (E-7) is taken out. Four ways lead to that zone, so each gets a sign in place of name and arrow, and the arrow would stand beside the sign.
+- Nothing else is changed. The exit labels stay as they were, as E-12 asks.
 
 ## Remarks
 
-- jungle-trees: the 14 woods and the ten single trees are tree-jungle, in the same areas and places. The three palms stay.
-- second-yuhtunga-arrow: the lower road to Yuhtunga Jungle has its own arrow, drawn as the remark says. The upper road is unchanged.
-- temple-one-way: a small red arrow crosses each broken stair, west in the eastern temple, north in the southern one, at 0.35 of the full size. The tails end short of the inner walls.
+- second-yuhtunga-arrow: no longer carried out as written. The editors' rule on signs (Akaden and Spalose, 2026-12-30) is later than this remark by Bev and says no arrow. The remark's aim, that the road does not read as a dead end, is now up to the sign.
+- jungle-trees: done in the last run, unchanged.
+- temple-one-way: done in the last run, unchanged. The two red arrows mark drops, not exits, so they stay.
 
-## Exit names with a map number
+## Looked at
 
-- Ifrit's Cauldron, west: 56 px left and 20 px up, off Mount Yuhtunga and the grid line; its arrow is 80 px long, not 60.
-- Ifrit's Cauldron, east: 12 px up, away from the wood.
-- Temple of Uggalepih, east: 5 px up, away from the wood.
-- Temple of Uggalepih, south: on one line, 27 px left and 10 px down, off the grid line.
-- Temple of Uggalepih, south-east: 8 px up, off the grid line.
+- The clearing at H-8 has new west and east walls: no tree or other shape of mine touches them or the dashed ways.
+- The checks of labels and decor report nothing.
 
 ## Unsure
 
-- The new trees are larger than the old ones in a wood, so small woods look thin: the one at (900, 1310) shows a single tree. Larger areas would help, but the remark keeps them.
-- One tree stands behind the palm at (815, 1064).
-- The second roads at (1030, 1432) and (1336, 1126) to the Temple of Uggalepih still have no arrow of their own.
-
-## Round r1
-
-- F007: tree-4 stands 6 px farther west and 3 px farther north; its grass strokes are clear of the wall. The other nine single trees touch no wall.
-- The new floorplan has a pit at the far end of each cave. Nothing of mine stands on them, so nothing else changed.
+- My preview draws no signs, only the old names and arrows. I have not seen a sign on this map, so its size and place are unchecked.
+- The single tree at (1330, 1205) stands close under the end of the way at (1334, 1172). It may have to move some px down for the sign.
+- The wood at (900, 1310) still shows a single tree, and one tree stands behind the palm at (815, 1064). jungle-trees keeps the areas.

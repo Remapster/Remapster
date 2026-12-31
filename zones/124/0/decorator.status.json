@@ -76,10 +76,30 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9dfe18bbf82e34ce3ebfff1e2aec86374c8ea563",
+    "drawing.svg": "3cb2f59fad22b0b35a049075d411116e4ad68e38",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "signs-second-arrow",
    "applies_to": {
     "box": [
      536,
@@ -88,14 +108,41 @@
      950
     ]
    },
-   "id": "shared-exit-arrows",
-   "text": "Three pairs of exits to one zone share a label (E-05), and a label holds one arrow only. The lower road to Yuhtunga Jungle, at (608, 912), now has its own arrow, drawn by hand as the remark second-yuhtunga-arrow asks. The roads that end at (1030, 1432) and (1336, 1126) have none; no remark asks for one, and the game map draws none there.",
+   "text": "The hand-drawn arrow of second-yuhtunga-arrow at (540 to 600, 914) is taken out on purpose. Four ways lead to Yuhtunga Jungle, so each ends at a sign and has no arrow (E-12, Akaden and Spalose, 2026-12-30, later than the remark). The sign does what the remark wanted: the road no longer reads as a dead end. My preview shows no signs yet, only the old names and arrows, so please check that the lower road, which ends at about (612, 912), gets its sign. If it gets none, the arrow has to come back: the remark has its two paths.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "signs-expected",
+   "text": "By the brief's exits, signs are due at nine ways: Yuhtunga Jungle at z3g0, z3g2, z3g4, z3g6; Temple of Uggalepih at z3gc, z3ge, z3gg, z3gi, z3gk. Ifrit's Cauldron (two ways) and Den of Rancor (one) keep name and arrow. I left all exit labels as they were.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "signs-tree-9",
+   "applies_to": {
+    "box": [
+     1308,
+     1160,
+     1352,
+     1200
+    ]
+   },
+   "text": "The way at (1334, 1172) ends about 6 px above the crown of the single tree tree-9. I could not see how large the sign is there. If they touch, the tree makes way (E-12): some px down is enough. I left it, as jungle-trees keeps the places.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -163,17 +210,15 @@
   },
   {
    "id": "exit-names-moved",
-   "text": "Five exit names moved so that the line with the map number stands clear (N-05, N-06). Ifrit's Cauldron in the west moved most: it stood on the foot of Mount Yuhtunga, and its number on the grid line at y 704. Its arrow is 80 px long, to stay near the name. The name south of the southern temple is on one line now, as two lines and the number do not fit between the grid lines there.",
+   "text": "Five exit names moved so that the line with the map number stands clear (N-05, N-06). Ifrit's Cauldron in the west moved most: it stood on the foot of Mount Yuhtunga, and its number on the grid line at y 704. Its arrow is 80 px long, to stay near the name. The name south of the southern temple is on one line now, as two lines and the number do not fit between the grid lines there. With signs (E-12) the three names of the Temple of Uggalepih no longer show; the two of Ifrit's Cauldron still do.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
-   "id": "woods-tree-jungle",
-   "text": "The woods and the ten single trees are tree-jungle (jungle-trees), outlines and places as before. Compose fits fewer of these larger trees between the walls: the small wood at (900, 1310) shows a single tree. One tree of the wood at (790, 1040) stands behind the palm there. The remark says that the areas stay, so I did not change them.",
    "applies_to": {
     "box": [
      770,
@@ -182,6 +227,8 @@
      1340
     ]
    },
+   "id": "woods-tree-jungle",
+   "text": "The woods and the ten single trees are tree-jungle (jungle-trees), outlines and places as before. Compose fits fewer of these larger trees between the walls: the small wood at (900, 1310) shows a single tree. One tree of the wood at (790, 1040) stands behind the palm there. The remark says that the areas stay, so I did not change them.",
    "for": [
     "reviewer"
    ],
@@ -259,6 +306,24 @@
    "outputs": {
     "decor.svg": "5b1726b2a04b68e792e7df5036657a284eacc01b",
     "labels.json": "2f61cba257142ac63066535cae068381dd542d22"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9dfe18bbf82e34ce3ebfff1e2aec86374c8ea563",
+    "drawing.svg": "3cb2f59fad22b0b35a049075d411116e4ad68e38",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   },
+   "outputs": {
+    "decor.svg": "3259434645bb8aa34ae76cac59e318532dda7013",
+    "labels.json": "00d65c55ac2458a100c97e3045c0411d6fc998a0"
    }
   }
  ]
