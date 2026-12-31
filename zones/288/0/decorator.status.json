@@ -74,6 +74,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "006a0b30f3c339e655f6f9527b313399bdf90f91",
+    "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+    "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+    "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+    "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+    "walkable.geojson": "c5423ccee3f639dc042c8c614e1aa39719e86073"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -86,14 +104,14 @@
      1640
     ]
    },
-   "id": "no-names",
-   "text": "The game map prints no place names besides its title, and the brief lists no exits. labels.json is empty on purpose. The area names in the drawing (North glade and so on) are working names, not names from the game.",
+   "id": "one-name",
+   "text": "The game map prints no place names besides its title. The only label is Qufim Island, for the teleport at the undulating confluence, which mg placed; it moved 4 px west, off tree-12. The area names in the drawing (North glade and so on) are working names, not names from the game.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -105,13 +123,13 @@
     ]
    },
    "id": "trees",
-   "text": "A tree-giant stands at each of the 20 trees the game map draws with a clear crown, its foot in the bite of the wall. The crowns reach over walls and ways, as on the game map. A crystal-cluster stands at each of the 37 places where the game map shows a trunk without a crown, and in the three closed rings at (1011, 1044), (851, 1324) and (884, 1363). The ids trunk-1 to trunk-37, tree-10, tree-13 and tree-14 are kept from before. Eleven clusters (trunk-2, 5, 6, 9, 15, 18, 26, 28, 34, 36, 37) stand farther back on the land than their bite, so that they do not close a narrow way or cover the south pit.",
+   "text": "A tree-giant stands at each of the 20 trees the game map draws with a clear crown, its foot in the bite of the wall. The crowns reach over walls and ways, as on the game map. A crystal-cluster stands at each of the 37 places where the game map shows a trunk without a crown, and in the three closed rings at (1011, 1044), (851, 1324) and (884, 1363). The ids trunk-1 to trunk-37, tree-10, tree-13 and tree-14 are kept from before. Eleven clusters (trunk-2, 5, 6, 9, 15, 18, 26, 28, 34, 36, 37) stand farther back on the land than their bite, so that they do not close a narrow way or cover the south ponds.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -132,22 +150,22 @@
    "at": "2026-12-30"
   },
   {
+   "id": "ponds",
    "applies_to": {
     "box": [
      646,
-     1028,
+     960,
      1210,
-     1274
+     1363
     ]
    },
-   "id": "pits-no-water",
-   "text": "The brief lists water in the four pits, and very small spots of it elsewhere. None shows on the game map, and the surveyor saw none in 3D in the pits. No water is drawn. The pits have only the fill that compose gives them.",
+   "text": "Remark hollows-with-water: the four hollows with a root across them are ponds, no pits. All eight halves (pond-32 to pond-39) are filled with rm-f-pond, on the cartographer's closed lines, which are their edge; the root between two halves stays floor. The three small ponds pond-40, pond-41 and pond-42 are filled the same way, by W-12 and the cartographer's handoff small-ponds. Neither the game map nor the 3D view shows this water; the floor data has it. This takes back the older handoff pits-no-water.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -217,6 +235,23 @@
    "outputs": {
     "decor.svg": "40946b607c79bc9bcd8ea43947ddf25bbc827097",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "006a0b30f3c339e655f6f9527b313399bdf90f91",
+    "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+    "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+    "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+    "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+    "walkable.geojson": "c5423ccee3f639dc042c8c614e1aa39719e86073"
+   },
+   "outputs": {
+    "decor.svg": "f7e1f631ce8bddc1849f7577b0e730a722c61729",
+    "labels.json": "560ac2588363f1b288c2ae0cce9a3a98d4e7959c"
    }
   }
  ]
