@@ -1,0 +1,56 @@
+name: mapdat
+
+# Tests tools/mapdat on both systems and builds the program for each. The files are at the end of the run's page, for 14 days. Nothing is
+# published. A draft has it too: Windows cannot be tried on most of our computers.
+on:
+  pull_request:
+    paths:
+      - tools/mapdat/**
+      - '!tools/mapdat/README.md'
+      - '!tools/mapdat/maps.tsv'
+      - .github/workflows/mapdat.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, target: x86_64-unknown-linux-musl, file: mapdat}
+          - {os: windows-latest, target: x86_64-pc-windows-msvc, file: mapdat.exe}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      RUSTFLAGS: -Dwarnings -Ctarget-feature=+crt-static      # one file, that needs no library of the system
+    defaults:
+      run:
+        shell: bash
+        working-directory: tools/mapdat
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            /tools/mapdat/
+            /LICENSE
+            /NOTICE
+          sparse-checkout-cone-mode: false
+      - run: rustup target add ${{ matrix.target }} && rustup component add rustfmt clippy
+      - run: cargo fmt --check && cargo clippy --locked --target ${{ matrix.target }} --all-targets
+      - run: cargo test --locked --target ${{ matrix.target }}
+      - run: cargo build --release --locked --target ${{ matrix.target }}
+      - run: |
+          mkdir out
+          cp target/${{ matrix.target }}/release/${{ matrix.file }} README.md maps.tsv LICENCES.txt ../../LICENSE ../../NOTICE out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mapdat-${{ matrix.target }}
+          path: tools/mapdat/out/
+          retention-days: 14

@@ -35,7 +35,7 @@ class Targets(unittest.TestCase):
         self.folder(good={}, odd={'leave_out': ['title', 'titel']}, late={'format': 2}, other={'output': 'gif'}, marked={'markers': ['chest']})
         self.assertEqual(targets.load('good')['leave_out'], [])
         for name, says in (('wiki', 'no target wiki; there are good, late, marked, odd, other'), ('../good', 'no target'), ('odd', 'called titel; there are title,'),
-                           ('late', 'its format is 2'), ('other', 'no output is called gif; there are addon, png'),
+                           ('late', 'its format is 2'), ('other', 'no output is called gif; there are addon, png, dat'),
                            ('marked', 'draws its markers itself')):
             with self.subTest(name), self.assertRaisesRegex(SystemExit, says):
                 targets.load(name)
@@ -52,18 +52,33 @@ class Targets(unittest.TestCase):
                 self.assertEqual(everything - ids([name]), {gone})
 
     def test_a_marker_without_a_picture_stops_it(self):
-        self.assertEqual(set(targets.icons(targets.load('bg-wiki'), REPO)), set(targets.load('bg-wiki')['markers']))
+        self.assertEqual(set(targets.Icons(targets.load('bg-wiki'), REPO).own), set(targets.load('bg-wiki')['markers']))
         for kind in ('vortex', 'pop'):
             with self.assertRaisesRegex(SystemExit, f'no picture for the marker {kind}'):
-                targets.icons({'markers': [kind]}, REPO)
+                targets.Icons({'markers': [kind]}, REPO)
 
     def test_the_markers_lie_over_the_drawing_and_under_the_names(self):
         root = etree.fromstring(f'<svg {SVG}><g id="decorations"/><g id="labels"/><g id="texture"/></svg>')
         placed = [SimpleNamespace(doc={'marker': kind, 'source': 'community'}, x=100, y=200) for kind in ('coffer', 'pop', 'swirling_vortex')]
-        self.assertEqual(targets.add_markers(root, placed, targets.icons(targets.load('bg-wiki'), REPO)), 2)
+        self.assertEqual(targets.add_markers(root, 33, placed, targets.Icons(targets.load('bg-wiki'), REPO)), 2)
         self.assertEqual([g.get('id') for g in root], ['decorations', 'markers', 'labels', 'texture'])
         self.assertEqual([[float(e.get(k)) for k in ('x', 'y')] for e in root[1]], [[100 - 12 / 2, 200 - 15 / 2], [100 - 12 / 2, 200 - 24 / 2]])
         self.assertEqual([root[1][0].get(k) for k in ('width', 'height')], ['11.5', '9.5'])           # 46 by 38 px of 2048
+
+    def test_a_layer_is_all_that_the_addon_shows_there(self):
+        icons = targets.Icons({'markers': ['layer:travel']}, REPO)
+        shown = {k: icons.of(230, {'marker': k}) for k in ('homepoint_2', 'residential', 'auctionhouse', 'chest', 'zone_a')}
+        self.assertEqual([k for k, v in shown.items() if v], ['homepoint_2', 'residential'])         # not a shop, a treasure or an ordinary exit
+        for (data, (x, y)), at in ((shown['homepoint_2'], (12, 34)), (shown['residential'], None)):   # no anchor: its middle
+            size = Image.open(io.BytesIO(data)).size
+            self.assertEqual((round(x), round(y)), at or tuple(round(v / 2) for v in size))
+        with self.assertRaisesRegex(SystemExit, 'no layer trvel; there are travel, shops'):
+            targets.Icons({'markers': ['layer:trvel']}, REPO)
+
+    def test_the_size_of_the_markers(self):
+        root = etree.fromstring(f'<svg {SVG}><g id="labels"/></svg>')
+        targets.add_markers(root, 33, [SimpleNamespace(doc={'marker': 'coffer'}, x=100, y=200)], targets.Icons(targets.load('bg-wiki'), REPO), 1)
+        self.assertEqual([root[0][0].get(k) for k in ('x', 'width')], ['97.00', '5.75'])
 
     def run_mg(self, *args):
         """What `mg <args>` wrote into a work root of its own: (its code, what it printed, {file: bytes})."""

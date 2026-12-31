@@ -2241,9 +2241,10 @@ Added 2026-12-30, decided by Akaden. `mg compose` draws the whole map into `map.
 |---|---|
 | `format` | 1 |
 | `about` | for people: who uses it, and why it leaves out what it does |
-| `output` | `addon`: the two files of section 41. `png`: one picture of 2048 px with 256 colours, 0.7 to 1.4 MB, transparent outside the torn edge. Another kind is one more function in `targets.OUTPUTS` |
+| `output` | `addon`: the two files of section 41. `png`: one picture of 2048 px with 256 colours, 0.7 to 1.4 MB, transparent outside the torn edge. `dat`: the same in all its colours, and the game's map file made from it (section 57). Another kind is one more function in `targets.OUTPUTS` |
 | `leave_out` | what of the finished map it does without, by the names below |
-| `markers` | the kinds of markers drawn on the map, by their names in `markers.json` and the exits' files. None for the addon, which draws them itself |
+| `markers` | the kinds of markers drawn on the map, by their names in `markers.json` and the exits' files. `layer:travel` and `layer:shops` are all that the addon shows on that layer, with its pictures. None for the addon, which draws them itself |
+| `icon_size` | px of the 2048 px map for one of an icon, 2 without it |
 | `icons` | pictures for kinds that the addon has none for, with the px that is on the place. The others come from the addon's own table, `addons/remapster2/data/markers.toml` |
 
 | name | in `map.svg` | section |
@@ -2258,9 +2259,26 @@ Added 2026-12-30, decided by Akaden. `mg compose` draws the whole map into `map.
 
 These are all there are (`targets.PARTS`), and a name that nobody knows stops the command. When compose puts something new on the map that the addon should not get, it needs a name here and a place in `addon.json`.
 
-**The markers** lie over the drawing and under the names, with the paper on top. Their places are those the addon has (`tools/addon/rules.py`). They have twice the px of their icons, since a page of the wiki shows the map at about 800 px. Nothing moves out of the way of a marker: of 469 chests and coffers 9 touch a name, its line or an arrow, on 4 maps, and the name stays readable.
+**The markers** lie over the drawing and under the names, with the paper on top. Their places are those the addon has (`tools/addon/rules.py`). For BG-Wiki they have twice the px of their icons, since a page of the wiki shows the map at about 800 px. Nothing moves out of the way of a marker: of 469 chests and coffers 9 touch a name, its line or an arrow, on 4 maps, and the name stays readable.
 
 **BG-Wiki** gets the vortices, the Cavernous Maws, and the chests and coffers, also those whose places come from the community mapping effort (Akaden, 2026-12-30). ART-LICENCE.md still says that we do not claim these. The icons of a chest and a coffer are the first addon's, in `assets/markers/`. It is a PNG because the wiki takes no SVG and makes no previews of WebP. Its admins are asked for SVG.
+
+## 57. The target dat: `datfiles.py`, `tools/mapdat/`
+
+Added 2026-12-30, asked for by Akaden: our maps in the game's own map window, as in our DAT packs of 2022, without the Windows programs that made those. `mg compose --target dat <map>` writes into `targets/dat/` of the work root:
+
+- `<zone>-<id>.png`, 2048 px in all colours
+- `DATs/ROM/<n>/<n>.DAT`, made from it and laid out as XIPivot wants it. It needs the installed game, whose own file it starts from and never changes, and the program `mapdat` on the `PATH` or built in `tools/mapdat` (`cargo build --release`). Without one of them there is only the PNG, and a line says why
+
+**`tools/mapdat`** is a program of its own, for anybody. [Its README](../../tools/mapdat/README.md) has the format of a map DAT. It writes DXT3, also where the game's file has a palette. Our old pack kept the palettes, and those maps came out beige: the colours went to the most frequent shades, and those are paper. Of 48 palettes of that pack none had more than 7 colours of 256 that are neither paper nor ink.
+
+**Place.** The game draws the player's marker by the zone's scale and offset. The offset also stands in the DAT, as the corner of the map, and mapdat keeps it. Our px (0, 0) is that corner. So the map is on its place when all of it is drawn from its first px, `--start 0,0`; the game starts most of its own pictures one px of 512 lower. Checked on 2026-12-30 for the 616 finished maps that have a DAT: 610 have the same offset in `map.svg` and in the file. The DAT of the other six has (0, 0): 1/0, 3/0, 46/0, 58/0, 220/0 and 223/0, all of them ships.
+
+**Which file.** The client's own table says it (`tools/gatherers/dat.py`), each time. `tools/mapdat/maps.tsv` is that table for people, with ids and paths only; `./mgpy -m tools.mapgen.datfiles` writes it anew after an update of the game. Maps that share a file, such as 133 and 189 with 275, are made once, for the map that the picture is named after. 46/101, 58/101, 220/101 and 223/101 have no DAT, as the game has no map there.
+
+**Not in git:** PNGs and DATs. A DAT has 272 bytes of the game's file around our picture: names, sizes and the corner.
+
+**The look** starts from the packs of 2022: the whole map with title, compass, letters and torn edge, and the addon's travel and shop markers at 1.5 px for one of an icon. Those packs also had a watermark at the bottom, which is not here. Akaden has not decided on the look yet.
 
 ## Review responses
 
