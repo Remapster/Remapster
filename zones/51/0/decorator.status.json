@@ -94,6 +94,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "c72b8d55c6e4fe0d3f6de46c84a834bce62791ff",
+    "drawing.svg": "09cf4664c2f70e08c3ff8bd1cc23cfbc884d54ea",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -127,43 +146,7 @@
      1480
     ]
    },
-   "text": "Wajaom Woodlands has ten tunnels to Aydeewa Subterrane, so mg sets a sign at each (E-12) in place of the six names. The decorator's preview still shows the names and no sign. The four leaders drawn by hand in decor.svg (z1f6, z1fe, z1fg, z1fi) and the leader of z1f4 are taken out, as E-12 wants none. In the preview those five tunnels therefore have only the name between them. If the finished map has no signs either, they need leaders again. The bushes keep about 26 px clear of the far end of each tunnel, for the signs.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "aydeewa-numbers",
-   "applies_to": {
-    "box": [
-     190,
-     560,
-     1820,
-     1480
-    ]
-   },
-   "text": "As long as the names of Aydeewa Subterrane show, each line with map numbers stands clear of walls, landmarks and other names. The names of z1f8, z1fa, z1fc, z1f0, z1f2 and z1f4 moved for that. svgq.py labels still reports some, because it measures the number line as wide as the name.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "z1f2-leader",
-   "applies_to": {
-    "box": [
-     1130,
-     1240,
-     1295,
-     1350
-    ]
-   },
-   "text": "The leader of z1f2 leaves the tunnel at a slant, as leader-beside-wall asks. It crosses more than the south wall and the coast, since the wood-edge walls now close the hollow on its east side too. Any slanted line crosses them. The sign takes its place.",
+   "text": "Wajaom Woodlands has ten tunnels to Aydeewa Subterrane, so the finished map has a sign at each (E-12) in place of the six names. The decorator's preview still shows the names. In the preview, bushes and the mountains of Zfech Rise lie under the names of z1fa and z1f4 and under the leaders of z1f0, z1f8 and z1fa; that is meant, as none of those names and leaders is on the finished map. svgq.py labels and leaders report them for the same reason. The bushes keep about 26 px clear of the far end of each tunnel, for the signs.",
    "for": [
     "reviewer"
    ],
@@ -183,25 +166,6 @@
    },
    "text": "Judenah Signal Tower stands where the game map has it, about 70 px east of its place in the data, as judenah-signal-tower asks.",
    "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "tower-octagons",
-   "applies_to": {
-    "box": [
-     773,
-     580,
-     795,
-     602
-    ]
-   },
-   "text": "The watchtowers are stencils and hide most of the octagons wall-t65229, wall-329 and floor-33 under them. Parts of the two western octagons show as dark corners beside the arch. The octagons are not needed for the figures and can be taken out.",
-   "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
@@ -237,7 +201,7 @@
      1860
     ]
    },
-   "text": "92 clumps of bushes stand for the clusters of the game map, for woods-not-hills. Each is moved at most 44 px, to stay off floors, walls, tunnels, names and towers. Where the land is narrow the clump is smaller than on the game map. 10 clusters without room are left out. Zfech Rise keeps its mountains.",
+   "text": "96 clumps of bushes stand for the clusters of the game map, for woods-not-hills. Only what is on the finished map holds them back, so no longer a name of Aydeewa Subterrane (F019). Each is moved at most 44 px, to stay off floors, walls, tunnels, names and towers. Where the land is narrow the clump is smaller than on the game map. 6 clusters without room are left out, at about (880, 1028), (1340, 805), (1480, 885), (1015, 1700), (965, 1165) and (1435, 1235).",
    "for": [
     "reviewer"
    ],
@@ -249,13 +213,13 @@
    "id": "zfech-place",
    "applies_to": {
     "box": [
-     765,
-     850,
+     730,
+     840,
      1140,
      1050
     ]
    },
-   "text": "The mountains of Zfech Rise stand south-east of the game map's figure, and the name south-west of its printed place, as in the last run. The tunnel z1fa and its name take the room north of them.",
+   "text": "The mountains of Zfech Rise stand at x 732 to 1087, y 892 to 1004, over the place of the game map's figure (F019). They leave a gap at x 844 to 886 for the sign of z1fa and its number. The name stands under the two eastern mountains, about 35 px below its printed place, clear of the grid line y 960.",
    "for": [
     "reviewer"
    ],
@@ -350,6 +314,24 @@
    "outputs": {
     "decor.svg": "185b823ba2d7f8ef3ab98b64f222a75c1c4912b6",
     "labels.json": "93e22079d4b85fd11779f93c9c2225db62b132d1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "c72b8d55c6e4fe0d3f6de46c84a834bce62791ff",
+    "drawing.svg": "09cf4664c2f70e08c3ff8bd1cc23cfbc884d54ea",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "decor.svg": "b541f6a68ad6cd465ee984b1f51c226df13e2d9e",
+    "labels.json": "ec2e08fe5bd6c09d6e24af3757ece49c8483792a"
    }
   }
  ]

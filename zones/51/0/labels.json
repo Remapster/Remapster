@@ -493,13 +493,13 @@
       "label": {
         "align": "center",
         "offset": [
-          -88,
-          25
+          26,
+          33
         ],
         "text": "Zfech Rise",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (930, 965); moved beside the mountains, clear of the grid line y 960",
+      "note": "gamemap: printed at (930, 965); moved down, clear of the mountains and the grid line y 960",
       "type": "relief_name"
     },
     {
@@ -523,34 +523,34 @@
       "type": "region"
     },
     {
-      "id": "exit.aht-urhgan-whitegate",
-      "type": "exit",
-      "style": "label.exit",
       "anchor": {
         "map": [
           1626,
           953
         ]
       },
+      "id": "exit.aht-urhgan-whitegate",
       "label": {
-        "text": "Aht Urhgan\nWhitegate",
+        "align": "center",
         "offset": [
           184,
           71
         ],
-        "align": "center",
+        "text": "Aht Urhgan\nWhitegate",
         "valign": "middle"
       },
       "leader": {
+        "attach": "left",
         "points": [],
         "shape": "straight",
-        "start": "dot",
-        "attach": "left"
+        "start": "dot"
       },
       "link": {
         "zone": 50
       },
-      "note": "feedback: whitegate-exit; brief: the way to Aht Urhgan Whitegate (50), door _1f0"
+      "note": "feedback: whitegate-exit; brief: the way to Aht Urhgan Whitegate (50), door _1f0",
+      "style": "label.exit",
+      "type": "exit"
     }
   ],
   "units": "px"
