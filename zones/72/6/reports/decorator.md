@@ -1,18 +1,14 @@
-# Decorator, map 72/6, round r1
+# Decorator, map 72/6, round r0
 
-## Findings
+## Remarks
 
-- **F001**, fixed: the two discs are plain brown rings, with no pond colour. I had taken them for basins with water; they are the tops of low platforms.
-- **F002**, fixed: the two platforms are plain squares, with no cut corners.
+- **no-drop-west-hall**: done. The arrow drop-west-hall was already gone from the files I got; I drew no other one. The ledge line has no gap, and the west hall is as it was. The data agrees: it has an unseen wall along the whole ledge.
+- **platform-stencil**: done. Both platforms are the stencil `teleporter-aht-urhgan`, upright, 20 px square, with their middles at (982, 982) and (955, 1024). The four old shapes are out. Over the texture they lie on the real platforms.
 
-## Changed because the floorplan changed
-
-- The cartographer drew two columns in the west hall. The one-way arrow would have come too close to the south one, so it moved 3 px south and 1 px west.
-
-The stairs, the exit label and its arrow are as in r0.
+The stairs, the exit label and its arrow are unchanged. There are no open findings.
 
 ## Unsure
 
-- The drop into the west hall is read from the heights and the walkable floor. Nobody tried it in the game. If people cannot drop there, the arrow has to go.
-- The one-way arrow is large for this small hall. Between the column, the south wall and the west wall it has only a few px to each side.
+- The stencil's disc is blue-grey. F001 had asked for discs without a pond colour; the remark is newer and names the stencil, so it goes first.
 - The exit arrow lies along a grid line, because the way out does. The game map prints it farther south.
+- `svgq.py reach` calls the exit z20c not reachable, because the doorway at (1120, 1088) is 10 px wide. The texture and the walkable floor show it that narrow, so I marked it as meant in the handoff.
