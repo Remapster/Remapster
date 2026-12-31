@@ -24,7 +24,6 @@ Their places can be off by a few px.
 - Surface ground over the central cave, and exit z050 on the surface.
 - The rest of the north cave's west arm, which the cut gives to map 5/0.
 - A thin strip of the low tunnel beside the high one at (770, 1048), and three smaller ones.
-- 11 px of middle floor at (848, 1188), under the mouth of the high tunnel.
 
 ## Unsure
 
@@ -36,3 +35,14 @@ Their places can be off by a few px.
 ## A command that wrote outside the sandbox
 
 `mg extract view`, run four times, saved four pictures to the surveyor's folder `survey-in/views/`: `low-tunnels-tex-170-248.5-65.png`, `middle-tunnels-tex-170-248.5-65.png`, `high-tunnels-tex-170-248.5-65.png` and `low-tunnels-tex-318.5-170-60.png`. I did not open them, and left them there. Nothing in the drawing comes from them.
+
+# Round r1
+
+- F003, partly: at the high tunnel's south mouth its sides thin out at 1186, and the middle tunnel runs on under it without a gap. The middle walls right under the high ones have no lines of their own, and the high sides go only 3 px past the mouth, as compose squares off a longer end.
+- F004, fixed: the way past the west mouth starts at the bend, at x 746, and fades with its sides.
+- F005, fixed: the two dark covered lines are under 13 px and faint.
+- F006, fixed: the low floor no longer shows beside the high wall.
+
+Unsure: whether the south mouth is clear enough at normal size without a sign of its own.
+
+These changes were made in the drawing itself, so the ids stay. `scratch/build.py` makes the drawing of r0 and must not be run again; `scratch/r1.py` holds the changes.

@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "22020c87c8f647759f8703b03218ab4afa0c9fe6",
+    "features.geojson": "68ba0b25634f048c0060d0867395ecbad03e8c85",
+    "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+    "trim.json": "2ba4a148fa1f101dd9f69f129c0ddbabd29ea6a5",
+    "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -82,7 +99,7 @@
   },
   {
    "id": "west-high-south-mouth",
-   "text": "The high tunnel opens to the surface at (848, 1183), at 105 yalms, straight over a middle tunnel at 29 yalms. The middle floor has a gap from 1183 to 1194 on purpose, so that the high way can fade out over it. The two do not join.",
+   "text": "The high tunnel opens to the surface at (848, 1186), at 105 yalms, straight over a middle tunnel at 29 yalms. Its sides thin out there. The middle floor runs on under it without a gap, and its walls are dashed from 1193 to where they come out. Farther north they lie right under the high walls and are left out. The two do not join.",
    "applies_to": {
     "box": [
      838,
@@ -102,7 +119,7 @@
   },
   {
    "id": "west-high-west-mouth",
-   "text": "The high tunnel opens to the surface at (737, 1072). Its way beyond is only 13 px long, as the middle tunnel at (720, 1072) lies beside it.",
+   "text": "The high tunnel opens to the surface at (737, 1072). Its way beyond starts at the bend, at x 746, so that floor and sides have room to fade before the middle tunnel at (720, 1072). The sides end at 734, as compose would join them to the middle wall if they came nearer.",
    "applies_to": {
     "box": [
      716,
@@ -335,6 +352,21 @@
    },
    "outputs": {
     "drawing.svg": "afed30e72d2bb5fd45be04e391a3c2726f8dab1f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "22020c87c8f647759f8703b03218ab4afa0c9fe6",
+    "features.geojson": "68ba0b25634f048c0060d0867395ecbad03e8c85",
+    "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+    "trim.json": "2ba4a148fa1f101dd9f69f129c0ddbabd29ea6a5",
+    "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+   },
+   "outputs": {
+    "drawing.svg": "acc6a23e6709135fae8fbc458b2fa29e5d2b6a67"
    }
   }
  ]
