@@ -34,3 +34,16 @@ Unsure of:
 - Whether the label "Trap Floor" should stay. Its red sign is gone, and R-07 wants a label only where the game map or a remark names the trap floor. It was left because the brief says to leave approved work alone.
 - F005 (the arrow's light border makes the lines under it pale) is for compose and still open. It cites `drop-arrow`, which is now `one-way-north`.
 - Whether the arena belongs on this map (F001) still waits for the editors.
+
+# Regeneration run for the arena, round r0
+
+- **Remark no-trap-floor-name, finding F006**: done. The label "Trap Floor" is taken out. The room, the dashed corridor and the two fire stands stay. The map has no labels now.
+- **Arena channels**: both are filled as ponds, as the data has water in them (W-12) and the cartographer asked.
+- **Arena decor**: checked against the new upper and lower pictures. The fire stands lie where they are drawn; nothing was moved.
+- The label and the arena points in the earlier parts of this report are settled by this.
+
+Unsure of:
+
+- The channels look dry in the pictures; the water rests on the data alone. Whether the original has it could not be checked.
+- The one-way arrow at the north drop came at half size and was left so. Its head still touches both walls of the narrow corridor (E-09).
+- Two fire stands on the north terrace, at about (987, 669) and (997, 669), are clear in the new picture but not drawn, as in the original.

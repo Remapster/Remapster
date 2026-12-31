@@ -66,6 +66,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "83788963e9c9399fcb655d81c926cde2d535f398",
+    "drawing.svg": "0bc9b4ad8d3e9069a9b4ee01ab03cdd34b1a228b",
+    "edges.geojson": "8a04d61e51f151962db8504f81237d2dbbb4bc25",
+    "features.geojson": "5c5770e320e4316efbcbd9c638760d436133de1b",
+    "frame.json": "d4d0092b338f050c9f578d0ac67cb2fcbd157ed0",
+    "trim.json": "423c858319675b2f88a0e04b49df0b9d296fe879",
+    "walkable.geojson": "63e4b5410828a6a9290ed9d651f6aef70bee31dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -91,24 +110,6 @@
   {
    "applies_to": {
     "box": [
-     986,
-     858,
-     1122,
-     880
-    ]
-   },
-   "id": "trap-floor-label-kept",
-   "text": "The red sign at the trap floor is gone from the decor this run began with, which fits R-07. The label Trap Floor was still in the labels and is kept, because the brief says to leave approved work alone. R-07 asks for a label only where the game map or a remark names the trap floor, and the game map does not. If R-07 should win here too, remove the label trap-floor.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
      908,
      572,
      1076,
@@ -116,13 +117,13 @@
     ]
    },
    "id": "arena-decor-kept",
-   "text": "The arena's decor is kept as in the original, except for the one-way arrow at the north drop (F003), along with the cartographer's floorplan (arena-kept). mg view --of zone shows the channels, their bowls, the bridge and spur stands and the six nests in this zone. If the arena is taken out, its decor goes too: everything in the groups north-corridor, arena and middle-platform.",
+   "text": "The arena belongs to this map now (F001). Its decor was checked against the new upper and lower pictures: the fire stands in the channels, along the two bridges and on the two side platforms lie where they are drawn, so they stay. New is only the water in the two channels (channels-filled).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -134,13 +135,13 @@
     ]
    },
    "id": "terrace-stands-not-drawn",
-   "text": "The zone view shows two more fire stands on the north terrace, near (985, 669) and (999, 669), read by eye from the picture. The original does not draw them and the brief does not list them as new, so they were left out.",
+   "text": "The new upper picture and the 3D view show two more fire stands on the north terrace, at about (987, 669) and (997, 669), at the inner corners of the rock blocks (wall-12). The original does not draw them and the brief does not list them as new, so they are left out here too. If they are wanted, they belong on both maps.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -163,21 +164,40 @@
   {
    "applies_to": {
     "box": [
-     976,
-     524,
-     1006,
-     628
+     984,
+     568,
+     1000,
+     598
     ]
    },
-   "id": "one-way-arrow-past-the-way",
-   "text": "The one-way arrow at the north drop (F003) has its own size, so its head lies past the faded end of the way at y 556. This is known. The way should not be drawn longer for it: map 2's corridor turns east there. The regeneration had put a second, identical arrow on top of it. One is left, with the id one-way-north; drop-arrow, the id that F003 and F005 cite, is gone.",
+   "id": "one-way-arrow-size",
+   "text": "The one-way arrow at the north drop, one-way-north, came into this run at half size (56 x 20) and is unchanged. It now lies whole on the drawn way. Its head is 10.5 px wide and the floor between the wall lines 9 px, so both wings touch the walls, where E-09 asks for about 2 px free. At 0.3, the smallest size L-06 allows, about 1.3 px would stay free. I left it, because this run takes back no change that came with the files; if the original's arrow is made smaller, this one should follow. F005 cites it under its old id, drop-arrow.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "channels-filled",
+   "applies_to": {
+    "box": [
+     974,
+     779,
+     1010,
+     817
+    ]
+   },
+   "text": "Both channels are filled with rm-f-pond (pond-channel-west, pond-channel-east) on the outlines wall-t15382 and wall-2, as arena-channels asks and W-12 has it. The pictures show dark, dry ground there; the data's water counts. The original may still have them without water; its drawing is not in this folder to compare.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -265,6 +285,24 @@
    "outputs": {
     "decor.svg": "57533fdd7d43f587d06bf69bf3a122d601db504c",
     "labels.json": "0c1a24d0a51eae9faa037ec473753e5a4d33ffcd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "83788963e9c9399fcb655d81c926cde2d535f398",
+    "drawing.svg": "0bc9b4ad8d3e9069a9b4ee01ab03cdd34b1a228b",
+    "edges.geojson": "8a04d61e51f151962db8504f81237d2dbbb4bc25",
+    "features.geojson": "5c5770e320e4316efbcbd9c638760d436133de1b",
+    "frame.json": "d4d0092b338f050c9f578d0ac67cb2fcbd157ed0",
+    "trim.json": "423c858319675b2f88a0e04b49df0b9d296fe879",
+    "walkable.geojson": "63e4b5410828a6a9290ed9d651f6aef70bee31dc"
+   },
+   "outputs": {
+    "decor.svg": "9e4fbce5bcf534cd550c77ff6f7e69da4331cc73",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
  ]
