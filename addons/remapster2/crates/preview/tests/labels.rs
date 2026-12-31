@@ -2,13 +2,14 @@
 //!
 //! ```text
 //! PACK=<map pack folder> cargo test --release -p rm-preview --test labels -- --ignored --nocapture
-//! PACK=<map pack folder> OUT=<folder> MAPS="230-0 9-1" ZOOMS="1.8 4" SCREEN=1080 cargo test ... pictures -- --ignored
+//! PACK=<map pack folder> OUT=<folder> MAPS="230-0 9-1" ZOOMS="1.8 4" SCREEN=1080 SIZE=75 cargo test ... pictures -- --ignored
 //! ```
 use rm_core::{
     draw::{Batch, DrawList, Pixels, Rect, Tex, Upload, Vertex, WHITE},
     labels::{Labels, PICTURES_MEET},
     map_look::MapLook,
     pack::{Exit, Index, Label, Leader, Line, MapData, UNITS},
+    scale::Scale,
     theme::Theme,
     view::View,
     widget::Widget,
@@ -22,6 +23,15 @@ use std::{
     sync::Arc,
     time::{Duration, Instant},
 };
+
+/// A small screen, the usual one and 4K, and then the smallest and the largest interface.
+const SCALES: [Scale; 5] = [
+    Scale { screen: 2.0 / 3.0, size: 1.0 },
+    Scale { screen: 1.0, size: 1.0 },
+    Scale { screen: 2.0, size: 1.0 },
+    Scale { screen: 1.0, size: 0.7 },
+    Scale { screen: 2.0, size: 1.5 },
+];
 
 /// The theme's colours that names use.
 const CSS: &str = ".fill-ink{fill:#33261b}.stroke-ink{stroke:#33261b}.stroke-gold{stroke:#dcb372}.fill-text{fill:#f4e3bd}\
@@ -108,14 +118,14 @@ fn pictures() {
     let set = |name: &str, or: &str| std::env::var(name).unwrap_or(or.into());
     let mut pack = Pack::open();
     let high: f32 = set("SCREEN", "1080").parse().unwrap();
-    let scale = high / 1080.0;
+    let of = Scale::new(high, set("SIZE", "100").parse().unwrap());
+    let scale = of.screen;
     let (w, h) = ((1700.0 * scale) as u32, (930.0 * scale) as u32);
     let clip = Rect { x: 0.0, y: 0.0, w: w as f32, h: h as f32 };
     for name in set("MAPS", "230-0").split(' ') {
         let (zone, map) = name.split_once('-').unwrap();
         let map = MapId { zone: zone.parse().unwrap(), map: map.parse().unwrap() };
-        let labels =
-            Labels::new(map, &pack.data(map), &pack.index, scale, &Theme::ours(Widget::Fullmap), &Words::ours());
+        let labels = Labels::new(map, &pack.data(map), &pack.index, of, &Theme::ours(Widget::Fullmap), &Words::ours());
         let (labels, _, sheet, _) = pack.draw(labels);
         for zoom in set("ZOOMS", "1.8").split(' ') {
             let pixels = zoom.parse::<f32>().unwrap() * scale;
@@ -154,7 +164,8 @@ fn pictures() {
 
 /// Goes through the zooms of a screen from far too small to the largest, and stops at the first two names that overlap, that go
 /// away again, or that depend on where the map is moved to. Returns how many show at each zoom.
-fn check(labels: &Labels, request: &ArtRequest, sheet: &Pixels, places: &[OnSheet], scale: f32) -> Vec<(f32, usize)> {
+fn check(labels: &Labels, request: &ArtRequest, sheet: &Pixels, places: &[OnSheet], of: Scale) -> Vec<(f32, usize)> {
+    let scale = of.screen;
     let clip = Rect { x: 0.0, y: 0.0, w: 1920.0 * scale, h: 1080.0 * scale };
     let share = |p: &OnSheet| [p.x as f32 / sheet.w as f32, p.y as f32 / sheet.h as f32];
     // Where the letters and the plates are on the sheet. The glow may go beyond what a name covers, and lines go anywhere.
@@ -180,7 +191,8 @@ fn check(labels: &Labels, request: &ArtRequest, sheet: &Pixels, places: &[OnShee
                 for (b, rb) in &shown[i + 1..] {
                     let both = ra.and(*rb);
                     let icons = labels.is_icon(*a) && labels.is_icon(*b);
-                    let most = if icons { [ra.w, ra.h, rb.w, rb.h].into_iter().fold(99.0, f32::min) } else { 0.0 };
+                    let most =
+                        if icons { [ra.w, ra.h, rb.w, rb.h].into_iter().fold(f32::INFINITY, f32::min) } else { 0.0 };
                     let most = most * PICTURES_MEET + if icons { 1.0 } else { 0.0 }; // by rounding
                     assert!(both.w <= most || both.h <= most, "{a} and {b} at zoom {zoom}: {ra:?} {rb:?}");
                 }
@@ -268,16 +280,16 @@ fn no_two_names_overlap_on_made_up_maps() {
                 priority: random(4) as u8,
             });
         }
-        let scale = [2.0 / 3.0, 1.0, 2.0][n % 3];
+        let of = SCALES[n % SCALES.len()];
         let (labels, request, sheet, places) = pack.draw(Labels::new(
             MapId { zone: 1, map: 0 },
             &data,
             &pack.index,
-            scale,
+            of,
             &Theme::ours(Widget::Fullmap),
             &Words::ours(),
         ));
-        let counts = check(&labels, &request, &sheet, &places, scale);
+        let counts = check(&labels, &request, &sheet, &places, of);
         hidden += labels.count() - counts[45].1;
         all += labels.count();
     }
@@ -293,19 +305,19 @@ fn no_two_names_overlap_on_any_map() {
         "map kind | names and exits, shown at 0.5, 1.0, where the map fits (1.75), zoom that shows all | sheet at 2160 | draw | new and drawn"
     );
     for (map, kind) in pack.maps() {
-        for scale in [2.0 / 3.0, 1.0, 2.0] {
+        for of in SCALES {
             let data = pack.data(map);
             let start = Instant::now();
-            let labels = Labels::new(map, &data, &pack.index, scale, &Theme::ours(Widget::Fullmap), &Words::ours());
+            let labels = Labels::new(map, &data, &pack.index, of, &Theme::ours(Widget::Fullmap), &Words::ours());
             let new = start.elapsed();
             let (mut labels, request, sheet, places) = pack.draw(labels);
             let start = Instant::now();
             labels.drawn([sheet.w as f32, sheet.h as f32], places.clone());
             let once = new + start.elapsed();
-            let counts = check(&labels, &request, &sheet, &places, scale);
+            let counts = check(&labels, &request, &sheet, &places, of);
             seen += labels.count();
             assert!(sheet.w.max(sheet.h) <= 2048);
-            if scale == 2.0 {
+            if of == SCALES[2] {
                 let at = |zoom: f32| counts.iter().find(|(z, _)| *z >= zoom).unwrap().1;
                 let all = counts.iter().find(|(_, n)| *n == labels.count()).map(|(z, _)| *z);
                 println!(

@@ -5,6 +5,7 @@ use crate::{
     labels::Labels,
     map_look::Tone,
     pack::{Index, MapData},
+    scale::Scale,
     sheet::Sheet,
     state::Layers,
     theme::{Theme, Tint},
@@ -66,7 +67,7 @@ impl Names {
         subject: Subject,
         full: bool,
         index: &Index,
-        scale: f32,
+        scale: Scale,
         theme: &Theme,
         tone: Tone,
         words: &Words,
@@ -103,11 +104,11 @@ impl Names {
         let style = theme.style(theme.text.size.weight, Tint::Text);
         let text = |text: &String, size: f32| Art::Text {
             text: text.clone(),
-            size: (size * scale).max(1.0),
+            size: (size * scale.ui()).max(1.0),
             style: style.clone(),
         };
         let mut title = Title::new(index, subject, words);
-        title.fit(room, letters, theme, scale);
+        title.fit(room, letters, theme, scale.ui());
         request.tone = tone;
         // First, as a sheet that is full leaves out the last ones.
         request.items.splice(0..0, title.names.iter().zip(Title::sizes(theme)).map(|(name, size)| text(name, size)));

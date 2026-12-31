@@ -798,7 +798,8 @@ fn the_game_never_gets_half_a_click() {
         seed ^= seed << 13;
         seed ^= seed >> 7;
         seed ^= seed << 17;
-        (seed >> 20) as usize % below
+        // The same on 32 bits, so that it plays the same everywhere.
+        ((seed >> 20) % below as u64) as usize
     };
     let looks = [PAPER.replace("show = false", "show = true"), CHALK.to_string()];
     let (mut presses, mut edits, mut panels) = (0, 0, 0);

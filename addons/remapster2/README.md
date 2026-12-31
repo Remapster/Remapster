@@ -133,6 +133,7 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `unwatch Leaping Lizzy`, `unwatch` | takes it away from that name, or from all of them |
 | `show`, `hide` | turns the map on and off |
 | `settings` | opens and closes the settings |
+| `size 80`, `size` | makes everything of ours larger or smaller, from 50 to 150 percent, or says how large it is |
 | `edit` | begins the edit mode, or ends it: drag the minimap, the compass or a button, pull a corner to resize |
 | `theme` | which themes there are |
 | `theme moss`, `theme mine/moss` | uses this pack for each widget that it has a theme for; with the name of the package when several have a pack `moss` |
@@ -178,7 +179,7 @@ A box belongs only where the game's number is wrong or missing, or where it cuts
 
 The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in the settings says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
 
-**The pictures of markers** are those of the old addon, one PNG for each kind, drawn pixel for pixel: `raster/src/marker.rs`. The shop signs (76 to 78 pixels) have half their size below 1620 lines and their own above, all others always their own. The half is made once, with the sheet. `data/markers.toml` says which kind has which picture and which pixel of it stands on the place, and the pack takes that over as a share of the picture's size. A marker whose picture is missing or damaged has that of an exit, and chat says so once. A theme can make all of them larger or smaller, put a plate under them (`[markers]`), and have other pictures in some zones, in folders such as `icons-dynamis`. Only a theme that has such a folder is drawn again when the zone changes.
+**The pictures of markers** are those of the old addon, one PNG for each kind: `raster/src/marker.rs`. At an interface size of 100 percent they are drawn pixel for pixel. The shop signs (76 to 78 pixels) then have half their size below 1620 lines and their own above, all others always their own. At another size each is that much larger or smaller. The half is made once, with the sheet. `data/markers.toml` says which kind has which picture and which pixel of it stands on the place, and the pack takes that over as a share of the picture's size. A marker whose picture is missing or damaged has that of an exit, and chat says so once. A theme can make all of them larger or smaller, put a plate under them (`[markers]`), and have other pictures in some zones, in folders such as `icons-dynamis`. Only a theme that has such a folder is drawn again when the zone changes.
 
 **The mouse over a marker** says what it is, and over an exit without a name where it leads. The same goes for a number at one of many ways into a zone, whose name is only in a box on the map ([SPEC 57](../../docs/mapgen/SPEC.md)). The name of an exit says it itself.
 
@@ -370,6 +371,13 @@ A **theme** is the look of one **widget**: of the minimap, or of the full map, w
 - **The maps** look as in `paper`, in all eight types and in all kinds of zones. The packs have no `map.toml`, so they get ours. `paper-map` below `[game]` does the same for what lies on the maps, which has its colours and its font from `theme.toml`: dots, the arrow, ways out, pins and the letters of the ruler. `on_map` in `core/src/theme.rs` says where a value comes from, and `map_css` colours the pictures.
 - **Beside the sheet**, where the full map shows more than the map has, the window goes on (`beside` in `core/src/window.rs`). In our other themes the paper goes on there. Our windows are solid, also where those of the game let the scene through, as they lie over a map.
 
+**The size of the interface** is one number for everything of ours: "Interface size" on the page "General" of the settings, `//rmap size 80`, or `interface-size` at the top of a settings file. It goes from 50 to 150 percent and is 75 at the start. `core/src/scale.rs` is the only place that makes a scale of it and of the height of the screen, and `core/tests/size.rs` checks that all that shows and all that can be clicked follows.
+
+- **What follows:** the minimap with its buttons, the compass, all windows and menus, text, names, markers, dots and pins. The size of the minimap that a player has set is that at 100 percent, and so are all sizes in a `theme.toml`.
+- **What does not:** the maps themselves, so a smaller minimap shows less of the map and not a coarser one. The distance of the minimap and the compass from the edges of the screen stays as well. A larger minimap never goes over the far side of the screen.
+- **The smallest size** depends on the screen, as text has to stay readable: 100 percent at 720 lines, 80 at 900, 70 at 1080, and 50 from 1440 lines on. A smaller one in a file is kept for another screen, and this one shows its smallest.
+- **A change** needs no reload. The sheets are drawn anew for the new size. Until one is there, its widget goes on in the old size, so what shows and what can be clicked are always the same. The old texture is let go before the new one is made.
+
 **The settings** have three tabs, for what counts for everything, for the minimap and for the compass, and below them what every tab has. A new option is one more line in `Now::rows` of `core/src/panel.rs`: the panel measures itself, and its rows get lower on a screen where the highest tab would not fit.
 
 **The edit mode** is the only way to move the minimap and its buttons. It ends with "Done", Escape, a zone change, a menu of the game, the full map, a logout and an unload. If a mouse button is still down when the addon is unloaded, the game gets its release: there is nothing left of us that could keep it.
@@ -382,6 +390,7 @@ What still is in code, and why:
 | which dots show, and 6 yalms for "higher up" | Rules of fairness, not of looks. No file can change what a watched name does. |
 | where names go when they are close to each other, their leaders or walls | One set of rules for 68 maps; a wrong number hides names. |
 | the shapes of the maps, and the fonts and sizes of the names on them | They are in the maps' files. |
+| the range of the interface size, and the smallest that a screen can have | Below it nobody could read the smallest text. |
 | a few distances in the header, the settings and the edit mode | They follow from the sizes of the text and icons, which the theme has. |
 | the file name of each icon | The theme has to find them somehow. |
 

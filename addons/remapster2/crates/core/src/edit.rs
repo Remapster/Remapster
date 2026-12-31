@@ -47,6 +47,7 @@ struct Body {
     view: Rect,
     screen: Rect,
     scale: f32,
+    screen_scale: f32,
     /// How far its border goes beyond it.
     around: f32,
 }
@@ -55,9 +56,10 @@ impl Desk<'_> {
     fn body(&self, widget: Widget) -> Option<Body> {
         match widget {
             Widget::Minimap => self.minimap.map(Body::of),
-            Widget::Compass => {
-                self.compass.map(|s| Body { view: s.all, screen: s.screen, scale: s.scale, around: 0.0 })
-            }
+            Widget::Compass => self.compass.map(|s| {
+                let Strip { all, screen, scale, screen_scale, .. } = *s;
+                Body { view: all, screen, scale, screen_scale, around: 0.0 }
+            }),
             Widget::Fullmap => None,
         }
     }
@@ -65,7 +67,7 @@ impl Desk<'_> {
 
 impl Body {
     fn of(l: &Layout) -> Self {
-        Self { view: l.view, screen: l.screen, scale: l.scale, around: l.around() }
+        Self { view: l.view, screen: l.screen, scale: l.scale, screen_scale: l.screen_scale, around: l.around() }
     }
 }
 
@@ -305,7 +307,7 @@ fn is_centred(from: f32, size: f32, screen: f32) -> bool {
 /// there.
 fn placed(view: Rect, body: &Body) -> (Edge, [f32; 2]) {
     let along = |from: f32, size: f32, screen: f32, middle: bool| {
-        let far = |pixels: f32| (pixels / body.scale * 10.0).round() / 10.0;
+        let far = |pixels: f32| (pixels / body.screen_scale * 10.0).round() / 10.0;
         if middle && is_centred(from, size, screen) {
             (0, 0.0)
         } else if from + size / 2.0 < screen / 2.0 {
@@ -339,7 +341,7 @@ mod tests {
     fn layout(own: &Settings, screen: [u32; 2]) -> Layout {
         let mut theme = Theme::ours(Widget::Minimap);
         own.arrange(Widget::Minimap, Choice::default(), &mut theme);
-        Layout::new(&theme, screen).unwrap()
+        Layout::new(&theme, screen, 100.0).unwrap()
     }
 
     fn on(layout: &Layout) -> Desk<'_> {
@@ -408,7 +410,7 @@ mod tests {
         let strip = |own: &Settings, screen| {
             let mut theme = Theme::ours(Widget::Compass);
             own.arrange(Widget::Compass, Choice::default(), &mut theme);
-            Strip::new(&theme, screen).unwrap()
+            Strip::new(&theme, screen, 100.0).unwrap()
         };
         for screen in [[1920, 1080], [3840, 2160], [1280, 720], [1024, 768]] {
             let pull = |own: &mut Settings, hold: Hold, by: [f32; 2]| {

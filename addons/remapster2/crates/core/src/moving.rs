@@ -80,7 +80,7 @@ pub struct On<'a> {
     pub mask: Option<Rect>,
     /// How high the player is, on this map. `None`: they are on another one.
     pub height: Option<f32>,
-    /// Of the window.
+    /// Pixels per pixel of a screen 1080 high. All of this is a part of the map, so the size of the interface does not count.
     pub scale: f32,
 }
 

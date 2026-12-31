@@ -344,7 +344,7 @@ impl Full {
     /// The mouse is here, with the button down.
     fn drag(&mut self, at: [f32; 2], window: &Window) {
         let Some(held) = self.held.as_mut().filter(|_| finite(at)) else { return };
-        let still = STILL * window.scale;
+        let still = STILL * window.screen_scale;
         held.moved |= (at[0] - held.from[0]).abs().max((at[1] - held.from[1]).abs()) >= still;
         match held.hold {
             Hold::Map => {
@@ -393,7 +393,7 @@ impl Full {
         }
 
         let [w, h] = [window.map.w, window.map.h];
-        let fit = w.min(h) / (UNITS * window.scale);
+        let fit = w.min(h) / (UNITS * window.screen_scale);
         self.zoom.limit(fit, CLOSEST.max(fit));
         self.number = pointer.number;
         if let (Some(at), Some(held)) = (pointer.at, self.held)
@@ -415,7 +415,7 @@ impl Full {
         if opens && !self.chosen {
             self.zoom.jump(opening(window, drawn));
         }
-        let zoom = self.zoom.advance(seconds) * window.scale;
+        let zoom = self.zoom.advance(seconds) * window.screen_scale;
         let before = before.filter(|(shown, _)| *shown == map).map(|(_, view)| view);
         let last = before.map(|view| view.at);
         let middle = window.map.middle();
@@ -485,7 +485,7 @@ fn room(window: &Window) -> [f32; 2] {
 fn opening(window: &Window, [left, top, right, bottom]: Bounds) -> f32 {
     let [x, y] = room(window);
     let closest = ((window.map.w - 2.0 * x) / (right - left)).min((window.map.h - 2.0 * y) / (bottom - top));
-    (closest / window.scale).min(OPENING)
+    (closest / window.screen_scale).min(OPENING)
 }
 
 /// Where to look to have the player in the window, and of what is drawn as much as it can hold: when that is all, the view

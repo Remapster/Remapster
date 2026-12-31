@@ -8,6 +8,7 @@ use crate::{
     dots::Dots,
     draw::{Rect, WHITE},
     minimap::{along, even},
+    scale::Scale,
     scan::{Scan, Tip, Tracked},
     sheet::{Icon, Pictures, faint},
     state::{Kind, Name, Snapshot},
@@ -38,28 +39,31 @@ const QUIET: f32 = 12.0;
 pub struct Strip {
     pub all: Rect,
     pub screen: Rect,
-    /// Pixels per pixel of a screen 1080 high.
+    /// Pixels per pixel of a screen 1080 high, in the size that the player has chosen.
     pub scale: f32,
+    /// The same without that size: for how far it is from the edges of the screen.
+    pub screen_scale: f32,
     /// From the middle to where things are that lie exactly at the player's side.
     reach: f32,
 }
 
 impl Strip {
-    /// `None` for a screen that is none.
-    pub fn new(theme: &Theme, screen: [u32; 2]) -> Option<Self> {
+    /// `None` for a screen that is none. `size`: that of the interface, in percent.
+    pub fn new(theme: &Theme, screen: [u32; 2], size: f32) -> Option<Self> {
         if !screen.iter().all(|s| (1..=16384).contains(s)) {
             return None;
         }
         let [w, h] = screen.map(|s| s as f32);
-        let (scale, place) = (h / 1080.0, &theme.place);
+        let (of, place) = (Scale::new(h, size), &theme.place);
+        let scale = of.ui();
         let size = [even(place.width * scale), even(place.height * scale)].map(|s| s.max(2.0));
         let (wide, high) = (size[0].min(w), size[1].min(h));
         // Always all of it on the screen, whatever a file says.
-        let x = along(place.corner.x, w, wide, place.offset[0] * scale).clamp(0.0, w - wide);
-        let y = along(place.corner.y, h, high, place.offset[1] * scale).clamp(0.0, h - high);
+        let x = along(place.corner.x, w, wide, place.offset[0] * of.screen).clamp(0.0, w - wide);
+        let y = along(place.corner.y, h, high, place.offset[1] * of.screen).clamp(0.0, h - high);
         let reach = (wide / 2.0 - theme.bar.ends * scale).max(wide / 4.0);
         let screen = Rect { x: 0.0, y: 0.0, w, h };
-        Some(Self { all: Rect { x, y, w: wide, h: high }, screen, scale, reach })
+        Some(Self { all: Rect { x, y, w: wide, h: high }, screen, scale, screen_scale: of.screen, reach })
     }
 }
 

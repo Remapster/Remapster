@@ -3,6 +3,7 @@ use crate::{
     draw::Rect,
     input::Area,
     parts::{Edge, Part, Place, Shape, Spot},
+    scale::Scale,
     sheet,
     theme::{self, Theme},
     widget::Widget,
@@ -19,8 +20,10 @@ pub struct Layout {
     pub view: Rect,
     /// How far from its middle the view shows anything.
     pub reach: f32,
-    /// Pixels per pixel of a screen 1080 high.
+    /// Pixels per pixel of a screen 1080 high, in the size that the player has chosen.
     pub scale: f32,
+    /// The same without that size: for the map, and for how far the view is from the edges of the screen.
+    pub screen_scale: f32,
     /// What sits on it, but for the north marker, which moves.
     pub items: Vec<Item>,
     /// The size of the north marker, if there is one.
@@ -66,22 +69,26 @@ impl Drawn {
 }
 
 impl Layout {
-    /// `None` for a screen that is none.
-    pub fn new(theme: &Theme, screen: [u32; 2]) -> Option<Self> {
+    /// `None` for a screen that is none. `size`: that of the interface, in percent.
+    pub fn new(theme: &Theme, screen: [u32; 2], size: f32) -> Option<Self> {
         if !screen.iter().all(|s| (1..=16384).contains(s)) {
             return None;
         }
         let [w, h] = screen.map(|s| s as f32);
-        let (scale, m, border) = (h / 1080.0, &theme.place, &theme.border.size);
+        let (of, m, border) = (Scale::new(h, size), &theme.place, &theme.border.size);
+        let scale = of.ui();
         let around = (border.around * scale).ceil().min(LARGEST / 4.0);
         let size = even((m.size * scale).min(LARGEST - 2.0 * around)).max(2.0);
-        let x = along(m.corner.x, w, size, m.offset[0] * scale);
-        let y = along(m.corner.y, h, size, m.offset[1] * scale);
+        // A larger one grows away from its corner, and no farther than to the other side of the screen.
+        let far = |offset: f32, screen: f32| (offset * of.screen).min((screen - size - around).max(around));
+        let x = along(m.corner.x, w, size, far(m.offset[0], w));
+        let y = along(m.corner.y, h, size, far(m.offset[1], h));
         let mut layout = Self {
             screen: Rect { x: 0.0, y: 0.0, w, h },
             view: Rect { x, y, w: size, h: size },
             reach: if m.shape == Shape::Circle { size / 2.0 } else { size * std::f32::consts::FRAC_1_SQRT_2 },
             scale,
+            screen_scale: of.screen,
             items: Vec::new(),
             north: theme.spot(Part::North).map(|_| even(theme.sizes.north * scale)),
             shape: m.shape,
@@ -206,8 +213,8 @@ impl Layout {
         })
     }
 
-    /// `marks`: the pictures of the markers. `files`: see `ArtRequest`.
-    pub fn art(&self, theme: &Theme, words: &Words, marks: &[String], files: u32) -> ArtRequest {
+    /// `scale`: the one that this was made with. `marks`: the pictures of the markers. `files`: see `ArtRequest`.
+    pub fn art(&self, theme: &Theme, words: &Words, scale: Scale, marks: &[String], files: u32) -> ArtRequest {
         let [mask, frame] = self.drawn();
         let picture = &theme.border.picture;
         ArtRequest {
@@ -215,7 +222,7 @@ impl Layout {
             files,
             css: theme.css(),
             map_css: theme.map_css(),
-            items: sheet::items(Widget::Minimap, theme, words, self.scale, marks),
+            items: sheet::items(Widget::Minimap, theme, words, scale, marks),
             mask: document(mask.side, &self.outline(mask.around, 0.0, r##"fill="#fff""##)),
             frame: document(frame.side, &self.rim(theme)),
             over_frame: (!picture.is_empty()).then(|| (picture.clone(), (self.view.w + 2.0 * self.around) as u32)),
@@ -281,7 +288,7 @@ mod tests {
         });
         let mut theme = Theme::ours(Widget::Minimap);
         assert_eq!(theme.read(&text, Some(Widget::Minimap)).0, []);
-        Layout::new(&theme, screen).unwrap()
+        Layout::new(&theme, screen, 100.0).unwrap()
     }
 
     #[test]
@@ -356,7 +363,7 @@ mod tests {
             }
         }
         for screen in [[0, 1080], [1920, 0], [u32::MAX, u32::MAX]] {
-            assert!(Layout::new(&Theme::ours(Widget::Minimap), screen).is_none());
+            assert!(Layout::new(&Theme::ours(Widget::Minimap), screen, 100.0).is_none());
         }
     }
 }
