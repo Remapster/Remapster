@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.991; all floor 0.984); marked not floor, in none of these shares: 14777.9 m.u.² of reached floor: arena.ops[3] 5904.2 (top of the outer hills; steep on every side, no way up from the valley, the cave or the arena; also the tops of the arena's spires); arena.ops[4] 5668.3 (top of the hill in the middle, and of the outer hills in the south: cliffs all round); arena.ops[5] 404.5 (top of the outer hills; steep on every side, no way up from the valley, the cave or the arena); arena.ops[6] 376.3 (top of the outer hills; steep on every side, no way up from the valley, the cave or the arena); arena.ops[7] 1973.9 (top of the outer hills; steep on every side, no way up from the valley, the cave or the arena); arena.ops[8] 253 (hillside over the cave, behind the arena's rocks); arena.ops[9] 269.6 (hillside under the raised way into the arena, closed in by the way itself: nobody gets there); arena.ops[10] 284 (hillside under the arena's platform, closed in by it); arena.ops[11] 53.9 (hillside over the cave, behind the arena's rocks); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "63e0c12a366a7d4580ecb0347a1a2be136698107",
+    "walkable.geojson": "d1ed1cd112e9ed44c6ba074d84c5584d743c8a00"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, arena, shows the whole map. The way runs from the cave in the northwest (about 1 yalm high) east into the valley, round the hill in the middle (from about 0 up to 22 yalm), and up the raised way in the south into the round arena (25 yalm). There is no game map and the data has no exit.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "natural-lines-missing",
+   "text": "The wall lines have almost no natural edges: the natural tracer gave no line, whatever setting was tried. The foot of the hills along the valley, both sides of the cave and the mound round the arena have to be drawn from the edge of the floor in walkable.floor-L0.png and the texture map. The 16 traced lines are parts of the arena's rim, the sides of the raised way, a piece of the cave's end and three pieces of the valley's edge.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cave",
+   "text": "A cave under the hill: a round chamber in the west and a tunnel to its mouth in the east, near x 247. The trim takes the hill off it. The mouth is open to the valley; the south side runs close to the arena's mound, which lies some 20 yalm higher, and there is no way between them.",
+   "applies_to": {
+    "box": [
+     170,
+     157,
+     248,
+     187
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cave-disc",
+   "text": "The dark round shape in the cave's chamber is a flat stone disc between two torches, not a hole. It is probably where players come in and leave, but the data does not say so.",
+   "applies_to": {
+    "box": [
+     176,
+     163,
+     188,
+     176
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "raised-way",
+   "text": "The way into the arena is a raised slab of rock that climbs from the valley between two spires (24 to 28 yalm). It is walked floor and joins the arena without a step to draw. The hillside under it is closed in and marked as not floor: no dashed walls below it.",
+   "applies_to": {
+    "box": [
+     219,
+     256,
+     250,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-rings",
+   "text": "The dark rings round the arena are spires of rock, cut about 3 yalm over the ground and hollow in the data. The ground seen inside a ring is not floor. The spires stand close together and form the arena's rim. Their upper parts, the horns between them and the large statue head over the north side are removed: they hide the arena, the cave and the ground between the spires.",
+   "applies_to": {
+    "box": [
+     153,
+     180,
+     263,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "mound-behind-spires",
+   "text": "The grass between and behind the spires is kept in the picture, as the data has floor there. Whether players can get between the spires is not known: the data gives no walls nobody sees for certain. In the pictures it reads as the outside of the rim.",
+   "applies_to": {
+    "box": [
+     149,
+     181,
+     267,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hilltops",
+   "text": "The tops of the outer hills and of the hill in the middle are marked as not floor and are left out of the picture: steep on every side. The green on them in walkable.floor-L0.png is no floor to draw. The hill in the middle is raised ground: full outline, bare paper inside.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "63e0c12a366a7d4580ecb0347a1a2be136698107",
+    "walkable.geojson": "d1ed1cd112e9ed44c6ba074d84c5584d743c8a00"
+   },
+   "outputs": {
+    "trim.json": "7ea267d4220925c257f2fa8a63a16a811b407ef3"
+   }
+  }
+ ]
+}
