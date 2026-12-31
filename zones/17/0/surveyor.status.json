@@ -1,0 +1,183 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6e49b8825ac82af39a4b78f6a38d413c1efb37da",
+    "frame.json": "6bd51d29015a9aaac95c4fd0f265ce9ad8f4b763",
+    "walkable.geojson": "8fde0ec17d2777cd8aae7121a0771fb8419dcd4f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ragged-rim",
+   "text": "The arena floor is a natural sheet of pale growth with a ragged edge that hangs over empty space. The wall lines have nothing along that edge (tracing settings did not change it), so draw it from the texture map: x 207 to 307, y 183 to 328 in map units, with a waist about 30 wide at y 255. The walkable data stops up to about 10 map units inside the drawn edge.",
+   "applies_to": {
+    "box": [
+     206,
+     182,
+     308,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platforms",
+   "text": "At the north and the south a built platform at 2 yalm stands on the arena floor at about 1 yalm. Four steps lead up to each, at x 247 to 265: y 206 to 211 in the north, y 301 to 306 in the south. The north wall lines run across the foot of the steps (y about 211), the south ones do not: that line is a stair, not a wall. The two ends mirror each other.",
+   "applies_to": {
+    "box": [
+     228,
+     172,
+     284,
+     340
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "Four real pillars stand on the platforms, about 5.6 map units square, at (239,183), (273,183), (239,329) and (273,329). The trim shows their feet, cut at 6 yalm; in the game they rise to about 29 yalm.",
+   "applies_to": {
+    "box": [
+     236,
+     180,
+     276,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "high-walls",
+   "text": "The thin straight lines and the squares round the arena are high brick walls and towers, 26 to 29 yalm high, that go down into empty space. The trim keeps them because they are what a player sees round the arena. From x 190 to 322 they enclose it; beyond that they run on west to x 58 and east to x 454 along y 228 and y 284, beside two halls without any floor. They touch the walked floor only at the north and south ends. Whether the map draws them, and how far, is open: there is no game map to go by.",
+   "applies_to": {
+    "box": [
+     58,
+     180,
+     454,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-exit",
+   "text": "The exit z0h0 to Promyvion - Holla is at (256,329), in the arch of the south platform. The rest of that platform (to y 340) and the straight way on (x 250 to 262, to y 396) lie past the exit: the pictures show them, nobody walks there.",
+   "applies_to": {
+    "box": [
+     234,
+     328,
+     278,
+     397
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-way",
+   "text": "The way behind the north door _0h0 (256,183) counts as reached only because the data takes every door as open. It runs straight to (256,116) and ends there in empty space with no exit listed. The data does not say whether players ever get through the door.",
+   "applies_to": {
+    "box": [
+     234,
+     115,
+     278,
+     184
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "undrawn-ground",
+   "text": "The brief's two large floors past the exit (about 2480 square yalms each, height 0.75 to 0.95) reach far outside the drawn sheet, where the pictures show nothing. Do not take their outline for floor.",
+   "applies_to": {
+    "box": [
+     143,
+     171,
+     369,
+     397
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-overhead",
+   "text": "Removed by the cut, 3 yalms over the floor: the broken posts and beams over and beside the arena (_bos_mh_00 and _bos_mh_01), the upper pillars, and the arches and hanging growth over the ways at y 151 to 184 and y 327 to 361. Nobody walks on them. There is no game map of this place, so no shape of one is lost.",
+   "applies_to": {
+    "box": [
+     129,
+     151,
+     383,
+     361
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6e49b8825ac82af39a4b78f6a38d413c1efb37da",
+    "frame.json": "6bd51d29015a9aaac95c4fd0f265ce9ad8f4b763",
+    "walkable.geojson": "8fde0ec17d2777cd8aae7121a0771fb8419dcd4f"
+   },
+   "outputs": {
+    "trim.json": "5e74adf18b2a3a9276800ff0f94edc55518e4fed"
+   }
+  }
+ ]
+}
