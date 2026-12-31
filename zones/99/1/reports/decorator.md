@@ -1,18 +1,18 @@
 # Decorator report, 99/1 Castle Oztroja [S], r0 of the regeneration
 
-No findings and no remarks to answer. The map is an alternate of 151/1, whose changes on master are in the files already.
+No open findings. Two remarks, both done. They also answer the question of F002.
 
-## Checked
-- **Stairs on the way east (J-8)**: new from the original. They fit this map too: the height map climbs evenly from x 1220 to 1270. Kept as they came. The earlier handoff said that none are drawn there; that entry is replaced.
-- **Tunnel stairs (row 1)**: the three flights still match the height map and lie between the tunnel's dashed sides. Unchanged.
-- No water in the brief or on the game map. The game map prints no name but the exit's and the title, which mapgen adds.
+## Remarks
+- **hall-no-statue** (G-8): `statue-hall-plinth` and `statue-hall` are taken out. Nothing is drawn in their place; the middle west arch is plain, open floor.
+- **round-room-fire-stand** (H-9): `statue-room-dais` and `statue-room-figure`, which had come over from the original, are taken out; `statue-room-plinth` was already gone. In their place stands one plain circle, `fire-stand`, at (1056, 1120), radius 5, on `decorations`.
 
-## Changed
-- **Exit arrow to Meriphataud Mountains [S]**: moved 16 px east, so that it starts just past the end of the drawn way out and lies where the game map has it. The name stays in its place.
+## The ticket
+- The solid sides past the passages (E-02) are the cartographer's. In the preview those at G-7, J-8 and I-10 are solid, and the tunnel's stay dashed. Nothing in the decor had to follow.
 
 ## Left as it was
-- New braziers, torches, banners and ropes: too small, not on the game map.
+- The stairs on the way east and in the tunnel, and the exit's name and arrow. The label check, leaders and decor-check find nothing.
+- Other braziers, torches, banners and ropes: too small, not on the game map.
 - Trap door and lid: plain floor (R-07).
 
 ## Unsure
-- **The two statues** (F002, still open), at (930, 1056) and (1056, 1124), come from the original. This map's data shows none at either spot, but the game may place such figures itself. Kept until an editor who knows the zone decides.
+- Nothing in the decor. The faint band on the way past I-10 (F005, for compose) still shows in the preview.

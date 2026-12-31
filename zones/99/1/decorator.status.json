@@ -61,6 +61,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "14b6b4825699e6178a9c357b00d014242305940c",
+    "drawing.svg": "32a465411f3861d2d3789199c7816734bca17079",
+    "edges.geojson": "bca61efcd5b6044d030c442ef9b4f4e6452928c4",
+    "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+    "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+    "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28",
+    "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -85,22 +104,42 @@
    "at": "2026-12-25"
   },
   {
+   "id": "statues-taken-out",
+   "meant": true,
    "applies_to": {
     "box": [
-     920,
-     1046,
-     1066,
-     1134
+     904,
+     1030,
+     948,
+     1082
     ]
    },
-   "id": "statues-not-in-data",
-   "text": "Not settled: the two statue symbols of the original, at (930, 1056) and (1056, 1124), are kept. The data of this map shows no statue at either. The first spot is plain floor between two new braziers; in the small round room a brazier stands at (1056, 1120). The geometry may leave out figures the game places itself, and the brief does not list a statue as gone, so I did not remove them. If they are known to be absent in this time, take both out. F002 now asks an editor this; until it is answered the four shapes stay.",
+   "text": "Known difference from the original 151/1: no statue stands in the middle west arch. Remark hall-no-statue: statue-hall-plinth and statue-hall are taken out, and nothing is drawn in their place. This settles the earlier entry statues-not-in-data and the question of F002 for this place.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fire-stand-in-round-room",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1034,
+     1094,
+     1078,
+     1140
+    ]
+   },
+   "text": "Known difference from the original 151/1: a fire stand, not a statue. Remark round-room-fire-stand: statue-room-dais and statue-room-figure are taken out (statue-room-plinth was no longer in the file), and one plain circle, fire-stand, is drawn at (1056, 1120), radius 5. The group keeps its id statue-room, because the drawing uses it. This settles F002 for this place.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -112,8 +151,8 @@
     ]
    },
    "id": "east-stairs-from-original",
-   "text": "The stairs on the way east to map 99/2, x 1222 to 1272, came in with the changed original and stay. This map's heights agree: the floor climbs evenly from -0.2 yalm at x 1220 to 7.7 at x 1270. The last tread lies 2 px past the top; it is left as in the approved original.",
    "meant": true,
+   "text": "The stairs on the way east to map 99/2, x 1222 to 1272, came in with the changed original and stay. This map's heights agree: the floor climbs evenly from -0.2 yalm at x 1220 to 7.7 at x 1270. The last tread lies 2 px past the top; it is left as in the approved original.",
    "for": [
     "reviewer"
    ],
@@ -131,13 +170,13 @@
     ]
    },
    "id": "props-left-out",
-   "text": "Rows 2 and 5 to 9 of the brief: the new braziers, torches, banners and hanging ropes are small, the game map shows none, and they are not drawn. Rows 3, 4 and 10 ask for nothing in the decor.",
+   "text": "Rows 2 and 5 to 9 of the brief: the new braziers, torches, banners and hanging ropes are small, the game map shows none, and they are not drawn. Remark hall-no-statue says the same of the two fire stands and the banners in the middle west arch. The one fire stand drawn is that of remark round-room-fire-stand. Rows 3, 4 and 10 ask for nothing more in the decor.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -225,6 +264,24 @@
    },
    "outputs": {
     "decor.svg": "0239ed1b3d97b76034d32ade175b9732c62cf3c6",
+    "labels.json": "26f45ed785c66bdb1fda2172591c7c5212fa009a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "14b6b4825699e6178a9c357b00d014242305940c",
+    "drawing.svg": "32a465411f3861d2d3789199c7816734bca17079",
+    "edges.geojson": "bca61efcd5b6044d030c442ef9b4f4e6452928c4",
+    "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+    "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+    "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28",
+    "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+   },
+   "outputs": {
+    "decor.svg": "dd14ff6a38b7364445e6d3695519b1d3caa341f5",
     "labels.json": "26f45ed785c66bdb1fda2172591c7c5212fa009a"
    }
   }

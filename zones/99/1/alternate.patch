@@ -1,6 +1,6 @@
 alternate 99/1 of 151/1, layout 1
 drawing.svg   from aa0cb6a7f708a922b24f48f43b47e31aec4efe67 gives 32a465411f3861d2d3789199c7816734bca17079
-decor.svg     from ced2124d8b9ff97fb2f28148d12fa47ad0fb6ed5 gives 0239ed1b3d97b76034d32ade175b9732c62cf3c6
+decor.svg     from ced2124d8b9ff97fb2f28148d12fa47ad0fb6ed5 gives dd14ff6a38b7364445e6d3695519b1d3caa341f5
 labels.json   from 64a62e2a8730d7630887feb6231ecfbaa580fee6
 --- 151/1/drawing.svg
 +++ 99/1/drawing.svg
@@ -718,10 +718,30 @@ labels.json   from 64a62e2a8730d7630887feb6231ecfbaa580fee6
  </svg>
 --- 151/1/decor.svg
 +++ 99/1/decor.svg
-@@ -129,4 +129,84 @@ <path id="statue-room-dais" data-layer="landmarks" class="rm-s-detail" d="
- "/>
- <circle id="statue-room-figure" data-layer="landmarks" class="rm-f-ink" cx="1056" cy="1124" r="2"/>
+@@ -92,8 +92,6 @@ <g id="west-ring" data-name="West Ring">
+ <g id="west-ring" data-name="West Ring">
  </g>
+ <g id="great-hall" data-name="Great Hall">
+-<circle id="statue-hall-plinth" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="930" cy="1056" r="4"/>
+-<circle id="statue-hall" data-layer="landmarks" class="rm-f-ink" cx="930" cy="1056" r="1.5"/>
+ </g>
+ <g id="north-corridor" data-name="North Corridor">
+ </g>
+@@ -117,16 +115,86 @@ <g id="south-corridor" data-name="South Corridor">
+ <g id="south-corridor" data-name="South Corridor">
+ </g>
+ <g id="statue-room" data-name="Statue Room">
+-<path id="statue-room-dais" data-layer="landmarks" class="rm-s-detail" d="
+-M1053,1112
+-L1050,1120
+-L1050,1127
+-L1053,1130
+-L1059,1130
+-L1062,1127
+-L1062,1120
+-L1059,1112
++<circle id="fire-stand" data-layer="decorations" class="rm-f-paper rm-s-decoration" cx="1056" cy="1120" r="5"/>
++</g>
 +<g id="pit-and-tunnel" data-name="Pit and Tunnel">
 +<path id="stairs-tunnel-north" data-layer="stairs" class="rm-s-stair" d="
 +M1180,1096
@@ -748,7 +768,8 @@ labels.json   from 64a62e2a8730d7630887feb6231ecfbaa580fee6
 +L1188,1136
 +M1180,1140
 +L1188,1140
-+"/>
+ "/>
+-<circle id="statue-room-figure" data-layer="landmarks" class="rm-f-ink" cx="1056" cy="1124" r="2"/>
 +<path id="stairs-tunnel-middle" data-layer="stairs" class="rm-s-stair" d="
 +M1180,1160
 +L1188,1160
@@ -801,5 +822,5 @@ labels.json   from 64a62e2a8730d7630887feb6231ecfbaa580fee6
 +M1180,1268
 +L1188,1268
 +"/>
-+</g>
+ </g>
  </svg>
