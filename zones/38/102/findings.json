@@ -1,0 +1,106 @@
+{
+ "format": "remapster-findings/2",
+ "map": "38/102",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:38Z",
+   "reviewed": {
+    "decor.svg": "4d801e496546a30305b9f6de999f0f11d4a95c99",
+    "drawing.svg": "09bbc152a1c57fdf1d5c385d0a27146ecc163ad9",
+    "labels.json": "6f7da2e6819de7510a01f32ccc4c884b5d770a8f",
+    "map.svg": "2e00ee2183b43099540bdecf112b65c0f8006d3a"
+   },
+   "coverage": {
+    "F-4": "wall-1 passes the corner with even bends, closed; nothing else here",
+    "E-5": "rim closed and natural, floor runs exactly to the line",
+    "F-5": "rim clean; pillar-lone stands at (824, 680) as the height map has it, a post without wall line",
+    "G-4": "rim closed and on the ground's edge",
+    "H-4": "rim closed, two soft bays, clean",
+    "G-5": "open floor, scrub-1 at a clump the height map shows",
+    "H-5": "open floor, even tone, nothing missing",
+    "I-4": "rim clean and closed, follows the ground's edge",
+    "J-4": "rim clean and closed",
+    "I-5": "scrub-5 at its clump; the tip of wall-3 ends in the open as the ruin's wall does",
+    "J-5": "rim clean; tip of wall-4 is the ruin's broken wall",
+    "K-5": "rim clean and closed; bare paper outside",
+    "E-6": "rim clean and closed",
+    "F-6": "wall-2 with pillar-wall is the lone broken wall of the height map; its south end tapers in the open, meant. scrub-2 at its clump",
+    "E-7": "rim clean and closed; a notch of the ragged edge left out, as W-07 allows",
+    "F-7": "open floor, even tone, nothing missing",
+    "G-6": "open floor, even tone; top of scrub-3 only",
+    "H-6": "open floor, nothing missing",
+    "G-7": "scrub-3 and scrub-4 at their clumps; the inner rim is clean and closed, bare paper in the gap",
+    "H-7": "inner rim clean and closed, floor on its north side only",
+    "I-6": "west half of the east ruin: dais, two pale steps, two pillars and wall-3, wall-5 lie on the height map's shapes; the walls' free ends are meant",
+    "J-6": "east half of the ruin, same, with wall-4 and wall-6; no fault. scrub-6 at its clump",
+    "I-7": "inner rim clean and closed",
+    "J-7": "inner rim clean; open floor above it, foot of scrub-6",
+    "K-6": "rim clean and closed",
+    "K-7": "rim clean and closed, one corner to the south-east arm",
+    "L-7": "rim only cuts the corner, clean",
+    "E-8": "rim clean and closed; a narrow notch of the edge left out",
+    "F-8": "scrub-7 at its clump; top of west-pillar-n fits the height map",
+    "E-9": "rim clean and closed; the name's first letters keep clear of it",
+    "F-9": "west ruin: dais, three pale steps and four pillar bases fit the height map; no ledge needed. Al'Taieu beside it is pale and clear, but its place is not certain, raised for data",
+    "G-8": "open floor; the rim cuts the north-east corner cleanly",
+    "H-8": "rim clean and closed",
+    "G-9": "east edge of the west ruin: steps and west-pillar-e sit where the height map has them",
+    "H-9": "rim clean and closed",
+    "J-8": "inner rim clean and closed, bare paper outside",
+    "K-8": "neck of the south-east arm, open and wide, rim clean",
+    "K-9": "south rim of the arm clean and closed",
+    "L-8": "the south-east arm ends in a closed rim; the ground ends there in the data and no exit lies there (E-01)",
+    "L-9": "rim cuts the corner, clean",
+    "D-10": "rim of the south-west arm clean and closed",
+    "E-10": "open floor between the west ruin and the arm, wide and clear",
+    "D-11": "west side of the arm, rim clean and closed",
+    "E-11": "rim follows the outer edge; the barrier of the brief runs along that same edge, so one line is right",
+    "F-10": "scrub-8 at its clump, rim clean. A second marker for the way to Al'Taieu lies here at (752, 1288), see the finding for data",
+    "G-10": "south rim clean and closed",
+    "F-11": "rim cuts the corner, clean",
+    "H-10": "rim cuts the north-west corner, clean and closed",
+    "D-12": "south tip of the arm closed, as the ground ends there without an exit",
+    "E-12": "rim cuts the corner, clean"
+   },
+   "remarks": {
+    "decorator:wood-round-the-arena": "followed: the data shows no wood, so none is drawn. The 3D views to the north and at the ends of both arms show only a ragged edge with hanging grass and roots, and open air behind it."
+   },
+   "summary": "One closed platform with two ruins, a lone wall and a few clumps of scrub, all where the height and texture maps have them. The rim follows the ground and reads as the end of the way. One open question for the editors: which spot is the way to Al'Taieu."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "F-9/a2",
+   "box": [
+    655,
+    1080,
+    890,
+    1300
+   ],
+   "ids": [
+    "teleport.altaieu"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two spots are given for the way to Al'Taieu",
+   "text": "The brief's table of exits puts the way to Al'Taieu at (824, 1140), in the middle of the west ruin, set by hand and not exact. The marker promyvion_exit, which features.geojson gives zone 33 (Al'Taieu), is at (752, 1288) in F-10/b3, about 165 px away on open ground. The name stands beside the ruin, which fits the table. Nothing in the data here settles which spot is right. Please say which one it is. If it is the ruin, the map is right as it is and the marker should move; if it is the marker, the exit's position should be corrected, and the name then belongs beside (752, 1288). Also in: F-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

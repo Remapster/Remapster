@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [
+    "decorator:wood-round-the-arena"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4d801e496546a30305b9f6de999f0f11d4a95c99",
+      "drawing.svg": "09bbc152a1c57fdf1d5c385d0a27146ecc163ad9",
+      "labels.json": "6f7da2e6819de7510a01f32ccc4c884b5d770a8f",
+      "map.svg": "2e00ee2183b43099540bdecf112b65c0f8006d3a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "F-9/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two spots are given for the way to Al'Taieu"
+      }
+     ],
+     "remarks": {
+      "decorator:wood-round-the-arena": "e98bf21fb6e0"
+     }
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:wood-round-the-arena"
+    ],
+    "remarks": {
+     "decorator:wood-round-the-arena": "e98bf21fb6e0"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "967d07bd5e5a0eb6f6b52d24a464d5e64fda42de",
+      "frame.json": "b860ff30b5259ccb5140c8f6d2ff3555d14a526e",
+      "walkable.geojson": "2a17385e114ac2e829f44627761a77559c6caeb1"
+     },
+     "cartographer": {
+      "edges.geojson": "f47ab52e794e1b683850dd952f4526417d7acd49",
+      "features.geojson": "967d07bd5e5a0eb6f6b52d24a464d5e64fda42de",
+      "frame.json": "b860ff30b5259ccb5140c8f6d2ff3555d14a526e",
+      "trim.json": "a63f5c3b211644e675df3d0882060bf9bdf21ee7",
+      "walkable.geojson": "2a17385e114ac2e829f44627761a77559c6caeb1"
+     },
+     "decorator": {
+      "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+      "drawing.svg": "09bbc152a1c57fdf1d5c385d0a27146ecc163ad9",
+      "edges.geojson": "f47ab52e794e1b683850dd952f4526417d7acd49",
+      "features.geojson": "967d07bd5e5a0eb6f6b52d24a464d5e64fda42de",
+      "frame.json": "b860ff30b5259ccb5140c8f6d2ff3555d14a526e",
+      "trim.json": "a63f5c3b211644e675df3d0882060bf9bdf21ee7",
+      "walkable.geojson": "2a17385e114ac2e829f44627761a77559c6caeb1"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
