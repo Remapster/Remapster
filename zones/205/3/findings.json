@@ -143,6 +143,49 @@
     "reviewer:tunnel-drop-g7": "followed: ledge and arrow are checked against the two remarks and not raised"
    },
    "summary": "The new one-way drop at G-7 is drawn as the remarks ask, with its ledge from wall to wall and a small red arrow to the west. Chambers, tunnels and all four passages match the data and the game map. One free-standing rock in the north chamber is missing, and four ledges stop short beside the tunnel mouths."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T07:27Z",
+   "reviewed": {
+    "decor.svg": "ffbc5884df71a1245a481677d66ad460645060eb",
+    "drawing.svg": "55b18d9fc7c429ae15997c4f3f7c2c000ad5a542",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "eaf880d24da5bacbfabc982bbad5990e3442790c"
+   },
+   "coverage": {
+    "G-5": "tip of the north-west corner bulge only, closed; unchanged",
+    "H-5": "north wall of the north chamber along the bottom edge, closed; unchanged",
+    "I-5": "north wall and north-east bulge, closed; unchanged",
+    "J-5": "outer curve of the north-east corner only, closed",
+    "G-6": "wall-15 on the east edge, closed; unchanged",
+    "H-6": "wall-18 is the new closed outline round the second free rock, with paper inside and no mark; ledge-1 and ledge-3 unchanged",
+    "I-6": "ledge-8 now runs on along its drop to y 808 and tapers; the way to the east tunnel stays open",
+    "J-6": "north side of the east tunnel, open and joined; unchanged",
+    "G-7": "ledge-17 and its red arrow to the west are as tunnel-drop-g7 asks; unchanged",
+    "H-7": "ledge-4 and ledge-5 run a few px further on their drops; the tunnel mouth between them is open",
+    "I-7": "ledge-7 now reaches y 848 on its drop; the mouth of the east tunnel stays about 40 px wide between it and ledge-8",
+    "J-7": "south side of the east tunnel, closed; unchanged",
+    "E-8": "outer curve of the south chamber's corner only, closed",
+    "F-8": "small chamber, pit and the tunnel south, all joined; unchanged",
+    "G-8": "tunnel to the south chamber is open; unchanged",
+    "H-8": "wall-2 closed, passage to map 16 open; unchanged",
+    "I-8": "south wall of the north chamber dips in at the top, closed",
+    "J-8": "tip of the south-east bulge only, closed",
+    "E-9": "wall-13 closed; unchanged",
+    "F-9": "ledge-9 runs on along its drop to x 807; the tunnel mouth beside it stays open",
+    "G-9": "ledge-10, ledge-15 and ledge-16 run on along their drops; the mouths of both passages and of the tunnel stay open",
+    "H-9": "passage to map 16 open and fading, wall-7 closed; unchanged",
+    "E-10": "outer edge of wall-13 only, closed",
+    "F-10": "ledge-13 runs on west to x 733 on its drop; the way to the south-west passage stays open",
+    "G-10": "wall-10 closed, south passage open and fading; unchanged",
+    "H-10": "east side of the south passage joins and fades; unchanged",
+    "E-11": "west side of the south-west passage fades at its end; unchanged",
+    "F-11": "south-west passage open between wall-11 and wall-12; unchanged",
+    "G-11": "tip of the south chamber's corner bulge only, closed"
+   },
+   "summary": "The second free rock in the north chamber is drawn, and the shelf ledges run on to the end of their drops. The one-way drop at G-7 is as the remarks ask, and every tunnel and passage is open. No finding is left open."
   }
  ],
  "findings": [
@@ -222,7 +265,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "A free-standing rock in the north chamber is not drawn",
@@ -245,6 +288,13 @@
       "wall-18",
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-18 is a closed outline round the steep part of the rock, x 1042 to 1053 and y 821 to 837, with bare paper inside and no mark. No duplicate of F001: that one is about the shelf ledges along the walls, this about a rock standing free on the floor."
     }
    ]
   },
@@ -266,7 +316,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Four ledges stop short of the end of their drop beside the tunnel mouths",
@@ -296,6 +346,13 @@
       "ledge-15",
       "ledge-16"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-7, ledge-8, ledge-9 and ledge-10 now run to the ends of their drops. I measured the heights across each new piece, also on ledge-4, ledge-5, ledge-13, ledge-15 and ledge-16: the ground falls about 1 to 2 yalms at the line on all of them. Closing the short eased parts near (1205, 787) and (787, 1100) is right, as the ground falls about 1 yalm there within a few px. The tunnel mouths are open. No duplicate of F001: that one asked for ledges where none stood and stays fixed; this one was about where they end."
     }
    ]
   }
