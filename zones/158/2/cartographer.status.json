@@ -53,12 +53,33 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6c887fb193a7f6015c1957b405b816c70d73562a",
+    "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+    "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+    "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+    "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+    "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ne-seam",
-   "text": "The line at x 1216 from the inner rim to the outer wall is a 12 yalm drop: the ramp ends there at 172, over the chamber floor at 160. The way goes on west to 158/3 at that height, over this chamber's floor and the corridor mouth. No floor is drawn past it, as that would hide floor people walk on here. So the line is not a wall across the passage.",
    "applies_to": {
     "box": [
      1196,
@@ -67,17 +88,17 @@
      892
     ]
    },
+   "id": "ne-seam",
+   "text": "At x 1216, from the inner rim to the outer wall, the stairs end at 172, 12 yalm over the chamber floor at 160. No line stands there, on purpose: the stairs go on west to 158/3 at that height, and spiral stairs that go on stay open at their end (E-03 for dungeons). No floor is drawn past it, as that would hide floor people walk on here. This corrects my earlier note, which spoke of a line.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "ne-gamemap-line",
-   "text": "The game map has a line from the west wall to the inner circle at y 832 and closes the circle to the south. That is the turn of the ramp that belongs to 158/3. On this map the floor at y 832 is level, 160 on both sides, and is the foot of the ramp, so it is open.",
    "applies_to": {
     "box": [
      1158,
@@ -86,17 +107,17 @@
      856
     ]
    },
+   "id": "ne-gamemap-line",
+   "text": "The game map has a line from the west wall to the inner circle at y 832 and closes the circle to the south. That is the turn of the stairs that belongs to 158/3. On this map the floor at y 832 is level, 160 on both sides, and is the foot of the stairs, so it is open.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "se-chamber",
-   "text": "The south-east chamber is not on the game map but its floor is in this map's data. No floor joins it to the hall: people come from 158/1 and leave to 158/3. The outline is closed on purpose.",
    "applies_to": {
     "box": [
      1156,
@@ -105,7 +126,9 @@
      1276
     ]
    },
+   "id": "se-chamber",
    "meant": true,
+   "text": "The south-east chamber is not on the game map but its floor is in this map's data. No floor joins it to the hall: people come from 158/1 and leave to 158/3. The outline is closed on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -115,8 +138,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "se-seam",
-   "text": "The line at x 1216 is a 12 yalm drop between the two ends of one turn. West of it, at 160, the way comes from 158/1, under the upper end; east of it, at 172, the way goes on to 158/3, over the lower end. Neither way on can be drawn without covering floor of this map.",
    "applies_to": {
     "box": [
      1196,
@@ -125,17 +146,17 @@
      1200
     ]
    },
+   "id": "se-seam",
+   "text": "At x 1216, y 1159 to 1197, no line stands, on purpose (remark south-east-stairs-open), though the ground differs by 12 yalm. East of it, at 172, the stairs go on to 158/3, over the landing in the north-west quarter; west of it, at 160, the way comes from 158/1. Neither way on can be drawn without covering floor of this map. The dashes that show how the stairs go on (E-03) are the decorator's.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "stair-wells",
-   "text": "The round middles of the two southern ramps are open wells with floor of 158/1 below, so they are marked as holes. A rim about 1.0 to 1.4 yalm high runs round them. Whether a player gets over it was not tested in the game. The game map shows plain floor there.",
    "applies_to": {
     "box": [
      812,
@@ -144,17 +165,17 @@
      1236
     ]
    },
+   "id": "stair-wells",
+   "text": "The round middle of the south-west stairs is an open shaft over floor of 158/1. A rim about 1.0 to 1.4 yalm high keeps people out, so it is now marked as a pit, as W-12 says for this very place (G-10). The game map shows plain floor there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "stair-wells-se",
-   "text": "As stair-wells, for the south-east chamber.",
    "applies_to": {
     "box": [
      1196,
@@ -163,17 +184,18 @@
      1236
     ]
    },
+   "id": "stair-wells-se",
+   "text": "The south-east well has the same kind of rim (about 1.2 to 1.3 yalm where measured) over floor of 158/1, so by W-12 it would be a pit, like the south-west one. It keeps its hole mark only because the remark south-east-stairs-open says that the well with its fill stays as it is. The two wells therefore have different fills. Editor: should this one be a pit too?",
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "sw-way",
-   "text": "The ramp goes on past the cut at y 1216 to 158/1, round to the south and up to the foot of the curved ledge. Their floor lies on the ledge line and fades out before its lower end. A strip about 2 px wide along the lower ledge stays unfaded: compose keeps the way solid that close to the map's own floor; other floor edges gave gaps or stray wall stubs there. The ledge is the edge of the chamber floor at 160.",
    "applies_to": {
     "box": [
      772,
@@ -182,17 +204,17 @@
      1276
     ]
    },
+   "id": "sw-way",
+   "text": "The stairs go on past the cut at y 1216 to 158/1, round to the south and up to the foot of the curved ledge. Their floor lies on the ledge line and fades out before its lower end. A strip about 2 px wide along the lower ledge stays unfaded: compose keeps the way solid that close to the map's own floor; other floor edges gave gaps or stray wall stubs there. The ledge is the edge of the chamber floor at 160.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "ramps",
-   "text": "Correction of my earlier note: the ways up in three chambers are smooth ramps without a step (3D view and heights), so they stay plain floor, with no treads. North-east: from 160 at the west (y 832) by north and east to 172 at the south (x 1216). South-west: from 160 at the north (x 832) down by north-west to 156 at the west (y 1216). South-east: from 160 at the north by west, south and east to 172 at the north.",
    "applies_to": {
     "box": [
      772,
@@ -201,25 +223,27 @@
      1276
     ]
    },
+   "id": "stairs",
+   "text": "The ways up in three chambers are stairs with real steps of about 0.25 yalm (settled in F006), left as plain floor here for the decorator's step lines. This takes back my earlier note that called them smooth ramps. North-east: from 160 at the west (y 832) by north and east to 172 at the south (x 1216). South-west: from 160 at the north (x 832) down by north-west to 156 at the west (y 1216). South-east: from 160 at the north by west, south and east to 172 at the north.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     772,
+     772,
+     1276,
+     1276
+    ]
+   },
    "id": "left-out",
    "text": "Left out on purpose: the small pilasters along all walls, about 2.5 yalm deep, which the game map leaves out too; the eight thin pillars in the hall; the four rims at 175.4, which are the ceiling's and belong to 158/3.",
-   "applies_to": {
-    "box": [
-     772,
-     772,
-     1276,
-     1276
-    ]
-   },
    "for": [
     "decorator",
     "reviewer"
@@ -229,16 +253,16 @@
    "at": "2026-12-27"
   },
   {
+   "applies_to": {
+    "box": [
+     772,
+     772,
+     1276,
+     1276
+    ]
+   },
    "id": "built",
    "text": "Floors are laid floor and walls and ledges built, as on 158/1 and 158/3 (F005). This goes before F001, which asked for natural ground: the stone is mottled and has no joints, but it is the same stone in the whole tower.",
-   "applies_to": {
-    "box": [
-     772,
-     772,
-     1276,
-     1276
-    ]
-   },
    "for": [
     "decorator",
     "reviewer"
@@ -248,8 +272,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ledge-1-end",
-   "text": "With built walls the free end of ledge-1 at (1197, 832) is cut off square again in the preview, as F002 described. The end is at the right place; the taper is for compose.",
    "applies_to": {
     "box": [
      1190,
@@ -258,6 +280,8 @@
      840
     ]
    },
+   "id": "ledge-1-end",
+   "text": "With built walls the free end of ledge-1 at (1197, 832) is cut off square again in the preview, as F002 described. The end is at the right place; the taper is for compose.",
    "for": [
     "reviewer"
    ],
@@ -310,6 +334,38 @@
    },
    "outputs": {
     "drawing.svg": "d4650ca1f25cbf7cbd515f070c18840353bbf013"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6c887fb193a7f6015c1957b405b816c70d73562a",
+    "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+    "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+    "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+    "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+    "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+   },
+   "outputs": {
+    "drawing.svg": "a5e060015d3fc4b5e4ecac6dbdab1f0da8082320"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6c887fb193a7f6015c1957b405b816c70d73562a",
+    "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+    "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+    "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+    "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+    "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+   },
+   "outputs": {
+    "drawing.svg": "30f96910ef4b27aea152acb520bbc44ac15371e9"
    }
   }
  ]

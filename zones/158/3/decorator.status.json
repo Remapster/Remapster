@@ -56,12 +56,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e2d546141dc78ad4dbb23d3296079ce9fc42d9f7",
+    "edges.geojson": "cfc76bbfdc8b3cb0de6020b4e44ae4d57b95e2ad",
+    "features.geojson": "ff4aa18d997a7d701174330823fe13a3dce25e20",
+    "frame.json": "c9b0079eba8e595a11d2c1659b52187d61bd3f30",
+    "trim.json": "2c9416824c09fba434775d1e95a3c3739cd0f16a",
+    "walkable.geojson": "72bbed7be81e25cefaa4a96b4171e44b655da420"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tower-outline-from-game-map",
-   "text": "The large scalloped line round the floor is the tower's outer outline. The game map draws it, but the data has no such wall, so it is traced from the game map. There its middle is at about 1018,1018, some 6 px north-west of the hall's middle at 1024,1024; that offset is the game map's own. It has half its opacity, as nobody reaches it.",
    "applies_to": {
     "box": [
      484,
@@ -70,6 +86,8 @@
      1552
     ]
    },
+   "id": "tower-outline-from-game-map",
+   "text": "The large scalloped line round the floor is the tower's outer outline. The game map draws it, but the data has no such wall, so it is traced from the game map. There its middle is at about 1018,1018, some 6 px north-west of the hall's middle at 1024,1024; that offset is the game map's own. It has half its opacity, as nobody reaches it.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "warp-platform-shape",
-   "text": "The raised warp platform is drawn in its true shape: a round edge open to the north-east, with the two low side walls of the short flight up to it. The game map has two closed rings there. No fill, as people walk on it. Four step lines cross the flight, as F004 asks.",
    "applies_to": {
     "box": [
      792,
@@ -88,6 +104,8 @@
      1255
     ]
    },
+   "id": "warp-platform-shape",
+   "text": "The raised warp platform is drawn in its true shape: a round edge open to the north-east, with the two low side walls of the short flight up to it. The game map has two closed rings there. No fill, as people walk on it. Four step lines cross the flight, as F004 asks.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +114,44 @@
    "at": "2026-12-27"
   },
   {
+   "applies_to": {
+    "box": [
+     1156,
+     772,
+     1276,
+     1276
+    ]
+   },
    "id": "stair-steps",
    "text": "Both ways down are real stairs, not ramps. In the height map the ground lies in flat treads with drops of about 0.24 yalm every 5 to 6 degrees, some 16 per quarter turn, at the same angles near the well and near the wall. The 12 lines on each stand for them (F-08 allows fewer lines than steps). They end at x 1216, where this map's data stops.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stellar-fulcrum-place",
+   "text": "The brief sets the way to Stellar Fulcrum by hand at 772,1273, outside the chamber's wall. The name is tied to the warp platform at 811,1237 instead, the only thing there that can be the teleport. The game map prints no name there.",
+   "applies_to": {
+    "box": [
+     731,
+     1210,
+     891,
+     1305
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "spiral-stair-dashes",
+   "text": "E-03 asks for dashes along the rims of a spiral stair that goes on to the next map. None are drawn on either stair here: past the last step at x 1216 the inner rim is already the solid outline of the pit, and the outer rim has a wall that compose draws and fades out. Dashes would lie on those lines and not show. If the inner rim is to be dashed there, the cartographer's pit outline would have to change first.",
    "applies_to": {
     "box": [
      1156,
@@ -111,7 +165,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -164,6 +218,23 @@
    "outputs": {
     "decor.svg": "de1b15b3840cc09a5481f00610e378a45da24863",
     "labels.json": "ba83a85546534bbade4926cdea961693435a6e5d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e2d546141dc78ad4dbb23d3296079ce9fc42d9f7",
+    "edges.geojson": "cfc76bbfdc8b3cb0de6020b4e44ae4d57b95e2ad",
+    "features.geojson": "ff4aa18d997a7d701174330823fe13a3dce25e20",
+    "frame.json": "c9b0079eba8e595a11d2c1659b52187d61bd3f30",
+    "trim.json": "2c9416824c09fba434775d1e95a3c3739cd0f16a",
+    "walkable.geojson": "72bbed7be81e25cefaa4a96b4171e44b655da420"
+   },
+   "outputs": {
+    "decor.svg": "de1b15b3840cc09a5481f00610e378a45da24863",
+    "labels.json": "8052cda096f458e59edd8fd60815830fefa71505"
    }
   }
  ]

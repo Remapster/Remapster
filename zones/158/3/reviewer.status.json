@@ -178,6 +178,103 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #864",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "de1b15b3840cc09a5481f00610e378a45da24863",
+      "drawing.svg": "9ce162f4345823a2b439c20d366bb187e6ef730c",
+      "labels.json": "ba83a85546534bbade4926cdea961693435a6e5d",
+      "map.svg": "7077085b1bb5d4a44ab4df7186e1a08feb3a2f7d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "I-6/d4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The wells of both stairs are filled as holes, not as pits"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "F-10/d1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The teleport to Stellar Fulcrum has no name"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "de1b15b3840cc09a5481f00610e378a45da24863",
+      "drawing.svg": "e2d546141dc78ad4dbb23d3296079ce9fc42d9f7",
+      "labels.json": "8052cda096f458e59edd8fd60815830fefa71505",
+      "map.svg": "55f2b5905a799b69d09d77e04bac6093f9ca80df"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ff4aa18d997a7d701174330823fe13a3dce25e20",
+      "frame.json": "c9b0079eba8e595a11d2c1659b52187d61bd3f30",
+      "walkable.geojson": "72bbed7be81e25cefaa4a96b4171e44b655da420"
+     },
+     "cartographer": {
+      "edges.geojson": "cfc76bbfdc8b3cb0de6020b4e44ae4d57b95e2ad",
+      "features.geojson": "ff4aa18d997a7d701174330823fe13a3dce25e20",
+      "frame.json": "c9b0079eba8e595a11d2c1659b52187d61bd3f30",
+      "trim.json": "2c9416824c09fba434775d1e95a3c3739cd0f16a",
+      "walkable.geojson": "72bbed7be81e25cefaa4a96b4171e44b655da420"
+     },
+     "decorator": {
+      "drawing.svg": "e2d546141dc78ad4dbb23d3296079ce9fc42d9f7",
+      "edges.geojson": "cfc76bbfdc8b3cb0de6020b4e44ae4d57b95e2ad",
+      "features.geojson": "ff4aa18d997a7d701174330823fe13a3dce25e20",
+      "frame.json": "c9b0079eba8e595a11d2c1659b52187d61bd3f30",
+      "trim.json": "2c9416824c09fba434775d1e95a3c3739cd0f16a",
+      "walkable.geojson": "72bbed7be81e25cefaa4a96b4171e44b655da420"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -225,6 +322,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #864; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 2 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }

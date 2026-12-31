@@ -126,6 +126,85 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #741",
+   "new_remarks": [
+    "cartographer:close-the-ring"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "9d9ed0c3f27ed821cb380b655b0ea9fd44a3bb91",
+      "drawing.svg": "1ba7a2b638ee8138734cc9699924495d332b1fe1",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "bb30685d7eb0f0e59c34b7d8d90a152356ec89af"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "data",
+       "cell": "H-8",
+       "severity": "low",
+       "category": "design",
+       "title": "For the editors: is the shaft a pit (W-12) and not a hole?"
+      }
+     ],
+     "remarks": {
+      "cartographer:close-the-ring": "69b0b643f6db"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:close-the-ring"
+    ],
+    "remarks": {
+     "cartographer:close-the-ring": "69b0b643f6db"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "bf2246921e9c1ff4ea7155d1198c74fa443919b2",
+      "frame.json": "818abea61693bcba0854b8b75d656a8d2274199c",
+      "walkable.geojson": "ed10353c08287bd5479ae5e5984811a62dc2aa6a"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "44a098e6eeb7b21efa6c58c1344629fa25dfaff6",
+      "edges.geojson": "f51d8a1a69022bda8192e4fe1b0bcd1131cd3dd6",
+      "features.geojson": "bf2246921e9c1ff4ea7155d1198c74fa443919b2",
+      "frame.json": "818abea61693bcba0854b8b75d656a8d2274199c",
+      "trim.json": "ab902e64b3bbfc48f84c2b0ab1019704e9ae972a",
+      "walkable.geojson": "ed10353c08287bd5479ae5e5984811a62dc2aa6a"
+     },
+     "decorator": {
+      "drawing.svg": "1ba7a2b638ee8138734cc9699924495d332b1fe1",
+      "edges.geojson": "f51d8a1a69022bda8192e4fe1b0bcd1131cd3dd6",
+      "features.geojson": "bf2246921e9c1ff4ea7155d1198c74fa443919b2",
+      "frame.json": "818abea61693bcba0854b8b75d656a8d2274199c",
+      "trim.json": "ab902e64b3bbfc48f84c2b0ab1019704e9ae972a",
+      "walkable.geojson": "ed10353c08287bd5479ae5e5984811a62dc2aa6a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -158,6 +237,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #741; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

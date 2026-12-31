@@ -1,5 +1,43 @@
-{"units": "px", "labels": [
-  {"id": "place.twelfth-floor", "type": "place", "anchor": {"map": [1020, 419]},
-   "label": {"text": "Twelfth Floor", "offset": [0, 0], "align": "center"},
-   "note": "gamemap: printed at (1020, 419)"}
-]}
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          1020,
+          419
+        ]
+      },
+      "id": "place.twelfth-floor",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Twelfth Floor"
+      },
+      "note": "gamemap: printed at (1020, 419)",
+      "type": "place"
+    },
+    {
+      "id": "teleport.stellar-fulcrum",
+      "type": "door",
+      "anchor": {
+        "map": [
+          811,
+          1237
+        ]
+      },
+      "label": {
+        "text": "Stellar Fulcrum",
+        "offset": [
+          0,
+          52
+        ],
+        "align": "center"
+      },
+      "note": "brief: table of exits, Stellar Fulcrum (179), F-10. The game map prints no name there; just under the chamber, near the platform (F006, N-02)"
+    }
+  ],
+  "units": "px"
+}

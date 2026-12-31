@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -46,13 +46,33 @@
     "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
     "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "30f96910ef4b27aea152acb520bbc44ac15371e9",
+    "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+    "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+    "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+    "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+    "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tower-outline",
-   "meant": true,
-   "text": "The faint scalloped line round the floor is the outline the game map draws. This map's data has no geometry for it, so its shape and place are the game map's alone. It is centred at (1020, 1022), where the game map prints it, about 4 px off the middle of the hall. Half opacity, as nobody can reach it.",
    "applies_to": {
     "box": [
      484,
@@ -61,6 +81,9 @@
      1558
     ]
    },
+   "id": "tower-outline",
+   "meant": true,
+   "text": "The faint scalloped line round the floor is the outline the game map draws. This map's data has no geometry for it, so its shape and place are the game map's alone. It is centred at (1020, 1022), where the game map prints it, about 4 px off the middle of the hall. Half opacity, as nobody can reach it.",
    "for": [
     "reviewer"
    ],
@@ -69,9 +92,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-treads",
-   "meant": true,
-   "text": "The ways up in three chambers have real steps, about 0.25 yalm high and 3.5 to 7 degrees wide, some 16 in a quarter turn. They show in 3D when looking uphill from low down, and in the height maps; from above or downhill they look smooth. The note ramps in the brief says otherwise; see the answer to F006. The floor under them stays plain in the floorplan, so nothing changes there. One line every 7.5 degrees is 5 px apart in the middle of the flight.",
    "applies_to": {
     "box": [
      772,
@@ -80,17 +100,18 @@
      1276
     ]
    },
+   "id": "stairs-treads",
+   "meant": true,
+   "text": "The ways up in three chambers have real steps, about 0.25 yalm high and 3.5 to 7 degrees wide, some 16 in a quarter turn (settled in F006). They show in 3D when looking uphill from low down, and in the height maps; from above or downhill they look smooth. One line every 7.5 degrees is 5 px apart in the middle of the flight.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "floor-name",
-   "text": "Eleventh Floor is printed on the game map under the title, at (1024, 420). It is a label of type place there, without the tildes. If mapgen's title takes that spot or already names the floor, the label can go.",
    "applies_to": {
     "box": [
      922,
@@ -99,6 +120,8 @@
      442
     ]
    },
+   "id": "floor-name",
+   "text": "Eleventh Floor is printed on the game map under the title, at (1024, 420). It is a label of type place there, without the tildes. If mapgen's title takes that spot or already names the floor, the label can go.",
    "for": [
     "reviewer"
    ],
@@ -107,8 +130,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ledge-1-end",
-   "text": "With the walls built again, the free end of ledge-1 at (1197, 832) is square in the preview, as in F002. The end is compose's; the decor there is the same as when it tapered.",
    "applies_to": {
     "box": [
      1190,
@@ -117,12 +138,34 @@
      840
     ]
    },
+   "id": "ledge-1-end",
+   "text": "With the walls built again, the free end of ledge-1 at (1197, 832) is square in the preview, as in F002. The end is compose's; the decor there is the same as when it tapered.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "se-stairs-go-on",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1196,
+     1156,
+     1236,
+     1200
+    ]
+   },
+   "text": "The south-east stairs go on west past x 1216 to 158/3 (seen in 3D with the whole zone), and their end is open, as the remark south-east-stairs-open asks. They have no dashes (E-03): the way on runs between the outer wall and the rim of the well, and both are solid lines there already, so dashes along them would not show. An arc beside them would stand for an edge that is not there. The north-east stairs have the dashes because their inner rim is not drawn past x 1216.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -141,6 +184,40 @@
    "outputs": {
     "decor.svg": "e09e1e70151592264f11b155cd9a2d496b8dc1fc",
     "labels.json": "4f283270dba45d865f3a070a21899eae041675cb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a5e060015d3fc4b5e4ecac6dbdab1f0da8082320",
+    "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+    "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+    "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+    "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+    "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+   },
+   "outputs": {
+    "decor.svg": "1d4509095acaac90426dc5b12e005f21f6c74fe5",
+    "labels.json": "4f283270dba45d865f3a070a21899eae041675cb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "30f96910ef4b27aea152acb520bbc44ac15371e9",
+    "edges.geojson": "3dd5b5bfea9954a69b5a290f7d0a2cb423b74830",
+    "features.geojson": "9b70c31fbc280fe94407a836168f2b327016a270",
+    "frame.json": "155f233f26cb9d08f51387ec0f1d884ab3c2b7cf",
+    "trim.json": "dcb011fcedb15788ad5457cc4daa7b3858dfbce0",
+    "walkable.geojson": "060215e50c63e97c9e1083a991460cfe922ec77e"
+   },
+   "outputs": {
+    "decor.svg": "1d4509095acaac90426dc5b12e005f21f6c74fe5",
+    "labels.json": "f33f411b509c9819e594f7986cb24119b301d71e"
    }
   }
  ]

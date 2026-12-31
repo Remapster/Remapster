@@ -1,22 +1,24 @@
-# Upper Delkfutt's Tower, map 158/5, round r1
+# Upper Delkfutt's Tower, map 158/5, round r0 (regeneration ticket)
 
-## Findings
-- F001, fixed: laid floor and built walls for the ring and the passage. The outer wall and the shaft are circles, as on the game map.
-- F002, fixed: the shaft is a hole (`data-hole`), and its floor piece is gone.
-- F004, fixed: the heights set in r0 are taken out. The ring has the plain floor colour.
+## Remarks
+- close-the-ring, done: the short passage in the east is gone, its floor (also the faded piece out to x 1124) and its two side walls. The outer wall is now one closed circle, centre (1024,1024), radius 53, and the ring's floor ends on it. The shaft is unchanged.
+- The new part of the wall passes x 1075.4 at y 1011 and y 1037, not exactly 1075. The two points on whole px lie 0.4 px inside the circle, and a line through them showed a slight point in the east.
+
+## Checked against the data
+- The zone line z4e4 at 42 yalms spans the full width of the stairs.
+- The floor behind the passage ends at x 1088, and no exit or passage is listed there.
+- The game map draws a closed ring.
+- That nobody gets down past the zone line in the game is taken from the remark. reachable.geojson still counts the foot as reached.
 
 ## Corrected
-- The handoff of r0 said that the ramp has steps. The heights along the middle of turn 5 climb evenly, with no step that stands out. The handoff now says that it is a ramp and stays plain floor.
+- My last handoff called the stairs an even ramp. They have real steps (F003), and the handoff says so now.
 
-## Left out on purpose
-- The flat floor on top (143 to 146 yalm). It would cover the ramp, and it ends at the edge of the data.
+## Left out on purpose, as before
+- The flat floor on top (143 to 146 yalm). It would cover the stairs, and it ends at the edge of the data.
 - The foot's dead end in the north-east and the wall behind the top landing: other turns run through at both places.
-- The bulges of the rock wall, and a drop of 1.2 yalm, 2 yalm long, at the outer edge in the east of each turn from the second up. `svgq finish` lists that drop and the edges of the landing and the top floor as drops without a line.
-- The game map's large pale scalloped outline: the data has nothing there.
+- The bulges of the rock wall, and the game map's large pale scalloped outline, where the data has nothing.
 
 ## Unsure
-- Whether the editors want the top floor shown. People can walk on it, and the guide says that every such floor shows (F-02). One drawing cannot show both it and the ramp.
-- The hole hides that people walk into the middle at the foot, from the east.
-- Where the way out in the east leads: the data does not say.
+- Hole or pit: W-12 now makes a shaft with a rim that keeps people out a pit, with 158/2 as its example. A parapet runs round this shaft too. The remark says that the shaft stays as it is, so it is still a hole. An editor may want to decide it for 158/5 and 158/6 together.
+- Whether the editors want the top floor shown (F-02). One drawing cannot show both it and the stairs.
 - The game map's ring is slightly larger, and its middle lies about 4 px further south-east. The drawing keeps to the data.
-- The outer wall is a true circle in the drawing. compose turns it into short straight pieces, which show only at a high zoom; the shaft's closed circle stays smooth.

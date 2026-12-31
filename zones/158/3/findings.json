@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "158/3",
- "next_id": 5,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -95,6 +95,73 @@
     "H-9": "unchanged: south bay clean"
    },
    "summary": "The short flight up to the warp platform now has its step lines; nothing else changed. The map is clean, with no open finding."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T06:55Z",
+   "reviewed": {
+    "decor.svg": "de1b15b3840cc09a5481f00610e378a45da24863",
+    "drawing.svg": "9ce162f4345823a2b439c20d366bb187e6ef730c",
+    "labels.json": "ba83a85546534bbade4926cdea961693435a6e5d",
+    "map.svg": "7077085b1bb5d4a44ab4df7186e1a08feb3a2f7d"
+   },
+   "coverage": {
+    "F-6": "north-west chamber's round wall closed and even, clean",
+    "G-6": "chamber's north-east wall runs on into the corridor, clean",
+    "F-7": "south-west arc of the chamber, clean",
+    "G-7": "corridor open at both ends, its walls meet the chamber and the hall, clean",
+    "H-6": "scalloped north-west wall of the hall, clean",
+    "I-6": "hall's north arc clean; the well (wall-2) has the fill of a hole and should be a brown pit, raised",
+    "H-7": "hall's north-west wall, corners meet, clean",
+    "I-7": "steps, low wall and landing right, wall-1's free end at 1158,832 is where the low wall beside the stair ends; well fill raised",
+    "J-6": "chamber's north-east wall and parapet meet, clean; its part of the well raised under I-6",
+    "J-7": "way on to 158/2 is open and fades, outer wall fades with it, the closed ring leaves no room for dashes along the inner rim (E-03); well raised under I-6",
+    "H-8": "plain hall floor across the data's blank middle, no wall or pillar, right",
+    "I-8": "hall's east arc closed and even, clean",
+    "G-8": "hall's west arc closed and even, clean",
+    "G-9": "south-west corridor open at both ends, its true width kept, clean",
+    "H-9": "hall's south arc clean, corners meet",
+    "F-9": "south-west chamber's north-west wall closed, clean",
+    "G-10": "south-east arc of the chamber closed, clean",
+    "F-10": "warp platform and its flight read well and the way up is open, but the teleport to Stellar Fulcrum has no name, raised",
+    "I-9": "hall's south-east arc and the stair's steps clean; the well (wall-3) should be a brown pit, raised under I-6",
+    "J-9": "way on to 158/2 is open and fades, clean; well raised under I-6",
+    "I-10": "landing's wall closed, clean; well raised under I-6",
+    "J-10": "landing and parapet meet the outer wall, clean; well raised under I-6"
+   },
+   "summary": "The drawn floor, walls, stairs and landmarks are right and read like the game map. Neither of the two new rules of the ticket is met yet: the wells of both stairs are filled as holes, not as pits, and the teleport to Stellar Fulcrum has no name."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T07:01Z",
+   "reviewed": {
+    "decor.svg": "de1b15b3840cc09a5481f00610e378a45da24863",
+    "drawing.svg": "e2d546141dc78ad4dbb23d3296079ce9fc42d9f7",
+    "labels.json": "8052cda096f458e59edd8fd60815830fefa71505",
+    "map.svg": "55f2b5905a799b69d09d77e04bac6093f9ca80df"
+   },
+   "coverage": {
+    "H-6": "unchanged, hall's north-west wall clean",
+    "I-6": "well is now a brown pit up to its line, hall arc clean",
+    "H-7": "unchanged, clean",
+    "I-7": "steps and low wall as before, pit brown; wall-1's free end at 1158,832 is where the low wall beside the stair ends",
+    "J-6": "pit brown up to its line, chamber wall clean",
+    "J-7": "way on to 158/2 open and fading, pit brown, no free rim for dashes (E-03)",
+    "H-8": "unchanged, plain hall floor",
+    "I-8": "unchanged, east arc clean",
+    "H-9": "unchanged, south arc clean",
+    "I-9": "steps as before, pit brown up to its line",
+    "F-9": "unchanged, chamber wall clean",
+    "G-9": "unchanged, corridor open",
+    "F-10": "Stellar Fulcrum stands just under the chamber, small and pale, clear of the wall; no leader needed at 40 px (N-10); platform as before",
+    "G-10": "end of the name lies on bare paper, clear of the wall",
+    "J-9": "way on to 158/2 open and fading, pit brown",
+    "I-10": "landing clean, pit brown up to its line",
+    "J-10": "landing and parapet meet the wall, pit brown"
+   },
+   "summary": "Both new rules of the ticket are met: the wells of both stairs are brown pits, and the teleport in the south-west chamber has the name Stellar Fulcrum. Nothing else changed. The map is clean, with no open finding."
   }
  ],
  "findings": [
@@ -305,6 +372,102 @@
    "title": "The short flight up to the platform has no step lines",
    "text": "The same platform on 158/1 has four step lines between its two side walls (stair-warp-1 to -4); here the way up is plain. I had asked to leave them out, which was wrong: the flight has real steps, as the reply to F016 says too. Right (F-08, Z-01): four short rm-s-stair lines across the way between the two side walls, as on 158/1, turned to this way up.",
    "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "I-6/d4",
+   "box": [
+    1197,
+    813,
+    1235,
+    1235
+   ],
+   "ids": [
+    "wall-2",
+    "wall-3"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 4,
+   "raised": 0,
+   "title": "The wells of both stairs are filled as holes, not as pits",
+   "text": "wall-2 (centre 1216,832) and wall-3 (centre 1216,1216) have data-hole=\"1\", so compose fills them grey-brown as a hole people can drop through. The 3D view of the whole zone shows a raised rim round each well, and the cartographer's handoff stair-wells gives it as about 1.5 yalm, more than people walk up. By W-12 a shaft over floor of a lower map is a pit where a rim keeps people out; its example is the same tower, 158/2. Right: data-pit=\"1\" in place of data-hole on these two shapes, their outlines as they are, so that both are brown. The handoff stair-wells should then say pit. Also in: J-6, I-7, J-7, I-9, J-9, I-10, J-10.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both shapes now have data-pit=\"1\" in place of data-hole, outlines unchanged; the preview fills both brown. The handoff stair-wells says pit. One correction: the 1.5 yalm in my old handoff holds only near the four posts of the rim (177.2 over floor at 175.6). Between them the height map gives 176.4, about 0.8 yalm over the floor, under the climb of 1 yalm, and level 3D views show the same dips. So the height alone does not prove that people are kept out. I went by the example of W-12: the rim at 158/2 G-10 has the same shape and dips in 3D, and the editors call that well a pit.",
+     "changed": [
+      "wall-2",
+      "wall-3"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-2 and wall-3 have data-pit and both wells are filled brown right up to their line. The cartographer's correction is right and my text was wrong on the height: measured round both wells, the rim is about 1.2 to 1.5 yalm over the floor at its posts but only about 0.6 to 0.9 between them, under the climb of 1 yalm. The pit rests on W-12, which names the same tower as its example, and on the ticket, not on the height."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "F-10/d1",
+   "box": [
+    795,
+    1210,
+    838,
+    1253
+   ],
+   "ids": [
+    "warp-platform"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 4,
+   "raised": 0,
+   "title": "The teleport to Stellar Fulcrum has no name",
+   "text": "The brief's table of exits has a way to Stellar Fulcrum (179) in F-10, set by hand at 772,1273, just outside the wall of the south-west chamber. The only thing there that can be it is the raised warp platform (centre 811,1237), where the texture shows a bright star. labels.json has no name for it, so a player cannot tell that the platform leads out of the zone. By N-02 a teleport to another zone has that zone's name beside it, small and pale. Right: a label \"Stellar Fulcrum\" of type door, its anchor on the platform, with no exit arrow. svgq.py labelspot finds room just under the chamber, box 731,1277 to 891,1305, clear of the walls and grid lines and about 24 px from the platform, near enough to need no leader (N-10). The platform keeps its shape.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The map now has the label \"Stellar Fulcrum\", type door, anchored on the platform at 811,1237, with no arrow and no leader. It stands just under the chamber, box 731,1277 to 891,1305, about 24 px from the platform's edge and clear of walls and horizontal grid lines. The platform keeps its shape.",
+     "changed": [
+      "teleport.stellar-fulcrum"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The label Stellar Fulcrum, type door, stands just under the chamber, small and pale, clear of the wall and of the horizontal grid lines, with no arrow. At 40 px it needs no leader (N-10). It is no duplicate of F002, F003 or F004: those are about the tower's outline, the platform's shape and its step lines, and none asks for a name."
+    }
+   ]
   }
  ]
 }
