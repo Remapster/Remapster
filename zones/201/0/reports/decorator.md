@@ -10,3 +10,8 @@ There were no remarks and no findings.
 
 - The middle of the hall, at about (1304, 726), is the passage to map 201/101. Nothing stands there in the geometry, so nothing is drawn. If the editors want a crystal or another sign there, it needs a remark with its place.
 - No name for the hall is in the data, so it has none.
+
+# r1
+
+- The floorplan has one new line, the ledge `ledge-t125e8` at the west wall of the tunnel (F-9). Nothing of the decor or the label touches it, so both are unchanged.
+- It has no red arrow: the shelf runs down to the floor at its south end, where people can walk back up (E-09).
