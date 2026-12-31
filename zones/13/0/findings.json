@@ -1,0 +1,66 @@
+{
+ "format": "remapster-findings/2",
+ "map": "13/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:04Z",
+   "reviewed": {
+    "decor.svg": "f28df21186d49677f1abd75fc8efdc5498ca414b",
+    "drawing.svg": "8bd3cdc60c6c870760d5a3af2d8119ec5db8f365",
+    "labels.json": "963a5aefd7c822055ebf0815e6f7c8b973162cde",
+    "map.svg": "687d057581e20dca373e0c5a10a4724691bb2205"
+   },
+   "coverage": {
+    "F-8": "The way past the exit fades out over about 40 px and the arrow starts clear of its end; the sides follow the rock on the texture. Clean.",
+    "G-7": "Only the top of wall-1's bulge reaches in at d4, where the heights have it too. Clean.",
+    "G-8": "Both tunnel sides follow the foot of the rock, natural line on natural ground, solid as in a cave (E-02). The mine track lies where the texture has it and begins at the exit, for the reason in track-start.",
+    "H-7": "wall-3 runs on the planks' straight north edge and meets the tunnel's side at the corner. Clean.",
+    "H-8": "The tunnel opens onto the deck at full width, both sides meet the deck's corners. The track ends at x 962 as on the texture. The metal plate at d1 lies flat on the planks and rightly has no line; the wall in the brief at 1060,1024 is the rail on the deck's edge, on wall-4.",
+    "I-7": "wall-3's corner at 1174 is where the wide planks end; crate-1 and crate-2 stand clear of it. Clean.",
+    "I-8": "The deck narrows at x 1174 on both sides as on the heights; the beams that stick out beyond it are no floor and rightly left out. crate-3 is at the heap the heights show at c2. Clean.",
+    "J-7": "Only the paler edge of the deck round the column at d4, on the planks. Clean.",
+    "J-8": "wall-5 stands on the rope that the heights show at x 1293 and joins both deck edges; the way reads as shut, and the lines behind it are paler (F-03).",
+    "K-7": "The deck's outer edge follows the planks in a few straight strokes, at half strength as nobody gets there. The wire gratings are rightly plain floor. Clean.",
+    "K-8": "The rock column is closed, with paper inside. The pit at d1 and d2 lies on the gap between rock and planks; seen from above it goes down past rock to black, so brown is right (W-12). The gap in the south-west is there on the texture. The planks at c3 slope down to about -183 at their broken west end, one ramp without a step, so no line is missing.",
+    "L-7": "The outer edge meets the small corner at x 1508 as the planks do. Clean.",
+    "L-8": "The deck ends straight at x 1532 with a line across, as nothing lies beyond it. The gratings and the seam at x 1508 are rightly not drawn. Clean."
+   },
+   "summary": "The tunnel, the deck and the closed-off planks round the rock column stand where the texture and the heights have them, the only exit is open and named, and the way ends clearly at the rope. No role has anything to mend. One low question on the subtitle goes to the editors."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-2",
+   "box": [
+    826,
+    190,
+    1224,
+    238
+   ],
+   "ids": [
+    "title.line"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The subtitle says North Entrance, but the only exit lies west",
+   "text": "The line under the title reads \"Map #1 - North Entrance\". The only exit on this map, to Newton Movalpolos (z0d2, at px 869,984), leads west, and nothing in the data of this map names a north entrance. A player may look for a way in the north. Please check the name in zone.json. If it is meant, for instance as the name of the place on the Newton Movalpolos side, it can stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
