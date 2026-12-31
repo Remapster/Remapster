@@ -39,6 +39,33 @@
     "J-10": "outline of the east shelf fits; it is cut off by the arm, raised"
    },
    "summary": "The hall, its two south gates, the ramps and the discs are right, clean and easy to read, and the shut gates are closed. In both towers the three arms round the disc are drawn as floor, though they are high beams nobody can walk onto or across, so the map shows ways from the disc to the shelves and round the shaft that do not exist."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T19:49Z",
+   "reviewed": {
+    "decor.svg": "7616e3ca600455057e12d7a33eb77acd59e8858a",
+    "drawing.svg": "710d300e34deb7ba0e40650bddcaff8661636963",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "04395606e65e9926002bb86d4f6df6c80c2a7aea"
+   },
+   "coverage": {
+    "F-9": "north-west beam closed from the disc to the outer wall, paper inside; the north shelf ends at it",
+    "G-9": "ramp and disc unchanged, north-east beam closed; rail tops still square (F003)",
+    "F-10": "west shelf now cut off, its outer line paler, pit outline full",
+    "G-10": "disc closed at the three beams, south shelf parted in two with paler lines, joins clean",
+    "I-9": "north-west beam of the east tower closed, ramp and rails as before",
+    "J-9": "north-east beam closed, the north shelf ends at it",
+    "I-10": "disc closed at the beams, west and south shelves paler, pits full; _11t is a trigger and needs no opening",
+    "J-10": "east shelf cut off with a paler outline, joins clean",
+    "F-8": "south-west corner of the hall unchanged, clean",
+    "G-8": "south-west gate unchanged, open 24 px",
+    "H-8": "straight south wall unchanged, clean",
+    "I-8": "south-east gate unchanged, open 24 px, the clear width between the jambs",
+    "J-8": "south-east corner of the hall unchanged, clean"
+   },
+   "summary": "The map is right and easy to read. In both towers the three beams are now closed outlines with bare paper inside, and the shelves nobody reaches step back with paler lines. Only the square ends of the rails are left, for compose."
   }
  ],
  "findings": [
@@ -62,7 +89,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the three arms round each disc are drawn as floor, but they are beams people cannot cross",
@@ -115,6 +142,13 @@
       "wall-69",
       "wall-71"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "In both towers the three arms have no floor any more. Each is a closed outline with bare paper from the disc to the outer wall; the disc is closed at their roots and the north shelf ends at the northern beams. The short lines lint calls stubs are the ends of these outlines."
     }
    ]
   },
@@ -138,7 +172,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the west, east and south shelves have full lines, though no way leads to them",
@@ -171,6 +205,13 @@
       "wall-60",
       "wall-70"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The outer lines of the west, east and south shelves are paler in both towers, the outline of the pits and the ends of the beams stay full, and the north shelves keep full lines."
     }
    ]
   },
@@ -204,6 +245,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The north ends of wall-23, wall-24, wall-53 and wall-54 are still cut square at full width in the finished map."
     }
    ]
   }
