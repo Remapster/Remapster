@@ -1515,7 +1515,8 @@ function drag(g) {
     live(tab, back ? g.state : k.drag(g.state, tab, id, g.hd, g.from, to, g.ev));
   } else if (g.type === 'frame') {
     const box = round([[...g.from, ...g.from], [...g.to, ...g.to]]);
-    tab.sel = [...new Set([...g.was, ...allKeys(tab).filter(key => { const [K, id] = kindOf(key); return K.inFrame ? K.inFrame(tab, id, box) : overlaps(K.geom(tab, id), box); })])];
+    tab.sel = [...new Set([...g.was, ...allKeys(tab).filter(key => { const [K, id] = kindOf(key); if (K === KINDS.marker) return false;      // who frames names to line them up moves nothing of the game
+      return K.inFrame ? K.inFrame(tab, id, box) : overlaps(K.geom(tab, id), box); })])];
     paint();
   }
   else paintOver();
