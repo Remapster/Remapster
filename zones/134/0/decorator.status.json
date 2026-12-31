@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -66,26 +66,40 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "44703c8b1106749e193f1074b56d0b70b40bd175",
+    "drawing.svg": "d10721fdbc5ea7be43b15ce2a60105c26703b356",
+    "edges.geojson": "0c2bd70cc54dd59d9a68bdb7b70dca599d6e01ee",
+    "features.geojson": "69e73a21ee3793e6d247ac7a96576114ea842adf",
+    "frame.json": "218a2b146d200f7025807c307a024fb3429598e1",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "68074b4634baa3e6ec9057442daaaac223392aa2"
+   }
   }
  ],
  "handoff": [
   {
    "applies_to": {
     "box": [
-     1594,
-     962,
-     1696,
-     1051
+     1364,
+     911,
+     1926,
+     1078
     ]
    },
    "id": "sea-name-from-original",
-   "text": "The game map of this zone prints no name in the sea. 'Sea of Shumeyo' is the original's label, kept in its place because an event keeps the names of the place it copies (T-03). Only its note is changed, which said that the game map prints it.",
+   "text": "The game map of this zone prints no name in the sea. \"Sea of Shu'Meyo\" is the label of the original, 111/0, in the type and place it has there now, because an event keeps the names of the place it copies (T-03). svgq labels calls it 0.3 px from wall-6: that is the corner of its text box. The letters themselves stand about 20 px from the coast in the preview, so it was not moved away from the place on the original.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -142,22 +156,22 @@
    "at": "2026-12-25"
   },
   {
-   "id": "tower-steps-before-grille",
+   "id": "towers-as-stencils",
    "applies_to": {
     "box": [
-     743,
-     905,
-     761,
-     919
+     730,
+     880,
+     1255,
+     1330
     ]
    },
-   "text": "Rows 8, 10, 11, 13, 14 and 15: the two stair lines in each of the six towers stay in decor.svg. They lie on the upper flight, before the grille, where people can still walk (E-11). None lies past a grille. They do not show on the finished map, as compose leaves out stairs inside a room; the original has the same lines.",
+   "text": "Rows 8, 10, 11, 13, 14 and 15, remark glacier-tower-stencil: the six towers are the stencil tower-beaucedine, upright, 33 by 38 px, each foot on the point the remark gives. The old stair lines and buttress shapes are gone. The least gap from ink to ink is at the southwest tower, about 2.8 px to wall-t502a7; the others have 5 px or more. It stays on the given point.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
