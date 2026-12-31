@@ -1,0 +1,114 @@
+{
+ "format": "remapster-findings/2",
+ "map": "57/101",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:16Z",
+   "reviewed": {
+    "decor.svg": "5c3b83fedf87fc72f4f98d5e53e7e621a3ae3bcd",
+    "drawing.svg": "cbf94eb1c961eabcb5b2b862a46148aa51fcd5bc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ce11c7614502556303e61efe69d9c9cfc04f164c"
+   },
+   "coverage": {
+    "I-3": "tip of the north cave closed, follows the floor; clean",
+    "J-3": "only the corner of the north cave's tip; clean",
+    "D-4": "north-west arm of the pool, shore closed, water up to its line; clean",
+    "E-4": "shore of the arm and the corner of the raised ledge; clean",
+    "D-5": "south shore of the arm; clean",
+    "E-5": "shore and wall-20 meet at the ledge; clean",
+    "F-4": "outer edge of the raised ledge, bare paper inside as F-05 asks; clean",
+    "G-4": "north arm of the pool, wall-20 meets the shore; clean",
+    "F-5": "raised ledge between two closed lines, bare paper; clean",
+    "G-5": "raised ledge and shore closed; clean",
+    "H-4": "west wall of the north cave and the raised ledge's edge closed; clean",
+    "I-4": "storage deck as laid floor, crates where the floor data has gaps; clean",
+    "H-5": "ledge, rock column and dock close at their lines, west end of ledge-3 runs out on the slope; the fence at y 594 begins here and is missing",
+    "I-5": "barred fence along y 594 is missing, ledge-3 and the dock are right",
+    "J-4": "north rim of the cave at the rock; clean",
+    "K-4": "rim closed; the step in the floor at x 1374 is only 0.7 yalm and has rightly no line",
+    "J-5": "shore on the pale band of the texture, water up to it; clean",
+    "K-5": "way between shore and rim open; clean",
+    "D-6": "west shore on the outer edge of the picture, where the rock overhangs the water; clean",
+    "E-6": "shore and rock column closed, paper inside; clean",
+    "D-7": "shore under overhanging rock, closed; clean",
+    "E-7": "shore and wall-tcd024 of the raised ledge meet; clean",
+    "F-6": "open water and the west rock column; clean",
+    "G-6": "open water, end of the jetty; clean",
+    "F-7": "rock column closed, small island pale as cut-off floor; clean",
+    "G-7": "islands with pale lines, no water over them; clean",
+    "H-6": "jetty in laid floor meets the platform; door _1l7 is a 1 yalm cube on the jetty, no wall there, so no opening needed; its sides over the floor have rightly no line (low stage, W-05); clean",
+    "I-6": "north rim of the platform on the pale band; clean",
+    "H-7": "rim and large island right, narrow water between; clean",
+    "I-7": "platform floor only; clean",
+    "J-6": "both shores of the channel right; clean",
+    "K-6": "ledge-4 starts where the bank grows steep, way beside it open; the open gate of the east fence stands at the lower edge, the fence itself is missing",
+    "J-7": "broken landing ends short of the platform, both shores closed, no bridge; clean",
+    "K-7": "barred fence along x 1397 is missing; ledge-4, crates and the deck are right",
+    "L-6": "east tip of the cave closed at the rock; clean",
+    "L-7": "deck reaches the wall, which runs up to 7 px outside the wall's foot, too little to matter; clean",
+    "D-8": "outer edge of the south-west ledge; clean",
+    "E-8": "south-west ledge is raised ground outside the floor data, paper inside with full lines (F-05), shore on the pale band; clean",
+    "D-9": "only a corner of the ledge's edge; clean",
+    "E-9": "south edge of the ledge follows the rock; clean",
+    "F-8": "shore, islands and column right; clean",
+    "G-8": "south ledge: the brief lists it as floor nobody walks, floor with pale lines (F-03) is right; clean",
+    "F-9": "south arm of the pool closed, wall-tcd024 ends on the shore; clean",
+    "G-9": "pale ledge narrows to its end at the shore; clean",
+    "H-8": "ledge-tdd34b lies on the rock step and the unseen wall of stops.geojson, pale ledge behind; clean",
+    "I-8": "neck between platform and south hall open; door _1l4 is a 0.5 yalm box at a post by the shore, no wall there and no doorway; clean",
+    "H-9": "south edge of the ledge, pale; clean",
+    "I-9": "south hall narrows into the tunnel, ledge step closed on the west; clean",
+    "J-8": "ledge-1 lies on a rock step seen in the heights and in 3D, pale ledge behind it, column closed; clean",
+    "K-8": "south-east ledge out of reach in the data, floor with pale lines; ledge-2 on the bank from the east cave, steep in the heights; clean",
+    "J-9": "pale south rim of the ledge; clean",
+    "K-9": "pale rim follows the rock, floor step at x 1374 only 0.7 yalm; clean",
+    "I-10": "gate _1l1 open at its true width between two short walls that meet the tunnel; clean",
+    "H-11": "west bay of the ring hall closed; clean",
+    "I-11": "rock in the ring closed, paper inside, way round it open; clean",
+    "J-10": "corner of the ring hall; clean",
+    "J-11": "east way round the rock open; clean",
+    "H-12": "nothing but paper beside the tunnel; clean",
+    "I-12": "way south from the ring hall open; clean",
+    "I-13": "south end closed, no exit in the data (T-06); clean",
+    "J-12": "south-east corner of the ring hall closed; clean"
+   },
+   "summary": "The arena reads well: shores, islands, rock columns, tunnel and ledges follow the texture and height maps, and the rim is closed. One thing is missing: the two tall barred fences that cross the north and the east cave."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-5/a1",
+   "box": [
+    1082,
+    540,
+    1210,
+    600
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The barred fences across the north and east caves are missing",
+   "text": "A tall fence of wooden bars with iron beams crosses the north cave along y 594, from the west wall at about x 1085 to x 1152. A second one crosses the east cave along x 1397, from about y 842 to the south wall at about y 907. The map shows open floor at both. mg view shows them (at 1160,655 yaw 0 height 7; at 1365,800 yaw 110 height 8), and walkable.geojson has narrow slots along both lines, so they stop people and change the way through each cave (W-08). Right: one thin built wall along each fence, with floor on both sides, ending on the cave wall. Leave the open gates free: about x 1152 to 1205 in the north, about y 785 to 842 in the east. The decorator's handoffs barred-fences and barred-fence-east say the same. Also in: H-5, K-6, K-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
