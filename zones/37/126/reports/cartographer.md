@@ -1,6 +1,8 @@
-# Report, 37/126, round r0
+# Report, 37/126, round r1
 
-First drawing. There were no remarks, no findings and no game map to compare with.
+**This round.** F001 is fixed in both six-sided chambers. The slopes round the shaft are floor now, and the pit's line follows the brink. The two shoulders beside the rails join the corridor. The four slopes farther round have pale walls, because the lamp arms and pillars close the way to them. Nothing else changed.
+
+**The first round.** There were no remarks, no findings and no game map to compare with.
 
 **Drawn.** Twelve areas: north hall, two corner halls, west and east hall, central hall, two crossings with their south rooms, two south halls, two six-sided chambers. The place is mirrored about x = 1024, and halls of the same shape have the same drawing (T-07). All walls are built: the floor is laid stone.
 
@@ -14,6 +16,7 @@ First drawing. There were no remarks, no findings and no game map to compare wit
 **Added.** Outlines of the six-sided chambers, the rails, the discs, and the short ends of the ledges round the sunken middle of the north hall.
 
 **Unsure of**
+- Whether nobody gets past the lamp arms to the far slopes. About 1 yalm of room under the arm is my reading of the 3D view, not a measurement.
 - Whether the shafts are pits, as drawn, or holes people can drop into and walk on. The question is in the handoff for the editor.
 - The way between the rails: only the floor data shows it.
 - The drop round the sunken middle of the north hall is only 1 yalm. I drew it because people cannot walk up it.
