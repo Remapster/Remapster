@@ -29,3 +29,14 @@ There were no findings for me and no new feedback. The floorplan now draws the 1
 - **Corrected**: in r0 and r1 I took the inner ring in the pit for sunken ground. It is the top of a rock that stands free in the shaft (F007), and the cartographer has drawn it. My handoff on it is taken out.
 - **The islet at C-8** (`islet-west`), which F006 names and the cartographer did not find in the drawing, is mine. The handoff says so now. It matches the pale small islands, with a slightly thinner line.
 - **Still open**: the two zone markers without an exit (F005) wait for the editors. The labels follow once `exits.json` has them.
+
+# Regeneration run, round r0
+
+- **west-islet-line and F008, done**: `islet-west` has the same line as the other pale islands, such as wall-34: class `rm-s-wall` with `data-unreached="1"`. Its shape and place are as they were. This settles the thin line noted as unsure in the earlier rounds.
+- **Looked at**: the preview of the whole drawn map beside the game map. The pale edges of the cut-off land, the two mended island outlines, and the six jumps with their key ask for no change in the decor. There are still no labels, so none lies on a jump.
+
+## Unsure
+
+- The islet's line is a little more even in width than its neighbours', as compose varies only the cartographer's walls. It shows only when enlarged.
+- The islet's exact place still rests on the game map alone.
+- The two zone markers without an exit (F005) still wait for the editors.

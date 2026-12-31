@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -46,12 +46,29 @@
     "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0",
     "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "ef1ab36ff36bf2bdb5b30fb4d06b4dd39d715493",
+    "drawing.svg": "6957c0cf1d3c660c76e9e224a3ae8d833038db89",
+    "edges.geojson": "de0f2c7832aac88e3a5a6bba1b1dd2f9070b9c67",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+    "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0",
+    "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "west-islet-from-gamemap",
-   "text": "The islet-west at C-8 is the decorator's, in decor.svg, so the cartographer need not draw it. This island is only on the game map; the data has no land there. It is drawn under S-02 as an islet with paler lines and no floor, moved 8 px west of where the game map prints it, because the islands beside it lie about that far east of the data there.",
    "applies_to": {
     "box": [
      408,
@@ -60,18 +77,18 @@
      1023
     ]
    },
+   "id": "west-islet-from-gamemap",
    "meant": true,
+   "text": "The islet-west at C-8 is the decorator's, in decor.svg, so the cartographer need not draw it. This island is only on the game map; the data has no land there. It is drawn under S-02 as an islet with no floor and the same pale line as the other islands (rm-s-wall, data-unreached), moved 8 px west of where the game map prints it, because the islands beside it lie about that far east of the data there.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-exits-no-labels",
-   "text": "F005 stands: The map has no labels: the game map prints no names on it and exits.json is empty. features.geojson does hold two zone markers placed by hand, for zone 31 at (636, 940) and zone 25 at (1764, 1105). Both stand off the drawn floor, and no file here gives a zone's name or a way out. Please check whether they should be exits; if so, exits.json needs them and I place the labels.",
    "applies_to": {
     "box": [
      630,
@@ -80,6 +97,8 @@
      1111
     ]
    },
+   "id": "no-exits-no-labels",
+   "text": "F005 stands: The map has no labels: the game map prints no names on it and exits.json is empty. features.geojson does hold two zone markers placed by hand, for zone 31 at (636, 940) and zone 25 at (1764, 1105). Both stand off the drawn floor, and no file here gives a zone's name or a way out. Please check whether they should be exits; if so, exits.json needs them and I place the labels.",
    "for": [
     "reviewer"
    ],
@@ -103,6 +122,24 @@
    },
    "outputs": {
     "decor.svg": "478ddae42c81ead6c1a5557a67d4ae9cde286d9b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "ef1ab36ff36bf2bdb5b30fb4d06b4dd39d715493",
+    "drawing.svg": "6957c0cf1d3c660c76e9e224a3ae8d833038db89",
+    "edges.geojson": "de0f2c7832aac88e3a5a6bba1b1dd2f9070b9c67",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+    "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0",
+    "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+   },
+   "outputs": {
+    "decor.svg": "307032c758e30fd011ddb307835003c5822d31de",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
