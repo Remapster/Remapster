@@ -49,3 +49,8 @@ Unsure: the south arrow stands about 17 px inside the exit line, not on it. A se
 - The checks still report Elevator, Zeruhn Mines, the mill and the engine block. The handoff explains each.
 
 Unsure: at normal size the red arrow in the south tunnel is very small. The tunnel leaves no room for a larger one.
+
+### Round r1
+
+- **Floorplan changed**: two ledge lines close the mouths on the south bank at (928, 1076) and (1184, 1076), and the mushroom shelf in G-10 has one unbroken ledge with bare paper behind it. None of them touches the decor or a name, so decor.svg and labels.json stay as they were.
+- **No red arrow** at the two mouths: people are stopped there from both sides. The shelf gets none either, as nobody gets onto it.
