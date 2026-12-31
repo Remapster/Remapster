@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -79,7 +79,38 @@
     "cartographer:east-valley-blocked",
     "cartographer:ground-behind-wall-h9"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "89de606ef957cab1e7561e8e6a3a40c5580147fe",
+      "drawing.svg": "7ded7e38f4d3c670a975325398c6d358c83552ec",
+      "labels.json": "d9e2d9d5ecebd9466d4b080914e817341b0a4ddb",
+      "map.svg": "85a8607c54086fd6b0caef78cf9e758a9e33dad0"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "K-10/d3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The Cavernous Maw has its name and leader twice"
+      }
+     ],
+     "remarks": {
+      "cartographer:east-valley-blocked": "509bf2219d1c",
+      "cartographer:ground-behind-wall-h9": "2554b147a311"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -113,6 +144,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #233; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
