@@ -59,6 +59,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "bece1dde13fd3dc8e27eabeaf3cf001cf74c7963",
+    "edges.geojson": "4f71687e9d00cc0faf0c5ec5d22956d1207a56ca",
+    "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+    "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+    "trim.json": "a38745bedda0293c2dc3f0db274963e0c2faac3d",
+    "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -183,14 +201,15 @@
   {
    "applies_to": {
     "box": [
-     796,
-     1205,
+     784,
+     1196,
      832,
-     1241
+     1248
     ]
    },
    "id": "huts",
-   "text": "The round hut at (813,1223) is open on its west side only. Its east door, the Hut Door, is shut: a built wall line closes it from (827,1215) to (828,1225) (remark hut-door-shut). The round hut at (1068,1012) is open on both sides, as people walk through it on the way to Fort Ghelsba; a landmark there must not close it. Ramps of planks lead up to the huts.",
+   "text": "The round hut at (813,1223) is open on its west side only. Its east door, the Hut Door, is shut: a built wall line closes it from (827,1215) to (828,1225) (remark hut-door-shut). The round hut at (1068,1012) is open on both sides, as people walk through it on the way to Fort Ghelsba; a landmark there must not close it. Ramps of planks lead up to the huts. Beside the hut at (813,1223), palisades close the ground to its north and south, drawn as two short built lines, wall-27 and wall-28. So nobody reaches the hut's west side or its inside from the camp, and what reach reports there is meant. The lines keep their full strength (hut-door-shut).",
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -245,8 +264,7 @@
     ]
    },
    "id": "spurs",
-   "meant": true,
-   "text": "The rock spur at (742,930) is a lookout on the hillside, 3 to 6 yalms and more above the camp. The line goes all round it, as on the game map, and its floor stays. The brief of this run lists its top as out of reach, against what the last run found; an editor may prefer bare paper there (F-05).",
+   "text": "The rock spur at (742,930) rises steeply from 10 to about 20 yalms, and nobody gets onto it. It has a line all round and bare paper inside (F-05), like the mounds at (920,1238) and (1112,1302). The game map bends its wall round it.",
    "for": [
     "decorator",
     "reviewer"
@@ -265,8 +283,7 @@
     ]
    },
    "id": "spur-by-the-hut",
-   "meant": true,
-   "text": "The same kind of lookout at (806,1190), north of the round hut. The line goes all round it and its floor stays. The brief of this run lists its top as out of reach, against what the last run found; an editor may prefer bare paper there (F-05).",
+   "text": "The same kind of spur at (806,1190), north of the round hut: a line all round and bare paper inside.",
    "for": [
     "decorator",
     "reviewer"
@@ -304,6 +321,25 @@
      984,
      782,
      1014
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramp-ledge-under-bridge",
+   "text": "The ledge of the ramp from the tunnel's east mouth, about 7 yalms high, runs on dashed under the hanging bridge to the hill's wall at (1127,879). It is drawn 2 to 3 px inside the bridge's south-east edge, so that it shows beside that line.",
+   "applies_to": {
+    "box": [
+     1126,
+     834,
+     1150,
+     880
     ]
    },
    "for": [
@@ -376,6 +412,22 @@
    },
    "outputs": {
     "drawing.svg": "956e1a35f452707bc2e925b82152ce4f65df786c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "bece1dde13fd3dc8e27eabeaf3cf001cf74c7963",
+    "edges.geojson": "4f71687e9d00cc0faf0c5ec5d22956d1207a56ca",
+    "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+    "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+    "trim.json": "a38745bedda0293c2dc3f0db274963e0c2faac3d",
+    "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+   },
+   "outputs": {
+    "drawing.svg": "ecd40ea9e1a57dcdc9896d373114302886f870b7"
    }
   }
  ]
