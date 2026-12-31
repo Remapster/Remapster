@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "6/106",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -42,6 +42,43 @@
     "G-13": "Mouth open, short way on fades out, arrow starts at its end, name clear of lines and grid. South end of ledge-td6fc9: raised."
    },
    "summary": "A clear map of one winding cave: the way from the mouth to the ice is open all along, its walls are closed, and the crevasse reads as a pit. Five rock blocks along the walls are drawn as floor, though nobody can get up on them, and one of them has a gap in its line. The rest is clean."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T22:03Z",
+   "reviewed": {
+    "decor.svg": "3ca32970a34fc6697728123838b2120d94c89f23",
+    "drawing.svg": "09ef1a2add6ae3d739da15e251926a7d73f0e418",
+    "labels.json": "c96c01a0ba3ab5960ec8c4b872ca07e89003957d",
+    "map.svg": "bec9ab0e5247d1746224dc6e4ebded7adf9c3666"
+   },
+   "coverage": {
+    "G-4": "South rim of the crevasse, unchanged and closed.",
+    "H-4": "Crevasse unchanged; rim closed, fill up to it.",
+    "H-5": "wall-951 is pale now and meets wall-940 and the crevasse without a gap; wall-910 goes on from there at full strength.",
+    "I-4": "Pale strip of ice unchanged; all its lines are pale now, closed against the crevasse.",
+    "I-5": "Unseen wall joined at both ends. ledge-936 runs out where its bank eases to a slope, so lint's loose end is right.",
+    "J-5": "East wall of the ice chamber, unchanged and clean.",
+    "I-6": "West wall unchanged, clean.",
+    "J-6": "Way open, both walls unchanged.",
+    "I-7": "West wall unchanged, clean.",
+    "J-7": "The cave wall runs along the foot of the block at (1285,883); bare paper behind it, no line left over. Way open.",
+    "I-8": "Bay of the west wall, unchanged.",
+    "J-8": "The wall runs along the foot of the block at (1305,1065); nothing drawn behind it. Way open.",
+    "J-9": "Way open. The east wall turns along the foot of the next block at (1313,1200) and joins without a gap.",
+    "G-11": "North-west bend unchanged, closed.",
+    "H-11": "North wall unchanged, closed. Exit line z068 crosses the cave here; its name stands at the mouth (G-13), and where the map ends is with the editor.",
+    "J-10": "The wall runs along the foot of the block at (1290,1245), bare paper behind it. Way open, about 55 px at its narrowest.",
+    "I-11": "North wall of the bend unchanged, closed.",
+    "J-11": "Outer side of the bend unchanged, closed.",
+    "G-12": "wall-td6fc9 runs along the foot of the block at (880,1585), paper behind it. Way open.",
+    "G-13": "The wall reaches the mouth without a gap; the false way in behind the block is gone. Mouth open, arrow and name clear.",
+    "H-12": "Lines unchanged and right; ledge-931's open end is where its shelf slopes down. The shelf has a paler tone than before, with a hard edge: raised for compose (low).",
+    "I-12": "The south wall runs along the foot of the block at (1136,1492), bare paper behind it, joined at both ends.",
+    "J-12": "Outer corner of the bend unchanged, closed."
+   },
+   "summary": "All three findings are fixed: the cave wall runs along the foot of the five rock blocks, the false way in near the mouth is closed, and the ice nobody reaches has pale lines all round. The way from the mouth to the ice is open and easy to read. Only a small pale patch on one shelf is new, a blemish for compose."
   }
  ],
  "findings": [
@@ -65,7 +102,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Five rock blocks nobody can get onto are drawn as floor",
@@ -98,6 +135,13 @@
       "ledge-935",
       "ledge-td6fc9"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At all five blocks the cave wall runs along the foot, the ground behind is bare paper and no line is left over. They look like the other shelves of this map now."
     }
    ]
   },
@@ -117,7 +161,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-td6fc9 stops short of the wall, as if there were a way up",
@@ -141,6 +185,13 @@
       "wall-td6fc9",
       "wall-913"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The line goes on along the foot of the block to (873,1620) and down to the mouth as one wall; there is no gap left."
     }
    ]
   },
@@ -159,7 +210,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-910 is not pale behind the unseen wall",
@@ -182,6 +233,43 @@
       "wall-910",
       "wall-951"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The northern piece is wall-951 and pale; it meets the crevasse and wall-940, and wall-910 starts there at full strength."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "H-12/a2",
+   "box": [
+    955,
+    1498,
+    1002,
+    1546
+   ],
+   "ids": [
+    "tone.L0.b1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The small shelf behind ledge-931 has a height tone of its own",
+   "text": "The shelf between ledge-931 and wall-924 is now one height tone lighter than the floor beside it, and the patch stops in a hard straight edge at about y 1543, across floor that goes on. In the last review it had the tone of the floor. It is about 10 square yalms, and a patch under 40 has no tone of its own (H-04). Its heights, about 1 to 5 yalm, lie on both sides of the next step of tone, near 3.1 yalm. Right is the shelf in the tone of the floor round it, with the soft change of tone farther south running through as before. A much smaller sliver of the same kind lies along wall-td6fc9 near (886,1566). Also in: G-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
