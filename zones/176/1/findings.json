@@ -269,6 +269,64 @@
     "decorator:east-steps-arrow": "followed: the four stair lines are gone and one small red arrow crosses ledge-51 to the south, with floor free on both sides; the plank steps in C-6 are kept"
    },
    "summary": "The eight rock steps in the two climbing tunnels are now ledges on their true edges, each tunnel with one red arrow, and the old stair lines are gone; all doors, exits and passages are open. The main fault left is older: three deep, dry hollows are still filled green as ponds, where the style guide since 2026-12-29 asks for pits. Two low points follow from the rules of 2026-12-30: the line at the low plank stage and the outlines of the low mounds."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T06:50Z",
+   "reviewed": {
+    "decor.svg": "790e75b1a010ed1e2bbf4541d6d0e12193a8b89b",
+    "drawing.svg": "c5d609c29bd8de79e6ea01260f8da7d8f19c768b",
+    "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298",
+    "map.svg": "0534ecf8e15a513db028eff0469b62157aa6a30f"
+   },
+   "coverage": {
+    "C-5": "ledge-41 and ledge-42 are gone, the stage is one plain laid floor; walls whole",
+    "C-6": "plank steps open and ledge-43 kept; clean",
+    "D-6": "tunnel bend unchanged, clean",
+    "G-5": "chamber walls whole, unchanged",
+    "F-6": "mound-6 is gone, plain floor; walls whole",
+    "G-6": "only the chamber's south wall; clean",
+    "E-6": "tunnel into the west cave, unchanged, clean",
+    "E-7": "cave walls whole, unchanged",
+    "F-7": "three ways meet openly, unchanged",
+    "H-6": "door _4w0 open, ways meet openly; unchanged",
+    "G-7": "tunnel to the central caves, unchanged",
+    "H-7": "the hollow is a brown pit filled up to its closed line, no green left; the gravel shelf beside it is plain floor and joins the cave without a seam",
+    "I-6": "tunnel up to the upper ring, unchanged",
+    "G-8": "edge of the caves' south wall, clean",
+    "H-8": "pit's south tip joins wall-19; the four ledges, the gap at ledge-45 and the arrow are as before",
+    "I-8": "corner of the next cave's wall, unchanged",
+    "H-9": "ways meet openly, unchanged",
+    "I-9": "tunnel into the wide cave, unchanged",
+    "K-10": "tunnel bend, unchanged",
+    "K-11": "tunnel into the south chamber, unchanged",
+    "L-10": "ring's north-west side, unchanged",
+    "L-11": "mound-4 and mound-5 are gone, plain floor; walls whole",
+    "M-10": "ledge and its red arrow unchanged, ways to map 2 open",
+    "M-11": "ring opens south, unchanged",
+    "I-11": "tunnel into the south chamber, unchanged",
+    "J-11": "door _4wa open, raised way unchanged",
+    "I-12": "chamber's west wall, unchanged",
+    "J-12": "both hollows are brown pits up to their closed lines, no green left; the walkway between them stays floor and its ledges join the pit lines with no gap",
+    "K-12": "chamber opens into the tunnel, unchanged",
+    "L-12": "tunnel bend, unchanged",
+    "K-13": "chamber's south-east wall, unchanged",
+    "L-13": "tunnel into the south-east chamber, unchanged",
+    "M-12": "tunnel down to the south-east chamber, unchanged",
+    "N-12": "chamber's north-east wall, unchanged",
+    "M-13": "chamber's north-west wall, unchanged",
+    "N-13": "mound-1 is gone, plain floor; east wall whole",
+    "I-13": "chamber narrows south, unchanged",
+    "J-13": "ledge-52 and ledge-53 carry the walkway's edges on from the pits with no gap; pit filled brown",
+    "I-14": "door _4w4 and way to map 4 open, unchanged",
+    "J-14": "way to map 5 open, unchanged",
+    "L-14": "chamber's west wall, unchanged",
+    "M-14": "mound-2 and mound-3 are gone, plain floor; south wall whole",
+    "N-14": "mound-1 is gone, plain floor; way to door _4w5 open",
+    "O-14": "door _4w5 and way to map 2 open, unchanged"
+   },
+   "summary": "All four open findings are fixed: the three dry hollows are brown pits, and the line at the low plank stage and the outlines of the six low mounds are gone. The ledges and red arrows of the two climbing tunnels are as the remarks ask, every way is open, and no new fault turned up."
   }
  ],
  "findings": [
@@ -595,7 +653,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The three deep dry hollows are ponds, not pits",
@@ -626,6 +684,13 @@
       "wall-19",
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "each hollow is one closed line filled brown right up to it; the walkway stays floor and its ledges join the pits with no gap; in H-7 the pit begins at the inner rim where the unseen wall runs, and the gravel shelf is plain floor"
     }
    ]
   },
@@ -646,7 +711,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Three green pond fills lie in dry hollows",
@@ -670,6 +735,13 @@
       "water.south-west",
       "water.south-east"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "water.central, water.south-west and water.south-east are gone, and no green shows in any of the three hollows"
     }
    ]
   },
@@ -689,7 +761,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The low plank stage has a line the game map does not draw",
@@ -712,6 +784,13 @@
       "ledge-41",
       "ledge-42"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-41 and ledge-42 are gone and the stage is plain laid floor. No duplicate of F001: that one asked for this line, this one asks to take it out by the W-05 rule of 2026-12-30, so F001 stays closed"
     }
    ]
   },
@@ -735,7 +814,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Low mounds that people can walk over have outlines",
@@ -762,6 +841,13 @@
       "mound-5",
       "mound-6"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all six circles are gone and the floor is plain there. No duplicate of F004: that one asked for the mounds, this one asks to take them out by the W-08 rule of 2026-12-30, so F004 stays closed"
     }
    ]
   }
