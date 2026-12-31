@@ -1,0 +1,540 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls, corridors, the two balconies and the two warp rings, ceilings off",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      217,
+      308,
+      242,
+      334
+     ],
+     "h": [
+      138,
+      142
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      270,
+      308,
+      295,
+      334
+     ],
+     "h": [
+      154,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      146,
+      243,
+      168,
+      271
+     ],
+     "h": [
+      159,
+      161.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      344,
+      243,
+      366,
+      271
+     ],
+     "h": [
+      159,
+      161.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the ceilings 8 to 20 yalms up, and the walls from 2 yalms on, as their mouldings lean in over the floor from 2.6 yalms"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      120,
+      155,
+      392,
+      355
+     ],
+     "h": [
+      168,
+      181
+     ],
+     "why": "flat tops of wall mouldings, gate frames and window arches; the highest floor of the map is at 166.7"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "si_wp_sn01"
+     ],
+     "why": "flat facets of the dark crystals that hang round the warp rings"
+    }
+   ]
+  },
+  {
+   "name": "under",
+   "why": "what lies under the halls trim: the floor beneath the edge of the two balconies, and the bottoms of the two warp shafts. The exclude boxes are the corners of the shafts' square floor data that lie outside the drawn shaft: nothing is drawn there",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      217,
+      308,
+      242,
+      334
+     ],
+     "h": [
+      138,
+      142
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      270,
+      308,
+      295,
+      334
+     ],
+     "h": [
+      154,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      146,
+      243,
+      168,
+      271
+     ],
+     "h": [
+      159,
+      161.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      344,
+      243,
+      366,
+      271
+     ],
+     "h": [
+      159,
+      161.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the balcony slabs (underside 3 yalms over the floor), the warp rings and the shaft walls that lean in"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_id_hall1",
+      "door01",
+      "door010",
+      "jo_cover1",
+      "si_brst2_lp",
+      "si_co3_lp",
+      "si_cr_gate04_h",
+      "si_cr_p1",
+      "si_hall2_lp",
+      "si_hall_jo1",
+      "si_hall_p1",
+      "si_sroom01",
+      "si_tua_brst2",
+      "si_tua_co3",
+      "si_tua_gate01_h",
+      "si_tua_gate02_h",
+      "si_tua_gate03_h",
+      "si_tua_gate04_h",
+      "si_tua_wall01_h",
+      "si_wp_gate01_h"
+     ],
+     "why": "the halls, small rooms and doors that the halls trim already shows; the low cut leaves only torn pieces of them here"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      217,
+      308,
+      223,
+      314.5
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      217,
+      327.5,
+      223,
+      334
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      308,
+      242,
+      315
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236,
+      327,
+      242,
+      334
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      270,
+      308,
+      276,
+      315
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      270,
+      327,
+      276,
+      334
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      289,
+      308,
+      295,
+      314.5
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      289,
+      327.5,
+      295,
+      334
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      223,
+      308,
+      226.5,
+      312.2
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      223,
+      329.8,
+      226.5,
+      334
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      232.5,
+      308,
+      236,
+      312.5
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      232.5,
+      329.5,
+      236,
+      334
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      276,
+      308,
+      279.5,
+      312.5
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      276,
+      329.5,
+      279.5,
+      334
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      285.5,
+      308,
+      289,
+      312.2
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      285.5,
+      329.8,
+      289,
+      334
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      217,
+      314.4,
+      220,
+      316.4
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      217,
+      325.4,
+      220,
+      327.6
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      217,
+      308,
+      218,
+      334
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      226.4,
+      308,
+      232.6,
+      309.8
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      226.4,
+      332,
+      232.6,
+      334
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      240.9,
+      308,
+      242,
+      334
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      291.8,
+      314.4,
+      295,
+      316.4
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      291.8,
+      325.4,
+      295,
+      327.6
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      279.4,
+      308,
+      285.6,
+      309.8
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      279.4,
+      332,
+      285.6,
+      334
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      270,
+      308,
+      270.8,
+      334
+     ],
+     "h": [
+      138,
+      157.5
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (halls 0.997, under 0.988; all floor 0.982); marked not floor, in none of these shares: 413.8 m.u.² of reached floor: halls.ops[1] 369 (flat tops of wall mouldings, gate frames and window arches; the highest floor of the map is at 166.7); halls.ops[2] 44.8 (flat facets of the dark crystals that hang round the warp rings); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c6d19367bed9183e23198830171dcf3b9fd99c6a",
+    "frame.json": "df7768641a29d23db50d9790ebd8f943dc387776",
+    "walkable.geojson": "29b073f3e60fb9ce0d66298ebfc517de299c3e92"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "warp-rings",
+   "text": "At G-10 and I-10 a round warp ring, about 12 map units across, hangs in a shaft. People walk onto it between two rails, from the way at x 215 (west) and x 297 (east): the floor there rises from 161 to 162.4 yalms. The game draws nothing on this ramp or inside the ring, so the halls pictures show the dark shaft through them. The floor data (P3 and P4 of the brief) has both: draw ramp and ring as floor.",
+   "applies_to": {
+    "box": [
+     214,
+     314,
+     298,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-bottoms",
+   "text": "The floor data has a flat square at the bottom of each warp shaft: 140 yalms at G-10, 156 at I-10. Nothing is drawn at that height; what the pictures show there lies about 8 yalms lower. Whether anyone can get there is open: the brief calls the east one out of reach, the cover counts both as reached. It looks like a shaft and not a place to walk. The under trim shows it, so that it can be judged. The corners of each square lie outside the drawn shaft, so no trim targets them: they are the patches of the list 'Floor no picture shows'.",
+   "applies_to": {
+    "box": [
+     217,
+     308,
+     295,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-petals",
+   "text": "The six sloping pieces round each warp shaft, with gaps between them, are the lower part of the shaft wall, cut off by the trim. The floor data counts them as floor (158 to 161 yalms). I saw no way onto them but over the rails: judge them as the rim of the shaft.",
+   "applies_to": {
+    "box": [
+     214,
+     303,
+     298,
+     339
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "balconies",
+   "text": "At E-8 and K-8 a balcony at 166 yalms stands out over the hall floor at 160. Its edge overhangs by about 4 map units, and people can walk under it (3 yalms free). The halls trim shows the balcony, the under trim the floor and the foot of the wall beneath its edge: that wall is the hidden one, the balcony's edge the solid one.",
+   "applies_to": {
+    "box": [
+     147,
+     243,
+     365,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map to compare with. The trims remove ceilings, the walls from 2 yalms over the floor on, and the upper part of the warp shafts with the crystals that hang there. No floor people use goes with them.",
+   "applies_to": {
+    "box": [
+     128,
+     160,
+     384,
+     351
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c6d19367bed9183e23198830171dcf3b9fd99c6a",
+    "frame.json": "df7768641a29d23db50d9790ebd8f943dc387776",
+    "walkable.geojson": "29b073f3e60fb9ce0d66298ebfc517de299c3e92"
+   },
+   "outputs": {
+    "trim.json": "c19ad1c0105148ccf97eaff6522c9787f5a7d503"
+   }
+  }
+ ]
+}
