@@ -88,6 +88,32 @@
     "decorator:wood-round-the-arena": "followed: there is no wood. Views from the island to the north, east, south and west, with the geometry of the whole zone, show bare rock and snow all round, so by its own condition nothing is drawn."
    },
    "summary": "The arena reads well: its rim is closed all round and lies on the foot of the cliffs, also in the north, where the cliff belongs to map 282/0. The rocks are closed, the island has its bank and shore. One fault: two rocks south of the island are open hooks instead of rocks."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T22:04Z",
+   "reviewed": {
+    "decor.svg": "4fc6ec69916d3018fe3e2772f0ebb6f6b3703501",
+    "drawing.svg": "bd3adf4cce9371f1c433f0c0249bd845c7bbcdd8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4a9d295b8e259d226f81de5d66395baecf639709"
+   },
+   "coverage": {
+    "G-7": "unchanged: open floor and the island's bank",
+    "H-7": "unchanged: shore, slope line and low rock right",
+    "G-8": "unchanged: wall-6 closed, strip beside the bank open",
+    "H-8": "wall-9 closes the first rock with paper inside, clear of the shore",
+    "I-7": "unchanged: wall-t9a67a closed, open floor",
+    "I-8": "unchanged: pale shore line on the island's east",
+    "G-9": "open floor",
+    "G-10": "open floor",
+    "H-9": "wall-9 and wall-10 closed on the feet of their rocks, no floor inside; stencil rock-south clear of wall-9",
+    "H-10": "open floor, soft shadow of wall-10",
+    "I-9": "open floor",
+    "I-10": "open floor"
+   },
+   "summary": "The two rocks south of the island are closed outlines now and look like all the others. The arena is closed, its rocks and island read at once, and nothing is left open."
   }
  ],
  "findings": [
@@ -107,7 +133,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-2 and ledge-3 are open hooks, not rocks",
@@ -133,6 +159,13 @@
       "ledge-3",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-9 and wall-10 are closed, with paper inside and no floor, and lie on the feet of the rocks in the arena height map. The stencil rock-south keeps clear of wall-9."
     }
    ]
   }
