@@ -68,7 +68,7 @@ def contents(launcher, version, dll, maps, data, legal, install, lua):
     if launcher == 'windower':
         files[f'{folder}/remapster2.dll'] = dll
         # Lua and the DLL have to be of the same package: after an update without a restart they are not, and then it says so.
-        marked, n = re.subn(r"(?m)^_addon\.version = '[\d.]+'.*$", f"_addon.version = '{version}'", lua.decode())
+        marked, n = re.subn(r"(?m)^_addon\.version = '[\d.]+'.*$", f"_addon.version = '{leaks.of_code(version)}'", lua.decode())
         if n != 1:
             raise Stop('remapster2.lua has no line with its version')
         files[f'{folder}/remapster2.lua'] = marked.encode()
@@ -99,6 +99,8 @@ def main(argv=None):
     commit = clean_commit()
     with open(os.path.join(WORKSPACE, 'Cargo.toml'), encoding='utf-8') as fh:
         number = re.search(r'(?m)^version = "([\d.]+)"', fh.read())[1]
+    # The number of the maps is the fourth: major, feature, fix, maps.
+    number += f'.{pack.maps_version(REPO)}'
     version = f'{number}+{commit[:9]}'
     when = time.gmtime(int(git('show', '-s', '--format=%ct', commit)))[:6]
 
@@ -108,7 +110,7 @@ def main(argv=None):
     fonts = [(os.path.basename(p).removesuffix('-OFL.txt'), b.decode()) for p, b in data.items() if p.endswith('-OFL.txt')]
     legal = {name: lines_of_windows(git('cat-file', 'blob', f'{commit}:{path}').decode()) for name, path in OURS.items()}
     legal |= {'LICENCES.txt': lines_of_windows(licences.collect(WORKSPACE, fonts)), 'rust-standard-library.html': licences.of_rust(WORKSPACE)}
-    dll = build_dll(version)
+    dll = build_dll(leaks.of_code(version))
     maps, count = build_maps()
     lua = of_commit(commit, 'windower')['windower/remapster2.lua']
 

@@ -4,6 +4,8 @@ One directory per zone, with fixed file names, so tools and people find a zone's
 
 ```
 zones/world.json             the tree of regions, the name of every zone, and the theme of some (docs/zone-data.md, as the five below)
+zones/version.txt            the number of this set of maps, a plain number: whoever publishes a new set, in the addon or as DATs, makes it one
+                             higher first. It is the fourth number of the addon's version
 zones/water-names.json       where the names of seas, rivers and lakes may stand, measured by hand, for the decorator (SPEC 39)
 zones/<zone>/                zone-wide files (npcs.json, icons.json: names reserved)
   markers.json               what is placed by hand and is not an exit

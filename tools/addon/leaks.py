@@ -177,6 +177,11 @@ def check_jpg(data):
         raise Stop('has more in it than a picture')
 
 
+def of_code(version):
+    """0.7.0+commit of 0.7.0.1+commit. The fourth number is that of the maps, which only the pack knows."""
+    return re.sub(r'\.\d+\+', '+', version)
+
+
 def check_dll(data, version):
     """The headers, too: what the linker writes about the build."""
     if data[:2] != b'MZ':
@@ -280,7 +285,7 @@ def check(path, version, known, find, sheets):
                 if is_svg:
                     check_svg(data)
                 if kind == 'dll':
-                    check_dll(data, version)
+                    check_dll(data, of_code(version))
             except (Stop, ValueError, KeyError, struct.error, zlib.error, zstandard.ZstdError, ElementTree.ParseError) as e:
                 raise Stop(f'{name}: {e}') from None
     for path in known:

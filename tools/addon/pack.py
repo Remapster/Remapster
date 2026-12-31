@@ -26,6 +26,7 @@ OUT = 'build/maps-pack'
 # The hand-drawn ways and notes, each over all of the map that its name has, such as 7-0.png: by Spalose, from the first addon.
 ROUTES = 'addons/remapster2/routes'
 FORMAT = 4                    # crates/core/src/pack.rs
+VERSION = 'zones/version.txt'  # of the maps
 COMPOSED_FORMAT = 2           # tools/mapgen/addon.py
 LEVEL = 19
 AT_ONCE = min(8, os.cpu_count() or 1)
@@ -313,13 +314,22 @@ def build(atlas, folder):
         add_numbers(atlas, zone, about['maps'], numbers)
     sheet, tokens = paper.read(atlas.repo)
     files |= paper.make(sheet, tokens)
-    files['index.json'] = text({'format': FORMAT, 'tones': {z: said['theme'] for z, said in sorted(atlas.listed.items()) if 'theme' in said},
+    files['index.json'] = text({'format': FORMAT, 'version': maps_version(atlas.repo), 'tones': {z: said['theme'] for z, said in sorted(atlas.listed.items()) if 'theme' in said},
                                 'zones': zones, 'names': names(atlas, [data for _, data in drawn.values()]),
                                 'regions': regions(atlas, zones),
                                 'kinds': dict(sorted(kinds.shown.items()))})
     if kinds.left:
         atlas.notes['kinds of markers that are left out'] = [f'{kind}: {n} ({why})' for (kind, why), n in sorted(kinds.left.items())]
     return files
+
+
+def maps_version(repo):
+    """The number of this set of maps, which goes up by one with each that is published: 1, 2, 3."""
+    with open(os.path.join(repo, VERSION), encoding='utf-8') as fh:
+        said = fh.read().strip()
+    if not re.fullmatch(r'[1-9]\d{0,8}', said):
+        raise Stop(f'{VERSION} has to be a number from 1 on, not {said!r}')
+    return int(said)
 
 
 def route(repo, name):

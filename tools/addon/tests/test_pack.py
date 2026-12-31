@@ -34,6 +34,7 @@ class Pack(unittest.TestCase):
         self.repo.zone(7, m1={}, m2={'part_of': '7/1'}, m3={})
         self.repo.zone(9, m1={'same_as': '7/1'})
         self.repo.drawn(7, 1, square(0, 0, 100, 100), off=(-3, 4), labels=[label('exit', 440, 400, 8)])
+        self.repo.text(pack.VERSION, '3\n')
         self.repo.text(kinds.TABLE, KINDS)
         self.repo.text(f'{kinds.ICONS}/boat.svg', SVG)
         self.repo.put(paper.TOKENS, TOKENS)
@@ -56,7 +57,7 @@ class Pack(unittest.TestCase):
         files = self.build()
         self.assertEqual(sorted(files), ['7-1.json', '7-1.svg', 'index.json', 'paper-default.jpg', 'paper-past.jpg'])
         one = {'file': '7-1', 'name': None, 'scale': 0.8, 'off_x': -3, 'off_y': 4, 'box': [0, 0, 110, 100]}
-        self.assertEqual(json.loads(files['index.json']), {'format': 4, 'tones': {},
+        self.assertEqual(json.loads(files['index.json']), {'format': 4, 'version': 3, 'tones': {},
             'names': {'7': 'Z', '9': 'Z'}, 'regions': [], 'zones': {
             '7': {'type': 'city', 'maps': {'1': one, '2': one}}, '9': {'type': 'city', 'maps': {'1': one}}},
             'kinds': {'ferry': {'icon': 'boat', 'layer': 'travel', 'name': 'Ferry Dock'},
@@ -66,6 +67,11 @@ class Pack(unittest.TestCase):
             'exits': [{'label': 'agent:exit', 'kind': None, 'x': 110, 'y': 100, 'zone': 8, 'map': None},
                       {'label': None, 'kind': 'ferry', 'x': 20, 'y': 30, 'zone': 6, 'map': None}],
             'markers': [{'kind': 'hatter', 'x': 10, 'y': 20.25}], 'walls': [], 'moving': [], 'ships': None})
+
+    def test_the_maps_need_a_number(self):
+        for wrong in ('', '0', '1.2', 'two'):
+            self.repo.text(pack.VERSION, wrong)
+            self.assertRaises(Stop, self.build)
 
     def test_a_hand_drawn_way(self):
         self.repo.text(f'{pack.ROUTES}/7-1.png', 'way')
