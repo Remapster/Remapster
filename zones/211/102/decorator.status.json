@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "508a9d03fca6293dafc07a0c311402f3aff2c707",
+    "edges.geojson": "37d92ef8c95894da2e1cdf398bf4ab6452bc2cc1",
+    "features.geojson": "a0424baa2232b041f73e4fd2318fbc265af1e3b5",
+    "frame.json": "b9e3d46720c1650740705efda21850eadccc2b50",
+    "trim.json": "609826979e0a781be0f691a44863ed4547169847",
+    "walkable.geojson": "4398fb49db3009616095ff3f87cf2654f4b8e404"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnel-mound",
+   "text": "Six-sided rock mound in the tunnel, about 63 by 63 px, its top at -14.3 yalm, about 0.5 to 1.5 over the floor round it. The floor data has a ring without floor all round its top, so by that data people walk round it, and W-08 (dungeon page) would give it a closed outline with bare paper inside. The same rule gives none to a low mound people can walk over, and nobody tested it in the game. It is not in the floorplan and I drew nothing, since the outline is a wall. Please decide. The foot of the rock runs about (792,658) (794,656) (825,657) (856,688) (855,719) (823,719) (792,688).",
+   "applies_to": {
+    "box": [
+     792,
+     656,
+     856,
+     720
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-decor",
+   "text": "decor.svg is empty on purpose. The map has no game map, no water in the data, no rooms and no stairs. The pictures from above and in 3D show only bare rock, and T-06 and L-09 allow nothing invented and no stencils of the open land.",
+   "applies_to": {
+    "sub_area": "tunnel-and-arena"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arena-name",
+   "text": "The arena has no label: no file here names it. The only label is the exit to Den of Rancor. The entry z5v3 is a place of arrival inside the zone and gets none (N-02).",
+   "applies_to": {
+    "box": [
+     1160,
+     1230,
+     1548,
+     1642
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "508a9d03fca6293dafc07a0c311402f3aff2c707",
+    "edges.geojson": "37d92ef8c95894da2e1cdf398bf4ab6452bc2cc1",
+    "features.geojson": "a0424baa2232b041f73e4fd2318fbc265af1e3b5",
+    "frame.json": "b9e3d46720c1650740705efda21850eadccc2b50",
+    "trim.json": "609826979e0a781be0f691a44863ed4547169847",
+    "walkable.geojson": "4398fb49db3009616095ff3f87cf2654f4b8e404"
+   },
+   "outputs": {
+    "decor.svg": "a702c1d02ced18a7771394b3136ccf2ac967876c",
+    "labels.json": "0aba2d5e343520c738d99e3a0bbec977b7ae967b"
+   }
+  }
+ ]
+}
