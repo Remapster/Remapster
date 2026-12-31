@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (cave 0.998; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "464ce4924d7c78fa7133dd9d821087c79b61756a",
+    "frame.json": "ea9863418ce269bbec239b2d66c756f58cd4ed23",
+    "walkable.geojson": "1c0fc710e553ff492a2a01c251dbae113211da61"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bed-is-not-in-floor-data",
+   "text": "The walkable floor of the data is only 102.5 square yalms: narrow ledges along the passage and three stones in the chamber. The bed of the chamber and of the passage, at -37 to -36, is left out: the data calls it water (brief.md, Water; deep at J-9) and the cover calls it unreached. Yet the protocrystal (1028,908 px) stands on this bed and the exit z5v0 (1022,1664 px) lies in the middle of it, and the 3D view shows plain stony ground. I take the bed for the floor people walk or wade on, and the ledges, about 1.2 yalms higher, for its rim. This is a conclusion from the shapes, not proved: how deep the water is, or if there is any, I could not see. Settle it before the bed is drawn as water with no floor. The trim shows the bed whole, so either answer can be drawn from it.",
+   "applies_to": {
+    "box": [
+     184,
+     106,
+     354,
+     440
+    ]
+   },
+   "for": [
+    "editor",
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-lines-broken",
+   "text": "The wall lines follow the ledges of the floor data only, so they are broken: 22 lines, most of the chamber's rim and long parts of the passage have none. Other tracing values change nothing. Take the rim from the texture and height maps: they show the foot of the wall all the way round, and in the passage the edge between bed and ledge as well as the wall behind the ledge.",
+   "applies_to": {
+    "box": [
+     184,
+     106,
+     354,
+     440
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "burrows-removed",
+   "text": "The cut removes nine small burrows, short dead ends that open high in the chamber's wall, with floors at -31.9 to -25.7, some 4 to 10 yalms over the bed. No way up to them was found. They are the places 'no picture shows' in the cover. The small notches left in the rim are the feet of their mouths, no ways out: draw the rim closed there. There is no game map to say if it draws them. The untrimmed picture shows them if they are wanted.",
+   "applies_to": {
+    "box": [
+     148,
+     74,
+     352,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-of-the-exit",
+   "text": "West of the exit z5v0 (x 255.5) the cave goes on into a large hall at the bottom left, with a short side tunnel at (41,400). That is past the zone line to the Den of Rancor: draw only a short piece of the way on, not the hall. I left it in the pictures as it hides nothing.",
+   "applies_to": {
+    "box": [
+     0,
+     392,
+     255,
+     512
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stones-in-the-chamber",
+   "text": "The three small floor pieces of the data in the chamber, at (221,189), (237,147) and (279,163), 0.6 square yalms each, are the tops of low stones on the bed, not platforms.",
+   "applies_to": {
+    "box": [
+     218,
+     144,
+     282,
+     191
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "464ce4924d7c78fa7133dd9d821087c79b61756a",
+    "frame.json": "ea9863418ce269bbec239b2d66c756f58cd4ed23",
+    "walkable.geojson": "1c0fc710e553ff492a2a01c251dbae113211da61"
+   },
+   "outputs": {
+    "trim.json": "023acc94a9109c0ee42434448b1f0b3d3e92a974"
+   }
+  }
+ ]
+}
