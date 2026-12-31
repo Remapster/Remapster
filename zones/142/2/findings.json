@@ -66,6 +66,40 @@
     "J-9": "south-east way open at the exit, dashed sides fade out as it bends south, the arrow starts just past its end; clean"
    },
    "summary": "The map is brought to the style guide of today: uneven cave walls that join, darker ground along them, three open exits whose sides run on dashed and fade, arrows at the ends of the ways, and paler lines on the five side tunnels nobody reaches. There is no hole or pit to draw. F001 is fixed; one low blemish is new, a light sliver between the fill of the low rocks and their outline."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T09:03Z",
+   "reviewed": {
+    "decor.svg": "942c57aa94af8e48b2c6ed40fc6203faa4558df0",
+    "drawing.svg": "46a88782aaa50db9970a91faf2cdb383f5908bbd",
+    "labels.json": "82ddd0eb15dc0d33c7de12bccafa1147e1c2c1a9",
+    "map.svg": "8c2b57240c54725fcfe7036960001879ec101ea3"
+   },
+   "coverage": {
+    "H-5": "The north end of the cave is closed and round; the burrow near (967, 700) is gone and the wall runs on without a gap.",
+    "G-6": "Only the tip of the walked side tunnel at (956, 752): closed at its end, open to the cave.",
+    "H-6": "Walls join, the side tunnels are open at their mouths. The rock ledge-t10658 has a whole outline with bare paper inside.",
+    "F-7": "The way to Fort Ghelsba is open at the zone line; past it both sides go on solid without a seam and fade (E-02).",
+    "G-7": "Hall and way south are clean. The pillar wall-t7fcc5 is round with bare paper inside; the smaller one at (920, 871) has no line, see the report.",
+    "H-7": "The narrow way between the north hall and the middle hall stays open; the burrow near (1005, 950) is gone and nothing of it is left.",
+    "I-6": "Tips of two walked side tunnels, closed at their ends; the burrow near (1170, 822) is gone.",
+    "J-6": "The way to Horlais Peak is open at the zone line; past it both sides are solid and fade.",
+    "I-7": "Middle hall: walls join, side tunnels open at their mouths. The rock ledge-t7fd9f has a whole outline and bare paper inside.",
+    "J-7": "The way up to the exit is clear, the side tunnel ends closed; the burrow near (1272, 955) is gone.",
+    "G-8": "The bend and the way east are open and even in width; the burrow near (955, 1082) is gone.",
+    "H-8": "South-west hall: walls join, open to both sides. The rock ledge-1 has a whole outline and bare paper inside.",
+    "H-9": "Only the closed end of the walked side tunnel at (1010, 1090).",
+    "I-8": "The ways to the south hall and to the south-east hall are open. The pillar wall-t7b0e0 has bare paper inside.",
+    "J-8": "South-east hall: clean outline, side tunnel closed at its end, way south open. The rock ledge-2 has a whole outline and bare paper inside.",
+    "J-9": "The way to Horlais Peak is open at the zone line, turns south as on the game map, and its solid sides fade; the arrow starts just past the end."
+   },
+   "remarks": {
+    "cartographer:burrows-out": "followed",
+    "decorator:free-rocks-bare-paper": "followed"
+   },
+   "summary": "The map is clear and true: one connected cave, three open exits with their names, and solid sides that fade past each exit, as the ticket asks. The five burrows are gone and the four free rocks have bare paper inside. F002 is fixed and nothing new is raised."
   }
  ],
  "findings": [
@@ -138,7 +172,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The fill of the low rocks stops short of their outline on one side",
@@ -150,6 +184,26 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The four rock fills are taken out. The cartographer has cut the floor out inside the four outlines, so bare paper shows there, as free-rocks-bare-paper asks (W-08). With no fill there is no edge that can part from the line: at zoom 10 the paper meets the inner side of the line all round in all four rocks, and the lines are whole.",
+     "changed": [
+      "rock-north",
+      "rock-middle",
+      "rock-south-west",
+      "rock-south-east"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The fills are gone and the floor is cut out along the outlines. At zoom 8 to 10 bare paper meets the inner side of the line all round in all four rocks: ledge-t10658, ledge-t7fd9f, ledge-1 and ledge-2."
     }
    ]
   }

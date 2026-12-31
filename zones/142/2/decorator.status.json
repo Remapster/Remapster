@@ -38,6 +38,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "81af83d6cc291f7e90701dcc017c3cae6f8f1d86",
+    "drawing.svg": "46a88782aaa50db9970a91faf2cdb383f5908bbd",
+    "edges.geojson": "4854172b790bf5405b2ac26114b67c2c02284df0",
+    "features.geojson": "43df9ac40f8e59f8329f1c137f843a0cdda417ca",
+    "frame.json": "94ae0ee32401aa6a9d2a11a033f3345a5b316dd8",
+    "trim.json": "09afcd0784b0015639e17111ce3ea3775d4925e1",
+    "walkable.geojson": "9401a32d5adcb832470dcfc3298fa2f6b937ea57"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -68,14 +87,14 @@
      1055
     ]
    },
-   "id": "rocks-filled",
-   "text": "The four low rocks inside a ledge have a plain rock fill, to show why nobody walks there (L-03). The game map does not draw them. The fill follows the inner edge of the ledge line, on half px: compose draws it over the line, so a fill on the ledge's own points would thin the line. If a ledge moves, its fill must follow. The two pillars with a wall line, (876, 921) and (1127, 980), have no fill: they are gaps in the floor.",
+   "id": "rocks-bare-paper",
+   "text": "The four low rocks have bare paper inside (free-rocks-bare-paper, W-08). decor.svg holds no fill for them on purpose: the cartographer cut the floor out along their lines, so the paper shows right up to the outline, as in the two pillars (876, 921) and (1127, 980). If the floor is ever drawn on inside a rock again, it needs a paper fill.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -87,13 +106,13 @@
     ]
    },
    "id": "exit-arrows-at-way-ends",
-   "text": "Each exit arrow now starts 8 px past the end of the drawn way (E-05), no longer past the zone marker. The markers at (690, 862), (1364, 806) and (1313, 1174) may therefore lie over the tail of an arrow in Remapster; the heads and names are clear of them. The south-east arrow points down because the way bends south, as on the game map. The two exits to Horlais Peak are over 160 px apart, so each has its own name.",
+   "text": "Each exit arrow starts 8 px past the end of the drawn way (E-05). The markers at (690, 862), (1364, 806) and (1313, 1174) may therefore lie over the tail of an arrow in Remapster; the heads and names are clear of them. The south-east arrow points down because the way bends south, as on the game map. The two exits to Horlais Peak are over 160 px apart, so each has its own name.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -129,6 +148,24 @@
    "outputs": {
     "decor.svg": "50138e0f4131933851c9d3d032c088abdbe6cd91",
     "labels.json": "a565476e284924027de3300cd481fcfacda1a03e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "81af83d6cc291f7e90701dcc017c3cae6f8f1d86",
+    "drawing.svg": "46a88782aaa50db9970a91faf2cdb383f5908bbd",
+    "edges.geojson": "4854172b790bf5405b2ac26114b67c2c02284df0",
+    "features.geojson": "43df9ac40f8e59f8329f1c137f843a0cdda417ca",
+    "frame.json": "94ae0ee32401aa6a9d2a11a033f3345a5b316dd8",
+    "trim.json": "09afcd0784b0015639e17111ce3ea3775d4925e1",
+    "walkable.geojson": "9401a32d5adcb832470dcfc3298fa2f6b937ea57"
+   },
+   "outputs": {
+    "decor.svg": "942c57aa94af8e48b2c6ed40fc6203faa4558df0",
+    "labels.json": "82ddd0eb15dc0d33c7de12bccafa1147e1c2c1a9"
    }
   }
  ]
