@@ -49,6 +49,47 @@
     "K-13": "south rim meets the pillar wall, paper behind it is right; clean"
    },
    "summary": "The map shows the corridor, the arena and the exit to Ru'Aun Gardens in their true shape, with clean walls and a clear label. The outline of the low stage is as dark as a wall and seems to shut the ways round it and its own steps. One stair line stops short of the walls."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T22:15Z",
+   "reviewed": {
+    "decor.svg": "5d244222ebd8ee0fdbafb1b7cdc80cdc57735f70",
+    "drawing.svg": "971b7118b14284316ba9ea82d066f4ca749fb1f4",
+    "labels.json": "d1f939f22a0386fcebb51f814f5bdd8f8c25498e",
+    "map.svg": "50ce72b7bebbd9591738425fd4d7f69a15de35f5"
+   },
+   "coverage": {
+    "E-6": "corridor wall as before; clean",
+    "F-6": "the third line of stairs-upper now runs from the wall just north of the pier; clean",
+    "F-7": "wall and lower flight as before; clean",
+    "E-5": "exit open, west pier as before; clean",
+    "F-5": "east wall and first step lines as before; clean",
+    "G-5": "second step line meets the wall; clean",
+    "G-6": "the third line of stairs-upper now reaches the east wall; clean",
+    "G-7": "walls and pier as before; clean",
+    "H-7": "east pier as before; clean",
+    "I-9": "corridor and east wall as before; clean",
+    "J-9": "only the wall at the corner; clean",
+    "H-10": "only the west wall; clean",
+    "I-10": "mouth of the corridor open, rim as before; clean",
+    "I-11": "the stage line is now lighter than the pillar wall beside it; clean",
+    "J-10": "steps and kerbs lead up to a light stage line; clean",
+    "K-10": "north pillar closed, rim as before; clean",
+    "J-11": "stage, kerbs and ring in one light line, the steps read as open; clean",
+    "K-11": "the light stage line passes the pillar tip without closing the way; clean",
+    "L-10": "only the rim at the corner; clean",
+    "L-11": "east rim as before; clean",
+    "I-12": "the light stage line leaves the way at the pillar tip open; clean",
+    "J-12": "stage line and ring alike and light; clean",
+    "I-13": "south-west rim as before; clean",
+    "J-13": "south rim as before; clean",
+    "K-12": "the light stage line passes the south-east pillar without closing the way; clean",
+    "L-12": "east rim as before; clean",
+    "K-13": "south rim meets the pillar wall as before; clean"
+   },
+   "summary": "Both findings are fixed. The corridor, the arena with its low stage and the exit to Ru'Aun Gardens read clearly, and nothing new came up."
   }
  ],
  "findings": [
@@ -67,7 +108,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The low stage is outlined like a wall and seems closed",
@@ -89,6 +130,13 @@
      "changed": [
       "stage"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The outline is now the same light brown line as the ring and the kerbs, clearly weaker than the walls. The steps and the ways past the three pillars read as open, and reach reports no way closed by ink any more. Shape and place are unchanged."
     }
    ]
   },
@@ -107,7 +155,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The third line of the upper steps stops in the open",
@@ -129,6 +177,13 @@
      "changed": [
       "stairs-upper"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The third line now runs from wall to wall, from (753,780) to (851,709), just north of both piers and beside the other two."
     }
    ]
   }
