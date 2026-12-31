@@ -239,6 +239,36 @@
     "F-8": "unchanged and clean"
    },
    "summary": "The map is right in all its ways, outlines and landmarks. The ruin has its missing pillars, and the exit to the Hall of Transferrence has its name. What is left is that this name stands between two islands and does not show which one it belongs to."
+  },
+  {
+   "loop": 2,
+   "round": 2,
+   "at": "2026-12-31T08:34Z",
+   "reviewed": {
+    "decor.svg": "dc8a1552e8a2cb5b5b78e5d6f9c1b29df38b56ce",
+    "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+    "labels.json": "411c332daebb8f230e259dfff93487910907dd08",
+    "map.svg": "713b1aea1bc2916e0594995bc2ed7858a4567ff3"
+   },
+   "coverage": {
+    "E-4": "unchanged and clean",
+    "F-4": "unchanged and clean",
+    "E-5": "unchanged and clean",
+    "F-5": "only the edge of the leader's dot reaches in; the arm stays open",
+    "G-4": "unchanged and clean",
+    "H-4": "unchanged and clean",
+    "G-5": "the leader's dot sits at the corner below; outlines unchanged and clean",
+    "H-5": "unchanged and clean",
+    "E-6": "name unchanged, clear of the bay",
+    "F-6": "leader starts at the end of the name and crosses only the northwest island's outline, square across it",
+    "E-7": "unchanged and clean",
+    "F-7": "unchanged and clean",
+    "G-6": "the leader's dot stands on the platform with clear floor round it; arm still open",
+    "H-6": "unchanged and clean",
+    "G-7": "unchanged and clean",
+    "H-7": "unchanged and clean"
+   },
+   "summary": "The map is right in its ways, outlines, landmarks and names, and all remarks of this run are followed. The name Hall of Transferrence now has a leader to its platform, so it is clear which island it belongs to. Nothing is open."
   }
  ],
  "findings": [
@@ -553,7 +583,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The name Hall of Transferrence does not show which island it belongs to",
@@ -575,6 +605,13 @@
      "changed": [
       "teleport-hall-of-transferrence"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "A short straight leader joins the end of the name to the platform, its dot at 832,704 with clear floor round it. It crosses only the outline of the northwest island. The name can no longer be read as that of the west island's bay. This is no duplicate of F005: that one was about the name being absent, which was fixed, and this one about what the name belongs to."
     }
    ]
   }
