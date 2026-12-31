@@ -1,12 +1,24 @@
-# Review r0 of the second loop, map 74/4 (Arrapago Remnants)
+# Review r0, map 74/4 (Arrapago Remnants), regeneration ticket #807
 
-F001 (platforms) and F002 (columns) are fixed. No new findings. All 11 cells were looked at again.
+No findings. All 11 cells were looked at again. The remark platform-stencil is followed: the four platforms are the stencil `teleporter-aht-urhgan`, 20 px, upright, at the places given, and the old shapes are gone. `gone.md` lists only those old shapes.
 
-What I am unsure of:
+## Routes
 
-- **Thinner columns.** Each of the six chambers also has four thinner columns, which are not drawn. F002 does not ask for them, but says 74/5 draws a plain column with r 4. I see only this map, so whether 74/5 draws the same ones in its chambers is for the zone review to say.
-- **Columns and platforms on walkable floor.** The data counts the floor under the ten columns as walkable, and people can stand on the platforms. Both now have paper inside, as F001 and F002 ask.
-- **Two halves.** No way joins them on foot, in the data and on the game map. The map does not say how people get across.
-- **One-way doors.** The data does not say whether doors _22b and _22c work one way only. If they do, E-09 asks for the red arrow.
-- **Heights.** The north hall lies 4 yalms lower and the south hall 4 yalms higher than the rest, in the same floor colour, which H-01 allows.
-- **Corner handoff.** `corner-nubs` is still there from the decorator. At low zoom the corners at (1117, 867) and (931, 1181) look a little thick, but measured at (1117, 867) the corner ends exactly where the wall does. It comes from the smoothing of the picture, so I raised nothing.
+The map has no exit on foot, so the walk starts at the platforms and halls.
+
+- North platform to the north hall: H-8, H-7, H-6. Two narrow doorways and the stairs, all open.
+- North platform to the north-east platform: H-8, I-8, I-7. Door _22c is open.
+- North platform to the west chamber and west hall: H-8, G-7, G-8. Open all the way.
+- South platform to the south hall: H-9, H-10. Two narrow doorways and the stairs, all open.
+- South platform to the south-west platform: H-9, G-8, G-9. Door _22b is open.
+- South platform to the east chamber and east hall: H-9, I-9, I-8. Open all the way.
+- North half to south half: no way on foot, in the data and on the game map. The handoffs named two-halves say it is meant.
+
+## What I am unsure of
+
+- **Posts.** The stencil has a pillar at each corner. By the handoffs, only the platforms at (1088, 896) and (960, 1152) have posts in the game. The remark asks for one drawing for all four, so this is no finding.
+- **Thinner columns.** Each of the six chambers also has four thinner columns, which are not drawn. Whether the zone's other maps draw theirs is for the zone review to say.
+- **Two halves.** The map does not say how people get across, or where the platforms lead.
+- **One-way doors.** The data does not say whether doors _22b and _22c work one way only. If they do, E-09 asks for the red bar and arrow.
+- **Heights.** The north hall lies 4 yalms lower and the south hall 4 yalms higher than the rest, in nearly the same floor colour, which H-01 allows.
+- **Corner handoff.** At zoom 16 the corners named in corner-nubs, (1117, 867) and (931, 1181), are clean. They look a little thick only at lower zooms, so I raised nothing.
