@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,14 +68,65 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #825",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "b8cf15cf9126ae571919709b9e439f071aa3c8cd",
+      "drawing.svg": "82639b9a4bdb39df06e76d24e2bde0b87f6b2227",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "ca544bf5fd0a6448d246935bf5887a22116b18db"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-7/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The three new doorways are half as wide as their doors"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
    ],
    "done": [
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f84c9938d8326e5c3172a7be5bcc4898eb13aa6c",
+      "frame.json": "d17180d6d71e709229fa5d40bb4a1766eae86629",
+      "walkable.geojson": "45eec83d0fc3f2ea3535a9afb2c361a5d6a065b5"
+     },
+     "cartographer": {
+      "edges.geojson": "dd42b9f3f14798d9bc450c5441d507400fee2fed",
+      "features.geojson": "f84c9938d8326e5c3172a7be5bcc4898eb13aa6c",
+      "frame.json": "d17180d6d71e709229fa5d40bb4a1766eae86629",
+      "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+      "walkable.geojson": "45eec83d0fc3f2ea3535a9afb2c361a5d6a065b5"
+     },
+     "decorator": {
+      "drawing.svg": "82639b9a4bdb39df06e76d24e2bde0b87f6b2227",
+      "edges.geojson": "dd42b9f3f14798d9bc450c5441d507400fee2fed",
+      "features.geojson": "f84c9938d8326e5c3172a7be5bcc4898eb13aa6c",
+      "frame.json": "d17180d6d71e709229fa5d40bb4a1766eae86629",
+      "trim.json": "0541bad03352651ff7ec2a48ff2eb13e0ae9c2fb",
+      "walkable.geojson": "45eec83d0fc3f2ea3535a9afb2c361a5d6a065b5"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -98,6 +149,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #825; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
