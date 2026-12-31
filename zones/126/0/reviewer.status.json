@@ -164,6 +164,170 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #206",
+   "new_remarks": [
+    "cartographer:north-west-cave-covered",
+    "cartographer:south-cave-tunnel-covered",
+    "cartographer:crystal-chain-walls",
+    "decorator:tower-front-view",
+    "decorator:crystal-ridges-as-chains"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "245a3f17cbdd458d337be9d3083f5254a57b7de0",
+      "drawing.svg": "5a03b466af03c780e4936f423840a3e3ed4691a0",
+      "labels.json": "fa6b49ce02938ceb96f7320667f1bfc23e619a85",
+      "map.svg": "a4b3b67e093d2261a3450bdb0ee0574f52461532"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "J-8/a3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The crystal link nearly shuts the way into the south cave"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "F-6/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The outpost has no name"
+      },
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "G-8/a1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The leader of Escha - Zi'Tah ends on a wall and crosses the coast"
+      },
+      {
+       "id": "F011",
+       "role": "decorator",
+       "cell": "E-5/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The leader of Misareaux Coast runs along the cave's side"
+      },
+      {
+       "id": "F012",
+       "role": "data",
+       "cell": "H-7/d3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The way to Dynamis - Qufim has no name"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "94566b802609",
+      "cartographer:north-west-cave-covered": "2f6bbf4ab3bf",
+      "cartographer:south-cave-tunnel-covered": "aa56ccfad81e",
+      "decorator:crystal-ridges-as-chains": "9cadc9ea8085",
+      "decorator:tower-front-view": "2c827c27d77a"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "8e41a87e83fcb2861be0d25b0ce4d872d528ef0b",
+      "drawing.svg": "5a03b466af03c780e4936f423840a3e3ed4691a0",
+      "labels.json": "a7e7e1b333f1ecc2d0329a55868f0a71a3bad3f1",
+      "map.svg": "541d3f8f5534003d99f546e347ecb7a6646ecf6a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F012",
+       "role": "data",
+       "cell": "H-7/d3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The way to Dynamis - Qufim has no name"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "94566b802609",
+      "cartographer:north-west-cave-covered": "2f6bbf4ab3bf",
+      "cartographer:south-cave-tunnel-covered": "aa56ccfad81e",
+      "decorator:crystal-ridges-as-chains": "9cadc9ea8085",
+      "decorator:tower-front-view": "2c827c27d77a"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:north-west-cave-covered",
+     "cartographer:south-cave-tunnel-covered",
+     "cartographer:crystal-chain-walls",
+     "decorator:tower-front-view",
+     "decorator:crystal-ridges-as-chains"
+    ],
+    "remarks": {
+     "cartographer:north-west-cave-covered": "2f6bbf4ab3bf",
+     "cartographer:south-cave-tunnel-covered": "aa56ccfad81e",
+     "cartographer:crystal-chain-walls": "94566b802609",
+     "decorator:tower-front-view": "2c827c27d77a",
+     "decorator:crystal-ridges-as-chains": "9cadc9ea8085"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+      "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+      "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "af9facb5d82017d9abd6f37a2d5bf4ccd6ba9cf6",
+      "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+      "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+      "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+      "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+      "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c35a936d033c0b433058a2f80cd70c5e6886c5e9",
+      "drawing.svg": "5a03b466af03c780e4936f423840a3e3ed4691a0",
+      "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+      "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+      "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+      "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+      "walkable.geojson": "9fd7a9992ae2cf54c7acffdb5cb9a3ce25cdc7e7"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -201,6 +365,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #206; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 3 medium, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }
