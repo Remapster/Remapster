@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -308,7 +308,74 @@
    "new_remarks": [
     "cartographer:passage-at-gate-l5"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2ce2119366c77ded9d29e1a236bc02cb785fe5f8",
+      "drawing.svg": "82d6fe838a34548178858451cd533b7bf80ec9a3",
+      "labels.json": "bcc5aa2a925a48391726ccf587f10171d0274ecf",
+      "map.svg": "a790bcadeb0eea5c9bd8a84f3cba03648b75a5f9"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-6/a4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A darker patch lies on the floor where the tunnel meets the upper walk"
+      },
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "J-6/d4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The south end of the west walk is darker, though it is level"
+      },
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "I-5/c2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The height tone changes in ragged little patches on the ramps"
+      },
+      {
+       "id": "F013",
+       "role": "cartographer",
+       "cell": "J-7/a2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The way past exit z1q8 cuts a gap into the lower tunnel's wall"
+      },
+      {
+       "id": "F014",
+       "role": "decorator",
+       "cell": "H-5/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The tails of one-way-h5 and one-way-m6 nearly touch a wall"
+      }
+     ],
+     "remarks": {
+      "cartographer:passage-at-gate-l5": "0734a7eeceb5",
+      "cartographer:tunnel-steps": "13f2bbece36a",
+      "cartographer:tunnel-steps-m6-g12": "23ba5ecdac22",
+      "decorator:tunnel-step-arrows": "b6b31a01846e",
+      "decorator:tunnel-step-arrows-m6-g12": "0e02f73b180f"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -372,6 +439,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #891; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   }
  ]
 }
