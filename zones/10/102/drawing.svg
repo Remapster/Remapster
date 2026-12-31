@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="chamber" data-name="Chamber and hall">
+<path id="floor-1" class="rm-f-floor_built" data-layer="floor-L0" d="M979,1027 L1069,1027 L1069,1416 L1136,1416 L1136,1640 L912,1640 L912,1416 L979,1416 Z M975,1504 L975,1598 L1073,1598 L1073,1504 Z"/>
+<path id="wall-tddbfb" class="rm-s-wall_built" data-layer="walls" d="M979,1027 L979,1416 L912,1416 L912,1640 L1136,1640 L1136,1416 L1069,1416 L1069,1027"/>
+</g>
+<g id="platform" data-name="Platform">
+<path id="floor-2" class="rm-f-floor_built" data-layer="floor-L1" d="M975,1504 L1073,1504 L1073,1598 L975,1598 Z"/>
+<path id="ledge-1" class="rm-s-wall_built" data-layer="walls" d="M1002,1462 L1002,1504 L975,1504"/>
+<path id="ledge-t95b64" class="rm-s-wall_built" data-layer="walls" d="M975,1504 L975,1598 L1073,1598 L1073,1504"/>
+<path id="ledge-tdeb31" class="rm-s-wall_built" data-layer="walls" d="M1073,1504 L1046,1504 L1046,1462"/>
+</g>
+<g id="way-out" data-name="Way to Pso'Xja">
+<path id="floor-3" class="rm-f-floor_built" data-layer="context" d="M979,1027 L979,940 L1069,940 L1069,1027 Z"/>
+</g>
+</svg>

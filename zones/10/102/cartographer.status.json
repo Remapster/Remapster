@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2981c57887e69cb1fad5b5758dc4f7745f289beb",
+    "features.geojson": "596d5d96f73f192623e81b5d609f3fd0f3d62c54",
+    "frame.json": "2e3ef748d76c01835afe5a7002450e81d0d60d94",
+    "trim.json": "54311e35da99a67b8cec32df81aca2bead589e14",
+    "walkable.geojson": "d8f8470fa889e51df6af6d2a44ee08177d6648ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "upper-hall-left-out",
+   "text": "Left out on purpose: the hall north of the exit, from the upper stairs through the big door at y 576 to its open end at y 408. The exit to Pso'Xja lies across the lower stairs at y 1027, and players arrive south of it at y 1079, so I take it that nobody walks past it, although the floor data calls that part reached. Only a short way on is drawn there, in context, and it fades out. Editor: if the upper hall and the big door should show, say so.",
+   "applies_to": {
+    "box": [
+     976,
+     400,
+     1072,
+     940
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars-left-out",
+   "text": "The half-round pillars along the hall and chamber walls are left out, and the walls run straight (W-07). They stand out about 1 yalm and are about 2 yalms wide. The lamp brackets on them, which the brief lists as level 1 floor, are no floor.",
+   "applies_to": {
+    "box": [
+     912,
+     1027,
+     1136,
+     1640
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-ledge",
+   "text": "A solid stone platform, 2.5 yalms high, with ledges round it and open to its stairs in the north. The side lines of the stairs stop at y 1462 on purpose: from there on the drop is under half a yalm. The round posts at the north corners stand out only a few px and are drawn as plain corners. The floor data inside the platform at 0 yalms is no floor. No red arrow: the stairs lead back up (E-09).",
+   "applies_to": {
+    "box": [
+     968,
+     1448,
+     1080,
+     1600
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Two flights of stairs, plain floor in the drawing. Platform: x 1008 to 1040, y 1455 to 1505, rising to the south. Hall: the full width, x 979 to 1069, first step at y 1058, rising to the north through the exit and on into the way that fades out; the real top step is at y 886, past the drawn part.",
+   "applies_to": {
+    "box": [
+     979,
+     940,
+     1069,
+     1505
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2981c57887e69cb1fad5b5758dc4f7745f289beb",
+    "features.geojson": "596d5d96f73f192623e81b5d609f3fd0f3d62c54",
+    "frame.json": "2e3ef748d76c01835afe5a7002450e81d0d60d94",
+    "trim.json": "54311e35da99a67b8cec32df81aca2bead589e14",
+    "walkable.geojson": "d8f8470fa889e51df6af6d2a44ee08177d6648ea"
+   },
+   "outputs": {
+    "drawing.svg": "580d9cee2548e57e590852678b71c1146926166a"
+   }
+  }
+ ]
+}

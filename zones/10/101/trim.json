@@ -1,0 +1,287 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "upper",
+   "why": "The upper storey at +8: the south-west and south-east antechambers, their two passages into the hall, the balcony, the three arms of the cross and the side platforms; also the two long ramps from the entrance hall (-24) up to it, and the entrance hall beside the passages",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      7,
+      17
+     ],
+     "box": [
+      92,
+      140,
+      421,
+      397
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -25,
+      17
+     ],
+     "box": [
+      90,
+      145,
+      110,
+      334.8
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -25,
+      -1
+     ],
+     "box": [
+      110,
+      325,
+      146.2,
+      334.8
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -25,
+      -1
+     ],
+     "box": [
+      146.2,
+      325,
+      218,
+      345
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -25,
+      17
+     ],
+     "box": [
+      402,
+      145,
+      421,
+      345
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -25,
+      -1
+     ],
+     "box": [
+      296,
+      325,
+      379.1,
+      345
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -25,
+      -1
+     ],
+     "box": [
+      397,
+      325,
+      402,
+      345
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -25,
+      -20
+     ],
+     "box": [
+      244.6,
+      317,
+      268.4,
+      397
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -25,
+      -20
+     ],
+     "box": [
+      216,
+      366,
+      297,
+      397
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceilings of the hall (bos_ten00, +21.5), of the passages, ramps and antechambers, and of the entrance hall (el_ten02, -10)"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:351",
+      "0:352",
+      "0:353",
+      "0:354",
+      "0:355",
+      "0:356",
+      "0:357",
+      "0:358"
+     ],
+     "why": "ledges a hand wide on the relief of the hall north wall, up to 60 yalm over the ground: an ornament nobody gets onto"
+    }
+   ]
+  },
+  {
+   "name": "arena",
+   "why": "The storey at -8, under the upper one: the arena of 5 by 5 floor panels, the way south from it, its terrace and the two short passages over the entrance hall; and the two channels from the relief in the north wall",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -9,
+      -2
+     ],
+     "box": [
+      204,
+      110,
+      310,
+      366
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the upper storey at +8 and the ceilings of the two south passages (cw_tua_co2_01, from -4 up)"
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "The storey at -24: the entrance hall in the south, the arena below the arena with its way south and terrace; and the whole of the two ramps, also where they run under the south-west antechamber and the south-east passage",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -26.5,
+      -19
+     ],
+     "box": [
+      146,
+      180,
+      379,
+      397
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -25,
+      -1
+     ],
+     "box": [
+      90,
+      317,
+      216.5,
+      345
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -25,
+      -1
+     ],
+     "box": [
+      296,
+      317,
+      421,
+      345
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -25,
+      9
+     ],
+     "box": [
+      90,
+      145,
+      168,
+      317
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      -25,
+      9
+     ],
+     "box": [
+      344,
+      145,
+      421,
+      317
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the storeys at -8 and +8 and the ceilings of the entrance hall and ramps"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:289",
+      "0:290"
+     ],
+     "why": "the two side platforms at +8 (bos_tu_co02), which belong to the upper storey; the cut left only a torn piece of each"
+    }
+   ]
+  },
+  {
+   "name": "bottom",
+   "why": "The bottom of the great hall at -40, which runs on under all the platforms",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -41,
+      -37
+     ],
+     "box": [
+      166,
+      136,
+      346,
+      315
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -34,
+     "why": "the three storeys over the bottom of the hall"
+    }
+   ]
+  }
+ ]
+}

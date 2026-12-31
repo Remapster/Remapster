@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "b98a45adaf55b0e07820da8d95aac1de02f9fda9",
+      "drawing.svg": "580d9cee2548e57e590852678b71c1146926166a",
+      "labels.json": "07a4902f1f0ab666a5abdf92764086520b804113",
+      "map.svg": "0892f54203afab965987adf36158e1029c4c1982"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-12/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The platform's shadow breaks off at its two north corners"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "596d5d96f73f192623e81b5d609f3fd0f3d62c54",
+      "frame.json": "2e3ef748d76c01835afe5a7002450e81d0d60d94",
+      "walkable.geojson": "d8f8470fa889e51df6af6d2a44ee08177d6648ea"
+     },
+     "cartographer": {
+      "edges.geojson": "2981c57887e69cb1fad5b5758dc4f7745f289beb",
+      "features.geojson": "596d5d96f73f192623e81b5d609f3fd0f3d62c54",
+      "frame.json": "2e3ef748d76c01835afe5a7002450e81d0d60d94",
+      "trim.json": "54311e35da99a67b8cec32df81aca2bead589e14",
+      "walkable.geojson": "d8f8470fa889e51df6af6d2a44ee08177d6648ea"
+     },
+     "decorator": {
+      "drawing.svg": "580d9cee2548e57e590852678b71c1146926166a",
+      "edges.geojson": "2981c57887e69cb1fad5b5758dc4f7745f289beb",
+      "features.geojson": "596d5d96f73f192623e81b5d609f3fd0f3d62c54",
+      "frame.json": "2e3ef748d76c01835afe5a7002450e81d0d60d94",
+      "trim.json": "54311e35da99a67b8cec32df81aca2bead589e14",
+      "walkable.geojson": "d8f8470fa889e51df6af6d2a44ee08177d6648ea"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
