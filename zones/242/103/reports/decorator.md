@@ -20,4 +20,11 @@ None: no source names anything on this map.
 - The earlier roles call the four round things in the hall mats. In the 3D view they are low tables on a foot, so they are drawn like the table in the alcove.
 - The lamps stand about 4 px farther from the basins than in the data, to keep clear of the wall line.
 - Curtains and wall hangings of the alcove are left out: they hang over its low wall and would only thicken that line.
-- The inner sides of the two ramp ends look untidy; this is in the handoff for the cartographer.
+
+## Round r1
+
+No findings for the decorator. The cartographer shortened the two ways past the ramp ends and gave the floor one even tone.
+
+- The steps still end at the cut and lie on the new floor, so they stay as they were.
+- All four half domes have the paper fill, as the cartographer asked. It now reaches right to the wall lines, because in the south-west dome a thin light rim of floor showed.
+- The remark on untidy ramp ends is gone from the handoff: both are clean in the preview.
