@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "71d3e30c2d0a57af2ca03cdaa854d5c09e66c30b",
+    "edges.geojson": "f8b02b41f88a9ae2ea50ccb31242f6035210552c",
+    "features.geojson": "8acc4098d76568343b75dff30c0ca6f3787fc280",
+    "frame.json": "1d07d169daf4658fa95a226d225e78281a26542c",
+    "trim.json": "af9696240be8a3fdfbdbb8815089d0597d2fff9d",
+    "walkable.geojson": "89dc24c39870439792dad81b9d4fe38e6b5cc915"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "channel-open",
-   "text": "The channel through the mill chamber is left out of the floor on purpose, for the water: the crescent inside the ring of the gallery, the strip east of the gallery's tip, and the channel south between the two banks. The two lines that run on to y 970 are its sides where it goes into the rock, as on the game map; they end open.",
    "applies_to": {
     "box": [
      1100,
@@ -50,6 +66,8 @@
      972
     ]
    },
+   "id": "channel-open",
+   "text": "The channel through the mill chamber is left out of the floor on purpose, for the water: the crescent inside the ring of the gallery, the strip east of the gallery's tip, and the channel south between the two banks. The two lines that run on to y 970 are its sides where it goes into the rock, as on the game map; they end open.",
    "for": [
     "decorator",
     "reviewer"
@@ -59,9 +77,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-bank",
-   "meant": true,
-   "text": "The bank east of the channel has no floor link to the rest. The channel lies 2 to 4 yalm below it with steep sides; whether people wade across is not in the data. It is drawn at full strength, as on the game map, not as unreached.",
    "applies_to": {
     "box": [
      1124,
@@ -70,18 +85,19 @@
      955
     ]
    },
+   "id": "east-bank",
+   "text": "The bank east of the channel has no floor link to the rest, and the data gives no way to it. The game map gives it its floor colour. F-03 leaves such a case to an editor: can people get onto this bank, by wading or otherwise? Until that is answered it is drawn at full strength, as before; if nobody can, its lines (wall-20, wall-21) become pale.",
+   "meant": true,
    "for": [
+    "editor",
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "island-under-ring",
-   "meant": true,
-   "text": "The lower floor seen through the opening of the gallery is one floor with the west bank: it runs on under the gallery. Only its shore is dashed there. The chamber's own wall under the ring is left out: beside the ring's edges it made crumbs of dashes, and on the west side it cut the gallery's height tone in two.",
    "applies_to": {
     "box": [
      1098,
@@ -90,6 +106,9 @@
      892
     ]
    },
+   "id": "island-under-ring",
+   "meant": true,
+   "text": "The lower floor seen through the opening of the gallery is one floor with the west bank: it runs on under the gallery. Only its shore is dashed there. The chamber's own wall under the ring is left out: beside the ring's edges it made crumbs of dashes, and on the west side it cut the gallery's height tone in two.",
    "for": [
     "reviewer"
    ],
@@ -98,8 +117,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "mill-spot",
-   "text": "The refining machine belongs here, about 1116 to 1124 by 861 to 881 px. The gallery's floor is drawn through under it, and its inner edge at y 867 runs behind it. The grating west of it (1108 to 1115 by 857 to 867, at 23.4 yalm) is not drawn as floor: nobody gets to it.",
    "applies_to": {
     "box": [
      1108,
@@ -108,6 +125,8 @@
      881
     ]
    },
+   "id": "mill-spot",
+   "text": "The refining machine belongs here, about 1116 to 1124 by 861 to 881 px. The gallery's floor is drawn through under it, and its inner edge at y 867 runs behind it. The grating west of it (1108 to 1115 by 857 to 867, at 23.4 yalm) is not drawn as floor: nobody gets to it.",
    "for": [
     "decorator"
    ],
@@ -116,48 +135,25 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-steps",
-   "meant": true,
-   "text": "North alcove of the hall: a step of about 2 yalm, too high to walk up, so it has a ledge although the game map draws none.",
    "applies_to": {
     "box": [
-     1030,
+     1026,
      726,
-     1070,
-     738
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "hall-steps-south",
-   "meant": true,
-   "text": "South alcove of the hall: the same step of about 2 yalm, with a ledge the game map does not draw.",
-   "applies_to": {
-    "box": [
-     1046,
-     797,
-     1079,
+     1087,
      810
     ]
    },
+   "id": "hall-steps",
+   "text": "The hall has a low shelf along its north wall (about 1031 to 1068 by 726 to 737) and one along its south wall (1048 to 1078 by 798 to 809). Each is about 2 yalm high and at most about 10 px wide, so by W-05 (2026-12-30) neither has a line. The two ledges of the last drawing are taken out on purpose; the game map has none either. The shelves stay floor.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "rock-heap-drawn",
-   "text": "The closed outline in the hall is a solid heap of rock, no hole and no pit. It follows the texture and is smaller than on the game map.",
    "applies_to": {
     "box": [
      1033,
@@ -166,6 +162,8 @@
      786
     ]
    },
+   "id": "rock-heap-drawn",
+   "text": "The closed outline in the hall is a solid heap of rock, no hole and no pit. It follows the texture and is smaller than on the game map.",
    "for": [
     "decorator",
     "reviewer"
@@ -175,8 +173,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "passage-strips",
-   "text": "The game map draws a chamber behind the west and the east passage to map 1. That floor belongs to map 1, so only a short strip is drawn. The east strip bends south-east to stay clear of the climbing tunnel. The south one is the gated tunnel to map 3 in the rock over the channel, so its sides are dashed.",
    "applies_to": {
     "box": [
      858,
@@ -185,6 +181,8 @@
      808
     ]
    },
+   "id": "passage-strips",
+   "text": "The game map draws a chamber behind the west and the east passage to map 1. That floor belongs to map 1, so only a short strip is drawn. The east strip bends south-east to stay clear of the climbing tunnel. The south one is the gated tunnel to map 3 in the rock over the channel, so its sides are dashed.",
    "for": [
     "decorator",
     "reviewer"
@@ -194,9 +192,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lift-not-drawn",
-   "meant": true,
-   "text": "No floor of this map lies at the lift and the game map draws nothing there: nothing is drawn, and no link belongs here.",
    "applies_to": {
     "box": [
      1108,
@@ -205,6 +200,9 @@
      1062
     ]
    },
+   "id": "lift-not-drawn",
+   "meant": true,
+   "text": "No floor of this map lies at the lift and the game map draws nothing there: nothing is drawn, and no link belongs here.",
    "for": [
     "decorator",
     "reviewer"
@@ -214,8 +212,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "boulder-heap-closed",
-   "text": "The two arms end here on purpose, as on the game map: a heap of boulders fills the tunnel between them (F001). No way through.",
    "applies_to": {
     "box": [
      1238,
@@ -224,6 +220,8 @@
      784
     ]
    },
+   "id": "boulder-heap-closed",
+   "text": "The two arms end here on purpose, as on the game map: a heap of boulders fills the tunnel between them (F001). No way through.",
    "for": [
     "decorator",
     "reviewer"
@@ -233,22 +231,43 @@
    "at": "2026-12-27"
   },
   {
-   "id": "narrow-spot-east-open",
-   "text": "The tunnel stays open here though the game map breaks it. The floor people stand on rises from about 16 to 17.5 and 18.5 yalm along the west side, in steps of about 1 yalm; in the middle and the east there are larger ones. That is close to the limit people can climb, so it is not certain.",
    "applies_to": {
     "box": [
-     1305,
-     832,
-     1322,
+     1300,
+     826,
+     1328,
      850
     ]
    },
+   "id": "boulders-j7-closed-drawn",
+   "text": "Both arms end here on purpose (remark boulders-j7-closed), as on the game map: boulders fill the tunnel between them. No floor between, no way through. The way round is the tunnel at (1277, 800).",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1092,
+     822,
+     1150,
+     862
+    ]
+   },
+   "id": "gallery-north-pale",
+   "text": "Nobody reaches the north half of the gallery (remark gallery-north-unreached): its two edges are pale on purpose, and a line at full strength stands along the wooden fence at both ends. Its floor stays. The tunnel from the hall runs on under it.",
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -280,6 +299,22 @@
    },
    "outputs": {
     "drawing.svg": "25da49ebd463e73ade746ef9613538c915391da6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "71d3e30c2d0a57af2ca03cdaa854d5c09e66c30b",
+    "edges.geojson": "f8b02b41f88a9ae2ea50ccb31242f6035210552c",
+    "features.geojson": "8acc4098d76568343b75dff30c0ca6f3787fc280",
+    "frame.json": "1d07d169daf4658fa95a226d225e78281a26542c",
+    "trim.json": "af9696240be8a3fdfbdbb8815089d0597d2fff9d",
+    "walkable.geojson": "89dc24c39870439792dad81b9d4fe38e6b5cc915"
+   },
+   "outputs": {
+    "drawing.svg": "819fb4e90168627e5947037b61a9e0bf5153705e"
    }
   }
  ]
