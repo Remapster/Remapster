@@ -96,7 +96,7 @@ It says `Already up to date` or lists what came in.
 
 **2. Edit.** Choose a map, move things, and look at the keys behind the button `?`. The editor keeps your changes as a draft every few seconds, so a crash costs nothing. A draft is only on your computer.
 
-**Find your maps.** `+` beside the tabs, or `Ctrl+O`, opens the list of maps. **Changed by me** shows only the maps you changed. **Only saved** shows those of them that still have to be composed, **Composed** those that are done. If you save a map again after composing it, it is back under Only saved. A map where you only wrote remarks is under Changed by me alone, since remarks need no composing. The small mark on a map says the same: *only saved*, *composed* or *remarks*. The list keeps your choice until you change it.
+**Find your maps.** `+` beside the tabs, or `Ctrl+O`, opens the list of maps. **Changed by me** shows only the maps you changed. **Only saved** shows those of them that still have to be composed, **Composed** those that are done. If you save a map again after composing it, it is back under Only saved. A map where you only wrote remarks or moved markers is under Changed by me alone, since that needs no composing. The small mark on a map says the same: *only saved*, *composed*, *remarks* or *only markers*. The list keeps your choice until you change it.
 
 The editor asks who you are when you save for the first time, and the list shows whose maps it looks for: **I am Spalose**. Click that to change the name. It knows what you save on this computer from now on.
 
@@ -112,6 +112,8 @@ The editor asks who you are when you save for the first time, and the list shows
 
 **Signs.** Where many ways of a map lead into the same zone, each has a sign, a small bracket with a number, and one box names the zone. Drag a sign to move it, and its number goes along. The box moves too. The arrow keys work as for labels. **Automatic again** puts one back where the tools had it. Signs cannot be added or removed here, and the names that they stand for are not shown. On a map whose own doors are the signs, such as Batallia Downs, only the numbers move. **The names at vortices and Cavernous Maws** are labels: move them and change their text like any other.
 
+**Markers** are the pictures of shops and of what takes you somewhere, such as the auction house or a home point. They are as large as on the maps for the game's own map window. Drag one to move it, or choose it and use the arrow keys. **Back to its saved place** at the right takes back what you did since the last save. `K`, or the button with the shop at the left, hides and shows all of them. To choose several, hold `Shift` and click; a frame takes only names. A marker has one place for everything, so it moves in the addon too. Where a second map has the same marker at the same place, the panel names that map, and the marker moves there as well. Markers cannot be added, removed or sized here, those of ways to other maps, such as ferry docks, do not move, and kinds that the maps in the game window leave out, such as inns, are not shown. **Save** is enough: markers are not in the picture that Save and compose makes.
+
 Walls and floors cannot be changed here: write a [remark](#remarks). Water lies under the floor, so a pond that you draw where people can walk does not show on the finished map. Write a remark for that as well. While you edit, shapes look plainer than on the finished map, and Save and compose shows them as they will be: narrow water away from walls gets faint, and a wood gets its trees where floors, lines and names leave room.
 
 **3. Save and compose.** This writes the files of the map and draws it anew, with a picture before and after. The first time for a large outdoor map can take a minute or two. Do this for every map you want to send. A map that was only saved still has its old picture.
@@ -126,7 +128,7 @@ git add zones
 git status
 ```
 
-`git status` lists in green what will be sent. For each map that is `map.svg`, `renders/map.webp` and what you changed, such as `labels.json`, `signs.json` for signs, `decor.svg` for shapes, or `alternate.patch` for the shapes of an [S] map. All of it lies in `zones/`. A file that ends in `.feedback.json` holds your [remarks](#remarks). A map you did not touch? See below, before you go on.
+`git status` lists in green what will be sent. For each map that is `map.svg`, `renders/map.webp` and what you changed, such as `labels.json`, `signs.json` for signs, `markers.json` in the folder of the zone for markers, `decor.svg` for shapes, or `alternate.patch` for the shapes of an [S] map. All of it lies in `zones/`. A file that ends in `.feedback.json` holds your [remarks](#remarks). A map you did not touch? See below, before you go on.
 
 ```
 git commit -m "Labels of Port Jeuno and Lower Jeuno moved by hand"
