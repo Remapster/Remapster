@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,20 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (waterway 1.000; all floor 0.998); marked not floor, in none of these shares: 103.8 m.u.² of reached floor: waterway.ops[2] 103.8 (tops of the roof timbers over the halls, doorways and walkways, 5 to 10 yalm over the floor, with no way up: roof ornament); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "22f938613873de35aa0ef4465dfed3bec1e02eba",
+    "frame.json": "4a607297406e38ef576c421c6f6ef1afd953e33e",
+    "walkable.geojson": "cf5354c65fe1ad792651483a480e1e1540d7ae0a"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "missing-gate-deck-1",
-   "text": "The floor runs on to the edge of the map here at 5.8 yalm, about 4.2 map units wide, but the picture shows the canal bed instead: the gate and its last piece of walkway are not in this map's 3D data. Draw the walkway through to the passage; the traced wall lines stop short.",
    "applies_to": {
     "box": [
      157,
@@ -31,6 +39,8 @@
      232
     ]
    },
+   "id": "missing-gate-deck-1",
+   "text": "The floor runs on to the edge of the map here at 5.8 yalm, about 4.2 map units wide, but the picture shows the canal bed instead: the gate and its last piece of walkway are not in this map's 3D data. Draw the walkway through to the passage; the traced wall lines stop short.",
    "for": [
     "cartographer",
     "reviewer"
@@ -39,8 +49,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "missing-gate-deck-2",
-   "text": "The floor runs on to the edge of the map here at 5.8 yalm, about 4.2 map units wide, but the picture shows the canal bed instead: the gate and its last piece of walkway are not in this map's 3D data. Draw the walkway through to the passage; the traced wall lines stop short.",
    "applies_to": {
     "box": [
      157,
@@ -49,6 +57,8 @@
      288
     ]
    },
+   "id": "missing-gate-deck-2",
+   "text": "The floor runs on to the edge of the map here at 5.8 yalm, about 4.2 map units wide, but the picture shows the canal bed instead: the gate and its last piece of walkway are not in this map's 3D data. Draw the walkway through to the passage; the traced wall lines stop short.",
    "for": [
     "cartographer",
     "reviewer"
@@ -57,8 +67,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "missing-gate-deck-3",
-   "text": "The floor runs on to the edge of the map here at 5.8 yalm, about 4.2 map units wide, but the picture shows the canal bed instead: the gate and its last piece of walkway are not in this map's 3D data. Draw the walkway through to the passage; the traced wall lines stop short.",
    "applies_to": {
     "box": [
      349,
@@ -67,6 +75,8 @@
      232
     ]
    },
+   "id": "missing-gate-deck-3",
+   "text": "The floor runs on to the edge of the map here at 5.8 yalm, about 4.2 map units wide, but the picture shows the canal bed instead: the gate and its last piece of walkway are not in this map's 3D data. Draw the walkway through to the passage; the traced wall lines stop short.",
    "for": [
     "cartographer",
     "reviewer"
@@ -75,8 +85,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "missing-gate-deck-4",
-   "text": "The floor runs on to the edge of the map here at 5.8 yalm, about 4.2 map units wide, but the picture shows the canal bed instead: the gate and its last piece of walkway are not in this map's 3D data. Draw the walkway through to the passage; the traced wall lines stop short.",
    "applies_to": {
     "box": [
      440,
@@ -85,6 +93,8 @@
      259
     ]
    },
+   "id": "missing-gate-deck-4",
+   "text": "The floor runs on to the edge of the map here at 5.8 yalm, about 4.2 map units wide, but the picture shows the canal bed instead: the gate and its last piece of walkway are not in this map's 3D data. Draw the walkway through to the passage; the traced wall lines stop short.",
    "for": [
     "cartographer",
     "reviewer"
@@ -93,8 +103,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "missing-door-deck-1",
-   "text": "Under the door the picture shows a dark gap 3 map units long. The floor data runs through at 5.8 yalm, so the walkway is unbroken from the corridor into the hall. The traced lines have a gap here.",
    "applies_to": {
     "box": [
      206,
@@ -103,6 +111,8 @@
      259
     ]
    },
+   "id": "missing-door-deck-1",
+   "text": "Under the door the picture shows a dark gap 3 map units long. The floor data runs through at 5.8 yalm, so the walkway is unbroken from the corridor into the hall. The traced lines have a gap here.",
    "for": [
     "cartographer",
     "reviewer"
@@ -111,8 +121,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "missing-door-deck-2",
-   "text": "Under the door the picture shows a dark gap 3 map units long. The floor data runs through at 5.8 yalm, so the walkway is unbroken from the corridor into the hall. The traced lines have a gap here.",
    "applies_to": {
     "box": [
      302,
@@ -121,6 +129,8 @@
      259
     ]
    },
+   "id": "missing-door-deck-2",
+   "text": "Under the door the picture shows a dark gap 3 map units long. The floor data runs through at 5.8 yalm, so the walkway is unbroken from the corridor into the hall. The traced lines have a gap here.",
    "for": [
     "cartographer",
     "reviewer"
@@ -129,8 +139,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gate-standing-1",
-   "text": "A great round gate stands across the walkway, cut open by the trim. The thin grey bars are the gate itself, and the small deck beyond them is the far side, off this map's floor. The walkway goes through to the passage. Neither bars nor far deck are walls or floor of this map.",
    "applies_to": {
     "box": [
      51,
@@ -139,6 +147,8 @@
      267
     ]
    },
+   "id": "gate-standing-1",
+   "text": "A great round gate stands across the walkway, cut open by the trim. The thin grey bars are the gate itself, and the small deck beyond them is the far side, off this map's floor. The walkway goes through to the passage. Neither bars nor far deck are walls or floor of this map.",
    "for": [
     "cartographer",
     "reviewer"
@@ -147,8 +157,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gate-standing-2",
-   "text": "A great round gate stands across the walkway, cut open by the trim. The thin grey bars are the gate itself, and the small deck beyond them is the far side, off this map's floor. The walkway goes through to the passage. Neither bars nor far deck are walls or floor of this map.",
    "applies_to": {
     "box": [
      341,
@@ -157,6 +165,8 @@
      301
     ]
    },
+   "id": "gate-standing-2",
+   "text": "A great round gate stands across the walkway, cut open by the trim. The thin grey bars are the gate itself, and the small deck beyond them is the far side, off this map's floor. The walkway goes through to the passage. Neither bars nor far deck are walls or floor of this map.",
    "for": [
     "cartographer",
     "reviewer"
@@ -165,45 +175,97 @@
    "at": "2026-12-28"
   },
   {
-   "id": "north-chamber",
-   "text": "The game map draws a chamber and a corridor to the east of it, north of the door at (192, 238). Their floor is not in this map's data: the brief gives the way there as a passage to 259/0. So no trim shows them. The part of the walkway between about v 238 and 240 is bare in the picture, but is floor.",
    "applies_to": {
     "box": [
      177,
      208,
-     241,
+     233,
      242
     ]
    },
+   "id": "north-chamber",
+   "text": "The room north of the door at (192, 238) and its corridor east are floor of this map now, at 5.8 yalm like the walkways, and the trim shows them. By the floor data the room is u 183.8 to 200.2, v 215.8 to 232.2; the corridor runs from its east side to u 232, v 221.8 to 226.2; the walk joins its south side at u 189.8 to 194.2. The traced lines agree: room (184, 216) to (200, 232), canal wall round it (178, 210) to (206, 238), corridor walls at v 222 and 226 to u 232. At the corridor mouth the canal wall steps out to u 207, v 220 to 228; the traced corridor walls start at u 208.5, a gap of 1.5 to close. This replaces the older note that called this floor a passage to 259/0.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "canal",
-   "text": "The dark ground beside the walkways and round the halls is the canal bed, at -5 yalm, about 11 yalm under the walkways. The game map colours it green as water. The data has no water surface, so no shore line is traced: the canal's edges are the outer walls and the sides of the walkways.",
    "applies_to": {
     "box": [
-     64,
-     224,
-     448,
-     288
+     231,
+     221,
+     241,
+     227
     ]
    },
+   "id": "north-stairs-foot",
+   "text": "The foot of the stairs is at u 232 (928 px) in the new data: the floor ends there, and the first step stands there in the 3D view. That is the spot where north-stairs-shut closes the corridor, so its line needs no shift. The traced side walls end at u 232 with no line across; the line across is to be drawn. The picture still shows the lowest steps, u 232 to 236.5: they belong to the same mesh as the stairs above, which the trim cuts, and are not floor. Their ragged east end is the cut, no shape of the game.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "roof-timbers-1",
-   "text": "The level 1 pieces, P3 and P4 of the brief included, are the tops of roof timbers: a cross of beams with a lantern over each square hall, and beams over the walkways. They are marked as not floor and cut away. Draw no bridge and no dashed walls for them, although the brief says they cross the floor. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     188,
+     237,
+     196,
+     243
+    ]
+   },
+   "id": "missing-door-deck-3",
+   "text": "Under the door between the north room and the walk the picture shows the canal bed for 4 map units, v 238 to 242. The floor data runs through at 5.8 yalm, u 189.8 to 194.2, so the walk is unbroken. The traced lines have a gap here.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     198,
+     220,
+     201,
+     223
+    ]
+   },
+   "id": "north-room-clutter",
+   "text": "A small heap of clutter lies in the room beside the corridor mouth, about (199, 221.7). The floor runs on under it; it is no wall.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     64,
+     210,
+     448,
+     288
+    ]
+   },
+   "id": "canal",
+   "text": "The dark ground beside the walkways and round the halls is the canal bed, at -5 yalm, about 11 yalm under the walkways. The game map colours it green as water. The data has no water surface, so no shore line is traced: the canal's edges are the outer walls and the sides of the walkways.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      87,
@@ -212,16 +274,16 @@
      265
     ]
    },
+   "id": "roof-timbers-1",
+   "text": "Tops of roof timbers: a cross of beams with a lantern over each square hall, and beams over the walkways, 5 to 10 yalm over the floor. They are marked as not floor and cut away. Draw no bridge and no dashed walls for them. The game map does not draw them.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "roof-timbers-2",
-   "text": "The level 1 pieces, P3 and P4 of the brief included, are the tops of roof timbers: a cross of beams with a lantern over each square hall, and beams over the walkways. They are marked as not floor and cut away. Draw no bridge and no dashed walls for them, although the brief says they cross the floor. The game map does not draw them.",
    "applies_to": {
     "box": [
      407,
@@ -230,16 +292,16 @@
      265
     ]
    },
+   "id": "roof-timbers-2",
+   "text": "Tops of roof timbers: a cross of beams with a lantern over each square hall, and beams over the walkways, 5 to 10 yalm over the floor. They are marked as not floor and cut away. Draw no bridge and no dashed walls for them. The game map does not draw them.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "roof-timbers-3",
-   "text": "The level 1 pieces, P3 and P4 of the brief included, are the tops of roof timbers: a cross of beams with a lantern over each square hall, and beams over the walkways. They are marked as not floor and cut away. Draw no bridge and no dashed walls for them, although the brief says they cross the floor. The game map does not draw them.",
    "applies_to": {
     "box": [
      120,
@@ -248,16 +310,16 @@
      259
     ]
    },
+   "id": "roof-timbers-3",
+   "text": "Tops of roof timbers: a cross of beams with a lantern over each square hall, and beams over the walkways, 5 to 10 yalm over the floor. They are marked as not floor and cut away. Draw no bridge and no dashed walls for them. The game map does not draw them.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "roof-timbers-4",
-   "text": "The level 1 pieces, P3 and P4 of the brief included, are the tops of roof timbers: a cross of beams with a lantern over each square hall, and beams over the walkways. They are marked as not floor and cut away. Draw no bridge and no dashed walls for them, although the brief says they cross the floor. The game map does not draw them.",
    "applies_to": {
     "box": [
      183,
@@ -266,16 +328,16 @@
      259
     ]
    },
+   "id": "roof-timbers-4",
+   "text": "Tops of roof timbers: a cross of beams with a lantern over each square hall, and beams over the walkways, 5 to 10 yalm over the floor. They are marked as not floor and cut away. Draw no bridge and no dashed walls for them. The game map does not draw them.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "roof-timbers-5",
-   "text": "The level 1 pieces, P3 and P4 of the brief included, are the tops of roof timbers: a cross of beams with a lantern over each square hall, and beams over the walkways. They are marked as not floor and cut away. Draw no bridge and no dashed walls for them, although the brief says they cross the floor. The game map does not draw them.",
    "applies_to": {
     "box": [
      312,
@@ -284,16 +346,16 @@
      259
     ]
    },
+   "id": "roof-timbers-5",
+   "text": "Tops of roof timbers: a cross of beams with a lantern over each square hall, and beams over the walkways, 5 to 10 yalm over the floor. They are marked as not floor and cut away. Draw no bridge and no dashed walls for them. The game map does not draw them.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "roof-timbers-6",
-   "text": "The level 1 pieces, P3 and P4 of the brief included, are the tops of roof timbers: a cross of beams with a lantern over each square hall, and beams over the walkways. They are marked as not floor and cut away. Draw no bridge and no dashed walls for them, although the brief says they cross the floor. The game map does not draw them.",
    "applies_to": {
     "box": [
      376,
@@ -302,16 +364,16 @@
      259
     ]
    },
+   "id": "roof-timbers-6",
+   "text": "Tops of roof timbers: a cross of beams with a lantern over each square hall, and beams over the walkways, 5 to 10 yalm over the floor. They are marked as not floor and cut away. Draw no bridge and no dashed walls for them. The game map does not draw them.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "wall-blocks",
-   "text": "The small pale rectangles along the canal walls, and small corner pieces along the hall's walls, are wall supports cut through by the trim. They stand in the canal and the game map leaves them out.",
    "applies_to": {
     "box": [
      64,
@@ -320,6 +382,8 @@
      288
     ]
    },
+   "id": "wall-blocks",
+   "text": "The small pale rectangles along the canal walls, and small corner pieces along the hall's walls, are wall supports cut through by the trim. They stand in the canal and the game map leaves them out.",
    "for": [
     "cartographer"
    ],
@@ -327,8 +391,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "crates",
-   "text": "Rows of crates stand along the hall's north and south rails. They are clutter on the floor; the traced notches there are not walls.",
    "applies_to": {
     "box": [
      216,
@@ -337,6 +399,8 @@
      265
     ]
    },
+   "id": "crates",
+   "text": "Rows of crates stand along the hall's north and south rails. They are clutter on the floor; the traced notches there are not walls.",
    "for": [
     "cartographer"
    ],
@@ -344,8 +408,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "game-map-removed",
-   "text": "The trim removes vaults, arches, roof timbers and door frames only. No shape the game map draws is removed by it.",
    "applies_to": {
     "box": [
      64,
@@ -354,11 +416,13 @@
      288
     ]
    },
+   "id": "game-map-removed",
+   "text": "The trim removes vaults, arches, roof timbers and door frames, and the upper part of the stairs at the east end of the north corridor, from about u 235.5. The game map draws that stretch, u 232 to 240, as a closed box. No floor is there in the data, and north-stairs-shut wants nothing drawn there. No other shape the game map draws is removed.",
    "for": [
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
