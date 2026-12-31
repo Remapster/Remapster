@@ -268,6 +268,17 @@ class VisibleWaterTests(unittest.TestCase):
         self.assertEqual(got[0]['box'], (100, 300, 400, 450))
         self.assertIn('(400, 1200) to (1600, 1800)', table)
         self.assertIn('(960, 600) to (1040, 1198)', table)
+        self.assertIn('at the bottom of a hollow the data decides', table)
+
+
+class HollowsTests(unittest.TestCase):
+    def test_a_hollow_with_water_has_its_cell_and_place(self):
+        bed = lambda c, g, terrain: {'properties': {'kind': 'water_bed', 'component': c, 'h': [-9.0, -8.0], 'rim': 2.0, 'water': -8.0, 'terrain': terrain}, 'geometry': g}
+        b = mock.Mock(frame=lambda: {'s': 1.0})
+        said = B.hollows_section(b, [bed(1, box(150, 240, 160, 250), 9), bed(2, box(20, 20, 24, 24), 8)])
+        self.assertEqual(said[-2:], ['| E-8 | (620, 980) | 100 | 10.0 | deep |', '| A-1 | (88, 88) | 16 | 10.0 | shallow |'])
+        self.assertIn('W-12', '\n'.join(said))
+        self.assertEqual(B.hollows_section(b, [{'properties': {'kind': 'water'}, 'geometry': box(0, 0, 9, 9)}]), [])
 
 
 class GameWaterTests(unittest.TestCase):
