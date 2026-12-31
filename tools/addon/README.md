@@ -30,6 +30,7 @@ The markers and exits are in `zones/<zone>/`, each with its place in the world a
 
 **Maps**
 - A `same_as` map (zones 133 and 189, which look like 275, and the ships, such as 221, which is 220) and a `part_of` map (50/1) show the file and the frame of the other. Their world is the same one. A `same_as` map may have a number in the old addon, but no markers: the build stops for one, since nobody would see it.
+- A `same_as` map with a `frame` in `zone.json` is a copy of that room at another place of the world, such as an arena that a zone has three times ([SPEC 32](../../docs/mapgen/SPEC.md)). It has the file and the name of the other and its own frame. The build stops when its scale is another one, when `decks` has no box for it, and when that box is not on the sheet.
 - A map without a `map.svg` or without composed files is not in the index. An exit can still lead to it.
 - `box` is the part of the sheet that has the floor, the exits and the names. The full map opens on it.
 - The name is `null` unless a map has one of its own.
