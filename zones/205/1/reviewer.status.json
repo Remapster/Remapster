@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -137,7 +137,40 @@
     "decorator:tunnel-drop-h7",
     "reviewer:tunnel-drop-h7"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "45f8f937571f7bf690cecfaeb58072b616aad6d9",
+      "drawing.svg": "0a3b69d80f92abc8f4bcc450e4187f9d88064f44",
+      "labels.json": "a85dc736bf16505b5326b45f5549a6cabddef1cc",
+      "map.svg": "d6a38804009777c8fbc1bd973afa8d129327582d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "F-8/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The shelves along the walls of the west chamber have no ledge"
+      }
+     ],
+     "remarks": {
+      "cartographer:tunnel-drop-h7": "42db8ec330c8",
+      "decorator:tunnel-drop-h7": "a01ebb128278",
+      "reviewer:tunnel-drop-h7": "9beaa586d398"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -186,6 +219,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1054; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
