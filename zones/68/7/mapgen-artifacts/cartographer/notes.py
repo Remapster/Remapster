@@ -1,15 +1,21 @@
 import json
-json.dump([
-{"id":"F001","reply":"question","text":"You are right about what the map shows, but nothing I may draw changes it, so this is for compose. Tried, each with a new preview: (1) other points: with the main floor at -20 or -33 the tone stays as it is, at -11, -5 or 10 the whole map turns darker as one; (2) floor-1 divided into six pieces at the slopes, where the floor passes about -26, -11 and 4 yalm: still one shape, tone.L0.b0; (3) the pieces in area groups of their own: the same. Compose seems to take all floor that no wall parts as one area with one tone, and does not go from shade to shade on the slopes (H-02). As a test only, I put walls across at the same five cuts. Then b0 to b3 appear with the points mapgen works out itself: hall #eac883, tunnel by 68/3 #edd095, exit tunnel #f3e1bb. So the points and colours are fine, and what is missing is the division of a connected floor on its slopes. The cuts, for compose: (1003,1004)-(992,1014), (987,1027)-(976,1034), (937,1146)-(933,1158), (694,1339)-(702,1351), (660,1356)-(650,1370). I took the walls and the division out again, as walls there would close the way and the division has no effect. No points are set. If compose comes to go by floor pieces, I can divide floor-1 at these cuts.","changed":[]},
-{"id":"F003","reply":"fixed","text":"Agreed: I measure 8 to 10 px across, some 20 to 28 square yalms each, over the limit of W-08. Each of the four has a small closed natural wall now, with the floor cut out inside and no hole or pit mark. The six thin ones in the north-east cave stay out.","changed":["wall-1","wall-2","wall-3","wall-4","floor-1"]}
-],open('out/replies.json','w'),indent=1)
-h=json.load(open('out/handoff.json'))
+p='out/handoff.json';h=[e for e in json.load(open(p)) if e['id']!='one-tone']
 for e in h:
-    if e['id']=='columns':
-        e['text']="The four thick stone columns in the big hall, at (1412, 796), (1264, 857), (1283, 869) and (1361, 866), have a small closed wall each, though the game map draws none: players walk round them. They are solid, no holes or pits. The six thin ones in the north-east cave have no line and the floor runs on under them; drops reported there are these columns."
-h=[e for e in h if e['id']!='one-tone']+[{"id":"one-tone","for":["reviewer"],"text":"The floor has one tone from the hall at -34 to the exit tunnel at 16 yalm. Neither other tone points nor a divided floor change it: compose gives connected floor one tone. See the reply to F001, with the cuts where the shade should change.","applies_to":{"box":[640,680,1540,1424]}}]
-json.dump(h,open('out/handoff.json','w'),indent=1)
-r=open('out/report.md').read()
-r=r.replace('Left out on purpose: the columns,','Left out on purpose: the six thin columns in the north-east cave,').replace('\n- Whether the four thick columns in the big hall should show. The game map has none.','')
-r=r.replace('map 68/7, r0','map 68/7, r1').replace('First drawing; there were no remarks and no findings.','There were no remarks. Two findings in r1:\n\n- F003, fixed: the four thick columns in the big hall have a small closed wall each, and the floor is cut out inside.\n- F001, not solved, for compose: the floor has one tone although it climbs 50 yalms. Other tone points and a divided floor were tried and change nothing useful, because compose gives connected floor one tone. Both were taken back.\n\nThe drawing:')
-open('out/report.md','w').write(r)
+    if e['id']=='bank-ledges':
+        e['text']="The two banks in the big hall have two ledges each: ledge-2 and ledge-3 at the outer foot, ledge-5 and ledge-6 at the upper step inside them (remark bank-upper-step). These four and ledge-4, by the way to 68/2, end in the open on purpose: people walk up round that end, so no red arrow is needed there."
+json.dump(h,open(p,'w'),indent=2,ensure_ascii=False);open(p,'a').write('\n')
+p='out/report.md';s=open(p).read()
+s=s.replace("# Aydeewa Subterrane, map 68/7, r2\n\nThere were no remarks. In r2:","""# Aydeewa Subterrane, map 68/7
+
+This run, r0:
+
+- Remark bank-upper-step, done: ledge-5 (J-6) and ledge-6 (K-6) follow the upper step of the two banks by the points of the remark. One point differs: ledge-6 starts at (1377, 848) instead of (1376, 848), so that it meets the wall. On the height map the step is about 1.7 to 2 yalms high at the two places measured across its steep part, and it runs out towards the open ends. The lower ledges are unchanged.
+- Nothing else in the drawing changed.
+- The handoff one-tone is gone: the preview now shades the floor in several tones, the western tunnels lighter than the hall.
+
+The last run, r2:""")
+s=s.replace("In r1:","The last run, r1:")
+s=s.replace("- F001, not solved, for compose: the floor has","- F001, not solved then, for compose: the floor had").replace("because compose gives connected floor one tone","because compose gave connected floor one tone")
+s=s.replace(", whose front is mostly a gentle slope, and a second line at the upper step of the two banks in the hall.",", whose front is mostly a gentle slope.").replace("the roots and wall folds, a ledge at","the roots and wall folds, and a ledge at")
+i=s.index("- Whether the upper step");s=s[:i]+"- The shelf in the small cave (H-8): I did not measure it again in this run. The brief lists a steep face of 2.5 yalms there, the last run found it steep only at its two ends.\n"
+open(p,'w').write(s)
