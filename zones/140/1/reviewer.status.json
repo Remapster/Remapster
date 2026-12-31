@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -224,6 +224,42 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2ff061c8d63d8a096f34da6bd4a454845cb9c037",
+      "drawing.svg": "ecd40ea9e1a57dcdc9896d373114302886f870b7",
+      "labels.json": "58b4dfddcefe97c77e57764afc79b45e1614b11e",
+      "map.svg": "adce58ec7d9b7922ba82f9d8821e86303b191367"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "D-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The river's bank lines are cut off square at its three ends"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "H-6/d2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Ragged pale scraps of the higher tone along the walls of the north camp"
+      }
+     ],
+     "remarks": {
+      "cartographer:blind-cave-under-fort-tunnel": "06c14384063d",
+      "cartographer:hut-door-shut": "d494339837eb",
+      "cartographer:ponds-at-the-rock": "a86db99594e6",
+      "cartographer:river-bank-at-land-bridge": "97845ffaaf78",
+      "reviewer:hut-door-shut": "1aba5c4bbfeb"
+     }
     }
    ],
    "ticket": true,
@@ -236,7 +272,48 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:ponds-at-the-rock",
+     "cartographer:river-bank-at-land-bridge",
+     "cartographer:blind-cave-under-fort-tunnel",
+     "cartographer:hut-door-shut",
+     "reviewer:hut-door-shut"
+    ],
+    "remarks": {
+     "cartographer:ponds-at-the-rock": "a86db99594e6",
+     "cartographer:river-bank-at-land-bridge": "97845ffaaf78",
+     "cartographer:blind-cave-under-fort-tunnel": "06c14384063d",
+     "cartographer:hut-door-shut": "d494339837eb",
+     "reviewer:hut-door-shut": "1aba5c4bbfeb"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+      "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+      "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "bece1dde13fd3dc8e27eabeaf3cf001cf74c7963",
+      "edges.geojson": "4f71687e9d00cc0faf0c5ec5d22956d1207a56ca",
+      "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+      "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+      "trim.json": "a38745bedda0293c2dc3f0db274963e0c2faac3d",
+      "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+     },
+     "decorator": {
+      "drawing.svg": "ecd40ea9e1a57dcdc9896d373114302886f870b7",
+      "edges.geojson": "4f71687e9d00cc0faf0c5ec5d22956d1207a56ca",
+      "features.geojson": "05c2d1304c999aff6f6546852e426a9ddcf18ec8",
+      "frame.json": "2eb18a3f27895598814ec93fd5dcc2bb2b8c0b8f",
+      "trim.json": "a38745bedda0293c2dc3f0db274963e0c2faac3d",
+      "walkable.geojson": "257f41ed76db64220c0d59b30ba96ec2e0581457"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -269,6 +346,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 2 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

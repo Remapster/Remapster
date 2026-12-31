@@ -163,6 +163,45 @@
     "reviewer:hut-door-shut": "followed: the shut door and the open west side are not raised, and no name, sign or arrow is asked for; what is raised are the two gaps beside the hut, through which a way seems to lead in"
    },
    "summary": "The four changes of the ticket's remarks are all on the map, and floor-36 kept its new shape. With the Hut Door shut, two narrow gaps beside the round hut in F-9 and F-10 now read as ways round to its open side, though palisades close them in the game. The rest are blemishes: floor inside two rock spurs, a ledge that stops under the hanging bridge, scraps of pale tone, and the river's square ends."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T10:37Z",
+   "reviewed": {
+    "decor.svg": "2ff061c8d63d8a096f34da6bd4a454845cb9c037",
+    "drawing.svg": "ecd40ea9e1a57dcdc9896d373114302886f870b7",
+    "labels.json": "58b4dfddcefe97c77e57764afc79b45e1614b11e",
+    "map.svg": "adce58ec7d9b7922ba82f9d8821e86303b191367"
+   },
+   "coverage": {
+    "F-9": "wall-27 closes the gap north of the round hut; the spur has bare paper inside",
+    "G-9": "unchanged and right: camp walls, blind caves and the large rock",
+    "F-10": "wall-28 closes the gap south of the hut; the Hut Door is still shut, and the bowl and its pond are unchanged",
+    "G-10": "unchanged and right: the rock at (922,1246) is outside the wall, tent.11 stands clear",
+    "F-7": "the spur inside wall-t5b9c7 has bare paper inside and a whole outline; the camp's floor runs up to it",
+    "G-7": "unchanged and right: the way south and the tunnel's west mouth are open",
+    "F-8": "unchanged and right: the bank runs straight to the land bridge, the water ends there",
+    "G-8": "unchanged and right: the ramp and the plank bridge; the free ends of ledge-26 and wall-1 are meant, that of wall-t25d6b.2 is the bank ending at the bridge",
+    "H-7": "unchanged and right: the tunnels read whole under the plateau",
+    "I-7": "the ramp's ledge runs on dashed under the hanging bridge to the hill's wall at (1127,879)",
+    "H-8": "unchanged and right: wall-t072fc closes the drop, the round hut is open on both sides",
+    "I-8": "unchanged and right: the blind cave ends clear of the covered way to Fort Ghelsba",
+    "H-5": "the way up to the hanging bridge is whole; the pale scraps at its start are still there, with other edges (F008)",
+    "I-5": "unchanged and right but for the river's square north end (F007)",
+    "H-6": "the walls and the tunnel mouth are right; the pale scraps along the east wall are still there, with other edges (F008)",
+    "I-6": "unchanged and right; wall-te3d93 ends at (1147,782), where its drop falls under 1 yalm",
+    "G-5": "unchanged and right: the camp's north wall, tent.1 stands clear",
+    "F-6": "unchanged and right: the camp's south-west wall is whole",
+    "G-6": "unchanged and right: the way south and the blind cave's mouth are open",
+    "J-6": "unchanged and right: the walked bank is a wall, the far one lighter",
+    "D-8": "the river's west end is still cut off square (F007)",
+    "E-8": "unchanged and right: two even, lighter banks",
+    "J-7": "unchanged and right: the walked bank below tent.9 is whole",
+    "J-8": "unchanged and right: the bridge and the exit to Fort Ghelsba",
+    "G-11": "unchanged and right: the way round the hill keeps both walls, the arrow points at Yughott Grotto"
+   },
+   "summary": "The three findings for the cartographer are fixed: the ways round the round hut are closed, the two rock spurs have bare paper inside, and the ramp's ledge runs on under the hanging bridge to the hill. Nothing new is wrong. Only two low findings for compose are left: scraps of pale tone in the north camp and the river's square ends."
   }
  ],
  "findings": [
@@ -514,6 +553,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the river still ends in a straight cut at D-8, I-5 and K-9; S-05 has said since 2026-12-29 that the two banks stop apart and the water fades out between them, which is what right looks like here"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "nothing changed: the river still ends in a straight cut at D-8 and I-5, and K-9 is as before; S-05 asks for banks that stop apart with the water fading out between them"
     }
    ]
   },
@@ -544,6 +590,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the scraps have other edges now but are still there, along the east wall in H-6 and at the start of the way up in H-5"
     }
    ]
   },
@@ -563,7 +616,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Two gaps beside the round hut look like ways round to its open west side",
@@ -586,6 +639,13 @@
       "wall-27",
       "wall-28"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-27 and wall-28 close both gaps and meet the hut and the lines beside it; the hut keeps its shut east door and open west side, and reach now counts the ground there as cut off"
     }
    ]
   },
@@ -607,7 +667,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Two rock spurs that nobody gets onto have floor inside",
@@ -630,6 +690,13 @@
       "floor-2",
       "floor-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both spurs have bare paper inside and their outlines are unchanged; not a duplicate of F001, which was about the loose line at the spurs and stays fixed"
     }
    ]
   },
@@ -649,7 +716,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The ramp's ledge stops under the hanging bridge",
@@ -671,6 +738,13 @@
      "changed": [
       "wall-te3d93.2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the dashed ledge runs on under the bridge and ends on the hill's wall at (1127,879); lying 2 to 3 px further in than the drop is right, as it would hide under the bridge's edge otherwise"
     }
    ]
   }
