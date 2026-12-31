@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -287,7 +287,25 @@
    "new_remarks": [
     "cartographer:sewer-channels-are-water"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "8b511fd9198c759ca2f44f20365deb780110bc2a",
+      "drawing.svg": "1dff5bd1750820222af3ec42c27904ee4168543b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "c7421cd07856d9c9d9e576309eabca397ad923a2"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:hollows-with-water": "461ac83d46d5",
+      "cartographer:ledges-at-ladder-openings": "e1f80a99c98f",
+      "cartographer:sewer-channels-are-water": "b8764907cc56"
+     }
+    }
+   ],
    "redo": [
     "cartographer",
     "decorator",
@@ -297,7 +315,44 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ledges-at-ladder-openings",
+     "cartographer:hollows-with-water",
+     "cartographer:sewer-channels-are-water"
+    ],
+    "remarks": {
+     "cartographer:ledges-at-ladder-openings": "e1f80a99c98f",
+     "cartographer:hollows-with-water": "461ac83d46d5",
+     "cartographer:sewer-channels-are-water": "b8764907cc56"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+      "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+      "walkable.geojson": "e9b2100f963a95c45ba71391d805f922dbcc0cd1"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "7471b398432e072040351366e10e4721bbbbc339",
+      "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+      "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+      "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+      "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+      "walkable.geojson": "e9b2100f963a95c45ba71391d805f922dbcc0cd1"
+     },
+     "decorator": {
+      "drawing.svg": "1dff5bd1750820222af3ec42c27904ee4168543b",
+      "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+      "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+      "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+      "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+      "walkable.geojson": "e9b2100f963a95c45ba71391d805f922dbcc0cd1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -365,6 +420,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 5 started: feedback changed since the last loop; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
