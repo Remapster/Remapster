@@ -57,6 +57,44 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2927d835a30fc031d3ad3fbe9dfbf105d788c4f7",
+    "drawing.svg": "82d6fe838a34548178858451cd533b7bf80ec9a3",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2927d835a30fc031d3ad3fbe9dfbf105d788c4f7",
+    "drawing.svg": "1201463beb878a857b9a138ab7ef02d8e29d0b16",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -115,7 +153,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-way-steps",
    "applies_to": {
     "box": [
      222,
@@ -124,13 +161,14 @@
      1525
     ]
    },
-   "text": "Five red one-way arrows, one-way-b7, -e7, -h5, -m6 and -g12, stand where the remarks tunnel-step-arrows and tunnel-step-arrows-m6-g12 ask for them, at K 0.4. The drops of stops.geojson have the same five directions. At M-6 and G-12 another way leads back round; the arrow is meant there too. The other drops of 1.6 to 2.1 yalms in the tunnels are rims along the walls, not steps across the way, so they have no arrow.",
+   "id": "one-way-steps",
+   "text": "Five red one-way arrows, one-way-b7, -e7, -h5, -m6 and -g12, stand where the remarks tunnel-step-arrows and tunnel-step-arrows-m6-g12 ask for them, at K 0.4. The drops of stops.geojson have the same five directions. At M-6 and G-12 another way leads back round; the arrow is meant there too. The other drops of 1.6 to 2.1 yalms in the tunnels are rims along the walls, not steps across the way, so they have no arrow. Three are moved a little from the spots in the remarks, to keep about 2 px free on both sides: -g12 to (842, 1501), 3 px south (F011), -h5 to (1078, 669), 2 px south, and -m6 to (1654, 739), 2 px north (F014). -e7 and -b7 stand exactly where the remark puts them; their tails have about 1 px and 1.5 px free to the wall.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -183,6 +221,42 @@
    },
    "outputs": {
     "decor.svg": "bf21066c8a60e84ede805c6324edf8a9eab72300",
+    "labels.json": "bcc5aa2a925a48391726ccf587f10171d0274ecf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2927d835a30fc031d3ad3fbe9dfbf105d788c4f7",
+    "drawing.svg": "82d6fe838a34548178858451cd533b7bf80ec9a3",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   },
+   "outputs": {
+    "decor.svg": "2ce2119366c77ded9d29e1a236bc02cb785fe5f8",
+    "labels.json": "bcc5aa2a925a48391726ccf587f10171d0274ecf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2927d835a30fc031d3ad3fbe9dfbf105d788c4f7",
+    "drawing.svg": "1201463beb878a857b9a138ab7ef02d8e29d0b16",
+    "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+    "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+    "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+    "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+    "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+   },
+   "outputs": {
+    "decor.svg": "4a3e03e019583986361b9410c75de455e8da3aaa",
     "labels.json": "bcc5aa2a925a48391726ccf587f10171d0274ecf"
    }
   }
