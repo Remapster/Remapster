@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "36f52ce62251b3e339337fe6d8bbc5bd26f51867",
+    "features.geojson": "3177f271a01b2e1ea2e5483942f0c991c5e101b3",
+    "frame.json": "85a90c09ff13a208a28effd2658997a8dda765a5",
+    "trim.json": "ea6c39ae93977252cac66930448d542ac770a7e9",
+    "walkable.geojson": "db63879c7712112aa7aa1ebeff020b25a9575456"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ends-at-exit",
+   "text": "The floor ends at the exit z422 on purpose. The data's exit box is 25 yalms wide and 12 high, lies across the whole canyon at y 871 to 919 from rock to rock, and the arrival z423 lies just north of it. So the way out is the canyon itself, to the south. This differs from the surveyor's note exit-place-doubtful. The canyon that goes on south and east to (1484, 1572) can be seen but lies past the exit; only a short way of about 80 px is drawn of it (E-02), and traced lines there are left out. This is concluded from the data, not tried in the game. If an editor wants the rest, it can be drawn pale (F-03).",
+   "applies_to": {
+    "box": [
+     1170,
+     870,
+     1490,
+     1650
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-south-west",
+   "text": "Shelf 1 to 2 yalms up with rock faces over 50 degrees: nobody gets onto it, so bare paper inside a full outline (F-05). It has small trees, tufts and a standing rock at about (685, 688); none of them is drawn here.",
+   "applies_to": {
+    "box": [
+     630,
+     632,
+     722,
+     728
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-north-east",
+   "text": "Bare shelf about 2 yalms up behind a steep rock face: nobody gets onto it, so bare paper inside a full outline (F-05).",
+   "applies_to": {
+    "box": [
+     1218,
+     570,
+     1310,
+     666
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "palm-trunk",
+   "text": "The surveyor took away a big palm here so that the floor shows. The floor is left plain; the trunk at about (860, 676), about 48 px wide at the foot, is a landmark for the decorator, not a pit.",
+   "applies_to": {
+    "box": [
+     830,
+     650,
+     890,
+     700
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "36f52ce62251b3e339337fe6d8bbc5bd26f51867",
+    "features.geojson": "3177f271a01b2e1ea2e5483942f0c991c5e101b3",
+    "frame.json": "85a90c09ff13a208a28effd2658997a8dda765a5",
+    "trim.json": "ea6c39ae93977252cac66930448d542ac770a7e9",
+    "walkable.geojson": "db63879c7712112aa7aa1ebeff020b25a9575456"
+   },
+   "outputs": {
+    "drawing.svg": "8d5b6225da1d492ff7d7c9284addfad0bac3d06a"
+   }
+  }
+ ]
+}
