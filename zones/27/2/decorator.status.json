@@ -74,6 +74,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1dff5bd1750820222af3ec42c27904ee4168543b",
+    "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+    "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+    "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+    "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+    "walkable.geojson": "e9b2100f963a95c45ba71391d805f922dbcc0cd1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -99,11 +117,10 @@
    "at": "2026-12-31"
   },
   {
-   "id": "sewer-channels-open",
-   "text": "The sewer channels, the low part of the crossing and the beds of the four sewer rooms have no water. The brief lists deep water there too, 1.1 yalm down, and the dry look in 3D is no proof against it. But the remark hollows-with-water names only the ten hollows, the game map shows plain ground, and the drawing has floor over the beds, which would hide a fill. Whether they should be water is a question for the editors. If yes, the cartographer has to take the floor out of the beds first, and 27/1 should be drawn alike.",
+   "id": "sewer-water",
+   "text": "The sewer beds are filled with the pond colour, rm-f-pond (S-03), as the remark sewer-channels-are-water asks; it settles F004. The shapes are water-sewer-north, water-sewer-middle (with the low part of the crossing and its way south to the hall) and water-sewer-east, as the cartographer handed them on. They have no edge of their own, because ledge-1 to ledge-27 are the edges. The water ends open, with no edge line, at the six flights of steps; the step lines there moved 1 to 2 px, so that all of them lie on the floor side. This takes back the older entry sewer-channels-open. The game map shows plain ground there. Whether 27/1 looks alike could not be checked from this folder.",
    "for": [
-    "reviewer",
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -141,7 +158,7 @@
   },
   {
    "id": "arrivals-no-arrow",
-   "text": "The brief marks (1026,894) in H-7 and (1280,1150) in J-9 as places where people only arrive from map 27/3, at the foot of a drop. They get no arrow: they lie in the middle of a room with no edge or mouth to cross, and E-09 puts the arrow on the map people leave from.",
+   "text": "The brief marks (1026,894) in H-7 and (1280,1150) in J-9 as places where people only arrive from map 27/3, at the foot of a drop. They get no arrow: they lie in the water in the middle of a room, with no edge or mouth to cross, and E-09 puts the arrow on the map people leave from.",
    "for": [
     "reviewer"
    ],
@@ -216,6 +233,23 @@
    },
    "outputs": {
     "decor.svg": "de0313e223d8cdd5f900dadf5f6633f13dc14901",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1dff5bd1750820222af3ec42c27904ee4168543b",
+    "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+    "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+    "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+    "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+    "walkable.geojson": "e9b2100f963a95c45ba71391d805f922dbcc0cd1"
+   },
+   "outputs": {
+    "decor.svg": "8b511fd9198c759ca2f44f20365deb780110bc2a",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
