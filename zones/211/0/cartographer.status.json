@@ -1,0 +1,253 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0af6a66dbda113b2dc0463db9c68ba833e633c15",
+    "features.geojson": "464ce4924d7c78fa7133dd9d821087c79b61756a",
+    "frame.json": "ea9863418ce269bbec239b2d66c756f58cd4ed23",
+    "trim.json": "023acc94a9109c0ee42434448b1f0b3d3e92a974",
+    "walkable.geojson": "1c0fc710e553ff492a2a01c251dbae113211da61"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bed-is-floor",
+   "text": "The bed of the chamber and the passage is drawn as floor, though the floor data calls it deep water and the brief lists it as a hollow with water (J-9). The exit z5v0, the arrival point z5v1 and the protocrystal all stand on this bed, and there is no other way from the exit to the crystal, so people must walk or wade on it; as a pond, the map would have no floor. The 3D view shows stony ground and no water. Not proved: whether water stands on the bed, and how deep. Do not cover it with opaque water. Editor: does it look like water in the game, and should the map show that?",
+   "applies_to": {
+    "box": [
+     736,
+     430,
+     1412,
+     1760
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelves-with-ledges",
+   "text": "Rock shelves about 1 to 2 yalms over the bed run along parts of the wall, most 25 to 50 px wide, wider in the inner bend at J-12. Each has its ledge at the bed and the wall behind it. All are drawn as floor, alike: the data calls the ones along the passage reached, and those in the chamber are the same rock at the same height. I found no smooth slope from the bed up to any of them. People can drop off them, but nothing shows they get up, so I ask for no red arrow. Where there is no shelf, the one line stands at the foot of the wall.",
+   "applies_to": {
+    "box": [
+     736,
+     430,
+     1412,
+     1760
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-west",
+   "meant": true,
+   "text": "Shelf behind a ledge, see shelves-with-ledges.",
+   "applies_to": {
+    "box": [
+     736,
+     650,
+     798,
+     750
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-north",
+   "meant": true,
+   "text": "Shelf behind a ledge, see shelves-with-ledges.",
+   "applies_to": {
+    "box": [
+     955,
+     440,
+     1050,
+     502
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-east",
+   "meant": true,
+   "text": "Shelf behind a ledge, see shelves-with-ledges.",
+   "applies_to": {
+    "box": [
+     1224,
+     658,
+     1340,
+     926
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-south",
+   "meant": true,
+   "text": "Shelf behind a ledge, see shelves-with-ledges.",
+   "applies_to": {
+    "box": [
+     960,
+     918,
+     1206,
+     1155
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-bend",
+   "meant": true,
+   "text": "Shelf behind a ledge, see shelves-with-ledges.",
+   "applies_to": {
+    "box": [
+     1202,
+     1215,
+     1270,
+     1410
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelf-passage-east",
+   "meant": true,
+   "text": "Shelf behind a ledge, see shelves-with-ledges.",
+   "applies_to": {
+    "box": [
+     1281,
+     992,
+     1413,
+     1650
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "burrows-left-out",
+   "text": "The small burrows high in the chamber's wall are left out and the rim is closed there (W-07): their floors lie 4 to 10 yalms over the bed, with no way up.",
+   "applies_to": {
+    "box": [
+     720,
+     430,
+     1300,
+     960
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-on-is-short",
+   "text": "Past the exit z5v0 only a short piece of the way is drawn; the hall to the west belongs to the Den of Rancor. The traced lines there are left out on purpose. The ledges end at the exit, the floor and the outer walls go on.",
+   "applies_to": {
+    "box": [
+     968,
+     1574,
+     1008,
+     1755
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "passage-to-211-101",
+   "text": "The passage to the map 211/101 at (984, 658), set by hand and not exact, has no opening in the rim: it lies in the middle of the chamber, not at a wall.",
+   "applies_to": {
+    "box": [
+     960,
+     634,
+     1008,
+     682
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0af6a66dbda113b2dc0463db9c68ba833e633c15",
+    "features.geojson": "464ce4924d7c78fa7133dd9d821087c79b61756a",
+    "frame.json": "ea9863418ce269bbec239b2d66c756f58cd4ed23",
+    "trim.json": "023acc94a9109c0ee42434448b1f0b3d3e92a974",
+    "walkable.geojson": "1c0fc710e553ff492a2a01c251dbae113211da61"
+   },
+   "outputs": {
+    "drawing.svg": "5e53b3327a24ab570ebd6937c5bb35425989d7f9"
+   }
+  }
+ ]
+}
