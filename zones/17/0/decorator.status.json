@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "36665461e3dc4a0edb01ee4f19a17423e871b542",
+    "edges.geojson": "52447ccfa48d8e21164cd0aba0938bbcab0dd124",
+    "features.geojson": "6e49b8825ac82af39a4b78f6a38d413c1efb37da",
+    "frame.json": "6bd51d29015a9aaac95c4fd0f265ce9ad8f4b763",
+    "trim.json": "5e74adf18b2a3a9276800ff0f94edc55518e4fed",
+    "walkable.geojson": "8fde0ec17d2777cd8aae7121a0771fb8419dcd4f"
+   }
   }
  ],
  "handoff": [
@@ -43,7 +56,7 @@
   },
   {
    "id": "pillars-on-wall",
-   "text": "The four pillars lie across the line of the end walls on purpose. In the data they stand half in front of the wall and half behind it.",
+   "text": "The four pillars lie across the line of the end walls on purpose. In the data they stand half in front of the wall and half behind it. The two in the north also cover the corners where the walls of the landing meet the end wall.",
    "applies_to": {
     "box": [
      944,
@@ -61,12 +74,12 @@
   },
   {
    "id": "north-way-unnamed",
-   "text": "The way behind the north door has no name and no arrow: the data lists no exit there. Whether players ever walk through is the cartographer's open question to the editor.",
+   "text": "The way behind the north door has no name and no arrow: it is a dead end, closed by a wall at y 464, and the data lists no exit there. Whether players ever walk through the door is the cartographer's open question to the editor.",
    "applies_to": {
     "box": [
-     988,
-     620,
-     1060,
+     957,
+     464,
+     1091,
      733
     ]
    },

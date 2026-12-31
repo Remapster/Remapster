@@ -1,4 +1,4 @@
-# Spire of Holla, map 17/0, round r0
+# Spire of Holla, map 17/0, rounds r0 and r1
 
 There were no remarks and no findings, and this map has no game map. Everything comes from the texture map, the height map and the 3D pictures.
 
@@ -14,5 +14,8 @@ There were no remarks and no findings, and this map has no game map. Everything 
 - The high walls and towers over empty space: the cartographer left them out, and nothing is invented round an arena (T-06).
 
 ## Unsure
-- The north door: the way behind it ends in empty space, and no exit is listed. It has no name. If players never pass the door, the way should be closed with a wall.
+- The north door: the way behind it is now drawn as a dead end with a wall across it. It has no name and no arrow, as no exit is listed. If players never pass the door, a wall at the door should take its place.
 - The four low blocks could be added if an editor wants them.
+
+## Round r1
+The cartographer drew the north way down its whole length, with a wider landing behind the door. The two north pillars now stand on the corners of that landing, and still fit. The way is level, so it needs no stairs. Decor and labels are unchanged.
