@@ -38,30 +38,48 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "522628e0aa3c7c7f547f6d62ac66a85c5b09046b",
+    "drawing.svg": "60aebe355726c0fee6629de3c4d38e30ac77a5e7",
+    "edges.geojson": "2d52e66436f042ddc76648b07ec3832b3db2d80e",
+    "features.geojson": "377f4e065338d8771db1808094531c3563df77c1",
+    "frame.json": "71f6adb9e7b201900c408cb21d6b9fb88ce63759",
+    "trim.json": "721dde382fc463e8943454b08c016ada8c0f2aa2",
+    "walkable.geojson": "9abd709b5dac121a350074b3f15b3ee38b18e786"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "no-labels",
-   "text": "labels.json is empty on purpose. The game map prints no name but its title, the brief lists no exit, and nothing in the folder names a hall or chamber. The passages lead to other maps of the same zone and get no label (E-04).",
    "applies_to": {
     "box": [
      776,
      712,
      1244,
-     1362
+     1490
     ]
    },
+   "text": "labels.json is empty on purpose. The game map prints no name but its title, the brief lists no exit, and nothing in the folder names a hall or chamber. The passages lead to other maps of the same zone and get no label (E-04). The lift shaft gets no name either (remark lift-shaft-pit).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "id": "ramps-no-stairs",
-   "text": "No stairs are drawn. The sloping corridors change height evenly and the texture has no lines across the climb, so they are ramps (F-08). The slope in the north hall is the same. The low sills in the two halls are single steps of the paving, not flights.",
    "applies_to": {
     "box": [
      808,
@@ -70,6 +88,7 @@
      1332
     ]
    },
+   "text": "No stairs are drawn. The sloping corridors change height evenly and the texture has no lines across the climb, so they are ramps (F-08). The slope in the north hall is the same. The low sills in the two halls are single steps of the paving, not flights.",
    "for": [
     "reviewer"
    ],
@@ -78,22 +97,40 @@
    "at": "2026-12-28"
   },
   {
-   "id": "great-root",
-   "text": "The brown circle filled with paper is the great root that stands in the broken floor. The game map does not draw it. It follows the description of 275/8 in F003; I could not compare the two shapes, as 275/8 is not in my folder.",
+   "id": "north-hall-no-arrows",
    "applies_to": {
     "box": [
-     1080,
-     889,
-     1096,
-     905
+     813,
+     812,
+     979,
+     884
     ]
    },
+   "text": "The two one-way arrows on the ledges of the north hall (one-way-west, one-way-east) are taken out on purpose, which reverses what F002 asked for. E-09 now says, by Akaden and Spalose on 2026-12-30, later than F002: in a hall, a ledge people can drop down has no arrow where stairs or a ramp in the same hall lead back up, with 275/5 of this zone as its example. Here the slope between the two pillars is that ramp: along x 896 from y 780 to 900 the floor goes evenly between 178.7 and 170.3, with no step. No remark for this map names these arrows. If they are to stay, they are in the decor of the last run.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "decor-empty",
+   "applies_to": {
+    "box": [
+     776,
+     712,
+     1244,
+     1490
+    ]
+   },
+   "text": "decor.svg has its groups but no shapes, on purpose. The great root is the cartographer's wall-1 now (remarks old-root-shape-out and root-outline), the ledges have no arrows, and the game map draws no landmark.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -128,6 +165,24 @@
    },
    "outputs": {
     "decor.svg": "13d42d6ef762d9e711758609cc32dbcae6214aa4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "522628e0aa3c7c7f547f6d62ac66a85c5b09046b",
+    "drawing.svg": "60aebe355726c0fee6629de3c4d38e30ac77a5e7",
+    "edges.geojson": "2d52e66436f042ddc76648b07ec3832b3db2d80e",
+    "features.geojson": "377f4e065338d8771db1808094531c3563df77c1",
+    "frame.json": "71f6adb9e7b201900c408cb21d6b9fb88ce63759",
+    "trim.json": "721dde382fc463e8943454b08c016ada8c0f2aa2",
+    "walkable.geojson": "9abd709b5dac121a350074b3f15b3ee38b18e786"
+   },
+   "outputs": {
+    "decor.svg": "71c56f861f72178db003710daf232b97365c38af",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
