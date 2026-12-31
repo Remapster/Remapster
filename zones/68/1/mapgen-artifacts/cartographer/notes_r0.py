@@ -1,0 +1,42 @@
+import json
+p='out/handoff.json';h=json.load(open(p));m={e['id']:e for e in h}
+m['ways-not-on-game-map']['text']="Two ways are drawn here that the game map does not draw: from the north cave down to the great cave, and from the south-east cave down to the great cave. Both work downward only: a ledge crosses the foot of each (ledge-2, ledge-3, see ramp-foot-drops)."
+m['bank-ledge']['text']="The raised bank has two ledges. ledge-1 is its lower step, 1.5 to 2 yalm; its north-west end is open on purpose, as the bank runs out there into a gentle slope that people walk up from the west. ledge-4 is its upper step, about 2 yalm in the north and lower toward its open south end near (994, 1135), where a gentle slope leads up to the top. So neither needs a red arrow."
+m['east-exit-one-way']['text']="svgq.py reach finds the exit z1wk not reachable from z1wm. That is right for walking alone: the north-east chamber is entered from the south-east cave by a drop, and left by a drop into the north cave or by the exit. The way round from z1wm is: great cave, the long south ramp at (1100, 1240), south-east cave, drop, north-east chamber, exit. The two short ramps out of the great cave do not lead up."
+m['great-cave-clutter']['text']+=" That holds for the fallen trunks at (982, 1082) and (1066, 1157) too: they are 2 to 5 px thick."
+del m['height-tone']
+h=[e for e in h if e['id'] in m]
+h+=[{"id":"ramp-foot-drops","for":["decorator","reviewer"],"applies_to":{"box":[1036,1000,1146,1136]},"text":"Remark ramp-foot-ledges: ledge-2 (middle (1057, 1051)) and ledge-3 (middle (1125, 1120)) cross the foot of the two steep ways from wall to wall, with floor on both sides. Tried in the game: people get down and never back up. Each needs a red arrow (E-09), small, as the ways are 12 to 13 px wide: at ledge-2 pointing south, at ledge-3 pointing west, both into the great cave."},
+{"id":"north-cave-by-drops","for":["decorator","reviewer"],"meant":True,"applies_to":{"box":[980,850,1124,1054]},"text":"svgq.py reach reports the north cave as an island since ledge-2 is drawn. That is no mistake: people drop into it from the north-east chamber (ledge-t329bf) and drop out of it into the great cave (ledge-2). It is reached floor, so its walls keep their full strength (F-03)."}]
+json.dump(h,open(p,'w'),indent=2)
+T={e['id']:e['text'] for e in h}
+keep=['walls-from-floor','ways-not-on-game-map','ramp-foot-drops','bank-ledge','one-way-sills','east-exit-one-way','north-cave-by-drops','west-pond','pit-platform','great-cave-clutter','east-terrace','ways-past-exits']
+open('out/report.md','w').write("""# Aydeewa Subterrane, map 68/1, r0 of the regeneration run
+
+There were no open findings. Two remarks were new; both are done. Three ledges are added, and nothing else in the drawing is changed.
+
+## Remarks
+
+- **ramp-foot-ledges**: Done. ledge-2 runs from (1051, 1050) by (1057, 1051) to (1063, 1052), ledge-3 from (1125, 1114) to (1124, 1127), each from wall to wall with floor on both sides. The height map L0 agrees: the floor falls by about 1.0 to 1.6 yalm within 1 to 3 px at each foot, at or over the climb of 1 yalm; rock bulges hide part of the step in the map. The simulated walker has a drop of 1.9 yalm at both, and the remark says it was tried in the game.
+- **bank-upper-step**: Done. ledge-4 runs along the points of the remark, inside ledge-1, which is unchanged. Its last point is (994, 1135) in place of (993, 1135): at 993 the end lay under 6 px from the cave wall, so compose took it as joined and drew it blunt. Now it tapers and reads as open.
+
+## Moved or left out on purpose, and what later roles must know
+
+"""+''.join(f"- **{i}**: {T[i]}\n" for i in keep)+"""
+## What changed in the notes
+
+- The note height-tone is taken out. With ledge-2 and ledge-3 drawn, the north cave and the south-east cave get their own lighter tone in the preview, like the north-east chamber.
+- The note east-exit-one-way named "ramp" for the way up from the great cave. Only the long south ramp goes up, and it says so now.
+
+## Checks
+
+- `svgq.py finish`: the doors are clean. The two loose ends are the open ends of ledge-1 and ledge-4, both meant. What reach reports is meant (east-exit-one-way, north-cave-by-drops).
+- Ten drops have no line: fallen trunks, the platform's corner blocks and the steps of its basin, and a trunk end by the south wall near (1022, 1176).
+
+## Unsure
+
+- Whether the two steep ends of the terrace in the east cave (1.5 yalm, about 10 px each) should have short ledges.
+- Whether the way past the east exit should go on to the marker zone_2 at (1333, 916). The game map stops before it.
+- Whether the basin in the platform is water, a pit or plain floor.
+- The brief and the surveyor's notes name one trim, `cave`; the files here are L0 and L1. All heights in this report are from L0.
+""")
