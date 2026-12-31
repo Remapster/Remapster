@@ -987,7 +987,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The map numbers of the signs z1p6 and z1p0 lie on a wall and on the coast",
@@ -1006,6 +1006,12 @@
      "by": "reviewer",
      "status": "open",
      "text": "unchanged: the number of z1p6 lies across wall-1 and that of z1p0 on the coast wall-112. For compose, as mapgen places the numbers; this is the part of the ticket that is still missing."
+    },
+    {
+     "by": "remy",
+     "at": "2026-12-31T08:18Z",
+     "text": "Moved by hand in signs.json: the number of z1p6 stands on the bare land below right of its sign, that of z1p0 on the land under its sign. Both are clear of every line.",
+     "status": "fixed"
     }
    ]
   },
@@ -1060,7 +1066,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The jump from the south tip to the south islet is not shown",
@@ -1079,6 +1085,12 @@
      "by": "reviewer",
      "status": "open",
      "text": "unchanged: neither the dashed line nor the key between (1152, 1327) and (1150, 1492) is on the map. For data."
+    },
+    {
+     "by": "remy",
+     "at": "2026-12-31T08:18Z",
+     "text": "zones/61/jumps.json has the pair now, with the key at the north end, from the tries in the game of 2026-12-29. The finished map shows the dashed line and the key.",
+     "status": "fixed"
     }
    ]
   }
