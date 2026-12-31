@@ -1,15 +1,27 @@
 # Review r0 of 197/15, Crawlers' Nest
 
-All 25 cells looked at. One finding, low, for `compose`; none for the surveyor, cartographer or decorator.
+Regeneration ticket: the ledge and the red arrow in the tunnel at K-8. Both are on the map as the remarks ask. All 25 cells looked at, no new finding. F001 (the red arrow at J-9 too large) is fixed: the arrow is now at 0.7.
+
+## Routes
+
+- Rolanberry Fields (M-8) to the crossing, by L-8, K-8: open all the way. The hook north of the crossing is a dead end that the game map draws too.
+- Crossing to the middle chamber, by J-8, J-9: open, ends at ledge-1 with its red arrow down into the chamber.
+- Middle chamber back to the crossing, by J-9, K-8: open, over ledge-2 with its red arrow to the east, then north. Together with ledge-1 this makes a one-way loop, and the arrows show it.
+- Middle chamber to 197/16, by I-9, I-8, I-7, H-7, H-8: open, fades out at the end.
+- Middle chamber to 197/17, by I-9, I-10, I-11, J-11, J-10: open, fades out at the end.
+- Middle chamber to the north chamber, by I-8, I-7: open.
+- Middle chamber to the west and north-west chambers, by I-9, H-9, G-9, F-9, F-8, F-7: open.
+- Middle chamber to the south-east chamber, by J-9, J-10: open.
+- The game map beside it: the same ways and chambers. It draws no landmark; it has neither the boulders nor the two drops.
 
 ## What I am unsure of
 
-- **One-way drop at (1230, 1106).** The heights show a lip at about 41 yalms over floor at about 33. That nobody can climb back is read from the heights, not tested in the game.
-- **The red arrow there.** It is long for the place and lies over walls and the ledge. A smaller arrow would go against L-06 (a stencil has its own size), so the editors have to decide. Other positions I tried were no better.
+- **The drop at ledge-1 (1230, 1106).** That nobody can climb back is read from the heights (about 41 down to 33 yalms), not tested in the game. The step at K-8 was tried in the game, by the remark.
+- **The arrow at ledge-1.** Its border still fades part of the ledge. I took that as allowed by E-09.
 - **The exit to Rolanberry Fields.** The arrow points north, as on the game map, while the drawn way bends east, as in the data. I took it as right.
 
 ## The checks
 
 - lint, reach, doors, labels, leaders and decor-check: nothing to raise.
-- drops: 44 places with no line, 2.3 yalms at most, and 22 with a line just off. The tallest, and those I compared with the heights, are the sloping foot of the rock beside a wall or things standing on the floor. I did not look at each of the 66 on its own.
-- The ways to 197/16 and 197/17 have no stairs drawn. The brief calls them stairs, the texture shows smooth slopes.
+- drops: 35 places beside walked floor with no line, 3 yalms at most, and 8 with a line just off. I compared the three tallest with the heights (one at L-8, two at H-9): small round things about 4 px wide that stand on the floor, no edges of it. I did not look at each of the others on its own.
+- stops.geojson has three drops, at ledge-1 and ledge-2 only, and no unseen wall.
