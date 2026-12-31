@@ -197,6 +197,28 @@
     "cartographer:more-rock-shoulders": "followed"
    },
    "summary": "Eleven rocks that stand free on the sand now have a closed outline with paper inside (W-08), and the ten rock shoulders of the feedback are drawn point by point. Every way, exit and passage is open. One rock is still missing: the block in the low cave at K-8 is drawn as floor."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T08:03Z",
+   "reviewed": {
+    "decor.svg": "201f24a53678bf2e5a5f9509fd8d58f4d7a71aae",
+    "drawing.svg": "d5581e8c1bbf2f072af3ad84deeced4a110d44e6",
+    "labels.json": "a2a450796ca2667e1117f2ea7824d79616f8796d",
+    "map.svg": "fb0d6fa76a9ecd2f0d6a11cb1c5fd15531a84617"
+   },
+   "coverage": {
+    "J-7": "Unchanged: the loop round the pillar is open. Clean.",
+    "K-7": "Unchanged: the low cave stays closed against the tunnel to its north-east. Clean.",
+    "J-8": "Unchanged: the chamber's east wall is true. Clean.",
+    "K-8": "wall-12 closes the rock at (1394, 995), paper inside, floor all round; the way west of it stays open. Clean.",
+    "L-7": "Unchanged: the bend round to the low cave is open. Clean.",
+    "L-8": "Unchanged: all mouths of the low cave are open. Clean.",
+    "J-9": "Unchanged: the wall and the end of the low cave's passage are true. Clean.",
+    "K-9": "Unchanged: the passage to 174/16 is open and fades past the edge. Clean."
+   },
+   "summary": "The rock in the low cave at K-8 now has its outline, so all twelve rocks that stand free have one with bare paper inside (W-08). Every way, exit and passage is open, and nothing new turned up."
   }
  ],
  "findings": [
@@ -319,7 +341,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The free-standing rock in the low cave has no outline",
@@ -342,6 +364,13 @@
       "wall-12",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-12 goes round the block as one closed natural line by the points given, with bare paper inside and the floor taken out. About 15 px of floor stay free to the west wall, the skirt of rock stays floor, and the line has no hole mark."
     }
    ]
   }

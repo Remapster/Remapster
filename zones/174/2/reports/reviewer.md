@@ -1,9 +1,9 @@
-# Report of the reviewer, 174/2, review r0 (ticket for W-08)
+# Report of the reviewer, 174/2, review r1 (ticket for W-08)
 
-All 58 cells looked at. One new finding, medium, for the cartographer: the rock in the low cave at K-8, near (1394, 995), has no outline.
+F003 (the rock in the low cave at K-8) is fixed. All 8 cells of this review looked at; no new finding.
 
-- **W-08:** the map has it for eleven rocks, wall-1 to wall-11, each closed, with paper inside and floor all round. A search of the height map for other free rocks found only the one at K-8.
-- **more-rock-shoulders:** followed. All ten shoulders have every point of the remark, in the wall and in the floor's edge.
+- **W-08:** all twelve free-standing rocks, wall-1 to wall-12, have a closed outline with paper inside. In r0 a search of the height map found no other one without an outline.
+- **more-rock-shoulders:** followed, checked point by point in r0; those lines have not changed since.
 
 ## Routes
 
@@ -15,7 +15,7 @@ All 58 cells looked at. One new finding, medium, for the cartographer: the rock 
 - I-11 by I-10, I-9 and H-9 to the middle passage to 174/15 (G-9, G-10): clear; the narrow doorway reads as open.
 - G-9 by G-8 to F-7: clear.
 - I-9 by I-8, I-7 and I-6 to H-4, with the loop round the pillar at J-6 and J-7: clear.
-- I-5 by J-5, K-6, K-7 and L-7 to the low cave (K-8), and on to its passage to 174/16 (K-9, J-9): clear; the rock at K-8 is not shown (new finding).
+- I-5 by J-5, K-6, K-7 and L-7 to the low cave (K-8), and on to its passage to 174/16 (K-9, J-9): clear; the rock at K-8 is now shown, with floor on both sides (walked again in r1).
 - K-8 by L-8 and M-8 to the end cave (M-9): clear, a dead end closed by its wall.
 
 ## What I am unsure of
