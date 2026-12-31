@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4d8cce61cf92c1cbe874e30402795ef3a1d3bb32",
+    "drawing.svg": "31c44df7cdd033034b9d39fc2246d6beb5577824",
+    "edges.geojson": "4e3cb0c8624047388c3a7c6a091182c4c2bd83ac",
+    "features.geojson": "45d0a6901638724a9b4605760594cc385a672f51",
+    "frame.json": "ff18856e3e6450e224a69d610df39a1af987fb78",
+    "trim.json": "57a065f341263abbd3fef9de10ab7ccf2cdd93a3",
+    "walkable.geojson": "2a7fb0ed573cf5e0967ca6a53f2a71750cfd979e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "canal-is-water",
-   "meant": true,
    "applies_to": {
     "box": [
      680,
@@ -52,6 +69,8 @@
      1408
     ]
    },
+   "id": "canal-is-water",
+   "meant": true,
    "text": "The canal round the walkways is drawn as water because the game map fills it green. The data has only a dry bed at -5 yalm and no water surface. The water runs on under the walkways and through the narrow necks at the doors, which the game map leaves unfilled.",
    "for": [
     "reviewer"
@@ -61,8 +80,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "north-south-water",
-   "meant": true,
    "applies_to": {
     "box": [
      960,
@@ -71,6 +88,8 @@
      1408
     ]
    },
+   "id": "north-south-water",
+   "meant": true,
    "text": "Known difference from the game map: it stops short of the north basin and paints the south basin (960,1352 to 1024,1408) plain. The data has the same canal bed there as in the three east basins, so both have water, as the cartographer's handoff north-south-canals asks.",
    "for": [
     "reviewer"
@@ -80,8 +99,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gate-bars",
-   "meant": true,
    "applies_to": {
     "box": [
      940,
@@ -90,6 +107,8 @@
      1420
     ]
    },
+   "id": "gate-bars",
+   "meant": true,
    "text": "Each of the five gates to other maps has a bar on both sides of the way, as F001 asks. The way between them is open on purpose: people walk through. The north gate has bars though this map's game map draws none there; map 6 shows that gate. decor-check lists the ten bars because each shares its long edge with the end wall of the canal; that is meant, and the wall stays visible as one line.",
    "for": [
     "reviewer"
@@ -108,6 +127,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "west-end-no-stairs",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     536,
+     752,
+     584,
+     784
+    ]
+   },
+   "text": "Known difference from the game map, by the remark west-stairs-out: the west corridor ends at the wall at x 576. The small box the game map draws from x 576 to x 544, and the steps the texture shows there, are left out on purpose, with no name and no arrow.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -142,6 +180,24 @@
    },
    "outputs": {
     "decor.svg": "a5c35be5b3899896706c5c9853e5bca12e4b5fc6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "4d8cce61cf92c1cbe874e30402795ef3a1d3bb32",
+    "drawing.svg": "31c44df7cdd033034b9d39fc2246d6beb5577824",
+    "edges.geojson": "4e3cb0c8624047388c3a7c6a091182c4c2bd83ac",
+    "features.geojson": "45d0a6901638724a9b4605760594cc385a672f51",
+    "frame.json": "ff18856e3e6450e224a69d610df39a1af987fb78",
+    "trim.json": "57a065f341263abbd3fef9de10ab7ccf2cdd93a3",
+    "walkable.geojson": "2a7fb0ed573cf5e0967ca6a53f2a71750cfd979e"
+   },
+   "outputs": {
+    "decor.svg": "f0a7ac8034ed57d8df43df9de29b4b5d6c8dbdce",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
