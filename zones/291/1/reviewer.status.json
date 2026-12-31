@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -243,7 +243,38 @@
     "decorator:gate-on-the-way",
     "decorator:gates-over-the-steps"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "197a6c0f770cac531f9f5d1827698b3406414c77",
+      "drawing.svg": "c2e6baac2949e40d98548db4bfd55ca16ca136f3",
+      "labels.json": "d0f68512b7418117dc09ce55a4536f337931cfbc",
+      "map.svg": "be4fe41b38a36106fa9ce7a4198f2e1b01b30855"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "E-10/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The rivers' water stops at a straight edge instead of fading out"
+      }
+     ],
+     "remarks": {
+      "cartographer:bamboo-walls": "b0459a01209e",
+      "cartographer:closed-banks": "2b07059a59d9",
+      "cartographer:shrine-rock-spike": "3c3b5abd2767",
+      "decorator:bamboo-between-paths": "138c22869bd7",
+      "decorator:gate-on-the-way": "f5083eaa7fd9",
+      "decorator:gates-over-the-steps": "af033b63011e",
+      "decorator:sanctorium-exit": "13b4083fdc02"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -254,7 +285,53 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:bamboo-walls",
+     "cartographer:closed-banks",
+     "cartographer:shrine-rock-spike",
+     "decorator:sanctorium-exit",
+     "decorator:bamboo-between-paths",
+     "decorator:gate-on-the-way",
+     "decorator:gates-over-the-steps"
+    ],
+    "remarks": {
+     "cartographer:bamboo-walls": "b0459a01209e",
+     "cartographer:closed-banks": "2b07059a59d9",
+     "cartographer:shrine-rock-spike": "3c3b5abd2767",
+     "decorator:sanctorium-exit": "13b4083fdc02",
+     "decorator:bamboo-between-paths": "138c22869bd7",
+     "decorator:gate-on-the-way": "f5083eaa7fd9",
+     "decorator:gates-over-the-steps": "af033b63011e"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+      "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+      "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "a8e5b0a2a2f71e89480f8e51958d67e4dfb612de",
+      "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+      "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+      "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+      "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+      "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+     },
+     "decorator": {
+      "decorator.feedback.json": "5f5c10605f382d89f04f9356a051e8c712391e5e",
+      "drawing.svg": "c2e6baac2949e40d98548db4bfd55ca16ca136f3",
+      "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+      "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+      "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+      "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+      "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -302,6 +379,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #927; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
