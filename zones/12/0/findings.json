@@ -212,6 +212,39 @@
     "cartographer:tunnel-end-f11": "followed"
    },
    "summary": "The map follows the data and the game map closely, and the sides of the ways past all exits are solid now, as the ticket asks. The dead end in F-11 is closed at its end, but the barricade that stops people farther up the same tunnel has no line. Two small faults are left in the decks of G-8 and G-9."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T09:47Z",
+   "reviewed": {
+    "decor.svg": "106f9aab7f77d35b484917876390723d47095dfc",
+    "drawing.svg": "51745a525489c35a393aa7912864e4c01491ca72",
+    "labels.json": "96188dc458cd080bd7de4b8a0aaf3a19f031adbf",
+    "map.svg": "b8c9ef82555fee58ed12c0e0cc3067dcaad92418"
+   },
+   "coverage": {
+    "F-7": "unchanged: hall and bend right",
+    "F-8": "unchanged: closed side way and pale outlines right",
+    "G-7": "unchanged: tunnel loop right",
+    "G-8": "arrow one-way-deck-ledge now small, head on free floor in the way north, crosses ledge-3",
+    "H-7": "unchanged: pale outlines only",
+    "H-8": "unchanged: deck end and tunnel right",
+    "F-9": "unchanged: exit z0c4 with solid sides to its sign",
+    "G-9": "wall-146 runs on to x 953 along the gap between the decks, the way past it is open",
+    "F-10": "unchanged: round hall and ramp right",
+    "G-10": "unchanged: tunnel fork right",
+    "H-9": "unchanged: deck end and way south right",
+    "H-10": "unchanged: fork and bend right",
+    "E-10": "unchanged: exit z0c8 with solid sides, pale outline right",
+    "E-11": "unchanged: tunnel and bend right",
+    "F-11": "wall-144 shuts the tunnel at the barricade; the part behind is paler and stays closed at x 800",
+    "G-11": "wall-144 meets wall-8 in one point, wall-145 behind it is paler",
+    "H-11": "unchanged: walkway round the pillar and pit right",
+    "G-12": "unchanged: edge of a pale outline",
+    "H-12": "unchanged: foot of a pale outline"
+   },
+   "summary": "All three findings are fixed: the barricade in F-11 has its line, the wall between the decks in G-9 runs its full length, and the arrow in G-8 lies on free floor. Nothing new came up. The sides past every exit are still solid, as the ticket asks."
   }
  ],
  "findings": [
@@ -534,7 +567,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "No line at the barricade that shuts the tunnel south of the south hall",
@@ -560,6 +593,13 @@
       "wall-145",
       "floor-14"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-144 crosses the tunnel from (825,1401) to (838,1405), where the walkable floor ends, and joins both sides. wall-145 behind it is paler and still closed at x 800, as tunnel-end-f11 asks."
     }
    ]
   },
@@ -578,7 +618,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The wall between two decks stops 9 px short",
@@ -600,6 +640,13 @@
      "changed": [
       "wall-146"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-146 runs on from (944,1132) to (953,1132) along the gap; the way past it, x 953 to 966, is open."
     }
    ]
   },
@@ -618,7 +665,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The head of a one-way arrow lies on a wall corner",
@@ -640,6 +687,13 @@
      "changed": [
       "one-way-deck-ledge"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The head lies on free floor at about (896,1035), clear of the wall corner, and the arrow crosses ledge-3. Its tail starts just south of the ledge, on the deck."
     }
    ]
   }
