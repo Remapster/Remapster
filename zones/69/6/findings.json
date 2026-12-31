@@ -99,6 +99,34 @@
     "decorator:drop-behind-passage-j9": "followed"
    },
    "summary": "The ways, the seven passages and the three red arrows are right, and the new arrow at the end of the passage in J-9 is as the remark asks. The big cave is drawn emptier than it is: seven solid rocks that people walk round are left out (W-08), and the rock spur at its west end is cut short."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T06:30Z",
+   "reviewed": {
+    "decor.svg": "ac61cbf51b785c11c44ddffac1291f30f4bd30df",
+    "drawing.svg": "2425c1f00c5ab0a7668afd48256a0613a69dc359",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e1cdbcc2740e16bf4a87640d92800e74ffb37af5"
+   },
+   "coverage": {
+    "H-7": "As before: the tunnel and its bend are open, the walls join.",
+    "I-7": "As before: the passage to 69/9 is open, the cave's north end is closed by one wall.",
+    "H-8": "The wall now runs round the rock spur to x 1032; the way south of it is narrow but open.",
+    "I-8": "All seven rocks have closed outlines with paper inside and floor all round; the smaller red arrow crosses the ledge between wall-7 and wall-9 and touches neither.",
+    "F-7": "As before: the small cave and its ice pillar are clean, both ways are open; _1xf is only flagged for the tunnel's own sides.",
+    "G-7": "The climb with its seven stair lines is as before and the walls join.",
+    "F-8": "As before: the bend is clean, the passage to 69/5 is open and fades out.",
+    "G-8": "The junction, _1xh and the branch to _1xg are open; the walls flagged at both doors are the tunnel's sides.",
+    "J-7": "As before: the passage to 69/10 is open, ledge-1 meets both walls and its red arrow points down to the west.",
+    "J-8": "As before: the east bay and the tunnel north are open; wall-4 and wall-6 in I-8 leave the way into the bay free.",
+    "G-9": "As before: the south-west cave is closed all round and its two ways are open.",
+    "H-9": "As before: the small south cave with its three ways open; the lines flagged at _1xj are the tunnel's sides.",
+    "I-9": "As before: the south end of the big cave and the tunnels west and east are open; the lines join.",
+    "J-9": "As before: the passage to 69/4 is open and its small red arrow points out along the way; the lines flagged at _1xl are the tunnel's sides."
+   },
+   "summary": "The big cave now shows its seven solid rocks and the whole rock spur, and the red arrow there runs clear between two of them. All ways and passages are open, the arrow at the end of the passage in J-9 is still there, and no new fault was found."
   }
  ],
  "findings": [
@@ -172,7 +200,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Seven solid rocks in the big cave are drawn as open floor",
@@ -201,6 +229,13 @@
       "wall-8",
       "wall-9"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-3 to wall-9 each close round the steep part of one rock in the height map, with bare paper inside and no mark. The floor between them and to the cave wall is open."
     }
    ]
   },
@@ -219,7 +254,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The rock spur at the west end of the big cave is cut 15 px short",
@@ -242,6 +277,13 @@
       "wall-t40790",
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t40790 runs round the spur to x 1032, as in the height map; the way south of it stays open."
     }
    ]
   },
@@ -260,7 +302,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The head of the red arrow in the big cave lies on a rock",
@@ -282,6 +324,13 @@
      "changed": [
       "drop-big-cave"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop-big-cave has size 0.6, crosses the ledge at y 1023 and ends at x 1133 with floor to wall-7, wall-9 and the ice pillar. It is no duplicate of F001: that one was about how the ice pillars are drawn, this one about the arrow's head on a rock."
     }
    ]
   }
