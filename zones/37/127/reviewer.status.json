@@ -1,0 +1,71 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "e1c9d294b8ebcc6d290debefa31965eeb140f796",
+      "drawing.svg": "bd30975876b071859244c4d41327514ee91771f5",
+      "labels.json": "8e7d1c4854728e7258a43300d695f1d938a76633",
+      "map.svg": "5b01d3da137a26087a5dcff81632ede7cc752dfb"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-6/a2",
+       "severity": "medium",
+       "category": "design",
+       "title": "dais-west and dais-east outline a dais of 0.6 yalm"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-11/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The arrow to Al'Taieu starts away from the road's end"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-5/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The south ends of the two rails are cut off square"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  }
+ ]
+}

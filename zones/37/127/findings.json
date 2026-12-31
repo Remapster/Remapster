@@ -1,0 +1,142 @@
+{
+ "format": "remapster-findings/2",
+ "map": "37/127",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:48Z",
+   "reviewed": {
+    "decor.svg": "e1c9d294b8ebcc6d290debefa31965eeb140f796",
+    "drawing.svg": "bd30975876b071859244c4d41327514ee91771f5",
+    "labels.json": "8e7d1c4854728e7258a43300d695f1d938a76633",
+    "map.svg": "5b01d3da137a26087a5dcff81632ede7cc752dfb"
+   },
+   "coverage": {
+    "H-3": "the two north ledges, the buttress between them and the pit's edge follow the heights and texture",
+    "G-4": "the west ledge and the corner of the south-west ledge are closed and in place",
+    "H-4": "pit, ring, three arms and the way up between the rails agree with the data; the dashes are the pit's edge under the way up",
+    "G-5": "north-west corner of the hall and wall-pillar-9 are right",
+    "H-5": "the corridor is open to the hall through the arch; the two rails stand at their true place, but their south ends are cut off square (W-10)",
+    "I-4": "the east ledge mirrors the west one and is closed",
+    "I-5": "north-east corner of the hall and wall-pillar-10 are right",
+    "H-6": "the arch is open; dais-west and dais-east outline a 0.6 yalm dais that has no line by W-05, the steps are in place",
+    "I-6": "wall-pillar-2, pillar-2 and the east wall are right",
+    "G-6": "west wall straight, wall-pillar-1 and pillar-1 at their place",
+    "G-7": "wall, wall-pillar-3 and the free pillars are right; the shallow bay at y 860 is under the size of W-07",
+    "H-7": "open hall floor, pillars at both edges; the white inlay is rightly left out",
+    "F-7": "only the outer edge of the west arm's corner touches the cell, clean",
+    "F-8": "nothing but the arm's end wall at the edge; the recess behind the shut door is rightly left out",
+    "G-8": "the west arm is closed at its shut door by E-01, wall-pillar-11 and wall-pillar-13 are right",
+    "I-7": "mirror of G-7: wall, wall-pillar-4 and the free pillars are right",
+    "J-7": "only the outer edge of the east arm's corner touches the cell, clean",
+    "I-8": "the east arm is closed at its shut door by E-01, its two half pillars are right",
+    "J-8": "nothing drawn; the recess behind the shut door is rightly left out",
+    "H-8": "open crossing of hall and arms, pillars at both edges, floor even",
+    "G-9": "west wall straight, pillars right; the shallow bay in c3 is under the size of W-07",
+    "H-9": "open hall floor with pillars at both edges, inlay rightly left out",
+    "I-9": "mirror of G-9, wall and pillars right",
+    "H-10": "the south arch is open in its true width between wall-11 and wall-12, the corridor joins without a seam",
+    "I-10": "south-east corner closed, wall-pillar-8 right",
+    "G-10": "south-west corner closed, wall-pillar-7 right",
+    "H-11": "the corridor ends at the zone line z110, runs on and fades with solid sides; the arrow starts about 43 px below the end of the fade (E-05), the name is clear"
+   },
+   "summary": "The map is clear and agrees with the data: one way from Al'Taieu through the hall to the ring in the north chamber, with walls, pillars and pit in their true places. One outline goes against the style guide, that of the low dais before the north arch. The two other findings are blemishes."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-6/a2",
+   "box": [
+    967,
+    684,
+    1081,
+    782
+   ],
+   "ids": [
+    "dais-west",
+    "dais-east"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "dais-west and dais-east outline a dais of 0.6 yalm",
+   "text": "The two brown lines run round the low dais before the north arch. The height map has it at 0.0 against -0.6 yalm for the hall floor, at x 979 to 1069 and down to y 780. W-05 gives lower steps no line, and a platform up to about 1.5 yalms high only where the game map draws one; this map has no game map. On the finished map the lines read as a barrier round the arch with one way in over the steps. Right is plain floor there: take out these two lines. The four stair lines dais-step-1 to dais-step-4 may stay, they show the rise (F-08). Also in: H-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-11/b4",
+   "box": [
+    1014,
+    1408,
+    1034,
+    1536
+   ],
+   "ids": [
+    "exit.zone_line:z110"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The arrow to Al'Taieu starts away from the road's end",
+   "text": "The corridor has faded out at about y 1408, its floor in context ends at y 1424, and the arrow starts only at about y 1451, so bare paper of some 43 px lies between them. E-05 has the arrow start where the drawn road ends. Move its start up to about y 1424 (a gap of about 66 in place of 92) and the name up by as much; it still lies between the grid lines at y 1472 and 1600. Also in: H-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "H-5/b1",
+   "box": [
+    1002,
+    580,
+    1046,
+    612
+   ],
+   "ids": [
+    "wall-4",
+    "wall-8"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south ends of the two rails are cut off square",
+   "text": "wall-4 and wall-8 end free on the corridor floor at y 608, at full width and square. W-10 lets a short built wall that ends in the open taper to half its width, here over about 14 px. They are no sides of a door: floor lies on both sides of each. Perhaps compose takes the 36 px between them for an opening. The drawing itself is right, two plain lines.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
