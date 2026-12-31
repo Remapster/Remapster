@@ -1,0 +1,113 @@
+finish: NOT OK, 3 of 4 checks to look at
+  lint: NOT OK, 8 loose ends
+  reach: OK: nothing but 5 places a handoff says are meant
+  doors: NOT OK, 2 doors to look at: _7f3 wall through at F-7/b2; _7f4 no line at K-10/a3
+  drops: NOT OK, 184 beside walked floor with no drawn line, the tallest 9.5 yalm (21 more with a line just off, 0 elsewhere)
+
+== lint ==
+loose end: wall-67: a free end at 1294,927, no other wall within 6 px and no exit, door or walkway join near it  at 1294,927
+loose end: wall-66: a free end at 1375,932, no other wall within 6 px and no exit, door or walkway join near it  at 1375,932
+loose end: wall-67: a free end at 1309,933, no other wall within 6 px and no exit, door or walkway join near it  at 1309,933
+loose end: wall-66: a free end at 1348,935, no other wall within 6 px and no exit, door or walkway join near it  at 1348,935
+loose end: wall-68: a free end at 1357,941, no other wall within 6 px and no exit, door or walkway join near it  at 1357,941
+loose end: wall-68: a free end at 1373,945, no other wall within 6 px and no exit, door or walkway join near it  at 1373,945
+loose end: wall-t47df2: a free end at 798,1031, no other wall within 6 px and no exit, door or walkway join near it  at 798,1031
+loose end: wall-t93fc7: a free end at 797,1041, no other wall within 6 px and no exit, door or walkway join near it  at 797,1041
+out/drawing.svg: 8 loose ends
+
+== reach ==
+reach: OK: nothing but 5 places a handoff says are meant
+  meant: exit z7f2 not reachable (meant: drop-only-southwest)
+  meant: island 17312.1 yalm² at I-7/c1 (bounded by lines changed this round: wall-74, wall-76) (meant: drop-only-north)
+  meant: island 8831.6 yalm² at J-7/d2 (meant: field-behind-ice)
+  meant: island 3866.0 yalm² at F-8/d3 (bounded by lines changed this round: wall-73) (meant: drop-only-west)
+  meant: island 666.0 yalm² at I-6/d4 (meant: snow-bank)
+out/drawing.svg: reach from the exits (openings under 0.8 px count as shut)
+  exit z7f2: NOT reachable: its floor (9983 px²) is walled off from the other exits  at 765.6,1452.4 F-11/b4
+  island 17312.1 yalm² at I-7/c1, box 972 688.5 1194 963, cells H-5 I-5 H-6 I-6 H-7 I-7 H-8 I-8; walls round it: wall-19, wall-20, wall-34, wall-4, wall-40, wall-43, wall-70, wall-74, wall-76, wall-t10431, wall-t138c4, wall-t2829f and 31 more; bounded by lines changed this round: wall-74, wall-76
+  island 8831.6 yalm² at J-7/d2, box 1237 815.5 1370.5 915, cells J-6 K-6 J-7 K-7; walls round it: wall-65, wall-66, wall-71, wall-t27e9e, wall-t35fe5, wall-t6fb95, wall-t9dfab, wall-tc4163, wall-tc954e.2, wall-tc954e.3, wall-te7b6f.1, wall-te7b6f.2
+  island 3866.0 yalm² at F-8/d3, box 796 994 871 1129, cells F-8 G-8 F-9 G-9; walls round it: wall-10, wall-23, wall-28, wall-62, wall-73, wall-t0174e, wall-t47df2, wall-t8d7ed, wall-t93fc7, wall-tb9518, wall-tba039, wall-tdaeaf and 2 more; bounded by lines changed this round: wall-73
+  island 666.0 yalm² at I-6/d4, box 1195 803.5 1238 825, cells I-6 J-6; walls round it: wall-71, wall-tc954e.2, wall-te7b6f.1, wall-te7b6f.2
+  exit z7f0 to zone 273: reachable  at 1424.4,1470.4 K-11/c4
+  ink: judged by ../preview/map.svg
+  not a split: wall-57, the edge of an upper floor drawn over lower floor
+  not a split: wall-56, the edge of an upper floor drawn over lower floor
+  2 exits, 1 not reachable; 4 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 2 lines of another level split nothing
+
+== doors ==
+doors: NOT OK, 2 doors to look at: _7f3 wall through at F-7/b2; _7f4 no line at K-10/a3
+door _7f3 at 742.4,866.4 F-7/b2: wall through by wall-tf88bf, opening 14.4 of 12.8 px; wall-tf88bf (walls, across), wall-t57255 (walls, across)
+door _7f4 at 1369.2,1301.6 K-10/a3: no line, opening 8.4 of 6.8 px; -
+door _7f2 at 998.4,1077.6 H-8/b4: open, opening 12.8 of 12.8 px; wall-15 (walls, across), wall-tcecf2 (walls, along)
+door _7f1 at 1222.4,1173.6 J-9/a3: open, opening 14.4 of 12.8 px; wall-ta3ef0 (walls, across), wall-tee156 (walls, across)
+door _7f0 at 1113.6,1301.6 I-10/a3: open, opening 14.4 of 12.8 px; wall-t7ef26 (walls, across), wall-tdaa80 (walls, across)
+door _7f5 at 844.8,1412.6 G-11/a3: open, opening 8.0 of 6.4 px; wall-t9ffa6 (walls, across), wall-tbcfc8 (walls, across)
+out/drawing.svg: 6 doors: 1 no line, 4 open, 1 wall through
+
+== drops ==
+layers L0, L1, box 0 0 2048 2048: 205 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 205, 21 of them with a line just off, the tallest other 9.5 yalm
+beside walked floor, tallest first:
+    9.5 yalm down (-11.5 to -20.9), 4.8 long  (1313, 926) -> (1316, 928)  L0
+    7.2 yalm down (-14.1 to -21.2), 2.5 long  (1355, 926) -> (1356, 927)  L0
+    6.5 yalm down (-14.7 to -21.2), 3.6 long  (1284, 926) -> (1285, 929)  L0
+    6.2 yalm down (-15.0 to -21.2), 3.0 long  (1309, 936) -> (1307, 937)  L0
+    5.5 yalm down (-15.0 to -20.6), 3.5 long  (1356, 932) -> (1356, 935)  L0
+    5.5 yalm down (-15.7 to -21.2), 2.8 long  (1318, 929) -> (1319, 931)  L0
+    5.5 yalm down (-15.7 to -21.2), 1.6 long  (1286, 929) -> (1286, 930)  L0
+    3.9 yalm down (-17.3 to -21.2), 4.1 long  (1325, 933) -> (1322, 934)  L0
+    3.9 yalm down (-11.5 to -15.4), 1.0 long  (1365, 927) -> (1365, 927)  L0
+    3.8 yalm down (-17.0 to -20.8), 1.3 long  (1342, 918) -> (1343, 918)  L0
+    3.6 yalm down (-17.7 to -21.2), 11.6 long  (1336, 945) -> (1331, 952)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (1154, 1107) -> (1155, 1108)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (1058, 1139) -> (1059, 1140)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (1208, 1209) -> (1207, 1210)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (802, 1235) -> (803, 1236)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (984, 1241) -> (983, 1242)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (829, 1252) -> (830, 1253)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (1058, 1267) -> (1059, 1268)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (777, 1278) -> (776, 1279)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (1257, 1278) -> (1256, 1279)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (1085, 1284) -> (1086, 1285)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (760, 1305) -> (759, 1306)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (888, 1305) -> (887, 1306)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (1186, 1363) -> (1187, 1364)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (856, 1401) -> (855, 1402)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (989, 1412) -> (990, 1413)  L0
+    3.6 yalm down (-36.6 to -40.2), 1.4 long  (893, 1444) -> (894, 1445)  L0
+    3.4 yalm down (-16.7 to -19.9), 1.4 long  (1144, 857) -> (1143, 858)  L0
+    3.4 yalm down (-16.7 to -19.9), 1.4 long  (1161, 862) -> (1160, 863)  L0
+    3.4 yalm down (-16.7 to -19.9), 1.4 long  (1058, 883) -> (1059, 884)  L0
+    3.4 yalm down (-16.7 to -19.9), 1.4 long  (1090, 883) -> (1091, 884)  L0
+    3.4 yalm down (-16.7 to -19.9), 1.4 long  (1001, 894) -> (1000, 895)  L0
+    3.4 yalm down (-16.7 to -19.9), 1.4 long  (1149, 900) -> (1150, 901)  L0
+    3.4 yalm down (-16.7 to -19.9), 1.4 long  (925, 932) -> (926, 933)  L0
+    3.4 yalm down (-16.7 to -19.9), 1.4 long  (1218, 947) -> (1219, 948)  L0
+    3.4 yalm down (-16.7 to -19.9), 1.4 long  (1245, 964) -> (1246, 965)  L0
+    3.4 yalm down (-16.7 to -19.9), 1.4 long  (1090, 979) -> (1091, 980)  L0
+    3.4 yalm down (-16.7 to -19.9), 1.4 long  (1193, 990) -> (1192, 991)  L0
+    3.4 yalm down (-16.7 to -19.9), 1.4 long  (957, 996) -> (958, 997)  L0
+    3.4 yalm down (-16.7 to -19.9), 1.4 long  (994, 1011) -> (995, 1012)  L0
+  and 144 more, 3.4 yalm down or less (--top 0: all)
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   26.6 yalm down (-32.8 to -59.4), 2.6 long  (948, 1359) -> (948, 1361)  L0  a drawn line 2.5 yalm off
+   26.4 yalm down (-34.0 to -60.4), 4.9 long  (946, 1363) -> (947, 1360)  L0  a drawn line 2.7 yalm off
+   25.4 yalm down (-35.6 to -61.4), 8.0 long  (946, 1360) -> (942, 1365)  L0  a drawn line 3 yalm off
+   24.5 yalm down (-37.6 to -62.0), 1.9 long  (941, 1367) -> (941, 1365)  L0  a drawn line 2.2 yalm off
+   23.2 yalm down (-37.2 to -60.4), 6.3 long  (888, 1410) -> (892, 1412)  L0  a drawn line 2.6 yalm off
+   20.5 yalm down (-39.2 to -59.7), 3.1 long  (915, 1435) -> (915, 1437)  L0  a drawn line 2.3 yalm off
+   15.7 yalm down (-43.8 to -59.4), 4.4 long  (906, 1412) -> (906, 1415)  L0  a drawn line 2.3 yalm off
+   12.4 yalm down (-8.8 to -21.2), 1.9 long  (1363, 924) -> (1364, 923)  L0  a drawn line 2.9 yalm off
+    9.5 yalm down (-11.8 to -21.2), 2.3 long  (1353, 926) -> (1354, 927)  L0  a drawn line 2.6 yalm off
+    9.5 yalm down (-11.8 to -21.2), 1.3 long  (1366, 923) -> (1365, 922)  L0  a drawn line 2.5 yalm off
+    9.5 yalm down (-11.8 to -21.2), 1.0 long  (1368, 923) -> (1368, 924)  L0  a drawn line 2.4 yalm off
+    8.6 yalm down (-12.6 to -21.2), 1.9 long  (1365, 923) -> (1365, 924)  L0  a drawn line 3 yalm off
+    7.8 yalm down (-13.4 to -21.2), 3.7 long  (1350, 925) -> (1348, 927)  L0  a drawn line 2.8 yalm off
+    7.7 yalm down (-13.6 to -21.2), 3.2 long  (1310, 935) -> (1312, 936)  L0  a drawn line 3.9 yalm off
+    5.9 yalm down (-15.4 to -21.2), 1.4 long  (1295, 923) -> (1296, 924)  L0  a drawn line 2.8 yalm off
+    5.2 yalm down (-16.0 to -21.2), 2.2 long  (1347, 929) -> (1347, 931)  L0  a drawn line 2.9 yalm off
+    3.6 yalm down (-17.2 to -20.6), 3.5 long  (1359, 911) -> (1357, 913)  L0  a drawn line 2.7 yalm off
+    2.6 yalm down (-19.6 to -22.2), 1.6 long  (1339, 913) -> (1340, 913)  L0  a drawn line 2.2 yalm off
+    2.0 yalm down (-19.3 to -21.2), 1.0 long  (1353, 910) -> (1352, 910)  L0  a drawn line 2.5 yalm off
+    1.6 yalm down (-19.9 to -21.6), 2.2 long  (1346, 910) -> (1348, 910)  L0  a drawn line 2.1 yalm off
+    1.3 yalm down (-19.9 to -21.2), 2.1 long  (1352, 920) -> (1352, 921)  L0  a drawn line 2.2 yalm off
+  399.0 yalm in all
