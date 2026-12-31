@@ -1,30 +1,24 @@
 # Giddeus, map 145/1, round r0
 
-A regeneration run: the drawing brought to the style guide of today. There were no remarks and no open findings for me. The outline of the canyons and camps is that of the last run.
+A regeneration run for two new remarks. There were no open findings. All else is as in the last run, but for the edges of two ponds.
 
-## What I changed
+## The remarks
 
-- Tunnels: natural floor and solid walls, in place of the colour of the land and thin sides. The game map shows them openly, so they are no covered ways (E-08). The three passages to 145/15 follow them, all with solid sides that fade out.
-- Three holes added, at (992,928), (864,992) and (1120,1056): people drop through them to 145/15 (W-11). The last run had missed them.
-- The pit in the central camp, at (930,1312), is one closed line with the pit mark (W-12). It was an opening with a thin water edge. The rock beside it keeps its own line.
-- The edge lines of the two pools in the dead ends are gone: they are the decorator's now (S-04).
-- The styles in the file are those of today's tokens.
+- **tunnel-hollow-ledges**: done. Two short ledges along the step in the height map: ledge-5 in the east tunnel, (1096,917) to (1109,928), and ledge-6 in the west tunnel, (967,1003) to (981,992). The ways beside them stay open. ledge-5 starts 1 px inside the place the remark names, as compose left its end blunt so near the wall.
+- **hollows-with-water**: done. The pit mark is off wall-10, so nothing fills it brown. The line is unchanged and has no floor inside. The handoff gives it to the decorator as a pond and takes back the older note about a dry pit.
 
-## Left as it was, on purpose
+## Changed without a remark
 
-- Both exits, the two ledges, the five huts, the block in the south camp, the stone bridge and its channel.
-- The edge of the narrow shelf at the foot of most cliffs, about 3 yalm high: the wall stands for both.
-- Channels in the north camps and small puddles: plain floor, as on the game map.
-- Labels: they are the decorator's.
+- The two ponds in the dead ends, at (682,1496) and (1450,1560), have their edge towards the floor again, as a wall line (wall-22, wall-23). The brief lists both as hollows with water, and W-12 now gives that edge to the cartographer. The last run had left it to the decorator by S-04. The decorator must leave out its own thin edge there.
 
 ## Unsure
 
-- Whether the central pit is dry. The data flags its bottom as water; the game map and the 3D view show none, but the 3D view shows none in the known pool at (1451,1562) either.
-- Whether the pool at (683,1498) should show water. The game map has none there, but its shape, depth and flag are those of the known pool.
-- The holes are 6 px wide, their true size, and small at normal zoom.
+- The channel under the stone bridge and the west channels of the north camps are plain floor, as before and as on the game map. The brief now lists deep water in them, and the floor data has no floor there. Older notes say people wade them; I found no proof. I left them, as a change would cut the camps in two on the map. A question for the editor is in the handoff.
+- The hollow at (810,1624) is also in the brief's table. It lies in the dead end past exit z412, which is left out on purpose.
 
 ## Checks
 
-- lint: nothing found. doors: nothing shut.
+- lint: 4 loose ends, all of them the free ends of the two new ledges, as the remark asks.
 - reach: both exits and all three passages are reached. The only islands are the five huts and the block, closed on purpose.
-- drops: not clean. It lists 622 places beside walked floor without a line, the tallest 5.2 yalm. The last run put them down to the shelf, hut posts and feet, and slopes in the passages. I did not go through them again.
+- doors: nothing shut.
+- drops: 27 beside walked floor without a line, the tallest 1.9 yalm and none over 3 yalm long. I looked at the two groups with most of them, near (1035,1250) and (1215,1395): they are the round feet of huts. I did not look at each of the rest. 10 more have a line just off.
