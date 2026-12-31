@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -393,6 +393,59 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "6911e3272d5c8004df21a9f24f4ead6311f9ad2f",
+      "drawing.svg": "3cb2f59fad22b0b35a049075d411116e4ad68e38",
+      "labels.json": "00d65c55ac2458a100c97e3045c0411d6fc998a0",
+      "map.svg": "28d7b97584b0dc74b4a93b173a5c3596ca0e004a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "J-11/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The bridge's sides taper at the temple entrance"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "G-10/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "Small and narrow woods hold only one tree or one column of trees"
+      },
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "J-9/d3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The number of the lower temple sign stands beside the upper sign"
+      },
+      {
+       "id": "F011",
+       "role": "compose",
+       "cell": "E-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "A tree of the wood stands under the lower Yuhtunga Jungle sign"
+      }
+     ],
+     "remarks": {
+      "cartographer:h8-clearing-sides": "ead7d3916e73",
+      "cartographer:temple-broken-stairs": "4d7f79fe0d79",
+      "cartographer:tunnels-dashed": "644862536ff3",
+      "decorator:jungle-trees": "9f81b35af955",
+      "decorator:second-yuhtunga-arrow": "956e7896ab3c",
+      "decorator:temple-one-way": "5d872ef5dff3"
+     }
     }
    ],
    "ticket": true,
@@ -405,7 +458,51 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:tunnels-dashed",
+     "cartographer:temple-broken-stairs",
+     "cartographer:h8-clearing-sides",
+     "decorator:temple-one-way",
+     "decorator:second-yuhtunga-arrow",
+     "decorator:jungle-trees"
+    ],
+    "remarks": {
+     "cartographer:tunnels-dashed": "644862536ff3",
+     "cartographer:temple-broken-stairs": "4d7f79fe0d79",
+     "cartographer:h8-clearing-sides": "ead7d3916e73",
+     "decorator:temple-one-way": "5d872ef5dff3",
+     "decorator:second-yuhtunga-arrow": "956e7896ab3c",
+     "decorator:jungle-trees": "9f81b35af955"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+      "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+      "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "93a0dabd36baef9bf5eaddac3a6f3fba74d38ca5",
+      "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+      "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+      "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+      "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+      "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+     },
+     "decorator": {
+      "decorator.feedback.json": "9dfe18bbf82e34ce3ebfff1e2aec86374c8ea563",
+      "drawing.svg": "3cb2f59fad22b0b35a049075d411116e4ad68e38",
+      "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+      "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+      "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+      "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+      "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -458,6 +555,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 3 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }
