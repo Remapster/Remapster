@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "56818187c1d3f920f7a5d55bab24d34ddddffa89",
+      "drawing.svg": "80e453e9fdfacf95949fbb8c4531b3b67f63131d",
+      "labels.json": "8cfd5f3ffdbd99b7939a1912ad8241ca49390382",
+      "map.svg": "3ff3ba8e982b3a47ec8da6daa9c523faa67a37ff"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "I-10/a3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The arena lacks its north-east quarter"
+      },
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "G-12/b1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The west tunnel has a gap of 57 px"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "922fbe354325297559d37e0a557dabce2823969a",
+      "frame.json": "0356d1e80637b1e0ff8de7566f2d31b15566f730",
+      "walkable.geojson": "033dca2fd587476068bbb375331d0dc22afa3c78"
+     },
+     "cartographer": {
+      "edges.geojson": "0ba95bef129f67bbbc852a867a70485e6c9f09f2",
+      "features.geojson": "922fbe354325297559d37e0a557dabce2823969a",
+      "frame.json": "0356d1e80637b1e0ff8de7566f2d31b15566f730",
+      "trim.json": "f01e03d3f9a517786d56a972133f8d98353f3b63",
+      "walkable.geojson": "033dca2fd587476068bbb375331d0dc22afa3c78"
+     },
+     "decorator": {
+      "drawing.svg": "80e453e9fdfacf95949fbb8c4531b3b67f63131d",
+      "edges.geojson": "0ba95bef129f67bbbc852a867a70485e6c9f09f2",
+      "features.geojson": "922fbe354325297559d37e0a557dabce2823969a",
+      "frame.json": "0356d1e80637b1e0ff8de7566f2d31b15566f730",
+      "trim.json": "f01e03d3f9a517786d56a972133f8d98353f3b63",
+      "walkable.geojson": "033dca2fd587476068bbb375331d0dc22afa3c78"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
