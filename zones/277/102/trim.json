@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the one floor of the map, a star-shaped hall",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 8,
+     "why": "ceiling, arches and upper walls over the hall; 8 and not 3, so that the west platform and its steps to the door (top -386.7) stay whole"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "format": "remapster-findings/2",
+ "map": "277/102",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:27Z",
+   "reviewed": {
+    "decor.svg": "62c82abcb1a9180c03325c34f1f342a4c41e4f76",
+    "drawing.svg": "50cb79c1cc446b4e2862c0e435203d1651d4a2db",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "af26c2e65cc9f7726d50e4a7fca0ab74a7dfffc0"
+   },
+   "coverage": {
+    "G-5": "the hall's north-west edge just enters; the nub of wall-teeec5 outside it is under 1.5 yalm and rightly left out",
+    "H-5": "north tip of the hall closed on the rim of the data, line and floor meet; the drop beyond is sheer",
+    "I-5": "mirror of G-5, edge follows the rim, clean",
+    "O-5": "tip of the east platform's north wing, pale as unreached (F-03); measured flat floor at -391.95, so it is floor; the line ends at the frame because the ground runs on past it (F-04)",
+    "F-6": "the inner corner by the north-west pillar is square and closed, as in the texture",
+    "E-7": "upper edge of the west arm runs on wall-tb9eb4 and wall-te3d77, joins are clean",
+    "F-7": "edge from arm to pillar corner follows the rim, corners meet, floor plain",
+    "G-6": "north-west edge of the hall on the rim, joins clean",
+    "H-6": "plain floor over the sunken diamond: the walkable floor is level at -394.4 across it, so no ledge is right",
+    "G-7": "plain floor; the rim wall-t79d53 is no drop for people, the walkable floor runs over it; the thin diamond line begins here",
+    "H-7": "both diamond lines sit on wall-t108e2 and wall-t1de5a, thin and brown, lighter than the hall's edge, so they read as a pattern on the floor",
+    "I-6": "north-east edge on the rim, corner at the pillar meets",
+    "J-6": "pillar corner square and closed, nothing drawn beyond",
+    "I-7": "plain floor over the open ring, right since the walkable floor covers it; diamond line on wall-t108e2",
+    "J-7": "edge down to the east arm on the rim, corners meet",
+    "K-7": "upper edge of the east arm on wall-td5f2d and wall-ta5c80, clean",
+    "N-6": "west corner of the north wing on wall-tca150, pale, meets cleanly",
+    "O-6": "north wing is flat floor at -391.95 by the height map, pale line on its outer edge",
+    "N-7": "pale walkway edge on wall-tbfd4d; the slope between it and the wing is bare on purpose",
+    "O-7": "the wing's inner line stands at the top of the slope that falls from -392 to -397, so bare ground below is right; the point at 1970,952 is where wing and walkway join",
+    "D-8": "west tip of the hall closed; the height map steps from -394.5 to -402.8 at x 534, right under the line; west of it only the gap to the west platform",
+    "E-8": "west arm is plain level floor, edge joins the tip",
+    "E-9": "lower edge of the west arm on wall-t78b3c and wall-t7c663, clean",
+    "F-8": "plain floor where arm and hall join; the way through is open, no line across",
+    "G-8": "west points of both diamond lines sit on the rims, thin enough not to read as walls",
+    "F-9": "south-west edge on wall-t7c663, joins the pillar corner",
+    "G-9": "plain floor over the open ring, as the walkable floor has it",
+    "H-8": "middle of the hall: unbroken floor although the picture has an opening, as the walkable floor at -394.4 covers it; no pit or hole is right",
+    "I-8": "east points of the diamond on the rims, closed and thin",
+    "H-9": "south points of the diamond on wall-teaab7 and wall-t108e2, symmetric with the north",
+    "I-9": "plain floor over the ring, diamond line on its rim",
+    "J-8": "hall and east arm join in plain floor, no line across",
+    "K-8": "east arm is level plain floor, its edges narrow to the tip",
+    "J-9": "south-east edge on the rim, corners meet",
+    "K-9": "lower edge of the east arm on wall-t672d8 and wall-t3073f, clean",
+    "L-8": "east tip closed over a drop of 8 yalm and more; the raised bridge over the gap is rightly left out as the data has it 27 yalms up, the editor is asked by handoff",
+    "M-8": "west tip of the east platform, pale; its line stands where the height map steps up at x 1703",
+    "N-8": "pale walkway floor, plain; the height rises less than half a yalm, no line is due",
+    "O-8": "walkway floor open at the frame, as the ground goes on to the door beyond it",
+    "N-9": "lower pale edge of the walkway on wall-t8c89c, bare slope below",
+    "O-9": "mirror of O-7: wing line at the top of the slope, joins the walkway at 1970,1096",
+    "F-10": "south-west pillar corner square and closed",
+    "G-10": "south-west edge on the rim, corners meet",
+    "G-11": "edge follows the rim to the south tip; the small nub of wall-tc0589 is rightly left out",
+    "H-10": "plain floor over the south sunken diamond, level at -394.4 in the walkable floor, so no ledge",
+    "H-11": "south tip closed on wall-t585c5, no exit there in the data",
+    "I-10": "south-east edge on the rim, corners meet",
+    "I-11": "edge follows the rim to the tip, nub left out as in G-11",
+    "J-10": "south-east pillar corner square and closed",
+    "N-10": "west corner of the south wing, pale, meets cleanly",
+    "O-10": "south wing is flat floor at -391.95, pale line on wall-t5af65",
+    "O-11": "south tip of the wing; the line ends at the frame because the ground runs on past it"
+   },
+   "summary": "The hall is right: one closed, unbroken floor on the rim of the data, with a thin diamond in its middle. The east platform is real floor out of reach and is drawn pale. No fault for a role was found; one question for the editors is open, the west platform that the map leaves out."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "C-8/b3",
+   "box": [
+    64,
+    730,
+    455,
+    1320
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The west platform with the red door is not on the map",
+   "text": "For the editors to decide. West of the hall the pictures show a platform with broad steps up to a red door, at x 64 to 455, y 730 to 1320. The height map has its ground at about -392 to -387 yalm, and a gap about 76 px wide with a drop parts it from the hall. The east platform, also out of reach, is drawn pale (F-03); the west one is left out because the data has floor only in patches under its steps (F-04). So the map shows the plain side and not the side with the red door. If it is to show, right would be a pale outline like the east platform's, with the steps as thin stair lines. If F-04 decides, the map is complete as it is. Handoff west-platform-left-out asks the same. Also in: A-6, B-6, A-7, B-7, C-7, A-8, B-8, D-8, A-9, B-9, C-9, A-10, B-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

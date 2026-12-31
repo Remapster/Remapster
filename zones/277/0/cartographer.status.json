@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fecb00d53dd0e9d8ac3f6e0b825d2a137738a998",
+    "features.geojson": "a09917f173f1962a4004079ceab691eaa843d1b9",
+    "frame.json": "9e2ae7ab101e28ef58077d971fd2881326d9c178",
+    "trim.json": "0b9ca425321fa976654f67460c09c7b080849b3a",
+    "walkable.geojson": "bd57191854c2bd192784fbd852ed8617228a003f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lift-closed",
+   "text": "The pointed platform in the west is, by its mesh name, a lift: the likely way to Ra'Kaznar Inner Court (276). It is drawn as a plain platform with a closed outline, as only the shaft lies round it, so nothing is open at the exit's position (446, 1027), which the brief calls set by hand and not exact. For the decorator: it wants the label Elevator and the exit's name; exits.json has no label for it. Its rim, about 1 yalm high, and its pedestals are plain floor without a line. svgq reach counts the map as an island because of this closed outline.",
+   "applies_to": {
+    "box": [
+     449,
+     952,
+     634,
+     1096
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ponds-by-chamber",
+   "text": "Two closed lines without a mark beside the platform and its footbridge, wall-t2dcdf in the north and wall-t3cb32 in the south: the floor data has deep water at -40.75 in them (W-12), though the pictures and the 3D view show a dry, dark hollow. Fill both as ponds, no brown. The edges on the far side follow the rock wall roughly.",
+   "applies_to": {
+    "box": [
+     952,
+     893,
+     1153,
+     1155
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slabs-beside-hall",
+   "text": "Two slabs about 1.8 yalms under the hall's floor. An unseen wall runs along the hall's edge, so nobody gets there: the wall is drawn full and the slabs have pale lines. No arrow.",
+   "applies_to": {
+    "box": [
+     528,
+     903,
+     593,
+     1145
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-behind-chamber-wall",
+   "text": "The chamber's west end is a carved wall with a door shape and red marks. The data has neither a door nor an exit there, so it is a closed line. The strip behind it is floor nobody reaches, in the brief's table, and has pale lines. Question for the editor: do people go through this wall to the zone's other map, the Audience Chamber (277/102)? The brief lists no way to that map. If so, the wall needs an opening here.",
+   "applies_to": {
+    "box": [
+     884,
+     986,
+     922,
+     1062
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "steps-seen",
+   "text": "Low steps, left as plain floor: chevron steps on the east half of the chamber's platform, from about x 960 to 1040, and a chevron flight near x 925 to 960. The ring and the middle way are ramps without steps.",
+   "applies_to": {
+    "box": [
+     925,
+     973,
+     1040,
+     1075
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-straight",
+   "text": "The ring's walls have notches of about 1.1 yalms at each pillar and small cut corners. They are left out on purpose (W-07).",
+   "applies_to": {
+    "box": [
+     761,
+     741,
+     1583,
+     1307
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fecb00d53dd0e9d8ac3f6e0b825d2a137738a998",
+    "features.geojson": "a09917f173f1962a4004079ceab691eaa843d1b9",
+    "frame.json": "9e2ae7ab101e28ef58077d971fd2881326d9c178",
+    "trim.json": "0b9ca425321fa976654f67460c09c7b080849b3a",
+    "walkable.geojson": "bd57191854c2bd192784fbd852ed8617228a003f"
+   },
+   "outputs": {
+    "drawing.svg": "d92a582e4e9937ea4a09d941bc06866db9942e7d"
+   }
+  }
+ ]
+}
