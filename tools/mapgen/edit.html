@@ -832,11 +832,11 @@ function picture(url, blend) {
 // A stage holds the layers of EDITOR.md, from below, for the pictures `pics`. `hold` has them while they are not on the page. It is shown once
 // `ready`: until its pictures have come, the tab shows the stage that it had, so that nobody sees a map without its land.
 function buildStage(t) {
-  const p = t.doc.pics, s = { pics: p, ready: false, hold: h('div'), own: false, below: picture(p.below), under: layer('svg', 'under', `<defs></defs><g></g><g></g><g></g>`), glow: layer('svg', 'glow', '<g></g>'), tints: layer('svg', 'tints', '<g></g>'), over: layer('svg', 'texts', '<g></g><g></g><g></g>'), grid: picture(p.grid, 'multiply'), nodes: new Map(), order: '' };
+  const p = t.doc.pics, s = { pics: p, ready: false, hold: h('div'), own: false, below: picture(p.below), under: layer('svg', 'under', `<defs></defs><g></g><g></g><g></g>`), glow: layer('svg', 'glow', '<g></g>'), tints: layer('svg', 'tints', '<g></g>'), banners: pxLayer('items'), over: layer('svg', 'texts', '<g></g><g></g><g></g>'), grid: picture(p.grid, 'multiply'), nodes: new Map(), order: '' };
   s.glow.style.mixBlendMode = 'screen';
   s.groups = { paper: s.under.children[1], lines: s.under.children[2], tinted: s.under.children[3], glow: s.glow.children[0], own: s.tints.children[0], text: s.over.children[0], signs: s.over.children[1], ones: s.over.children[2] };
   s.marks = layer('svg', 'marks');                         // the names lie over them
-  s.hold.append(s.below, s.marks, s.under, s.glow, s.tints, s.over, s.grid);
+  s.hold.append(s.below, s.marks, s.under, s.glow, s.tints, s.over, s.banners, s.grid);
   if (p.paper) s.hold.append(picture(p.paper.dark, 'multiply'), picture(p.paper.light, 'color-dodge'));
   if (p.edge) s.hold.append(picture(p.edge));
   if (ownShapes(t)) shapeLayers(t, s);
@@ -2229,11 +2229,12 @@ const pathOf = f => f.path ||= new Path2D(f.d);
 let order = { of: null, all: [] };
 const STANDING = new Set(['tree', 'conifer', 'palm', 'canopy', 'tuft', 'rock', 'mountain', 'hill', 'tower', 'hut', 'crystal',
   'tree-bare-1', 'tree-bare-2', 'tree-bare-3', 'tree-jungle', 'tree-adoulin', 'tree-giant', 'bush-1', 'bush-2', 'bush-3', 'high-hill-1', 'high-hill-2', 'high-hill-3', 'crystal-cluster', 'tower-aht-urhgan', 'tower-horutoto', 'burrow-hill', 'burrow-door-south-west', 'burrow-door-south-east', 'burrow-door-north-west', 'burrow-door-north-east', 'watchtower-aht-urhgan', 'watchtower-whitegate', 'crag', 'bamboo-1', 'bamboo-2', 'bamboo-3', 'spire', 'giant-clam', 'tower-beaucedine', 'gate-reisenjima', 'great-root', 'pine-1', 'pine-2'].map(n => '#rm-' + n));       // tokens.json, woods.standing
+const isBanner = i => i.tag === 'use' && i.attrs.href.startsWith('#rm-banner-');       // compose.is_banner
 const stands = i => i.tag === 'use' && (STANDING.has(i.attrs.href) || !!i.attrs['data-live']);       // a ship at its dock: compose.place_live
 const STANDS = 'Trees, towers and the like lie over all other shapes, and what stands lower on the map is in front. Ships lie over them.';
 function topFirst(t) {                                   // the items as compose lays them (woods.stand), the uppermost first
   const of = itemsOf(t.state);
-  if (order.of !== of) order = { of, all: [...LAYERS.flatMap(l => of.filter(i => i.layer === l && !stands(i))), ...of.filter(stands).sort((a, b) => !!a.attrs['data-live'] - !!b.attrs['data-live'] || footOf(formOf(a).use, a)[1] - footOf(formOf(b).use, b)[1])].reverse() };
+  if (order.of !== of) order = { of, all: [...LAYERS.flatMap(l => of.filter(i => i.layer === l && !stands(i) && !isBanner(i))), ...of.filter(stands).sort((a, b) => !!a.attrs['data-live'] - !!b.attrs['data-live'] || footOf(formOf(a).use, a)[1] - footOf(formOf(b).use, b)[1]), ...of.filter(isBanner)].reverse() };
   return order.all;
 }
 const inItem = (i, p, tol) => {
@@ -2403,7 +2404,15 @@ function shapeLayers(t, s) {
   d.loaded = Promise.all([d.bare.decode(), d.lines.decode(), askCrossed(t, d)]).then(() => { d.bare.decoding = d.lines.decoding = 'sync'; d.ready = true; paint(); sharper(d, 'bare', p.bare_large); sharper(d, 'lines', p.lines_large); },
     () => note('The land of this map could not be drawn without its shapes. Close the map and open it again.', { bad: true }));
 }
+function paintBanners(t) {                               // the nation's banner, in both modes: over the names, as compose lays it. Its glow is in the picture `below`
+  const s = t.stage, of = itemsOf(t.state);
+  if (s.bannersOf === of) return;
+  s.bannersOf = of;
+  s.banners.replaceChildren(...of.filter(isBanner).map(elementOf));
+  s.banners.style.visibility = '';
+}
 function paintShapes(t) {
+  paintBanners(t);
   const s = t.stage, wanted = ownShapes(t);
   if (!t.next) s.own = !!t.state.decor && notComposed(t);
   if (wanted && !s.decor) shapeLayers(t, s);
@@ -2414,7 +2423,7 @@ function paintShapes(t) {
   for (const e of [d.water, d.bare, d.fills, d.light, d.lines, d.items]) e.style.visibility = show ? '' : 'hidden';
   const items = itemsOf(t.state);
   if (!show || d.of === items && d.glow === t.state.glow) return;
-  const all = [...topFirst(t)].reverse(), sign = all.map(i => i.id + i.layer).join('\n'), anew = d.sign !== sign;
+  const all = topFirst(t).filter(i => !isBanner(i)).reverse(), sign = all.map(i => i.id + i.layer).join('\n'), anew = d.sign !== sign;
   if (anew) { const ids = new Set(items.map(i => i.id)); for (const [id, n] of d.nodes) if (!ids.has(id)) { for (const e of [n.e, n.fill, n.around, n.filter, n.fade]) e?.remove(); d.nodes.delete(id); } }
   const first = {};
   for (const i of all) {

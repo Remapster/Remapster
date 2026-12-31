@@ -40,7 +40,7 @@ from . import title as T
 from .bundle import Bundle
 from .imgio import atomic_write
 
-VERSION = 3                         # of the pictures: another number makes them all again
+VERSION = 4                         # of the pictures: another number makes them all again
 FOLDER = 'build/edit/pics'
 STAMP = re.compile('[0-9a-f]{12}')
 KEEP = 3                            # stamps of a map: `whole` of the map before a compose is one
@@ -222,11 +222,21 @@ def _bare(root):
 
 def _below(bundle):
     """The map under its labels. The paper round labels on darker ground is in one mask with the paper round the symbols: that mask
-    is made again from the symbols alone, so that a label that moves leaves no pale spot."""
-    root = EG.off(_read(bundle))
+    is made again from the symbols alone, so that a label that moves leaves no pale spot. Of a nation's banner only the glow is in it: the
+    page draws the banner itself, over the labels."""
+    root, tokens = EG.off(_read(bundle)), _tokens(bundle.repo)
+    group = C.by_id(root, C.BANNER_GROUP)
+    banners = [] if group is None else [e for e in group if C.is_banner(e)]
     if C.by_id(root, 'labels.on-tint') is not None:             # each symbol says by itself what glow it has
-        C.halo(_bare(root), _tokens(bundle.repo), (), C.hidden_ids(bundle.map, bundle.repo), addon=False)
-    return etree.tostring(_without(root, LIVE))
+        dark = [(u, d) for u, d in zip(banners, C.banner_ground(root, banners, tokens)) if d.any()]
+        C.halo(_bare(root), tokens, (), C.hidden_ids(bundle.map, bundle.repo), False, {}, *zip(*dark))
+    for e in banners:
+        group.remove(e)
+    layer = C.by_id(root, 'ornaments')
+    _without(root, LIVE)
+    if banners:
+        layer.append(group)
+    return etree.tostring(root)
 
 
 def _without(root, ids):

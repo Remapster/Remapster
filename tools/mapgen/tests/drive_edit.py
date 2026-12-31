@@ -13,6 +13,7 @@ they can run side by side, each in a checkout of its own; without it they run on
 import argparse
 import base64
 import contextlib
+import io
 import json
 import os
 import re
@@ -24,6 +25,8 @@ import sys
 import tempfile
 import time
 import urllib.request
+
+from PIL import Image, ImageChops, ImageStat
 
 from tools.mapgen.editdoc import data_of
 
@@ -266,7 +269,7 @@ class Drive:
              ('two_people', 'filtered', 'together', 'next_map', 'known'),
              ('ten',),
              ('signs', 'signs_saved', 'signs_of_two', 'signs_automatic', 'names', 'doors'),
-             ('markers', 'markers_crowded', 'markers_saved', 'markers_floors', 'markers_of_two', 'markers_alternate'))
+             ('markers', 'markers_crowded', 'markers_saved', 'markers_floors', 'markers_of_two', 'markers_alternate', 'nation'))
 
     def run(self):
         b, js = self.b, self.js
@@ -1114,6 +1117,54 @@ class Drive:
         self.ok('it moved on both', [len(x) for x in new] == [1, 1] and all(new[0][0][k] == new[1][0][k] for k in ('marker', 'x', 'y')))
         self.open('138/1', '138/1')
         self.ok('and shows there', js(f"tab.state.markers['{i}']") == [new[0][0]['x'], new[0][0]['y']])
+
+    def nation(self):
+        """The nation's banner shows under Labels where and as compose drew it, over the names; it moves under Shapes alone."""
+        b, js = self.b, self.js
+        self.open('100/0', '100/0')
+        self.wait('tab.stage.ready && !tab.next', 'its pictures', 30)
+        banner = "itemsOf(tab.state).find(i => i.attrs.href?.startsWith('#rm-banner-'))"
+        shown = "[...document.querySelectorAll('#stage > svg.items > use')].filter(e => getComputedStyle(e).visibility === 'visible' && e.getAttribute('href').startsWith('#rm-banner-')).map(e => +e.getAttribute('x'))"
+        i, x = js(banner + '.id'), js(f'+{banner}.attrs.x')
+        self.ok('the banner shows once, where its file has it', js('tab.mode') == 'labels' and js(shown) == [x])
+        self.ok('over the names', js("!!(tab.stage.over.compareDocumentPosition(tab.stage.banners) & Node.DOCUMENT_POSITION_FOLLOWING)"))
+        js("setPins(false), setMarks(false), tab.sel = [], hover = null, fit()")
+        box = js(f"KINDS.item.geom(tab, '{i}').box")
+        js(f"tab.view = {{z: 1, x: 80 - {box[0]}, y: 80 - {box[1]}}}, paintView(), paint()")
+        time.sleep(1)                                     # the large picture too
+        self.shot('nation')
+        (x0, y0), (x1, y1) = (self.at(json.dumps(p)) for p in (box[:2], box[2:]))
+        page = Image.open(io.BytesIO(base64.b64decode(b.call('Page.captureScreenshot', format='png')['data']))).convert('RGB').crop([round(v) for v in (x0, y0, x1, y1)])
+        whole = js("fetch(tab.doc.pics.whole).then(r => r.blob()).then(b => new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result.split(',')[1]); f.readAsDataURL(b); }))")
+        whole = Image.open(io.BytesIO(base64.b64decode(whole))).convert('RGB')
+        k = whole.width / 2048
+        whole = whole.crop([round(v * k) for v in box]).resize(page.size)
+        far = sum(ImageStat.Stat(ImageChops.difference(page, whole)).mean) / 3
+        self.ok(f'as on the composed map: {far:.2f}', far < 3)
+        middle = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2]
+        b.click(self.at(json.dumps(middle)))
+        self.ok('a click there takes no hold of it', js('tab.sel') == [])
+        name = js('tab.state.labels.find(e => !e.leader && !blank(e)).id')
+        js(f"commit(tab, change(tab.state, '{name}', e => ({{...e, anchor: {{map: {json.dumps(middle)}}}, label: {{...e.label, offset: [0, 0]}}}})), [])")
+        self.quiet()
+        self.shot('nation-under-it-a-name')
+        b.click(self.middle(name))
+        self.ok('but of a name that is under it', js('tab.sel') == [f'label:{name}'])
+        b.key('Escape')
+        b.key('z', CTRL)
+        b.key('m')
+        self.wait('tab.stage.decor?.ready', 'the shapes', 30)
+        self.wait(f"({shown}).join() === '{x}'", 'under Shapes it shows once too')
+        b.click(self.at(json.dumps(middle)))
+        self.ok('and can be chosen', js('tab.sel') == [f'item:{i}'])
+        b.key('ArrowLeft', SHIFT)
+        now = js(f'+{banner}.attrs.x')
+        b.key('m')
+        self.ok('it moves', now < x)
+        self.wait(f"tab.mode === 'labels' && ({shown}).join() === '{now}'", 'where it was moved to it shows under Labels')
+        b.key('z', CTRL)
+        self.wait(f"({shown}).join() === '{x}' && !tab.dirty", 'undo takes it back')
+        js('setPins(true), setMarks(true)')
 
     def field(self, name):
         """Click into a field of the panel."""
