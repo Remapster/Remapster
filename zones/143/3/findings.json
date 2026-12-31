@@ -251,6 +251,37 @@
     "cartographer:gallery-north-unreached": "followed"
    },
    "summary": "All four changes this run is for are on the map: the six shut gates, the three closed tunnel ends, the closed east rockfall and the pale north half of the gallery. Every hall can still be reached. One medium finding: two tunnel mouths on the canal's south bank look open, though a rock face and an unseen wall close them. One low: the shelf in the south-west cave has a gap in its ledge."
+  },
+  {
+   "loop": 5,
+   "round": 1,
+   "at": "2026-12-31T09:15Z",
+   "reviewed": {
+    "decor.svg": "d81b6fb86cbf147fde63a4f0bee16d6d45d054cc",
+    "drawing.svg": "c69548c35b8b820f909ef01567039b785903641d",
+    "labels.json": "1f80e4f638c52f6fc54edc22852d6a94f51a20ba",
+    "map.svg": "e57362eea9d798abf4db7d93ec504dd87598053d"
+   },
+   "coverage": {
+    "F-7": "unchanged: the west tip of the pale tunnel, closed by wall-35",
+    "E-8": "unchanged: the canal fades out, its four lines still end blunt (F005)",
+    "F-8": "unchanged: canal with a bank on each side, clean",
+    "G-7": "unchanged: pale tunnel closed at both far ends, reached tunnels in full lines, clean",
+    "H-7": "unchanged: gates wall-28, wall-29 and wall-30 cross their ways, clean",
+    "G-8": "ledge-41 closes the mouth at x 928 from side to side and joins the bank's rear wall; the bank runs on in front of it (F011)",
+    "H-8": "unchanged: bridge, platform and its gates clear, the bridge mouths stay open, no red arrow on the river",
+    "I-7": "unchanged: gate wall-31 closes its corridor, clean",
+    "J-7": "unchanged: both arms end rounded at the rockfall with bare paper between, clean",
+    "I-8": "ledge-42 closes the mouth at x 1184 from side to side and joins the bank's rear wall, clear of the Elevator name; the bridge mouth stays open (F011)",
+    "J-8": "unchanged: tunnels and bridge join, clean",
+    "G-9": "unchanged: halls and corridors join, the gate at (928, 1152) stays open, clean",
+    "H-9": "unchanged: gate wall-33 closes its corridor, clean",
+    "G-10": "ledge-tba459 runs in one line from wall to wall and the shelf behind it is bare paper (F012)",
+    "H-10": "unchanged: stairs, cave and the way east read clearly",
+    "I-9": "unchanged: red arrow and step clear; the tunnel at x 1184 keeps its way in by the link to J-9",
+    "J-9": "unchanged: caves and tunnels, clean"
+   },
+   "summary": "Both findings of the last review are put right: the two tunnel mouths on the canal's south bank are closed, and the shelf in the south-west cave has a full ledge with bare paper behind it. The four changes this run is for are still there. Only the blunt ends of the canal's lines are left, a low one for compose."
   }
  ],
  "findings": [
@@ -527,6 +558,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Unchanged: the four lines at x 640 and the two south ones at x 1536 still end blunt. It is for compose, so for the editors."
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the four lines at x 640 still end blunt, and nothing changed at x 1536. It is for compose, so for the editors."
     }
    ]
   },
@@ -792,7 +830,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 5,
    "raised": 0,
    "title": "Two tunnel mouths on the south bank look open, but a rock face and an unseen wall close them",
@@ -815,6 +853,13 @@
       "ledge-41",
       "ledge-42"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-41 and ledge-42 cross the two mouths from side to side and end on the bank's rear wall. The floor stays on both sides, the tunnels keep their other ways in, and the bridge mouths stay open."
     }
    ]
   },
@@ -835,7 +880,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 5,
    "raised": 0,
    "title": "The ledge of the mushroom shelf has a gap where nobody can walk up",
@@ -859,6 +904,13 @@
       "wall-19",
       "floor-12"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-tba459 runs from wall to wall along the lower step without a gap, and the shelf behind it is bare paper."
     }
    ]
   }
