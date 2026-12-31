@@ -56,25 +56,43 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a6200b843f27cf12dd8e334fcf3677f95a1d43e6",
+    "drawing.svg": "15f1ebcbc34f9ff34039c8a4fb9429c2d06177fe",
+    "edges.geojson": "bea0a9683ffb1ca33842a4668475557ebbae3ed5",
+    "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+    "frame.json": "3e70911b41fba710bbd089589a8c36600b88a30d",
+    "trim.json": "143aad5878bf387f4a4d8d0a668801d28b524786",
+    "walkable.geojson": "5910878c76f679dc10fe6bb0736f07d4ec92f796"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "dark-sheets-no-water",
    "applies_to": {
     "feature": "water"
    },
-   "text": "No water is drawn, on purpose. In the 3D view the dark sheets in the chambers at (704,800), (800,1088) and (1248,1280) look like shallow, still, see-through pools, but the game map shows plain ground there, and water is drawn where the game map shows it. Keep the floor whole. If an editor wants the pools, the floor has to be cut out first.",
+   "id": "dark-sheets-no-water",
+   "text": "Only the pond at D-5 is drawn as water, on purpose; the dark sheets are not. In the 3D view the dark sheets in the chambers at (704,800), (800,1088) and (1248,1280) look like shallow, still, see-through pools, but the game map shows plain ground there, and water is drawn where the game map shows it. Keep the floor whole. If an editor wants the pools, the floor has to be cut out first.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-26"
+   "at": "2026-12-31"
   },
   {
-   "id": "one-way-in-narrow-tunnel",
    "applies_to": {
     "box": [
      648,
@@ -83,7 +101,21 @@
      1376
     ]
    },
-   "text": "The red arrow over ledge-tfe22d points south, down the drop (the height map gives about -1.9 to -3.8 yalm at x 671). The tunnel is about 14 px wide and bends soon after, so the arrow in its own size covers part of both walls. It is turned to 82 degrees and slid 8 px back along its axis, so its anchor lies 8 px north of the edge; its shaft still crosses the edge and the tip stays inside the tunnel. A smaller arrow (about 0.6) would fit between the walls, but the style guide keeps a stencil in its own size.",
+   "id": "one-way-in-narrow-tunnel",
+   "text": "The red arrow over ledge-tfe22d points south, down the drop of about 1.9 yalm. It has half the stencil's size (56 by 20 px), as the style guide asks in a narrow corridor (E-09, L-06), and lies on the edge, turned to 82 degrees. It is as it stood in the files at the start of this run. The tunnel is about 14 px wide, so the head leaves less than 2 px free on each side.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "feature": "exits"
+   },
+   "id": "exit-anchors-at-road-ends",
+   "text": "The anchors of both exit labels are moved from the zone lines to the ends of the drawn roads, (864,1546) and (1551,542), so that the arrows start there and point as on the game map. Ids and links are unchanged.",
    "for": [
     "reviewer"
    ],
@@ -92,17 +124,40 @@
    "at": "2026-12-26"
   },
   {
-   "id": "exit-anchors-at-road-ends",
+   "id": "machine-in-round-chamber",
    "applies_to": {
-    "feature": "exits"
+    "box": [
+     596,
+     466,
+     620,
+     490
+    ]
    },
-   "text": "The anchors of both exit labels are moved from the zone lines to the ends of the drawn roads, (864,1546) and (1551,542), so that the arrows start there and point as on the game map. Ids and links are unchanged.",
+   "text": "The machine in the round chamber (E-4) is drawn as machine-in-the-chamber asks: the shape of its foot, paper inside, floor free all round, no name. The game map shows neither it nor the chamber. Its arms are about 1 to 2 px thicker than in the texture, so that the paper colour shows between their outlines. The door has no name, arrow or bar, as it opens from both sides.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-26"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-north-west",
+   "applies_to": {
+    "box": [
+     540,
+     602,
+     570,
+     634
+    ]
+   },
+   "text": "The hollow at D-5 is filled with the pond colour, as the cartographer's remark hollows-with-water asks. The fill follows wall-2, which is its edge, so it has no thin edge of its own. The game map and the 3D view show no water there; the floor data and a look in the game do.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -155,6 +210,24 @@
    },
    "outputs": {
     "decor.svg": "58f28b7ff0bbaeadb5930237672594fdf1edd24d",
+    "labels.json": "4f6033091243b0afa911eccb94b76111563bd248"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a6200b843f27cf12dd8e334fcf3677f95a1d43e6",
+    "drawing.svg": "15f1ebcbc34f9ff34039c8a4fb9429c2d06177fe",
+    "edges.geojson": "bea0a9683ffb1ca33842a4668475557ebbae3ed5",
+    "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+    "frame.json": "3e70911b41fba710bbd089589a8c36600b88a30d",
+    "trim.json": "143aad5878bf387f4a4d8d0a668801d28b524786",
+    "walkable.geojson": "5910878c76f679dc10fe6bb0736f07d4ec92f796"
+   },
+   "outputs": {
+    "decor.svg": "6df47443e0e22e1abadf014d588da61873bcf673",
     "labels.json": "4f6033091243b0afa911eccb94b76111563bd248"
    }
   }
