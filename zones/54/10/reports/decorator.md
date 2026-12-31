@@ -19,3 +19,8 @@ All else is as it was: sea, coast, steps on the wrecks.
 - The place of the Runic Portal is set by hand in the data, not exact.
 - The south-east inlet at (1350,1530) stays closed, though the game map lets it fade: the data has reef there.
 - The north-west sea still ends at about y 450, not at the edge of the map (S-05). See `north-water-ends` in the handoff.
+
+# Round r1
+
+- The new rocks of the floorplan, at (684,1023), (670,1277) and the arch foot at (1005,800), are paper on the map, with no water in them. The water beside the first two is trimmed by a px or two to their walls.
+- No new remarks or findings. All else is as in r0.
