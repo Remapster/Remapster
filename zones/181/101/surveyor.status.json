@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e94133d64ec83c41306c27a4a9ebff1b2b39473f",
+    "frame.json": "35b4a58cf48a291c201da7867e6b42b5d0db10bf",
+    "walkable.geojson": "8bdc3b6782322269811dc108ecef14fa8f8c1cfa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "honeycomb-floor",
+   "text": "The dark hexagons in the ring and in the two side platforms are openings in the look of the floor only: the data has walkable floor right across them (18 to 19 yalm). Draw one closed floor. The wall lines traced round the hexagons are not walls. No trim can show floor there; that is why the cover lists it.",
+   "applies_to": {
+    "box": [
+     173,
+     204,
+     393,
+     309
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "middle-crystal",
+   "text": "The dark round middle of the ring is no floor and no water: a pointed crystal rises there from far below. People walk round it. The trim keeps it whole.",
+   "applies_to": {
+    "box": [
+     317,
+     232,
+     363,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-below",
+   "text": "The large dark disc round the arena is crystal rock mostly 15 yalm or more below the floor. Nobody walks there. The wall lines along its outer edge and on it belong to no floor. The rim of the arena is the outer edge of the pale ring and platforms.",
+   "applies_to": {
+    "box": [
+     172,
+     91,
+     501,
+     415
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "spoke-feet",
+   "text": "Five pale arms stick out of the ring (north-west, north-east, east, south-east, south-west). They are the cut feet of pillars that curve up steeply out of the rim: no ways and no exits. The rim runs on closed across them.",
+   "applies_to": {
+    "box": [
+     298,
+     190,
+     415,
+     322
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramp-and-platforms",
+   "text": "The middle walkway starts at the tunnel at 25.5 yalm and slopes down east to 19.1 yalm by x 229, then runs level to the ring at about 18. The platforms on both sides lie at about 18.7 to 18.9. Near the tunnel the walkway stands up to about 4 yalm over them, a drop with a low parapet (x 196 to 229) that ends where the two heights meet. The data also has floor under the walkway (x 179 to 213, y 240 to 272): a closed hollow nobody reaches, left out.",
+   "applies_to": {
+    "box": [
+     173,
+     220,
+     300,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "entrance-tunnel",
+   "text": "The straight strip x 94 to 165, y 249 to 263 is the floor of the entrance tunnel, its roof cut away. The wide pale bell shape round it is the lower half of the building's shell, far below the tunnel (its upper half is cut away): no floor, do not draw it as a room. Double doors stand at x 94, 129 and 164; brief.md lists only the one at 164. The data's walkable floor starts at the door at x 129; the piece west of it (x 94 to 128) has floor nobody reaches. There is no exit in the data, so the way ends with a wall.",
+   "applies_to": {
+    "box": [
+     54,
+     186,
+     180,
+     327
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map to compare with. Removed by the trim: the shell and roof of the entrance tunnel, the upper parts of the five pillars and the rings hung round the arena, and the machine (pod01 to pod05) that floats at about 34 yalm over the middle crystal. None of them carries floor people reach.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     512,
+     512
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e94133d64ec83c41306c27a4a9ebff1b2b39473f",
+    "frame.json": "35b4a58cf48a291c201da7867e6b42b5d0db10bf",
+    "walkable.geojson": "8bdc3b6782322269811dc108ecef14fa8f8c1cfa"
+   },
+   "outputs": {
+    "trim.json": "adf0a0cabca25d6a3b460d7d5bc5403dbf86db92"
+   }
+  }
+ ]
+}
