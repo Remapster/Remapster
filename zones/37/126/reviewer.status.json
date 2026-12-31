@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -110,7 +110,32 @@
    "new_remarks": [
     "cartographer:shut-gates"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2980d44d83833c709ba6c9d85692478cd9226d27",
+      "drawing.svg": "4be034b948878ea9723bac1cbe5d51d9c1d6b32b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "08b4b93c9b7d5085b2debf85ec29ec6e0bbb015b"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-5/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "Ledge ends at one ramp differ: a point and a square end"
+      }
+     ],
+     "remarks": {
+      "cartographer:shut-gates": "d09dfe9a7f22"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -121,7 +146,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:shut-gates"
+    ],
+    "remarks": {
+     "cartographer:shut-gates": "d09dfe9a7f22"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "445069a48185332187ad8340c1dc2e4b5f276240",
+      "frame.json": "f8b459ef571581a089a21ae7239aa7d58a2c055e",
+      "walkable.geojson": "62c3585f47c1e8e0994263af5f1b369800e43a49"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "005c62daa78faec7b47759114cee6536f67be34c",
+      "edges.geojson": "5a93488afaabcc71991fe1551c11148e0fb8477f",
+      "features.geojson": "445069a48185332187ad8340c1dc2e4b5f276240",
+      "frame.json": "f8b459ef571581a089a21ae7239aa7d58a2c055e",
+      "trim.json": "9f40db94c1f0b38a0c514cb1238260c08eac5bc4",
+      "walkable.geojson": "62c3585f47c1e8e0994263af5f1b369800e43a49"
+     },
+     "decorator": {
+      "drawing.svg": "4be034b948878ea9723bac1cbe5d51d9c1d6b32b",
+      "edges.geojson": "5a93488afaabcc71991fe1551c11148e0fb8477f",
+      "features.geojson": "445069a48185332187ad8340c1dc2e4b5f276240",
+      "frame.json": "f8b459ef571581a089a21ae7239aa7d58a2c055e",
+      "trim.json": "9f40db94c1f0b38a0c514cb1238260c08eac5bc4",
+      "walkable.geojson": "62c3585f47c1e8e0994263af5f1b369800e43a49"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -149,6 +207,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1634; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
