@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -124,7 +124,23 @@
    "new_remarks": [
     "decorator:platform-stencil"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "0051e3c45b0377b56fe013eaae55ec55f4f8dd30",
+      "drawing.svg": "c01ebf8b3f19bf431094b63e2463d6f7875157bb",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "04d16e5a5e853825cf0e4e0d1a509c8acda7a662"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:platform-stencil": "b25c9c44c554"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -133,7 +149,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:platform-stencil"
+    ],
+    "remarks": {
+     "decorator:platform-stencil": "b25c9c44c554"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9cd5ef4e1cd5a8eef47b5b36620f28808d84bf3a",
+      "frame.json": "32a980d03fc018d403c84b6d9a9e1b55266aea7c",
+      "walkable.geojson": "9459adecaf32816040218fe7fd8c70e3725887f3"
+     },
+     "cartographer": {
+      "edges.geojson": "4cbd63e2bb07186e715a9120457e3f6937d3e85b",
+      "features.geojson": "9cd5ef4e1cd5a8eef47b5b36620f28808d84bf3a",
+      "frame.json": "32a980d03fc018d403c84b6d9a9e1b55266aea7c",
+      "trim.json": "e0aa24b13d12f24be9c9bb900d17efd6eacffee0",
+      "walkable.geojson": "9459adecaf32816040218fe7fd8c70e3725887f3"
+     },
+     "decorator": {
+      "decorator.feedback.json": "e66a8a85d309531d0e38823cea886f865bd78c20",
+      "drawing.svg": "c01ebf8b3f19bf431094b63e2463d6f7875157bb",
+      "edges.geojson": "4cbd63e2bb07186e715a9120457e3f6937d3e85b",
+      "features.geojson": "9cd5ef4e1cd5a8eef47b5b36620f28808d84bf3a",
+      "frame.json": "32a980d03fc018d403c84b6d9a9e1b55266aea7c",
+      "trim.json": "e0aa24b13d12f24be9c9bb900d17efd6eacffee0",
+      "walkable.geojson": "9459adecaf32816040218fe7fd8c70e3725887f3"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -171,6 +220,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #801; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
