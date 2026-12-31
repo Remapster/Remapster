@@ -1,0 +1,42 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the whole map: one bamboo-ringed clearing on one level of open ground, no rooms",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "bamboo stems and crowns that hang over the clearing and its banks; the ground and low undergrowth stay"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "pl_slb_coo1_m",
+      "pl_slb_st1_m",
+      "pl_fla_4"
+     ],
+     "why": "the ground tiles: without this the cut slices the hillside outside the floor and leaves a false edge there"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_bah_f_h",
+      "_bah_s_h",
+      "_bah2_f",
+      "_bah3_m",
+      "_bah4_m"
+     ],
+     "why": "tree crowns only: their low edges stay as scraps beyond the end of the ground, where the cut has no floor to measure from"
+    }
+   ]
+  }
+ ]
+}
