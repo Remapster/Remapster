@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4c415d50e49d04adf87406b613b864940acd6582",
+    "edges.geojson": "83db5e29d9f7bf1320b9eac0774b589e599c47dc",
+    "features.geojson": "11a308431c01429c8a1c8c19b4cfb95394098396",
+    "frame.json": "8dc585b2fcfc36b72624eaaeeb934a32d14fc76a",
+    "trim.json": "ec6f087d29de627cadf4eb823da3d08118825899",
+    "walkable.geojson": "71c4424bb739f2a7a5a15bde1efc03d57f2d3386"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "shrine-half",
-   "text": "The shrine is drawn as the data has it: the north half, closed by a straight line where the data is cut (y 1306). South of it is the half-round gap in the floor data, left as plain floor. From the south the 3D picture shows a hollow half shell over a round opening, in the whole zone too. Question for an editor: what stands there in the game?",
+   "text": "The shrine is drawn as the data has it: the north half. Its straight side lies on y 1306, on the straight side of the cartographer's wall-tb55d7, so the two share one line; decor-check names this and it is meant. Nothing is drawn in the half-round opening south of it until an editor has answered: what does one see there in the game?",
    "applies_to": {
     "box": [
      1004,
@@ -130,6 +148,23 @@
    },
    "outputs": {
     "decor.svg": "cdaa903a6b4776dba6ce630acbed085730460b2d",
+    "labels.json": "18227b63dd00aff5b5f81aff7aaa07e12e23c8d2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4c415d50e49d04adf87406b613b864940acd6582",
+    "edges.geojson": "83db5e29d9f7bf1320b9eac0774b589e599c47dc",
+    "features.geojson": "11a308431c01429c8a1c8c19b4cfb95394098396",
+    "frame.json": "8dc585b2fcfc36b72624eaaeeb934a32d14fc76a",
+    "trim.json": "ec6f087d29de627cadf4eb823da3d08118825899",
+    "walkable.geojson": "71c4424bb739f2a7a5a15bde1efc03d57f2d3386"
+   },
+   "outputs": {
+    "decor.svg": "5f22b73739d4d8abc8881bb8b76d838458b6edab",
     "labels.json": "18227b63dd00aff5b5f81aff7aaa07e12e23c8d2"
    }
   }
