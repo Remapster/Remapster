@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -49,6 +49,34 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "642fe83c30986d55e650145314aa00f4c6a70e94",
+      "drawing.svg": "e938d061f4f73dd8ef14621c2d01cb22596bf427",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8ecaa9d6e97ac48dd87601256f8c0a98ff210957"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "E-10/b1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The west ramp climbs 15 yalms without a change of tone"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
     }
    ]
   }
@@ -63,6 +91,11 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 1 r0: open for the roles: 2 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }

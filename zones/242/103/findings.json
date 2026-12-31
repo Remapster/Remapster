@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "242/103",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -67,6 +67,48 @@
     "K-12": "ramp's outer wall runs on into the way to 242/102"
    },
    "summary": "The round hall, its six basins, five bridges, the alcove and both stepped ramps stand where the heights and the 3D view have them, and every way reads clearly. Only the two short ways past the cut ramp ends are untidy on their inner side."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T21:11Z",
+   "reviewed": {
+    "decor.svg": "642fe83c30986d55e650145314aa00f4c6a70e94",
+    "drawing.svg": "e938d061f4f73dd8ef14621c2d01cb22596bf427",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8ecaa9d6e97ac48dd87601256f8c0a98ff210957"
+   },
+   "coverage": {
+    "E-7": "unchanged, ramp clean",
+    "F-7": "unchanged, ramp clean",
+    "E-8": "walls and treads clean; the lighter tone of the climb is gone, see finding",
+    "F-8": "half dome filled up to its line",
+    "G-7": "unchanged, clean",
+    "G-8": "unchanged, basin corners join",
+    "D-9": "unchanged wall, clean",
+    "D-10": "unchanged wall, clean",
+    "E-9": "walls clean; the ramp, here about 10 yalms over the hall, has the hall's tone, see finding",
+    "E-10": "half dome filled up to its line; same even tone on the ramp",
+    "F-9": "unchanged, clean",
+    "F-10": "unchanged, clean",
+    "G-9": "unchanged, clean",
+    "G-10": "unchanged, clean",
+    "E-11": "walls and treads clean; the ramp's top part has the hall's tone, see finding",
+    "F-11": "half dome closed and filled like the others, basins whole",
+    "E-12": "outer wall tapers off at the cut, square with the fade",
+    "F-12": "the way ends at full width with an even fade, and the basin's wall is whole",
+    "G-11": "unchanged, clean",
+    "H-11": "unchanged, clean",
+    "G-12": "unchanged, basin wall whole",
+    "H-12": "half dome filled up to its line, walls join",
+    "I-11": "unchanged, clean",
+    "J-11": "ramp lies against its wall down to the cut, no paper between",
+    "I-12": "basin's outer wall whole",
+    "J-12": "dashed stub gone, the way fades square to the ramp before the basin's corner",
+    "K-11": "unchanged, clean",
+    "K-12": "outer wall tapers off at the cut, no dashes left"
+   },
+   "summary": "Both ramp ends are mended: the ways off the map fade evenly at full width and the walls of the basins are whole. The fix set the height tone flat, so the west ramp no longer gets lighter as it climbs and looks just like the east ramp, which goes down."
   }
  ],
  "findings": [
@@ -85,7 +127,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way down to 242/102 has a loose dashed stub instead of its inner side",
@@ -108,6 +150,13 @@
       "floor-3",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The dashed stub and the wedge of paper are gone: floor-3 lies against wall-t2088a and fades square to the ramp before the basin's corner at (1252,1494), whose wall is whole. The outer side has no dashes any more, as the way ends before the arch; that is fine."
     }
    ]
   },
@@ -126,7 +175,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way up to 242/104 fades sideways and wears the basin's wall",
@@ -149,6 +198,44 @@
       "floor-2",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2 keeps its full width from the half dome to the outer wall and fades square to the ramp, and wall-4 is whole. The flat height tone that came with the fix is a new finding of its own."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "E-10/b1",
+   "box": [
+    570,
+    774,
+    1024,
+    1549
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The west ramp climbs 15 yalms without a change of tone",
+   "text": "The tone heights are now -4, 26 and 116, so one step of tone above the hall takes 22.5 yalms and the west ramp never reaches it. The ramp rises from 26 yalms in the north to 36 at (620,1228) and 41 at (730,1500). H-02 asks that a long ramp goes from shade to shade, and H-01 that higher floor is lighter. In review r0, with -64, 26 and 56, it did. Now both ramps have the tone of the hall and the same stair lines, so nothing on the map tells which one leads up to 242/104 and which one down to 242/102. The handoff even-tone gives the reason, the darker bite beside the south-west half dome, but that small spot costs the height of the whole ramp. Right: the ramp gets lighter on the way up again, as with -64, 26 and 56, and the way at its end keeps the ramp's tone over its full width. floor-2 is much shorter now, so look first whether the bite comes back at all with those heights. If it does, the hall's floor that now runs on under the south-west half dome may be what gives the darker tone there. If no drawing gets both right, say so in the reply with the px, so that it can go to compose. Also in: E-8, E-9, E-11, F-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
