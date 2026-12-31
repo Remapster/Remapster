@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -101,7 +101,38 @@
    "new_remarks": [
     "cartographer:more-rock-shoulders"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "201f24a53678bf2e5a5f9509fd8d58f4d7a71aae",
+      "drawing.svg": "49a72189576ef27637afbb4e2b734fb42c723239",
+      "labels.json": "a2a450796ca2667e1117f2ea7824d79616f8796d",
+      "map.svg": "83e43a113f935e550f64a9d7f817afc83e066df7"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "K-8/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The free-standing rock in the low cave has no outline"
+      }
+     ],
+     "remarks": {
+      "cartographer:more-rock-shoulders": "6cd540df0a1c"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -140,6 +171,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #858; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
