@@ -1,4 +1,8 @@
-# Decorator, map 52/1 Bhaflau Thickets, r0
+# Decorator, map 52/1 Bhaflau Thickets, r1
+
+## This round
+- The way to the east watchtower is now open floor with plain walls (F004). Nothing of the decor lies on it, and no bush stands on it in the preview. decor.svg and labels.json are as in r0.
+- compose spreads the bushes anew when the drawing changes, so some stand a little elsewhere than in r0. Every thicket still shows at least one.
 
 ## Remarks
 - alzadaal-name-at-cave-mouth: done. The name stands on the sea in two lines, with a straight leader to a dot in the cave's mouth at (816,768). The arrow is gone.
@@ -12,6 +16,7 @@
 - The water, the pond and the other names are unchanged. The narrower road to Al Zahbi and the new lane at the west cave touch nothing of the decor.
 
 ## Unsure
+- The bush of thicket-11 stands close above the name Cape Mazklah, about 2 px clear of it.
 - The leader to Aht Urhgan Whitegate crosses the room's outline, the field's wall and the coast, one line more than N-11 allows. The remark gives this course. It passes 15 px beside the name Ulhaba Signal Tower.
 - The dot of Ahmibi Watchtower lies in the tower's arch and touches the arch's thin line. The tower has no larger free spot at that height, and the name was to stay.
 - The dot of Alzadaal Undersea Ruins nearly fills the cave, which is only 8 px wide.
