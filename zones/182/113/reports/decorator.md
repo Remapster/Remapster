@@ -1,11 +1,11 @@
-# Decorator's report, 182/113, r0
+# Decorator's report, 182/113, r1
 
-No remarks and no findings this round.
+No remarks. F001 (trees drawn as conifers): fixed, all eight are broadleaf trees now, three of them moved a few px.
 
 - Water: the fountain, in the colour of ponds.
 - Landmark: the fountain's stone rim and the figure in its middle.
 - Stairs: the four broken stairways, with fewer treads than in the game (5 px apart). The two ramps stay plain.
-- Decorations: eight conifers and two shrubs on the bare earth.
+- Decorations: eight broadleaf trees and two shrubs on the bare earth.
 - No labels, exit arrows or drop arrows: see `handoff.json`.
 
 Unsure of:

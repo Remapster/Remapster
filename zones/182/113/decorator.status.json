@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "adfcd93eea6a142ae0f5e0f9192c8407829b975d",
+    "edges.geojson": "229db6e1644f534d444771234de542467bcce011",
+    "features.geojson": "d96fe28c1315d9c54374120b01a28f7749bebbe1",
+    "frame.json": "d93ecc9b2a81785355ae951c92e2b850b19415da",
+    "trim.json": "86a987ffa1b0590e6ef70d1e06ca3b47feab7fbe",
+    "walkable.geojson": "153b721d350b39e633d66e11ef351b5a8deaf71b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -63,7 +81,7 @@
   },
   {
    "id": "trees-moved",
-   "text": "The eight conifers and two shrubs stand on the bare earth where the 3D view has trees and shrubs. Some trees are moved, by up to 16 px, to keep their symbols off the walls and off each other. The shrubs are placed by eye and stand for more.",
+   "text": "The eight broadleaf trees and two shrubs stand on the bare earth where the 3D view has trees and shrubs. Some trees are moved, by up to about 16 px, to keep their symbols off the walls and off each other. The shrubs are placed by eye and stand for more.",
    "for": [
     "reviewer"
    ],
@@ -87,6 +105,23 @@
    },
    "outputs": {
     "decor.svg": "0d1c26f2e80bdd459ed728930264447723bc19ed",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "adfcd93eea6a142ae0f5e0f9192c8407829b975d",
+    "edges.geojson": "229db6e1644f534d444771234de542467bcce011",
+    "features.geojson": "d96fe28c1315d9c54374120b01a28f7749bebbe1",
+    "frame.json": "d93ecc9b2a81785355ae951c92e2b850b19415da",
+    "trim.json": "86a987ffa1b0590e6ef70d1e06ca3b47feab7fbe",
+    "walkable.geojson": "153b721d350b39e633d66e11ef351b5a8deaf71b"
+   },
+   "outputs": {
+    "decor.svg": "9473a0ae8b4ed2cfa3ad67f11f55b1fa824ebbe9",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
