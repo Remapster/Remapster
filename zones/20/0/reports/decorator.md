@@ -1,7 +1,10 @@
-# Decorator, map 20/0 Promyvion - Mea, round r1
+# Decorator, map 20/0 Promyvion - Mea, round r2
+
+## Round r2
+- **F007**: done. The name Hall of Transferrence has a short leader to the teleport platform at (832, 704), so it no longer reads as the name of the west island. The name itself did not move.
 
 ## Round r1
-- **F005**: done. The teleport to the Hall of Transferrence (G-6) has its name, small and pale, on the bare paper west of the arm, with no arrow and no leader.
+- **F005**: done. The teleport to the Hall of Transferrence (G-6) has its name, small and pale, on the bare paper west of the arm, with no arrow. Its leader came in round r2.
 - **F006**: done. The row of pillars east of wall-8 is drawn. It has eight pillars, not six: the 3D view shows two more, at y 937 and 947. Two single pillars at (646, 918) and (665, 950) were missing too and are drawn.
 - Unsure: the foot of the pillar at (665, 950) is half faded in the 3D view, so it is the least certain of the ten.
 

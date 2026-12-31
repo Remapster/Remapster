@@ -58,6 +58,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6dcba7c3c9c316071dba73dde6a79b21a1e98024",
+    "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+    "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+    "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+    "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+    "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+    "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -162,7 +181,7 @@
      742
     ]
    },
-   "text": "The name belongs to the round platform at 832,704, a teleport to zone 14. It has no arrow and no leader: its end is about 30 px from the platform's middle, with only the island's outline between.",
+   "text": "The name belongs to the round platform at 832,704, a teleport to zone 14. A short leader with its dot in the middle of the platform joins them, as the name stands between two islands. It crosses only the outline of the northwest island. No arrow, as it is a teleport.",
    "for": [
     "reviewer"
    ],
@@ -223,6 +242,24 @@
    "outputs": {
     "decor.svg": "dc8a1552e8a2cb5b5b78e5d6f9c1b29df38b56ce",
     "labels.json": "7497ca21704146fbae807b155705719cb562ce6f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6dcba7c3c9c316071dba73dde6a79b21a1e98024",
+    "drawing.svg": "daed6fdbec8a36744657340874ebe5e348f78261",
+    "edges.geojson": "64c9fc8dca20129e81e3ee2c76b0f7bbe88ecf47",
+    "features.geojson": "306ebaa77f0d1f94ac11b6e8ed6a55b46b509cd8",
+    "frame.json": "1cc8958d5c78b27fa0b9bd50cd001562148ed485",
+    "trim.json": "119141c6490e7539cba17edc736f80cef8258c85",
+    "walkable.geojson": "175dbe538d184919b1c6e5b0f3afd02ea9e17912"
+   },
+   "outputs": {
+    "decor.svg": "dc8a1552e8a2cb5b5b78e5d6f9c1b29df38b56ce",
+    "labels.json": "411c332daebb8f230e259dfff93487910907dd08"
    }
   }
  ]
