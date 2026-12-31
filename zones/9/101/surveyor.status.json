@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (halls 0.993; all floor 0.990); marked not floor, in none of these shares: 219.9 m.u.² of reached floor: halls.ops[1] 152.2 (round lift hall, everything over 2 yalm above its floor: pillar ledges, cornice of the dome (-22), and the tops of the ring frames in the lift shaft (-24, -16) with the scraps above them; none has a way onto it); halls.ops[2] 38.4 (chamber floor buried inside the solid dais (mesh warp); people walk on its top at -29.5, which is in the target); halls.ops[3] 2.6 (lamp brackets on the walls, 3 yalm up); halls.ops[4] 28.6 (west chamber: top of the domed device with the crystal, an object and no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fcc0e8b636360b3444f7fe156e85c2265e2d6c9f",
+    "frame.json": "1bb7127a9a936e3c54ff1de430b6db25e17b7783",
+    "walkable.geojson": "eac58023025adc27af67e5692b0f194e0a8738ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "corner-stairs-walls",
+   "text": "The wall lines are missing along both sides of the stair corridor round the southeast corner, where the floor falls from -32 to -40. The walls are there in 3D: x 285 and x 291 from y 273 down, then y 285 and y 291 west to about x 272. No tracing setting tried brought them back; draw them straight on. The traced corner cuts across at (290, 290), while the floor there goes on into the square corner.",
+   "applies_to": {
+    "box": [
+     271,
+     272,
+     292,
+     292
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-line",
+   "text": "The wall line across the corridor at x 240 is the door _09g, not a wall. Leave it open, as wide as the door.",
+   "applies_to": {
+    "box": [
+     238,
+     252,
+     242,
+     260
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rockfall",
+   "text": "Fallen masonry fills the south corridor from about x 253 to x 264. It is kept in the picture. The data finds no way past it, and the corridor behind it, x 240 to 253, is out of reach. That floor is real and shows in the trim. Its west end at x 240 is where the geometry of the whole zone ends: black, with no exit or passage in the data.",
+   "applies_to": {
+    "box": [
+     240,
+     284,
+     265,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "device-half",
+   "text": "The domed device with a crystal in the middle of the west chamber is an object, not floor. The data has only its east half; the half circle west of x 185.6 is empty also with nothing removed and in the geometry of the whole zone. This is no hole made by the trim. Whether the game puts something there is not known.",
+   "applies_to": {
+    "box": [
+     182.5,
+     251,
+     190,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dais",
+   "text": "The dais in the northeast chamber (mesh warp) is solid, its top at -29.5, 2.5 yalm over the chamber, with stairs on its south side. The top is the floor to draw. No floor runs under it, though the data lists some at -32: draw no dashed walls there.",
+   "applies_to": {
+    "box": [
+     284.6,
+     218.9,
+     291.5,
+     230
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-hall-rings",
+   "text": "The trim removes the dome of the round lift hall, its cornice at -22, and the ring frames of the lift shaft with tops at -24 and -16. The brief lists these as upper-level pieces P2, P16 and P17, and P2 as crossing the floor. They are ornament high over the hall with no way onto them, so draw no upper floor and no dashed walls for them. The four shaft pillars are cut at about 3 yalm. The two rings on the hall floor are low steps of about a quarter yalm.",
+   "applies_to": {
+    "box": [
+     241,
+     241,
+     271,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fcc0e8b636360b3444f7fe156e85c2265e2d6c9f",
+    "frame.json": "1bb7127a9a936e3c54ff1de430b6db25e17b7783",
+    "walkable.geojson": "eac58023025adc27af67e5692b0f194e0a8738ea"
+   },
+   "outputs": {
+    "trim.json": "3a9b3b625a48e49b58c4ac916aacb02c6f533d44"
+   }
+  }
+ ]
+}
