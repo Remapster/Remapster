@@ -1,0 +1,13 @@
+import re
+s=open('scratch/draw.py').read()
+# replace faceted runs by true arcs: a segment may hold ('A',r,large,sweep,x,y)
+s=s.replace("P=lambda pts:' '.join(f'{x},{y}' for x,y in pts)","P=lambda pts:' '.join(f'{x},{y}' for x,y in pts)\ndef D(p):\n  o=f'M{p[0][0]} {p[0][1]}'\n  for q in p[1:]: o+=f' L{q[0]} {q[1]}' if len(q)==2 else f' A{q[0]} {q[0]} 0 {q[1]} {q[2]} {q[3]} {q[4]}'\n  return o\nE=lambda q:q[-2:]")
+s=s.replace("br=[(930","arc=[(765,1038),(79,1,1,830,972)]\nbr=[(930",1)
+s=re.sub(r"sw=\[.*\]","sw=[(1059,1242),(1059,1222),(84,0,1,1143,1138),(1148,1138)]",s)
+s=re.sub(r"c1=\[.*","c1=[(1086,1075),(1086,1082),(84,0,1,1002,1166),(958,1166)]",s)
+s=re.sub(r"c2=\[.*","c2=[(930,1166),(886,1166),(84,0,1,802,1082),(802,1075),(765,1038)]",s)
+s=s.replace("assert a[-1]==b[0],(a[-1],b[0])","assert E(a[-1])==b[0],(a[-1],b[0])")
+s=s.replace("rim+=s[:-1]","rim+=s[1:]").replace("rim=[]","rim=[order[0][0]]")
+s=s.replace('''d="M{" L".join(f"{x} {y}" for x,y in rim)} Z''','''d="{D(rim)} Z''')
+s=s.replace('''W=lambda i,p,c='wall_built':f\'<polyline id="{i}" class="rm-s-{c}" data-layer="walls" points="{P(p)}"/>\'''','''W=lambda i,p,c='wall_built':(f'<polyline id="{i}" class="rm-s-{c}" data-layer="walls" points="{P(p)}"/>' if all(len(q)==2 for q in p) else f'<path id="{i}" class="rm-s-{c}" data-layer="walls" d="{D(p)}"/>')''')
+open('scratch/draw.py','w').write(s)
