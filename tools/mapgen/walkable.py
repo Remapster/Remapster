@@ -513,7 +513,7 @@ def unique_id(seen, fid):
 SHALLOW = 8             # the terrain of shallow water; `water_terrain` is deep water
 RIM = 12.0              # yalm: how far the floor people reach may be from the water of a hollow, over its side
 BED_MIN = 2.0           # yalm²: a smaller patch is no bed
-BED_MOST = 1000.0       # yalm²: a larger sheet of water is a lake, a river or the sea ...
+BED_MOST = 3000.0       # yalm²: a larger sheet of water is a lake, a river or the sea ...
 BED_FAR = 6.0           # yalm: ... and sheets this near count as one
 BED_GAP = 2.0           # yalm: patches of water this near are one hollow, such as on both sides of a root over it
 

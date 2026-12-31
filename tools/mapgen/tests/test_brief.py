@@ -268,6 +268,7 @@ class VisibleWaterTests(unittest.TestCase):
         self.assertEqual(got[0]['box'], (100, 300, 400, 450))
         self.assertIn('(400, 1200) to (1600, 1800)', table)
         self.assertIn('(960, 600) to (1040, 1198)', table)
+        self.assertIn('at the bottom of a hollow the data decides', table)
 
 
 class HollowsTests(unittest.TestCase):

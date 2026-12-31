@@ -538,7 +538,9 @@ def water_section(bundle, feats, summary, free):
     return ['', '## Water', '', 'All the water that shows from above, the largest first. Water is cut out of the floor: draw the floor and walls round '
             'it, no floor over it. Compose draws the decorator\'s water under the floor, so floor drawn over water '
             'hides it. The data\'s water flag can be wrong (a building filled on the game map, a dry strip): the last '
-            'column says what the game map shows there. Where it shows no water, the flag is unsure: look at both.',
+            'column says what the game map shows there. Where it shows no water, look at both. But '
+            'at the bottom of a hollow the data decides, not the 3D view or the game map: its water there is water (W-12 in '
+            '`style-guide/walls.html`), but where a sheet of ice or snow lies over it.',
             '', '| yalm² | height | box (px) | on the game map |', '|---|---|---|---|'] + \
         [f'| {round(a, 1)} | {h} | {b} | {gm_} |' for a, h, b, gm_ in rows[:len(rows) - len(small)]] + after
 
