@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "eab15b1bcf94e1a9dae52a45a31fb693d3dc3a2d",
+    "edges.geojson": "c85078cd94be5463f59b69068e51aa5792672e9f",
+    "features.geojson": "a761c5cc86f1cb1a13682931d0d8d459316c324d",
+    "frame.json": "0e3cad0f0b749c65558fb848cbf6ae1ead6d2e37",
+    "trim.json": "4fc315ffc96a0ae0607fb2450f6b7c514f420a02",
+    "walkable.geojson": "22bae0fc9770274d6eb1846d15b002be02528ba7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,8 +79,8 @@
    "at": "2026-12-31"
   },
   {
-   "id": "rock-on-rim",
-   "text": "The mossy rock in the southwest touches the rim. Its outline is left open there and ends on the rim line, which is its east side, so that no two lines run side by side. A few px of the real rock reach over the rim and are left out.",
+   "id": "rock-off-rim",
+   "text": "The mossy rock in the southwest touches the rim in the data, and a few px of it reach over. It is drawn whole, a few px to the southwest, so that light stays between it and the rim and it does not read as a side room. It has the fill of the stencil rock, not paper, so that it reads as a boulder.",
    "applies_to": {
     "box": [
      268,
@@ -94,6 +112,23 @@
    },
    "outputs": {
     "decor.svg": "15770ba9b7dcd304832888bad5f6c833a67a41b3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "eab15b1bcf94e1a9dae52a45a31fb693d3dc3a2d",
+    "edges.geojson": "c85078cd94be5463f59b69068e51aa5792672e9f",
+    "features.geojson": "a761c5cc86f1cb1a13682931d0d8d459316c324d",
+    "frame.json": "0e3cad0f0b749c65558fb848cbf6ae1ead6d2e37",
+    "trim.json": "4fc315ffc96a0ae0607fb2450f6b7c514f420a02",
+    "walkable.geojson": "22bae0fc9770274d6eb1846d15b002be02528ba7"
+   },
+   "outputs": {
+    "decor.svg": "cbcb563d49dcab7cc75afd51b36c5f48f31502f9",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
