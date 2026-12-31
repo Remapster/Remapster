@@ -1,6 +1,8 @@
-# Review r0 of 52/1, Bhaflau Thickets (regeneration ticket)
+# Review r1 of 52/1, Bhaflau Thickets (regeneration ticket)
 
-All 67 cells were looked at. There is one new finding, for the cartographer: the short way east in I-8 is dashed like a tunnel but is an open cutting. The changes the ticket asks for are all on the map: bushes, tower-aht-urhgan and the nation's banner. So are the six changed remarks.
+All 43 cells of this review were looked at. F004 is fixed. There is one new finding, a blemish for compose: a bush nearly touches the name Cape Mazklah. The changes the ticket asks for are all still on the map: bushes, tower-aht-urhgan and the nation's banner.
+
+Only the way in I-8 changed in the drawing. The bushes moved because compose placed them anew.
 
 ## Routes
 
@@ -9,14 +11,14 @@ All 67 cells were looked at. There is one new finding, for the cartographer: the
 - Big field to Aydeewa Subterrane (west): H-8, G-8, G-7. Clear; the new lane to the cave is narrow but open.
 - Big field to Halvung and Ahmibi Watchtower: H-8, G-8, F-8, F-9. Clear.
 - Big field to Aydeewa Subterrane (east): H-9, I-9, I-8, I-7. Clear.
-- East cave to the east watchtower and Aht Urhgan Whitegate: I-7, I-8, J-9. Raised: the way looks like a tunnel in I-8.
+- East cave to the east watchtower and Aht Urhgan Whitegate: I-7, I-8, J-9. Walked again: the way in I-8 now reads as open all along (F004 fixed).
 - East cave to Alzadaal Undersea Ruins: I-7, H-7, G-7, G-6, F-6. Clear; the name now leads to the cave and not to the small field.
 - Alzadaal cave to the dead end in F-7: F-6, F-7. It ends without a reason on the map, as on the game map. An unseen wall runs along its west side.
 - Ulhaba Signal Tower stands off the ways, as on the game map.
 
 ## What I am unsure of
 
-- **The way in I-8.** Earlier reviews let it pass as a covered way, because the game map shows no join there. The rule in E-08 is newer. An editor may still want the hidden way to look hidden.
+- **The way in I-8.** It is now plain and open, as E-08 asks. The game map shows no join there, so an editor may still want the way to look hidden.
 - **The two beaches and the hills.** The data does not prove that players cannot get there. The drawing follows the game map.
 - **The road to Al Zahbi.** The data has walkers on a strip narrower than the remark asks for. The remark counts.
 - **East watchtower.** It stands north of its true place, as the remark asks, so that the room shows.

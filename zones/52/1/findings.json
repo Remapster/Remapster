@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "52/1",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -232,6 +232,63 @@
     "decorator:watchtowers": "followed: watchtower-aht-urhgan in F-9 and watchtower-whitegate in J-9, feet at the asked px, the room shows whole"
    },
    "summary": "The map reads well and has all that the ticket and the six changed remarks ask for: bushes, the three tower stencils, the name of Whitegate, the Alzadaal name at its cave, the narrower road to Al Zahbi and the banner of Aht Urhgan. Every exit can be reached. One fault: the short way east in I-8 is dashed like a tunnel, though it is an open cutting under trees."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T08:28Z",
+   "reviewed": {
+    "decor.svg": "e2733a03608b5cec6538178c9d5ccc9e3206db2b",
+    "drawing.svg": "d1032ca604836d2bd746eadbd007bb04eb36f04e",
+    "labels.json": "524b07ea05faf7ab6c69d722e1b74f84caaba50f",
+    "map.svg": "7889e4d15d5b7e299e10d38780ec267976abcad5"
+   },
+   "coverage": {
+    "H-8": "ways and both rock steps as before; bushes placed anew, on paper only",
+    "I-8": "the way east is an open way with plain walls that join wall-8, wall-6 and wall-7, floor without a seam, both ends open: F004 fixed",
+    "H-9": "way south open; bushes placed anew, clear of it",
+    "I-9": "way along the north clean; bushes placed anew on paper only",
+    "H-6": "coast and way as before, thicket-7 clean",
+    "I-6": "signal tower whole over the coast, leader as before",
+    "H-7": "ways as before, bushes keep off the walls",
+    "I-7": "signal tower, cave mouth and leader as before; bushes clear of the dashes",
+    "J-7": "coast, leader and name as before; bushes clear of the leader",
+    "J-8": "bushes placed anew, the big pale one stands just above the watchtower without touching it",
+    "K-8": "Whitegate leader crosses the coast once; bush clear of it",
+    "J-9": "watchtower, room and leader as before; the field's edge joins the way",
+    "I-10": "road to Al Zahbi as the remark asks; the bush keeps off the wall",
+    "F-7": "dead end, pale beach and leader as before; bushes on paper only",
+    "G-7": "cave mouth, lane and pond as before, bushes clear of them",
+    "G-8": "ways open, bushes placed anew on paper only",
+    "E-7": "coast and the name Aydeewa Subterrane as before, leader clear",
+    "E-8": "arrow to Halvung as before, bushes clear of it",
+    "F-8": "cave to Halvung, arrow and name as before; a twig of the bush of thicket-11 comes too close to Cape Mazklah: raised, low",
+    "F-5": "coast and pale ledge as before, bush clean",
+    "F-6": "Alzadaal cave and its leader as before, bushes clear of both",
+    "G-5": "north beach as before",
+    "G-6": "small field and way as before, bush clear of the walls",
+    "E-5": "coast as before, thicket-1 now one larger bush",
+    "E-6": "coast, leader and pale ledge as before, bush clear of them",
+    "H-5": "coast by the north beach as before, sea even",
+    "D-4": "coast as before, clean",
+    "E-4": "coast as before, clean",
+    "D-5": "coast as before, clean",
+    "F-4": "open sea as before, tone even",
+    "L-8": "coast and leader as before",
+    "M-8": "coast as before, clean",
+    "L-9": "coast as before, bushes clear of it",
+    "M-9": "coast as before, clean",
+    "E-9": "coast and leader as before, bushes just clear of the leader",
+    "F-9": "Ahmibi Watchtower and its field as before, bushes on paper only",
+    "E-10": "sea and letters as before",
+    "F-10": "coast as before, bush clear of it",
+    "G-10": "coast as before, bush clear of it",
+    "H-10": "way to Wajaom Woodlands and its arrow as before, bushes clear of both",
+    "G-11": "coast as before, clean",
+    "L-10": "bank and water fade out as before",
+    "M-10": "bank and water fade out as before"
+   },
+   "summary": "F004 is fixed: the way to the east watchtower is an open way with plain walls. The map still has all that the ticket and the remarks ask for, and every exit can be reached. compose placed the bushes anew; one twig now comes very close to the name Cape Mazklah, a blemish."
   }
  ],
  "findings": [
@@ -403,7 +460,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The open way to the east watchtower is drawn as a tunnel",
@@ -428,6 +485,44 @@
       "wall-2",
       "wall-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-4 is natural floor without a seam, wall-1 and wall-2 are plain walls that join wall-6, wall-7 and wall-8, and both ends are open. The course is the same."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "F-8/d1",
+   "box": [
+    776,
+    926,
+    840,
+    972
+   ],
+   "ids": [
+    "thicket-11",
+    "region.cape-mazklah"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "A bush nearly touches the name Cape Mazklah",
+   "text": "The large pale bush that compose placed for thicket-11 reaches down to about (819,970). Its lowest twig ends less than 2 px from the l of Cape Mazklah at (821,970), in nearly the same tone as the letters. A label keeps 3 px from every line (N-06). The name can still be read. Right: the bush stands a few px higher, or the filling of a wood keeps 3 px from the letters as well.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
