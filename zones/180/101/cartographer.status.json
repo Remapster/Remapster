@@ -1,0 +1,197 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e51fbc51c7b79eb6658a18b9f385a778c78df25c",
+    "features.geojson": "5e92126c288997b34433161b9e6a9fdd48e68df3",
+    "frame.json": "41c94084e0664c7af7a4e858ddc3b8c411c56805",
+    "trim.json": "a254757683633c978f045d3de3a6fdb84edbac00",
+    "walkable.geojson": "3d6e1139e70ebebf58e6184fc9f72b262d8ca691"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     600,
+     520,
+     1520,
+     1640
+    ]
+   },
+   "text": "This arena has no exit in the data, so svgq reach calls the whole map one island. All floor is joined: the north-east chamber, the arena, the rubble, the south-east stands, the ledge and the south way.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "glow-gap",
+   "applies_to": {
+    "box": [
+     860,
+     735,
+     1165,
+     1030
+    ]
+   },
+   "text": "The seven closed outlines round the arena floor are the deep gap that glows bright blue. Nobody walks in it. The 3D view shows only light there, no dark, so by W-12 it has an outline and no pit mark or fill. The data has no water in it. Question for the editor: what does one see there in the game, light or a dark pit?",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rubble-way",
+   "applies_to": {
+    "box": [
+     1075,
+     960,
+     1190,
+     1165
+    ]
+   },
+   "text": "The gap and the raised lip are left open here on purpose. Fallen rubble lies across the gap, and a broken stair goes on up to the south-east gate. The brief calls everything past it out of reach, but the height map has a way with no rise over about 0.4 yalm, up and down. So the stands, the ledge and the south way have full lines. Nobody has tried it in the game; if the way is closed, these parts would become paler (F-03).",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lip-line",
+   "applies_to": {
+    "box": [
+     838,
+     707,
+     1189,
+     1058
+    ]
+   },
+   "text": "The ring line between the gap and the stands is a raised lip about 7 px thick with a drop of 1.2 to 1.7 yalms on both sides. It is one line, on the side of the stands. The strip between gap and lip is a slope people can step onto, so it is floor.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "applies_to": {
+    "box": [
+     750,
+     595,
+     1277,
+     1168
+    ]
+   },
+   "text": "The six great pillars are solid: closed outline, bare paper inside. Each has a carved door at its foot; only the north-east one is a door in the data, and only it is open. The way to the round north-east chamber runs through that pillar and under the ledge, whose two edges cross it. The other five need no opening.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ledge-round",
+   "applies_to": {
+    "box": [
+     694,
+     570,
+     1334,
+     1195
+    ]
+   },
+   "text": "The upper ledge goes all the way round, through an archway behind each pillar. The five short tunnels off it are dead ends closed by a wall, as in the data.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stands-steps",
+   "applies_to": {
+    "box": [
+     700,
+     580,
+     1328,
+     1186
+    ]
+   },
+   "text": "The stands are plain floor. Their rows and broken slabs have steps of 0.4 to 2.1 yalms, short and scattered, and get no ledges: six fields of crumbs would hide the way. The crack beside the south-east stair is only up to 1.7 yalms deep, so it is no pit. For the decorator: a flight runs from each gate down the middle of its stand, clearest from the south-east gate, about (1160,1125) to (1122,1065), and narrow steps run along the sides of the pillars.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lower-steps",
+   "applies_to": {
+    "box": [
+     1210,
+     725,
+     1270,
+     775
+    ]
+   },
+   "text": "The way to the north-east chamber has two short flights, at about (1222,762) and (1248,745). Each round chamber has a small ramp onto its raised round floor: about (1399,660) and (1155,1533).",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e51fbc51c7b79eb6658a18b9f385a778c78df25c",
+    "features.geojson": "5e92126c288997b34433161b9e6a9fdd48e68df3",
+    "frame.json": "41c94084e0664c7af7a4e858ddc3b8c411c56805",
+    "trim.json": "a254757683633c978f045d3de3a6fdb84edbac00",
+    "walkable.geojson": "3d6e1139e70ebebf58e6184fc9f72b262d8ca691"
+   },
+   "outputs": {
+    "drawing.svg": "1ce06d44ddf4c0dc48d0cad0d9acdb20da254f8b"
+   }
+  }
+ ]
+}

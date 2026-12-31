@@ -1,0 +1,12 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "arena", "why": "one picture of everything people walk on: the arena floor, the stands with their stair and gates, the south way and its chamber, and the lower north-east way and its chamber",
+   "target": [{"source": "main"}],
+   "ops": [
+     {"op": "notfloor", "box": [130, 100, 380, 412], "h": [34.6, 80], "why": "nothing over 34.6 yalms is walked on: the stands and south way end at 33 to 34; above are the sloping hall wall, gate arches, tunnel roofs, pillar tops and the dome's ring"},
+     {"op": "notfloor", "names": ["divmdl_001", "divmdl_003", "piller01", "piller02"], "h": [25.5, 80], "why": "the backs of the six great pillars, rounded arms that rise steeply out of the hall between the stands"},
+     {"op": "notfloor", "names": ["gar_tougi_wp01"], "h": [22, 32], "why": "the ledge on the wall of the north-east chamber, 5 yalms over its floor"},
+     {"op": "drop", "names": ["roof", "roof2"], "why": "the dome over the whole arena"},
+     {"op": "drop", "names": ["divmdl_000", "divmdl_002"], "why": "the upper ends of the six great pillars, up under the dome"},
+     {"op": "drop", "names": ["piller01", "piller02"], "why": "the overhanging fronts of the great pillars, which hide the edge of the arena floor"},
+     {"op": "drop", "names": ["piller03", "piller04"], "why": "the pointed pendants hanging from the hall wall"},
+     {"op": "cut", "above": 3, "why": "gate arches, hall wall, tunnel and chamber roofs over the floor"}]}]}

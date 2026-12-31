@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); marked not floor, in none of these shares: 1783 m.u.² of reached floor: arena.ops[1] 1783 (tops of the mouldings and ledges on the walls, 2 to 9 yalm over the floor (which ends at 139.04): nobody stands there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "838777a4eb4ccc02eae60062a11f1169616265be",
+    "frame.json": "13871decbf7482d25c6cbe6f0eda537e4ab0872e",
+    "walkable.geojson": "a9842c8fbd3051a0e6c449f1bee90ff5ac15cdf1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-lines-missing",
+   "text": "The wall lines have no rim along the west, south-west and south of the round arena (nor along part of the south-east side), and no tracing setting brings it. The rim is there: the foot of its lowest moulding is the edge of the floor, a rise from 137.4 to 139.0 yalm. Take it from the texture and height maps and close the rim, straight side by straight side; the only opening is the corridor.",
+   "applies_to": {
+    "box": [
+     126,
+     306,
+     238,
+     420
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hollow-pillars",
+   "text": "Three thick pillars stand against the arena's wall, at about (166, 328), (221, 366) and (157, 398). They are hollow: the pictures and the floor data show a small triangle of floor inside each, 136.9 yalm, that is closed off from the arena. It is no floor. The wall line runs round the front of the pillar and meets the rim on both sides; leave out traced lines across its back.",
+   "applies_to": {
+    "box": [
+     150,
+     316,
+     232,
+     412
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-double-lines",
+   "text": "Each bay of the corridor has two parallel wall lines a side. The inner one is the foot of a stone moulding, where the floor ends; the outer one is the wall above and behind it. One line is enough: the inner. The strips that walkable.geojson has outside it are tops of the moulding on the wall, 140 to 143 yalm, and no floor.",
+   "applies_to": {
+    "box": [
+     200,
+     90,
+     386,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-stairs",
+   "text": "Two short flights of steps cross the corridor, at about (314, 180) and (298, 201), with a landing at 137.69 yalm between them. They go up from the arena's side (136.94 yalm) to the exit's side (138.44). The corridor's south-east wall has no traced line beside them: carry it on.",
+   "applies_to": {
+    "box": [
+     284,
+     168,
+     330,
+     214
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dais",
+   "text": "The middle of the arena is a round, low platform, 0.4 yalm over the ring round it (137.3 against 136.9 yalm), with one small step at about (201, 338) toward the corridor. People walk up and down it: one floor, no wall line and no height tone of its own.",
+   "applies_to": {
+    "box": [
+     154,
+     335,
+     210,
+     392
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-door",
+   "text": "The corridor ends in the north-east at a closed double stone door. It is the exit to Ru'Aun Gardens (z508), so the wall is open there although a line is traced across it. The data has no ground behind the door.",
+   "applies_to": {
+    "box": [
+     362,
+     92,
+     384,
+     110
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes only the vaulted ceilings, the arches over the corridor and the upper parts of walls and pillars. The places the cover lists as shown in no picture are tops of mouldings and ledges on the walls, marked as not floor, among them the only piece of level 1 (P14, 143.94 yalm, behind the east pillar): no floor-L1 is needed. This map has no game map to compare with.",
+   "applies_to": {
+    "box": [
+     126,
+     92,
+     386,
+     420
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "838777a4eb4ccc02eae60062a11f1169616265be",
+    "frame.json": "13871decbf7482d25c6cbe6f0eda537e4ab0872e",
+    "walkable.geojson": "a9842c8fbd3051a0e6c449f1bee90ff5ac15cdf1"
+   },
+   "outputs": {
+    "trim.json": "3edb99002e0bc9309d5d018d8fe4006593b4430a"
+   }
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "format": "remapster-findings/2",
+ "map": "180/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T22:12Z",
+   "reviewed": {
+    "decor.svg": "414ac698a0a22c8c429a3f92b5be15a1f4b7c995",
+    "drawing.svg": "971b7118b14284316ba9ea82d066f4ca749fb1f4",
+    "labels.json": "d1f939f22a0386fcebb51f814f5bdd8f8c25498e",
+    "map.svg": "620c93775c46e936769be6cbf736ce1767670157"
+   },
+   "coverage": {
+    "E-4": "the way past z500 fades out, the arrow starts at its end and points along the corridor; clean",
+    "F-4": "north-east wall fades with the way, pier corner joined; clean",
+    "E-5": "west pier and wall joined, no line across the exit; clean",
+    "F-5": "straight wall on the steep rise, first stair line meets it; clean",
+    "G-5": "only the corridor wall and the end of a stair line that meets it; clean",
+    "G-6": "pier and wall joined, the lower flight runs from wall to wall; the third line of the upper flight stops short, see F-6",
+    "E-6": "only the corridor wall crossing the corner; clean",
+    "F-6": "pier and walls joined; the third line of stairs-upper stops in the open at both ends, raised",
+    "F-7": "wall straight past the bulge in the wall, stair lines meet it; clean",
+    "G-7": "both walls and the pier joined, corridor floor even; clean",
+    "H-7": "east pier drawn like the others, corners joined; clean",
+    "G-8": "pier and west wall joined; clean",
+    "H-8": "corridor open, east wall and the next pier in place; clean",
+    "I-8": "east wall and pier joined; clean",
+    "I-9": "corridor open, east wall straight to the next pier; clean",
+    "J-9": "only the wall touching the corner; clean",
+    "H-9": "west pier and wall joined; clean",
+    "H-10": "only the west wall crossing the corner; clean",
+    "I-10": "corridor opens into the arena, walls and rim joined, the steps to the stage begin here; clean",
+    "J-10": "rim joins the corridor wall; steps and kerbs lead to a dark stage line, raised at J-11",
+    "I-11": "rim and west pillar joined; the stage line passes the pillar tip as strong as a wall, raised",
+    "J-11": "the stage line is drawn like a wall and shuts the steps, raised",
+    "K-10": "north pillar closed all round, paper inside is right, rim joined; clean",
+    "L-10": "only the rim crossing the corner, the outer traced line is the back of the wall; clean",
+    "K-11": "the stage line nearly touches the north pillar and closes the way between them, raised",
+    "L-11": "east rim on the steep rise; clean",
+    "I-12": "west pillar and rim joined; the stage line pinches the way at the pillar tip, raised",
+    "J-12": "stage ring true to the texture; the stage line reads as a wall, raised",
+    "I-13": "south-west rim on the steep rise; clean",
+    "J-13": "south rim joined, nothing south of it; clean",
+    "K-12": "south-east pillar and rim joined; the stage line nearly touches the pillar tip, raised",
+    "L-12": "east rim and its corner joined; clean",
+    "K-13": "south rim meets the pillar wall, paper behind it is right; clean"
+   },
+   "summary": "The map shows the corridor, the arena and the exit to Ru'Aun Gardens in their true shape, with clean walls and a clear label. The outline of the low stage is as dark as a wall and seems to shut the ways round it and its own steps. One stair line stops short of the walls."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T22:15Z",
+   "reviewed": {
+    "decor.svg": "5d244222ebd8ee0fdbafb1b7cdc80cdc57735f70",
+    "drawing.svg": "971b7118b14284316ba9ea82d066f4ca749fb1f4",
+    "labels.json": "d1f939f22a0386fcebb51f814f5bdd8f8c25498e",
+    "map.svg": "50ce72b7bebbd9591738425fd4d7f69a15de35f5"
+   },
+   "coverage": {
+    "E-6": "corridor wall as before; clean",
+    "F-6": "the third line of stairs-upper now runs from the wall just north of the pier; clean",
+    "F-7": "wall and lower flight as before; clean",
+    "E-5": "exit open, west pier as before; clean",
+    "F-5": "east wall and first step lines as before; clean",
+    "G-5": "second step line meets the wall; clean",
+    "G-6": "the third line of stairs-upper now reaches the east wall; clean",
+    "G-7": "walls and pier as before; clean",
+    "H-7": "east pier as before; clean",
+    "I-9": "corridor and east wall as before; clean",
+    "J-9": "only the wall at the corner; clean",
+    "H-10": "only the west wall; clean",
+    "I-10": "mouth of the corridor open, rim as before; clean",
+    "I-11": "the stage line is now lighter than the pillar wall beside it; clean",
+    "J-10": "steps and kerbs lead up to a light stage line; clean",
+    "K-10": "north pillar closed, rim as before; clean",
+    "J-11": "stage, kerbs and ring in one light line, the steps read as open; clean",
+    "K-11": "the light stage line passes the pillar tip without closing the way; clean",
+    "L-10": "only the rim at the corner; clean",
+    "L-11": "east rim as before; clean",
+    "I-12": "the light stage line leaves the way at the pillar tip open; clean",
+    "J-12": "stage line and ring alike and light; clean",
+    "I-13": "south-west rim as before; clean",
+    "J-13": "south rim as before; clean",
+    "K-12": "the light stage line passes the south-east pillar without closing the way; clean",
+    "L-12": "east rim as before; clean",
+    "K-13": "south rim meets the pillar wall as before; clean"
+   },
+   "summary": "Both findings are fixed. The corridor, the arena with its low stage and the exit to Ru'Aun Gardens read clearly, and nothing new came up."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "J-11/a2",
+   "box": [
+    1200,
+    1336,
+    1434,
+    1570
+   ],
+   "ids": [
+    "stage"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The low stage is outlined like a wall and seems closed",
+   "text": "stage is drawn in rm-s-building (#432206, 2.5 px), which looks the same as the arena's wall (3 px). The stage is only 0.4 yalm high and people step onto it from all sides (climb: 0.5 yalm), but on the map it reads as a walled block. Its edge from (1231,1382) to (1277,1349) runs as a dark line across the top of stage-steps, and at the three pillar tips, near (1204,1467), (1370,1350) and (1386,1547), it lies only a few px from the wall, so the way round looks shut there. svgq.py reach reports the ink closing the way at K-11/a1, K-12/a2 and J-11/a4. The shape and place are true to the height map: keep them, the narrow gaps too. Right would be a lighter line that does not read as a wall, such as rm-s-decoration, which stage-ring and stage-kerbs have already. Also in: I-11, K-11, I-12, J-12, K-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The stage's outline is now rm-s-decoration, as the ring and the kerbs are. Shape and place are unchanged, the narrow gaps too.",
+     "changed": [
+      "stage"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The outline is now the same light brown line as the ring and the kerbs, clearly weaker than the walls. The steps and the ways past the three pillars read as open, and reach reports no way closed by ink any more. Shape and place are unchanged."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "F-6/c2",
+   "box": [
+    754,
+    706,
+    854,
+    782
+   ],
+   "ids": [
+    "stairs-upper"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The third line of the upper steps stops in the open",
+   "text": "The last line of stairs-upper, from (776,765) to (834,722), ends free at both sides, while the other five step lines run from wall to wall. In the texture and height maps this step edge goes on to about (764,772) in the west and (842,716) in the east, and the sloped foot of the walls follows. Right would be the line carried on at both ends to the corridor walls, just north of the two piers, as the other lines are. Also in: G-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The third line now runs from wall to wall, from (753,780) to (851,709), along the real step edge and just north of the two piers.",
+     "changed": [
+      "stairs-upper"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The third line now runs from wall to wall, from (753,780) to (851,709), just north of both piers and beside the other two."
+    }
+   ]
+  }
+ ]
+}

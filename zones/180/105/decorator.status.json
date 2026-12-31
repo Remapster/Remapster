@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8c38cc45dcb75955a2123976ade4c592b2fb0b4b",
+    "edges.geojson": "b14bdd83d436fd73536062d72736c0bfa275b367",
+    "features.geojson": "838777a4eb4ccc02eae60062a11f1169616265be",
+    "frame.json": "13871decbf7482d25c6cbe6f0eda537e4ab0872e",
+    "trim.json": "3edb99002e0bc9309d5d018d8fe4006593b4430a",
+    "walkable.geojson": "a9842c8fbd3051a0e6c449f1bee90ff5ac15cdf1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "dais-outline",
+   "text": "The platform in the middle of the arena is floor that people walk on, 0.4 yalm over the ring round it. Its edge and the carved ring on it are thin brown decoration lines, not walls, and have no paper fill, on purpose.",
+   "applies_to": {
+    "box": [
+     612,
+     1300,
+     848,
+     1570
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stair-lines",
+   "text": "Each corridor flight has three risers about 20 px apart in the data, and the step of the platform has three too. They are drawn as lines about 5 px apart, as F-08 gives it, over the true length of each flight, so there are more lines than steps.",
+   "applies_to": {
+    "box": [
+     1130,
+     670,
+     1320,
+     865
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-label-far-from-anchor",
+   "text": "The anchor of exit z508 is the middle of its box, well inside the corridor. The arrow and name were moved to the end of the way behind the stone door; the anchor itself is unchanged.",
+   "applies_to": {
+    "box": [
+     1430,
+     230,
+     1750,
+     440
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8c38cc45dcb75955a2123976ade4c592b2fb0b4b",
+    "edges.geojson": "b14bdd83d436fd73536062d72736c0bfa275b367",
+    "features.geojson": "838777a4eb4ccc02eae60062a11f1169616265be",
+    "frame.json": "13871decbf7482d25c6cbe6f0eda537e4ab0872e",
+    "trim.json": "3edb99002e0bc9309d5d018d8fe4006593b4430a",
+    "walkable.geojson": "a9842c8fbd3051a0e6c449f1bee90ff5ac15cdf1"
+   },
+   "outputs": {
+    "decor.svg": "fb96ddc9fc383e79608ea7ce8f80732fd485ac7a",
+    "labels.json": "481830eb9abcaac75adbffcae6eb7aa4ff60be6e"
+   }
+  }
+ ]
+}
