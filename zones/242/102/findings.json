@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "242/102",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -73,6 +73,75 @@
     "H-14": "the gate is open, its sides dashed and fading, the arrow points out to Windurst Walls and is clear of the name"
    },
    "summary": "The hall, the north room, both stairs and the way in are at their true place, and every way is open. Walls join, the basins are ponds, and the one exit has its name and arrow. What sends the map back is the great root, which reads as a stepped mound; the rest are blemishes in the paving squares, the broken slabs and the tone."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T21:09Z",
+   "reviewed": {
+    "decor.svg": "061bcff4493d37a3e0e38fd8ca0531213d3afb8a",
+    "drawing.svg": "b213b43ddfe8c03914911932eca4f65d03c77cf6",
+    "labels.json": "303c736525cdcea60bd7771020df23b00464cb14",
+    "map.svg": "4afc21e1be48d940abf0662649b1f0dc18b087a4"
+   },
+   "coverage": {
+    "F-6": "unchanged, corner joins",
+    "G-6": "unchanged, wall and plant right",
+    "F-7": "stairs begin in the hall's tone, right for their foot",
+    "G-7": "door _6q1 still open, walls whole",
+    "H-6": "unchanged, bay and counter right",
+    "I-6": "unchanged, corner joins",
+    "H-7": "door _6q0 open, tone of the room as the hall's",
+    "I-7": "unchanged, walls whole",
+    "J-6": "unchanged, corner joins",
+    "J-7": "landing in the hall's plain tone, wall whole",
+    "K-7": "unchanged, outer wall whole",
+    "E-7": "unchanged, wall and stairs right",
+    "E-8": "low part of the stairs in the plain tone, lines even",
+    "F-8": "unchanged, shadow at the wall's foot right",
+    "F-9": "unchanged, plain floor",
+    "G-8": "paving.1 is faint now and reads as floor",
+    "G-9": "paving.1 and paving.5 read as a pattern in the floor",
+    "H-8": "unchanged, north door open",
+    "H-9": "unchanged; the narrow way reach names at (1006,1129) is the rim of the basin, no way",
+    "I-8": "paving.2 faint, reads as floor",
+    "I-9": "paving.2 and paving.6 read as floor",
+    "J-8": "steps and the start of the stairs down as before; the low slab is gone",
+    "J-9": "the root reads as a gnarled trunk inside its foot; the standing block follows the data",
+    "K-8": "unchanged, stairs down right",
+    "K-9": "unchanged, ledge and shadow right",
+    "D-9": "outer wall as before",
+    "D-10": "outer wall as before",
+    "E-9": "first change of tone on the climb, softly across the stairs",
+    "E-10": "stairs one shade lighter, walls and turret as before",
+    "F-10": "unchanged, basin joins the wall",
+    "G-10": "paving.7 faint, reads as floor",
+    "G-11": "paving.3 faint, reads as floor",
+    "F-11": "stairs one shade lighter, basin and turret as before",
+    "H-10": "unchanged, basin and rim right",
+    "I-10": "paving.8 faint, reads as floor",
+    "H-11": "unchanged, plain floor",
+    "I-11": "paving.4 faint, reads as floor",
+    "J-10": "unchanged, hall floor plain",
+    "K-10": "the faint slanting band on the way down is still there, F004",
+    "J-11": "basin unchanged; the arc of two tones begins here, F005",
+    "K-11": "unchanged, nothing to draw",
+    "E-11": "stairs in the middle tone of the climb, even",
+    "E-12": "as E-11, outer wall whole",
+    "F-12": "stairs and turret right, tone even",
+    "F-13": "second change of tone begins here, soft",
+    "G-12": "stairs in the high tone, hall wall and shadow as before",
+    "G-13": "high tone runs on to the gate with no jump",
+    "H-12": "way in and vault ends as before, stairs in one tone across the way",
+    "I-12": "stairs in the high tone, walls whole",
+    "H-13": "the jump of tone at the gate is gone, dashed sides and solid edges right",
+    "I-13": "stairs in the high tone, no seam",
+    "J-12": "stairs and walls right; the arc of two tones on the way on is still there, F005",
+    "K-12": "way up fades out open, as before",
+    "J-13": "outer wall as before",
+    "H-14": "gate open, arrow and name as before"
+   },
+   "summary": "The map is right and easy to follow. The great root now reads as a trunk, the paving squares as floor, and the spiral stairs grow lighter on the way up in two soft changes. Only three faint blemishes in the tone are left, all for compose."
   }
  ],
  "findings": [
@@ -98,7 +167,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The eight sunken paving squares read as pillars",
@@ -127,6 +196,13 @@
       "paving.7",
       "paving.8"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all eight squares are a faint outline with the hall's floor inside and no longer look like pillars"
     }
    ]
   },
@@ -145,7 +221,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The great root reads as a stepped mound",
@@ -168,6 +244,13 @@
       "root.bark",
       "root.trunk"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "a gnarled trunk with bark stands in the foot in place of the rings; it reads as wood at zoom 1 and hides no floor"
     }
    ]
   },
@@ -186,7 +269,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The low slab beside the root is drawn, the high one is not",
@@ -209,6 +292,13 @@
       "root.block",
       "root.crack"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the standing block is drawn at its place with paper inside, and the low slab is gone"
     }
    ]
   },
@@ -239,6 +329,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the faint slanting band is still on the way down, about (1386,1230) to (1440,1270)"
     }
    ]
   },
@@ -269,6 +366,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the arc is still there, and a little clearer now that the stairs are lighter"
     }
    ]
   },
@@ -289,7 +393,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The long spiral stairs climb 21 yalm with only one change of tone",
@@ -313,6 +417,44 @@
       "floor-3",
       "floor-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the climb goes through three tones, changing in the west and the south-west, and the stairs over the gate match those on both sides; the hall keeps its plain tone"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "F-11/b4",
+   "box": [
+    742,
+    1438,
+    756,
+    1450
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "A light speck of the stairs' tone in the hall's corner",
+   "text": "In the corner between the hall wall wall-t5a022 and the turret wall-t1ba71 a small light triangle, about (743,1440) to (753,1447), lies on the hall floor and on the shadow there. It is the lighter tone of the stairs on the other side of the wall. The hall floor is level there. Right is the hall's plain tone up to the wall, with its shadow. It came with the new tone heights and shows only when zoomed in.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
