@@ -53,12 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "8e7742afed682ba87a4a20c5a84cb90a05618fbc",
+    "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "wajaom-end",
-   "text": "The map's floor ends at the zone line at x 713. Past it a short straight way runs on to x 748 and fades, as on the game map. The data has the tunnel bend north there up to y 1248; players change zone before the bend, so it is left out on purpose. It is set as not covered, so its sides are solid like the rest of the cave.",
    "applies_to": {
     "box": [
      705,
@@ -67,6 +83,8 @@
      1295
     ]
    },
+   "id": "wajaom-end",
+   "text": "The map's floor ends at the zone line at x 713. Past it a short straight way runs on to x 748 and fades, as on the game map. The data has the tunnel bend north there up to y 1248; players change zone before the bend, so it is left out on purpose. It is set as not covered, so its sides are solid like the rest of the cave.",
    "for": [
     "decorator",
     "reviewer"
@@ -76,8 +94,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "wajaom-label",
-   "text": "The exit label and arrow start out on top of the round cave and its tunnels. The game map has the arrow above the tunnel, near (725, 1240), with the name over it.",
    "applies_to": {
     "box": [
      640,
@@ -86,6 +102,8 @@
      1300
     ]
    },
+   "id": "wajaom-label",
+   "text": "The exit label and arrow start out on top of the round cave and its tunnels. The game map has the arrow above the tunnel, near (725, 1240), with the name over it.",
    "for": [
     "decorator"
    ],
@@ -94,8 +112,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "round-cave",
-   "text": "Plain ground, not water: the data's water flag is wrong here. Draw no water.",
    "applies_to": {
     "box": [
      798,
@@ -104,6 +120,8 @@
      1284
     ]
    },
+   "id": "round-cave",
+   "text": "Plain ground, not water: the data's water flag is wrong here. Draw no water.",
    "for": [
     "decorator",
     "reviewer"
@@ -113,8 +131,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "added-ways",
-   "text": "The game map leaves out the round cave in the north-east with its tunnel to 68/6, the tunnel west to 68/3 and the way north to 68/2, where it closes the cave. People walk all three, so they are drawn and open.",
    "applies_to": {
     "box": [
      860,
@@ -123,6 +139,8 @@
      1100
     ]
    },
+   "id": "added-ways",
+   "text": "The game map leaves out the round cave in the north-east with its tunnel to 68/6, the tunnel west to 68/3 and the way north to 68/2, where it closes the cave. People walk all three, so they are drawn and open.",
    "for": [
     "reviewer"
    ],
@@ -131,8 +149,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "columns",
-   "text": "The four thick stone columns in the big hall, at (1412, 796), (1264, 857), (1283, 869) and (1361, 866), have a small closed wall each, though the game map draws none: players walk round them. They are solid, no holes or pits. The six thin ones in the north-east cave have no line and the floor runs on under them; drops reported there are these columns.",
    "applies_to": {
     "box": [
      1240,
@@ -141,6 +157,8 @@
      890
     ]
    },
+   "id": "columns",
+   "text": "The four thick stone columns in the big hall, at (1412, 796), (1264, 857), (1283, 869) and (1361, 866), have a small closed wall each, though the game map draws none: players walk round them. They are solid, no holes or pits. The six thin ones in the north-east cave have no line and the floor runs on under them; drops reported there are these columns.",
    "for": [
     "decorator",
     "reviewer"
@@ -150,26 +168,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-tone",
-   "text": "The floor has one tone from the hall at -34 to the exit tunnel at 16 yalm. Neither other tone points nor a divided floor change it: compose gives connected floor one tone. See the reply to F001, with the cuts where the shade should change.",
-   "applies_to": {
-    "box": [
-     640,
-     680,
-     1540,
-     1424
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "sill-one-way",
-   "text": "ledge-1 crosses the way into the north-east cave: a drop of 1.9 yalms, down towards the cave (north-east), and nobody gets back up. It needs a red arrow across it, from about (1441, 768) to (1449, 756). The line across the way is meant.",
    "applies_to": {
     "box": [
      1430,
@@ -178,6 +176,8 @@
      775
     ]
    },
+   "id": "sill-one-way",
+   "text": "ledge-1 crosses the way into the north-east cave: a drop of 1.9 yalms, down towards the cave (north-east), and nobody gets back up. It needs a red arrow across it, from about (1441, 768) to (1449, 756). The line across the way is meant.",
    "for": [
     "decorator",
     "reviewer"
@@ -187,8 +187,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "bank-ledges",
-   "text": "ledge-2, ledge-3 and ledge-4 end in the open on purpose: people walk up round that end, so no red arrow is needed there. The upper step of the two banks in the big hall has no line, to keep one plain line on each.",
    "applies_to": {
     "box": [
      1165,
@@ -197,17 +195,17 @@
      860
     ]
    },
+   "id": "bank-ledges",
+   "text": "The two banks in the big hall have two ledges each: ledge-2 and ledge-3 at the outer foot, ledge-5 and ledge-6 at the upper step inside them (remark bank-upper-step). These four and ledge-4, by the way to 68/2, end in the open on purpose: people walk up round that end, so no red arrow is needed there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "cave-shelf",
-   "text": "The shelf on the east side of the small cave has no ledge: its front is a gentle slope, steep only for some 5 yalms at each end.",
    "applies_to": {
     "box": [
      1048,
@@ -216,6 +214,8 @@
      1048
     ]
    },
+   "id": "cave-shelf",
+   "text": "The shelf on the east side of the small cave has no ledge: its front is a gentle slope, steep only for some 5 yalms at each end.",
    "for": [
     "reviewer"
    ],
@@ -268,6 +268,22 @@
    },
    "outputs": {
     "drawing.svg": "90fe2be3e5b4961d6322927ff9528d1ed6c11109"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "8e7742afed682ba87a4a20c5a84cb90a05618fbc",
+    "edges.geojson": "8ab868b1d3d974ce67ff2615c818eba5d9553d3f",
+    "features.geojson": "8f8541c549351b5f2858598b845f99d99d1b9111",
+    "frame.json": "810908ff42b0c2fd75d717fb1eeeda2a3f816365",
+    "trim.json": "9a90bb8e6c0bd66ae35d007cc0491e99c947ce1a",
+    "walkable.geojson": "5bc4342eaa56e5ccc6af77b133b9d183feebb17e"
+   },
+   "outputs": {
+    "drawing.svg": "c70e1864c175c757cd177db6cedfcbd644b53ff7"
    }
   }
  ]
