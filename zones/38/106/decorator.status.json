@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "e982db0566eefaaa6cc6d9dad5a8c0c393beefed",
+    "edges.geojson": "b2e615cc3ae75f7c451c4e4f1c98a80d02adbbb4",
+    "features.geojson": "bdbb530ca5ae8ef22a8927492b2535a88ff57e67",
+    "frame.json": "3f8a847463172d86adba6b59b36a98335b463986",
+    "trim.json": "521a1cd15e431f2119ee24948da25e8e4b8339a6",
+    "walkable.geojson": "76908cbd7f6a13d4464fd2bcdb1cf546e4ba1160"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wood",
+   "text": "Remark wood-round-the-arena: the data shows no wood round any of the four areas. In the 3D view from outside, from four sides each, the rims are bare grass edges over open air, and unseen walls stop people there. So no wood is drawn. The plates of ground overhead look like tree crowns from below, but are scenery.",
+   "applies_to": {
+    "box": [
+     355,
+     545,
+     1695,
+     1503
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: there is no game map, exits.json has no exit, and the data names no place. The way out at (640, 736) opens on the west platform after the fight and has no zone line, so it has no label or arrow.",
+   "applies_to": {
+    "box": [
+     355,
+     545,
+     1695,
+     1503
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "windmill-drawing",
+   "text": "There is no windmill stencil. The three windmills are drawn by hand from the front, all alike, to go with the tower stencil. They are larger than their bases, which are 20 px wide.",
+   "applies_to": {
+    "box": [
+     535,
+     755,
+     580,
+     812
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-columns",
+   "text": "The small squares in the North Area are tall broken pillars that stand on the floor. The texture map hardly shows them. Their places come from the 3D view and are good to about 5 px.",
+   "applies_to": {
+    "box": [
+     890,
+     605,
+     1145,
+     860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trees-moved",
+   "text": "Tree, tower and rock symbols are larger than the real things, so some stand up to 17 px from their true place to keep clear of each other. Two pairs of dead trees about 10 px apart, at (580, 794) with (590, 791) and at (1605, 1240) with (1617, 1237), are one symbol each, and so are the two at (805, 1384) and (806, 1400). The tips of a few trees reach over the rim; their feet stand on the floor.",
+   "applies_to": {
+    "box": [
+     643,
+     1121,
+     1119,
+     1503
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "e982db0566eefaaa6cc6d9dad5a8c0c393beefed",
+    "edges.geojson": "b2e615cc3ae75f7c451c4e4f1c98a80d02adbbb4",
+    "features.geojson": "bdbb530ca5ae8ef22a8927492b2535a88ff57e67",
+    "frame.json": "3f8a847463172d86adba6b59b36a98335b463986",
+    "trim.json": "521a1cd15e431f2119ee24948da25e8e4b8339a6",
+    "walkable.geojson": "76908cbd7f6a13d4464fd2bcdb1cf546e4ba1160"
+   },
+   "outputs": {
+    "decor.svg": "a8a6bdd96a64366b12384bedc091c9bcaac60c59",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
