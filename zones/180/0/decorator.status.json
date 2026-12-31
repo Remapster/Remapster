@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "971b7118b14284316ba9ea82d066f4ca749fb1f4",
+    "edges.geojson": "2cfed07b0c5920a03975fe5bed207f0747ea079b",
+    "features.geojson": "f503658d9628d4480a65e8093ad5e59c19174bf6",
+    "frame.json": "979320b2054ef9685a91cabe42f41317d052b396",
+    "trim.json": "9c7c99edbcdac000280c03abb87213fe53fc9dcd",
+    "walkable.geojson": "50f0e790f72b17e8542c3ffd0209a2b759fb3b2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "broad-steps",
+   "text": "The two flights in the corridor have three real step edges each, about 21 px apart. Each line is one of them, so they stand wider than the usual 4 to 6 px on purpose: closer lines would show steps that are not there. The lines run on over the sloped foot of the walls to the drawn walls (F-08, side to side).",
+   "applies_to": {
+    "box": [
+     725,
+     670,
+     918,
+     870
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stage-outline",
+   "text": "The round stage is a landmark with no paper fill, because people walk and fight on it. It is 0.4 yalm high and no barrier. The tips of the three pillars nearly touch its edge in the texture map too, with 4 to 7 px between them, so the narrow gaps are true. The inner circle is the ring in the texture of its floor.",
+   "applies_to": {
+    "box": [
+     1195,
+     1300,
+     1435,
+     1572
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stage-steps-not-ramp",
+   "text": "What the brief calls a ramp onto the stage is two low steps between two kerbs, as the 3D view shows. They are drawn as steps. The floorplan needs no change.",
+   "applies_to": {
+    "box": [
+     1195,
+     1300,
+     1282,
+     1388
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "971b7118b14284316ba9ea82d066f4ca749fb1f4",
+    "edges.geojson": "2cfed07b0c5920a03975fe5bed207f0747ea079b",
+    "features.geojson": "f503658d9628d4480a65e8093ad5e59c19174bf6",
+    "frame.json": "979320b2054ef9685a91cabe42f41317d052b396",
+    "trim.json": "9c7c99edbcdac000280c03abb87213fe53fc9dcd",
+    "walkable.geojson": "50f0e790f72b17e8542c3ffd0209a2b759fb3b2d"
+   },
+   "outputs": {
+    "decor.svg": "414ac698a0a22c8c429a3f92b5be15a1f4b7c995",
+    "labels.json": "d1f939f22a0386fcebb51f814f5bdd8f8c25498e"
+   }
+  }
+ ]
+}
