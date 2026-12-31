@@ -42,6 +42,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "44966818cdcb6893aee7f1651377d34cb4942278",
+    "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+    "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+    "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+    "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+    "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -200,13 +218,13 @@
   },
   {
    "id": "roots",
-   "text": "Roots hang over several tunnel mouths, such as at 716,508, 770,562, 1140,1518 and 1521,1131. The height map shows them as steps, but the floor is level under them, so no line is drawn.",
+   "text": "Single roots hang over or stand in tunnel mouths, such as at 1140,1518 and 1521,1131. The height map shows them as steps, but the floor is level and people walk past them, so no line is drawn. The two mouths of the chamber in F-4 are different: see chamber-bars.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -293,6 +311,46 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-bars",
+   "text": "Upright roots stand side by side across both mouths of the chamber in F-4, and nobody gets in. wall-56 and wall-57 are those bars, drawn as walls from side to side (E-01). The chamber behind them is a part nobody can reach (F-03): its walls wall-12 and wall-54 have data-unreached, its floor stays. The island svgq.py reach names there is meant. No arrow and no label belongs in it.",
+   "applies_to": {
+    "box": [
+     706,
+     468,
+     822,
+     572
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stream-crossing",
+   "text": "Since the chamber in F-4 is shut at its bars, people get between the north side of the west hall and the middle hall only through the shallow stream, about one yalm below the ground, and in the south hall through the other one. reachable.geojson has the ground on both sides as reached on foot. svgq.py reach calls the halls between the two streams an island, as the floor is left open for the water; that is meant. The edges of the streams should stay light, so that the ways do not look shut.",
+   "applies_to": {
+    "box": [
+     476,
+     564,
+     1060,
+     1189
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -341,6 +399,22 @@
    },
    "outputs": {
     "drawing.svg": "b2e7e24dfeaa78ba784affb1232ee60466941a40"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "44966818cdcb6893aee7f1651377d34cb4942278",
+    "edges.geojson": "f5e37c49758d31ebbef52df72b7870108c641d25",
+    "features.geojson": "65abd54617778c89ea12fe632e1ac0f6c1b8e500",
+    "frame.json": "8eb788bbb356666b59f5411703bd8a180b3fb7b1",
+    "trim.json": "740da0de07c7acfe7f1c297855ae7028d3774681",
+    "walkable.geojson": "c5bb85582a64d4dd07f7a10974095e9e85cf9de7"
+   },
+   "outputs": {
+    "drawing.svg": "7364469c774fbc193b83ae71eab82cf67bafd802"
    }
   }
  ]

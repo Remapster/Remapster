@@ -1,23 +1,22 @@
-# The Boyahda Tree, map 153/1: cartographer, round r0
+# The Boyahda Tree, map 153/1: cartographer, round r1
 
-A run for a regeneration ticket. I went on from the drawing as it is on master; the changed floor-5 is untouched.
+A run for a regeneration ticket. The changed floor-5 is untouched, and the work of round r0 stays.
 
-## Remarks and findings
-- **burrow-and-chamber-gap** (done): the west wall of the east chamber (wall-45) and its floor (floor-3) now run over (1352,1274), (1350,1290) and (1353,1305). The end of the burrow (wall-46) stays. The middles of the two lines are 10 px apart at the narrowest point.
+## Findings of this round
+- **F003** (fixed): the chamber in F-4 is shut. Roots stand side by side across both of its mouths, so a wall line now runs across each: wall-56 in the west, wall-57 in the south. The walls of the chamber (wall-12, wall-54) are marked as a part nobody can reach; its floor stays. In the last run I took these roots for ones that hang over a level floor, which was wrong here.
+- **F004** (fixed): the scraps of floor on the pool at the west tunnel mouth are gone. The floor of the tunnel is now a piece of its own, floor-9.
+
+## From round r0
+- **burrow-and-chamber-gap** (done): the west wall of the east chamber (wall-45) and its floor stand about 10 px from the end of the burrow (wall-46).
 - **F002** (fixed): the floor's edge has the same points as the bank lines of both islands.
-
-## Also changed
-- A ledge across each of the two tunnels from map 153/2, at 512,816 (ledge-7) and 848,1152 (ledge-8). The step data and the height map show a face there of about 4 to 5 yalm, too steep to climb, and the brief marks both passages as arrive only. Both need a red one-way arrow, which is the decorator's; the handoff says so.
-
-## Left as it was
-- F001, the pool edge at the west tunnel mouth, is the decorator's. I did not move the floor there.
-- All other walls, ledges and floors.
+- A ledge across each of the two tunnels from map 153/2 where people only arrive (ledge-7, ledge-8). Both need a red one-way arrow from the decorator.
 
 ## Checks
-- `svgq.py reach`: both exits reachable, floor at all three passages. It names two islands, the tunnel floors between the new ledges and the pools. Both are meant.
-- `svgq.py lint`: 11 loose ends, the free ends of platform lips and island banks, as in the last run.
-- `measure.py drops`: 55 drops beside walked floor with no line. I did not look at each in this round.
+- `svgq.py reach`: both exits reachable, floor at all three passages. It names four islands, all meant: the chamber behind the bars, the two tunnel floors below the ledges, and the halls between the two streams, which people reach through the shallow water.
+- `svgq.py lint`: 11 loose ends, the free ends of platform lips and island banks.
+- `measure.py drops`: 55 drops beside walked floor with no line. I did not look at each.
 
 ## Unsure
-- The two new drops are measured from the data, not tried in the game.
-- Still open from the last run: whether the feet of the great trees should be outlined, as the game map draws no tree, and whether people can get up the rock banks that are left out.
+- That people can wade the two streams comes from the data on reached ground, not from a try in the game. It matters more now, as the chamber is no way round.
+- The two drops in the tunnels are measured from the data, not tried in the game.
+- Still open from the last run: whether the feet of the great trees should be outlined, and whether people can get up the rock banks that are left out.
