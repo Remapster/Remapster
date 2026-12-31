@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "0f8ec611a01a8cb899b64a43d2e8fadac6960540",
+      "drawing.svg": "8d5b6225da1d492ff7d7c9284addfad0bac3d06a",
+      "labels.json": "ffe47a83c71069b098b1bbf144c195144ae2b370",
+      "map.svg": "6bbadb3da2df70b6076c79a6446027506e574ace"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "G-5/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The big palm's trunk is an exact circle with the crown across its line"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3177f271a01b2e1ea2e5483942f0c991c5e101b3",
+      "frame.json": "85a90c09ff13a208a28effd2658997a8dda765a5",
+      "walkable.geojson": "db63879c7712112aa7aa1ebeff020b25a9575456"
+     },
+     "cartographer": {
+      "edges.geojson": "36f52ce62251b3e339337fe6d8bbc5bd26f51867",
+      "features.geojson": "3177f271a01b2e1ea2e5483942f0c991c5e101b3",
+      "frame.json": "85a90c09ff13a208a28effd2658997a8dda765a5",
+      "trim.json": "ea6c39ae93977252cac66930448d542ac770a7e9",
+      "walkable.geojson": "db63879c7712112aa7aa1ebeff020b25a9575456"
+     },
+     "decorator": {
+      "drawing.svg": "8d5b6225da1d492ff7d7c9284addfad0bac3d06a",
+      "edges.geojson": "36f52ce62251b3e339337fe6d8bbc5bd26f51867",
+      "features.geojson": "3177f271a01b2e1ea2e5483942f0c991c5e101b3",
+      "frame.json": "85a90c09ff13a208a28effd2658997a8dda765a5",
+      "trim.json": "ea6c39ae93977252cac66930448d542ac770a7e9",
+      "walkable.geojson": "db63879c7712112aa7aa1ebeff020b25a9575456"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
