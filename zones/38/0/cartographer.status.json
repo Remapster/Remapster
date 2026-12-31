@@ -1,0 +1,179 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "55b2d0a102c1193c317c1b4574b581545d20331f",
+    "features.geojson": "b5feb99a49d2ef9bd5ff7b7fc8b8c69424b038bf",
+    "frame.json": "ceee0f99c54639a80aa3ba9136f7d30d3cafcdd4",
+    "trim.json": "ee48281cf84a13928ab96dab37fd7e6010381445",
+    "walkable.geojson": "8f5d4a2543bf11499dc6c97c133a3f1d7020c475"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-and-unseen-wall",
+   "text": "The rim follows the visible edge of the island, its ragged fringe smoothed. The unseen wall of stops.geojson runs 14 to 37 px (1.5 to 4 yalm) inside it all the way round, so people stop a little before the drawn line. One line stands for both; a second one so close would read as a ledge. Keep what players must reach inside the unseen wall.",
+   "applies_to": {
+    "box": [
+     448,
+     520,
+     1592,
+     1528
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-island",
+   "meant": true,
+   "text": "The rim is closed on purpose: no way leads off it. The exit to Al'Taieu (33) lies inside the island, at the middle of the south-east ruin's platform (1224, 1140); its place was set by hand and is not exact.",
+   "applies_to": {
+    "box": [
+     448,
+     520,
+     1592,
+     1528
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ruin-north-west",
+   "text": "The four short diagonal lines are the ruin's free-standing walls, 1 to 2.5 yalm high in the height map. Their loose ends are meant. At the inner end of each stands a solid square pillar, turned 45 degrees, about 12 px wide, at (814,729), (866,729), (814,783), (866,783): no line of mine, a landmark for the decorator. The platform is only 0.5 yalm high and has no line.",
+   "applies_to": {
+    "box": [
+     770,
+     686,
+     910,
+     826
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ruin-south-east",
+   "text": "Low square platform, 1 yalm high in steps people walk up: squares of about 1178,1094 to 1270,1186, then 1186,1102 to 1262,1178, then 1193,1109 to 1254,1170. No line drawn; the steps are the decorator's. Four solid pillars on bases about 16 px wide stand at (1224,1087), (1171,1140), (1278,1140), (1224,1194). They are too small for walls, so without landmarks this is a bare square.",
+   "applies_to": {
+    "box": [
+     1155,
+     1070,
+     1294,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "two-lone-pillars",
+   "text": "Two tall solid pillars, about 9 px wide, stand alone at (1281,717) and (1281,853). The texture and height maps hardly show them, as the trim cuts them away; mg view does. Landmarks people can find their way by; no line of mine.",
+   "applies_to": {
+    "box": [
+     1264,
+     700,
+     1298,
+     870
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "laid-floor-squares",
+   "text": "The laid floor of both ruins is drawn as a plain square. In the game sand covers its edge raggedly, most at the south-west of each.",
+   "applies_to": {
+    "box": [
+     770,
+     686,
+     1300,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shrubs",
+   "text": "The remaining drops of 0.8 to 1 yalm that measure.py lists away from the ruins, such as at (1000,624), (1130,1073) and (1345,1247), are shrubs and small trees, not ledges.",
+   "applies_to": {
+    "box": [
+     620,
+     600,
+     1400,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "55b2d0a102c1193c317c1b4574b581545d20331f",
+    "features.geojson": "b5feb99a49d2ef9bd5ff7b7fc8b8c69424b038bf",
+    "frame.json": "ceee0f99c54639a80aa3ba9136f7d30d3cafcdd4",
+    "trim.json": "ee48281cf84a13928ab96dab37fd7e6010381445",
+    "walkable.geojson": "8f5d4a2543bf11499dc6c97c133a3f1d7020c475"
+   },
+   "outputs": {
+    "drawing.svg": "93584288ce6da7849ab42c9d92050c00e7536daf"
+   }
+  }
+ ]
+}
