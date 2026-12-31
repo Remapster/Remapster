@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "75/5",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -78,6 +78,28 @@
     "I-9": "Unchanged and clean: east chamber, teleporter, door and passage."
    },
    "summary": "The map has what the ticket asks for: the curved low end of the hall steps back with paler lines, the walkway is closed along both sides, and the shaft is a brown pit. The rest is as it was, and clean. No new findings."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T09:36Z",
+   "reviewed": {
+    "decor.svg": "cb3ad2c96ec22b5511a4fc65d73c1a1316469aae",
+    "drawing.svg": "d7eaf7792675e7b72e10197502b493ffa5dd468a",
+    "labels.json": "b665e9fa6188f8b21bb58b5fc7644d90103f88d8",
+    "map.svg": "42cf679a8b9d191fe6eee018affe87eb519e06d4"
+   },
+   "coverage": {
+    "H-7": "the pale arc and ring close with the walls of H-8; low floor, soft shadow and no arrow are right",
+    "H-8": "both hall platforms are the stencil at (982,1014) and (1066,1014), upright and clear of the walls; walkway, pit and ledge as before; the corridor is open; door _23x lies in the floor (a trap door, so no opening), and the 1 yalm drops the tool lists are the pads the stencils show",
+    "G-9": "Alzadaal Undersea Ruins stands twice beside the west chamber (raised); west chamber and passage are open and clean",
+    "H-9": "platforms at (1024,1184) and (960,1120) are the stencil, upright, centred in their chambers; all openings, stairs and joins are clean",
+    "I-9": "Alzadaal Undersea Ruins stands twice beside the east chamber (see the finding in G-9); the platform at (1088,1120), chamber and passage are clean"
+   },
+   "remarks": {
+    "decorator:platform-stencil": "followed"
+   },
+   "summary": "All five teleporter platforms are now the Aht Urhgan stencil, where the remark puts them and on the discs of the texture. The walls, floor, pit and pale low end are clean and as they were. One fault: the name Alzadaal Undersea Ruins stands twice at each side chamber, once from the decorator and once from compose."
   }
  ],
  "findings": [
@@ -288,6 +310,37 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-4 has data-pit, and the shaft is filled with the browner tone right up to its line; the walkway's end stays light."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "G-9/b2",
+   "box": [
+    681,
+    1095,
+    932,
+    1190
+   ],
+   "ids": [
+    "teleport.72.west",
+    "teleport.72.east"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Alzadaal Undersea Ruins stands twice at each side teleporter",
+   "text": "Beside the west chamber the finished map has the name two times, one under the other: in two lines at y 1095 to 1150 (teleport.72.west, from labels.json) and in one line at about y 1176 (teleport.teleporter:72, which compose adds from the list \"names\" in exits.json). The east chamber has the same pair: teleport.72.east and teleport.teleporter:72-2. A player would look for two teleporters on each side, and the lower name stands beside the passage. svgq.py labels does not see it, as it reads only labels.json. Right (N-02): one name for each of the two teleporters. Take teleport.72.west and teleport.72.east out of labels.json; the two names from exits.json stay, as they are placed already and lie clear of every wall and grid line. Then look at the finished preview, that each side has exactly one name, and bring the handoff teleporters-to-72 up to date. Also in: I-9.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

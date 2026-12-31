@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -229,7 +229,37 @@
    "new_remarks": [
     "decorator:platform-stencil"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "cb3ad2c96ec22b5511a4fc65d73c1a1316469aae",
+      "drawing.svg": "d7eaf7792675e7b72e10197502b493ffa5dd468a",
+      "labels.json": "b665e9fa6188f8b21bb58b5fc7644d90103f88d8",
+      "map.svg": "42cf679a8b9d191fe6eee018affe87eb519e06d4"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "G-9/b2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Alzadaal Undersea Ruins stands twice at each side teleporter"
+      }
+     ],
+     "remarks": {
+      "decorator:platform-stencil": "4d8bbf0f3193"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -296,6 +326,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #815; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
