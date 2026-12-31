@@ -19,6 +19,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "89e7293dcd4113b79e5982a0e42bd1e9ae83e0e4",
+    "edges.geojson": "e642e3903efead2c0f2f01013a0e507efb8e1c59",
+    "features.geojson": "822523214d598c486cde7a3bf626a14768a0e2b4",
+    "frame.json": "6db28d600867f85ba171def379f735a52a8e43d7",
+    "trim.json": "61ebb3669848863efb18eb70889718e98883e96a",
+    "walkable.geojson": "4db49a161a9141bccf5ff87e8de3df399ae7c0a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "pending": [
@@ -36,6 +54,79 @@
    "outputs": {
     "drawing.svg": "fd940f0c2f71dd32aae0c8c4f6a5064ec3a4a336"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "89e7293dcd4113b79e5982a0e42bd1e9ae83e0e4",
+    "edges.geojson": "e642e3903efead2c0f2f01013a0e507efb8e1c59",
+    "features.geojson": "822523214d598c486cde7a3bf626a14768a0e2b4",
+    "frame.json": "6db28d600867f85ba171def379f735a52a8e43d7",
+    "trim.json": "61ebb3669848863efb18eb70889718e98883e96a",
+    "walkable.geojson": "4db49a161a9141bccf5ff87e8de3df399ae7c0a5"
+   },
+   "outputs": {
+    "drawing.svg": "948f508426207566276b390446acae7cac86b7f4"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "own-rim",
+   "text": "Moved on purpose for the remark own-rim: the rim (wall-1, wall-2) and the edge of floor-1 now follow the ground of this zone, no longer that of the original 19/0. The neck is about 61 px wide at its narrowest (94 px before). The brief's table of differences lists nothing here; the height map and the texture show the difference.",
+   "applies_to": {
+    "box": [
+     868,
+     797,
+     1182,
+     1251
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-decor",
+   "text": "Land outside the rim is larger now at G-7, H-8, I-8 and I-9. Whatever was placed along the old rim, such as grid signs, may stand too far from the new line: check its place against the new rim.",
+   "applies_to": {
+    "box": [
+     868,
+     830,
+     1182,
+     1130
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-clefts",
+   "text": "Three narrow clefts in the edge of the ground are left out as nooks (W-07), so the floor runs over them: near (936, 912), (954, 1086) and (926, 1110).",
+   "applies_to": {
+    "box": [
+     905,
+     895,
+     965,
+     1122
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ]
 }
