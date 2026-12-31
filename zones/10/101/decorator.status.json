@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "da4cc81ae0e0de875eafce52390e6c4b9795193b",
+    "edges.geojson": "edcb685df78a6c7ba19207ed3fc3b807fcdbc6a8",
+    "features.geojson": "7da607d4069bf0fb92ef3a21e76e516f3b6484f8",
+    "frame.json": "d7ddb6476d93389f4577865f1888861b19b4d07d",
+    "trim.json": "f1793c1f8668d39955cdb694c9c79e02ecd1f31b",
+    "walkable.geojson": "85c0774d5f7e55e57f1ddbb0e0050ae49184be48"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The map has no labels on purpose: there is no game map, no exit, and no name of a place in the data or the feedback (N-01). The group names in the drawing are working names only.",
+   "applies_to": {
+    "box": [
+     372,
+     566,
+     1676,
+     1586
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "drop-arrows",
+   "text": "One red arrow each at the end of the west and the east arm (+8), down to the arena (-8). Half size, so that both fit in the gap of 106 px. The south arm has the same edge but no arrow: the data knows no way up onto it (stops.geojson: top not reached). If the battle places players there, it needs a third arrow at (1024, 918), pointing north.",
+   "applies_to": {
+    "box": [
+     940,
+     800,
+     1110,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-under-floor",
+   "text": "The lower flights of both ramps are cut where other floor lies over them: the west one runs only along the north side beside the antechamber (x 517 to 580), the east one stops at the south-east passage (x 1517). No treads are missing there.",
+   "applies_to": {
+    "box": [
+     510,
+     1300,
+     1590,
+     1380
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-bottom-choice",
+   "text": "I kept the bottom of the great hall as a pit, without arrows. The data has drops from the arena's rim to -40, but no proof that players can really fall there or walk on. An editor who knows the battle should decide between data-pit and data-hole.",
+   "applies_to": {
+    "box": [
+     690,
+     566,
+     1358,
+     1234
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "plain-trap-floor",
+   "text": "The 5 by 5 trap panels of the arena are left as plain floor (R-07), and the small columns on the arms, the round opening in the north wall and the pilasters are left out: no game map draws them (T-06).",
+   "applies_to": {
+    "box": [
+     901,
+     742,
+     1147,
+     988
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-joint-speck",
+   "text": "Very small: at (1024, 1234) wall-t1a78b and wall-tfb7dd end on each other, and their square ends show as a dark speck in the preview. Letting one of the two run from x 971 to 1077 would remove it.",
+   "applies_to": {
+    "box": [
+     1016,
+     1228,
+     1032,
+     1240
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "da4cc81ae0e0de875eafce52390e6c4b9795193b",
+    "edges.geojson": "edcb685df78a6c7ba19207ed3fc3b807fcdbc6a8",
+    "features.geojson": "7da607d4069bf0fb92ef3a21e76e516f3b6484f8",
+    "frame.json": "d7ddb6476d93389f4577865f1888861b19b4d07d",
+    "trim.json": "f1793c1f8668d39955cdb694c9c79e02ecd1f31b",
+    "walkable.geojson": "85c0774d5f7e55e57f1ddbb0e0050ae49184be48"
+   },
+   "outputs": {
+    "decor.svg": "c8cbc5b0cacdd3234af5f61dd5e6d51da8083741",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
