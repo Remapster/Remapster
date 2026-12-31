@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -70,7 +70,38 @@
    "new_remarks": [
     "cartographer:slope-rock-shoulder"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d7f65c0d5c8bdedec3f7599e6a0768cec73a68f1",
+      "drawing.svg": "4c2e9e45e0eeea933b5676a55871d6b4b154cab4",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "1fc6b79975c1a1ba11153ef6c4ac1ae414a9d07d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-9/c4",
+       "severity": "medium",
+       "category": "design",
+       "title": "The two shelf lines on the slope are the ones W-05 shows as wrong"
+      }
+     ],
+     "remarks": {
+      "cartographer:slope-rock-shoulder": "6d04bbde95e3"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -104,6 +135,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #854; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
