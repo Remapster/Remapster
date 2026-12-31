@@ -1,0 +1,32 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the whole battlefield: one floor in the open, with its ways in to the north and south",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof and the upper rock walls over the floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:93",
+      "0:94",
+      "0:95",
+      "0:96",
+      "0:97"
+     ],
+     "why": "cave bed under the ice"
+    }
+   ]
+  }
+ ]
+}
