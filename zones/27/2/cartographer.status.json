@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "804d2a77fc86b0e923ff2cf4b1e42138928f9d26",
+    "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+    "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+    "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+    "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+    "walkable.geojson": "e9b2100f963a95c45ba71391d805f922dbcc0cd1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -70,25 +88,26 @@
   },
   {
    "id": "sewer-channel",
-   "text": "The sewer tunnels, the crossing at G-8 and four sewer rooms have a dry channel about 1 yalm below the walkways. Each side has a thin line, ledge-1 onward, as on 27/1. The floor runs on over the bed on purpose: it is dry in the 3D view, so no water fill. The lines are open where steps lead in: (1152,1094), (1408,445), (1350,768), (1606,1024), the east side of the room at (1664,640), and the arch to the hall at (879,1169).",
+   "text": "The sewer tunnels, the crossing at G-8 and four sewer rooms have a channel about 1 yalm below the walkways. Each side has a thin line, ledge-1 onward, as on 27/1, and the floor runs on over the bed, as F002 settled. The lines are open where steps lead in: (1152,1094), (1408,445), (1350,768), (1606,1024), the east side of the room at (1664,640), and the arch to the hall at (879,1169). Question for the editor: the brief's table Hollows with water lists these beds too, with deep water about 1.1 yalm down, and the 3D view does not show such water, so that it looks dry there says nothing. The remark hollows-with-water names only the ten deep hollows, and the game map shows plain ground here, so the channels are left as they were, with no water fill. Should they be water too? Then the floor over the beds has to come out, and 27/1 should be drawn alike.",
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "pits",
-   "text": "The nine large brown shapes in the halls are pits about 6 yalm deep with no floor anyone reaches. The strip between the two pits of a hall is a walked bridge.",
+   "id": "hollows-are-ponds",
+   "text": "As the remark hollows-with-water asks, ten hollows are ponds and no pits: wall-9 (448,832), wall-20 (710,832), wall-21 (826,832), wall-29 (448,1216), wall-40 (710,1216), wall-41 (826,1216), wall-54 (1216,851), wall-55 (1216,941), wall-60 (1472,576) and wall-86 (1142,636). Their closed lines have no data-pit any more, so compose fills nothing, and no floor lies inside. For the decorator: fill each with the pond colour, rm-f-pond (S-03), right up to its line. The line is in the drawing already, so the pond needs no second edge. The floor data has deep water at the bottom, 6 yalm down and 2 yalm in the room at I-5; the 3D view does not show it. This takes back the older entries pits and upper-room-channel, which called them dry pits. The strip between the two ponds of a hall is a walked bridge and stays floor.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -100,24 +119,24 @@
     ]
    },
    "id": "upper-room-channel",
-   "text": "The narrow brown shape is a dry channel 2 yalm deep in the floor of the room at I-5, marked as a pit. People walk round its south and east ends. The 6 px strip of floor north of its west end was left out so that one line serves for wall and channel. The game map does not show this room.",
+   "text": "The narrow shape in the room at I-5, wall-86, holds water 2 yalm under the floor: a pond, see hollows-are-ponds. People walk round its south and east ends. The 6 px strip of floor north of its west end was left out so that one line serves for wall and pond edge. The game map does not show this room.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "jambs",
-   "text": "The short free walls at the corners of the halls with pits are real: thin walls about 21 px long on both sides of each arch. The game map shows them as small notches. svgq lint lists their ends as loose.",
+   "text": "The short free walls at the corners of the halls are real: thin walls about 21 px long on both sides of each arch. The game map shows them as small notches. svgq lint lists their ends as loose.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "barred-ends",
@@ -277,6 +296,22 @@
    },
    "outputs": {
     "drawing.svg": "8f15eac3fa23f9010abdcd487878ff9aa04735f0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "804d2a77fc86b0e923ff2cf4b1e42138928f9d26",
+    "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+    "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+    "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+    "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+    "walkable.geojson": "e9b2100f963a95c45ba71391d805f922dbcc0cd1"
+   },
+   "outputs": {
+    "drawing.svg": "30e266cf6aede57d9131302a42a1231b4889e691"
    }
   }
  ]
