@@ -79,6 +79,60 @@
     "E-10": "unchanged; pale strip in the cave still there (F003)"
    },
    "summary": "Both eastern caves now have their arrow and name, clear of each other and of the walls, so every exit is marked. Nothing else changed. Only low blemishes are left: four for compose and one for the cartographer."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T08:35Z",
+   "reviewed": {
+    "decor.svg": "6ca6487dd87d4bd10e0322c34a4d56a975b5d746",
+    "drawing.svg": "6aef9728dd0090f0a87e06ac73c21a631a666846",
+    "labels.json": "c03335aaa5f79810679c4a35b13d8c2f6c376bcb",
+    "map.svg": "63cb6a219cc874fd2c2d732bde39e4a23beb43af"
+   },
+   "coverage": {
+    "I-5": "the way north fades out open past its stairs, its arrow starts just beyond the end; clean",
+    "H-6": "bend and both flights of stairs right, walls join; clean",
+    "I-6": "crossing with its niche in the south right, all four ways open; clean",
+    "E-6": "cave, bend and stairs right, exit open with its arrow past the end; pale strip along the inner cave wall still there (F003)",
+    "E-7": "altar room, its drop with the red arrow and the platform edge between the side steps right; the lines fade only under the arrow's border, as E-09 has it",
+    "J-6": "the drop has its line and the red arrow westward with floor free on both sides, stairs right; clean",
+    "K-6": "corridor, stairs and bend right; clean",
+    "J-7": "stairs and cave right, exit open with its own arrow; pale strip along the inner wall still there (F003)",
+    "K-7": "stairs, bend and cave right, arrow just past the open end; pale strip still there (F003)",
+    "F-7": "corridor, its round north end and the niche in the west right; clean",
+    "G-7": "four cells with their doors open as wide as the doors; clean",
+    "F-8": "crossing, niche and round south end right; clean",
+    "G-8": "pond, outer wall, shore and the bank's two ledges are as the two remarks ask, water fills up to its lines",
+    "H-7": "corridor open to the west way, niche in the east right; clean",
+    "I-7": "long hall and its door right; the faint patch on the floor beside the door is still there (F004)",
+    "H-8": "square corridor round the room, its door in the east and all three ways open; clean",
+    "I-8": "south end of the hall and the door in the way east right; clean",
+    "D-8": "only the west wall of the apse lies on its edge, closed; clean",
+    "E-8": "round room, both doors, apse with its ledge and side steps right; no red arrow as the steps lead back up (E-09); clean",
+    "E-9": "corner of the south-western corridor right, walls join; clean",
+    "J-8": "corridor and its bend right, the name Den of Rancor stands clear of the wall; clean",
+    "J-9": "the corridor opens into the big hall without a line across, table and pillar right; clean",
+    "F-9": "the drop has its line and the red arrow eastward with floor free round it, stairs right; clean",
+    "G-9": "four cells with their doors open as wide as the doors; clean",
+    "G-10": "kitchen with its door, six tables and the north recess behind a gap right; the two near gaps of lint are the door's sides",
+    "H-9": "crossing with its niche right, all three ways open; clean",
+    "I-9": "north-west side of the hall right, stair feet open; clean",
+    "H-10": "crossing and the way east right; clean",
+    "I-10": "gallery edge, both stairs and the door right; no red arrow as the stairs lead back up (E-09); the lower door _mf1 is under the gallery's way, as two-ways-west says",
+    "E-10": "people only arrive here: red arrow into the map, no brown one, name kept, as E-09 has it; stairs and cave right; pale strip along the inner wall still there (F003)",
+    "J-10": "gallery, both stairs, the door and the way east right; wall-17 is the hall's wall below, dashed as F-07 has it; clean",
+    "K-10": "the way to 159/4 runs on and fades out open; clean",
+    "J-11": "south-east side of the hall opens into the way east, table and pillar right; clean",
+    "K-11": "the red arrow to 159/1 lies in the middle of the way, points east, its head at the fading end, no ledge and no name, as arrow-to-map-1 asks; clean",
+    "I-11": "south-west side of the hall right, walls join, table right; clean"
+   },
+   "remarks": {
+    "cartographer:garden-pond-outline": "followed: outer wall and shore run through the points given, the bump is gone, the water fills all between them, and the handoff garden-pond-floor says so",
+    "cartographer:garden-bank-ledge": "followed: ledge-24 and ledge-25 run round both corners and end at x 928, the slope between them has no line",
+    "decorator:arrow-to-map-1": "followed: one-way-to-map-1 points east in the middle of the way, about 35 px long, its head at the fading end; no ledge, stairs or name there, and the three older arrows are there"
+   },
+   "summary": "The map is sound, and every way, door, stair and drop matches the data. The red arrow at the end of the way to 159/1 is there, the garden follows its two remarks, and nothing earlier got lost. Only three low blemishes are left, all for compose."
   }
  ],
  "findings": [
@@ -141,7 +195,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The light border of the one-way arrows washes out the drop lines",
@@ -160,6 +214,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked at E-7 and J-6 again: the ledges and the side walls are still pale under the arrows' light border."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrows' border is narrow now: in E-7 the side walls of the narrow way have their full colour, and in E-7, J-6 and F-9 the drop lines fade only right at the arrow, as E-09 has it."
     }
    ]
   },
@@ -196,6 +257,13 @@
     },
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The pale strip along the inner cave wall is still there in E-6, J-7, K-7 and E-10."
+    },
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",
@@ -237,6 +305,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The faint oval west of the door _mfb is still there, seen at zoom 10."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The faint oval west of the door _mfb is still there, seen at zoom 10."
     }
    ]
   },
@@ -256,7 +331,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Garden: outer wall and shore a little off",
@@ -275,6 +350,26 @@
      "by": "reviewer",
      "status": "open",
      "text": "The cartographer has not run since; wall-t61e1f and the shore are the same."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The outer wall now runs at y 973 and y 1075 along the pond, with straight slanted sides to (843,1000) and (843,1048), and steps in to y 979 and y 1069 at x 916, as garden-pond-outline asks (the texture has that step at about x 921). The shore has straight sides at y 999 and y 1049 and one smooth round end at x 858; the bump at (886,996) is gone. The bank's edge has its ledges after garden-bank-ledge. The decorator's pond-garden and pond-garden-edge must follow; the handoff garden-pond-floor gives the points.",
+     "changed": [
+      "wall-t61e1f",
+      "floor-16",
+      "ledge-24",
+      "ledge-25"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Outer wall and shore now match the texture: water to y 973 and y 1075, straight slanted sides, a smooth round end and no bump; the pond and its edge follow."
     }
    ]
   },
@@ -359,6 +454,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The name still stands twice, as a label holds one arrow only. Both names read well and should stay until a label can hold two."
     }
    ]
   }

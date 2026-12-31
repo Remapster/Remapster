@@ -124,8 +124,8 @@
 <g id="cells-north" data-name="Northern cells">
 </g>
 <g id="garden" data-name="Garden">
-<path id="pond-garden" class="rm-f-pond" data-layer="water" d="M917,979 L883,979 L863,984 L849,998 L841,1010 L840,1024 L841,1038 L849,1052 L863,1064 L883,1069 L917,1069 L915,1066 L916,1049 L884,1051 L871,1046 L861,1036 L858,1023 L858,1014 L872,999 L886,996 L895,1000 L915,998 L915,982 Z"/>
-<path id="pond-garden-edge" class="rm-s-water_edge" data-layer="water" d="M917,979 L915,982 L915,998 L895,1000 L886,996 L872,999 L858,1014 L858,1023 L861,1036 L871,1046 L884,1051 L916,1049 L915,1066 L917,1069"/>
+<path id="pond-garden" class="rm-f-pond" data-layer="water" d="M916,979 L916,973 L871,973 L843,1000 L837,1010 L837,1037 L843,1048 L871,1075 L916,1075 L916,1069 L916,1056 L920,1051 L920,1049 L880,1049 C868,1049 858,1038 858,1024 C858,1010 868,999 880,999 L920,999 L920,997 L916,992 Z"/>
+<path id="pond-garden-edge" class="rm-s-water_edge" data-layer="water" d="M920,999 L880,999 C868,999 858,1010 858,1024 C858,1038 868,1049 880,1049 L920,1049"/>
 </g>
 <g id="square" data-name="Square corridor">
 </g>
@@ -242,8 +242,10 @@
 <path id="stair-sw-b-14" class="rm-s-stair" data-layer="stairs" d="M627,1267 L627,1293"/>
 <path id="stair-sw-b-15" class="rm-s-stair" data-layer="stairs" d="M622,1267 L622,1293"/>
 <use id="one-way-south-west" href="#rm-one-way" data-layer="decorations" x="752.6" y="1133.15" width="95.2" height="34"/>
+<use id="one-way-arrival" href="#rm-one-way" data-layer="decorations" x="600.6" y="1302.4" width="67.2" height="24.0" transform="rotate(207 627 1315)"/>
 </g>
 <g id="south" data-name="Southern corridors">
+<use id="one-way-to-map-1" href="#rm-one-way" data-layer="decorations" x="1329.2" y="1393.3" width="78.4" height="28"/>
 </g>
 <g id="kitchen" data-name="Kitchen">
 <path id="table-kitchen-1" class="rm-f-paper rm-s-decoration" data-layer="decorations" d="M880,1273 L893,1273 L893,1281 L880,1281 Z"/>

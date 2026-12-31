@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "4ee20456144b2d164b7d205750c8f9ed3e01c3c7",
+    "edges.geojson": "f310ba1929268c8dcc4025d4bdb4dba8252ab0ec",
+    "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+    "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+    "trim.json": "dace92d4ec4822dd845bdb56d6ee2d478844c39f",
+    "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ledge-north",
-   "text": "A drop of 2 yalms across the northern corridor, east side high. People can only jump down, westward. The game map ends the corridor here; the way beyond, stairs and cave to Den of Rancor, is added. A one-way arrow pointing west fits here.",
    "applies_to": {
     "box": [
      1240,
@@ -33,7 +49,9 @@
      788
     ]
    },
+   "id": "ledge-north",
    "meant": true,
+   "text": "A drop of 2 yalms across the northern corridor, east side high. People can only jump down, westward. The game map ends the corridor here; the way beyond, stairs and cave to Den of Rancor, is added. A one-way arrow pointing west fits here.",
    "for": [
     "decorator",
     "reviewer"
@@ -43,8 +61,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ledge-south-west",
-   "text": "A drop of 2 yalms across the south-western corridor, west side high. People can only jump down, eastward. The game map ends the corridor here; the way beyond to Den of Rancor is added. A one-way arrow pointing east fits here.",
    "applies_to": {
     "box": [
      782,
@@ -53,7 +69,9 @@
      1172
     ]
    },
+   "id": "ledge-south-west",
    "meant": true,
+   "text": "A drop of 2 yalms across the south-western corridor, west side high. People can only jump down, eastward. The game map ends the corridor here; the way beyond to Den of Rancor is added. A one-way arrow pointing east fits here.",
    "for": [
     "decorator",
     "reviewer"
@@ -63,8 +81,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ledge-altar",
-   "text": "Behind the altar the way from the Sacrificial Chamber ends 3 yalms above the floor: people drop in southward and cannot climb back. The line across at y 845 is that drop, not a closed wall. The short line at y 854 is the back edge of the altar platform (1.7 yalms), with steps at both its ends.",
    "applies_to": {
     "box": [
      610,
@@ -73,7 +89,9 @@
      862
     ]
    },
+   "id": "ledge-altar",
    "meant": true,
+   "text": "Behind the altar the way from the Sacrificial Chamber ends 3 yalms above the floor: people drop in southward and cannot climb back. The line across at y 845 is that drop, not a closed wall. The short line at y 854 is the back edge of the altar platform (1.7 yalms), with steps at both its ends.",
    "for": [
     "decorator",
     "reviewer"
@@ -83,8 +101,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exits-cut-off",
-   "text": "svgq reach calls z4fe, z4fc and z4fi not reachable because of the three one-way drops (ledge-1, ledge-t4a581, ledge-tf9b12). That is so in the game.",
    "applies_to": {
     "box": [
      586,
@@ -93,7 +109,9 @@
      1336
     ]
    },
+   "id": "exits-cut-off",
    "meant": true,
+   "text": "svgq reach calls z4fe, z4fc and z4fi not reachable because of the three one-way drops (ledge-1, ledge-t4a581, ledge-tf9b12). That is so in the game.",
    "for": [
     "reviewer"
    ],
@@ -102,8 +120,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "two-ways-west",
-   "text": "Two ways lie exactly over each other: the lower corridor into the hall (floor 0) and the upper passage from the gallery to map 159/4 (9 yalms). Their side walls coincide, so nothing is dashed. The upper one is on floor-L1 up to its cut at x 1088, and no context floor is drawn there because it would cover the lower corridor. The passage to 159/4 needs its own mark or label here. The jambs drawn at x 1144 are those of the upper door _mf9; those of the lower door _mf1 (x 1155) lie hidden under it and are left out as crumbs.",
    "applies_to": {
     "box": [
      1088,
@@ -112,7 +128,9 @@
      1298
     ]
    },
+   "id": "two-ways-west",
    "meant": true,
+   "text": "Two ways lie exactly over each other: the lower corridor into the hall (floor 0) and the upper passage from the gallery to map 159/4 (9 yalms). Their side walls coincide, so nothing is dashed. The upper one is on floor-L1 up to its cut at x 1088, and no context floor is drawn there because it would cover the lower corridor. The passage to 159/4 needs its own mark or label here. The jambs drawn at x 1144 are those of the upper door _mf9; those of the lower door _mf1 (x 1155) lie hidden under it and are left out as crumbs.",
    "for": [
     "decorator",
     "reviewer"
@@ -122,8 +140,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "gallery",
-   "text": "Two galleries at 8.5 yalms, each with two curved stairs down to the hall floor. The game map does not show them. The stairs are open at their feet and run from there to about y 1255 and y 1305. The dashed line at x 1299 to 1301 is the lower hall wall under the eastern gallery: the hall floor has no way out there.",
    "applies_to": {
     "box": [
      1164,
@@ -132,6 +148,8 @@
      1350
     ]
    },
+   "id": "gallery",
+   "text": "Two galleries at 8.5 yalms, each with two curved stairs down to the hall floor. The game map does not show them. The stairs are open at their feet and run from there to about y 1255 and y 1305. The dashed line at x 1299 to 1301 is the lower hall wall under the eastern gallery: the hall floor has no way out there.",
    "for": [
     "decorator",
     "reviewer"
@@ -142,26 +160,81 @@
   },
   {
    "id": "garden-pond-floor",
-   "text": "The garden floor has a gap for the pond (water at -2). The pond fills all between the island and the wall; the shore line is the decorator's. The game map shows plain ground.",
    "applies_to": {
     "box": [
-     838,
-     977,
-     924,
-     1071
+     832,
+     968,
+     932,
+     1080
     ]
    },
+   "text": "Redrawn after garden-pond-outline and F005. The pond (water at -2) now fills all between the outer wall wall-t61e1f and the shore of the island, which is the edge of floor-16. pond-garden and pond-garden-edge must follow. Water, along the wall: (916,979) (916,973) (871,973) (843,1000) (837,1010) (837,1037) (843,1048) (871,1075) (916,1075) (916,1069); then along the bank (916,1056) (920,1051) (920,1049); then the shore: straight at y 1049 to (880,1049), round end through (858,1024) to (880,999), straight at y 999 to (920,999); then the bank (920,997) (916,992) back to (916,979). The shore line runs only along the island, from (920,999) round to (920,1049): along the bank the ledges ledge-24 and ledge-25 are the edge. The game map shows plain ground here.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "stairs-seen",
-   "text": "Stairs, left as plain floor: north exit (1139-1165, y 648-690); northern corridor (x 1040-1075 and the bend down to y 819); (x 1302-1326) and (x 1357-1421 round the bend to y 819), then (1395-1421, y 845-909); long hall east (x 1229-1293, y 874-909); altar room (627-653, y 904-914 and y 938-948), beside the platform (614-628 and 652-666, y 854-863), and its way north (627-653, y 753-819); apse (597-608, y 1005-1012 and 1036-1043); south-western corridor (x 723-746) and (618-653, y 1229-1293).",
+   "id": "garden-bank-ledge",
+   "applies_to": {
+    "box": [
+     912,
+     975,
+     944,
+     1073
+    ]
+   },
+   "text": "ledge-24 and ledge-25 are the edge of the garden's bank (about -0.2) over the pond and the island (-1.5), drawn as garden-bank-ledge asks. They end free at x 928 on purpose: from there people walk down the slopes between x 928 and 940. No red arrow here, as the slopes lead back up.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "garden-middle-step",
+   "applies_to": {
+    "box": [
+     936,
+     1008,
+     944,
+     1040
+    ]
+   },
+   "text": "Question: between the two garden slopes the height map has an upright step at x 940, from y 1010 to y 1038, up to 1.3 yalms high (-1.5 to -0.2). W-05 would give it a line; garden-bank-ledge says that all between y 998 and y 1050 stays without one, so none is drawn. Is that meant for this step too?",
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "one-way-to-map-1",
+   "applies_to": {
+    "box": [
+     1344,
+     1393,
+     1386,
+     1423
+    ]
+   },
+   "text": "The passage to 159/1 is a one-way drop (E-09, the reason of this run): the data marks that people only leave here. The 3D view of the zone shows stairs up from about x 1350, then a broken floor edge with rubble at about x 1430, about 2 yalms high by eye, down to the east. That edge lies past the end of this map, so no ledge is drawn here. This map needs the red one-way arrow at the end of the way, pointing east, at about (1364,1408), in the 26 px wide corridor. The two passages to 159/4 have no such mark in the data.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      600,
@@ -170,6 +243,8 @@
      1300
     ]
    },
+   "id": "stairs-seen",
+   "text": "Stairs, left as plain floor: north exit (1139-1165, y 648-690); northern corridor (x 1040-1075 and the bend down to y 819); (x 1302-1326) and (x 1357-1421 round the bend to y 819), then (1395-1421, y 845-909); long hall east (x 1229-1293, y 874-909); altar room (627-653, y 904-914 and y 938-948), beside the platform (614-628 and 652-666, y 854-863), and its way north (627-653, y 753-819); apse (597-608, y 1005-1012 and 1036-1043); south-western corridor (x 723-746) and (618-653, y 1229-1293).",
    "for": [
     "decorator"
    ],
@@ -178,8 +253,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "caves",
-   "text": "The four cave ends are natural ground and go on far past their zone lines. Only a short piece past each line is drawn, in context. All context here is marked as not covered: the whole map lies under a roof, and the game map draws its exit with solid sides.",
    "applies_to": {
     "box": [
      584,
@@ -188,6 +261,8 @@
      784
     ]
    },
+   "id": "caves",
+   "text": "The four cave ends are natural ground and go on far past their zone lines. Only a short piece past each line is drawn, in context. All context here is marked as not covered: the whole map lies under a roof, and the game map draws its exit with solid sides.",
    "for": [
     "reviewer"
    ],
@@ -196,8 +271,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "left-out",
-   "text": "Left out on purpose, all over the map: wall pillars and corner columns, rubble, free pillars of the hall, the altar, and the low kitchen counters.",
    "applies_to": {
     "box": [
      866,
@@ -206,6 +279,8 @@
      1310
     ]
    },
+   "id": "left-out",
+   "text": "Left out on purpose, all over the map: wall pillars and corner columns, rubble, free pillars of the hall, the altar, and the low kitchen counters.",
    "for": [
     "reviewer"
    ],
@@ -214,8 +289,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-z4fc",
-   "text": "svgq reach calls this exit not reachable because of the one-way drop ledge-t4a581. That is so in the game.",
    "applies_to": {
     "box": [
      1360,
@@ -224,7 +297,9 @@
      935
     ]
    },
+   "id": "exit-z4fc",
    "meant": true,
+   "text": "svgq reach calls this exit not reachable because of the one-way drop ledge-t4a581. That is so in the game.",
    "for": [
     "reviewer"
    ],
@@ -233,8 +308,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-z4fi",
-   "text": "svgq reach calls this exit not reachable because of the one-way drop ledge-tf9b12. That is so in the game.",
    "applies_to": {
     "box": [
      590,
@@ -243,7 +316,9 @@
      760
     ]
    },
+   "id": "exit-z4fi",
    "meant": true,
+   "text": "svgq reach calls this exit not reachable because of the one-way drop ledge-tf9b12. That is so in the game.",
    "for": [
     "reviewer"
    ],
@@ -266,6 +341,22 @@
    },
    "outputs": {
     "drawing.svg": "0472dacbf34236e85f0ae9f9d84b787b53dc065b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "4ee20456144b2d164b7d205750c8f9ed3e01c3c7",
+    "edges.geojson": "f310ba1929268c8dcc4025d4bdb4dba8252ab0ec",
+    "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+    "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+    "trim.json": "dace92d4ec4822dd845bdb56d6ee2d478844c39f",
+    "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+   },
+   "outputs": {
+    "drawing.svg": "6aef9728dd0090f0a87e06ac73c21a631a666846"
    }
   }
  ]

@@ -38,30 +38,52 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "47c0b41e24e920e835bfbb89e7672f10cf7fd08f",
+    "drawing.svg": "6aef9728dd0090f0a87e06ac73c21a631a666846",
+    "edges.geojson": "f310ba1929268c8dcc4025d4bdb4dba8252ab0ec",
+    "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+    "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+    "trim.json": "dace92d4ec4822dd845bdb56d6ee2d478844c39f",
+    "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "garden-pond-drawn",
-   "text": "The pond is in the data (-2 yalm, lily pads) though the game map shows plain ground. It is drawn between the wall and the shore of the drawn floor.",
    "applies_to": {
     "box": [
-     838,
-     977,
-     918,
-     1071
+     832,
+     968,
+     932,
+     1080
     ]
    },
+   "id": "garden-pond-drawn",
+   "text": "The pond is in the data (-2 yalm, lily pads) though the game map shows plain ground. It now fills all between the outer wall wall-t61e1f and the island's shore (the edge of floor-16), after the cartographer's garden-pond-floor. The thin shore line runs only round the island; along the bank ledge-24 and ledge-25 are the edge.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "two-ways-west-unmarked",
-   "text": "The upper passage from the gallery to map 159/4 lies exactly over the lower corridor. The cartographer asked for a mark or label. None is drawn: E-04 lets nothing name the map a passage leads to, and neither the game map nor the data has a name for it.",
    "applies_to": {
     "box": [
      1088,
@@ -70,6 +92,8 @@
      1298
     ]
    },
+   "id": "two-ways-west-unmarked",
+   "text": "The upper passage from the gallery to map 159/4 lies exactly over the lower corridor. The cartographer asked for a mark or label. None is drawn: E-04 lets nothing name the map a passage leads to, and neither the game map nor the data has a name for it.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +102,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "two-labels-two-caves",
-   "text": "The two eastern caves to Den of Rancor have a label each, though E-05 asks for one within 160 px: a label holds one arrow only, and F006 asks for an arrow at both. If compose learns to draw two arrows to one name, exit.zone_line:z4fg can go.",
    "applies_to": {
     "box": [
      1267,
@@ -88,6 +110,8 @@
      1085
     ]
    },
+   "id": "two-labels-two-caves",
+   "text": "The two eastern caves to Den of Rancor have a label each, though E-05 asks for one within 160 px: a label holds one arrow only, and F006 asks for an arrow at both. If compose learns to draw two arrows to one name, exit.zone_line:z4fg can go.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +120,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "altar-left-out",
-   "text": "The small altar at (640, 869) is left out: the one-way arrow of the drop behind it (y 845) runs over that spot and hid it. The game map does not show the altar.",
    "applies_to": {
     "box": [
      628,
@@ -106,6 +128,8 @@
      876
     ]
    },
+   "id": "altar-left-out",
+   "text": "The small altar at (640, 869) is left out: the one-way arrow of the drop behind it (y 845) runs over that spot and hid it. The game map does not show the altar.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +138,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tables-and-pillars",
-   "text": "Six stone tables in the kitchen, four in the big hall and six free pillars are added from the height map and the 3D view; the game map does not show them. Pillars that touch a wall, stairs or the gallery's edge are left out.",
    "applies_to": {
     "box": [
      870,
@@ -124,12 +146,50 @@
      1385
     ]
    },
+   "id": "tables-and-pillars",
+   "text": "Six stone tables in the kitchen, four in the big hall and six free pillars are added from the height map and the 3D view; the game map does not show them. Pillars that touch a wall, stairs or the gallery's edge are left out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-to-map-1",
+   "applies_to": {
+    "box": [
+     1340,
+     1388,
+     1400,
+     1428
+    ]
+   },
+   "text": "The red arrow at the end of the way to 159/1 is what arrow-to-map-1 asks for (E-09). No ledge is drawn at it on purpose: the edge lies past the end of this map, on 159/1. Its tip reaches about 8 px past the fading end.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arrival-only-e10",
+   "applies_to": {
+    "box": [
+     600,
+     1290,
+     930,
+     1440
+    ]
+   },
+   "text": "The data marks exit z4fe as one where people only arrive. By E-09 it has no brown exit arrow, and a red one-way arrow points into the map. arrow-to-map-1 does not ask for this; the three older red arrows are as they were. The name stays, nearer to the cave. To undo it: take out one-way-arrival and give exit.zone_line:z4fe back its arrow (angle 35, gap 63, length 84) and offset (140.88, 93.12).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -165,6 +225,42 @@
    "outputs": {
     "decor.svg": "5b6d7a0f1db6d3d2b5618d4c3418cf1e7cb90c9f",
     "labels.json": "2f7abfbc03ef54ce49a7468d678c191f5f3d4c0c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "47c0b41e24e920e835bfbb89e7672f10cf7fd08f",
+    "drawing.svg": "0472dacbf34236e85f0ae9f9d84b787b53dc065b",
+    "edges.geojson": "f310ba1929268c8dcc4025d4bdb4dba8252ab0ec",
+    "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+    "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+    "trim.json": "dace92d4ec4822dd845bdb56d6ee2d478844c39f",
+    "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+   },
+   "outputs": {
+    "decor.svg": "afd018333d902c61838c78b0ef2be38bf4cb14da",
+    "labels.json": "2f7abfbc03ef54ce49a7468d678c191f5f3d4c0c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "47c0b41e24e920e835bfbb89e7672f10cf7fd08f",
+    "drawing.svg": "6aef9728dd0090f0a87e06ac73c21a631a666846",
+    "edges.geojson": "f310ba1929268c8dcc4025d4bdb4dba8252ab0ec",
+    "features.geojson": "94dae52d433515aceb385ae01adff7aa54ba18b2",
+    "frame.json": "b9262fe3d56b96c94461f342955efd837b511882",
+    "trim.json": "dace92d4ec4822dd845bdb56d6ee2d478844c39f",
+    "walkable.geojson": "ecb6ef08690df329bb18770f2b189679685d6560"
+   },
+   "outputs": {
+    "decor.svg": "6ca6487dd87d4bd10e0322c34a4d56a975b5d746",
+    "labels.json": "c03335aaa5f79810679c4a35b13d8c2f6c376bcb"
    }
   }
  ]
