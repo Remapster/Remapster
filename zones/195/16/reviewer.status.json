@@ -205,6 +205,94 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #730",
+   "new_remarks": [
+    "cartographer:tunnel-drops-ledges",
+    "decorator:tunnel-drops-arrows",
+    "decorator:smaller-red-arrows"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "361b1b1882e9ff2fd6109eb1bd98a4c9f0cf677c",
+      "drawing.svg": "028e90237c6897e2fd5db115c920d320c082866f",
+      "labels.json": "6dea7b0ca16f13eb364fd1ed237a58da74b87959",
+      "map.svg": "d65beb8ff42dead26816791902b247cf2a678604"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "K-8/b1",
+       "severity": "medium",
+       "category": "design",
+       "title": "Ragged pale patches on the floor of caves near 16 yalm"
+      }
+     ],
+     "remarks": {
+      "cartographer:tunnel-drops-ledges": "238a493dd16c",
+      "decorator:smaller-red-arrows": "ef5e1775cfcf",
+      "decorator:tunnel-drops-arrows": "a52f76d7ccda"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:tunnel-drops-ledges",
+     "decorator:tunnel-drops-arrows",
+     "decorator:smaller-red-arrows"
+    ],
+    "remarks": {
+     "cartographer:tunnel-drops-ledges": "238a493dd16c",
+     "decorator:tunnel-drops-arrows": "a52f76d7ccda",
+     "decorator:smaller-red-arrows": "ef5e1775cfcf"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a55e8b67affb376fc295c0a9c60b65166519c054",
+      "frame.json": "6501cf8f8d79af085567e9f874e3e7a905605121",
+      "walkable.geojson": "9afc623f4ebf57217545d977d490d7c2905efcbc"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "e48d2efa9c366454b1e46340c7be8d2164da7852",
+      "edges.geojson": "bd61bd458ec2b4ceee089f81a549ec2d1c404cb0",
+      "features.geojson": "a55e8b67affb376fc295c0a9c60b65166519c054",
+      "frame.json": "6501cf8f8d79af085567e9f874e3e7a905605121",
+      "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+      "walkable.geojson": "9afc623f4ebf57217545d977d490d7c2905efcbc"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c395c3b5458df5b461f6cbefadf3ce15047162fa",
+      "drawing.svg": "028e90237c6897e2fd5db115c920d320c082866f",
+      "edges.geojson": "bd61bd458ec2b4ceee089f81a549ec2d1c404cb0",
+      "features.geojson": "a55e8b67affb376fc295c0a9c60b65166519c054",
+      "frame.json": "6501cf8f8d79af085567e9f874e3e7a905605121",
+      "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+      "walkable.geojson": "9afc623f4ebf57217545d977d490d7c2905efcbc"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -242,6 +330,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #730; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

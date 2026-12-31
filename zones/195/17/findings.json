@@ -55,6 +55,36 @@
     "J-10": "unchanged; exit open and fading, arrow starts at the road's end and points south"
    },
    "summary": "The stones in the side chambers and the pedestal in the south are gone, as on the other maps of the zone; nothing else changed. All ways are open, the walls join, and the exit's name and arrow stand as on the game map. Two low blemishes that compose makes are left."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T09:15Z",
+   "reviewed": {
+    "decor.svg": "fa31cd639a41f329132e5c32cdc5117870db0634",
+    "drawing.svg": "667f9e48adda9ee3d78ad8eb135d9d40dcd20a66",
+    "labels.json": "63e704c9a2d8dfbe581dba6dc9f97af51548870c",
+    "map.svg": "69a1dee1f856db14c4ec66924d3b2dc8a28eb97c"
+   },
+   "coverage": {
+    "I-6": "the laid corridor bends east as in the data and on the game map; walls join and the way is open",
+    "J-6": "the red one-way arrow drop-to-map-1 stands at the fading end and points east; walls and fade are there, no ledge, stairs or name",
+    "I-7": "both side chambers open to the corridor, stairs in three flights with a plain landing at y 890 to 902, no added tread",
+    "G-7": "the west passage to 195/16 is open and fades out; walls follow the cave as in the data",
+    "H-7": "the laid corridor with its corner and three flights; the landing at x 1022 to 1032 is plain, no added tread",
+    "G-8": "the cave bends east with both walls whole, nothing across it",
+    "H-8": "the fork, the wide cave and the north side of the rock are open and right; the drops listed at about (1005, 1056) are rubble and the wall's foot",
+    "I-8": "only the south wall of the south chamber reaches in; the rest is bare paper, as on the game map",
+    "H-9": "the loop round the rock is closed, with paper inside, and open on all sides to walk round",
+    "I-9": "both arms of the cave have whole walls and the shape of the data; the ways are open",
+    "J-9": "the cave climbs to the exit in two shades, as the height map has it; walls whole, way open",
+    "I-10": "the fork is open; the south branch ends in a closed round end, as in the data and on the game map",
+    "J-10": "the way to Batallia Downs is open and fades; the brown arrow starts at its end and points south, as on the game map"
+   },
+   "remarks": {
+    "decorator:arrow-to-map-1": "followed"
+   },
+   "summary": "The end of the way to 195/15 now has its red one-way arrow, as the remark and E-09 ask, and nothing around it was lost. All ways are open, the walls join, and the exit's name and arrow stand as on the game map. The two blemishes that compose made (F001, F002) are gone; no new findings."
   }
  ],
  "findings": [
@@ -74,7 +104,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "compose draws a tread on two level landings",
@@ -93,6 +123,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Both added treads are still in map.svg: stair-west-5.half0 at x 1027 and stair-north-low-5.half1 at y 896. compose has to stop adding them; the decorator has nothing to change."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "map.svg has no added tread any more: its stair lines are those of decor.svg, and both landings (x 1022 to 1032 and y 890 to 902) are plain."
     }
    ]
   },
@@ -112,7 +149,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Faint darker strip across the west passage",
@@ -131,6 +168,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The faint strip at x 896 still crosses the west passage. It comes from compose's height tone; the drawing has not changed."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "A crop at zoom 16 shows the floor going on across x 896 with no darker strip."
     }
    ]
   },
