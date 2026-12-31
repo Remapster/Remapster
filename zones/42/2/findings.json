@@ -72,6 +72,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Checked first whether people get in. On the line of each unseen wall, the height map's level floor ends within about 1 px of the wall's two ends. The strips past the ends (up to 4.5 px in walkable.geojson) are the foot of the rock, where the height map rises or has no floor. reachable.geojson does count the tunnels as reached and does not say why; I found no way past the walls. So each tunnel now ends in a natural wall along its unseen wall, joined to both sides (wall-43 to wall-46), and the floor and walls behind are gone. The short piece on the cave side stays. The handoff closed-tunnels is rewritten.",
+     "changed": [
+      "floor-1",
+      "wall-tf89b1",
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "wall-43",
+      "wall-44",
+      "wall-45",
+      "wall-46"
+     ]
     }
    ]
   }
