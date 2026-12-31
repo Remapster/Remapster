@@ -1,0 +1,188 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9149f5f8743aaa6b0c8c5eae2d90760b2773c963",
+    "features.geojson": "e442773799fde887c7a6cae30f7a000ab8c5966b",
+    "frame.json": "4fb1244c1a64e09cbcc206cccffc4f005b79a974",
+    "trim.json": "b91f78aff8eef8bff2a77b3f326e46e0c3dcbe67",
+    "walkable.geojson": "d43c1296905da2a92f0f103d854d101046b38414"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "grove-raised",
+   "text": "The ground north, east and west of the garden is raised (2.3 to 15 yalm over it) and no picture shows a way up, so it is bare paper behind one full line (F-05). reachable.geojson calls the grove north of the garden reached on foot, but the only step up is a rock face of about 2.5 yalm. The door box _7sa (6 yalm wide, 3 tall) stands along that face at 1041,688: it may be a wall that goes away, or a way up. Question for the editor: can players get onto the grove in the game? If so, it needs floor and an opening at _7sa.",
+   "applies_to": {
+    "box": [
+     840,
+     420,
+     1130,
+     705
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-gate",
+   "text": "The rock _7sj at 792,979 opens and shuts: with it shut, nobody gets west. The way is drawn open (E-01) and the place could have a marker. The data does not say when it opens. Rock leans over the way but does not close above it, so its sides are solid.",
+   "applies_to": {
+    "box": [
+     604,
+     956,
+     840,
+     1045
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cove-end",
+   "text": "The cove is drawn closed: its west and south lines are the shore at about -1.75 yalm, its short north-west line is where the data ends. The data lists no exit here. The zone has a second map (280/101), and whether this way leads to it is not known. If it does, the north-west line has to open.",
+   "applies_to": {
+    "box": [
+     448,
+     968,
+     545,
+     1076
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "garden-shore",
+   "text": "The south line of the garden is the shore. It stands where the floor data ends and an unseen wall stops people, not at the traced line wall-te3f87 further north, which crosses dry beach. The sea begins at this line. The shore of the cove is the line wall-2.",
+   "applies_to": {
+    "box": [
+     800,
+     1024,
+     1178,
+     1099
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "garden-island",
+   "meant": true,
+   "text": "The map has no exits in the data, so the reach check calls the whole garden an island. It is one connected floor from the garden through the rock to the cove.",
+   "applies_to": {
+    "box": [
+     448,
+     672,
+     1180,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-and-stream",
+   "text": "The closed line wall-t482d9 is the edge of the pond and has no floor inside: fill it as a pond. The two pale lines north of it are the banks of the stream bed that comes down to it, about 2 yalm under the grass. The brief lists no water in the stream bed.",
+   "applies_to": {
+    "box": [
+     838,
+     420,
+     1000,
+     788
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "things-on-floor",
+   "text": "Plain floor runs on under these, which need their own shapes: the ore boulder at 1080,712, the wooden platform at 1058,722 and the three furrows at 1068,816, 1068,848 and 1068,880. The drops check names the crops on the furrows; they get no ledge.",
+   "applies_to": {
+    "box": [
+     1030,
+     695,
+     1108,
+     890
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "far-coast",
+   "text": "The pale lines in the south-west and south-east are the coast of far land nobody reaches; they run off the map on purpose. The east headland's line ends open at 1316,1088, where the data ends. The rocks in the sea at 895,1270 and 990,1225 lie at -1.9 yalm and lower, so they have no outline.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9149f5f8743aaa6b0c8c5eae2d90760b2773c963",
+    "features.geojson": "e442773799fde887c7a6cae30f7a000ab8c5966b",
+    "frame.json": "4fb1244c1a64e09cbcc206cccffc4f005b79a974",
+    "trim.json": "b91f78aff8eef8bff2a77b3f326e46e0c3dcbe67",
+    "walkable.geojson": "d43c1296905da2a92f0f103d854d101046b38414"
+   },
+   "outputs": {
+    "drawing.svg": "1ae74e4b056f4a2234d67eb8cd5c2934cae31304"
+   }
+  }
+ ]
+}
