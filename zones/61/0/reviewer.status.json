@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -181,6 +181,28 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #253",
+   "new_remarks": [
+    "cartographer:south-islet-full",
+    "cartographer:covered-way-step-c7",
+    "cartographer:covered-way-step-j8",
+    "decorator:lebros-cavern-name",
+    "decorator:covered-way-arrow-c7",
+    "decorator:covered-way-arrow-j8"
+   ],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -203,6 +225,11 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #253; first the cartographer"
   }
  ]
 }
