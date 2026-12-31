@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b14bdd83d436fd73536062d72736c0bfa275b367",
+    "features.geojson": "838777a4eb4ccc02eae60062a11f1169616265be",
+    "frame.json": "13871decbf7482d25c6cbe6f0eda537e4ab0872e",
+    "trim.json": "3edb99002e0bc9309d5d018d8fe4006593b4430a",
+    "walkable.geojson": "a9842c8fbd3051a0e6c449f1bee90ff5ac15cdf1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "corridor-wall-line",
+   "text": "The corridor's walls stand on the outer of the two traced lines, not on the inner one as the surveyor's note corridor-double-lines advises. Measured across six bays: between the two lines the floor only rises 0.4 to 0.5 yalm in small steps (137.0 to 137.4, at the exit end 138.4 to 138.9), which people can walk up; the rise of about 1.5 yalms is at the outer line. The arena's rim is drawn at the same step. The strips at 140 to 143 yalm lie outside the outer line and are left out.",
+   "applies_to": {
+    "box": [
+     800,
+     360,
+     1544,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-piers",
+   "text": "The six pairs of piers are the arches that narrow the corridor. They are about 1.1 yalm deep, so W-07 would allow leaving them out; they are kept on purpose, as they give the arches their true width and are the corridor's main feature. Their small corner mouldings are left out.",
+   "applies_to": {
+    "box": [
+     800,
+     360,
+     1544,
+     1340
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hollow-pillars",
+   "text": "Three pillars against the arena's wall, at about (664, 1312), (884, 1464) and (628, 1592), are drawn as bays in the rim. The small floor inside each is closed off and is left out on purpose.",
+   "applies_to": {
+    "box": [
+     600,
+     1264,
+     928,
+     1648
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Two flights of steps cross the corridor, at about (1256, 720) and (1192, 804), with a landing between them; they go up toward the exit in the north-east. The floor is plain there. See the texture map for the treads.",
+   "applies_to": {
+    "box": [
+     1136,
+     672,
+     1320,
+     856
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dais",
+   "text": "The middle of the arena is a round platform 0.4 yalm high, centre about (727, 1453), radius about 112 px, with a small step at about (804, 1352) toward the corridor. People walk up and down it, so it has no wall line (W-05). Whether it is shown as a landmark is the decorator's choice.",
+   "applies_to": {
+    "box": [
+     612,
+     1300,
+     848,
+     1568
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-door",
+   "text": "The way to Ru'Aun Gardens leaves through a double stone door at about (1488, 412). The wall is open there and a short way on is drawn behind it, marked as covered because the gate stands over it; the data has no ground there. The starting label and arrow for z508 lie on the corridor, since the exit's anchor is the middle of its box, well before the door: the label crosses the wall there and needs another place.",
+   "applies_to": {
+    "box": [
+     1440,
+     340,
+     1560,
+     460
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b14bdd83d436fd73536062d72736c0bfa275b367",
+    "features.geojson": "838777a4eb4ccc02eae60062a11f1169616265be",
+    "frame.json": "13871decbf7482d25c6cbe6f0eda537e4ab0872e",
+    "trim.json": "3edb99002e0bc9309d5d018d8fe4006593b4430a",
+    "walkable.geojson": "a9842c8fbd3051a0e6c449f1bee90ff5ac15cdf1"
+   },
+   "outputs": {
+    "drawing.svg": "8c38cc45dcb75955a2123976ade4c592b2fb0b4b"
+   }
+  }
+ ]
+}

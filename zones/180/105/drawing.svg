@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="arena" data-name="Arena">
+<path id="floor-1" class="rm-f-floor_built" data-layer="floor-L0" d="M791,1264 L696,1254 L679,1275 L688,1319 L688,1341 L681,1349 L670,1349 L653,1335 L628,1297 L600,1297 L539,1380 L528,1484 L570,1580 L600,1585 L631,1553 L650,1543 L660,1546 L666,1555 L662,1576 L641,1617 L655,1642 L759,1653 L854,1610 L916,1526 L908,1501 L863,1487 L844,1475 L842,1465 L846,1456 L867,1448 L913,1446 L927,1422 L888,1335 L905,1313 L885,1299 L904,1273 L923,1287 L1027,1144 L1008,1130 L1026,1105 L1045,1119 L1148,976 L1129,962 L1148,936 L1167,950 L1271,807 L1252,793 L1269,769 L1289,783 L1392,639 L1373,625 L1392,599 L1411,613 L1490,505 L1470,491 L1489,465 L1509,479 L1530,449 L1509,433 L1455,395 L1433,378 L1411,408 L1430,422 L1411,448 L1392,434 L1314,543 L1333,557 L1314,583 L1295,569 L1191,712 L1210,726 L1192,750 L1173,736 L1070,880 L1089,894 L1070,919 L1051,906 L948,1048 L967,1062 L949,1087 L929,1073 L826,1217 L845,1231 L826,1256 L807,1243 Z"/>
+<path id="wall-t0cbcd" class="rm-s-wall_built" data-layer="walls" d="M791,1264 L696,1254 L679,1275"/>
+<path id="wall-t084b3" class="rm-s-wall_built" data-layer="walls" d="M679,1275 L688,1319 L688,1341 L681,1349 L670,1349 L653,1335 L628,1297"/>
+<path id="wall-1" class="rm-s-wall_built" data-layer="walls" d="M628,1297 L600,1297 L539,1380 L528,1484 L570,1580 L600,1585"/>
+<path id="wall-t9ed31" class="rm-s-wall_built" data-layer="walls" d="M600,1585 L631,1553 L650,1543 L660,1546 L666,1555 L662,1576 L641,1617"/>
+<path id="wall-tbc340" class="rm-s-wall_built" data-layer="walls" d="M641,1617 L655,1642 L759,1653 L854,1610 L916,1526 L908,1501"/>
+<path id="wall-t75275" class="rm-s-wall_built" data-layer="walls" d="M908,1501 L863,1487 L844,1475 L842,1465 L846,1456 L867,1448 L913,1446"/>
+<path id="wall-t8efce" class="rm-s-wall_built" data-layer="walls" d="M913,1446 L927,1422 L888,1335"/>
+</g>
+<g id="corridor" data-name="Corridor">
+<path id="floor-2" class="rm-f-floor_built" data-layer="context" data-covered="yes" d="M1455,395 L1482,358 L1536,396 L1509,433 Z"/>
+<path id="wall-t20787" class="rm-s-wall_built" data-layer="walls" d="M791,1264 L807,1243 L826,1256 L845,1231 L826,1217 L929,1073 L949,1087 L967,1062 L948,1048 L1051,906 L1070,919 L1089,894 L1070,880 L1173,736"/>
+<path id="wall-tdfe55" class="rm-s-wall_built" data-layer="walls" d="M1173,736 L1192,750 L1210,726 L1191,712 L1295,569 L1314,583 L1333,557 L1314,543 L1392,434 L1411,448 L1430,422 L1411,408 L1433,378 L1455,395"/>
+<path id="wall-t049e9" class="rm-s-wall_built" data-layer="walls" d="M888,1335 L905,1313 L885,1299 L904,1273 L923,1287 L1027,1144 L1008,1130 L1026,1105 L1045,1119 L1148,976 L1129,962 L1148,936 L1167,950 L1271,807"/>
+<path id="wall-t90e59" class="rm-s-wall_built" data-layer="walls" d="M1271,807 L1252,793 L1269,769 L1289,783 L1392,639 L1373,625 L1392,599 L1411,613 L1490,505 L1470,491 L1489,465 L1509,479 L1530,449 L1509,433"/>
+</g>
+</svg>
