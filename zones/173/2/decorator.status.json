@@ -94,6 +94,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "cb489e263bed45a8b757119d49df4a0063b7c867",
+    "drawing.svg": "c1600862daf462f2cb72b9daffea5012887d33cf",
+    "edges.geojson": "4f3adf4deba74ad4e74feb51be8b29fb3ed22945",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "trim.json": "e8c68839d23c8c40292f4d4ec1ada53f5d5f055a",
+    "walkable.geojson": "595c37c67e4d7290acf04fdd412d89b83882c63c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -124,14 +143,14 @@
      1008
     ]
    },
-   "id": "decor-pits",
-   "text": "The two dry pits at the east end have no fill, edge or red arrow in decor.svg any more (ticket #350, W-12, E-09). compose fills them from the cartographer's closed lines wall-5 and wall-t3089e; the preview shows both filled. They stay pits, not water, as finding F005 asked, though the brief's water table lists them.",
+   "id": "decor-ponds-east",
+   "text": "The two hollows at the east end, M-7 and N-8, are ponds now, as the cartographer's remark hollows-with-water and handoff stream-openings say (W-12). water.pond-north and water.pond-south fill them with the pond colour, rm-f-pond (S-03), on the same points as the lines wall-5 and wall-t3089e, which are their edges. No edge or red arrow of mine. This takes back what finding F005 and my older handoff decor-pits said about dry pits. The 3D view and the game's map show no water there; the floor data does. The bit of water at (1720, 1020) lies behind the wall and is left out, as the cartographer says.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -152,7 +171,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "decor-hall-rocks",
    "applies_to": {
     "box": [
      1340,
@@ -161,6 +179,7 @@
      1080
     ]
    },
+   "id": "decor-hall-rocks",
    "text": "Remark hall-rocks is not carried out, on purpose: no rm-rock stencils on the four outcrops. The cartographer has since drawn them as closed outlines with bare paper inside (wall-15 to wall-18), by W-08, which Akaden and Spalose decided on 2026-12-30; the remark says itself that an editor's word counts more. I tried both together in the preview: the stencil does not cover the outline, and each rock shows twice. If the stencils are wanted after all, the four outlines have to go first; the stencils then go at x, y (1347, 1013), (1437, 1015), (1414, 975), (1372, 1054), 28 by 20 px. Map 173/1 has stencils for its two rocks, so the two maps differ here (Z-01).",
    "for": [
     "reviewer"
@@ -170,7 +189,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "decor-hall-steps",
    "applies_to": {
     "box": [
      786,
@@ -179,6 +197,7 @@
      1172
     ]
    },
+   "id": "decor-hall-steps",
    "text": "Seven stair lines for remark hall-steps, traced from the step edges in the texture and the height map. Gaps are up to about 10 px, as the real steps lie. The top line starts at x 788, a little west of the 792 in the remark, because that edge runs from x 788 to 791. The lines stop short of the walls where rock banks stand.",
    "for": [
     "reviewer"
@@ -188,7 +207,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "decor-drops",
    "applies_to": {
     "box": [
      1010,
@@ -197,6 +215,7 @@
      1132
     ]
    },
+   "id": "decor-drops",
    "text": "The galleries and the north shelf (1536, 935) have one small red arrow for each ledge (E-09, finding F009). The sides of the rock bridge are drops too, but have none of their own, as the finding says.",
    "for": [
     "reviewer"
@@ -291,6 +310,24 @@
    },
    "outputs": {
     "decor.svg": "a2d3cb653fe6b7e5984854afa1921dbc17970b30",
+    "labels.json": "8b5d35366d8769aa1945ad9b920b1852da404cab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "cb489e263bed45a8b757119d49df4a0063b7c867",
+    "drawing.svg": "c1600862daf462f2cb72b9daffea5012887d33cf",
+    "edges.geojson": "4f3adf4deba74ad4e74feb51be8b29fb3ed22945",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "trim.json": "e8c68839d23c8c40292f4d4ec1ada53f5d5f055a",
+    "walkable.geojson": "595c37c67e4d7290acf04fdd412d89b83882c63c"
+   },
+   "outputs": {
+    "decor.svg": "ef3cc5d4f80f754cc6c3e1d4583ef4881727ab9d",
     "labels.json": "8b5d35366d8769aa1945ad9b920b1852da404cab"
    }
   }
