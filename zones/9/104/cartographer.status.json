@@ -1,0 +1,198 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c4bc5281e9c8975f8b916c92a4aa946ef26e3abf",
+    "features.geojson": "a9c262c343d641f6476e8db448bba97cee8babec",
+    "frame.json": "0591e9dbb5f86229e2d2a34a0cc416565154f02e",
+    "trim.json": "c740bbd9c6260679e043811a6a8a8c835f8d5aae",
+    "walkable.geojson": "7d8641a9adf7b9eccb95256b6c0adcf74e82e71d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shrine-half",
+   "text": "The domed shrine (4 yalm high). The data has only its east half; to the west is a half-round opening, 10 px in radius, with nothing under it. The outline follows exactly that, so it is lopsided on purpose: the floor west of the opening is walkable in the data. Inside the dome are the treads of a spiral stair, about 2 yalm under its rim. No hole or pit mark is set. Editor: what does one see there in the game - does a second half close it, does it open, and does a stair lead down? If it is a whole dome, the outline becomes round.",
+   "applies_to": {
+    "box": [
+     732,
+     1004,
+     761,
+     1044
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rubble-line",
+   "text": "Fallen blocks fill the south corridor from side to side, so a natural wall line closes it at their east front (E-01). The blocks lie from there west to about x 1012, on plain floor: rocks there would explain the line. That nobody gets over them comes from the simulated walker, not from a test in the game.",
+   "applies_to": {
+    "box": [
+     1012,
+     1137,
+     1056,
+     1167
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "beyond-rubble",
+   "text": "Floor behind the rubble that nobody reaches: pale walls on purpose (F-03). Its west end is a black opening in the game with no geometry, exit or passage behind it, so a pale wall closes it (E-01). No label, no arrow, no fade. Editor: say so if a way is known there.",
+   "applies_to": {
+    "box": [
+     958,
+     1137,
+     1056,
+     1167
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-door",
+   "text": "Door _i9h stands on the west edge of the lift, in the open hall, with no wall beside it: 8 yalm wide, 5 tall. By its place it is the gate of the lift, there while the lift is away; this is a guess, no picture shows it. The way is left open. A marker may be wanted.",
+   "applies_to": {
+    "box": [
+     1007,
+     1007,
+     1041,
+     1041
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift",
+   "text": "The lift is level with the hall floor: no shaft and no ledge. It needs its Elevator label. Four columns of about 1.5 yalm stand at its diagonals and carry a stone ring overhead; too small for walls, left out. The two rings in the hall floor are steps under half a yalm, no line.",
+   "applies_to": {
+    "box": [
+     1007,
+     1007,
+     1041,
+     1041
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform",
+   "text": "Solid stone platform, 2.5 yalm high, with a line round it and stairs on its south side, x 1146 to 1158, y 903 to 918. The two short lines beside the stairs end free on purpose, where the drop falls under half a yalm. Nothing lies under it, so no dashed walls. The exit to Beaucedine Glacier is on top of it, with no opening in any wall: people are carried from there.",
+   "applies_to": {
+    "box": [
+     1136,
+     874,
+     1168,
+     918
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-stairs",
+   "text": "Two flights of stairs, drawn as plain floor: one down the east corridor, about y 1094 to 1139, one going on west down the south corridor, about x 1139 to 1094.",
+   "applies_to": {
+    "box": [
+     1090,
+     1094,
+     1166,
+     1166
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-things-left-out",
+   "text": "Left out on purpose: the half-round pilasters along the corridors and in the north room (1 yalm deep), the frame of door _i95 at x 960 (0.6 yalm on each side), and the four small posts round the shrine at about (729,1001), (755,1001), (729,1047), (755,1047). The five larger piers of the round room are drawn.",
+   "applies_to": {
+    "box": [
+     700,
+     864,
+     1186,
+     1167
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c4bc5281e9c8975f8b916c92a4aa946ef26e3abf",
+    "features.geojson": "a9c262c343d641f6476e8db448bba97cee8babec",
+    "frame.json": "0591e9dbb5f86229e2d2a34a0cc416565154f02e",
+    "trim.json": "c740bbd9c6260679e043811a6a8a8c835f8d5aae",
+    "walkable.geojson": "7d8641a9adf7b9eccb95256b6c0adcf74e82e71d"
+   },
+   "outputs": {
+    "drawing.svg": "9a9df2e86a5caa1d6a6634ab5e0b427a5c6aa585"
+   }
+  }
+ ]
+}
