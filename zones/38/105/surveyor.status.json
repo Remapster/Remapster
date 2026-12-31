@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (ground 0.997; all floor 0.997); marked not floor, in none of these shares: 247.7 m.u.² of reached floor: ground.ops[3] 247.7 (the ground is flat and under 2 yalms high; what is higher is the tops of trees, bones, mounds and the four ruined arches); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ecc825ee2254f8f56ce095c0110d81331e02d03f",
+    "frame.json": "9f79aa7dadf09a1b1874ff06202cc5b21152d834",
+    "walkable.geojson": "b6979ee37729666b73b4e8320175a1df38fa21f9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "backdrop-removed",
+   "text": "The trim removes the flat pictures of islands 20 and 40 yalms above and below the fields, and their pillars. They are backdrop: no floor of this map. Only the four fields are land; round them is empty air, so the rim of each field is a cliff edge all the way.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trees-removed",
+   "text": "The trim removes all trees (meshes m_w3*, _m_w3*), as their crowns hide the ground. They stand in loose groups on all four fields; the untrimmed view shows where. There is no game map to say which to draw.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stray-lines-inside",
+   "text": "The wall lines inside the fields, round the grass patches and the bones, are no walls or ledges that I could see: the ground there is flat or rises softly. The outer lines are the real rims.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "four-arches",
+   "text": "The dark squares at map units (203,160), (107,256), (276,304) and (347,184) are ruined arches on a low square base, about 6 yalms high, one on each field. The tops are no floor. Two of them were looked at in 3D, the other two are the same mesh.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "giant-bones",
+   "text": "Rib cages of giant skeletons stand at map units (138-155, 308-337), (292-306, 330-352) and (345-371, 196-205), up to 10 yalms high. People walk between and under the ribs. The brief lists P71, P73 and P74 as upper floor that crosses the floor: they are the backs of these ribs, no bridges, so draw no bar and no hidden walls there.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-upper-level",
+   "text": "All floor of level 1 in the data (47 pieces) lies on trees, bones, mounds and arches. This map has one level.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fields-not-joined",
+   "text": "The four fields have no ground between them in the data, and nothing in it says how people get from one to the next. The narrow tongues at their corners end at the cliff edge. The brief has one exit only, set by hand, at px (1405,752).",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ecc825ee2254f8f56ce095c0110d81331e02d03f",
+    "frame.json": "9f79aa7dadf09a1b1874ff06202cc5b21152d834",
+    "walkable.geojson": "b6979ee37729666b73b4e8320175a1df38fa21f9"
+   },
+   "outputs": {
+    "trim.json": "ead9fec23ce3a440ce59ee266550ea20919d0565"
+   }
+  }
+ ]
+}
