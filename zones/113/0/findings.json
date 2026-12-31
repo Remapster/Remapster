@@ -433,6 +433,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still so, the cartographer has not run since. At zoom 16 the outlines of wall-18, wall-3 and wall-17 lie about 2 to 3 px west of their rocks in the texture."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each outline now lies on its rock in the texture, small and rounded, with the hole in the floor: wall-18 at (1059, 1044) to (1065, 1052), wall-3 at (899, 660) to (905, 668), wall-17 at (1155, 884) to (1161, 892). A gap to the cliff stays open beside each in the preview. wall-21 is unchanged.",
+     "changed": [
+      "wall-18",
+      "wall-3",
+      "wall-17",
+      "floor-1",
+      "floor-2"
+     ]
     }
    ]
   },
@@ -464,6 +478,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "ledge-5 now runs along y 944 to the east cliff at (1098, 944), ledge-6 by (1094, 978) to the cliff's corner at (1097, 981). The texture and both 3D views show the rock going right across. reach then calls exit z354 cut off, so the handoff says that both ledges are meant (east-passage-ledges, valley-exit-cut-off). Nobody has tried the drops in the game.",
+     "changed": [
+      "ledge-5",
+      "ledge-6"
+     ]
     }
    ]
   },
