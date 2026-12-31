@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "27/3",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -66,6 +66,74 @@
     "J-10": "only the square tips of the walls of the corridor beyond _0rd (F002)"
    },
    "summary": "The sunken channels in the two hatch chambers are filled as pits now and no longer look like wall. The two halves follow the data and the game map, with all doors open and all floor in each half reached. Only two low blemishes for compose stay open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T18:45Z",
+   "reviewed": {
+    "decor.svg": "abc9f5a79852c585caaaf6b42b26599a788c85c8",
+    "drawing.svg": "633863fc0da9865a98bfe2691a5834329bd8068a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7b1c297b5d45eec83e3b56d6c03e42f060e6b685"
+   },
+   "coverage": {
+    "K-6": "corridor beyond door _0rc ends open at x 1472 with nothing beyond: new finding",
+    "L-6": "only the square tips of the two corridor walls, the rest is bare paper",
+    "K-7": "door _0rc is open between its two jambs, corridor walls join",
+    "L-7": "corridor corner joins, both walls run on south",
+    "D-7": "corridor corner joins, floor runs to the walls",
+    "E-7": "three niche pairs of the corridor drawn alike, walls closed",
+    "D-8": "round chamber open north, south and west, faint steps to the well chamber, well filled as a hole",
+    "E-8": "slab chamber: both doorways open, slab drawn as a thing to walk round",
+    "F-7": "hall with two rack rows, doors _0r2, _0re and _0rf open",
+    "G-7": "channel and both outlets are filled green right up to their closed lines, floor left out; the two hatches stay hole-brown",
+    "F-8": "inner corridor, open to the side corridor at door _0rk",
+    "J-7": "hall with two rack rows, doors _0r6 and _0rh open",
+    "J-8": "inner corridor, open to the side corridor at door _0rl",
+    "K-8": "slab chamber mirrored, both doorways open, slab closed round",
+    "C-8": "west end of the well chamber, closed; the well is a filled hole",
+    "D-9": "corridor corner joins",
+    "E-9": "three niche pairs, walls closed",
+    "F-9": "hall with two rack rows, doors _0r3 and _0rg open",
+    "I-9": "channel and both outlets are filled green right up to their closed lines, floor left out; the two hatches stay hole-brown",
+    "J-9": "hall with two rack rows, doors _0ri, _0rj and _0r7 open",
+    "K-9": "door _0rd is open between its two jambs, corridor walls join",
+    "L-8": "round chamber open on three sides, faint steps to the well chamber, well filled as a hole",
+    "M-8": "east end of the well chamber, closed",
+    "L-9": "corridor corner joins",
+    "J-10": "only the square tips of the two corridor walls, the rest is bare paper",
+    "K-10": "corridor beyond door _0rd ends open at x 1344 with nothing beyond: same finding as K-6"
+   },
+   "remarks": {
+    "cartographer:hollows-with-water": "followed: ledge-tf20e4, ledge-1, ledge-2, ledge-ta1a7f, ledge-3 and ledge-4 have no data-pit any more, keep their lines as edges with no floor inside, and are filled with rm-f-pond right up to them"
+   },
+   "summary": "The six channels are ponds now, as the remark asks, and the hatches and wells beside them are still holes. The two halves follow the data and the game map, all doors are open, and all floor in each half is reached. The two east corridors end open though nothing lies beyond them; a wall line should close each."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T18:47Z",
+   "reviewed": {
+    "decor.svg": "abc9f5a79852c585caaaf6b42b26599a788c85c8",
+    "drawing.svg": "57711be4ac74f33181f62ac7eae7fb46636a4ddc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "2aaf1fcc6a6e120eab9a29a41726ef72469dd455"
+   },
+   "coverage": {
+    "K-6": "wall-25 closes the corridor beyond door _0rc, both corners join flush",
+    "L-6": "only the outer edge of wall-25, no stub pokes out",
+    "K-7": "unchanged, door _0rc open between its jambs",
+    "L-7": "unchanged, corridor corner joins",
+    "J-7": "unchanged hall, both doors open",
+    "I-9": "unchanged: channel and outlets green, hatches hole-brown",
+    "J-9": "unchanged hall, all doors open",
+    "J-10": "only the outer edge of wall-26, no stub pokes out",
+    "K-9": "unchanged, door _0rd open between its jambs",
+    "L-9": "unchanged, corridor corner joins",
+    "K-10": "wall-26 closes the corridor beyond door _0rd, both corners join flush"
+   },
+   "summary": "Both east corridors are closed at the end of their floor now, with clean corners, and nothing else changed. The six channels are still ponds, all doors are open and all floor in each half is reached. No finding is left open."
   }
  ],
  "findings": [
@@ -144,7 +212,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Open wall ends of the two east corridors are cut square",
@@ -163,6 +231,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "The walls of both corridors still end square at full width, at x 1472 in K-6 and L-6 and at x 1344 in J-10."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The four wall ends are still cut square at full width, at x 1472 in K-6 and L-6 and at x 1344 in J-10 and K-10. If the cartographer closes the two corridor ends, as the new finding asks, no open end is left and this one is settled with it."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No open wall end is left: wall-25 and wall-26 close both corridors, and the four walls meet them at full width, as W-10 asks where a line meets another."
     }
    ]
   },
@@ -182,7 +264,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Faint darker patch on flat floor at the chamber doors",
@@ -201,6 +283,64 @@
      "by": "reviewer",
      "status": "open",
      "text": "The faint darker patch below the north door of the east chamber still shows in L-8/c2."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The floor is even now: #f1daa4 at (1536, 1000), (1520, 1024) and (1536, 1050) in L-8, and at (519, 1000), (519, 1024) and (519, 1050) in D-8."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "K-6/d2",
+   "box": [
+    1466,
+    752,
+    1475,
+    784
+   ],
+   "ids": [
+    "wall-t269bd",
+    "wall-tc3260",
+    "wall-t0e145",
+    "wall-tbb6c7"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The two east corridors end open though nothing lies beyond",
+   "text": "The corridor beyond door _0rc runs to x 1472 and stops with its mouth open, so a player takes it for a way on or an exit without a name. The brief has no exit or passage there, the 3D view of the whole zone shows the paving break off at the open air, and stops.geojson has a drop of 25 yalms across the whole width. For this case E-01 asks for a wall line at the end of the floor (Spalose, 2026-12-29), and its sheet marks the open end as wrong. Right would be one straight built wall line across each end: from (1472, 755) to (1472, 781), joining the ends of wall-t269bd and wall-tc3260, and from (1344, 1267) to (1344, 1293), joining the ends of wall-t0e145 and wall-tbb6c7. The corridors, their floor and the openings at doors _0rc and _0rd stay as they are. Also in: L-6, J-10, K-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "One straight built wall line now closes each corridor at the end of its floor: wall-25 from (1472, 755) to (1472, 781) and wall-26 from (1344, 1267) to (1344, 1293), each sharing its end points with the two side walls. Floor, side walls and the openings at _0rc and _0rd are unchanged. The handoff east-corridor-ends says so and no longer asks the editor.",
+     "changed": [
+      "wall-25",
+      "wall-26"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-25 at x 1472 and wall-26 at x 1344 close the two corridors from side wall to side wall; the corners join with nothing poking out, and the floor and the openings at doors _0rc and _0rd are unchanged."
     }
    ]
   }

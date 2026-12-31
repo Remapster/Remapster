@@ -117,6 +117,118 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1390",
+   "new_remarks": [
+    "cartographer:hollows-with-water"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "abc9f5a79852c585caaaf6b42b26599a788c85c8",
+      "drawing.svg": "633863fc0da9865a98bfe2691a5834329bd8068a",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "7b1c297b5d45eec83e3b56d6c03e42f060e6b685"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "K-6/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "Open wall ends of the two east corridors are cut square"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "K-6/d2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The two east corridors end open though nothing lies beyond"
+      }
+     ],
+     "remarks": {
+      "cartographer:hollows-with-water": "58eeb3f81a84"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "abc9f5a79852c585caaaf6b42b26599a788c85c8",
+      "drawing.svg": "57711be4ac74f33181f62ac7eae7fb46636a4ddc",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "2aaf1fcc6a6e120eab9a29a41726ef72469dd455"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:hollows-with-water": "58eeb3f81a84"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:hollows-with-water"
+    ],
+    "remarks": {
+     "cartographer:hollows-with-water": "58eeb3f81a84"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+      "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+      "walkable.geojson": "5acec17065f0a9c3c3ee78f7943b94f96da95ca2"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "38906bddbc798ae1d55ed26c5cd97d669352c92e",
+      "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+      "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+      "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+      "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+      "walkable.geojson": "5acec17065f0a9c3c3ee78f7943b94f96da95ca2"
+     },
+     "decorator": {
+      "drawing.svg": "57711be4ac74f33181f62ac7eae7fb46636a4ddc",
+      "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+      "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+      "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+      "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+      "walkable.geojson": "5acec17065f0a9c3c3ee78f7943b94f96da95ca2"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -139,6 +251,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #1390; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

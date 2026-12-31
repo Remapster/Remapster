@@ -19,32 +19,47 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "3867a74415bb2d82c757028250cb345f5eea96ea",
+    "edges.geojson": "813a30a89e32ccabcc89d5510efd670c0a0a110a",
+    "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+    "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+    "trim.json": "29b38b89d3536f40e376f5af1f490d422715b213",
+    "walkable.geojson": "37a137dc3165f2d60822b2586b1fc5d9536f4030"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "channel",
-   "text": "The channel along the southern tunnels is drawn dry: plain floor runs over it, with one thin line along each side (W-08). The 3D view shows a dark stone bed about 1 yalm down, no water surface, and steps down into it at its east end and in the round hall's doorway. The game map shows no water. If it should be water after all, the cartographer must first cut the bed out of floor-5.",
    "applies_to": {
     "box": [
      812,
      868,
      1216,
-     1312
+     1300
     ]
    },
+   "id": "channel",
+   "text": "The channel along the southern tunnels is water now, no longer dry: the brief lists it under 'Hollows with water' (W-12). Its bed is cut out of floor-5 and floor-4. Decorator: fill it with rm-f-pond (S-03) as one shape, between ledge-2 to ledge-6 and the two light lines across its ends, ledge-7 and ledge-8; at the three dead ends it reaches the tunnel's end wall. This takes back the older channel handoffs that call it dry or open. The 3D view and the game map show no water there, which is a known difference.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "channel-walkway",
-   "meant": true,
-   "text": "The walkway in the corner between the west and south dead ends touches the rest only across the channel, so the check calls it an island. It is no mistake: the bed is about 1 yalm lower.",
    "applies_to": {
     "box": [
      816,
@@ -53,17 +68,18 @@
      1296
     ]
    },
+   "id": "channel-walkway",
+   "meant": true,
+   "text": "The walkway in the corner between the west and south dead ends touches the rest only across the water of the channel, so the check calls it an island. It is no mistake.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "rope-ladder",
-   "text": "The ledge inside the round hall's north-west doorway is the 6 yalm drop from the tunnel to the hall. A rope ladder hangs there, at about (772, 772), so the doorway is a way and not a wall. It needs a ladder sign to make sense. That people can climb it is not proven by the data.",
    "applies_to": {
     "box": [
      756,
@@ -72,17 +88,17 @@
      792
     ]
    },
+   "id": "rope-ladder",
+   "text": "ledge-1, between the two door jambs from (769, 777) to (777, 769), is the 6 yalm drop from the tunnel to the round hall. A rope ladder hangs there on the hall's side, at about (774, 774), so the doorway is a way and not a wall. It needs a ladder sign to make sense. That people can climb it is not proven by the data.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "gutter",
-   "text": "The gutter in the small hall is 2 yalm deep and nobody walks in it, so it is drawn as a pit (W-12). People go round it by the slabs north and west of it. Its two short ends behind those slabs, under 2 yalm each, are left out. The data flags its bed as water; the pictures show none. The three square grates are flat floor.",
    "applies_to": {
     "box": [
      464,
@@ -91,17 +107,17 @@
      560
     ]
    },
+   "id": "gutter",
+   "text": "The gutter in the small hall holds water: it is a pond and no pit (W-12, remark hollows-with-water). Decorator: fill the closed line wall-tddc9e with the pond colour, rm-f-pond (S-03), right up to the line. It has no floor inside and no pit mark any more. This takes back what older handoffs, the surveyor's gutter-hall and the cartographer's gutter of 2026-12-27, say about a dry gutter or a pit there; that the 3D view shows bare ground says nothing against it. People go round it by the slabs north and west of it. Its two short ends behind those slabs, at (507, 476) and (483, 515), are water by the data too, but only about 6 px of each lies in the hall, so they are left out (W-07, W-08). The three square grates are flat floor.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "gate-dais",
-   "text": "The two short lines are the stone blocks beside a ramp up to a shut gate at (1280, 1244). It is a ramp, not stairs, and nothing lies behind the gate on this map.",
    "applies_to": {
     "box": [
      1252,
@@ -110,6 +126,8 @@
      1272
     ]
    },
+   "id": "gate-dais",
+   "text": "The two short lines are the stone blocks beside a ramp up to a shut gate at (1280, 1244). It is a ramp, not stairs, and nothing lies behind the gate on this map.",
    "for": [
     "decorator",
     "reviewer"
@@ -119,8 +137,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "channel-steps",
-   "text": "Steps lead down into the channel at its east end, about (1208, 1280), and in the round hall's south-east doorway, about (878, 880).",
    "applies_to": {
     "box": [
      862,
@@ -129,16 +145,17 @@
      1290
     ]
    },
+   "id": "channel-steps",
+   "text": "Steps lead down into the channel at its east end, about (1208, 1280) to (1216, 1280), and in the round hall's south-east doorway, about (878, 880). They are the way into the water.",
    "for": [
-    "decorator"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "beyond-game-map",
-   "text": "The game map ends at the round hall. The tunnels and the small hall north-west of it are drawn from the data, because people walk them. They are open to map 27/2 at (320, 512) and (704, 512).",
    "applies_to": {
     "box": [
      280,
@@ -147,6 +164,8 @@
      756
     ]
    },
+   "id": "beyond-game-map",
+   "text": "The game map ends at the round hall. The tunnels and the small hall north-west of it are drawn from the data, because people walk them. They are open to map 27/2 at (320, 512) and (704, 512).",
    "for": [
     "decorator",
     "reviewer"
@@ -156,8 +175,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "past-the-exit",
-   "text": "Past the line to Tavnazian Safehold only a straight way is drawn, as on the game map. The small cave behind it in the data, down to (1320, 1568), is left out on purpose.",
    "applies_to": {
     "box": [
      1252,
@@ -166,6 +183,8 @@
      1580
     ]
    },
+   "id": "past-the-exit",
+   "text": "Past the line to Tavnazian Safehold only a straight way is drawn, as on the game map. The small cave behind it in the data, down to (1320, 1568), is left out on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -173,6 +192,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "channel-is-the-way",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     750,
+     750,
+     1024,
+     1170
+    ]
+   },
+   "text": "The round hall and the entrance hall are joined only through the water of the channel: no walkway beside it runs the whole way. So the check calls the round hall with its walkways an island. It is no mistake: steps lead into the water at both ends, and the shore there, ledge-7 and ledge-8, is the light line for places where people walk in (S-04). Keep both ends free of anything that would make the way look shut.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "channel-water-ask",
+   "applies_to": {
+    "box": [
+     812,
+     868,
+     1216,
+     1300
+    ]
+   },
+   "text": "Remark hollows-with-water names only the basin at D-4. The brief's table lists the channel of the southern tunnels by the same data (deep water, terrain 9, 1.1 yalm under the walkways), so it is drawn as water too. It was not named as looked at in the game. Is there water in it, and do people walk through it?",
+   "for": [
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -189,6 +246,22 @@
    },
    "outputs": {
     "drawing.svg": "ab6377c01a99d86d092d23ac669bfe6d3062caaf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "3867a74415bb2d82c757028250cb345f5eea96ea",
+    "edges.geojson": "813a30a89e32ccabcc89d5510efd670c0a0a110a",
+    "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+    "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+    "trim.json": "29b38b89d3536f40e376f5af1f490d422715b213",
+    "walkable.geojson": "37a137dc3165f2d60822b2586b1fc5d9536f4030"
+   },
+   "outputs": {
+    "drawing.svg": "14b655eec25e82c4d388138c759fe34b45606f69"
    }
   }
  ]

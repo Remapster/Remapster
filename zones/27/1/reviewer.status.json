@@ -69,6 +69,93 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1388",
+   "new_remarks": [
+    "cartographer:hollows-with-water"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "74e7429961e1ff83fad62c4f6ee33f81b1589e35",
+      "drawing.svg": "14b655eec25e82c4d388138c759fe34b45606f69",
+      "labels.json": "1d62ed46aba1db56b93b0e754c1dc582b506ce76",
+      "map.svg": "437349f8d511ba21b51a1c6e964d323e9f397203"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "J-10/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "short walls that end in the open are cut off square"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "F-6/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "the climb at the rope ladder has a picture and no red arrow"
+      }
+     ],
+     "remarks": {
+      "cartographer:hollows-with-water": "12826f946d2b"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:hollows-with-water"
+    ],
+    "remarks": {
+     "cartographer:hollows-with-water": "12826f946d2b"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+      "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+      "walkable.geojson": "37a137dc3165f2d60822b2586b1fc5d9536f4030"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "3867a74415bb2d82c757028250cb345f5eea96ea",
+      "edges.geojson": "813a30a89e32ccabcc89d5510efd670c0a0a110a",
+      "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+      "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+      "trim.json": "29b38b89d3536f40e376f5af1f490d422715b213",
+      "walkable.geojson": "37a137dc3165f2d60822b2586b1fc5d9536f4030"
+     },
+     "decorator": {
+      "drawing.svg": "14b655eec25e82c4d388138c759fe34b45606f69",
+      "edges.geojson": "813a30a89e32ccabcc89d5510efd670c0a0a110a",
+      "features.geojson": "950c456677595ac9c2eca3aa70824f39c38fd126",
+      "frame.json": "5eecbd024a94fcbdf5da7b91bb793b57e91d5050",
+      "trim.json": "29b38b89d3536f40e376f5af1f490d422715b213",
+      "walkable.geojson": "37a137dc3165f2d60822b2586b1fc5d9536f4030"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -86,6 +173,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #1388; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
