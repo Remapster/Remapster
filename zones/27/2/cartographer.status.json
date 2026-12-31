@@ -72,6 +72,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "7471b398432e072040351366e10e4721bbbbc339",
+    "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+    "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+    "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+    "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+    "walkable.geojson": "e9b2100f963a95c45ba71391d805f922dbcc0cd1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -88,11 +106,21 @@
   },
   {
    "id": "sewer-channel",
-   "text": "The sewer tunnels, the crossing at G-8 and four sewer rooms have a channel about 1 yalm below the walkways. Each side has a thin line, ledge-1 onward, as on 27/1, and the floor runs on over the bed, as F002 settled. The lines are open where steps lead in: (1152,1094), (1408,445), (1350,768), (1606,1024), the east side of the room at (1664,640), and the arch to the hall at (879,1169). Question for the editor: the brief's table Hollows with water lists these beds too, with deep water about 1.1 yalm down, and the 3D view does not show such water, so that it looks dry there says nothing. The remark hollows-with-water names only the ten deep hollows, and the game map shows plain ground here, so the channels are left as they were, with no water fill. Should they be water too? Then the floor over the beds has to come out, and 27/1 should be drawn alike.",
+   "text": "The sewer channels are water, as the remark sewer-channels-are-water asks; it settles F004. The floor is out of the beds of floor-16, floor-20, floor-21 and floor-22, and out of the small corner of floor-5 where the bed runs on under the arch at (883,1163). The thin lines ledge-1 to ledge-27 are the edges and have not moved; the ledges beside the channel stay floor. For the decorator: fill the beds with the pond colour, rm-f-pond (S-03), as on the map 27/1, right up to the lines, and to the wall where a bed touches it: the crossing at G-8, the barred ends and the east side of the room at M-5. The lines are the edges already, so no second edge is needed. End the water where the steps go down to it, with no line there: y 1094 at (1152,1094), y 442 at (1408,442), x 1350 at (1350,768), x 1606 at (1606,1024), y 653 at (1690,653), and the slant from (873,1155) to (893,1175). The step lines you have there belong on the floor side of these ends. The three beds as closed shapes, in px: north M1204,390 L1204,378 L1274,378 L1274,282 L1254,282 L1254,230 L1306,230 L1306,282 L1286,282 L1286,378 L1484,378 L1484,390 L1414,390 L1414,442 L1402,442 L1402,390 Z ; east M1696,653 L1696,666 L1670,666 L1670,774 L1542,774 L1542,1018 L1606,1018 L1606,1030 L1542,1030 L1542,1100 L1530,1100 L1530,902 L1402,902 L1402,774 L1350,774 L1350,762 L1402,762 L1402,692 L1414,692 L1414,890 L1530,890 L1530,692 L1542,692 L1542,762 L1658,762 L1658,666 L1645,666 L1645,653 L1638,653 L1638,634 L1645,634 L1645,627 L1683,627 L1683,653 Z ; middle M890,1062 L883,1062 L883,1024 L896,1011 L934,1011 L934,1018 L1018,1018 L1018,922 L998,922 L998,870 L1050,870 L1050,922 L1030,922 L1030,1146 L1146,1146 L1146,1094 L1158,1094 L1158,1146 L1254,1146 L1254,1126 L1306,1126 L1306,1178 L1254,1178 L1254,1158 L1030,1158 L1030,1228 L1018,1228 L1018,1030 L934,1030 L934,1037 L928,1037 L928,1050 L922,1050 L922,1056 L909,1056 L909,1062 L902,1062 L902,1150 L893,1162 L893,1175 L873,1155 L882,1155 L890,1147 Z . This takes back what older handoffs say about whole floor over a dry bed.",
    "for": [
     "decorator",
-    "reviewer",
-    "editor"
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arrivals-in-water",
+   "text": "The two places where people drop in from map 27/3, (1026,894) in H-7 and (1280,1150) in J-9, lie in the beds of their rooms, so they are in the water now and have no floor under them. That follows from the remark sewer-channels-are-water and is no mistake.",
+   "for": [
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -180,14 +208,14 @@
    },
    "id": "walkways-north",
    "meant": true,
-   "text": "The strips between a channel line and the wall are the walkways of the sewer. The line stands for a step of about 1 yalm down to the bed, so these strips are not cut off by mistake.",
+   "text": "The strips between a channel line and the wall are the walkways of the sewer. The channel beside them is water, about 1.1 yalm down, so these strips are not cut off by mistake.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -200,14 +228,14 @@
    },
    "id": "walkways-middle",
    "meant": true,
-   "text": "The strips between a channel line and the wall are the walkways of the sewer. The line stands for a step of about 1 yalm down to the bed, so these strips are not cut off by mistake.",
+   "text": "The strips between a channel line and the wall are the walkways of the sewer. The channel beside them is water, about 1.1 yalm down, so these strips are not cut off by mistake.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -220,14 +248,14 @@
    },
    "id": "walkways-east",
    "meant": true,
-   "text": "The strips between a channel line and the wall are the walkways of the sewer. The line stands for a step of about 1 yalm down to the bed, so these strips are not cut off by mistake.",
+   "text": "The strips between a channel line and the wall are the walkways of the sewer. The channel beside them is water, about 1.1 yalm down, so these strips are not cut off by mistake. The room at M-8 with its way to map 27/3 and the room at M-5 are reached from the hall at I-6 only across the water.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "ladder-ways-to-map-3",
@@ -242,7 +270,7 @@
   },
   {
    "id": "reach-at-ladders",
-   "text": "svgq reach reports five islands: the halls, the tunnels at 6 yalm and the room at C-8. All five are shut only by the ledges at the ladder openings, ledge-28 to ledge-33, which reach does not know as climbs. They are not marked as meant, since a box that large would hide real mistakes.",
+   "text": "svgq reach reports six islands. Five are shut by the ledges at the ladder openings, ledge-28 to ledge-33, which reach does not know as climbs. The sixth is new: the halls in the south-west and those in the middle are now apart, because the channels between them are water. Steps lead down into it, so people probably wade through. They are not marked as meant, since a box that large would hide real mistakes.",
    "for": [
     "reviewer"
    ],
@@ -312,6 +340,22 @@
    },
    "outputs": {
     "drawing.svg": "30e266cf6aede57d9131302a42a1231b4889e691"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "7471b398432e072040351366e10e4721bbbbc339",
+    "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+    "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+    "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+    "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+    "walkable.geojson": "e9b2100f963a95c45ba71391d805f922dbcc0cd1"
+   },
+   "outputs": {
+    "drawing.svg": "1dff5bd1750820222af3ec42c27904ee4168543b"
    }
   }
  ]
