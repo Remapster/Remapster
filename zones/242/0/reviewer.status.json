@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4a6d491f6252b1ced4fb8c197038db091333ab15",
+      "drawing.svg": "b9f076a112c84f172f3624256f60a30d8ad8a49e",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9d86601a7314f27c3d7cb995f82aac6c627b4409"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "K-10/c1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The top of the stairs does not read as the way on, and seems to join the terrace"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-13/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The long climb of the stairs shows in one step of tone only"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
