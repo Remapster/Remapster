@@ -39,8 +39,9 @@ pub struct Names {
     coming: Option<(Pixels, Vec<OnSheet>)>,
     /// The labels in `next` are those of `coming` and get their places, `EACH` in a frame.
     placing: bool,
-    /// What `asked` has for the title.
+    /// What `asked` has for the title, and the width that it was made for.
     next_title: Title,
+    room: f32,
     /// What is in the texture: the texts of the title, and what they are for. It stays until the next one is there, as another map of
     /// the same zone needs the same first two.
     title: Option<(Subject, Title, Sheet)>,
@@ -77,6 +78,15 @@ impl Names {
         let id = subject.1.map(|map| MapId { zone: subject.0, map });
         let data = self.data.as_ref().filter(|(of, _)| full && Some(*of) == id);
         let same = self.subject == Some(subject) && (self.labelled || data.is_none());
+        // Another size of the window: the names may be longer now, or have to be shorter.
+        if self.room != room {
+            self.room = room;
+            if same && !self.old {
+                let mut title = Title::new(index, subject, words);
+                title.fit(room, letters, theme, scale.ui());
+                self.old = title != self.next_title;
+            }
+        }
         if same && !self.old {
             return;
         }
@@ -157,6 +167,11 @@ impl Names {
             self.title = Some((subject, self.next_title.clone(), sheet));
             uploads.push(Upload { to: Tex::Labels, pixels });
         }
+    }
+
+    /// The width that the title was made for.
+    pub fn room(&self) -> f32 {
+        self.room
     }
 
     /// What was asked for last.

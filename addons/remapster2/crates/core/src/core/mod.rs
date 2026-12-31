@@ -12,6 +12,7 @@ use crate::{
     dots::{Dots, Scene},
     draw::{DrawList, Rect, WHITE},
     edit::Edit,
+    frame,
     full::Full,
     input::Hits,
     list::List,
@@ -133,6 +134,8 @@ pub struct Core {
     screen: [u32; 2],
     layout: Option<Layout>,
     window: Option<Window>,
+    /// The mouse moves or resizes it.
+    held: Option<frame::Held>,
     strip: Option<Strip>,
     compass: Compass,
     sheets: Sheets,
@@ -309,10 +312,15 @@ impl Core {
 
     /// Something of ours moves with the mouse until the button is up.
     fn holds(&self) -> bool {
-        self.full.holding()
+        self.grabs()
             || self.list.as_ref().is_some_and(List::holding)
             || self.open.edit().is_some_and(Edit::holding)
             || self.pins.window.as_ref().is_some_and(|w| w.held.is_some())
+    }
+
+    /// The same on the full map: its map, its zoom or its window.
+    fn grabs(&self) -> bool {
+        self.full.holding() || self.held.is_some()
     }
 
     /// Every texture is gone: asks for all of it again.
@@ -341,7 +349,7 @@ impl Core {
 
         if screen != self.screen {
             self.screen = screen;
-            (self.menu, self.list) = (None, None);
+            (self.menu, self.list, self.held) = (None, None, None);
             self.open.edit_mut().into_iter().for_each(Edit::drop);
             self.open.panel_mut().into_iter().for_each(Panel::forget);
             self.pins.window.iter_mut().for_each(pin_window::PinWindow::forget);
@@ -391,6 +399,7 @@ impl Core {
             self.full_map(passed, now, list);
         } else {
             self.full.hide();
+            self.end_hold();
             if now.visible && !self.hidden {
                 if let Some(at) = now.mouse {
                     self.drag(at, Some(now.number));
@@ -469,7 +478,9 @@ impl Core {
     fn want_names(&mut self, subject: names::Subject, full: bool) {
         let Some(files) = &self.files else { return };
         let Some(letters) = &self.sheets.ready[Widget::Fullmap] else { return };
+        // While it is resized the names stay as they are, and what has no room is cut off.
         let room = self.window.as_ref().map_or(f32::INFINITY, |window| window.title().1.w);
+        let room = if self.held.is_some() { self.names.room() } else { room };
         // Those in the title are drawn before the full map opens, so always in its look.
         let theme = &self.themes[Widget::Fullmap];
         let tone = self.sheets.worn[Widget::Fullmap].drawn_in(self.tone);

@@ -27,7 +27,7 @@ Where to look in `crates/core/src`:
 |---|---|
 | `core/` | `act.rs`: what somebody asks for. `apply.rs`: what new files and settings change. `widgets.rs`, `fullmap.rs`: one frame. `themes.rs`: choosing a theme. |
 | `minimap.rs`, `parts.rs` | Where the parts of the minimap are, and which there are. |
-| `full.rs`, `window.rs` | The full map: what it shows, and its window. |
+| `full.rs`, `window.rs`, `frame.rs` | The full map: what it shows, its window, and how that is moved and resized. |
 | `title.rs`, `list.rs` | The region, the zone and the map in its title, and the lists that open from them. |
 | `labels/` | The names on the maps: made, given a picture, given a place, drawn. |
 | `sheets.rs`, `names.rs`, `board.rs`, `paper.rs`, `tiles.rs` | The textures: `asked` of the tile thread, `coming` from it, `ready` in the game. |
@@ -119,6 +119,8 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `full` | opens and closes the full map |
 | `close` | closes the full map |
 | `pin` | keeps the full map open, or lets it go again; menus lie over a pinned map and get the clicks on them. Somebody who opens the map while a menu of the game stays open gets it pinned, as another one would not show |
+| `window` | the full map is a window of your own place and size, or maximized |
+| `window reset` | puts that window back in the middle, at its first size |
 | `center`, `back` | puts you in the middle of the full map, on your own map and at the same zoom, or shows the map that it showed before |
 | `in`, `out` | zooms the map that you see |
 | `rotate`, `rotate camera` | what is up on the minimap: `north`, `you` for where you face, or `camera` for where the camera looks. Alone it goes to the next one |
@@ -176,6 +178,16 @@ The letters and numbers of the map's cells stay at the edges of the full map whi
 A box belongs only where the game's number is wrong or missing, or where it cuts a piece out of another box. Every other place goes by the number. A box must not reach into a floor whose number is right, as it would win there. The decks of a ship have names instead of numbers, and the title of the full map shows those. A list that makes no sense counts as none.
 
 **The title of the full map** has the region, the zone and the map, and each opens a list. The regions with their zones come from [`zones/world.json`](../../zones/world.json), in `regions` of the pack's index. An older pack has none, and then the title has no list for the region and the zone. A map is called by its name or by the number in the title of the finished map, `number` in the index, which is another one than the game's. The list of maps is there only for a zone with several. Names that are too long for the window get shorter, that of the region first. A list is made when it opens and only its rows that show are drawn, so a closed one costs nothing. `core/tests/lists.rs` holds the rules.
+
+**The full map is maximized or a window.** It starts maximized. The button beside the pin makes it a window, and the same button maximizes it again. `core/src/frame.rs` holds the rules, and the last tests in `core/tests/full.rs` play them with the mouse.
+
+- **Move it** by the title, where no button or name is. Three lines mark a part of it that is always free. Within 10 pixels, on a screen 1080 high, it jumps to an edge or the middle of the screen, as the minimap does in the edit mode.
+- **Resize it** at an edge or a corner. What the mouse can take hold of lights up. The map keeps its zoom, and the window shows more or less of it.
+- **A maximized map does not move.** Its title and its edges do nothing, so nobody moves it by accident. The button comes first.
+- **It never leaves the screen.** It is never larger than the maximized map, so no size needs more tiles. The least size follows from the theme: the shortest title, the buttons and a map 420 pixels wide have room, which is about 430 by 410 pixels on a screen 1080 high with the interface at 75 percent, and 580 by 550 at 100. Another size of the interface leaves the place and the size of the window as they are, unless its controls need more room. In a narrow window the region leaves the title first.
+- **Its place** is kept as the distance from the nearest corner, on a screen 1080 high, below `[fullmap]` in the settings: `corner`, `offset`, `width`, `height` and `maximized`. On a smaller screen it is moved and made smaller until it fits, and the settings keep what the player chose.
+- **While it is resized** no picture is made and nothing is written. When the mouse lets go, the settings are written, and the names once more if the title has another length now.
+- **The minimap and the compass** are away while the full map is open, however small it is.
 
 The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in the settings says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
 

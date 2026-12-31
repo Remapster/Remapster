@@ -1,13 +1,16 @@
 //! The window of the full map: where its parts are on a screen of one size, how they look, and what can be clicked.
 use crate::{
     draw::{Argb, DrawList, Rect, WHITE},
+    frame::Frame,
     full::Full,
     input::{Area, Button, Hits},
     pack::UNITS,
     paper::darkens,
+    parts::Edge,
     ruler,
     scale::Scale,
     scan::{REST, Ready},
+    settings::Stand,
     sheet::{Icon, Pictures, Sheet, faint},
     state::{Action, Cell, Hold, Layer, Layers, ViewKind},
     theme::{self, Theme, Tint},
@@ -25,8 +28,20 @@ const LEAST: f32 = 420.0;
 const LEAST_HIGH: f32 = 100.0;
 /// From the ends of the strip to its first and its last button, on a screen 1080 high, and beside the zoom's line.
 const END: f32 = 8.0;
+/// From the window's edge to the middle of the button that closes, and from there to the pin.
+const CLOSE: f32 = 30.0;
+const PIN: f32 = 62.0;
 /// The zoom's line does not get shorter than this for the buttons.
 const LEAST_TRACK: f32 = 40.0;
+/// How far from the edge of a window that is not maximized the mouse takes hold of that edge, at least, on a screen 1080 high. Its border
+/// is as wide.
+const RIM: f32 = 12.0;
+/// And how far a corner goes along the two edges.
+const CORNER: f32 = 30.0;
+/// The part of the header that nothing else has, so that such a window can always be taken there. Three lines mark it.
+const GRIP: f32 = 64.0;
+/// The shortest title that still says something needs this width.
+const LEAST_TITLE: f32 = 260.0;
 /// The width of the grid's lines, in map units.
 const GRID_LINE: f32 = 0.5;
 
@@ -37,6 +52,11 @@ pub struct Window {
     pub screen_scale: f32,
     /// With its border.
     pub all: Rect,
+    /// Where it can be. `None`: it is maximized, and stays where it is.
+    pub frame: Option<Frame>,
+    /// The menus and the window of a pin stay in here.
+    pub around: Rect,
+    rim: f32,
     /// Where the map shows.
     pub map: Rect,
     /// The zoom's line: the knob's middle goes from its lower end to the upper one.
@@ -73,6 +93,8 @@ pub struct Content<'a> {
     /// Whether its map has a hand-drawn way, so that there is a switch for it.
     pub route: bool,
     pub scan: Ready,
+    /// The sides of the window that the mouse holds.
+    pub held: Option<Edge>,
 }
 
 /// What is left of a rectangle around another one in it.
@@ -86,9 +108,19 @@ fn around(all: Rect, inner: Rect) -> [Rect; 4] {
     ]
 }
 
+/// How far the button that closes is from the edge. Where that edge can be pulled it is not on it.
+fn close_from(sizes: theme::Window, pulled: bool) -> f32 {
+    if pulled { CLOSE.max(RIM + sizes.tool / 2.0) } else { CLOSE }
+}
+
 impl Window {
-    /// `None` when the screen has no room for it. `size`: that of the interface, in percent.
-    pub fn new(theme: &Theme, screen: [u32; 2], size: f32) -> Option<Self> {
+    /// `None` when the screen has no room for it. `size`: that of the interface, in percent. `own`: the player's window; without one it is maximized, and so it is where the screen
+    /// has too little room for another one.
+    pub fn new(theme: &Theme, screen: [u32; 2], size: f32, own: Option<&Stand>) -> Option<Self> {
+        own.and_then(|own| Self::at(theme, screen, size, Some(own))).or_else(|| Self::at(theme, screen, size, None))
+    }
+
+    fn at(theme: &Theme, screen: [u32; 2], size: f32, own: Option<&Stand>) -> Option<Self> {
         if !screen.iter().all(|s| (1..=16384).contains(s)) {
             return None;
         }
@@ -96,10 +128,24 @@ impl Window {
         let (of, sizes, full) = (Scale::new(h, size), theme.window, &theme.place);
         let scale = of.ui();
         let px = |size: f32| (size * scale).round();
-        let all = Rect { x: 0.0, y: 0.0, w, h }.inside([px(full.margin); 4]);
-        let (band, header, strip) = (px(sizes.band), px(sizes.header + sizes.band), px(sizes.strip));
-        let [left, right] = if full.strip_right { [band, strip] } else { [strip, band] };
-        let [top, bottom] = if full.header_below { [band, header] } else { [header, band] };
+        let screen = Rect { x: 0.0, y: 0.0, w, h };
+        let most = screen.inside([px(full.margin); 4]);
+        let rim = px(if own.is_some() { sizes.band.max(RIM) } else { sizes.band });
+        let (header, strip) = (px(sizes.header + sizes.band), px(sizes.strip));
+        let count = Layer::ALL.len() as f32 + 3.0;
+        let frame = own.map(|_| {
+            let tools = close_from(sizes, true) + PIN + sizes.tool + sizes.gap + sizes.tool;
+            let title = sizes.strip + END + LEAST_TITLE + GRIP + tools;
+            let wide = (title * scale).max(strip + rim + (LEAST * scale).ceil());
+            // The buttons of the strip come as close as their pictures allow.
+            let step = sizes.icons.max(sizes.centre) + 2.0;
+            let high = header + rim + ((count * step + LEAST_TRACK + sizes.knob + 4.0 * END) * scale).ceil();
+            let least = [wide.round().min(most.w), high.min(most.h)];
+            Frame { screen, scale: of.screen, least, most: [most.w, most.h] }
+        });
+        let all = frame.zip(own).map_or(most, |(frame, own)| frame.rect(own));
+        let [left, right] = if full.strip_right { [rim, strip] } else { [strip, rim] };
+        let [top, bottom] = if full.header_below { [rim, header] } else { [header, rim] };
         let map = all.inside([left, top, right, bottom]);
 
         if map.w < LEAST * scale || map.h < LEAST_HIGH {
@@ -108,7 +154,6 @@ impl Window {
         // The switches from the top of the strip, the rest from its bottom. Where that is too much for it, the zoom's line gets shorter
         // first, and then the buttons move together.
         let (tool, knob, end) = (px(sizes.tool), px(sizes.knob), px(END));
-        let count = Layer::ALL.len() as f32 + 3.0;
         let room = map.h - 4.0 * end - knob;
         let most = px(sizes.track);
         let track = (room - count * px(sizes.tool + sizes.gap)).clamp(px(LEAST_TRACK).min(most), most).round();
@@ -123,6 +168,9 @@ impl Window {
             scale,
             screen_scale: of.screen,
             all,
+            around: if own.is_some() { screen } else { all },
+            frame,
+            rim,
             map,
             track,
             scan: [x, (centre - step).round()],
@@ -176,7 +224,8 @@ impl Window {
     /// Where the title starts, in the middle of its height, and where it has to end.
     pub fn title(&self) -> ([f32; 2], Rect) {
         let start = [(self.left() + END * self.scale).round(), self.header_middle()];
-        let end = self.right_tools()[0] - self.sizes.tool * self.scale;
+        let grip = if self.frame.is_some() { GRIP } else { 0.0 };
+        let end = self.right_tools()[0] - (self.sizes.tool + grip) * self.scale;
         let y = if self.below { self.map.y + self.map.h } else { self.all.y };
         let h = if self.below { self.all.y + self.all.h - y } else { self.map.y - y };
         (start, Rect { x: start[0], y, w: (end - start[0]).max(0.0), h })
@@ -200,10 +249,83 @@ impl Window {
         (if self.below { self.all.y + self.all.h - middle } else { self.all.y + middle }).round()
     }
 
-    /// The middles of the pin and of the cross that closes, from left to right.
-    fn right_tools(&self) -> [f32; 2] {
-        let close = self.all.x + self.all.w - (30.0 * self.scale).round();
-        [close - (62.0 * self.scale).round(), close]
+    /// The middles of the button that maximizes, of the pin and of the cross that closes, from left to right.
+    fn right_tools(&self) -> [f32; 3] {
+        let px = |size: f32| (size * self.scale).round();
+        let close = self.all.x + self.all.w - px(close_from(self.sizes, self.frame.is_some()));
+        let pin = close - px(PIN);
+        [pin - px(self.sizes.tool + self.sizes.gap), pin, close]
+    }
+
+    /// Where the mouse takes hold of the window, and of which sides. The last one is on top: first all of the header, then the edges, each
+    /// with a corner at both of its ends.
+    fn grabs(&self) -> impl Iterator<Item = (Edge, Rect)> {
+        let (a, rim, end) = (self.all, self.rim, (CORNER * self.scale).round());
+        let header = Rect { x: a.x, w: a.w, ..self.title().1 };
+        let edges = [(0, -1), (0, 1), (-1, 0), (1, 0)].into_iter().flat_map(move |(x, y): (i8, i8)| {
+            let flat = x == 0;
+            let line = Rect {
+                x: if x == 1 { a.x + a.w - rim } else { a.x },
+                y: if y == 1 { a.y + a.h - rim } else { a.y },
+                w: if flat { a.w } else { rim },
+                h: if flat { rim } else { a.h },
+            };
+            [-1, 0, 1].map(move |at: i8| {
+                let along = |from: f32, size: f32| match at {
+                    -1 => (from, end),
+                    0 => (from + end, size - 2.0 * end),
+                    _ => (from + size - end, end),
+                };
+                if flat {
+                    let (x, w) = along(line.x, line.w);
+                    (Edge { x: at, y }, Rect { x, w, ..line })
+                } else {
+                    let (y, h) = along(line.y, line.h);
+                    (Edge { x, y: at }, Rect { y, h, ..line })
+                }
+            })
+        });
+        std::iter::once((Edge::default(), header)).chain(edges).filter(|_| self.frame.is_some())
+    }
+
+    /// The edges light up where the mouse holds them or could. The mark in the header says that all of it can be moved.
+    /// After the title, as its names are no place to take hold of.
+    pub fn draw_grabs(&self, p: &mut Pictures, mouse: Option<[f32; 2]>, held: Option<Edge>, hits: &Hits) {
+        let over = || {
+            let at = mouse.filter(|m| !hits.buttons.iter().any(|b| b.area.has(*m)))?;
+            self.grabs().filter(|(_, r)| touched(*r).has(at)).last().map(|(side, _)| side)
+        };
+        let lit = held.or_else(over);
+        if self.frame.is_none() {
+            return;
+        }
+        let px = |size: f32| (size * self.scale).round();
+        let bright = if held.is_some() { 1.0 } else { self.sizes.hover };
+        self.grabs()
+            .skip(1)
+            .filter(|(side, _)| lit == Some(*side))
+            .for_each(|(_, r)| p.fill(r, faint(self.gold, bright)));
+        // An angle in each corner that is not lit.
+        let (thin, long) = (px(2.0).max(1.0), px(CORNER) - (self.rim / 2.0).round());
+        let r = self.all.grown(-(self.rim / 2.0).round());
+        for (x, y) in
+            [(-1, -1), (1, -1), (-1, 1), (1, 1)].into_iter().filter(|(x, y)| lit != Some(Edge { x: *x, y: *y }))
+        {
+            let from = |side: i8, start: f32, size: f32, part: f32| if side < 0 { start } else { start + size - part };
+            let gold = faint(self.gold, 0.8);
+            let line = Rect { x: from(x, r.x, r.w, long), y: from(y, r.y, r.h, thin), w: long, h: thin };
+            p.fill(line, gold);
+            // Without the corner itself, as that would get twice the colour.
+            let (start, h) = (if y < 0 { r.y + thin } else { r.y + r.h - long }, long - thin);
+            p.fill(Rect { x: from(x, r.x, r.w, thin), y: start, w: thin, h }, gold);
+        }
+        let (_, title) = self.title();
+        let x = (title.x + title.w + (px(GRIP) - px(28.0)) / 2.0).round();
+        let strong = if lit == Some(Edge::default()) { 1.0 } else { self.sizes.quiet };
+        for n in [-1.0, 0.0, 1.0] {
+            let y = self.header_middle() + n * px(6.0);
+            p.fill(Rect { x, y, w: px(28.0), h: px(2.0).max(1.0) }, faint(self.gold, strong));
+        }
     }
 
     /// The paper that the map lies on.
@@ -296,7 +418,8 @@ impl Window {
     pub fn draw(&self, list: &mut DrawList, sheet: &Sheet, content: &Content, hits: &mut Hits) {
         let (s, all, map, full) = (self.scale, self.all, self.map, content.full);
         hits.holds.push((Hold::Map, Area::of(map)));
-        hits.ours = Some(Area::of(all));
+        hits.holds.extend(self.grabs().map(|(side, r)| (Hold::Frame(side), touched(r))));
+        hits.ours = Some(touched(all));
         hits.full = full.keys();
 
         // The border in four pieces around the map, as nobody would see what is under that.
@@ -305,7 +428,7 @@ impl Window {
             Pictures { list, clip, sheet }.window(Icon::Panel, all, WHITE);
         }
         let p = Pictures { list, clip: all, sheet };
-        let mouse = content.mouse.filter(|_| !full.holding());
+        let mouse = content.mouse.filter(|_| !full.holding() && content.held.is_none());
         let tool = self.sizes.tool * s;
         let mut c = Controls { p, sizes: &self.sizes, tool, high: tool, mouse, hits, tip: None };
 
@@ -319,7 +442,7 @@ impl Window {
         c.p.fill(Rect { x: if self.right { right } else { map.x - thin }, y: map.y, w: thin, h: map.h }, quiet);
 
         let middle = self.header_middle();
-        let [pin, close] = self.right_tools();
+        let [size, pin, close] = self.right_tools();
         let left = self.left();
         let back = (all.x + left) / 2.0;
         for x in [left, (pin + close) / 2.0] {
@@ -329,6 +452,9 @@ impl Window {
         c.tool(Icon::Back, [back.round(), middle], full.can_go_back().then_some(Action::Back), false, Word::Back);
         let word = if full.pinned() { Word::Unpin } else { Word::Pin };
         c.tool(Icon::Pin, [pin, middle], Some(Action::TogglePin), full.pinned(), word);
+        let (icon, word) =
+            if self.frame.is_some() { (Icon::Maximize, Word::Maximize) } else { (Icon::Restore, Word::Restore) };
+        c.tool(icon, [size, middle], Some(Action::ToggleMaximized), false, word);
         c.tool(Icon::Close, [close, middle], Some(Action::CloseFull), false, Word::Close);
 
         // In a strip without room they are close to each other.
@@ -434,6 +560,12 @@ impl Window {
     }
 }
 
+/// The mouse is in whole pixels. This takes the first of them at each side and not the one after the last, so that a window at the
+/// edge of the screen can be clicked there.
+fn touched(r: Rect) -> Area {
+    Area::of(r.moved([-1.0 / 16.0; 2]))
+}
+
 /// Draws buttons and notes where they are.
 struct Controls<'a> {
     p: Pictures<'a>,
@@ -506,7 +638,7 @@ mod tests {
     use crate::widget::Widget;
 
     fn window(screen: [u32; 2]) -> Option<Window> {
-        Window::new(&Theme::ours(Widget::Fullmap), screen, 100.0)
+        Window::new(&Theme::ours(Widget::Fullmap), screen, 100.0, None)
     }
 
     /// In the strip no button and no part of the zoom lies on another one or outside.
@@ -531,12 +663,12 @@ mod tests {
     fn a_strip_without_room_shortens_the_zoom_and_then_moves_the_buttons() {
         let mut theme = Theme::ours(Widget::Fullmap);
         theme.window.track = 400.0;
-        let w = Window::new(&theme, [1280, 720], 100.0).unwrap();
+        let w = Window::new(&theme, [1280, 720], 100.0, None).unwrap();
         fits(&w);
         assert!(w.track.h < 390.0 * w.scale && w.step == (49.0 * w.scale).round(), "{} {}", w.track.h, w.step);
         (theme.window.tool, theme.window.gap) = (100.0, 40.0);
         for screen in [[1280, 720], [1920, 1080], [400, 200]] {
-            let w = Window::new(&theme, screen, 100.0).unwrap();
+            let w = Window::new(&theme, screen, 100.0, None).unwrap();
             fits(&w);
             assert!((w.track.h - LEAST_TRACK * w.scale).abs() <= 1.0 && w.step < 100.0 * w.scale);
         }
@@ -599,7 +731,7 @@ mod tests {
             let mut theme = Theme::ours(Widget::Fullmap);
             theme.place.header_below = below;
             theme.place.strip_right = right;
-            let w = Window::new(&theme, [1920, 1080], 100.0).unwrap();
+            let w = Window::new(&theme, [1920, 1080], 100.0, None).unwrap();
             assert_eq!([w.map.w, w.map.h], [usual.map.w, usual.map.h]);
             fits(&w);
             let (lists, up) = w.lists();

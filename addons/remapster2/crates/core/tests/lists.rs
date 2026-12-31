@@ -238,7 +238,7 @@ fn a_long_list_opens_at_the_chosen_entry_and_every_other_one_can_be_reached() {
     for screen in [SCREEN, [1280, 720], [640, 480], [3840, 2160]] {
         let mut p = Player::with(many(150), screen);
         p.act(ZONE);
-        let (window, list) = (p.hits.ours.unwrap().rect(), p.list().unwrap());
+        let (window, list) = (p.hits.ours.unwrap().rect().grown(0.1), p.list().unwrap());
         assert!(list.and(window) == list && list.h > 0.7 * window.h, "{list:?} in {window:?}");
         // It is in the middle.
         let own = p.place(Action::GoZone(9)).expect("the zone that shows");

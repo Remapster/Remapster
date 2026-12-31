@@ -5,6 +5,7 @@
 //! belongs to one theme, as each arranges them its own way.
 use crate::{
     behaviour::{self, Behaviour, CONE_FROM, ConeFrom, TURNINGS, Turning, ZONE_KINDS, ZOOMS},
+    frame,
     parts::{self, EDGES, Edge, FAR, HEIGHTS, Part, Place, SHAPES, SIZES, Shape, Spot, WIDTHS},
     read::{Choices, Mistake, Reader, find, listed},
     scale,
@@ -43,6 +44,8 @@ pub struct Settings {
     pub cone: Option<bool>,
     pub cone_from: Option<ConeFrom>,
     pub tracking_continuity: Option<bool>,
+    /// Of the full map. Its own window is in `stands`.
+    pub maximized: Option<bool>,
     /// The game's own compass.
     pub hides_compass: Option<bool>,
     /// Of the minimap and of the full map, as `ViewKind` counts them.
@@ -65,10 +68,17 @@ pub struct Choice {
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Stand {
     pub place: Option<(Edge, [f32; 2])>,
-    /// Of the compass it is the width.
+    /// Of the compass and the full map it is the width.
     pub size: Option<f32>,
-    /// Only of the compass.
+    /// Not of the minimap.
     pub high: Option<f32>,
+}
+
+impl Stand {
+    /// This, and for what it does not say the other one.
+    pub fn over(&self, under: &Self) -> Self {
+        Self { place: self.place.or(under.place), size: self.size.or(under.size), high: self.high.or(under.high) }
+    }
 }
 
 /// What a player moved in one theme.
@@ -130,6 +140,8 @@ impl Settings {
         over(&mut b.tracking_continuity, self.tracking_continuity);
         over(&mut b.hides_compass, self.hides_compass);
         b.interface = self.interface.unwrap_or(b.interface);
+        over(&mut b.maximized, self.maximized);
+        b.window = self.stands[Widget::Fullmap].over(&b.window);
         b.turns = self.turns.unwrap_or(b.turns);
         b.cone_from = self.cone_from.unwrap_or(b.cone_from);
         b.faded = self.faded.unwrap_or(b.faded);
@@ -209,6 +221,7 @@ impl Settings {
         same(&mut self.cone_from, &b.cone_from);
         same(&mut self.tracking_continuity, &b.tracking_continuity);
         same(&mut self.hides_compass, &b.hides_compass);
+        same(&mut self.maximized, &b.maximized);
         same(&mut self.open, &b.open);
         same(&mut self.layers[0], &b.layers.minimap);
         same(&mut self.layers[1], &b.layers.full);
@@ -228,11 +241,7 @@ impl Settings {
         Self {
             interface: self.interface.or(under.interface),
             themes: PerWidget::new(|w| self.themes[w].or(under.themes[w])),
-            stands: PerWidget::new(|w| Stand {
-                place: self.stands[w].place.or(under.stands[w].place),
-                size: self.stands[w].size.or(under.stands[w].size),
-                high: self.stands[w].high.or(under.stands[w].high),
-            }),
+            stands: PerWidget::new(|w| self.stands[w].over(&under.stands[w])),
             on: PerWidget::new(|w| self.on[w].or(under.on[w])),
             by_height: self.by_height.or(under.by_height),
             by_distance: self.by_distance.or(under.by_distance),
@@ -249,6 +258,7 @@ impl Settings {
             cone_from: self.cone_from.or(under.cone_from),
             tracking_continuity: self.tracking_continuity.or(under.tracking_continuity),
             hides_compass: self.hides_compass.or(under.hides_compass),
+            maximized: self.maximized.or(under.maximized),
             layers: std::array::from_fn(|n| self.layers[n].or(under.layers[n])),
             limits: std::array::from_fn(|n| self.limits[n].or(under.limits[n])),
             zoom: std::array::from_fn(|n| self.zoom[n].or(under.zoom[n])),
@@ -284,9 +294,11 @@ impl Settings {
             }
         });
         let mut before = Moved::default();
-        for (widget, stand) in self.stands.iter_mut().filter(|(w, _)| w.stays()) {
+        for (widget, stand) in self.stands.iter_mut() {
             r.section(widget.name(), |s| {
-                s.value("on", &mut self.on[widget], some(flag));
+                if widget.stays() {
+                    s.value("on", &mut self.on[widget], some(flag));
+                }
                 let (mut corner, mut offset) = (stand.place.map(|p| p.0), stand.place.map(|p| p.1));
                 let needs = || format!("one of these, in quotes: {}", listed(EDGES));
                 s.value("corner", &mut corner, some(|v| v.as_str().and_then(|v| find(EDGES, v)).ok_or_else(needs)));
@@ -301,6 +313,10 @@ impl Settings {
                     s.maybe("height", HEIGHTS, 30.0, &mut stand.high);
                     s.value("by-height", &mut self.by_height, some(flag));
                     s.value("by-distance", &mut self.by_distance, some(flag));
+                } else if widget == Widget::Fullmap {
+                    s.maybe("width", frame::WIDTHS, 1000.0, &mut stand.size);
+                    s.maybe("height", frame::HEIGHTS, 720.0, &mut stand.high);
+                    s.value("maximized", &mut self.maximized, some(flag));
                 } else {
                     s.maybe("size", SIZES, 260.0, &mut stand.size);
                     s.value("turns", &mut self.turns, |v| {
@@ -398,10 +414,13 @@ impl Settings {
             if let Some((corner, [x, y])) = stand.place {
                 lines.push(format!("corner = \"{}\"\noffset = [{x}, {y}]", corner.name()));
             }
-            let (size, compass) = if widget == Widget::Compass { ("width", true) } else { ("size", false) };
+            let size = if widget == Widget::Minimap { "size" } else { "width" };
             lines.extend(stand.size.map(|to| format!("{size} = {to}")));
             lines.extend(stand.high.map(|high| format!("height = {high}")));
-            if compass {
+            if widget == Widget::Fullmap {
+                lines.extend(self.maximized.map(|on| format!("maximized = {on}")));
+            }
+            if widget == Widget::Compass {
                 for (key, value) in [("by-height", self.by_height), ("by-distance", self.by_distance)] {
                     lines.extend(value.map(|value| format!("{key} = {value}")));
                 }
@@ -539,6 +558,8 @@ mod tests {
         let place = Some((Edge { x: -1, y: 1 }, [12.5, -3.0]));
         s.stands[Widget::Minimap] = Stand { place, size: Some(312.0), high: None };
         s.stands[Widget::Compass] = Stand { place, size: Some(640.0), high: Some(44.0) };
+        s.stands[Widget::Fullmap] = Stand { place, size: Some(700.5), high: Some(600.0) };
+        s.maximized = Some(false);
         (s.on[Widget::Minimap], s.on[Widget::Compass]) = (Some(false), Some(true));
         (s.by_height, s.by_distance) = (Some(false), Some(false));
         (s.shows[Part::Clock as usize], s.shows[Part::ZoomIn as usize]) = (Some(true), Some(false));
@@ -658,6 +679,9 @@ mod tests {
             ("[shows]\nclock = 3", "true or false"),
             ("[compass]\non = 1", "true or false"),
             ("[compass]\nsize = 300", "size"),
+            ("[fullmap]\non = true", "on"),
+            ("[fullmap]\nwidth = 5", "a number from 100 to 8000"),
+            ("[fullmap]\nmaximized = 1", "true or false"),
             ("[game]\nhide-compass = 1", "true or false"),
             ("[minimap]\nturns = \"up\"", "north, you, camera"),
             ("[minimap]\nturns = 1", "north, you, camera"),
