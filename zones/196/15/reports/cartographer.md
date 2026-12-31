@@ -1,26 +1,24 @@
-# Gusgen Mines, map 196/15, round r2
+# Gusgen Mines, map 196/15, round r0 (regeneration, 2026-12-31)
 
-## This round
-- F003, fixed: eleven ledges at the wide bays of the rock terrace. Nine were asked for; two more in the north-west cavern are the same.
-- F004, fixed: the hall's walls beside planks are built and straight.
-- F005, fixed: the three ways under the north deck have a floor in the land's colour.
-- F006, fixed: the three south doorways are 6 px wide.
-- F007, fixed: the passage to 196/17 fades out. The map's own floor ends 9 px earlier there, because compose fades only ways of about 28 px or more.
-- Earlier: F001 (the open shaft) and F002 (the west deck's ledge) stay as they were.
+## The three remarks
+- hall-raised-ground-paper, done: the four rock mounds, the two side platforms and the rock bank west of the west deck have no floor now. Their outlines are where they were.
+- north-ways-bend, done, with one difference: the outer two ways turn outwards along the real tunnels, which I compared with a view of map 196/16 from above. All three pass under the deck's north wall and fade out. Their floor ends at y 746, not 760: compose does not fade the middle way when it is shorter. The dashes grow faint from about y 760.
+- shelf-outlines-closed, done: all eleven ledges run on to the wall at the points named, and the shelves behind them are bare paper. The rest of each line is as it was. The walls got a point where a ledge meets them, which shifts them by less than half a px.
 
-## Drawn
-- Caverns and tunnels: natural walls along the edge of the walkable floor, simplified. They agree with the traced lines and the game map.
-- 15 rock pillars in the caverns, 18 to 28 square yalms each.
-- Middle hall: north deck, two side ledges, four rock mounds, the platforms and side lines of the stairs, west and east deck, upper deck with the way under it dashed.
-- Passages: three south to 196/1, one to 196/14, one to 196/17, and three dashed ways under the north deck to 196/16.
+Nothing else in the drawing was changed.
 
-## Left out or moved on purpose
-- The caves behind the side ledges, the water tunnel east of the pool, sheds and lookout stands, and the rock tops along the tunnels.
+## Checks
+- `svgq.py lint` finds no loose end; the eleven of the last run are gone.
+- `svgq.py doors` calls _5g3, _5g4 and _5g5 shut: the line there is the deck's edge, 20 yalms above them. _5gd, _5ge and _5gf, listed as doors without a line, stand at the levers.
+- `svgq.py finish` lists 45 drops without a line, the tallest 3.6 yalms. I looked at no single one of them in this round.
+
+## Left out or moved on purpose, from the last run
+- The caves behind the side platforms, the water tunnel east of the pool, sheds and lookout stands, and the rock tops along the tunnels.
 - The front of the east deck lies about 1 yalm south of its true place, so that it makes one line with the platform beside it.
 - The narrow strips of the rock terrace between its wide bays, and small rocks in the hall, have no line.
+- The passage to 196/17: the map's own floor ends 9 px early, so that compose fades the way.
 
 ## Unsure
-- The drawings of 196/1, 196/16 and 196/17 cannot be seen from this folder. Whether the ledges, hall and doorways match them is for the reviewer to compare.
-- The stairs are only 6 to 8 px wide, so the lines there stand close together.
-- The three dashed ways under the north deck, the mounds and the pillars are not on the game map. They can go if the editors want it plainer.
-- `svgq.py doors` calls doors _5g3, _5g4 and _5g5 shut: the line there is the deck's edge, 20 yalms above them.
+- A chest marker stands at (1050, 860) on the east side platform, now bare paper. The data does not have the platform as reachable; if players do get to the chest, it is floor.
+- compose's fade of the passage to 196/17 takes less than 1 px off the cavern's west wall near (729, 734). It shows only at a large zoom.
+- The drawings of 196/1, 196/16 and 196/17 cannot be seen from this folder. Whether hall, shelves and ways match them is for the reviewer to compare.
