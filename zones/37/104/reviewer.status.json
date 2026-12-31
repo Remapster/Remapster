@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "7616e3ca600455057e12d7a33eb77acd59e8858a",
+      "drawing.svg": "74d5faa5d7f9519af3188a403fd2219ff15070df",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "fb01bcc1828df9e17b8e7c56919e0500d47515e5"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-10/a1",
+       "severity": "high",
+       "category": "wrong",
+       "title": "the three arms round each disc are drawn as floor, but they are beams people cannot cross"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-10/c1",
+       "severity": "medium",
+       "category": "design",
+       "title": "the west, east and south shelves have full lines, though no way leads to them"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-9/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "the open ends of the four rails are cut square"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 high, 1 medium, sent back from the cartographer"
+  }
+ ]
+}
