@@ -20,6 +20,25 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "913b205f22e95b25e236dbe706af5e697417fbc9",
+    "drawing.svg": "6ed0390f3771072b70964cc3fb11abb3761808a1",
+    "edges.geojson": "756ef8b37e8e29452b72366af22ae375ab4a1d30",
+    "features.geojson": "9928d6c1b573c084c4bcc0dc78551131790a6529",
+    "frame.json": "556137f0fb186661b7cb061cf131b5b96d55ad55",
+    "trim.json": "d0693c10aa54afd8516b99a55a13652433a1768e",
+    "walkable.geojson": "149baf5bd58fe905d867d17281d3046aedf735ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -35,8 +54,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "one-way-small",
-   "text": "Both one-way arrows are the small size (L-06): at full size the head would be wider than the tunnel, about 16 px. One crosses ledge-1 pointing east, one ledge-2 pointing north. Their tails start close to where the passages leave the map.",
    "applies_to": {
     "box": [
      890,
@@ -45,12 +62,14 @@
      1092
     ]
    },
+   "id": "one-way-small",
+   "text": "The one-way arrows on ledge-1 (pointing east) and ledge-2 (pointing north) are the small size (L-06): at full size the head would be wider than the tunnel, about 16 px. Their tails start close to where the passages leave the map.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "id": "no-names",
@@ -61,6 +80,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "drop-behind-passage-h4",
+   "applies_to": {
+    "box": [
+     965,
+     517,
+     1055,
+     571
+    ]
+   },
+   "text": "The red arrow in the west passage of H-4 has no ledge under it on purpose: the drop is just behind the passage, on map 69/6 (E-09, remark drop-behind-passage-h4). It points west, at 0.4 of full size, smaller than the other two, as the way is only about 12 px wide between its walls there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -78,6 +115,24 @@
    },
    "outputs": {
     "decor.svg": "bab9e0155a0383dce48368d75cdf8fdf74ab9402",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "913b205f22e95b25e236dbe706af5e697417fbc9",
+    "drawing.svg": "6ed0390f3771072b70964cc3fb11abb3761808a1",
+    "edges.geojson": "756ef8b37e8e29452b72366af22ae375ab4a1d30",
+    "features.geojson": "9928d6c1b573c084c4bcc0dc78551131790a6529",
+    "frame.json": "556137f0fb186661b7cb061cf131b5b96d55ad55",
+    "trim.json": "d0693c10aa54afd8516b99a55a13652433a1768e",
+    "walkable.geojson": "149baf5bd58fe905d867d17281d3046aedf735ee"
+   },
+   "outputs": {
+    "decor.svg": "52f392c773620dc57944497c9be4c124aa590204",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
