@@ -62,6 +62,25 @@
     "decorator:platform-stencil": "followed: five times teleporter-aht-urhgan, upright, 20 by 20 px, with the middles at (1024,992), (960,1056), (1088,1056), (1066,1162) and (982,1162); the ten old shapes are gone"
    },
    "summary": "A small closed arena map with the data's true shapes and clear ways. All five teleporter platforms now have the stencil that platform-stencil asks for. But the name Alzadaal Undersea Ruins stands twice beside each side hall, once from the decorator and once from compose."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T10:21Z",
+   "reviewed": {
+    "decor.svg": "353e832641dd783d31e893be2d548a9588140116",
+    "drawing.svg": "54541834349e4aa37a0630cdcf220a13260bb03e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9bfff77e69deb9dfb747a5a296d9bf444fa42cb7"
+   },
+   "coverage": {
+    "G-8": "one zone name, level with the west hall and clear of its wall and of the grid lines; hall and teleporter unchanged",
+    "H-8": "north hall, corridors, doorways and stairs open and joined, teleporter in place; nothing changed",
+    "I-8": "one zone name, level with the east hall and clear of its wall and of the grid lines; hall and teleporter unchanged",
+    "H-9": "both arena teleporters in place, ledge, ring, pit and jetty unchanged; no name stands beside the arena any more. Door _24x is a lid in the floor, the 4.1 yalm drop is inside the pit",
+    "H-10": "south curve closed and smooth; nothing changed"
+   },
+   "summary": "A small closed arena map with the data's true shapes and clear ways. All five teleporter platforms have their stencil, and each side hall now has its zone name once, right beside it. No fault is left."
   }
  ],
  "findings": [
@@ -139,7 +158,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The name Alzadaal Undersea Ruins stands twice beside each side hall",
@@ -162,6 +181,13 @@
       "teleport.west",
       "teleport.east"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "map.svg has the name once on each side: teleport.west and teleport.east are gone, and compose's two names now stand beside the halls at y about 1066, clear of walls and horizontal grid lines"
     }
    ]
   }
