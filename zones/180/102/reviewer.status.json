@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "688235c0582595c96655f9974bb9899adda7f77d",
+      "drawing.svg": "7aa65f9faf8152d387a8ddf3acfa3a6ce1460ae8",
+      "labels.json": "f79da449e5f11f171780f96024db72e5d118b3ea",
+      "map.svg": "afab3ae8f923bbcc68e45419c9b5a55a7bd7516d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-8/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "Twelve pier jogs of half a yalm in the corridor walls"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "102532731baa8901f4a3ad2b34d72f03574c9a4f",
+      "frame.json": "abad3c48f2bc1796c9b191a5bf187d812caa47db",
+      "walkable.geojson": "b89893f30892d9f1d923c7700b41dd17ec04d0ea"
+     },
+     "cartographer": {
+      "edges.geojson": "4a66173431c3223c22cc18ae6a4bf01fd79862f0",
+      "features.geojson": "102532731baa8901f4a3ad2b34d72f03574c9a4f",
+      "frame.json": "abad3c48f2bc1796c9b191a5bf187d812caa47db",
+      "trim.json": "7e8c2e3f8e6a75251163c2519b67cd1d468273f2",
+      "walkable.geojson": "b89893f30892d9f1d923c7700b41dd17ec04d0ea"
+     },
+     "decorator": {
+      "drawing.svg": "7aa65f9faf8152d387a8ddf3acfa3a6ce1460ae8",
+      "edges.geojson": "4a66173431c3223c22cc18ae6a4bf01fd79862f0",
+      "features.geojson": "102532731baa8901f4a3ad2b34d72f03574c9a4f",
+      "frame.json": "abad3c48f2bc1796c9b191a5bf187d812caa47db",
+      "trim.json": "7e8c2e3f8e6a75251163c2519b67cd1d468273f2",
+      "walkable.geojson": "b89893f30892d9f1d923c7700b41dd17ec04d0ea"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
