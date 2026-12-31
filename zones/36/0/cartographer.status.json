@@ -1,0 +1,152 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5b18f2a4dba72b401528c476884c4a627d680e92",
+    "features.geojson": "83cd25c8836707322309854c56730db1b5868a3a",
+    "frame.json": "9c9d672214a4c7cf777e9cf616e25db942cacf1b",
+    "trim.json": "3180dca5338b4a7873c488d75330f59aa8c9bd02",
+    "walkable.geojson": "5b7959236da96348914fed2832fc7347998c93b1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-arena",
+   "text": "The map has no exits or passages, so the rim is closed all round (T-06). The doors at the ring's north, west and east and at the south hall's west and east never open in the data: plain wall. The whole reached floor is therefore one island for svgq reach.",
+   "applies_to": {
+    "box": [
+     820,
+     370,
+     1228,
+     1572
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-barrier",
+   "text": "wall-1, the uneven arc across the south hall, stands for the upright crystals and the net of polygons that fill the hall from side to side (E-01). The data ends the reached floor there in a ragged edge; the arc is a smooth line along it, not a traced one. It has the natural class on laid floor on purpose, as it is a heap of crystals and no built wall. It passes through the two southern columns. Editor: does this barrier really stop players in the game, and is a wall line right for it?",
+   "applies_to": {
+    "box": [
+     878,
+     1434,
+     1170,
+     1572
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-end",
+   "text": "The floor behind the barrier is seen but not reached: it stays floor, with paler walls (F-03). wall-2 closes it at y 1616, where the hall is broken off: there is no real wall there, the ground just ends (E-01).",
+   "applies_to": {
+    "box": [
+     878,
+     1440,
+     1170,
+     1618
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pit",
+   "text": "The shaft in the ring is a pit (W-12): about 97 yalms deep, no walked floor below, and mg view shows shaded walls and rings below, no sky. The round platform and its bridge are floor, though the texture map shows the shaft's bottom through them. The bridge rises from the ring to 1.8 yalms, with high parapets on both sides, so nobody drops off it. Editor: brown is right if the shaft looks dark in the game; the 3D pictures show it grey.",
+   "applies_to": {
+    "box": [
+     908,
+     460,
+     1140,
+     692
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "columns",
+   "text": "Columns have no wall line, as each covers under 9 square yalms (W-08). They would make good landmarks: six in the south hall, about 26 by 20 px, at (973,1345), (1076,1345), (973,1470), (1076,1470), (973,1553), (1076,1553); four round ones about 32 px across on the pit's slanted corners at (930,482), (1118,482), (930,670), (1118,670). Three dark spikes stand round the platform at (1024,532), (984,599), (1064,599).",
+   "applies_to": {
+    "box": [
+     908,
+     460,
+     1140,
+     1572
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose (W-07): the eight narrow buttresses on the ring's walls, the bays of 5 px in the walls of the corridor and the hall, the splayed sides of the door bays, and the 9 px step before the north arch. The four buttresses in the corridor stay, as they halve its width. The step along the foot of the walls is 0.2 yalm: no line. Traced lines wall-t6e2da (flat floor), wall-tf8f36, wall-t3d2e5 and wall-t82361 (across the open arches) are no walls.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5b18f2a4dba72b401528c476884c4a627d680e92",
+    "features.geojson": "83cd25c8836707322309854c56730db1b5868a3a",
+    "frame.json": "9c9d672214a4c7cf777e9cf616e25db942cacf1b",
+    "trim.json": "3180dca5338b4a7873c488d75330f59aa8c9bd02",
+    "walkable.geojson": "5b7959236da96348914fed2832fc7347998c93b1"
+   },
+   "outputs": {
+    "drawing.svg": "718c15254f14caa73588a23391276e5c51f9cd8c"
+   }
+  }
+ ]
+}
