@@ -1,0 +1,219 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (low-tunnels 1.000, middle-tunnels 0.988, high-tunnels 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "68ba0b25634f048c0060d0867395ecbad03e8c85",
+    "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+    "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "three-storeys",
+   "text": "The west cave has tunnels on up to three storeys: low (-3 to 31 yalms), middle (29 to 56) and high (65 to 107), one trim each. Take each tunnel from the picture of its own trim. In middle-tunnels and high-tunnels the dark brown tubes are the roofs of the tunnels below, not floor.",
+   "applies_to": {
+    "box": [
+     170,
+     250,
+     234,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-trim-middle-piece",
+   "text": "low-tunnels also shows a middle tunnel here, at 37 to 45 yalms, because the end of another middle tunnel (0:310, 0:265) lies over it at (196, 268) in middle-tunnels. It belongs to the middle storey and is one way with the tunnels on both sides of it there. The bits at (174 to 182, 266 to 275) and (211 to 214, 301 to 306) in low-tunnels, at about 30 yalms, are middle storey too: take them from middle-tunnels. The piece at (217 to 220, 275 to 278), at 8 yalms, is low: it is the short way on past exit z05a.",
+   "applies_to": {
+    "box": [
+     190,
+     266,
+     205,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "other-caves-one-trim",
+   "text": "The four other caves have one storey. Take them and their wall lines from low-tunnels only; the pieces and strokes that middle-tunnels and high-tunnels have there are left over.",
+   "applies_to": {
+    "box": [
+     256,
+     150,
+     392,
+     345
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cut-through-junction",
+   "text": "The zone's cut gives the middle of this T junction (352 to 360, 200 to 208) to map 5/0, but it is one tunnel at 42 to 46 yalms: the way from the south, the junction and both arms (343 to 352 and 360 to 366, 204). So the arms stand alone in low-tunnels and are missing from walkable.geojson. mg view and mg extract view with --of zone show the whole of it. The way at (356, 208) is not a passage to the surface. No trim can bring the junction back: the cut has to change.",
+   "applies_to": {
+    "box": [
+     343,
+     200,
+     367,
+     210
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cut-tunnel-ends",
+   "text": "More tunnels stop at a straight edge only because the cut gives the rest to map 5/0; --of zone shows them going on: (180, 264) north to a dead end at 259; (188, 264) north and east to a dark blue hollow at (198, 262); (188, 280) south to a dark dead end at 285. No wall across them, and they are not ways to the surface as far as the pictures show.",
+   "applies_to": {
+    "box": [
+     178,
+     256,
+     200,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cut-north-cave",
+   "text": "The north cave goes on past the cut at (340, 176): a T junction at (340, 180) with one arm west to 335 and one east to (348, 182). The cut gives these to map 5/0. No wall across the tunnel at 176.",
+   "applies_to": {
+    "box": [
+     334,
+     174,
+     350,
+     183
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cut-whole-tunnel",
+   "text": "A whole tunnel is on map 5/0 and not here: from the ground at (172, 284) by (180, 292), with a branch south to (180, 300), to (188, 300) and the ground at (198, 308). It is built like the tunnels of this map. The coordinator should decide which map it belongs to.",
+   "applies_to": {
+    "box": [
+     170,
+     283,
+     199,
+     310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shafts-removed",
+   "text": "high-tunnels leaves out two black shafts (0:2988 at (188, 275), 0:2989 at (205, 292)): they have no floor and would read as holes. The pale discs that show there are the floor of the middle tunnel at the foot of each shaft, not high floor. The shafts may be where players fall in from the surface; the data does not say.",
+   "applies_to": {
+    "box": [
+     186,
+     273,
+     207,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnels-not-rooms",
+   "text": "The brief calls three parts of the west cave floor behind a door and asks for interiors. The pictures show ordinary tunnels that people walk through from the surface, so draw them as natural floor with walls. The doors _051 to _057 have their foot at 79 to 120 yalms, far above the low and middle tunnels beside them: no gap or outline for them.",
+   "applies_to": {
+    "box": [
+     174,
+     264,
+     219,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "surface-ground-left-out",
+   "text": "The six places the cover lists as floor no picture shows are open snow and rock tops of the surface, map 5/0, over the caves, at (1024 to 1088, 1024 to 1120) px and (1216 to 1248, 640 to 672) px. They are not part of the caves. The one at (1232, 658) px is snow ground, not a bridge.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "scenery-removed",
+   "text": "low-tunnels drops the far mountains (enkei_*) and two pieces of surface ground and cliff (0:472, 0:580) by (260, 262). No tunnel floor is in them. There is no game map to compare with.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "68ba0b25634f048c0060d0867395ecbad03e8c85",
+    "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+    "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+   },
+   "outputs": {
+    "trim.json": "2ba4a148fa1f101dd9f69f129c0ddbabd29ea6a5"
+   }
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "low-tunnels",
+   "why": "the lowest tunnels of the west cave (F-8 to G-9, -3 to 31 yalms), the four other caves, which have one storey, and at (196, 268) the middle tunnel where the end of another middle tunnel lies over it",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      174,
+      273.9,
+      190,
+      278
+     ],
+     "h": [
+      5,
+      31.6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      186,
+      263.5,
+      190,
+      278
+     ],
+     "h": [
+      5,
+      31.6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      202,
+      290,
+      207.5,
+      307
+     ],
+     "h": [
+      -3,
+      31.6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      207,
+      290,
+      214,
+      293.5
+     ],
+     "h": [
+      -3,
+      31.6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      210,
+      275,
+      217,
+      292
+     ],
+     "h": [
+      -3,
+      31.6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      191,
+      266,
+      201,
+      270
+     ],
+     "h": [
+      37,
+      45
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      234,
+      140,
+      400,
+      350
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock and tunnel roofs over the floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "enkei_*"
+     ],
+     "why": "far mountains, scenery seen from the surface; not in the caves"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:472",
+      "0:580"
+     ],
+     "why": "cliff and ground of the surface map 5/0 at (260, 262), no tunnel here"
+    }
+   ]
+  },
+  {
+   "name": "middle-tunnels",
+   "why": "the middle tunnels of the west cave, 29 to 56 yalms",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      170,
+      250,
+      234,
+      310
+     ],
+     "h": [
+      28.9,
+      56
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock and tunnel roofs over the floor"
+    }
+   ]
+  },
+  {
+   "name": "high-tunnels",
+   "why": "the highest tunnels of the west cave, 65 to 107 yalms",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      170,
+      250,
+      234,
+      310
+     ],
+     "h": [
+      60,
+      108
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock and tunnel roofs over the floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2988",
+      "0:2989"
+     ],
+     "why": "two black shafts at (188, 275) and (205, 292), no floor in them; they would read as holes in the picture"
+    }
+   ]
+  }
+ ]
+}
