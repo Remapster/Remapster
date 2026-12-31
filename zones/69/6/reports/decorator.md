@@ -1,10 +1,11 @@
-# Decorator, map 69/6 Leujaoam Sanctum, r0 of the regeneration
+# Decorator, map 69/6 Leujaoam Sanctum, r1 of the regeneration
 
-One remark, no findings.
+One finding in this round, one remark from r0.
 
+- F004, fixed: the red arrow in the big cave has size 0.6 now and crosses the ledge farther south, at y 1023. Its tip ends west of the two rocks the cartographer has drawn since.
 - drop-behind-passage-j9, done: a small red one-way arrow stands at the end of the passage in J-9 and points east, out along the way. It has size 0.5. Its tail starts in the tunnel and its head lies where the way widens, with floor free on both sides. The 3D view of the zone shows the rock face just behind the passage.
 
-Unchanged from the last run: two flights of seven stair lines, the red arrows in the big cave and the east tunnel, and the two ice pillars. There is no water and there are no labels: the game map has none, and the map has no exits.
+Unchanged from the last run: two flights of seven stair lines, the red arrow in the east tunnel, and the two ice pillars. There is no water and there are no labels: the game map has none, and the map has no exits.
 
 ## Unsure
 
