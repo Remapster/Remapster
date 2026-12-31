@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b213b43ddfe8c03914911932eca4f65d03c77cf6",
+    "edges.geojson": "93196a1da5411842be88cc94be520db85eb58a5e",
+    "features.geojson": "80eee38cef24760841072320e9ac8e9f4316f1b7",
+    "frame.json": "b0f5fa1ca9899b1f1f559c1b36f1d38dad8b1443",
+    "trim.json": "95e7e3d94a6c910524b41490eff2a03da7390d02",
+    "walkable.geojson": "326a9663203301dcf28ae3edbdcacf447f5853ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "root-leans",
-   "text": "Only the foot of the great root is drawn. In the game it leans out over the stairs down to the Basement; drawn whole it would hide floor people walk on.",
+   "text": "The trunk in the foot of the great root is a symbol drawn from the front. In the game the root leans out over the stairs down to the Basement; drawn whole it would hide floor people walk on.",
    "applies_to": {
     "box": [
      1222,
@@ -94,6 +112,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "paving-layer",
+   "text": "paving.1 to paving.8 are on the drawing layer stairs and are no stairs: they are the outlines of sunken squares in the paving. On decorations compose leaves a line of this class out.",
+   "applies_to": {
+    "box": [
+     872,
+     1076,
+     1176,
+     1380
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -111,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "efeea88a5690937a70e1fd21be40ded40f6a83b6",
+    "labels.json": "303c736525cdcea60bd7771020df23b00464cb14"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b213b43ddfe8c03914911932eca4f65d03c77cf6",
+    "edges.geojson": "93196a1da5411842be88cc94be520db85eb58a5e",
+    "features.geojson": "80eee38cef24760841072320e9ac8e9f4316f1b7",
+    "frame.json": "b0f5fa1ca9899b1f1f559c1b36f1d38dad8b1443",
+    "trim.json": "95e7e3d94a6c910524b41490eff2a03da7390d02",
+    "walkable.geojson": "326a9663203301dcf28ae3edbdcacf447f5853ba"
+   },
+   "outputs": {
+    "decor.svg": "061bcff4493d37a3e0e38fd8ca0531213d3afb8a",
     "labels.json": "303c736525cdcea60bd7771020df23b00464cb14"
    }
   }
