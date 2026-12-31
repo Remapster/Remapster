@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/1",
- "next_id": 7,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -50,6 +50,34 @@
     "I-9": "no floor here, only paper; nothing of the arrow itself reaches in"
    },
    "summary": "The map is right and easy to read: hall, corridors, chambers and the low terrace match the data and the game map. The name Zhayolm Remnants, the red arrow at the drop and the two terrace pillars are now there, so all five findings are settled. One blemish is new: the arrow's light border pales the walls beside it."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T09:27Z",
+   "reviewed": {
+    "decor.svg": "9da0d75b761e7f6e1ee01b1f14c6e1d0736df2c6",
+    "drawing.svg": "8b90ff9dc5466e26fc6d29d8ae9b7f6d96f86ae5",
+    "labels.json": "e0f50f568ebd72b82d2938f49058479fdd602366",
+    "map.svg": "d1cdb40de0d7cf3b360662ca22a9064740ef87a2"
+   },
+   "coverage": {
+    "F-7": "West half of the northwest chamber: walls straight and joined, corner closed. The loose end lint names at (827,957) is the side of the doorway, so it is right.",
+    "G-7": "East half of the northwest chamber, closed at its corners. The end at (837,957) is the other side of the same doorway, right as it is.",
+    "F-8": "The bend of the northwest corridor joins the chamber wall and runs on into G-8; nothing crosses the way.",
+    "G-8": "West chamber and corridor: three doorways open at their true width, walls meet. Door _207 at (928,1056) is the gap between wall-1 and wall-2, open as it should be.",
+    "H-7": "Stair hall behind the north door: walls closed, six faint stair lines across the climb as F-08 has them. The door at (1024,960) is open.",
+    "H-8": "Main hall: four pillars in one style, walls join, both corridors and the north way open. Doors _20p and _20v are the gap in wall-t83f0e; the trap door is plain floor (R-07). The way to Zhayolm Remnants at this door has no name.",
+    "G-9": "Only the tip of the terrace's west corner at (961,1151) reaches in here; the rest is bare paper, as on the game map.",
+    "H-9": "Three teleporter stencils at (982,1098), (1066,1098) and (1024,1125), upright and 20 px, clear of walls and ledge; the old platform shapes are gone. No red arrow; ledge-taf043 runs without a gap, with its shadow. The terrace below is out of reach but has full lines: a question for the editors.",
+    "I-8": "East chamber and corridor, clean joins; the doorways at (1120,1056) and (1152,1021) are open. The loose ends lint names at y 1021 are the two sides of a doorway.",
+    "I-9": "Bare paper but for the tip of the terrace's east corner at (1087,1151); nothing is missing here."
+   },
+   "remarks": {
+    "decorator:no-drop-low-hall": "followed",
+    "decorator:platform-stencil": "followed"
+   },
+   "summary": "The map matches the data and the game map: walls join, every doorway is open, and the ledge has its line and shadow without an arrow. The three teleporter platforms have their stencil, as asked. One thing is missing: the door to Zhayolm Remnants, the only exit, has no name. Whether the low terrace nobody can reach should have paler lines is for the editors."
   }
  ],
  "findings": [
@@ -328,6 +356,65 @@
      "at": "2026-12-27T20:14Z",
      "text": "The red arrow is taken out, since the game lets nobody drop here (tried on 2026-12-27). With it goes its light border, and the ledge has its full colour.",
      "status": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "decorator",
+   "cell": "H-8/c1",
+   "box": [
+    1012,
+    898,
+    1036,
+    966
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The door to Zhayolm Remnants has no name",
+   "text": "The brief's table of exits has an exit to Zhayolm Remnants (73) at (1031,963), at the door at (1024,960). It is the only exit of this map, but nothing at the door says so: a player sees a gap, a few stairs and a dead end. E-04 asks for a label at a door to another zone also when only the list of exits has it and the data has no zone line, and its picture shows this case. The handoff remnants-door-name leaves it out because the name stands under the title already. That label, place.zhayolm-remnants, tells which map this is; it is about 575 px away and names no door, so it stays as it is (F003). Right: an exit label Zhayolm Remnants with its arrow at this door, on the free paper beside or above the stair hall, between two grid lines and clear of the walls and of the two chambers.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "data",
+   "cell": "H-9/c3",
+   "box": [
+    961,
+    1116,
+    1087,
+    1178
+   ],
+   "ids": [
+    "wall-t9d5eb",
+    "wall-t7c7a7",
+    "wall-t114b5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "For the editors: should the low terrace have paler lines?",
+   "text": "Since nobody can drop from the hall (no-drop-low-hall), the south terrace is out of reach: reachable.geojson leaves it out and stops.geojson has an unseen wall along the whole ledge. F-03 gives a part nobody can reach lines of half strength. But the game map colours the terrace as floor, in one piece with the hall, and F-03 says that an editor decides when only one of the two signs holds. If yes, the cartographer marks wall-t9d5eb, wall-t7c7a7 and wall-t114b5 with data-unreached; ledge-taf043 borders the hall and keeps its full line. If no, nothing changes. The same answer should hold for the same terrace on the zone's other maps (Z-01).",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

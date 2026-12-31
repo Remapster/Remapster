@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -153,7 +153,46 @@
     "decorator:no-drop-low-hall",
     "decorator:platform-stencil"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "9da0d75b761e7f6e1ee01b1f14c6e1d0736df2c6",
+      "drawing.svg": "8b90ff9dc5466e26fc6d29d8ae9b7f6d96f86ae5",
+      "labels.json": "e0f50f568ebd72b82d2938f49058479fdd602366",
+      "map.svg": "d1cdb40de0d7cf3b360662ca22a9064740ef87a2"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "H-8/c1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The door to Zhayolm Remnants has no name"
+      },
+      {
+       "id": "F008",
+       "role": "data",
+       "cell": "H-9/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "For the editors: should the low terrace have paler lines?"
+      }
+     ],
+     "remarks": {
+      "decorator:no-drop-low-hall": "cdf47486287e",
+      "decorator:platform-stencil": "a7c72d7f458f"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -200,6 +239,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #782; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
