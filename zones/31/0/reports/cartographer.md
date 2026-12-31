@@ -1,6 +1,9 @@
-# Monarch Linn, 31/0: cartographer, round r0
+# Monarch Linn, 31/0: cartographer, rounds r0 and r1
 
-There was no feedback, no finding and no game map. The drawing follows the texture and height maps and the 3D view.
+There is no feedback and no game map. The drawing follows the texture and height maps and the 3D view.
+
+## Round r1
+- F001, fixed: the rock bench in E-8 is closed at its east end, and its top is no longer floor. The face there is too steep to walk up. Nothing else changed.
 
 ## What I drew
 - The west cave, the way east and the arena as one closed ground, all natural walls and natural floor. There is no exit, so there is no opening.
@@ -18,4 +21,3 @@ There was no feedback, no finding and no game map. The drawing follows the textu
 ## Unsure
 - Whether the game stops people at the drop. The data has an unseen wall there. If people can jump down, the ledge needs full lines and the drop a red arrow.
 - Whether the floating islands should be shown as scenery.
-- Whether people can walk onto the rock bench at its east end. The slope there is close to the limit of 45 degrees.

@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d49ce03b25d7af0ddc330f5eaff746bc62eb44b5",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "aa83af08c3c0d6e427f7392c2e46ff4f5a3fdf4d",
+    "trim.json": "eca8327dd2b12d9d0cf96acbcc848556d0fb15c9",
+    "walkable.geojson": "bfdc783c6a7c40ec2f23c3f2dd900d87281d7a24"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -121,7 +138,7 @@
   },
   {
    "id": "rock-bench",
-   "text": "A rock bench 1.4 to 2 yalms high along the wall. Its line stops 12 px before the wall at its east end on purpose: there the height map shows a slope from its top to the floor. No red arrow.",
+   "text": "A rock bench 1.4 to 2 yalms high along the wall, too steep to walk up on every side, its east end too. It is closed all round with bare paper inside, as raised ground nobody gets onto (F-05): leave it without floor and without an arrow. walkable.geojson and reachable.geojson have its top as floor.",
    "applies_to": {
     "box": [
      574,
@@ -192,6 +209,21 @@
    },
    "outputs": {
     "drawing.svg": "2d74aca2b62230df430d916193338856b4cce5f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d49ce03b25d7af0ddc330f5eaff746bc62eb44b5",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "aa83af08c3c0d6e427f7392c2e46ff4f5a3fdf4d",
+    "trim.json": "eca8327dd2b12d9d0cf96acbcc848556d0fb15c9",
+    "walkable.geojson": "bfdc783c6a7c40ec2f23c3f2dd900d87281d7a24"
+   },
+   "outputs": {
+    "drawing.svg": "c2525317e39bb1a76c1a4c8ac1e37051cf3919a2"
    }
   }
  ]
