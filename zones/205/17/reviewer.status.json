@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -62,7 +62,47 @@
     "cartographer:west-hollow-pit",
     "reviewer:west-hollow-pit"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "b3314d335426b19030232f5f2687d6988e3943ab",
+      "drawing.svg": "43ff8866975882ef38a8a5aca9fbe4b49beae80d",
+      "labels.json": "2879fb0fe818b8780e7107e932070905a496ce77",
+      "map.svg": "664f09088d0295dfabfca115bcc07f64f29e8d62"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-10/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The wide rock shelves in the corners of the east tunnel have no ledge"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "L-10/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Small blotches where the floor changes to the lighter tone"
+      }
+     ],
+     "remarks": {
+      "cartographer:west-hollow-pit": "ef333e27919e",
+      "reviewer:west-hollow-pit": "5fdbfa53fa43"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -96,6 +136,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1043; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
