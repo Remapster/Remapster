@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -86,7 +86,40 @@
    "new_remarks": [
     "cartographer:shut-gates"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "8cb42ae711ed40c34522dd9f293d98c507afd5b8",
+      "drawing.svg": "d2b9bfd265da00f2f01c40049b7be446446c8a51",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "87b199d329331020b4435687e2ca79013185b1ca"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "F-6/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "Open ends of ledges beside ramps are finished in two ways"
+      },
+      {
+       "id": "F003",
+       "role": "data",
+       "cell": "I-14/b4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "Marker map_to_a lies on empty paper, 210 px south of the last floor"
+      }
+     ],
+     "remarks": {
+      "cartographer:shut-gates": "83ff37b558db"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -97,7 +130,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:shut-gates"
+    ],
+    "remarks": {
+     "cartographer:shut-gates": "83ff37b558db"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "121c576fc3d537d23d5442163c76bd54f683d4c8",
+      "frame.json": "202e1a23b9653a924e4ceb2542eb29bbb7fca58a",
+      "walkable.geojson": "5fa26a958693aa9318cb115e0b61e56a3eb07664"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "53041867019725a310540efd6168a992053c980e",
+      "edges.geojson": "c01bf22f61d7207d95ad53d9655b82a690a7ffef",
+      "features.geojson": "121c576fc3d537d23d5442163c76bd54f683d4c8",
+      "frame.json": "202e1a23b9653a924e4ceb2542eb29bbb7fca58a",
+      "trim.json": "675d139ca138170bca835a4e55c0318784b9fc9d",
+      "walkable.geojson": "5fa26a958693aa9318cb115e0b61e56a3eb07664"
+     },
+     "decorator": {
+      "drawing.svg": "d2b9bfd265da00f2f01c40049b7be446446c8a51",
+      "edges.geojson": "c01bf22f61d7207d95ad53d9655b82a690a7ffef",
+      "features.geojson": "121c576fc3d537d23d5442163c76bd54f683d4c8",
+      "frame.json": "202e1a23b9653a924e4ceb2542eb29bbb7fca58a",
+      "trim.json": "675d139ca138170bca835a4e55c0318784b9fc9d",
+      "walkable.geojson": "5fa26a958693aa9318cb115e0b61e56a3eb07664"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -120,6 +186,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1633; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
