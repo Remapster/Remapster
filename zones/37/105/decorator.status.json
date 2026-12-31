@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d70b50de5b321f03d9ca73b2b872463614754181",
+    "edges.geojson": "d2b32d629335662c21d9dbbd9f557c0d49f61e40",
+    "features.geojson": "3e2cfcbc92042a071c873af837d0ca87cf4b3673",
+    "frame.json": "7a19e197bf43f6fccd96485d325a01088b15751f",
+    "trim.json": "eb0ed970999addffd4d47624ef1cd8a843d45cc3",
+    "walkable.geojson": "0fd9395c776f0bea7f549429089033e7554e653d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tower-pylons",
+   "text": "In each tower the three pylons round the platform and the beams that hold them are drawn as landmarks, both towers alike. The beams lie over the rim of the shaft on purpose. The thin circle on each platform is the inner edge of its stone ring; people walk across it.",
+   "applies_to": {
+    "box": [
+     768,
+     1156,
+     1280,
+     1324
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: there is no game map, no exit to another zone and no room, and no file here names a hall or tower. The names of the areas in the drawing are only the names of its groups.",
+   "applies_to": {
+    "box": [
+     704,
+     724,
+     1344,
+     1324
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-stairs",
+   "text": "The raised way between the halls and the ways up to the two platforms are smooth ramps in the texture and in 3D, so they have no stair lines.",
+   "applies_to": {
+    "box": [
+     840,
+     852,
+     1208,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hand-markers",
+   "text": "Still open from the cartographer: the markers map_to_e (1139, 1273) and teleporter_f (915, 1278), set by hand, lie on the sloping feet of the walls, which nobody walks to. The middles of the platforms, (1184, 1236) and (864, 1236), look like the likelier places. Nothing of the decor depends on it.",
+   "applies_to": {
+    "box": [
+     900,
+     1260,
+     1150,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d70b50de5b321f03d9ca73b2b872463614754181",
+    "edges.geojson": "d2b32d629335662c21d9dbbd9f557c0d49f61e40",
+    "features.geojson": "3e2cfcbc92042a071c873af837d0ca87cf4b3673",
+    "frame.json": "7a19e197bf43f6fccd96485d325a01088b15751f",
+    "trim.json": "eb0ed970999addffd4d47624ef1cd8a843d45cc3",
+    "walkable.geojson": "0fd9395c776f0bea7f549429089033e7554e653d"
+   },
+   "outputs": {
+    "decor.svg": "a475befc17efc032c466b51c7fe6443e377f1cea",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
