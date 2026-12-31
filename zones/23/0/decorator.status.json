@@ -1,0 +1,79 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fd940f0c2f71dd32aae0c8c4f6a5064ec3a4a336",
+    "edges.geojson": "e642e3903efead2c0f2f01013a0e507efb8e1c59",
+    "features.geojson": "822523214d598c486cde7a3bf626a14768a0e2b4",
+    "frame.json": "6db28d600867f85ba171def379f735a52a8e43d7",
+    "trim.json": "61ebb3669848863efb18eb70889718e98883e96a",
+    "walkable.geojson": "4db49a161a9141bccf5ff87e8de3df399ae7c0a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "948f508426207566276b390446acae7cac86b7f4",
+    "edges.geojson": "e642e3903efead2c0f2f01013a0e507efb8e1c59",
+    "features.geojson": "822523214d598c486cde7a3bf626a14768a0e2b4",
+    "frame.json": "6db28d600867f85ba171def379f735a52a8e43d7",
+    "trim.json": "61ebb3669848863efb18eb70889718e98883e96a",
+    "walkable.geojson": "4db49a161a9141bccf5ff87e8de3df399ae7c0a5"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-as-original",
+   "text": "The decor is the original's, unchanged: only the two flights of stairs, which match this map's own texture and height maps. There is no water in the data, no drop in stops.geojson, so no one-way arrow, and no name in the brief but the exit's. The low blocks on the side walls of the stairs, about 0.3 yalm high, stay undrawn as on the original.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-grid-signs",
+   "text": "The cartographer's note rim-decor speaks of grid signs along the old rim. This decor has none, so nothing had to move with the new rim. None were added: L-06 names the grid-edge stencils for Promyvion, their files list zones 16, 18, 20 and 22, and the original's decor has none here.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fd940f0c2f71dd32aae0c8c4f6a5064ec3a4a336",
+    "edges.geojson": "e642e3903efead2c0f2f01013a0e507efb8e1c59",
+    "features.geojson": "822523214d598c486cde7a3bf626a14768a0e2b4",
+    "frame.json": "6db28d600867f85ba171def379f735a52a8e43d7",
+    "trim.json": "61ebb3669848863efb18eb70889718e98883e96a",
+    "walkable.geojson": "4db49a161a9141bccf5ff87e8de3df399ae7c0a5"
+   },
+   "outputs": {
+    "decor.svg": "abe91f1371712e64c980d1e0d74ac060a53b907a",
+    "labels.json": "6cdd66968636516459bd42354079262a3d6b8f48"
+   }
+  }
+ ]
+}
