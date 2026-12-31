@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "55274b42278faf59d0c194a4e349f976075e06a4",
+    "features.geojson": "849dc1342def0e2c583645f49e53af5531f2fccb",
+    "frame.json": "7f0ec8f8a92fcb49c64be711d03fd0d33ec27f4d",
+    "trim.json": "55384f0b8d11cfd6e913e937b4e92aab5b621890",
+    "walkable.geojson": "375917453ed2d580ddef6b03f585552dc8667f72"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "no-exits",
-   "text": "The whole floor is one connected piece with no zone line. People arrive at and leave from the two teleporter rings, so the outer wall has no opening. What svgq reach calls an island is the map itself.",
+   "text": "The floor is one connected piece, but for the strip south of the two piers in each chamber, and has no zone line. People arrive at and leave from the two teleporter rings, so the outer wall has no opening. What svgq reach calls an island is the map itself.",
    "applies_to": {
     "box": [
      704,
@@ -99,14 +116,54 @@
    "at": "2026-12-31"
   },
   {
-   "id": "shaft-pit",
-   "text": "The shaft round each ring is a pit (W-12): dark, with no walked floor drawn below. Nothing was seen that keeps people from the edge, and the data says they can get to a flat plane at 60 yalms (west) and 76 (east). If people who fall in walk on below, it is a hole (W-11) instead.",
+   "id": "shaft-west-hole",
+   "text": "The west shaft is a hole (W-11): 20 yalms below lies the teleporter chamber of the storey below, and the plane at 60 yalms that would catch people is level with its corridor. For the editor: do people who fall in here walk on there, or are they carried away? If carried away, it is a pit like the east one.",
    "applies_to": {
     "box": [
      804,
      1422,
+     924,
+     1540
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-east-pit",
+   "text": "The east shaft stays a pit (W-12), so the two chambers differ on purpose: under it is only the closed bottom of the shaft and no storey, and the plane at 76 yalms is over 2 yalms below the lowest edge, with no floor leading on from it.",
+   "applies_to": {
+    "box": [
+     1124,
+     1422,
      1244,
      1540
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-strips",
+   "text": "The two piers cut the southern strip of floor in each chamber off from the rest. The floor data still counts it as reached on foot, in the west by a sliver of 2 px at the tip of a pier. The strips keep full lines for that reason; if nobody gets there in the game, their walls wall-4 and wall-5 should be paler (F-03).",
+   "applies_to": {
+    "box": [
+     797,
+     1501,
+     1251,
+     1568
     ]
    },
    "for": [
@@ -119,7 +176,7 @@
   },
   {
    "id": "teleporter-ring",
-   "text": "The way out to each ring and the round floor in it are floor of level 1, from the floor data; the pictures look through them into the shaft. The rings, centre 864,1484 and 1184,1484, outer radius 32 px, inner about 24, need a landmark to be understood. The three pointed ornaments and their arms on each ring are not drawn.",
+   "text": "The way out to each ring and the round floor in it are floor of level 1, from the floor data; the pictures look through them into the shaft. The rings, centre 864,1484 and 1184,1484, outer radius 32 px, inner about 24, need a landmark to be understood. The three pointed ornaments and their arms on each ring are not drawn. The two piers at the lower left and lower right of each chamber are solid and are drawn as walls; the three shallow ones are left out.",
    "applies_to": {
     "box": [
      772,
@@ -138,7 +195,7 @@
   },
   {
    "id": "railings",
-   "text": "The two lines from y=1370 to each ring are the railings beside the way out, which rises while the floor beside it falls. From y=1422 they are the edge of the pit.",
+   "text": "The two lines from y=1370 to each ring are the railings beside the way out, which rises while the floor beside it falls. From y=1422 they are the edge of the shaft.",
    "applies_to": {
     "box": [
      840,
@@ -190,6 +247,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "strip-west",
+   "text": "The strip south of the two piers is an island on purpose, see south-strips.",
+   "applies_to": {
+    "box": [
+     797,
+     1501,
+     931,
+     1570
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "strip-east",
+   "text": "The strip south of the two piers is an island on purpose, see south-strips.",
+   "applies_to": {
+    "box": [
+     1117,
+     1501,
+     1251,
+     1570
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -206,6 +301,21 @@
    },
    "outputs": {
     "drawing.svg": "bbe25afb0796462af320cba520d8f1bbf4c45a70"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "55274b42278faf59d0c194a4e349f976075e06a4",
+    "features.geojson": "849dc1342def0e2c583645f49e53af5531f2fccb",
+    "frame.json": "7f0ec8f8a92fcb49c64be711d03fd0d33ec27f4d",
+    "trim.json": "55384f0b8d11cfd6e913e937b4e92aab5b621890",
+    "walkable.geojson": "375917453ed2d580ddef6b03f585552dc8667f72"
+   },
+   "outputs": {
+    "drawing.svg": "e1034f56ea7a41270cc696b390abac98888b673c"
    }
   }
  ]
