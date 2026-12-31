@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "64f27077478974ed2608d68f54b59c9c30d714c1",
+      "drawing.svg": "e7d7d46950d8c719e86decf3fe85e1dbad577696",
+      "labels.json": "676ca910368b3dd812d32f84420801187c891d27",
+      "map.svg": "e0a0da1e46f8c951840297708ba673db0ff07075"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-5/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Is the exit to Palborough Mines one-way?"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "624aff68726c0268ac663d53ddcc807b5f2c6f8c",
+      "frame.json": "70a59ede2479a586f7e71364eb518fecee86b32b",
+      "walkable.geojson": "b23fb773e73739abdc131fac400ddc1362f4ae85"
+     },
+     "cartographer": {
+      "edges.geojson": "c8cb33753e27609b4b7af4012976b13287b0570b",
+      "features.geojson": "624aff68726c0268ac663d53ddcc807b5f2c6f8c",
+      "frame.json": "70a59ede2479a586f7e71364eb518fecee86b32b",
+      "trim.json": "323f77d6b9ffd3053f8c6e3fe616196c7197e913",
+      "walkable.geojson": "b23fb773e73739abdc131fac400ddc1362f4ae85"
+     },
+     "decorator": {
+      "drawing.svg": "e7d7d46950d8c719e86decf3fe85e1dbad577696",
+      "edges.geojson": "c8cb33753e27609b4b7af4012976b13287b0570b",
+      "features.geojson": "624aff68726c0268ac663d53ddcc807b5f2c6f8c",
+      "frame.json": "70a59ede2479a586f7e71364eb518fecee86b32b",
+      "trim.json": "323f77d6b9ffd3053f8c6e3fe616196c7197e913",
+      "walkable.geojson": "b23fb773e73739abdc131fac400ddc1362f4ae85"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
