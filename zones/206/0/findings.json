@@ -1,0 +1,285 @@
+{
+ "format": "remapster-findings/2",
+ "map": "206/0",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T22:21Z",
+   "reviewed": {
+    "decor.svg": "4c95fd62fe4fbba372ba54e2505059caea25a833",
+    "drawing.svg": "296a40ade4b99940c17debf72e1efbab928edbf4",
+    "labels.json": "e9492ad22af0831a874acb7c0306c7f5d4d2d1c8",
+    "map.svg": "af8c0bff3234a2578abf3587ba4c1d791f9568fa"
+   },
+   "coverage": {
+    "C-5": "north-west corner joins and is clean, but this is the hall behind the shut gate, which nobody walks: goes with the main finding",
+    "D-5": "wall-1 closes the hall where its ground just stops; clean as a line, on the wrong part of the zone",
+    "C-6": "west rock wall follows the heights, no gap; part of the hall that should go",
+    "D-6": "plain hall floor, even tone; part of the hall that should go",
+    "E-5": "east wall joins wall-1 at the corner; hall again, which nobody walks",
+    "E-6": "two walls meet in the cleft at (647, 778) without a gap; hall again, which nobody walks",
+    "C-7": "rock wall runs on, no gap; scenery hall",
+    "D-7": "plain floor, no tone patch; scenery hall",
+    "C-8": "rock wall runs on, no gap; scenery hall",
+    "D-8": "plain floor; scenery hall, no zone line or arrival on this side",
+    "E-7": "rock front joins the gate bay; scenery hall",
+    "F-7": "corner of the gate bay joins; lies on the far side of the shut gate",
+    "E-8": "faint line of the low step before the gate; goes with the hall",
+    "F-8": "the way past the exit is drawn on the inside of the zone line: this corridor is where people arrive, and it should go on east",
+    "E-9": "mirror of E-7, joined; scenery hall",
+    "F-9": "corner of the gate bay joins; far side of the shut gate",
+    "C-9": "rock wall runs on, no gap; scenery hall",
+    "D-9": "plain floor; scenery hall",
+    "C-10": "rock wall runs on, no gap; scenery hall",
+    "D-10": "plain floor; scenery hall",
+    "C-11": "south-west corner joins wall-2; scenery hall",
+    "D-11": "wall-2 closes the hall where the ground stops; clean as a line, on the wrong part of the zone",
+    "E-10": "cleft at (647, 1278) joins without a gap; scenery hall",
+    "E-11": "south-east corner joins wall-2; scenery hall"
+   },
+   "summary": "The map shows the wrong side of the exit. Drawn is a hall behind a shut gate that nobody walks; the corridor and the round chamber where people arrive are missing, and the arrow to Fei'Yin points into them. The lines themselves are clean, but the drawing has to move to the other side of the zone line."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T22:28Z",
+   "reviewed": {
+    "decor.svg": "c74a8e2684a1c1fbf861c93c56f1a8a2f5553822",
+    "drawing.svg": "ddab078debe200958d0abe3df02e90c144940644",
+    "labels.json": "6ce51aebfac8ecd7329ef00ddbd9d16a01a90ee5",
+    "map.svg": "8003a0bbe99a56b9666d5d0b75b5a160da00d783"
+   },
+   "coverage": {
+    "F-8": "way past the exit goes on without a seam and fades before the gate; the arrow starts clear of it and points west",
+    "G-8": "the corridor where people arrive, open to both sides, walls whole",
+    "H-8": "corridor walls run straight on; the shallow ribs are rightly left out (W-07)",
+    "I-8": "corridor goes on, no line across; clean",
+    "J-7": "chamber rim follows the foot of the slope, joins corridor and pillar",
+    "K-7": "north-west pillar has its shape and joins the rim on both sides; the platform edge passes its tip as in the heights",
+    "J-8": "corridor opens into the chamber at full width; two low steps are faint stair lines, no ledge, right for 0.35 yalm",
+    "K-8": "platform is plain floor with a faint edge; ring and hexagons lie as in the texture, and close no way",
+    "L-7": "rim runs whole along the foot of the slope; platform edge is faint",
+    "M-7": "rim goes on without a gap",
+    "L-8": "east pillar has its shape and joins; the way between it and the platform is walkable over the low edge",
+    "M-8": "both corners beside the east pillar join the rim",
+    "J-9": "mirror of J-7, joined; clean",
+    "K-9": "south-west pillar joins the rim on both sides; floor goes on past its tip over the low edge",
+    "L-9": "rim whole along the foot of the slope; platform edge faint, floor plain",
+    "M-9": "rim goes on without a gap; clean"
+   },
+   "summary": "The map now shows the corridor where people arrive and the round chamber it leads to, with the way out to Fei'Yin in the west. Walls join, the shapes follow the heights, and nothing is left for a role to fix. Open is only F004, the reach data, which is for the editors."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-8",
+   "box": [
+    384,
+    612,
+    1660,
+    1444
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "wall-t5f44d",
+    "wall-t77fed",
+    "wall-te3523",
+    "wall-t09b21",
+    "wall-tdbc13",
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "critical",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The hall behind the exit is drawn; the corridor and round chamber people walk in are missing",
+   "text": "The map is drawn on the wrong side of exit z5q0. How one can tell, all in features.geojson and the 3D view: people arrive from Fei'Yin in the box z5q1 (role arrival) at (890, 1028), which is EAST of the zone line z5q0 at x 829. The zone line's direction is west (dir -1, 0; angle 180), so people leave by walking west into it. The gate at x 730 to 746 is shut and stands west of the zone line, so nobody gets as far as the gate, let alone the hall behind it. The hall has no arrival, no exit and no other way in, and its ground just stops at both ends. From (890, 1028), yaw 90, the 3D view shows the corridor open all the way to the chamber. What right looks like: the map's floor (floor-L0) is the corridor from the zone line at x 829 east to about x 1280 and the round chamber from there to about x 1652, y 833 to 1223, with full lines. The traced lines are in walls.svg: the corridor's foot is wall-t0d03f and wall-t9f1b3 (y 981 and 1075, with ribs to y 992 and 1064 near x 834 to 865, 1000 to 1032 and 1208 to 1240, which W-07 may let go); the chamber's rim is wall-t77630, wall-tf2fd4, wall-t36ce1 and wall-t97cd0; three rock pillars stand against it, wall-ta2b37, wall-t0d770 and wall-t5338e. The rim lines are traced along the back of a sloping base, and the floor's edge lies about 12 to 18 px further in, so choose one line and join corridor, rim and pillars without a gap. The round platform in the middle, (1346, 917) to (1568, 1139), is about 0.35 yalm high, with two low steps on its west side: plain floor without a ledge (W-05). West of the zone line only a short way past the exit goes in context, from x 829 to about x 750 in front of the gate (E-02). The hall, floor-1 with the seven walls listed here, goes: it is the room behind an exit, which is never drawn (E-02). The surveyor's handoff beyond-gate and the brief's words on floor past the exit say the opposite; they rest on the same mistake, as does reachable.geojson, so svgq.py reach may complain about the right drawing. Say so in the handoff. Also in: C-5 to E-11, G-8 to M-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right: the arrival box lies east of the zone line and people leave westward. The hall and its seven walls are gone. floor-L0 is now the corridor from x 829 px east and the round chamber, with full lines. I chose the edge of the flat floor, at the foot of the sloping base, as the one line; corridor, rim and the three pillars share their end points. The corridor's ribs are left out (W-07), the platform is plain floor (W-05). West of the line a short way in context ends at x 752 px, before the gate. The handoff says that the walkable data covers the wrong side, and takes back my wrong note on the exit arrow. svgq.py reach is clear. svgq.py finish still lists 13 drops, all in the hall or at the gate, where nothing is drawn now.",
+     "changed": [
+      "floor-1",
+      "floor-2",
+      "wall-t0d03f",
+      "wall-t9f1b3",
+      "wall-t77630",
+      "wall-t36ce1",
+      "wall-tf2fd4",
+      "wall-t97cd0",
+      "wall-ta2b37",
+      "wall-t0d770",
+      "wall-t5338e",
+      "wall-t5f44d",
+      "wall-t77fed",
+      "wall-te3523",
+      "wall-t09b21",
+      "wall-tdbc13",
+      "wall-1",
+      "wall-2"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The hall and its walls are gone. Corridor, rim and the three pillars follow the edge of the flat floor in the height map and join without a gap; the way past the exit ends before the gate."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "F-8/d3",
+   "box": [
+    829,
+    1000,
+    1067,
+    1060
+   ],
+   "ids": [
+    "exit.zone_line:z5q0",
+    "gate-step"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The arrow to Fei'Yin points into the arena instead of out of it",
+   "text": "People arrive at (890, 1028), east of the zone line at x 829, and leave by walking west. The arrow with angle 0 and the name at x 941 to 1067 stand on the corridor people walk in and send them the wrong way. The data's angle 180 was right: point the arrow west, from the end of the short way past the exit (about x 745), with the name to the left of its tip, on the paper where the hall is drawn now. Fit it to the cartographer's new drawing. gate-step belongs to the hall behind the gate and goes with it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "You are right. I had turned the arrow on the word of the handoff and did not check it against the arrival box z5q1. The arrow points west again (angle 180), starts at x 745 px, just past the end of the short way, and the name stands left of its tip, x 515 to 641 px. gate-step is gone with the hall. New in the chamber, as the map now shows it: the platform's edge and its two steps as faint stair lines, and the ring and four groups of hexagons of its floor pattern as thin brown lines.",
+     "changed": [
+      "exit.zone_line:z5q0",
+      "gate-step",
+      "platform-steps",
+      "platform-edge",
+      "platform-ring",
+      "platform-hexagons"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The arrow points west from the end of the way, the name stands left of its tip, clear of all lines, and gate-step is gone."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "surveyor",
+   "cell": "F-8",
+   "box": [
+    748,
+    820,
+    1660,
+    1228
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The handoff beyond-gate calls the arena's own floor ground past the exit",
+   "text": "The handoff says that the corridor and round chamber lie past exit z5q0 and that nobody walks there. It is the other way round: people arrive at z5q1, (890, 1028), east of the zone line, and leave west; the hall west of the shut gate is what nobody walks. Correct beyond-gate, and the handoffs gate-east, open-ends, rock-front-east and removed as far as they treat the hall as the map. The trim already shows corridor and chamber whole, so its cuts need no change for this; look only whether its target, name and why still fit, and whether the chamber's floor counts in the cover.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "surveyor",
+     "reply": "fixed",
+     "text": "You are right: the arrival box lies east of the zone line, so corridor and chamber are the map. beyond-gate, gate-east and removed are corrected; open-ends and rock-front-east are gone, and hall-behind-gate says why; chamber-rim and wrong-side-data are new. Trim: the cut is unchanged, both whys are corrected. The name `hall` no longer fits, but I kept it: with the name `arena` every wall line got another id, among them those F001 cites. Cover: the chamber's floor does NOT count in it. The data holds it as unreached (F004), and a target set by box and height on corridor and chamber selects 0 square map units, so the target stays level 0. By the cover's list and by points probed along corridor and chamber, all their floor at 24.25 to 24.7 yalms is visible. Once F004 is fixed the cover has to be run again.",
+     "changed": [
+      "beyond-gate",
+      "gate-east",
+      "hall-behind-gate",
+      "chamber-rim",
+      "wrong-side-data",
+      "removed"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "beyond-gate and gate-east now name the east side as the map, and the handoffs about the hall are replaced. Keeping the trim's name is fine, as the wall ids hang on it."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "data",
+   "cell": "F-8",
+   "box": [
+    808,
+    924,
+    901,
+    1132
+   ],
+   "severity": "critical",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The reach data starts on the wrong side of zone line z5q0",
+   "text": "walkable.geojson and reachable.geojson hold only the hall west of the gate, (387, 612) to (725, 1444), and the brief lists the corridor and chamber as floor past the exit. The arrival box z5q1 at (890, 1028) lies east of the zone line at x 829, and the line's direction is west, so the walked side is the east. The side should be taken from the arrival box. Until then the brief, svgq.py reach and the drops judge this map by the wrong floor.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: walkable.geojson and reachable.geojson still hold only the hall west of the gate, so the 13 drops svgq.py finish lists all lie in the hall or at the gate, where nothing is drawn. For the editors; no role can fix it."
+    }
+   ]
+  }
+ ]
+}
