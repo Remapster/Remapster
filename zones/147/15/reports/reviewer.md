@@ -1,20 +1,20 @@
-# Review r1 of map 147/15 (Beadeaux)
+# Review r0 of map 147/15 (Beadeaux), regeneration ticket #863
 
-The map has what the ticket asks for. Both findings of r0 are fixed, and there is no new one:
+Both changed remarks are followed, and nothing of the ticket is lost: the burnt hole is drawn, and the two eastern exits to Qulun Dome share one name with two leaders. Two new findings:
 
-- L-8, exit z434 (F002): a red arrow points into the tunnel, and the brown arrow out of it is gone.
-- M-8, exit z432 (F003): a red arrow points out to Qulun Dome; the brown arrow and the name stay.
+- K-8, medium, decorator: the passage to 147/1 that people can only leave by has no red one-way arrow.
+- M-8 and L-8, low, cartographer: the two ways fade out just before the burnt hole instead of running under it.
 
 ## Routes
 
 - Qulun Dome (z436, H-7) to the passages to 147/1 at H-7 and F-8, and to the chambers in F-7, G-7, G-8 and H-8: all open, nothing raised.
 - Passage to 147/1 (J-6) by K-6 to the big chamber (K-7) and the south chamber (K-8): open, nothing raised.
-- The same passage by L-6, M-6 and the crossing (M-7) to the chambers in M-6, M-7 and N-7, and by N-8 to Qulun Dome (z432, M-8): open; the red arrow, missing in r0, is there.
-- From Qulun Dome (z434, L-8) round the hook to the passage to 147/1 (K-8): open; the wrong brown arrow of r0 is gone and the red one is there.
+- The same passage by L-6, M-6 and the crossing (M-7) to the chambers in M-6, M-7 and N-7, and by N-8 to Qulun Dome (z432, M-8): open, with red arrow and name; the way fades before the hole (raised, low).
+- From Qulun Dome (z434, L-8) round the hook to the passage to 147/1 (K-8): open; the missing red arrow at the passage is raised, the fade before the hole too.
 
 ## Unsure of
 
-- The passage to 147/1 at (1471, 1008), K-8, is marked "people only leave here" too. E-09 speaks of the mouth of an exit, and the ticket names only the two exits, so I raised nothing. An editor may want a red arrow there as well.
-- The name of exit z432 stands under its arrow, not at the tip, and close to the hook of the south tunnel (L-8). Both exits there lead to Qulun Dome, so nobody is misled.
-- The burnt hole of the game map covers the ways past z432 and z434, so it does not show how far they run. They are drawn as short pieces.
-- The two red arrows have the least size, 0.3, and are small at the whole map's size. About 1.5 px stay free beside each head, not the 2 px of E-09: the ways are too narrow for more.
+- The passage in K-8: I passed over its arrow in the last run, as I read E-09 as being about exits only. The page also has a rule for one-way drops to another map. The one-way mark comes from the brief and was set by hand; the 3D views show a stone sill at the tunnel's end, but I could not measure the drop.
+- The burnt hole is very dark and large, and could be taken for a pit. The remark asks for it so, and it has no outline or mark of a pit.
+- The grid lines show faintly over the hole; on the game map they do not. I raised nothing.
+- The red arrows have the least size, 0.3, with about 1.5 px free beside each head, not 2: the ways are too narrow for more.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -166,7 +166,47 @@
     "decorator:burnt-hole",
     "decorator:one-name-below-hole"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d655f8316ff2d786f1622772a32119e94955d331",
+      "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664",
+      "labels.json": "b4cf07df508c1c59a2d41bfc9d175353bbb61288",
+      "map.svg": "406af079f54f57dceb2d7a95499046f8e6870cee"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "K-8/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The passage people can only leave by has no red one-way arrow"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "M-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The two ways fade out before they reach the burnt hole"
+      }
+     ],
+     "remarks": {
+      "decorator:burnt-hole": "c2dadaef2160",
+      "decorator:one-name-below-hole": "ee74f3986fd0"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -218,6 +258,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #863; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   }
  ]
 }
