@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "95/0",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -80,6 +80,44 @@
     "reviewer:one-way-arrows-from-115": "followed"
    },
    "summary": "The map matches its original wherever the game does and shows each real change. The new remarks are followed: the tunnel in G-9 is closed by a ledge without an arrow, the three towers are only the tower drawing, the banner has its full size, and the four red arrows stand at real drops. One low finding: the arrow to Windurst Waters [S] is 8 px off its tunnel."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T22:45Z",
+   "reviewed": {
+    "decor.svg": "756aad1168a9d3c445b2c6f20beb21ff1397c68d",
+    "drawing.svg": "dd491def368f74393f580eb139b9b92a86e17f32",
+    "labels.json": "3b703f77503a8ad5f24236d986156a903b9fdbb6",
+    "map.svg": "99918252825e7fc34b9cf6536b7917d571af0a72"
+   },
+   "coverage": {
+    "S1": "Horutoto tower drawing alone on its true place, no ring, room, exit name or arrow, as the remark asks; nobody can go in.",
+    "S2": "New way to Fort Karugo-Narugo [S]: dashed covered way, gate and open cutting are open from end to end and fade at the exit, arrow in line. The mouth at (1095, 602) looks narrow but follows the floor.",
+    "S3": "Closed at the Yagudo gate, x 1328, nothing drawn behind; the tower circle stands clear of the wall.",
+    "S4": "Yagudo tower circle beside the road reads well; row 11 is on rock out of reach, row 18 is a tree. Ledge joins its neighbours.",
+    "S5": "Stone tower closed and on its place, the outpost and its name are gone. Craters and short barricades rightly left out (W-08); the road is whole.",
+    "S6": "Only craters and short barricades differ; people walk through or past them, so nothing is missing. Walls as on the original.",
+    "S7": "Way to Giddeus closed at y 925, nothing drawn behind; Yagudo tower circle clear of road and walls. The name at F-8 belongs to the Cavernous Maw, see whole.",
+    "S8": "One crater place, which people walk through: nothing to draw. Wall as on the original.",
+    "S9": "Craters only, and row 31 names no object: nothing to draw. Road and hills clean.",
+    "S10": "Horutoto tower drawing alone, as the remark asks; craters rightly left out. Way to Windurst Waters [S] open; its arrow still stands 8 px east of the tunnel's end, F001.",
+    "S11": "Closed at the Yagudo gate, x 1404, tower circle clear of the walls; craters in J-7 rightly left out.",
+    "S12": "The way behind the closed gate is gone, bare paper as E-11 asks.",
+    "S13": "Tunnel mouth closed by ledge-101 from wall to wall, no red arrow, both as the remarks ask; west end closed. The reach island is meant.",
+    "S14": "Way to Port Windurst closed after the short nook people can walk; craters rightly left out. The pale name and its long leader over the road and wall-15 are wrong here, raised.",
+    "S15": "The arrow to Windurst Waters [S] stands at x 1280, the tunnel's drawn end at about x 1272: F001 is still so.",
+    "S16": "Banner words at full size on bare paper, between the grid lines.",
+    "S17": "Bare paper beside the crest, clean.",
+    "S18": "Banner words clean and between grid lines, crest's top edge clear below.",
+    "S19": "Crest whole and clean on bare paper.",
+    "S20": "End of the banner words, inside the frame and between grid lines.",
+    "S21": "Right side of the crest clean, inside the frame.",
+    "S22": "Horutoto tower drawing alone on its true place, no stairs or exit name; shore and hill south of it as on the original.",
+    "S23": "Craters only, rightly left out; road, hills and walls as on the original.",
+    "whole": "Land, water, roads, hills and floor as on the original but for the closed ways, the fort way, the outpost and the banner; game map, texture and walkable floor show no other difference. Two names stand at the one Cavernous Maw, both raised. The arrow to the fort is in line and its name nearest; the one to Windurst Waters [S] is F001."
+   },
+   "summary": "Land, walls, closed ways, towers, red arrows and banner are as the game and the remarks have them. The names at the Cavernous Maw in H-9 are not: the original's label came along, names this very zone and lies across the name Windurst Waters [S], and the right label, West Sarutabaruta, has a leader straight through the mountains. The arrow to Windurst Waters [S] is still 8 px off its tunnel."
   }
  ],
  "findings": [
@@ -106,6 +144,73 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at the spot again: the tunnel's drawn end is at about x 1272, the arrow still starts at x 1280. On the original it stands at x 1272."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "J-10/a2",
+   "box": [
+    1020,
+    1184,
+    1410,
+    1280
+   ],
+   "ids": [
+    "teleport.maw_present_right:95"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The label West Sarutabaruta [S] names this map itself and covers the name of an exit",
+   "text": "teleport.maw_present_right:95 came along from the original, 115/0, where the Cavernous Maw at (1024, 1188) leads to West Sarutabaruta [S]. This map is West Sarutabaruta [S]: here the same Maw leads to West Sarutabaruta (115), as brief.md and exits.json say, and teleport.maw_past_right:115 already names that. So the Maw has two names, one of them wrong. The wrong one also lies across the word Windurst of exit.zone_line:z2n0, and both are hard to read there; svgq labels and leaders report the overlap. Right: teleport.maw_present_right:95 is gone from labels.json with its leader, and the Maw has one name, West Sarutabaruta.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "H-9/b3",
+   "box": [
+    690,
+    1050,
+    1030,
+    1194
+   ],
+   "ids": [
+    "teleport.maw_past_right:115"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The leader of West Sarutabaruta runs through the mountains",
+   "text": "teleport.maw_past_right:115 is not in labels.json, so it stands where exits.json first puts it, at F-8, and its leader runs straight from (1024, 1188) to about (892, 1067). On the way it crosses the outline wall-19 twice, the mountain hill.p6, the end of the ledge at about (966, 1138), the small rock at about (944, 1110) and the field's wall at about (920, 1092). N-11 allows one line besides its own thing, and here it reads as one more line of the hills. Right: the label has a place of its own in labels.json, with a leader that keeps clear of the mountains and crosses no more than the field's edge. The original's place for its Maw name, in the east with a bend at about (1086, 1260), shows a way; the name must stay clear of exit.zone_line:z2n0. Also in: F-8, G-8, G-9.",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",
