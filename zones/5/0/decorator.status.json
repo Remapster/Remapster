@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -62,6 +62,20 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6bf28987725a228c6428034596a2303414e69f0d",
+    "drawing.svg": "09550da4b32cf152c8c8fb5cafcb6d269ff19500",
+    "edges.geojson": "48233a34dc6d320cfd8118c2733f4b54f672a4b6",
+    "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+    "frame.json": "4d66155c0d953c52e759ad2a0b26a9ebd41827f9",
+    "trim.json": "5a73e097891c7f79bd40418116351cbbc66b6f61",
+    "walkable.geojson": "d067c7f5e310ee169c306955791bff51ee231d04"
+   }
   }
  ],
  "handoff": [
@@ -120,8 +134,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "z052-name-empty",
-   "text": "The label of exit z052 has an empty text on purpose: feedback bearclaw-pinnacle takes its name away and keeps its arrow. The entry stays, so that arrow, id and link stay. The name of z054 above the mountain names both exits.",
    "applies_to": {
     "box": [
      1220,
@@ -130,6 +142,8 @@
      1125
     ]
    },
+   "id": "z052-name-empty",
+   "text": "The label of exit z052 has an empty text on purpose: feedback bearclaw-pinnacle takes its name away and keeps its arrow. The entry stays, so that arrow, id and link stay. The name of z054 above the mountain names both exits.",
    "for": [
     "reviewer"
    ],
@@ -138,8 +152,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "pinnacle-drawn",
-   "text": "Bearclaw Pinnacle is drawn by hand as six joined peaks, about (1093-1231, 1085-1204), as feedback bearclaw-pinnacle asks; it is no stencil, as a stencil may not be scaled so far (L-06). It is narrower than on the game map, about (1040-1280), because the name of z05a and the arrow of z052 stand beside it. Its shaded sides are rm-f-rock, a little paler than those of the mountain stencil, whose wash class is not in tokens.css.",
    "applies_to": {
     "box": [
      1090,
@@ -148,6 +160,8 @@
      1208
     ]
    },
+   "id": "pinnacle-drawn",
+   "text": "Bearclaw Pinnacle is drawn by hand as six joined peaks, about (1093-1231, 1085-1204), as feedback bearclaw-pinnacle asks; it is no stencil, as a stencil may not be scaled so far (L-06). It is narrower than on the game map, about (1040-1280), because the name of z05a and the arrow of z052 stand beside it. Its shaded sides are rm-f-rock, a little paler than those of the mountain stencil, whose wash class is not in tokens.css.",
    "for": [
     "reviewer"
    ],
@@ -166,8 +180,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "ranges-moved",
-   "text": "Between the fields the exit names and tunnels leave less room than on the game map. The northeast range is north of the tunnels. The small range east of Thousandfall Ridge stands about 65 px south of its place.",
    "applies_to": {
     "box": [
      890,
@@ -176,6 +188,8 @@
      1350
     ]
    },
+   "id": "ranges-moved",
+   "text": "Between the fields the exit names and tunnels leave less room than on the game map. The northeast range is north of the tunnels. The small range east of Thousandfall Ridge stands about 65 px south of its place.",
    "for": [
     "reviewer"
    ],
@@ -193,6 +207,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "falls-tone-again",
+   "text": "In the decorator's preview of this run the tone of the snow falls again changes along a hard, stepped edge: in the west from about (710, 1045) to (738, 1122), in the south from about (797, 1200) to (871, 1218). F007 has it as fixed. No shape of the decor lies there, so it is for compose. Please check the finished map: I cannot tell whether only the preview shows it.",
+   "applies_to": {
+    "box": [
+     684,
+     1040,
+     875,
+     1222
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
