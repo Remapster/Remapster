@@ -1,0 +1,7 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "tower", "why": "the halls, corridors and ramps of this storey, with the two teleporter chambers",
+   "target": [{"source": "main"}],
+   "ops": [{"op": "cut", "above": 3, "why": "ceilings and upper walls over the halls and corridors"},
+           {"op": "notfloor", "box": [198, 350, 234, 392], "h": [59, 61], "why": "west shaft: a flat plane at 60 with nothing drawn on it, 20 yalms under this storey"},
+           {"op": "notfloor", "box": [278, 350, 314, 392], "h": [75, 77], "why": "east shaft: the same kind of plane at 76, with nothing drawn on it"},
+           {"op": "notfloor", "names": ["si_wp_sn01"], "why": "tops of the pointed ornaments on the teleporter rings"}]}]}
