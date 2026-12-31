@@ -161,6 +161,7 @@ PROP_AREA = 80.0          # square yalm: lies loose on the floor (112's beams: 3
 LINE_NEAR = 3 / 4         # map units (3 px of the 2048 map): a line this near an edge is drawn along it
 BANK = 5.0                # map units (20 px): so far the bank of a river that ends runs along it
 RIVER_END = 1.25          # map units (5 px): so near to the line between its banks' ends a river's water ends there too
+RIVER_FADE = 2.5, 6.0     # times its width, and map units (24 px) at least: over that a river fades out at such an end
 SHORE_NEAR = 2.0          # map units (8 px): water that ends this near a drawn line ends at that shore (238: 3 to 8 px)
 SEA_RIM = 1.0             # map units (4 px): water that comes this near the square edge of the map is open sea
 BANK_SIDE, BANK_PART = 16.0, 3.0         # map units: a coast is a man-made bank where a side this long meets one of at least BANK_PART
@@ -2868,7 +2869,8 @@ def water_fade(decor, floor, frame, tokens, size, lines=()):
     """SPEC 23: (window, greys, their shares), the mask that fades the decorator's water out from its open edges (those not against
     the drawn floor, nor along one of the drawn `lines`: a shore somebody drew is no open water, but the end of a river between two banks is) over
     `fills.water.fade_px` (px of the 2048 map), the open sea from a long one over `fills.water.sea.end_px`, so that sea
-    and coast run out together; white outside the window; None when no edge is open."""
+    and coast run out together; white outside the window; None when no edge is open. A narrow river's end fades over RIVER_FADE: over all of
+    `fade_px` its banks ran on for 25 px with nothing between them, and 143/2's stream, between two floors, looked dry."""
     water = water_of(decor)
     if water.is_empty:
         return None
@@ -2904,13 +2906,18 @@ def water_fade(decor, floor, frame, tokens, size, lines=()):
         long = (within + beyond > 2 * end) | (beyond > 0) & (within > end / 8)       # one that runs off the grid is no gap
         far = np.r_[False, long[1:]][names]
         past = edge & ~far & ~inside[win]
-    grey = distance_to(edge & ~far & ~past, fade)
+    open_, k = edge & ~far & ~past, size / 512
+    across = [open_ & poly_part(ln.buffer(RIVER_END + 1 / k), size, win)[1] for ln in ends]
+    rest = open_ & ~functools.reduce(np.logical_or, across, np.zeros_like(open_))
+    grey = distance_to(rest, fade)
+    rivers = []
     for ln in ends:                               # a short river, or a pool with such an end, keeps half of its water (93/11)
         own = min(polygons(water), key=ln.distance)
-        long = own.hausdorff_distance(ln.centroid) * size / 512
-        if long < 2 * fade:
-            m = poly_part(own, size, win)[1]
-            grey = np.where(m, distance_to(edge & ~far & ~past & m, long / 2), grey)
+        rivers.append((own.hausdorff_distance(ln.centroid) * k, poly_part(own, size, win)[1]))
+        if rivers[-1][0] < 2 * fade:
+            grey = np.where(rivers[-1][1], distance_to(rest & rivers[-1][1], rivers[-1][0] / 2), grey)
+    for ln, at, (long, _) in zip(ends, across, rivers):       # beside the water too: banks that end with it fade by this mask (coast_ends)
+        grey = np.minimum(grey, distance_to(at, min(fade, long / 2, max(RIVER_FADE[0] * ln.length, RIVER_FADE[1]) * k)))
     if not (far | past).any():
         return win, np.rint(grey * 255).astype(np.uint8), grey
     # the open side, everything outside the water that is nearer to the sea's open edge than to a shore, blurred: at the
