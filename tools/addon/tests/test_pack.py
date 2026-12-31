@@ -325,6 +325,61 @@ class Pack(unittest.TestCase):
         # Nobody has drawn the arena yet, so there is nothing to compare, and it is not in the pack
         self.assertEqual(list(self.copies(self.BOXES[:1], m1={}, m4={**self.COPY, 'same_as': '7/3'}, m3={})['maps']), ['1'])
 
+    def test_a_drawing_of_another_zone_with_the_exits_of_its_own(self):
+        """Walk of Echoes: three zones with one geometry, whose ways lead elsewhere in each. Zone 9 shows 7/1."""
+        self.repo.drawn(7, 1, square(0, 0, 100, 100), off=(-3, 4), labels=[label('exit', 440, 400, 8), label('door', 40, 40, 6)])
+        way = '<path class="rm-m-leader stroke-way_out" d="M100,100 L108,100"/><path class="rm-f-label fill-way_out" d="M108,100 L1,1 Z"/>'
+        names = [text('agent:exit'), {**text('door'), 'class': 'rm-mt-door'}, {**text('place'), 'class': 'rm-mt-area'}]
+        self.compose(names, leaders=[{'label': 'agent:exit', 'points': [[1, 1], [2, 2]]}, {'label': 'place', 'points': [[1, 1], [2, 2]]}])
+        self.repo.text('composed/7-1.svg', SVG.replace('/>', f'><path class="fill-floor" d="M0,0 Z"/>{way}</svg>'))
+        at = {'off': (-3, 4)}
+        self.repo.hand(9, mark('ferry', 50, 60, 5, **at), mark('hatter', 70, 80, **at))
+        files = self.build()
+        zones = json.loads(files['index.json'])['zones']
+        self.assertEqual([zones[z]['maps']['1']['file'] for z in '79'], ['7-1', '9-1'])
+        ours, theirs = (json.loads(files[f'{n}.json']) for n in ('9-1', '7-1'))
+        self.assertEqual([(e['kind'], e['x'], e['y'], e['zone']) for e in ours['exits']], [('ferry', 50, 60, 5)])
+        self.assertEqual([(m['kind'], m['x'], m['y']) for m in ours['markers']], [('hatter', 70, 80)])
+        self.assertEqual(([a['id'] for a in ours['labels']], [a['label'] for a in ours['leaders']]), (['place'], ['place']))
+        self.assertEqual((b'way_out' in files['9-1.svg'], b'fill-floor' in files['9-1.svg'], b'way_out' in files['7-1.svg']), (False, True, True))
+        self.assertEqual(({e['zone'] for e in theirs['exits']}, len(theirs['labels'])), ({8, 6}, 3))              # as before
+        # A way to the zone that it was drawn in is one like any other
+        self.repo.hand(9, mark('ferry', 50, 60, 7, **at))
+        self.assertEqual(json.loads(self.build()['9-1.json'])['exits'][0]['zone'], 7)
+        # A copy at another place shows the same as the first one of its zone, and a marker cannot be on it
+        self.repo.put('zones/9/zone.json', {'zone': 9, 'name': 'Z', 'type': 'city', 'decks': [self.BOXES[1]], 'maps': [
+            {'id': 1, 'name': 'Arena', 'remapster': None, 'same_as': '7/1'}, {'id': 4, 'name': None, 'remapster': None, **self.COPY}]})
+        maps = json.loads(self.build()['index.json'])['zones']['9']['maps']
+        self.assertEqual([(m['file'], m['name'], m['off_x']) for m in maps.values()], [('9-1', 'Arena', -3), ('9-1', 'Arena', 381)])
+        self.repo.hand(9, mark('hatter', 50, 60, on=4, **at))
+        with self.assertRaisesRegex(Stop, 'zone 9: hatter is on map 4, .*not drawn there'):
+            self.build()
+
+    def test_a_drawing_without_exits_is_in_the_pack_once(self):
+        """The arena of six Cloisters: a zone with exits elsewhere, and none on it."""
+        self.repo.zone(7, m1={})
+        self.repo.hand(7)
+        self.repo.drawn(7, 1, square(0, 0, 100, 100), off=(-3, 4))
+        self.compose([{**text('place'), 'class': 'rm-mt-area'}])
+        self.repo.hand(9, {**mark('zone', 1, 1, 5), 'map': None})
+        files = self.build()
+        self.assertEqual((json.loads(files['index.json'])['zones']['9']['maps']['1']['file'], '9-1.svg' in files), ('7-1', False))
+
+    def test_a_zone_that_shares_the_exits_of_another(self):
+        """298 has the exits of 279 on the drawings of 182, and the ways within 279 stay in 298."""
+        at = {'off': (-3, 4)}
+        self.repo.zone(10, m1={'same_as': '7/1'})
+        self.repo.hand(9, mark('ferry', 50, 60, 9, 1, **at), mark('ferry', 80, 60, 5, **at))
+        self.repo.put('zones/world.json', {'regions': [{'group': 'a', 'label': 'A', 'children': [{'zone': 10, 'name': 'Z', 'same_as': 9}]}], 'other': []})
+        files = self.build()
+        self.assertEqual([[(e['zone'], e['map']) for e in json.loads(files[f'{z}-1.json'])['exits']] for z in (9, 10)], [[(9, 1), (5, None)], [(10, 1), (5, None)]])
+
+    def test_signs_with_numbers_cannot_be_those_of_another_zone(self):
+        self.repo.hand(9, mark('ferry', 50, 60, 5, off=(-3, 4)))
+        self.repo.put('zones/7/1/signs.json', {'generated': {'signs': {'exit': {'zone': 8, 'n': 1, 'at': [440, 400], 'kind': 'arrow'}}}})
+        with self.assertRaisesRegex(Stop, '7/1: has signs with numbers'):
+            self.build()
+
     def test_decks_that_make_no_sense(self):
         good = {'map': 1, 'x': [-2, 4], 'n': [-18.2, -10], 'h': [4.0, None]}
         for bad in ({**good, 'map': 8}, {**good, 'map': None}, {**good, 'map': '1'}, {**good, 'x': [4, -2]}, {**good, 'x': [4, 4]}, {**good, 'h': [0]},
