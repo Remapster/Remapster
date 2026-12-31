@@ -17,7 +17,41 @@
     "date": "2026-12-31",
     "orphans": []
   },
-  "generated": [],
+  "generated": [
+    {
+      "id": "agent:exit.windurst-walls",
+      "type": "exit",
+      "style": "label.exit.city",
+      "link": {
+        "zone": 239
+      },
+      "anchor": {
+        "map": [
+          256,
+          446
+        ]
+      },
+      "label": {
+        "text": "Windurst Walls",
+        "offset": [
+          0,
+          28
+        ],
+        "align": "center"
+      },
+      "arrow": {
+        "angle": 90,
+        "gap": 1.5,
+        "length": 10
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "exit.windurst-walls",
+        "confidence": "medium"
+      }
+    }
+  ],
   "manual": [],
   "overrides": {}
 }
