@@ -19,12 +19,27 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+    "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+    "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "beyond-exits",
-   "text": "The tunnels and chambers in the data past the three exits to Qulun Dome are left out on purpose; only a fading piece of each way is drawn. The burnt hole of the game map is not drawn: no shape in the data matches it.",
    "applies_to": {
     "box": [
      1036,
@@ -33,13 +48,15 @@
      1024
     ]
    },
+   "id": "beyond-exits",
+   "text": "The tunnels and chambers in the data past the three exits to Qulun Dome are left out on purpose; only a fading piece of each way is drawn. The two ways at the burnt hole run on under it on purpose, from the east to x 1606 and from the south to y 950, so that their fade lies hidden there (F005). They need the hole drawn over them: no shape in the data matches it, so it is the decorator's, after the game map, and it has to cover (1606, 984) to (1636, 1000) and (1496, 950) to (1512, 980). It is not in the drawing.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "exits-solid",
@@ -52,8 +69,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "short-passages",
-   "text": "The passages at (1035, 881) and (1457, 1013) run on for only about 26 px, less than the usual 32: more would run into the exit way beside them. The game map draws them about as short.",
    "applies_to": {
     "box": [
      1028,
@@ -62,6 +77,8 @@
      914
     ]
    },
+   "id": "short-passages",
+   "text": "The passages at (1035, 881) and (1457, 1013) run on for only about 26 px, less than the usual 32: more would run into the exit way beside them. The game map draws them about as short.",
    "for": [
     "reviewer"
    ],
@@ -70,8 +87,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "crossing",
-   "text": "The crossing with doors _43g to _43j is about 3 yalm wide in the data and is drawn that narrow. People walk through it, so it is floor with walls and no room.",
    "applies_to": {
     "box": [
      1672,
@@ -80,6 +95,8 @@
      888
     ]
    },
+   "id": "crossing",
+   "text": "The crossing with doors _43g to _43j is about 3 yalm wide in the data and is drawn that narrow. People walk through it, so it is floor with walls and no room.",
    "for": [
     "decorator",
     "reviewer"
@@ -99,8 +116,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-labels",
-   "text": "At their starting places the Qulun Dome labels of the exits at (1703, 993) and (1504, 1021) lie over tunnels and chambers, and over each other's ways. They need other places.",
    "applies_to": {
     "box": [
      1300,
@@ -109,6 +124,8 @@
      1024
     ]
    },
+   "id": "exit-labels",
+   "text": "At their starting places the Qulun Dome labels of the exits at (1703, 993) and (1504, 1021) lie over tunnels and chambers, and over each other's ways. They need other places.",
    "for": [
     "decorator"
    ],
@@ -141,6 +158,21 @@
    },
    "outputs": {
     "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+    "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+    "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+   },
+   "outputs": {
+    "drawing.svg": "affdb31648366018acc5a5d50f8fcf68b00bb93c"
    }
   }
  ]

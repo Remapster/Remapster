@@ -1,14 +1,12 @@
-# Beadeaux 147/15, round r0
+# Beadeaux 147/15, round r0 (regeneration)
 
-No remarks and no findings to answer.
+One finding answered, no feedback. The rest of the drawing is as it was.
 
-- Drew three separate cave networks (west, east, south) as natural ground with natural walls.
-- The walls start from the traced lines and are moved up to a few px onto the measured floor edge, mainly in the bends. The gap in the traced line on the east side of the large chamber is closed. Traced lines wall-t63752 and wall-t74800 have no line of their own: the first is merged into its neighbours, the second lay mostly past an exit.
-- Left out on purpose: the tunnels and chambers past the three exits to Qulun Dome, and the burnt hole of the game map. The drops the finish check lists there belong to those parts, or are the statue at (1504, 800).
-- The four doors at the small crossing are open, at their true width.
-- The four passages to 147/1 and the three exits are open and fade out in the direction the game map shows.
+- F005, fixed: both ways now run on under the burnt hole. The way from the east (floor-7) ends at x 1606 instead of 1640, the way in L-8 (floor-9) at y 950 instead of 985. In the preview their walls are at or near full strength at the rim of the hole, and the fade lies inside it.
+- The chambers behind the exits are still left out on purpose, and so is the burnt hole: it is the decorator's.
+- The finish check (lint, reach, doors, drops) is clear.
 
 Unsure of:
-- The sides of the ways past the exits and passages are solid, as on the game map; compose would dash some of them.
+- My preview does not show the burnt hole. I compared the ends with the hole on the game map; if the decorator's hole is smaller there, the fading ends would show.
 - The passages at (1035, 881) and (1457, 1013) run on for about 26 px, under the usual 32, to stay clear of the exit ways beside them.
-- How far the exit way at (1504, 1021) goes on the game map is hidden by the burnt hole; it is drawn for 36 px.
+- The sides of the ways past the exits and passages are set solid, as on the game map.
