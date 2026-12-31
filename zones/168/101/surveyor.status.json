@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.998, pit 1.000; all floor 0.998); marked not floor, in none of these shares: 416.8 m.u.² of reached floor: arena.ops[0] 416.8 (tops of the stone tablet, of the wall bulges and of the arch over the gate, 2 to 13 yalms over the floor; nobody gets onto them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3a10900ddf3f3d7784e697d588279ab763315d83",
+    "frame.json": "10224b99c037b661a7d35507a9c62bbcc26e1717",
+    "walkable.geojson": "5b0ee8072ac789a873d786640a43178c0b8294cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ramp-over-pit",
+   "text": "The ramp to the gate (0.1 to 2.5 yalm, a low rounded parapet on each side) crosses over a pit with its floor at -3.9 to -4.9. The pit shows on both sides of the ramp in the arena trim, and whole in the pit trim. It is one floor: draw the ramp on the upper level and the pit's walls dashed under it. The pit runs on under the gate to y 272.",
+   "applies_to": {
+    "box": [
+     236,
+     237,
+     276,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pit-way",
+   "text": "The data says players reach the pit. I saw no stairs or ramp out of it, and did not find out whether an unseen wall stops people at the arena's edge (y 237, a drop of about 4 yalm).",
+   "applies_to": {
+    "box": [
+     236,
+     237,
+     276,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-chambers",
+   "text": "The two side chambers (floor at about -3.8) are out of reach in the data. They are seen from the arena over a low parapet, with a drop behind it. The preview has no wall line round their inner ends at the arena: the parapet there is a real edge.",
+   "applies_to": {
+    "box": [
+     165,
+     203,
+     347,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stone-tablet",
+   "text": "The closed shape on the north platform is a tall carved stone tablet, about 9 yalm high, cut off low so that its footprint shows. The floor visible inside the shape is under the stone: nobody walks there. It is the landmark of the arena.",
+   "applies_to": {
+    "box": [
+     246,
+     102,
+     266,
+     119
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "The three wedges at the rim of the round hall are pillars against the wall, cut open: the floor seen inside them is not walked.",
+   "applies_to": {
+    "box": [
+     225,
+     357,
+     287,
+     411
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gate",
+   "text": "The door _4o2 stands at y 267 between the ramp and the corridor. The preview draws lines across there: leave the opening, 4 yalm (12 map units) wide.",
+   "applies_to": {
+    "box": [
+     249,
+     262,
+     263,
+     273
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-tops",
+   "text": "Marked as not floor and removed: the tops of the wall bulges, of the stone tablet and of the arch over the gate, at 4 to 15 yalm. The data calls them reached, but no way up shows. There is no game map to compare with.",
+   "applies_to": {
+    "box": [
+     200,
+     95,
+     312,
+     273
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "3a10900ddf3f3d7784e697d588279ab763315d83",
+    "frame.json": "10224b99c037b661a7d35507a9c62bbcc26e1717",
+    "walkable.geojson": "5b0ee8072ac789a873d786640a43178c0b8294cd"
+   },
+   "outputs": {
+    "trim.json": "3536859433fdfaf43422b6b3775bb1ddb6e67158"
+   }
+  }
+ ]
+}
