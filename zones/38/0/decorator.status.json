@@ -1,0 +1,121 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "93584288ce6da7849ab42c9d92050c00e7536daf",
+    "edges.geojson": "55b2d0a102c1193c317c1b4574b581545d20331f",
+    "features.geojson": "b5feb99a49d2ef9bd5ff7b7fc8b8c69424b038bf",
+    "frame.json": "ceee0f99c54639a80aa3ba9136f7d30d3cafcdd4",
+    "trim.json": "ee48281cf84a13928ab96dab37fd7e6010381445",
+    "walkable.geojson": "8f5d4a2543bf11499dc6c97c133a3f1d7020c475"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wood-at-the-rim",
+   "text": "Remark wood-round-the-arena: no wood is drawn, as the data shows none. The rim is a flat, ragged fringe of ground that ends over empty air; it lies at or a little under the floor's height and nothing stands on it. Seen in the texture and height maps all the way round and in 3D views from the island outward on every side, also with the geometry of the whole zone (other flat islands far off, no trees at the rim). What stops people is the unseen wall of stops.geojson.",
+   "applies_to": {
+    "box": [
+     448,
+     520,
+     1592,
+     1528
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "third-lone-pillar",
+   "text": "There are three lone pillars, not two: one more stands at (1166,679), as mg view and a base in the height map show. It is drawn as a landmark like those at (1281,717) and (1281,853). No wall line is needed.",
+   "applies_to": {
+    "box": [
+     1150,
+     663,
+     1182,
+     695
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "altaieu-inside-the-rim",
+   "text": "Al'Taieu stands small and pale beside the south-east ruin, as the name of a teleport (N-02), with no arrow and no opening in the rim. Its place (1224,1140) was set by hand and is not exact. Two markers set by hand lie farther south, swirling_vortex at (1225,1224) and promyvion_exit at (1304,1304), the latter marked for zone 33 too. No picture shows which spot is right; please check it in the game.",
+   "applies_to": {
+    "box": [
+     1155,
+     1070,
+     1400,
+     1310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shrubs-without-a-game-map",
+   "text": "The 15 bushes stand where the models have shrubs and small trees. This map has no game map to draw them after, so they follow the data. Each stands for one or more plants, drawn larger than they are.",
+   "applies_to": {
+    "box": [
+     720,
+     590,
+     1400,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "93584288ce6da7849ab42c9d92050c00e7536daf",
+    "edges.geojson": "55b2d0a102c1193c317c1b4574b581545d20331f",
+    "features.geojson": "b5feb99a49d2ef9bd5ff7b7fc8b8c69424b038bf",
+    "frame.json": "ceee0f99c54639a80aa3ba9136f7d30d3cafcdd4",
+    "trim.json": "ee48281cf84a13928ab96dab37fd7e6010381445",
+    "walkable.geojson": "8f5d4a2543bf11499dc6c97c133a3f1d7020c475"
+   },
+   "outputs": {
+    "decor.svg": "8a1051c31668b60f2aa6f9e7c43baa0446c25f67",
+    "labels.json": "855a4c4569ef129d5e7812e57a754c15f85c3955"
+   }
+  }
+ ]
+}
