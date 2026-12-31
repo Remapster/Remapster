@@ -1,0 +1,30 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cloister",
+   "why": "the arena and the cave way to it, the only floor of this map",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.3,
+     "why": "the cave roof over the way and the arena"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:99",
+      "0:100"
+     ],
+     "why": "the carved stone in the arena, 2.6 yalms high: whole, as people see it"
+    }
+   ]
+  }
+ ]
+}
