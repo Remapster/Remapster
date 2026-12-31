@@ -56,6 +56,49 @@
     "J-13": "corner of that tunnel's round end; clean"
    },
    "summary": "The halls, tunnels, door, ledges and the exit to Bhaflau Thickets follow the data and read well. Nothing is left for a role to fix. The arena in the south lacks a quarter and its west tunnel a piece, because the game's data has neither: that is for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T21:36Z",
+   "reviewed": {
+    "decor.svg": "a4a4941cd2729f3806e0ca4cf2a36aecd8800df3",
+    "drawing.svg": "112b4443c9f53c6c4ecd6e01bf939516f97ec08b",
+    "labels.json": "b66425f35772b9242e73b7770c093fb6e6bb78e9",
+    "map.svg": "a47196b791304f1db2b8ecfc5cee3a70684209f0"
+   },
+   "coverage": {
+    "G-3": "only the edge of the north tunnel's end, clean",
+    "H-3": "wall-1 closes the north tunnel in a round end, as in the heights and the texture",
+    "G-4": "wall-1 rounds the hall's north-west side as in the heights, clean",
+    "H-4": "the north tunnel and the way east open off the hall, both sides joined, clean",
+    "G-5": "wall-1 follows the hall's west side down to the tunnel, clean",
+    "H-5": "ledge-t8adbf joins wall-3 and tapers where the drop turns into a slope on its west side; no arrow needed (E-09)",
+    "I-4": "the way east runs on open, wall-1 as in the texture",
+    "J-4": "the bend's corner is closed, as in the heights",
+    "I-5": "the way turns south and climbs to about 12 yalms, open at the exit; wall-3 clean",
+    "J-5": "wall-1 follows the east side to the exit, clean",
+    "F-6": "the tunnel turns south, open and as wide as in the data",
+    "G-6": "the west tunnel opens off the middle hall, both sides joined, clean",
+    "F-7": "the tunnel runs on south between wall-1 and wall-2, clean",
+    "G-7": "only the west side of the south tunnel, at the door's height; wall-4 meets wall-2, clean",
+    "H-6": "ledge-t5c837 starts on wall-3 and tapers where the bank splits into low steps; its shelf is wide enough for a line",
+    "I-6": "the way past the exit fades out, the arrow starts at its end and is clear of the grid line",
+    "H-7": "wall-4 and wall-5 leave door _1v0 open at its true width, both on their walls",
+    "J-6": "the short way on ends here and fades, as handoff way-out-short says; name and arrow stand clear",
+    "E-8": "the bulge of the west hall's side, wall-1 as in the heights",
+    "E-9": "only wall-1's corner at its top edge, no floor, clean",
+    "F-8": "ledge-td8a69 tapers where the bank splits into two low steps; the hall is open round it",
+    "F-9": "wall-6 closes the way at the gate from side to side, nothing is drawn behind it, as no-torn-arena asks",
+    "G-8": "only the tunnel's west bend, wall-2 clean",
+    "H-8": "the tunnel winds south, open and as wide as in the data",
+    "G-9": "wall-2 meets wall-7 at the gate's corner, nothing south of it",
+    "H-9": "wall-7 closes the way at the double door from side to side, nothing is drawn behind it, as no-torn-arena asks"
+   },
+   "remarks": {
+    "cartographer:no-torn-arena": "followed"
+   },
+   "summary": "The halls, tunnels, door _1v0, the three ledges and the exit to Bhaflau Thickets follow the data and read well. Both ways south now end at the shut gates at y 1136, and nothing is drawn behind them. No new finding."
   }
  ],
  "findings": [
@@ -76,7 +119,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arena lacks its north-east quarter",
@@ -88,6 +131,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The torn arena is left out, as the remark no-torn-arena asks; nothing is drawn there any more."
     }
    ]
   },
@@ -111,7 +161,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The west tunnel has a gap of 57 px",
@@ -123,6 +173,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The broken west tunnel is left out, as the remark no-torn-arena asks; the way ends at wall-6, the shut gate."
     }
    ]
   }
