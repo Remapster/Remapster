@@ -1,6 +1,6 @@
-# Report: Mount Kamihr, 282/101, round r0
+# Report: Mount Kamihr, 282/101, round r1
 
-There was no feedback and there were no findings.
+F001 is fixed: the two rocks south of the island were open ledges. They are now closed outlines on the measured foot of the rock (wall-9 and wall-10), with no floor inside. Nothing else in the drawing changed.
 
 ## Drawn
 
@@ -9,7 +9,7 @@ There was no feedback and there were no findings.
 - The south part (wall-2) follows the foot of the cliff in the height map. The traced lines there run higher up.
 - The rocks in the outer lake, closed and without floor. Rocks that touch share one outline.
 - The island: a ledge on its steep west and south-west bank, a light shore line on the rest, and a thin arch for the hill.
-- Two rocks south of the island, with a ledge on their steep sides only.
+- Two rocks south of the island, closed like the others (wall-9, wall-10).
 
 ## Left out on purpose
 
@@ -21,4 +21,4 @@ There was no feedback and there were no findings.
 
 - Whether the lake is water in the game. It is drawn as floor, and the handoff asks the editor.
 - The north rim, good to about 1 yalm.
-- The rocks at (1408,792) and (1105,845). They are closed, but one flank of each may be walkable.
+- The rocks at (1408,792) and (1105,845). They are closed, but one flank of each may be walkable. The same goes for wall-9 and wall-10.

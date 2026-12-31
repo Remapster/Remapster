@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0220e8e9233040a5d805132b99b513460a37d3d9",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1291340fc20fda5beb453d0da0ef31364f39c4a",
+    "trim.json": "a70e49c115822d57096c681213649e68a39550aa",
+    "walkable.geojson": "b14678fb2f5138be7cd87715b1997f4ed4bb7184"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -120,7 +137,7 @@
   },
   {
    "id": "rocks-by-island",
-   "text": "Two rocks south of the island can be walked up by one flank, so they have a ledge on the steep sides only (ledge-2, ledge-3). Three low rocks, at (1005,885), (875,1000) and (1072,1108), rise about 1.2 to 1.4 yalm and have no line; a small rock stencil at each would show them.",
+   "text": "The two rocks south of the island, wall-9 and wall-10, are closed outlines with no floor, like all other rocks here, though one flank of each can be walked up. Three low rocks, at (1005,885), (875,1000) and (1072,1108), rise about 1.2 to 1.4 yalm and have no line; a small rock stencil at each shows them. The one at (1072,1108) lies only about 3 px from the foot of wall-9: keep its stencil clear of that line.",
    "applies_to": {
     "box": [
      855,
@@ -152,6 +169,21 @@
    },
    "outputs": {
     "drawing.svg": "b98ed6d24e3d461a4b385e11f898d63583b5bcb9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0220e8e9233040a5d805132b99b513460a37d3d9",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1291340fc20fda5beb453d0da0ef31364f39c4a",
+    "trim.json": "a70e49c115822d57096c681213649e68a39550aa",
+    "walkable.geojson": "b14678fb2f5138be7cd87715b1997f4ed4bb7184"
+   },
+   "outputs": {
+    "drawing.svg": "bd3adf4cce9371f1c433f0c0249bd845c7bbcdd8"
    }
   }
  ]
