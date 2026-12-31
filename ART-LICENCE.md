@@ -2,7 +2,7 @@
 
 Remapster has two licences. The code is under the Apache License 2.0, in the file `LICENSE`. This one is for the art: the maps, the markers, the paper, the themes and the map data.
 
-Files and folders are named here as they are in the repository on GitHub. In the packages of the addon the licences are `LICENSE.txt`, `NOTICE.txt` and `ART-LICENCE.txt`.
+Files and folders are named here as they are in the source repository of the project. In the packages of the addon the licences are `LICENSE.txt`, `NOTICE.txt` and `ART-LICENCE.txt`.
 
 **All rights to the art stay with the editors of Remapster, Akaden and Spalose.** You may use it as the project publishes it. For anything else, contact the editors first.
 
@@ -39,7 +39,7 @@ Some of the map data was gathered for the first Remapster, about ten years ago, 
 
 ## What you may do
 
-- Look at the art where the project publishes it on GitHub.
+- Look at the art where the project publishes it.
 - Play with it in the addon, as the project publishes the addon.
 - Use it as a DAT mod, if the project publishes one.
 - Show the game with the map in it, in screenshots, streams and videos. You do not have to ask for that.
