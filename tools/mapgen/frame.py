@@ -33,17 +33,22 @@ def zone_doc(zone, repo='.'):
 
 def records(client, zone, repo='.'):
     """The client's map records of a zone. A map with a `frame` of ours in zone.json has that one, and no game map (`file_id`). In a zone the
-    game has no record of, the maps with a frame are all there are."""
+    game has no record of, the maps with a frame are all there are, but for the copies of a room that is drawn once (`same_as`): their boxes
+    are in the patch."""
     ours = {m['id']: m['frame'] for m in (zonefile.load(zone, repo) or {'maps': []})['maps'] if m.get('frame')}
     if not (found := client.map_records().get(zone, [])):
-        return [MapRecord(zone, i, None, f['scale'], f['off_x'], f['off_y'], None) for i, f in sorted(ours.items())]
+        return [MapRecord(zone, i, None, f['scale'], f['off_x'], f['off_y'], None) for i, f in sorted(ours.items())
+                if i < geopatch.FIRST]
     return [dataclasses.replace(r, **{k: ours[r.map_id][k] for k in ('scale', 'off_x', 'off_y')}, file_id=None) if r.map_id in ours else r
             for r in found]
 
 
 def n_maps(client, zone, repo='.'):
-    """How many maps the game has of a zone; of one it has none of, how many of our own there are."""
-    return len(client.map_records().get(zone, [])) or len(records(client, zone, repo)) + len(geopatch.load(zone, repo)['maps'])
+    """How many maps the game has of a zone; of one it has none of, how many of our own there are to draw."""
+    if n := len(client.map_records().get(zone, [])):
+        return n
+    marked = {m['id'] for m in (zonefile.load(zone, repo) or {'maps': []})['maps'] if any(m.get(k) for k in zonefile.MARKS)}
+    return len({r.map_id for r in records(client, zone, repo)} | {m['id'] for m in geopatch.load(zone, repo)['maps']} - marked)
 
 
 def find_record(client, zone, map_id, repo='.'):

@@ -1380,8 +1380,10 @@ A tool that needs Remapster's number as a place in a list takes it from here (`z
 
 - One map: it is map 0, with a `frame`, and has the whole zone. Several: one of them is map 0, which has what no other map gets. The others are from 101 up, with boxes in the patch, or have the number that the game gives their collision, with a `frame`.
 - A number on the collision that none of the maps has counts as 0. In a zone with map records it is floor of no map.
+- A map from 101 up that has no boxes in the patch is none for the cut, also with a `frame` in `zone.json`.
+- **A copy** of a room that is drawn once has an entry with `same_as` and a `frame` of its own in `zone.json`, and is a map in the patch too, with the same scale and origin and a box round it. The cut then gives it its geometry, so that it lies on no drawn sheet, and nobody draws it.
 - `decks` says which map the player is on, for all but map 0.
-- The number of maps, which decides whether setup floods the floor from the exits, is that of our own.
+- The number of maps, which decides whether setup floods the floor from the exits, is that of our own to draw, without the copies.
 
 **What a drawing keeps.** The wobble of a line is seeded with Remapster's number as before (`draw.wobble_seed`), so the finished maps compose to the same lines.
 
