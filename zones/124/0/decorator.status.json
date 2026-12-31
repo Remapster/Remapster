@@ -95,6 +95,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9dfe18bbf82e34ce3ebfff1e2aec86374c8ea563",
+    "drawing.svg": "3cb2f59fad22b0b35a049075d411116e4ad68e38",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -108,7 +127,7 @@
      950
     ]
    },
-   "text": "The hand-drawn arrow of second-yuhtunga-arrow at (540 to 600, 914) is taken out on purpose. Four ways lead to Yuhtunga Jungle, so each ends at a sign and has no arrow (E-12, Akaden and Spalose, 2026-12-30, later than the remark). The sign does what the remark wanted: the road no longer reads as a dead end. My preview shows no signs yet, only the old names and arrows, so please check that the lower road, which ends at about (612, 912), gets its sign. If it gets none, the arrow has to come back: the remark has its two paths.",
+   "text": "The hand-drawn arrow of second-yuhtunga-arrow at (540 to 600, 914) is taken out on purpose. Four ways lead to Yuhtunga Jungle, so each ends at a sign and has no arrow (E-12, Akaden and Spalose, 2026-12-30, later than the remark). The review of F002 confirms that each of these ways has its sign.",
    "for": [
     "reviewer"
    ],
@@ -118,7 +137,7 @@
   },
   {
    "id": "signs-expected",
-   "text": "By the brief's exits, signs are due at nine ways: Yuhtunga Jungle at z3g0, z3g2, z3g4, z3g6; Temple of Uggalepih at z3gc, z3ge, z3gg, z3gi, z3gk. Ifrit's Cauldron (two ways) and Den of Rancor (one) keep name and arrow. I left all exit labels as they were.",
+   "text": "By the brief's exits, signs are due at nine ways: Yuhtunga Jungle at z3g0, z3g2, z3g4, z3g6; Temple of Uggalepih at z3gc, z3ge, z3gg, z3gi, z3gk. Ifrit's Cauldron (two ways) and Den of Rancor (one) keep name and arrow. I left all exit labels as they were. The review of F002 found a sign at each of them.",
    "for": [
     "reviewer"
    ],
@@ -130,13 +149,13 @@
    "id": "signs-tree-9",
    "applies_to": {
     "box": [
-     1308,
+     1315,
      1160,
-     1352,
-     1200
+     1360,
+     1246
     ]
    },
-   "text": "The way at (1334, 1172) ends about 6 px above the crown of the single tree tree-9. I could not see how large the sign is there. If they touch, the tree makes way (E-12): some px down is enough. I left it, as jungle-trees keeps the places.",
+   "text": "tree-9 made way for the sign at (1334, 1172) (E-12, F009): 17 px down and 8 px right of its old place, so jungle-trees' \"places stay\" no longer holds for this one tree. Its trunk is hidden behind tree-10.",
    "for": [
     "reviewer"
    ],
@@ -323,6 +342,24 @@
    },
    "outputs": {
     "decor.svg": "3259434645bb8aa34ae76cac59e318532dda7013",
+    "labels.json": "00d65c55ac2458a100c97e3045c0411d6fc998a0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9dfe18bbf82e34ce3ebfff1e2aec86374c8ea563",
+    "drawing.svg": "3cb2f59fad22b0b35a049075d411116e4ad68e38",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   },
+   "outputs": {
+    "decor.svg": "6911e3272d5c8004df21a9f24f4ead6311f9ad2f",
     "labels.json": "00d65c55ac2458a100c97e3045c0411d6fc998a0"
    }
   }
