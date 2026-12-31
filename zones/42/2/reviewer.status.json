@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -59,7 +59,36 @@
    "at": "2026-12-31",
    "why": "regeneration ticket #1003",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "a441e06f0a3b6c2b274fd7c77e1318619784d419",
+      "drawing.svg": "11dbb746420c4051623fac1fbf634996a7a3b8da",
+      "labels.json": "8af98d5354523d2be09fce58868708be910cb037",
+      "map.svg": "d38b34cd7ae8d87982a77805bbcd6f2d52bbdd32"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-6",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The four cave tunnels are open where unseen walls stop people"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -89,6 +118,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1003; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
