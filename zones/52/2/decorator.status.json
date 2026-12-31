@@ -62,6 +62,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "70672647775556731d73a6a2e586bf1ba1a1a9b7",
+    "drawing.svg": "cc6e44a7d080bf8d7da6d9f87df4bb4b06d0a35f",
+    "edges.geojson": "a0d6b74fc3f9b5afb171d7e4f902b5d5433dfa00",
+    "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+    "frame.json": "91730fc8dcf1aeb3f12bab83c32f7e06421dbd70",
+    "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+    "walkable.geojson": "2e2ac7fb3086027e52b790552492a968e0cc6d0d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -147,13 +166,13 @@
     ]
    },
    "id": "woods-moved-for-name",
-   "text": "Two woods and the northern mountain stand off their game map place because the Jade Sepulcher name needs that land: thicket-m-5 about 30 px south, thicket-m-6 about 25 px north, mountain-1 about 30 px south.",
+   "text": "Two woods and the northern mountain stand off their game map place because the Jade Sepulcher name needs that land: thicket-m-5 about 30 px south, thicket-m-6 about 25 px north, mountain-1 about 30 px south. thicket-m-5 is also smaller than on the game map, to keep clear of the mountain (F005).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -184,7 +203,25 @@
      1560
     ]
    },
-   "text": "compose places the bushes, and any change to an outline scatters all of them anew. The outlines of thicket-m-1, thicket-m-2 and thicket-m-17 were moved by up to 9 px so that every thicket has a bush and none touches the name Mamool Ja Training Grounds. Bushes that stand off the middle of their outline come from compose.",
+   "text": "compose places the bushes, and any change to an outline scatters all of them anew. The outlines of thicket-m-1, thicket-m-2, thicket-m-5 and thicket-m-17 were adjusted so that every thicket has a bush and none lies on a name or runs into a mountain's peak. Bushes that stand off the middle of their outline come from compose.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "mamook-one-way-direction",
+   "applies_to": {
+    "box": [
+     880,
+     774,
+     918,
+     804
+    ]
+   },
+   "text": "The red arrow into the islet's Mamook tunnel follows the brief's table: people only leave here. The hand-set marker zone_from_1 could mean the opposite, and no file here settles it. A try in the game would. If people only arrive, one-way-mamook turns west and the brown arrow goes.",
    "for": [
     "reviewer"
    ],
@@ -261,6 +298,24 @@
    },
    "outputs": {
     "decor.svg": "4b3cd4922855b6635ba146ace3be7951eb3af992",
+    "labels.json": "03dc13da3caccccc750dd1f1eb1c4bf87a3b00a4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "70672647775556731d73a6a2e586bf1ba1a1a9b7",
+    "drawing.svg": "cc6e44a7d080bf8d7da6d9f87df4bb4b06d0a35f",
+    "edges.geojson": "a0d6b74fc3f9b5afb171d7e4f902b5d5433dfa00",
+    "features.geojson": "47e31336d43898d64cb79bae218bd734909c7e50",
+    "frame.json": "91730fc8dcf1aeb3f12bab83c32f7e06421dbd70",
+    "trim.json": "a242987c250f130125a99bb008e50b0f1967617f",
+    "walkable.geojson": "2e2ac7fb3086027e52b790552492a968e0cc6d0d"
+   },
+   "outputs": {
+    "decor.svg": "e469613e766fa9e499a3768d2c6e7a4d896185f1",
     "labels.json": "03dc13da3caccccc750dd1f1eb1c4bf87a3b00a4"
    }
   }
