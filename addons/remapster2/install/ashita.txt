@@ -1,7 +1,7 @@
 Remapster 2 for Ashita v4, test version VERSION
 
-A minimap and a full map for FFXI, drawn from new maps. Not every zone has its new map yet.
-There the minimap stays away. It needs Windows 10 or later.
+A minimap and a full map for FFXI, drawn from new maps. This is a beta: read "KNOWN LIMITS"
+below. It needs Windows 10 or later.
 
 Made by Akaden and Spalose. Not made or approved by Square Enix. FINAL FANTASY XI is a trademark of
 Square Enix. Use it at your own risk.
@@ -13,12 +13,20 @@ INSTALL
    is a file plugins\remapster2.dll in it, and a folder resources\remapster2.
 3. Start the game with Ashita and log in.
 4. Type into the chat:  /load remapster2
-   The minimap appears at the top right. If it does not, this zone has no map yet: try a city such
-   as Port Bastok.
+   The minimap appears at the top right. If it does not, go to a city such as Port Bastok: a few
+   small places have no map.
 
 To load it at each start, open scripts\default.txt in your Ashita folder with a text editor and add
 this line at the end:  /load remapster2
 If you start Ashita with a script of another name, add it there.
+
+
+FIRST STEPS
+1. Press Alt+M. The full map opens on the place where you are. Drag it, and zoom with the wheel.
+2. Click on the name of an exit: the map behind it opens. The target at the left, "Locate me", brings
+   you back.
+3. Right click on the map: there you can add a pin and open the settings.
+4. The minimap lets your clicks through to the game. The lock at its edge changes that.
 
 
 COMMANDS
@@ -59,8 +67,20 @@ REMOVE
 3. If you added the line to scripts\default.txt, take it out again.
 
 
+KNOWN LIMITS
+- We tested it on a private server, with the game under Wine on Linux. Windows and the retail server
+  are new to it.
+- Battlefields, cloisters, spires, Apollyon, Temenos, Nyzul Isle, the Walks of Echoes and the Dynamis
+  zones with [D] have no map. There the minimap stays away, and the full map says "No map yet".
+- After an update of the game some parts may be missing until we have a new version, such as the dots.
+  The chat says so.
+- The circle of a Wide Scan is a guess below level 20.
+- /rmap alone was the game's command for the region map. While the map is loaded, it lists our commands.
+- The name of a pin can have the letters of western and central European languages, no Japanese ones.
+
+
 WHEN SOMETHING GOES WRONG
-Please send us:
+Open an issue at https://github.com/Remapster/Remapster/issues with:
 - what you did, and what happened. A screenshot helps
 - what the chat says after  /rmap version
 - the file config\remapster2\error.log, if there is one. It has no names of characters
