@@ -80,10 +80,7 @@ KINDS = {
     'covered': ('Covered edge, dashed', 'landmarks', 'rm-s-trail', False),
     'stair': ('Stair tread', 'stairs', 'rm-s-stair', False),
 }
-FILLS = {f'rm-f-{n}' for n in ('paper', 'building', 'water', 'water_city', 'water_line', 'pond', 'vegetation', 'tree', 'palm', 'canopy', 'rock',
-                               'crystal', 'road', 'ink', 'ink_deco', 'label', 'sand', 'snow', 'lava')}
-LINES = {f'rm-s-{n}' for n in ('building', 'detail', 'decoration', 'water_edge', 'stair', 'wood', 'trail', 'slope', 'leader')}
-COMMON = {'id', 'class', 'fill-rule', 'data-layer', 'data-name', 'data-tree', 'data-chain', 'data-unreached', 'data-sub-area', BY_HAND}
+COMMON = {'id', 'class', 'fill', 'fill-rule', 'data-layer', 'data-name', 'data-tree', 'data-chain', 'data-unreached', 'data-sub-area', BY_HAND}
 LIVE = 'data-live'              # on a stencil that the addon shows live: compose.LIVE
 GEOMETRY = {**{t: set(names) for t, names in LY.LENGTHS.items()}, 'path': {'d'}, 'polygon': {'points'}, 'polyline': {'points'}, 'g': set()}
 MORE = {'use': {'href', 'transform', LIVE, G.ATTR}, 'g': {'transform'}}
@@ -408,7 +405,7 @@ def check(item):
         e = _element(item)
     except (KeyError, TypeError, ValueError, etree.LxmlError):
         return ['it is not complete.']
-    out = []
+    out, known = [], _classes()
     for s in e.iter():
         tag = LY.local(s)
         if tag in ('desc', 'title'):
@@ -420,7 +417,7 @@ def check(item):
             out.append(f'a {tag} may not have {more[0]}.')
         out += _numbers(s, tag)
         cls = (s.get('class') or '').split()
-        out += [f'a decor has no class {c}.' for c in cls if c not in FILLS | LINES]
+        out += [f'a decor has no class {c}.' for c in cls if c not in known]
         if ('rm-s-stair' in cls) != (item['layer'] == 'stairs') and tag != 'g':
             out.append('the treads of stairs, and only they, are on the layer stairs.')
         if 'rm-s-wood' in cls and (item['layer'] != 'decorations' or s.get('data-tree') not in LY.TREES):
@@ -429,6 +426,8 @@ def check(item):
             out.append('a crystal chain is a line on the layer decorations.')
         if s.get('fill-rule') not in (None, 'evenodd', 'nonzero'):
             out.append('its fill-rule is none.')
+        if s.get('fill') not in (None, 'none'):
+            out.append('its colour comes from a class: fill may only be none.')
     return out
 
 
@@ -512,6 +511,13 @@ def _sizes(repo='.'):
     from .sandbox import TOKENS
     with open(os.path.join(repo, TOKENS), encoding='utf-8') as fh:
         return json.load(fh)['stencils']
+
+
+def _classes(repo='.'):
+    """The fills and lines of tokens.css, in px as decor.svg is. A class that is not there has no look: its shape would be black."""
+    from .sandbox import TOKENS_CSS
+    with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
+        return set(re.findall(r'^\.(rm-[sf]-\w+)\{', fh.read(), re.M))
 
 
 def _glows(name, repo='.'):
