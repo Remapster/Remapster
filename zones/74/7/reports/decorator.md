@@ -1,20 +1,18 @@
-# Decorator's report, map 74/7, round r0 of the run of 2026-12-29, south part not reached
+# Decorator's report, map 74/7, round r0 of the run of 2026-12-31, platform stencil
 
 ## Remarks
-- no-drop-arrows: done. The arrows drop-west and drop-east were already out of decor.svg from the last run, and the preview shows none. The ledge line at y 1052 stays closed. The handoff hall-drop-one-way is corrected: nobody gets down, and the south part now has no floor and pale outlines.
+- platform-stencil: done. The five platforms are the stencil teleporter-aht-urhgan, upright, 20 by 20 px, with their middles at (960, 928), (1088, 928), (1024, 864), (982, 1034) and (1066, 1034). All 22 old shapes are out.
+- no-drop-arrows: still met. No red arrow is on the map, and the ledge line at y 1052 is as it was.
 
-## Changed in this round
-- Only the handoff and this report. decor.svg and labels.json are as they were: none of the decor lies on the south part.
+## Added, not asked for by a remark
+- Two labels, "Alzadaal Undersea Ruins", beside the west and the east chamber. The style guide's N-02 (2026-12-30) wants the zone's name at a teleport to another zone, and the brief lists these two. Type door, on two lines, outside the chambers.
 
-## Drawn, as before
+## As before
 - Stairs in the middle corridor: five lines.
-- Five teleporter platforms, each a square with a circle in it; three of them have four corner posts (west and east chamber, east side of the great hall). The game map does not draw them.
-
-## Left out
-- Labels: the game map prints only the zone's title, and the data has no names or exits.
 - Water: none in the data.
-- Fallen columns, posts, the floor's grilles and the hanging parts of the machine: small, and the game map has none.
+- Left out: fallen columns, the floor's grilles and the hanging parts of the machine. They are small, and the game map has none.
 
 ## Unsure
-- Small dark spots where the pale outlines of the south part meet other lines, seen at high zoom (handoff pale-line-ends). They are in the walls, not in the decor.
-- The platforms are an addition to the game map. They follow 74/5, as F001 asked; I cannot see that map from here.
+- Whether the editors want the two names on this map: the game map prints none, and no remark asks for them. To undo it, take teleport.west and teleport.east out of labels.json.
+- The brief says the places of these two teleporters were set by hand and are not exact, about 9 px off the platforms. I took the platform in the same chamber for each.
+- Small dark spots where the pale outlines of the south part meet the ledge (handoff pale-line-ends). They are in the walls, not in the decor.
