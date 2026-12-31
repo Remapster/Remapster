@@ -5,6 +5,10 @@
 - Left out: the other firs (no room without hiding rocks or each other), the scattered bare trunks, bushes, and the ruin's small pillars. No water, stairs or drops to mark: the edges are drops into the open with no floor known below.
 - Labels: none. Nothing in the data names a place here.
 
+## Round r1
+
+- The floorplan changed only in the eastern wall of the southern ruin (an open doorway and a break). Nothing of mine lies there; the decor and labels stay as they were.
+
 ## Unsure
 
 - Whether the firs are wanted at all, as T-06 keeps scenery to what the game map draws and this map has none. They are real in the data; to drop them, take out the six `fir-` shapes.
