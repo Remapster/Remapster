@@ -1376,6 +1376,13 @@ A tool that needs Remapster's number as a place in a list takes it from here (`z
 - A zone with no door and no exit (1, 3, 223) needs a start point for the flood: `seeds` in the map's `settings.json`.
 - The zone's name is a route ("Ship bound for Selbina"). The neutral title, "Ferry", is `by_hand` in `title.json`, with an empty line on map 0: its name "Main Deck" is for the addon's list of maps.
 
+**A zone the game has no map of** (added 2026-12-31). Its maps are the ones with a `frame` in `zone.json`, which is written by hand, and those of `geometry_patch.json`.
+
+- One map: it is map 0, with a `frame`, and has the whole zone. Several: one of them is map 0, which has what no other map gets. The others are from 101 up, with boxes in the patch, or have the number that the game gives their collision, with a `frame`.
+- A number on the collision that none of the maps has counts as 0. In a zone with map records it is floor of no map.
+- `decks` says which map the player is on, for all but map 0.
+- The number of maps, which decides whether setup floods the floor from the exits, is that of our own.
+
 **What a drawing keeps.** The wobble of a line is seeded with Remapster's number as before (`draw.wobble_seed`), so the finished maps compose to the same lines.
 
 **The move.** `zones/<zone>/map1/` of the 18 finished maps became `zones/<zone>/0/`, Windurst Waters' `zones/238/1/`; their review sheets too. `mg move-names` does the same in a computer's work root (`tools/mapgen/README.md`). Archives open with the old name or the new one; what is inside an old archive stays as it was.

@@ -744,10 +744,10 @@ def ensure(zone, client=None, repo='.', force=False):
         client = Client()
     at = folder(zone, repo)
     records = {r.map_id: r for r in map_records(client, zone, repo)}
-    if not records:
-        raise SystemExit(f'zone {zone}: the game has no map records of it, so there is nothing to cut')
-    subs = sorted({b.param for b in client.rid_boxes(zone) if b.id[:1] == 'm' and b.param > 0})
     patch = G.load(zone, repo)
+    if not records and not patch['maps']:
+        raise SystemExit(f'zone {zone}: the game has no map records of it, and zone.json no map with a frame of our own, so there is nothing to cut')
+    subs = sorted({b.param for b in client.rid_boxes(zone) if b.id[:1] == 'm' and b.param > 0})
     shown = parts(zone, repo)
     key = _key(client, zone, records, subs, patch, shown)
     doc = None if force else _fresh(at, key)
@@ -762,6 +762,8 @@ def _make(zone, client, records, subs, patch, shown, key, at):
     t0, warnings = time.time(), []
     own = G.records(patch)
     z, placed, lookup = read(client, zone, sorted(records), subs, own, [m for ms in shown.values() for m in ms])
+    if not client.map_records().get(zone):                 # the maps are ours: a number that none of them has is no other map's
+        z.num[z.num == z.none] = 0
     bake = lambda: walk(z, at, warn=warnings.append)
     c = cut(z, bake)
     left = patched(z, c, patch, bake)

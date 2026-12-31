@@ -466,6 +466,27 @@ class Files(unittest.TestCase):
             Z.main(['9', 'move', '0:1', '--to', '3'])
             self.assertEqual(patch.call_args.args[:2], (9, ['move', '0:1', '--to', '3']))
 
+    def test_a_zone_the_game_has_no_map_of(self):
+        """Its maps are those with a frame in zone.json and those of the patch; a number that is none of theirs counts as 0."""
+        self.client.ids = ()
+
+        def zone(*ids):
+            self.m.ids = list(ids)
+            with open(os.path.join(self.repo, 'zones', '9', 'zone.json'), 'w') as fh:
+                json.dump({'zone': 9, 'maps': [{'id': i, 'frame': {'scale': 4, 'off_x': -256, 'off_y': -200}} for i in ids]}, fh)
+
+        with self.assertRaises(SystemExit):
+            Z.ensure(9, self.client, self.repo)
+        zone(0)
+        self.assertEqual(Z.part(self.bundle('9/0'), self.client)['visible'], ['0:0', '0:1'])
+        self.assertEqual((F.find_record(self.client, 9, 0, self.repo).off_y, F.n_maps(self.client, 9, self.repo)), (-200, 1))
+        zone(0, 2)
+        self.assertEqual([Z.part(self.bundle(m), self.client)['visible'] for m in ('9/0', '9/2')], [['0:0'], ['0:1']])
+        zone(0)
+        self.cut_cmd('map', '101', '--name', 'Lift', '--scale', '5', '--off', '-256', '-256', '--box', '45', '55', '-5', '5', '-5', '5')
+        self.assertEqual([Z.part(self.bundle(m), self.client)['visible'] for m in ('9/0', '9/101')], [['0:0'], ['0:1']])
+        self.assertEqual(F.n_maps(self.client, 9, self.repo), 2)
+
     def test_a_map_of_our_own(self):
         hashes = [f'{k:016x}' for k in range(4)]
         for (_, o), h in zip(self.m.c + self.m.v, hashes):

@@ -5,7 +5,7 @@ import os
 import re
 import time
 
-from tools.gatherers.dat import zone_model_file
+from tools.gatherers.dat import MapRecord, zone_model_file
 
 from . import geopatch
 from . import params as P
@@ -32,10 +32,18 @@ def zone_doc(zone, repo='.'):
 
 
 def records(client, zone, repo='.'):
-    """The client's map records of a zone. A map with a `frame` of ours in zone.json has that one, and no game map (`file_id`)."""
+    """The client's map records of a zone. A map with a `frame` of ours in zone.json has that one, and no game map (`file_id`). In a zone the
+    game has no record of, the maps with a frame are all there are."""
     ours = {m['id']: m['frame'] for m in (zonefile.load(zone, repo) or {'maps': []})['maps'] if m.get('frame')}
+    if not (found := client.map_records().get(zone, [])):
+        return [MapRecord(zone, i, None, f['scale'], f['off_x'], f['off_y'], None) for i, f in sorted(ours.items())]
     return [dataclasses.replace(r, **{k: ours[r.map_id][k] for k in ('scale', 'off_x', 'off_y')}, file_id=None) if r.map_id in ours else r
-            for r in client.map_records().get(zone, [])]
+            for r in found]
+
+
+def n_maps(client, zone, repo='.'):
+    """How many maps the game has of a zone; of one it has none of, how many of our own there are."""
+    return len(client.map_records().get(zone, [])) or len(records(client, zone, repo)) + len(geopatch.load(zone, repo)['maps'])
 
 
 def find_record(client, zone, map_id, repo='.'):
@@ -94,7 +102,7 @@ def build(bundle, client, repo='.'):
     t0 = time.time()
     zone, map_id = zonefile.resolve(bundle.map, repo)
     rec, entry = find_record(client, zone, map_id, repo), zonefile.entry(bundle.map, repo)
-    n_records = len(client.map_records().get(zone, []))
+    n_records = n_maps(client, zone, repo)
     old = drawn(bundle)
     params = P.effective(bundle.map, zone, n_records, repo, old, limits(bundle, repo))
     kind, look, _ = zonefile.style_of(bundle.map, repo)
