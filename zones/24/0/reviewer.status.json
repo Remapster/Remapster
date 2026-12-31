@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -91,7 +91,37 @@
    "new_remarks": [
     "decorator:river-name-beside-river"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2944b01617e8ff7474aafe142fcf9b81935104ca",
+      "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+      "labels.json": "0f30f11f86c75896a4675f2beea96680bec0d573",
+      "map.svg": "d1e6cfd5e37054b29265b98da648cb6a4e74ec78"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "K-8/d3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Valkurm Dunes stands on the map twice"
+      }
+     ],
+     "remarks": {
+      "decorator:river-name-beside-river": "d8e698962777"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -128,6 +158,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #208; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
