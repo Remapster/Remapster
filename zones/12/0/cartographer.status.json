@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "38913b7cff6301837ca245b68f52d8ef90f7b52a",
+    "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -253,11 +271,11 @@
     ]
    },
    "id": "dead-end-south",
-   "text": "The tunnel south of the south hall is closed by a wall line at x 800, where its ground ends (tunnel-end-f11). It is no exit: no arrow, no name. In the 3D view a barricade of overturned mine carts and crates lies across the tunnel at about (834,1406), and nobody gets past it. The tunnel behind it is drawn in full strength, as before. For the editor: should the way end at the barricade instead, with a line there?",
+   "text": "The tunnel south of the south hall ends for people at a barricade of overturned mine carts and crates: the wall line from (825,1401) to (838,1405). Behind it lies ground nobody reaches, with paler lines (data-unreached), closed at x 800 where the ground ends (tunnel-end-f11). It is no exit: no arrow, no name.",
+   "meant": true,
    "for": [
     "decorator",
-    "reviewer",
-    "editor"
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -342,6 +360,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "deck-wall-end",
+   "applies_to": {
+    "box": [
+     940,
+     1126,
+     968,
+     1138
+    ]
+   },
+   "text": "The wall between the upper deck and the lower one ends free at (953,1132) on purpose: the rock gap between the decks ends there, and the way past it, x 953 to 966, is open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -389,6 +426,22 @@
    },
    "outputs": {
     "drawing.svg": "eadf12b52f4492091fbee961c0cf1e692d11039f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "38913b7cff6301837ca245b68f52d8ef90f7b52a",
+    "edges.geojson": "b02f8c50a3bcc1c73327c7f226e852e28c2af11e",
+    "features.geojson": "40a42c921cdc24db54f062866fb9649d9c7ba4a5",
+    "frame.json": "0bc2c61e204adafa150cfc7fbeb3b3cb86023a6c",
+    "trim.json": "f19a2018f275d8f44974767ec9d12c8cee327c41",
+    "walkable.geojson": "b09f498cf26b296cf2d42184bc974f99d35d150d"
+   },
+   "outputs": {
+    "drawing.svg": "51745a525489c35a393aa7912864e4c01491ca72"
    }
   }
  ]
