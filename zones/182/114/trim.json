@@ -1,0 +1,135 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "platforms",
+   "why": "the stone platforms and walkways of the arena, all on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "floating rocks, trees and the moon over the platforms"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_tu_w08_h",
+      "_tu_w08b_h"
+     ],
+     "why": "low shrubs on the platforms that hide the floor under them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "atm_ukishima*",
+      "_atm_ukishima*"
+     ],
+     "why": "floating islands and their trees around the arena: no floor of this map"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:4689",
+      "0:4725",
+      "0:4727",
+      "0:6043",
+      "0:6044",
+      "0:6046",
+      "0:6047",
+      "0:6051",
+      "0:6052",
+      "0:6053",
+      "0:6081",
+      "0:6082",
+      "0:6087",
+      "0:6089",
+      "0:6090",
+      "0:6091",
+      "0:6093",
+      "0:6343",
+      "0:6344",
+      "0:6345",
+      "0:6346",
+      "0:6347",
+      "0:6348",
+      "0:6357",
+      "0:6358",
+      "0:6359",
+      "0:6360",
+      "0:6361",
+      "0:6391",
+      "0:6618",
+      "0:6620",
+      "0:6623",
+      "0:6624",
+      "0:6625",
+      "0:6627",
+      "0:6628",
+      "0:6629",
+      "0:6655",
+      "0:6656",
+      "0:6658",
+      "0:6660",
+      "0:6661",
+      "0:6669",
+      "0:6670",
+      "0:6671",
+      "0:6672",
+      "0:6673",
+      "0:6674",
+      "0:6675",
+      "0:8298",
+      "0:8299",
+      "0:8300",
+      "0:8301",
+      "0:8302",
+      "0:8303",
+      "0:8304",
+      "0:8317",
+      "0:8318",
+      "0:8474"
+     ],
+     "why": "loose rocks (atm_iwa) floating in the air around and under the platforms; the two that stand up through the platform in the east stay"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1422",
+      "0:1420",
+      "0:1421",
+      "0:1419",
+      "0:1388",
+      "0:1411",
+      "0:1412",
+      "0:558",
+      "0:1409",
+      "0:1410",
+      "0:1386",
+      "0:1387",
+      "0:1389",
+      "0:1390",
+      "0:565",
+      "0:6094"
+     ],
+     "why": "undersides of the higher platforms west and south, whose tops the cut takes off: the data has no floor there"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:562",
+      "0:1030",
+      "0:2010",
+      "0:2011"
+     ],
+     "why": "far end of the broken stairs in the north, 10 yalm and more below across a gap: no floor in the data"
+    }
+   ]
+  }
+ ]
+}
