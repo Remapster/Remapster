@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -205,7 +205,33 @@
    "new_remarks": [
     "cartographer:hollows-with-water"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "de0313e223d8cdd5f900dadf5f6633f13dc14901",
+      "drawing.svg": "30e266cf6aede57d9131302a42a1231b4889e691",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5ebc37e8aa41f17ce50d8a5911ae3313e15d6794"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "H-8",
+       "severity": "medium",
+       "category": "design",
+       "title": "For the editors: are the sewer channels water too?"
+      }
+     ],
+     "remarks": {
+      "cartographer:hollows-with-water": "461ac83d46d5",
+      "cartographer:ledges-at-ladder-openings": "e1f80a99c98f"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -216,7 +242,42 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ledges-at-ladder-openings",
+     "cartographer:hollows-with-water"
+    ],
+    "remarks": {
+     "cartographer:ledges-at-ladder-openings": "e1f80a99c98f",
+     "cartographer:hollows-with-water": "461ac83d46d5"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+      "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+      "walkable.geojson": "e9b2100f963a95c45ba71391d805f922dbcc0cd1"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "804d2a77fc86b0e923ff2cf4b1e42138928f9d26",
+      "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+      "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+      "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+      "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+      "walkable.geojson": "e9b2100f963a95c45ba71391d805f922dbcc0cd1"
+     },
+     "decorator": {
+      "drawing.svg": "30e266cf6aede57d9131302a42a1231b4889e691",
+      "edges.geojson": "8c4a5387497a4db64a3e21c0ae3df99b36d62fd6",
+      "features.geojson": "2461fbbd1c6e33c03abcc51d04bdfff02c85a028",
+      "frame.json": "8dba19a9f3d41e66bcf0fea1be814e3ddf988936",
+      "trim.json": "fe9153c8d737dbf29504ca45968867477ac67b49",
+      "walkable.geojson": "e9b2100f963a95c45ba71391d805f922dbcc0cd1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -269,6 +330,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #1389; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
