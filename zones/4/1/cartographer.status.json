@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "cartographer",
@@ -65,6 +65,24 @@
     "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
     "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
    }
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "3f235709f60b839c70065e5b4287b527f2864197",
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -173,14 +191,14 @@
     ]
    },
    "id": "blind-tunnels",
-   "text": "The north-west and south-west tunnels are covered ways (E-08). The data has floor to their ends but no exit there, so the ends are open and have no label. All three tunnels are drawn about 8 px wide; in the data they are 4 to 7 px.",
+   "text": "The north-west and south-west tunnels are covered ways (E-08) that lead nowhere: the data has floor to their ends but no exit or passage there. A short solid wall line closes each end (wall-23 at 749 to 755, 715 to 720; wall-24 at 715 to 720, 1293 to 1299), as the remarks tunnel-end-f6 and tunnel-end-f10 ask (E-01). Their sides stay dashed, and their mouths to the paths stay open. They get no label and no exit arrow. All three tunnels are drawn about 8 px wide; in the data they are 4 to 7 px.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -276,6 +294,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-24"
+  },
+  {
+   "applies_to": {
+    "box": [
+     776,
+     920,
+     804,
+     953
+    ]
+   },
+   "id": "shelf-f7",
+   "text": "The brief lists a piece of floor out of reach here (376 square yalms). The height map shows a rock shelf several yalms above the western path, on its north-east side. The drawing has it as part of the path's floor, with the wall behind it, as in the last reviewed drawing. No remark asks for a change, so it was left. By F-05 it could be bare paper, with the wall moved to the foot of the shelf; the path beside it would then be only about 5 px wide between the walls.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -322,6 +358,22 @@
    },
    "outputs": {
     "drawing.svg": "9c561bc3300f4241a19968821fc4fbccceed1814"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "3f235709f60b839c70065e5b4287b527f2864197",
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   },
+   "outputs": {
+    "drawing.svg": "a7b0468fa80c883c9552b47e8b7af5c4712bb076"
    }
   }
  ]
