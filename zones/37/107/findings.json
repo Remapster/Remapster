@@ -1,0 +1,119 @@
+{
+ "format": "remapster-findings/2",
+ "map": "37/107",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:47Z",
+   "reviewed": {
+    "decor.svg": "d65f03f7473b5dc57d1ddae4fce32ff4b24c21a7",
+    "drawing.svg": "bb957ebe942f989304d7d8ccfc98c8e63fd8f96c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9e7af61e1007d9c90572983595625cde2e3599e6"
+   },
+   "coverage": {
+    "G-5": "north-west corner of the rim follows the floor's edge, closed, joins clean",
+    "H-5": "straight north rim on the floor's edge, no opening, as the map has no exit",
+    "G-6": "west rim and pillar-8 at their true places; the 0.8 yalm dip has no line, right under W-05",
+    "H-6": "pillar-1 and pillar-2 match the texture; the dip's edge is under 1 yalm, no line needed",
+    "I-5": "north-east corner of the rim mirrors G-5, on the floor's edge, closed",
+    "I-6": "east rim and pillar-3 at their true places; the dip's edge under 1 yalm has no line, right",
+    "F-7": "south-west wing's rim closed and on the floor's edge; ledge-t4da48 stands on the 4 yalm drop with its shadow on the low side",
+    "G-7": "rim and pillar-7 right; ledge-t4da48 ends at the ramp's low end, its open end is cut off square",
+    "F-8": "upper ground closed by the rim, corners join",
+    "G-8": "ledge-tb89ab on the 4 yalm drop, shadow on the low side; the smooth ramp between the two ledges is open; the ledge's open end is cut off square",
+    "H-7": "pillar-5 and pillar-6 match the texture; the dip's edge is 0.8 yalm, no line needed",
+    "I-7": "rim and pillar-4 right; ledge-1's open end is cut off square, as in G-7",
+    "H-8": "the rim's inner bay is closed, bare paper outside it",
+    "I-8": "ledge-2 on the 4 yalm drop with its shadow on the low side, the ramp beside it is open; its open end is cut off square",
+    "J-7": "south-east wing's rim closed; ledge-1 meets it and stands on the 4 yalm drop",
+    "J-8": "upper ground closed by the rim on the floor's edge, corners join",
+    "F-9": "only the corridor's west wall, straight and joined",
+    "G-9": "doorway _116 is open, 28 px wide between its piers; the report's wall through it is the piers' line; the handrails' north ends are cut off square",
+    "F-10": "pit fills right up to its line; the outer bays are closed off by pillar and pit",
+    "G-10": "walkway runs open between the handrails to a full round platform, no line across; pit round it is filled brown",
+    "I-9": "doorway open between its piers, same drawing as the west one; the handrails' north ends are cut off square",
+    "J-9": "only the corridor's east wall, straight and joined",
+    "I-10": "walkway open to the full round platform where people arrive, no line across, no exit arrow, right for a place of arrival; pit filled to its line",
+    "J-10": "pit filled to its line; the outer bay is closed off by pillar and pit",
+    "F-11": "south-west outer bay closed off by the pillars and the pit, its lines at full strength though nobody gets there",
+    "G-11": "pit filled right up to its line, platform a full disc; the south bays are closed off, their lines at full strength though nobody gets there",
+    "I-11": "pit and platform the same as in the west (T-07); the south-west bay is closed off, its lines at full strength though nobody gets there",
+    "J-11": "south-east bay closed off by the pillars and the pit, its lines at full strength though nobody gets there"
+   },
+   "summary": "The arena, its two ramps, the doorways, walkways and round platforms are where the data has them, every way is open and the rim is closed, as the map has no exit. Two blemishes are left: the bays nobody can reach have lines as strong as the rest, and the open ends of the ledges and handrails are cut off square."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-11/a2",
+   "box": [
+    773,
+    1288,
+    955,
+    1406
+   ],
+   "ids": [
+    "wall-t96f8b",
+    "wall-tbc3e5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The outer bays nobody can reach have full-strength lines",
+   "text": "The four outer bays of each chamber (west: box 773,1288 to 955,1406; east: box 1093,1288 to 1275,1406) lie behind the pit and the pillars. The handoffs west-bays and east-bays say nobody gets onto them, and the 3D view agrees: they are the sloping foot of the chamber's wall. They look like small rooms with a missing door, as their lines are as strong as those of the walked floor. F-03 asks for half opacity there and has no exception for small parts. Right would be: the parts of wall-t96f8b and wall-tbc3e5 that bound only these four bays become pieces of their own with data-unreached=\"1\". The two northern bays beside each walkway join the corridor and keep full lines, and so do the pit outlines wall-1 and wall-4. The floor stays as it is. Also in: F-10, G-10, F-11, I-10, J-10, I-11, J-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "G-7/b4",
+   "box": [
+    838,
+    954,
+    884,
+    1006
+   ],
+   "ids": [
+    "ledge-t4da48",
+    "ledge-tb89ab",
+    "ledge-1",
+    "ledge-2",
+    "wall-2",
+    "wall-3",
+    "wall-5",
+    "wall-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Open ends of ledges and handrails are cut off square",
+   "text": "The free ends of the four ledges, at (882,956), (840,1004), (1166,956) and (1208,1004), and the north ends of the four handrails, at y 1208 and x 847, 881, 1167 and 1201, keep their full 3 px and end square. W-10 has an end in the open taper: a ledge to a point where a way only runs beside it, a short built wall to half its width. The ramp runs beside the ledges, whose drop fades out there. If compose takes these ends for the sides of an opening, which stay wide, that is for the editors to settle. Also in: G-8, I-7, I-8, G-9, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
