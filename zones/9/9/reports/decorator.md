@@ -1,22 +1,28 @@
 # Report, map 9/9, decorator, r0
 
-A regeneration ticket asks to bring the map to the style guide of today. There are no remarks and no findings for the decorator.
+A regeneration ticket, opened by hand, with one remark for the decorator: portal-waves. There are no findings.
 
-## Changed
+## Remark portal-waves: done
 
-- `decor.svg`: its built-in style block was an old copy of the classes; it is now that of `style/tokens.css`. No shape changed.
-- `handoff.json`: both entries brought up to date.
+- Nine waves stand across the corridors at their portals, on `decorations`, 26 by 20 px, not scaled:
+  - North rooms: red (992, 928); purple (1136, 864) and white (1136, 928), both turned.
+  - West rooms: purple (864, 912); white (928, 912); blue (928, 1056), turned.
+  - East rooms: green (1120, 992), turned; white (1120, 1136); purple (1184, 1136).
+- The ring of the round hall is gone, and so is Beaucedine Glacier with its arrow. The map now has no labels.
+- No name or mark says where a portal leads.
 
-## Checked against the style guide and kept
+## Also changed
 
-- Exits (E-02, E-04, E-05): the label is the zone's name alone. The arrow starts where the corridor has faded out, and its head is clear of lines and text.
-- Labels (N-03, N-05, N-06): Beaucedine Glacier stands where the game map prints it, between two grid lines, in the type `exit`. It is the only name on the game map besides the title.
-- Landmark (L-01): the ring of the round hall, closed across its four arms as the game map has it, in the thinner brown line because the way is open.
-- Holes and pits (W-11, W-12), water: the map has none.
-- Stairs (F-08): none. The step in the round hall and in the square and long rooms is about 0.3 yalm, has no treads in the texture, and the game map does not draw it.
-- Walls and floors are the cartographer's; I saw nothing to send back.
+- `decor.svg`: the empty groups `round-hall` and `southwest-wing` are out, as in the drawing. The style block is that of today's `style/tokens.css`.
+- `handoff.json`: the two old entries were about the ring and the glacier's label, and are replaced.
+
+## Looked at
+
+- The preview beside the game map: each wave reaches from wall to wall, and the corridors fade out behind them.
+- The checks of labels, leaders and decor report nothing.
+- Water, stairs, drops: none on this map, by the brief.
 
 ## Unsure of
 
-- Whether the ring's arcs across the four arms could be taken for walls. The style guide has no rule for a line the game map draws across open floor.
-- The exit label has no `link`, as no file here gives the zone id of Beaucedine Glacier.
+- The white waves are the faintest on the pale floor at full-map size; only their brown edges set them off. The stencil is used as it is.
+- The colours are those of the remark. No picture here shows the portals, so I could not check them.
