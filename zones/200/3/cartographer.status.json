@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "5357de54ef7527ba68bc1ad741450556352b262f",
+    "edges.geojson": "75da4093a05acf9039aa1fbfab72ce7f877a7636",
+    "features.geojson": "8b587e864958e0e2338850aed7595aa078ad8f18",
+    "frame.json": "d4c39e1ca173f441a6edf3ead4f7d4751732bd99",
+    "trim.json": "0130e6e1da1646ac8fd65859570406d570270eb8",
+    "walkable.geojson": "1d026db4fcfac67a3ae42945def5833419c4485b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -108,14 +126,14 @@
     ]
    },
    "id": "left-out",
-   "text": "Left out on purpose: the thin rock pillar at (946, 991), about 3 by 2 px, the rock fold inside the big chamber at (1052, 896), a slope of the wall and no drop people meet, and the furnace, its pillars and the hole in the ceiling at (1206, 1056).",
+   "text": "Left out on purpose: the rock fold inside the big chamber at (1052, 896), a slope of the wall and no drop people meet, and the furnace, its pillars and the hole in the ceiling at (1206, 1056).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -153,6 +171,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "cave-column",
+   "text": "The small closed outline at (947, 990) is a rock column from floor to ceiling, about 14 by 7 px, that people walk round on both sides (F001). Bare paper inside on purpose, no hole and no pit. The game map leaves it out. This replaces what the surveyor's cave-pillar says of its size.",
+   "applies_to": {
+    "box": [
+     938,
+     985,
+     956,
+     996
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -185,6 +222,22 @@
    },
    "outputs": {
     "drawing.svg": "a057e2fe5dccdb26026c9e7036b73739afab2f20"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "5357de54ef7527ba68bc1ad741450556352b262f",
+    "edges.geojson": "75da4093a05acf9039aa1fbfab72ce7f877a7636",
+    "features.geojson": "8b587e864958e0e2338850aed7595aa078ad8f18",
+    "frame.json": "d4c39e1ca173f441a6edf3ead4f7d4751732bd99",
+    "trim.json": "0130e6e1da1646ac8fd65859570406d570270eb8",
+    "walkable.geojson": "1d026db4fcfac67a3ae42945def5833419c4485b"
+   },
+   "outputs": {
+    "drawing.svg": "b1adebd77b67b861cee3c861e10d3bd62b352a1a"
    }
   }
  ]
