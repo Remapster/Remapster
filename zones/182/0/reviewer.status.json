@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "60ff5c0b840b1b29e74bd56b9c89262c9d43aae5",
+      "drawing.svg": "f30b7d4c497dd638eb01502321f58c3e81ef543d",
+      "labels.json": "62d8ee2904d98997d4faa61db63e38fee9f7ffb2",
+      "map.svg": "a1c54b2c8b51921491a82324ad54dabeed730046"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-10/c1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The drawbridge reads as a barrier across the only way south"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "D-4/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "Broken ends are full dark across the unreached ledges"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
