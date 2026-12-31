@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "49960f105c8bde875167656ac23098578de64e54",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "3c3032475b7f2fe812302a0f4eee8ca19a093be6",
+    "trim.json": "d0ebae86ec8972fb0b885ee2b47d1a9506515016",
+    "walkable.geojson": "9749da2d77748779aea432d1d1a5b7255099e523"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-closed",
+   "meant": true,
+   "text": "The rim (wall-1) is one closed line on purpose: the map has no exit (T-06). It follows the unseen wall at the edge of the walked floor, not the edge of the rock, which lies up to about 180 px farther out and is not drawn.",
+   "applies_to": {
+    "box": [
+     560,
+     540,
+     1510,
+     1490
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-lip",
+   "text": "Outside the rim in the north and east stands a low rock lip in two pieces, up to about 2.4 yalm over the floor, which the unseen wall keeps people off. It is drawn by F-05: a full outline (ledge-1, ledge-2, closed by the rim) with bare paper inside. If T-06 is meant to allow the rim alone, delete these two lines; nothing else depends on them.",
+   "applies_to": {
+    "box": [
+     950,
+     470,
+     1580,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "outer-strip",
+   "text": "The brief lists a strip of 274 square yalm round the arena as floor nobody walks. It is left out: it is the start of the rock's outer slope, 106.5 to 108 yalm, beyond the unseen wall.",
+   "applies_to": {
+    "box": [
+     552,
+     584,
+     1464,
+     1496
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "cracks",
+   "text": "Hairline cracks run through the floor, about 1 px wide in the height map where measured and about 1 yalm deep. The walked floor runs across them, so they have no line, and they are no pits. The drops check lists them.",
+   "applies_to": {
+    "box": [
+     576,
+     600,
+     1450,
+     1475
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "scenery-left-out",
+   "text": "The floating rocks, the rock masses at the map's edges and the blue crystal in the northeast are out of reach and not drawn (T-06). None of the traced lines is used: they lie on that scenery and on the rock's outer flank.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "49960f105c8bde875167656ac23098578de64e54",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "3c3032475b7f2fe812302a0f4eee8ca19a093be6",
+    "trim.json": "d0ebae86ec8972fb0b885ee2b47d1a9506515016",
+    "walkable.geojson": "9749da2d77748779aea432d1d1a5b7255099e523"
+   },
+   "outputs": {
+    "drawing.svg": "73039bf10a7d31360955298ed7d3ec380c21858b"
+   }
+  }
+ ]
+}
