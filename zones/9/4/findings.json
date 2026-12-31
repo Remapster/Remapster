@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "9/4",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -59,6 +59,28 @@
     "H-9": "Four square rooms, both ways to the hall open; plain lift room with Elevator to its left, clear of the wall"
    },
    "summary": "The map has the looks the ticket asks for: straight built walls, one plain laid floor, the round shaft filled as a pit with light bridge and platform, and five plain lifts named Elevator. Rooms, doorways and the hall follow the heights, and every way is open. No faults found."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T06:46Z",
+   "reviewed": {
+    "decor.svg": "f59e69f24d24b4dd1a6047c36eb2f7a9b1b8290a",
+    "drawing.svg": "0c930597715b9caa8bdf82215eaf9c9de25ee12a",
+    "labels.json": "6e76020f1b47eed520862280b235664fb5cc12bf",
+    "map.svg": "0680e01fe625d295e5ea622d84fab7431322bf58"
+   },
+   "coverage": {
+    "H-7": "Four rooms, doors _i9p and _i9q open, both doorways of the north lift room open; walls join. The two west rooms are reached through _i9p.",
+    "G-8": "Doorway (890,1056) is closed, walled up in the 3D view too; (864,1030) is open and the neck stays floor. False shadow in the lift room raised for compose.",
+    "H-8": "Pit, four ledges, bridge and platform read well; seven passages open. The leader flagged by the leaders tool crosses wall-te09d0 twice and runs along neither part.",
+    "I-8": "Doorway (1184,1030) is closed, walled up in the 3D view too; (1158,1056) is open, walls join. False shadow as in G-8.",
+    "H-9": "Doorway (992,1158) is closed, walled up in the 3D view too; (1018,1184) is open, both ways to the hall open. False shadow as in G-8."
+   },
+   "remarks": {
+    "cartographer:elevator-rooms-one-door": "followed: (890,1056), (1184,1030) and (992,1158) are closed by a straight wall, the necks stay as floor, (864,1030), (1158,1056), (1018,1184) and both doorways of the north lift room are open"
+   },
+   "summary": "The three walled-up doorways of the west, east and south lift rooms are closed as the remark asks, and all six doors stay open. Rooms, round hall, pit and labels follow the data and the style guide. Only a faint false shadow in those three lift rooms is left, for compose."
   }
  ],
  "findings": [
@@ -113,6 +135,38 @@
    "title": "The lift in the round hall has no name",
    "text": "The four side lifts are named, but lift @092 at (1024, 1024), the way down into the round hall, is a bare circle of radius 7. Beside four named lifts a player takes it for something else. Name it Lift in the same style; there is room outside the hall, with a leader, as 9/16 and 9/2 do it.",
    "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "G-8/b4",
+   "box": [
+    838,
+    1030,
+    890,
+    1082
+   ],
+   "ids": [
+    "wall-ta59f2",
+    "wall-t4307d",
+    "wall-t2fb46"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "False drop shadow inside three lift rooms",
+   "text": "A soft darker patch lies on the flat floor of the west lift room, along its east wall at (890,1056), as if the floor lay below a drop (H-06). The lift's floor is at -16 yalms, level with the neck behind that wall; the height map of L0 shows the shaft bottom at -19 to -20 instead, which probably causes it. Right is one even tone, as in the north lift room. Also in: I-8 (along the north wall, 1158,1030 to 1210,1030) and H-9 (along the north wall, 966,1158 to 1018,1158).",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
