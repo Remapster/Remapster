@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -195,7 +195,74 @@
     "decorator:covered-way-arrow-c7",
     "decorator:covered-way-arrow-j8"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "183773593ad49510ac0997e1c9119cd91a8385d6",
+      "drawing.svg": "ce3716fd094f3a292063697c23efdddd48968e3f",
+      "labels.json": "4ce5216904d42f0f037b55283ac6298f13c30da7",
+      "map.svg": "c31774a092ad368d89bd97d4257b0503dbf23f7a"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "G-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The five ramp walls beside the turrets end square in the open"
+      },
+      {
+       "id": "F013",
+       "role": "decorator",
+       "cell": "K-6/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The teleport to Aht Urhgan Whitegate has no name"
+      },
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "G-7/d4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The map numbers of the signs z1p6 and z1p0 lie on a wall and on the coast"
+      },
+      {
+       "id": "F015",
+       "role": "compose",
+       "cell": "H-7/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "Three entrance signs lie on walls"
+      },
+      {
+       "id": "F016",
+       "role": "data",
+       "cell": "I-10/c4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The jump from the south tip to the south islet is not shown"
+      }
+     ],
+     "remarks": {
+      "cartographer:covered-way-step-c7": "b5ad69cecc0d",
+      "cartographer:covered-way-step-j8": "db13becbb79d",
+      "cartographer:south-islet-full": "7f7306cf2e95",
+      "decorator:covered-way-arrow-c7": "5c452eadbff0",
+      "decorator:covered-way-arrow-j8": "f02697dd9f2d",
+      "decorator:lebros-cavern-name": "b7bcc2eef8fa"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -234,6 +301,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #253; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
