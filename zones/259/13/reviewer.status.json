@@ -133,6 +133,76 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #847",
+   "new_remarks": [
+    "cartographer:south-footbridge-ends-dashed"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "b65e2b1f2e2b36e6123d13dd7d47c808dab6bbe6",
+      "drawing.svg": "5173b3d906ef266b59c5b8945be231f2905741f0",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "1984791b0326ae9eb1910f1716da9d2c4c40f4c1"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:south-footbridge-ends-dashed": "f0112bc24fef"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:south-footbridge-ends-dashed"
+    ],
+    "remarks": {
+     "cartographer:south-footbridge-ends-dashed": "f0112bc24fef"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+      "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+      "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "c4a6f2f33e19a70ba758f72fd26a4092d6210a9b",
+      "edges.geojson": "df74ef15895c55f5a8bec80df7a0d6c7ed4e5030",
+      "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+      "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+      "trim.json": "6a9a556acab5d24f7f9cdd23203c092d1c6a3614",
+      "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+     },
+     "decorator": {
+      "drawing.svg": "5173b3d906ef266b59c5b8945be231f2905741f0",
+      "edges.geojson": "df74ef15895c55f5a8bec80df7a0d6c7ed4e5030",
+      "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+      "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+      "trim.json": "6a9a556acab5d24f7f9cdd23203c092d1c6a3614",
+      "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -165,6 +235,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #847; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

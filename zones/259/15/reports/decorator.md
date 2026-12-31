@@ -1,16 +1,13 @@
-# Decorator, map 259/15 (Rala Waterways [U]), r1
+# Decorator, map 259/15 (Rala Waterways [U]), r0 of the regeneration
 
-## Findings
-- **F002, fixed.** The low ground beside the walkways is water now, in the colour the finding names, on the water layer. In r0 I had given it a rock tone, because this map's data has no water surface there. The shapes are the same, with new ids: `water.west`, `water.garden`, `water.platform`. They run under the wall lines, so their corners are on whole px again.
-
-## The changed floorplan
-The west walkway is now open to map 1. The water stops at the wall on both sides of the way, so nothing else had to change.
+## Feedback
+- **east-stairs-out, done.** The five stair lines `stair.east-1` to `stair.east-5` are out. The corridor ends at the wall line at x 1196, with nothing behind it: no stairs, name or arrow. The group `east-tunnel` is empty now and stays, as the drawing has a group of that name. The handoff `east-stairs` is replaced by `east-end-bare`.
 
 ## Unchanged
-The four planting beds in farm green, the five treads of the east stairs, and no labels: the game map prints no name and the data lists no exit or place.
+The water beside the walkways (F002), the four planting beds, and no labels: the game map prints no name and the data lists no exit or place.
 
 ## Unsure of
-Nothing that needs a decision. This map's own data still shows no water surface; the water rests on the finding and the game map.
+Nothing that needs a decision. The game map and the texture both show the way going on east of x 1196; the remark goes before them.
 
 ## Checked
-`decor-check` reports nothing. I looked at the preview of the whole drawn area, and close up at the west passage and the south openings.
+`decor-check` reports nothing. I looked at the preview of the whole drawn area, and close up at the east end of the corridor.
