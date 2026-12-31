@@ -54,48 +54,64 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "ee4df58dc108df9b307bf825aa488b623c07d9fe",
+    "edges.geojson": "0e7743f92cf9b2a8d4d1db87ae3b7092b84db289",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "65247e290de3c83035ccfe42d0b02cdfc35b577d",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "986bc5d340f55b2b0b028814b25fe91d0ede9f34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "stair-top-open",
    "applies_to": {
     "box": [
      696,
-     848,
-     722,
+     813,
+     762,
      892
     ]
    },
-   "id": "stair-top-line",
-   "meant": true,
-   "text": "The line across the top end of this spiral, at u 704, is the edge of the stairs 12 yalms above the hall floor. The passage to map 2 leads on over it at that height, so it shuts nothing for people on the stairs. The way in from the hall is the open foot on the east side, at v 832.",
+   "text": "The upper end of this spiral, at u 704, is open on purpose, by the remark spirals-open and the dungeon page of the style guide: the stairs go on to map 2 there. No line crosses it, and the inner rim ends free at (704, 851). This replaces the line that F001 asked for. The end still lies 12 yalms above the hall floor, so nobody walks in there from the hall; the way in is the open foot at v 832, east side. For the decorator: with the line gone, the dashes along the inner rim (E-03: about 60 degrees on from (704, 851), by the south-east towards (723, 832)) are what shows that the steps go on and which end is the top.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "id": "stair-top-open-south",
    "applies_to": {
     "box": [
      696,
      1156,
-     722,
-     1200
+     762,
+     1235
     ]
    },
-   "id": "stair-top-line-south",
-   "meant": true,
-   "text": "The line across the top end of this spiral, at u 704, is the edge of the stairs 12 yalms above the hall floor. The passage to map 2 leads on over it at that height, so it shuts nothing for people on the stairs. The way in from the hall is the open foot on the east side, at v 1216. The way out of the west corridor passes below the line.",
+   "text": "The upper end of this spiral, at u 704, is open on purpose, by the remark spirals-open and the dungeon page of the style guide: the stairs go on to map 2 there. No line crosses it, and the inner rim ends free at (704, 1197). This replaces the line that F001 asked for. The end still lies 12 yalms above the hall floor, so nobody walks in there from the hall; the way in is the open foot at v 1216, east side. For the decorator: with the line gone, the dashes along the inner rim (E-03: about 60 degrees on from (704, 1197), by the north-east towards (723, 1216)) are what shows that the steps go on and which end is the top. The way out of the west corridor passes below this end on the hall floor.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "stairs-seen",
@@ -194,8 +210,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-door-545",
-   "meant": true,
    "applies_to": {
     "box": [
      1000,
@@ -204,6 +218,8 @@
      750
     ]
    },
+   "id": "closed-door-545",
+   "meant": true,
    "text": "The way south from the north corridor ends at a plain wall at the door _545, v 686, by the remark behind-door-545: players never get behind that door. The data has floor and a passage to map 15 behind it; both are left out on purpose, so reach and doors name them. No opening, no door symbol, nothing past the wall. The other passage to map 15, at (768, 1088), stays open.",
    "for": [
     "surveyor",
@@ -260,6 +276,22 @@
    },
    "outputs": {
     "drawing.svg": "1838e6e75fd6c38140602201eb95d311897dd5e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "ee4df58dc108df9b307bf825aa488b623c07d9fe",
+    "edges.geojson": "0e7743f92cf9b2a8d4d1db87ae3b7092b84db289",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "65247e290de3c83035ccfe42d0b02cdfc35b577d",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "986bc5d340f55b2b0b028814b25fe91d0ede9f34"
+   },
+   "outputs": {
+    "drawing.svg": "fe7d3e289efb92f4795f1b36c3ec9633f3cc3637"
    }
   }
  ]
