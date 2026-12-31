@@ -1,20 +1,19 @@
 # Decorator, map 143/2, round r0
 
-No remarks and no findings were open.
+Run for a regeneration ticket. No findings were open.
 
-## Drawn
-- **Water** (`water.mill-channel`): the channel through the mill chamber, in the colour of rivers.
-- **Landmark** (`refining-mill`): the refining machine in the middle of the gallery, with the paper colour inside, as the game map does not fill it with gold.
+## Remarks
+- **mill-drop-arrow** (Bev): done. One small red one-way arrow (`mill-drop-arrow`) crosses the gallery's inner edge just west of the mill, size 0.3, turned by -35 degrees. Its middle is at (1109, 859), about 2 px up from the spot the remark names: there the head touched the mill's outline. The tail still starts on the gallery and the tip lies on the lower floor, north of the mill. The ledge line stays, and there is no other red arrow at the gallery. The handoff `gallery-drop` is taken out.
 
-## Left out
-- **Labels**: the game map prints only the title, and there are no exits to other zones.
-- **Stairs**: the two tunnels that climb to the gallery show no treads in the texture, so they are ramps.
-- **Small things**: carts, crates, planks and the smaller rock heaps (near 989, 927 and 1286, 986). The game map does not draw them.
+## Kept from the last run
+- **Water** (`water.mill-channel`) and the **refining machine** (`refining-mill`), unchanged.
+- **Labels**: none. The game map prints only the title, and there are no exits to other zones.
+- **Stairs**: none. The two tunnels that climb to the gallery show no treads in the texture, so they are ramps.
+- **Small things** (carts, crates, planks, smaller rock heaps): left out, as on the game map.
+
+The cartographer's changes (the closed tunnel in J-7, the pale north half of the gallery) needed no change to the decor.
 
 ## Unsure of
-- Whether people can jump from the gallery to the lower floor. If they can, a one-way arrow belongs there, but the stencil is large for the chamber.
+- The space between the ledge and the mill is narrow: the arrow has only about 1 px free to the mill's outline, less than the 2 px of E-09. It is at the smallest size allowed.
 - The strip of the passage to map 3 covers the middle of the water the game map shows. It is the cartographer's; see the handoff.
 - The water ends with a straight edge at y 970, where the game map lets the channel fade out.
-
-## Round r1
-The cartographer closed the tunnel at the boulder heap in J-6 (F001). It touches no decor, so `decor.svg`, `labels.json` and the handoff stay as they were. The heap has no drawing of its own: the game map shows only the two closed ends there. I looked at the new preview of the whole mine and of the mill chamber beside the game map.

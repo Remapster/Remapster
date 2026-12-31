@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "143/3",
- "next_id": 11,
+ "next_id": 13,
  "rounds": [
   {
    "loop": 1,
@@ -206,6 +206,82 @@
     "decorator:no-river-arrow": "followed"
    },
    "summary": "The red one-way arrow of the south way from Waughroon Shrine is on the map, and the red arrow on the river is gone, as the editor asked. Every way is open and the map is easy to follow. Only the blunt ends of the canal's lines are left, a low one for compose."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2026-12-31T09:12Z",
+   "reviewed": {
+    "decor.svg": "d81b6fb86cbf147fde63a4f0bee16d6d45d054cc",
+    "drawing.svg": "358ef526a2bef12f1bb51262123ec8716d37c4f5",
+    "labels.json": "1f80e4f638c52f6fc54edc22852d6a94f51a20ba",
+    "map.svg": "77c348a3b11472096b9e872dfbadefd98208d601"
+   },
+   "coverage": {
+    "H-6": "only the west side way of the gallery, fading out; right",
+    "G-7": "pale tunnel behind the rockfall closed at both far ends by the pale wall-34 and wall-35; the reached tunnels keep full lines, clean",
+    "H-7": "gates wall-28, wall-29 and wall-30 cross their ways from wall to wall, floor on both sides; halls and corridors join, clean",
+    "I-6": "fences wall-39 and wall-40 run from the gallery's edge to the hole at full strength, the arc wall-23 north of them is pale, the hole stays closed and filled; the mill over its south edge is meant",
+    "J-6": "cave and its tunnel, one unbroken outline, clean",
+    "I-7": "gate wall-31 closes its corridor from wall to wall; halls and corridors join, clean",
+    "J-7": "the north arm ends rounded at about y 949, bare paper between it and the south arm; the tunnel round the east side is open",
+    "F-7": "only the west tip of the pale tunnel, closed by the pale wall-35 at x 832",
+    "E-8": "the canal starts open at x 640 and its water fades; the four lines still end blunt (F005)",
+    "F-8": "canal with a bank on each side, clean",
+    "G-8": "the west tunnels run into one another and into the hall corridor; the corridor mouth at x 928 looks open to the south bank but is closed by a rock face (raised with I-8)",
+    "H-8": "gate wall-30 meets the hall walls on both sides; bridge, platform and its two gates clear, no red arrow on the river. The dot of the Zeruhn Mines leader lies on the platform's wall, but no-river-arrow keeps that leader as it is",
+    "G-9": "two halls and their corridors, the gate at (928, 1152) stands open as closed-gates says, clean",
+    "H-9": "gate wall-33 closes the corridor from wall to wall, the halls stay joined by the west side; clean",
+    "I-8": "gate wall-32 at x 1216 closes the way to J-8; Elevator name and leader as accepted in F003; the tunnel mouth at x 1184 looks open to the south bank but is closed by a rock face (raised)",
+    "J-8": "tunnels join the south arm and the bridge, clean",
+    "I-9": "red arrow one-way.waughroon-south points north across the step ledge-27, clear of both walls; the two south-east ways are open, clean",
+    "J-9": "cave and tunnels, one clear outline, clean",
+    "K-8": "canal with a bank on each side, clean",
+    "L-8": "the tunnel stub is closed by wall-36 at y 1024; the canal ends open and fades, the two south lines still end blunt (F005)",
+    "G-10": "cave and tunnel are right, but the ledge of the shelf in the west has a gap where the data has a sharp step (raised, low)",
+    "H-10": "stairs, cave and the way east to Waughroon Shrine read clearly; the grid line y 1216 touches only the top of the Zeruhn Mines text box, not the letters",
+    "I-10": "the south cave fades out past the exit, people only arrive there; the east way fades and its arrow starts past the end, clean",
+    "I-11": "empty on purpose: the game map has only its black ink blot there, no way or landmark",
+    "J-11": "empty on purpose: the same ink blot of the game map"
+   },
+   "remarks": {
+    "cartographer:closed-gates": "followed",
+    "cartographer:cut-ends-closed": "followed",
+    "cartographer:east-rockfall-closed": "followed",
+    "cartographer:gallery-north-unreached": "followed"
+   },
+   "summary": "All four changes this run is for are on the map: the six shut gates, the three closed tunnel ends, the closed east rockfall and the pale north half of the gallery. Every hall can still be reached. One medium finding: two tunnel mouths on the canal's south bank look open, though a rock face and an unseen wall close them. One low: the shelf in the south-west cave has a gap in its ledge."
+  },
+  {
+   "loop": 5,
+   "round": 1,
+   "at": "2026-12-31T09:15Z",
+   "reviewed": {
+    "decor.svg": "d81b6fb86cbf147fde63a4f0bee16d6d45d054cc",
+    "drawing.svg": "c69548c35b8b820f909ef01567039b785903641d",
+    "labels.json": "1f80e4f638c52f6fc54edc22852d6a94f51a20ba",
+    "map.svg": "e57362eea9d798abf4db7d93ec504dd87598053d"
+   },
+   "coverage": {
+    "F-7": "unchanged: the west tip of the pale tunnel, closed by wall-35",
+    "E-8": "unchanged: the canal fades out, its four lines still end blunt (F005)",
+    "F-8": "unchanged: canal with a bank on each side, clean",
+    "G-7": "unchanged: pale tunnel closed at both far ends, reached tunnels in full lines, clean",
+    "H-7": "unchanged: gates wall-28, wall-29 and wall-30 cross their ways, clean",
+    "G-8": "ledge-41 closes the mouth at x 928 from side to side and joins the bank's rear wall; the bank runs on in front of it (F011)",
+    "H-8": "unchanged: bridge, platform and its gates clear, the bridge mouths stay open, no red arrow on the river",
+    "I-7": "unchanged: gate wall-31 closes its corridor, clean",
+    "J-7": "unchanged: both arms end rounded at the rockfall with bare paper between, clean",
+    "I-8": "ledge-42 closes the mouth at x 1184 from side to side and joins the bank's rear wall, clear of the Elevator name; the bridge mouth stays open (F011)",
+    "J-8": "unchanged: tunnels and bridge join, clean",
+    "G-9": "unchanged: halls and corridors join, the gate at (928, 1152) stays open, clean",
+    "H-9": "unchanged: gate wall-33 closes its corridor, clean",
+    "G-10": "ledge-tba459 runs in one line from wall to wall and the shelf behind it is bare paper (F012)",
+    "H-10": "unchanged: stairs, cave and the way east read clearly",
+    "I-9": "unchanged: red arrow and step clear; the tunnel at x 1184 keeps its way in by the link to J-9",
+    "J-9": "unchanged: caves and tunnels, clean"
+   },
+   "summary": "Both findings of the last review are put right: the two tunnel mouths on the canal's south bank are closed, and the shelf in the south-west cave has a full ledge with bare paper behind it. The four changes this run is for are still there. Only the blunt ends of the canal's lines are left, a low one for compose."
   }
  ],
  "findings": [
@@ -475,6 +551,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "Unchanged: the four lines at x 640 and the two south ones at x 1536 still end blunt. It is for compose, so for the editors."
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the four lines at x 640 and the two south ones at x 1536 still end blunt. It is for compose, so for the editors."
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the four lines at x 640 still end blunt, and nothing changed at x 1536. It is for compose, so for the editors."
     }
    ]
   },
@@ -718,6 +808,109 @@
      "by": "reviewer",
      "status": "withdrawn",
      "text": "The remark no-river-arrow overrules it: nobody can drop there on foot and only the boat goes there. one-way.zeruhn-boat is out, and no red arrow belongs at the river."
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "role": "cartographer",
+   "cell": "I-8/d4",
+   "box": [
+    1170,
+    1076,
+    1196,
+    1083
+   ],
+   "ids": [
+    "floor-6",
+    "wall-t4242b",
+    "wall-t50337",
+    "wall-tb2fc5",
+    "wall-13"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 5,
+   "raised": 0,
+   "title": "Two tunnel mouths on the south bank look open, but a rock face and an unseen wall close them",
+   "text": "Also in: G-8, box (914, 1076) to (940, 1083). The tunnel at x 1184 and the corridor at x 928 open onto the canal's south bank with no line, so the map promises a way between tunnel and bank. There is none: stops.geojson has an unseen wall across each mouth that stops people both ways, from (1170, 1079) by (1184, 1076) to (1195, 1080), and from (914, 1079) by (928, 1076) to (939, 1080). It stands on a rock face: the tunnel floor ends at about 31.5 yalm and the bank before it lies at about 29.6, 1.9 yalm lower. mg view from (1184, 1055), yaw 180, height 34, shows the face from side to side, with no steps or slope. The brief lists both faces under its barriers, and svgq.py drops misses them because the height map has a gap there. Right: one natural ledge line across each mouth along that wall, ending on the bank's rear wall on both sides (W-05; the exception for a shelf along the foot of a wall does not fit, as this one lies across a way). No red arrow, as nobody gets through either way. The floor stays on both sides. The tunnels keep their other ways in, by the links at y 1120 in G-9 and at about y 1116 between I-9 and J-9. The game map draws both mouths open. The three mouths at the bridges stay open: people walk on over the deck there.",
+   "history": [
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "One natural ledge line crosses each mouth along the unseen wall: ledge-41 at x 928 and ledge-42 at x 1184, each ending on the bank's rear wall on both sides. The heights and mg view show the face from side to side at both. The floor stays on both sides, no arrow is asked for, and the mouths at the bridges stay open.",
+     "changed": [
+      "ledge-41",
+      "ledge-42"
+     ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-41 and ledge-42 cross the two mouths from side to side and end on the bank's rear wall. The floor stays on both sides, the tunnels keep their other ways in, and the bridge mouths stay open."
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "role": "cartographer",
+   "cell": "G-10/a1",
+   "box": [
+    842,
+    1229,
+    870,
+    1265
+   ],
+   "ids": [
+    "wall-19",
+    "ledge-tba459",
+    "floor-12"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 5,
+   "raised": 0,
+   "title": "The ledge of the mushroom shelf has a gap where nobody can walk up",
+   "text": "The gap between wall-19 and ledge-tba459, from (856, 1239) to (854, 1249), reads as a way up to the shelf. The height map has no slope there but a sharp step: at x 854 to 856 the ground rises from about 31.2 to 32.4 yalm, 1.1 to 1.3 yalm on each line I measured from y 1238 to y 1250. A second sharp step, up to 33.4 yalm, follows at about x 848. The brief lists this shelf, 212 square yalms, as out of reach. W-05 allows a gap only at a smooth slope with no sharp edge, so the handoff mushroom-shelf (about 1 yalm, taken as walkable) does not hold. Right: one ledge line from wall to wall, joining the two pieces along the lower step, by about (854, 1242). The shelf is then raised ground nobody can get onto, so F-05 asks for bare paper on it, with no floor from floor-12. The game map draws nothing here.",
+   "history": [
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "ledge-tba459 now runs in one line from wall to wall along the lower step, by (854, 1242); wall-19 is joined into it and gone as an id. The heights show a sharp step of 1.1 yalm or more there. floor-12 ends at the ledge, so the shelf is bare paper. The handoff mushroom-shelf is rewritten.",
+     "changed": [
+      "ledge-tba459",
+      "wall-19",
+      "floor-12"
+     ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-tba459 runs from wall to wall along the lower step without a gap, and the shelf behind it is bare paper."
     }
    ]
   }
