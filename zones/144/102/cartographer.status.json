@@ -1,0 +1,81 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c8cb33753e27609b4b7af4012976b13287b0570b",
+    "features.geojson": "624aff68726c0268ac663d53ddcc807b5f2c6f8c",
+    "frame.json": "70a59ede2479a586f7e71364eb518fecee86b32b",
+    "trim.json": "323f77d6b9ffd3053f8c6e3fe616196c7197e913",
+    "walkable.geojson": "b23fb773e73739abdc131fac400ddc1362f4ae85"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-by-hand",
+   "text": "The rim is drawn by hand along the foot of the rock in the height map, as only five short pieces were traced. It is one closed natural wall, open only at the way north. Small nooks of the floor data and the slivers of floor it has on the rock are left out (W-07).",
+   "applies_to": {
+    "box": [
+     744,
+     560,
+     1344,
+     1472
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-north",
+   "text": "The way past the exit to Palborough Mines is a short piece of 80 px, as there is no game map to say how far it goes. It is a rock tunnel, so its sides are solid (E-02). The traced line wall-t31189 and the fallen rock further north lie beyond that piece and are left out on purpose.",
+   "applies_to": {
+    "box": [
+     888,
+     0,
+     1160,
+     562
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c8cb33753e27609b4b7af4012976b13287b0570b",
+    "features.geojson": "624aff68726c0268ac663d53ddcc807b5f2c6f8c",
+    "frame.json": "70a59ede2479a586f7e71364eb518fecee86b32b",
+    "trim.json": "323f77d6b9ffd3053f8c6e3fe616196c7197e913",
+    "walkable.geojson": "b23fb773e73739abdc131fac400ddc1362f4ae85"
+   },
+   "outputs": {
+    "drawing.svg": "e7d7d46950d8c719e86decf3fe85e1dbad577696"
+   }
+  }
+ ]
+}

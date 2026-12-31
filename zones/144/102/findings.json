@@ -1,0 +1,87 @@
+{
+ "format": "remapster-findings/2",
+ "map": "144/102",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:02Z",
+   "reviewed": {
+    "decor.svg": "64f27077478974ed2608d68f54b59c9c30d714c1",
+    "drawing.svg": "e7d7d46950d8c719e86decf3fe85e1dbad577696",
+    "labels.json": "676ca910368b3dd812d32f84420801187c891d27",
+    "map.svg": "e0a0da1e46f8c951840297708ba673db0ff07075"
+   },
+   "coverage": {
+    "G-4": "west side of the way past the exit follows the rock foot in the height map, solid and fading, as W/E-02 asks in a cave",
+    "H-4": "way open across its width and fades out; the arrow starts just north of it, in line",
+    "G-5": "wall-t5de63 lies on the foot of the rock, no gap at the join with the way",
+    "H-5": "bare floor at the exit line, open from side to side; whether the exit is one-way is asked in a finding",
+    "I-4": "east side of the way past the exit is solid and fades, on the rock foot of the height map",
+    "I-5": "wall-t656a9 goes on from it without a gap, along the foot of the rock",
+    "G-6": "wall-t5de63 widens into the arena along the rock foot, clean",
+    "F-7": "wall-t5de63 and wall-tc1b7c meet without a gap; the shoulder's bend is in the height map too",
+    "G-7": "north-west shoulder follows the rock foot; floor plain and even",
+    "H-6": "floor only, darker edge natural ground (F-01), way clear",
+    "H-7": "bare floor, nothing in texture or heights to draw",
+    "I-6": "wall-t656a9 clean, on the rock foot",
+    "I-7": "north-east corner of the arena follows the rock foot, no gap",
+    "J-7": "wall-t656a9 meets wall-tf8c81 at the corner without a gap; line on the rock foot",
+    "F-8": "west rim wall-tc1b7c on the rock foot",
+    "F-9": "wall-tc1b7c joins wall-1 without a gap; the inward bend is in the walkable floor too",
+    "G-8": "bare floor",
+    "G-9": "bare floor, even tone",
+    "H-8": "bare floor; the hollow of about 1 yalm is a gentle slope, needs no line",
+    "I-8": "bare floor",
+    "H-9": "bare floor, even tone",
+    "I-9": "bare floor, texture shows nothing standing on it",
+    "J-8": "east rim wall-tf8c81 on the rock foot, bulge at the south is in the height map too",
+    "J-9": "wall-tf8c81 joins wall-1 at the corner without a gap; line within a few px of the walkable edge",
+    "F-10": "wall-1 on the rock foot, south-west bulge as in the height map",
+    "F-11": "wall-1 clean, closed",
+    "G-10": "bare floor",
+    "G-11": "south-west rim closed, on the rock foot; small nooks of the floor data left out (W-07)",
+    "H-10": "bare floor, even tone",
+    "I-10": "bare floor",
+    "H-11": "south rim closed; no second way out in the heights or the texture",
+    "I-11": "south-east rim closed, on the rock foot",
+    "J-10": "east rim wall-1 on the rock foot",
+    "J-11": "rim closed, clean"
+   },
+   "summary": "The map reads well: one bare cave arena, closed all round by a natural rim that lies on the foot of the rock, with one open way north to Palborough Mines. No fault in the drawing. One question for the editors: whether the exit works in one direction only."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-5/b2",
+   "box": [
+    931,
+    562,
+    1122,
+    652
+   ],
+   "ids": [
+    "exit.zone_line:z402"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Is the exit to Palborough Mines one-way?",
+   "text": "The brief marks z402 as an exit people only leave by, and E-09 gives the mouth of such an exit a red arrow. The map has only the brown exit arrow. The decorator's handoff exit-two-way reads z402 and z403 as a pair, with zone_from_2 at (1024, 946) as the arrival point, so that people come in here too. That is plausible, but nothing in this folder confirms it. If people arrive this way, the map is right as it is; if they can only leave, a red arrow belongs at the mouth, pointing north.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

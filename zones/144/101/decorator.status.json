@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "db91196fdff16b753bdd6346bdaa407177cfa649",
+    "edges.geojson": "5fcd644d3c1db2496304dfdbbf2fa138fbb14ee6",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1adec4ead0477ed46c1c909fc718d6ab4aa1e0e",
+    "trim.json": "236766343372dd4a1eb72bdd77ab3c3398b7486c",
+    "walkable.geojson": "45bba4a9686480aa0b10de1a1b0959cb7cd1d022"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pillars-on-parapet",
+   "text": "The eight small star shapes at the walkway are the pillars that stand on its parapets in the game. Their fills lie on the parapet wall on purpose, so decor-check lists them.",
+   "applies_to": {
+    "box": [
+     980,
+     955,
+     1160,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-rocks-left-out",
+   "text": "The four low rocks round the flat stone in the west chamber are not drawn: the data has walkable floor over them, and W-08 gives a low mound people can walk over no outline.",
+   "applies_to": {
+    "box": [
+     468,
+     935,
+     592,
+     1062
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: there is no game map, no exit, and the data names no place here.",
+   "applies_to": {
+    "box": [
+     396,
+     560,
+     1752,
+     1456
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "emblem-lines-only",
+   "text": "The emblem in the platform's floor is flat, people walk over it. In the game it is dark red; here it has thin lines and no fill, as M-04 keeps the map to one colour.",
+   "applies_to": {
+    "box": [
+     1175,
+     875,
+     1470,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "db91196fdff16b753bdd6346bdaa407177cfa649",
+    "edges.geojson": "5fcd644d3c1db2496304dfdbbf2fa138fbb14ee6",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1adec4ead0477ed46c1c909fc718d6ab4aa1e0e",
+    "trim.json": "236766343372dd4a1eb72bdd77ab3c3398b7486c",
+    "walkable.geojson": "45bba4a9686480aa0b10de1a1b0959cb7cd1d022"
+   },
+   "outputs": {
+    "decor.svg": "48ebee6b78c928f51712c6d0e9f318f563e841d5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
