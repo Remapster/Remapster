@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -324,7 +324,74 @@
    "new_remarks": [
     "cartographer:h8-clearing-sides"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "3259434645bb8aa34ae76cac59e318532dda7013",
+      "drawing.svg": "3cb2f59fad22b0b35a049075d411116e4ad68e38",
+      "labels.json": "00d65c55ac2458a100c97e3045c0411d6fc998a0",
+      "map.svg": "6ffd18360de1e654a38bec97ecd54037f2a38aea"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "J-11/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The bridge's sides taper at the temple entrance"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "G-10/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "Small and narrow woods hold only one tree or one column of trees"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "J-9/d4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "tree-9 stands under the lower sign of the eastern temple"
+      },
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "J-9/d3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The number of the lower temple sign stands beside the upper sign"
+      },
+      {
+       "id": "F011",
+       "role": "compose",
+       "cell": "E-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "A tree of the wood stands under the lower Yuhtunga Jungle sign"
+      }
+     ],
+     "remarks": {
+      "cartographer:h8-clearing-sides": "ead7d3916e73",
+      "cartographer:temple-broken-stairs": "4d7f79fe0d79",
+      "cartographer:tunnels-dashed": "644862536ff3",
+      "decorator:jungle-trees": "9f81b35af955",
+      "decorator:second-yuhtunga-arrow": "956e7896ab3c",
+      "decorator:temple-one-way": "5d872ef5dff3"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -383,6 +450,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #915; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
