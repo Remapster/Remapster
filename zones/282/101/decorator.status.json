@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "b98ed6d24e3d461a4b385e11f898d63583b5bcb9",
+    "edges.geojson": "0220e8e9233040a5d805132b99b513460a37d3d9",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1291340fc20fda5beb453d0da0ef31364f39c4a",
+    "trim.json": "a70e49c115822d57096c681213649e68a39550aa",
+    "walkable.geojson": "b14678fb2f5138be7cd87715b1997f4ed4bb7184"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-wood-here",
+   "text": "decorator:wood-round-the-arena: the data shows no wood. Seen from the island in eight directions, with the geometry of the whole zone, the rim is bare rock and snow all round. By the remark's own condition nothing is drawn.",
+   "applies_to": {
+    "box": [
+     448,
+     448,
+     1600,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lake-not-filled",
+   "text": "The lake is left as floor, without water colour: the data marks no water surface, and the walkable floor is the lake ground itself. The pictures look like a dark lake with shallows round the island. Whether it shows as water in the game is a question for the editors.",
+   "applies_to": {
+    "box": [
+     476,
+     536,
+     1586,
+     1540
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the map has no game map, no exits and no named place in the data.",
+   "applies_to": {
+    "box": [
+     448,
+     448,
+     1600,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-rocks",
+   "text": "The three rock stencils stand for the low rocks of 1.2 to 1.4 yalm at (1005,885), (871,1000) and (1072,1108) that the cartographer left without a line. The southern one stands about 4 px east of its middle, to keep clear of ledge-2.",
+   "applies_to": {
+    "box": [
+     855,
+     870,
+     1090,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+    "drawing.svg": "b98ed6d24e3d461a4b385e11f898d63583b5bcb9",
+    "edges.geojson": "0220e8e9233040a5d805132b99b513460a37d3d9",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1291340fc20fda5beb453d0da0ef31364f39c4a",
+    "trim.json": "a70e49c115822d57096c681213649e68a39550aa",
+    "walkable.geojson": "b14678fb2f5138be7cd87715b1997f4ed4bb7184"
+   },
+   "outputs": {
+    "decor.svg": "4fc6ec69916d3018fe3e2772f0ebb6f6b3703501",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
