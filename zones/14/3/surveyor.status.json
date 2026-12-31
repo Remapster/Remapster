@@ -1,0 +1,191 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (hall 0.986; all floor 0.986); marked not floor, in none of these shares: 248.3 m.u.² of reached floor: hall.ops[4] 140.8 (ground inside the solid stage and under its closed stairs: walls on both sides, void to the north, no way in); hall.ops[5] 53.8 (the ring on top of the west machine, 8 yalms over the floor: an ornament nobody gets onto); hall.ops[6] 53.8 (the ring on top of the east machine, 8 yalms over the floor: an ornament nobody gets onto); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "65a1f52d2c15181df174fa4992dde5e1f2e5f334",
+    "frame.json": "5eebd80eb13f0e41c61d0b63672a519bcf00ba9f",
+    "walkable.geojson": "3eb2ac44f391a4d58509a0cee826e4059133ae42"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "There is no real upper floor here. Level 1 is the upper stairs and the front of the stage (P4) over ground sealed inside them, so draw no hidden walls or dashes under the stage or the stairs. The stage (86.4 yalm) joins the corridor through the door at v 252; the stairs go down south to the hall (about 81.5).",
+   "applies_to": {
+    "box": [
+     245,
+     252,
+     267,
+     298
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "machine-rings",
+   "text": "P12 and P13, which the brief calls pieces that cross the floor, are no bridges. They are rings on top of two standing machines, about 8 yalms over the floor, and the trim takes them off. Draw no bar and no hidden walls there. Below each one is a round dark plate at floor height (82.0), open to the south, with a raised rock back to the north.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "doors-removed",
+   "text": "The trim removes two closed doors that cross the way: one in the corridor at v 152 (not in the brief's door list) and _0e2 between corridor and stage at v 252. Both are openings; draw no line across. The frames beside them stay in the picture.",
+   "applies_to": {
+    "box": [
+     248,
+     150,
+     264,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-north-end",
+   "text": "The traced line across the north end of the corridor (v 130) is only the end of the data. The exit to Promyvion - Mea is here: leave the end open.",
+   "applies_to": {
+    "box": [
+     248,
+     128,
+     264,
+     134
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-sides",
+   "text": "The corridor is cut at 89.4 yalm, because its walls lean in over the floor's edge. The traced side lines are straight and stand about 1 map unit inside the edge of the bays; the narrow ribs between the bays show in the picture. The black band at v 176 to 180 is plain floor at the same height, only coloured dark; it is no gap and no step.",
+   "applies_to": {
+    "box": [
+     248,
+     129,
+     264,
+     245
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-platform",
+   "text": "The round platform at (256, 353) is about 2 yalms over the hall floor, with a few steps up from the north. The brief sets the Tahrongi Canyon exit on it, by hand and not exact. The hall wall behind it is closed, so make no opening in it. The traced line across the foot of the steps (v 340) is no wall.",
+   "applies_to": {
+    "box": [
+     243,
+     338,
+     269,
+     365
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "Four round pillars stand in the hall at (237, 314), (275, 314), (241.5, 335) and (270.5, 335). The cut leaves only their stumps, which look like rings with floor inside: they are solid.",
+   "applies_to": {
+    "box": [
+     233,
+     310,
+     279,
+     339
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-recesses",
+   "text": "Two dark recesses lie west and east of the stage, behind its pillars, at 83.3 yalm: about 2 yalms over the hall floor, behind a ledge at v 261 to 264. The data counts them as reached. I found no steps up in the 3D pictures, so whether people get there is not settled. The floor shown is right either way.",
+   "applies_to": {
+    "box": [
+     235,
+     252,
+     277,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "covered-strips",
+   "text": "1.4 % of the floor stays hidden: strips the floor data runs under the stage's pillars and sides, the stair parapets and the backs of the machines. They lie inside solid things; the picture has the true edge.",
+   "applies_to": {
+    "box": [
+     233,
+     252,
+     279,
+     297
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "65a1f52d2c15181df174fa4992dde5e1f2e5f334",
+    "frame.json": "5eebd80eb13f0e41c61d0b63672a519bcf00ba9f",
+    "walkable.geojson": "3eb2ac44f391a4d58509a0cee826e4059133ae42"
+   },
+   "outputs": {
+    "trim.json": "c0ad7b86b931e95d8fecc3ba684b12809d355c3d"
+   }
+  }
+ ]
+}

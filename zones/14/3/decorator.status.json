@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6d5dfbdee568bc9787397d85700c81bd65c97dec",
+    "edges.geojson": "b05acd243a0e8ab29bacb21da26cf60014a7659c",
+    "features.geojson": "65a1f52d2c15181df174fa4992dde5e1f2e5f334",
+    "frame.json": "5eebd80eb13f0e41c61d0b63672a519bcf00ba9f",
+    "trim.json": "c0ad7b86b931e95d8fecc3ba684b12809d355c3d",
+    "walkable.geojson": "3eb2ac44f391a4d58509a0cee826e4059133ae42"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6d5dfbdee568bc9787397d85700c81bd65c97dec",
+    "edges.geojson": "b05acd243a0e8ab29bacb21da26cf60014a7659c",
+    "features.geojson": "65a1f52d2c15181df174fa4992dde5e1f2e5f334",
+    "frame.json": "5eebd80eb13f0e41c61d0b63672a519bcf00ba9f",
+    "trim.json": "c0ad7b86b931e95d8fecc3ba684b12809d355c3d",
+    "walkable.geojson": "3eb2ac44f391a4d58509a0cee826e4059133ae42"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tahrongi-teleport",
+   "text": "Tahrongi Canyon is named at the round south platform, small and pale with a leader and no arrow (N-02), as people leave there by teleport and the hall wall is closed. The data has an event area of 2.5 by 2.5 yalm (e0e6) exactly in the middle of the platform, and the brief's table of exits has it there too. The hand-set teleporter marker at the top of the stairs (1027, 1087) looks misplaced.",
+   "applies_to": {
+    "box": [
+     992,
+     1350,
+     1056,
+     1446
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "promyvion-exit",
+   "text": "Promyvion - Mea has an exit name and arrow at the north end of the corridor, though the data has no zone line for it (E-04). Its place is that of the brief's table of exits; the hand-set zone marker stands farther south, at (1027, 831), in the plain corridor. The label has no id from exits.json, because that file is empty.",
+   "applies_to": {
+    "box": [
+     992,
+     464,
+     1056,
+     620
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stair-lines",
+   "text": "The wide flight has 11 treads about 9.5 px apart. Its lines stand 5 px apart, as F-08 asks, so there are more lines than treads.",
+   "applies_to": {
+    "box": [
+     1003,
+     1080,
+     1045,
+     1188
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6d5dfbdee568bc9787397d85700c81bd65c97dec",
+    "edges.geojson": "b05acd243a0e8ab29bacb21da26cf60014a7659c",
+    "features.geojson": "65a1f52d2c15181df174fa4992dde5e1f2e5f334",
+    "frame.json": "5eebd80eb13f0e41c61d0b63672a519bcf00ba9f",
+    "trim.json": "c0ad7b86b931e95d8fecc3ba684b12809d355c3d",
+    "walkable.geojson": "3eb2ac44f391a4d58509a0cee826e4059133ae42"
+   },
+   "outputs": {
+    "decor.svg": "305268d77df9dc2c1e40f8a5077eca7b137f404b",
+    "labels.json": "6ca4a3dd2ee7a38cfd911f97f4d96424c63eccd9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6d5dfbdee568bc9787397d85700c81bd65c97dec",
+    "edges.geojson": "b05acd243a0e8ab29bacb21da26cf60014a7659c",
+    "features.geojson": "65a1f52d2c15181df174fa4992dde5e1f2e5f334",
+    "frame.json": "5eebd80eb13f0e41c61d0b63672a519bcf00ba9f",
+    "trim.json": "c0ad7b86b931e95d8fecc3ba684b12809d355c3d",
+    "walkable.geojson": "3eb2ac44f391a4d58509a0cee826e4059133ae42"
+   },
+   "outputs": {
+    "decor.svg": "305268d77df9dc2c1e40f8a5077eca7b137f404b",
+    "labels.json": "7b8c2b37b64ee1fc2c8a5d646fe336847709f513"
+   }
+  }
+ ]
+}

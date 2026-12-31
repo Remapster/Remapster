@@ -1,0 +1,197 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3516f2e36d0fc892fd38af95a1a6e93e7647933a",
+    "features.geojson": "7c8d4e18f06bf6e3375f930d218be86290fcc4d1",
+    "frame.json": "c98a02abf7ffac08614e08338a8d9d73b1397717",
+    "trim.json": "aa3ba69306b9780fda70742a84f029e33b9f5d0f",
+    "walkable.geojson": "c403207ca1f01a90226ad30f6522b37586c8409e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exits-by-hand",
+   "text": "The data has no zone line here, so the check finds no exit and calls the whole floor an island. Both exits are set by hand: Promyvion - Dem at the open east end of the corridor, and Konschtat Highlands on the round platform in the west, where the hall wall stays closed because no way leads out there.",
+   "applies_to": {
+    "box": [
+     526,
+     850,
+     1530,
+     1198
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "marker-places",
+   "text": "Two markers set by hand look out of place. The zone marker at 1334,1087 lies outside the corridor, whose floor ends at y 1046. The teleporter marker at 965,1087 stands in a corner of the hall, while the data has an event box on the round platform at 635,1024. No floor was drawn for the first one. Where do they belong?",
+   "applies_to": {
+    "box": [
+     960,
+     1080,
+     1340,
+     1094
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-gate",
+   "text": "A honeycomb gate stands across the corridor at x 1433 to 1443. The data has no door there, but the way to Promyvion - Dem lies behind it, so the corridor is drawn open and no line crosses it. Does this gate open in the game? If it never does, does the map end at it? If it opens and shuts, it could become a marker.",
+   "applies_to": {
+    "box": [
+     1430,
+     1000,
+     1446,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Two flights, both left as plain floor. The big stairs climb east from x 865 to about 962, between the two side walls (y 1006 to 1042). Short steps climb west from x 688 to about 664, up to the round platform (y 1013 to 1035).",
+   "applies_to": {
+    "box": [
+     660,
+     1002,
+     964,
+     1046
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "machines",
+   "text": "Two machines. The closed outlines at 923,960 and 923,1088 are only their tall back pieces. The low discs west of them, middle 894,960 and 894,1088, about 14 px in radius, are plain floor and need a landmark to make sense. The doors _0e5 and _0e6 of the data are half a yalm in size and sit on the front of the back pieces: no doorways, so no opening.",
+   "applies_to": {
+    "box": [
+     872,
+     932,
+     940,
+     1116
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-recesses",
+   "text": "The dark recesses north and south of the landing are left out. A sill 2.3 yalm high keeps people out from the hall, and on the landing side stands a rim about 1 yalm high. The hall wall runs along the sill. Not tried in the game.",
+   "applies_to": {
+    "box": [
+     990,
+     940,
+     1040,
+     1108
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-ledge",
+   "text": "The ledge round the west platform is open at the steps; its two ends at x 696 are the ends of the low rails and are free on purpose. The same holds for the side walls of the big stairs at x 859. No red arrow is needed at either, as stairs lead back up in the same hall.",
+   "applies_to": {
+    "box": [
+     603,
+     990,
+     862,
+     1058
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ground",
+   "text": "The whole map is drawn as natural ground with natural walls, though the traced lines came as built: floor and walls are rough pale stone with no tiles or bricks. The hall is very regular, so built lines could be argued for.",
+   "applies_to": {
+    "box": [
+     526,
+     850,
+     1530,
+     1198
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3516f2e36d0fc892fd38af95a1a6e93e7647933a",
+    "features.geojson": "7c8d4e18f06bf6e3375f930d218be86290fcc4d1",
+    "frame.json": "c98a02abf7ffac08614e08338a8d9d73b1397717",
+    "trim.json": "aa3ba69306b9780fda70742a84f029e33b9f5d0f",
+    "walkable.geojson": "c403207ca1f01a90226ad30f6522b37586c8409e"
+   },
+   "outputs": {
+    "drawing.svg": "94e88f5afcb2ae1d319147662af2eb768ae83cbd"
+   }
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "format": "remapster-findings/2",
+ "map": "14/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T18:55Z",
+   "reviewed": {
+    "decor.svg": "371be5b158df009f0c600ebe9402cec2f54c94c9",
+    "drawing.svg": "c86f8b6ace969fe9bf99fa391403e0e055784238",
+    "labels.json": "0f8210809600d9cea9a93c15eda4a6c5b05b52d4",
+    "map.svg": "e8915ad4f78e0dbf9aa79bdc922d0aec846e4dd7"
+   },
+   "coverage": {
+    "D-7": "hall wall closed and joined, only the corner of the hall is in this cell",
+    "E-7": "hall wall with its pilaster bumps, clean",
+    "D-8": "a leader from a second La Theine Plateau name crosses the closed hall wall",
+    "E-8": "the platform is named twice; the leader runs over ledge-t85a2f and both rings; platform, steps and rocks are otherwise right",
+    "F-7": "hall wall and the pillar wall-t05f34, clean",
+    "G-7": "hall wall clean; the north teleporter opens to the west as in the heights; its door _0e3 is part of the back, no doorway",
+    "F-8": "open hall floor; the name of the west platform lies here, clear of lines",
+    "G-8": "main stairs between their side walls, treads as in the texture with those compose adds; teleporter back closed, right",
+    "H-7": "hall wall and the niche outline wall-7 join; bare paper inside, as the bank is too high to climb",
+    "H-8": "landing, niche bank and door _0e0 open and joined; no line crosses the way from stairs to corridor",
+    "I-8": "corridor between two straight walls; its small ribs are left out, right by W-07",
+    "J-8": "corridor walls even and closed; the black strip in the texture is colour only, the heights are flat",
+    "K-8": "corridor, with the gate at x 1437 drawn as an opening between its jambs, as wide as the heights show",
+    "L-8": "corridor open at the exit, its sides fade past x 1502; arrow and name of Promyvion - Holla start at its end and are clear",
+    "D-9": "hall wall closed, clean",
+    "E-9": "hall wall with its pilaster bumps, clean",
+    "F-9": "south wall of the hall and pillar wall-t6afe6, clean",
+    "G-9": "hall wall clean; the south teleporter is as the north one, its door _0e4 is part of the back",
+    "H-9": "hall wall and niche outline wall-8 join, clean"
+   },
+   "summary": "The hall, its two flights of stairs, the landing and the corridor are drawn right, and every way can be walked and read. One clear fault: the west platform has the name La Theine Plateau twice, once with a leader that crosses the closed hall wall. The hand-set markers of the data also stand beside their things."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T18:58Z",
+   "reviewed": {
+    "decor.svg": "371be5b158df009f0c600ebe9402cec2f54c94c9",
+    "drawing.svg": "c86f8b6ace969fe9bf99fa391403e0e055784238",
+    "labels.json": "d844cdffc12dd1dff70068617f8955adae26c124",
+    "map.svg": "770e2429723b23930242b0716333fa8dea6e3cb6"
+   },
+   "coverage": {
+    "D-7": "unchanged, hall wall closed",
+    "E-7": "unchanged, hall wall clean",
+    "D-8": "the second name and its leader are gone; the closed hall wall is clear",
+    "E-8": "platform, rings and steps clear, no leader any more",
+    "F-7": "unchanged, hall wall and pillar clean",
+    "F-8": "the one name La Theine Plateau stands beside the platform steps, clear of every line",
+    "D-9": "unchanged, hall wall closed",
+    "E-9": "unchanged, hall wall clean",
+    "F-9": "unchanged, south wall and pillar clean",
+    "H-8": "unchanged, landing and door _0e0 open and joined",
+    "I-8": "unchanged, corridor walls closed",
+    "H-9": "unchanged, hall wall and niche join; the drawing is right, only the marker of F002 is off",
+    "J-8": "unchanged, corridor walls even and closed",
+    "K-9": "bare paper, nothing drawn; the zone marker of F002 lies here, off the corridor"
+   },
+   "summary": "The map is right and can be read: hall, stairs, landing and corridor are open where people walk, and each exit has one name. The double name at the west platform is gone. Only the two hand-set markers of the data are still beside their things."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "E-8/b3",
+   "box": [
+    336,
+    995,
+    806,
+    1056
+   ],
+   "ids": [
+    "teleport.la-theine",
+    "teleport.teleporter:102"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "La Theine Plateau is named twice at the west platform",
+   "text": "The finished map has two names for the one platform at 636,1024. teleport.la-theine in labels.json stands east of it, on two lines from x 700. compose adds its own, teleport.teleporter:102 from exits.json, outside the hall in C-8 and D-8, with a leader from x 524 to 646 at y 1026. That leader crosses the closed hall wall wall-tac1aa, the ledge ledge-t85a2f and both platform rings, more than N-11 allows, and looks like a way out to the west, where there is none. svgq.py labels and leaders do not list the names in exits.json, so they report no fault. Right is one name, small and pale, without a leader: the one beside the steps reads well. In the svgq checks a label in labels.json goes before the one of the same id in exits.json, so try giving the east label the id teleport.teleporter:102 in place of teleport.la-theine, with its place, wrap and type as they are and no leader. Then look at the preview: only one name and no leader may be left. If compose still draws both, say so in the handoff for the editor. Also in: C-8, D-8, F-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The east label now has the id teleport.teleporter:102, with its place, wrap and type unchanged and no leader. compose no longer adds its own: the preview shows one La Theine Plateau, beside the steps, and no leader.",
+     "changed": [
+      "teleport.teleporter:102"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The finished map has one La Theine Plateau, beside the steps of the west platform, clear of all lines. The name outside the hall and its leader through the wall are gone."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "K-9/a1",
+   "box": [
+    960,
+    1082,
+    1340,
+    1092
+   ],
+   "ids": [
+    "marker.hand.zone.0",
+    "marker.hand.teleporter.1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Both hand-set markers stand beside their things",
+   "text": "marker.hand.zone.0 (zone 16, Promyvion - Holla) is at 1334,1087, on bare paper about 40 px south of the corridor. The table of exits has that exit at 1502,1024, and the event area e0e0 of the data begins at x 1437. marker.hand.teleporter.1 (zone 102, La Theine Plateau) is at 965,1087, about 70 px east of the south teleporter and 330 px from the west platform. The table of exits has La Theine Plateau at 646,1026, and the event area e0e4 lies on that platform, at 635,1024. An editor should set both markers anew, or say that the south teleporter leads to La Theine Plateau too: then it needs the name as well. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The data has not changed: the markers are still at 1334,1087 and 965,1087. This is for the editors."
+    }
+   ]
+  }
+ ]
+}

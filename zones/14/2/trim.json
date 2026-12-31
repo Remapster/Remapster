@@ -1,0 +1,35 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "hall",
+   "why": "the hall with its stairs, the raised landing at the door and the corridor east to Promyvion - Dem",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "ceiling of the hall and the corridor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      226.5,
+      251.5,
+      242.3,
+      260.5
+     ],
+     "h": [
+      41.3,
+      41.7
+     ],
+     "why": "the closed hollow inside the staircase: its flat bottom at 41.5 lies under the steps, between their two side walls, and has no way in"
+    }
+   ]
+  }
+ ]
+}

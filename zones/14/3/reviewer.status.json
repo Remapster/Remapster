@@ -1,0 +1,109 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "305268d77df9dc2c1e40f8a5077eca7b137f404b",
+      "drawing.svg": "6d5dfbdee568bc9787397d85700c81bd65c97dec",
+      "labels.json": "6ca4a3dd2ee7a38cfd911f97f4d96424c63eccd9",
+      "map.svg": "2e6a46cb5d03dcf2725fc477e4688e1597e1f10c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-11/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Tahrongi Canyon is named twice for one teleport"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "305268d77df9dc2c1e40f8a5077eca7b137f404b",
+      "drawing.svg": "6d5dfbdee568bc9787397d85700c81bd65c97dec",
+      "labels.json": "7b8c2b37b64ee1fc2c8a5d646fe336847709f513",
+      "map.svg": "b9ac22e294efd75fff20a821ac25d2b7a5733bdc"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "65a1f52d2c15181df174fa4992dde5e1f2e5f334",
+      "frame.json": "5eebd80eb13f0e41c61d0b63672a519bcf00ba9f",
+      "walkable.geojson": "3eb2ac44f391a4d58509a0cee826e4059133ae42"
+     },
+     "cartographer": {
+      "edges.geojson": "b05acd243a0e8ab29bacb21da26cf60014a7659c",
+      "features.geojson": "65a1f52d2c15181df174fa4992dde5e1f2e5f334",
+      "frame.json": "5eebd80eb13f0e41c61d0b63672a519bcf00ba9f",
+      "trim.json": "c0ad7b86b931e95d8fecc3ba684b12809d355c3d",
+      "walkable.geojson": "3eb2ac44f391a4d58509a0cee826e4059133ae42"
+     },
+     "decorator": {
+      "drawing.svg": "6d5dfbdee568bc9787397d85700c81bd65c97dec",
+      "edges.geojson": "b05acd243a0e8ab29bacb21da26cf60014a7659c",
+      "features.geojson": "65a1f52d2c15181df174fa4992dde5e1f2e5f334",
+      "frame.json": "5eebd80eb13f0e41c61d0b63672a519bcf00ba9f",
+      "trim.json": "c0ad7b86b931e95d8fecc3ba684b12809d355c3d",
+      "walkable.geojson": "3eb2ac44f391a4d58509a0cee826e4059133ae42"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

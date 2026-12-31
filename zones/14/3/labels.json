@@ -1,0 +1,65 @@
+{
+  "labels": [
+    {
+      "id": "teleport.teleporter:117",
+      "type": "door",
+      "link": 117,
+      "anchor": {
+        "map": [
+          1024,
+          1412
+        ]
+      },
+      "label": {
+        "text": "Tahrongi Canyon",
+        "offset": [
+          28,
+          -114
+        ],
+        "align": "center"
+      },
+      "note": "brief: exits table, Tahrongi Canyon (117); a teleport on the south platform, so small and pale (N-02). No room beside the platform, so it stands north of the stairs with a leader",
+      "leader": {
+        "points": [
+          [
+            28,
+            -40
+          ],
+          [
+            28,
+            -93
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "id": "exit.promyvion-mea",
+      "type": "exit",
+      "link": 20,
+      "style": "label.exit",
+      "anchor": {
+        "map": [
+          1024,
+          472
+        ]
+      },
+      "label": {
+        "text": "Promyvion - Mea",
+        "offset": [
+          0,
+          -88
+        ],
+        "align": "center"
+      },
+      "arrow": {
+        "angle": -90,
+        "length": 44,
+        "gap": 8
+      },
+      "note": "brief: exits table, Promyvion - Mea (20); the corridor leads out at its north end"
+    }
+  ],
+  "units": "px"
+}

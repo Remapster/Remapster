@@ -1,0 +1,214 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "527f762751b29500c84ff13400ec9a02161265e3",
+    "features.geojson": "a76b25def69ced96aea4ad87da0f54e355d9e3cb",
+    "frame.json": "0e5f9faa81ebf883c7f2d24b594d92290bca42fd",
+    "trim.json": "34f8e610dd1b7e34e417bf9ce4113dfff99ad84b",
+    "walkable.geojson": "edf57349079b1f2f4389c6ab66860cb815f2ea9e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The two exits have no id in the data, so the checks find no exit to start from and call the whole floor an island. It is one floor: hall, stairs, landing, corridor.",
+   "applies_to": {
+    "box": [
+     520,
+     840,
+     1548,
+     1200
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-exit-platform",
+   "text": "The exit to La Theine Plateau is the round raised platform, about 1.6 yalms over the hall. The hall's wall is closed there on purpose. The platform has a ledge round it, open to the east at its steps (x 664 to 688, y 1013 to 1035): please draw the steps. The light round floor pattern in its middle is about 18 px in radius, at 636,1024.",
+   "applies_to": {
+    "box": [
+     592,
+     968,
+     700,
+     1080
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "main-stairs",
+   "text": "One flight of stairs climbs east from the hall (about 1 yalm) to the landing (6.4 yalms): x 866 to 962, y 1006 to 1042, about ten steps. Plain floor is drawn there. The hollow under it is no way.",
+   "applies_to": {
+    "box": [
+     860,
+     1000,
+     966,
+     1048
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "teleporters",
+   "text": "Two teleporters: round dark platforms, radius 14 px, at 894,960 and 894,1088, entered from the west. The curved lines beside them are the arms and the raised rim, about 1.6 yalms high; the closed shape behind each is rock with bare paper inside. The data's doors _0e3 and _0e4 (half a yalm wide) are parts of the teleporters' backs and no doorways, so they have no opening. From the pictures it is not known where the teleporters lead.",
+   "applies_to": {
+    "box": [
+     872,
+     930,
+     940,
+     1118
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-niches",
+   "text": "The two closed shapes beside the landing are niches behind a rock bank. The bank rises about 1.4 yalms at once, more than people can climb, so they are drawn as raised ground nobody gets onto: an outline with bare paper inside. The walkable data counts them as reached; I judged by the height map and did not try it in the game.",
+   "applies_to": {
+    "box": [
+     986,
+     940,
+     1040,
+     1108
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The four round shapes in the hall are solid rock pillars up to the ceiling, no pits. The two small shapes beside the west platform are rocks 3 to 5 yalms high.",
+   "applies_to": {
+    "box": [
+     600,
+     930,
+     808,
+     1118
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-gate",
+   "text": "A two-leaf gate stands across the corridor at x 1437. The data's list of doors leaves it out. The way to Promyvion - Holla lies behind it, so it is drawn open between its jambs (y 1011 to 1037). Whether it opens in the game, and when, the pictures do not say.",
+   "applies_to": {
+    "box": [
+     1430,
+     1000,
+     1446,
+     1048
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "landing-door",
+   "text": "The door _0e0 between landing and corridor is drawn open over the 36 px of the data's door. The clear space between its stone jambs is nearer 23 px.",
+   "applies_to": {
+    "box": [
+     1034,
+     1000,
+     1050,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-exit",
+   "text": "The place of the exit to Promyvion - Holla (x 1502) was set by hand. The map's floor ends there and the way fades out past it. The real corridor runs on to x 1528 and has an end wall there, which is left out on purpose.",
+   "applies_to": {
+    "box": [
+     1496,
+     1000,
+     1548,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "527f762751b29500c84ff13400ec9a02161265e3",
+    "features.geojson": "a76b25def69ced96aea4ad87da0f54e355d9e3cb",
+    "frame.json": "0e5f9faa81ebf883c7f2d24b594d92290bca42fd",
+    "trim.json": "34f8e610dd1b7e34e417bf9ce4113dfff99ad84b",
+    "walkable.geojson": "edf57349079b1f2f4389c6ab66860cb815f2ea9e"
+   },
+   "outputs": {
+    "drawing.svg": "c86f8b6ace969fe9bf99fa391403e0e055784238"
+   }
+  }
+ ]
+}
