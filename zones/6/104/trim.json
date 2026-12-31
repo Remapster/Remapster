@@ -1,0 +1,50 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "pinnacle",
+   "why": "the ice tunnel, the arena at its north end and the dark crevasse behind it: one floor, nothing above it that people walk on",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the roof and upper walls of the tunnel and of the arena, with the icicles that hang there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      221.7,
+      370.3,
+      227.9,
+      378.7
+     ],
+     "h": [
+      204.49,
+      206.69
+     ],
+     "why": "flat top of a rock lump high on the tunnel wall, over 5 yalm above the floor, with icicles hanging from it; no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      282.3,
+      355.4,
+      289.8,
+      361.0
+     ],
+     "h": [
+      200.29,
+      202.29
+     ],
+     "why": "flat top of a rock lump high on the tunnel wall, 8 yalm above the floor, with icicles hanging from it; no way up"
+    }
+   ]
+  }
+ ]
+}
