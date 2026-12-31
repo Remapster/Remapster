@@ -86,6 +86,44 @@
     "O-15": "beach-cliff-east is thin and brown, raised with the other cliff; the loose end of the shore that lint names is at the map's edge, no fault"
    },
    "summary": "The garden, its beach, the hollow in the north-east and the coast round the bay follow the rock and the shore well, and every way is open or closed as it should be. What needs work are the cliffs and the rock of the far beach in the south-east, which do not look like the other rock of the map, and the feeding trough, which reads as a gate in the north cliff."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T22:06Z",
+   "reviewed": {
+    "decor.svg": "184a40092cfd8875a2dc3443d81d028a3a1bd3e3",
+    "drawing.svg": "69b4473b8490d3494869a8e1b22b661b09b2613f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "97ad26bbee5400575b1079f04c5ec1e4ef412d48"
+   },
+   "coverage": {
+    "J-5": "unchanged: wall-1 on the rock foot; clean",
+    "I-6": "sacks and crates are gone, the cliff behind the wall is bare; clean",
+    "J-6": "unchanged: way under the arch open, hut in place; clean",
+    "F-6": "unchanged; clean",
+    "G-6": "palm-1, palm-2 and their shrub stand clear of wall-1 now; clean",
+    "F-7": "bush-2-1 stands clear of the wall; clean",
+    "G-7": "open floor, unchanged; clean",
+    "H-6": "the trough stands free, floor shows between its posts and wall-1; clean",
+    "H-7": "open floor, unchanged; clean",
+    "I-7": "open floor, unchanged; clean",
+    "J-7": "unchanged: wall-2 along the front of the rock shelf; clean",
+    "E-8": "unchanged: cliff, sand strip and pale shore; clean",
+    "F-8": "unchanged: palm, tufts and shore in place; clean",
+    "G-8": "open beach and pale shore, unchanged; clean",
+    "J-15": "coast unchanged; clean",
+    "K-15": "coast, shore and cliff meet in one point at (1395, 1901), the sand strip lies before the cliff as in the texture, water up to the shore; clean",
+    "L-14": "shore at the height of the garden's, water up to it; clean",
+    "M-14": "shore moved out to about -0.25 yalm, right; palm-4 clear of all lines; clean",
+    "L-15": "wall-9 runs along the foot of the rock as in the texture, natural line; clean",
+    "M-15": "wall-t37061 is a natural outline with bare paper inside; its foot is moved a little north so that it closes in the frame, fine",
+    "N-14": "shore at the height of the garden's, no plant on it any more; clean",
+    "O-14": "shore runs free past the palms, water up to it; clean",
+    "N-15": "the rock is one closed natural outline like wall-6, nothing lies across it; clean",
+    "O-15": "wall-10 follows the foot of the rock, palms and shrub stand free between shore and cliff; the loose ends lint names are outside the frame; clean"
+   },
+   "summary": "All six findings of the last review are put right and nothing new turned up. The far beach now has cliffs and a rock that look like the rest of the map, and the feeding trough stands free of the north cliff. The garden, the hollow and the bay are as they were, clear and true to the data."
   }
  ],
  "findings": [
@@ -104,7 +142,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The far beach's cliffs and rock have no wall lines",
@@ -128,6 +166,13 @@
       "wall-10",
       "wall-t37061"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The rock, wall-t37061, and the cliffs, wall-9 and wall-10, are natural walls along the feet that the texture shows. The rock's south side is drawn a few px further north so that it closes inside the frame, which is fine."
     }
    ]
   },
@@ -148,7 +193,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The far beach's rock and cliffs look like a building and paths",
@@ -173,6 +218,13 @@
       "beach-cliff-east",
       "water-bay"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The three shapes are out of the decor, and each line is there once, as a wall."
     }
    ]
   },
@@ -192,7 +244,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The feeding trough reads as a gate in the north cliff",
@@ -214,6 +266,13 @@
      "changed": [
       "trough-posts"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The posts begin at y 749, and floor shows between them and wall-1 on every side. It reads as a thing that stands before the cliff."
     }
    ]
   },
@@ -236,7 +295,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Sacks and crates behind the wall cannot be recognised",
@@ -262,6 +321,13 @@
       "crate-1",
       "crate-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The three sacks and the two crates are gone."
     }
    ]
   },
@@ -284,7 +350,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Some plants lie across lines",
@@ -313,6 +379,13 @@
       "palm-6",
       "bush-3-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "palm-1, bush-2-1, palm-4, palm-5 and palm-6 are all clear of the lines. The small shifts from their true places do no harm."
     }
    ]
   },
@@ -331,7 +404,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The far beach's shore lies higher up the sand than the garden's",
@@ -354,6 +427,13 @@
       "wall-tdc1a3",
       "wall-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The shore lies at about -0.25 yalm like the garden's, with the sand strip before the west cliff. Coast, shore and cliff meet in one point, and the water follows."
     }
    ]
   }
