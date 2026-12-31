@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8780eba9c118657a84d4fed38a9484ccbe020308",
+    "edges.geojson": "9191299121417dec1932c44459da4733d5787728",
+    "features.geojson": "6e51625360b18416d4c8e3c95b6e5e0faac4cd52",
+    "frame.json": "6881576c40073e8f4a02bc4d7b3f6d6ffed5978f",
+    "trim.json": "8a60086c27730ed7b1d00a44a7d049c373ae15b7",
+    "walkable.geojson": "846863f9e509a53b1e9a13e1fd968fcdfc766376"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ice-snow",
+   "text": "The pale shapes are the snow patches on the frozen lake, traced from the texture map. They are floor, level with the clear ice, so they have no outline. The clear ice has no water colour on purpose: people walk on it, and water stops at the floor (S-01). A version with the water colour under the patches shows the lake more clearly, but it looks like water nobody can enter. An editor may want to choose.",
+   "applies_to": {
+    "box": [
+     728,
+     664,
+     1320,
+     1228
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillar-way-drop",
+   "text": "The one red arrow: people can walk up into the way round the small pillar from the east, at (1158, 1441), and drop about 2 yalms at its west ledge into the south tunnel. It follows the rule for a drop in a tunnel with another way round (E-09). stops.geojson does not list this drop; it was read from walkable.geojson, the height map and the 3D view.",
+   "applies_to": {
+    "box": [
+     1045,
+     1366,
+     1180,
+     1484
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-spikes",
+   "text": "Three single ice spikes the floorplan leaves out are drawn as small closed outlines at (758, 1081), (1290, 736) and (1134, 1118), pale like the shelves they stand on. No stencil was used, so that they match the outlines of the larger groups. The bump at (1195, 1075) is too low and is left out, and so are the tiny spikes at (765, 1060) and (1283, 755).",
+   "applies_to": {
+    "box": [
+     740,
+     720,
+     1300,
+     1130
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: there is no game map, no exit, and the data names no area inside the arena.",
+   "applies_to": {
+    "box": [
+     562,
+     388,
+     1487,
+     1664
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8780eba9c118657a84d4fed38a9484ccbe020308",
+    "edges.geojson": "9191299121417dec1932c44459da4733d5787728",
+    "features.geojson": "6e51625360b18416d4c8e3c95b6e5e0faac4cd52",
+    "frame.json": "6881576c40073e8f4a02bc4d7b3f6d6ffed5978f",
+    "trim.json": "8a60086c27730ed7b1d00a44a7d049c373ae15b7",
+    "walkable.geojson": "846863f9e509a53b1e9a13e1fd968fcdfc766376"
+   },
+   "outputs": {
+    "decor.svg": "f8cd2dfef37d6783e961ab2b1695accf9768a9de",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
