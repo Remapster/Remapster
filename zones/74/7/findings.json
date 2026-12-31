@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "74/7",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -88,6 +88,29 @@
     "cartographer:south-part-unreached": "followed"
    },
    "summary": "Remark south-part-unreached is followed: the south part of the great hall has no floor and pale outlines, and the edge, the ramp and the ring stay dark. The rest of the map agrees with the texture and the game map, and every doorway is open. One blemish for compose: dark spots where the pale lines join."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2026-12-31T10:09Z",
+   "reviewed": {
+    "decor.svg": "80d117bbaa090251c11a851b088df955a995b52b",
+    "drawing.svg": "0df07619134ef873d5222e5adad0e5c93308a00a",
+    "labels.json": "74c10a52b8a33619ef949b267704ab54dcde4a27",
+    "map.svg": "cae5d08fbc6b9a106402b5878f43aad3cf98e4c8"
+   },
+   "coverage": {
+    "G-7": "west chamber closed but for its neck, platform right; the teleporter's name stands here and again just below in G-8 (new finding)",
+    "H-7": "north chamber, necks open and joined, stairs faint, platform-north and platform-west upright and in place; clean",
+    "I-7": "east chamber mirrors the west one, platform-east right; its name stands here and again just below in I-8 (new finding)",
+    "H-8": "both hall platforms in place and clear of the walls; ledge closed but for the ramp, no arrows, pale outlines as the remarks ask; short dark stubs under the ledge are F003; _22i is a lid in the floor and the doorway there is open; the drops listed without a line are the inside of the pit, fallen pieces and the posts of the east platform",
+    "H-9": "wall-1 is one even pale curve, the ring closes, no floor inside, as south-part-unreached asks; clean",
+    "I-9": "empty paper only; clean"
+   },
+   "remarks": {
+    "decorator:platform-stencil": "followed"
+   },
+   "summary": "Remark platform-stencil is followed: all five platforms are the new stencil, 20 px square, at the places it names, and the old drawing is gone. One fault: the name Alzadaal Undersea Ruins stands twice beside each side chamber, once from labels.json and once placed by mapgen. Walls, floors and doorways are as in the last review and agree with the texture and the game map."
   }
  ],
  "findings": [
@@ -284,6 +307,44 @@
    "history": [
     {
      "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Half of it is gone: the pale lines now share one opacity, and the corners at (962, 1088) and (1086, 1088) are even; what is darker there is only the grid line over them. The dark stubs about 2 px long below the ledge at (971, 1054) and (1077, 1054) are still there. Low, for compose."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "G-7/c3",
+   "box": [
+    761,
+    903,
+    922,
+    958
+   ],
+   "ids": [
+    "teleport.west",
+    "teleport.east"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 5,
+   "raised": 0,
+   "title": "The name of each side teleporter stands twice",
+   "text": "map.svg has Alzadaal Undersea Ruins four times for two teleporters. teleport.west and teleport.east in labels.json stand beside the chambers, on two lines. mapgen places the same names itself, from the list names in exits.json: teleport.teleporter:72, one line ending at about (931, 990), and teleport.teleporter:72-2, one line starting at about (1127, 990). A player sees two names on each side and looks for a second teleporter; the lower ones stand level with the great hall, whose two platforms have no name. Right is one name for each of the two teleporters (N-02). Take teleport.west and teleport.east out of labels.json, as your guide says a name teleport. is placed already; mapgen's two lie on nothing and can stay where they are. Correct the handoffs teleport-names and no-exits too: they speak of your two labels as the only ones. svgq.py labels does not show the fault, as it reads labels.json only; look at map.svg or your preview. Also in: G-8, I-7, I-8.",
+   "history": [
+    {
+     "loop": 5,
      "round": 0,
      "by": "reviewer",
      "status": "open",

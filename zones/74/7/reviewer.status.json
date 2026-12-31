@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -275,7 +275,47 @@
    "new_remarks": [
     "decorator:platform-stencil"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "80d117bbaa090251c11a851b088df955a995b52b",
+      "drawing.svg": "0df07619134ef873d5222e5adad0e5c93308a00a",
+      "labels.json": "74c10a52b8a33619ef949b267704ab54dcde4a27",
+      "map.svg": "cae5d08fbc6b9a106402b5878f43aad3cf98e4c8"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-8/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "Dark spots where the pale lines of the south part join"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "G-7/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The name of each side teleporter stands twice"
+      }
+     ],
+     "remarks": {
+      "cartographer:south-part-unreached": "b12777d879fd",
+      "decorator:no-drop-arrows": "bf72e4286251",
+      "decorator:platform-stencil": "87f80c54ad5c"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -352,6 +392,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 5 started: regeneration ticket #810; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
