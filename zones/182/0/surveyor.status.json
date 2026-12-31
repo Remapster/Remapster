@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (floor 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "15c2fbf57de714b08f797ed838edf7c5ddbe4652",
+    "frame.json": "10d46058a13f7d216ac53d9343932a08090348b5",
+    "walkable.geojson": "d65e82149775b27d41ff7f1f49970b7966306c96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, `floor`, shows the whole map: all walkable floor is visible from above. The sandbox has no game map, so no shape it draws could be compared. Removed: floating islands, everything more than 3 yalms over the floor (upper pillars, trees, the gate's vault), bushes, and far rocks to the north-east, north-west and west.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gate-vault",
+   "text": "The passage between the half-round terrace and the south bridge runs through a gate building with a vault, which is cut away. Door _520 stands at its north end: the preview has a wall line across it, which has to open there.",
+   "applies_to": {
+    "box": [
+     250,
+     266,
+     278,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gate-walls",
+   "text": "The two long rows of posts and thin lines at y 270 and y 295 are the feet of the gate building's high walls, cut 3 yalms over the floor. There is no walkable floor between or beyond them, except in the gate passage and on the terrace.",
+   "applies_to": {
+    "box": [
+     84,
+     266,
+     372,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "parapets",
+   "text": "Low parapets of about 1 yalm stand along the terrace's edges and the bridges, with a narrow ledge outside. That is why the preview has two lines side by side; the walkable floor data runs across the parapet at I-6 and H-6. The inner line is where people are stopped.",
+   "applies_to": {
+    "box": [
+     188,
+     80,
+     340,
+     260
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "missing-edges",
+   "text": "The preview has gaps where the floor plainly ends at a drop: both sides of the bridge between the two south arenas (parapet inner faces near x 256 and x 272), and parts of the arenas' rims. Other tracing values (reach_yalm 4, waist_yalm 0.6, gap_yalm 8) changed nothing. Follow the floor's edge in the pictures.",
+   "applies_to": {
+    "box": [
+     224,
+     316,
+     324,
+     464
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "Six small squares in the arenas are the feet of tall pillars, cut off above. They are real obstacles, two in each of the three arenas.",
+   "applies_to": {
+    "box": [
+     226,
+     134,
+     300,
+     438
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "catch-planes",
+   "text": "The cover lists large flat floor at -38 to -60 yalms that no picture shows. Nothing is drawn at the points I probed there, and nobody reaches it: it is not part of the map.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "15c2fbf57de714b08f797ed838edf7c5ddbe4652",
+    "frame.json": "10d46058a13f7d216ac53d9343932a08090348b5",
+    "walkable.geojson": "d65e82149775b27d41ff7f1f49970b7966306c96"
+   },
+   "outputs": {
+    "trim.json": "0f20bbe48003e91c90fc66cd1cc56e348d9bf7a3"
+   }
+  }
+ ]
+}
