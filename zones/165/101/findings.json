@@ -1,0 +1,83 @@
+{
+ "format": "remapster-findings/2",
+ "map": "165/101",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T22:15Z",
+   "reviewed": {
+    "decor.svg": "876f878449fed69a15a4cf346064633de3409b59",
+    "drawing.svg": "3833205aa8fb50f3e8bbdc3b7463a84bbd44df88",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8360c847af3f7f8a2a3544dfb222f29abc5ee40e"
+   },
+   "coverage": {
+    "C-7": "wall-1 closes the hall north-west corner on the texture edge, clean",
+    "D-7": "hall north wall straight and closed, clean",
+    "C-8": "dais at the right place, drawn whole; hall closed at x 368",
+    "D-8": "open hall floor, six small blocks before the dais",
+    "E-7": "hall corner and slanted throne room wall join, clean",
+    "F-7": "rim wall follows the texture edge, emblem thin and flat",
+    "E-8": "stairs match the texture step for step, hall edge closed as a ledge with its shadow; the first step's ends hang loose west of the side walls (low)",
+    "F-8": "emblem with its two rings on open floor, no wall across the way",
+    "G-7": "rim wall joins at each corner, clean",
+    "H-7": "throne room rim, terrace back wall and the closed west end of the side walk join",
+    "G-8": "emblem on open floor, nothing across the way",
+    "H-8": "door _4l2 open between two wall ends, four braziers beside it",
+    "I-7": "parapet and porch wall run side by side with the walk between; the slope north of the parapet is out of reach behind a parapet of 1 yalm and more, so bare paper is right (T-06)",
+    "I-8": "porch wall opens at y 1013 to 1035, as wide as the arch in the 3D view",
+    "J-8": "bridge walls meet the terrace, steps drawn across the climb",
+    "K-8": "long flight drawn at its place in the texture, bridge walls straight and closed",
+    "L-8": "walls widen to the end platform on both sides alike, no wall across",
+    "L-7": "only the tip of the end platform; its wall runs along the foot of the parapet",
+    "M-7": "tip of the platform joins at (1605, 944), bare paper outside",
+    "M-8": "wall-2 closes the end where the data stops, no exit there (E-01, T-06)",
+    "C-9": "hall south-west corner closed, clean",
+    "D-9": "hall south wall straight and closed, clean",
+    "E-9": "hall corner and slanted rim wall join, the ledge ends on the wall",
+    "F-9": "south rim wall follows the texture edge, clean",
+    "G-9": "south-east rim closed and joined, emblem tail flat on the floor",
+    "H-9": "side walk and terrace back wall as on the north side, closed at x 972 where the data stops",
+    "I-9": "parapet and porch wall apart, the walk between them is open",
+    "L-9": "south tip of the platform as on the north side",
+    "M-9": "south tip joins at (1605, 1104), clean"
+   },
+   "summary": "The map shows the whole arena truly: hall, throne room, terrace with its porch, bridge and end platform. The rim is closed all round, both openings are open, and nothing is invented round it. One small blemish at the hall stairs is left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "E-8/b2",
+   "box": [
+    608,
+    994,
+    628,
+    1054
+   ],
+   "ids": [
+    "stairs-hall-cheek-n",
+    "stairs-hall-cheek-s"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The first step of the hall stairs ends in the open",
+   "text": "stairs-hall-1 ends at (620, 997) and (620, 1051), but the side-wall lines stairs-hall-cheek-n and stairs-hall-cheek-s begin only at x 624. The step's two ends hang loose, 4 px short of the lines; every other step ends on them. In the texture map the side walls run on west past the first step. Right: both lines begin at x 620, so that the first step ends on them too.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
