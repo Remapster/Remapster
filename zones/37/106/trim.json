@@ -1,0 +1,76 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the two teleporter rooms with their platforms, the corridors and the hall that joins them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "h": [
+      77.5,
+      83.2
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "h": [
+      77.5,
+      83.2
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      190,
+      285,
+      242,
+      332
+     ],
+     "h": [
+      59,
+      61
+     ],
+     "why": "west shaft: an unseen flat plane at 60 yalms in the open shaft under the platform; no surface is drawn there, the shaft goes on down to about 52"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      270,
+      285,
+      322,
+      332
+     ],
+     "h": [
+      75,
+      77
+     ],
+     "why": "east shaft: the same unseen plane at 76 yalms; the shaft goes on down to about 68"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      170,
+      175,
+      342,
+      335
+     ],
+     "h": [
+      83.2,
+      101
+     ],
+     "why": "tops of door arches, lamps, pillars, window ledges, crystal posts and their arms: all stand over the walked floor, whose highest part is the platforms at 82.7"
+    }
+   ]
+  }
+ ]
+}
