@@ -1,0 +1,108 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (chambers 0.998; all floor 0.989); marked not floor, in none of these shares: 3189.1 m.u.² of reached floor: chambers.ops[1] 1483.5 (moulding on the walls of the four western chambers (floor at 0), 9 yalm up, with no way to it); chambers.ops[2] 1240.5 (the same moulding in the three eastern chambers (floor at 4)); chambers.ops[3] 346.4 (the same moulding in the middle chamber (floor at 8)); chambers.ops[4] 118.7 (flat tops of the pillars round the three pools; the pillars stay); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "7c9ddd9db2df49f94926cd3d92fe8b7ecfd472db",
+    "frame.json": "531dbcaafae906ee01afaf83109abdf7e4e27d04",
+    "walkable.geojson": "3cc62ffcd34c514c43e0feecc5bf2d512ffaf9df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-level",
+   "text": "One trim, chambers, shows all the floor. Everything the data calls level 1 is no floor: a moulding round the walls of all eight chambers, 9 yalm over their floors, with no stair or ramp to it, and the tops of pillars and door frames. The brief lists its pieces as crossing the floor and the data says players reach it; the 3D views show neither. Draw no floor-L1 and no dashed walls for it. The floors differ by chamber: 0 yalm in the four western ones, 4 in the three eastern, 8 in the middle one (H-8). The straight corridors at H-4, H-12 and J-8 climb 4 yalm by stairs.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "blind-stubs",
+   "text": "Fifteen short stubs of floor stick out behind solid chamber walls, about 24 px wide, 8 to 10 px deep. From inside there is only wall and a half pillar in front of each. The traced lines run round them: draw the wall straight across instead. At px: (512,646) (512,890) (512,1158) (512,1402) (768,390) (646,512) (646,1536) (768,1658) (1280,390) (1402,512) (1402,1536) (1280,1658) (1024,902) (1024,1146) (1658,1024). The shallow bulges in the outer sides of the corridors are blind panels too.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-west-doors",
+   "text": "The west doorways of the three pool chambers, at px (384,768), (384,1280) and (896,1024), hold closed double doors with nothing of this map behind them, and the data has no exit there. End the floor with a wall line at the door.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "open-doors-L8",
+   "text": "The doors _k5t (1536,1152) and _k5u (1536,896) are closed in the picture data, and the traced walls run across both, at y 1150 and y 898. They lead on to the corridors, so leave them open. All other doorways between chambers and corridors stand open.",
+   "applies_to": {
+    "box": [
+     376,
+     220,
+     392,
+     292
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pools",
+   "text": "The blue discs in the middle of D-6, D-10 and H-8, about 48 px across, look like pools. The data has floor there, about 0.5 yalm up in D-6 and D-10 and 1 yalm up in H-8, and no water surface. In H-8 the way up is a short flight on the east side of the platform; the loose traced corners there are the platform's edge.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The cut leaves stumps of pillars. Four stand round each pool (low in D-6 and D-10, thicker in H-8). Tall ones cut off by the trim: one in the middle of F-4, F-12, J-4 and J-12 on a round base, four in L-8 at px (1478,966) (1594,966) (1478,1082) (1594,1082), and pairs in the corridors. The traced walls show none of them.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "7c9ddd9db2df49f94926cd3d92fe8b7ecfd472db",
+    "frame.json": "531dbcaafae906ee01afaf83109abdf7e4e27d04",
+    "walkable.geojson": "3cc62ffcd34c514c43e0feecc5bf2d512ffaf9df"
+   },
+   "outputs": {
+    "trim.json": "ca060c21239d9f31e2c6b375dbbf727ed8b7d5b5"
+   }
+  }
+ ]
+}
