@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "66/9",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -34,7 +34,74 @@
     "G-11": "passage to the south runs on and fades out, clean"
    },
    "summary": "The caves, both yards with their terraces, the bridges, the pool and all five passages are drawn in their true shape and are open where people walk. The checks flag only bank ends and small drops that the height map and the 3D view explain. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T09:01Z",
+   "reviewed": {
+    "decor.svg": "a2dee5660b7dc557e6f3b9eea43be972311fab2c",
+    "drawing.svg": "e02a08621d4599f4dded8e851748d258b4b1ef85",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "edba34574e3ea2138750db7a74c734827a696cc3"
+   },
+   "coverage": {
+    "I-5": "the end room with its pool, closed all round, shore line at the drop; the way south is open",
+    "H-6": "blind side way, closed at its end and open to the main way",
+    "I-6": "cave way and small room, walls join, all ways open",
+    "F-7": "north-west cave ways and west room, open at every joint; the tall drop at 727,922 is furniture by the handoff cave-steps",
+    "F-8": "way to 66/8 open and fading, bend of the cave way clean",
+    "G-7": "west end of the north yard: terraces, corner planks and earth ramp clear; tree-1 lies over a piece of ledge-137, which still shows; the free end of ledge-157 is a bank running out",
+    "G-8": "cave ways join and are open, planks at the yard corner clean",
+    "H-7": "bridge with its platform, terraces and corner planks clear; tree-4 stands clear of the bridges",
+    "I-7": "mound on its own terrace, closed as rock; trees 2 and 3 lie over pieces of ledge that still show; the way north is open",
+    "H-8": "hut drawn on the cliff side, long front and round tower as in the 3D view; free end of ledge-160 is a bank running out; the sides of its deck cross the terrace way, raised",
+    "I-8": "bridge landing, corner planks and way to 66/10 clear; the east side of the hut deck crosses the terrace, raised with H-8",
+    "F-9": "floor-41, changed on master, is kept: the way to 66/8 has solid sides, is open and fades",
+    "G-9": "cave way to 66/8 open; west terrace and planks of the south yard clean, tree-6 over a piece of ledge that still shows",
+    "G-10": "south-west terrace corner and the bend of the south cave way, all joined and open",
+    "H-9": "ledge-172 and ledge-173 start at the wall and end free where the drop goes over into the slope, as the remark asks; the way round both is open",
+    "H-10": "south yard, way out to the south and blind side way all open, walls join",
+    "I-10": "way to 66/6 open, dashed under its door and fading",
+    "G-11": "way to 66/8 open, dashed under its door and fading"
+   },
+   "remarks": {
+    "cartographer:winding-way-ledges-h9": "followed",
+    "decorator:hut-on-deck-h8": "followed"
+   },
+   "summary": "The caves, both yards, the bridges, the pool and all five passages are drawn in their true shape and are open where people walk. The two ledges of the winding cave way and the hut are added, and the changed way in F-9 is kept. One blemish: the sides of the hut's deck look like bars across the terrace."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-8/d4",
+   "box": [
+    1077,
+    1055,
+    1099,
+    1067
+   ],
+   "ids": [
+    "hut-deck"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The sides of the hut's deck look like bars across the terrace",
+   "text": "hut-deck has two short sides, at x 1079 and x 1097, that run from the terrace ledge to the front of the hut. They cross the whole terrace way, which is only about 7 px wide there, in solid brown and stronger than the edges of the corner planks beside them. Nothing shows that they belong to a deck overhead, so the way east to the corner planks looks shut. In the 3D view the deck stands on posts, well above the terrace, and the ground runs on under it. Right: the terrace reads as open from the yard's ramp to the planks at x 1100, with the deck's sides no stronger than the plank edges, or left out where they cross the terrace. Also in: I-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }
