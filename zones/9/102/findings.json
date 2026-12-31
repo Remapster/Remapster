@@ -25,6 +25,24 @@
     "H-11": "Only the south end of the round wall, closed; the pillar on it is in the finding for H-10."
    },
    "summary": "The halls, corridors, stairs and names are right and easy to follow, and every way that people walk is open. In the south room the round opening beside the shrine is drawn as plain floor, which has to change. The big half-round pillars of that room are missing too, a blemish."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T07:00Z",
+   "reviewed": {
+    "decor.svg": "5f22b73739d4d8abc8881bb8b76d838458b6edab",
+    "drawing.svg": "4c415d50e49d04adf87406b613b864940acd6582",
+    "labels.json": "18227b63dd00aff5b5f81aff7aaa07e12e23c8d2",
+    "map.svg": "375529ef345322e2af72c009ee420083f325e2e2"
+   },
+   "coverage": {
+    "H-9": "Unchanged: straight corridor, open at door _09h and into the south room.",
+    "I-9": "Unchanged: only the closed end of the corridor from I-8 touches it.",
+    "H-10": "The opening is out of the floor and outlined, the four side pillars follow the heights within 1 px. People can still walk all round the shrine. The stumps moved 1 px and are still in place. The shrine's straight side lies on that of wall-tb55d7, which decor-check names: it shows as one clean line, as meant.",
+    "H-11": "The south pillar bends into the wall as the heights show; the wall is closed on both sides of it."
+   },
+   "summary": "Both findings in the south room are fixed: the opening south of the shrine has its outline and no floor, and the five large pillars stand in the wall. The map is right and easy to follow. What one sees in that opening is still a question for an editor."
   }
  ],
  "findings": [
@@ -43,7 +61,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The opening south of the shrine is drawn as plain floor",
@@ -66,6 +84,13 @@
       "floor-1",
       "wall-tb55d7"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The half-round is out of floor-1 and closed by wall-tb55d7, in the shape of the texture and the heights, with no fill and no hole or pit mark. The handoff shrine asks the editor what one sees there."
     }
    ]
   },
@@ -84,7 +109,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Five large half-round pillars are missing from the south room's wall",
@@ -107,6 +132,13 @@
       "wall-tefab0",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tefab0 and the edge of floor-1 bend round all five pillars, on the faces the height map shows. The wall has no gap."
     }
    ]
   }
