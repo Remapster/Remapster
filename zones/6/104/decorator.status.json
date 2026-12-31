@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4f74d9cf7249f48faf29e2de61e2a951d17ae8fc",
+    "edges.geojson": "913e9bd54e4c89f6e8a394a7bacb6b1588e9ca72",
+    "features.geojson": "ffccda4ab398ef59e2552e759b399500d1795457",
+    "frame.json": "8a660e82e39705787ceabec7fc594367fe818753",
+    "trim.json": "d85f231908e688c0608203747dc993fc3537907e",
+    "walkable.geojson": "c1e80204e0f2a928f99f0e666c4e282ea24d3f7b"
+   }
   }
  ],
  "handoff": [
@@ -67,6 +80,24 @@
      460,
      1410,
      1060,
+     1500
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrow-at-shelves",
+   "text": "No red arrow at the two new ledge lines, ledge-1 (arena, east side) and ledge-2 (tunnel's bend). By the height map each shelf meets the floor at one end: ledge-1 in the south near (1160, 645), both sides about 174.5 yalm; ledge-2 in the north near (1226, 1360), both sides about 187.5 yalm. They are shelves at the side and lie across no way, so the rule for a one-way drop in a tunnel (E-09) is not taken to cover ledge-2. Nobody tried it in the game.",
+   "applies_to": {
+    "box": [
+     1130,
+     560,
+     1300,
      1500
     ]
    },
