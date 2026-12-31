@@ -25,6 +25,24 @@
     "I-9": "both stair flights and the square corner match heights and texture; walls join"
    },
    "summary": "A small, clean map: walls, stairs, dais, lift and the blocked south corridor agree with the data and read well. One thing needs work: the device in the west chamber is drawn with the cut of the data as if it were a real edge, and nobody can tell what it is."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T06:58Z",
+   "reviewed": {
+    "decor.svg": "072ff8357aa39f6816649a4d1a115730afe204dd",
+    "drawing.svg": "c3528484520e5c371b97ee753bda34da46831dcb",
+    "labels.json": "3095d776ea5087dc1f3817ad7fe49982575b9678",
+    "map.svg": "9f1be4162ce6afb8f3a42031f06455c065f3cd13"
+   },
+   "coverage": {
+    "E-8": "unchanged: only the west tip of the chamber's round wall, clean",
+    "F-8": "the device is a closed round outline with a full ring inside, no stroke along the data's cut; floor stays free all round it and to the corridor",
+    "G-8": "unchanged: plain corridor with straight walls, open to the chamber and to door _09g",
+    "G-9": "unchanged: only the pale closed end of the unreached corridor at its east edge"
+   },
+   "summary": "A small, clean map that agrees with the data and reads well. The device in the west chamber is now one round thing with a ring inside, which people see they walk round. Nothing is open; what stands on its west side in the game is a question to the editor."
   }
  ],
  "findings": [
@@ -44,7 +62,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The device in the west chamber is drawn as a cut half, and nobody can recognise it",
@@ -67,6 +85,13 @@
       "device",
       "device-drum"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "device is one closed round outline about 742,1024 and device-drum a full ring; the strokes along x 742 are gone. The handoff device-half says that the west half is inferred and asks the editor."
     }
    ]
   }
