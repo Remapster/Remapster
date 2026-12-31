@@ -1,0 +1,219 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f9da352c72c2a88f4cfda228fd13295bc2396101",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "13c6e9808e8756f548b2e30c66953e7f150f777b",
+    "trim.json": "d01ddac6d43be5941599e4eb16253aabf91884f3",
+    "walkable.geojson": "d68e79cf73489f967e1fba64344cf5c0d2e77fd5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arena-closed",
+   "meant": true,
+   "text": "The arena has no exit in the data, so its rim is closed all round (T-06).",
+   "applies_to": {
+    "box": [
+     904,
+     924,
+     1110,
+     1448
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-end",
+   "meant": true,
+   "text": "The north end of the arena is closed on purpose. An unseen wall stops people at v 939, and the ground drops 4 yalms at v 926 to 935. The two are 1 yalm apart, so one ledge line at the drop stands for both. No red arrow here: nobody gets down.",
+   "applies_to": {
+    "box": [
+     966,
+     920,
+     1064,
+     944
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-shelf",
+   "meant": true,
+   "text": "The shelf below the arena (height -4) is a part nobody reaches, so its lines are pale (F-03). It ends at v 838, where the slope into the open sky gets too steep to stand on. The narrow clefts to its west and east are left out as clefts nobody can enter (W-07).",
+   "applies_to": {
+    "box": [
+     960,
+     832,
+     1068,
+     936
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-tunnel",
+   "meant": true,
+   "text": "The tunnel south of the 4 yalm step (height 4) is out of reach from the arena, so its lines are pale (F-03). It is closed at v 1640, where the ground ends in the dark with no exit or passage in the data (E-01).",
+   "applies_to": {
+    "box": [
+     972,
+     1436,
+     1044,
+     1644
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-step-arrow",
+   "text": "The step at v 1440 can be dropped down but not climbed. The data does not say whether players start or arrive in the tunnel south of it. If they do, that tunnel is reached: its lines need full strength and the step a red arrow pointing north (E-09). Until someone knows, it is drawn as out of reach.",
+   "applies_to": {
+    "box": [
+     978,
+     1434,
+     1040,
+     1450
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "boulder",
+   "text": "A boulder about 2.5 yalms high stands on the arena floor. It covers under 9 square yalms, so it has no wall line (W-08) and the floor runs on under it. It is the one thing in the arena to find one's way by. The other lumps are under 1 yalm.",
+   "applies_to": {
+    "box": [
+     968,
+     1044,
+     994,
+     1073
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "islands-left-out",
+   "text": "The five floating islands north of the cavern are not drawn. There is no way to them, and no game map shows them (T-06). An editor may want them as scenery, as players see them through the north opening.",
+   "applies_to": {
+    "box": [
+     820,
+     380,
+     1220,
+     796
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-rim",
+   "text": "The east rim follows the foot of the wall at u 1104. The strip to u 1120 in the texture map lies behind that wall, where the rock leans outward.",
+   "applies_to": {
+    "box": [
+     1048,
+     988,
+     1122,
+     1146
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tone",
+   "text": "The highest tone height is 800 on purpose. compose took the mountain top's height for parts of the arena floor, though it is marked as not floor, which gave light patches on flat ground (H-04).",
+   "applies_to": {
+    "box": [
+     904,
+     924,
+     1110,
+     1448
+    ]
+   },
+   "for": [
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f9da352c72c2a88f4cfda228fd13295bc2396101",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "13c6e9808e8756f548b2e30c66953e7f150f777b",
+    "trim.json": "d01ddac6d43be5941599e4eb16253aabf91884f3",
+    "walkable.geojson": "d68e79cf73489f967e1fba64344cf5c0d2e77fd5"
+   },
+   "outputs": {
+    "drawing.svg": "e0bbe21adbd0ddff5a82205f8c22c3757ff2205b"
+   }
+  }
+ ]
+}
