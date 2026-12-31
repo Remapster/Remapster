@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -62,6 +62,20 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2624fac86738a99bee56ae49f4c7e38e2fb00c02",
+    "drawing.svg": "1ef843d25077a623d64db241326d401d52dacaae",
+    "edges.geojson": "49a963aef8421280f02e25a6a1f63bd9496673dd",
+    "features.geojson": "590180095795979891e197f74b64ba5d0ecf381d",
+    "frame.json": "d92a0d153fed6a8250c903feeffb38f7e33d7496",
+    "trim.json": "da1b0eb509dccd5d433ed6e8583865bbac41c79d",
+    "walkable.geojson": "f847510deeddbeef5316a5b15ff59c71c7ac2d3a"
+   }
   }
  ],
  "handoff": [
@@ -148,6 +162,24 @@
     ]
    },
    "text": "Remark tunnel-drop-i11: drop.tunnel-i11 crosses ledge-911 and points east, at the place and size the remark gives. The ledge bends to the southeast there, so the lower barb of the head touches its line, which fades under the arrow.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrow-j11",
+   "applies_to": {
+    "box": [
+     1270,
+     1374,
+     1318,
+     1432
+    ]
+   },
+   "text": "The bank at J-11 (ledge-916) has no red arrow on purpose: its west end is open, and people find a way back up there.",
    "for": [
     "reviewer"
    ],
