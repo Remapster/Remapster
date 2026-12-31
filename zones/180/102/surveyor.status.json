@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); marked not floor, in none of these shares: 779 m.u.² of reached floor: arena.ops[1] 779 (tops of the wall mouldings, of the door frame and of the three pillars, 3 yalms and more over the floor on the outside of the vault, where nobody gets; all real floor lies under 175.5); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "102532731baa8901f4a3ad2b34d72f03574c9a4f",
+    "frame.json": "abad3c48f2bc1796c9b191a5bf187d812caa47db",
+    "walkable.geojson": "b89893f30892d9f1d923c7700b41dd17ec04d0ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "roof-removed",
+   "text": "The arena trim removes the vault over the corridor and the dome over the arena, with the tops of the three pillars: they hide all of the floor. There is no game map to compare with.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "three-pillars",
+   "text": "The three narrow bays in the arena's rim, at (346,206), (402,219) and (363,262), are pillars standing against the wall, seen from above with their tops cut off. They are hollow in the data: the floor that shows inside them, behind the curved front, is not floor people get to. The rim runs round the front of each pillar. The wall lines stop at the back of the pillars, with a small gap between pillar and rim: close it there.",
+   "applies_to": {
+    "box": [
+     332,
+     181,
+     418,
+     277
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-piers",
+   "text": "Pairs of piers narrow the corridor at each arch. Between them the bays are wider, with a low base moulding along the foot of the wall: the wall's line is at the inner edge of that base. The second line further out, along some of the bays, is the top of a moulding about 3 yalms up, not another wall.",
+   "applies_to": {
+    "box": [
+     94,
+     230,
+     332,
+     331
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs-side-lines",
+   "text": "Two flights of low, uneven steps, with a landing at the arch between them, go down from the west (floor 174.7) to the east (173.2). The wall lines are missing on both sides beside the steps; the walls go on there as in the other bays.",
+   "applies_to": {
+    "box": [
+     170,
+     265,
+     214,
+     309
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-door",
+   "text": "The corridor ends in the west at a closed double door of stone, at (97,317). Exit z502 to Ru'Aun Gardens points along the corridor to this door, but the data puts its position at (145,301), inside the corridor. The door is the only way out there, so the opening belongs at the door, where the wall lines now run across.",
+   "applies_to": {
+    "box": [
+     93,
+     308,
+     101,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-stage",
+   "text": "The middle of the arena is a round stage about 0.4 yalm higher than the floor round it, with two low steps between two low round rails on the west at (341,238). People walk over its edge: it is no wall.",
+   "applies_to": {
+    "box": [
+     333,
+     203,
+     395,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tops-not-floor",
+   "text": "walkable.geojson has narrow strips along both sides of the corridor, two small patches at its west end and three patches behind the pillars, at 176.3 to 180.2 yalms. They are the tops of mouldings, the door frame and the pillars on the outside of the vault. The trim marks them as not floor; draw none of them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "102532731baa8901f4a3ad2b34d72f03574c9a4f",
+    "frame.json": "abad3c48f2bc1796c9b191a5bf187d812caa47db",
+    "walkable.geojson": "b89893f30892d9f1d923c7700b41dd17ec04d0ea"
+   },
+   "outputs": {
+    "trim.json": "7e8c2e3f8e6a75251163c2519b67cd1d468273f2"
+   }
+  }
+ ]
+}
