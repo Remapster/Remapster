@@ -1,0 +1,247 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5a93488afaabcc71991fe1551c11148e0fb8477f",
+    "features.geojson": "445069a48185332187ad8340c1dc2e4b5f276240",
+    "frame.json": "f8b459ef571581a089a21ae7239aa7d58a2c055e",
+    "trim.json": "9f40db94c1f0b38a0c514cb1238260c08eac5bc4",
+    "walkable.geojson": "62c3585f47c1e8e0994263af5f1b369800e43a49"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5a93488afaabcc71991fe1551c11148e0fb8477f",
+    "features.geojson": "445069a48185332187ad8340c1dc2e4b5f276240",
+    "frame.json": "f8b459ef571581a089a21ae7239aa7d58a2c055e",
+    "trim.json": "9f40db94c1f0b38a0c514cb1238260c08eac5bc4",
+    "walkable.geojson": "62c3585f47c1e8e0994263af5f1b369800e43a49"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The map has no exit and no zone line. The outline is closed on purpose, and the floor is one connected piece but for the far slopes of the two six-sided chambers (chamber-slopes-west and chamber-slopes-east). The recesses with door leaves (north wall of the central hall, outer ends of both crossings) are closed: nothing lies behind them.",
+   "applies_to": {
+    "box": [
+     510,
+     450,
+     1540,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-to-the-disc",
+   "text": "Between the two rails people walk up from the corridor onto the disc inside the ring platform. The game draws no ground there, so the pictures show the dark pit through it. It is floor of level 1 all the same. The rails start in the corridor, about 40 px before the pit.",
+   "applies_to": {
+    "box": [
+     868,
+     1428,
+     1180,
+     1548
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arrival-disc-east",
+   "text": "People arrive from map 37/127 on the east disc, and the data marks it as arrival only. The way is a transport on the disc, not an opening in a wall, so I drew no way past it. The west disc has a door entry (_j1b) and an event at its middle, probably the transport onward.",
+   "applies_to": {
+    "box": [
+     1126,
+     1494,
+     1178,
+     1548
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-width",
+   "text": "Every archway between halls is 20 px wide, as measured in the height map. The door _11l is listed at 37 px, which is its leaf; the clear opening in its arch is 19 px like the others. No wall belongs at _j1b, which stands in the middle of the disc.",
+   "applies_to": {
+    "box": [
+     866,
+     1354,
+     926,
+     1374
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramps",
+   "text": "Ledges end in the open where a smooth ramp begins: two in each corner hall, one on each side of the north hall, four at the corners of its sunken middle, and one in each crossing up to the south room (6 yalm). They are ramps in the height map, not stairs. Every ledge in a hall has a ramp back up in the same hall, so no red arrow is needed.",
+   "applies_to": {
+    "box": [
+     520,
+     455,
+     1530,
+     1370
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "columns-left-out",
+   "text": "Eight round columns of 12 px stand on the rim of the sunken middle of the north hall, and slim ones in the central hall and the corner halls. They are too small for a wall. The eight are the clearest landmark of the north hall: centres near (998,523), (1050,523), (998,677), (1050,677), (947,574), (947,625), (1101,574), (1101,625).",
+   "applies_to": {
+    "box": [
+     930,
+     505,
+     1118,
+     695
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-slopes-west",
+   "meant": true,
+   "text": "The slopes round the shaft are floor (-0.1 to -1.8 yalm). The two shoulders beside the rails join the corridor. The four slopes farther round have pale outer walls, as I found no way to them: the lamp arms leave about 1 yalm of room under them at the brink, judged from the 3D view, and the pillars reach the brink. Each arm and pillar is one line across the slope, though it is about 10 px thick. No red arrow at the brink: it is a pit.",
+   "applies_to": {
+    "box": [
+     820,
+     1458,
+     972,
+     1592
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-slopes-east",
+   "meant": true,
+   "text": "The slopes round the shaft are floor (-0.1 to -1.8 yalm). The two shoulders beside the rails join the corridor. The four slopes farther round have pale outer walls, as I found no way to them: the lamp arms leave about 1 yalm of room under them at the brink, judged from the 3D view, and the pillars reach the brink. Each arm and pillar is one line across the slope, though it is about 10 px thick. No red arrow at the brink: it is a pit.",
+   "applies_to": {
+    "box": [
+     1076,
+     1458,
+     1228,
+     1592
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-is-pit",
+   "text": "The dark shaft in each six-sided chamber is drawn as a pit. The data has a flat floor at -4 (west) and -20 yalm (east) in it that no picture shows; I took it for a plane that catches a fall. If players do drop in there and walk on, the mark must become a hole. Question for the editor: is that so?",
+   "applies_to": {
+    "box": [
+     848,
+     1470,
+     1200,
+     1568
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5a93488afaabcc71991fe1551c11148e0fb8477f",
+    "features.geojson": "445069a48185332187ad8340c1dc2e4b5f276240",
+    "frame.json": "f8b459ef571581a089a21ae7239aa7d58a2c055e",
+    "trim.json": "9f40db94c1f0b38a0c514cb1238260c08eac5bc4",
+    "walkable.geojson": "62c3585f47c1e8e0994263af5f1b369800e43a49"
+   },
+   "outputs": {
+    "drawing.svg": "f97f98187e988a082e5d4ab6e5e475f7a64386e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5a93488afaabcc71991fe1551c11148e0fb8477f",
+    "features.geojson": "445069a48185332187ad8340c1dc2e4b5f276240",
+    "frame.json": "f8b459ef571581a089a21ae7239aa7d58a2c055e",
+    "trim.json": "9f40db94c1f0b38a0c514cb1238260c08eac5bc4",
+    "walkable.geojson": "62c3585f47c1e8e0994263af5f1b369800e43a49"
+   },
+   "outputs": {
+    "drawing.svg": "211323e00571efcfe2777f6b07f05077d2038178"
+   }
+  }
+ ]
+}

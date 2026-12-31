@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cfd266f36f2c8d3df0cf18a43032d357843d60b4",
+    "edges.geojson": "ed6da345a45aa97883b44d5dd51bcefcb8c48d0f",
+    "features.geojson": "308a8ce2d70d51b806f9d044e19b314bcbcd560f",
+    "frame.json": "bd19be06f17216ba14ae4ab49788ff2b0281c665",
+    "trim.json": "745b1f3693f8c741fb2aeb6efa5f966651d42888",
+    "walkable.geojson": "a025a89124006d97cc14a1f72ceede432743b8af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b5f950be69625c4f8b2507f4a155a8e6ba463955",
+    "edges.geojson": "ed6da345a45aa97883b44d5dd51bcefcb8c48d0f",
+    "features.geojson": "308a8ce2d70d51b806f9d044e19b314bcbcd560f",
+    "frame.json": "bd19be06f17216ba14ae4ab49788ff2b0281c665",
+    "trim.json": "745b1f3693f8c741fb2aeb6efa5f966651d42888",
+    "walkable.geojson": "a025a89124006d97cc14a1f72ceede432743b8af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. There is no game map, the brief names no place, and there is no exit to another zone. The two ways to other maps of Temenos (37/102, 37/127) are teleports inside the zone, which have no name (E-04, N-02). The group names in the drawing, such as North West Hall, are working names and come from no game text.",
+   "applies_to": {
+    "box": [
+     700,
+     560,
+     1350,
+     1485
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-beams",
+   "text": "The three light bars over each pit are the beams that run on from three of the five supports to the ring. They are as wide as the cartographer's supports and have the same paper colour, because nobody walks on them. Their edges are the thinner decoration line, so they read as scenery and not as a way across. In 3D they are part of tall supports that rise past the ring. The other two supports of each shaft have no beam to the ring, so none is drawn there.",
+   "applies_to": {
+    "box": [
+     770,
+     1320,
+     1280,
+     1480
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-shaft-depth",
+   "text": "Looking straight down, the east shaft shows a second ring of the same kind further below, which the west shaft does not. That is stonework of a lower storey; I found no sign that people can drop to it. It is drawn as a pit in both. If people can drop in and walk on, it is a hole instead.",
+   "applies_to": {
+    "box": [
+     1120,
+     1335,
+     1248,
+     1455
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-inlays",
+   "text": "The white lines in the floor of the halls and corridors are flat inlays, no steps or walls. They are left out: as lines they would read as rails or ledges. All slopes are smooth ramps, so there are no stairs.",
+   "applies_to": {
+    "box": [
+     700,
+     560,
+     1350,
+     1330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cfd266f36f2c8d3df0cf18a43032d357843d60b4",
+    "edges.geojson": "ed6da345a45aa97883b44d5dd51bcefcb8c48d0f",
+    "features.geojson": "308a8ce2d70d51b806f9d044e19b314bcbcd560f",
+    "frame.json": "bd19be06f17216ba14ae4ab49788ff2b0281c665",
+    "trim.json": "745b1f3693f8c741fb2aeb6efa5f966651d42888",
+    "walkable.geojson": "a025a89124006d97cc14a1f72ceede432743b8af"
+   },
+   "outputs": {
+    "decor.svg": "2fe1ff962d0e3fa6a985acf4192cfae49d2254a5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b5f950be69625c4f8b2507f4a155a8e6ba463955",
+    "edges.geojson": "ed6da345a45aa97883b44d5dd51bcefcb8c48d0f",
+    "features.geojson": "308a8ce2d70d51b806f9d044e19b314bcbcd560f",
+    "frame.json": "bd19be06f17216ba14ae4ab49788ff2b0281c665",
+    "trim.json": "745b1f3693f8c741fb2aeb6efa5f966651d42888",
+    "walkable.geojson": "a025a89124006d97cc14a1f72ceede432743b8af"
+   },
+   "outputs": {
+    "decor.svg": "ab2ccf21a39d4a3b5b89b8326f0d49e1c15be860",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "format": "remapster-findings/2",
+ "map": "37/103",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:45Z",
+   "reviewed": {
+    "decor.svg": "e3ce313338604788d02de7f6b23c739d435e6e7b",
+    "drawing.svg": "d875fcf5ace0dcfd493a91020f373558cc83ae5f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d3958e93806c30509f8b08aac2bad1e40d7d4091"
+   },
+   "coverage": {
+    "F-6": "West bay of the north arm: the wall follows the closed side gate, joined at both ends.",
+    "G-6": "North arm of the west hall: closed gate at the top is a wall line, corners join, floor to the line.",
+    "F-7": "West arm of the hall: closed gates have their wall; ledge-1 starts where the ramp has risen about 1 yalm.",
+    "G-7": "Middle of the west hall: ramp sides ledge-1 and ledge-2 stand on the drop in the height map; their north ends are cut off square, not tapered.",
+    "I-6": "North arm of the east hall, west side: the wall follows the closed side gate and joins.",
+    "J-6": "North arm of the east hall, east side: closed, corners join, floor to the line.",
+    "I-7": "Middle of the east hall: ramp side ledge-3 on its drop, shadow on the low side; north end cut off square as in G-7.",
+    "J-7": "East arm: closed end and side gates have their wall; ledge-4 as ledge-3.",
+    "H-7": "Archway between the halls is open, 24 px between the pillars as in the height map; wall-1 and wall-2 meet the outer walls.",
+    "G-8": "Ramp up to the gate: ledge-1 and ledge-2 end on the hall wall. Door _112 is open 24 px, the clear width between its pillars (the 46 px of the data take the pillars in), so the narrow flag is fine.",
+    "H-8": "Slanted south walls of both halls join; paper between them, no floor there in the data.",
+    "F-8": "South-west corner of the west hall joins; the drop beside the ramp has its line and shadow.",
+    "F-9": "West foot at the corridor has its outline and full lines; it slopes to the shaft edge as in the height map.",
+    "G-9": "Corridor runs open onto the bridge between its rails; the dashed ledge-14 is the shaft edge under the bridge. The four rail and corridor gaps of lint are the open floor beside the bridge, 16 px, meant.",
+    "I-8": "As G-8, mirrored: open arch 24 px between the pillars, ledge-3 on the hall wall.",
+    "J-8": "South-east corner of the east hall joins; ledge-4 on its drop.",
+    "I-9": "As G-9: corridor open onto the bridge, dashed shaft edge under it, west foot closed.",
+    "J-9": "East foot at the corridor has its outline; walls join.",
+    "F-10": "The unreached feet are pale floor (F-03), joined to the shaft edge.",
+    "G-10": "West lift: platform, bridge and pits match ring, rails and shaft in the texture; the three beams are paper, the platform is closed towards them. _11s is on the platform and needs no opening. Ground out of reach here is the feet and the plate in the shaft: settled.",
+    "I-10": "East lift: same drawing as the west one, fits ring, rails and shaft. Ground out of reach here is the feet and the plate in the shaft: settled.",
+    "J-10": "East feet are pale floor (F-03) and join the shaft edge."
+   },
+   "summary": "Two mirrored halls, joined by an archway, each with a ramp, a gate, a corridor and a round platform over a shaft. Walls, drops, openings and pits fit the height and texture maps, and every way can be followed. Only one blemish is left: the open ends of the ramp sides and rails are cut off square."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-7/a3",
+   "box": [
+    828,
+    908,
+    900,
+    944
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4",
+    "ledge-9",
+    "ledge-10",
+    "ledge-19",
+    "ledge-20"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Open ends of the ramp sides and rails are cut off square",
+   "text": "The north ends of ledge-1 and ledge-2 (y 914) stop in the open floor at full width with a square end. W-10 asks for a point over the last 28 px where a line ends in the open. The height map shows the ramp side sinking to nothing there, so no door or built opening calls for full width. Right: these ends narrow to a point, the south ends stay as they are. Also in: I-7 (ledge-3, ledge-4), G-9 (ledge-9, ledge-10, y 1140) and I-9 (ledge-19, ledge-20, y 1140).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

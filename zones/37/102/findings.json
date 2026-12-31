@@ -1,0 +1,249 @@
+{
+ "format": "remapster-findings/2",
+ "map": "37/102",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:46Z",
+   "reviewed": {
+    "decor.svg": "648911a1420ff90625e9168b0da943ee57205411",
+    "drawing.svg": "bbe25afb0796462af320cba520d8f1bbf4c45a70",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b54d7d2d6b46b08059d4f383e80035f931c88941"
+   },
+   "coverage": {
+    "G-4": "outer wall follows the floor data, corners join; clean",
+    "H-4": "north wall and the 1 yalm ledge with two pillars sit as in the texture map",
+    "G-5": "west wall and ledge with two pillars right; the ledge's free end looks square, not tapered",
+    "H-5": "lower middle floor, plain, as in the data",
+    "I-4": "mirrors G-4, outer wall follows the data",
+    "I-5": "mirrors G-5; pillars 3 and 4 right, ledge end at 1120,588 square",
+    "F-6": "outer wall and ledge-1 (86 over 82 yalm) as in the height map",
+    "G-6": "ledge-1 ends where the ramp meets the floor; its end is square, not tapered",
+    "F-7": "outer wall right, corridor corner joins",
+    "G-7": "ledge-3 closes the drop up to the inner wall, ramp gap at its west end is real; free end square",
+    "H-6": "ledge with pillars 5 and 6 and the hall's south wall as in the data",
+    "I-6": "ledge-2 mirrors ledge-1; ends where the ramp meets the floor, square end",
+    "H-7": "land between the two arms, no floor in the data either; empty is right",
+    "I-7": "ledge-4 mirrors ledge-3, corridor walls join; free end square",
+    "J-6": "outer wall and ledge-2 join, as in the data",
+    "J-7": "outer wall as in the data; mirrors F-7",
+    "F-8": "west wing's outer wall and the slanted start of ledge-5 as in the height map",
+    "E-9": "only the wing's west end wall; closed, as a blind door stands there",
+    "F-9": "west arm closed on three sides, blind arches left out by W-07; clean",
+    "G-8": "doorway open, ramp between ledges 5 and 6 from 86 down to 80 yalm as in the height map",
+    "G-9": "ledges end at the ramp's foot (square ends), crossing and corridor corners join",
+    "H-8": "land between the two wings, corners join",
+    "H-9": "wall at x=1024 is the pair of closed door leaves, right by E-01 as the data lists no door",
+    "I-8": "mirrors G-8: doorway open, ledge-7 on the drop",
+    "I-9": "mirrors G-9; ledge ends at the ramp's foot are square",
+    "J-8": "mirrors F-8, ledge-8 joins the wall; clean",
+    "J-9": "east arm closed on three sides, blind arches left out by W-07",
+    "K-9": "only the wing's east end wall, closed as a blind door stands there",
+    "F-10": "only the corridor's west wall; right",
+    "G-10": "doorway 28 px wide and open; the corridor widens behind it as in the data",
+    "F-11": "chamber's slanted west wall as in the texture map",
+    "I-10": "door _111's opening is 28 px, the free width between the piers; the box is wider as the leaf runs into the wall",
+    "J-10": "only the corridor's east wall; right",
+    "J-11": "chamber's slanted east wall as in the texture map",
+    "G-11": "railings beside the way out and the north edge of the shaft are right; the shaft's fill is questioned in a finding",
+    "F-12": "west side of the chamber: the pier at 811,1514 that cuts the walkway is missing",
+    "G-12": "ring, shaft and south wall in place; the pier at 917,1514 that cuts the walkway is missing",
+    "I-11": "mirrors G-11; railings and shaft edge right",
+    "I-12": "ring and shaft right; the pier at 1131,1514 is missing. Door _11r is a point in the ring and needs no wall",
+    "J-12": "east side of the chamber: the pier at 1237,1514 is missing"
+   },
+   "summary": "The halls, wings, ramps and doorways follow the data and read well. In both teleporter chambers two solid piers that cut the sloping walkway are missing, so it looks like a full way round. Small things remain: square ledge ends, and the shaft's fill, which depends on what happens to people who fall in."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T19:50Z",
+   "reviewed": {
+    "decor.svg": "648911a1420ff90625e9168b0da943ee57205411",
+    "drawing.svg": "e1034f56ea7a41270cc696b390abac98888b673c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "625a0547aadc0427cd138be63f339171c1e3c412"
+   },
+   "coverage": {
+    "G-6": "unchanged; ledge-1 and ledge-taff22 still end square (F003)",
+    "F-10": "unchanged, corridor wall right",
+    "G-10": "unchanged, doorway open",
+    "F-11": "chamber wall right; the west shaft now has the fill of a hole",
+    "G-11": "railings and shaft edge right; hole fill reaches its line, no strip of floor between",
+    "F-12": "the lower left pier is drawn from the outer wall to the shaft, lines join, no floor in it",
+    "G-12": "the lower right pier is drawn as well; the strip south of the piers is closed, full lines as the data counts it as reached (south-strips)",
+    "I-11": "railings and shaft edge right; the pit fill stays, as only a closed shaft bottom lies below",
+    "J-11": "unchanged, chamber's slanted wall right",
+    "I-12": "the lower left pier of the east chamber is drawn, lines join",
+    "J-12": "the lower right pier is drawn, lines join; the strip south of the piers is closed"
+   },
+   "summary": "Both teleporter chambers now show the two piers that shut the walkway, and the west shaft reads as a hole over the storey below. No fault is left for a role; only the square ledge ends remain, for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-12/c2",
+   "box": [
+    797,
+    1501,
+    931,
+    1528
+   ],
+   "ids": [
+    "floor-4",
+    "floor-5",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-te77f3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two solid piers across the walkway of each teleporter chamber are missing",
+   "text": "The map shows the sloping walkway round each shaft as one open ring. In the data a solid pier, about 14 px thick, stands on it at the lower left and lower right and runs from the outer wall to the edge of the shaft, so the way is shut there. The walkable floor has a gap from wall to shaft at each, the height map has nothing there, and mg view at 938,1478, yaw 215, height 80.8 shows the pier from floor to ceiling. West chamber: corners about 797,1516; 819,1503; 825,1512; 803,1526, and 931,1516; 909,1503; 903,1512; 925,1526. East chamber: the same 320 px further east. Right would be: the outer wall runs in round each pier to the shaft's edge and back, with no floor in the pier. A sliver of floor of about 2 px at the tip in the west chamber is no way. The three shallow piers at the upper left, upper right and bottom leave the walkway free on their inner side and can stay out (W-07). Also in: F-12, I-12, J-12.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Right: mg view shows both piers solid from floor to ceiling. In both chambers the outer wall now runs in along each pier to the edge of the shaft and back, with no floor in the pier. This cuts off the strip of floor south of the piers. It keeps full lines, as the floor data counts it as reached; handoff south-strips asks the editor.",
+     "changed": [
+      "floor-4",
+      "floor-5",
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-te77f3",
+      "wall-4",
+      "wall-5",
+      "wall-6",
+      "wall-7"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four piers are drawn from the outer wall to the shaft's edge with no floor in them, and the lines join. The strip south of them is closed off with full lines, as the floor data counts it as reached; handoff south-strips asks the editor whether it should be paler."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "G-12/c1",
+   "box": [
+    805,
+    1422,
+    923,
+    1540
+   ],
+   "ids": [
+    "wall-6",
+    "wall-7"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shafts may be holes, not pits",
+   "text": "Both shafts are marked as a pit (data-pit). W-12 asks for no walked floor below on any map of the zone, or something that keeps people out. Neither is shown: stops.geojson has no unseen wall at the edge, walkable.geojson has a plane at 60 yalms under the west shaft and at 76 under the east one, and mg view --of zone from 864,1440 at height 78 shows a ring chamber of the storey below. By W-11 that speaks for data-hole. I cannot tell whether people who fall in walk on there or are carried away. Your handoff shaft-pit already asks the editor. Please weigh the storey below, and either change the mark on both or keep it and give the reason in the handoff.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "The two shafts differ below. West: mg view --of zone from 864,1330 at height 66 shows the corridor and ring chamber of the storey below, level with the plane at 60 yalms, so wall-6 is now a hole (W-11). East: from 1184,1330 at height 73 there is only the closed bottom of the shaft and no storey, so wall-7 stays a pit (W-12). Whether people who fall in the west walk on or are carried away cannot be told from the data; handoff shaft-west-hole asks the editor.",
+     "changed": [
+      "wall-6"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "I checked both in 3D. Under the west shaft lies the ring chamber and corridor of the storey below, so a hole is right (W-11). Under the east one is only the dark, closed bottom of the shaft, so a pit is right (W-12). What happens to people who fall in the west is asked of the editor in shaft-west-hole."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "G-6/b3",
+   "box": [
+    880,
+    790,
+    890,
+    800
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4",
+    "ledge-5",
+    "ledge-6",
+    "ledge-7",
+    "ledge-8",
+    "ledge-9",
+    "ledge-10",
+    "ledge-11",
+    "ledge-12",
+    "ledge-t87888",
+    "ledge-t39053",
+    "ledge-taff22",
+    "ledge-tebff5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Free ends of the ledges are cut off square",
+   "text": "W-10 wants a line that ends in the open to narrow to a point over its last 28 px. On the finished map all sixteen ledges and railings keep full width and end square, for example at 884,795, 840,844, 834,1100, 928,588 and 846,1370. If compose takes the ramps beside them for openings, where ends stay wide, that is a question for the editors. Also in: H-4, G-5, I-5, I-6, G-7, I-7, G-9, I-9, G-11, I-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: ledge-1, ledge-taff22 and the railings still end square on the finished map. It is for compose or the editors, not for a role."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d65f03f7473b5dc57d1ddae4fce32ff4b24c21a7",
+      "drawing.svg": "bb957ebe942f989304d7d8ccfc98c8e63fd8f96c",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9e7af61e1007d9c90572983595625cde2e3599e6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-11/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The outer bays nobody can reach have full-strength lines"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-7/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "Open ends of ledges and handrails are cut off square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d8cc88bcc43bec8be338db9abfa57ba92be8e93c",
+      "frame.json": "c722dcc41b4f1df3a3499ad96548db3783968ac1",
+      "walkable.geojson": "0ecf35e39d3d9e64398ceee786685d4e5c72edf6"
+     },
+     "cartographer": {
+      "edges.geojson": "6a2218c67931c89ad41c7cf01b3be68d573a4054",
+      "features.geojson": "d8cc88bcc43bec8be338db9abfa57ba92be8e93c",
+      "frame.json": "c722dcc41b4f1df3a3499ad96548db3783968ac1",
+      "trim.json": "b63a26758bcc12435733c17f3c9e52655036be57",
+      "walkable.geojson": "0ecf35e39d3d9e64398ceee786685d4e5c72edf6"
+     },
+     "decorator": {
+      "drawing.svg": "bb957ebe942f989304d7d8ccfc98c8e63fd8f96c",
+      "edges.geojson": "6a2218c67931c89ad41c7cf01b3be68d573a4054",
+      "features.geojson": "d8cc88bcc43bec8be338db9abfa57ba92be8e93c",
+      "frame.json": "c722dcc41b4f1df3a3499ad96548db3783968ac1",
+      "trim.json": "b63a26758bcc12435733c17f3c9e52655036be57",
+      "walkable.geojson": "0ecf35e39d3d9e64398ceee786685d4e5c72edf6"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

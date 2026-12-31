@@ -1,0 +1,109 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "every hall and corridor as people walk it, with the two balconies and the platforms of the two round chambers in the south",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "h": [
+      -2.1,
+      6.8
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "h": [
+      -2.1,
+      6.8
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      147,
+      214,
+      166,
+      242
+     ],
+     "h": [
+      -0.5,
+      1
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      346,
+      214,
+      365,
+      242
+     ],
+     "h": [
+      -0.5,
+      1
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.3,
+     "why": "ceilings, vaults and arches, and the walls where they lean in over the edge of the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      128,
+      128,
+      384,
+      384
+     ],
+     "h": [
+      7.2,
+      40
+     ],
+     "why": "window sills, beams, pillar heads and wall ledges, all above the highest walked floor (6.6)"
+    }
+   ]
+  },
+  {
+   "name": "below",
+   "why": "the floor under the two balcony rims, and the bottom of the shafts under the two round chambers",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.3,
+     "why": "ceilings, vaults, the balcony rims and the platforms over the shafts"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      128,
+      128,
+      384,
+      384
+     ],
+     "h": [
+      7.2,
+      40
+     ],
+     "why": "window sills, beams, pillar heads and wall ledges, all above the highest walked floor (6.6)"
+    }
+   ]
+  }
+ ]
+}

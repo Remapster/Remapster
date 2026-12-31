@@ -1,0 +1,294 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (halls 0.991; all floor 0.991); marked not floor, in none of these shares: 1981.8 m.u.² of reached floor: halls.ops[1] 885 (west shaft: an unseen flat plane at 60 yalms in the open shaft under the platform; no surface is drawn there, the shaft goes on down to about 52); halls.ops[2] 778 (east shaft: the same unseen plane at 76 yalms; the shaft goes on down to about 68); halls.ops[3] 318.8 (tops of door arches, lamps, pillars, window ledges, crystal posts and their arms: all stand over the walked floor, whose highest part is the platforms at 82.7); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "bd0f819d49baebb6f5762d8ac6af189724501dde",
+    "frame.json": "92c8dda4b4288e2be3725a0040723692fc3990dd",
+    "walkable.geojson": "8c4a3d1f166f43a7caf9ac665540da63441ab5c3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platform-west",
+   "text": "The teleporter platform and the bridge to it are floor that the models do not draw: the walkable data has a ramp from the corridor (80 yalms) between the two rails up to 82.4, then a flat round platform inside the ring, middle (864, 1231) px. The pictures and heights show the dark shaft there instead (bottom about 52). Draw bridge and platform as floor from floor-L1 of walkable.geojson (it is a surveyor's reading that they are walked; no picture of the game was at hand). The three posts inside the ring that the wall lines show are deep down in the shaft: no walls of this map.",
+   "applies_to": {
+    "box": [
+     190,
+     285,
+     242,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-west",
+   "text": "Round the platform the shaft is open; under it lies another teleporter room, lower in the same shaft. The walkable data has a flat plane at 60 yalms in it, where nothing is drawn. The trim marks it as not floor, although the data says players reach it. It is no floor of this map: do not draw it at that height.",
+   "applies_to": {
+    "box": [
+     190,
+     285,
+     242,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "room-edge-west",
+   "text": "The wall lines leave out the six-sided outer wall of this teleporter room. Take it from the outer edge of floor-L0 in walkable.geojson. The sloping ledges along it (78 to 81 yalms) are floor in the data; the gaps between them are pillars.",
+   "applies_to": {
+    "box": [
+     190,
+     285,
+     242,
+     332
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-east",
+   "text": "The teleporter platform and the bridge to it are floor that the models do not draw: the walkable data has a ramp from the corridor (80 yalms) between the two rails up to 82.4, then a flat round platform inside the ring, middle (1184, 1231) px. The pictures and heights show the dark shaft there instead (bottom about 68). Draw bridge and platform as floor from floor-L1 of walkable.geojson (it is a surveyor's reading that they are walked; no picture of the game was at hand). The three posts inside the ring that the wall lines show are deep down in the shaft: no walls of this map.",
+   "applies_to": {
+    "box": [
+     270,
+     285,
+     322,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-east",
+   "text": "Round the platform the shaft is open; the shaft goes straight down. The walkable data has a flat plane at 76 yalms in it, where nothing is drawn. The trim marks it as not floor, although the data says players reach it. It is no floor of this map: do not draw it at that height.",
+   "applies_to": {
+    "box": [
+     270,
+     285,
+     322,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "room-edge-east",
+   "text": "The wall lines leave out the six-sided outer wall of this teleporter room. Take it from the outer edge of floor-L0 in walkable.geojson. The sloping ledges along it (78 to 81 yalms) are floor in the data; the gaps between them are pillars.",
+   "applies_to": {
+    "box": [
+     270,
+     285,
+     322,
+     332
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-gate-a",
+   "text": "An alcove with a solid gate (si_tua_gate02_h). The brief lists no door or exit here, so it seems never to open: a wall line at the gate.",
+   "applies_to": {
+    "box": [
+     234,
+     228,
+     246,
+     234
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-gate-b",
+   "text": "An alcove with a solid gate (si_tua_gate02_h). The brief lists no door or exit here, so it seems never to open: a wall line at the gate.",
+   "applies_to": {
+    "box": [
+     266,
+     228,
+     278,
+     234
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-gate-c",
+   "text": "An alcove with a solid gate (si_tua_gate02_h). The brief lists no door or exit here, so it seems never to open: a wall line at the gate.",
+   "applies_to": {
+    "box": [
+     224,
+     237,
+     230,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-gate-d",
+   "text": "An alcove with a solid gate (si_tua_gate02_h). The brief lists no door or exit here, so it seems never to open: a wall line at the gate.",
+   "applies_to": {
+    "box": [
+     282,
+     237,
+     288,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arch-west",
+   "text": "This is an open arch. The wall lines run across it: leave the way open. The black bar in the picture is its sill, level with the floor.",
+   "applies_to": {
+    "box": [
+     208,
+     256,
+     224,
+     264
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arch-middle",
+   "text": "This is an open arch between the two halls. The wall lines run across it: leave the way open. The black bar in the picture is its sill, level with the floor.",
+   "applies_to": {
+    "box": [
+     250,
+     212,
+     262,
+     230
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arch-east",
+   "text": "This is door _115, shut in the model, an opening on the map. The wall lines run across it: leave the way open. The black bar in the picture is its sill, level with the floor.",
+   "applies_to": {
+    "box": [
+     288,
+     256,
+     304,
+     264
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-steps",
+   "text": "Each hall has two heights: the way at 80 yalms and the lower outer floor at 78. The line between them is a ledge, not a wall to the ceiling; ramps at both of its ends join the two.",
+   "applies_to": {
+    "box": [
+     179,
+     183,
+     333,
+     250
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "There is no game map, so no drawn shape was taken away. The trim removes ceilings, arches, lamps and the upper parts of pillars; no walked floor goes with them.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "bd0f819d49baebb6f5762d8ac6af189724501dde",
+    "frame.json": "92c8dda4b4288e2be3725a0040723692fc3990dd",
+    "walkable.geojson": "8c4a3d1f166f43a7caf9ac665540da63441ab5c3"
+   },
+   "outputs": {
+    "trim.json": "c1678c1c24cbbf6a86a46cd413f08497d45b284d"
+   }
+  }
+ ]
+}

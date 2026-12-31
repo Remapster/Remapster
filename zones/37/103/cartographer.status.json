@@ -1,0 +1,262 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "848dc460cc5f5493c33cb1490a5a93b362fc5507",
+    "features.geojson": "b24f078eb4100c6ba5ca9e6589a23b34376c2798",
+    "frame.json": "81eba5b00d9d9c920ed35935c70a701b0b9699b1",
+    "trim.json": "b0fa55bd54d51ae6855f22e02690dc2486ba7549",
+    "walkable.geojson": "b27497137fa135da49889bb5e3d87bc88eec3aba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "whole-map-island",
+   "text": "The brief gives no exit with a place on the wall: people come and go by the lifts. So the halls, corridors and lifts are one closed piece, with no opening outwards.",
+   "applies_to": {
+    "box": [
+     704,
+     724,
+     1344,
+     1270
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-feet-west",
+   "text": "The four sloping wall feet round the south half of the shaft are ground nobody reaches, by the brief. They are cut off, not raised, so they are drawn as floor with pale walls (F-03). The two feet at the corridor have full lines.",
+   "applies_to": {
+    "box": [
+     770,
+     1196,
+     958,
+     1322
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-west",
+   "text": "The round platform is ring and disc in one, joined to the corridor by the bridge between the two rails. The pictures show the dark shaft in the middle of the ring, but the data has floor there at -71.6. It is probably the lift; the passage stands on it. The ring has an inner edge at about 24 px from the middle, no drop: yours if you want it.",
+   "applies_to": {
+    "box": [
+     832,
+     1136,
+     896,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "beams-west",
+   "text": "Three narrow strips of bare paper run from the platform to the outer wall: raised beams with a pillar at the inner end, which I take to be out of reach. Not a gap in the drawing.",
+   "applies_to": {
+    "box": [
+     788,
+     1186,
+     940,
+     1322
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-west",
+   "text": "The open shaft is a pit (W-12). The drawn bottom is dark, about 12 yalm under the corridor. The flat floor low in the shaft has no floor of its own here, as the surveyor suggested.",
+   "applies_to": {
+    "box": [
+     804,
+     1172,
+     924,
+     1293
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-feet-east",
+   "text": "The four sloping wall feet round the south half of the shaft are ground nobody reaches, by the brief. They are cut off, not raised, so they are drawn as floor with pale walls (F-03). The two feet at the corridor have full lines.",
+   "applies_to": {
+    "box": [
+     1090,
+     1196,
+     1278,
+     1322
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-east",
+   "text": "The round platform is ring and disc in one, joined to the corridor by the bridge between the two rails. The pictures show the dark shaft in the middle of the ring, but the data has floor there at -71.6. It is probably the lift; the passage stands on it. The ring has an inner edge at about 24 px from the middle, no drop: yours if you want it.",
+   "applies_to": {
+    "box": [
+     1152,
+     1136,
+     1216,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "beams-east",
+   "text": "Three narrow strips of bare paper run from the platform to the outer wall: raised beams with a pillar at the inner end, which I take to be out of reach. Not a gap in the drawing.",
+   "applies_to": {
+    "box": [
+     1108,
+     1186,
+     1260,
+     1322
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-east",
+   "text": "The open shaft is a pit (W-12). The 3D view of the whole zone shows another lift room below it. I found no rail between the two feet at the corridor and the shaft, so if people can drop in there and walk on below, it is a hole (W-11) instead: the data does not settle it. The flat floor low in the shaft has no floor of its own here, as the surveyor suggested.",
+   "applies_to": {
+    "box": [
+     1124,
+     1172,
+     1244,
+     1293
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gates-width",
+   "text": "The openings between the halls and at the two gates to the corridors are 24 px wide, the clear width between the pillars. The data gives door _112 a box of 46 px, which takes in the pillars. Door _11s stands on the west platform and needs no opening.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-gates",
+   "text": "The gates at the north, side and outer ends of the halls have no door or exit in the data, so the wall goes on across them. The small pillars beside them are left out as nooks.",
+   "applies_to": {
+    "box": [
+     704,
+     724,
+     1344,
+     920
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "raised-ways",
+   "text": "The two lines in each hall are the sides of a ramp that climbs south from -80 to -74; they start where the drop reaches about 1 yalm. Hall floor lies on both sides. No arrow needed: the ramp leads back up.",
+   "applies_to": {
+    "box": [
+     814,
+     910,
+     1234,
+     1016
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "848dc460cc5f5493c33cb1490a5a93b362fc5507",
+    "features.geojson": "b24f078eb4100c6ba5ca9e6589a23b34376c2798",
+    "frame.json": "81eba5b00d9d9c920ed35935c70a701b0b9699b1",
+    "trim.json": "b0fa55bd54d51ae6855f22e02690dc2486ba7549",
+    "walkable.geojson": "b27497137fa135da49889bb5e3d87bc88eec3aba"
+   },
+   "outputs": {
+    "drawing.svg": "d875fcf5ace0dcfd493a91020f373558cc83ae5f"
+   }
+  }
+ ]
+}

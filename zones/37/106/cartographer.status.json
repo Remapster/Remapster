@@ -1,0 +1,255 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3dee7b12d3ad9b983d03e49e1bbf9ebd395c19d5",
+    "features.geojson": "bd0f819d49baebb6f5762d8ac6af189724501dde",
+    "frame.json": "92c8dda4b4288e2be3725a0040723692fc3990dd",
+    "trim.json": "c1678c1c24cbbf6a86a46cd413f08497d45b284d",
+    "walkable.geojson": "8c4a3d1f166f43a7caf9ac665540da63441ab5c3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "text": "The map has no exit or passage in its walls: people come and go by the two teleporters, so the outline is closed all round and the whole floor is reported as one island.",
+   "applies_to": {
+    "box": [
+     716,
+     732,
+     1332,
+     1316
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ledge-south-west",
+   "text": "The south part of the sloping floor round the shaft lies between two big piers that reach to the edge of the shaft, so it is cut off. It is drawn as floor with full lines, as it belongs to the same open room.",
+   "applies_to": {
+    "box": [
+     800,
+     1250,
+     928,
+     1316
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ledge-south-east",
+   "text": "As ledge-south-west, in the east teleporter room.",
+   "applies_to": {
+    "box": [
+     1120,
+     1250,
+     1248,
+     1316
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arches",
+   "text": "The three archways (H-7, G-8, I-8) are drawn 24 px wide, the clear way between their piers. Door _115 is 46 px wide in the data because its box runs on into the piers; the 3D view shows a leaf of about 24 px. So \"narrow\" at _115 is meant.",
+   "applies_to": {
+    "box": [
+     820,
+     840,
+     1228,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-11v",
+   "text": "_11v has no height and stands in the middle of the platform: it looks like the trigger of the teleporter, not a door. There is no wall for it.",
+   "applies_to": {
+    "box": [
+     1160,
+     1206,
+     1208,
+     1256
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door-115",
+   "text": "_115 is a real door, shut in the model, between the east hall and the east teleporter room. The west arch has none. It is drawn as an opening. Whether something in the event opens it is not in the data.",
+   "applies_to": {
+    "box": [
+     1147,
+     1028,
+     1221,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shafts",
+   "text": "Both open shafts are marked as pits (brown). The data has an unseen flat plane in each, at 60 yalms in the west and 76 in the east, and says players reach it, but no way on from there is known. Under the west one lies another teleporter room. If people can drop there and walk on, the west one is a hole (W-11). Please check in the game.",
+   "applies_to": {
+    "box": [
+     800,
+     1168,
+     1248,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bridges",
+   "text": "Bridge and round platform are floor that the models do not draw; they come from the floor data. The edge of the lower floor under each bridge is left out on purpose: a dashed line there would look like a bar across the way.",
+   "applies_to": {
+    "box": [
+     828,
+     1116,
+     1220,
+     1264
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-arms",
+   "text": "Three narrow arms with dark crystal posts hold the ring of each platform, from the north-west, north-east and south. They are not floor and are not in my drawing. They could be landmarks: posts near (835,1212), (893,1212), (864,1268), and 320 px further east.",
+   "applies_to": {
+    "box": [
+     800,
+     1190,
+     1248,
+     1306
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-ledges",
+   "text": "Each hall has an upper way (80 yalms) and a lower floor (78). The lines are ledges; the gaps between them are smooth ramps, one at each end, without steps. No red arrow is needed, as the ramps are in the same hall.",
+   "applies_to": {
+    "box": [
+     776,
+     790,
+     1272,
+     996
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-gates",
+   "text": "The four alcoves have solid gates with no door or exit in the data: closed by a wall line at the gate.",
+   "applies_to": {
+    "box": [
+     896,
+     908,
+     1152,
+     1004
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3dee7b12d3ad9b983d03e49e1bbf9ebd395c19d5",
+    "features.geojson": "bd0f819d49baebb6f5762d8ac6af189724501dde",
+    "frame.json": "92c8dda4b4288e2be3725a0040723692fc3990dd",
+    "trim.json": "c1678c1c24cbbf6a86a46cd413f08497d45b284d",
+    "walkable.geojson": "8c4a3d1f166f43a7caf9ac665540da63441ab5c3"
+   },
+   "outputs": {
+    "drawing.svg": "3ad6485bdbcaad354c5bc49529001501152387b2"
+   }
+  }
+ ]
+}

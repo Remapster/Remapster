@@ -1,0 +1,176 @@
+{
+ "format": "remapster-findings/2",
+ "map": "37/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:46Z",
+   "reviewed": {
+    "decor.svg": "2fe1ff962d0e3fa6a985acf4192cfae49d2254a5",
+    "drawing.svg": "cfd266f36f2c8d3df0cf18a43032d357843d60b4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e4f484463361fc712aafe019d56159b147c7d8fe"
+   },
+   "coverage": {
+    "I-4": "north gate of the north-east hall, drawn shut at 1184,566 as the handoff outer-gates says; the texture has its panel there; clean",
+    "J-4": "only the corner of the north gate bay at 1216,566; clean",
+    "I-5": "hall outline follows the data; ledge-te7ddd runs along the ramp's raised side and ends where the drop runs out",
+    "J-5": "two shut side gates as shallow bays, both have a panel in the texture; clean",
+    "F-5": "north-west corner of the hall, straight built walls on the data's edge; clean",
+    "G-5": "ledge-2 and ledge-tb2671 stand on the 2 yalm drop, the gap between them is the smooth ramp in the height map",
+    "F-6": "ledge-1 is the west side of the south ramp and ends where the ramp meets the floor; clean",
+    "G-6": "curved upper way with its ledge, inner wall and the shut gate bays follow the data; clean",
+    "H-5": "hall corner, corridor and the start of ledge-te7ddd join their walls; clean",
+    "H-6": "gateway at 1024,724 is open 24 px between two short walls, as wide as the arch in the texture; shut bay to the south; clean",
+    "I-6": "ledge-tc151c runs along the ramp and ends where the drop is gone; clean",
+    "H-7": "only the backs of the halls' slanted walls; clean",
+    "I-7": "gateway at 1184,884 open 24 px, its thick pillars join the walls of both halls; clean",
+    "J-6": "east arm ends at its shut gate at 1342,724; the shallow bay in its south wall is a gate with a panel; clean",
+    "J-7": "shut bays on the east side of both halls, walls join; clean",
+    "F-7": "slanted hall wall and the start of ledge-tb05b8 meet their lines; clean",
+    "G-7": "gateway at 864,880 open 24 px, both ledges begin at the walls beside the ramp; clean",
+    "F-8": "west end shut at the gate at 706,1044, looked at in 3D; bay to the south shut; clean",
+    "G-8": "both ledges end at y 1012 where the ramp has come down to the floor; clean",
+    "H-8": "gateway at 1024,1044 open 24 px between short walls; clean",
+    "I-8": "gateway at 1184,1044 opens between two thick pillars, drawn as the texture and the height map have them; clean",
+    "H-9": "slanted hall wall only; clean",
+    "I-9": "south gateway at 1184,1204 open 24 px into the east corridor; clean",
+    "J-8": "east chamber with its recess at the east end, as in the data; the two thin things at its side walls are too small to draw (W-07)",
+    "J-9": "shut bay on the hall's east side and the corridor's corner; clean",
+    "F-9": "shut bay in the west wall, a door panel stands in it in the texture; clean",
+    "G-9": "gateway of door _110 open 24 px. The doors check calls it narrow, but the 46 px box ends inside the pillars, so the width is right (R-06)",
+    "F-10": "west corridor wall and the shoulder of the shaft; clean",
+    "G-10": "corridor with the two rails to the platform, the way between them is open at its north end; clean",
+    "F-11": "the supports across the rim at 797,1357 and 813,1425 are not drawn, see the finding; the outer wall and pit edge are right",
+    "G-11": "the supports across the rim at 931,1357, 915,1425 and 864,1465 are not drawn, see the finding; ring, beams and pit are right. Door _11q is a point on the platform, no door (handoff door-11q)",
+    "F-12": "only the foot of the shaft wall; clean",
+    "G-12": "straight south wall of the shaft; clean",
+    "I-10": "corridor, rails and the open way to the platform as in the west; clean",
+    "J-10": "corridor wall and shoulder of the east shaft; clean",
+    "I-11": "the same missing supports at 1117,1357, 1133,1425 and 1184,1465; ring, beams and pit are right",
+    "J-11": "the same missing supports at 1251,1357 and 1235,1425; walls right",
+    "I-12": "straight south wall of the shaft; clean",
+    "J-12": "only the corner of the shaft wall; clean"
+   },
+   "summary": "The halls, gateways, ledges and corridors are true to the data and easy to follow, and the gates checked in 3D are rightly shut. One fault: the rim round both shafts looks like a free way round the pit, though five supports stand across it in each."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T19:51Z",
+   "reviewed": {
+    "decor.svg": "ab2ccf21a39d4a3b5b89b8326f0d49e1c15be860",
+    "drawing.svg": "b5f950be69625c4f8b2507f4a155a8e6ba463955",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8ea12b4cb1a4bf986ab3a38e3a2a99327af63ca7"
+   },
+   "coverage": {
+    "F-9": "shut bay in the west wall, unchanged; clean",
+    "G-9": "gateway of door _110 still open 24 px after its wall was split; the doors check calls it narrow, but the box ends inside the pillars (R-06)",
+    "H-9": "slanted hall wall only, unchanged; clean",
+    "I-9": "south gateway still open 24 px, wall-1 and wall-18 meet the pillars; clean",
+    "J-9": "shut bay and corridor corner; clean",
+    "F-10": "corridor wall and shoulder of the shaft, unchanged in shape; clean",
+    "G-10": "rails, the way between them and the pit's top edge; the rim beside the rails stays open to the corridor; clean",
+    "I-10": "as G-10, in the east; clean",
+    "J-10": "corridor wall wall-18 and the shoulder of the shaft; clean",
+    "F-11": "supports wall-13 and wall-15 close the rim from wall to pit; the rim behind has paler lines; clean",
+    "G-11": "supports wall-14, wall-16 and wall-17 close the rim, the beams run on from three of them to the ring at the same width. Door _11q is a point on the platform, no door",
+    "I-11": "supports wall-23, wall-25 and wall-27 close the rim as in the west; clean",
+    "J-11": "supports wall-24 and wall-26 close the rim as in the west; clean",
+    "F-12": "foot of the shaft wall, paler as nobody gets there; clean",
+    "G-12": "south wall with the foot of support wall-17, paler; clean",
+    "I-12": "south wall with the foot of support wall-27, paler; clean",
+    "J-12": "corner of the shaft wall, paler; clean"
+   },
+   "summary": "The rim round both shafts is now closed by its five supports, and the pieces behind them have paler lines. The rest of the map is as it was: true to the data and easy to follow. Nothing is open."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-11/a4",
+   "box": [
+    774,
+    1322,
+    954,
+    1478
+   ],
+   "ids": [
+    "floor-6",
+    "wall-t5264b",
+    "wall-2",
+    "floor-8",
+    "wall-1",
+    "wall-5"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The supports that close the rim round both shafts are not drawn",
+   "text": "The rim between the outer wall and the pit is drawn as one free way all round. In the data five supports stand across it in each shaft, from the outer wall to the pit edge, so nobody can walk round. West shaft, middles about (813,1425), (915,1425), (797,1357), (931,1357) and (864,1465); east shaft the same, 320 px further east. How I can tell: at the first two walkable.geojson and reachable.geojson both have a gap of about 12 px over the whole width, and the height map has nothing there. At the other three the foot of the beam stands over 3 yalms above the rim (at y 1462: -74.2 to -70.9 at x 861, and back at x 867), though the walkable floor runs across it. mg view from (845,1465), yaw 90, shows a thick pillar from the rim upwards. W-07 lets small nooks in a wall go, but these take the whole width of a way. Right would be: each support stands across the rim as a closed built outline from the outer wall to the pit edge, with no floor inside. The pieces of rim that nobody can then reach get data-unreached on their walls (F-03). If you find that a piece can still be reached, say how in the handoff shaft-rim. Also in: F-11, I-11, J-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All five supports now stand across the rim in both shafts, as closed built outlines from the outer wall to the pit edge with no floor inside. The four pieces of rim behind them are floor of their own, and their outer walls and the three lower supports have data-unreached. The two upper supports keep full strength, as the reached pieces beside the rails end at them. The pit's line stays one closed line at full strength, since it also borders the reached platform. At the three beams the floor data does run on underneath; I measured under 1 yalm of width with 2 yalms of headroom, so I drew them closed and named the doubt in the handoff shaft-rim.",
+     "changed": [
+      "floor-6",
+      "floor-8",
+      "floor-10",
+      "floor-11",
+      "floor-12",
+      "floor-13",
+      "floor-14",
+      "floor-15",
+      "floor-16",
+      "floor-17",
+      "wall-t5264b",
+      "wall-1",
+      "wall-8",
+      "wall-9",
+      "wall-10",
+      "wall-11",
+      "wall-12",
+      "wall-13",
+      "wall-14",
+      "wall-15",
+      "wall-16",
+      "wall-17",
+      "wall-18",
+      "wall-19",
+      "wall-20",
+      "wall-21",
+      "wall-22",
+      "wall-23",
+      "wall-24",
+      "wall-25",
+      "wall-26",
+      "wall-27"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "In both shafts all five supports stand across the rim from the outer wall to the pit edge, with no floor inside. The four pieces behind them have paler lines, and the two beside the rails stay open to the corridor. The narrow strip under the three beams, named in the handoff shaft-rim, is under 1 yalm wide by the cartographer's measure; drawing it closed is fine."
+    }
+   ]
+  }
+ ]
+}

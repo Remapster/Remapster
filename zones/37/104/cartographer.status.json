@@ -1,0 +1,209 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9023100d1d6a808a09ef4a69c9a8f9b6a57aef70",
+    "features.geojson": "caea4900c943f20efba383e3ee3af9d7e44d936c",
+    "frame.json": "35725c8efe30f3cb00efc7fee0dec7d9c87f5e1d",
+    "trim.json": "2623fe0bb1dd653f9f54edd003d9a8e12b617550",
+    "walkable.geojson": "c89dd767834e24f7dbf9b5b4ffad1e6e102727af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9023100d1d6a808a09ef4a69c9a8f9b6a57aef70",
+    "features.geojson": "caea4900c943f20efba383e3ee3af9d7e44d936c",
+    "frame.json": "35725c8efe30f3cb00efc7fee0dec7d9c87f5e1d",
+    "trim.json": "2623fe0bb1dd653f9f54edd003d9a8e12b617550",
+    "walkable.geojson": "c89dd767834e24f7dbf9b5b4ffad1e6e102727af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-arena",
+   "meant": true,
+   "text": "The map has no opening to the outside: people arrive and leave by the teleporters in the two towers, which lie inside the drawn floor. The four other gates (two north, one west, one east) are shut in 3D and have no exit in the data, so the wall runs across them. svgq reach reports the whole floor as an island for that reason. The islands it reports inside the towers are the west, east and south shelves, which nobody reaches on foot (tower-shelves).",
+   "applies_to": {
+    "box": [
+     700,
+     724,
+     1348,
+     1322
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-gates",
+   "text": "Both south gates are open, 24 px wide, the clear width of the arch in 3D. The box of door _113 is 46 px because its leaf runs on behind the jambs, so svgq doors calls the opening narrow. _11t is the trigger on the east teleporter and has no wall.",
+   "applies_to": {
+    "box": [
+     844,
+     1030,
+     1204,
+     1060
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tower-shafts-drawn",
+   "text": "In each tower a ramp (between two rails) climbs south to the teleporter ring, drawn as a full disc, about 82.4 yalm. The pictures show a dark shaft there, but people walk on it. The four brown parts round it are the open shaft, marked as pits. The ring needs a landmark to read as a teleporter.",
+   "applies_to": {
+    "box": [
+     772,
+     1118,
+     1276,
+     1320
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tower-shelves",
+   "text": "The west, east and south shelves round each shaft are drawn as floor with paler lines (data-unreached): the data has floor there, sloping from about 80 yalm at the wall to 78.1 at the rim, but no way on foot leads to it. The hand-set markers map_to_d (915,1273) and teleporter_e (1139,1278) lie on these shelves. The north shelves join the chamber floor by a smooth slope and keep full lines. Please check in the game: can somebody drop from the disc onto a shelf beside a fin? If so, the shelves are reached and get full lines.",
+   "applies_to": {
+    "box": [
+     772,
+     1160,
+     1276,
+     1320
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-look",
+   "text": "What does one see when looking down the shafts in the game? The texture map shows them nearly black, the 3D view shows a bright shaft going on down past further rings. They are drawn as pits; if they look light in the game, W-12 would leave them unfilled.",
+   "applies_to": {
+    "box": [
+     804,
+     1178,
+     1244,
+     1294
+    ]
+   },
+   "for": [
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "Left out as too small for walls: twelve pillars about 10 px across, at x 816, 912, 976, 1072, 1136 and 1232 in rows at y 844 and 924, the half pillars and gate jambs at the hall's ends, and the posts at x 944 and 1104 on the north and south walls. The two rows could be small decorations.",
+   "applies_to": {
+    "box": [
+     704,
+     768,
+     1344,
+     1000
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tower-arms",
+   "text": "The three narrow outlines with bare paper round each disc are beams with their top at 84.0 yalm, 1.5 yalm over the disc, with a dark fin on the inner end. Nobody crosses them, so they are no floor and need no arrow. The beam is 6 to 8 px wide; it is drawn 12 px wide so that the paper shows. The short lines at the disc, which svgq lint calls stubs, close the outlines on purpose.",
+   "applies_to": {
+    "box": [
+     772,
+     1186,
+     1276,
+     1320
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9023100d1d6a808a09ef4a69c9a8f9b6a57aef70",
+    "features.geojson": "caea4900c943f20efba383e3ee3af9d7e44d936c",
+    "frame.json": "35725c8efe30f3cb00efc7fee0dec7d9c87f5e1d",
+    "trim.json": "2623fe0bb1dd653f9f54edd003d9a8e12b617550",
+    "walkable.geojson": "c89dd767834e24f7dbf9b5b4ffad1e6e102727af"
+   },
+   "outputs": {
+    "drawing.svg": "74d5faa5d7f9519af3188a403fd2219ff15070df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9023100d1d6a808a09ef4a69c9a8f9b6a57aef70",
+    "features.geojson": "caea4900c943f20efba383e3ee3af9d7e44d936c",
+    "frame.json": "35725c8efe30f3cb00efc7fee0dec7d9c87f5e1d",
+    "trim.json": "2623fe0bb1dd653f9f54edd003d9a8e12b617550",
+    "walkable.geojson": "c89dd767834e24f7dbf9b5b4ffad1e6e102727af"
+   },
+   "outputs": {
+    "drawing.svg": "710d300e34deb7ba0e40650bddcaff8661636963"
+   }
+  }
+ ]
+}

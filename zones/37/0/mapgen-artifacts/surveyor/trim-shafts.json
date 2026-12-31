@@ -1,0 +1,13 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "arena", "why": "the halls, the two corridors and the round platforms at their south ends",
+   "target": [{"source": "main"}],
+   "exclude": [
+     {"source": "main", "box": [272, 315, 320, 371], "h": [-94.5, -77]},
+     {"source": "main", "box": [192, 315, 240, 371], "h": [-78.5, -77]},
+     {"source": "main", "h": [-67.2, -53]}],
+   "ops": [{"op": "cut", "above": 3, "why": "vaults and roofs over the floor"}]},
+  {"name": "shafts", "why": "the bottoms of the two shafts, under the round platforms of arena",
+   "target": [
+     {"source": "main", "box": [272, 315, 320, 371], "h": [-94.5, -77]},
+     {"source": "main", "box": [192, 315, 240, 371], "h": [-78.5, -77]}],
+   "ops": [{"op": "cut", "above": 0.5, "why": "the platforms, their struts and the shaft walls, which lean in over the bottoms"}]}]}

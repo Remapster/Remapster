@@ -1,0 +1,58 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the halls, the two corridors and the round platforms at their south ends",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      330,
+      240,
+      368
+     ],
+     "h": [
+      -78.5,
+      -77.5
+     ],
+     "why": "invisible flat square across the west shaft at -78: nothing is drawn at its height (the drawn bottom is at -86), its corners lie in the rock behind the shaft walls, and the brief has it out of reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272,
+      330,
+      320,
+      368
+     ],
+     "h": [
+      -94.5,
+      -93.5
+     ],
+     "why": "the same in the east shaft at -94 (drawn bottom at -102)"
+    },
+    {
+     "op": "cut",
+     "above": 2.3,
+     "why": "vaults and roofs over the floor"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "h": [
+      -66.6,
+      -53
+     ]
+    }
+   ]
+  }
+ ]
+}

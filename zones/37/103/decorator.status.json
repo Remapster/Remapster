@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d875fcf5ace0dcfd493a91020f373558cc83ae5f",
+    "edges.geojson": "848dc460cc5f5493c33cb1490a5a93b362fc5507",
+    "features.geojson": "b24f078eb4100c6ba5ca9e6589a23b34376c2798",
+    "frame.json": "81eba5b00d9d9c920ed35935c70a701b0b9699b1",
+    "trim.json": "b0fa55bd54d51ae6855f22e02690dc2486ba7549",
+    "walkable.geojson": "b27497137fa135da49889bb5e3d87bc88eec3aba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-elevator-label-west",
+   "text": "The round platform has no name. The brief marks it as a teleporter inside the zone (teleporter_d), which gets none (N-02). Whether it is a lift is not known; if it is, it needs the label Elevator (E-10).",
+   "applies_to": {
+    "box": [
+     832,
+     1136,
+     896,
+     1270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-elevator-label-east",
+   "text": "The round platform has no name: the brief says people only arrive here, and places of arrival get none (N-02). If it is a lift, it needs the label Elevator (E-10).",
+   "applies_to": {
+    "box": [
+     1152,
+     1136,
+     1216,
+     1270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-pattern-left-out",
+   "text": "The white bands in the floor of the halls and corridors, and the low steps along the hall walls, are left out on purpose: they are flat or nearly so, and stop nobody.",
+   "applies_to": {
+    "box": [
+     704,
+     724,
+     1344,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d875fcf5ace0dcfd493a91020f373558cc83ae5f",
+    "edges.geojson": "848dc460cc5f5493c33cb1490a5a93b362fc5507",
+    "features.geojson": "b24f078eb4100c6ba5ca9e6589a23b34376c2798",
+    "frame.json": "81eba5b00d9d9c920ed35935c70a701b0b9699b1",
+    "trim.json": "b0fa55bd54d51ae6855f22e02690dc2486ba7549",
+    "walkable.geojson": "b27497137fa135da49889bb5e3d87bc88eec3aba"
+   },
+   "outputs": {
+    "decor.svg": "e3ce313338604788d02de7f6b23c739d435e6e7b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

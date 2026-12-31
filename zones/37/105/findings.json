@@ -1,0 +1,141 @@
+{
+ "format": "remapster-findings/2",
+ "map": "37/105",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:51Z",
+   "reviewed": {
+    "decor.svg": "a475befc17efc032c466b51c7fe6443e377f1cea",
+    "drawing.svg": "d70b50de5b321f03d9ca73b2b872463614754181",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "fddab58eff117435e3d012b473e64c593476968e"
+   },
+   "coverage": {
+    "F-6": "north-west side room matches texture and heights, both gates to it open, walls join",
+    "G-6": "north end closed at the shut gate, as the handoff says; hall wall follows the data",
+    "F-7": "west end closed at the shut gate, both side-room gates open, walls join",
+    "G-7": "raised way open to the west, ledges along both sides with shadow below; their west ends are cut off square (raised for compose)",
+    "H-6": "both hall walls slant and join, solid ground between the halls left as paper",
+    "I-6": "north end closed at the shut gate, mirror of G-6, hall wall follows the data",
+    "H-7": "middle gate open between the halls, four ledges meet the hall walls, shadow on the low side",
+    "I-7": "raised way open to the east, ledges mirror G-7; their east ends are cut off square (raised with G-7)",
+    "J-6": "north-east side room mirrors F-6, both gates open, walls join",
+    "J-7": "east end closed at the shut gate, both side-room gates open, walls join",
+    "H-8": "south ends of the hall walls slant and join, paper between them, no floor missing",
+    "F-8": "south-west side room mirrors F-6, gates open, walls join",
+    "G-8": "gate _114 open 24 px as its doorway; the narrower opening is explained by the gate-114 handoff (R-06)",
+    "F-9": "corridor wall and tower wall join, pylon beam reaches the wall, panel open under it",
+    "G-9": "ramp open between the two rails, shaft filled on both sides; north ends of the rails are cut off square (raised with G-7)",
+    "F-10": "west panel, solid pillar and shaft rim follow the pictures; the south panel behind the pillar has full lines (raised)",
+    "G-10": "platform, ring, shaft and south pylon in place; _11u is no door in a wall, so no opening is needed; south panel lines and marker raised",
+    "I-8": "gate to the east corridor open 22 px, no door in the data there, walls join",
+    "J-8": "south-east side room mirrors F-8, gates open, walls join",
+    "I-9": "ramp open between the two rails, mirror of G-9, shaft filled on both sides; rail ends square too (raised with G-7)",
+    "J-9": "corridor and tower walls join, pylon beam as in the west tower",
+    "I-10": "east platform, ring, shaft and south pylon as in the west tower; the ground at -100 is the shaft's, so a pit and no floor is right; south panel and marker raised",
+    "J-10": "east panel and solid pillar follow the pictures; south panel raised with F-10"
+   },
+   "summary": "Two mirrored halls with four side rooms, a raised way between them, and two towers with round platforms over a shaft. Walls, gates, ledges and floors agree with the pictures, and a player can find the way from the east platform to the west one. Only blemishes are left: the open ends of eight lines are cut off square, the south panels of the towers have full lines though nobody gets there, and two markers lie on those panels."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-7/c1",
+   "box": [
+    890,
+    846,
+    926,
+    922
+   ],
+   "ids": [
+    "ledge-t0c708",
+    "ledge-t1e279",
+    "ledge-t65ca9",
+    "ledge-t06df1",
+    "wall-103",
+    "wall-104",
+    "wall-203",
+    "wall-204"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "open ends of ledges and rails are cut off square",
+   "text": "The four ledges of the raised way end in the open at (896, 852), (896, 916), (1152, 852) and (1152, 916), and the four rails of the ramps at (848, 1120), (880, 1120), (1168, 1120) and (1200, 1120). In map.svg each keeps its full width to a square end. W-10 asks for a taper there: over the last 28 px, or a quarter of a built wall under 112 px and then to half its width. The lines in drawing.svg are plain and right, so this is compose's. If compose takes the two ends of a pair for the sides of an opening, that is the point to decide: no wall goes on there, the ledge runs out where the drop does. Also in: I-7, G-9, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "G-10/a3",
+   "box": [
+    800,
+    1264,
+    928,
+    1322
+   ],
+   "ids": [
+    "wall-101",
+    "wall-201"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "south panels nobody reaches have full lines",
+   "text": "The floor pieces floor-3 (west tower) and floor-2 (east tower) south of the two square pillars are closed on all sides. The 3D view shows each pillar solid from the outer wall to the rim of the shaft, and the handoffs south-panels-west and south-panels-east say the same: nobody walks there. F-03 gives such a part lines of half strength; that the panel belongs to the tower people stand in is no exception there. Right: the floor stays; the stretch of wall-101 round it, (828, 1266), (802, 1281), (824, 1320), (904, 1320), (926, 1281), (900, 1266), becomes a wall of its own with data-unreached=\"1\", and the same stretch of wall-201, 320 px east, too. The rim of the shaft (wall-102, wall-202) and the rest of both walls keep their full strength. Also in: F-10, I-10, J-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "data",
+   "cell": "G-10/c3",
+   "box": [
+    909,
+    1267,
+    921,
+    1284
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "two hand-set markers lie on floor nobody reaches",
+   "text": "The marker teleporter_f at (915, 1278) and the marker map_to_e at (1139, 1273), set by hand, lie on the closed south panels of the towers, 2 to 3 px from a wall line. People come and go on the round platforms, whose middles are (864, 1236) and (1184, 1236); the brief's own entries for the two ways are close to those, at (864, 1245) and (1184, 1238). An editor should check the two positions. Nothing in the drawing depends on them. Also in: I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.989; all floor 0.989); marked not floor, in none of these shares: 1709.5 m.u.² of reached floor: arena.ops[1] 778 (west chamber: an undrawn square plane at -84 under the platform; it runs on behind the chamber's walls, and the ground drawn there is a dark funnel 7 yalm deeper); arena.ops[2] 885 (east chamber: the same undrawn square plane, at -100, under the platform and the storey below); arena.ops[3] 46.5 (east chamber: the tips of the three dark blade ornaments (si_wp_sn01) on the platform's rim, under 3 square yalms each, 5 yalm over it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d8cc88bcc43bec8be338db9abfa57ba92be8e93c",
+    "frame.json": "c722dcc41b4f1df3a3499ad96548db3783968ac1",
+    "walkable.geojson": "0ecf35e39d3d9e64398ceee786685d4e5c72edf6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "undrawn-walkway",
+   "text": "Between the two handrails, from the end of each corridor to the round platform, there is floor the game draws nothing for: a ramp from -79 to -77.6. The picture shows the dark shaft through it. It is floor: draw it as part of the walkway, with no wall across. The preview has a stray line across it in the east chamber, at about v 315.",
+   "applies_to": {
+    "box": [
+     210,
+     302,
+     302,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-hole",
+   "text": "Each round platform looks like a ring with a hole, but the floor data runs flat across the hole at -77.6. Draw a full round floor, not a ring. The data gives no picture of what fills the hole.",
+   "applies_to": {
+    "box": [
+     208,
+     323,
+     304,
+     339
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-planes",
+   "text": "Marked as not floor, and this is a judgement to check: the square plane of about 30 by 30 map units under each platform, at -84 in the west and -100 in the east (1663 square map units together). Nothing is drawn at it; what is seen below is a dark funnel 7 to 9 yalm deeper, and its corners run on behind the walls of the chamber. The style guide does not name such a plane. The cover counts it as reached; the brief calls the west one out of reach and does not list the east one. Without this mark the cover cannot pass, as the corners have nothing drawn over or under them but the wall. If players do land there, it needs a trim of its own; take the two notfloor operations out then.",
+   "applies_to": {
+    "box": [
+     200,
+     314,
+     312,
+     346
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-skirts",
+   "text": "The pale panels round each dark shaft are the lower, sloping part of the chamber's wall, about -79 to -82. The floor data counts them as floor, but the walkway and platform do not touch them in the pictures. I left them in the count and could not settle whether anyone gets onto them.",
+   "applies_to": {
+    "box": [
+     193,
+     312,
+     319,
+     352
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "blade-tips",
+   "text": "Marked as not floor: the tops of three dark blade ornaments on the rim of the east platform. The west platform has the same ornaments; the data has no floor on those. The trim cuts all six short, so they look odd from above.",
+   "applies_to": {
+    "box": [
+     284,
+     323,
+     308,
+     343
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "same-chambers",
+   "text": "The two chambers and corridors are the same shape. Small differences between them in the picture come from the cut, not from the place.",
+   "applies_to": {
+    "box": [
+     193,
+     283,
+     319,
+     352
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-game-map",
+   "text": "This map has no game map, so no shape of one was removed. The trim removes only ceilings and the upper walls.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d8cc88bcc43bec8be338db9abfa57ba92be8e93c",
+    "frame.json": "c722dcc41b4f1df3a3499ad96548db3783968ac1",
+    "walkable.geojson": "0ecf35e39d3d9e64398ceee786685d4e5c72edf6"
+   },
+   "outputs": {
+    "trim.json": "b63a26758bcc12435733c17f3c9e52655036be57"
+   }
+  }
+ ]
+}

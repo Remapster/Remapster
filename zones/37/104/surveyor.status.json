@@ -1,0 +1,148 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.999; all floor 0.990); marked not floor, in none of these shares: 2229 m.u.² of reached floor: arena.ops[1] 885 (west tower: unseen flat plate at the foot of the shaft, 20 yalm under this storey; nothing is drawn at its height); arena.ops[2] 778 (east tower: the same unseen plate at the foot of the shaft, 4 yalm under this storey); arena.ops[3] 472 (hall: tops of the beams between the pillars and faces of the vault, 6 yalm and more over the floor); arena.ops[4] 94 (both towers: tops of the three dark fins round each teleporter ring, 5 yalm over it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "caea4900c943f20efba383e3ee3af9d7e44d936c",
+    "frame.json": "35725c8efe30f3cb00efc7fee0dec7d9c87f5e1d",
+    "walkable.geojson": "c89dd767834e24f7dbf9b5b4ffad1e6e102727af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "unseen-ramp-and-ring",
+   "text": "In both towers people walk on floor that nothing draws. Between the two rails a ramp runs from the chamber floor (80 to 81 yalm) south and up to the teleporter ring, and the ring is filled by a flat disc at 82.4 yalm. The pictures show the dark shaft there instead. The floor data (walkable.floor-L1.png) has both. Suggestion: draw ramp and full disc as floor, with the rails and the rim of the ring as its edges. East tower: the same, 80 map units further east.",
+   "applies_to": {
+    "box": [
+     207,
+     280,
+     225,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tower-shafts",
+   "text": "The dark ground round the two rings is the bottom of the shaft, far below: no floor. The data has an unseen flat plate in it (60 yalm in the west, 76 in the east), which the trim marks as not floor. The traced lines miss most of the outline of the shaft and its shelves, and the short lines inside the rings are pillars deep in the shaft.",
+   "applies_to": {
+    "box": [
+     193,
+     290,
+     319,
+     331
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-shelves",
+   "text": "The pale shelves round both shafts, 78 to 79 yalm, are the curved lower wall of the shaft. The data has floor on them, but brief.md calls the two chambers' south ends out of reach, and in 3D they look like wall. They stay visible in the trim, so that this can be decided from the picture.",
+   "applies_to": {
+    "box": [
+     193,
+     290,
+     319,
+     331
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gates",
+   "text": "Seen in 3D: the two gates in the north (216,182 and 296,182) and those at the west and east end of the hall (177,221 and 335,221) are shut, with no exit and no passage in the data. The south-west gate (216,261) is an open arch. The south-east one (296,261) is the door _113, so an opening. The traced lines run across both south gates.",
+   "applies_to": {
+    "box": [
+     176,
+     181,
+     336,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The cut takes the hall's two rows of pillars down to their feet, and the beams between them: no floor is hidden by them any more, but the picture shows only small dark marks. They stand at x 204, 228, 244, 268, 284 and 308, in rows at y 211 and y 231; four half pillars stand at the west and east walls in the same rows, and four posts at the north and south walls at x 236 and 276.",
+   "applies_to": {
+    "box": [
+     176,
+     192,
+     336,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "other-storeys",
+   "text": "Removed above the floor: the vault of the hall, the tower tops, and in the east tower the storey above, 16 yalm higher. Under the west tower lies a like storey 16 yalm lower. Neither is floor of this storey; that they are the ones of maps 37/105 and 37/103 is my reading of the passages in brief.md. There is no game map to compare with.",
+   "applies_to": {
+    "box": [
+     193,
+     261,
+     319,
+     331
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "caea4900c943f20efba383e3ee3af9d7e44d936c",
+    "frame.json": "35725c8efe30f3cb00efc7fee0dec7d9c87f5e1d",
+    "walkable.geojson": "c89dd767834e24f7dbf9b5b4ffad1e6e102727af"
+   },
+   "outputs": {
+    "trim.json": "2623fe0bb1dd653f9f54edd003d9a8e12b617550"
+   }
+  }
+ ]
+}

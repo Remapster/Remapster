@@ -1,0 +1,92 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the hall, its doorways, and the two teleporter chambers south of it; all on one storey",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      77.5,
+      83.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "vaults, roofs and the upper parts of the two tower shafts over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      285,
+      240,
+      332
+     ],
+     "h": [
+      59.5,
+      60.5
+     ],
+     "why": "west tower: unseen flat plate at the foot of the shaft, 20 yalm under this storey; nothing is drawn at its height"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272,
+      285,
+      320,
+      332
+     ],
+     "h": [
+      75.5,
+      76.5
+     ],
+     "why": "east tower: the same unseen plate at the foot of the shaft, 4 yalm under this storey"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      176,
+      180,
+      336,
+      260
+     ],
+     "h": [
+      86,
+      95
+     ],
+     "why": "hall: tops of the beams between the pillars and faces of the vault, 6 yalm and more over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      285,
+      320,
+      332
+     ],
+     "h": [
+      87,
+      88
+     ],
+     "why": "both towers: tops of the three dark fins round each teleporter ring, 5 yalm over it"
+    },
+    {
+     "op": "cut",
+     "above": 2.3,
+     "box": [
+      176,
+      180,
+      336,
+      260
+     ],
+     "why": "hall: lower part of the inward leaning walls, 2.5 yalm over the edge of the floor"
+    }
+   ]
+  }
+ ]
+}

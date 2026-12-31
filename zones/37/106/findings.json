@@ -1,0 +1,115 @@
+{
+ "format": "remapster-findings/2",
+ "map": "37/106",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T19:49Z",
+   "reviewed": {
+    "decor.svg": "f93fdac48b52701b4796f55d27b3662802d0d276",
+    "drawing.svg": "3ad6485bdbcaad354c5bc49529001501152387b2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7d6778b0ce294cdbe57ff87e8d6a4851b1c61308"
+   },
+   "coverage": {
+    "F-6": "outline of the west hall follows the data; the shallow bays in the wall are rightly left out",
+    "G-6": "ledge-1 stands on the 2 yalm drop, its open end at the smooth ramp; clean",
+    "F-7": "west wall right; ledge-2 stands beside the smooth ramp, which stays open",
+    "G-7": "ledge follows the edge of the upper way; both columns stand where the height map has them, close to the ledge as in the models",
+    "H-6": "inner walls of both halls meet ledge-1 and ledge-3; clean",
+    "I-6": "mirror of G-6, ledge-3 on the drop beside the ramp; clean",
+    "H-7": "the arch is open 24 px between its piers, as the heights show; the shut gate alcoves are closed by a wall",
+    "I-7": "ledge and columns as in the heights, the inner corner right",
+    "J-6": "outline of the east hall follows the data, mirror of F-6; clean",
+    "J-7": "east wall right; ledge-4 beside the ramp, which stays open",
+    "F-8": "south wall and ledge-2 meet; clean",
+    "G-8": "the arch is open 24 px between its piers, as the heights show; the shut gate alcove is closed",
+    "F-9": "corridor and slope follow the floor data; the north-west arm stops at the shaft's edge though it crosses the slope, raised as low",
+    "G-9": "both rails and the bridge right, the way onto the platform is open; the north-east arm as in F-9",
+    "F-10": "sloping floor closed at the south-west pier, as the floor data and heights show",
+    "G-10": "platform light, shaft brown, south-east pier right; the south piece keeps full lines, as reachable.geojson does not call it out of reach; the south arm is raised under F-9",
+    "I-8": "door _115 is open as wide as the clear way between its piers, 24 px; the narrow opening the check reports is right",
+    "J-8": "south wall and ledge-4 meet; clean",
+    "I-9": "corridor, rails and bridge as in the west room; the north-west arm stops at the shaft's edge, see F-9",
+    "J-9": "slope follows the floor data; the north-east arm as in F-9",
+    "I-10": "mirror of the west room; door _11v is a point on the platform without height, so no line is right; the south arm is raised under F-9",
+    "J-10": "sloping floor closed at the south-east pier, as the floor data shows"
+   },
+   "summary": "Two mirrored halls joined by an arch, each with a corridor to a teleporter room. Walls, ledges, openings, platforms and shafts agree with the heights and the floor data, and the ways can be followed. Two blemishes are left: the arms of the platforms stop short, and the ledges end in two ways beside the ramps."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "F-9/d4",
+   "box": [
+    796,
+    1187,
+    828,
+    1212
+   ],
+   "ids": [
+    "west-arm-nw",
+    "west-arm-ne",
+    "west-arm-s",
+    "east-arm-nw",
+    "east-arm-ne",
+    "east-arm-s"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The platform arms stop at the shaft, though they cross the sloping floor",
+   "text": "Each arm is drawn only over the shaft. In the 3D view it runs on over the sloping floor to a pillar at the outer wall. The heights show its top at 81.8 yalms over a slope of about 79: at x 806 from y 1195 to 1201, and the same at (922, 1198), (864, 1300), (1126, 1198), (1242, 1198) and (1184, 1300). The map shows bare floor there, so nobody sees that something stands across it. Right: each of the six arms goes on in the same width and style to the outer wall, as a landmark over the floor. No wall is asked for: the floor data keeps a way past the arms. Also in: G-9, G-10, I-9, J-9, I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "G-7/c1",
+   "box": [
+    906,
+    794,
+    928,
+    850
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4",
+    "ledge-tb7f0f",
+    "ledge-tc31e9"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two ledges beside each ramp end differently",
+   "text": "At each of the four ramps one ledge narrows to a point (ledge-1 to ledge-4) and the one opposite is cut off square (ledge-tb7f0f, ledge-tc31e9). The square ends lie close to the columns, which may count as a line they meet. W-10 keeps the ends at an opening wide, so both sides of a ramp should end alike, in full width. Also in: F-7, I-6, I-7, J-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

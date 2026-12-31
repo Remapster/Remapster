@@ -1,0 +1,8 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "halls", "why": "all halls and corridors, and the two six-sided chambers at the south end with their ring platform at 2.4 yalm",
+   "target": [{"source": "main", "level": 0}, {"source": "main", "level": 1, "box": [204, 340, 308, 400], "h": [-3, 3]}],
+   "exclude": [{"source": "main", "box": [204, 364, 308, 400], "h": [-30, -3.5]}],
+   "ops": [{"op": "cut", "above": 2.5, "why": "ceilings and upper walls over the halls"}]},
+  {"name": "shafts", "why": "the bottom of the two shafts under the ring platforms, at -4 (west) and -20 yalm (east)",
+   "target": [{"source": "main", "level": 0, "box": [204, 364, 308, 400], "h": [-30, -3.5]}],
+   "ops": [{"op": "cut", "above": 2.5, "why": "ring platforms, beams and chamber walls over the shafts"}]}]}

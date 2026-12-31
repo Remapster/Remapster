@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "52f8ab4879075061381b99a65d2a841295224d12",
+    "edges.geojson": "c01bf22f61d7207d95ad53d9655b82a690a7ffef",
+    "features.geojson": "121c576fc3d537d23d5442163c76bd54f683d4c8",
+    "frame.json": "202e1a23b9653a924e4ceb2542eb29bbb7fca58a",
+    "trim.json": "675d139ca138170bca835a4e55c0318784b9fc9d",
+    "walkable.geojson": "5fa26a958693aa9318cb115e0b61e56a3eb07664"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "No label stands on this map, and that is meant: there is no game map, no exit, no room, and no file here names a hall. The names of the groups in the drawing (Great hall, West portal and so on) are ours, not the game's.",
+   "applies_to": {
+    "box": [
+     640,
+     400,
+     1408,
+     1645
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "The small circles are round pillars that stand on the floor from floor to ceiling, seen in 3D. Those of the north hall and the square halls stand on the edge of a ledge, so they cover a piece of its line; svgq.py decor-check lists them for that. The 12 of the great hall do not show in the texture map, as the trim cuts them away; their places come from the gaps in the walkable floor and the dark ornaments on both sides of each.",
+   "applies_to": {
+    "box": [
+     640,
+     440,
+     1408,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "No stairs are drawn: every climb is a smooth ramp in the texture and the 3D pictures. No red arrows either: stops.geojson has no drop, and unseen walls stop people at the ledges.",
+   "applies_to": {
+    "box": [
+     640,
+     400,
+     1408,
+     1400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "portal-rings",
+   "text": "The circle in each portal is the inner edge of the ring; its outer edge is the cartographer's wall. The three bars over the pit are the struts that hold the ring. Nobody walks on them.",
+   "applies_to": {
+    "box": [
+     872,
+     1540,
+     1176,
+     1640
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "marker-map-to-a",
+   "text": "The marker map_to_a at (1122,1850) lies about 210 px south of the last floor, on empty paper. It was set by hand. Nothing is drawn for it; somebody should say whether it is in the right place.",
+   "applies_to": {
+    "box": [
+     1100,
+     1830,
+     1144,
+     1870
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "52f8ab4879075061381b99a65d2a841295224d12",
+    "edges.geojson": "c01bf22f61d7207d95ad53d9655b82a690a7ffef",
+    "features.geojson": "121c576fc3d537d23d5442163c76bd54f683d4c8",
+    "frame.json": "202e1a23b9653a924e4ceb2542eb29bbb7fca58a",
+    "trim.json": "675d139ca138170bca835a4e55c0318784b9fc9d",
+    "walkable.geojson": "5fa26a958693aa9318cb115e0b61e56a3eb07664"
+   },
+   "outputs": {
+    "decor.svg": "8cb42ae711ed40c34522dd9f293d98c507afd5b8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

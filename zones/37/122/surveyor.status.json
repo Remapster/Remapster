@@ -1,0 +1,161 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (halls 0.997, shafts 0.983; all floor 0.981); marked not floor, in none of these shares: 278.6 m.u.² of reached floor: halls.ops[1] 218.4 (tops of walls and gate frames and the sills of the high windows, 2 to 20 yalms over the floor beside them: nobody gets up there); halls.ops[2] 60.2 (tips of the six upright fins round the teleporter rings, 5 yalms over the ring); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6fe8e1deb291a8f669912dc1e8ace03ce9194480",
+    "frame.json": "b7dbb003181da9e0151c2000065afee799c38ad4",
+    "walkable.geojson": "2368205ea9e1583a1dd0e7cd30535e06c79c6305"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hexagon-no-lines",
+   "text": "The two hexagonal teleporter halls have no traced outer wall line and no line round most of the shaft edge. Other tracing settings and higher cuts did not bring one. Draw both from the halls picture: the outer edge of the pale floor, and the edge of the dark shaft. The two halls have the same shape, 64 map units apart.",
+   "applies_to": {
+    "box": [
+     205,
+     313,
+     307,
+     348
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-invisible-floor",
+   "text": "Between the two rails and inside the ring, the data has floor at about 161 to 162.4 yalms, level with the ring, but no drawn surface: the picture shows the dark shaft there. By the floor data this is the way from the hall onto the ring. It is floor over the shaft, not a hole. The cover counts it as visible, and its list of floor no picture shows names it too, for this reason.",
+   "applies_to": {
+    "box": [
+     205,
+     313,
+     307,
+     348
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-bottoms",
+   "text": "The shafts trim shows what lies under the rings. The data has one flat square floor there, at 140 yalms in the west and 156 in the east, with nothing drawn at that height: the visible bottom is a funnel 1 to 9 yalms lower. It looks like a plane that catches a fall, but the data does not say so. I found no stairs or ramp down to it in the pictures. Whether it is drawn as floor or as a dark shaft is open.",
+   "applies_to": {
+    "box": [
+     205,
+     313,
+     307,
+     348
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-corners",
+   "text": "The corners of those square floors lie outside the shaft walls, where nothing is drawn, so no picture can show them. The target of the shafts trim leaves them out. They are not marked as not floor, and still count as missing in the overall cover.",
+   "applies_to": {
+    "box": [
+     205,
+     313,
+     307,
+     348
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-tops-not-floor",
+   "text": "Marked as not floor: the tops of walls and gate frames and the sills of the high windows (168 yalms and up), and the tips of the six fins round the rings (167.5). They lie 2 to 20 yalms over the floor beside them, and I saw no way up.",
+   "applies_to": {
+    "box": [
+     120,
+     155,
+     392,
+     355
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dark-niches",
+   "text": "The four small dark squares beside the middle chambers, at about (237,241), (237,279), (275,241) and (275,279), are drawn geometry with no floor data. They get wall lines in the preview; they are no rooms people enter by the data.",
+   "applies_to": {
+    "box": [
+     232,
+     234,
+     280,
+     286
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-game-map",
+   "text": "There is no game map of this map, so no shape of it can have been removed. The trims take away ceilings, vaults, the upper walls and the upper parts of the fins.",
+   "applies_to": {
+    "box": [
+     120,
+     155,
+     392,
+     355
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6fe8e1deb291a8f669912dc1e8ace03ce9194480",
+    "frame.json": "b7dbb003181da9e0151c2000065afee799c38ad4",
+    "walkable.geojson": "2368205ea9e1583a1dd0e7cd30535e06c79c6305"
+   },
+   "outputs": {
+    "trim.json": "7d59ccde41c4dd089c71011caf8d8575f5b74f21"
+   }
+  }
+ ]
+}
