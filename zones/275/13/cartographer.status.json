@@ -53,12 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "3a6c31a9acd87445e04a88d057612da0bf043b07",
+    "edges.geojson": "7926674dd1b9529a1e6a146ebd4c090505ba9246",
+    "features.geojson": "703f76082242b6509bd72c828a5cfad740e57d86",
+    "frame.json": "1ef4d36990064d3cdc69f2df3c5c9a979575c5f2",
+    "trim.json": "f4e84d0014f95d3c5e24bd1981cf972f75952040",
+    "walkable.geojson": "32d88d69e7804fe6849bc4072093a06d90017ee3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "dividing-wall",
-   "text": "The wall through the hall at I-9 is real, about 9 px thick, with door _7m3 as the only way through. The game map leaves it out. Drawn on purpose, as two blocks open to the land north and south.",
    "applies_to": {
     "box": [
      1097,
@@ -67,6 +83,8 @@
      1165
     ]
    },
+   "id": "dividing-wall",
+   "text": "The wall through the hall at I-9 is real, about 9 px thick, with door _7m3 as the only way through. The game map leaves it out. Drawn on purpose, as two blocks open to the land north and south.",
    "for": [
     "decorator",
     "reviewer"
@@ -76,8 +94,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hall-steps",
-   "text": "The hall at I-9 steps in towards the dividing wall on both long sides, about 4 yalm at a time. The game map draws a plain rectangle; the drawing follows the data.",
    "applies_to": {
     "box": [
      1080,
@@ -86,6 +102,8 @@
      1174
     ]
    },
+   "id": "hall-steps",
+   "text": "The hall at I-9 steps in towards the dividing wall on both long sides, about 4 yalm at a time. The game map draws a plain rectangle; the drawing follows the data.",
    "for": [
     "decorator",
     "reviewer"
@@ -95,8 +113,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "east-door",
-   "text": "Door _7mu to 275/14 is open in the east wall. The game map draws a closed wall there; the zone's geometry has a corridor behind it.",
    "applies_to": {
     "box": [
      1196,
@@ -105,6 +121,8 @@
      1098
     ]
    },
+   "id": "east-door",
+   "text": "Door _7mu to 275/14 is open in the east wall. The game map draws a closed wall there; the zone's geometry has a corridor behind it.",
    "for": [
     "decorator",
     "reviewer"
@@ -114,27 +132,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "east-passage",
-   "text": "The east corridor from the hall at I-7 is open at its end, as a passage to 275/0 (F002, which goes before F001). The patterned slab at about x 1297 is taken as a door that fills nearly the whole width, so the opening is as wide as the corridor, 18 px. In 3D no floor shows right behind the slab, and the brief does not list it under its doors.",
-   "applies_to": {
-    "box": [
-     1280,
-     880,
-     1336,
-     912
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "red-cross",
-   "text": "The dark red cross in the middle of the hall at I-7 is a pattern people walk level over. No ledge, pit or hole is meant, though the drops report lists its edges.",
    "applies_to": {
     "box": [
      1092,
@@ -143,6 +140,8 @@
      920
     ]
    },
+   "id": "red-cross",
+   "text": "The dark red cross in the middle of the hall at I-7 is a pattern people walk level over. No ledge, pit or hole is meant, though the drops report lists its edges.",
    "for": [
     "decorator",
     "reviewer"
@@ -152,8 +151,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "door-ends",
-   "text": "The corridors are 18 px wide and their end doors (_7mt, _7mv, _pmc) 12 px, so the way narrows by 3 px a side at each of them. Meant.",
    "applies_to": {
     "box": [
      1168,
@@ -162,6 +159,8 @@
      734
     ]
    },
+   "id": "door-ends",
+   "text": "The corridors are 18 px wide and their end doors (_7mt, _7mv, _pmc) 12 px, so the way narrows by 3 px a side at each of them. Meant.",
    "for": [
     "reviewer"
    ],
@@ -170,8 +169,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "area-names",
-   "text": "The group names North hall, Great hall and Four chambers are only the cartographer's own. No data names them: make no labels of them.",
    "applies_to": {
     "box": [
      768,
@@ -180,6 +177,8 @@
      1253
     ]
    },
+   "id": "area-names",
+   "text": "The group names North hall, Great hall and Four chambers are only the cartographer's own. No data names them: make no labels of them.",
    "for": [
     "decorator",
     "reviewer"
@@ -187,6 +186,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "lift-shaft",
+   "text": "The brown square at J-6 to K-8 is an open lift shaft that nobody can walk on, drawn as a pit for the remark lift-shaft-pit. The east corridor from the hall at I-7 ends at its west edge, with a line across. This replaces the earlier handoff east-passage and goes before F002 and the brief's passage to 275/0 at (1296, 896). Put no lift, platform, name or arrow there.",
+   "applies_to": {
+    "box": [
+     1287,
+     811,
+     1457,
+     981
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-piers",
+   "text": "The two shallow points in the west and east walls of the hall at I-9, tips (1046, 1120) and (1186, 1120), are solid piers, drawn for the remark wall-blocks-in-halls. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     1031,
+     1067,
+     1201,
+     1173
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -233,6 +270,22 @@
    },
    "outputs": {
     "drawing.svg": "7e0c3912a133d52797ce3b91c70c22fca266bbe1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "3a6c31a9acd87445e04a88d057612da0bf043b07",
+    "edges.geojson": "7926674dd1b9529a1e6a146ebd4c090505ba9246",
+    "features.geojson": "703f76082242b6509bd72c828a5cfad740e57d86",
+    "frame.json": "1ef4d36990064d3cdc69f2df3c5c9a979575c5f2",
+    "trim.json": "f4e84d0014f95d3c5e24bd1981cf972f75952040",
+    "walkable.geojson": "32d88d69e7804fe6849bc4072093a06d90017ee3"
+   },
+   "outputs": {
+    "drawing.svg": "f017e25e598bfed03699f4cb3e00131e4484aea9"
    }
   }
  ]
