@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "229db6e1644f534d444771234de542467bcce011",
+    "features.geojson": "d96fe28c1315d9c54374120b01a28f7749bebbe1",
+    "frame.json": "d93ecc9b2a81785355ae951c92e2b850b19415da",
+    "trim.json": "86a987ffa1b0590e6ef70d1e06ca3b47feab7fbe",
+    "walkable.geojson": "153b721d350b39e633d66e11ef351b5a8deaf71b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-inner-foot",
+   "text": "The rim is one line, at the inner foot of the low parapet (about 1 yalm high), where people stop. The parapet's top and its broken outer edge, about 8 to 10 px behind it, are left out on purpose: nobody gets onto them, and a second line so close reads badly (W-05, W-07). So the strips in the brief's table 'Floor nobody walks' that lie on the parapet have no floor.",
+   "applies_to": {
+    "box": [
+     590,
+     780,
+     1424,
+     1372
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-arena",
+   "meant": true,
+   "text": "The arena is closed all round (T-06). Its only way in or out is the teleporter Veridical Conflux 12 at 626,1284, which is no opening in the rim. No exit label or arrow.",
+   "applies_to": {
+    "box": [
+     590,
+     780,
+     1424,
+     1372
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Four broken stairways, plain floor in the drawing, steps to be drawn across the way (treads run west to east): 1115-1141 x 794-816 (goes down to the north), 859-885 x 895-945 (up to the north), 1115-1141 x 1216-1265 (up to the south), 603-629 x 1345-1367 (down to the south). Each ends broken in the air and is closed by a jagged wall line. The two diagonal ramps between the terraces have no steps: plain floor.",
+   "applies_to": {
+    "box": [
+     590,
+     780,
+     1156,
+     1372
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fountain-basin",
+   "text": "The closed line wall-1 is the water's edge in the fountain, and the floor is cut out inside it: fill it with water, it is no pit. The basin's stone rim outside it, out to about 954-1046 x 1032-1128 and up to 0.7 yalm high, its four slanting beams and the figure in the middle (988-1012 x 1062-1098) are not drawn: they belong to the fountain as a landmark.",
+   "applies_to": {
+    "box": [
+     952,
+     1032,
+     1048,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bare-earth",
+   "text": "Five patches of bare earth lie on the stone floor in the colour of natural ground, with no line, as people walk over them. Where three of them reach the broken edge of a terrace, the rim is a natural line; everywhere else it is built.",
+   "applies_to": {
+    "box": [
+     688,
+     958,
+     1398,
+     1286
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-feet",
+   "text": "The square blocks at the corners of the bays and the four pointed feet of spikes round the north-east curve stand outside the rim and are left out. The points of three spikes reach up to 6 px into the floor there: too small for a line (W-07).",
+   "applies_to": {
+    "box": [
+     688,
+     792,
+     1424,
+     1216
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "229db6e1644f534d444771234de542467bcce011",
+    "features.geojson": "d96fe28c1315d9c54374120b01a28f7749bebbe1",
+    "frame.json": "d93ecc9b2a81785355ae951c92e2b850b19415da",
+    "trim.json": "86a987ffa1b0590e6ef70d1e06ca3b47feab7fbe",
+    "walkable.geojson": "153b721d350b39e633d66e11ef351b5a8deaf71b"
+   },
+   "outputs": {
+    "drawing.svg": "adfcd93eea6a142ae0f5e0f9192c8407829b975d"
+   }
+  }
+ ]
+}
