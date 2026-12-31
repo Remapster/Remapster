@@ -1,0 +1,76 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the arena, the two side chambers, the ramp to the gate, the corridor and the round hall",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      240,
+      237,
+      272,
+      273
+     ],
+     "h": [
+      -5.5,
+      -3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      95,
+      312,
+      273
+     ],
+     "h": [
+      4,
+      16
+     ],
+     "why": "tops of the stone tablet, of the wall bulges and of the arch over the gate, 2 to 13 yalms over the floor; nobody gets onto them"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the arena, the side chambers, the corridor and the round hall"
+    }
+   ]
+  },
+  {
+   "name": "pit",
+   "why": "the low floor that runs on under the ramp to the gate, 6 to 7 yalms below it",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      236,
+      237,
+      276,
+      273
+     ],
+     "h": [
+      -5.5,
+      -3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -1.5,
+     "why": "the ramp to the gate, with the arena's floor beside it"
+    }
+   ]
+  }
+ ]
+}

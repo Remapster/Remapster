@@ -1,0 +1,218 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (chamber 0.992; all floor 0.992); marked not floor, in none of these shares: 803.1 m.u.² of reached floor: chamber.ops[5] 193.8 (tops and ledges of the tablet and plinth: an altar stone, no floor); chamber.ops[6] 219.3 (ground buried under the plinth of the tablet); chamber.ops[7] 150.2 (floor mesh buried inside the solid stage: nobody stands under it); chamber.ops[8] 7.5 (floor mesh buried inside the solid stage: nobody stands under it); chamber.ops[9] 8.6 (floor mesh buried inside the solid stage: nobody stands under it); chamber.ops[10] 69.5 (floor mesh buried inside the solid stage: nobody stands under it); chamber.ops[11] 52.7 (floor mesh buried inside the solid stage: nobody stands under it); chamber.ops[12] 34.2 (floor mesh buried inside the solid stage: nobody stands under it); chamber.ops[13] 3.3 (shoulder of a pillar); chamber.ops[14] 3.7 (shoulder of a pillar); chamber.ops[15] 11 (top of the door arch); chamber.ops[16] 131.9 (boulders and roots of rock against the tunnel wall, not walked on); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d02b655971ed42a392500af5b3371a918d9cdc69",
+    "frame.json": "f6258664e09fcdc88031a321cfdc2c445386e22f",
+    "walkable.geojson": "6e99da48806fbc03a34c040542be52b3b83b1c0c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-tunnel-lines",
+   "text": "The wall lines show nothing for the natural tunnel from the corridor south to its end: the tracing settings tried brought none but a few short scraps (shortest_line_yalm 4), at a cost to the lines elsewhere, so the defaults stay. Draw both sides from the floor's edge in walkable.geojson and the texturemap. Natural ground; the corridor and the hall are laid stone.",
+   "applies_to": {
+    "box": [
+     228,
+     276,
+     306,
+     411
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-breaks-in",
+   "text": "The tunnel breaks into the stone corridor from below. Its floor lies at about -2.8 to -3.4 yalm, the corridor's at 0.3: a ragged hole across the whole width of the corridor with a rim of 2 to 3 yalm on its west and east side. brief.md calls the east rim a drop of 2.4 yalm; nothing in the data shows how people get up. Whether it is a one-way drop or a climb is open. The loose stones in the hole are clutter.",
+   "applies_to": {
+    "box": [
+     234,
+     266,
+     245,
+     279
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-blocked-west",
+   "text": "West of the hole, earth fills the corridor from floor to roof at x 226 to 228. The corridor goes on behind it, to a bare open end at (211, 299). The data calls it out of reach, so F-03 applies: it is shown in the trim.",
+   "applies_to": {
+    "box": [
+     206,
+     266,
+     230,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-in-tunnel",
+   "text": "The exit to Quicksand Caves (z4o2) stands at (246, 327), in the middle of the tunnel and not at its end. The tunnel's floor runs on about 84 map units south and east to an open end at (295, 411), rising to 15 yalm. The trim shows all of it. How far the map draws the way past the exit is for the cartographer and the reviewer (E-02).",
+   "applies_to": {
+    "box": [
+     228,
+     322,
+     306,
+     411
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "altar",
+   "text": "The tall stone tablet with coloured gems on a stepped plinth is the hall's landmark, about 7 yalm high over its plinth. It is kept whole in the picture; its top is no floor. The eight sloped slabs in an arc beside it, four on each side, are kept too.",
+   "applies_to": {
+    "box": [
+     245,
+     105,
+     290,
+     131
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stage",
+   "text": "The altar stands on a raised stage at 2.3 yalm, 2 to 3 over the hall. Its front edge is the curved line from (242, 137) by (252, 134) to (262, 145), and the same on the east; a ramp at x 262 to 272, y 144 to 150 leads up. The floor data also has a floor inside the solid stage, taken out as not floor. The straight line right across the hall at y 131 is where that buried floor ends: no wall is there. The higher terrace behind, at 3 to 4.5 yalm, begins at the steps beside the slabs.",
+   "applies_to": {
+    "box": [
+     241,
+     101,
+     293,
+     151
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pillars",
+   "text": "Six round pillars stand from floor to roof, cut away in the trim: only faint rings show, and the wall lines give open half rings. Centres (252, 153), (282, 153), (252, 167), (282, 167), (256, 184), (278, 184), each about 5 map units wide at the foot. Close the rings.",
+   "applies_to": {
+    "box": [
+     249,
+     149,
+     285,
+     188
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "door",
+   "text": "The door leaf _4o0 and the arch over it are removed, so the way from the corridor into the hall shows open. The small white gaps beside it come from the cut arch and are solid wall.",
+   "applies_to": {
+    "box": [
+     260,
+     209,
+     274,
+     216
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-floor",
+   "text": "The middle of the hall lies about half a yalm lower than its sides, behind a low curved kerb people step over: no wall.",
+   "applies_to": {
+    "box": [
+     228,
+     140,
+     306,
+     208
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-rocks",
+   "text": "Five rocks lean on the tunnel's sides: at (236, 284), (244, 295), (239, 325), (245, 362), (248, 390). They stand against the wall, so the tunnel's outline goes round them; none stands free. Their tops are marked as not floor.",
+   "applies_to": {
+    "box": [
+     229,
+     276,
+     256,
+     395
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d02b655971ed42a392500af5b3371a918d9cdc69",
+    "frame.json": "f6258664e09fcdc88031a321cfdc2c445386e22f",
+    "walkable.geojson": "6e99da48806fbc03a34c040542be52b3b83b1c0c"
+   },
+   "outputs": {
+    "trim.json": "926712f853c7f082b6a4ea9d29438bd062d3e94b"
+   }
+  }
+ ]
+}

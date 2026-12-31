@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "aa51c81f0f3e8b2262ff8055a1eb050ebf11859d",
+    "features.geojson": "fde288b1fc908f98d642c9bad4e1ddab4eba60a8",
+    "frame.json": "c3d8c5b1aba273dade1fbc1a72df6f97579bcd13",
+    "trim.json": "303c8c30cffe91976d5acb82d11ecba502b1a1f6",
+    "walkable.geojson": "537174e02fdb39ea72f2fcf5ec5b15b687c72f75"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-mid-tunnel",
+   "applies_to": {
+    "box": [
+     1120,
+     1060,
+     1360,
+     1650
+    ]
+   },
+   "text": "The map ends at y 1074 on purpose. The zone line z4o0 to Quicksand Caves (zone_line.z4o0 in features.geojson) lies across the whole tunnel at y 1065 to 1082 and leads south; people arrive at z4o1, just north of it. So nobody should get to walk the tunnel south of it, though walkable and reachable have floor there as far as x 1356. Only a short way past the exit is drawn (floor-3, context). The far east end, open into nothing, is left out with it. This is read from the data, not tried in the game. If the editors want the whole tunnel shown, it can be drawn as far as a wall at x 1356.",
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform",
+   "applies_to": {
+    "box": [
+     755,
+     440,
+     900,
+     592
+    ]
+   },
+   "text": "Stone platform, 1.9 yalms over the ground, with its ledge (ledge-t3f38b). The two lines that run south are the stair's stone sides and end free there; the stair is open at its foot. Stairs: seven or so steps across x 813 to 843, y 542 to 571, going up to the north. Round the platform stand five horns, not drawn here: tall ones at about (771,468) and (887,468), small ones at (828,451), (783,531) and (873,531).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "boulders",
+   "applies_to": {
+    "box": [
+     690,
+     490,
+     1240,
+     1110
+    ]
+   },
+   "text": "The wall goes round five boulders that stand against it: at (715,540), (815,880), (970,845), (1182,880) and (1155,1070). They are bare paper, as rock nobody climbs. The one at (970,845) leans out over the floor, so its line follows the foot, not the picture's rim. Behind the one at (1182,880) the data has a narrow wedge of floor along the wall, about 1 yalm wide; it is left out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "aa51c81f0f3e8b2262ff8055a1eb050ebf11859d",
+    "features.geojson": "fde288b1fc908f98d642c9bad4e1ddab4eba60a8",
+    "frame.json": "c3d8c5b1aba273dade1fbc1a72df6f97579bcd13",
+    "trim.json": "303c8c30cffe91976d5acb82d11ecba502b1a1f6",
+    "walkable.geojson": "537174e02fdb39ea72f2fcf5ec5b15b687c72f75"
+   },
+   "outputs": {
+    "drawing.svg": "aba678d28cbf4607a6fe60a6a1b5284ebe3f1ffc"
+   }
+  }
+ ]
+}

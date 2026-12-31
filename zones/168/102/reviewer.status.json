@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "aea696d6d26d602e5f7bbdec69a1944115be2e75",
+      "drawing.svg": "aba678d28cbf4607a6fe60a6a1b5284ebe3f1ffc",
+      "labels.json": "ac8f74240964095df809952b5d1e14f0545a7c25",
+      "map.svg": "53512daa24af53657e9a41f96a21aeabc45e4eb2"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-9/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way past the exit ends on a faint straight line"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fde288b1fc908f98d642c9bad4e1ddab4eba60a8",
+      "frame.json": "c3d8c5b1aba273dade1fbc1a72df6f97579bcd13",
+      "walkable.geojson": "537174e02fdb39ea72f2fcf5ec5b15b687c72f75"
+     },
+     "cartographer": {
+      "edges.geojson": "aa51c81f0f3e8b2262ff8055a1eb050ebf11859d",
+      "features.geojson": "fde288b1fc908f98d642c9bad4e1ddab4eba60a8",
+      "frame.json": "c3d8c5b1aba273dade1fbc1a72df6f97579bcd13",
+      "trim.json": "303c8c30cffe91976d5acb82d11ecba502b1a1f6",
+      "walkable.geojson": "537174e02fdb39ea72f2fcf5ec5b15b687c72f75"
+     },
+     "decorator": {
+      "drawing.svg": "aba678d28cbf4607a6fe60a6a1b5284ebe3f1ffc",
+      "edges.geojson": "aa51c81f0f3e8b2262ff8055a1eb050ebf11859d",
+      "features.geojson": "fde288b1fc908f98d642c9bad4e1ddab4eba60a8",
+      "frame.json": "c3d8c5b1aba273dade1fbc1a72df6f97579bcd13",
+      "trim.json": "303c8c30cffe91976d5acb82d11ecba502b1a1f6",
+      "walkable.geojson": "537174e02fdb39ea72f2fcf5ec5b15b687c72f75"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
