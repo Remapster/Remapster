@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "487d6cc1a71cd0b14605b0ff4db6114eaf5af721",
+    "features.geojson": "916b4c39f39acd98881af548fa12b0df17578822",
+    "frame.json": "b3802b4747c2f57942cb7d0ca682075f3ece4892",
+    "trim.json": "d485da5a13ba2418593902591c483ba39cc654f0",
+    "walkable.geojson": "974ca0831d31d63afb6ffdee1fadc7ac7e3dfc87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -204,7 +221,7 @@
   },
   {
    "id": "ruin-south",
-   "text": "Thin walls of a ruin, taken from the height map as the tracer missed them. Their free ends are meant: people walk between them. The gap between the two northern corners (x 954 to 973) is open, and the small square pillars are left as floor. The arch the surveyor names at about (982,1443) is a closed double door in the wall, seen from both sides in the 3D view; the brief lists no door there, so the wall runs on across it. The traced lines here follow the paving and were cut.",
+   "text": "Thin walls of a ruin, taken from the height map as the tracer missed them. Their free ends are meant: people walk between them. The gap between the two northern corners (x 954 to 973) is open, and the small square pillars are left as floor. The arch the surveyor names at about (982,1443) is a closed double door in the wall, seen from both sides in the 3D view; the brief lists no door there, so the wall runs on across it. The eastern wall stops at its break, y 1507: the short stub south of it, y 1511 to 1523, has no line (W-08). The traced lines here follow the paving and were cut.",
    "applies_to": {
     "box": [
      925,
@@ -258,6 +275,26 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "ruin-open-door",
+   "text": "Doorway in the ruin's eastern wall, about (982,1469): a double door whose two leaves stand open in the 3D view. The data lists no door there. The way is left open, drawn 8 px wide where the real opening is about 4, so that it can be seen. For the editor: whether this door ever shuts in the game is not known.",
+   "applies_to": {
+    "box": [
+     978,
+     1465,
+     986,
+     1473
+    ]
+   },
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -274,6 +311,21 @@
    },
    "outputs": {
     "drawing.svg": "3318009f1a43ccdd1ae4d9a262771626fdef2042"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "487d6cc1a71cd0b14605b0ff4db6114eaf5af721",
+    "features.geojson": "916b4c39f39acd98881af548fa12b0df17578822",
+    "frame.json": "b3802b4747c2f57942cb7d0ca682075f3ece4892",
+    "trim.json": "d485da5a13ba2418593902591c483ba39cc654f0",
+    "walkable.geojson": "974ca0831d31d63afb6ffdee1fadc7ac7e3dfc87"
+   },
+   "outputs": {
+    "drawing.svg": "5297b31f4749be44f63e09b91e142830de609dc8"
    }
   }
  ]
