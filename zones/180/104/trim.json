@@ -1,0 +1,67 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the arena and the causeway that leads to it: one floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "dome over the arena and vault over the corridor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      142,
+      266.5,
+      161.5,
+      275.5
+     ],
+     "h": [
+      229,
+      231.5
+     ],
+     "why": "top of the wall moulding at 231 yalms, sealed between the south pillar and the outer wall: nobody gets there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      95,
+      202,
+      106.5,
+      224.5
+     ],
+     "h": [
+      229,
+      231.5
+     ],
+     "why": "the same moulding behind the west pillar"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      168,
+      189,
+      186.5,
+      207.5
+     ],
+     "h": [
+      229,
+      231.5
+     ],
+     "why": "the same moulding behind the north-east pillar"
+    }
+   ],
+   "tracing": {
+    "city_shortest_line_yalm": 2
+   }
+  }
+ ]
+}
