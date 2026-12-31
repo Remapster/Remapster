@@ -56,6 +56,38 @@
     "I-8": "corridors, corners and north-east octagon joined and open; the narrow door at (1184,1043) shows as wide as the corridor, raised"
    },
    "summary": "The map now follows today's style guide: straight walls at laid floor, an uneven wall and natural ground in the great hall, filled rocks, fading passages and a clean exit label. It matches the data and the game map, and every way is open. Two small blemishes are left: the statue ring crowds the main arch, and one narrow door shows as wide as its corridor."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T09:12Z",
+   "reviewed": {
+    "decor.svg": "ced2124d8b9ff97fb2f28148d12fa47ad0fb6ed5",
+    "drawing.svg": "aa0cb6a7f708a922b24f48f43b47e31aec4efe67",
+    "labels.json": "64a62e2a8730d7630887feb6231ecfbaa580fee6",
+    "map.svg": "7cc770e2fdb5f70b951887093575215d6882fad2"
+   },
+   "coverage": {
+    "E-8": "exit arrow starts just past the faded end of the way and points west, clear of lines",
+    "F-8": "entrance way open, step to the wider corridor square and joined, fades west",
+    "G-7": "north-west corridors joined, both mouths open, the passage at (896,864) fades past the data edge",
+    "H-7": "north corridor and its slanted way down to the hall joined and open",
+    "H-8": "north and east openings of the hall open, rocks closed with bare paper inside, door way south open",
+    "G-8": "the four other west ways into the hall open; ledge-1 shuts the middle arch from bump to bump without a gap, as asked; statue ring small but touches it",
+    "G-9": "south-west corridors joined, two ways into the hall open, low rock with bare paper",
+    "I-8": "corridors and octagon joined; the door at (1184,1042) is now a clear step narrower than its corridor and open; the trap door is plain floor",
+    "J-8": "stairs thin and faint from wall to wall, the passage at (1280,992) runs on and fades",
+    "I-9": "south-east octagon and its two corridors joined and open",
+    "H-9": "small room open to the north, its platform edge is a horseshoe open to the north with the dot inside, as asked; hall mouth and corridor open",
+    "H-10": "south corridor joined, corner cut clean",
+    "I-10": "step to the narrower corridor square; passage at (1152,1312) runs on and fades"
+   },
+   "remarks": {
+    "cartographer:statue-rock-ledge": "followed",
+    "decorator:hall-statue-size": "followed",
+    "decorator:statue-room-dais": "followed"
+   },
+   "summary": "The three new remarks are followed: ledge-1 shuts the middle west arch, the hall statue is as small as its stone, and the small room shows the platform's horseshoe edge. The narrow door now shows its true width. The map matches the data and the game map, every way people can walk is open, and no finding is left open."
   }
  ],
  "findings": [
@@ -79,7 +111,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "fixed",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The rocks in the great hall read as hollow rings",
@@ -113,6 +145,13 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "all six rocks have an even rock fill right up to the outline; they read as solid and are lighter than a hole or pit"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The rock fills this finding asked for are gone, and that is right: W-08 of 2026-12-30 is newer and wants a closed outline with bare paper inside. All six rocks are drawn so, also the three smaller ones, so that they look alike. This settles the question in the handoffs hall-pillars and rocks-bare-paper."
     }
    ]
   },
@@ -174,7 +213,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The statue ring crowds the main arch into the hall",
@@ -186,6 +225,26 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The ring in the hall now has a radius of 4 px round (930,1056) and its dot 1.5 px, as F003 and the remark hall-statue-size ask. With its line the ring is about 10.5 px wide, and it touches the new ledge-1 at the lower right, near (934,1060); that is in the handoff. The arch itself is now shut by ledge-1, so it is no longer a way in. The ring in the small room did not stay: the newer remark statue-room-dais asks for the platform's edge in its place.",
+     "changed": [
+      "statue-hall-plinth",
+      "statue-hall",
+      "statue-room-plinth",
+      "statue-room-dais"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ring has a radius of 4 px round (930,1056) and its dot 1.5 px, as the remark hall-statue-size asks, and it covers the stone. The arch is shut by ledge-1 now, so the ring plugs no way. It touches ledge-1 by a fraction of a px near (934,1060); both have the measures the remarks give, so that stays. The horseshoe edge in the small room is right too, by the remark statue-room-dais."
     }
    ]
   },
@@ -207,7 +266,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The narrow door shows as wide as its corridor",
@@ -219,6 +278,27 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-1 and wall-t57526 now step in by 2 px as part of their own line and turn the corner at the door themselves, (1180,1043) and (1188,1043); they meet wall-t28eff at (1178,1043) and wall-t60f8a at (1190,1043), so that the corners stay square. The step is at y 1040, not 1039: at 1039 a slit of paper 1 px high showed between the step and the wall below. The floor follows the step. In the finished map the door is 8 px wide, line middle to line middle, and open.",
+     "changed": [
+      "wall-1",
+      "wall-t57526",
+      "wall-t28eff",
+      "wall-t60f8a",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "In the finished map the wall steps in by 2 px on both sides at (1184,1042); the door is 8 px from line middle to line middle, narrower than the corridor, and open."
     }
    ]
   }
