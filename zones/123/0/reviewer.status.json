@@ -341,6 +341,143 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1052",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "be86a60e007fba0ad14ccae176895b7e87bec8c5",
+      "drawing.svg": "156da91866d96e32e9785ae0124e312d98f8afab",
+      "labels.json": "ffb4a496fce8ba41fa0ca392d98fc251624d8a0d",
+      "map.svg": "461f1a64e8925408e9096a99a05e260414a5d68d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "F-12/a2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The wood south of Hidden Valley is almost bare"
+      },
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "G-10/d3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The wood south of the maze has no tree"
+      },
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "J-8/a4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two old exit arrows stand beside the new signs and point at nothing"
+      }
+     ],
+     "remarks": {
+      "cartographer:f10-tunnel-mouth": "1dbe5f98c05a",
+      "cartographer:k7-tunnel-mouth": "5e76114d1156",
+      "cartographer:outpost-cave-full": "8a2748752980",
+      "decorator:jungle-trees": "c7dfe1211f3b",
+      "decorator:no-palms": "73ca9818dfa1",
+      "decorator:outpost-cave-arrow": "f4f2b6943264",
+      "decorator:woods": "8b177e95c97d"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "7094b11d90910e310b0429db646cb1ba800d8c93",
+      "drawing.svg": "156da91866d96e32e9785ae0124e312d98f8afab",
+      "labels.json": "8c6828aada90459c5ca102fb19de5f760f31a3a8",
+      "map.svg": "ec1c50828d8f344df137d3c3ce8a68b4ecda409e"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:f10-tunnel-mouth": "1dbe5f98c05a",
+      "cartographer:k7-tunnel-mouth": "5e76114d1156",
+      "cartographer:outpost-cave-full": "8a2748752980",
+      "decorator:jungle-trees": "c7dfe1211f3b",
+      "decorator:no-palms": "73ca9818dfa1",
+      "decorator:outpost-cave-arrow": "f4f2b6943264",
+      "decorator:woods": "8b177e95c97d"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:f10-tunnel-mouth",
+     "cartographer:k7-tunnel-mouth",
+     "cartographer:outpost-cave-full",
+     "decorator:no-palms",
+     "decorator:woods",
+     "decorator:outpost-cave-arrow",
+     "decorator:jungle-trees"
+    ],
+    "remarks": {
+     "cartographer:f10-tunnel-mouth": "1dbe5f98c05a",
+     "cartographer:k7-tunnel-mouth": "5e76114d1156",
+     "cartographer:outpost-cave-full": "8a2748752980",
+     "decorator:no-palms": "73ca9818dfa1",
+     "decorator:woods": "8b177e95c97d",
+     "decorator:outpost-cave-arrow": "f4f2b6943264",
+     "decorator:jungle-trees": "c7dfe1211f3b"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "walkable.geojson": "c91389f5c09b1473114644921954d43ab4944744"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "525ba7933984f8415451530712632c16248a5dba",
+      "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+      "walkable.geojson": "c91389f5c09b1473114644921954d43ab4944744"
+     },
+     "decorator": {
+      "decorator.feedback.json": "5c0fe321f8e4de7de9b2c3da9c9be6c9c4d96809",
+      "drawing.svg": "156da91866d96e32e9785ae0124e312d98f8afab",
+      "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+      "walkable.geojson": "c91389f5c09b1473114644921954d43ab4944744"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -393,6 +530,26 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #1052; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 medium, 2 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }
