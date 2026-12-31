@@ -36,6 +36,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "3e108db1268226885d6cc7154b7ed72947cb787e",
+    "edges.geojson": "6c6b9771485cdf5113d826adce3551f7551c1d17",
+    "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+    "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+    "trim.json": "9b6431b22baee288efc9327091755f8e45e45d76",
+    "walkable.geojson": "7ca80b590b3932256d99adb24797ff1a01975868"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -59,7 +77,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-pit-not-hole",
    "applies_to": {
     "box": [
      964,
@@ -68,6 +85,7 @@
      1084
     ]
    },
+   "id": "hall-pit-not-hole",
    "text": "The shaft is marked as a pit, not as a hole, although walkable.geojson has floor at its foot (-32 yalms). In 3D the foot is closed all round, with no doorway, and the data has a floor nobody sees at -16.8 across the shaft, so it seems nobody can drop in. W-12 names the open shaft round the lift in Pso'Xja as a pit. That foot is therefore not drawn as floor. No red arrow belongs here.",
    "for": [
     "decorator",
@@ -124,14 +142,51 @@
     ]
    },
    "id": "lift-rooms",
-   "text": "Four squares are lift cages to map 9/3, centres (1056,864), (1184,1056), (992,1184), (864,1056). Their walls are drawn on the shaft, 52 px square like the other rooms and as on the game map, not on the slightly smaller cage with its small recesses. Each has two doorways. By E-10 each is a plain platform with the label Elevator; the last run named them Lift.",
+   "text": "Four squares are lift cages to map 9/3, centres (1056,864), (1184,1056), (992,1184), (864,1056). Their walls are drawn on the shaft, 52 px square like the other rooms and as on the game map, not on the slightly smaller cage with its small recesses. The north one has two doorways, the other three have one each (elevator-rooms-one-door). By E-10 each is a plain platform with the label Elevator.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-rooms-closed-doorways",
+   "applies_to": {
+    "box": [
+     830,
+     960,
+     1218,
+     1214
+    ]
+   },
+   "text": "Three doorways of the lift rooms are closed by the room's wall on purpose (elevator-rooms-one-door): (890,1056) of the west one, (1184,1030) of the east one, (992,1158) of the south one. In 3D each is walled up, seen from both sides. The short neck in front of each stays as floor and is a dead end. The game map draws these ways open. The doors of the brief at (864,1030), (1158,1056) and (1018,1184) are the ways in.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "lift-rooms-false-shadow",
+   "applies_to": {
+    "box": [
+     830,
+     960,
+     1218,
+     1214
+    ]
+   },
+   "text": "compose lays a soft drop shadow inside the west, east and south lift rooms along the three walls that are now closed. It seems to take the shaft bottoms (-19 to -20 yalms) for the rooms' floor. The cage floor is at -16, level with the necks, so there is no drop there. The drawing has no way to switch it off: it is for compose or the surveyor's heights.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -200,6 +255,22 @@
    },
    "outputs": {
     "drawing.svg": "840dba0959432117b68f0d9b69a985abbb4fc519"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "3e108db1268226885d6cc7154b7ed72947cb787e",
+    "edges.geojson": "6c6b9771485cdf5113d826adce3551f7551c1d17",
+    "features.geojson": "7c899b479317892cefde6046fa48d7900f698aaf",
+    "frame.json": "a50a1dfdc20b60ba03bd81a1e7019fc424ca0cc1",
+    "trim.json": "9b6431b22baee288efc9327091755f8e45e45d76",
+    "walkable.geojson": "7ca80b590b3932256d99adb24797ff1a01975868"
+   },
+   "outputs": {
+    "drawing.svg": "0c930597715b9caa8bdf82215eaf9c9de25ee12a"
    }
   }
  ]
