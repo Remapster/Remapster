@@ -53,6 +53,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "99b13f6715a70d53282231165145ff63cb483e0d",
+    "edges.geojson": "4f3adf4deba74ad4e74feb51be8b29fb3ed22945",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "trim.json": "e8c68839d23c8c40292f4d4ec1ada53f5d5f055a",
+    "walkable.geojson": "1ecaef1f58a4fcf2b30e0287b6b2ad417d6e20c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -106,19 +124,19 @@
     "box": [
      1694,
      898,
-     1750,
-     1008
+     1766,
+     1024
     ]
    },
    "id": "stream-openings",
-   "text": "Two dry pits in the floor (wall-5 north, wall-t3089e south), 5 to 11 yalms deep, with a land bridge between them. Each is one closed line with data-pit=\"1\", and compose fills it: no fill, edge, water or red arrow by hand (W-12, E-09). The ticket (#350) asks for data-hole; W-12 names these two pits as its example and ranks before the ticket, and nobody walks at their bottom. The north pit's line is also the cave wall from (1701, 900) to (1730, 900): wall-t626de and wall-13 end on it. The south pit stops short of the south wall, with a narrow strip of rock between. The tunnel mouths north and south are left out.",
+   "text": "Two dry pits in the floor (wall-5 north, wall-t3089e south), 5 to 11 yalms deep, with a land bridge between them. Each is one closed line with data-pit=\"1\", and compose fills it: no fill, edge, water or red arrow by hand (W-12, E-09). The ticket (#350) asks for data-hole; W-12 names these two pits as its example and ranks before the ticket, and nobody walks at their bottom. The north pit's line is also the cave wall from (1701, 900) to (1730, 900): wall-t626de and wall-13 end on it. The south pit's rim is the hall's south wall from (1716, 1002) to (1740, 1002): wall-t62aa1 and wall-14 end on it, and no floor is left behind it (remark pit-meets-wall). The walkable data shows floor there; it is a steep bank. The only way past is between the two pits. The tunnel mouths north and south are left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -195,6 +213,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-22"
+  },
+  {
+   "id": "hall-rocks",
+   "applies_to": {
+    "box": [
+     1348,
+     976,
+     1469,
+     1071
+    ]
+   },
+   "text": "Four free-standing rocks in the hall's bend, 5 to 7 yalms high, now have a closed outline with bare paper inside (wall-15 to wall-18), by the rule of 2026-12-30 in W-08. The game map leaves them out. They are no pits and no pools: no fill, no water. Smaller rocks of about 9 px or less, as at (1395, 928), (1421, 1120) and (882, 1056), are left out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -241,6 +278,22 @@
    },
    "outputs": {
     "drawing.svg": "6499286a34ea0b7b78d91cb33a7b7dc5d52836f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "99b13f6715a70d53282231165145ff63cb483e0d",
+    "edges.geojson": "4f3adf4deba74ad4e74feb51be8b29fb3ed22945",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "trim.json": "e8c68839d23c8c40292f4d4ec1ada53f5d5f055a",
+    "walkable.geojson": "1ecaef1f58a4fcf2b30e0287b6b2ad417d6e20c0"
+   },
+   "outputs": {
+    "drawing.svg": "ff726c3c54ad3dcf5f30e8ad86f3dac6bff430da"
    }
   }
  ]

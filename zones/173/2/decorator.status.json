@@ -56,6 +56,44 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "cb489e263bed45a8b757119d49df4a0063b7c867",
+    "drawing.svg": "ff726c3c54ad3dcf5f30e8ad86f3dac6bff430da",
+    "edges.geojson": "4f3adf4deba74ad4e74feb51be8b29fb3ed22945",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "trim.json": "e8c68839d23c8c40292f4d4ec1ada53f5d5f055a",
+    "walkable.geojson": "1ecaef1f58a4fcf2b30e0287b6b2ad417d6e20c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "cb489e263bed45a8b757119d49df4a0063b7c867",
+    "drawing.svg": "ff726c3c54ad3dcf5f30e8ad86f3dac6bff430da",
+    "edges.geojson": "4f3adf4deba74ad4e74feb51be8b29fb3ed22945",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "trim.json": "e8c68839d23c8c40292f4d4ec1ada53f5d5f055a",
+    "walkable.geojson": "1ecaef1f58a4fcf2b30e0287b6b2ad417d6e20c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -69,13 +107,13 @@
     ]
    },
    "id": "decor-pools",
-   "text": "The seven small pools are filled as water although the game's map does not draw them: the textures and the measured water show them, and the floorplan has holes there. Checked again in mg view with the dark filter: those seen (the hall, the passage, the shell cave's east side) are blue-green water, unlike the two pits at the east end.",
+   "text": "The seven small pools are filled with the pond colour (rm-f-pond), as remark pools-pond-colour asks, though the game's map does not draw them: the textures and the measured water show them, and the floorplan has holes there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -98,20 +136,74 @@
   {
    "applies_to": {
     "box": [
-     1098,
-     1252,
-     1116,
+     1095,
+     1255,
+     1111,
      1270
     ]
    },
    "id": "decor-shell",
-   "text": "The small fan shape is the giant shell (door _4t2). The game's map does not draw it. It is about 12 px wide, a little over its true size, so that it can be read. It has no label, as no name for it is printed.",
+   "text": "The giant shell (door _4t2) is the stencil giant-clam, 16 px wide, its foot at (1103, 1268), as remark giant-clam-stencil asks. The old paths are gone. The game's map does not draw it. It has no label, as no name for it is printed.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-22"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "decor-hall-rocks",
+   "applies_to": {
+    "box": [
+     1340,
+     974,
+     1472,
+     1080
+    ]
+   },
+   "text": "Remark hall-rocks is not carried out, on purpose: no rm-rock stencils on the four outcrops. The cartographer has since drawn them as closed outlines with bare paper inside (wall-15 to wall-18), by W-08, which Akaden and Spalose decided on 2026-12-30; the remark says itself that an editor's word counts more. I tried both together in the preview: the stencil does not cover the outline, and each rock shows twice. If the stencils are wanted after all, the four outlines have to go first; the stencils then go at x, y (1347, 1013), (1437, 1015), (1414, 975), (1372, 1054), 28 by 20 px. Map 173/1 has stencils for its two rocks, so the two maps differ here (Z-01).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "decor-hall-steps",
+   "applies_to": {
+    "box": [
+     786,
+     1106,
+     848,
+     1172
+    ]
+   },
+   "text": "Seven stair lines for remark hall-steps, traced from the step edges in the texture and the height map. Gaps are up to about 10 px, as the real steps lie. The top line starts at x 788, a little west of the 792 in the remark, because that edge runs from x 788 to 791. The lines stop short of the walls where rock banks stand.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "decor-drops",
+   "applies_to": {
+    "box": [
+     1010,
+     1040,
+     1155,
+     1132
+    ]
+   },
+   "text": "The galleries and the north shelf (1536, 935) have one small red arrow for each ledge (E-09, finding F009). The sides of the rock bridge are drops too, but have none of their own, as the finding says.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -163,6 +255,42 @@
    },
    "outputs": {
     "decor.svg": "5ce015ce51e585933f298faf334c533ca7686c89",
+    "labels.json": "8b5d35366d8769aa1945ad9b920b1852da404cab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "cb489e263bed45a8b757119d49df4a0063b7c867",
+    "drawing.svg": "ff726c3c54ad3dcf5f30e8ad86f3dac6bff430da",
+    "edges.geojson": "4f3adf4deba74ad4e74feb51be8b29fb3ed22945",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "trim.json": "e8c68839d23c8c40292f4d4ec1ada53f5d5f055a",
+    "walkable.geojson": "1ecaef1f58a4fcf2b30e0287b6b2ad417d6e20c0"
+   },
+   "outputs": {
+    "decor.svg": "bf8bc31424f375c3eee9cc15f68089f50305c802",
+    "labels.json": "8b5d35366d8769aa1945ad9b920b1852da404cab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "cb489e263bed45a8b757119d49df4a0063b7c867",
+    "drawing.svg": "ff726c3c54ad3dcf5f30e8ad86f3dac6bff430da",
+    "edges.geojson": "4f3adf4deba74ad4e74feb51be8b29fb3ed22945",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "trim.json": "e8c68839d23c8c40292f4d4ec1ada53f5d5f055a",
+    "walkable.geojson": "1ecaef1f58a4fcf2b30e0287b6b2ad417d6e20c0"
+   },
+   "outputs": {
+    "decor.svg": "a2d3cb653fe6b7e5984854afa1921dbc17970b30",
     "labels.json": "8b5d35366d8769aa1945ad9b920b1852da404cab"
    }
   }

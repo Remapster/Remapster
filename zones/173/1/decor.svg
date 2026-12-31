@@ -3,6 +3,7 @@
 .rm-s-wall{fill:none;stroke:#432206;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
 .rm-s-building{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
 .rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -72,6 +73,13 @@
 .rm-c-one_way{stroke:#9c2f2a}
 </style></defs>
 <g id="tunnel-floor" data-name="Tunnel floor">
+<path id="hall-step-1" data-layer="stairs" class="rm-s-stair" d="M1206,1025 L1212,1034 L1216,1046 L1217,1061"/>
+<path id="hall-step-2" data-layer="stairs" class="rm-s-stair" d="M1210,1013 L1219,1023 L1225,1034 L1228,1046 L1227,1058"/>
+<path id="hall-step-3" data-layer="stairs" class="rm-s-stair" d="M1217,1011 L1227,1024 L1232,1036 L1234,1047 L1234,1056"/>
+<path id="hall-step-4" data-layer="stairs" class="rm-s-stair" d="M1223,1009 L1230,1016 L1237,1026 L1240,1037 L1240,1048"/>
+<path id="hall-step-5" data-layer="stairs" class="rm-s-stair" d="M1241,1017 L1244,1026 L1246,1035 L1247,1042"/>
+<path id="hall-step-6" data-layer="stairs" class="rm-s-stair" d="M1248,1014 L1250,1022 L1251,1030 L1251,1039"/>
+<path id="hall-step-7" data-layer="stairs" class="rm-s-stair" d="M1256,1015 L1259,1022 L1260,1030 L1260,1039"/>
 </g>
 <g id="bridges" data-name="Rock bridges">
 </g>
@@ -86,10 +94,9 @@
 <g id="west-pits" data-name="West pits">
 </g>
 <g id="spring-cave" data-name="Spring cave">
-<path id="water.spring-west" data-layer="water" class="rm-f-water" d="M664,1277 L670,1277 L673,1284 L673,1295 L669,1299 L663,1297 L661,1290 L663,1284 Z"/>
-<path id="water.spring-south" data-layer="water" class="rm-f-water" d="M686,1314 L690,1307 L688,1298 L692,1297 L702,1306 L718,1307 L727,1316 L718,1328 L704,1322 L684,1328 Z"/>
-<path id="water.spring-east" data-layer="water" class="rm-f-water" d="M739,1284 L744,1283 L749,1290 L748,1298 L741,1305 L734,1303 L735,1293 Z"/>
-<path id="giant-clam" data-layer="decorations" class="rm-f-rock" d="M720,1303.5 L715,1297 L716,1293.5 L719,1293 L722,1291.5 L725,1293 L728,1293.5 L729,1297 L724,1303.5 Z"/>
-<path id="giant-clam-ribs" data-layer="decorations" class="rm-s-detail" d="M720,1303.5 L715,1297 L716,1293.5 L719,1293 L722,1291.5 L725,1293 L728,1293.5 L729,1297 L724,1303.5 Z M721,1303 L719,1293 M722,1303 L722,1291.5 M723,1303 L725,1293"/>
+<path id="water.spring-west" data-layer="water" class="rm-f-pond" d="M664,1277 L670,1277 L673,1284 L673,1295 L669,1299 L663,1297 L661,1290 L663,1284 Z"/>
+<path id="water.spring-south" data-layer="water" class="rm-f-pond" d="M686,1314 L690,1307 L688,1298 L692,1297 L702,1306 L718,1307 L727,1316 L718,1328 L704,1322 L684,1328 Z"/>
+<path id="water.spring-east" data-layer="water" class="rm-f-pond" d="M739,1284 L744,1283 L749,1290 L748,1298 L741,1305 L734,1303 L735,1293 Z"/>
+<use id="giant-clam" data-layer="decorations" href="#rm-giant-clam" x="714" y="1290.9" width="16" height="13.2"/>
 </g>
 </svg>

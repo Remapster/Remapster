@@ -38,6 +38,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f03825de2f2f9ca535e35f1e13b49b888e6f9183",
+    "drawing.svg": "ae5374d144d94ae1ef617f60387b3251047549af",
+    "edges.geojson": "7d33d683bd91d03aaf11f2de6328832d8d7ba21a",
+    "features.geojson": "cdc5f4fa6c98b6ec3362febaddde4890e3e0e038",
+    "frame.json": "e52b9fdfca64b70d582a1850ebaa20446e207871",
+    "trim.json": "c866c07b1e35176f1c41dcdeb152a58733f70883",
+    "walkable.geojson": "574ebcb15b4c210274abedb70222b5da2807c548"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -62,20 +81,20 @@
   {
    "applies_to": {
     "box": [
-     900,
-     1417,
-     918,
-     1434
+     899,
+     1411,
+     925,
+     1437
     ]
    },
    "id": "clam",
-   "text": "The small circle in the south chamber is a giant clam that stands on the floor, the object that brief.md lists as door _4t3. The game map does not draw it. It is no door symbol and no pit. It now has the paper colour inside (L-01).",
+   "text": "The giant clam of the south chamber is now the stencil giant-clam, as giant-clam-stencil asks: foot at (912, 1430), 16 px wide, upright. The old circle is gone. In the texture the shell lies near (908, 1425), a few px north-west; the place is the one the remark gives. The game map does not draw it. It is the object that brief.md lists as door _4t3, no door.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -96,8 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cavern-steps",
-   "text": "New: the climb from the cavern (about 1) to the east hall (about 8) is a flight of broad, bent rock steps, seen in the texture and in 3D. The game map does not draw it. There are 8 lines in decor.svg, one per tread edge where the texture shows it, 6 to 11 px apart; compose puts more between them, so the finished map shows more lines than there are steps. The upper lines end short of the walls because rough rock slopes lie on both sides of the flight. The two slopes at the middle junction, near (950, 1015) and (1150, 1020), have no such lines and stay plain, as ramps (F-08).",
    "applies_to": {
     "box": [
      1168,
@@ -106,13 +123,33 @@
      1192
     ]
    },
+   "id": "cavern-steps",
+   "text": "The climb from the cavern (about 1) to the east hall (about 8) is a flight of broad, bent rock steps, seen in the texture and in 3D. The game map does not draw it. There are 8 lines in decor.svg, one per tread edge where the texture shows it, 6 to 11 px apart; compose puts more between them, so the finished map shows more lines than there are steps. The upper lines end short of the walls because rough rock slopes lie on both sides of the flight. The two slopes at the middle junction, near (950, 1015) and (1150, 1020), have no such lines and stay plain, as ramps (F-08).",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bridge-drops",
+   "applies_to": {
+    "box": [
+     1030,
+     1170,
+     1082,
+     1262
+    ]
+   },
+   "text": "New, and not asked for by a remark: a small red one-way arrow on each side of the rock bridge (E-09). stops.geojson has a drop of about 6 yalms along both edges, and in 3D the deck has no parapet. The way back up is long, by the steps, the east hall and the north tunnels, so it is not the case of a ledge with stairs in the same hall. They have the smallest size allowed (0.3), as the deck is only 11 to 20 px wide. The game map has no arrows here. The short drops beside the cavern steps, near (1210, 1185) and (1215, 1138), have none: the steps lead up right beside them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -147,6 +184,24 @@
    },
    "outputs": {
     "decor.svg": "bae8587008d5a543ede60486c3b03ac387959d44",
+    "labels.json": "9f8c1f7dec3124f9762a176a86e10f15c20d807f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f03825de2f2f9ca535e35f1e13b49b888e6f9183",
+    "drawing.svg": "ae5374d144d94ae1ef617f60387b3251047549af",
+    "edges.geojson": "7d33d683bd91d03aaf11f2de6328832d8d7ba21a",
+    "features.geojson": "cdc5f4fa6c98b6ec3362febaddde4890e3e0e038",
+    "frame.json": "e52b9fdfca64b70d582a1850ebaa20446e207871",
+    "trim.json": "c866c07b1e35176f1c41dcdeb152a58733f70883",
+    "walkable.geojson": "574ebcb15b4c210274abedb70222b5da2807c548"
+   },
+   "outputs": {
+    "decor.svg": "92e467f14bba04918ead32203263a874e5f5855e",
     "labels.json": "9f8c1f7dec3124f9762a176a86e10f15c20d807f"
    }
   }

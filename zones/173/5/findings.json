@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "173/5",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -104,6 +104,60 @@
     "I-12": "open south end now has solid sides that run past the grid line and fade out"
    },
    "summary": "The map is at the style guide of today: uneven cave walls, natural floor with its darker edge, open ends that fade out, one pond colour, and a cavern one tone step darker than the rock bridge over it. Every way can be walked and all three old findings are settled. No hole or pit is due: the dark patches seen in 3D are water."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T07:47Z",
+   "reviewed": {
+    "decor.svg": "92e467f14bba04918ead32203263a874e5f5855e",
+    "drawing.svg": "ae5374d144d94ae1ef617f60387b3251047549af",
+    "labels.json": "9f8c1f7dec3124f9762a176a86e10f15c20d807f",
+    "map.svg": "281cbefdf74a16ea82c6c6d5bfa97469650b9d56"
+   },
+   "coverage": {
+    "C-4": "The way past the exit fades out, the arrow starts at its end and points west as on the game map.",
+    "D-4": "Tunnel open at the zone line, both walls whole and uneven; clean.",
+    "D-5": "Both walls run on without a gap round the bend; clean.",
+    "E-5": "The junction south is open, walls join; clean.",
+    "F-5": "The dead end is closed by rock as in the texture and on the game map; clean.",
+    "E-6": "Tunnel into the west pool room, no line across; clean.",
+    "F-6": "The pool fills its shore up to the wall, one pond colour, as on the game map.",
+    "G-5": "West wall of the north pool room, whole; clean.",
+    "H-5": "The room is closed to the north as in the data; clean.",
+    "G-6": "The pool lies between shore and rock and reaches both; clean.",
+    "H-6": "Shore meets the wall, the tunnel leads out south-east without a line across; clean.",
+    "E-7": "South-west wall of the west pool room, whole; clean.",
+    "F-7": "The room opens east into the tunnel, no seam between the floors; clean.",
+    "G-7": "Tunnel bend, both walls whole and as wide as in the data; clean.",
+    "H-7": "Tunnel from the north pool room turns east, open; clean.",
+    "G-8": "Bend into the middle junction, no gap; clean.",
+    "H-8": "The junction is open on all three sides, the pools leave floor beside them and match the dark patches of the texture.",
+    "I-7": "The junction south is open, walls join; clean.",
+    "J-7": "Bend south, both walls whole; clean.",
+    "I-8": "Tunnel back to the middle junction, floor free on both sides of the pool; clean.",
+    "J-8": "Uneven tunnel south, shape as in the texture; clean.",
+    "J-9": "East hall open to the north tunnel, the steps begin at its west end. The low rock tiers along its walls are about 1 to 1.5 yalm; the bank beside the steps is raised at I-9.",
+    "K-9": "Hall narrows into the north-east tunnel, no line across; clean.",
+    "K-8": "Both walls of the north-east tunnel run on to the dead end; clean.",
+    "L-8": "The dead end is closed by rock, shape as in the texture and on the game map; clean.",
+    "F-9": "West end of the cavern, closed; the black spikes behind the wall are rightly left out.",
+    "G-9": "North wall whole, the cavern evenly one step darker, the pool clear of the wall.",
+    "F-10": "South-west wall whole, floor between it and the pool; clean.",
+    "G-10": "Three pools as in the texture, each clear of the wall; clean.",
+    "H-9": "Tunnel runs onto the rock bridge with solid edges, the cavern wall dashed under it; the red arrow crosses the west edge towards the lower floor, as the drop of 6 yalm asks.",
+    "I-9": "The cavern is open to the east hall over the steps, the stair lines are faint and bent like the treads. The bank south of them has no ledge line (raised, low).",
+    "H-10": "South end of the bridge, cavern wall dashed under it, red arrow over the east edge; the tunnel goes on south, open.",
+    "I-10": "South-east corner of the cavern, wall whole; clean.",
+    "G-11": "The clam is the stencil giant-clam, upright, 16 px wide, its foot near (912, 1430), clear of both pools; the old circle is gone. _4t3 is this clam, so no opening is due.",
+    "H-11": "Junction of bridge tunnel, south chamber and south tunnel open; floor free beside each pool.",
+    "I-11": "South tunnel turns south, three pools with floor beside them; clean.",
+    "I-12": "The passage to 173/2 is open, both sides and the floor fade out together; clean."
+   },
+   "remarks": {
+    "decorator:giant-clam-stencil": "followed"
+   },
+   "summary": "The giant clam of the south chamber is now the stencil the remark asks for, in its place and clear of the pools, and nothing else got lost. Every way on the map is open and can be followed; the new red arrows on the rock bridge show the drop into the cavern. One blemish: the rock bank south of the cavern steps has no ledge line."
   }
  ],
  "findings": [
@@ -234,6 +288,36 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "Both walls now run on past the grid line at y 1471 and fade out with the floor, as at the west exit."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "I-9/d3",
+   "box": [
+    1188,
+    1168,
+    1230,
+    1196
+   ],
+   "ids": [
+    "floor-6"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "the rock bank south of the cavern steps has no ledge line",
+   "text": "South of the steps a rock bank stands along the wall and nothing is drawn at its edge. stops.geojson has a drop of up to 1.9 yalm there, about 19 yalm long, from (1229, 1170) to (1189, 1195), with no way back up. The height map shows the bank at 5.3 yalm beside a tread at 3.5 at x 1200, and at 6.9 to 8.3 beside 6.1 at x 1216. At x 1216 the bank is about 16 px wide, more than the 10 px up to which W-05 leaves a shelf without a line. Right would be one natural ledge on floor-6 along that edge, from the hall's south wall near (1194, 1194) to about (1228, 1170), tapering there, clear of the stair lines and with the steps left open. It needs no red arrow, as the steps lead up beside it (E-09). The bank north of the steps is mostly narrower and lower and can stay as it is. If the line makes the steps harder to read, say so and leave it out: the game map does not draw it. Also in: J-9.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

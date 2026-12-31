@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "173/1",
- "next_id": 10,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -155,6 +155,66 @@
     "O-7": "east side of the exit dashed and faded, nothing across it"
    },
    "summary": "The ticket is done: the two west pits are closed lines with the brown pit fill right up to the line, with no arrow and no fill, edge or arrow of the decorator's. They carry data-pit, not the data-hole of the ticket, because W-12 names them as pits. The rest of the map is sound, all ways are open; one low finding on the colour of the spring cave's pools."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T07:46Z",
+   "reviewed": {
+    "decor.svg": "6a09da7903d6b9caf703acdc1c904fc355b2fd67",
+    "drawing.svg": "d26d36d7deaaf03f738c5b1f4b384ee20deffc93",
+    "labels.json": "103d28ebf39ea465fc2434c7bcc31611dc97ba43",
+    "map.svg": "5e0cebad4632d566df63c89917ec01a18b14f95b"
+   },
+   "coverage": {
+    "L-6": "tunnel bend, west wall whole, floor lighter as it climbs",
+    "M-6": "both walls whole, light high floor, nothing missing",
+    "L-7": "tunnel open from the bend to the south-west, walls whole",
+    "M-7": "only the outer wall of the bend, joined and clean",
+    "N-6": "walls whole; the faint tone edge at x 1807 is the next shade of the climb (H-02), no patch",
+    "O-6": "outer wall whole, way open to the south",
+    "N-7": "west side of the way past the exit is solid and fades (E-02)",
+    "O-7": "way past the exit to Zeruhn Mines: both sides solid and fading, no dashes; arrow starts below the fade",
+    "K-7": "west wall of the tunnel whole, way open north and south",
+    "K-8": "hall, tunnel north-east and loop way south all open; walls join",
+    "L-8": "only the east wall of the bend, clean",
+    "C-8": "way to map 3 runs on with solid fading sides (E-02), open; walls whole",
+    "D-8": "ledge way and hall edge right, junction open",
+    "C-9": "ledge way whole, bridge edge joins, the hall edge dashed only under the bridge",
+    "D-9": "walls right; the two free-standing outcrops are rock stencils instead of closed outlines (W-08), raised",
+    "E-8": "ledge way and hall edge right; pillars on the edge are under 10 px and stay out",
+    "F-8": "ledge way open to the bridge, hall edge dashed only under it",
+    "E-9": "hall wall right, junction to the spring cave way joins at one point",
+    "F-9": "south ledge way open, bridge end and dashes right; shadow of the drop is on the low side",
+    "G-8": "bridge edge meets the hall wall and the north wall in one point; dashes only under the bridge",
+    "H-8": "north hall wall follows the rock, no gap; boulder plates have no line on purpose",
+    "G-9": "ledge edge and south wall whole, way open between them",
+    "H-9": "ledge way open and turns south; both lines right",
+    "I-8": "north wall whole; the lowest steps begin here and leave the way open",
+    "J-8": "seven stair lines bowed east as hall-steps asks, on the steps of the texture, clear of both walls; way open",
+    "I-9": "hall end closed right, ledge way joins the wall in one point",
+    "J-9": "loop way open, inner and outer walls whole",
+    "A-9": "way to map 2 has solid fading sides (E-02); north pit closed and brown to its line, no arrow",
+    "B-9": "walls and west bridge right, way past the pits open",
+    "A-10": "south side of the way west solid and fading; south pit brown to its line",
+    "B-10": "pit joins the wall, bridge ends right, dashes only under the bridge",
+    "D-10": "south hall wall right, nook as in the data",
+    "E-10": "west pool now the greener pond colour with its thin edge as before; cave wall whole",
+    "F-10": "giant clam is the stencil, upright, 16 px wide at (722, 1303), clear of the pools; south and east pools in the pond colour",
+    "H-10": "outer wall of the loop way whole",
+    "I-10": "loop way open all round its south bend, both walls right",
+    "K-9": "outer wall of the loop way whole",
+    "J-10": "outer wall of the loop way whole, small bend as in the data",
+    "C-10": "hall wall and bridge end join, passage south open",
+    "B-11": "west side of the way to map 4 solid and fading (E-02)",
+    "C-11": "east side of the way to map 4 solid and fading, open end"
+   },
+   "remarks": {
+    "decorator:pools-pond-colour": "followed",
+    "decorator:hall-steps": "followed",
+    "decorator:giant-clam-stencil": "followed"
+   },
+   "summary": "The sides of the ways past the exit and the three passages are solid and fade out, as the ticket asks (E-02). The pond colour, the hall steps and the giant clam are as the feedback wants them. All ways are open; one low finding: the two free-standing rocks in the hall are stencils, not closed outlines."
   }
  ],
  "findings": [
@@ -570,7 +630,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The spring cave's pools have the river colour, not the pond colour",
@@ -578,6 +638,57 @@
    "history": [
     {
      "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The three pools of the spring cave have the class rm-f-pond. Their outlines and edges are as they were.",
+     "changed": [
+      "water.spring-west",
+      "water.spring-south",
+      "water.spring-east"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All three pools have the class rm-f-pond and show the greener colour; shapes and thin edges are as before."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "cartographer",
+   "cell": "D-9/d3",
+   "box": [
+    522,
+    1105,
+    572,
+    1165
+   ],
+   "ids": [
+    "floor-1",
+    "outcrop-1",
+    "outcrop-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The two free-standing rocks in the hall have no closed outline",
+   "text": "Two rocks stand free on the low hall floor and people walk round them. The height map shows one at x 523-544, y 1106-1123 and one at x 544-571, y 1141-1164, both rising up to about 5 yalms over a floor at about -0.5. They are drawn as the rock stencils outcrop-1 and outcrop-2. The dungeon page (W-08, 2026-12-30) asks for a closed outline with bare paper inside for such a rock from about 10 px across, also where the game map leaves it out. Right: a closed natural wall line round each rock in its true shape, with its floor taken out of floor-1; the way between the south-east rock and the hall wall at (566, 1172) stays open. Once the outlines are there, the decorator takes out outcrop-1 and outcrop-2, as its handoff outcrops-as-outlines offers. The low mounds, such as the one at (490, 1200), get none.",
+   "history": [
+    {
+     "loop": 4,
      "round": 0,
      "by": "reviewer",
      "status": "open",

@@ -222,6 +222,91 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #770",
+   "new_remarks": [
+    "decorator:pools-pond-colour",
+    "decorator:hall-steps",
+    "decorator:giant-clam-stencil"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "6a09da7903d6b9caf703acdc1c904fc355b2fd67",
+      "drawing.svg": "d26d36d7deaaf03f738c5b1f4b384ee20deffc93",
+      "labels.json": "103d28ebf39ea465fc2434c7bcc31611dc97ba43",
+      "map.svg": "5e0cebad4632d566df63c89917ec01a18b14f95b"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "D-9/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The two free-standing rocks in the hall have no closed outline"
+      }
+     ],
+     "remarks": {
+      "decorator:giant-clam-stencil": "11c9c3696afb",
+      "decorator:hall-steps": "3f0b90aaca9b",
+      "decorator:pools-pond-colour": "a8062fb2573e"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:pools-pond-colour",
+     "decorator:hall-steps",
+     "decorator:giant-clam-stencil"
+    ],
+    "remarks": {
+     "decorator:pools-pond-colour": "a8062fb2573e",
+     "decorator:hall-steps": "3f0b90aaca9b",
+     "decorator:giant-clam-stencil": "11c9c3696afb"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+      "frame.json": "28043700512c304177214791a85757f7179ab2fc",
+      "walkable.geojson": "5faa4e496fcee472af12e000e843f6e7fe690aa7"
+     },
+     "cartographer": {
+      "edges.geojson": "8e6641b4b74ccf38e997e4268d8b0bcaaf72365f",
+      "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+      "frame.json": "28043700512c304177214791a85757f7179ab2fc",
+      "trim.json": "65939aa6bf1ac0d611c48b15211f322fd87dcda8",
+      "walkable.geojson": "5faa4e496fcee472af12e000e843f6e7fe690aa7"
+     },
+     "decorator": {
+      "decorator.feedback.json": "0964e28f78b8878c4fa9f689e9f460680d6d53b1",
+      "drawing.svg": "d26d36d7deaaf03f738c5b1f4b384ee20deffc93",
+      "edges.geojson": "8e6641b4b74ccf38e997e4268d8b0bcaaf72365f",
+      "features.geojson": "24a717326e75bec9437096f908c25c4b9e3fdd34",
+      "frame.json": "28043700512c304177214791a85757f7179ab2fc",
+      "trim.json": "65939aa6bf1ac0d611c48b15211f322fd87dcda8",
+      "walkable.geojson": "5faa4e496fcee472af12e000e843f6e7fe690aa7"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -269,6 +354,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #770; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

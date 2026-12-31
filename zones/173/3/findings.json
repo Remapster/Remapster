@@ -93,6 +93,44 @@
     "I-9": "south passage of the lower tunnel open, solid sides, fades; clean"
    },
    "summary": "The four pits are as W-11, W-12 and ticket #350 want them: one closed line each, the cave wall included, filled right up to the line, with no other fill, edge or red arrow. They carry data-pit instead of the ticket's data-hole, and that is right: nobody can walk on from their bottoms. All ways are open; two blemishes remain, one passage drawn unlike the other three and the colour of the pools."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T07:46Z",
+   "reviewed": {
+    "decor.svg": "626cc1350300af936cd1e81893b1e6af6bd80a0a",
+    "drawing.svg": "8c054dd8f2e0604bbf69f116df23a90a4892d45e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "72996b59948d72eace74687e7c27a728df0a1454"
+   },
+   "coverage": {
+    "K-6": "giant clam is the stencil, upright, 16 px, foot at (1391,757), clear of the pools; three pools in the pond colour, wall closed round the chamber; clean",
+    "J-7": "ledge-1 and ledge-2 are closed pits filled up to the line, way open between; rock column wall-15 open all round; clean",
+    "K-7": "tunnel bend open, walls join, nothing across; clean",
+    "G-7": "pool-m1 in the pond colour with its thin edge, chamber wall whole; clean",
+    "H-7": "chamber opens into the upper tunnel, nothing across; clean",
+    "G-8": "pool-m2, pool-m3 and pool-w7 in the pond colour up to the shore, way between the chambers open; clean",
+    "H-8": "south passage leaves the middle chamber open, walls whole; clean",
+    "I-7": "upper tunnel open from side to side, walls whole; clean",
+    "I-8": "bend of the lower tunnel open to the south, walls whole; clean",
+    "J-8": "ledge-3 and ledge-4 are closed pits filled up to the line, way open between; rock column wall-16 with ledge-5 joined to it; clean",
+    "L-8": "east passage open, solid sides that fade out; clean",
+    "K-8": "lower tunnel open; ledge-5 and ledge-6 stand on the 1.2 to 1.5 yalm edges of the coral shelves. The data calls the south shelf out of reach, but its west end behind wall-16 climbs gently (5.2 to 7.2 yalm over about 4 yalm), so it stays floor with an open end; clean",
+    "E-8": "pool-w1 in the pond colour, chamber wall whole; clean",
+    "F-8": "pool-w3 and pool-w4 in the pond colour with thin edges; clean",
+    "E-9": "pool-w2 in the pond colour, wall whole; clean",
+    "F-9": "pool-w5 in the pond colour, chamber opens into the south passage; clean",
+    "G-9": "pool-w6 in the pond colour, chamber wall whole; clean",
+    "H-9": "south passage of the middle chamber open, solid sides that fade out; clean",
+    "I-9": "south passage of the lower tunnel open, solid sides that fade out; clean",
+    "F-10": "south-west passage open; its sides are solid now and fade out like the other three; clean"
+   },
+   "remarks": {
+    "decorator:pools-pond-colour": "followed",
+    "decorator:giant-clam-stencil": "followed"
+   },
+   "summary": "Both changes from master and both remarks are in the map: the south-west passage has solid sides, the thirteen pools have the pond colour, and the giant clam is the stencil. All ways are open, the four pits are closed and filled, and nothing new is wrong."
   }
  ],
  "findings": [
@@ -216,7 +254,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "South-west passage has dashed sides, the other three solid ones",
@@ -228,6 +266,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-3 has data-covered=\"no\" and its sides are solid and fade out, like those of floor-4, floor-5 and floor-6"
     }
    ]
   },
@@ -258,7 +303,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The cave pools have the river colour, not the pond colour",
@@ -270,6 +315,35 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All thirteen pools now have the class rm-f-pond. Their shapes are unchanged, and their edges are the floorplan's, also unchanged. The preview shows all of them in the greener colour.",
+     "changed": [
+      "pool-w1",
+      "pool-w2",
+      "pool-w3",
+      "pool-w4",
+      "pool-w5",
+      "pool-w6",
+      "pool-w7",
+      "pool-m1",
+      "pool-m2",
+      "pool-m3",
+      "pool-n1",
+      "pool-n2",
+      "pool-n3"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all thirteen pools have rm-f-pond and show greener on the map; their shapes meet the shore lines and the thin edges are there"
     }
    ]
   }
