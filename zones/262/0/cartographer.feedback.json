@@ -9,6 +9,23 @@
    "kind": "draw",
    "text": "Draw the ten felled palms as narrow bridges over the river, two at each of the five crossings. Each trunk is a straight way from bank to bank, 4 px wide and about 36 px long. These are the middle lines of the trunks, in px. H-7: (1034,853) to (1070,853) and (1034,883) to (1070,883). G-6: (874,725) to (910,725) and (874,755) to (910,755). G-9 and G-10: (874,1205) to (910,1205) and (874,1235) to (910,1235). I-10: (1162,1269) to (1198,1269) and (1162,1299) to (1198,1299). E-8, from north to south: (589,1042) to (589,1078) and (619,1042) to (619,1078). For each one: a strip of floor, rm-f-floor_field on floor-L0, 6 px wide and carried on 2 px into the landing at both ends, also where the shore lies a little past the trunk's end, so that no gap and no line parts it from the landing; and along each long side one straight line on walls, class rm-s-detail, 3 px from the middle line and ending at the shore. So 4 px of free floor stay between the two lines. No line closes the ends: cut the lighter shore line (rm-s-water_edge) open there, over the width of the strip. All other lines stay as they are, the shore between and beside the trunks too, and the banks are not moved. This takes the place of what the handoffs island-north-centre to island-exit-z7a6 and landing-shore say of the five crossings: people walk over the trunks, and floor joins the lands there.",
    "why": "Akaden, 2026-12-30: \"Draw the felled trunks across the river, like bridges\"; relayed by Bev. At each crossing the game's data has two boxes, _7aa to _7aj, 5 yalms wide and 45 long, that reach from bank to bank, and a palm stands at one end of each. People cut it down and walk over it, both ways. The free floor is as wide as the trunk. A bridge is plain floor with solid edges, and under a narrow one the bank is left out (F-07)."
+  },
+  {
+   "id": "hollows-with-water",
+   "by": "Bev",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "F-12, the hollow at (828, 1485): this hollow holds water, so it is a pond and no pit (W-12). Take data-pit off the closed line (wall-101), so that compose no longer fills it brown. The line stays as the edge, in its place and size, with no floor inside. Say in your handoff that the decorator fills it with the pond colour, rm-f-pond (S-03), and take back what older handoffs say about a dry pit there.",
+   "why": "Bev's check of 2026-12-31; an editor's word counts more: the floor data has deep water (terrain 9) at the bottom, 5 to 12 yalms under the ground beside it. The 3D view does not show this water, so the bare ground seen there says nothing against it.",
+   "applies_to": {
+    "box": [
+     204.5,
+     368.75,
+     209.5,
+     373.75
+    ]
+   },
+   "units": "map"
   }
  ]
 }
