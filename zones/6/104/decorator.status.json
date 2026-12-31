@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3c3cc1209bc6c022db7a40c1b88765f627f48069",
+    "edges.geojson": "913e9bd54e4c89f6e8a394a7bacb6b1588e9ca72",
+    "features.geojson": "ffccda4ab398ef59e2552e759b399500d1795457",
+    "frame.json": "8a660e82e39705787ceabec7fc594367fe818753",
+    "trim.json": "d85f231908e688c0608203747dc993fc3537907e",
+    "walkable.geojson": "c1e80204e0f2a928f99f0e666c4e282ea24d3f7b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg is empty on purpose. The map has no game map, no water, no stairs and no building. The only things standing in the tunnel are two small white frost shrubs at its wall, near (1289, 1431) and (1098, 1493), some small blue flowers, and icicles overhead. None is a landmark, so they are left out (T-06, L-09).",
+   "applies_to": {
+    "box": [
+     716,
+     400,
+     1330,
+     1510
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrow-at-crevasse",
+   "text": "No red arrow at the crevasse: it is drawn as a pit (E-09, W-12) and lies behind the unseen wall, so no known way leads to its edge. If somebody finds in the game that players can drop in, this has to be looked at again.",
+   "applies_to": {
+    "box": [
+     716,
+     406,
+     1100,
+     600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-label-raised",
+   "text": "The label and arrow of exit z066 stand about 20 px north of the exit's own middle, still within the width of the way, so that the name is clear of the grid line at y 1472 (N-05).",
+   "applies_to": {
+    "box": [
+     460,
+     1410,
+     1060,
+     1500
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3c3cc1209bc6c022db7a40c1b88765f627f48069",
+    "edges.geojson": "913e9bd54e4c89f6e8a394a7bacb6b1588e9ca72",
+    "features.geojson": "ffccda4ab398ef59e2552e759b399500d1795457",
+    "frame.json": "8a660e82e39705787ceabec7fc594367fe818753",
+    "trim.json": "d85f231908e688c0608203747dc993fc3537907e",
+    "walkable.geojson": "c1e80204e0f2a928f99f0e666c4e282ea24d3f7b"
+   },
+   "outputs": {
+    "decor.svg": "ddbbd8be7bf8e619b01dd235e2a951e8b522f5e9",
+    "labels.json": "e342e94c82b126f6b236cac78e3e5548746ab0d1"
+   }
+  }
+ ]
+}
