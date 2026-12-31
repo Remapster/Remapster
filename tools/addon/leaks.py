@@ -26,7 +26,6 @@ from .rules import Stop
 
 REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SOURCE = 'addons/remapster2'
-NUMBER = r'\d+\.\d+\.\d+(?:-beta\.\d+)?'   # of a version, which has the commit behind it
 # {what a package has: the kind of it}. FOLDER is where all but the DLL is.
 WINDOWER, ASHITA = 'addons/remapster', 'resources/remapster'
 KINDS = [
@@ -178,6 +177,11 @@ def check_jpg(data):
         raise Stop('has more in it than a picture')
 
 
+def of_code(version):
+    """0.7.0+commit of 0.7.0.1+commit. The fourth number is that of the maps, which only the pack knows."""
+    return re.sub(r'\.\d+\+', '+', version)
+
+
 def check_dll(data, version):
     """The headers, too: what the linker writes about the build."""
     if data[:2] != b'MZ':
@@ -281,7 +285,7 @@ def check(path, version, known, find, sheets):
                 if is_svg:
                     check_svg(data)
                 if kind == 'dll':
-                    check_dll(data, version)
+                    check_dll(data, of_code(version))
             except (Stop, ValueError, KeyError, struct.error, zlib.error, zstandard.ZstdError, ElementTree.ParseError) as e:
                 raise Stop(f'{name}: {e}') from None
     for path in known:
@@ -298,7 +302,7 @@ def check(path, version, known, find, sheets):
 def main(paths):
     commit = None
     for path in paths:
-        found = re.fullmatch(rf'remapster-({NUMBER})-([0-9a-f]{{9}})-(windower|ashita)\.zip', os.path.basename(path))
+        found = re.fullmatch(r'remapster-([\d.]+)-([0-9a-f]{9})-(windower|ashita)\.zip', os.path.basename(path))
         if not found:
             raise Stop(f'{path}: not the name of a package')
         commit = found[2]

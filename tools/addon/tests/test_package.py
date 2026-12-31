@@ -14,7 +14,7 @@ import zstandard
 from tools.addon import leaks, licences, package, sky
 from tools.addon.rules import Stop
 
-VERSION = '1.2.3-beta.4+abcdef012'
+VERSION, CODE = '1.2.3.4+abcdef012', '1.2.3+abcdef012'
 FIND = leaks.finder({'jo', 'josmith', 'Big-Computer'}, {'/data/work/checkout'})
 SVG = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><path d="M0 0h8v8z"/></svg>'
 
@@ -36,7 +36,7 @@ def jpg(more=b'', end=b''):
 def dll(text=b'', debug=None):
     """The least that is a 32-bit DLL to the check, with one section."""
     entry = struct.pack('<IIHHIIII', 0, 0, 0, 0, debug, 0, 0, 0) if debug else b''
-    section = entry.ljust(28, b'\0') + b'luaopen_remapster\0expCreatePlugin\0' + VERSION.encode() + b'\0' + text
+    section = entry.ljust(28, b'\0') + b'luaopen_remapster\0expCreatePlugin\0' + CODE.encode() + b'\0' + text
     optional = bytearray(224)
     struct.pack_into('<II', optional, 96 + 6 * 8, 0x1000 if debug else 0, len(entry))
     head = bytearray(b'MZ'.ljust(0x3C, b'\0') + struct.pack('<I', 0x40))
@@ -134,7 +134,7 @@ class Package(unittest.TestCase):
         self.install = {f'install/{name}.txt': b'Version VERSION\n' for name in ('windower', 'ashita')}
 
     def files(self, launcher='windower', library=None):
-        lua = b"_addon.name = 'x'\n_addon.version = '1.2.3-beta.4' -- as the DLL\n"
+        lua = b"_addon.name = 'x'\n_addon.version = '1.2.3' -- as the DLL\n"
         return package.contents(launcher, VERSION, library or dll(), self.maps, self.data, self.legal, self.install, lua)
 
     def check(self, files, change=None):
@@ -155,8 +155,8 @@ class Package(unittest.TestCase):
             files = self.files(launcher)
             self.assertIn(library, files)
             self.assertEqual(self.check(files), len(files))
-        self.assertIn(f"_addon.version = '{VERSION}'\n".encode(), self.files()['addons/remapster/remapster.lua'])
-        self.assertEqual(self.files()['remapster-install.txt'], b'Version 1.2.3-beta.4, abcdef012\r\n')
+        self.assertIn(f"_addon.version = '{CODE}'\n".encode(), self.files()['addons/remapster/remapster.lua'])
+        self.assertEqual(self.files()['remapster-install.txt'], b'Version 1.2.3.4, abcdef012\r\n')
 
     def test_the_same_bytes_each_time(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -252,7 +252,7 @@ class Package(unittest.TestCase):
 
     def test_the_right_library(self):
         self.refused('hooks for tests', self.files(library=dll(b'standin_panic')))
-        self.refused('is not version', self.files(library=dll().replace(VERSION.encode(), b'1.2.3+000000000')))
+        self.refused('is not version', self.files(library=dll().replace(CODE.encode(), b'1.2.3+000000000')))
         self.refused('is no DLL', self.files(library=b'x'))
 
     def test_no_more_about_a_file_than_its_name_and_time(self):

@@ -9,15 +9,20 @@ use std::{
     fs,
     io::Write,
     path::{Path, PathBuf},
-    sync::OnceLock,
+    sync::{
+        OnceLock,
+        atomic::{AtomicU32, Ordering::Relaxed},
+    },
     time::Instant,
 };
 
-/// The version, with the commit behind a + in a package.
+/// The version of the code, with the commit behind a + in a package. That of the maps is `MAPS`.
 pub const VERSION: &str = match option_env!("REMAPSTER_VERSION") {
     Some(version) => version,
     None => env!("CARGO_PKG_VERSION"),
 };
+/// The number of the maps, from the pack. It has its own, as a new pack can be there while the game still has the old DLL.
+static MAPS: AtomicU32 = AtomicU32::new(0);
 /// A log that has grown to this begins again.
 const LONGEST: u64 = 64 << 10;
 
@@ -42,11 +47,17 @@ pub fn open(launcher: Launcher, folder: PathBuf) {
     HERE.get_or_init(|| Here { launcher, folder, loaded: Instant::now() });
 }
 
+/// The tile thread has read the pack.
+pub fn maps(version: u32) {
+    MAPS.store(version, Relaxed);
+}
+
 pub fn version() -> String {
     let launcher = HERE.get().map_or("no launcher", |h| h.launcher.name);
-    match VERSION.split_once('+') {
+    let whole = error_text::version(VERSION, MAPS.load(Relaxed));
+    match whole.split_once('+') {
         Some((version, commit)) => format!("Remapster {version}, commit {commit}, for {launcher}"),
-        None => format!("Remapster {VERSION}, built by hand, for {launcher}"),
+        None => format!("Remapster {whole}, built by hand, for {launcher}"),
     }
 }
 
@@ -85,7 +96,7 @@ fn about(here: &Here) -> About {
     let memory = win::memory();
     About {
         time: win::utc(),
-        version: VERSION,
+        version: error_text::version(VERSION, MAPS.load(Relaxed)),
         launcher: here.launcher.name,
         seconds: here.loaded.elapsed().as_secs(),
         screen: addon::screen(),
