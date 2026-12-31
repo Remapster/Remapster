@@ -56,12 +56,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "60fb98bfaee7ba2ee934996a84ca0f7dc3a10547",
+    "drawing.svg": "95205d5b7b855f3baf341866117ec69ba0b6153c",
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "cave-pillars",
-   "text": "The cave the surveyor calls a cave with trees has no trees. Seen in 3D it has six carved stone pillars with pale growth round their feet, hanging lamps and a carved disc on the north-east wall. The pillars are drawn as small circles; no tree symbols.",
    "applies_to": {
     "box": [
      1235,
@@ -70,6 +87,8 @@
      690
     ]
    },
+   "id": "cave-pillars",
+   "text": "The cave the surveyor calls a cave with trees has no trees. Seen in 3D it has six carved stone pillars with pale growth round their feet, hanging lamps and a carved disc on the north-east wall. The pillars are drawn as small circles; no tree symbols.",
    "for": [
     "cartographer",
     "reviewer"
@@ -79,8 +98,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-sea-open",
-   "text": "The data of map 54/10 has land west of about x 630, north of y 830. The game map of this map shows open water there, without a coast, so the sea is drawn open and fades out. Only the south-west coast, which the game map draws, has a line.",
    "applies_to": {
     "box": [
      300,
@@ -89,6 +106,8 @@
      900
     ]
    },
+   "id": "west-sea-open",
+   "text": "The data of map 54/10 has land west of about x 630, north of y 830. The game map of this map shows open water there, without a coast, so the sea is drawn open and fades out. Only the south-west coast, which the game map draws, has a line.",
    "for": [
     "reviewer"
    ],
@@ -97,8 +116,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "coast-shape",
-   "text": "The coast west of the middle channel lies on map 54/10. Its line follows the game map, moved onto the shore seen in the 3D view of the whole zone. The game map's small pool west of the way on at (768,1280) is left out, as the way on fades there.",
    "applies_to": {
     "box": [
      690,
@@ -107,12 +124,32 @@
      1440
     ]
    },
+   "id": "coast-shape",
+   "text": "The coast west of the middle channel lies on map 54/10. Its line follows the game map, moved onto the shore seen in the 3D view of the whole zone. The game map's small pool at (768,1280) is left out: the pale land of map 54/10 is drawn beside it now, and the feedback neighbour-caves-east says that the water there stays as it is.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "drop-arrows",
+   "applies_to": {
+    "box": [
+     838,
+     730,
+     1062,
+     780
+    ]
+   },
+   "text": "The two red arrows follow the feedback north-neck-arrow and east-ledge-arrow, both at 0.4 of full size. The northern one stands at (848,764), 1 px lower than asked, so that its head keeps clear of the ledge. The ledge at (1060,680) has no arrow on purpose (feedback north-shore-step).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -165,6 +202,24 @@
    "outputs": {
     "decor.svg": "7738e180778e3e7d0096f6d87e01502569e23f42",
     "labels.json": "bbf00daafc281834c52dcd71f521d0d9745b9444"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "60fb98bfaee7ba2ee934996a84ca0f7dc3a10547",
+    "drawing.svg": "95205d5b7b855f3baf341866117ec69ba0b6153c",
+    "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+    "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+    "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+    "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+    "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+   },
+   "outputs": {
+    "decor.svg": "9740369944af600437c17440e8b9a566542c64c3",
+    "labels.json": "322831af17891f72bc8b212b15ccecc26f15a86c"
    }
   }
  ]

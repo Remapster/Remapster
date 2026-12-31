@@ -1,10 +1,10 @@
-# Decorator, map 54/1 Arrapago Reef, round r2
+# Decorator, map 54/1 Arrapago Reef, round r0
 
 ## This round
-There were no findings. The floorplan has the edges of the raised wreck decks now:
-- Four of the stair flights reach out to those edges, so that no gap is left beside them.
-- The water of the south bay follows the new outline of the south wreck.
-- The note on the missing deck edges is gone from the handoff.
+- **north-neck-arrow**: done. A small red one-way arrow (0.4) points south across the ledge in the neck, at (848, 764). That is 1 px lower than asked, so that its head keeps clear of the ledge.
+- **east-ledge-arrow**: done. The same arrow points south across the ledge at (1048, 739).
+- **Solid sides past the exits (E-02)**: nothing to change in the decor. In the preview the sides of both ways to Caedarva Mire are solid, and the exit arrows start past their ends.
+- The pale parts of maps 54/4 and 54/10 are new in the floorplan. They get no name and no arrow, and the water keeps clear of their floor.
 
 ## Drawn
 - **Water**: the sea in the north-west with the channel down the west side, the middle bay, the bay round the south wrecks and the creek in the south-west. All in the one sea colour. The rocks in the water stay clear of it.
@@ -15,8 +15,9 @@ There were no findings. The floorplan has the edges of the raised wreck decks no
 
 ## Left out
 - Broken planks, low stones in the shallows and masts: the game map does not draw them.
-- The small pool at (768, 1280) on the game map: it lies where the way on to map 54/10 fades out.
+- The small pool at (768, 1280) on the game map: it lies beside the pale land of map 54/10, where the feedback leaves the water as it is.
 
 ## Unsure
 - West of about x 630 the data of map 54/10 has land where this game map shows open water. The sea follows the game map.
 - The sea's edge north of the north-east strip, from (1088, 408) on, is a guess: the data ends there.
+- I-9, (1121, 1210): the brief lists a drop of 7 yalms from the high terrace to the shore in the south. It has its ledge line but no red arrow: the data cannot tell whether people can jump there, and no remark asks for one.
