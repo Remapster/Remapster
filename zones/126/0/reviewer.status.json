@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 2,
@@ -164,6 +164,27 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #206",
+   "new_remarks": [
+    "cartographer:north-west-cave-covered",
+    "cartographer:south-cave-tunnel-covered",
+    "cartographer:crystal-chain-walls",
+    "decorator:tower-front-view",
+    "decorator:crystal-ridges-as-chains"
+   ],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -201,6 +222,11 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #206; first the cartographer"
   }
  ]
 }
