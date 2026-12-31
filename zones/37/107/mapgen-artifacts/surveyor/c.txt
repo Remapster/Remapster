@@ -1,0 +1,42 @@
+trim: out/trim.json
+Floor no picture shows: 10 places of 20 m.u.² or more, 2011 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+10 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 863,1323 px (box [843, 1303, 885, 1345]): 96.5 m.u.², height -77.6, under it other floor at -84; the data says players reach it
+  at 1183,1323 px (box [1163, 1303, 1205, 1345]): 96.5 m.u.², height -77.6, under it other floor at -100; the data says players reach it
+  at 863,1269 px (box [851, 1247, 877, 1291]): 78.5 m.u.², height -79 to -77.6, under it other floor at -84; the data says players reach it
+  at 1183,1269 px (box [1171, 1247, 1197, 1291]): 78.5 m.u.², height -79 to -77.6, under it other floor at -100; the data says players reach it
+  at 1183,1321 px (box [1125, 1263, 1243, 1379]): 885 m.u.², height -100, under it nothing; the data says players reach it; marked as not floor
+  at 865,1319 px (box [807, 1263, 921, 1377]): 514.8 m.u.², height -84, under it nothing; the data says players reach it; marked as not floor
+  at 817,1359 px (box [805, 1321, 839, 1379]): 71.8 m.u.², height -84, under it nothing; the data says players reach it; marked as not floor
+  at 911,1359 px (box [889, 1321, 923, 1379]): 71.8 m.u.², height -84, under it nothing; the data says players reach it; marked as not floor
+  at 817,1279 px (box [805, 1263, 843, 1311]): 58.8 m.u.², height -84, under it nothing; the data says players reach it; marked as not floor
+  at 911,1279 px (box [885, 1263, 923, 1311]): 58.8 m.u.², height -84, under it nothing; the data says players reach it; marked as not floor
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+arena | 13136.8 | 16.8 | 0.9891 | 0.0108 | 0.0001 | 0.0000 | 931.8
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 13120.0 m.u.² (bare 16.8 left out), visible in a layer 0.9891, in no trim's target 0.0000; by bake {'main': 0.9891}; unreached floor visible in a trim 0.5450
+
+arena: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:147 si_hall_jo1 52.0 [272.2, 252.2, 319.8, 282.2] floor [-80.0, -79.8] surface [-77.4, -76.2]
+  0:146 si_hall_jo1 41.5 [192.2, 257.8, 239.8, 281.8] floor [-80.0, -79.8] surface [-77.4, -76.5]
+  0:147 si_hall_jo1 9.2 [301.8, 239.2, 319.8, 239.2] floor [-84.0, -83.9] surface [-80.5, -80.0]
+  0:146 si_hall_jo1 8.0 [224.2, 251.2, 239.8, 251.2] floor [-84.0, -83.9] surface [-80.0, -80.0]
+  0:2394 si_wp_sn01 6.8 [214.8, 339.2, 217.2, 341.2] floor [-77.5, -77.5] surface [-76.0, -72.7]
+  0:2393 si_wp_sn01 6.0 [222.8, 325.2, 225.2, 327.8] floor [-77.5, -77.4] surface [-76.0, -72.6]
+  0:2392 si_wp_sn01 5.8 [206.8, 325.2, 209.2, 327.8] floor [-77.5, -77.5] surface [-75.3, -72.7]
+  0:2355 si_tua_gate01_h 4.2 [208.8, 280.2, 222.8, 281.8] floor [-80.0, -79.2] surface [-76.9, -75.5]
+  0:2356 si_tua_gate01_h 4.2 [288.8, 279.8, 302.8, 282.2] floor [-80.0, -79.5] surface [-76.8, -75.5]
+  0:2423 si_wp_sn01 0.8 [294.8, 340.8, 296.8, 341.2] floor [-77.5, -77.5] surface [-76.0, -75.0]
+  0:2421 si_wp_sn01 0.5 [286.8, 326.2, 286.8, 326.8] floor [-77.5, -77.5] surface [-75.3, -74.7]
+  0:2422 si_wp_sn01 0.5 [305.2, 326.2, 305.2, 326.8] floor [-77.5, -77.5] surface [-76.0, -75.0]
+  0:2462 door010 0.5 [213.8, 282.8, 217.8, 282.8] floor [-80.1, -80.1] surface [-76.8, -76.6]
+  0:144 si_hall_co1 0.2 [212.2, 167.2, 212.2, 167.2] floor [-79.8, -79.8] surface [-77.2, -77.2]
+  0:2391 si_wp_ed2 0.2 [211.8, 315.8, 211.8, 315.8] floor [-81.8, -81.8] surface [-78.2, -78.2]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  arena.ops[1] | box [200, 314, 232, 346] h [-84.3, -83.7] | 778.0 | west chamber: an undrawn square plane at -84 under the platform; it runs on behind the chamber's walls, and the ground drawn there is a dark funnel 7 yalm deeper
+  arena.ops[2] | box [280, 314, 312, 346] h [-100.3, -99.7] | 885.0 | east chamber: the same undrawn square plane, at -100, under the platform and the storey below
+  arena.ops[3] | box [284, 323, 308, 343] h [-72.7, -72.2] | 46.5 | east chamber: the tips of the three dark blade ornaments (si_wp_sn01) on the platform's rim, under 3 square yalms each, 5 yalm over it
+passed (each layer and all floor at least 0.98): True
+cover run 3 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 3` brings it back); this text is in scratch/cover-history/003/cover.txt: read or grep it there rather than run cover again
