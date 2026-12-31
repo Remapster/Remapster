@@ -1,17 +1,17 @@
-# Decorator, 52/2, round r1
+# Decorator, 52/2, round r0
 
-## Findings
-- F002, fixed: the 70 hill stencils are now 30 wood outlines, one for each group on the game map. The four mountains stay.
-- F003, fixed: a red arrow crosses the ledge on Tandjana Islet from east to west.
+## Feedback
+- bushes-not-trees: done. All 30 thickets are `data-tree="bush"` now. The four mountains stay.
+- drop-arrow-f6: done. A red one-way arrow (drop-islet-west, K 0.5) crosses the new ledge at (728,734), pointing west. drop-islet stays.
 
-No feedback on this map.
+## Also changed
+- The outlines of thicket-m-1, -2 and -17 moved by a few px, at most 9. Before, thicket-m-1 got no bush of its own and one bush touched the name Mamool Ja Training Grounds.
 
-## Also on the map
-- The sea, the south bay, the pool on Tandjana Islet, one tent for the camp's two tents, and eight labels, all as in r0.
+Water, tent, pool and all labels are as they were.
 
 ## Unsure
-- The drop at ledge-t1ce37 is likely, not proved: the ground falls about 4 yalms and the walkable floor runs up to the lip.
-- Two woods and the northern mountain moved about 25 to 30 px to make room for the Jade Sepulcher name.
+- compose scatters the bushes anew for the whole map when any outline changes. This spread was picked from 26 tries; a later change can again leave a small thicket empty or put a bush close to a name.
+- Bushes stand up to about 35 px from the middle of their thicket, and some reach past its outline. The bush at I-8 (1150,1035) stands partly behind the northern mountain.
+- The drop at ledge-t1ce37 (drop-islet) rests on the height map and the simulated walker, not on a try in the game.
 - Three exit names stand on the sea, as the islet has no room for them.
-- The mainland's south tunnel has no exit in the data, so it has no name and no arrow.
-- The sea's edge at the north-east and east, past the ends of the drawn coast, is my guess.
+- The sea's edge at the north-east and east, past the ends of the drawn coast, is a guess.
