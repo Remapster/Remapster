@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (halls 1.000; all floor 1.000); marked not floor, in none of these shares: 3374.6 m.u.² of reached floor: halls.ops[1] 3374.6 (tops of lintels, wall mouldings, walls and partitions at 4 to 15 yalm: nobody gets up there and none is a way); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "00594ae1a15699320a972e21fc72741a5c7f3d1b",
+    "frame.json": "c1c01ddf6820ac69be67da011e5efb40894b7f8e",
+    "walkable.geojson": "d621b4583cd766ac4dcae32c30fc4ddcbbd37c4f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "walled-gaps",
+   "text": "No way between chambers here, though walkable.geojson has a narrow piece of floor across: eight gaps, middles at map units 216,156; 216,196; 216,316; 216,356; 256,236; 256,276; 296,236; 296,276 (px: times 4). The 3D shapes have a plain wall with a pillar on both sides and no doorway. Close both chambers there and draw no floor between.",
+   "applies_to": {
+    "box": [
+     214,
+     153,
+     298,
+     359
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "false-door-F11",
+   "text": "The doorway at 196,336 (px 784,1344) has the same shut door panel as the doors that open, but no door in the data. I take it for a gate that never opens: a wall line at the gate (E-01). Both sides are reached by other ways. Not certain: in the game it could be opened by something the data does not show.",
+   "applies_to": {
+    "box": [
+     194,
+     333,
+     198,
+     339
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "false-door-H8",
+   "text": "The doorway at 236,256 (px 944,1024) has a shut door panel, no door in the data and no floor of this map behind it: a wall line at the gate, no exit.",
+   "applies_to": {
+    "box": [
+     234,
+     253,
+     238,
+     259
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "doors-removed",
+   "text": "The trim removes the shut panels of the 10 doors of the brief, so that each stands open: 236,376; 236,296; 256,316; 276,296; 316,256; 336,236; 196,216; 256,196; 276,216; 256,156. The other doorways between chambers and corridors have a frame and no panel: open too.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-upper-floor",
+   "text": "All of level 1 in the brief (P1 to P1048) is no floor: mouldings along the chamber walls at 9 yalm, tops of partitions at 6.7 yalm and lintels at 4 yalm. The pieces said to cross the floor are no bridges: draw nothing on floor-L1 and no hidden walls for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "partitions",
+   "text": "Seven chambers have partitions 6.7 yalm high between pillars, which the trim cuts at 3.5 yalm: around 176,176; 256,176; 256,216; 256,296; 176,336; 256,336; 336,256. They are real walls. The gaps in the preview between two pieces in one row are where a pillar stands, no way through; the panels end at the pillars.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "round-bases",
+   "text": "Three chambers have in the middle a round base 8 yalm across and 0.5 yalm high with a pillar on it from floor to ceiling: 216,176; 296,256; 216,336. A low step, not a level. A landmark if one is wanted.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map to compare with. The trim removes the ceilings, everything over 3.5 yalm above the floor, and ten door panels; no walkable way goes with them.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "outer-stubs",
+   "text": "Short stubs of floor stick out behind the outer walls of the chambers, for instance at 157,176; 274,176; 355,256; 216,116; 216,395 (map units). The chamber wall is closed in front of them, as at the walled gaps: leave them off, with a straight wall there. The preview's small boxes at these spots are not niches.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "00594ae1a15699320a972e21fc72741a5c7f3d1b",
+    "frame.json": "c1c01ddf6820ac69be67da011e5efb40894b7f8e",
+    "walkable.geojson": "d621b4583cd766ac4dcae32c30fc4ddcbbd37c4f"
+   },
+   "outputs": {
+    "trim.json": "49b6c75dd7458bdefddb1dbd21049f0dc4069bcc"
+   }
+  }
+ ]
+}
