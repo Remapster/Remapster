@@ -122,6 +122,93 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1187",
+   "new_remarks": [
+    "cartographer:low-floor-left-out",
+    "decorator:stairs-end-at-wall"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "b2354a8c658303238e829e2ffcca2c736d8a0b35",
+      "drawing.svg": "2c9e6897b6d0002a3791703a4c7eb22aa6923d5c",
+      "labels.json": "49e1463acb591fa28c905e53fa3ea60a87534d6a",
+      "map.svg": "2492b24b1082c5aaf617ad47dc8f2fbea62c23e8"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-7/d2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The side lines of both stairs are missing east of the wall"
+      }
+     ],
+     "remarks": {
+      "cartographer:low-floor-left-out": "7b9c54bbdb1e",
+      "cartographer:west-gate-way-open": "64e205c8656d",
+      "decorator:stairs-end-at-wall": "2f18f161764e"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:west-gate-way-open",
+     "cartographer:low-floor-left-out",
+     "decorator:stairs-end-at-wall"
+    ],
+    "remarks": {
+     "cartographer:west-gate-way-open": "64e205c8656d",
+     "cartographer:low-floor-left-out": "7b9c54bbdb1e",
+     "decorator:stairs-end-at-wall": "2f18f161764e"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "caf8363b3f9eed5085ac6f09a31fcaeb7b79150a",
+      "frame.json": "8e754dca4453e7936b1a39bfadd1e2c134520689",
+      "walkable.geojson": "98ca49da4f0792d4f37ed2d0167d45530ae6ab48"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "dddf93bd6b3a06bff0d821ae24983df860ffa5ca",
+      "edges.geojson": "58b1dd3a150b0e3552b940cca289e3056150024b",
+      "features.geojson": "caf8363b3f9eed5085ac6f09a31fcaeb7b79150a",
+      "frame.json": "8e754dca4453e7936b1a39bfadd1e2c134520689",
+      "trim.json": "ecce246f8b36cb1bf6d8d003ab4f543b0fd0eef3",
+      "walkable.geojson": "98ca49da4f0792d4f37ed2d0167d45530ae6ab48"
+     },
+     "decorator": {
+      "decorator.feedback.json": "2ad050438ec68cd93462a3e060adf33d927f634f",
+      "drawing.svg": "2c9e6897b6d0002a3791703a4c7eb22aa6923d5c",
+      "edges.geojson": "58b1dd3a150b0e3552b940cca289e3056150024b",
+      "features.geojson": "caf8363b3f9eed5085ac6f09a31fcaeb7b79150a",
+      "frame.json": "8e754dca4453e7936b1a39bfadd1e2c134520689",
+      "trim.json": "ecce246f8b36cb1bf6d8d003ab4f543b0fd0eef3",
+      "walkable.geojson": "98ca49da4f0792d4f37ed2d0167d45530ae6ab48"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -154,6 +241,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1187; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
