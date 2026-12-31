@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -209,7 +209,35 @@
     "cartographer:hollows-with-water",
     "decorator:machine-in-the-chamber"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "6df47443e0e22e1abadf014d588da61873bcf673",
+      "drawing.svg": "15f1ebcbc34f9ff34039c8a4fb9429c2d06177fe",
+      "labels.json": "4f6033091243b0afa911eccb94b76111563bd248",
+      "map.svg": "8cdd5850981d2231733e505ab40649f6fdf95efe"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "E-10/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "The red arrow's head touches the tunnel's west wall"
+      }
+     ],
+     "remarks": {
+      "cartographer:hollows-with-water": "8972ea527398",
+      "cartographer:way-to-the-round-chamber": "12a10e807727",
+      "decorator:machine-in-the-chamber": "e0ca90ac52ac",
+      "surveyor:chamber-in-data": "c1db53986ef5"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "surveyor",
@@ -222,7 +250,48 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "surveyor:chamber-in-data",
+     "cartographer:way-to-the-round-chamber",
+     "cartographer:hollows-with-water",
+     "decorator:machine-in-the-chamber"
+    ],
+    "remarks": {
+     "surveyor:chamber-in-data": "c1db53986ef5",
+     "cartographer:way-to-the-round-chamber": "12a10e807727",
+     "cartographer:hollows-with-water": "8972ea527398",
+     "decorator:machine-in-the-chamber": "e0ca90ac52ac"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+      "frame.json": "3e70911b41fba710bbd089589a8c36600b88a30d",
+      "surveyor.feedback.json": "593b6d5779e955a8a703b36f4543fffb6b95d77b",
+      "walkable.geojson": "5910878c76f679dc10fe6bb0736f07d4ec92f796"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "c00e245e9e07378b91b8ae51b607790be9bc2b52",
+      "edges.geojson": "bea0a9683ffb1ca33842a4668475557ebbae3ed5",
+      "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+      "frame.json": "3e70911b41fba710bbd089589a8c36600b88a30d",
+      "trim.json": "143aad5878bf387f4a4d8d0a668801d28b524786",
+      "walkable.geojson": "5910878c76f679dc10fe6bb0736f07d4ec92f796"
+     },
+     "decorator": {
+      "decorator.feedback.json": "a6200b843f27cf12dd8e334fcf3677f95a1d43e6",
+      "drawing.svg": "15f1ebcbc34f9ff34039c8a4fb9429c2d06177fe",
+      "edges.geojson": "bea0a9683ffb1ca33842a4668475557ebbae3ed5",
+      "features.geojson": "b86181b3f091de85e277cf3bea943991fa706b52",
+      "frame.json": "3e70911b41fba710bbd089589a8c36600b88a30d",
+      "trim.json": "143aad5878bf387f4a4d8d0a668801d28b524786",
+      "walkable.geojson": "5910878c76f679dc10fe6bb0736f07d4ec92f796"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -265,6 +334,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1163; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
