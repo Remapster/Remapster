@@ -1,5 +1,28 @@
 # Report, map 54/10 (Arrapago Reef)
 
+## Run of 2026-12-31, round r1
+- F009: the tail of the western isle is rock, paper inside, with a line across its north side. The small outline in it is gone.
+- F011: the rock in the neck at (671,1278) reaches both shores. The floor ends at its north and south lines.
+- F010: the wall goes round the foot of the rock arch at (1005,800).
+- Each was checked first in the height map, and F009 and F011 in 3D too. For F010 the 3D views were less clear; the reachable floor and the game map both go round the foot.
+- The handoff entry `rocks` names these places. Nothing else was changed.
+- The points under "Unsure" of round r0 still hold.
+
+## Run of 2026-12-31, round r0 (regeneration ticket)
+- south-west-cave-ledge: drawn as ledge-175 along the points of the remark. It fits the height map. The floor south of the rock is open.
+- neighbour-caves-south: floor-51 to floor-54 are out. In their place are floor-61 and floor-62 in `context` and five paler lines, wall-170 to wall-174, along the points of the remark. Each line starts on the end of this map's wall. Seen from above in 3D, the shapes fit the caves of 54/5. The openings and the frames at _1ia are as they were.
+- The floor of these parts is cut at x 814, x 715, x 965 and y 1397, so that it stays about 5 px away from this map's floor. A narrow strip of paper colour shows at each opening.
+- Nothing else in the drawing was changed.
+
+### Unsure
+- North hall: unseen walls round the feet of the pillars have no line. Asked in the handoff, north-hall-feet.
+- The way at (820,782): the data has an unseen wall across it, while the game map and the ground show it open. Left open and asked in the handoff, isle-neck.
+- Where the corridor of the western part ends at y 1400, the floor stops at a straight edge. It is faint, but it does not fade as softly as a way past a passage.
+- The brief calls the trims `reef` and `decks`, with no numbers; the pictures are `L0`, `L1` and `L2`, and there is no walls.svg. The heights were read from `L0`. The surveyor's inputs may need a look.
+- Of stops.geojson, a script listed the lines more than 5 px from any drawn line; I looked at the largest of those. Not every drop in the `drops` list was looked at again.
+
+# Reports of the run of 2026-12-27
+
 ## Round r1
 - F003: a short ledge at each of the three high landings by the two western wrecks.
 - F004: the south-west rail of the eastern wreck moved about 4 px outward to its true line, clear of the steps.

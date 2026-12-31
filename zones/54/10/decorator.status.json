@@ -61,32 +61,68 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the feedback of 2026-12-27 from the tries in the game is carried out by hand, at the request of Akaden"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a4d93eb5c722adef3052a44945a930ef19c9ebb8",
+    "drawing.svg": "14f6e00c29ba9a281e6b8feabe7bcc32534b56c9",
+    "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+    "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+    "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+    "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+    "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a4d93eb5c722adef3052a44945a930ef19c9ebb8",
+    "drawing.svg": "b64fdd8c2ff6e93236f592a1a603b8207c478c85",
+    "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+    "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+    "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+    "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+    "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose: the game map prints no name but the title, there are no exits to other zones, and passages to other maps of the zone carry no label (E-04).",
+   "id": "two-names",
+   "text": "Two labels only. Ilrusi Atoll is by remark ilrusi-atoll-name. Aht Urhgan Whitegate stands beside the Runic Portal at (920,532), small and pale with no arrow, by N-02; its place in the brief is set by hand, not exact. The game map prints no name but the title, there are no zone lines to other zones, and passages to other maps of the zone carry no label (E-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "outer-coast",
-   "text": "The outer coast (coast.west, coast.south-west, coast.north-east, coast.east, coast.south-east) is traced from the game map; the data of this map ends before it. It has full strength, as on 54/1 and 54/11 (F008). The short lines coast.horn, coast.point and coast.bay close gaps between walls beside reef nobody reaches and stay pale; coast.stern joins two walls and is strong.",
+   "text": "The outer coast (coast.west, coast.south-west, coast.north-east, coast.east, coast.east-south, coast.south-east, coast.south-west-2) is traced from the game map; the data of this map ends before it. It has full strength, as on 54/1 and 54/11 (F008). The short lines coast.horn, coast.point and coast.bay close gaps between walls beside reef nobody reaches and stay pale; coast.stern joins two walls and is strong.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "north-water-ends",
-   "text": "The sea in the north-west stops at about y 450 and is not drawn to the edge of the map as S-05 asks. Drawn that far, compose kept a dark full-colour block up to the top edge, under the title. The game map ends the water near y 704, and here it fades out a little north of that.",
    "applies_to": {
     "box": [
      470,
@@ -95,6 +131,8 @@
      720
     ]
    },
+   "id": "north-water-ends",
+   "text": "The sea in the north-west stops at about y 450 and is not drawn to the edge of the map as S-05 asks. Drawn that far, compose kept a dark full-colour block up to the top edge, under the title. The game map ends the water near y 704, and here it fades out a little north of that.",
    "for": [
     "reviewer"
    ],
@@ -103,26 +141,61 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-inlets",
-   "text": "On the game map the inlets at (515,1520), (1360,1530) and (1562,1270) fade out open. They are drawn closed here, a few px past the game map's lines.",
+   "id": "open-inlets",
    "applies_to": {
     "box": [
-     1340,
-     1250,
-     1570,
+     1530,
+     1235,
+     1590,
+     1305
+    ]
+   },
+   "text": "The east inlet is open by remark east-inlet-open: the banks end at (1562,1262) and (1565,1281). The water and both banks fade together toward the gap; that fade is compose's. The water is drawn only to x 1578, as a longer strip left a smudge on the paper.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-west-inlet",
+   "applies_to": {
+    "box": [
+     490,
+     1490,
+     540,
+     1540
+    ]
+   },
+   "text": "No remark asks for this one: the inlet at (513,1520) is opened in the same way as the east one, because the game map lets it fade out between two banks and S-05 asks for that.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-east-inlet",
+   "applies_to": {
+    "box": [
+     1300,
+     1500,
+     1370,
      1575
     ]
    },
+   "text": "The game map lets the water at (1350,1530) fade out to the south. Here it stays closed: the data shows a bay with reef to its south, which is drawn.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "ledge-drops",
-   "text": "Two red arrows mark drops from the high ledges by the footbridge (13 to 15 yalm) to the ground below. The height map and the 3D view show open edges with no rail; whether the game lets people jump there is not in the data here. Neither arrow is on the game map.",
+   "id": "no-drops",
    "applies_to": {
     "box": [
      840,
@@ -131,12 +204,13 @@
      1340
     ]
    },
+   "text": "No red arrows at the high ledges by the footbridge, by remark no-drop-banks: nobody can drop there in the game. The drop the brief lists at (929,1338) has none either: stops.geojson has unseen walls there that stop people both ways.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -207,6 +281,42 @@
    "outputs": {
     "decor.svg": "03cec8d7b2a29124f26db0c14ef4c4647811bd71",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a4d93eb5c722adef3052a44945a930ef19c9ebb8",
+    "drawing.svg": "14f6e00c29ba9a281e6b8feabe7bcc32534b56c9",
+    "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+    "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+    "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+    "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+    "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+   },
+   "outputs": {
+    "decor.svg": "b17bd531c47befb7eab35eb68fcacdc4623c99ee",
+    "labels.json": "74118a5311a94feaa8b54876cc65ea3182b016b7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a4d93eb5c722adef3052a44945a930ef19c9ebb8",
+    "drawing.svg": "b64fdd8c2ff6e93236f592a1a603b8207c478c85",
+    "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+    "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+    "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+    "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+    "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+   },
+   "outputs": {
+    "decor.svg": "78d39c08215511d565272217a7e184d6ec978436",
+    "labels.json": "74118a5311a94feaa8b54876cc65ea3182b016b7"
    }
   }
  ]

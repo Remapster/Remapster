@@ -229,6 +229,164 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #883",
+   "new_remarks": [
+    "cartographer:south-west-cave-ledge",
+    "cartographer:neighbour-caves-south",
+    "decorator:no-drop-banks",
+    "decorator:ilrusi-atoll-name",
+    "decorator:east-inlet-open"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "b17bd531c47befb7eab35eb68fcacdc4623c99ee",
+      "drawing.svg": "14f6e00c29ba9a281e6b8feabe7bcc32534b56c9",
+      "labels.json": "74118a5311a94feaa8b54876cc65ea3182b016b7",
+      "map.svg": "fde11383f3a77061d47323d9666c0c9918badee8"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "E-8/d2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "the rock at the isle's southern tip is drawn as floor"
+      },
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "H-6/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the wall runs behind the foot of the rock arch"
+      },
+      {
+       "id": "F011",
+       "role": "cartographer",
+       "cell": "E-10/d2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "two ways past the rock wall-65 that are none"
+      },
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "D-12/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "small corners of the sea stick out past the coast"
+      }
+     ],
+     "remarks": {
+      "cartographer:neighbour-caves-south": "c597cad1abc8",
+      "cartographer:south-west-cave-ledge": "bc31762562b3",
+      "decorator:east-inlet-open": "47807157f110",
+      "decorator:ilrusi-atoll-name": "9bf35c7d6859",
+      "decorator:no-drop-banks": "ddeffeab0728"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "78d39c08215511d565272217a7e184d6ec978436",
+      "drawing.svg": "b64fdd8c2ff6e93236f592a1a603b8207c478c85",
+      "labels.json": "74118a5311a94feaa8b54876cc65ea3182b016b7",
+      "map.svg": "f0f22a9e612524f01db4f70596acf95f06cc0ea2"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "D-12/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "small corners of the sea stick out past the coast"
+      }
+     ],
+     "remarks": {
+      "cartographer:neighbour-caves-south": "c597cad1abc8",
+      "cartographer:south-west-cave-ledge": "bc31762562b3",
+      "decorator:east-inlet-open": "47807157f110",
+      "decorator:ilrusi-atoll-name": "9bf35c7d6859",
+      "decorator:no-drop-banks": "ddeffeab0728"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:south-west-cave-ledge",
+     "cartographer:neighbour-caves-south",
+     "decorator:no-drop-banks",
+     "decorator:ilrusi-atoll-name",
+     "decorator:east-inlet-open"
+    ],
+    "remarks": {
+     "cartographer:south-west-cave-ledge": "bc31762562b3",
+     "cartographer:neighbour-caves-south": "c597cad1abc8",
+     "decorator:no-drop-banks": "ddeffeab0728",
+     "decorator:ilrusi-atoll-name": "9bf35c7d6859",
+     "decorator:east-inlet-open": "47807157f110"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+      "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+      "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "1705e29cb92b3cbd1e465e4cc992007cfe20ccf3",
+      "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+      "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+      "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+      "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+      "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+     },
+     "decorator": {
+      "decorator.feedback.json": "a4d93eb5c722adef3052a44945a930ef19c9ebb8",
+      "drawing.svg": "b64fdd8c2ff6e93236f592a1a603b8207c478c85",
+      "edges.geojson": "7ea0a8c96e397d4ceae50676be4e4e9db9aa2694",
+      "features.geojson": "e503a81d62047dd6fefedd35538d6dc839d96a23",
+      "frame.json": "40d312929fe1f79edeb80b0f3524eafb53f90f09",
+      "trim.json": "a8c043188f448ac15cd3345a17759868d1d67c66",
+      "walkable.geojson": "3193412bc4b1391f97502553b4c9294a8bccd94e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -266,6 +424,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #883; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 2 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

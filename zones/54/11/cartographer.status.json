@@ -71,6 +71,29 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "9b5830305a53733a4fe8dcfbef2a5d85d79ed8a6",
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -359,7 +382,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "neck-drops",
    "applies_to": {
     "box": [
      1200,
@@ -368,6 +390,7 @@
      1105
     ]
    },
+   "id": "neck-drops",
    "text": "Two ledges run from wall to wall on purpose (remark neck-steps): ledge-21 in J-5 and ledge-22 in J-9. People can only drop down there, about 2 yalms, and not get back up (W-05), so each needs a red one-way arrow (E-09), a small one as the necks are narrow. J-5: across the edge at about 1285,704, pointing west, from the northeast land down to the neck. J-9: across the edge at about 1217,1091, pointing south, from the reef in the north down to the ground towards 54/10.",
    "for": [
     "decorator",
@@ -379,7 +402,6 @@
   },
   {
    "id": "northeast-land",
-   "meant": true,
    "applies_to": {
     "box": [
      1222,
@@ -388,15 +410,93 @@
      716
     ]
    },
-   "text": "With ledge-21 the northeast land (J-4 to K-5) has no drawn way in, only the drop out of it. The data calls it out of reach too, but the game map gives it its floor colour. Only one of the two signs of F-03 holds, so an editor decides; until then its lines keep their full strength. Question for the editor: can people get onto it, for instance by a jump from the wreck of map 54/10, whose end lies close to its southeast shore at about 1395,700? If nobody can, its lines should be pale.",
+   "text": "Nobody can reach the northeast land (J-4 to K-6), so its lines are pale on purpose (remark north-east-land-unreached, F-03); its floor stays as it is. People can only jump down from it at ledge-21. Pale: wall-td4929, wall-t9bd5f, wall-tc1dce, wall-t80fca, wall-20, and the pieces wall-t13adb.1 and wall-tf47cf.1 above the step. The ledge, and wall-t13adb and wall-tf47cf below it, keep full strength.",
+   "meant": true,
    "for": [
-    "editor",
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "neighbour-caves-west",
+   "applies_to": {
+    "box": [
+     640,
+     955,
+     838,
+     1086
+    ]
+   },
+   "text": "Caves of map 54/8, drawn here on purpose and paler (remark neighbour-caves-west-south): floor-29 with wall-65, wall-66 and wall-67. The floor ends 5 px short of this map's floor at the three openings on purpose, so svgq reach calls it an island; people walk through. Line 2 of the remark is drawn as two lines, wall-66 and wall-67, as it would have crossed the opening at 832,1056. The remark wants no name and no arrow for these caves. The markers map_n, map_o and map_p now lie on or beside this floor.",
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "neighbour-caves-south",
+   "applies_to": {
+    "box": [
+     1030,
+     1280,
+     1150,
+     1400
+    ]
+   },
+   "text": "The way through map 54/7, drawn here on purpose and paler (remark neighbour-caves-west-south): floor-30 with wall-68, wall-69 and wall-70. It keeps 5 px away from this map's floor at both openings. The tunnel to the west ends open at x 1078 on purpose, with no line across. No name and no arrow for it. The marker map_h at 1131,1390 now lies on this floor.",
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-25-replaced",
+   "applies_to": {
+    "box": [
+     1106,
+     1369,
+     1146,
+     1383
+    ]
+   },
+   "text": "floor-25 was changed on master (its sides made solid, data-covered no) and the run asks to keep that change, but remark neighbour-caves-west-south names floor-25 among the short ways to take out. Both cannot hold: with floor-25 left in, compose fades out the west half of the new way and draws a line across the tunnel's end. The remark was followed; the sides at this opening are solid lines still, only paler. If floor-25 was meant to stay, floor-30 with wall-68, wall-69 and wall-70 has to go and floor-24 has to come back.",
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "landing-inlet",
+   "applies_to": {
+    "box": [
+     960,
+     1215,
+     1000,
+     1250
+    ]
+   },
+   "text": "The shore beside the landing of the south wreck now runs further southwest round the hollow (remark landing-hollow): wall-t6fefa by 989,1228; 985,1236; 975,1243; 969,1238; 967,1230 to the hull at 973,1220. There is no floor inside it, so the water has to reach in there. The east corner of the landing's planks, floor-20, is cut back to the new bank, by up to 5 px, so that no floor lies on the water.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -459,6 +559,38 @@
    },
    "outputs": {
     "drawing.svg": "494af0a6ce88a0b4d7408bb274f4f777d392fa74"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "9b5830305a53733a4fe8dcfbef2a5d85d79ed8a6",
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   },
+   "outputs": {
+    "drawing.svg": "25f456d312dcaeb192829dc84a7c17e6dc3509ad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "9b5830305a53733a4fe8dcfbef2a5d85d79ed8a6",
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   },
+   "outputs": {
+    "drawing.svg": "3a554859f34288dc3b964bf6580126abbb702057"
    }
   }
  ]

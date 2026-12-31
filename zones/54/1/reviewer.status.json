@@ -205,6 +205,118 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #882",
+   "new_remarks": [
+    "cartographer:north-neck-step",
+    "cartographer:east-ledge-end",
+    "cartographer:neighbour-caves-east",
+    "cartographer:northern-island-unreached",
+    "cartographer:tunnel-shut-at-rock",
+    "cartographer:north-shore-step",
+    "decorator:north-neck-arrow",
+    "decorator:east-ledge-arrow",
+    "reviewer:tunnel-shut-at-rock"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "9740369944af600437c17440e8b9a566542c64c3",
+      "drawing.svg": "95205d5b7b855f3baf341866117ec69ba0b6153c",
+      "labels.json": "322831af17891f72bc8b212b15ccecc26f15a86c",
+      "map.svg": "1ccd68265c8aa8ad0391bf3522fa8666b29c9aaf"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F011",
+       "role": "decorator",
+       "cell": "F-10/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A speck of water shows on the pale land at the way west"
+      }
+     ],
+     "remarks": {
+      "cartographer:east-ledge-end": "f067adac3390",
+      "cartographer:neighbour-caves-east": "afb5bc462c9a",
+      "cartographer:north-neck-step": "e20a41aee489",
+      "cartographer:north-shore-step": "b930f39015cb",
+      "cartographer:northern-island-unreached": "49ce999b5611",
+      "cartographer:tunnel-shut-at-rock": "12eac9b7ad69",
+      "decorator:east-ledge-arrow": "8c50514b25de",
+      "decorator:north-neck-arrow": "9ccc6b519160",
+      "reviewer:tunnel-shut-at-rock": "1790835668b8"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:north-neck-step",
+     "cartographer:east-ledge-end",
+     "cartographer:neighbour-caves-east",
+     "cartographer:northern-island-unreached",
+     "cartographer:tunnel-shut-at-rock",
+     "cartographer:north-shore-step",
+     "decorator:north-neck-arrow",
+     "decorator:east-ledge-arrow",
+     "reviewer:tunnel-shut-at-rock"
+    ],
+    "remarks": {
+     "cartographer:north-neck-step": "e20a41aee489",
+     "cartographer:east-ledge-end": "f067adac3390",
+     "cartographer:neighbour-caves-east": "afb5bc462c9a",
+     "cartographer:northern-island-unreached": "49ce999b5611",
+     "cartographer:tunnel-shut-at-rock": "12eac9b7ad69",
+     "cartographer:north-shore-step": "b930f39015cb",
+     "decorator:north-neck-arrow": "9ccc6b519160",
+     "decorator:east-ledge-arrow": "8c50514b25de",
+     "reviewer:tunnel-shut-at-rock": "1790835668b8"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+      "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+      "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "9adc7e0b858f789ed7abbbd165434dfca4b3eb86",
+      "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+      "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+      "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+      "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+      "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+     },
+     "decorator": {
+      "decorator.feedback.json": "60fb98bfaee7ba2ee934996a84ca0f7dc3a10547",
+      "drawing.svg": "95205d5b7b855f3baf341866117ec69ba0b6153c",
+      "edges.geojson": "b7e56c59416fde0789fe9460567a482f175bf6d5",
+      "features.geojson": "1cd5838609c10599e2be0b222f732ab1810ccb31",
+      "frame.json": "fbb1e49820cb7a14bb2ff6b1774f8cde6122b6c7",
+      "trim.json": "6184640d357f5a250bf0f7592c9159e8ba436666",
+      "walkable.geojson": "87857c6c3c227bbcb49d1a320ab40d5041372b95"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -242,6 +354,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #882; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

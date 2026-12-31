@@ -80,11 +80,29 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "47c658681d2db27eadc557cfa816da384cadbe28",
+    "drawing.svg": "3a554859f34288dc3b964bf6580126abbb702057",
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "neck-arrows",
    "applies_to": {
     "box": [
      1200,
@@ -93,16 +111,16 @@
      1115
     ]
    },
-   "text": "Remark neck-step-arrows: the only two red arrows on the map stand at its positions and directions, (1286,702) west and (1217,1091) turned by 70. Their size is K 0.3, the smallest allowed, where the remark says about 0.4: at 0.4 both heads lay on the shore line across the neck. At J-5 the light border of the head still touches that line, as only about 12 px lie between ledge and shore there. About 4 px farther south the head would be clear, but the remark names the position.",
+   "id": "neck-arrows",
+   "text": "Remark neck-step-arrows: the only two red arrows on the map stand at its positions and directions, (1286,702) west and (1217,1091) turned by 70. Their size is K 0.3, the smallest allowed, where the remark says about 0.4: at 0.4 both heads lay on the shore line across the neck. At J-5 the tip of the head and its light border still lie on that line, as only about 12 px lie between ledge and shore there. About 4 px farther south the head would be clear, but the remark names the position.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-arrow-at-banks",
    "applies_to": {
     "box": [
      690,
@@ -111,27 +129,10 @@
      1270
     ]
    },
+   "id": "no-arrow-at-banks",
    "text": "Remark no-drop-banks: no arrow stands at ledge-1 (F-7) and ledge-7 (H-10), though the height map falls there by about 8 yalms. An unseen wall stops people, tried in the game. The other ledges of the cave mouths and rocks have none either.",
    "for": [
     "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-30"
-  },
-  {
-   "id": "floor-corner-at-passage",
-   "applies_to": {
-    "box": [
-     1262,
-     1118,
-     1278,
-     1142
-    ]
-   },
-   "text": "Small: where the way to 54/10 joins the ground, a corner of floor of about 2 px sticks out over the shore line at (1266,1121), and at (1273,1139) a speck of water shows inside it. Seen only when enlarged.",
-   "for": [
-    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -190,6 +191,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "inlet-water",
+   "text": "The water of the south pool now fills the new inlet beside the landing of the south wreck, up to the bank the cartographer drew for remark landing-hollow. The loose planks floating in it are left out, as elsewhere.",
+   "applies_to": {
+    "box": [
+     960,
+     1215,
+     1000,
+     1250
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -277,6 +296,24 @@
    },
    "outputs": {
     "decor.svg": "e230e2b539ff99da2be7b6b306dfdf0edec503cc",
+    "labels.json": "703b62d93e4893973a33fcb77d18e6ab05911440"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "47c658681d2db27eadc557cfa816da384cadbe28",
+    "drawing.svg": "3a554859f34288dc3b964bf6580126abbb702057",
+    "edges.geojson": "ca2246eb75a586ea8481b950d0fd898b8ecfd8df",
+    "features.geojson": "36f4789b03170c7c76a722b9df1c1ce19f88c9ec",
+    "frame.json": "348410d928b99b85ccf15c8d3fe7d01aad3fc5e7",
+    "trim.json": "5bda70e32b10434ec4e22503d069e4008c163ec0",
+    "walkable.geojson": "f2b8c72e27a2864ff040f167bff1fe6a4d38b849"
+   },
+   "outputs": {
+    "decor.svg": "dbe5ff5eb045362fbc079ae8b3d3fc273f713f60",
     "labels.json": "703b62d93e4893973a33fcb77d18e6ab05911440"
    }
   }
