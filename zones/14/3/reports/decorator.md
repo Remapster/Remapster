@@ -1,6 +1,8 @@
-# Hall of Transference (14/3), decorator, r0
+# Hall of Transference (14/3), decorator, r1
 
-There were no remarks and no findings. The map has no game map and no water, so shapes come from the texture map, the height map and 3D views.
+Round r1, finding F001 (Tahrongi Canyon named twice): fixed. The label in the hall took the id teleport.teleporter:117, and the preview shows one name and one leader. Nothing else changed.
+
+There were no remarks. The map has no game map and no water, so shapes come from the texture map, the height map and 3D views.
 
 Drawn:
 - Stairs: the wide, slightly bowed flight from the stage to the hall, and the short flight to the south platform.
