@@ -630,6 +630,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "looked again at zoom 5 and 2: from about x 722 past the leader (x 735) to the covered way at x 777 the wood south of Hidden Valley is still bare, where the game map has its middle. The upright part of the leader also runs about 3 px beside the east edge of water.hidden-south, at y 1436 to 1448. Moving the leader's upright a few px east, clear of the pool, or one or two smaller single trees at about (755, 1530), would help; low, as there is little room"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The upright part of the leader moved from x 735 to x 760, about 28 px clear of water.hidden-south, and now starts at y 1410. That gives the wood room: in the preview three trees stand together from about x 682 to x 750. Two spots stay bare, as no tree fits: the strip of about 17 px between the leader and the covered way at x 777, and the ground just south of the valley wall, above about y 1500.",
+     "changed": [
+      "hidden-valley"
+     ]
     }
    ]
   },
@@ -718,6 +728,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "looked again: wood.maze-gap is still empty in map.svg, with no tree between wall-20 and wall-36, where the game map draws two; no reply yet"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Two single tree-jungle stencils at 0.9 of their size stand between wall-20 and wall-36, at about (938, 1322) and (980, 1324), one of them mirrored, clear of both walls and of the dashed ways. The second stands about 17 px east of the game map's, so that the crowns do not touch. The empty outline wood.maze-gap is out. The remark woods asks for areas in place of single trees; this strip is too narrow for an area.",
+     "changed": [
+      "tree.maze-gap-1",
+      "tree.maze-gap-2",
+      "wood.maze-gap"
+     ]
     }
    ]
   },
@@ -788,6 +810,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The four shapes, two lines and two heads, are out of decor.svg. The old arrow had also kept trees off the end of the fourth way; the outline wood.south-east has a notch there now, so that the way stays open for its sign. The two Yhoator Jungle labels in labels.json are unchanged. The handoff exit-labels-moved now describes the signs. The decorator's preview shows no signs, only the labels with their own arrows, so the signs themselves are to be checked on the finished map.",
+     "changed": [
+      "arrow.yhoator-2",
+      "arrow.yhoator-2.head",
+      "arrow.yhoator-4",
+      "arrow.yhoator-4.head",
+      "wood.south-east"
+     ]
     }
    ]
   }
