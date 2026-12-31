@@ -1,0 +1,60 @@
+{
+ "format": "remapster-findings/2",
+ "map": "296/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T21:03Z",
+   "reviewed": {
+    "decor.svg": "dad653d774fcafe5d1755b3a0ae2c0bc9e941555",
+    "drawing.svg": "fbf8b5dcd9985b30b248ce707caa45f376d957b1",
+    "labels.json": "f34c3c4c9a44c27888b207f0eb7042abed1b8f2b",
+    "map.svg": "96786ef3be96a93cdc407a208166e8b981e1ddd0"
+   },
+   "coverage": {
+    "S1": "wall-24 closes the mouth of the canal way where the 3D view shows a shut stone gate; covered way, stairs, name and arrow are gone, and the hill's ledges join up. The House of the Hero keeps its shape without its name; the lost walls are inside it.",
+    "S2": "Yoran-Oran's Manor: only inner walls and floor are gone, the outside stands in height and texture; gold stays, name and leader gone. Right.",
+    "S3": "Heavens Tower keeps its gold and loses its name, as N-15 says. The way in under the gold stays hidden (R-06). The exit at its door has no name: see the finding.",
+    "S4": "Zonpa-Zippa's Manor: inner walls and a step gone, outside unchanged; gold stays, name gone. Right.",
+    "S5": "Consulate of Jeuno and Shantotto's Manor: only inner parts gone, outlines and porch stand; names and leaders gone. Right.",
+    "S6": "wall-22 closes the road on the unseen wall at (400,813) to (411,843) and meets both sides; nothing drawn behind it.",
+    "S7": "Koru-Moru's Manor: inner walls and floor gone, terraces and outside stand; gold stays, name gone. Right.",
+    "S8": "wall-tbc5ee closes the arch on the unseen wall at x 284; stairs inside, name and arrow gone, the front steps and both mounds stay. Right.",
+    "S9": "wall-23 closes the road on the unseen wall at (1329,1775) to (1353,1766) and joins wall-15 and wall-te2de4; nothing drawn behind it.",
+    "whole": "Compared with the original and with this zone's floor and texture: isles, bridges, water and ledges are the same, and no other change was found. No exit has a name or arrow, though the brief lists one to Windurst Walls: see the finding. The new reach line at E-5 (5 px beside the manor) is the same drawing as the original's."
+   },
+   "summary": "The four gone exits are closed at the right places with nothing left behind them, and the seven names of shut buildings are gone while their gold shapes stay. All else matches the original. One thing is missing: the only way out of this zone, to Windurst Walls at the foot of the tower, has no name."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-7/b1",
+   "box": [
+    1002,
+    840,
+    1060,
+    880
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The exit to Windurst Walls has no name",
+   "text": "The brief's table of exits has one exit here, to Windurst Walls (239) at (1031, 854), set by hand and without an id, so it was not in labels.json from the start. It lies at the archway of the tower, on floor of the data, and the 3D view shows a glowing door at the end of that archway. E-04 asks for a label at an exit through a door that only the list of exits has. With the other four exits closed, the map now shows no way out at all. Right would be: an exit label 'Windurst Walls' of type exit in the look of an exit to a City (E-06), with an arrow or a leader of its own that ends at the archway, so that it does not read as the name of the tower. The tower itself stays without a name (N-15). If the format cannot hold an exit without an id, say so in a handoff for the editor.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
