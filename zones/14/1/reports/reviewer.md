@@ -1,10 +1,10 @@
-# Review r0 of 14/1, Hall of Transference
+# Review r1 of 14/1, Hall of Transference
 
-The map is right in its shapes and can be read. One medium finding for the decorator (La Theine Plateau is named twice) and one low finding for the data (two hand-set markers).
+The map is right in its shapes and can be read. F001, the double name La Theine Plateau, is fixed. F002, two hand-set markers of the data, stays open for the editors. Nothing new. This review walked only the first route again; the others are as in r0.
 
 ## Routes
 
-- West platform (La Theine Plateau) to the main stairs, E-8, F-8, G-8: down the short steps and over open floor between the pillars. Raised: the second name and its leader, which looks like a way through the west wall.
+- West platform (La Theine Plateau) to the main stairs, E-8, F-8, G-8: down the short steps and over open floor between the pillars. Walked again in r1: one name beside the steps, no leader, and the west wall reads as closed (F001).
 - Main stairs to the landing and the corridor, G-8, H-8: open all the way. Cleared up: the closed shapes beside the landing are niches behind a bank of about 1.4 yalms, seen in 3D.
 - Corridor to Promyvion - Holla, H-8, I-8, J-8, K-8, L-8: open through the door _0e0 and the gate at x 1437 to the arrow. Cleared up: the black strip in the texture is colour only.
 - Hall to the north and south teleporters, G-7, G-8, G-9: both open to the west. They have no name, as no file says where they lead.
@@ -24,4 +24,3 @@ There is no game map to lay beside this one.
 
 - Whether the gate at x 1437 is ever shut, and where the two teleporters lead.
 - Whether people can get into the niches: judged from the heights and one 3D view of the north one, not tried in the game.
-- Whether compose lets a label with the same id replace its own. The checks do; compose itself is not in this folder.

@@ -35,6 +35,34 @@
     "H-9": "hall wall and niche outline wall-8 join, clean"
    },
    "summary": "The hall, its two flights of stairs, the landing and the corridor are drawn right, and every way can be walked and read. One clear fault: the west platform has the name La Theine Plateau twice, once with a leader that crosses the closed hall wall. The hand-set markers of the data also stand beside their things."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T18:58Z",
+   "reviewed": {
+    "decor.svg": "371be5b158df009f0c600ebe9402cec2f54c94c9",
+    "drawing.svg": "c86f8b6ace969fe9bf99fa391403e0e055784238",
+    "labels.json": "d844cdffc12dd1dff70068617f8955adae26c124",
+    "map.svg": "770e2429723b23930242b0716333fa8dea6e3cb6"
+   },
+   "coverage": {
+    "D-7": "unchanged, hall wall closed",
+    "E-7": "unchanged, hall wall clean",
+    "D-8": "the second name and its leader are gone; the closed hall wall is clear",
+    "E-8": "platform, rings and steps clear, no leader any more",
+    "F-7": "unchanged, hall wall and pillar clean",
+    "F-8": "the one name La Theine Plateau stands beside the platform steps, clear of every line",
+    "D-9": "unchanged, hall wall closed",
+    "E-9": "unchanged, hall wall clean",
+    "F-9": "unchanged, south wall and pillar clean",
+    "H-8": "unchanged, landing and door _0e0 open and joined",
+    "I-8": "unchanged, corridor walls closed",
+    "H-9": "unchanged, hall wall and niche join; the drawing is right, only the marker of F002 is off",
+    "J-8": "unchanged, corridor walls even and closed",
+    "K-9": "bare paper, nothing drawn; the zone marker of F002 lies here, off the corridor"
+   },
+   "summary": "The map is right and can be read: hall, stairs, landing and corridor are open where people walk, and each exit has one name. The double name at the west platform is gone. Only the two hand-set markers of the data are still beside their things."
   }
  ],
  "findings": [
@@ -54,7 +82,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "La Theine Plateau is named twice at the west platform",
@@ -76,6 +104,13 @@
      "changed": [
       "teleport.teleporter:102"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The finished map has one La Theine Plateau, beside the steps of the west platform, clear of all lines. The name outside the hall and its leader through the wall are gone."
     }
    ]
   },
@@ -107,6 +142,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The data has not changed: the markers are still at 1334,1087 and 965,1087. This is for the editors."
     }
    ]
   }
