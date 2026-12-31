@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c12e28e0d8d37ec60c9fa7b3ec8b035a14cae953",
+    "edges.geojson": "09f1e450c45ca907dd9648cc4346ea8a7c9b0730",
+    "features.geojson": "b52e06e06425d552d1ba9e46d8349cc140150bb5",
+    "frame.json": "70454ac4ed82070fbd9beaf745a008e0d9e4511a",
+    "trim.json": "b1f2a8f3574b5113628bb51677e6907d5a7fc784",
+    "walkable.geojson": "67848e0f7552b5aded8d9fe010b91f5e2cbfcb5c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bare-cave",
+   "text": "decor.svg has no shapes on purpose. There is no game map, and the texture, the height map and the 3D views show only sand and rock: no water, stairs, trees or crystals. The slopes are ramps, and the ledges have a way back up in the same hall (E-09).",
+   "applies_to": {
+    "box": [
+     404,
+     440,
+     1640,
+     1650
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "passage-in-hall-unmarked",
+   "text": "The passage to map 201/101 in the middle of the hall has no mark and no name: passages get no label (N-02, E-04), the geometry there is plain floor, and the position is set by hand and not exact.",
+   "applies_to": {
+    "box": [
+     1264,
+     686,
+     1344,
+     766
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c12e28e0d8d37ec60c9fa7b3ec8b035a14cae953",
+    "edges.geojson": "09f1e450c45ca907dd9648cc4346ea8a7c9b0730",
+    "features.geojson": "b52e06e06425d552d1ba9e46d8349cc140150bb5",
+    "frame.json": "70454ac4ed82070fbd9beaf745a008e0d9e4511a",
+    "trim.json": "b1f2a8f3574b5113628bb51677e6907d5a7fc784",
+    "walkable.geojson": "67848e0f7552b5aded8d9fe010b91f5e2cbfcb5c"
+   },
+   "outputs": {
+    "decor.svg": "5ecc1c29ae4873b6f19cd26b0b6ee197c918c804",
+    "labels.json": "a9674cd7bc142faa2e3b78cc007b35007c79f077"
+   }
+  }
+ ]
+}
