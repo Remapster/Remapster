@@ -1,10 +1,18 @@
-# Heavens Tower, Basement (242/0): decorator, r0
+# Heavens Tower, Basement (242/0): decorator, r1
+
+## This round (r1)
+
+- No finding and no remark for the decorator. The cartographer let the stairs go on 44 px past the cut at K-10; I drew seven more treads on that piece, and they fade with its floor.
+- Everything else is as it was in r0: the changed walls and floors touch none of it.
+- Unsure: the light tone in the fade at K-10 is a little uneven, which comes from the heights there and not from the decor.
+
+## From r0
 
 There was no feedback and no finding. There is no game map for this map, so everything follows the texture map, the height map and the 3D views.
 
 ## Drawn
 
-- The winding stairs, from the terrace in the north-west to the cut at K-10.
+- The winding stairs, from the terrace in the north-west past the cut at K-10, where they fade.
 - The great forked root at J-9: its fork and trunk as thin lines over the hall. Three cut stones at its foot.
 - One inner line in each of the six brick mounds, so that they read as domes.
 - Nine trees, seven planters, three round vegetable beds, two crates in the hall and two chests on the terrace.

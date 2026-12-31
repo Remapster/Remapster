@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "de200c913d120ad8160b11cd5d1691b41f79fcd6",
+    "edges.geojson": "92d9f706f6fe1e7719780fa76be7e5519456c937",
+    "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+    "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+    "trim.json": "5aa5f0ea26b8333aec855565861c3ff6688f20a7",
+    "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,11 +61,11 @@
   },
   {
    "id": "passage-mark",
-   "text": "The cartographer asked for an arrow or link at the top of the stairs. E-04 gives passages no label and links are made by mapgen, so I drew none. The treads run right up to the cut at K-10.",
+   "text": "The cartographer asked for an arrow or link at the top of the stairs. E-04 gives passages no label and links are made by mapgen, so I drew none. Instead the treads go on over the new piece past the cut (stair-313 to stair-319, y 1228 to 1192) and fade with its floor, so that it reads as the same stairs going on.",
    "applies_to": {
     "box": [
      1370,
-     1190,
+     1140,
      1490,
      1260
     ]
@@ -62,7 +80,7 @@
   },
   {
    "id": "stair-lines",
-   "text": "The real steps are 2.25 degrees of the ring wide, about 16 px. The lines stand at a third of that, about 5 px apart, to keep the 4 to 6 px of F-08. So there are three lines per real step, 312 in all. One line per step gave uneven stairs in the preview, as compose adds half steps to some of the gaps and not to others. The points have one decimal, not whole px, so that the spacing stays even.",
+   "text": "The real steps are 2.25 degrees of the ring wide, about 16 px. The lines stand at a third of that, about 5 px apart, to keep the 4 to 6 px of F-08. So there are three lines per real step, 312 up to the cut at y 1228 and 7 past it. One line per step gave uneven stairs in the preview, as compose adds half steps to some of the gaps and not to others. The points have one decimal, not whole px, so that the spacing stays even.",
    "applies_to": {
     "box": [
      563,
@@ -167,6 +185,23 @@
    },
    "outputs": {
     "decor.svg": "4a6d491f6252b1ced4fb8c197038db091333ab15",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "de200c913d120ad8160b11cd5d1691b41f79fcd6",
+    "edges.geojson": "92d9f706f6fe1e7719780fa76be7e5519456c937",
+    "features.geojson": "062e7290a8de8a7c6413860b99d1ff7bbf4a7a0b",
+    "frame.json": "df54a0b5c46690dd75e55e506d5cfee01fba2def",
+    "trim.json": "5aa5f0ea26b8333aec855565861c3ff6688f20a7",
+    "walkable.geojson": "52829d0ec2ee8b2260b437e3f7efe5c1882ed5e9"
+   },
+   "outputs": {
+    "decor.svg": "f9c57b8957c45c5c8674571e1393e2a467fcccff",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
