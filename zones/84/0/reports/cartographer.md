@@ -1,25 +1,26 @@
 # Batallia Downs [S], round r0 of the regeneration run
 
-I went on from the last drawing. Three lines changed; no finding was open.
+I went on from the last drawing. Three lines changed, all in the ledge round the north-west plateau. No finding was open.
 
 ## Remarks
-- **burrows-taken-out**: done on master already. The covered ways, their dashed lines and the fifteen arches are gone, and the floor runs on there. I checked it and changed nothing. The old handoff on the burrows was wrong now; the new one, `burrows-gone`, gives the place of each of the fifteen mouths, for the hills and their entrances.
-- **plateau-ledge-ramps**: both ends of the ledge are closed: in the west (`ledge-20`) and in the north (`ledge-t47c7f`). They end on the rock line itself, at (660,789) and (821,596), about 1 px from the points in the remark. The heights show a sharp drop at both. All other gaps stay.
+- **plateau-ledge-drops**: done. The three gaps are closed through the points in the remark: at (816,660) by `ledge-t15332`, at (786,724) by `ledge-t35a21` and at (749,753) by `ledge-t40f9c`. Both ends on the rock were closed in the last run and stay.
+  - Each line ends on the end point of the ruin's wall beside it, so that they join: (817,655), (787,718) and (754,755). That is 1 to 4 px past the last point in the remark. The walls themselves did not move.
+  - The four paved ramps at (820,642), (788,706), (766,756) and (706,788) stay open. The remark says "no gap from rock wall to rock wall", but it lists no points at the ramps, and they are the ways up.
+- **burrows-taken-out**: done before this run. The covered ways and the arches are still out of the drawing; I changed nothing there.
 
-## Also changed
-- **Ramp at (706,788)**: its inner side had no line along the paving, though the ground drops 2.7 yalms there. `wall-109` now runs on to (717,787), as at the other three ramps.
-
-## The ticket
-- **Map numbers beside the exit names (#92)** and **entrance signs (#910)**: names and signs are the decorator's. I moved no wall for them. My preview shows the exit names at their first places, so it says nothing about how they stand in the end.
+## Handoff
+- `ledge-ramps` is rewritten. `plateau-drops` is new: it tells the decorator that the three places are drops, down only, and may need red arrows (E-09).
+- `plateau-gaps-ask` is gone: the try in the game answered it.
 
 ## Checks
 - `reach`: every exit is reached but z2c8 on the island, as in the original. The J-7 square and one piece of wall walk are meant.
-- `doors`: each of the 18 doors has an opening at least as wide as the door.
-- `lint`: 38 loose ends, at ramps, gates, ledges and free walls. I did not go through each one.
-- `drops`: 48 places beside walked floor have no line. I looked at the ones at the fort ramps in K-8 and K-9: the drop between the two flights of a ramp is too small to draw. Many of the others are the mouths in the mounds, where the hills go. I did not look at each of the rest.
-- `diff --traced` did not run: this folder has no `walls.svg`.
+- `lint`: 32 loose ends, 6 fewer than before; the six were at the three gaps. The rest are the same as in the last run.
+- `doors`: it reports "no line" for all 18 doors, the same as in the last run. No line near a door changed.
+- `drops`: 48 places beside walked floor have no line, as many as in the last run. I did not look at each one.
+- `diff --traced` was not run: this folder has no `walls.svg`.
 
 ## Unsure
-- **Three short gaps beside the ramps**, at about (816,660), (786,724) and (749,753). No paving leads up there and the picture shows some rock. The ground falls 4 to 5 yalms over 6 to 8 yalms, close to the steepest slope people can climb. The remark keeps this map's gaps, so I left them open. A try in the game would settle it (handoff `plateau-gaps-ask`).
-- **The Jeuno road**: the walkable floor stops at x 1504 with nothing visible in the way. It may be the edge of the data and no real barrier.
-- **F003** (short walls that end square) is compose's. The preview still shows square ends at some of the ramps' lines.
+- **The ramps**: I read the remark as closing only the gaps beside them. If the ledge is meant to cross the paving too, that needs another word from an editor.
+- **The join at (787,718)**: the ledge makes a small step of 4 px to meet the wall's end.
+- **The Jeuno road** (from the last run): the walkable floor stops at x 1504 with nothing visible in the way. It may be the edge of the data and no real barrier.
+- **F003** (short walls that end square) is compose's. Square ends still show in the preview, at the ramps' walls for instance.
