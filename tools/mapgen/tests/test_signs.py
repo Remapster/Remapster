@@ -1,6 +1,7 @@
 """The signs at many ways into one zone, their box, and the names at vortices and Maws (signs.py, SPEC 57)."""
 import json
 import os
+import pathlib
 import re
 import shutil
 import unittest
@@ -241,6 +242,15 @@ class Step(Case):
         self.assertEqual(corner(right, (lo, 1000, hi, hi))[0], 'top left')
         self.assertEqual(corner((lo, lo, hi, 1000), (lo, 1100, hi, hi))[1]['size'], 1)             # no corner, but a free strip
 
+    def test_the_field_can_end_sooner(self):
+        legend = S.Legend([('Aydeewa Subterrane', '#78aae6')], S.Sign(REPO))
+        for full, top in ((0, True), (1500, False)):                                               # rows of px with something in them
+            mask = np.zeros((2048 // T.CELL,) * 2, bool)
+            mask[:full // T.CELL] = True
+            x0, y0, x1, y1 = legend.box_at(S.place_legend({(1, 1): legend}, mask, (1895, 1871))['at'])
+            self.assertTrue(1895 - 8 <= x1 <= 1895, x1)
+            self.assertTrue(y0 - T.FIELD[0] <= 4 if top else 1871 - 8 <= y1 <= 1871, (y0, y1))
+
     def test_a_second_run_changes_nothing(self):
         first = self.step()
         self.assertEqual(self.step(), first)
@@ -366,6 +376,42 @@ class Compose(Case):
         addon.leave_out(root, ['legend'])
         self.assertIsNone(by_id(root, S.BOX))
         self.assertIsNone(by_id(root, 'grid.lines').get('clip-path'))
+        self.assertIsNone(S.move_box(root, self.b, (1895, 1871), repo=self.repo.root))                     # none there: nothing to move
+
+    def test_the_box_can_stand_elsewhere_in_a_target(self):
+        T.build(self.b, self.repo.root)
+        compass.build(self.b, self.repo.root)
+        self.step()
+        legend, at = S.standing(self.b, self.repo.root).box
+        self.assertGreater(legend.box_at(at)[2], 1895)
+        files = {p: p.read_bytes() for p in pathlib.Path(self.b.zone).iterdir() if p.is_file()}
+
+        def moved(end, also=()):
+            """(the px of the box in a map.svg after it, what the step says)"""
+            root, _ = self.composed()
+            told = S.move_box(root, self.b, end, also, self.repo.root)
+            shift = re.fullmatch(r'translate\((\S+) (\S+)\)', by_id(root, S.BOX)[0].get('transform') or '')
+            b = legend.box_at([v + 4 * float(d) for v, d in zip(at, shift.groups())] if shift else at)
+            self.assertEqual(by_id(root, S.CLIP)[0].get('d'), S.hole(b))                           # the grid ends at it where it is now
+            self.assertEqual(''.join(by_id(root, 'legend.1').itertext()), 'Aydeewa Subterrane')
+            return b, told
+        self.assertEqual(moved((2000, 2000)), (legend.box_at(at), None))                                   # it is left of that already
+        ground = T.taken(S.shapely.union_all([T.obstacles(self.b, self.repo.root), *S.ornaments_of(self.b, self.repo.root)]))
+        b, told = moved((1895, 1871))
+        self.assertIsNone(told)
+        self.assertTrue(b[2] <= 1895 and b[3] <= 1871)
+        self.assertTrue(T.free(ground, b))
+        sign = [v / 4 for v in b]                                                                  # a marker of the target stands there
+        c, told = moved((1895, 1871), [sign])
+        self.assertIsNone(told)
+        self.assertTrue(T.free(ground, c) and (c[2] <= b[0] or b[2] <= c[0] or c[3] <= b[1] or b[3] <= c[1]), (b, c))
+        same, told = moved((1895, 1871), [(0, 0, 512, 512)])
+        self.assertEqual(same, legend.box_at(at))
+        self.assertIn('stays at', told)
+        self.assertEqual({p: p.read_bytes() for p in files}, files)
+        root, _ = self.composed()
+        self.step({'box': {'at': [1700, 1500]}})
+        self.assertIn('older than signs.json', S.move_box(root, self.b, (1600, 1871), repo=self.repo.root))
 
 
 class Doors(Case):
