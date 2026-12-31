@@ -1,0 +1,214 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5fcd644d3c1db2496304dfdbbf2fa138fbb14ee6",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1adec4ead0477ed46c1c909fc718d6ab4aa1e0e",
+    "trim.json": "236766343372dd4a1eb72bdd77ab3c3398b7486c",
+    "walkable.geojson": "45bba4a9686480aa0b10de1a1b0959cb7cd1d022"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ring-unreached",
+   "text": "The cave round the platform is floor nobody reaches (F-03). Its walls, ledges and rocks carry data-unreached, so they are paler. It is closed off on purpose by the rocks at the tunnel mouth, the parapets and the rim of the platform.",
+   "applies_to": {
+    "box": [
+     887,
+     573,
+     1739,
+     1443
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "mouth-gap",
+   "text": "Unsure: between the cave wall and the first rock north of the tunnel mouth is a slot of about 0.4 yalm with no step. The data gives no way through, so rock and wall are joined there. The rock south of the mouth is joined to the wall in the same way.",
+   "applies_to": {
+    "box": [
+     870,
+     925,
+     915,
+     970
+    ]
+   },
+   "for": [
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fence",
+   "text": "The straight inner line in the west chamber is a fence of posts and boards that people cannot pass; the strip of floor behind it is out of reach. The gaps of the fence are drawn shut. Along the first part of the tunnel the fence stands about 1 yalm from the wall and has no line of its own.",
+   "applies_to": {
+    "box": [
+     406,
+     894,
+     650,
+     1105
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-landmarks",
+   "text": "Not drawn, for you to judge: a flat round stone, centre about 532,1006 and radius 37, and four low rocks at about 491,960, 570,955, 486,1046 and 578,1048. People walk round or over them.",
+   "applies_to": {
+    "box": [
+     480,
+     935,
+     605,
+     1065
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "platform-landmarks",
+   "text": "Not drawn, for you to judge: the round pattern in the platform's floor (centre about 1330,1027, inner disc radius about 48), and pairs of pillars on the parapets at x 992, 1048, 1106 and 1145, y 979 and 1076.",
+   "applies_to": {
+    "box": [
+     985,
+     824,
+     1539,
+     1236
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "statue",
+   "text": "The closed shape at the east end is the foot of the great statue: solid, no way behind it. It would gain from a landmark, or the shape says little.",
+   "applies_to": {
+    "box": [
+     1553,
+     995,
+     1623,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-joins",
+   "text": "The spikes round the platform touch at their feet. Lines inside a cluster are where one spike meets the next, cut straight, not traced. Each spike is solid, with bare paper inside.",
+   "applies_to": {
+    "box": [
+     972,
+     668,
+     1650,
+     1372
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-pocket",
+   "text": "A small patch of ground closed in by spikes on all sides; floor on purpose.",
+   "applies_to": {
+    "box": [
+     1254,
+     1268,
+     1289,
+     1303
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-ledges",
+   "text": "Raised ground at the outer cave wall, about 1.6 yalm over a steep edge, has a ledge only where it is wider than a shelf (north, east, south). The gentler bank in front of it has no line.",
+   "applies_to": {
+    "box": [
+     1190,
+     573,
+     1739,
+     1443
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5fcd644d3c1db2496304dfdbbf2fa138fbb14ee6",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "a1adec4ead0477ed46c1c909fc718d6ab4aa1e0e",
+    "trim.json": "236766343372dd4a1eb72bdd77ab3c3398b7486c",
+    "walkable.geojson": "45bba4a9686480aa0b10de1a1b0959cb7cd1d022"
+   },
+   "outputs": {
+    "drawing.svg": "db91196fdff16b753bdd6346bdaa407177cfa649"
+   }
+  }
+ ]
+}
