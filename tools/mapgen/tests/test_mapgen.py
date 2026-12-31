@@ -73,6 +73,19 @@ class OwnFrameTests(unittest.TestCase):
         self.client.file_table = lambda: {}
         self.assertEqual(zonefile.build(900, self.client, self.repo)['maps'][0]['frame'], self.OURS)
 
+    def test_a_copy_of_a_room_is_no_map_to_draw(self):
+        """An arena that a zone has three times: `same_as` with a frame says where a copy lies, and only the addon goes by that."""
+        self.client.file_table = lambda: {}
+        self.zone(frame=self.OURS)
+        doc = zonefile.load(900, self.repo)
+        copies = [{'id': i, 'name': None, 'remapster': None, 'same_as': '900/0', 'frame': {**self.OURS, 'off_x': 10.5 * i}} for i in (101, 102)]
+        doc['maps'] = [m for m in doc['maps'] if m['id'] == 0] + copies
+        with open(zonefile.path(900, self.repo), 'w', encoding='utf-8') as fh:
+            fh.write(zonefile.text(doc))
+        self.assertEqual([m for m in zonefile.build(900, self.client, self.repo)['maps'] if m['id'] > 100], copies)       # `mg zones` keeps them
+        self.assertEqual((zonefile.resolve('900', self.repo), zonefile.several(900, self.repo)), ((900, 0), False))
+        self.assertEqual([r.map_id for r in frame.records(self.client, 900, self.repo)], [r.map_id for r in self.game])
+
     def test_mg_zones_keeps_the_decks(self):
         decks = [{'map': 1, 'x': [-10, 10], 'n': [-24, 21], 'h': [0, None]}]
         self.client.file_table = lambda: {}
