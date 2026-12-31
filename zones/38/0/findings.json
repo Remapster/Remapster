@@ -1,0 +1,109 @@
+{
+ "format": "remapster-findings/2",
+ "map": "38/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:42Z",
+   "reviewed": {
+    "decor.svg": "8a1051c31668b60f2aa6f9e7c43baa0446c25f67",
+    "drawing.svg": "93584288ce6da7849ab42c9d92050c00e7536daf",
+    "labels.json": "855a4c4569ef129d5e7812e57a754c15f85c3955",
+    "map.svg": "e21f0221b5f92665358ee4ef9ae9d2e117562c4f"
+   },
+   "coverage": {
+    "F-4": "rim runs just above the cell's lower edge, one natural line, as the texture's edge",
+    "E-5": "rim corner at (652,662), closed, follows the texture; clean",
+    "F-5": "rim clean, floor darker along it as F-01 wants; shrub-3 stands on a shrub of the data",
+    "G-4": "rim clean, its bends follow the larger bays of the texture's edge",
+    "H-4": "rim clean and closed, small fringe smoothed as W-07 allows",
+    "G-5": "open natural floor, even tone; shrub-2 at its east edge is in the data",
+    "H-5": "shrub-1 and shrub-2 on the plants at about (1000,624); clear of the rim",
+    "I-4": "rim clean, follows the step down of the edge near (1160,560)",
+    "J-4": "rim touches the cell's foot only; closed and clean",
+    "I-5": "pillar-lone-1 at (1166,679) is there in the 3D view; shrub-4 beside it, clear of it",
+    "J-5": "rim closed round the north-east corner; floor empty as in the data",
+    "K-5": "rim clean on the island's north-east shoulder, floor reaches the line everywhere",
+    "E-6": "west rim clean and closed",
+    "D-7": "only the rim's corner at the cell's foot; clean",
+    "E-7": "rim turns into the west arm as the texture does; floor even",
+    "F-6": "ruin: walls 2 and 4 meet their pillars, open sides stay open, faint step square on the platform's edge",
+    "G-6": "ruin: walls 3 and 5 meet their pillars; platform 0.5 yalm, so no ledge is right",
+    "F-7": "shrub-10 and shrub-11 are in the data; rim clean",
+    "G-7": "rim of the inner bay clean and closed",
+    "H-6": "shrub-6 and shrub-7 on the plants of the data; open floor",
+    "I-6": "shrub-5 and the end of shrub-6 are in the data; open floor",
+    "H-7": "rim of the inner bay clean, paper inside it as over empty air",
+    "I-7": "bay's round end closed; follows the texture",
+    "J-6": "pillar-lone-2 at (1281,717) as in the 3D view, shrub-8 clear of it",
+    "K-6": "east rim clean and closed",
+    "J-7": "pillar-lone-3 at (1281,853) and shrub-9 as in the data",
+    "K-7": "east rim clean; its small bay at (1433,853) is in the texture",
+    "D-8": "west end of the island, closed; the ground ends here, no exit in the data",
+    "E-8": "open floor of the west arm, rim clean",
+    "D-9": "short piece of the rim, clean",
+    "E-9": "foot of the west arm, rim clean",
+    "F-8": "south rim of the west arm, clean and closed",
+    "H-8": "west rim of the south part, clean and closed",
+    "I-8": "shrub-14 as in the data; laid floor begins at the ruin",
+    "H-9": "rim clean, follows the texture",
+    "I-9": "west side of the south-east ruin: pillar-se-2 on its base, three faint step squares, no ledge needed as people walk up",
+    "J-8": "shrub-12 and shrub-13 on plants of the data; open floor",
+    "K-8": "east rim clean and closed; shrub-13 clear of it",
+    "J-9": "ruin with its pillars and steps as in the data; the name Al'Taieu starts 6 px from the laid floor. It is 76 px from the middle of the platform it names, but no other thing is near, so it needs no leader",
+    "K-9": "the name ends well clear of the rim; rim clean",
+    "H-10": "rim corner clean and closed",
+    "I-10": "south rim clean, floor even; nothing else in the data",
+    "J-10": "shrub-15 as in the data; the two markers set by hand lie on floor; rim clean",
+    "K-10": "open floor into the south-east arm, no line across it",
+    "J-11": "short piece of the rim, clean",
+    "K-11": "rim of the south-east arm clean, follows the texture",
+    "L-10": "north-east rim of the arm, clean and closed",
+    "L-11": "east rim of the arm clean; open floor",
+    "K-12": "west side of the arm's tip, clean",
+    "L-12": "south-east tip closed; the ground ends here, no exit in the data"
+   },
+   "remarks": {
+    "decorator:wood-round-the-arena": "followed"
+   },
+   "summary": "One flat, closed island with two ruins, three lone pillars and shrubs, all where the data has them. The rim follows the visible edge of the ground and no way leads off it. The only fault is a blemish for compose: the open ends of the north-west ruin's walls do not taper."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "F-6/d1",
+   "box": [
+    786,
+    701,
+    894,
+    811
+   ],
+   "ids": [
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the open ends of the ruin's four walls are cut off square",
+   "text": "The outer ends of wall-2, wall-3, wall-4 and wall-5, at (790,705), (890,705), (790,807) and (890,807), keep their full 3 px and end square, as a crop of the finished map at zoom 8 shows. W-10 wants a short built wall of a ruin to taper over its last quarter to half its width at a free end. The lines in drawing.svg are plain and right, so nothing is to change there; the ends that meet the pillars are right too. Also in: G-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
