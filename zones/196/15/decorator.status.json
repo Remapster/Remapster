@@ -46,12 +46,23 @@
     "trim.json": "120cc274c1191c44c17b301232c398d13c51e526",
     "walkable.geojson": "de6a68082ca0502eff5d1d21c1c05651ec6fc00a"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ea039c147828c5209e3304b065dde775e51f838a",
+    "edges.geojson": "f193dbd807c7d1d992dcab8f4511e88a7c8236a6",
+    "features.geojson": "7c1e807940b6d173e19579848a1cf461c9464c64",
+    "frame.json": "10281ead7a0824380fe5e83d420c5f6b96138c6d",
+    "trim.json": "120cc274c1191c44c17b301232c398d13c51e526",
+    "walkable.geojson": "de6a68082ca0502eff5d1d21c1c05651ec6fc00a"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "The game map prints no names on this map except the title, and the brief lists no exits to other zones, so labels.json is empty on purpose. Passages to other maps of the zone get no label (E-04).",
    "applies_to": {
     "box": [
      640,
@@ -60,6 +71,8 @@
      1180
     ]
    },
+   "id": "no-names",
+   "text": "The game map prints no names on this map except the title, and the brief lists no exits to other zones, so labels.json is empty on purpose. Passages to other maps of the zone get no label (E-04).",
    "for": [
     "reviewer"
    ],
@@ -68,8 +81,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pool-size",
-   "text": "The pool is filled from the floor's edge to the cave wall. In the data the water ends up to 5 px short of the wall, at a rock bank nobody walks on; stopping there would leave a thin strip of paper. The game map fills it to the wall too. Its fill there is a dull tan, and here it has the pond colour, as the texture and the data show water.",
    "applies_to": {
     "box": [
      1228,
@@ -78,6 +89,8 @@
      1136
     ]
    },
+   "id": "pool-size",
+   "text": "The pool is filled from the floor's edge to the cave wall. In the data the water ends up to 5 px short of the wall, at a rock bank nobody walks on; stopping there would leave a thin strip of paper. The game map fills it to the wall too. Its fill there is a dull tan, and here it has the pond colour, as the texture and the data show water.",
    "for": [
     "reviewer"
    ],
@@ -86,8 +99,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-edges-no-arrows",
-   "text": "No one-way arrows in the middle hall: the fronts of the north deck, the west deck and the east deck have plank railings, seen in mg view. The four mounds under the north deck are 5 yalms over the hall floor, with no stairs or way up; svgq reach lists them as islands.",
    "applies_to": {
     "box": [
      928,
@@ -96,12 +107,32 @@
      930
     ]
    },
+   "id": "hall-edges-no-arrows",
+   "text": "No one-way arrows in the middle hall: the fronts of the north deck, the west deck and the east deck have plank railings, seen in mg view by an earlier session. The brief's drop at (949, 907) is at the west deck's railing; stops.geojson has no drop in the hall.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shaft-no-arrow",
+   "text": "The shaft in the north-east cavern is the only drop in stops.geojson and leads to map 196/16. It has no red arrow on purpose: a hole or pit gets none (E-09), and compose fills it.",
+   "applies_to": {
+    "box": [
+     1186,
+     735,
+     1199,
+     748
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
