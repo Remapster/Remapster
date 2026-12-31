@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "159dc8f562b9ea1186f40bade82da6bf1e4f3290",
+    "edges.geojson": "ef3a437799035a6396dda1d04fb55fdd0253b58a",
+    "features.geojson": "87d5cd58e14a684cb334978f30309e055ac83db8",
+    "frame.json": "dbcf69c488f85db7fbbdc89d9103a190708acf2d",
+    "trim.json": "63d9e3b76e8909e978ba903a9f1cc9e846b28f03",
+    "walkable.geojson": "9918c75c7529814f102c05faefc7568e6bcf4a84"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "one-way-north",
-   "text": "The line across the tunnel mouth is a ledge: the tunnel to 160/6 is some 9 yalms higher than the hall. People drop down into the hall and cannot climb back. It needs a red arrow from the tunnel into the hall. The game map does not show this tunnel.",
    "applies_to": {
     "box": [
      1112,
@@ -33,6 +49,8 @@
      1315
     ]
    },
+   "id": "one-way-north",
+   "text": "The line across the tunnel mouth is a ledge: the tunnel to 160/6 is some 9 yalms higher than the hall. People drop down into the hall and cannot climb back. It needs a red arrow from the tunnel into the hall. The game map does not show this tunnel.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +60,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-way-west",
-   "text": "As at one-way-north: ledge at the mouth of the tunnel to 160/4, red arrow from the tunnel into the hall.",
    "applies_to": {
     "box": [
      770,
@@ -52,6 +68,8 @@
      1402
     ]
    },
+   "id": "one-way-west",
+   "text": "As at one-way-north: ledge at the mouth of the tunnel to 160/4, red arrow from the tunnel into the hall.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-way-south",
-   "text": "As at one-way-north: ledge at the mouth of the tunnel to 160/3, red arrow from the tunnel into the hall.",
    "applies_to": {
     "box": [
      898,
@@ -71,6 +87,8 @@
      1530
     ]
    },
+   "id": "one-way-south",
+   "text": "As at one-way-north: ledge at the mouth of the tunnel to 160/3, red arrow from the tunnel into the hall.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +98,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "northwest-unreached",
-   "text": "The zone line z4g8 fills the tunnel from wall to wall at x 496, so people leave the map there. The tunnel and round chamber west of it are drawn with paler lines on purpose (data-unreached, F-03). At y 448 the zone's data ends: the way is open there and is no exit.",
    "applies_to": {
     "box": [
      336,
@@ -90,35 +106,35 @@
      560
     ]
    },
+   "id": "northwest-exit",
+   "text": "Left out on purpose, by remark chamber-behind-exit-out: the round chamber and the tunnel west of the exit z4g8, though walkable.geojson has floor there. The map ends at the zone line at x 496; a short way in context runs on to x 464 and fades out (E-02).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "exit-label",
-   "text": "The label and arrow of exit z4g8 start on top of the unreached round chamber. They need a spot clear of its walls.",
    "applies_to": {
     "box": [
-     336,
-     444,
-     520,
+     300,
+     480,
+     500,
      560
     ]
    },
+   "id": "exit-label",
+   "text": "The round chamber under the label and arrow of exit z4g8 is gone. The way now ends at x 464, but the arrow still starts at about x 404 and the name stands further west, so both can move east, close to the end of the way.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "gate",
-   "text": "The narrow opening is the wooden gate _4g0, with its true width. The game map ends south of it.",
    "applies_to": {
     "box": [
      618,
@@ -127,6 +143,8 @@
      608
     ]
    },
+   "id": "gate",
+   "text": "The narrow opening is the wooden gate _4g0, with its true width. The game map ends south of it.",
    "for": [
     "decorator",
     "reviewer"
@@ -136,8 +154,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pillars",
-   "text": "The eight small outlines are rock pillars with a way between and around them. The game map leaves them out. They are no holes. A stone lantern tower stands in the middle, at about (1476, 1597): a landmark would help there.",
    "applies_to": {
     "box": [
      1412,
@@ -146,6 +162,8 @@
      1660
     ]
    },
+   "id": "pillars",
+   "text": "The eight small outlines are rock pillars with a way between and around them. The game map leaves them out. They are no holes. A stone lantern tower stands in the middle, at about (1476, 1597): a landmark would help there.",
    "for": [
     "decorator",
     "reviewer"
@@ -155,8 +173,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "standing-stones",
-   "text": "The standing stones and lanterns in the halls have no walls, as they are small objects on the floor. The remaining drops in svgq finish are these. The largest groups stand near (950, 945), (950, 1348), (962, 1458) and (1130, 1445), and four lantern posts south of the gate, near (640, 628).",
    "applies_to": {
     "box": [
      600,
@@ -165,6 +181,8 @@
      1620
     ]
    },
+   "id": "standing-stones",
+   "text": "The standing stones and lanterns in the halls have no walls, as they are small objects on the floor. The remaining drops in svgq finish are these. The largest groups stand near (950, 945), (950, 1348), (962, 1458) and (1130, 1445), and four lantern posts south of the gate, near (640, 628).",
    "for": [
     "decorator",
     "reviewer"
@@ -188,6 +206,22 @@
    },
    "outputs": {
     "drawing.svg": "7bd299d4fa55d1a84e940ade4290f90bdc098cd6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "159dc8f562b9ea1186f40bade82da6bf1e4f3290",
+    "edges.geojson": "ef3a437799035a6396dda1d04fb55fdd0253b58a",
+    "features.geojson": "87d5cd58e14a684cb334978f30309e055ac83db8",
+    "frame.json": "dbcf69c488f85db7fbbdc89d9103a190708acf2d",
+    "trim.json": "63d9e3b76e8909e978ba903a9f1cc9e846b28f03",
+    "walkable.geojson": "9918c75c7529814f102c05faefc7568e6bcf4a84"
+   },
+   "outputs": {
+    "drawing.svg": "6ef8b620f5d140895b363be36a13087b330cd54f"
    }
   }
  ]
