@@ -1,0 +1,73 @@
+{
+ "format": "remapster-findings/2",
+ "map": "168/102",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T22:29Z",
+   "reviewed": {
+    "decor.svg": "aea696d6d26d602e5f7bbdec69a1944115be2e75",
+    "drawing.svg": "aba678d28cbf4607a6fe60a6a1b5284ebe3f1ffc",
+    "labels.json": "ac8f74240964095df809952b5d1e14f0545a7c25",
+    "map.svg": "53512daa24af53657e9a41f96a21aeabc45e4eb2"
+   },
+   "coverage": {
+    "E-4": "empty paper; the west rim just touches the cell edge, clean",
+    "F-3": "arena rim wall-1 closed and even, clean",
+    "F-4": "rim goes round the boulder at (715,540); platform ledge, three horns and ring drawn",
+    "G-3": "north-east rim closed, follows the data, clean",
+    "G-4": "rim even; platform, horns and stairs match texture and heights; horns touch the ledge on purpose",
+    "F-5": "rim runs into the tunnel wall without a gap; the free end of ledge-t3f38b at (810,585) is the stair side, open at the foot (E-01), right",
+    "G-5": "rim and tunnel wall join at (894,626); the ledge end at (846,585) is the other stair side, right",
+    "F-6": "tunnel west wall follows the data, clean",
+    "G-6": "tunnel east wall follows the data, clean",
+    "F-7": "wall-2 goes round the boulder at (815,880) as the pictures show, clean",
+    "G-7": "bend open and wide, boulder foot at (970,845) begins at the east edge, clean",
+    "H-6": "tunnel north wall just inside the cell, clean",
+    "I-6": "north wall of the bend, follows the data, clean",
+    "H-7": "wall-3 round the foot of the boulder at (970,845), way wide open, clean",
+    "I-7": "boulder at (1182,880) drawn as part of the wall: the strip behind it is about 1 yalm wide and shut at its north end, so leaving it out is right (W-07)",
+    "J-7": "tunnel east wall and the small bay behind the boulder tip, closed, clean",
+    "I-8": "exit z4o0 is open from wall to wall; the boulder at (1155,1070) narrows the way as in the pictures",
+    "J-8": "east side of the exit runs on without a seam, clean",
+    "I-9": "the way past the exit is open; its floor stops along a faint straight line at the foot, raised as low",
+    "J-9": "exit arrow starts at the middle of the open end, name clear of all lines; the east side fades sooner than the west side, see the finding"
+   },
+   "summary": "The map reads well: one arena with its platform, one winding tunnel, one named exit. Walls, boulders, platform, horns and stairs agree with the texture, the heights and the 3D view. One low blemish at the open end of the exit."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-9/d3",
+   "box": [
+    1150,
+    1106,
+    1282,
+    1164
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way past the exit ends on a faint straight line",
+   "text": "Past the exit to Quicksand Caves the floor does not fade out all the way (E-02). A faint level edge stays from about (1180,1160) to (1231,1161), joined to the west side, and the east side is gone by y 1145 while the west side still shows at y 1160. Seen at zoom 2 and closer. Likely cause: the end of floor-3 is cut level, from (1279,1162) to (1182,1161), but the way leans to the south-east, so the fade runs askew to that end. Right: both sides and the floor fade to nothing together, with no line across. Try an end of floor-3 square to the way there. Also in: J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
