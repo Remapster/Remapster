@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ddd95e707fa263c077a7d22014896c9d513ed8ed",
+    "features.geojson": "a3c5e14583bd56c8b7944942ceeff454feb7e06b",
+    "frame.json": "5f981cf1c7765148ed51bdae42ceff2681f8b88d",
+    "trim.json": "f2ef2beb05571383eb107ad17da2dace5f90b2de",
+    "walkable.geojson": "50d4c005baf11bcf1c2cb00e19ad7dbada179cb7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "way-to-feiyin",
+   "text": "The way past the exit to Fei'Yin is a short piece only (60 px), ended square to the west. Beyond it the real way bends south-west and runs on to the edge of the map; that is past the zone line and left out on purpose (E-02). The small nook on its south side, in front of the next rib, is left out.",
+   "applies_to": {
+    "box": [
+     340,
+     775,
+     412,
+     955
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "slope-foot",
+   "text": "The inner traced lines along the corridor (y 798 and 914) are only the foot of a slope of half a yalm that people can walk up. They are left out on purpose; the wall is the outer line. At the ribs the line runs round the rib.",
+   "applies_to": {
+    "box": [
+     408,
+     775,
+     1200,
+     937
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-projections",
+   "text": "The three projections in the rim of the arena, north, south and east, are solid rock, not doorways. No exit lies there.",
+   "applies_to": {
+    "box": [
+     1360,
+     600,
+     1664,
+     1112
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-paving",
+   "text": "The lighter twelve-sided field in the arena is laid floor: paving of six-sided stones, level with the rock round it, so it has no wall line. The joints of the stones are not drawn; they could be added as a landmark.",
+   "applies_to": {
+    "box": [
+     1303,
+     743,
+     1527,
+     969
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ddd95e707fa263c077a7d22014896c9d513ed8ed",
+    "features.geojson": "a3c5e14583bd56c8b7944942ceeff454feb7e06b",
+    "frame.json": "5f981cf1c7765148ed51bdae42ceff2681f8b88d",
+    "trim.json": "f2ef2beb05571383eb107ad17da2dace5f90b2de",
+    "walkable.geojson": "50d4c005baf11bcf1c2cb00e19ad7dbada179cb7"
+   },
+   "outputs": {
+    "drawing.svg": "e6248806ec9c986019dee7377667150c10e7687a"
+   }
+  }
+ ]
+}
