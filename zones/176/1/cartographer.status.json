@@ -71,47 +71,27 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "f397c66792d176586f08f001cf11212ef75c0c71",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "applies_to": {
-    "box": [
-     1022,
-     886,
-     1078,
-     972
-    ]
-   },
-   "id": "green-hollows",
-   "text": "Three hollows are cut out of the floor on purpose, with a line round each: one at the east wall of the central caves and two beside the walkway in the south chamber. The game map fills them green and the data flags water in them, so I take them for water and gave them no pit mark. The decorator should fill them; until then they show bare paper. If the decision is that they are dry, they become pits (W-12).",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1226,
-     1508,
-     1334,
-     1620
-    ]
-   },
-   "id": "green-hollows-south",
-   "text": "The two hollows of the south chamber, west and east of the raised walkway: see green-hollows. The fill ends at the walkway's edges; the walkway stays floor.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
   {
    "applies_to": {
     "box": [
@@ -141,14 +121,14 @@
     ]
    },
    "id": "south-chamber-walkway",
-   "text": "The walkway at about -3 yalm runs over the chamber floor at about -11. Its two edges are ledges, as on the game map. It crosses the floor on two rock bridges, near (1258,1498) and (1303,1631); the dashed lines are the rock and the hollows' rims under them.",
+   "text": "The walkway at about -3 yalm runs over the chamber floor at about -11. Its two edges are ledges, as on the game map. It crosses the floor on two rock bridges, near (1258,1498) and (1303,1631); the dashed lines are the rock and the pits' rims under them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -247,25 +227,6 @@
   {
    "applies_to": {
     "box": [
-     370,
-     644,
-     420,
-     660
-    ]
-   },
-   "id": "plank-stage",
-   "text": "The north end of the planks is a stage 1.5 yalm above the rest. Its edge is a ledge along y 652. The gap at x 378 to 387 is meant: a small rope ramp leads up there, and the short piece west of it is the rest of the ledge, no stray line.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
      388,
      684,
      446,
@@ -315,6 +276,63 @@
     ]
    },
    "text": "Remark east-steps-ledges: four rock steps of about 2 yalm, ledge-48 to ledge-51 from north to south, high side north, each from wall to wall. They are no stairs: take out the thin stair lines there. People get down southwards and never back up, so the red arrow points south. The floor between the ledges is cut off on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pit-h7",
+   "applies_to": {
+    "box": [
+     1022,
+     886,
+     1078,
+     972
+    ]
+   },
+   "text": "F007: the deep hollow at the east wall of the central caves is a dry pit, ledge-t68c4f with data-pit. compose fills it brown: no green or water here. The game map tints more ground than the pit. The gravel shelf west and north of it, about x 1026 to 1055, is now floor: the unseen wall runs along its inner rim, at the height of the shelf. The walkable data leaves the shelf out only where it carries the water flag, as with the other dark gravel. That people can stand there is read from the data, not tried in the game. The low bank down to the shelf has no ledge, like the other gravel dips; its height could not be measured.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pits-south",
+   "applies_to": {
+    "box": [
+     1226,
+     1508,
+     1334,
+     1620
+    ]
+   },
+   "text": "F007: the two hollows beside the raised walkway are dry pits, ledge-t25a07 and ledge-t295ee with data-pit. compose fills them brown: no green or water here. Each is one closed line, so the walkway's edge along a pit is part of the pit's line; ledge-t5b001, ledge-1, ledge-52 and ledge-53 are the rest of the walkway's edges.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "plank-stage",
+   "applies_to": {
+    "box": [
+     370,
+     644,
+     420,
+     660
+    ]
+   },
+   "text": "F009: the plank stage at the north end, about 1.5 yalm high with a rope ramp, has no line on purpose (W-05). Map 176/3 shows the same chamber, so if it has a line there, it should go too; this folder does not show that drawing.",
    "for": [
     "decorator",
     "reviewer"
@@ -384,6 +402,22 @@
    },
    "outputs": {
     "drawing.svg": "81b243703758261747fdd0753f14e309303230b2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "f397c66792d176586f08f001cf11212ef75c0c71",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   },
+   "outputs": {
+    "drawing.svg": "c5d609c29bd8de79e6ea01260f8da7d8f19c768b"
    }
   }
  ]

@@ -51,3 +51,16 @@ First drawing. There were no remarks and no findings.
 - The gap beside `ledge-45` is only about 5 px wide on the finished map. It shows close up, but is small at full view.
 - This run's folder has no `walls.svg`, so nothing could be compared with the traced lines.
 - The brief names the trims `caves` and `under-bridges`, but the pictures here are L0, L1 and L2. I used L0.
+
+## Round r1 of this run
+
+- **F007**, fixed: the three deep hollows are pits, each one closed line with `data-pit`. The two in the south chamber keep their outline. In H-7 the pit begins at the inner rim, and the gravel shelf west and north of it is now floor.
+- Why the shelf is floor: the unseen wall runs along the inner rim at the shelf's height, and the walkable data leaves the shelf out where it carries the water flag, as with the other dark gravel.
+- The walkway's edges were cut in pieces, because each pit needs a closed line of its own. No edge moved.
+- **F009**, fixed: the line of the low plank stage is gone (`ledge-41`, `ledge-42`). `ledge-43` stays. This takes back F001, as the rule has changed since.
+- This replaces the earlier note that the hollows were left open for water.
+
+### Unsure
+- Nobody has tried in the game whether people can stand on the H-7 shelf.
+- The bank down to it has no ledge, like the other gravel dips. Its height could not be measured, as the height map has no data on the shelf.
+- Map 176/3 may still have a line on the same plank stage.
