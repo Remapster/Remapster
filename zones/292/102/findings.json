@@ -143,6 +143,94 @@
     "L-12": "southeast rim closed, rounded over the data's steps, bamboo clear of it"
    },
    "summary": "The arena reads at once: one calm, closed rim with bamboo all round, as in the game, and open grass inside. The only landmark, the mossy rock in the southwest, is hard to recognise and looks like a pond or a side room. Its outline also pokes over the rim by a px or two."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T19:11Z",
+   "reviewed": {
+    "decor.svg": "cbcb563d49dcab7cc75afd51b36c5f48f31502f9",
+    "drawing.svg": "eab15b1bcf94e1a9dae52a45a31fb693d3dc3a2d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "27046705452587995ced100d1088834b800f37e9"
+   },
+   "coverage": {
+    "B-3": "bamboo laid out anew, clear of the rim; corner closed",
+    "C-3": "bamboo laid out anew, clear of the rim",
+    "B-4": "rim closed, floor unchanged, clean",
+    "C-4": "plain floor, clean",
+    "D-3": "new bamboo clear of the rim, rim unchanged",
+    "E-3": "new bamboo clear of the rim, rim unchanged",
+    "D-4": "plain floor, clean",
+    "E-4": "plain floor, clean",
+    "F-3": "new bamboo clear of the rim, rim unchanged",
+    "G-3": "new bamboo clear of the rim, rim unchanged",
+    "F-4": "plain floor, clean",
+    "G-4": "plain floor, clean",
+    "H-3": "new bamboo clear of the rim, rim unchanged",
+    "I-3": "new bamboo clear of the rim, rim unchanged",
+    "H-4": "plain floor, clean",
+    "I-4": "plain floor, clean",
+    "J-3": "new bamboo clear of the rim, rim unchanged",
+    "K-3": "new bamboo clear of the rim, rim unchanged",
+    "J-4": "plain floor, clean",
+    "K-4": "rounded corner closed, new bamboo clear of it",
+    "A-4": "new bamboo clear of the rim, rim unchanged",
+    "A-5": "new bamboo clear of the rim, narrow because of the frame",
+    "B-5": "plain floor, clean",
+    "C-5": "plain floor, clean",
+    "J-5": "plain floor, clean",
+    "K-5": "plain floor, clean",
+    "L-4": "new bamboo clear of the rim, rim unchanged",
+    "L-5": "new bamboo clear of the rim, rim unchanged",
+    "A-6": "new bamboo clear of the rim, rim unchanged",
+    "B-6": "plain floor, clean",
+    "K-6": "plain floor, clean",
+    "L-6": "new bamboo clear of the rim, rim unchanged",
+    "A-7": "new bamboo clear of the rim, rim unchanged",
+    "B-7": "plain floor, clean",
+    "A-8": "new bamboo clear of the rim, rim unchanged",
+    "B-8": "plain floor, clean",
+    "K-7": "plain floor, clean",
+    "L-7": "new bamboo clear of the rim, rim unchanged",
+    "K-8": "plain floor, clean",
+    "L-8": "new bamboo clear of the rim, rim unchanged",
+    "A-9": "new bamboo clear of the rim, rim unchanged",
+    "B-9": "plain floor, clean",
+    "A-10": "new bamboo clear of the rim, rim unchanged",
+    "B-10": "plain floor, clean",
+    "K-9": "plain floor, clean",
+    "L-9": "new bamboo clear of the rim, bulge unchanged on the unseen wall",
+    "K-10": "plain floor, clean",
+    "L-10": "new bamboo clear of the rim, rim unchanged",
+    "A-11": "new bamboo clear of the rim, rim unchanged",
+    "B-11": "plain floor, clean",
+    "C-11": "plain floor, clean",
+    "B-12": "new bamboo clear of the rim, rim unchanged",
+    "C-12": "plain floor, clean",
+    "K-11": "plain floor, clean",
+    "L-11": "new bamboo clear of the rim, rim unchanged",
+    "K-12": "plain floor, clean",
+    "L-12": "new bamboo clear of the rim, rim unchanged",
+    "B-13": "the rock is now an angular boulder with facet lines, bamboo clear of it (F001 fixed)",
+    "C-13": "the rock stands clear of the rim, nothing pokes over it (F001 and F002 fixed); bamboo clear",
+    "D-12": "plain floor, clean",
+    "E-12": "plain floor, clean",
+    "D-13": "new bamboo clear of the rim, rim unchanged",
+    "E-13": "new bamboo clear of the rim, rim unchanged",
+    "F-12": "plain floor, clean",
+    "G-12": "plain floor, clean",
+    "F-13": "new bamboo clear of the rim, rim unchanged",
+    "G-13": "new bamboo clear of the rim, rim unchanged",
+    "H-12": "plain floor, clean",
+    "I-12": "south rim closed, unchanged",
+    "H-13": "new bamboo clear of the rim, rim unchanged",
+    "I-13": "new bamboo clear of the rim, rim unchanged",
+    "J-12": "south rim closed, unchanged",
+    "J-13": "new bamboo clear of the rim, rim unchanged",
+    "K-13": "new bamboo clear of the rim, corner unchanged"
+   },
+   "summary": "The arena reads at once: one calm, closed rim with bamboo all round and open grass inside. The mossy rock in the southwest is now an angular boulder that anybody recognises, clear of the rim. Nothing is left open."
   }
  ],
  "findings": [
@@ -163,7 +251,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The mossy rock does not read as a rock",
@@ -187,6 +275,13 @@
       "rock-southwest-ridge",
       "rock-southwest-fill"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "rock-southwest is now an angular boulder with three facet lines and the fill of the stencil rock. At zoom 1 and 2 it reads as a rock at once, and light stays between it and the rim. It stands a few px southwest of its true place, which is fine."
     }
    ]
   },
@@ -205,7 +300,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The north end of the rock's outline pokes over the rim",
@@ -227,6 +322,13 @@
      "changed": [
       "rock-southwest"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The outline is closed and no longer meets the rim, so nothing pokes over it and no lines merge."
     }
    ]
   }

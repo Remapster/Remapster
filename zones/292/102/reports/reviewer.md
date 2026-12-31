@@ -1,6 +1,6 @@
-# Review r0 of 292/102, Reisenjima Henge
+# Review r1 of 292/102, Reisenjima Henge
 
-The map shows one closed arena with bamboo all round. Two findings for the decorator, both on the mossy rock in the southwest: it does not read as a rock (medium), and its outline pokes over the rim (low).
+The map shows one closed arena with bamboo all round. Both findings of r0 on the mossy rock (F001, F002) are fixed, and there are no new ones. Nothing is left open.
 
 ## Routes
 
@@ -10,7 +10,7 @@ There is no exit, passage or named place, so the walk starts on the arena's floo
 - From the middle east to the rim (L-5 to L-12): closed. The bulge at L-9 follows the unseen wall. Nothing raised.
 - From the middle south to the rim (D-13 to K-13): closed, along the unseen walls at D-13 and G-13. Nothing raised.
 - From the middle west to the rim (A-4 to A-11): closed. Nothing raised.
-- From the middle southwest to the rock (B-13, C-13): the way ends at the rim, but the round shape behind it looks like a pond or a side room. Raised.
+- From the middle southwest to the rock (B-13, C-13): the way ends at the rim, and the shape behind it now reads as a boulder. Walked again in r1, cleared up.
 
 ## Checks
 
@@ -23,4 +23,4 @@ There is no exit, passage or named place, so the walk starts on the arena's floo
 
 - On the west side the rim stands up to about 2.5 yalms past the edge of the floor data, at the bamboo stems. The pictures show nothing that stops people before it, but nobody has tried it in the game.
 - The bamboo on the west (A-5 to A-10) looks thinner than on the other sides, though the game is as dense there. The frame leaves little room, so it is not raised.
-- The severity of the rock: it misleads nobody about where to walk, but it is the only landmark and cannot be recognised.
+- The rock stands a few px southwest of its true place, so that light stays between it and the rim. It is outside the floor, so I count that as fine.
