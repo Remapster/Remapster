@@ -1,0 +1,170 @@
+{
+ "format": "remapster-findings/2",
+ "map": "38/105",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-31T20:42Z",
+   "reviewed": {
+    "decor.svg": "f3c6fa7eb889be8905e4a37200459a331397dcc7",
+    "drawing.svg": "b54f9608f30ef74845f4d6ae000ee598b9121ae1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b4470d429b590ecf592c57860590ea1ce8783e0a"
+   },
+   "coverage": {
+    "F-4": "tip of the north field's north-west tongue, rim closed, clean",
+    "H-4": "tip of the north field's north-east tongue, rim closed, clean",
+    "I-4": "only the corner of that tongue, clean",
+    "F-5": "arch on its true spot, rim follows the ground; arch symbol judged in 3D",
+    "G-5": "two trees and the rock clear of the rim, clean",
+    "F-6": "tip of the south-west tongue, closed, clean",
+    "G-6": "trees clear, rim right, clean",
+    "H-5": "five trees in a loose group, 45 px apart, clear of the rim, clean",
+    "I-5": "only the tongue's edge, clean",
+    "H-6": "rim matches the ground, narrow neck to the south-east open, clean",
+    "I-6": "trees in the south-east lobe clear of the rim, clean",
+    "J-5": "tip of the east field's tongue, closed, clean",
+    "K-5": "north rim follows the ground, clean",
+    "J-6": "rim of the tongue, clean",
+    "K-6": "arch true in plan: base, four piers, slanted wings; limb bones and first ribs on their spot; the return point here is no exit",
+    "L-5": "north-east rim follows the ground, clean",
+    "L-6": "rim and tree clean; the last two ribs of the skeleton lie here",
+    "M-6": "tip of the north-east tongue, closed, clean",
+    "C-8": "arch on its spot, rim right, clean",
+    "D-8": "pair of trees clear of the rim, crowns just touching, fine as a group",
+    "E-7": "north-east tongue of the west field, closed, clean",
+    "F-7": "only the tongue's corner, clean",
+    "E-8": "trees clear of the rim, though one crown nearly meets the notch at (617, 981); clean",
+    "F-8": "only the tongue's lower corner, clean",
+    "H-7": "west rim of the south-east lobe, clean",
+    "I-7": "south-east tongue closed at its tip, clean",
+    "J-7": "only the west rim's edge, clean",
+    "K-7": "south rim and one tree, clean",
+    "L-7": "inlet and way south open, two trees clear of the walls, clean",
+    "M-7": "east rim, clean",
+    "L-8": "south-west tongue closed at its tip, clean",
+    "M-8": "only the wall's corner at the cell's edge, clean",
+    "C-9": "rock and trees on the mound, west rim right, clean",
+    "D-9": "trees in loose groups, crowns touching but readable, clean",
+    "C-10": "south-west rim, clean",
+    "D-10": "the two rocks at (534, 1241) and (520, 1237) are not drawn, raised; bones and rim right",
+    "E-9": "north-east rim and one tree, clean",
+    "E-10": "skull, ribs and spine lie where the height map has them; reads as a skeleton",
+    "H-9": "north-west tongue closed, tree clear, clean",
+    "G-10": "only the west rim's edge, clean",
+    "H-10": "the largest rock and a tree on their spots, the way past them open, clean",
+    "I-9": "north rim right; the arch's closed square is raised for all four",
+    "J-9": "way into the north-east tongue open, two trees leave room, clean",
+    "I-10": "trees, rock and first ribs on their spots, clean",
+    "J-10": "inlet and east rim right, clean",
+    "K-9": "tip of the south field's north-east tongue, closed, clean",
+    "D-11": "west rim of the southern part, clean",
+    "E-11": "tail bones, one tree and east rim right, clean",
+    "D-12": "south-west tongue closed at its tip, clean",
+    "E-12": "only the tongue's south edge, clean",
+    "G-11": "west rim of the south-west arm, clean",
+    "H-11": "two trees leave the way south open, rim right, clean",
+    "G-12": "south-west tongue closed at its tip, clean",
+    "H-12": "only the tongue's south edge, clean",
+    "I-11": "bones on their spots; the tree at (1191, 1425) is not drawn, raised with J-11",
+    "J-11": "rim right; the tree at (1224, 1423) is not drawn, raised",
+    "J-12": "south-east tongue closed at its tip, clean"
+   },
+   "remarks": {
+    "decorator:wood-round-the-arena": "followed: the 3D views show loose groups of trees on the open ground and only empty air beyond the rims, so there is no wood to draw"
+   },
+   "summary": "Four closed fields whose rims follow the ground, with arches, giant bones, rocks and trees on their true spots. No way is shut or open by mistake. Three blemishes are left, all for the decorator."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "D-10/c1",
+   "box": [
+    518,
+    1235,
+    539,
+    1246
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rock pair south of the west mound is not drawn",
+   "text": "Two rocks stand side by side at (534, 1241) and (520, 1237), named in the cartographer's handoff rocks. The larger is about 10 px wide and over 2.5 yalms high, about as wide as the rock at (1209, 1312) that has its stencil, and people walk round it. The other four rocks of that handoff are drawn. Right: one rm-rock for the pair, near (530, 1241), clear of bones-west-limbs, which begins at x 550.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "J-11/a3",
+   "box": [
+    1185,
+    1419,
+    1231,
+    1429
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two trees in the south leg of the south field are not drawn",
+   "text": "The data has trees at (1191, 1425) and (1224, 1423), and the 3D view shows them as the only trees of this leg. The map has none within 110 px, so the leg looks bare, while every other group has at least one tree. Right: one or two rm-tree near there, clear of bones-south-limbs, bones-south-spine and the rim. If none fits, say so. Also in: I-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "I-9/a4",
+   "box": [
+    1086,
+    1198,
+    1122,
+    1234
+   ],
+   "ids": [
+    "arch-north",
+    "arch-east",
+    "arch-west",
+    "arch-south"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The arches look like closed huts",
+   "text": "The square of each arch is a full dark outline, so it reads as a small building with four shut walls. In 3D it is a base about half a yalm high with a pier at each corner and open sides; people can walk in between the piers. Right: the edge of the base in the lighter rm-s-decoration, as the circle in it has, with the four slanted wings kept dark and a short dark corner at each pier. All four alike. Also in: F-5, K-6, C-8, H-9, I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
