@@ -43,6 +43,36 @@
     "H-11": "the corridor ends at the zone line z110, runs on and fades with solid sides; the arrow starts about 43 px below the end of the fade (E-05), the name is clear"
    },
    "summary": "The map is clear and agrees with the data: one way from Al'Taieu through the hall to the ring in the north chamber, with walls, pillars and pit in their true places. One outline goes against the style guide, that of the low dais before the north arch. The two other findings are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T19:51Z",
+   "reviewed": {
+    "decor.svg": "f4f4cb36dec0ccd86953d04589bf01051768df0d",
+    "drawing.svg": "bd30975876b071859244c4d41327514ee91771f5",
+    "labels.json": "2cdd1cd22eb485a9377431c5f40e3fefa6d05f0f",
+    "map.svg": "c4438a0e7aa46a1f98e934d195e7daf1f3393ad9"
+   },
+   "coverage": {
+    "G-4": "unchanged, the west ledge is closed and in place",
+    "H-4": "unchanged; pit, ring, arms and the way up agree with the data",
+    "G-5": "unchanged, the hall's north-west corner is right",
+    "H-5": "the dais outline is gone, the arch is open; the rail ends are still square (F003)",
+    "I-4": "unchanged, the east ledge is closed and in place",
+    "I-5": "unchanged, the hall's north-east corner is right",
+    "G-6": "unchanged, wall and pillars right",
+    "H-6": "the dais is plain floor now, its four faint stair lines still show the rise; nothing bars the arch",
+    "G-7": "unchanged, wall and pillars right",
+    "H-7": "unchanged, open hall floor",
+    "I-6": "unchanged, east wall and pillars right",
+    "I-7": "unchanged, east wall and pillars right",
+    "G-10": "unchanged, the hall's south-west corner is right",
+    "H-10": "unchanged, the south arch is open",
+    "H-11": "the arrow now starts where the drawn floor ends, the corridor fades as before",
+    "I-10": "unchanged, the hall's south-east corner is right"
+   },
+   "summary": "The dais before the north arch is plain floor now and the arrow to Al'Taieu starts at the end of the corridor. The map is clear and agrees with the data. Only a blemish for compose stays open, the square ends of the two rails."
   }
  ],
  "findings": [
@@ -62,7 +92,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "dais-west and dais-east outline a dais of 0.6 yalm",
@@ -85,6 +115,13 @@
       "dais-west",
       "dais-east"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "dais-west and dais-east are gone, the ground before the arch is plain floor, and the four faint stair lines still show the rise"
     }
    ]
   },
@@ -103,7 +140,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arrow to Al'Taieu starts away from the road's end",
@@ -125,6 +162,13 @@
      "changed": [
       "exit.zone_line:z110"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the arrow starts at y 1425, right at the end of the drawn floor; the name moved up with it and is clear of the grid lines"
     }
    ]
   },
@@ -156,6 +200,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose drew both rail ends as before, at full width and square at y 608"
     }
    ]
   }
