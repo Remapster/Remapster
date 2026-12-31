@@ -1,15 +1,13 @@
 # Decorator, map 68/4 (Aydeewa Subterrane), r0
 
-No remarks and no findings to answer.
+Run for a regeneration ticket. One remark, no findings.
 
-- **Water, landmarks, decorations, stairs**: none. The game map draws none. I looked at the slopes to the north and south-east and at the small chamber in the texture and in 3D: mossy earth, no steps.
-- **Labels**: the two exits, Wajaom Woodlands twice, on two lines as on the game map. The east one stands where the game map prints it, with a level arrow. The west one is about 40 px lower, so that no grid line runs through it, and its arrow is longer. The names are more than 160 px apart, so each exit keeps its own.
-- The passage to 68/5 has no name or arrow (E-04).
+- **way-down-arrow**: done. A red one-way arrow (`rm-one-way`, K 0.3) stands in the way north to map 5 at (1056, 942), pointing north, its tail at about y 947 and its tip at about y 932. In the preview the red touches no wall. No ledge is drawn for it.
+- **Water, landmarks, other decorations, stairs**: still none, as the game map draws none.
+- **Labels**: unchanged. The two Wajaom Woodlands exits pass the label check. The passage to 68/5 has no name or brown arrow (E-04).
 
 ## Unsure
 
-- The west label could stand higher on one line; I kept the two lines of the game map.
-
-## r1
-
-No findings for me. The cartographer added the five pillars (F003) and the upper bank of the mound (F002). I looked at the new preview: neither touches a label, and the pillars have the paper colour inside and do not look like pits. They need nothing from me, so `decor.svg` and `labels.json` are unchanged. I took my note `columns-not-drawn` out of the handoff, as the pillars are now drawn.
+- The arrow is very small when the whole map is seen at once. The way is too narrow for a much larger one.
+- From the last run: the west label could stand higher on one line; it keeps the two lines of the game map.
+- A faint straight edge in the floor tone crosses the north way at about y 973. It is not from the decor; it is in the handoff as `north-way-tone-edge`.
