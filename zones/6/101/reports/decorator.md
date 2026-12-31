@@ -1,14 +1,17 @@
-# Bearclaw Pinnacle, 6/101, round r0
+# Bearclaw Pinnacle, 6/101, round r1
 
-There were no remarks and no findings. The map has no game map, so everything comes from the texture map, the height map and the 3D view.
+## Findings
+- F001: fixed. The ten snow patches are gone; the frozen lake is plain floor.
+- F003: fixed. The three small spikes have rounded, uneven outlines.
 
-## Drawn
-- Ten snow patches on the frozen lake, as flat pale shapes without a line.
+The floorplan changed at wall-17 and wall-18 only. Nothing of the decor touches that.
+
+## On the map
 - Three single ice spikes on the shelves, as small pale outlines.
 - One red arrow at the west ledge of the way round the small pillar (H-11).
-- No water, stairs or labels: the lake is ice that people walk on, and the data has no exit and names no area.
+- No water, stairs or labels: the lake is ice that people walk on, there is no game map or exit, and the data names no area.
 
 ## Unsure
-- Whether the clear ice should have a colour. I tried the water colour: the lake is clearer, but it looks like water nobody can enter.
+- Nothing on the map now says that the middle is ice.
 - The arrow: the drop is not in stops.geojson, and nobody has tried it in the game.
 - The pit (J-12): what happens to people who drop in is not known. It has no arrow and no name.

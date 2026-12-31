@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9a184f59e6467a65e5e5299422c5eb3e09a00251",
+    "edges.geojson": "9191299121417dec1932c44459da4733d5787728",
+    "features.geojson": "6e51625360b18416d4c8e3c95b6e5e0faac4cd52",
+    "frame.json": "6881576c40073e8f4a02bc4d7b3f6d6ffed5978f",
+    "trim.json": "8a60086c27730ed7b1d00a44a7d049c373ae15b7",
+    "walkable.geojson": "846863f9e509a53b1e9a13e1fd968fcdfc766376"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ice-snow",
-   "text": "The pale shapes are the snow patches on the frozen lake, traced from the texture map. They are floor, level with the clear ice, so they have no outline. The clear ice has no water colour on purpose: people walk on it, and water stops at the floor (S-01). A version with the water colour under the patches shows the lake more clearly, but it looks like water nobody can enter. An editor may want to choose.",
+   "id": "ice-plain",
+   "text": "The frozen lake is plain floor on purpose: the snow patches are left out after F001, and the ice has no water colour, as people walk on it (S-01, M-04).",
    "applies_to": {
     "box": [
      728,
@@ -62,7 +80,7 @@
   },
   {
    "id": "small-spikes",
-   "text": "Three single ice spikes the floorplan leaves out are drawn as small closed outlines at (758, 1081), (1290, 736) and (1134, 1118), pale like the shelves they stand on. No stencil was used, so that they match the outlines of the larger groups. The bump at (1195, 1075) is too low and is left out, and so are the tiny spikes at (765, 1060) and (1283, 755).",
+   "text": "Three single ice spikes the floorplan leaves out are drawn as small rounded, uneven outlines at (758, 1081), (1290, 736) and (1134, 1118), pale like the shelves they stand on. No stencil was used, so that they match the outlines of the larger groups. The bump at (1195, 1075) is too low and is left out, and so are the tiny spikes at (765, 1060) and (1283, 755).",
    "applies_to": {
     "box": [
      740,
@@ -113,6 +131,23 @@
    },
    "outputs": {
     "decor.svg": "f8cd2dfef37d6783e961ab2b1695accf9768a9de",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9a184f59e6467a65e5e5299422c5eb3e09a00251",
+    "edges.geojson": "9191299121417dec1932c44459da4733d5787728",
+    "features.geojson": "6e51625360b18416d4c8e3c95b6e5e0faac4cd52",
+    "frame.json": "6881576c40073e8f4a02bc4d7b3f6d6ffed5978f",
+    "trim.json": "8a60086c27730ed7b1d00a44a7d049c373ae15b7",
+    "walkable.geojson": "846863f9e509a53b1e9a13e1fd968fcdfc766376"
+   },
+   "outputs": {
+    "decor.svg": "0a962bde926cdfff50ba4a4de12b17951fddeac9",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
