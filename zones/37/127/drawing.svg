@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="north-chamber" data-name="North Chamber">
+<path id="floor-1" class="rm-f-floor_built" data-layer="floor-L1" d="M1006,568 L1042,568 L1042,516 A31,31 0 1 0 1006,516 Z"/>
+<path id="floor-2" class="rm-f-floor_built" data-layer="floor-L0" d="M1086,449 L1063,409 L1030,409 L1030,437 L1047,437 L1062,463 Z"/>
+<path id="floor-3" class="rm-f-floor_built" data-layer="floor-L0" d="M1092,460 L1115,500 L1098,529 L1075,515 L1083,500 L1068,474 Z"/>
+<path id="floor-4" class="rm-f-floor_built" data-layer="floor-L0" d="M962,449 L985,409 L1018,409 L1018,437 L1001,437 L986,463 Z"/>
+<path id="floor-5" class="rm-f-floor_built" data-layer="floor-L0" d="M956,460 L933,500 L950,529 L973,515 L965,500 L980,474 Z"/>
+<path id="wall-1" class="rm-s-wall_built" data-layer="walls" d="M980,525 L956,539 L971,566 L987,566"/>
+<path id="wall-2" class="rm-s-wall_built" data-layer="walls" d="M980,474 L956,460 L933,500 L950,529 L973,515"/>
+<path id="wall-3" class="rm-s-wall_built" data-layer="walls" d="M986,463 L962,449 L985,409 L1018,409 L1018,437"/>
+<path id="wall-4" class="rm-s-wall_built" data-layer="walls" d="M1006,552 L1006,608"/>
+<path id="wall-5" class="rm-s-wall_built" data-layer="walls" d="M1068,525 L1092,539 L1077,566 L1061,566"/>
+<path id="wall-6" class="rm-s-wall_built" data-layer="walls" d="M1068,474 L1092,460 L1115,500 L1098,529 L1075,515"/>
+<path id="wall-7" class="rm-s-wall_built" data-layer="walls" d="M1062,463 L1086,449 L1063,409 L1030,409 L1030,437"/>
+<path id="wall-8" class="rm-s-wall_built" data-layer="walls" d="M1042,552 L1042,608"/>
+<path id="wall-9" class="rm-s-wall_built" data-layer="walls" data-pit="1" d="M1006,552 L990,540 L980,525 L973,515 L965,500 L980,474 L986,463 L1001,437 L1047,437 L1062,463 L1068,474 L1083,500 L1075,515 L1068,525 L1058,540 L1042,552 L1042,516 A31,31 0 1 0 1006,516 Z"/>
+<path id="wall-10" class="rm-s-wall_built" data-layer="walls-hidden" d="M1006,552 L1042,552"/>
+</g>
+<g id="north-corridor" data-name="North Corridor">
+<path id="wall-tce7a1" class="rm-s-wall_built" data-layer="walls" d="M987,566 L987,686"/>
+<path id="wall-t59b29" class="rm-s-wall_built" data-layer="walls" d="M1061,566 L1061,686"/>
+</g>
+<g id="great-hall" data-name="Great Hall">
+<path id="floor-6" class="rm-f-floor_built" data-layer="floor-L0" d="M1006,552 L990,540 L980,525 L956,539 L971,566 L987,566 L987,686 L1012,686 L1012,692 L1006,698 L1006,711 L992,711 L981,696 L981,686 L912,686 L912,956 L833,956 L833,1052 L912,1052 L912,1322 L992,1322 L992,1312 L998,1306 L1006,1306 L1006,1312 L1012,1318 L1012,1322 L992,1322 L992,1360 L1056,1360 L1056,1322 L1036,1322 L1036,1318 L1042,1312 L1042,1306 L1050,1306 L1056,1312 L1056,1322 L1136,1322 L1136,1052 L1215,1052 L1215,956 L1136,956 L1136,686 L1067,686 L1067,696 L1056,711 L1042,711 L1042,698 L1036,692 L1036,686 L1061,686 L1061,566 L1077,566 L1092,539 L1068,525 L1058,540 L1042,552 Z"/>
+<path id="wall-t2ff15" class="rm-s-wall_built" data-layer="walls" d="M1012,686 L912,686 L912,956 L833,956 L833,1052"/>
+<path id="wall-tdb2c7" class="rm-s-wall_built" data-layer="walls" d="M1036,686 L1136,686 L1136,956 L1215,956 L1215,1052"/>
+<path id="wall-ta0ae5" class="rm-s-wall_built" data-layer="walls" d="M833,1052 L912,1052 L912,1322 L1012,1322"/>
+<path id="wall-t133bc" class="rm-s-wall_built" data-layer="walls" d="M1215,1052 L1136,1052 L1136,1322 L1036,1322"/>
+<path id="wall-tbe41f" class="rm-s-wall_built" data-layer="walls" d="M981,686 L981,696 L992,711 L1006,711 L1006,698 L1012,692 L1012,686"/>
+<path id="wall-t1d901" class="rm-s-wall_built" data-layer="walls" d="M1067,686 L1067,696 L1056,711 L1042,711 L1042,698 L1036,692 L1036,686"/>
+<path id="wall-11" class="rm-s-wall_built" data-layer="walls" d="M1012,1322 L1012,1318 L1006,1312 L1006,1306 L998,1306 L992,1312 L992,1322"/>
+<path id="wall-12" class="rm-s-wall_built" data-layer="walls" d="M1036,1322 L1036,1318 L1042,1312 L1042,1306 L1050,1306 L1056,1312 L1056,1322"/>
+</g>
+<g id="entrance-corridor" data-name="Entrance Corridor">
+<path id="floor-7" class="rm-f-floor_built" data-layer="context" d="M992,1360 L1056,1360 L1056,1424 L992,1424 Z"/>
+<path id="wall-tfe541" class="rm-s-wall_built" data-layer="walls" d="M992,1322 L992,1360"/>
+<path id="wall-t3e241" class="rm-s-wall_built" data-layer="walls" d="M1056,1322 L1056,1360"/>
+</g>
+</svg>
