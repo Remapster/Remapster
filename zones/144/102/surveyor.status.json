@@ -1,0 +1,103 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.996; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "624aff68726c0268ac663d53ddcc807b5f2c6f8c",
+    "frame.json": "70a59ede2479a586f7e71364eb518fecee86b32b",
+    "walkable.geojson": "b23fb773e73739abdc131fac400ddc1362f4ae85"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-lines-missing",
+   "text": "The wall lines cover only part of the rim: 5 short pieces, 849 px. The whole south side, the north-west and north-east shoulders and most of the east and west sides have none, though the cave wall stands all round (seen in 3D). No tracing setting tried brought a natural line. Draw the rim closed by hand along the edge of the floor in the texture and height maps, open only at the way north. The walls are natural rock, though the 5 pieces carry the class of built walls.",
+   "applies_to": {
+    "box": [
+     186,
+     140,
+     336,
+     368
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-past-exit",
+   "text": "The way past the exit to Palborough Mines is a rock tunnel sloping down from about 116 to 112 yalm. Its roof is cut away in the trim, so it looks open in the pictures but is covered in the game. There is no game map to say how far to draw it: a short piece is enough.",
+   "applies_to": {
+    "box": [
+     222,
+     0,
+     290,
+     140
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rockfall",
+   "text": "The dark rough patch across the tunnel is fallen rock (meshes raku_2 and raku_3), about 1 yalm high with its top at 113 to 114 yalm. It is neither a remaining roof nor a wall. It lies beyond the exit, where nobody walks on this map, and was left in the trim.",
+   "applies_to": {
+    "box": [
+     226,
+     12,
+     283,
+     62
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "roof-removed",
+   "text": "Only the cave roof and the upper walls are removed, over the arena and over the tunnel. There is no game map, so no shape it draws can be lost. The 0.4 % of the floor still hidden lies under the leaning foot of the cave wall.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "624aff68726c0268ac663d53ddcc807b5f2c6f8c",
+    "frame.json": "70a59ede2479a586f7e71364eb518fecee86b32b",
+    "walkable.geojson": "b23fb773e73739abdc131fac400ddc1362f4ae85"
+   },
+   "outputs": {
+    "trim.json": "323f77d6b9ffd3053f8c6e3fe616196c7197e913"
+   }
+  }
+ ]
+}
