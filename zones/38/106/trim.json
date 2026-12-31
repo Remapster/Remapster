@@ -1,0 +1,79 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ground",
+   "why": "the ground of the four areas, under the tree crowns",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "names": [
+      "*fsha*",
+      "*koya*"
+     ],
+     "why": "three windmills and five round towers: their ledges, insides and roofs cannot be reached, as no door is seen"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ob_n*"
+     ],
+     "why": "branches of dead trees"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_ob_p*",
+      "ob_p*",
+      "ob_j*",
+      "ob_k*",
+      "_ob_k*"
+     ],
+     "why": "wooden scaffolds at 3.5 to 4.7 yalms with only a ladder, and the crates and barrels on and beside them"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "iwa*"
+     ],
+     "why": "tops of single rocks, too steep to climb"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_ut_jene01_h"
+     ],
+     "h": [
+      4,
+      9
+     ],
+     "why": "tops of the pillars round the four stone platforms"
+    },
+    {
+     "op": "notfloor",
+     "h": [
+      12,
+      19
+     ],
+     "box": [
+      130,
+      190,
+      390,
+      280
+     ],
+     "why": "sails of the three windmills, 12 to 18 yalms up"
+    },
+    {
+     "op": "cut",
+     "above": 3.5,
+     "why": "tree crowns, tower tops, sails and scaffolds over the ground"
+    }
+   ]
+  }
+ ]
+}
