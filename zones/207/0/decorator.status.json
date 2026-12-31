@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5af1253a8384babd5bbd2ac31411fed4107f855d",
+    "edges.geojson": "418554c66d8c7823c8836ed0d37f7f15bfffd39c",
+    "features.geojson": "2d13db4c6f0fcc8195b9706a2d1f946bc5565b24",
+    "frame.json": "1b740ba406511837ec273d0c5d4a5ccc89b758e2",
+    "trim.json": "b78488623794fd1cda1741a8e74c29652d6a3b72",
+    "walkable.geojson": "bcda9ba834504d89ab15efa07ec7383f2ed7d6e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg is empty on purpose. The map has no game map, and the data and the 3D views show no water, stairs, drop or building. The glowing cracks in the ground are only texture and are not drawn.",
+   "applies_to": {
+    "box": [
+     600,
+     388,
+     1410,
+     1740
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rocks-stay-bare",
+   "text": "The three free-standing rocks keep the cartographer's closed outline with bare paper inside (W-08). They have no name in the data, so no label.",
+   "applies_to": {
+    "box": [
+     732,
+     520,
+     1036,
+     824
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "middle-passage-unmarked",
+   "text": "The passage to 207/101 at 844,632 has no mark or label: passages get no name (E-04), and the 3D view shows only flat ground there.",
+   "applies_to": {
+    "box": [
+     808,
+     608,
+     868,
+     656
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5af1253a8384babd5bbd2ac31411fed4107f855d",
+    "edges.geojson": "418554c66d8c7823c8836ed0d37f7f15bfffd39c",
+    "features.geojson": "2d13db4c6f0fcc8195b9706a2d1f946bc5565b24",
+    "frame.json": "1b740ba406511837ec273d0c5d4a5ccc89b758e2",
+    "trim.json": "b78488623794fd1cda1741a8e74c29652d6a3b72",
+    "walkable.geojson": "bcda9ba834504d89ab15efa07ec7383f2ed7d6e2"
+   },
+   "outputs": {
+    "decor.svg": "1f326e52fd1c3b62c9099fa18e321203666c3d48",
+    "labels.json": "176a890e1cb6ee9b10661fc16ab647efa2e52d10"
+   }
+  }
+ ]
+}
