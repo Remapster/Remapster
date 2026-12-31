@@ -1,20 +1,18 @@
-# Quicksand Caves, map 208/2, r1
+# Quicksand Caves, map 208/2, r0 (regeneration ticket)
 
-There were no remarks and no findings for the decorator in r0 or r1.
+There were no remarks and no findings for the decorator. The cartographer's remark hollows-with-water asks for one thing of the decorator, and it is done.
 
-## r1
-The floorplan now has the rims of the two sand bowls, seven rocks, and solid walls past the exits. The labels and arrows are still clear of every line, so they stay as they were. The rims get no red arrow: each is open where the slope is gentler.
+## New in this run
+- **Pond at G-14**: the basin east of the cave at F-14 is filled with the pond colour, up to the cartographer's line. The last run left it dry, going by the 3D view; the floor data has deep water there, and that decides (W-12). The game map names no pond, so it has no label.
+- The three new rocks (two in the cave at E-11, one in the cave at F-14) touch nothing of the decor.
 
-## Done
-- **Eastern Altepa Desert**: beside its arrow, on two lines, where the game map prints it. The arrow is shorter, so it stops well below the tunnel at J-6.
-- **Western Altepa Desert**: not on the game map; the name comes from the exit data. It is broken in the same way and stands under its arrow, between two grid lines.
+## Unchanged
+- **Eastern Altepa Desert**: beside its arrow, on two lines, where the game map prints it.
+- **Western Altepa Desert**: not on the game map; the name comes from the exit data. It stands under its arrow, between two grid lines.
 - The game map prints no other name, so there is no other label. The trap floors have none (R-07).
-
-## Left out on purpose
-- **Water**: the only spot the data flags, the basin at G-14, is dry in the 3D view.
-- **Stairs**: the climb at the corridor corner at J-9 is smooth in the texture and in 3D, so it is a ramp.
+- **Stairs**: none. The climb at the corridor corner at J-9 was found in an earlier run to be a ramp; it was not looked at again.
 
 ## Unsure
-- The red arrow at the rims of the sand bowls: I took the gaps in the ledges as the way back up from the cartographer's note, and did not measure the slope there.
+- The sand bowl at E-11: the gap in its rim is about as steep as people can climb, and the simulated walker finds no way back up there. At M-9 it finds one. Neither has a red arrow, because a pit gets none (E-09). Somebody who tries it in the game could settle whether E-11 is one-way.
 - Nothing on the map shows that the lower tunnels are reached through the trap floor at E-11. The rule wants it so (R-07), but a player may wonder.
-- A very faint line crosses the floor at the exit to Western Altepa Desert (y 1610), where the map's floor meets the way past the exit. It is not from the decor; F002 has it, for compose.
+- The faint band across the exit to Western Altepa Desert is F002, for compose. It was not checked again.
