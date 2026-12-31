@@ -1,0 +1,75 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [
+    "decorator:wood-round-the-arena"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "a8a6bdd96a64366b12384bedc091c9bcaac60c59",
+      "drawing.svg": "e982db0566eefaaa6cc6d9dad5a8c0c393beefed",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "7d0a2d0e82db069e2f469e35cc859f2a8d47d9be"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "K-8/b1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The north-west windmill's upper arm joins the rim and reads as a wall"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "F-9/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "One tree hides the rim, the next one runs into a rock"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-5/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The four low platforms have an outline"
+      }
+     ],
+     "remarks": {
+      "decorator:wood-round-the-arena": "e98bf21fb6e0"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the decorator"
+  }
+ ]
+}
