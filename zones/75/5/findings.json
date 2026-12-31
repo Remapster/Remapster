@@ -341,6 +341,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "teleport.72.west and teleport.72.east are out of labels.json, which is empty again. In the new preview each side has exactly one name, the one from exits.json. The handoff teleporters-to-72 now says where the names come from.",
+     "changed": [
+      "teleport.72.west",
+      "teleport.72.east"
+     ]
     }
    ]
   }
