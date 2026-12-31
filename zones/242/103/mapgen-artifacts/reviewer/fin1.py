@@ -1,0 +1,19 @@
+import json
+p='out/review-delta.json'; d=json.load(open(p))
+d['summary']="Both ramp ends are mended: the ways off the map fade evenly at full width and the walls of the basins are whole. The fix set the height tone flat, so the west ramp no longer gets lighter as it climbs and looks just like the east ramp, which goes down."
+d['new']=[{"role":"cartographer","cell":"E-10/b1","box":[570,774,1024,1549],"ids":["floor-1","floor-2"],"severity":"medium","category":"readability",
+"title":"The west ramp climbs 15 yalms without a change of tone",
+"text":"The tone heights are now -4, 26 and 116, so one step of tone above the hall takes 22.5 yalms and the west ramp never reaches it. The ramp rises from 26 yalms in the north to 36 at (620,1228) and 41 at (730,1500). H-02 asks that a long ramp goes from shade to shade, and H-01 that higher floor is lighter. In review r0, with -64, 26 and 56, it did. Now both ramps have the tone of the hall and the same stair lines, so nothing on the map tells which one leads up to 242/104 and which one down to 242/102. The handoff even-tone gives the reason, the darker bite beside the south-west half dome, but that small spot costs the height of the whole ramp. Right: the ramp gets lighter on the way up again, as with -64, 26 and 56, and the way at its end keeps the ramp's tone over its full width. floor-2 is much shorter now, so look first whether the bite comes back at all with those heights. If it does, the hall's floor that now runs on under the south-west half dome may be what gives the darker tone there. If no drawing gets both right, say so in the reply with the px, so that it can go to compose. Also in: E-8, E-9, E-11, F-12."}]
+d['changes']=[
+{"id":"F001","status":"fixed","why":"The dashed stub and the wedge of paper are gone: floor-3 lies against wall-t2088a and fades square to the ramp before the basin's corner at (1252,1494), whose wall is whole. The outer side has no dashes any more, as the way ends before the arch; that is fine."},
+{"id":"F002","status":"fixed","why":"floor-2 keeps its full width from the half dome to the outer wall and fades square to the ramp, and wall-4 is whole. The flat height tone that came with the fix is a new finding of its own."}]
+json.dump(d,open(p,'w'),indent=1)
+r=open('out/report.md').read()
+r=r.replace("# Review r0 of 242/103, Heavens Tower, Second Floor\n\nThe map is sound. Two findings, both for the cartographer: the inner sides of the short ways past the cut ramp ends (J-12 and F-12).",
+"# Review r1 of 242/103, Heavens Tower, Second Floor\n\nF001 and F002 are fixed: both ways past the cut ramp ends are clean. One new finding for the cartographer: the west ramp lost its height tone with the fix.")
+r=r.replace("Raised: the loose dashed stub at the ramp's lower end.","Raised in r0 and fixed: the loose dashed stub at the ramp's lower end.")
+r=r.replace("one way without a branch, lighter as it climbs. Raised: the lopsided fade at its upper end.","one way without a branch. Raised in r0 and fixed: the lopsided fade at its upper end. Raised in r1: the ramp climbs 15 yalms in one even tone, so it cannot be told from the east ramp, which goes down.")
+r=r.replace("- lint names four free wall ends:","- lint names six free wall ends: (703,1549) and (1345,1549) are the outer wall at the two cut ends, open on purpose;")
+r=r.replace("All four are so in the heights.","These four are so in the heights.")
+r=r.replace("The program's smallest range of heights causes that, and the stair lines still show the ramp.","The program's smallest range of heights (30 yalms on each side of the hall) causes that with any setting, so I did not raise it.\n- Whether the lighter west ramp and a clean end beside the south-west half dome go together is not tested. If they do not, it is for compose.")
+open('out/report.md','w').write(r)
