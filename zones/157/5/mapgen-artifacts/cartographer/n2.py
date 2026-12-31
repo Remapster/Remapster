@@ -1,4 +1,0 @@
-s=open("scratch/notes.py").read()
-s=s.replace('("stair-ends"','("spiral-shadow",["reviewer"],"compose lays a faint shadow on the upper floor west and south of the spiral\'s core, the higher side, because this map has no heights inside the curl. I tried the stairs as a floor piece of their own and with a context piece as well: no change. Only context alone avoids it, and that fades the round wall.",B(1165,785,1240,890),False),\n("stair-ends"',1)
-s=s.replace('fade there broke the round wall.\n""")','fade there broke the round wall. The price is a faint shadow on the wrong, upper side of the curl: compose has no heights inside it.\n- At the north edge of the south stairs, `context` is as wide as the stairs on this map; the way on 157/6 was not compared in px.\n""")')
-open("scratch/notes.py","w").write(s)
