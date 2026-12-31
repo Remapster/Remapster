@@ -1,0 +1,6 @@
+import json
+p='out/review-delta.json'; d=json.load(open(p))
+d["new"]=[{"role":"cartographer","cell":"F-9/d4","box":[784,1160,824,1254],"ids":["wall-1","floor-1"],"severity":"medium","category":"missing",
+"title":"The rock shelf at the west wall of the tunnel has no ledge",
+"text":"A rock shelf stands along wall-1, from about (790, 1175) to (816, 1250), and its east edge is not drawn. The height map falls there from 1.8 to 0.3 yalm between x = 804 and 813 at y = 1205, from 1.5 to 0.4 at y = 1217 and from 1.2 to 0.4 at y = 1229: a sharp edge, too steep to walk up. The shelf is about 25 px wide, so it is no narrow shelf that goes without a line (W-05 leaves out only those up to 10 px). ledge-t8ec74 in the same tunnel, 0.8 to 1.2 yalm high, has its line. The walkable floor runs over the edge, and measure drops --drawing does not list it because wall-1 is within 2 yalm. Right would be a ledge along the edge, near the traced line wall-t125e8 of walls.svg, (788, 1164) (811, 1204) (819, 1244). It may start on wall-1 and ends open near y = 1250, where the drop falls to about half a yalm and the shelf runs down to the floor. No red arrow: the slope at its south end leads back up. Also in: F-10."}]
+json.dump(d,open(p,'w'),indent=1)

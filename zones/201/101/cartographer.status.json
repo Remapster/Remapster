@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "36b049ec152965bf9e4b1bb1f45adc9b2c25bbba",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "1279dd1c0041b2809a56a36983b3fb9d5153cb82",
+    "trim.json": "e801bbaf5fb3772773ccbdce214c9202efa1a701",
+    "walkable.geojson": "f0f99b73e7c3573302cecb6d8b657ea1578b369c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-way-out",
+   "text": "The rim is closed all round on purpose (T-06). The one exit in the data stands in the middle of the south arena and was set by hand; no way leads off the rock there, so there is no opening and no exit label.",
+   "applies_to": {
+    "box": [
+     532,
+     301,
+     1566,
+     1705
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "one-map-full-lines",
+   "text": "The brief calls the way and the north ground out of reach from the hand-set exit. The ground runs on unbroken from the south arena and stops.geojson has no line across it, so all of it has full lines and no data-unreached. If these are two separate fights, an editor decides whether F-03 applies.",
+   "applies_to": {
+    "box": [
+     532,
+     341,
+     1502,
+     1274
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crater-bare",
+   "text": "The crater is raised ground behind a steep rock face (about 3 yalms or more up from the north ground, ring up to 30 yalms) that no data gives a way onto. Full outline, bare paper inside, no floor (F-05). Its inner hollow, roughly round, about 215 px across round (1375, 480), has no line; a landmark there would help people know it as a crater.",
+   "applies_to": {
+    "box": [
+     1203,
+     301,
+     1566,
+     651
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "two-low-shelves",
+   "text": "Two shelves lie beside the way behind an unseen wall, about 1 yalm lower at the ledge. They are floor nobody walks (F-02), closed off by ledge-t46b83 and ledge-t0d7a8, which run on along the unseen wall to the rim. No arrow: nobody gets down there.",
+   "applies_to": {
+    "box": [
+     745,
+     918,
+     876,
+     1219
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim-at-rock-edge",
+   "text": "The rim is the edge of the rock in the height map. The unseen wall runs up to about 40 px inside it; the strip between is floor nobody walks and has no second line. The same holds for the narrow strip behind the barrier at H-5: low humps, no built wall. At the two notches in the north the line is the top edge of the drop, not the foot.",
+   "applies_to": {
+    "box": [
+     532,
+     341,
+     1502,
+     1705
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "way-over-way",
+   "text": "Two stretches of the way lie side by side here, the upper about 4 yalms over the lower. Where only 3 or 4 px of air lie between them they share one line. The small closed shape west of it is open air, not a pit.",
+   "applies_to": {
+    "box": [
+     606,
+     1100,
+     700,
+     1195
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "36b049ec152965bf9e4b1bb1f45adc9b2c25bbba",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "1279dd1c0041b2809a56a36983b3fb9d5153cb82",
+    "trim.json": "e801bbaf5fb3772773ccbdce214c9202efa1a701",
+    "walkable.geojson": "f0f99b73e7c3573302cecb6d8b657ea1578b369c"
+   },
+   "outputs": {
+    "drawing.svg": "cdba1e7812c198d8e25ea49749353b35f0fc4c14"
+   }
+  }
+ ]
+}

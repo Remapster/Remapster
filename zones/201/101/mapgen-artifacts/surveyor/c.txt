@@ -1,0 +1,23 @@
+trim: out/trim.json
+Floor no picture shows: 146 places of 20 m.u.² or more, 250059 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+146 that nobody reaches, 250059 m.u.², which no share counts. Most are roofs, hilltops and ledges, but a cave, a terrace or a room is still part of the map. Look at each beside the game map; what it draws needs a trim that shows it:
+  at 1224,661 px (box [1090, 517, 1346, 798]): 3425.9 m.u.², height -0 to 2.6, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1182,1531 px (box [1070, 1387, 1298, 1656]): 2677.1 m.u.², height -0 to 0.8, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 130,1176 px (box [40, 1083, 222, 1278]): 1819.5 m.u.², height -0 to 0.7, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1701,1333 px (box [1611, 1246, 1794, 1416]): 1478.4 m.u.², height -0 to 0.3, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 424,59 px (box [344, 21, 507, 110]): 787.2 m.u.², height -0 to 2.4, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 974,1893 px (box [917, 1829, 1038, 1954]): 732.8 m.u.², height -0, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 1186,1179 px (box [1131, 1125, 1240, 1234]): 549.1 m.u.², height -0 to 0.4, under it nothing; something is drawn over it (a cave, a room, or trees)
+  at 779,1746 px (box [699, 1691, 898, 1806]): 423.7 m.u.², height 49.9 to 55.3, under it other floor at -0; open to the sky untrimmed
+  at 107,443 px (box [72, 331, 130, 523]): 315.5 m.u.², height 48.6 to 53.2, under it other floor at -0; open to the sky untrimmed
+  at 786,597 px (box [763, 523, 814, 699]): 270.7 m.u.², height 45.7 to 50, under it other floor at -0; open to the sky untrimmed
+  smaller, place in px and m.u.²: 603,1768 256; 1477,1829 227.2; 1598,1189 213.1; 1762,987 212.5; 1691,971 192; 46,578 191.4; 802,789 166.4; 1394,466 161.9; 840,475 161.3; 1397,437 160.6; 1400,53 160; 843,741 154.2; 699,1714 153; 1768,1768 153; 1435,488 149.1; 1339,434 147.2; 613,622 141.4; 251,350 129.9; 1906,1310 128; 1515,1106 126.1; 2008,424 120.3; 1797,936 118.4; 306,347 117.8; 46,485 115.8; 379,1822 115.2; 1890,1541 107.5; 325,1822 101.8; 1048,1333 97.9; 1816,1038 95.4; 2005,478 91.5; 1931,1512 87; 1438,434 84.5; 824,837 83.2; 1342,453 82.6; 1470,498 82.6; 910,34 81.9; 1291,466 80.6; 747,814 80; 1461,443 80; 1582,1134 80
+  and 96 more, which are smaller still, marked as not floor or not drawn at all
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+arena | 21095.0 | 1.3 | 1.0000 | 0.0000 | 0.0000 | 0.0000 | 20780.2
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 21093.8 m.u.² (bare 1.3 left out), visible in a layer 1.0000, in no trim's target 0.0000; by bake {'main': 1.0}; unreached floor visible in a trim 0.0722
+passed (each layer and all floor at least 0.98): True
+cover run 3 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 3` brings it back); this text is in scratch/cover-history/003/cover.txt: read or grep it there rather than run cover again
