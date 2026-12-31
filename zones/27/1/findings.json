@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "27/1",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -41,6 +41,48 @@
     "J-11": "way to Tavnazian Safehold is open and fades out, the arrow starts at its end and the name stands clear below it"
    },
    "summary": "The map is clean and easy to follow: every way is open, the shapes match the data and the game map, and the added tunnels to 27/2 are right. Only two blemishes are left, at the rope-ladder doorway and at the ends of four short walls."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T18:52Z",
+   "reviewed": {
+    "decor.svg": "74e7429961e1ff83fad62c4f6ee33f81b1589e35",
+    "drawing.svg": "14b655eec25e82c4d388138c759fe34b45606f69",
+    "labels.json": "1d62ed46aba1db56b93b0e754c1dc582b506ce76",
+    "map.svg": "437349f8d511ba21b51a1c6e964d323e9f397203"
+   },
+   "coverage": {
+    "B-4": "passage to 27/2 at (320, 512) is open, its sides go on and fade out",
+    "C-4": "tunnel sides straight and joined, the way from the passage turns south without a break",
+    "D-4": "gutter is a pond right up to its line, no brown and no floor inside, as hollows-with-water asks; the way round it by the north and west is open",
+    "C-5": "junction open to the east, straight sides joined",
+    "D-5": "bend up to the small hall is open and joined",
+    "E-4": "junction south is open, the way east runs on to the passage to 27/2",
+    "F-4": "passage to 27/2 is open past (704, 512), its sides go on and fade out",
+    "E-5": "bend is open, walls straight and joined",
+    "F-5": "bend towards the round hall is open, walls joined",
+    "C-6": "dead end closed by a wall at y 720, as the data ends there with no exit",
+    "F-6": "rope-ladder doorway now has one ledge between the jambs and no floor behind them, F001 fixed; hall walls joined",
+    "G-6": "round hall's wall is closed and joined, plain floor",
+    "F-7": "round hall's wall is closed and joined, plain floor",
+    "G-7": "doorway to the channel is open: steps, a light shore line and the pond behind; wall-1 and wall-2 are real piers, their square ends are F002",
+    "H-7": "dead end closed by a wall, the water reaches it",
+    "G-8": "channel is one even pond with a walkway and a thin edge on each side, bend joined",
+    "H-8": "junction of the channel is open water, walkways and edges follow the tunnel walls",
+    "G-9": "channel junction to the south is open water, walkways and edges join",
+    "H-9": "channel junction to the north is open water, walkways and edges join",
+    "F-9": "dead end closed by a wall as on the game map, the water reaches it",
+    "G-10": "dead end closed by a wall as on the game map, the water reaches it",
+    "I-9": "channel bends south, walkways and edges join",
+    "I-10": "channel ends at a light shore line with steps, the way on to the entrance hall is open",
+    "J-10": "entrance hall is open to the west and south, shut gate closed on the north; square ends of the two stone blocks are F002",
+    "J-11": "way to Tavnazian Safehold is open and fades out, the arrow starts at its end and the name stands clear below it"
+   },
+   "remarks": {
+    "cartographer:hollows-with-water": "followed"
+   },
+   "summary": "The map is clean and every way can be followed. The small hall's gutter and the southern channel are ponds now, and the ladder doorway has one clear ledge. Only blemishes are left: the ladder has no red arrow, and four short walls end square."
   }
  ],
  "findings": [
@@ -61,7 +103,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge and door jambs make a double line at the rope ladder",
@@ -91,6 +133,13 @@
       "floor-1",
       "floor-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "There is one ledge between the jambs, from (769, 777) to (777, 769), with the tunnel floor right up to it and no floor behind the jambs. It lies on the drop in the height map."
     }
    ]
   },
@@ -120,6 +169,43 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The free ends of ledge-t7ee48, ledge-ta9267, wall-1 and wall-2 are still square at full width. This is for compose and holds nothing up."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "F-6/c3",
+   "box": [
+    766,
+    766,
+    790,
+    790
+   ],
+   "ids": [
+    "rope-ladder"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "the climb at the rope ladder has a picture and no red arrow",
+   "text": "rope-ladder is a small picture of a ladder on the hall's side of ledge-1, a drop of 6 yalm between the tunnel and the round hall. E-09 gives a climb that players go up and down the red two-way arrow across its edge, with no picture of what they climb. The 3D view shows a rope ladder from the hall floor to the tunnel, but the data does not prove that people can climb it: stops.geojson has only a drop to the south-east with no way back, and it knows no ladders. Right is rm-two-way across ledge-1 in place of rope-ladder, made small for the doorway (L-06). If it turns out that people can only go down, it is rm-one-way, pointing south-east. If neither can be settled, say so in the handoff for the editor.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",
