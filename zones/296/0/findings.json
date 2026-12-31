@@ -26,6 +26,34 @@
     "whole": "Compared with the original and with this zone's floor and texture: isles, bridges, water and ledges are the same, and no other change was found. No exit has a name or arrow, though the brief lists one to Windurst Walls: see the finding. The new reach line at E-5 (5 px beside the manor) is the same drawing as the original's."
    },
    "summary": "The four gone exits are closed at the right places with nothing left behind them, and the seven names of shut buildings are gone while their gold shapes stay. All else matches the original. One thing is missing: the only way out of this zone, to Windurst Walls at the foot of the tower, has no name."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T21:09Z",
+   "reviewed": {
+    "decor.svg": "dad653d774fcafe5d1755b3a0ae2c0bc9e941555",
+    "drawing.svg": "fbf8b5dcd9985b30b248ce707caa45f376d957b1",
+    "labels.json": "4d2c4bc511cf43a2c182655aacd61bc8409af74c",
+    "map.svg": "d9fa64f68daeaa1f13b5709d358be83d024932f6"
+   },
+   "coverage": {
+    "G-6": "only the exit's name was added nearby; the drawing is as before",
+    "H-6": "only the exit's name was added nearby; the drawing is as before",
+    "I-6": "only the exit's name was added nearby; the drawing is as before",
+    "G-7": "only the exit's name was added nearby; the drawing is as before",
+    "I-7": "only the exit's name was added nearby; the drawing is as before",
+    "J-7": "only the exit's name was added nearby; the drawing is as before",
+    "K-7": "only the exit's name was added nearby; the drawing is as before",
+    "K-8": "only the exit's name was added nearby; the drawing is as before",
+    "I-9": "only the exit's name was added nearby; the drawing is as before",
+    "J-9": "only the exit's name was added nearby; the drawing is as before",
+    "K-9": "only the exit's name was added nearby; the drawing is as before",
+    "H-7": "the arrow points to the tower's archway and stops short of its line; its leader crosses only the ring's edge",
+    "I-8": "Windurst Walls stands on open water, clear of every wall and grid line, and reads well",
+    "J-8": "the end of the name keeps 6 px or more from the isles' walls; the bridge is free"
+   },
+   "summary": "The exit to Windurst Walls now has its name and an arrow that points into the tower's archway. The rest of the map is as it was in the last review, and nothing is left open."
   }
  ],
  "findings": [
@@ -41,7 +69,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The exit to Windurst Walls has no name",
@@ -63,6 +91,13 @@
      "changed": [
       "exit.windurst-walls"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The name stands on the water south-east of the archway, and its arrow ends at (1024, 868) on the floor in front of it, so it reads as the exit and not as the tower's name. The land there has no room, so the water and the 42 px size are fine."
     }
    ]
   }
