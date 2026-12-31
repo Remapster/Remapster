@@ -425,6 +425,93 @@
      }
     }
    }
+  },
+  {
+   "loop": 6,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1179",
+   "new_remarks": [
+    "decorator:jade-sepulcher"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "5e4a904adeae92efb62e3219594ea9bbbbc19689",
+      "drawing.svg": "7726271c1f23a70510be86346d0fd4373381886b",
+      "labels.json": "731aca75f6ac517283175fe7e608b8c2e331fe55",
+      "map.svg": "806bdaf1aec356e5d5d08e988694e87219434458"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F013",
+       "role": "compose",
+       "cell": "F-6/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The tunnel wall breaks where the way past the passage begins"
+      }
+     ],
+     "remarks": {
+      "cartographer:hut-fronts-once": "e41b1357c903",
+      "decorator:arrow-starts-above": "149e2d8d81e3",
+      "decorator:arrow-to-map-1": "2725fb378a9a",
+      "decorator:jade-sepulcher": "88d6d7cc419f"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:hut-fronts-once",
+     "decorator:arrow-starts-above",
+     "decorator:arrow-to-map-1",
+     "decorator:jade-sepulcher"
+    ],
+    "remarks": {
+     "cartographer:hut-fronts-once": "e41b1357c903",
+     "decorator:arrow-starts-above": "149e2d8d81e3",
+     "decorator:arrow-to-map-1": "2725fb378a9a",
+     "decorator:jade-sepulcher": "88d6d7cc419f"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+      "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+      "walkable.geojson": "07199edec019158008d6d2170e3766d9759e9c8e"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "e898ac11a266ced0184e9226362ed7c377abee26",
+      "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+      "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+      "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+      "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+      "walkable.geojson": "07199edec019158008d6d2170e3766d9759e9c8e"
+     },
+     "decorator": {
+      "decorator.feedback.json": "1a993c1317a467245996fb2a2b02a162fdf917d6",
+      "drawing.svg": "7726271c1f23a70510be86346d0fd4373381886b",
+      "edges.geojson": "cb99de90f052c402fd41bd352799a201f66d263d",
+      "features.geojson": "ec7500cda897960db151056f2a6f24d778148126",
+      "frame.json": "4be0875e772040e1187bfbc0160d0dcc49729c7f",
+      "trim.json": "34a10bef961167935d1251a40aa8914c5ac13f20",
+      "walkable.geojson": "07199edec019158008d6d2170e3766d9759e9c8e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -502,6 +589,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 5 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 6 started: regeneration ticket #1179; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 6 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 6 completed: r0: no open medium+"
   }
  ]
 }
