@@ -1,41 +1,34 @@
-# Report: 99/4 Castle Oztroja [S], round r1
+# Report: 99/4 Castle Oztroja [S], regeneration run, round r0
 
-There is no feedback. Two pieces of `drawing.svg` differ from the original's, both from findings of this round.
+## Remark
 
-## Findings
-
-| finding | what I did |
+| remark | what I did |
 |---|---|
-| F002 | `floor-17`, the passage to 99/3: `data-covered="no"`. Its sides are solid again and fade out. |
-| F004 | `floor-2`, the way past the north drop: now 32 px long, y 588 to 556, with solid sides that fade out. It ends where map 2's corridor turns east. |
+| north-way-fade (Bev) | Done as written. `floor-2` has the corners (986,544), (998,544), (998,576), (986,576), with `data-covered="no"`. In the preview both walls go on past the drop and fade out. `wall-9`, `wall-10`, `floor-1` and the line at y 588 are unchanged. This is also what F004 asks for. |
 
-F001, the arena missing from the cut, is for the data. The drawing keeps the arena until that is decided.
+## The arena on the new data (#1012)
 
-## Differences in the brief
+I compared the arena, its corridors and the way under the trap room with both trims, the floor data and 3D views. Most of the drawing fits. Two things changed:
 
-| # | what I did |
-|---|---|
-| 1, H-6 | Kept the arena and its corridors. The new objects (lamp, banners, fire stands) change no floor or wall. |
-| 2 to 5, side rooms | Nothing. They are lamps hanging from the ceilings. |
+| place | what I did | why |
+|---|---|---|
+| H-5, north end of the terrace | New line `wall-12`, and bare paper behind it | Rock blocks stand 5 yalm straight up from the terrace floor. Nobody gets onto them (F-05). |
+| H-6, the two channels | `wall-t15382` and `wall-2` are closed outlines now, and the floor is cut out inside. `wall-1` and `wall-3` went into them. | The brief lists both as hollows with water (W-12). The decorator has to fill them. |
 
-## To decide: the arena at H-6
+compose now shades the drops in the arena from the new heights. I added no shading and left the three heights of `mg tone` alone.
 
-The brief calls this ground gone. It is missing from this map's data, but it stands in the zone:
+## Left as it was
 
-- The view of the whole zone shows the arena where the drawing has it, with its bridges and both corridors.
-- The views of maps 1, 2, 3, 5 and 6 do not show it.
-- Its north corridor meets the end of a corridor of map 2 at about (992, 577).
+- **Side houses:** they widen upwards. The drawn line is their foot, where people on the ground are stopped. The upper rim stands up to 7 px further in, so `measure.py drops` lists tall drops beside the line.
+- **Drop to 99/2:** measured now, 6 yalm (61.8 to 55.8). The line stays.
+- **Halls, side rooms, trap room, entrance corridor:** not changed.
 
-So I think the cut left it out by mistake. I kept it, because taking out approved work on wrong data is the worse error. If the cut is put right, the brief should also list a passage to 99/2, and the surveyor needs the second trim again. If the arena is to go, `arena-kept` in the handoff names the groups to remove.
+## Checks
 
-## Checked
-
-- Halls, side rooms, trap room and entrance corridor fit the walkable floor. The passage to 99/3 is open.
-- The line across the north corridor at y 588 stands on a real drop, seen in the zone view.
-- `svgq finish` found no missing drops. Its loose ends and islands are all in the arena's part, in lines and floor taken over from the original. It finds no wall line at the doors _kr2 to _kr5: they are small objects in the middle of the side rooms.
+`svgq.py finish` says OK for lint, reach and doors. For drops it says NOT OK: two small ones have no line, 1.2 and 1.3 yalm, at (950, 686) and (1035, 686). They lie at the heads of the rock spurs beside the ramps, where a line would only clutter. The other listed drops have a drawn line close by.
 
 ## Unsure of
 
-- Whether the arena belongs on this map: that depends on the cut.
-- Whether players can get into the arena in this zone. I saw its geometry, not how the trap door works.
-- The arena was compared with the zone by eye. This map's data has no floor or traced lines there to measure against.
+- **Water in the channels:** the pictures show dark, dry ground about 0.7 yalm deep. I followed the brief and W-12.
+- **The blocks against the original:** I could not see the original's data. The brief lists changed objects at that place, but I cannot say that the blocks are new in this zone.
+- **The way into the arena:** by the data people fall through the trap door. Nobody has tried it in the game as far as I know.
