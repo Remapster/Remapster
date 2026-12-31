@@ -1,11 +1,16 @@
-# Qu'Bia Arena, map 206/0, round r0
+# Qu'Bia Arena, map 206/0, round r1
 
-There were no remarks and no findings.
+## Findings
 
-- **Exit to Fei'Yin**: the arrow points east, out through the gate, and the label stands beyond the end of the way. The cartographer asked for this (`feiyin-arrow`). The generated arrow pointed west, into the hall.
-- **Step before the gate**: its curved front edge is one faint stair line, taken from the height map.
-- **Nothing else drawn**: the hall is bare rock. The data shows no water, no free-standing rock and no drops, and there is no game map to follow. The gate is drawn open and has no name in the files, so it has none here.
+- **F002, fixed**: the arrow to Fei'Yin points west again, from the end of the short way past the exit, with the name left of its tip. In r0 I turned it east because a handoff said so, and did not check that against the place where people arrive. `gate-step` is gone with the hall.
+
+## New, for the new floorplan
+
+- **Platform in the chamber**: its edge and its two steps are faint stair lines, from the height map.
+- **Pattern on the platform**: a ring and four groups of three hexagons, from the texture map. It is the chamber's one feature.
+- No water and no other names: the data has none, and there is no game map.
 
 ## Unsure
 
-- The step is only about 0.3 yalm high. F-08 leaves out door steps; this one is a wide platform and the only feature on the hall's floor, so I drew it. If it is unwanted, take out `gate-step`.
+- No finding asked for the pattern. If it is too much for a floor people walk on, take out `platform-hexagons` first, then `platform-ring`.
+- The platform's edge runs about 3 px from the two western pillars and 4 px from the eastern one. That is its true place.
