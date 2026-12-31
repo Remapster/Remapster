@@ -1,28 +1,23 @@
 # Decorator, map 85/1 (La Vaule [S])
 
-## Round r1
-The floorplan changed in five lines: three bank lines end a little earlier (F008), and two ledges are new east of the abbey (F007). The water still ends at the three banks, and no landmark, leader or label is near the new ledges. The decor, the labels and the handoff stay as they were in r0. No findings or feedback were open.
-
-## Round r0, for the ticket "bring it to the style guide of today"
+## Round r0, for the ticket "the west cave now belongs to this map" (#950)
 No findings or feedback were open for this role.
 
-- Pits: the gold fills and outlines at the three dead ends, and the outline of the fourth pit in the north, are gone. compose fills the pits now (W-11, W-12).
-- Devil's Finger: the pillar has the paper colour inside, not rock grey (L-01), and stands just clear of the pond's shore. Its label is one type smaller (region), as it is wrapped, and is clear of the wall again.
-- Stairs: the flight on the bent bridge to the abbey is drawn (F-08), three lines.
-- River: the water ends at the bank wall-57, as the new floor there asks (F006).
-- Abbey: two sides moved in by 1 px, to stand freer of the pits round the mound. Its east side still just touches the line of wall-71 near (1065, 1061): the gap there is that narrow in the data.
-- The classes inside decor.svg are those of today's tokens.css.
+- Maison de Beaulaurand has its label, where the game map prints it and in two lines as there. Its leader ends in the house in the west yard.
+- The four hollows with water, at E-8, I-6, H-10 and L-9, are filled as ponds, inside the cartographer's lines (hollows-with-water).
+- The west cave has nothing else from this role. The river already met its bank at the north way.
+- Handoff: the entries that left the Maison to 85/0 and called the hollows pits are taken back.
 
-Kept: the river, the pond, the abbey's gold shape, and the places of the other four labels and of the exit's arrow.
+Kept: the river, the large pond, the abbey, Devil's Finger, the stairs, and the other five labels.
 
 ## Checks
-- `labels`: all 5 clear.
-- `leaders`: Bellenorgue Abbey is still reported (long-leader-abbey in the handoff).
-- `decor-check`: OK, nothing lies on a wall.
+- `labels`: all 6 clear. `decor-check`: OK.
+- `leaders`: two are reported. Maison de Beaulaurand crosses its own house and the yard's wall, which N-11 allows (maison-label). Bellenorgue Abbey is as before (long-leader-abbey).
 
 ## Unsure
-- Whether the pillar is Devil's Finger, or the tongue of land of the game map should be drawn (finger-by-position, F002).
+- Whether the house in the west yard is the Maison: the game map's leader ends beside it, but no data names it (maison-label).
+- Whether the well at the south dead end, (606, 1302), should be drawn. The game map leaves it out, and so do I (west-cave-plain).
+- Whether the pillar is Devil's Finger (finger-by-position, F002).
 - The spelling of The Peehune (peehune-spelling).
 - The long leader of Bellenorgue Abbey (long-leader-abbey).
-- Whether players can drop from the ledges round the abbey's grounds. Nothing here says so, so there are no red arrows (E-09).
-- Maison de Beaulaurand is left to map 85/0 (maison-left-out).
+- Whether players can drop from the ledges round the abbey's grounds. `stops.geojson` lists drops there, all with a way back up; I did not look at each one, and there are no red arrows (E-09).

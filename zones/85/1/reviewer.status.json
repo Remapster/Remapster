@@ -277,6 +277,95 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1164",
+   "new_remarks": [
+    "cartographer:hollows-with-water"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d226ab04dc2b3c1145f0477d5f27b2105cf2a61d",
+      "drawing.svg": "9d382570cbd71177fa40e44d5cba29025c1bb824",
+      "labels.json": "18eaadcb34a4e291cacf623ee9bcacf777a3717f",
+      "map.svg": "fa9fe003630426cce954022e6107ac8594ba7aa9"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "J-8/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the game map draws Devil's Finger as a tongue of land, this one as a pillar"
+      },
+      {
+       "id": "F009",
+       "role": "compose",
+       "cell": "D-7/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "the river is cut off straight in the west and north, but fades in the south"
+      }
+     ],
+     "remarks": {
+      "cartographer:hollows-with-water": "1ee4fbe01411"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:hollows-with-water"
+    ],
+    "remarks": {
+     "cartographer:hollows-with-water": "1ee4fbe01411"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+      "frame.json": "ca2fe454b95f3fad003376e55fd507f460b2d254",
+      "walkable.geojson": "7a9161671c3934db5d8a8a71a00777f38ad380d0"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "ad0a2625e5dc660c6e20b5d618d19b37d0a1165b",
+      "edges.geojson": "1e3f2bdeac07b889b9dded710074a7dcae46567c",
+      "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+      "frame.json": "ca2fe454b95f3fad003376e55fd507f460b2d254",
+      "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+      "walkable.geojson": "7a9161671c3934db5d8a8a71a00777f38ad380d0"
+     },
+     "decorator": {
+      "drawing.svg": "9d382570cbd71177fa40e44d5cba29025c1bb824",
+      "edges.geojson": "1e3f2bdeac07b889b9dded710074a7dcae46567c",
+      "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+      "frame.json": "ca2fe454b95f3fad003376e55fd507f460b2d254",
+      "trim.json": "c37fd6379522c994e94c0a8b4d9a5d41ce6db08b",
+      "walkable.geojson": "7a9161671c3934db5d8a8a71a00777f38ad380d0"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -319,6 +408,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1164; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

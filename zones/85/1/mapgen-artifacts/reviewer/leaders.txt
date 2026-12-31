@@ -1,0 +1,27 @@
+leaders: NOT OK, 2 of 3: building.abbey crosses 3 lines: wall-72, wall-tf2901, wall-tff94f.1 (one line may be crossed: its own room's outline, or the street edge), runs along wall-72 (walls) for 16.3 px; building.maison ends on no drawn floor, crosses 2 lines: wall-t3b4d9, wall-tcbc32 (one line may be crossed: its own room's outline, or the street edge)
+place.devils_finger  "Devil's / Finger"  straight, 131.8 px, 0 bends, from 1254,1047
+    end: floor floor-1; door door._2d0 191.1 px away
+    crosses 1 line: wall-t3c099
+    also crosses its own building's lines, which is fine: devils-finger
+    crossing walls wall-t3c099 at 1376.4,1024.1
+    crossing landmarks devils-finger at 1259.8,1045.9
+building.abbey  "Bellenorgue Abbey"  straight, 480 px, 0 bends, from 1048,1070
+    end: floor floor-2; door door._2d1 274.7 px away
+    crosses 3 lines: wall-72, wall-tf2901, wall-tff94f.1 (one line may be crossed: its own room's outline, or the street edge)
+    also crosses its own building's lines, which is fine: abbey.building
+    also crosses the water's edge, which is fine: wall-62, wall-td8c1e, wall-tde7d6
+    runs along wall-72 (walls) for 16.3 px
+    crossing landmarks abbey.building at 1050.9,1078.6
+    crossing walls wall-tff94f.1 at 1115.7,1267.1
+    crossing walls wall-tde7d6 at 1063.5,1115
+    crossing walls wall-72 at 1060.6,1106.6 1058,1099
+    crossing walls wall-62 at 1067,1125.3
+    crossing walls wall-td8c1e at 1068.6,1130
+    crossing walls wall-tf2901 at 1110.4,1251.4
+building.maison  "Maison de / Beaulaurand"  straight, 274 px, 0 bends, from 510,1148
+    end: no drawn floor; door door._2d2 66.6 px away
+    ends on no drawn floor
+    crosses 2 lines: wall-t3b4d9, wall-tcbc32 (one line may be crossed: its own room's outline, or the street edge)
+    crossing walls wall-t3b4d9 at 502.6,1161
+    crossing walls wall-tcbc32 at 493.5,1176.9
+3 leaders. Rules: ends on its room's data floor; crosses at most one line (its own outline, or the street edge); never along a line (<4 px for >16 px) nor beside another leader (<12 px)

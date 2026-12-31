@@ -27,6 +27,16 @@
     "frame.json": "c5f1b228bab08b9e8cb846cdcfa5981e0bc36af1",
     "walkable.geojson": "c90c772ff6bc76aec6c79319c5432c3950522e9b"
    }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (fort 0.998; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e9ff96f8a6b19bba7967d9642e0e363b5d849d80",
+    "frame.json": "ca2fe454b95f3fad003376e55fd507f460b2d254",
+    "walkable.geojson": "7a9161671c3934db5d8a8a71a00777f38ad380d0"
+   }
   }
  ],
  "handoff": [
@@ -89,32 +99,70 @@
   },
   {
    "id": "huts",
-   "text": "The huts in the yards have their roofs cut away; the wall lines are the outer walls of the houses. What looks like floor inside is the ground under the house: no floor in the data, nobody gets in. The open sheds beside them have their plank roofs cut too. Two such roofs, at (193.5, 224) and (335, 305), are named in the cover as floor no picture shows; they are roofs, not bridges. The game map draws neither huts nor sheds.",
+   "text": "The huts in the yards have their roofs cut away; the wall lines are the outer walls of the houses. What looks like floor inside is the ground under the house: no floor in the data, nobody gets in. The open sheds beside them have their plank roofs cut too. One such place, at (335, 305), is named in the cover as floor no picture shows; it is a roof, not a bridge. The game map draws neither huts nor sheds.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
+   "id": "west-cave",
    "applies_to": {
     "box": [
-     118,
-     268,
+     119,
+     262,
      197,
-     332
+     330
     ]
    },
-   "id": "west-part-other-map",
-   "text": "The game map draws a branch in the west (Maison de Beaulaurand, and the way from there to the gate at (194, 280)). This map's data has none of it: it belongs to map 85/0. Its floor stops at the passages near (136, 272) and (194, 280). The wall lines at the gate run together to a point at about (190, 280): that is no wall, the way goes on through the gate.",
+   "text": "The west cave with Maison de Beaulaurand is part of this map now and is to be drawn (#950); what older handoffs say of a branch that belongs to 85/0 no longer holds. The trim shows all of it and the wall lines go round it. All in map units. The yard: x 120 to 151, y 279 to 297, floor at -4. Way north: from (136, 280) up to 0 at a stone wall with the door _2d2 at (136, 272), then down to the river's bank at about (136, 266). The door is an opening; the wall has no wall line of its own, only the rock on both sides has. The way is open to the river at its north end, as on the game map. Way east: from (151, 280), rising from -4 to 0, through the gate _2d1 at (194, 280) to the yards. It is open from end to end: the short lines at the gate, y 276 to 279 and y 281 to 283, are its posts. Dead end south: from (152, 296) up to 1 near (154, 312), then down to -2.8, closed by rock at y 328.5. No exit or passage there.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-cave-house",
+   "applies_to": {
+    "box": [
+     125,
+     283,
+     132,
+     291
+    ]
+   },
+   "text": "The house in the west yard, a large one with two roof towers and steps on its east side. The leader of the label Maison de Beaulaurand ends beside it on the game map, so it is probably that house (my reading, no data names it). Its roof is cut; the rectangle x 125.3 to 129.6, y 283.8 to 290.3 is its outer wall. Nobody gets in, as with the other huts. The short line at (129.6 to 130.7, 288.7) is the side of its porch and no wall across the yard. The game map draws no building there.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-cave-well",
+   "applies_to": {
+    "box": [
+     150,
+     324,
+     153,
+     327
+    ]
+   },
+   "text": "The square thing at the end of the dead end is a well with a wooden roof on four posts; the roof is cut. The floor goes on round it. It has no wall line, and the game map does not draw it.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
   },
   {
    "id": "river-bed",
@@ -147,14 +195,14 @@
   },
   {
    "id": "dark-hollows",
-   "text": "Four real pits, one at the end of each of four dead ends, with a black bottom about 12 yalms down. No floor in them. The data flags the bottom as water; what one sees is only black. The mouth of each, in map units: west x 148 to 155.8, y 248.1 to 252.5; south x 244.2 to 252, y 307.5 to 311.8; east x 392.2 to 396.5, y 276.2 to 284; north x 280.2 to 284.5, y 180.2 to 188. Each is a drop shape, wide at one end and narrow at the other, with the floor's edge on one side and the rock wall round the rest. The trim cuts that rock low, so a second black strip shows outside the thin rim of rock, on the side away from the floor (west pit: south of it; south pit: north of it; east and north pits: east of them). The strip is the pit's bottom under the rock and no part of the mouth: the wall goes round the mouth, not round the strip. The game map fills the west, south and east pits with gold; it does not draw the north one, nor the dead end it lies in.",
+   "text": "Four hollows with water, one at the end of each of four dead ends: ponds and no pits, by the editors' remark hollows-with-water. What this handoff said before, that they are dry pits, is taken back. The data has deep water at the bottom, about 12 yalms down; the pictures and the 3D view show only black there. No floor in them. The mouth of each, in map units: west x 148 to 155.8, y 248.1 to 252.5; south x 244.2 to 252, y 307.5 to 311.8; east x 392.2 to 396.5, y 276.2 to 284; north x 280.2 to 284.5, y 180.2 to 188. Each is a drop shape, wide at one end and narrow at the other, with the floor's edge on one side and the rock wall round the rest. The trim cuts that rock low, so a second black strip shows outside the thin rim of rock, on the side away from the floor (west one: south of it; south one: north of it; east and north ones: east of them). The strip is the hollow's bottom under the rock and no part of the mouth: the wall goes round the mouth, not round the strip. The game map fills the west, south and east hollows with gold; it does not draw the north one, nor the dead end it lies in.",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "removed-by-trim",
