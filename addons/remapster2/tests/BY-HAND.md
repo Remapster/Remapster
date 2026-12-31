@@ -73,7 +73,7 @@ It was only tested on a private test server, which has its own rules. The button
 |---|---|
 | Scan in a field, with the game's own Wide Scan window closed. | Hollow dots and a circle around you within two seconds. The game itself shows nothing. The button counts down from 10. |
 | Compare with the game's own Wide Scan a moment later. | The same creatures, at the same places. The map shows this scan too, and the button rests again. |
-| Look at the farthest dots. Do so with a job of level 1 to 19, one above, a Ranger or Beastmaster, and one of these two as sub job, in a town, a field and a dungeon. | They reach about to the circle and not beyond. Note the job, both levels, the zone and by how much it is wrong. Below level 20 in a field 65 yalms is a guess. |
+| Look at the farthest dots. Do so with a job of level 1 to 19, one above, a Ranger or Beastmaster, and one of these two as sub job, in a town, a field and a dungeon. | They reach about to the circle and not beyond. It grows to whoever is farther away, so note when one lies right on its line, with the job, both levels and the zone. |
 | The same with level sync. | The circle goes by the level that you are held to. |
 | Click on a hollow dot, walk around, then click it again. | A crosshair, which moves with the creature. It is gone after the second click. |
 | Scan, then click on the full dot of a creature near you, and click again. Do so once more with "Stop tracking when in sight" on. | A crosshair, gone after the second click. With the setting a ring instead, and the game tracks nobody. |

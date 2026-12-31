@@ -206,9 +206,8 @@ impl Core {
 
     /// A packet about a widescan or tracking.
     pub fn hear(&mut self, heard: &Heard) {
-        let in_town = self.index.zones.get(&heard.zone).is_some_and(|zone| zone.kind == "city");
         // Also in a zone without a map here: the compass shows who is tracked.
-        self.scan.hear(self.clock, heard, self.floor.id(), in_town);
+        self.scan.hear(self.clock, heard, self.floor.id());
     }
 
     /// Somebody scanned this many seconds ago, before this core was there.
