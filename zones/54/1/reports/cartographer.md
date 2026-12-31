@@ -1,27 +1,26 @@
-# Report, cartographer, 54/1, round r2
+# Report, cartographer, 54/1, round r0 (regeneration)
 
-**Round r2.** F009 and F010, both fixed: the south-west shore has pale lines, and the raised decks of the wrecks have ledges along their long sides. The south wreck's north-west side moved out by about 3 px to fit the data.
+**The ticket (E-02).** The sides of the ways past both exits to Caedarva Mire are solid in the preview now. compose does it; the drawing needed no change for it. The four short ways past the iron gates, which were marked as covered, are gone: the neighbour's caves stand in their place.
 
-**Round r1.** Seven findings (F001, F003 to F008), all fixed. There are no remarks.
+**The six remarks, all done**
+- north-neck-step: a ledge across the neck, from wall to wall (ledge-117).
+- northern-island-unreached: the island's outline, its two rocks and the neck's side walls down to the new ledge are pale.
+- east-ledge-end: ledge-48 runs on to the rock wall and ends on it at (1079, 742).
+- north-shore-step: a natural ledge from the rock wall to (1063, 702), open at its south end (ledge-119).
+- tunnel-shut-at-rock: two rounded ends, bare paper between them. The doorway at (1226, 672) is open.
+- neighbour-caves-east: the caves of map 54/4 and the land of map 54/10 in F-10, floor and pale lines, by the points given. One point differs by 1 px: line 6 starts at (814, 1329), the end of this map's wall.
 
-**How it was drawn.** The floor comes from the walkable floor of the data, simplified; its edge is the wall line. Walls that run along a traced line carry that line's id. Drops inside the floor were read off the height map and drawn by hand.
-
-**Changed or left out on purpose**
-- Driftwood, crates and broken hull pieces in the water are left out, also where the data has floor on them.
-- The feet of the arches and the pillars on the shore are closed rock outlines without floor.
-- The three wrecks are plain straight shapes with floor, and ledges along the raised decks. The steps between the decks are stairs, for the decorator. The hold of the middle wreck lies under its deck, with one hidden line at its end.
-- Room 576 is only a doorway on a way people walk through: it is drawn as street, narrowed to the door.
-- The ways to 54/4 are as wide as their doors.
-- Past the two exits the tunnel goes on for a short piece, in `context`.
-- Added to the game map: the north-east strip, the cave with trees, the tunnel system round it and the shore from (960, 600) to (1048, 760).
+All else is as it was.
 
 **What the checks still list**
-- Ways "with no drawn floor" at F-8, F-11 and G-10 are water or the foot of the shore. At the four doors to 54/4 they are the ledges over the door frames.
-- Loose ends (18): ledges that run out where the ground becomes a slope or where stairs begin, and the open end of the north-east strip.
-- Drops with no line: mostly driftwood, rock tops and steep but walkable slopes. The list was looked at from the top, not to its end.
+- The northern island counts as cut off. That is meant, and so are the north-east strip and the islets.
+- Ways "with no drawn floor" at F-8, F-11 and G-10 are water or the foot of the shore. At the gates to 54/4 they are the ledges over the door frames.
+- 18 loose ends: ledges that run out on a slope or at stairs, and the open end of the north-east strip.
+- Drops with no line: not gone through again in this round.
+- The lines of stops.geojson were compared with the drawing by script. Those left over are mostly shore lines a few px off, or stand round the trees in the cave. Only the shores round the north wreck and at the west wreck were looked at closely. The line across the shore at (945, 650) lies under the ground; the heights are a smooth slope there, so the way stays open.
 
 **Unsure**
-- Whether players reach the north-east strip. On the heights sheer rock at (915, 610) cuts it off, so its lines are pale.
-- Whether the three islets (990, 740), (1124, 865) and (864, 1121) can be reached. Drawn as not reached.
-- How people get into the hold of the middle wreck: no floor leads to its broken end.
-- The shapes of the ways on to 54/10 were read from 3D views by eye, to a few px.
+- The low shore at about (928, 648) has a steep bank of about 2.5 yalms, some 8 px long, with no line. People walk round it a few px further south.
+- The shore line at about (960, 660) stands up to 8 px outside the edge of the dry ground. Left as approved.
+- Whether players reach the north-east strip: nobody tested it. Its lines are pale.
+- How people get into the hold of the middle wreck.
