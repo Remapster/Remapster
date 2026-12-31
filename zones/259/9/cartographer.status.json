@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "aa0d08cbc379a55c28df927ca1f912c4596c9a31",
+    "edges.geojson": "5cc79f24013a4c46530dd267f87054601cb29992",
+    "features.geojson": "727cb6e4a2182589e53dabf5a96e367a7fe2fa80",
+    "frame.json": "f1e4308d2c2ce6cda9eb7c21802ae5c761c3a005",
+    "trim.json": "283f9a54aff037b32210a5126824f92d57273884",
+    "walkable.geojson": "bc4f7ace610c66afd1ad6f6bb21f1a4d79b2e86a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "waterway-ground",
-   "text": "The space between the ways and the outer walls, and the eight L-shaped openings in the floor of the halls in I-6 and F-8, is the bottom of the waterway at -5 yalms. Nobody walks there, so it has no floor in the drawing. The game map fills all of it green. The openings carry no hole or pit mark on purpose, because they show the same waterway. The outer walls meet the side walls of the ways, so each area between them is closed and can be filled up to its lines.",
    "applies_to": {
     "box": [
      640,
@@ -33,17 +49,17 @@
      1416
     ]
    },
+   "id": "waterway-ground",
+   "text": "The space between the ways and the outer walls, and the eight L-shaped openings in the floor of the halls in I-6 and F-8, is the bottom of the waterway at -5 yalms. Nobody walks there, so it has no floor in the drawing. The game map fills all of it green. The openings carry no hole or pit mark on purpose, because they show the same waterway. The outer walls no longer meet the side walls of the ways between two basins: the waterway runs on from basin to basin there (see channel-strips). It is still closed all round by the outer walls and the ways, and can be filled up to those lines.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "pillars-left-out",
-   "text": "Sixteen stone pillars, 16 px square, stand in the waterway round the four halls. They are traced but left out on purpose: the game map draws none. The pockets at the hall corners, where the way bends round a pillar, are true to the data. They stay open to the waterway at one corner, where the game map closes them to a square.",
    "applies_to": {
     "box": [
      688,
@@ -52,6 +68,8 @@
      1168
     ]
    },
+   "id": "pillars-left-out",
+   "text": "Sixteen stone pillars, 16 px square, stand in the waterway round the four halls. They are traced but left out on purpose: the game map draws none. The pockets at the hall corners, where the way bends round a pillar, are true to the data. They stay open to the waterway at one corner, where the game map closes them to a square.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "low-platforms-hall",
-   "text": "The wooden storage platforms along the north, east and south walls of this hall are about 1.2 yalms high and have no ledge line on purpose. They are pallets for crates along the wall, and the game map does not draw them. measure.py drops lists them.",
    "applies_to": {
     "box": [
      988,
@@ -71,6 +87,8 @@
      1154
     ]
    },
+   "id": "low-platforms-hall",
+   "text": "The wooden storage platforms along the north, east and south walls of this hall are about 1.2 yalms high and have no ledge line on purpose. They are pallets for crates along the wall, and the game map does not draw them. measure.py drops lists them.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +98,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "low-platforms-room",
-   "text": "As in the hall in H-8: storage platforms about 1.1 yalms high along the west and south walls, left without a line on purpose.",
    "applies_to": {
     "box": [
      1183,
@@ -90,6 +106,8 @@
      1313
     ]
    },
+   "id": "low-platforms-room",
+   "text": "As in the hall in H-8: storage platforms about 1.1 yalms high along the west and south walls, left without a line on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -99,8 +117,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ramps-not-stairs",
-   "text": "The bent ways at the corners of the four halls go down from about 5.8 to 1 yalm, and the ways to the two octagonal landings go up from 5.8 to 7.5. In the height map they are even slopes, and no steps were seen, so they are plain floor.",
    "applies_to": {
     "box": [
      640,
@@ -109,6 +125,8 @@
      1416
     ]
    },
+   "id": "ramps-not-stairs",
+   "text": "The bent ways at the corners of the four halls go down from about 5.8 to 1 yalm, and the ways to the two octagonal landings go up from 5.8 to 7.5. In the height map they are even slopes, and no steps were seen, so they are plain floor.",
    "for": [
     "decorator"
    ],
@@ -117,8 +135,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "great-gates",
-   "text": "A great gate stands across the way at each of the three passages: (1344,768), (1344,1280) and (960,1408). The way is drawn open and its short piece beyond is marked as covered at all three, so they look alike. The game map draws each gate as a bar that sticks out about 16 px past the outer walls; no bar is in this drawing.",
    "applies_to": {
     "box": [
      1288,
@@ -127,6 +143,8 @@
      1312
     ]
    },
+   "id": "great-gates",
+   "text": "A great gate stands across the way at each of the three passages: (1344,768), (1344,1280) and (960,1408). The way is drawn open and its short piece beyond is marked as covered at all three, so they look alike. The game map draws each gate as a bar that sticks out about 16 px past the outer walls; no bar is in this drawing.",
    "for": [
     "decorator",
     "reviewer"
@@ -136,8 +154,7 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gate-necks",
-   "text": "The narrow strips of waterway beside the way at each inner gate, about 7 px wide and 16 px long, are left out: the outer walls end on the side walls of the way. So are the small pipe mouths along the outer walls.",
+   "id": "channel-strips",
    "applies_to": {
     "box": [
      640,
@@ -146,12 +163,32 @@
      1416
     ]
    },
+   "text": "New, for the remark channels-run-on-beside-the-ways and F001: the water now goes on through the strips on both sides of the way at all 15 crossings between two basins. Each strip is channel, not floor: 7 px wide, from the edge of the way (9 px from its middle) to the outer wall (16 px from its middle), and 16 px long, 8 px to each side of the middle. Water that ended at the old walls has to reach through them, so that the basins join. Middles, way from north to south: (704,832), (832,960), (960,960), (1216,960), (1216,1088), (832,1216), (1088,1216), (1216,1216), (960,1344); way from west to east: (768,768), (1024,768), (1280,768), (896,1280), (1024,1280), (1280,1280). The notch in the middle of each strip, 4 px deep, and the small pipe mouths on the outer walls stay out on purpose (W-07).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "unseen-wall-at-crates",
+   "applies_to": {
+    "box": [
+     960,
+     1097,
+     980,
+     1105
+    ]
+   },
+   "text": "stops.geojson has one unseen wall, 12 px long at y 1101 in the hall in H-8. It lies on the north edge of the crates at the hall's west wall that the brief lists as not floor. It closes no way, so it has no line.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -168,6 +205,22 @@
    },
    "outputs": {
     "drawing.svg": "8316f4e4bd9d0b83b4267bfc531f80fa2b7882f6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "aa0d08cbc379a55c28df927ca1f912c4596c9a31",
+    "edges.geojson": "5cc79f24013a4c46530dd267f87054601cb29992",
+    "features.geojson": "727cb6e4a2182589e53dabf5a96e367a7fe2fa80",
+    "frame.json": "f1e4308d2c2ce6cda9eb7c21802ae5c761c3a005",
+    "trim.json": "283f9a54aff037b32210a5126824f92d57273884",
+    "walkable.geojson": "bc4f7ace610c66afd1ad6f6bb21f1a4d79b2e86a"
+   },
+   "outputs": {
+    "drawing.svg": "458ae73d2b829ecf199b89147879436b3b45900a"
    }
   }
  ]
