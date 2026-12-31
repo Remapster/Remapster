@@ -38,56 +38,75 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6f73aaca84d6eae0b0ec9d33f56eb1400b1b52c2",
+    "drawing.svg": "6ef8b620f5d140895b363be36a13087b330cd54f",
+    "edges.geojson": "ef3a437799035a6396dda1d04fb55fdd0253b58a",
+    "features.geojson": "87d5cd58e14a684cb334978f30309e055ac83db8",
+    "frame.json": "dbcf69c488f85db7fbbdc89d9103a190708acf2d",
+    "trim.json": "63d9e3b76e8909e978ba903a9f1cc9e846b28f03",
+    "walkable.geojson": "9918c75c7529814f102c05faefc7568e6bcf4a84"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-arrow-past-chamber",
-   "text": "The exit arrow starts west of the round chamber, not at the zone line at x 496, since the tunnel and chamber between are drawn as unreached floor. The name is wrapped to fit between the chamber and the frame. Both are on purpose.",
+   "id": "exit-arrow-at-way-end",
    "applies_to": {
     "box": [
-     64,
-     444,
+     210,
+     480,
      500,
      580
     ]
    },
+   "text": "By remark chamber-exit-arrow the exit arrow starts at the end of the short way, at px (464, 525), and the name stands beside its head. The way's faded mouth has its middle at about y 514, so the arrow starts in its lower half: that is the spot the remark gives, and the height of the zone line. The name is in two lines because on one it runs past the frame.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     210,
+     480,
+     1532,
+     1660
+    ]
+   },
    "id": "no-names-on-game-map",
    "text": "The game map prints no place names, landmarks, water or gold on this map, so the exit is the only label. The passages to other maps of the zone get none (E-04).",
-   "applies_to": {
-    "box": [
-     336,
-     444,
-     1532,
-     1660
-    ]
-   },
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     600,
+     600,
+     1532,
+     1660
+    ]
+   },
    "id": "stones-added",
    "text": "The small squares and circles in the halls are the stacked standing stones, at their true places and about their true size; the four small circles south of the gate are lantern posts, and the circle in the middle of the southeast chamber is the lantern tower. The game map shows none of them: they are added to help the player find the way.",
-   "applies_to": {
-    "box": [
-     600,
-     600,
-     1532,
-     1660
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -96,8 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-stairs",
-   "text": "The height changes in the tunnels to the gate hall and to 160/1 are smooth ramps: the texture has no lines across them, so no stairs are drawn (F-08).",
    "applies_to": {
     "box": [
      680,
@@ -106,26 +123,10 @@
      860
     ]
    },
+   "id": "no-stairs",
+   "text": "The height changes in the tunnels to the gate hall and to 160/1 are smooth ramps: the texture has no lines across them, so no stairs are drawn (F-08).",
    "for": [
     "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "north-cut",
-   "text": "The open end of the unreached floor at y 448 stops with a hard, straight edge in the preview, without the fade the other open ends have. Look whether a short piece of context floor is wanted there.",
-   "applies_to": {
-    "box": [
-     360,
-     440,
-     410,
-     466
-    ]
-   },
-   "for": [
-    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -165,6 +166,24 @@
    "outputs": {
     "decor.svg": "44d54739e79504d33996be88cd1d3205585c104c",
     "labels.json": "e1e9aa9f09ac3f445ecfd118bc32e3a1cf20100d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6f73aaca84d6eae0b0ec9d33f56eb1400b1b52c2",
+    "drawing.svg": "6ef8b620f5d140895b363be36a13087b330cd54f",
+    "edges.geojson": "ef3a437799035a6396dda1d04fb55fdd0253b58a",
+    "features.geojson": "87d5cd58e14a684cb334978f30309e055ac83db8",
+    "frame.json": "dbcf69c488f85db7fbbdc89d9103a190708acf2d",
+    "trim.json": "63d9e3b76e8909e978ba903a9f1cc9e846b28f03",
+    "walkable.geojson": "9918c75c7529814f102c05faefc7568e6bcf4a84"
+   },
+   "outputs": {
+    "decor.svg": "c2a1bfb17c9667e609b64101f7194dc6a321aad2",
+    "labels.json": "9309ebb85ee9d59315890a92e0b751a6b5661aeb"
    }
   }
  ]
