@@ -17,7 +17,7 @@ I compared the drawn floor with the reachable floor, the unseen walls and the ga
 
 **As before, on purpose**
 - The hills between the ways are paper, as on the game map.
-- The caves and the way to the east watchtower are covered ways.
+- The four caves are covered ways.
 - The two low shores in the north and west are drawn as unreached.
 - There is no room behind door _1g3: the floor listed there is a hilltop over the cave.
 - What `svgq.py finish` still lists I left. The loose ends are the open coast and the two rock steps. The drops were not checked one by one; the tallest are at the caves under the hills.
@@ -26,3 +26,7 @@ I compared the drawn floor with the reachable floor, the unseen walls and the ga
 - The thicket edges rest on a simulated walker and the game map. Nobody has tried them in the game.
 - In the data, walkers on the Al Zahbi road keep to about y 1273 to 1287, between low banks. The game map also draws the road narrower than the remark, and closes the corner at (1126-1153,1257-1267) that the remark keeps. I followed the remark.
 - Whether players can get down to the two shores.
+
+# Round r1
+
+- F004, fixed. The way to the east watchtower at (1167-1191,1035-1047) is an open cutting. It has natural floor and plain walls now, in place of paper and dashes. Its course is the same.

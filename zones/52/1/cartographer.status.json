@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "df79a56f023b34d9ee3bc5221bc03e94f1c97dfa",
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -105,14 +123,14 @@
     ]
    },
    "id": "hidden-way-east",
-   "text": "The way to the east watchtower leaves the field at (1167,1041) through a thicket. The game map lets it fade out near (1204,1050) and shows no join. It is drawn as a covered way of 24 px on purpose.",
+   "text": "The way to the east watchtower leaves the field at (1167,1041) through an open cutting between two rock banks. It is plain floor with plain walls (F004), no longer a covered way. The game map lets it fade out near (1204,1050) and shows no join, but people walk through. Bushes stand at its west mouth: keep trees and bushes off the way itself.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -326,6 +344,22 @@
    },
    "outputs": {
     "drawing.svg": "6d8882aa1fb83e49eb2872c7a8b3abdb3ad51f1a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "df79a56f023b34d9ee3bc5221bc03e94f1c97dfa",
+    "edges.geojson": "f7a7588e17e49bb2736a7bbea797be79e23de879",
+    "features.geojson": "8f332ab40341dcc7f0cedc026fa474be02734386",
+    "frame.json": "df4dbc9b42e2919c0d91e5803ca68ea8e6a9b03b",
+    "trim.json": "b9be5faffd6574da01cdffbd2345c218c472ed88",
+    "walkable.geojson": "493702506107a73ec57271bf7ed60f4be278a998"
+   },
+   "outputs": {
+    "drawing.svg": "d1032ca604836d2bd746eadbd007bb04eb36f04e"
    }
   }
  ]
