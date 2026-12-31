@@ -1,6 +1,6 @@
 # What people have to test
 
-The rest was tested under Wine. The first four need a real computer, the fifth and the sixth the retail server. Install the package by the text inside it, `remapster2-install.txt`; if that text is unclear anywhere, note that first. On Windower type `//rmap`, on Ashita `/rmap`.
+The rest was tested under Wine. The first four need a real computer, the fifth and the sixth the retail server. Install the package by the text inside it, `remapster-install.txt`; if that text is unclear anywhere, note that first. On Windower type `//rmap`, on Ashita `/rmap`.
 
 **Note for each test:** what `rmap version` says, the launcher, the version of Windows, the graphics card, the size of the game's picture and whether the game is in a window or fills the screen. After anything odd: a screenshot, and `error.log` if there is one.
 

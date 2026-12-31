@@ -78,7 +78,7 @@ pub fn log(what: String) {
         let Some(here) = HERE.get() else { return };
         let _ = write(&here.folder, &error_text::entry(&what, &about(here)));
     };
-    let _ = std::thread::Builder::new().name("remapster2 log".into()).spawn(writes);
+    let _ = std::thread::Builder::new().name("remapster log".into()).spawn(writes);
 }
 
 fn about(here: &Here) -> About {

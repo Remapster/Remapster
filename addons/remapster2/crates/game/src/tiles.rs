@@ -30,7 +30,7 @@ pub struct Ends {
 /// Starts the thread for one session. It ends by itself after the session; nobody waits for it.
 pub fn start(session: u32, folders: Folders, ends: Ends) -> Result<(), String> {
     std::thread::Builder::new()
-        .name("remapster2 tiles".into())
+        .name("remapster tiles".into())
         .stack_size(4 << 20) // SVG groups are drawn one inside the other
         .spawn(move || {
             #[cfg(feature = "standin")]

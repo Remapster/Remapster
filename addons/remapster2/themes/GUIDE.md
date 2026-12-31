@@ -15,7 +15,7 @@ You need a program that draws, or only a text editor. You do not have to program
 
 This one has two small text files and changes one colour.
 
-1. Open the folder `themes`. On Windower it is `Windower/addons/remapster2/themes`, on Ashita `Ashita/config/remapster2/themes`. The addon makes it when it runs for the first time.
+1. Open the folder `themes`. On Windower it is `Windower/addons/remapster/themes`, on Ashita `Ashita/config/remapster/themes`. The addon makes it when it runs for the first time.
 2. In it, make a folder `moss`, and in that the file `moss/package.toml` with these lines:
 
    ```toml
@@ -57,7 +57,7 @@ If you would rather draw first, make the folder and `package.toml` as in step 1 
 
 The look that the addon starts with is a theme like yours. It is called `paper`, and everything that a theme can change is written out in its files, each with a short comment. So whenever this guide does not say how something works, look there.
 
-You find it beside this guide, in the folder `paper`. On Windower that is `Windower/addons/remapster2/data/themes/paper`, on Ashita `Ashita/resources/remapster2/data/themes/paper`.
+You find it beside this guide, in the folder `paper`. On Windower that is `Windower/addons/remapster/data/themes/paper`, on Ashita `Ashita/resources/remapster/data/themes/paper`.
 
 | in `paper` | what it has |
 |---|---|
@@ -449,7 +449,7 @@ If your theme does not show in the settings, look at the chat: it says once what
 
 ## Other files of yours
 
-They are in the folder `settings` beside your `themes` on Windower, and in `config/remapster2` on Ashita. An update leaves them alone.
+They are in the folder `settings` beside your `themes` on Windower, and in `config/remapster` on Ashita. An update leaves them alone.
 
 - **Your choices**, one file for each character. `on = false` below `[minimap]` and `on = true` below `[compass]` are the switches of the two. "Use for all characters" in the settings makes them the start for every character that has none of its own. `hide-compass = true` below `[game]` hides the game's own compass, with its clock and position. The line `tracking_continuity = true` is "Stop tracking when in sight": tracking ends when the creature is near enough for its own dot, and that dot has a ring until it is gone.
 - **Your pins**, in `pins.toml`, the same ones for all characters. `//rmap reset` does not change that file either. To give pins to somebody else, copy their lines into the list in the other file; that also works while the game runs. `pins before.toml` is as your pins were before you first changed one since the map was loaded, in case you delete too much.

@@ -28,11 +28,11 @@ REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SOURCE = 'addons/remapster2'
 NUMBER = r'\d+\.\d+\.\d+(?:-beta\.\d+)?'   # of a version, which has the commit behind it
 # {what a package has: the kind of it}. FOLDER is where all but the DLL is.
-WINDOWER, ASHITA = 'addons/remapster2', 'resources/remapster2'
+WINDOWER, ASHITA = 'addons/remapster', 'resources/remapster'
 KINDS = [
-    (r'remapster2-install\.txt', 'text'),
-    (rf'{WINDOWER}/remapster2\.lua', 'text'),
-    (rf'({WINDOWER}|plugins)/remapster2\.dll', 'dll'),
+    (r'remapster-install\.txt', 'text'),
+    (rf'{WINDOWER}/remapster\.lua', 'text'),
+    (rf'({WINDOWER}|plugins)/remapster\.dll', 'dll'),
     (r'FOLDER/licences/LICENCES\.txt', 'text'),
     (r'FOLDER/licences/rust-standard-library\.html', 'text'),
     # Our own three, each of them: a package without one of them may not go out.
@@ -194,7 +194,7 @@ def check_dll(data, version):
             for entry in range(at + rva - start, at + rva - start + length, 28):
                 if struct.unpack_from('<I', data, entry + 12)[0] == 2:   # CodeView: the path of the PDB
                     raise Stop('names a file with debug information')
-    for name in (b'luaopen_remapster2\0', b'expCreatePlugin\0'):
+    for name in (b'luaopen_remapster\0', b'expCreatePlugin\0'):
         if name not in data:
             raise Stop(f'has no {name[:-1].decode()}')
     if b'standin_' in data:
@@ -298,7 +298,7 @@ def check(path, version, known, find, sheets):
 def main(paths):
     commit = None
     for path in paths:
-        found = re.fullmatch(rf'remapster2-({NUMBER})-([0-9a-f]{{9}})-(windower|ashita)\.zip', os.path.basename(path))
+        found = re.fullmatch(rf'remapster-({NUMBER})-([0-9a-f]{{9}})-(windower|ashita)\.zip', os.path.basename(path))
         if not found:
             raise Stop(f'{path}: not the name of a package')
         commit = found[2]

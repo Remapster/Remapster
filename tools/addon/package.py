@@ -29,7 +29,7 @@ def of_commit(commit, folder):
 def build_dll(version):
     env = {**os.environ, 'REMAPSTER_VERSION': version}
     subprocess.run(['tools/build.sh'], cwd=WORKSPACE, env=env, check=True)
-    with open(os.path.join(WORKSPACE, 'build/remapster2.dll'), 'rb') as fh:
+    with open(os.path.join(WORKSPACE, 'build/remapster.dll'), 'rb') as fh:
         return fh.read()
 
 
@@ -64,16 +64,16 @@ def contents(launcher, version, dll, maps, data, legal, install, lua):
     text = install[f'install/{launcher}.txt'].decode()
     if text.count('VERSION') != 1:
         raise Stop(f'install/{launcher}.txt has to say VERSION once')
-    files['remapster2-install.txt'] = lines_of_windows(text.replace('VERSION', version.replace('+', ', ')))
+    files['remapster-install.txt'] = lines_of_windows(text.replace('VERSION', version.replace('+', ', ')))
     if launcher == 'windower':
-        files[f'{folder}/remapster2.dll'] = dll
+        files[f'{folder}/remapster.dll'] = dll
         # Lua and the DLL have to be of the same package: after an update without a restart they are not, and then it says so.
         marked, n = re.subn(rf"(?m)^_addon\.version = '{leaks.NUMBER}'.*$", f"_addon.version = '{version}'", lua.decode())
         if n != 1:
-            raise Stop('remapster2.lua has no line with its version')
-        files[f'{folder}/remapster2.lua'] = marked.encode()
+            raise Stop('remapster.lua has no line with its version')
+        files[f'{folder}/remapster.lua'] = marked.encode()
     else:
-        files['plugins/remapster2.dll'] = dll
+        files['plugins/remapster.dll'] = dll
     return files
 
 
@@ -110,7 +110,7 @@ def main(argv=None):
     legal |= {'LICENCES.txt': lines_of_windows(licences.collect(WORKSPACE, fonts)), 'rust-standard-library.html': licences.of_rust(WORKSPACE)}
     dll = build_dll(version)
     maps, count = build_maps()
-    lua = of_commit(commit, 'windower')['windower/remapster2.lua']
+    lua = of_commit(commit, 'windower')['windower/remapster.lua']
 
     if clean_commit() != commit:
         raise Stop('the checkout changed while it was built')
@@ -124,7 +124,7 @@ def main(argv=None):
         said = []
         for launcher in ('windower', 'ashita'):
             files = contents(launcher, version, dll, maps, data, legal, of_commit(commit, 'install'), lua)
-            name = f'remapster2-{version.replace("+", "-")}-{launcher}.zip'
+            name = f'remapster-{version.replace("+", "-")}-{launcher}.zip'
             new = os.path.join(folder, name)
             write_zip(new, files, when)
             leaks.check(new, version, known, find, sheets)
