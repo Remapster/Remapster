@@ -1,0 +1,186 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "05d5d4ff439f5c1870027e3e91f6bbfe733e6afa",
+    "features.geojson": "4a76afd9ada781819709a54951884a4e46626afe",
+    "frame.json": "e3b7062d19a36a6735822334bd54fa8529f61d8f",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "53ae6cc096f9c67a7a53f0e6d781929ce277089f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-north",
+   "text": "The way north (Bastok Markets in the original) is gone. The floor goes on 9 px into the gate, as far as people can walk (unseen wall at y 579), and a wall closes it. The tunnel that the pictures show behind it is left out on purpose (E-11): no exit name, arrow or stairs here.",
+   "applies_to": {
+    "box": [
+     728,
+     570,
+     784,
+     596
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-west",
+   "text": "The way west (Zeruhn Mines in the original) is gone. An unseen wall stops people at the mouth, x 472, so the wall of the yard goes on across it. The tunnel behind is left out on purpose: no name or arrow.",
+   "applies_to": {
+    "box": [
+     430,
+     884,
+     484,
+     920
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-south",
+   "text": "The way south (South Gustaberg in the original) is gone. The floor goes on 11 px into the gate to the unseen wall at y 1259, and a wall closes it. The tunnel behind is left out on purpose: no name or arrow.",
+   "applies_to": {
+    "box": [
+     1016,
+     1240,
+     1057,
+     1268
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-mog",
+   "text": "The three doors to the Residential Area lead nowhere here and are shut in the 3D view. The wall runs through and the short floors behind the doors are gone: no name or arrow. The court itself is reached and stays.",
+   "applies_to": {
+    "box": [
+     1470,
+     1032,
+     1494,
+     1092
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rooms-gone",
+   "text": "Places 1 to 6 and 9 to 12 of the brief's table: only the shop and guild rooms behind the street fronts are gone, which the drawing does not show anyway. The new ground there is roof eaves and door canopies, marked as not floor by the surveyor. The street walls stay as in the original. Do not name a shop, inn or guild as a place people can enter; whether the names stay is a labels question.",
+   "applies_to": {
+    "box": [
+     976,
+     672,
+     1408,
+     968
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stables",
+   "text": "Places 7, 8 and 13 of the table: the rooms and a small inner fence of the Chocobo Stables are gone, the yard and its wall stand as before, open to the north. The new ground at place 7 (1292,1100 to 1324,1128) is at street height beside the drawn wall and changes no line.",
+   "applies_to": {
+    "box": [
+     1156,
+     1096,
+     1328,
+     1232
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "auction-stairs",
+   "text": "reachable.geojson calls the terrace of the South Auction House out of reach, from the foot of its three stairs. The height map climbs evenly from 0 to 3 yalm, the 3D view shows open stairs, and stops.geojson has no unseen wall there. The stairs therefore stay open as in the original. Not tried in the game: if something invisible shuts them, they need a line.",
+   "applies_to": {
+    "box": [
+     996,
+     986,
+     1180,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crates",
+   "text": "The drops that svgq finish still lists have no line on purpose. The tall ones looked at in 3D are stacks of crates and barrels (E-9, F-8, G-9); the others are small spots or lie beside a drawn line, at places the brief's table does not name, so they stay as in the original.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "05d5d4ff439f5c1870027e3e91f6bbfe733e6afa",
+    "features.geojson": "4a76afd9ada781819709a54951884a4e46626afe",
+    "frame.json": "e3b7062d19a36a6735822334bd54fa8529f61d8f",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "53ae6cc096f9c67a7a53f0e6d781929ce277089f"
+   },
+   "outputs": {
+    "drawing.svg": "9da3d2249b7bcf5150fb0c49c895dd46fb29d337"
+   }
+  }
+ ]
+}
