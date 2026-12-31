@@ -1,30 +1,21 @@
 # Decorator, map 121/0, round r0
 
-What I did with each remark and finding:
+New in this run:
 
-- giant-trees: all 20 conifers are tree-giant, about 100 to 107 px high. 15 feet have not moved; tree-11, tree-12, tree-15, tree-16 and tree-17 moved 5 to 20 px to hide less of the ways. The 40 bare trunks stay.
-- crystals-in-the-ways: 16 crystals, each within 10 px of its given place, clear of walls, pits, trees and trunks. 13 are 14 to 17 px high. crystal-1, crystal-11 and crystal-12 are about 7, 10 and 12 px, as their ways are narrow.
-- trunk-2-shorter, F013: the top of trunk-2 ends on the land side of the wall; its foot has not moved.
+- The four hollows at E-8, G-8, G-10 and I-10 are filled with the pond colour (pond-1 to pond-4), as the cartographer's handoff crystal-ponds asks. Each fill ends on its wall line, and the ways past them stay clear.
+
+The four remarks were carried out in the last run. I checked them again in the preview, and they needed no change:
+
+- giant-trees: all 20 conifers are tree-giant, about 100 to 109 px high. Six feet stand 5 to 20 px from their old places, to hide less of the ways (tree-2, tree-11, tree-12, tree-15, tree-16, tree-17). The 40 bare trunks stay.
+- crystals-in-the-ways: 16 crystals. crystal-1, crystal-11 and crystal-12 are about 7, 11 and 12 px high, below the 14 to 18 px asked for, as their ways are narrow.
+- trunk-2-shorter: the top of trunk-2 ends on the land side of the wall.
 - boyahda-north-arrow: the northern exit has its own arrow, from (1294, 1448) to (1294, 1392).
-- From the cartographer's crystal-pits: the lines pit-1 to pit-4 are out, as the floorplan now draws the pits.
-- The label Outpost moved 52 px west and 31 px down, clear of tree-10.
 
-Not changed: the other labels, one-way-1, and no water. The label and leader checks are clear. decor-check still lists trunks that stand on a wall line; they are the old ones, kept as asked.
+Trees, trunks, crystals, arrows and labels are unchanged, F004, F005 and F007 with them. The label and leader checks are clear. decor-check lists 19 trunks that stand on a wall line; they are the old ones, kept as giant-trees asks.
 
 Unsure:
 
-- The ticket wants crystals in place of the bare trunks; giant-trees keeps the trunks. I followed the feedback.
-- tree-15, tree-16 and tree-17 still cross the narrow way behind them. No place within 20 px avoids it. Floor shows between the boughs and beside each tree.
-- crystal-1 is so small that it hardly shows at normal size.
-- I looked at the crystals in 3D at one place only, (976, 1045); the other places come from the remark.
-- one-way-1 is 36 % of the stencil's own size, for lack of room, and I have not seen in the game that players drop down there.
-
-# Round r1
-
-- F014: tree-2 moved 12 px east. The way south from Ro'Maeve is open beside it. So six trees have moved in all, and 14 feet have not.
-- F015: the name Dragon's Aery has no brown arrow any more, as people only arrive there. The red arrow one-way-2 at the mouth points east, into the zone.
-- The changes to brief.md and tokens.css touch nothing of mine.
-
-Unsure:
-
-- one-way-2 is at the smallest size the style guide allows, so it is small at normal size.
+- The three small pools at (714, 975), (882, 1163) and (1007, 1355) do not show. The floor runs over them, and the cartographer asks the editors whether that is right.
+- tree-15, tree-16 and tree-17 still cross the narrow way behind them. No place within the 20 px of giant-trees avoids it.
+- crystal-1 hardly shows at normal size.
+- one-way-1 and one-way-2 are small, for lack of room. I have not seen in the game that players drop down at one-way-1.
