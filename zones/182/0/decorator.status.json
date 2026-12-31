@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ef4ed32f9be7fb61bc9f99b8d084e75fb15c2100",
+    "edges.geojson": "8754654fbd1143352dde57de813204c0c4fb3044",
+    "features.geojson": "15c2fbf57de714b08f797ed838edf7c5ddbe4652",
+    "frame.json": "10d46058a13f7d216ac53d9343932a08090348b5",
+    "trim.json": "0f20bbe48003e91c90fc66cd1cc56e348d9bf7a3",
+    "walkable.geojson": "d65e82149775b27d41ff7f1f49970b7966306c96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,13 +61,13 @@
   },
   {
    "id": "gate-building",
-   "text": "The gate building is drawn as a landmark on purpose: two halves with paper inside, its walls at y 1080 and y 1182 with their piers, traced from the texture map from x 340 to x 1481. Its west part really runs farther than its east part. Nobody walks inside but in the passage. The lines across the way south of it are the drawbridge, not a barrier and not stairs.",
+   "text": "The gate building is drawn as a landmark on purpose: two halves with paper inside, its walls at y 1080 and y 1182 with their piers, traced from the texture map from x 340 to x 1481. Its west part really runs farther than its east part. Nobody walks inside but in the passage. The drawbridge south of it is plain floor between its side walls (F001).",
    "applies_to": {
     "box": [
      338,
      1068,
      1483,
-     1293
+     1206
     ]
    },
    "for": [
@@ -103,6 +121,23 @@
    },
    "outputs": {
     "decor.svg": "60ff5c0b840b1b29e74bd56b9c89262c9d43aae5",
+    "labels.json": "62d8ee2904d98997d4faa61db63e38fee9f7ffb2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ef4ed32f9be7fb61bc9f99b8d084e75fb15c2100",
+    "edges.geojson": "8754654fbd1143352dde57de813204c0c4fb3044",
+    "features.geojson": "15c2fbf57de714b08f797ed838edf7c5ddbe4652",
+    "frame.json": "10d46058a13f7d216ac53d9343932a08090348b5",
+    "trim.json": "0f20bbe48003e91c90fc66cd1cc56e348d9bf7a3",
+    "walkable.geojson": "d65e82149775b27d41ff7f1f49970b7966306c96"
+   },
+   "outputs": {
+    "decor.svg": "31e7b6405604b63d833cfdddcfdf6cec393b2e26",
     "labels.json": "62d8ee2904d98997d4faa61db63e38fee9f7ffb2"
    }
   }

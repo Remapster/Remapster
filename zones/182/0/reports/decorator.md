@@ -1,10 +1,10 @@
-# Walk of Echoes, 182/0, round r0
+# Walk of Echoes, 182/0, round r1
 
-There were no remarks and no findings. The map has no game map and no water, so everything is taken from the texture map, the height map and the 3D view.
+There are no remarks. Finding F001 is fixed: the drawbridge looked like a barrier, so its lines are gone and the deck is plain floor. The changed end lines of the floorplan touch nothing here. The map has no game map and no water, so everything is taken from the texture map, the height map and the 3D view.
 
 ## Drawn
 - Stairs: the west and east flights of the north terrace. The texture has treads there.
-- The gate building: its two halves as a landmark, with piers and paper inside. The drawbridge south of it is a decoration.
+- The gate building: its two halves as a landmark, with piers and paper inside. The drawbridge south of it is plain floor.
 - Six braziers, and the trees and bushes that stand on the earth patches.
 - One name: Xarcabard [S], at the conflux that leads there. The other 15 confluxes stay inside the zone and have none.
 
