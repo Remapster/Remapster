@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2cd64eeb6c29bd6fda3e793857d2d7166d298b9b",
+    "edges.geojson": "b6023b497103e5f692f5208c40049df46629e0f5",
+    "features.geojson": "6cba73c5a146fabb12b905c17d61513a16446289",
+    "frame.json": "760abf994d5476be3a2a4329a7e2b042f17c6a13",
+    "trim.json": "f5c691fc64c6eef3ef172993b9d8a2f7d98c160e",
+    "walkable.geojson": "90de7e7966d607039d9baa7a043e3e0b63f2a90d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. There is no game map, no feedback names a place, and the only exit is a conflux to map 182/0 of the same zone: teleports inside the zone and passages get no name (N-02, E-04).",
+   "applies_to": {
+    "box": [
+     1432,
+     1328,
+     1480,
+     1376
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fountain-over-basin-line",
+   "text": "decor-check lists the fountain's rim and its four arms on wall-1. That is meant: the rim is the stone round the basin and ends on that line, and the arms cross it in the 3D too.",
+   "applies_to": {
+    "box": [
+     893,
+     1301,
+     995,
+     1403
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "trees-are-real",
+   "text": "The trees and bushes stand in the 3D on the patches of soil. Some are up to about 40 px off their trunk so that the stencil crosses no wall, and where two trunks stand close together there is one tree. On the two small free patches of the large terrace and the one on the east terrace the plants stand on plain floor.",
+   "applies_to": {
+    "box": [
+     675,
+     1211,
+     1440,
+     1534
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrows",
+   "text": "No one-way arrows: the two drops in stops.geojson lie at -32 to -50 yalm, under the terraces, where nothing is drawn. The two broken stairways end at a wall.",
+   "applies_to": {
+    "box": [
+     675,
+     827,
+     1469,
+     1621
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2cd64eeb6c29bd6fda3e793857d2d7166d298b9b",
+    "edges.geojson": "b6023b497103e5f692f5208c40049df46629e0f5",
+    "features.geojson": "6cba73c5a146fabb12b905c17d61513a16446289",
+    "frame.json": "760abf994d5476be3a2a4329a7e2b042f17c6a13",
+    "trim.json": "f5c691fc64c6eef3ef172993b9d8a2f7d98c160e",
+    "walkable.geojson": "90de7e7966d607039d9baa7a043e3e0b63f2a90d"
+   },
+   "outputs": {
+    "decor.svg": "24c081b3e99d77649b5384488a66987b192a3f5d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
