@@ -1,0 +1,74 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "gallery",
+   "why": "the upper ring, its bridges to the middle platform and the side ways, over the arena",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      1.2,
+      9.2
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the dome over the arena and the ceilings of the corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      245.8,
+      309.8,
+      266.2,
+      312.8
+     ],
+     "h": [
+      6.5,
+      7.8
+     ],
+     "why": "the top of the rock arch over the south door: a sill 7 yalms over the corridor that nothing leads to"
+    }
+   ]
+  },
+  {
+   "name": "arena",
+   "why": "the arena floor and the south corridor, also where the gallery lies over them",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -3.2,
+      1.2
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the dome, the ceiling of the corridor and the gallery over the arena"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:30",
+      "0:31"
+     ],
+     "why": "the struts and brackets that carry the gallery, over the arena floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:178"
+     ],
+     "why": "the leaves of the south door, which stand closed across the way into the arena"
+    }
+   ]
+  }
+ ]
+}

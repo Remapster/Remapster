@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (gallery 1.000, arena 1.000; all floor 1.000); marked not floor, in none of these shares: 22.7 m.u.² of reached floor: gallery.ops[1] 22.7 (the top of the rock arch over the south door: a sill 7 yalms over the corridor that nothing leads to); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4886eb6cfc176f4f82cdbfbebcf1ac3237f1c621",
+    "frame.json": "5d70997f919ee9b2f6dc968085881a1a49777692",
+    "walkable.geojson": "093fab8bbde8e4e5d575b7a201d122a1e8f5ca97"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-storeys",
+   "text": "Two floors lie one over the other. The gallery trim shows the upper one: the north corridor and the ring at 8.5 yalms, the bridge down to the middle platform (about 5), two bridges on to the side platforms and side corridors (1.5). The arena trim shows the lower one: the arena floor at -2.5 and the ramp up to the south corridor at 0. The side platforms and their bridges cross the arena's two north corners (level 1 there); the arena's walls run on under them.",
+   "applies_to": {
+    "box": [
+     173,
+     100,
+     339,
+     413
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-ends",
+   "text": "The ring ends at both sides at y 199, 7 yalms over the side platforms, which begin at y 209. The gap is real: a drop, no floor is missing. No stairs or ramp join the arena to the gallery in the 3D views; it is a drop of about 4 yalms.",
+   "applies_to": {
+    "box": [
+     208,
+     190,
+     304,
+     216
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-door",
+   "text": "The arena trim leaves out the closed leaves of the south door (0:178) and the rock arch over it, so that the way shows open. Wall lines across it at about y 307 and 312 come from the rock under the ramp (-2.9 yalms) and are no wall: the way is open there.",
+   "applies_to": {
+    "box": [
+     246,
+     305,
+     266,
+     317
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "south-arch",
+   "text": "The three small pieces of floor at 6.8 to 7.7 yalms over the south door are the top of that rock arch. They are marked as not floor and need no drawing on floor-L1.",
+   "applies_to": {
+    "box": [
+     245.8,
+     309.8,
+     266.2,
+     312.8
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-ends",
+   "text": "The north, south and two side corridors run into black at their far ends. The data has no exit or passage there.",
+   "applies_to": {
+    "box": [
+     173,
+     100,
+     339,
+     413
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-doors",
+   "text": "On the ring, at its west and east side, stands an arch with a door leaf in it (0:172 and 0:170). The brief lists no door there and the floor ends at it.",
+   "applies_to": {
+    "box": [
+     205,
+     174,
+     307,
+     192
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-ground",
+   "text": "The arena trim also shows ground nobody reaches: the hollow and its terraces north of the arena, under the ring and the platform (-6.7 to 0), the shelf outside the arena's edge (-4.5), and the pits beside the south ramp (about -7). The ground directly beneath the ramp shows in no trim.",
+   "applies_to": {
+    "box": [
+     206,
+     150,
+     306,
+     313
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "Removed in both trims: the dome with its columns, the hanging rock over the middle platform, and the ceilings of the corridors the trim shows. In the arena trim also the gallery and the struts that carry it (0:30, 0:31), which hid arena floor. There is no game map to compare with. In the gallery trim the south corridor keeps its ceiling: its floor is in the arena trim.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4886eb6cfc176f4f82cdbfbebcf1ac3237f1c621",
+    "frame.json": "5d70997f919ee9b2f6dc968085881a1a49777692",
+    "walkable.geojson": "093fab8bbde8e4e5d575b7a201d122a1e8f5ca97"
+   },
+   "outputs": {
+    "trim.json": "03551aebab329802e697ae0f1a9630ccf9c8d0b7"
+   }
+  }
+ ]
+}
