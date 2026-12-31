@@ -1,12 +1,20 @@
 # Bibiki Bay, map 4/1
 
+## Regeneration, 2026-12-31, round r1
+- F005, fixed: the terrace on the northern path has one ledge from the north wall to its west end. ledge-1 now goes on through 910,773 and 910,778 to 916,781. The gap there was no way: the heights fall in two steps. This takes back what F001 and the first run said about it.
+- F006, fixed: the rock shelf at F-7 is bare paper. wall-ted7e6 runs along its foot, and the path is about 8 px wide from wall to wall, against 5 px in the data. One point of wall-tc1885 moved 1 px west for that.
+- The handoff entries terrace-ledge and shelf-f7 say so. The first also tells the decorator of the drop to the east (E-09).
+- `svgq.py finish`: the exit is reachable and the door is open. 7 loose ends and 3 short drops, the tallest 1.4 yalms, are as before.
+- Unsure: The rock face itself goes on a little past the end of the drawn ledge: from 882,815 to about 878,814 and north to about 877,807, 1 to 2.5 yalms high. I left the line as it was, as F005 wants the west end open at 882,815.
+- Unsure, as in r0: the low tunnel at the south end has no line across its blind end.
+
 ## Regeneration, 2026-12-31, round r0
 - tunnel-end-f6, done: a wall line (wall-23) closes the north-west tunnel where its floor ends, at 749,716 to 755,720.
 - tunnel-end-f10, done: a wall line (wall-24) closes the south-west tunnel where its floor ends, at 720,1293 to 716,1299.
 - Both lines are solid natural walls, slightly bowed like the end of the floor in the data. The two tunnel floors reach 1 to 2 px further, to the lines. The sides stay dashed and the mouths open.
 - Nothing else in the drawing changed. The handoff entry blind-tunnels said that these ends are open; it is put right.
 - `svgq.py finish`: the exit is reachable and the door is open. It lists 9 loose ends, all on lines that were there before, and 3 short drops without a line, the tallest 1.4 yalms. I left these.
-- Unsure: the rock shelf at F-7 (776,920 to 804,953), which the brief calls out of reach, is drawn as floor of the western path. I left it as reviewed and named it in the handoff (shelf-f7) for the reviewer.
+- Unsure: the rock shelf at F-7 (776,920 to 804,953), which the brief calls out of reach, is drawn as floor of the western path. I left it as reviewed and named it in the handoff (shelf-f7) for the reviewer. (Settled in round r1, F006.)
 - Unsure: the low tunnel under the upper way at the south end (about 885,1335) also ends blind, with no line of its own across its end. The remarks do not name it, so I left it.
 
 # Earlier run, 2026-12-27

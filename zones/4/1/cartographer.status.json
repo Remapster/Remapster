@@ -83,6 +83,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "3f235709f60b839c70065e5b4287b527f2864197",
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -248,14 +266,14 @@
     ]
    },
    "id": "terrace-ledge",
-   "text": "The two lines on the northern path, ledge-1 at the north wall and ledge-ta1ab9 south of it, are the edge of one terrace 2 to 7 yalms high. The game map does not draw it. People walk up and down between the two lines, at y 771 to 781, and round the west end at 882,815. Both have to stay open.",
+   "text": "ledge-1 and ledge-ta1ab9 meet at 916,781 and are one ledge, the edge of a terrace 2 to 7 yalms high on the northern path (F005). The game map does not draw it. The way round its west end, at 882,815, is the only one up and down, and has to stay open. The rock face itself goes on a little past the end of the drawn ledge: from 882,815 to about 878,814 and north to about 877,807, 1 to 2.5 yalms high. For the decorator: stops.geojson has the east side, x 909 to 918, as a drop people can get down, to the east, with a way back round the west end; see E-09 for its arrow.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -305,8 +323,9 @@
     ]
    },
    "id": "shelf-f7",
-   "text": "The brief lists a piece of floor out of reach here (376 square yalms). The height map shows a rock shelf several yalms above the western path, on its north-east side. The drawing has it as part of the path's floor, with the wall behind it, as in the last reviewed drawing. No remark asks for a change, so it was left. By F-05 it could be bare paper, with the wall moved to the foot of the shelf; the path beside it would then be only about 5 px wide between the walls.",
+   "text": "The rock shelf north-east of the western path, 7 yalms or more above it, is bare paper behind the wall (F006, F-05). The data has floor on it, but nobody reaches it. The path beside it is about 5 px wide in the data and is drawn about 8 px wide from wall to wall, so keep it clear.",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -374,6 +393,22 @@
    },
    "outputs": {
     "drawing.svg": "a7b0468fa80c883c9552b47e8b7af5c4712bb076"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "3f235709f60b839c70065e5b4287b527f2864197",
+    "edges.geojson": "e036f5682c0276eeb6b16ff6b24b775899996be2",
+    "features.geojson": "2cb8f7fe2ef36ba3b50b020d7079c5fa46c3a723",
+    "frame.json": "b7813d146530d690c19f22ab4ec2963e69b41465",
+    "trim.json": "d309a21cadbbe83919ce4d125671e245a22aeb48",
+    "walkable.geojson": "8997629a24b765fc80c3983a206122338806761d"
+   },
+   "outputs": {
+    "drawing.svg": "2343da17d690a48a59e8468d9fc76684909110a2"
    }
   }
  ]
