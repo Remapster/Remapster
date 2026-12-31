@@ -1,13 +1,17 @@
 # Gustav Tunnel, map 212/1: decorator, r0
 
-There were no remarks and no findings.
+A run for a regeneration ticket. There were no remarks and no findings for the decorator.
 
-- **Labels**: the game map names only the two exits, Valkurm Dunes and Cape Teriggan. Both names and arrows now stand where it prints them. The arrows start just past the end of the drawn way.
-- **Water**: none. The data has water in the four pits, the game map shows none.
-- **Landmarks and decorations**: none. The game map draws none, and the rocks on the floor are left out as it leaves them out.
-- **Stairs**: none. Bands of rock cross the climbs at H-8/I-8 and J-8, but the height under them rises evenly, so they are ramps.
+- **Water**: new. The four hollows in the chamber corners (J-9, H-9, G-10, G-9) are filled with the pond colour, as the remark hollows-with-water and the cartographer's handoff corner-ponds ask. Each fill has the points of the cartographer's closed line, which stays as the edge. The last run left them without water.
+- **Labels**: unchanged. The game map names only the two exits, Valkurm Dunes and Cape Teriggan; both stand where it prints them.
+- **Boulders**: the four new outlines stay bare paper, with nothing of mine in them.
+- **Landmarks and decorations**: none. The game map draws none.
+- **Stairs**: none. The heights along the climbs at H-8/I-8 and J-8, sampled again, rise evenly, so they are ramps.
 - **Passage to map 212/2**: no label, as E-04 asks.
+
+The label, decor and reach checks are clean, and I looked at the preview of the whole tunnel.
 
 ## Unsure
 
-- The rock bands on the climbs are lines across the climb in the texture, which F-08 takes for stairs. I went by the measured heights and the 3D view.
+- The rock bands on the climbs are lines across the climb in the texture, which F-08 takes for stairs. I went by the measured heights.
+- A patch of rock at (1321,988) in J-8, about 12 px across, has no outline. It rises gradually from the west by about 2 yalms, so I take it for a low mound (W-08), not a boulder. I did not look at it closely in 3D.
