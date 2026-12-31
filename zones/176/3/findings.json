@@ -141,6 +141,27 @@
     "H-10": "The hall narrows into the tunnel going north, open; walls join."
    },
    "summary": "The map reads well and every way is open. The wooden stages of the west deck chamber still have lines that the game map does not draw, and the dry hollow in D-9 is filled as a pond."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T06:36Z",
+   "reviewed": {
+    "decor.svg": "ae665156381634bb8fc170bf88ac435ba202d46d",
+    "drawing.svg": "77ee4f4f8bdc46224a39cd5d4c7451657fdf4ce8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "465f650afdd73d6dff9af20a9d412f8f6e714cb0"
+   },
+   "coverage": {
+    "D-9": "The hollow is a closed pit, brown right up to its line, no water left; wall-1, wall-2 and ledge-12 end on it. F004 and F005 fixed.",
+    "E-8": "Unchanged, tunnel open, clean.",
+    "E-9": "Unchanged, ledge-8 and its arrow are right (E-09, drop in a tunnel).",
+    "C-10": "ledge-17 and the west part of ledge-16 are gone; the platform is plain laid floor, as W-05 has it for a low stage. Cave wall unchanged.",
+    "D-10": "ledge-16 is gone; only the floor colour changes at the deck's edge. wall-18 stays as a short spur beside the ramp, where the drop is 1.6 to 2.2 yalm. Steps and tunnel are right.",
+    "E-10": "Unchanged; door _4w7 and all ways open.",
+    "E-11": "Unchanged dead end, clean."
+   },
+   "summary": "All three findings are fixed and nothing new came up. The low wooden stages of the deck chamber have no lines any more, as the new W-05 asks, and the dry hollow in D-9 is a brown pit."
   }
  ],
  "findings": [
@@ -256,7 +277,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "ledge-16 and ledge-17 line low wooden stages that the game map does not draw",
@@ -279,6 +300,13 @@
       "ledge-16",
       "ledge-17"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-16 and ledge-17 are gone and the floor is as it was. No duplicate of F001: that one asked for the ledge to run on beside the ramp (now wall-18, which stays), this one takes out the lines of the low stages by the newer rule W-05. wall-18 as a short spur is fine: the drop there is 1.6 to 2.2 yalm."
     }
    ]
   },
@@ -298,7 +326,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "the dry hollow in D-9 is no pit yet",
@@ -321,6 +349,13 @@
       "wall-10",
       "ledge-11"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-10 is one closed outline with data-pit, filled brown right up to its line; wall-1, wall-2 and ledge-12 end on it without a gap."
     }
    ]
   },
@@ -339,7 +374,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "water.west-pool fills a dry hollow",
@@ -361,6 +396,13 @@
      "changed": [
       "water.west-pool"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "water.west-pool is out of decor.svg and no green shows in D-9; the brown comes from the pit outline alone."
     }
    ]
   }
