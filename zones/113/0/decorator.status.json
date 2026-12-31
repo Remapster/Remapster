@@ -62,6 +62,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "14e6c00a656544a67b7a86d0b80b2dfcd01c0585",
+    "drawing.svg": "4a3d78ac4fa85aca530b62f61ec6ac2bed1f6f80",
+    "edges.geojson": "ef185b187d87a516db0b7ab1a5cb6b8375c455d0",
+    "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+    "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+    "trim.json": "1e5cd254e709b52cf6f7e9356c62f8fb0ec74407",
+    "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -124,20 +143,19 @@
    "applies_to": {
     "box": [
      1074,
-     938,
+     930,
      1102,
-     984
+     992
     ]
    },
-   "id": "east-steps-no-arrow",
-   "text": "The two rock steps at the mouth of the east passage have no one-way arrow, as the cartographer measured them as just walkable and left their ends open. In the 3D view they look like real steps on the south side.",
+   "id": "east-steps-one-way",
+   "text": "ledge-5 and ledge-6 at the east passage each have a one-way arrow pointing south, at 35 % of the stencil's size because the passage is only about 17 to 20 px wide (F008). Direction and drop come from stops.geojson, the height map and the cartographer's handoff east-passage-ledges. The steps are near the limit of what people can walk, and nobody has tried the drops in the game.",
    "for": [
-    "reviewer",
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -226,6 +244,24 @@
    },
    "outputs": {
     "decor.svg": "1f7c28bdfceb5b34eab22c0846b3feb3bac62adb",
+    "labels.json": "fa9b879aa2a15aa889f5e8014252265af66ef7e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "14e6c00a656544a67b7a86d0b80b2dfcd01c0585",
+    "drawing.svg": "4a3d78ac4fa85aca530b62f61ec6ac2bed1f6f80",
+    "edges.geojson": "ef185b187d87a516db0b7ab1a5cb6b8375c455d0",
+    "features.geojson": "317df6d12dcb8124d749c16abccae4b784c0734e",
+    "frame.json": "755445643a578f06861b89969612a75d457ffcd3",
+    "trim.json": "1e5cd254e709b52cf6f7e9356c62f8fb0ec74407",
+    "walkable.geojson": "2f2af84a82381c37f1a56605595a2f7169eba413"
+   },
+   "outputs": {
+    "decor.svg": "7764c07ffb6da735e40bc6601dafe3321e6db20d",
     "labels.json": "fa9b879aa2a15aa889f5e8014252265af66ef7e6"
    }
   }

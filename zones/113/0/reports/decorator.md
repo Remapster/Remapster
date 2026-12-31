@@ -1,11 +1,11 @@
-# Decorator, map 113/0, regeneration, round r0
+# Decorator, map 113/0, regeneration, round r1
 
-- **valley-arrow-beach-tunnel**, done: the beach tunnel to the Valley of Sorrows has a brown exit arrow. It starts at (1252, 1200), just past the end of the drawn tunnel, and goes east as the tunnel does there. A label holds one arrow only, so this is a second label with an empty text; the name stands once, where it was.
+- **F008**, fixed: ledge-5 and ledge-6 at the east passage each have a small red one-way arrow pointing south, at 35 % of the stencil's size.
+- **valley-arrow-beach-tunnel**, done in r0: the beach tunnel to the Valley of Sorrows has a brown exit arrow going east from (1252, 1200). It is a second label with an empty text; the name stands once, where it was.
 
-This settles what the open finding F004 describes. Nothing else changed: the sea, hills, outpost, one-way arrows and the seven other labels are as in the last run.
+Nothing else changed. The cartographer moved three small rocks and drew both ledges on to the cliff; none of that touches the other decor or the names.
 
 ## Unsure
 
-- The coast lies about 20 px past the end of the beach tunnel. The arrow's shaft crosses the coast line and its head lies on the sea, clear of the line. Any arrow in the tunnel's direction does so (valley-two-arrows).
-- Whether the north ledge and ledge-2 are really one way in the game, and whether the smaller arrows are acceptable (small-one-way, west-one-way).
-- Whether the two steps at the east passage need an arrow (east-steps-no-arrow).
+- Whether the four drops with red arrows (north ledge, ledge-2, ledge-5, ledge-6) are really one way: they are measured, but nobody has tried them in the game. ledge-5 and ledge-6 are near the limit of what people can walk (small-one-way, west-one-way, east-steps-one-way).
+- The coast lies about 20 px past the end of the beach tunnel, so its arrow crosses the coast line and its head lies on the sea (valley-two-arrows).
