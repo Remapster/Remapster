@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5bc91e2d1d5433e066af3ed0cbf7a2206a15e804",
+    "features.geojson": "8c23b16922351ba6afb1ddc2d686c5a7e8ecaada",
+    "frame.json": "9278ead61f607ba4784268a509e8094f7cbcd41d",
+    "trim.json": "44fa136e63af46daaff6a0b0d021a0c94e374f62",
+    "walkable.geojson": "e1f2bf30e74fc0755f481a398b8cbd21c06fce8c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "carved-stone",
+   "text": "A carved standing stone with a blue emblem stands here, about 34 px wide at its base. The floor runs on under it on purpose: it needs a landmark, not a wall. The odd-shaped hole in the floor data round it is no wall either.",
+   "applies_to": {
+    "box": [
+     1400,
+     472,
+     1460,
+     532
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-bowl",
+   "text": "The middle of the arena is a shallow bowl, 0.5 yalm deep, that people walk through. It has no ledge, and the tiny hole in the floor data at its middle is plain floor.",
+   "applies_to": {
+    "box": [
+     1180,
+     464,
+     1466,
+     752
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-gaps",
+   "text": "The traced lines have gaps at the north-west bend and on the south side of the arena's mouth. The rock stands there, so the wall is drawn through by hand, along the floor's edge in the texture and floor data. The broken slabs at the bend lie at floor height and count as floor.",
+   "applies_to": {
+    "box": [
+     520,
+     795,
+     1310,
+     935
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "fei-yin-way",
+   "text": "The way past the exit to Fei'Yin goes on round a bend to the west in the pictures, but nobody walks it on this map. Only 64 px of it are drawn, and the traced lines behind are left out on purpose.",
+   "applies_to": {
+    "box": [
+     300,
+     1632,
+     628,
+     1960
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5bc91e2d1d5433e066af3ed0cbf7a2206a15e804",
+    "features.geojson": "8c23b16922351ba6afb1ddc2d686c5a7e8ecaada",
+    "frame.json": "9278ead61f607ba4784268a509e8094f7cbcd41d",
+    "trim.json": "44fa136e63af46daaff6a0b0d021a0c94e374f62",
+    "walkable.geojson": "e1f2bf30e74fc0755f481a398b8cbd21c06fce8c"
+   },
+   "outputs": {
+    "drawing.svg": "e805f1b2e43c2a67f1c74ed69e376e9274ea33e3"
+   }
+  }
+ ]
+}
