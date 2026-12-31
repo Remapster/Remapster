@@ -1,0 +1,86 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ground",
+   "why": "the five separate grounds of the map, all on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 18,
+     "why": "floating sheets of ground, about 20 and 40 yalms over the floor, and the columns through them: no floor in the data"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_mn_top_01a",
+      "_mn_top_02a",
+      "_mn_top_03a"
+     ],
+     "why": "low floating sheets, 10 to 13 yalms over the south-east ground, that hide its floor; no floor on them in the data"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_lk_a1",
+      "_lk_a1_2",
+      "_lk_a2",
+      "_lk_a2_2",
+      "_lk_a5",
+      "_lk_a5_2",
+      "_lk_a6",
+      "_lk_a6_2",
+      "_lk_b1",
+      "_lk_b2",
+      "_lk_c1",
+      "_lk_c2",
+      "_lk_c4",
+      "_lk_d1",
+      "_lk_d2",
+      "_lk_d4",
+      "_mn_pol_u01",
+      "_mn_pol_u02",
+      "_mn_pol_u03",
+      "_mn_pol_u03b",
+      "_mn_pol_u04",
+      "_mn_pol_u04b",
+      "_mn_pol_u05",
+      "_udr_lcip_b01",
+      "_udr_lcip_b02",
+      "_udr_lcip_c01",
+      "_udr_lcip_c02",
+      "_udr_lcip_d01",
+      "_udr_lcip_d02",
+      "_udr_mcip_b01",
+      "_udr_mcip_b02",
+      "_udr_mcip_c01",
+      "_udr_mcip_c02",
+      "_udr_mcip_d01",
+      "_udr_mcip_d02"
+     ],
+     "why": "floating sheets, columns and lights 20 and 40 yalms under the ground: no floor on them, and from above they look like land beside it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160,
+      96,
+      350,
+      416
+     ],
+     "h": [
+      5,
+      12
+     ],
+     "why": "the 16 level-1 pieces: tops of ruined walls and of the five small square ruins, 5.9 to 11.3 yalms up, with no way onto them"
+    }
+   ]
+  }
+ ]
+}
