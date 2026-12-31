@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "164/3",
- "next_id": 9,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -52,6 +52,34 @@
     "J-8": "bend, door _mk5 and the T-shaped hall unchanged and right"
    },
    "summary": "The map is sound and all seven low findings are put right: both ways to 164/2 look alike, the gate has its width, the hall its pillars, the platform its ladder. Only the missing shadow at the cave's drops is left, which is for compose."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T10:27Z",
+   "reviewed": {
+    "decor.svg": "8ee25fddbd58514be22f2423a1b903a973f140bb",
+    "drawing.svg": "0ef085a5e66353e4beba2b17d2898c58de184c58",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d35ce518530052fce430f193c756d3172016bf29"
+   },
+   "coverage": {
+    "E-7": "the way past door _4kv is open, its solid sides fade out; the door has its true width",
+    "F-7": "the way past gate _4k9 has two dashed sides that fade out, open and as wide as the corridor",
+    "E-8": "corner and both flights of stairs lie where the heights fall; walls join",
+    "F-8": "the corridor with its bend and the fork to the north follow the data and the game map; walls join",
+    "G-7": "the cave's north dead end is closed and round, as in the data and on the game map",
+    "H-7": "cave, platform with its shadow, ladder and dead-end tunnel are in place; the hut stage has no outline, as W-05 asks for this map",
+    "G-8": "stairs, door and cave mouth fit; the free rock at (947, 991) is not drawn, raised as a low finding",
+    "H-8": "fork, rock spur (wall-5, a real free end), south stage with crates, door _mk3 and stairs fit the data",
+    "I-7": "hall with furnace and pillars, door and both flights of stairs fit the data; all joins closed",
+    "I-8": "fork, four cells with their doors and both corridor doors fit the data and the game map",
+    "J-8": "bend, door _mk5 and the last hall with its two arms fit the data"
+   },
+   "remarks": {
+    "cartographer:north-way-covered": "followed: floor-3 has data-covered=\"yes\", both sides are dashed north of y 960, its shape and open end are as before"
+   },
+   "summary": "The map is sound: ways, doors, cells, halls and cave follow the data and are easy to match with the game map, and the way past the north gate has the dashed sides its remark asks for. The platform in the cave now has its shadow. One low finding: a free rock in the cave that people walk round is not drawn."
   }
  ],
  "findings": [
@@ -121,7 +149,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No visible shadow at the foot of the cave's drops",
@@ -140,6 +168,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "still so: the mask rm-drops in the new map.svg has 2 of 255 as its highest value, and the floor beside the platform and the ledges shows no shadow"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the mask rm-drops now reaches 88 of 255, against 2 before, and a soft shadow shows on the cave floor south-west of the platform, round (1030, 885). ledge-8, ledge-9 and ledge-10 are gone by W-05, so they need none"
     }
    ]
   },
@@ -449,6 +484,36 @@
    "title": "The rock behind the platform is laid floor here and natural on 164/4",
    "text": "floor-6 gives the platform and the tunnel behind it one laid floor. In the texture only the planks are laid; the ground behind them and the tunnel are rock. 164/4 splits the same place that way (its floor-9 is the planks alone). Right: laid floor on the planks, natural floor behind them and in the tunnel.",
    "status": "fixed"
+  },
+  {
+   "id": "F009",
+   "role": "cartographer",
+   "cell": "G-8/d1",
+   "box": [
+    938,
+    986,
+    956,
+    996
+   ],
+   "ids": [
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The free rock in the west part of the cave is not drawn",
+   "text": "A rock column stands free in the cave at about (947, 991), and people walk round it on both sides. The height map has a gap there from x 940 to 954 and y 988 to 993, about 14 by 5 px and some 20 square yalms, so it is not under the 9 square yalms that the handoff left-out gives as its reason. mg view from (930, 1000), yaw 60, shows it going up from the floor to the ceiling. W-08 on the dungeon page asks for such a rock from about 10 px across, also where the game map leaves it out. Right: one closed natural outline (rm-s-wall) round it, about 14 by 6 px, with bare paper inside and its floor taken out, and the way open on both sides.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

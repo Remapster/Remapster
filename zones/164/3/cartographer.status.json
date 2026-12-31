@@ -36,6 +36,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "42d41f9642e8ed72526c388ac3406964d107d265",
+    "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -50,8 +68,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hut-stage",
-   "text": "Wooden stage with an open hut, 1.1 yalm over the cave floor. Its sides that drop have a ledge; the gap in the south-east is its ramp, and its north-west side is level with the rock. A small hut there would make the lines clear. The game map does not draw it.",
    "applies_to": {
     "box": [
      995,
@@ -60,18 +76,17 @@
      900
     ]
    },
-   "meant": true,
+   "id": "hut-stage",
+   "text": "Wooden stage with an open hut, 1.1 yalm over the cave floor, with a ramp in the south-east. It has no ledge on purpose: W-05 gives a wooden stage up to about 1.5 yalms a line only where the game map draws one, names this map, and the game map draws none here. ledge-8 and ledge-9 of the last run are gone.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "south-stage",
-   "text": "Front edge of a low wooden stage with crates, a drop of 1.4 yalm. The line stops short of the cave walls on purpose: drawn to its full length, compose joins it to both walls and shuts the end of the cave off, though the walkable floor goes on past it.",
    "applies_to": {
     "box": [
      968,
@@ -80,18 +95,17 @@
      1088
     ]
    },
-   "meant": true,
+   "id": "south-stage",
+   "text": "Low wooden stage with crates, 1.4 yalm high. It has no ledge on purpose, by W-05 as at hut-stage. ledge-10 of the last run is gone, so south-crates no longer has a line to keep clear of.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "platform",
-   "text": "Wooden platform on posts, 3 to 4 yalm over the cave floor, with a ladder in the notch of its south side. The cave wall runs on under it, dashed. Only the planks are laid floor; the rock behind them and the tunnel are natural floor on the same level.",
    "applies_to": {
     "box": [
      1034,
@@ -100,6 +114,8 @@
      884
     ]
    },
+   "id": "platform",
+   "text": "Wooden platform on posts, 3 to 4 yalm over the cave floor, with a ladder in the notch of its south side. The cave wall runs on under it, dashed. Only the planks are laid floor; the rock behind them and the tunnel are natural floor on the same level.",
    "for": [
     "decorator",
     "reviewer"
@@ -109,8 +125,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tunnel-behind-door",
-   "text": "Short black tunnel behind door _mkh. The data has floor in it, closed all round, and nothing beyond on any map of the zone, so it is drawn as a short dead end and not as an exit. The game map leaves it out.",
    "applies_to": {
     "box": [
      1052,
@@ -119,6 +133,8 @@
      870
     ]
    },
+   "id": "tunnel-behind-door",
+   "text": "Short black tunnel behind door _mkh. The data has floor in it, closed all round, and nothing beyond on any map of the zone, so it is drawn as a short dead end and not as an exit. The game map leaves it out.",
    "for": [
     "decorator",
     "reviewer"
@@ -128,8 +144,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-end",
-   "text": "The west end turns north to door _4kv and map 164/2, as in the data. The game map draws a straight closed end there.",
    "applies_to": {
     "box": [
      660,
@@ -138,6 +152,8 @@
      1002
     ]
    },
+   "id": "west-end",
+   "text": "The west end turns north to door _4kv and map 164/2, as in the data. The game map draws a straight closed end there.",
    "for": [
     "decorator",
     "reviewer"
@@ -147,8 +163,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cells",
-   "text": "The four cells are floor with walls, not rooms: the data keeps no room apart on this map, and the game map draws them like the corridor. The two thin walls between neighbouring cells are drawn as one.",
    "applies_to": {
     "box": [
      1150,
@@ -157,6 +171,8 @@
      1026
     ]
    },
+   "id": "cells",
+   "text": "The four cells are floor with walls, not rooms: the data keeps no room apart on this map, and the game map draws them like the corridor. The two thin walls between neighbouring cells are drawn as one.",
    "for": [
     "decorator",
     "reviewer"
@@ -177,8 +193,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-arm",
-   "text": "The east arm of the last hall ends at x 1294, as in the data; the game map draws it about 15 px shorter.",
    "applies_to": {
     "box": [
      1258,
@@ -187,12 +201,33 @@
      1066
     ]
    },
+   "id": "east-arm",
+   "text": "The east arm of the last hall ends at x 1294, as in the data; the game map draws it about 15 px shorter.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "north-way-dashed",
+   "applies_to": {
+    "box": [
+     788,
+     926,
+     812,
+     962
+    ]
+   },
+   "text": "The way past gate _4k9 has dashed sides on purpose (floor-3, data-covered=\"yes\"), by the remark north-way-covered: the gate fills the whole way. The west way past door _4kv keeps its solid sides (floor-2, \"no\"), as F001 and F004 asked. So the two ways to 164/2 differ, and F001's reason, that they should look alike, no longer holds.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -224,6 +259,22 @@
    },
    "outputs": {
     "drawing.svg": "4b266c481f922698c9d268c309af92dc7bd322da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "42d41f9642e8ed72526c388ac3406964d107d265",
+    "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   },
+   "outputs": {
+    "drawing.svg": "0ef085a5e66353e4beba2b17d2898c58de184c58"
    }
   }
  ]
