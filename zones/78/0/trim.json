@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole chain of chambers and tunnels: no floor lies over other floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 4,
+     "why": "the rock ceilings over the chambers and tunnels, and the upper parts of the gates, cages and lamps; 3 opens a slit at the lips where a tunnel ends about 6 yalm above a chamber, 5 leaves ceiling over the tunnels"
+    }
+   ]
+  }
+ ]
+}
