@@ -61,10 +61,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "47844ba6b8dfecde60dd0b5d91a38b40f0ce7219",
+    "edges.geojson": "2838a5df101f38d38075605687b5eb5e0c287a50",
+    "features.geojson": "f9bedac6cdf81efc2021a4b6c32392c883204356",
+    "frame.json": "a8444d1c2df3e818a9b3f18ac6adf69c94582581",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "ea8641bf8952d51a42ebd7e80a74404b4a960ab3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "platform-arrows",
    "applies_to": {
     "box": [
      948,
@@ -73,14 +92,13 @@
      1128
     ]
    },
-   "id": "platforms-no-arrow",
-   "text": "Places 2 and 4: the two new platforms have no stairs, since they are smooth slopes, and no one-way arrow. In 3D each has posts and rails at its sides and an open end about 12 yalm above the floor of map 99/1, which looks made for jumping down. Nothing in the data here proves that the game lets people drop there. If an editor confirms it, each gets a rm-one-way across its open end: north at about (972, 1008) pointing south, south at about (960, 1105) pointing north.",
+   "text": "Places 2 and 4: new this round, each of the two platforms has a one-way arrow (E-09), drop-platform-north at (972, 1008) pointing south and drop-platform-south at (960, 1105) pointing north. Earlier rounds left them out for want of proof. stops.geojson now has a drop of about 13 yalm at the open end of each, reached, with no way back up. In 3D each has a row of spikes along both sides and an open end over the hall of map 99/1. E-09 asks for the arrow also where a drop leads to another map. compose shows the openings as pits, and a pit has no arrow; I read these as ledges, since people leave only at the platform's end and unseen walls stop them along most of the ring beside it. The arrows are half the stencil's size, as the platforms are about 8 px wide. No stairs: the platforms are smooth slopes. The brief lists both as new ground, so the original, 151/2, has no such arrows.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -101,6 +119,7 @@
    "at": "2026-12-25"
   },
   {
+   "id": "one-way-north",
    "applies_to": {
     "box": [
      984,
@@ -109,14 +128,13 @@
      800
     ]
    },
-   "id": "drop-north-half-size",
-   "text": "A one-way arrow (E-09), drop-north, across ledge-1 at (992, 780), pointing north: the way beyond lies about 6 yalm above the corridor. It is on purpose at half the stencil's size (56 by 20), which departs from 'in its own size' (L-06). The corridor is 12 px wide and turns 38 px north of the ledge, so at full size the head covered both side walls and ran out through the wall at y 730. That people drop here is read from the 3D shape, the cartographer's note and F002; it was not tested in the game. The head now lies over some of the stair lines stairs-north-7, which came from the original; both still read, so neither was changed. The light border on the side walls is F003, for compose, and still shows in this preview.",
+   "text": "The north drop has one arrow now, one-way-north, as it came from the original, 151/2, across ledge-1 and pointing north. This map's own drop-north is taken out (F004). The way beyond, south of the ledge, lies about 6 yalm above the corridor, so people come from the south and land in the corridor. That is read from the 3D shape; stops.geojson has no line there, since this map's data ends at the ledge.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -203,6 +221,23 @@
    },
    "outputs": {
     "decor.svg": "537b8100074d0bd90fcd516d8a4555131eac59c2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "47844ba6b8dfecde60dd0b5d91a38b40f0ce7219",
+    "edges.geojson": "2838a5df101f38d38075605687b5eb5e0c287a50",
+    "features.geojson": "f9bedac6cdf81efc2021a4b6c32392c883204356",
+    "frame.json": "a8444d1c2df3e818a9b3f18ac6adf69c94582581",
+    "trim.json": "f03dc3cf9794bba67190672705834d7b4d88c017",
+    "walkable.geojson": "ea8641bf8952d51a42ebd7e80a74404b4a960ab3"
+   },
+   "outputs": {
+    "decor.svg": "74bfc5b7b3db93228a530bee6c5a05152a5563cc",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
