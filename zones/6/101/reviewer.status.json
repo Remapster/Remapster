@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "f8cd2dfef37d6783e961ab2b1695accf9768a9de",
+      "drawing.svg": "8780eba9c118657a84d4fed38a9484ccbe020308",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "0a4f62a31124b76d4162512c9cee73a87bd0a223"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-7",
+       "severity": "medium",
+       "category": "design",
+       "title": "the snow patches on the ice are white instead of ochre"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "F-8/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "the last piece of wall-17 is dark beside the pale alcove"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "J-6/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "the three small spikes have hard corners"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
