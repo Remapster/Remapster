@@ -69,6 +69,30 @@
     "G-13": "wall-3 clean"
    },
    "summary": "The cave reads well: one wide tunnel from Cape Teriggan to the hall, a closed rim, an open and named exit, and plain ground. One thing is missing: the ledge of a rock shelf at the west wall of the tunnel, up to 1.5 yalm high (F-9, F-10)."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T19:13Z",
+   "reviewed": {
+    "decor.svg": "5ecc1c29ae4873b6f19cd26b0b6ee197c918c804",
+    "drawing.svg": "c204a2ba1c997fd7ff1e13be82933dd0868f15ef",
+    "labels.json": "a9674cd7bc142faa2e3b78cc007b35007c79f077",
+    "map.svg": "8f022f8b85fb5a8dc1226b39fec9d31ed825d758"
+   },
+   "coverage": {
+    "F-8": "unchanged, clean",
+    "G-8": "unchanged, clean",
+    "F-9": "ledge-t125e8 starts on wall-1 and follows the top of the shelf's drop, its shadow on the low side",
+    "G-9": "unchanged, tunnel wide and open beside the new ledge",
+    "E-10": "unchanged, bare paper",
+    "F-10": "ledge-t125e8 tapers at (814, 1256), where the drop is about half a yalm; the 30 px gap to wall-1 that lint names is the way up onto the shelf and stays open",
+    "E-11": "unchanged, clean",
+    "F-11": "unchanged; the low mound rightly has no outline",
+    "G-10": "unchanged, clean",
+    "G-11": "unchanged, clean"
+   },
+   "summary": "The shelf at the west wall of the tunnel now has its ledge, and nothing else changed. The map reads well from Cape Teriggan to the hall, and no finding is open."
   }
  ],
  "findings": [
@@ -88,7 +112,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock shelf at the west wall of the tunnel has no ledge",
@@ -110,6 +134,13 @@
      "changed": [
       "ledge-t125e8"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-t125e8 starts on wall-1, follows the top of the drop and tapers out at (814, 1256), where the drop is about half a yalm; its shadow lies on the low side."
     }
    ]
   }
