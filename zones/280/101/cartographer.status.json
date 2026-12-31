@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a7ee074395664f66afd9adeb4d40624f2ec48cac",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14d5a53d278f20b6ad3c6b06bc774fe8a51e6863",
+    "trim.json": "32724bc4b3fb0d71dd6ed97c17dbdf31cd9a0d3d",
+    "walkable.geojson": "119a5b6320a79f9e5024a7c6652d0a756bcfed6e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -102,7 +119,7 @@
   },
   {
    "id": "bay-coast",
-   "text": "The coast round the bay follows the rock at the water, not the overhanging cliff tops. Nobody gets there. The sea is open at the right edge between y 1556 and 1888. The coast's last 32 px at (2016 to 2048, 1556) are my guess, as the data ends there. The south-east beach has its shore only, no floor and no cliffs, as the data has no floor there.",
+   "text": "The coast round the bay follows the rock at the water, not the overhanging cliff tops. Nobody gets there. The sea is open at the right edge between y 1556 and 1860. The coast's last 32 px at (2016 to 2048, 1556) are my guess, as the data ends there.",
    "applies_to": {
     "box": [
      90,
@@ -174,6 +191,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "far-beach",
+   "text": "The south-east beach now has its cliffs (wall-9, wall-10) and its rock (wall-t37061) as walls, so beach-cliff-west, beach-cliff-east and beach-rock in the decor are there twice. Its shore, wall-tdc1a3, lies up to 30 px further north, and at the west end it meets wall-4 and wall-9 at (1395, 1901): the water has to follow it. The beach has no floor, as the data has none there and nobody gets there. The rock's lowest corner is moved about 11 px north on purpose, so that its outline closes inside the frame.",
+   "applies_to": {
+    "box": [
+     1370,
+     1795,
+     2048,
+     2048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -190,6 +226,21 @@
    },
    "outputs": {
     "drawing.svg": "e19e1683b1dc27f1a5194e2fe8c36fa247b06033"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a7ee074395664f66afd9adeb4d40624f2ec48cac",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "14d5a53d278f20b6ad3c6b06bc774fe8a51e6863",
+    "trim.json": "32724bc4b3fb0d71dd6ed97c17dbdf31cd9a0d3d",
+    "walkable.geojson": "119a5b6320a79f9e5024a7c6652d0a756bcfed6e"
+   },
+   "outputs": {
+    "drawing.svg": "69b4473b8490d3494869a8e1b22b661b09b2613f"
    }
   }
  ]
