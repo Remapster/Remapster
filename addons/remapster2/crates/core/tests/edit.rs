@@ -5,7 +5,7 @@ use helpers::*;
 use rm_core::{
     Core,
     behaviour::{ConeFrom, Turning},
-    draw::Tex,
+    draw::{Rect, Tex},
     input::{Area, Full, Hits, Mouse, MouseEvent, MouseKind},
     parts::{Part, Shape},
     settings::{Choice, Moved, Settings},
@@ -328,6 +328,46 @@ fn the_edit_mode_moves_and_resizes_with_the_mouse_alone() {
     d.press(Action::Edit);
     assert!(d.hits.holds.is_empty() && d.hits.panel.is_none() && d.own().stands[Widget::Minimap].place.is_some());
     assert!(!d.click([1000.0, 600.0]), "locked: the map lets clicks through");
+}
+
+const ON: Rect = Rect { x: 0.0, y: 0.0, w: SCREEN[0] as f32, h: SCREEN[1] as f32 };
+
+/// Where the four handles can be grabbed, from the middle of the widget. What is on the screen of them is drawn just there.
+fn handles(d: &Desk, widget: Widget) -> [[f32; 2]; 4] {
+    let drawn: Vec<_> = icons(&d.g.list, &d.g.wanted).into_iter().filter(|i| i.0 == "handle").map(|i| i.1).collect();
+    let middle = d.hold(Hold::Move(widget)).middle;
+    [(false, false), (true, false), (true, true), (false, true)].map(|(right, below)| {
+        let at = d.hold(Hold::Corner(widget, right, below)).middle;
+        let seen = Rect { x: at[0], y: at[1], w: 0.0, h: 0.0 }.grown(11.0).and(ON);
+        let there = |i: &[f32; 2]| (i[0] - seen.middle()[0]).hypot(i[1] - seen.middle()[1]) < 1.0;
+        assert_eq!(drawn.iter().any(there), seen.w * seen.h > 0.0, "{widget:?} {at:?}: {drawn:?}");
+        [at[0] - middle[0], at[1] - middle[1]]
+    })
+}
+
+#[test]
+fn the_handles_go_off_the_screen_with_what_they_are_on() {
+    for widget in [Widget::Minimap, Widget::Compass] {
+        let mut d = Desk::new(PAPER);
+        if widget == Widget::Compass {
+            d.act(Action::ToggleWidget(widget));
+        }
+        d.act(Action::Edit);
+        let middle = |d: &Desk| d.hold(Hold::Move(widget)).middle;
+        // Away from the window in the middle, with room on all sides.
+        d.drag(middle(&d), [600.0, 800.0]);
+        let free = handles(&d, widget);
+        for to in [[1919.0, 800.0], [0.0, 800.0], [600.0, 0.0], [600.0, 1079.0], [1919.0, 0.0], [0.0, 1079.0]] {
+            d.drag(middle(&d), to);
+            assert_eq!(handles(&d, widget), free, "{widget:?} at {to:?}");
+            let at = middle(&d);
+            let on = |h: &[f32; 2]| ON.has([at[0] + h[0], at[1] + h[1]]);
+            assert!(ON.has(at) && free.iter().any(on), "{widget:?} is lost at {to:?}");
+            assert!(!free.iter().all(on), "{widget:?} is not at the edge: {to:?}");
+            d.drag(at, [600.0, 800.0]);
+            assert_eq!(handles(&d, widget), free, "{widget:?} back from {to:?}");
+        }
+    }
 }
 
 /// The settings, the edit mode in the middle of a drag, the menu of the layers: whatever ends them, the game has its mouse and
