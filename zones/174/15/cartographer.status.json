@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "cc8605185dae38983dbfe6b0282932e7956796c2",
+    "edges.geojson": "96aea80d4dc2a79f60559ee241ffc9e6ac82cd43",
+    "features.geojson": "b80f09fa630adbc49eb4930811880f978c52fb65",
+    "frame.json": "1a61dde2b0dcc8c40636a9b6d40536c12caa9eff",
+    "trim.json": "79ec0336cd24f8dd855face66795afd96bcc40da",
+    "walkable.geojson": "07fc8dc2a6f58ddca83c75b9808fb9f9b35fab65"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -106,7 +124,7 @@
     ]
    },
    "id": "slope-shelves",
-   "text": "The two short ledges on the east side of the slope stay under W-05: both shelves are wider than 10 px, measured square to the wall. The north one is 11 to 22 px wide and 2 to 2.5 yalm high, the south one up to 14 px in its middle and 4 to 8 px at its ends, 1.8 to 2.8 yalm high. The game map does not draw them. Their north ends are open on purpose: there the shelf meets the slope. The slope is natural, not stairs.",
+   "text": "The two rock shelves along the east wall of the slope have no line, on purpose: W-05 shows this place with the wall only, and the game map draws none. They are up to 2.8 yalm high and in part wider than 10 px, so the drops list names them. The slope is plain floor from wall to wall, natural, not stairs.",
    "for": [
     "decorator",
     "reviewer"
@@ -136,7 +154,7 @@
   },
   {
    "id": "slope-rock-shoulder",
-   "text": "The wall runs out round a block of rock on the west side of the slope, as the remark slope-rock-shoulder asks. The way beside it stays open, about 30 px wide up to the ledge on the east side.",
+   "text": "The wall runs out round a block of rock on the west side of the slope, as the remark slope-rock-shoulder asks. The way beside it stays open to the east wall.",
    "applies_to": {
     "box": [
      844,
@@ -202,6 +220,22 @@
    },
    "outputs": {
     "drawing.svg": "4c2e9e45e0eeea933b5676a55871d6b4b154cab4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "cc8605185dae38983dbfe6b0282932e7956796c2",
+    "edges.geojson": "96aea80d4dc2a79f60559ee241ffc9e6ac82cd43",
+    "features.geojson": "b80f09fa630adbc49eb4930811880f978c52fb65",
+    "frame.json": "1a61dde2b0dcc8c40636a9b6d40536c12caa9eff",
+    "trim.json": "79ec0336cd24f8dd855face66795afd96bcc40da",
+    "walkable.geojson": "07fc8dc2a6f58ddca83c75b9808fb9f9b35fab65"
+   },
+   "outputs": {
+    "drawing.svg": "8212524d0b23ec331ff7336d5e64fb977e96afd9"
    }
   }
  ]
