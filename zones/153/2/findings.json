@@ -144,6 +144,39 @@
     "decorator:falls-one-way": "followed"
    },
    "summary": "The map is complete and easy to read, and the three red arrows that falls-one-way asks for stand in the right places. The falls under them have no ledge line yet, so the arrows cross plain floor. The rest is clean."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T08:33Z",
+   "reviewed": {
+    "decor.svg": "79dc1321ab20a4c2a0dbc620c492d860710d143c",
+    "drawing.svg": "0efcadd769123eaf485e6b3bea0ccdbc3674f388",
+    "labels.json": "bee8c406538a5a94fdbbf76dc1f1ce1e46b6ea67",
+    "map.svg": "c1d0bba3eb8016ab389831918db8c56158b384da"
+   },
+   "coverage": {
+    "H-5": "The way north still fades out open past the ledge; nothing else changed.",
+    "H-6": "ledge-1 crosses the way at y 742 from wall to wall, joined at both ends; the arrow's tail starts before it and the line fades under the arrow.",
+    "I-6": "Unchanged, clean.",
+    "G-6": "Unchanged, clean.",
+    "G-7": "Unchanged, clean.",
+    "H-7": "Unchanged; the stream is open to the pond.",
+    "F-7": "Unchanged, clean.",
+    "E-8": "The way west still fades out open past the ledge.",
+    "F-8": "ledge-2 crosses the way at x 742 and ends on both walls; one-way.west crosses it with its tail on the upper side.",
+    "I-7": "Unchanged, clean.",
+    "J-7": "Unchanged, clean.",
+    "I-8": "Unchanged, clean.",
+    "J-8": "ledge-3 crosses the way at x 1305 and ends on both walls; one-way.east crosses it with its tail on the upper side.",
+    "K-8": "The way east still fades out open past the ledge.",
+    "G-8": "Unchanged; the hair of paper at b4 is about 1 px, too small to raise.",
+    "F-9": "Unchanged, clean.",
+    "G-9": "Unchanged, clean.",
+    "I-9": "Unchanged, clean.",
+    "J-9": "Unchanged, clean."
+   },
+   "summary": "The map is complete and easy to read. The three falls now have a ledge line under their red arrows, joined to the walls on both sides, and nothing else changed. Nothing is open."
   }
  ],
  "findings": [
@@ -324,7 +357,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The three falls have a red arrow but no ledge line",
@@ -348,6 +381,13 @@
       "ledge-2",
       "ledge-3"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1, ledge-2 and ledge-3 cross the north, west and east ways at the top of each steep part and end on both walls. The arrows cross them with the tail on the upper side, and the ways stay open at their ends."
     }
    ]
   }
