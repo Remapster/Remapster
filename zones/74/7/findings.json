@@ -349,6 +349,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "teleport.west and teleport.east are out of labels.json. The preview has the name twice now, once for each teleporter: mapgen's teleport.teleporter:72 and teleport.teleporter:72-2, left where they are. The handoffs teleport-names and no-exits are corrected.",
+     "changed": [
+      "teleport.west",
+      "teleport.east"
+     ]
     }
    ]
   }
