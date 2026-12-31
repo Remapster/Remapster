@@ -8,6 +8,7 @@
 | `tools/mapgen/editdoc.py` | a map's files as one state, and back; drafts; bringing a draft onto changed files. No HTTP in it |
 | `tools/mapgen/editmarkers.py` | the shop and travel markers: `zones/<zone>/markers.json`, one file for all maps of a zone |
 | `tools/mapgen/editwork.py` | who changed which map, and whether it was composed since. No HTTP in it |
+| `tools/mapgen/editsend.py` | sending maps to GitHub as one branch. No HTTP server in it |
 | `tools/mapgen/editpic.py` | the pictures of the map without what is edited live, and the drawing of one label, title or compass, with compose's own code |
 | `tools/mapgen/edit.html` | the page: one file, plain JavaScript |
 | `tools/mapgen/byhand.py` | the marks of what a person edited or removed, and how the agents' tools keep them |
@@ -83,6 +84,9 @@ Every call needs the header `X-Edit-Token`. The server writes the token into the
 | `POST /api/save/230/0` | `{"state": State, "base": Base, "compose": true, "who": "Spalose"}` | `{"doc": Doc, "job": "7"}`; 409 with `{"error": ..., "files": ["labels.json"]}` when a file is not as in `base.files` |
 | `POST /api/compose/230/0` | | `{"job": "8"}` |
 | `GET /api/job/7` | | `{"map": "230/0", "state": "waits" or "runs" or "done" or "failed", "seconds": 5.1, "said": "<lines>", "before": "<url>", "after": "<url>"}` |
+| `GET /api/send` | | `{"maps": [{"map", "state": "ready", "saved" or "busy", "sent": null or {"url", "same"}}], "account": null or {"login", "id"}}`: "Sending". `same`: nothing changed since it was sent |
+| `POST /api/account` | `{"login": "Spalose"}` | `{"login", "id"}`, 409 when GitHub does not know it or cannot be asked |
+| `POST /api/send` | `{"maps": ["230/0"]}` | `{"url", "branch", "maps"}`, 409 with the reasons, a line each. The server opens `url` in the browser |
 | `GET /pic/230/0/<stamp>/<name>.png` | | a picture (below), cached for good |
 | `GET /asset/<name>?t=<token>` | | `CrimsonPro[wght].ttf`, `CrimsonPro-Italic[wght].ttf`, `UncialAntiqua-Regular.ttf` (in a CSS url the brackets as `%5B`, `%5D`), or a sheet of paper |
 
@@ -138,7 +142,7 @@ From below: `below` (all under the labels), the markers, the glow, leaders and t
 
 ## Files outside git
 
-`build/edit/` of the checkout, whatever `workDir` says, so two checkouts never share a draft: `drafts/<zone>-<id>.json` (`{"map", "at", "state", "base"}`), `drafts/old/`, `open.json`, `show.json` (the map that `mg edit 230` asked for, until the page took it), `pics/<zone>-<id>/<stamp>/`, `composed/<zone>-<id>/job-<n>/` (`before.webp`, `after.webp`), `work.json` (whose changes, below), `token` (kept, so that a page that was open goes on when the editor is started again), `server.json` (`{"url", "pid"}`: a second `mg edit` opens the page of the server that is there).
+`build/edit/` of the checkout, whatever `workDir` says, so two checkouts never share a draft: `drafts/<zone>-<id>.json` (`{"map", "at", "state", "base"}`), `drafts/old/`, `open.json`, `show.json` (the map that `mg edit 230` asked for, until the page took it), `pics/<zone>-<id>/<stamp>/`, `composed/<zone>-<id>/job-<n>/` (`before.webp`, `after.webp`), `work.json` (whose changes, below), `github.json` and `sent.json` ("Sending"), `token` (kept, so that a page that was open goes on when the editor is started again), `server.json` (`{"url", "pid"}`: a second `mg edit` opens the page of the server that is there).
 
 ## Whose changes
 
@@ -151,6 +155,17 @@ Work is `{"Spalose": {"104/0": "saved"}}`: for each name the maps that this pers
 - **Git is asked once** for all maps, with `cat-file --batch-check` and `GIT_NO_LAZY_FETCH=1`: a clone with `--filter=blob:none` would otherwise fetch each blob it lacks from GitHub.
 
 The page keeps the filter as `edit.filter` and the list for the next map as `edit.queue`, both in localStorage. The queue is what the list showed when maps were last opened from it. If a search left only one map, the queue is the filter without the search.
+
+## Sending
+
+`editsend.py` puts chosen maps on a new branch on GitHub, and the browser opens GitHub's own page for a pull request from it, with title, text and the label `mapgen-pr` in the address. So it needs git and no `gh`. How it is used is step 4 of `docs/map-editor.md`.
+
+- **The checkout stays as it is.** The commit is made with an index of its own on top of the newest `origin/master`, and pushed by its hash. No branch, index or file here changes. Only `origin/master` is fetched.
+- **What goes along** of a map: what the editor and compose write (`names_of`). Another file that compose reads, such as `drawing.svg`, is not the editor's to send: with a change in one the map is refused. Reports and other files stay here. Of a zone's `markers.json` only the markers that were moved on the chosen maps go, put into master's file.
+- **Refused**, with all reasons at once: a map that is saved but not composed (`editwork.uncomposed`) or composed right now, one that is on master already, one with a file in its folder that changed on master since this checkout's copy, one with a moved marker that somebody else moved too.
+- **Sent and changed on.** `sent.json` has for each map the blobs and marker places that went from here. Where master has one of those, it is no foreign change, so a map can be sent again after its merge without a pull between.
+- **Once is enough.** The name of the branch is made of the login and the blobs, so the same maps are the same branch, also when the connection was lost after the push. A push never goes onto a branch that is there.
+- **Who.** The commit gets the login and `<id>+<login>@users.noreply.github.com`, as author and as committer. The page asks for the login once, the server gets the id from `api.github.com/users/<login>`, which is public, and keeps both in `github.json`. git's settings are not used for it and not changed. Signing in is git's own work: no password or token is read here, and one in an address is cut from git's messages.
 
 ## Markers
 
