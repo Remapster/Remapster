@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "9c99ec88afab9166cc9d636df5aece7fa8913fcb",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "fb97f3a1e1e214582484a5b6a6bc7335a1aef419"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -69,15 +87,15 @@
    "at": "2026-12-23"
   },
   {
-   "id": "crystal-pits",
-   "text": "crystal-pits-filled: the four round pits at (656, 1040), (912, 1040), (912, 1264) and (1200, 1232) are now closed lines with data-pit, wall-4 to wall-7, and compose fills them brown. The walls beside them end on these lines. The lines pit-1 to pit-4 in the decorations are no longer needed: please take them out, or each pit gets a second outline. Keep the brown and the way past each pit clear of anything placed there.",
+   "id": "crystal-ponds",
+   "text": "hollows-with-water: the four round hollows are ponds and no pits: wall-4 (E-8, (652, 1039)), wall-5 (G-8, (910, 1037)), wall-6 (G-10, (908, 1262)) and wall-7 (I-10, (1201, 1232)). The floor data has deep water at the bottom of each. Each is a closed wall line with no mark and no floor inside, so compose fills nothing there. Decorator: please fill each with the pond colour, rm-f-pond (S-03), right up to its line and not past it, and add no second outline; lines pit-1 to pit-4, if they are still in the decorations, go. Keep the way past each clear. This takes back the older handoffs crystal-pits (brown fill) and deep-pits (no water there).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -88,26 +106,27 @@
      1054
     ]
    },
-   "id": "pit-1",
-   "text": "The eastern part of this pit, under the fallen trunk, is floor on purpose, as the way runs over the trunk there. So the brown shape wall-4 is smaller than the pit in the pictures.",
+   "id": "pond-1",
+   "text": "The eastern part of the hollow in E-8, under the fallen trunk, is floor on purpose, as the way runs over the trunk there. So the pond wall-4 is smaller than the hollow in the pictures. Put no water on the floor outside the line. This replaces the older handoff pit-1.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "id": "small-pools",
-   "text": "The three small pools at (712, 972), (880, 1160) and (1004, 1352) lie in narrow ways that run through. Floor is drawn over them, so water placed there would be hidden; I suggest none.",
+   "text": "The three small pools at (714, 975), (882, 1163) and (1007, 1355) lie in narrow ways that run through. The brief's table of hollows with water lists them too, with deep water about 1.1 to 1.2 yalms under the ground, but hollows-with-water does not name them. I left them as floor: each pool fills its way from side to side, so an edge round it would make the way look shut, and water under the floor would be hidden. Question for the editor: is plain floor right there, or should the water show?",
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -174,14 +193,14 @@
   },
   {
    "id": "trunk-rings",
-   "text": "The closed rings at (1010, 1043), (850, 1325) and (882, 1363) are thick tree trunks standing in the floor, no pits, so they have no fill. A trunk belongs on each; your feedback says which stencil.",
+   "text": "The closed rings at (1010, 1043), (850, 1325) and (882, 1363) are thick tree trunks standing in the floor, neither pits nor ponds, so they have no fill. A trunk belongs on each; your feedback says which stencil.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -212,14 +231,14 @@
     ]
    },
    "id": "dragons-aery-bank",
-   "text": "F010: ledge-3 is the bank, about 1.5 to 3 yalms high, between the junction and the higher end of the way from Dragon's Aery. Nobody can walk up it, so reach calls that exit cut off from the rest; that is right. I have not seen in the game whether players drop down there. The west side of the pit beside it is drawn about 2 px further in, so that the way past stays open.",
+   "text": "F010: ledge-3 is the bank, about 1.5 to 3 yalms high, between the junction and the higher end of the way from Dragon's Aery. Nobody can walk up it, so reach calls that exit cut off from the rest; that is right. I have not seen in the game whether players drop down there. The west side of the pond beside it (wall-7) is drawn about 2 px further in, so that the way past stays open.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -267,6 +286,22 @@
    },
    "outputs": {
     "drawing.svg": "7d9323d6f8e87aed9c1996024c5624499497ad87"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "9c99ec88afab9166cc9d636df5aece7fa8913fcb",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "fb97f3a1e1e214582484a5b6a6bc7335a1aef419"
+   },
+   "outputs": {
+    "drawing.svg": "12d5621d2935285897e78b0a6dff5714100dcd28"
    }
   }
  ]
