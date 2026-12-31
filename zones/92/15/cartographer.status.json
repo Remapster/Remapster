@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "cartographer",
@@ -31,12 +31,28 @@
     "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
     "walkable.geojson": "a119b20d59e57a30bba8f9d5b0d409738fec62bb"
    }
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c5c23608a0c435eb64f0258529dc6bb067f43072",
+    "edges.geojson": "db43bc579a26141e9ac2575c496c7755c8b5301c",
+    "features.geojson": "4da8cf179724362b233e22a24a82729810dc7c4a",
+    "frame.json": "11553166357ebb2dc7f8bf86805d140ffbffd479",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "150c2340df395be20d67614cb87ef41a88aae258"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "west-barricade",
-   "text": "Exit H-7 is gone (brief, row 5). The tunnel runs on as plain floor to a gate with a keyhole that fills its whole width at x 1088 (seen in mg view), and a wall closes it there (E-01, E-11). The gate is not among the brief's doors, so it is taken as closed for good; if the game does open it, the wall across should go. The game map lets the tunnel run on and fade a little further; that is left out on purpose, as is the tunnel and chamber behind the gate. No exit name or arrow here. See F001.",
    "applies_to": {
     "box": [
      1030,
@@ -45,17 +61,17 @@
      940
     ]
    },
+   "id": "west-barricade",
+   "text": "Exit H-7 is gone (brief, row 6). The tunnel runs on as plain floor to a gate with a keyhole that fills its whole width at x 1088 (seen in mg view), and a wall closes it there (E-01, E-11). The gate is not among the brief's doors, so it is taken as closed for good; if the game does open it, the wall across should go. The game map lets the tunnel run on and fade a little further; that is left out on purpose, as is the tunnel and chamber behind the gate. No exit name or arrow here. See F001.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "south-door",
-   "text": "Exit L-8 is gone. The tunnel runs on to door _2k6 and is now a passage to 92/0. The game map has a burnt hole here, so the shape comes from the walkable floor. No exit name or arrow; a passage to 92/0 instead.",
    "applies_to": {
     "box": [
      1494,
@@ -64,17 +80,17 @@
      1024
     ]
    },
+   "id": "south-door",
+   "text": "Exit L-8 is gone. The tunnel runs on north through the open door _2k6 into Qulun Dome, on this map (remark draw-the-dome). It is no passage: no faded end, no exit name, no arrow. The game map has a burnt hole here, so the shape comes from the data. The neck at y 960 is the door, 8 px wide.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "east-chamber",
-   "text": "Exit M-8 is gone. The tunnel runs on west through door _2k4 into a chamber, and north from it through door _2k5 to 92/0. All of it is new against the original and lies under the burnt hole of the game map. The chamber is walked through, so it is floor with walls and no room. The small necks are the doors, 8 px wide.",
    "applies_to": {
     "box": [
      1545,
@@ -83,36 +99,17 @@
      1014
     ]
    },
+   "id": "east-chamber",
+   "text": "Exit M-8 is gone. The tunnel runs on west through door _2k4 into a chamber, and north from it through the open door _2k5 into Qulun Dome, on this map (remark draw-the-dome). No passage, faded end, exit name or arrow. The chamber is new against the original and lies under the burnt hole of the game map. It is walked through, so it is floor with walls and no room. The small necks are the doors, 8 px wide.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "door-side",
-   "meant": true,
-   "text": "reach names a way to 92/0 at (1561, 960). That is the frame beside door _2k5, whose opening is x 1563 to 1571; the way itself is open.",
-   "applies_to": {
-    "box": [
-     1558,
-     956,
-     1563,
-     964
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "small-changes",
-   "text": "Table rows 1 and 3 (gone ground, G-7 and F-7) and rows 2 and 4 (new lamps and a small ornament, M-6 and G-7) change nothing in the drawing: mg view shows level chamber floor with crates, jars, lamps and wooden frames at rows 1, 3 and 4. Row 2 goes by the names in the table only.",
    "applies_to": {
     "box": [
      714,
@@ -121,17 +118,17 @@
      884
     ]
    },
+   "id": "small-changes",
+   "text": "Table rows 2 and 4 (gone ground, G-7 and F-7) and rows 3 and 5 (new lamps and a small ornament, M-6 and G-7) change nothing in the drawing: mg view shows level chamber floor with crates, jars, lamps and wooden frames at rows 2, 4 and 5. Row 3 goes by the names in the table only.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "west-walkable",
-   "text": "walkable.geojson has no floor for the whole west part, and the tunnels trim shows its ceilings from outside, cut off in places. The part stays drawn: the game map shows it, and the brief lists two passages to 92/1 there. Slabs of the same kind stand on the surface at a west and an east stair mouth, and the east floor does count as walked, so they are taken for doors that open. If the west ones do not open in the game, nobody reaches the west part and E-11 would take it out.",
    "applies_to": {
     "box": [
      714,
@@ -140,6 +137,8 @@
      1011
     ]
    },
+   "id": "west-walkable",
+   "text": "walkable.geojson has no floor for the whole west part, and the tunnels trim shows its ceilings from outside, cut off in places. The part stays drawn: the game map shows it, and the brief lists two passages to 92/1 there. Slabs of the same kind stand on the surface at a west and an east stair mouth, and the east floor does count as walked, so they are taken for doors that open. If the west ones do not open in the game, nobody reaches the west part and E-11 would take it out.",
    "for": [
     "surveyor",
     "reviewer"
@@ -147,6 +146,63 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "dome",
+   "applies_to": {
+    "box": [
+     1497,
+     862,
+     1575,
+     960
+    ]
+   },
+   "text": "Qulun Dome (remark draw-the-dome, table row 1) is a rock hall, drawn as floor with natural walls in the group qulun-dome. It is no room: people walk through it from door to door. It still needs its name. The original and the game map have nothing here, so there is nothing to compare it with but the data.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dome-shelf",
+   "applies_to": {
+    "box": [
+     1502,
+     862,
+     1570,
+     918
+    ]
+   },
+   "text": "The wall stands at the back of the rock shelf that runs round the north, west and east sides, not at the edge of the walkable floor. The shelf is 1 to 2 yalm high, up to about 10 px wide and nobody gets onto it: by W-05 it has no line of its own, and the brief lists it as floor nobody walks.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dome-things-left-out",
+   "applies_to": {
+    "box": [
+     1516,
+     866,
+     1556,
+     920
+    ]
+   },
+   "text": "Left out on purpose. Two low plank fences, about 9 yalm long, run south from the pillars at (1521,883) and (1551,883): they are the brief's two barriers, and people walk round them (W-08, small free-standing fences). Three pillars, at those two spots and at (1536,917), each leave a hole under 9 square yalm (W-08). The stone platform of two steps at the north wall, (1536,870), about 2 yalm high under a banner with a red sign, stands against the shelf and has no wall line. If the dome looks empty, the platform and the pillars are what a player finds the way by; that is for the decorator to decide.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -163,6 +219,22 @@
    },
    "outputs": {
     "drawing.svg": "5166ecb2c60b535fbe10ee28bf0b49b2d98386e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c5c23608a0c435eb64f0258529dc6bb067f43072",
+    "edges.geojson": "db43bc579a26141e9ac2575c496c7755c8b5301c",
+    "features.geojson": "4da8cf179724362b233e22a24a82729810dc7c4a",
+    "frame.json": "11553166357ebb2dc7f8bf86805d140ffbffd479",
+    "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+    "walkable.geojson": "150c2340df395be20d67614cb87ef41a88aae258"
+   },
+   "outputs": {
+    "drawing.svg": "b6fdd2e6136516cc3cdbba1cf932267398dde3ce"
    }
   }
  ]

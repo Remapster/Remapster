@@ -1,15 +1,15 @@
 # Decorator, map 92/15, regeneration run, round r0
 
-Two red one-way arrows are taken out. The map again has no water, landmark, decoration or label, on purpose.
+Qulun Dome at L-7 has its name and one landmark. Nothing else on the map changed.
 
-- **F002, fixed:** `one-way-z434` (L-8) and `one-way-z432` (M-8) came over from the original, where they stand at exits to Qulun Dome. Those exits are gone here, and there is no drop at either place. Nothing stands in their place.
-- **Remarks:** none.
-- **Why empty:** the game map shows only tunnels and prints no name on them, there is no water, and this map has no exit.
-- **From the earlier run, still so:** the ways to 92/0 have no stairs; the tunnel in L-8 is a ramp. Table rows 1 to 4 are too small to draw.
-- **Checks:** `decor-check`, `labels` and `leaders` are clean. `reach` names one spot, the edge of door _2k5 at (1561, 960), which the handoff says is meant. I looked at the preview of the whole drawn area.
+- **name-the-dome, done:** "Qulun Dome" stands to the right of the dome on two lines, with a leader into its middle. It has no arrow and no link. The dome is too small for the name, so it stands beside it, in the type one size smaller than a place's.
+- **Landmark in the dome:** the stone platform at the north side, below the banner, as a small eight-sided shape. The texture, the heights and the 3D view show it. The data shows no water, so there is none.
+- **Left out in the dome:** the pillars, the plank fences, the boxes and the flat stones on the floor. They are too small, or people walk over them.
+- **Rest of the map:** no decor and no labels, as before. The game map prints none there, and this map has no exit. The original's burnt hole and its arrows stay out.
+- **Checks:** see the handoff for what is meant. `labels`, `leaders`, `decor-check` and `reach` are clean. I looked at the preview of the whole drawn area.
 
 ## Unsure
 
-- Whether doors _2k4 and _2k6 open from both sides. They look alike from each side in 3D, but no data here says how they open. If one opens from one side only, a red arrow belongs at that door.
-- The brief says no path reaches the west tunnels. They stay, as the game map shows them and stairs from 92/1 join them. Whether people can come down there can only be seen in the game.
-- The game map has a burnt hole over L-8 and part of M-8, so it cannot show whether a landmark was printed there. The texture shows none.
+- Whether the platform helps at this size. It is about 12 px wide; `dome-dais` can go without touching anything else.
+- Whether doors _2k4, _2k5 and _2k6 open from both sides. No data here says so. If one opens from one side only, a red bar and arrow belong there (E-09).
+- Whether people can come down into the west tunnels from 92/1. The brief says no path reaches them; they stay, as the game map shows them.

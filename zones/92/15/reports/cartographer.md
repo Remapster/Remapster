@@ -1,17 +1,20 @@
-# Cartographer, 92/15 Beadeaux [S], rounds r0 and r1
+# Cartographer, 92/15 Beadeaux [S], round r0
 
-**r1, F001: refused, drawing unchanged.** It asks to open the west tunnel at x 1088. A gate with a keyhole stands there (r0 called it a barricade). The exit behind it is gone on this alternate and the gate is not among the brief's doors, so E-01 and E-11 close the way at the wall.
+**draw-the-dome: done.** Qulun Dome at L-7 is drawn with its walls, in a group of its own. The tunnels at L-8 and M-8 run through the open doors _2k6 and _2k5 into it, and the two faded ends there are gone. Nothing else in the drawing changed.
 
-The drawing is the original's; only the three gone exits changed.
+- **Shape**: a rock hall with natural walls. The traced lines had gaps, so the north side and the west side are closed along the edge of the rock in the texture and height maps.
+- **The shelf**: a rock shelf, 1 to 2 yalm high and up to about 10 px wide, runs round the north, west and east sides. The wall stands behind it and the shelf has no line of its own (W-05). The hall is therefore a little wider than the walkable floor.
+- **Left out**: two short plank fences, three pillars and the stone platform at the north wall. They are in the handoff for the decorator.
+- **No room outline**: people walk through the dome from door to door, so it is floor with walls.
 
-- **H-7**: the tunnel goes on to the gate at x 1088 and ends there with a wall. The game map lets it fade out further; that piece is left out.
-- **L-8**: the tunnel goes on north to door _2k6, a passage to 92/0.
-- **M-8**: the tunnel goes on west through door _2k4 into a chamber, and north through door _2k5 to 92/0. The game map has a burnt hole over this and L-8, so the shapes come from the walkable floor and the traced walls.
-- **Rows 1 to 4 of the table** change nothing: level floor, crates and lamps, too small to draw. Row 2 was judged by its names, not looked at.
+**Not carried over from the original** (`floor-7`, `floor-9`): both are the ways past exits that are gone here, so they stay out.
 
-Checks: lint and doors are clean. `reach` names one spot at (1561, 960), the frame beside an open door. `drops` lists six short ones, 1.0 to 1.5 yalm, in parts taken over from the original: four at the steam vents and statues, two at the edge of the large chamber in K-7. They stay as approved.
+**From the last run, unchanged**: the west tunnel ends with a wall at the gate at x 1088 (F001, refusal accepted). The handoff has the new row numbers of the brief's table.
+
+Checks: `lint`, `reach` and `doors` are clean. `drops` lists nine short ones beside walked floor, up to 1.5 yalm. Three are in the dome: the foot of a pillar and the two steps of the platform. The other six are at the steam vents and statues and in the large chamber in K-7, in parts taken over from the original, and stay as approved.
 
 Unsure of:
 
-- Whether people reach the west tunnels in the game. The walkable data has no floor there, but the game map draws them and the brief lists two passages.
-- Whether the gate at x 1088 ever opens in the game. The data lists no door there, but it has a keyhole. If it opens, F001 is right and the end should be open.
+- Whether the two fences in the dome should be drawn. They are about 14 px long each, and people cannot walk through them.
+- Whether people reach the west tunnels in the game. The brief counts their floor as out of reach, but the game map draws them and the brief lists two passages there.
+- Whether the gate at x 1088 ever opens in the game. The data lists no door there, but it has a keyhole.
