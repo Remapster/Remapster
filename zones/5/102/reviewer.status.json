@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -160,7 +160,50 @@
     "cartographer:low-west-tunnel-goes-on",
     "cartographer:top-tunnel-over-middle"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "a5fed9f5ef36bb7431a089632395c6900ea0ae52",
+      "drawing.svg": "1ce31ac26ddd611e2c8711abfdc0b2212b3f8b9d",
+      "labels.json": "6b9348c451f23ad6d6cb7050f0fff3f4e9725f7e",
+      "map.svg": "d8bb4407c0b5c00464006f612f3c60633b81d57a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "F-8/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The floor's tone breaks off at the high tunnel's two mouths"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "G-8/b4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The way past exit z05a has the tone of the wrong tunnel"
+      },
+      {
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "G-9/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The high tunnel's two sides end blunt at its south mouth"
+      }
+     ],
+     "remarks": {
+      "cartographer:low-west-tunnel-goes-on": "6a08c048d327",
+      "cartographer:top-tunnel-over-middle": "beb217a7bc9c",
+      "cartographer:way-out-in-low-tunnel": "b2e500b57af9"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -171,7 +214,44 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:way-out-in-low-tunnel",
+     "cartographer:low-west-tunnel-goes-on",
+     "cartographer:top-tunnel-over-middle"
+    ],
+    "remarks": {
+     "cartographer:way-out-in-low-tunnel": "b2e500b57af9",
+     "cartographer:low-west-tunnel-goes-on": "6a08c048d327",
+     "cartographer:top-tunnel-over-middle": "beb217a7bc9c"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "7ce50fa738b07d0f97bca3a26b2a7053097fd4e1",
+      "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+      "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "271818aaef2de0fa1e1f5842b04e76892b22c6f0",
+      "edges.geojson": "22020c87c8f647759f8703b03218ab4afa0c9fe6",
+      "features.geojson": "7ce50fa738b07d0f97bca3a26b2a7053097fd4e1",
+      "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+      "trim.json": "2ba4a148fa1f101dd9f69f129c0ddbabd29ea6a5",
+      "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+     },
+     "decorator": {
+      "drawing.svg": "1ce31ac26ddd611e2c8711abfdc0b2212b3f8b9d",
+      "edges.geojson": "22020c87c8f647759f8703b03218ab4afa0c9fe6",
+      "features.geojson": "7ce50fa738b07d0f97bca3a26b2a7053097fd4e1",
+      "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+      "trim.json": "2ba4a148fa1f101dd9f69f129c0ddbabd29ea6a5",
+      "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -199,6 +279,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1514; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
