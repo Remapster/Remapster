@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "hall-no-statue",
+   "by": "Bev",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "G-8, the middle west arch of the great hall: no statue stands here in this zone. This is a place where 99/1 differs from its original 151/1. Take out both shapes at (930, 1056), statue-hall-plinth and statue-hall, also in the smaller size that comes over from the original; its remark hall-statue-size does not hold here. Leave plain floor and draw nothing in their place: the way through the arch stays open. The two fire stands and the banners beside the way, at about (929, 1048) and (929, 1063), are too small to draw. This settles the handoff statues-not-in-data for this place.",
+   "why": "Bev's check of 2026-12-31; an editor's word counts more: looked at in the game on 2026-12-31: there is no statue here, only empty floor, and people walk through the arch. On each side of the way, north and south, stand a stone fire stand and a cloth banner on a wooden frame. In the heightmap too, the floor at (930, 1056) is flat.",
+   "applies_to": {
+    "box": [
+     226.0,
+     257.5,
+     237.0,
+     270.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "round-room-fire-stand",
+   "by": "Bev",
+   "at": "2026-12-31",
+   "kind": "draw",
+   "text": "H-9, the small round room: a fire stand stands in the middle, not a statue. This is a place where 99/1 differs from its original 151/1. Take out statue-room-plinth and statue-room-figure at (1056, 1124). Do not take over the group statue-room with statue-room-dais and statue-room-figure from the original, and its remark statue-room-dais does not hold here. In their place draw one plain circle, id fire-stand, on decorations: rm-f-paper rm-s-decoration, centre (1056, 1120), radius 5. No dot in it, no flame, no purple, no label. This settles the handoff statues-not-in-data for this place.",
+   "why": "Bev's check of 2026-12-31; an editor's word counts more: looked at in the game on 2026-12-31: there is no statue here. A stone stand with a purple flame stands in the middle of the small round room. The heightmap shows a low stone there, about 10 px across and less than 1 yalm high, not the higher platform with a statue of the original 151/1.",
+   "applies_to": {
+    "box": [
+     258.5,
+     273.5,
+     269.5,
+     285.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
