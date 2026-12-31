@@ -33,7 +33,7 @@ In Akaden's words: "The ideal is an svg version of the in-game map + some enhanc
 Two maps are easy to mix up:
 
 - **The game's map** is the composition to follow. Every role but compose works with it in view.
-- **Spalose's hand-drawn map** shows how good the result should be. It is only for validating the process. No agent sees the one for the map it draws. The gallery is the one exception: examples of the style, taken from other zones.
+- **Spalose's hand-drawn map** shows how good the result should be. It is only for validating the process. No agent sees the one for the map it draws. The gallery was the one exception until 2026-12-31: examples of the style, taken from other zones.
 
 ## Before the pipeline
 

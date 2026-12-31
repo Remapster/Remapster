@@ -1,0 +1,19 @@
+{
+ "format": "remapster-zone/1",
+ "zone": 179,
+ "name": "Stellar Fulcrum",
+ "type": "battlefield",
+ "look": "dungeon",
+ "wade": false,
+ "maps": [
+  {"id": 0, "level": 0, "level_by_hand": true, "visual_id": 1, "name": "Entrance", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 9, "off_x": -1192, "off_y": -312}},
+  {"id": 101, "level": 0, "level_by_hand": true, "visual_id": 2, "name": "Arena", "remapster": null, "image": null, "linked_by": null, "frame": {"scale": 12, "off_x": -256, "off_y": -341}},
+  {"id": 102, "name": "Arena 2", "remapster": null, "image": null, "linked_by": null, "same_as": "179/101", "frame": {"scale": 12, "off_x": -256, "off_y": 619}},
+  {"id": 103, "name": "Arena 3", "remapster": null, "image": null, "linked_by": null, "same_as": "179/101", "frame": {"scale": 12, "off_x": -256, "off_y": -1301}}
+ ],
+ "decks": [
+  {"map": 101, "x": [-39.0, 39.0], "n": [-35.0, 105.0], "h": [null, null]},
+  {"map": 102, "x": [-39.0, 39.0], "n": [-434.0, -295.0], "h": [null, null]},
+  {"map": 103, "x": [-39.0, 39.0], "n": [366.0, 505.0], "h": [null, null]}
+ ]
+}

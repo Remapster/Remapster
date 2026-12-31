@@ -1,6 +1,6 @@
 # Remapster 2
 
-A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../zones/README.md) in the game from their SVG, with one DLL for both launchers. Work in progress. The addon to use today is [`remapster`](../remapster/).
+A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../zones/README.md) in the game from their SVG, with one DLL for both launchers. It is in beta. How to install and use it is in [`install/`](install/), one text for each launcher.
 
 ## Parts
 
@@ -65,6 +65,8 @@ The script says at its top what each needs. The maps come from [`tools/addon/`](
 
 `tools/package.sh` takes the commit that is checked out, and stops when something is not committed. It publishes nothing. The version and the commit are in the name of the zip and in what `rmap version` says.
 
+**The version** has four numbers, such as 0.7.0.1: major, feature, fix, maps. The first three are the code's and stand in `Cargo.toml` and in the Lua file, as Rust takes no more than three. The fourth is in [`zones/version.txt`](../../zones/version.txt) and counts the published sets of maps. The pack carries it in its index and the DLL reads it there, so a new pack with an old DLL shows the right one. `rmap version`, `error.log` and the zip have all four. The launchers' own lists have those of the code: Windower the three with the commit, Ashita 0.7, as it takes only a number there.
+
 - **Install and update are the same:** unpack over the launcher's folder. The zip has no file in the players' folder, and none in their folder `themes`, so what players made stays.
 - **An update needs a restart of the game,** as the DLL stays loaded. On Windower the Lua file and the DLL compare their versions, commit included, and chat says so.
 - **Nothing leaves that must not:** [`tools/addon/leaks.py`](../../tools/addon/leaks.py) looks into both zips, the DLL too, and there is no zip when it finds something. A new kind of file has to be added there.
@@ -76,7 +78,7 @@ The code of the addon is under the [Apache License 2.0](../../LICENSE). Whoever 
 
 The maps, the routes over them, the markers, the paper, our five themes and the map data are under [the licence of the art](../../ART-LICENCE.md). **A changed version of the addon may not have them in it without permission of Akaden or Spalose.** Only a theme that somebody made from `midnight`, `blueprint`, `dark-clean` or `game` needs no permission there, if it names us and has no pieces of `paper` in it. The DLL has our five themes in it, the zips in `themes`, so a changed version needs other themes there too.
 
-Authors of themes may put pieces of `paper` into a theme of their own, and may begin with a copy of `midnight`, `blueprint`, `dark-clean` or `game`, if the theme names us. The pictures of ships (`ship-*.svg` in `paper`) are made from the stencils and are under the licence of the code, as those are. Some positions of markers in this repository come from a community mapping effort, and so do the boxes with which the gatherers choose the map of some exits. We do not claim them: the licence of the art says which. The packages have neither.
+Authors of themes may put pieces of `paper` into a theme of their own, and may begin with a copy of `midnight`, `blueprint`, `dark-clean` or `game`, if the theme names us. The pictures of ships (`ship-*.svg` in `paper`) are made from the stencils and are under the licence of the code, as those are.
 
 The fonts and the crates keep their own licences. Microsoft's libraries for the DLL, as xwin unpacks them, never belong in git: they come under Microsoft's terms, which you accept when you run xwin.
 

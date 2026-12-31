@@ -5,12 +5,16 @@
  "type": "world",
  "wade": true,
  "maps": [
-  {"id": 1, "level": 0, "name": "Reisenjima", "remapster": 1, "image": "291_1.png", "linked_by": "zone file id"}
+  {"id": 1, "level": 0, "visual_id": 1, "name": "Reisenjima", "remapster": 1, "image": "291_1.png", "linked_by": "zone file id"},
+  {"id": 102, "level": 0, "level_by_hand": true, "visual_id": 2, "name": null, "remapster": 2, "image": "291_2.png", "linked_by": null},
+  {"id": 103, "level": 0, "level_by_hand": true, "visual_id": 3, "name": null, "remapster": 3, "image": "291_3.png", "linked_by": null},
+  {"id": 104, "level": 0, "level_by_hand": true, "visual_id": 4, "name": null, "remapster": 4, "image": "291_4.png", "linked_by": null},
+  {"id": 105, "level": 0, "level_by_hand": true, "visual_id": 5, "name": null, "remapster": 5, "image": "291_5.png", "linked_by": null}
  ],
- "remapster_only": [
-  {"remapster": 2, "image": "291_2.png"},
-  {"remapster": 3, "image": "291_3.png"},
-  {"remapster": 4, "image": "291_4.png"},
-  {"remapster": 5, "image": "291_5.png"}
+ "decks": [
+  {"map": 102, "x": [540, 700], "n": [-1020, -860], "h": [null, null]},
+  {"map": 103, "x": [-404, -342], "n": [185, 247], "h": [92, 125]},
+  {"map": 104, "x": [-780, -500], "n": [-1180, -820], "h": [null, null]},
+  {"map": 105, "x": [-460, -220], "n": [-940, -740], "h": [null, null]}
  ]
 }

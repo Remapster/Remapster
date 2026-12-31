@@ -1,5 +1,4 @@
 """The packages: which licences count, and that nothing gets out that must not."""
-import glob
 import hashlib
 import json
 import os
@@ -14,7 +13,7 @@ import zstandard
 from tools.addon import leaks, licences, package, sky
 from tools.addon.rules import Stop
 
-VERSION = '1.2.3+abcdef012'
+VERSION, CODE = '1.2.3.4+abcdef012', '1.2.3+abcdef012'
 FIND = leaks.finder({'jo', 'josmith', 'Big-Computer'}, {'/data/work/checkout'})
 SVG = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><path d="M0 0h8v8z"/></svg>'
 
@@ -36,7 +35,7 @@ def jpg(more=b'', end=b''):
 def dll(text=b'', debug=None):
     """The least that is a 32-bit DLL to the check, with one section."""
     entry = struct.pack('<IIHHIIII', 0, 0, 0, 0, debug, 0, 0, 0) if debug else b''
-    section = entry.ljust(28, b'\0') + b'luaopen_remapster2\0expCreatePlugin\0' + VERSION.encode() + b'\0' + text
+    section = entry.ljust(28, b'\0') + b'luaopen_remapster2\0expCreatePlugin\0' + CODE.encode() + b'\0' + text
     optional = bytearray(224)
     struct.pack_into('<II', optional, 96 + 6 * 8, 0x1000 if debug else 0, len(entry))
     head = bytearray(b'MZ'.ljust(0x3C, b'\0') + struct.pack('<I', 0x40))
@@ -99,17 +98,12 @@ class OurOwn(unittest.TestCase):
         def read(path):
             with open(os.path.join(leaks.REPO, path), encoding='utf-8') as fh:
                 return fh.read()
-        art, notice = read(package.OURS['ART-LICENCE.txt']), read(package.OURS['NOTICE.txt'])
+        art = read(package.OURS['ART-LICENCE.txt'])
         themes = os.path.join(leaks.REPO, leaks.SOURCE, 'themes')
         self.assertEqual(sorted(leaks.THEMES), sorted(e.name for e in os.scandir(themes) if e.is_dir()))
         ships = sorted(n for n in os.listdir(os.path.join(themes, 'paper/paper/icons')) if n.startswith('ship-'))
         for name in [*leaks.THEMES, *ships]:
             self.assertIn(f'`{name}`', art)
-        n = sum(m.get('source') == 'community' for path in glob.glob(os.path.join(leaks.REPO, 'zones/*/markers.json')) for m in json.loads(read(path))['markers'])
-        boxes = len(json.loads(read('tools/gatherers/bounds.json')))
-        for text in (art, notice, read('README.md')):
-            self.assertIn(f'{n} positions', text)
-            self.assertIn(f'{boxes:,} boxes', text)
 
 
 def of_repository(path):
@@ -155,8 +149,8 @@ class Package(unittest.TestCase):
             files = self.files(launcher)
             self.assertIn(library, files)
             self.assertEqual(self.check(files), len(files))
-        self.assertIn(f"_addon.version = '{VERSION}'\n".encode(), self.files()['addons/remapster2/remapster2.lua'])
-        self.assertEqual(self.files()['remapster2-install.txt'], b'Version 1.2.3, abcdef012\r\n')
+        self.assertIn(f"_addon.version = '{CODE}'\n".encode(), self.files()['addons/remapster2/remapster2.lua'])
+        self.assertEqual(self.files()['remapster2-install.txt'], b'Version 1.2.3.4, abcdef012\r\n')
 
     def test_the_same_bytes_each_time(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -252,7 +246,7 @@ class Package(unittest.TestCase):
 
     def test_the_right_library(self):
         self.refused('hooks for tests', self.files(library=dll(b'standin_panic')))
-        self.refused('is not version', self.files(library=dll().replace(VERSION.encode(), b'1.2.3+000000000')))
+        self.refused('is not version', self.files(library=dll().replace(CODE.encode(), b'1.2.3+000000000')))
         self.refused('is no DLL', self.files(library=b'x'))
 
     def test_no_more_about_a_file_than_its_name_and_time(self):

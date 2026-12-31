@@ -32,7 +32,7 @@ A zone without a map to draw has only these files, and no `zone.json`. A zone th
 | `calculated` | it comes from a pixel on the old picture, so it is where somebody put the icon. Nobody knows the height | `x`, `y` |
 | `not converted` | no map of the game answers to the old floor, or it is not clear which of two does. `map` is `null` | `old_floor`, and `old_x` and `old_y` in px of the old 2048 px picture |
 
-The entries with `"source": "community"` in `markers.json` come from a community mapping effort of about ten years ago, by way of an import tool that averaged spots closer than 10 px. In the old files they are comments beside the markers.
+The entries with `"source": "community"` in `markers.json` come from the community mapping effort for the first Remapster, about ten years ago, by way of an import tool that averaged spots closer than 10 px. In the old files they are comments beside the markers.
 
 When you place a marker from a position you read in the game, write `exact` with all three values. When you measure it on a map, write `calculated` and leave `z` out.
 
@@ -121,7 +121,9 @@ Ships have no name in the game. An entry `{"ship": "airship"}` puts every ship o
 
 `regions` is the tree the old addon's menu shows. A branch has a `group` (the name of its icon), a `label` and `children`. A leaf is a `zone` with its `name`, which is `null` where we know none. `other` has the zones that are not in the tree. The `region` of such a zone is the `group` where the full map of the new addon lists it.
 
-`same_as` names the zone whose maps and markers a zone shares: 298 is 279, and 133 is 275. Such a zone has no markers of its own.
+`same_as` names the zone whose maps and markers a zone shares: 298 is 279, and 133 is 275. Such a zone has no markers of its own. A way within the other zone is one within this zone.
+
+That is another thing than `same_as` of a map in `zone.json`, which is only about the drawing: a zone with exits and markers of its own keeps them on the drawing of another.
 
 ## What was not copied
 

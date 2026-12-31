@@ -12,11 +12,17 @@ pub fn clean(reason: &str) -> String {
     reason[..end].chars().filter(|c| c.is_ascii() && !c.is_ascii_control()).take(300).collect::<String>().trim().into()
 }
 
+/// The version of the code with the number of the maps behind it, once a pack has said that: 0.7.0+commit is 0.7.0.1+commit.
+pub fn version(code: &str, maps: u32) -> String {
+    let (numbers, commit) = code.split_at(code.find('+').unwrap_or(code.len()));
+    if maps == 0 { code.into() } else { format!("{numbers}.{maps}{commit}") }
+}
+
 /// How things were when it happened.
 pub struct About {
     /// Year, month, day, hour, minute and second, of UTC.
     pub time: [u16; 6],
-    pub version: &'static str,
+    pub version: String,
     pub launcher: &'static str,
     /// Since the DLL was loaded.
     pub seconds: u64,
@@ -58,10 +64,17 @@ mod tests {
     }
 
     #[test]
+    fn the_maps_have_the_fourth_number() {
+        assert_eq!(version("0.7.0+abc", 12), "0.7.0.12+abc");
+        assert_eq!(version("0.7.0", 1), "0.7.0.1");
+        assert_eq!(version("0.7.0+abc", 0), "0.7.0+abc");
+    }
+
+    #[test]
     fn an_entry() {
         let about = About {
             time: [2026, 12, 24, 9, 5, 0],
-            version: "0.1.0+abc",
+            version: version("0.1.0+abc", 7),
             launcher: "Windower 4",
             seconds: 61,
             screen: [1920, 1080],
@@ -70,7 +83,7 @@ mod tests {
         };
         assert_eq!(
             entry("error in Draw", &about),
-            "\n2026-12-24 09:05:00 UTC, Remapster 0.1.0+abc, Windower 4\n  error in Draw\n  after 61 s, picture 1920x1080, zone \
+            "\n2026-12-24 09:05:00 UTC, Remapster 0.1.0.7+abc, Windower 4\n  error in Draw\n  after 61 s, picture 1920x1080, zone \
              231, memory 900 MB used, largest free piece 400 MB\n"
         );
     }

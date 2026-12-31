@@ -500,8 +500,7 @@ class Sandbox(unittest.TestCase):
             self.assertIn(rel, man, rel)
         self.assertTrue(man['guides/cartographer/SKILL.md']['blob'])
         self.assertIn('walkable.geojson', man)                         # the walkways and rooms (SPEC 22.9)
-        for name in ('gallery/gallery.json', 'edges.geojson', 'floor.geojson',
-                     'trim.json', 'unwalked.json'):
+        for name in ('edges.geojson', 'floor.geojson', 'trim.json', 'unwalked.json'):
             self.assertNotIn(name, man)
         self.assertEqual(sandbox.verify(self.folder, self.repo.root, pin=False), [])
         with open(self.path('map.svg')) as fh:

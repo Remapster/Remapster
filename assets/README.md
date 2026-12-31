@@ -11,6 +11,5 @@
 | `datpack/` | `README.txt`, the page for players in the DAT pack ([docs/dat-pack.md](../docs/dat-pack.md)). |
 | `style/` | The map style as data: `tokens.json` is the one to edit; `tokens.css` and the preview sheet are built from it with `./mgpy tools/style/build.py --png`. `measured.json` is what `tools/style/measure.py` read off the art. The rules in words: [`docs/style/`](../docs/style/README.md). |
 | `examples/style/`, `examples/ornaments/` | Crops of the hand-drawn maps, for people. mapgen's agents never get them: its guards name `assets/examples`. |
-| `examples/gallery/` | Pairs of measured heights and hand-drawn map (`mg gallery`). An agent gets those of other zones than its own. |
 
 `paper/` and `markers/` are under [the licence of the art](../ART-LICENCE.md). `stencils/`, `ornaments/`, `edge/`, `targets/`, `examples/` and `style/` are under the licence of the code, the last two also where they show parts of the hand-drawn maps. So are the pictures of ships in the theme `paper`, as they are made from the stencils.

@@ -2,7 +2,7 @@
 
 Remapster has two licences. The code is under the Apache License 2.0, in the file `LICENSE`. This one is for the art: the maps, the markers, the paper, the themes and the map data.
 
-Files and folders are named here as they are in the repository on GitHub. In the packages of the addon the licences are `LICENSE.txt`, `NOTICE.txt` and `ART-LICENCE.txt`.
+Files and folders are named here as they are in the source repository of the project. In the packages of the addon the licences are `LICENSE.txt`, `NOTICE.txt` and `ART-LICENCE.txt`.
 
 **All rights to the art stay with the editors of Remapster, Akaden and Spalose.** You may use it as the project publishes it. For anything else, contact the editors first.
 
@@ -13,7 +13,7 @@ Files and folders are named here as they are in the repository on GitHub. In the
 | the hand-drawn maps | wherever the project publishes them. Only the examples below are not art here |
 | the hand-drawn routes that lie over a map | `addons/remapster2/routes` |
 | the maps that mapgen draws | `map.svg` and the other drawings in `zones/` |
-| the map data: markers, exits, positions and shapes | everything else in `zones/` but the scripts, and `addons/remapster/metadata`. The data and text files in the folders `mapgen-artifacts` are part of it. Some positions and boxes are not ours: see "What is not ours" below |
+| the map data: markers, exits, positions and shapes | everything else in `zones/` but the scripts, and `addons/remapster/metadata`. The data and text files in the folders `mapgen-artifacts` are part of it, and so are the boxes in `tools/gatherers/bounds.json`, which say which map a part of a zone belongs to |
 | the markers | the PNG files in `addons/remapster2/themes/paper/paper/icons` and in `assets/markers` |
 | the paper | `assets/paper` |
 | the themes | `paper`, `midnight`, `blueprint`, `dark-clean` and `game`: their folders in `addons/remapster2/themes`, and the zip that is made of each |
@@ -33,32 +33,18 @@ Two more things are under the licence of the code, although they lie among the a
 
 The fonts in the themes have licences of their own, which lie beside them.
 
-## What is not ours
+## The community mapping effort
 
-A community mapping effort of about ten years ago gave us two things. We thank everybody who took part. We do not claim either of them, and this licence does not cover them.
-
-**893 positions of markers.** They are:
-
-- in `zones/<zone>/markers.json`, the entries with `"source": "community"`
-- in `addons/remapster/metadata/zones`, the positions in the world that stand in comments beside the markers. A few more stand there, which are not ours either
-- in `zones/<zone>/<id>/features.geojson`, the places of many of the same markers on the map
-
-The packages of the addon do not have them. The pictures that we make for BG-Wiki do show places of chests and coffers from it, and we do not claim those there either.
-
-**The 1,290 boxes in `tools/gatherers/bounds.json`.** Each box says which map a part of a zone belongs to. 1,276 of them have the corners that the effort gave them, and 14 we added or changed. Some also got another map number from us. We do not claim any of them. This is where they end up:
-
-- in `zones/<zone>/exits.generated.json`, the entries with `"map_by": "community boxes"` have the number of a map that was chosen with a box. In any entry there, a box may also have chosen the map that the exit leads to. No position comes from a box
-- in `zones/9/floors.json` and `addons/remapster/metadata/zones/9.json`, three boxes are the same as three that the effort had for that zone
-
-The packages of the addon do not have the boxes. A box may have chosen the map that an exit there leads to.
+Some of the map data was gathered for the first Remapster, about ten years ago, in a community mapping effort: by us and by helpers. We thank everybody who took part. These are the positions with `"source": "community"` in `zones/<zone>/markers.json`, which also stand in comments in `addons/remapster/metadata/zones`, and the boxes in `tools/gatherers/bounds.json`. They belong to the art like the rest of the map data, and everything in this licence goes for them too.
 
 ## What you may do
 
-- Look at the art where the project publishes it on GitHub.
+- Look at the art where the project publishes it.
 - Play with it in the addon, as the project publishes the addon.
 - Use it as a DAT mod, if the project publishes one.
 - Show the game with the map in it, in screenshots, streams and videos. You do not have to ask for that.
 - Use our maps from BG-Wiki, as "Who has permission" below says.
+- Change our five themes for yourself, `paper` too, as long as you do not share the result. What you may share is in the next three points.
 - Put pieces of our theme `paper` into a theme of your own, and share that. It has to be a theme for Remapster, and it has to name us, for example with this line in `package.toml`: `# With pieces of the theme paper of Remapster, by Akaden and Spalose.`
 - Copy our themes `midnight`, `blueprint`, `dark-clean` and `game`, change them, and share what you made as a theme of your own. That too has to be a theme for Remapster and has to name us, for example with this line in `package.toml`: `# Made from the theme midnight of Remapster, by Akaden and Spalose.` This does not go for the theme `paper`: of that one only pieces, as above.
 - Put a theme that you or somebody else made from `midnight`, `blueprint`, `dark-clean` or `game` into a changed version of the addon, if the theme names us in that way and has no pieces of `paper` in it.
