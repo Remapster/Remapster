@@ -1,0 +1,39 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "descent",
+   "why": "the whole way over the terraces and stairways, from the lowest in the north to the highest in the south; no walked floor lies over another",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "pillars, arches, tree crowns and broken walls standing on the terraces, and what floats above them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "atm_ukishima*",
+      "_atm_ukishima*",
+      "atm_iwa*"
+     ],
+     "why": "islands and rocks floating in the sky round the terraces: nobody gets to them and the floor data has nothing on them"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:4565",
+      "0:4566"
+     ],
+     "why": "the fountain in the middle of the terrace at F-10, a landmark; it hides only its own basin"
+    }
+   ]
+  }
+ ]
+}
