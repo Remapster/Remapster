@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+</style></defs>
+<g id="arena" data-name="Arena">
+<path id="floor-1" class="rm-f-floor_field" data-layer="floor-L0" d="M949,522 956,568 913,576 900,532 763,588 786,628 749,653 721,616 616,721 653,749 628,786 588,763 532,900 576,913 568,956 522,949 522,1099 568,1092 576,1135 532,1148 588,1285 628,1262 653,1299 616,1327 721,1432 749,1395 786,1420 763,1460 900,1516 913,1472 956,1480 949,1526 1099,1526 1092,1480 1135,1472 1148,1516 1285,1460 1262,1420 1299,1395 1327,1432 1432,1327 1395,1299 1420,1262 1460,1285 1516,1148 1472,1135 1480,1092 1526,1099 1526,949 1480,956 1472,913 1516,900 1460,763 1420,786 1395,749 1432,721 1327,616 1299,653 1262,628 1285,588 1148,532 1135,576 1092,568 1099,522 Z"/>
+<path id="floor-2" class="rm-f-floor_built" data-layer="floor-L0" fill-rule="evenodd" d="M934,421 938,447 882,458 876,433 710,502 723,523 676,555 661,534 534,661 555,676 523,723 502,710 433,876 458,882 447,938 421,934 421,1114 447,1110 458,1166 433,1172 502,1338 523,1325 555,1372 534,1387 661,1514 676,1493 723,1525 710,1546 876,1615 882,1590 938,1601 934,1627 1114,1627 1110,1601 1166,1590 1172,1615 1338,1546 1325,1525 1372,1493 1387,1514 1514,1387 1493,1372 1525,1325 1546,1338 1615,1172 1590,1166 1601,1110 1627,1114 1627,934 1601,938 1590,882 1615,876 1546,710 1525,723 1493,676 1514,661 1387,534 1372,555 1325,523 1338,502 1172,433 1166,458 1110,447 1114,421 Z M949,522 956,568 913,576 900,532 763,588 786,628 749,653 721,616 616,721 653,749 628,786 588,763 532,900 576,913 568,956 522,949 522,1099 568,1092 576,1135 532,1148 588,1285 628,1262 653,1299 616,1327 721,1432 749,1395 786,1420 763,1460 900,1516 913,1472 956,1480 949,1526 1099,1526 1092,1480 1135,1472 1148,1516 1285,1460 1262,1420 1299,1395 1327,1432 1432,1327 1395,1299 1420,1262 1460,1285 1516,1148 1472,1135 1480,1092 1526,1099 1526,949 1480,956 1472,913 1516,900 1460,763 1420,786 1395,749 1432,721 1327,616 1299,653 1262,628 1285,588 1148,532 1135,576 1092,568 1099,522 Z"/>
+<path id="wall-t3928c" class="rm-s-wall_built" data-layer="walls" d="M876,433 710,502"/>
+<path id="wall-t8c959" class="rm-s-wall_built" data-layer="walls" d="M661,534 534,661"/>
+<path id="wall-t6525c" class="rm-s-wall_built" data-layer="walls" d="M502,710 433,876"/>
+<path id="wall-t48a11" class="rm-s-wall_built" data-layer="walls" d="M421,934 421,1114"/>
+<path id="wall-t68766" class="rm-s-wall_built" data-layer="walls" d="M433,1172 502,1338"/>
+<path id="wall-te956e" class="rm-s-wall_built" data-layer="walls" d="M534,1387 661,1514"/>
+<path id="wall-t9aa02" class="rm-s-wall_built" data-layer="walls" d="M710,1546 876,1615"/>
+<path id="wall-t0356c" class="rm-s-wall_built" data-layer="walls" d="M934,1627 1114,1627"/>
+<path id="wall-t7af4e" class="rm-s-wall_built" data-layer="walls" d="M1172,1615 1338,1546"/>
+<path id="wall-t25ed6" class="rm-s-wall_built" data-layer="walls" d="M1387,1514 1514,1387"/>
+<path id="wall-td8a72" class="rm-s-wall_built" data-layer="walls" d="M1546,1338 1615,1172"/>
+<path id="wall-t8bce9" class="rm-s-wall_built" data-layer="walls" d="M1627,1114 1627,934"/>
+<path id="wall-tdcfe6" class="rm-s-wall_built" data-layer="walls" d="M1615,876 1546,710"/>
+<path id="wall-t45580" class="rm-s-wall_built" data-layer="walls" d="M1514,661 1387,534"/>
+<path id="wall-t56ebd" class="rm-s-wall_built" data-layer="walls" d="M1338,502 1172,433"/>
+<path id="wall-tfecaa" class="rm-s-wall_built" data-layer="walls" d="M1114,421 934,421"/>
+</g>
+<g id="plinths" data-name="Plinths">
+<path id="floor-11" class="rm-f-floor_built" data-layer="floor-L0" d="M928,384 919,321 852,334 867,396 Z"/>
+<path id="floor-12" class="rm-f-floor_built" data-layer="floor-L0" d="M692,472 658,414 601,452 640,506 Z"/>
+<path id="floor-13" class="rm-f-floor_built" data-layer="floor-L0" d="M506,640 452,601 414,658 472,692 Z"/>
+<path id="floor-14" class="rm-f-floor_built" data-layer="floor-L0" d="M396,867 334,852 321,919 384,928 Z"/>
+<path id="floor-15" class="rm-f-floor_built" data-layer="floor-L0" d="M384,1120 321,1129 334,1196 396,1181 Z"/>
+<path id="floor-16" class="rm-f-floor_built" data-layer="floor-L0" d="M472,1356 414,1390 452,1447 506,1408 Z"/>
+<path id="floor-17" class="rm-f-floor_built" data-layer="floor-L0" d="M640,1542 601,1596 658,1634 692,1576 Z"/>
+<path id="floor-18" class="rm-f-floor_built" data-layer="floor-L0" d="M867,1652 852,1714 919,1727 928,1664 Z"/>
+<path id="floor-19" class="rm-f-floor_built" data-layer="floor-L0" d="M1120,1664 1129,1727 1196,1714 1181,1652 Z"/>
+<path id="floor-20" class="rm-f-floor_built" data-layer="floor-L0" d="M1356,1576 1390,1634 1447,1596 1408,1542 Z"/>
+<path id="floor-21" class="rm-f-floor_built" data-layer="floor-L0" d="M1542,1408 1596,1447 1634,1390 1576,1356 Z"/>
+<path id="floor-22" class="rm-f-floor_built" data-layer="floor-L0" d="M1652,1181 1714,1196 1727,1129 1664,1120 Z"/>
+<path id="floor-23" class="rm-f-floor_built" data-layer="floor-L0" d="M1664,928 1727,919 1714,852 1652,867 Z"/>
+<path id="floor-24" class="rm-f-floor_built" data-layer="floor-L0" d="M1576,692 1634,658 1596,601 1542,640 Z"/>
+<path id="floor-25" class="rm-f-floor_built" data-layer="floor-L0" d="M1408,506 1447,452 1390,414 1356,472 Z"/>
+<path id="floor-26" class="rm-f-floor_built" data-layer="floor-L0" d="M1181,396 1196,334 1129,321 1120,384 Z"/>
+<path id="wall-t3acb7" class="rm-s-wall_built" data-layer="walls" d="M938,447 882,458 876,433 867,396 928,384 934,421 Z"/>
+<path id="wall-t36b0b" class="rm-s-wall_built" data-layer="walls" d="M928,384 919,321 852,334 867,396"/>
+<path id="wall-101" class="rm-s-wall_built" data-layer="walls" d="M723,523 676,555 661,534 640,506 692,472 710,502 Z"/>
+<path id="wall-t101ff" class="rm-s-wall_built" data-layer="walls" d="M692,472 658,414 601,452 640,506"/>
+<path id="wall-td0b1e" class="rm-s-wall_built" data-layer="walls" d="M555,676 523,723 502,710 472,692 506,640 534,661 Z"/>
+<path id="wall-td82af" class="rm-s-wall_built" data-layer="walls" d="M506,640 452,601 414,658 472,692"/>
+<path id="wall-t4aae0" class="rm-s-wall_built" data-layer="walls" d="M458,882 447,938 421,934 384,928 396,867 433,876 Z"/>
+<path id="wall-t89177" class="rm-s-wall_built" data-layer="walls" d="M396,867 334,852 321,919 384,928"/>
+<path id="wall-t5dd80" class="rm-s-wall_built" data-layer="walls" d="M447,1110 458,1166 433,1172 396,1181 384,1120 421,1114 Z"/>
+<path id="wall-t511e1" class="rm-s-wall_built" data-layer="walls" d="M384,1120 321,1129 334,1196 396,1181"/>
+<path id="wall-ta0eb5" class="rm-s-wall_built" data-layer="walls" d="M523,1325 555,1372 534,1387 506,1408 472,1356 502,1338 Z"/>
+<path id="wall-td7cc3" class="rm-s-wall_built" data-layer="walls" d="M472,1356 414,1390 452,1447 506,1408"/>
+<path id="wall-102" class="rm-s-wall_built" data-layer="walls" d="M676,1493 723,1525 710,1546 692,1576 640,1542 661,1514 Z"/>
+<path id="wall-ta5868" class="rm-s-wall_built" data-layer="walls" d="M640,1542 601,1596 658,1634 692,1576"/>
+<path id="wall-103" class="rm-s-wall_built" data-layer="walls" d="M882,1590 938,1601 934,1627 928,1664 867,1652 876,1615 Z"/>
+<path id="wall-tf158f" class="rm-s-wall_built" data-layer="walls" d="M867,1652 852,1714 919,1727 928,1664"/>
+<path id="wall-104" class="rm-s-wall_built" data-layer="walls" d="M1110,1601 1166,1590 1172,1615 1181,1652 1120,1664 1114,1627 Z"/>
+<path id="wall-tae2ac" class="rm-s-wall_built" data-layer="walls" d="M1120,1664 1129,1727 1196,1714 1181,1652"/>
+<path id="wall-t4908e" class="rm-s-wall_built" data-layer="walls" d="M1325,1525 1372,1493 1387,1514 1408,1542 1356,1576 1338,1546 Z"/>
+<path id="wall-t36524" class="rm-s-wall_built" data-layer="walls" d="M1356,1576 1390,1634 1447,1596 1408,1542"/>
+<path id="wall-t129ee" class="rm-s-wall_built" data-layer="walls" d="M1493,1372 1525,1325 1546,1338 1576,1356 1542,1408 1514,1387 Z"/>
+<path id="wall-t41330" class="rm-s-wall_built" data-layer="walls" d="M1542,1408 1596,1447 1634,1390 1576,1356"/>
+<path id="wall-t8197a" class="rm-s-wall_built" data-layer="walls" d="M1590,1166 1601,1110 1627,1114 1664,1120 1652,1181 1615,1172 Z"/>
+<path id="wall-tcf19e" class="rm-s-wall_built" data-layer="walls" d="M1652,1181 1714,1196 1727,1129 1664,1120"/>
+<path id="wall-t8dd61" class="rm-s-wall_built" data-layer="walls" d="M1601,938 1590,882 1615,876 1652,867 1664,928 1627,934 Z"/>
+<path id="wall-td088b" class="rm-s-wall_built" data-layer="walls" d="M1664,928 1727,919 1714,852 1652,867"/>
+<path id="wall-t6e64e" class="rm-s-wall_built" data-layer="walls" d="M1525,723 1493,676 1514,661 1542,640 1576,692 1546,710 Z"/>
+<path id="wall-t20acf" class="rm-s-wall_built" data-layer="walls" d="M1576,692 1634,658 1596,601 1542,640"/>
+<path id="wall-105" class="rm-s-wall_built" data-layer="walls" d="M1372,555 1325,523 1338,502 1356,472 1408,506 1387,534 Z"/>
+<path id="wall-tca5d9" class="rm-s-wall_built" data-layer="walls" d="M1408,506 1447,452 1390,414 1356,472"/>
+<path id="wall-t9e680" class="rm-s-wall_built" data-layer="walls" d="M1166,458 1110,447 1114,421 1120,384 1181,396 1172,433 Z"/>
+<path id="wall-tc333f" class="rm-s-wall_built" data-layer="walls" d="M1181,396 1196,334 1129,321 1120,384"/>
+</g>
+</svg>
