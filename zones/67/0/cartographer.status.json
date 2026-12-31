@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0ba95bef129f67bbbc852a867a70485e6c9f09f2",
+    "features.geojson": "922fbe354325297559d37e0a557dabce2823969a",
+    "frame.json": "0356d1e80637b1e0ff8de7566f2d31b15566f730",
+    "trim.json": "f01e03d3f9a517786d56a972133f8d98353f3b63",
+    "walkable.geojson": "033dca2fd587476068bbb375331d0dc22afa3c78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "a6fd7bc1cb34e827fd81ccb71c9fb6fe092581c9",
+    "edges.geojson": "0ba95bef129f67bbbc852a867a70485e6c9f09f2",
+    "features.geojson": "922fbe354325297559d37e0a557dabce2823969a",
+    "frame.json": "0356d1e80637b1e0ff8de7566f2d31b15566f730",
+    "trim.json": "f01e03d3f9a517786d56a972133f8d98353f3b63",
+    "walkable.geojson": "033dca2fd587476068bbb375331d0dc22afa3c78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-left-out",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     704,
+     1138,
+     1240,
+     1632
+    ]
+   },
+   "text": "Left out on purpose after the remark no-torn-arena: both tunnels south of the gates at y 1136, the torn round arena, its south-east tunnel and the broken west tunnel. The pictures and walkable.geojson still show them. Draw no floor, lines, landmarks, labels or arrows there. This settles F001 and F002; the arena is map 67/101.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-gates",
+   "applies_to": {
+    "box": [
+     728,
+     1128,
+     1008,
+     1144
+    ]
+   },
+   "text": "The two gates at (755,1136) and (980,1136) are closed built walls from side to side, and the ways end there (remark no-torn-arena). They are no doors in the data. The door _1v0 at (980,912) further north is another one and stays open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     952,
+     904,
+     1006,
+     920
+    ]
+   },
+   "id": "door-1v0",
+   "text": "The door _1v0 stands in a wooden palisade that closes the rest of the tunnel: two short built walls, with an opening of 22 px between them. The short lines are meant.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     690,
+     596,
+     1044,
+     1100
+    ]
+   },
+   "id": "hall-ledges",
+   "text": "Three ledges end in the open where the drop turns into steps or a slope people walk: at (971,602), (1013,779) and (723,1045). People walk round each in the same hall, so none needs a red arrow (E-09).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1160,
+     688,
+     1364,
+     832
+    ]
+   },
+   "id": "way-out-short",
+   "text": "The way past the exit to Bhaflau Thickets is a short piece going south, as there is no game map to follow (E-02). In the data it goes on south, then east to x 1341.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0ba95bef129f67bbbc852a867a70485e6c9f09f2",
+    "features.geojson": "922fbe354325297559d37e0a557dabce2823969a",
+    "frame.json": "0356d1e80637b1e0ff8de7566f2d31b15566f730",
+    "trim.json": "f01e03d3f9a517786d56a972133f8d98353f3b63",
+    "walkable.geojson": "033dca2fd587476068bbb375331d0dc22afa3c78"
+   },
+   "outputs": {
+    "drawing.svg": "80e453e9fdfacf95949fbb8c4531b3b67f63131d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "a6fd7bc1cb34e827fd81ccb71c9fb6fe092581c9",
+    "edges.geojson": "0ba95bef129f67bbbc852a867a70485e6c9f09f2",
+    "features.geojson": "922fbe354325297559d37e0a557dabce2823969a",
+    "frame.json": "0356d1e80637b1e0ff8de7566f2d31b15566f730",
+    "trim.json": "f01e03d3f9a517786d56a972133f8d98353f3b63",
+    "walkable.geojson": "033dca2fd587476068bbb375331d0dc22afa3c78"
+   },
+   "outputs": {
+    "drawing.svg": "112b4443c9f53c6c4ecd6e01bf939516f97ec08b"
+   }
+  }
+ ]
+}

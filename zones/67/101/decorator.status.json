@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "be9ea62806ebfbcae43f16791f7e656fe2334cfc",
+    "edges.geojson": "c100d34f205386f157e53cc1c1259effa40d4cd2",
+    "features.geojson": "919094162327a1f82d30512d0d51771dd3c4d904",
+    "frame.json": "bc6ea401ec30cf0fbc632a947aef0e913726326d",
+    "trim.json": "f74fff7df5b95c6c49f9b01b38aaee94fcae6db0",
+    "walkable.geojson": "5087bb26b6a9c66f3e93b3139010b32e4d8f20fa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg has no shapes and labels.json no labels, on purpose. This map has no game map, and T-06 allows only the scenery a game map draws. The data has no water, no exit and no place name.",
+   "applies_to": {
+    "box": [
+     472,
+     408,
+     1584,
+     1652
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "balconies-left-out",
+   "text": "Seen in 3D: five wooden balconies about 7 yalm over the arena, carved posts along the rim, and trees and bushes. The balconies jut out over floor people walk on, so their outlines would read as obstacles there. If an editor wants them as landmarks, the ledge trim shows their shapes.",
+   "applies_to": {
+    "box": [
+     880,
+     952,
+     1352,
+     1432
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dark-ring-no-water",
+   "text": "The dark ring in the arena is walkable ground with smooth slopes, and the data has no water there. It has no water colour and no edge on purpose.",
+   "applies_to": {
+    "box": [
+     964,
+     1040,
+     1268,
+     1344
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-tunnel-ramp",
+   "text": "The north tunnel climbs about 9 yalm, but the texture has no lines across it. It is a ramp, so no stairs are drawn (F-08).",
+   "applies_to": {
+    "box": [
+     860,
+     415,
+     1000,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "be9ea62806ebfbcae43f16791f7e656fe2334cfc",
+    "edges.geojson": "c100d34f205386f157e53cc1c1259effa40d4cd2",
+    "features.geojson": "919094162327a1f82d30512d0d51771dd3c4d904",
+    "frame.json": "bc6ea401ec30cf0fbc632a947aef0e913726326d",
+    "trim.json": "f74fff7df5b95c6c49f9b01b38aaee94fcae6db0",
+    "walkable.geojson": "5087bb26b6a9c66f3e93b3139010b32e4d8f20fa"
+   },
+   "outputs": {
+    "decor.svg": "acdcbb5d9dbc4373435ea24473f33989fa63a329",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

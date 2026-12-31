@@ -1,0 +1,117 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "80e453e9fdfacf95949fbb8c4531b3b67f63131d",
+    "edges.geojson": "0ba95bef129f67bbbc852a867a70485e6c9f09f2",
+    "features.geojson": "922fbe354325297559d37e0a557dabce2823969a",
+    "frame.json": "0356d1e80637b1e0ff8de7566f2d31b15566f730",
+    "trim.json": "f01e03d3f9a517786d56a972133f8d98353f3b63",
+    "walkable.geojson": "033dca2fd587476068bbb375331d0dc22afa3c78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "112b4443c9f53c6c4ecd6e01bf939516f97ec08b",
+    "edges.geojson": "0ba95bef129f67bbbc852a867a70485e6c9f09f2",
+    "features.geojson": "922fbe354325297559d37e0a557dabce2823969a",
+    "frame.json": "0356d1e80637b1e0ff8de7566f2d31b15566f730",
+    "trim.json": "f01e03d3f9a517786d56a972133f8d98353f3b63",
+    "walkable.geojson": "033dca2fd587476068bbb375331d0dc22afa3c78"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg has no shapes, on purpose. The data shows no water, stairs or free rocks in the halls, and there is no game map whose landmarks could be followed. A dungeon has no trees (L-09). South of the two gates at y 1136 nothing is drawn, after the remark no-torn-arena.",
+   "applies_to": {
+    "box": [
+     690,
+     420,
+     1240,
+     1140
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ledges-no-arrow",
+   "text": "No red arrow at the three ledges: each is a grassy bank with a slope round its end in the same hall, so people get back up (E-09). stops.geojson lists no drop.",
+   "applies_to": {
+    "box": [
+     690,
+     596,
+     1044,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "80e453e9fdfacf95949fbb8c4531b3b67f63131d",
+    "edges.geojson": "0ba95bef129f67bbbc852a867a70485e6c9f09f2",
+    "features.geojson": "922fbe354325297559d37e0a557dabce2823969a",
+    "frame.json": "0356d1e80637b1e0ff8de7566f2d31b15566f730",
+    "trim.json": "f01e03d3f9a517786d56a972133f8d98353f3b63",
+    "walkable.geojson": "033dca2fd587476068bbb375331d0dc22afa3c78"
+   },
+   "outputs": {
+    "decor.svg": "56818187c1d3f920f7a5d55bab24d34ddddffa89",
+    "labels.json": "8cfd5f3ffdbd99b7939a1912ad8241ca49390382"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "112b4443c9f53c6c4ecd6e01bf939516f97ec08b",
+    "edges.geojson": "0ba95bef129f67bbbc852a867a70485e6c9f09f2",
+    "features.geojson": "922fbe354325297559d37e0a557dabce2823969a",
+    "frame.json": "0356d1e80637b1e0ff8de7566f2d31b15566f730",
+    "trim.json": "f01e03d3f9a517786d56a972133f8d98353f3b63",
+    "walkable.geojson": "033dca2fd587476068bbb375331d0dc22afa3c78"
+   },
+   "outputs": {
+    "decor.svg": "a4a4941cd2729f3806e0ca4cf2a36aecd8800df3",
+    "labels.json": "b66425f35772b9242e73b7770c093fb6e6bb78e9"
+   }
+  }
+ ]
+}

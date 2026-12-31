@@ -1,0 +1,88 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the arena floor, the way in from the north, and the three gated tunnels nobody can enter",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_w_rz_*"
+     ],
+     "why": "the trees round and in the arena and the plants on its walls, whose crowns lie over the floor"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      165,
+      0,
+      512,
+      512
+     ],
+     "why": "the tunnel ceilings, the five wooden balconies on the arena wall with their banners, and the slope and ledge above the wall"
+    },
+    {
+     "op": "cut",
+     "h": -2.5,
+     "box": [
+      110,
+      335,
+      165,
+      370
+     ],
+     "why": "the ceiling over the bend of the south-west tunnel; its floor climbs there from -7.3 to -4.4, so the cut over the reached floor would take the floor too"
+    },
+    {
+     "op": "cut",
+     "h": 3,
+     "box": [
+      110,
+      290,
+      165,
+      335
+     ],
+     "why": "the ceiling over the north end of the south-west tunnel, where the floor climbs from -4.4 to 0.8"
+    }
+   ]
+  },
+  {
+   "name": "ledge",
+   "why": "the ledge round the arena, over the mouths of the four tunnels, with the five balconies; nobody gets up there, but it is raised ground beside the floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      262,
+      282,
+      296,
+      314
+     ]
+    }
+   ],
+   "exclude": [],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_w_rz_*"
+     ],
+     "why": "the trees and plants, whose crowns lie over the ledge"
+    },
+    {
+     "op": "cut",
+     "h": 2,
+     "why": "the high slope behind the ledge, the tops of the balcony houses and the tunnel ceilings outside the arena"
+    }
+   ]
+  }
+ ]
+}
