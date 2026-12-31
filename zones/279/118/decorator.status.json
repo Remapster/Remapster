@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c873fcb9612ca6de90d57b541ce2ae1d1a5e58c8",
+    "edges.geojson": "cfb0aaddb4adacb67cef923c08a295916d4e1017",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "12d6496052b75226512b2350d2b2921a84d9e822",
+    "trim.json": "ef76031d05d5351239c11e0d16145266c88affd7",
+    "walkable.geojson": "542173e4627fecfc5c9f1b40e99e90352b4ca720"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "backdrop-models",
+   "text": "In the 3D view (mg view) large tower, rock and moss models lie across the arena and cut through its walls and floor. The arena trim leaves them out, and the walkable and reachable floor runs straight through where they stand; barriers and stops are empty. They look like backdrop at the same coordinates, so nothing of them is drawn. This is a judgement from the data, not seen in the game: please confirm that the arena's middle is free.",
+   "applies_to": {
+    "box": [
+     621,
+     621,
+     1427,
+     1427
+    ]
+   },
+   "for": [
+    "surveyor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "braziers-round",
+   "text": "The four braziers are drawn as two plain circles each, at their true place and about their true size (outer edge 30 px). Their real bowl is a hexagon, turned differently from one to the next; the circle keeps all four alike.",
+   "applies_to": {
+    "box": [
+     744,
+     744,
+     1304,
+     1304
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the map has no exit, no game map, and no file here names a place in the arena.",
+   "applies_to": {
+    "box": [
+     621,
+     621,
+     1427,
+     1427
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c873fcb9612ca6de90d57b541ce2ae1d1a5e58c8",
+    "edges.geojson": "cfb0aaddb4adacb67cef923c08a295916d4e1017",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "12d6496052b75226512b2350d2b2921a84d9e822",
+    "trim.json": "ef76031d05d5351239c11e0d16145266c88affd7",
+    "walkable.geojson": "542173e4627fecfc5c9f1b40e99e90352b4ca720"
+   },
+   "outputs": {
+    "decor.svg": "315dff9fa91405d943c8d1c0fbe4693902d5ad6f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

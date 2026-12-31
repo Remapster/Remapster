@@ -1,0 +1,111 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "12d6496052b75226512b2350d2b2921a84d9e822",
+    "walkable.geojson": "542173e4627fecfc5c9f1b40e99e90352b4ca720"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim",
+   "text": "One square arena, laid stone, floor at 0. Its rim is the wall between the 16 pillars, broken in places but closed all round: the data has no exit and no passage, so the rim has no opening. The wall lines show the wall as two or three lines side by side; it is one wall about half a yalm thick, 1 yalm with its rails. The floor ends at its inner face.",
+   "applies_to": {
+    "box": [
+     148,
+     148,
+     364,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "outer-strip",
+   "text": "Outside the wall the stone slab goes on for about 2 to 3 yalms, to a ragged edge. Nobody gets there. The lines along the ragged edge and the straight ones just outside the wall are of this strip, not of the rim.",
+   "applies_to": {
+    "box": [
+     130,
+     130,
+     380,
+     380
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "braziers",
+   "text": "Four standing braziers, 3.9 yalms high, at map units (192, 192), (320, 192), (192, 320) and (320, 320). People walk round them. The wall lines do not show them.",
+   "applies_to": {
+    "box": [
+     186,
+     186,
+     326,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-islands",
+   "text": "There is no game map to compare with. The trim removes the floating islands and rocks, and the platform about 30 yalms up in the west with its arch, pillars and lamp. Two islands stand right over the arena in the data, and the larger one cuts down through its floor; the floor people walk on runs on through it without a gap, so it is taken as scenery.",
+   "applies_to": {
+    "box": [
+     0,
+     0,
+     512,
+     512
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "12d6496052b75226512b2350d2b2921a84d9e822",
+    "walkable.geojson": "542173e4627fecfc5c9f1b40e99e90352b4ca720"
+   },
+   "outputs": {
+    "trim.json": "ef76031d05d5351239c11e0d16145266c88affd7"
+   }
+  }
+ ]
+}
