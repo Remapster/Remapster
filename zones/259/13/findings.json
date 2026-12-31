@@ -153,6 +153,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "The cartographer has not run since: floor-32 and floor-33 still have solid sides past the side walls, floor-5 and floor-6 dashed ones. It is a blemish and misleads nobody."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-32 and floor-33 now have data-covered=\"yes\"; floor-5 and floor-6 already had it from master and keep it. In the preview all four ends have dashed sides, and the sides over both chambers (wall-43 to wall-46) are solid. mg view from above both decks shows the same at all four ends: a framed opening in the side wall with a covered way behind it.",
+     "changed": [
+      "floor-32",
+      "floor-33"
+     ]
     }
    ]
   },

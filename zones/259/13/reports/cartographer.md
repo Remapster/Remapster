@@ -1,18 +1,18 @@
-# Report, map 259/13, round r0
+# Report, map 259/13, round r0 (regeneration ticket)
 
-There were no remarks and no findings.
+## Remarks and findings
+- **south-footbridge-ends-dashed** and finding **F001**: done. The two ends of the south footbridge past the side walls (floor-32, floor-33) are marked as covered, so their sides are dashed. The ends of the north footbridge (floor-5, floor-6) had the mark from master already; I kept it. The sides over both chambers stay solid.
+- Checked in 3D from above both decks: at all four ends the footbridge goes through a framed opening in the side wall into a covered way.
 
-## What I drew
-- The plank ways, platforms, chambers and two halls as floor, each edge a ledge (the ground lies 6 to 11 yalms below).
-- The outer walls of the channels round them, with the narrow necks between the chambers.
-- The five passages open, with a short way past each, marked as covered because a gate stands there.
-- The two footbridges of map 259/4 on the upper level, with the way running on under them.
+Nothing else in the drawing changed in this run. In the handoff, the two entries on the footbridges now say that the ends are dashed.
 
-## Moved or left out on purpose
-- Lines are ruled straight on whole px, up to a few px from the traced lines. Where the traced lines stop at the necks and at the south gates, I closed them from the walkable floor.
+## Left as it was, on purpose
+- Lines are ruled straight on whole px, up to a few px from the traced lines.
 - The south crossing chamber has no traced walls: its shape is copied from the twin chamber 768 px further north.
-- Wall niches, corner posts, the eight square pillars at the corners of the halls (5 yalms wide, not on the game map), crates, timber stacks and roof beams are left out.
+- Wall niches, corner posts, the eight square pillars at the corners of the halls, crates, timber stacks and roof beams are left out. The 13 drops without a line that `svgq.py finish` names were there before; the last run put them down to such things, and I did not look at each again.
+- `svgq.py finish` names door _77q as having no line: it is the gate to 259/14, and the way is open there as at the other four gates.
 
 ## Unsure
-- The four openings in the south hall's deck have no pit mark. W-12 read strictly would fill them brown; the game map gives them the same green as the ground outside the deck. If the ground gets no tint, add `data-pit="1"` to the four closed ledges ledge-t70f1d, ledge-t4b015, ledge-t4d3ee and ledge-t9a5c7.
+- The style guide has a newer rule for caves (E-02 in walls.html, 2026-12-30): there the sides of a way past a passage are solid, and dashed only under a gate, a building or an upper floor. I took it not to apply here, as the walls are masonry and the ways are planks, and followed the remark. If an editor counts the waterways as a cave, all four ends would be solid instead.
 - How far the footbridges should run on past the side walls: 32 px here, about 12 px on the game map.
+- The four openings in the south hall's deck have no pit mark: the game map gives them the same green as the ground outside the deck. If that ground gets no tint, add `data-pit="1"` to ledge-t70f1d, ledge-t4b015, ledge-t4d3ee and ledge-t9a5c7.
