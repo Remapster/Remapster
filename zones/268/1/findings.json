@@ -153,6 +153,29 @@
     "reviewer:east-shore-full-lines": "taken as wanted: no finding on the full lines, none asking for a sign of the crossing"
    },
    "summary": "Both changed remarks are followed: a two-way arrow at each climb and full lines on the east shore of the south pool. The caves, five exits and three pools match the game map and the data, every way is open, and the two ledges now have their shadow. One fault: the one large free rock, at the junction in H-9, is not drawn."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T08:44Z",
+   "reviewed": {
+    "decor.svg": "be2df0037aad1405081a33424c0ef334efb3d368",
+    "drawing.svg": "3781039905c5a74517651cbc9e602c78d91fef62",
+    "labels.json": "4cf6dddfe78bf6d9f8a531767efd00dc8b6612a7",
+    "map.svg": "45560e5e98a38d31194cb29a7b91ed2bcf5a7563"
+   },
+   "coverage": {
+    "H-9": "wall-20 is a closed outline round the free rock, paper inside, floor on all sides and clear of wall-t70ab0; clean",
+    "H-8": "Unchanged, junction open; clean",
+    "I-8": "Unchanged, tunnel whole; clean",
+    "I-9": "Unchanged, no line at the gate; the flag of door _7g2 only repeats _7g3, which is open; clean",
+    "G-8": "Unchanged, chamber and tunnels open; clean",
+    "G-9": "Unchanged, climb.west and its ledge with the shadow stand; clean",
+    "G-10": "Unchanged, climb.east and ledge-1 stand; clean",
+    "H-10": "Unchanged, way to the south exit open; clean",
+    "I-10": "Unchanged, cave open to three ways; clean"
+   },
+   "summary": "F003 is fixed: the free rock in the junction in H-9 is drawn, with paper inside and open floor all round. Nothing else changed, and nothing is open. Both changed remarks, the climb arrows and the full lines on the east shore, are still in the map."
   }
  ],
  "findings": [
@@ -258,7 +281,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The free rock in the junction is not drawn",
@@ -281,6 +304,13 @@
       "wall-20",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-20 is one closed outline at the rock's place in the height map and texture, with bare paper inside. Its south end is about 5 px from the line of wall-t70ab0, so the strip of floor between them shows."
     }
    ]
   }
