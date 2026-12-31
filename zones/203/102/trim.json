@@ -1,0 +1,25 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the one floor of the map: the corridor from Fei'Yin and the round arena",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceiling and vaults over the corridor and the arena"
+    }
+   ],
+   "tracing": {
+    "city_shortest_line_yalm": 2
+   }
+  }
+ ]
+}

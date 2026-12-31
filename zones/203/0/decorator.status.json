@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e805f1b2e43c2a67f1c74ed69e376e9274ea33e3",
+    "edges.geojson": "5bc91e2d1d5433e066af3ed0cbf7a2206a15e804",
+    "features.geojson": "8c23b16922351ba6afb1ddc2d686c5a7e8ecaada",
+    "frame.json": "9278ead61f607ba4784268a509e8094f7cbcd41d",
+    "trim.json": "44fa136e63af46daaff6a0b0d021a0c94e374f62",
+    "walkable.geojson": "e1f2bf30e74fc0755f481a398b8cbd21c06fce8c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "carved-stone-drawn",
+   "text": "The carved standing stone is drawn from above: its round base, 34 px wide, and the upright stone on it, flat on the south-west side where the emblem is. The data has two copies of it, slightly apart; they are drawn as one. The floor under it is meant.",
+   "applies_to": {
+    "box": [
+     1410,
+     482,
+     1450,
+     522
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-cracks-left-out",
+   "text": "The thin cracks in the floor of the cave way and the broken rock at its north-west bend are left out on purpose: they stop nobody, and as lines they would read as ledges.",
+   "applies_to": {
+    "box": [
+     488,
+     800,
+     1140,
+     1560
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e805f1b2e43c2a67f1c74ed69e376e9274ea33e3",
+    "edges.geojson": "5bc91e2d1d5433e066af3ed0cbf7a2206a15e804",
+    "features.geojson": "8c23b16922351ba6afb1ddc2d686c5a7e8ecaada",
+    "frame.json": "9278ead61f607ba4784268a509e8094f7cbcd41d",
+    "trim.json": "44fa136e63af46daaff6a0b0d021a0c94e374f62",
+    "walkable.geojson": "e1f2bf30e74fc0755f481a398b8cbd21c06fce8c"
+   },
+   "outputs": {
+    "decor.svg": "96db974b13bfb19a3450e0e9f119b5dbb3493a44",
+    "labels.json": "5301779a733b7de6450494d3865c2fd013203d11"
+   }
+  }
+ ]
+}

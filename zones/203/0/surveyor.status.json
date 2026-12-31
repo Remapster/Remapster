@@ -1,0 +1,127 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (cloister 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8c23b16922351ba6afb1ddc2d686c5a7e8ecaada",
+    "frame.json": "9278ead61f607ba4784268a509e8094f7cbcd41d",
+    "walkable.geojson": "e1f2bf30e74fc0755f481a398b8cbd21c06fce8c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wall-line-gaps",
+   "text": "The wall lines have three gaps that are no openings: at the outer side of the north-west bend (px 524-608, 832-932), on the south side where the way meets the arena (px 1200-1305, 800-900), and at the outer side of the south bend past the exit (px 500-590, 1815-1920). The rock wall stands there in the 3D pictures. Draw it along the edge of the floor in the texture. No tracing setting that was tried closed them.",
+   "applies_to": {
+    "box": [
+     125,
+     200,
+     327,
+     480
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "carved-stone",
+   "text": "The object in the north-east of the arena is a carved standing stone with a blue emblem, about 2.6 yalms high and about 2.7 yalms (34 px) wide at its base, kept whole. The data has two copies of it, slightly apart and turned; they read as one stone. The floor data has a larger, odd-shaped hole around it: that is no wall, the floor runs up to the stone.",
+   "applies_to": {
+    "box": [
+     350,
+     118,
+     365,
+     133
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-centre-hole",
+   "text": "The tiny hole in the floor data at the middle of the arena is no object: the ground there is a shallow bowl, 0.5 yalm deep, with nothing standing in it. Draw plain floor.",
+   "applies_to": {
+    "box": [
+     325,
+     146,
+     337,
+     158
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "floor-past-exit",
+   "text": "The pictures show the way on past the exit to Fei'Yin, round a bend to the west until the data ends. It is not walkable on this map: only a short piece belongs in context.",
+   "applies_to": {
+    "box": [
+     75,
+     408,
+     157,
+     490
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "high-ledges",
+   "text": "The cut removes three small patches of floor data 4 to 8 yalms up in the rock and roof (px 1163,750; 642,949; 472,1803). They are ledges of the rock that nobody reaches, no floor of the map. There is no game map to compare with.",
+   "applies_to": {
+    "box": [
+     110,
+     178,
+     296,
+     458
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8c23b16922351ba6afb1ddc2d686c5a7e8ecaada",
+    "frame.json": "9278ead61f607ba4784268a509e8094f7cbcd41d",
+    "walkable.geojson": "e1f2bf30e74fc0755f481a398b8cbd21c06fce8c"
+   },
+   "outputs": {
+    "trim.json": "44fa136e63af46daaff6a0b0d021a0c94e374f62"
+   }
+  }
+ ]
+}
