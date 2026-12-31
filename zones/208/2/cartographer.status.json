@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "642b838972decc8a2124a905e5386210f8bacbd1",
+    "edges.geojson": "b7f190796b55000cc190bd9abd80dc0ab6faaf1d",
+    "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+    "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+    "trim.json": "5a909047e6bd49f98b8bb88257cf93d21ce7cb04",
+    "walkable.geojson": "123936eccfabd40ed5e180b25a72703f1efb640e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "trap-pits",
-   "text": "The two round pits in the caves at E-11 and M-9 are trap floors (_5so, _5sp): plain floor by R-07, no hole. The one at E-11 drops into the lower tunnels, the one at M-9 into map 208/1. The lines round them are the rims of the sand bowls (ledges, about 3 to 4 yalm down to the trap floor). Each rim is open for about 20 px where the slope is gentler. Whether the trap floors get a label is for the decorator (R-07: only where the game map or a remark names it).",
    "applies_to": {
     "box": [
      608,
@@ -50,17 +66,17 @@
      1420
     ]
    },
+   "id": "trap-pits",
+   "text": "The two round pits in the caves at E-11 and M-9 are trap floors (_5so, _5sp): plain floor by R-07, no hole. The one at E-11 drops into the lower tunnels, the one at M-9 into map 208/1. The lines round them are the rims of the sand bowls (ledges, about 3 to 4 yalm down to the trap floor). Each rim is open for about 20 px where the slope is gentler. Whether the trap floors get a label is for the decorator (R-07: only where the game map or a remark names it). The stop lines run across both gaps, and at E-11 they show no way back up; the full-size height map has a smooth slope there (W-05), so the gaps stay.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "trap-pit-m9",
-   "text": "The second trap floor, _5sp, a way down to map 208/1. Plain floor, see trap-pits.",
    "applies_to": {
     "box": [
      1632,
@@ -69,6 +85,8 @@
      1184
     ]
    },
+   "id": "trap-pit-m9",
+   "text": "The second trap floor, _5sp, a way down to map 208/1. Plain floor, see trap-pits.",
    "for": [
     "decorator",
     "reviewer"
@@ -78,9 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lower-tunnels-apart",
-   "meant": true,
-   "text": "The lower tunnels, with the exit to Western Altepa Desert, join the rest of the map only through the trap floor in the cave at E-11, so reach calls exit z5sa cut off. That is so in the game. The start of the tunnel lies under the cave: its walls are dashed there.",
    "applies_to": {
     "box": [
      340,
@@ -89,6 +104,9 @@
      1850
     ]
    },
+   "id": "lower-tunnels-apart",
+   "meant": true,
+   "text": "The lower tunnels, with the exit to Western Altepa Desert, join the rest of the map only through the trap floor in the cave at E-11, so reach calls exit z5sa cut off. That is so in the game. The start of the tunnel lies under the cave: its walls are dashed there.",
    "for": [
     "decorator",
     "reviewer"
@@ -98,8 +116,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tunnels-not-on-game-map",
-   "text": "The game map draws nothing south of the cave at E-11. The tunnels, the cave at F-14 and the west exit come from the data.",
    "applies_to": {
     "box": [
      340,
@@ -108,6 +124,8 @@
      1850
     ]
    },
+   "id": "tunnels-not-on-game-map",
+   "text": "The game map draws nothing south of the cave at E-11. The tunnels, the cave at F-14 and the west exit come from the data.",
    "for": [
     "decorator",
     "reviewer"
@@ -117,27 +135,25 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pit-f14",
-   "text": "The basin east of the cave at F-14 is drawn as a pit (data-pit, W-12). The data flags water there, but the 3D view shows a dry earth floor about 4 yalm down that nobody reaches: please draw no water. The rock ledges on its far side are left out.",
    "applies_to": {
     "box": [
-     856,
-     1748,
-     928,
-     1828
+     858,
+     1753,
+     916,
+     1826
     ]
    },
+   "id": "pond-f14",
+   "text": "The basin at G-14, east of the cave at F-14, is a pond, not a pit (remark hollows-with-water, W-12): the floor data has deep water at its bottom. Its edge is the closed line wall-t305da, without a mark and with no floor inside. Decorator: fill it up to that line with the pond colour, rm-f-pond (S-03). This takes back the older handoff pit-f14, which called it a dry pit and asked for no water; what chasm-f14 leaves open about water is settled by it too. The rock ledges on its far side are left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "hall-pillar-drawn",
-   "text": "The square in the hall is a massive stone pillar from floor to vault. The game map does not draw it. Not a hole.",
    "applies_to": {
     "box": [
      1068,
@@ -146,6 +162,8 @@
      1236
     ]
    },
+   "id": "hall-pillar-drawn",
+   "text": "The square in the hall is a massive stone pillar from floor to vault. The game map does not draw it. Not a hole.",
    "for": [
     "decorator",
     "reviewer"
@@ -156,18 +174,16 @@
   },
   {
    "id": "cave-rocks",
-   "text": "The seven rocks in the caves from about 15 square yalms and 3 yalms tall have a closed outline, wall-10 to wall-16, as on map 208/1: rocks, not holes. Smaller ones, and the rock heads with red eyes on the walls, are left out. The game map draws none.",
+   "text": "The loose rocks in the caves from about 10 px across have a closed outline, wall-10 to wall-19 (W-08): rocks, not holes. New in this run: wall-17 and wall-18 in the cave at E-11, wall-19 in the cave at F-14. Left out: the low mound at (1597, 1253), about 1.2 yalms high, a rock of 7 px at (829, 1766), and the rock heads with red eyes on the walls. The game map draws none.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "rock-corners",
-   "text": "In the north-east corner of the cave at E-11 and the north-west corner of the east cave the wall runs along the front of the large rock head there, not round the pocket behind it. The game map cuts the same corners.",
    "applies_to": {
     "box": [
      606,
@@ -176,6 +192,8 @@
      1324
     ]
    },
+   "id": "rock-corners",
+   "text": "In the north-east corner of the cave at E-11 and the north-west corner of the east cave the wall runs along the front of the large rock head there, not round the pocket behind it. The game map cuts the same corners.",
    "for": [
     "reviewer"
    ],
@@ -184,8 +202,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-corridor-short",
-   "text": "The way past the exit to Eastern Altepa Desert is drawn as far as y 909. Its bend to the east is left out: the game map ends near the zone line.",
    "applies_to": {
     "box": [
      1260,
@@ -194,6 +210,8 @@
      988
     ]
    },
+   "id": "exit-corridor-short",
+   "text": "The way past the exit to Eastern Altepa Desert is drawn as far as y 909. Its bend to the east is left out: the game map ends near the zone line.",
    "for": [
     "decorator",
     "reviewer"
@@ -232,6 +250,22 @@
    },
    "outputs": {
     "drawing.svg": "e92e96c86dbda6b855aa812d37cb498fbd4d23da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "642b838972decc8a2124a905e5386210f8bacbd1",
+    "edges.geojson": "b7f190796b55000cc190bd9abd80dc0ab6faaf1d",
+    "features.geojson": "085e9da8968f75d0962e326e3a8fcc429d95e816",
+    "frame.json": "5582ce2eef48cb2847d139f88e453062617821c0",
+    "trim.json": "5a909047e6bd49f98b8bb88257cf93d21ce7cb04",
+    "walkable.geojson": "123936eccfabd40ed5e180b25a72703f1efb640e"
+   },
+   "outputs": {
+    "drawing.svg": "d1842e1ca4ce3d38070026e8ea3e4c7cfcd1c95a"
    }
   }
  ]
