@@ -62,15 +62,19 @@
 </article>
 <article id="W-12">
 <img src="pics/pit.svg" alt>
-<p>An open shaft or pit that nobody can walk on is filled brown, darker than a hole, so that it reads as a drop with no way on. <i>(Spalose, 2026-12-26)</i> Examples: the two pits at the east end of Korroloka Tunnel's main hall, and the open shaft round the lift in Pso'Xja. The lift's platform and the bridge to it are floor and stay light.
+<p>An open shaft or pit that nobody can walk on is filled brown, darker than a hole, so that it reads as a drop with no way on. <i>(Spalose, 2026-12-26)</i> Example: the open shaft round the lift in Pso'Xja. The lift's platform and the bridge to it are floor and stay light.
 <p class="check">Is there no floor people walk at the bottom, on any map of the zone, or does something keep people from falling in?
 <img src="pics/sky-opening.svg" alt>
-<p>What one sees in an opening decides. Black or very dark in the game, as in Korroloka Tunnel and Promyvion: brown. Sky or light, as in the Quadrangle of Ru'Lude Gardens (H-9): the colour of the land outside, with an outline and no fill. <i>(Spalose, 2026-12-29)</i>
+<p>What one sees in an opening decides. Black or very dark in the game, as in Promyvion: brown. Sky or light, as in the Quadrangle of Ru'Lude Gardens (H-9): the colour of the land outside, with an outline and no fill. <i>(Spalose, 2026-12-29)</i>
 <p class="check">Is each brown opening dark in the game, and does each one to the sky keep the land's colour?
 <p class="how">Look down with <code>mg view</code>. Dark rock or a floor below: a pit. Flat light blue is only its empty background, and says nothing about sky or black. Then a remark for the map decides. Without one, leave the outline unfilled and ask in your handoff, <code>for</code> the <code>editor</code>, what one sees there.
 <img src="pics/dry-hollow.svg" alt>
 <p>A deep hollow with a dry bottom that nobody can walk in is a pit too, also where the game map tints it like water: the three on Beaucedine Glacier (J-7, H-9, G-10). <i>(Spalose, 2026-12-29)</i>
 <p class="check">Does the data have water in each hollow that is green?
+<img src="pics/wet-hollow.svg" alt>
+<p>A hollow with terrain 8 (shallow water) or 9 (deep water) at its bottom in the floor data is water, also when the 3D view shows bare ground there: a pond, and no pit. <i>(Akaden, 2026-12-31)</i> The 3D view does not have this water. The brief lists these hollows. In the game such water can look black from a few steps away and show only at the rim, as in the pits of Korroloka Tunnel (173). The number misleads only where a sheet of ice or snow lies over the water: that hollow stays a pit.
+<p class="check">Is each hollow in the brief's table "Hollows with water" a pond, and none of them brown?
+<p class="how">The cartographer draws the edge as one closed wall line without a mark and leaves the floor out of it; the decorator fills it with <code>rm-f-pond</code> (<a href="water.html#S-03">S-03</a>).
 <p class="how">Draw it as a hole (<a href="#W-11">W-11</a>), with <code>data-pit="1"</code> in place of <code>data-hole</code>: one closed wall line round the open part, along the bridge where there is one. A platform that stands free in it is a second closed part of the same path. compose lays on <code>rm-f-pit: #926332, 80 %</code>; nobody draws that fill by hand.
 <img src="pics/crack.svg" alt>
 <p>A crack that people can neither walk in nor cross, such as one with lava, is a pit too. One narrower than 12 px is drawn 12 px wide, so that the fill shows. A seam along a ledge is no crack, nor is a row of rock, which leaves the same narrow gap in the height map: the game map tells them apart. A lake of lava is no pit. <i>(Spalose, 2026-12-29)</i>

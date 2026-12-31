@@ -106,7 +106,7 @@ zones/
       frame.json                   the map's frame: record, transform, bounds, grids, levels, tiers
       heightmap.L0.webp .json      8-bit height per level (height grid), that level's min and max in the sidecar
       heightmap.L1.webp .json
-      walkable.geojson             pieces, interiors, water and unreached components per level, in map units
+      walkable.geojson             pieces, interiors, water, water beds (section 52) and unreached components per level, in map units
       edges.geojson                outline and inner edges with their side (rise, drop, water, void)
       features.geojson             doors, zone lines (exits), lifts, sub-area boxes, markers
       stops.geojson                unseen walls and drops (section 53)
@@ -1381,6 +1381,15 @@ A tool that needs Remapster's number as a place in a list takes it from here (`z
 - A zone with no door and no exit (1, 3, 223) needs a start point for the flood: `seeds` in the map's `settings.json`.
 - The zone's name is a route ("Ship bound for Selbina"). The neutral title, "Ferry", is `by_hand` in `title.json`, with an empty line on map 0: its name "Main Deck" is for the addon's list of maps.
 
+**A zone the game has no map of** (added 2026-12-31). Its maps are the ones with a `frame` in `zone.json`, which is written by hand, and those of `geometry_patch.json`.
+
+- One map: it is map 0, with a `frame`, and has the whole zone. Several: one of them is map 0, which has what no other map gets. The others are from 101 up, with boxes in the patch, or have the number that the game gives their collision, with a `frame`.
+- A number on the collision that none of the maps has counts as 0. In a zone with map records it is floor of no map.
+- A map from 101 up that has no boxes in the patch is none for the cut, also with a `frame` in `zone.json`.
+- **A copy** of a room that is drawn once has an entry with `same_as` and a `frame` of its own in `zone.json`, and is a map in the patch too, with the same scale and origin and a box round it. The cut then gives it its geometry, so that it lies on no drawn sheet, and nobody draws it.
+- `decks` says which map the player is on, for all but map 0.
+- The number of maps, which decides whether setup floods the floor from the exits, is that of our own to draw, without the copies.
+
 **What a drawing keeps.** The wobble of a line is seeded with Remapster's number as before (`draw.wobble_seed`), so the finished maps compose to the same lines.
 
 **The move.** `zones/<zone>/map1/` of the 18 finished maps became `zones/<zone>/0/`, Windurst Waters' `zones/238/1/`; their review sheets too. `mg move-names` does the same in a computer's work root (`tools/mapgen/README.md`). Archives open with the old name or the new one; what is inside an old archive stays as it was.
@@ -2136,6 +2145,12 @@ Added 2026-12-29. A check of 100 zones found 65 rock faces on 10 maps that read 
 - The brief has "Barriers the floor hides", the 25 longest and highest with cell, px, kind, length and height. Every sandbox has `barriers.geojson`, and `walkable.floor-L<k>.png` and `ximap --maps walkable` show all of them in red.
 
 Measured on 2026-12-29 against the faults known by eye. All 67 rock faces tried have barriers along them, on average along 96% of their length and never under 67%; so have the bamboo rows of 291/1, the palisades of 82/0 and the edge of the wood of 51/0. Of what the list has without a drawn line within 8 px: 0 to 5 on each of the cities and dungeons 230, 236, 245, 259/1, 75/1, 140/1, 5 and 197/15 to 17; more on fields (141 of 440 on 119/0), where the long ones we looked at are cliffs that the map lacks, and the short ones partly rough ground.
+
+**Hollows with water** (2026-12-31, `walkable.water_beds`). The floor data tells water from ground by its terrain: 9 is deep water, 8 shallow. The 3D view does not have this water, so roles saw bare ground at the bottom of a hollow and called it a pit, and `walkable.geojson` left the water out, as it touches no floor people reach. Now it has it as features of a kind of their own, `water_bed`, with the height of the water (`water`; `h`: its lowest and highest), of the floor beside it (`rim`) and the `terrain`. The kinds `walkable`, `interior` and `water` stay as they were, and everything that reads the file asks for its kinds by name, so no cover, ledge or reach check counts a bed.
+- A bed is deep water, or shallow water nobody reaches, more than a step under the floor beside it, which is at most 12 yalms away. People may wade into it: such water is there as `water` too. What lies under the ground round the hollow is cut off: the water of the data is often one flat sheet that runs on there. Of sheets over each other, which make a hole look deep, the uppermost counts, and patches up to 2 yalms apart are one.
+- Sheets of water up to 6 yalms apart that have more than 3,000 yalm² together are a lake, a river or the sea, and no bed. Under 2 yalm² is none either.
+- With `reach` off all dry floor counts as reached. There shallow water is a bed when it is most of its piece of floor; the piece stays in `walkable` too.
+- The brief has "Hollows with water": cell, a point in px, size, depth and deep or shallow. Nothing refuses a role's work for it.
 
 **Ground wrongly out of reach.** The flood of the walkable floor starts at doors, lifts, rooms and events. On 125/0 all of these are in the ruin in the middle, so 1.9 million yalm² of open desert counted as reached by no path. Now a zone line starts the flood too when there is floor within 4 yalms of its box and none of it is reached (`reach.shut_out`): on the largest piece of floor there, when that has 1,000 yalm² or more. The box still stops the flood, so what lies past an exit stays out.
 
