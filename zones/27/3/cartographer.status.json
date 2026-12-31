@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "38906bddbc798ae1d55ed26c5cd97d669352c92e",
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "5acec17065f0a9c3c3ee78f7943b94f96da95ca2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -275,11 +293,10 @@
     ]
    },
    "id": "east-corridor-ends",
-   "text": "The corridors behind doors _0rc and _0rd end open where the data ends, at (1472, 768) and (1344, 1280), with no exit or passage listed. The 3D view of the zone shows nothing beyond but a fall of about 25 yalms. The loose wall ends there are meant. Question for the editor: E-01 says open where the floor ends at the data's edge, and also a wall line where the ground ends with no exit or passage. Left open as in the last reviewed map; should a wall close each end? Not known whether people can get in through the two doors.",
+   "text": "The corridors behind doors _0rc and _0rd are closed by a wall line at the end of their floor, wall-25 at x 1472 and wall-26 at x 1344 (F004, E-01): no exit or passage is there, and the ground breaks off with a fall of about 25 yalms. This takes back what older handoffs say about open ends and loose wall ends here. No exit label or arrow belongs there. Not known whether people can get in through the two doors.",
    "for": [
     "decorator",
-    "reviewer",
-    "editor"
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -385,6 +402,22 @@
    },
    "outputs": {
     "drawing.svg": "633863fc0da9865a98bfe2691a5834329bd8068a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "38906bddbc798ae1d55ed26c5cd97d669352c92e",
+    "edges.geojson": "3e8b6c7429d4fb7795988d0c0e3b10f28a33e84c",
+    "features.geojson": "8adec92a84e7aeb3858fc7d2b379855867b1a289",
+    "frame.json": "ef6e4c3cce8d4ff09abcd8ab92323c76439d4fe4",
+    "trim.json": "047161e0c6ea6c133151516c41f786b9465d54dd",
+    "walkable.geojson": "5acec17065f0a9c3c3ee78f7943b94f96da95ca2"
+   },
+   "outputs": {
+    "drawing.svg": "57711be4ac74f33181f62ac7eae7fb46636a4ddc"
    }
   }
  ]
