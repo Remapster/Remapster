@@ -546,20 +546,21 @@ class Legend:
         return f'<g id="{BOX}"><g transform="matrix({k:g} 0 0 {k:g} {x:.6g} {y:.6g})">{frame}</g>{texts}</g>'
 
 
-def place_legend(boxes, mask):
+def place_legend(boxes, mask, right=T.FIELD[1]):
     """{at, size, lines} of the first size of `boxes` ({(size, lines): Legend}) that is free somewhere; {'why'} when none is. It stands top right
-    where there is room (Spalose, 2026-12-30), else in the corner with the most room, else as near a corner as it can be."""
+    where there is room (Spalose, 2026-12-30), else in the corner with the most room, else as near a corner as it can be. `right`: the px
+    where the field ends on that side."""
     total = np.pad(mask.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
-    lo, hi = T.FIELD[0] // T.CELL, T.FIELD[1] // T.CELL
+    lo, hi, east = T.FIELD[0] // T.CELL, T.FIELD[1] // T.CELL, min(right, T.FIELD[1]) // T.CELL
     for size in dict.fromkeys(s for s, _ in boxes):
         found = {}                              # {corner: (how far from it, lines, left, top, wide, high)}, in squares, the nearest
         for lines, b in ((n, b) for (s, n), b in boxes.items() if s == size):
             x0, y0, x1, y1 = b.box_at((0, 0))
             w, h = -(-(x1 - x0) // T.CELL) + 1, -(-(y1 - y0) // T.CELL) + 1
             held = total[h:, w:] - total[:-h, w:] - total[h:, :-w] + total[:-h, :-w]
-            r, c = np.nonzero(held[lo:hi - h + 1, lo:hi - w + 1] == 0)
+            r, c = np.nonzero(held[lo:hi - h + 1, lo:east - w + 1] == 0)
             for corner in CORNERS if len(r) else ():
-                side, down = c if 'left' in corner else hi - w - lo - c, r if 'top' in corner else hi - h - lo - r
+                side, down = c if 'left' in corner else east - w - lo - c, r if 'top' in corner else hi - h - lo - r
                 n = np.argmin(side + down)
                 near = side[n] * T.CELL <= ASIDE and down[n] * T.CELL <= BELOW
                 found[corner] = min(found.get(corner, (True, np.inf)), (not near, side[n] + down[n], lines, c[n] + lo, r[n] + lo, w, h))
@@ -581,13 +582,42 @@ def room(mask, x, y, w, h):
     return next(n for n in range(hi) if n == hi - 1 or mask[max(y - n - 1, lo):min(y + h + n + 1, hi), max(x - n - 1, lo):min(x + w + n + 1, hi)].any())
 
 
+def move_box(root, bundle, right, also=(), repo='.'):
+    """Moves the box in a map.svg (`root`) so that it ends left of `right` px, where place_legend finds room for it as it is: for a target whose
+    window covers that edge. `also`: more boxes to keep off, in map units. Returns what is wrong, None when nothing is."""
+    stand = standing(bundle, repo)
+    el = next((e for e in root.iter() if e.get('id') == BOX), None)
+    if el is None or not stand or not stand.box or stand.box[0].box_at(stand.box[1])[2] <= right:
+        return None
+    alternate.ready(bundle)
+    legend, at = stand.box
+    clip = next(e for e in root.iter() if e.get('id') == CLIP)[0]
+    if clip.get('d') != hole(legend.box_at(at)):
+        return f'the box of the exits stays where it is: map.svg is older than {FILE}'
+    mask = T.taken(shapely.union_all([T.obstacles(bundle, repo), *ornaments_of(bundle, repo), *(box(*b) for b in also)]))
+    to = place_legend({(legend.size, legend.lines): legend}, mask, right).get('at')
+    if not to:
+        return f'the box of the exits stays at {at}: nowhere left of {right} is room for it'
+    dx, dy = ((b - a) / 4 for a, b in zip(at, to))
+    inner = etree.Element(f'{T.SVG}g', transform=f'translate({dx:g} {dy:g})')        # inside: a clip on the box itself stays where it is
+    inner.extend(list(el))
+    el.append(inner)
+    clip.set('d', hole(legend.box_at(to)))
+    return None
+
+
+def hole(b):
+    """The clip of the lines of the grid: all of the map but a box in px."""
+    x0, y0, x1, y1 = (v / 4 for v in b)
+    return f'M0,0H512V512H0Z M{x0:g},{y0:g}H{x1:g}V{y1:g}H{x0:g}Z'
+
+
 # ---- the step --------------------------------------------------------------------------------------------------------------
 
 def work_out(bundle, repo='.', hand=None, legend=True):
     """(what signs.json gets, a line that says it), by the drawing, the exits and what stands on the map. `hand`: in place of the by_hand
     of the file. Without `legend` its box stays as it was: the title and the compass come first."""
     from . import compose as C
-    from . import compass
     was = read(bundle) or {}
     hand = was.get('by_hand', {}) if hand is None else hand
     zones, told = exits_of(bundle, repo)
@@ -613,8 +643,7 @@ def work_out(bundle, repo='.', hand=None, legend=True):
                 s['n'] = numbers[i]
                 s['number_at'] = s.get('number_at') or number_place(s, full, [o for o in got['signs'].values() if o is not s])
         solid += [*brackets, *(Point(s['number_at'][0] / 4, s['number_at'][1] / 4).buffer(4) for s in got['signs'].values() if 'number_at' in s)]
-    title = T.standing(bundle, repo)
-    others = [box(*(v / 4 for v in b)) for b in (title and title[0].box_at(*title[1:]), compass_box(compass, bundle, repo)) if b]
+    others = ornaments_of(bundle, repo)
     if called := place_names(bundle, here, [*solid, *others], repo):
         got['names'] = called
     if zones and legend:
@@ -623,9 +652,7 @@ def work_out(bundle, repo='.', hand=None, legend=True):
         rows = rows_of(got, repo, {i for i, s in (hand.get('signs') or {}).items() if s.get('hidden')})
         if rows:
             boxes = {(s, n): Legend(rows, shape, s, n, seen_door(doors)) for s in sizes for n in lines}
-            there = T.obstacles(bundle, repo, signs=doc)
-            there = shapely.union_all([there, *others])
-            mask = T.taken(there)
+            mask = T.taken(shapely.union_all([T.obstacles(bundle, repo, signs=doc), *others]))
             got['box'] = place_legend(boxes, mask)                      # the step's own place, also when one by hand counts before it
             stands = {**got['box'], **box_hand}
             if box_hand.get('at') and not T.free(mask, Legend(rows, shape, stands.get('size') or 1, stands.get('lines') or 1, seen_door(doors)).box_at(stands['at'])):
@@ -637,6 +664,13 @@ def work_out(bundle, repo='.', hand=None, legend=True):
                       *([f'legend at {stands["at"]}' if 'at' in stands else f'no legend: {got["box"]["why"]}'] if 'box' in got else []),
                       *([f'names at {", ".join(got["names"])}'] if 'names' in got else []), *covered, *told])
     return doc, 'signs: ' + (line or 'none')
+
+
+def ornaments_of(bundle, repo='.'):
+    """The title and the compass of a map, as boxes in map units."""
+    from . import compass
+    title = T.standing(bundle, repo)
+    return [box(*(v / 4 for v in b)) for b in (title and title[0].box_at(*title[1:]), compass_box(compass, bundle, repo)) if b]
 
 
 def compass_box(compass, bundle, repo):
@@ -880,8 +914,7 @@ class Standing:
         if self.box:
             legend, at = self.box
             gen.extend(fragment(legend.drawn(at, tokens)))
-            x0, y0, x1, y1 = (v / 4 for v in legend.box_at(at))
-            root.find(f'{T.SVG}defs').extend(fragment(f'<clipPath id="{CLIP}"><path clip-rule="evenodd" d="M0,0H512V512H0Z M{x0:g},{y0:g}H{x1:g}V{y1:g}H{x0:g}Z"/></clipPath>'))
+            root.find(f'{T.SVG}defs').extend(fragment(f'<clipPath id="{CLIP}"><path clip-rule="evenodd" d="{hole(legend.box_at(at))}"/></clipPath>'))
             next(e for e in root.iter() if e.get('id') == 'grid.lines').set('clip-path', f'url(#{CLIP})')
 
 

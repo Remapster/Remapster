@@ -79,9 +79,6 @@ GOOD TO KNOW
 - Some maps are still the game's own. They look darker than ours, as the game shows its own maps at
   half their brightness. MAPS.txt lists them at its end, with the reason.
 - Zones that have no map in the game have none with this pack either.
-- Where many ways lead out of a map, the exits have numbers, and a box in a corner says where each
-  one leads. When it is at the top right, the game's own menu covers it while you open the map. Our
-  addon does not have this problem.
 - In a few towns a sign for a shop or a home point lies over a name.
 - The marker of your character can be up to 6 px off on a map of 2048 px. The game rounds its place,
   and does the same on its own maps.
