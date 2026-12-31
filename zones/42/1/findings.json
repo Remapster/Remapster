@@ -81,6 +81,24 @@
     "whole": "Beside the original only the two shops and the end of the west way differ. Ring, halls, low way, shaft, stairs and pillars are the same and fit this zone's walkable floor, texture and game map. No exit to another zone, so no arrow or name is missing. The low way (J-8) is no island: its ramps come up in the halls."
    },
    "summary": "The two shops this zone lacks are gone, and their stubs are drawn like those of the other back rooms. The ring, halls, low way and shaft are as in the approved original. One fault: the west way at G-9 is shut at its gate by wall-22, but its floor and pale walls are still drawn behind the gate."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-31T08:43Z",
+   "reviewed": {
+    "decor.svg": "654b818f4c392e8d2a21aa0a33c8532adc85eb36",
+    "drawing.svg": "752c79129275aa8f4c6440e16c07a9f87ecd291a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e4251c4043829aad959ad1f1325bc834766a3de9"
+   },
+   "coverage": {
+    "G-8": "The ring's floor and wall-t4663d are as before. Clean.",
+    "H-8": "Shaft, stairs and the covered way south-east are unchanged. Clean.",
+    "G-9": "wall-22 closes the ring at the gate and joins wall-t4663d and wall-1. Only bare paper lies behind it. F002 is fixed.",
+    "H-9": "wall-1 runs on unbroken from the gate. Nothing is drawn for the tunnel roof of 42/2 at (1024, 1138), rightly."
+   },
+   "summary": "The west way at G-9 now ends at its shut gate, with nothing drawn behind it. The ring is closed there without a gap. The two shops this zone lacks are gone, and the rest is as in the approved original. No open finding is left."
   }
  ],
  "findings": [
@@ -158,7 +176,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "Floor and pale walls are drawn behind the shut gate of the west way",
@@ -184,6 +202,13 @@
       "wall-23",
       "wall-24"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-3, floor-4, wall-23 and wall-24 are gone, and floor-2 ends on the line of wall-22, so no floor shows past the gate. wall-22 meets wall-t4663d at (939, 1094) and wall-1 at (954, 1108) with no gap. It is no duplicate of F001: that one asked to close the far end of a way people could walk, this one to leave out what lies behind the shut gate."
     }
    ]
   }
