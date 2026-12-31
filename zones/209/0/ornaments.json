@@ -1,0 +1,140 @@
+{
+  "format": "remapster-ornaments/1",
+  "zone": 209,
+  "map": 1,
+  "map_id": 0,
+  "projection": {
+    "scale": 12,
+    "off_x": -1658,
+    "off_y": 1008
+  },
+  "theme": "default",
+  "generator": {
+    "tool": "tools/mapgen (build step 4)",
+    "version": "4",
+    "rules": "docs/ornaments/ornament-rules.yaml",
+    "client": "2026-11-27",
+    "date": "2026-12-31",
+    "orphans": []
+  },
+  "generated": [
+    {
+      "id": "exit.zone_line:z5t2",
+      "type": "exit",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.zone_line",
+        "key": "rid:z5t2>z36d",
+        "confidence": "high"
+      },
+      "anchor": {
+        "world": {
+          "x": -640.01,
+          "y": -500.0,
+          "z": -18.38
+        }
+      },
+      "link": {
+        "zone": 114
+      },
+      "label": {
+        "text": {
+          "key": "zone.name",
+          "args": {
+            "zone": 114
+          }
+        },
+        "offset": [
+          -16.3,
+          0.0
+        ],
+        "align": "right",
+        "valign": "middle",
+        "wrap": 80.0
+      },
+      "arrow": {
+        "angle": 180.0,
+        "length": 21.0,
+        "gap": 23.0
+      },
+      "style": "label.exit"
+    },
+    {
+      "id": "exit.zone_line:z5t0",
+      "type": "exit",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.zone_line",
+        "key": "rid:z5t0>z5sr",
+        "confidence": "high"
+      },
+      "anchor": {
+        "world": {
+          "x": -580.92,
+          "y": -567.95,
+          "z": -2.07
+        }
+      },
+      "link": {
+        "zone": 208
+      },
+      "label": {
+        "text": {
+          "key": "zone.name",
+          "args": {
+            "zone": 208
+          }
+        },
+        "offset": [
+          0.0,
+          48.0
+        ],
+        "align": "center",
+        "valign": "top",
+        "wrap": 80.0
+      },
+      "arrow": {
+        "angle": 90.0,
+        "length": 21.0,
+        "gap": 23.0
+      },
+      "style": "label.exit"
+    },
+    {
+      "id": "exit.passage_stub:z5t0",
+      "type": "passage_stub",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.passage_stub",
+        "key": "rid:z5t0"
+      },
+      "anchor": {
+        "world": {
+          "x": -580.92,
+          "y": -567.95,
+          "z": -2.07
+        }
+      },
+      "angle": 90.0
+    },
+    {
+      "id": "exit.passage_stub:z5t2",
+      "type": "passage_stub",
+      "source": {
+        "kind": "generated",
+        "rule": "exit.passage_stub",
+        "key": "rid:z5t2"
+      },
+      "anchor": {
+        "world": {
+          "x": -640.01,
+          "y": -500.0,
+          "z": -18.38
+        }
+      },
+      "angle": 180.0
+    }
+  ],
+  "manual": [],
+  "overrides": {}
+}

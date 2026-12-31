@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fc4ef1f9ed0b5443d7c25aa5d3622b4472242949",
+    "edges.geojson": "dbdf1c5521e09e4c863cb4d0e801bb8972bcd1a0",
+    "features.geojson": "ca72b19622d7cc46e6c0c081e6aaf4773a24f5be",
+    "frame.json": "49fdb6395d48c9c9178d27a4204e068046ec3358",
+    "trim.json": "d57bb0659a8ab8800082b0d85d24a3e71a161a59",
+    "walkable.geojson": "d53046007d6842cc64cded279544c318dbc0b476"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crystal-not-drawn",
+   "text": "No protocrystal is drawn. Its marker at (1180, 816) lies in solid rock without floor, and the 3D views of the chamber show no crystal. The passage to map 209/101 at (1447, 710) may be its real place: that is a guess and needs a check in the game.",
+   "applies_to": {
+    "box": [
+     1140,
+     690,
+     1470,
+     840
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rockfall-drawn",
+   "text": "The three rocks behind the wall at the east bend stand for the rockfall that fills this corner in 3D. Their place is that of the data, their single outlines are simplified: the texture map shows only the foot. The floor and the wall are unchanged.",
+   "applies_to": {
+    "box": [
+     1410,
+     1125,
+     1495,
+     1195
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-stairs-or-drops",
+   "text": "The west tunnel climbs about 16 yalm as a smooth slope. The texture shows no steps and stops.geojson has no drop, so there are no stairs and no red arrows.",
+   "applies_to": {
+    "box": [
+     424,
+     700,
+     760,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fc4ef1f9ed0b5443d7c25aa5d3622b4472242949",
+    "edges.geojson": "dbdf1c5521e09e4c863cb4d0e801bb8972bcd1a0",
+    "features.geojson": "ca72b19622d7cc46e6c0c081e6aaf4773a24f5be",
+    "frame.json": "49fdb6395d48c9c9178d27a4204e068046ec3358",
+    "trim.json": "d57bb0659a8ab8800082b0d85d24a3e71a161a59",
+    "walkable.geojson": "d53046007d6842cc64cded279544c318dbc0b476"
+   },
+   "outputs": {
+    "decor.svg": "f641553c9e94ffc6f602f7fff1778f1ac4691e44",
+    "labels.json": "d2a6e50d3ab92988d4f18dac7189e7f36c5d86b0"
+   }
+  }
+ ]
+}

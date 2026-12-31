@@ -1,0 +1,129 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (cave 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ca72b19622d7cc46e6c0c081e6aaf4773a24f5be",
+    "frame.json": "49fdb6395d48c9c9178d27a4204e068046ec3358",
+    "walkable.geojson": "d53046007d6842cc64cded279544c318dbc0b476"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-natural-wall-lines",
+   "text": "The wall preview gives one line only, along the rockfall at the east bend (px 1411,1205 to 1459,1139). The rock walls of the tunnels and the chamber have none. Cuts at 2, 2.5, 3, 3.5 and 4 yalm and other values of waist, reach, gap, cliff drop, shortest line and ignored objects all gave the same single line; the cause is not known. The walls are there in 3D: draw them from the texture and height maps and the edge of walkable.geojson.",
+   "applies_to": {
+    "box": [
+     92,
+     154,
+     397,
+     432
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dark-band-is-floor",
+   "text": "The dark brown band along both sides of the tunnels and round the chamber is a change of texture on the rising ground, not the wall. Most of it is walkable: the floor data runs to about the outer edge of what the picture shows. Do not draw the wall along the colour change, nor its square corners in the chamber.",
+   "applies_to": {
+    "box": [
+     92,
+     154,
+     397,
+     432
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rockfall",
+   "text": "The grey-green rocks at the outer side of the east bend are a rockfall from floor to ceiling. They close off the corner of the bend, so the floor ends at their foot. The cut leaves only their lowest 2 yalm.",
+   "applies_to": {
+    "box": [
+     350,
+     276,
+     380,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-tunnels",
+   "text": "Past exit z5t2 the tunnel climbs from about 15 to 32 yalm. The trim shows about 27 map units of it past the zone line; the rest stays under its ceiling, removed by the cut, as there is no game map that draws it. The slanted west end is where the cut stops, not a wall. Past exit z5t0 the whole tunnel shows, down to y 432: only a short piece is needed there. Both ways on lie under rock.",
+   "applies_to": {
+    "box": [
+     25,
+     79,
+     380,
+     432
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crystal-marker-off-floor",
+   "text": "The brief puts the protocrystal at px (1180, 816). There is no floor and no geometry there: it is solid land west of the chamber. Do not add floor to reach it. The hand-set passage to map 209/101 at px (1447, 710) is inside the chamber, beside a tiny hole in the floor data, so the crystal may belong there; that is a guess, as no crystal shows in the 3D view. The position needs a check.",
+   "applies_to": {
+    "box": [
+     285,
+     150,
+     397,
+     240
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ca72b19622d7cc46e6c0c081e6aaf4773a24f5be",
+    "frame.json": "49fdb6395d48c9c9178d27a4204e068046ec3358",
+    "walkable.geojson": "d53046007d6842cc64cded279544c318dbc0b476"
+   },
+   "outputs": {
+    "trim.json": "d57bb0659a8ab8800082b0d85d24a3e71a161a59"
+   }
+  }
+ ]
+}

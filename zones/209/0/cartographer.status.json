@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "dbdf1c5521e09e4c863cb4d0e801bb8972bcd1a0",
+    "features.geojson": "ca72b19622d7cc46e6c0c081e6aaf4773a24f5be",
+    "frame.json": "49fdb6395d48c9c9178d27a4204e068046ec3358",
+    "trim.json": "d57bb0659a8ab8800082b0d85d24a3e71a161a59",
+    "walkable.geojson": "d53046007d6842cc64cded279544c318dbc0b476"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "walls-from-floor-edge",
+   "text": "The tracer gave only the rockfall. All other walls are drawn by the cartographer along the outer edge of the walkable floor, where the rock turns steeper than people can walk. The brown band and its square corners in the texture are ground, not walls. The small notches of the floor data along the north rim of the chamber are smoothed on purpose.",
+   "applies_to": {
+    "box": [
+     424,
+     632,
+     1568,
+     1476
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rockfall-foot",
+   "text": "The corner of the east bend is cut off on purpose: a rockfall from floor to ceiling fills it, and the wall follows its foot. A pocket of about 1 yalm between two rocks is left out.",
+   "applies_to": {
+    "box": [
+     1400,
+     1104,
+     1500,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-closed",
+   "text": "The passage to map 209/101 is set by hand inside the chamber, at about (1447, 710), and no way leads on through the rock there. So the chamber's wall is closed on purpose.",
+   "applies_to": {
+    "box": [
+     1309,
+     632,
+     1568,
+     921
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "crystal-place",
+   "text": "The brief puts the protocrystal at (1180, 816), in solid rock with no floor. No floor is drawn there. It may belong in the chamber near (1447, 710), where the floor data has a tiny hole and the passage is set, but no picture shows a crystal: the place needs a check in the game.",
+   "applies_to": {
+    "box": [
+     1140,
+     690,
+     1470,
+     840
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "short-ways-on",
+   "text": "There is no game map, so past both exits only a short piece is drawn, about 60 px, though the tunnels go on. The west tunnel climbs from about -1 yalm at the junction to 15 at its exit as a smooth slope: no ledge and no stairs.",
+   "applies_to": {
+    "box": [
+     424,
+     700,
+     1125,
+     1476
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tone-set",
+   "text": "The highest point of the height tone is set to 29 yalm, so that the climb of 16 yalm in the west tunnel shows as two steps of tone. With the automatic points it was a single pale patch at the exit. The edges of tone across the tunnel are no drops.",
+   "applies_to": {
+    "box": [
+     424,
+     700,
+     760,
+     1216
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "altepa-label",
+   "text": "In the preview the arrow of the label Eastern Altepa Desert runs through its text.",
+   "applies_to": {
+    "box": [
+     160,
+     730,
+     430,
+     820
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "dbdf1c5521e09e4c863cb4d0e801bb8972bcd1a0",
+    "features.geojson": "ca72b19622d7cc46e6c0c081e6aaf4773a24f5be",
+    "frame.json": "49fdb6395d48c9c9178d27a4204e068046ec3358",
+    "trim.json": "d57bb0659a8ab8800082b0d85d24a3e71a161a59",
+    "walkable.geojson": "d53046007d6842cc64cded279544c318dbc0b476"
+   },
+   "outputs": {
+    "drawing.svg": "fc4ef1f9ed0b5443d7c25aa5d3622b4472242949"
+   }
+  }
+ ]
+}
