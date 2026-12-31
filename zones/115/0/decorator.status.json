@@ -86,6 +86,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d679f70e89e9f83ababe50365a7cf86794540b9c",
+    "drawing.svg": "c342ed9833723d5fc989e099f285a24fd5e8e21e",
+    "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+    "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+    "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+    "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+    "walkable.geojson": "f3438e75f132beb6cd59c44f06c41a0a365b46ff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -214,6 +233,42 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "pond-filled",
+   "applies_to": {
+    "box": [
+     1108,
+     1200,
+     1132,
+     1232
+    ]
+   },
+   "text": "The hollow at (1120, 1216) is a pond and no pit (cartographer's remark hollows-with-water). It is filled with rm-f-pond up to wall-45, which is its edge, so no thin edge was added. The game map draws no water there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "maw-leader",
+   "applies_to": {
+    "box": [
+     1020,
+     1184,
+     1412,
+     1278
+    ]
+   },
+   "text": "The name West Sarutabaruta [S] (teleport.maw_present_right:95) moved 24 px down and its leader has a bend, so that it passes south of the pond and the stone tables. Before, it ran across the pond. The leader still crosses two arms of the road and the cliff line wall-15; the field beside the maw has no free room for the name.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -321,6 +376,24 @@
    "outputs": {
     "decor.svg": "d4b105272647d02cfc0f19a13646d9ba3b65baa1",
     "labels.json": "2322899838922555bce44194f7eb556c1a9142b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d679f70e89e9f83ababe50365a7cf86794540b9c",
+    "drawing.svg": "c342ed9833723d5fc989e099f285a24fd5e8e21e",
+    "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+    "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+    "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+    "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+    "walkable.geojson": "f3438e75f132beb6cd59c44f06c41a0a365b46ff"
+   },
+   "outputs": {
+    "decor.svg": "55795cfed66b12780cef6a18576835a77bcac596",
+    "labels.json": "56fd384295b4b21b459ad34556198ec8e71e283b"
    }
   }
  ]

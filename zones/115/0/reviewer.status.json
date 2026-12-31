@@ -251,6 +251,104 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1392",
+   "new_remarks": [
+    "cartographer:hollows-with-water"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "55795cfed66b12780cef6a18576835a77bcac596",
+      "drawing.svg": "c342ed9833723d5fc989e099f285a24fd5e8e21e",
+      "labels.json": "56fd384295b4b21b459ad34556198ec8e71e283b",
+      "map.svg": "84cdccc0081c021e77f4e4c910f0bd1a63c9e28d"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:balga-tunnel-ledge": "7c15131c1eb3",
+      "cartographer:hollows-with-water": "3dcc30771cb1",
+      "cartographer:horutoto-towers-no-floor": "5f4ab832e0e7",
+      "cartographer:northwest-nook-ledge": "3433707de9a0",
+      "cartographer:two-rocks-outlined": "6d140c871490",
+      "decorator:balga-tunnel-one-way": "c89900f693bb",
+      "decorator:banner-windurst": "843397fb1854",
+      "decorator:horutoto-towers-on-their-place": "b807e25c8c15",
+      "decorator:no-hills-on-open-ground": "ad0ff34aafb0",
+      "decorator:northwest-ruins-leader": "0c68595108d4"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:balga-tunnel-ledge",
+     "cartographer:northwest-nook-ledge",
+     "cartographer:two-rocks-outlined",
+     "cartographer:horutoto-towers-no-floor",
+     "cartographer:hollows-with-water",
+     "decorator:balga-tunnel-one-way",
+     "decorator:northwest-ruins-leader",
+     "decorator:no-hills-on-open-ground",
+     "decorator:banner-windurst",
+     "decorator:horutoto-towers-on-their-place"
+    ],
+    "remarks": {
+     "cartographer:balga-tunnel-ledge": "7c15131c1eb3",
+     "cartographer:northwest-nook-ledge": "3433707de9a0",
+     "cartographer:two-rocks-outlined": "6d140c871490",
+     "cartographer:horutoto-towers-no-floor": "5f4ab832e0e7",
+     "cartographer:hollows-with-water": "3dcc30771cb1",
+     "decorator:balga-tunnel-one-way": "c89900f693bb",
+     "decorator:northwest-ruins-leader": "0c68595108d4",
+     "decorator:no-hills-on-open-ground": "ad0ff34aafb0",
+     "decorator:banner-windurst": "843397fb1854",
+     "decorator:horutoto-towers-on-their-place": "b807e25c8c15"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+      "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+      "walkable.geojson": "f3438e75f132beb6cd59c44f06c41a0a365b46ff"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "2e8503f71cac17d484318ad41faba40649cc0c1d",
+      "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+      "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+      "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+      "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+      "walkable.geojson": "f3438e75f132beb6cd59c44f06c41a0a365b46ff"
+     },
+     "decorator": {
+      "decorator.feedback.json": "d679f70e89e9f83ababe50365a7cf86794540b9c",
+      "drawing.svg": "c342ed9833723d5fc989e099f285a24fd5e8e21e",
+      "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+      "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+      "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+      "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+      "walkable.geojson": "f3438e75f132beb6cd59c44f06c41a0a365b46ff"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -293,6 +391,21 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 2 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1392; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

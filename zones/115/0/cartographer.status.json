@@ -60,6 +60,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "2e8503f71cac17d484318ad41faba40649cc0c1d",
+    "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+    "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+    "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+    "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+    "walkable.geojson": "f3438e75f132beb6cd59c44f06c41a0a365b46ff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -110,16 +128,16 @@
      1254
     ]
    },
-   "id": "pit",
+   "id": "pond",
    "meant": true,
-   "text": "The filled shape at (1120, 1216) is a pit in the gap of the cliff. The clearing behind it is reached by nobody, so its lines are paler, and it is drawn only as far as the game map hints at it. Three stone tables stand there, at about (1139, 1205), (1142, 1216) and (1138, 1227): landmarks for the decorator.",
+   "text": "The hollow at (1120, 1216), wall-45, holds deep water: it is a pond and no pit (remark hollows-with-water, W-12). The decorator fills it with the pond colour, rm-f-pond (S-03), up to the line. The line has no mark on purpose, so compose no longer fills it brown, and it has no floor inside. This takes back what the older handoffs pit and pit-and-stones say about a dry pit there. The clearing behind it is reached by nobody, so its lines are paler, and it is drawn only as far as the game map hints at it. Three stone tables stand there, at about (1139, 1205), (1142, 1216) and (1138, 1227): landmarks for the decorator.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -196,7 +214,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tower-northwest",
    "applies_to": {
     "box": [
      792,
@@ -205,6 +222,7 @@
      554
     ]
    },
+   "id": "tower-northwest",
    "text": "The northwest Horutoto tower at (816, 528) is drawn as plain field on purpose: no round floor, no ring, no stairs (remark horutoto-towers-no-floor, an exception for this map). It needs its tower stencil there. Exit z37a lies under the tower, so its name belongs to the tower, and no way to it is drawn.",
    "for": [
     "decorator",
@@ -215,7 +233,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "tower-southwest",
    "applies_to": {
     "box": [
      740,
@@ -224,6 +241,7 @@
      1404
     ]
    },
+   "id": "tower-southwest",
    "text": "The southwest Horutoto tower at (752, 1360) is drawn as plain field on purpose: no round floor, no ring, no stairs (remark horutoto-towers-no-floor, an exception for this map). It needs its tower stencil there. Exit z37c lies under the tower, so its name belongs to the tower, and no way to it is drawn. The closed outline south of it, wall-21, is a rock and stays.",
    "for": [
     "decorator",
@@ -234,7 +252,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "tower-east",
    "applies_to": {
     "box": [
      1183,
@@ -243,6 +260,7 @@
      1044
     ]
    },
+   "id": "tower-east",
    "text": "The east Horutoto tower at (1216, 1024) is drawn as plain field on purpose: no round floor, no ring, no stairs (remark horutoto-towers-no-floor, an exception for this map). It needs its tower stencil there. Exit z37e lies under the tower, so its name belongs to the tower, and no way to it is drawn.",
    "for": [
     "decorator",
@@ -253,8 +271,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "balga-ledge",
-   "meant": true,
    "applies_to": {
     "box": [
      824,
@@ -263,6 +279,8 @@
      1212
     ]
    },
+   "id": "balga-ledge",
+   "meant": true,
    "text": "ledge-101 closes the mouth of the tunnel from Balga's Dais on purpose (remark balga-tunnel-ledge): people drop about 4 yalms from the tunnel to the plain and cannot get back in. It needs the red one-way arrow, pointing east, at about (860, 1201). Exit z37g is therefore reported as not reachable, which is no mistake.",
    "for": [
     "decorator",
@@ -273,7 +291,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "nook-ledge",
    "applies_to": {
     "box": [
      832,
@@ -282,6 +299,7 @@
      634
     ]
    },
+   "id": "nook-ledge",
    "text": "ledge-102 is the drop at the east side of the raised nook, high side west (remark northwest-nook-ledge). It ends in the open at (842, 627) on purpose: people walk into the nook from the south.",
    "for": [
     "decorator",
@@ -292,7 +310,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "two-rocks",
    "applies_to": {
     "box": [
      836,
@@ -301,6 +318,7 @@
      1332
     ]
    },
+   "id": "two-rocks",
    "text": "wall-90 at (1311, 1008) and wall-91 at (849, 1314) are steep rocks people walk round, with no floor inside (remark two-rocks-outlined). Keep their insides free of floor things.",
    "for": [
     "decorator",
@@ -309,6 +327,42 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     874,
+     562,
+     892,
+     590
+    ]
+   },
+   "id": "spur-northeast",
+   "text": "The brief lists the strip at (886, 576) as out of reach. It is a spur of rock a few px wide along the wall, and it stays drawn as floor, as in the finished map. No remark names it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     787,
+     650,
+     812,
+     669
+    ]
+   },
+   "id": "spur-west",
+   "text": "The brief lists the strip at (800, 661) as out of reach. It is a spur of rock a few px wide along the wall, and it stays drawn as floor, as in the finished map. No remark names it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -373,6 +427,22 @@
    },
    "outputs": {
     "drawing.svg": "dc89028fdeb800abe4392ba4b9ad42f49e851955"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "2e8503f71cac17d484318ad41faba40649cc0c1d",
+    "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+    "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+    "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+    "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+    "walkable.geojson": "f3438e75f132beb6cd59c44f06c41a0a365b46ff"
+   },
+   "outputs": {
+    "drawing.svg": "c342ed9833723d5fc989e099f285a24fd5e8e21e"
    }
   }
  ]

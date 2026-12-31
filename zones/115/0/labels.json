@@ -214,12 +214,6 @@
         "valign": "middle",
         "wrap": 320
       },
-      "link": {
-        "zone": 194
-      },
-      "note": "exits.json: the exit label compose generates (rid:z37a>z5e1); the way in is the tower itself, so a leader runs to the middle of its foot (remark northwest-ruins-leader)",
-      "style": "label.exit",
-      "type": "exit",
       "leader": {
         "attach": "bottom",
         "points": [
@@ -234,7 +228,13 @@
         ],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "link": {
+        "zone": 194
+      },
+      "note": "exits.json: the exit label compose generates (rid:z37a>z5e1); the way in is the tower itself, so a leader runs to the middle of its foot (remark northwest-ruins-leader)",
+      "style": "label.exit",
+      "type": "exit"
     },
     {
       "anchor": {
@@ -377,6 +377,40 @@
       },
       "note": "gamemap: printed at (1138, 843); one line just under the grid line that runs between the two printed ones, clear of the leader of Outpost",
       "type": "relief_name"
+    },
+    {
+      "anchor": {
+        "map": [
+          1024.3,
+          1188.33
+        ]
+      },
+      "id": "teleport.maw_present_right:95",
+      "label": {
+        "align": "left",
+        "offset": [
+          157,
+          72
+        ],
+        "text": "West Sarutabaruta [S]",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            62,
+            72
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot",
+        "attach": "left"
+      },
+      "link": {
+        "zone": 95
+      },
+      "note": "exits.json: the zone that the maw present right here leads to; 24 px lower, with a bend in its leader, so that this passes south of the pond and the stone tables",
+      "type": "door"
     }
   ],
   "units": "px"
