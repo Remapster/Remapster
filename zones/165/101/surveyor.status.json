@@ -1,0 +1,195 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e5b1b9014fe165db97582dd6f1a0a69003034c02",
+    "frame.json": "303a71bd45410221d1da0c637f3527f9684bc363",
+    "walkable.geojson": "d8e2657385c245a3f20d01b975fa6e5da9957a61"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "removed-above",
+   "text": "There is no game map to compare with. The one cut takes off the domed roof and upper walls of the throne room, the roof over the terrace's west side, the tall spikes on the parapets and the two horned towers above the cut. The floor under them shows. Small white holes along the parapets (such as map units 300,238 and 326,245) are spikes cut open, not gaps in the wall.",
+   "applies_to": {
+    "box": [
+     92,
+     170,
+     420,
+     336
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-ground",
+   "text": "The ground north of the terrace counts as level 0 in walkable.geojson, the same ground to the south does not. The shape is the same on both sides: a slope outside the parapet, 1 to 4 yalm below its top. The data joins the north side only across the red barrier near px 1444-1672, 924-992. brief.md doubts part of it too (I-7). I found no way onto it in the pictures, so treat both sides alike. Whether they are drawn pale or left as bare paper is for the reviewer. The trim shows both.",
+   "applies_to": {
+    "box": [
+     243,
+     176,
+     419,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "parapet",
+   "text": "The terrace and bridge have a parapet on both sides, the pale raised band between the walked floor and the slope outside. The preview has lines on only some of it: draw both sides through, from map units 243,214 and 243,298 to the east end. The curved row of low blocks across the terrace at x 256 to 292 (mesh gert01a) is only about 0.1 yalm over the floor at 291,256: no wall there.",
+   "applies_to": {
+    "box": [
+     243,
+     210,
+     420,
+     302
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "terrace-wall-hole",
+   "text": "The white strips at map units 243-265, 211-217 and 295-300 are the thick outer wall of the terrace, its top cut away. They are wall, no gap or way.",
+   "applies_to": {
+    "box": [
+     243,
+     210,
+     266,
+     301
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-sides",
+   "text": "The long side walls of the west hall have no line in the preview; no tracing value I tried brought one. The hall is closed: draw them at y 237 and y 274.5, from x 92 to x 154, and close the west end at x 91.",
+   "applies_to": {
+    "box": [
+     90,
+     236,
+     156,
+     276
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "dais",
+   "text": "The hall west of x 127 is out of reach in the data, but at the same height (172.0) as the floor before it, with nothing to see between them. The brief lists it as floor no path reaches. It is one hall in the pictures: draw it as floor of the same hall. The blue eight-sided thing at 106,256 is the raised slab (mesh hitugi) with six small coloured blocks before it, not water.",
+   "applies_to": {
+    "box": [
+     91,
+     236,
+     128,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring",
+   "text": "Round the throne room walkable.geojson has a scalloped edge. The strip between it and the wall is a low sloping foot of the wall. The wall is the smooth outline in the texture and the preview lines.",
+   "applies_to": {
+    "box": [
+     163,
+     212,
+     250,
+     301
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "braziers",
+   "text": "The orange spots by the doorway (243 and 259, y 245 and 267) and at 152,243 and 152,269 are stands (mesh tourou by the doorway) about 3 yalm high. The floor goes on round them.",
+   "applies_to": {
+    "box": [
+     150,
+     240,
+     262,
+     271
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-end",
+   "text": "The bridge ends at x 419 because the data ends there. No exit or passage lies there, so E-01 asks for a wall line across the end.",
+   "applies_to": {
+    "box": [
+     414,
+     234,
+     420,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e5b1b9014fe165db97582dd6f1a0a69003034c02",
+    "frame.json": "303a71bd45410221d1da0c637f3527f9684bc363",
+    "walkable.geojson": "d8e2657385c245a3f20d01b975fa6e5da9957a61"
+   },
+   "outputs": {
+    "trim.json": "dd6b430db6c8886013bddd4f0bfe6c93b6539dea"
+   }
+  }
+ ]
+}

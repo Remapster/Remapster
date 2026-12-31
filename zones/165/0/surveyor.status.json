@@ -1,0 +1,221 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (hall 0.999; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "0e8ac596f873c7644b9c7090fc6424f7d3d8ccd8",
+    "frame.json": "79f347d9f9b9d06ef3a5bdb7ed228d4c7338b4f3",
+    "walkable.geojson": "e76ea88974c9864625fed6bd022e235d371e1db3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, `hall`, shows the whole map: there is one storey, and only ceilings and the tops of tall things are cut, 3 yalms over the floor. There is no game map, so no shape it draws is lost.",
+   "applies_to": {
+    "box": [
+     110,
+     220,
+     400,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rim",
+   "text": "The rim of the walks and the round arena is a low stone wall, about 2.5 yalms high inside, that nobody gets over. Draw the wall there. The dark rock outside it lies near floor height in the pictures, but it is only the bare outer lip of the slab, open to the sky, sloping down and out of reach. I take it for no floor: leave it bare paper.",
+   "applies_to": {
+    "box": [
+     134,
+     220,
+     376,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "spikes",
+   "text": "The small white holes along the rim are thin stone spikes on that wall, cut off at 3 yalms and hollow. They belong to the same mesh as the floor, so they cannot be kept alone. They are no holes in the floor.",
+   "applies_to": {
+    "box": [
+     168,
+     232,
+     340,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "galleries",
+   "text": "Each end hall has a curved row of pillars with low sills between them. Behind it, north and south, lies a narrow strip of laid floor at 6.0 yalms, up to the outer wall. The data has no way onto it: the sills and a row of small spikes at the walk's end close it. It is a part nobody can reach (F-03): paler lines. The four strips, west and east, mirror each other.",
+   "applies_to": {
+    "box": [
+     138,
+     234,
+     370,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-step",
+   "text": "The end halls join the walks only through a short gap in the middle of the pillars, about x 156 and x 352, y 256. The step there is about 0.3 yalm and can be walked.",
+   "applies_to": {
+    "box": [
+     154,
+     250,
+     354,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stairs",
+   "text": "Two flights on each walk lead from the arena at 0 up to the end halls at 6.0 yalms: x 167 to 170 and 183 to 190 in the west, x 318 to 326 and 338 to 341 in the east, y 252 to 260.",
+   "applies_to": {
+    "box": [
+     166,
+     251,
+     342,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "braziers",
+   "text": "The orange dots in the end halls are braziers about 3 yalms high, on floor: at (141, 250), (141, 262), (160, 251), (160, 261) in the west and (367, 250), (367, 262) in the east. They hide the only floor the trim does not show, under 3 square map units in all.",
+   "applies_to": {
+    "box": [
+     138,
+     248,
+     370,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-way",
+   "text": "Behind the west door (_4l1) a straight covered corridor runs west from x 138 and ends at a blank wall near x 110. The data calls it reached floor, to about x 118. No exit of the data stands there. I take it for the way to the other map of the zone, the Arena (165/101), but did not see proof. The red barrier along y 254 is the corridor's north wall and the door's frame.",
+   "applies_to": {
+    "box": [
+     108,
+     250,
+     142,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-way",
+   "text": "Behind the east door (_4l0) the corridor to Castle Zvahl Keep starts at x 370. The cross lines at its far end in the wall lines are only where the 3D shape stops; the way fades out there.",
+   "applies_to": {
+    "box": [
+     368,
+     250,
+     400,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "towers",
+   "text": "The four round shapes north and south, the four small ones beside the walks and the long bands of rock at the corners are far towers and cliffs cut through at the trim's height. Their tops in the pictures lie far below the floor. Nobody walks there and no way leads there. They are left in the pictures, as they hide no floor.",
+   "applies_to": {
+    "box": [
+     95,
+     140,
+     415,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "0e8ac596f873c7644b9c7090fc6424f7d3d8ccd8",
+    "frame.json": "79f347d9f9b9d06ef3a5bdb7ed228d4c7338b4f3",
+    "walkable.geojson": "e76ea88974c9864625fed6bd022e235d371e1db3"
+   },
+   "outputs": {
+    "trim.json": "5603c03dde86730657fd6474a8da86981be12e11"
+   }
+  }
+ ]
+}
