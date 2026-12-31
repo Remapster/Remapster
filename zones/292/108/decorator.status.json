@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8705efea30382500c5d7243e9ac1ab3a85cf8b3b",
+    "edges.geojson": "df062f5cd8937e83cf8c3920cb639fb9272b3722",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "e0e77ecd97e308553963dbcb4860397af201fac3",
+    "trim.json": "0193e1b7e9d728f89d0c737ff628bb24bc11e8a4",
+    "walkable.geojson": "2e65c38c1fabe4a048e613cfae0236b5db7d5c57"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pillar-shafts",
+   "text": "The 16 rings are the pillar shafts, placed from the texture map. The two stumps at 420,1144 and 1366,1536 have the same ring as the standing pillars, as things of one kind (L-01).",
+   "applies_to": {
+    "box": [
+     380,
+     380,
+     1668,
+     1668
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-water-drawn",
+   "text": "No water is drawn on purpose. All water in the brief lies outside the rim, about 22 yalm below the floor, where the pictures show dry stone and the map has no ground (T-06).",
+   "applies_to": {
+    "box": [
+     208,
+     208,
+     1840,
+     1840
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the map has no exit, no game map and no named place in the data.",
+   "applies_to": {
+    "sub_area": "arena"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "scenery-left-out",
+   "text": "Left out: the two shrubs and the grass tuft on the rim, and the top stones and beams overhead. There is no game map to show them (T-06), and the overhead stones would hide floor.",
+   "applies_to": {
+    "box": [
+     380,
+     380,
+     1668,
+     1668
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8705efea30382500c5d7243e9ac1ab3a85cf8b3b",
+    "edges.geojson": "df062f5cd8937e83cf8c3920cb639fb9272b3722",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "e0e77ecd97e308553963dbcb4860397af201fac3",
+    "trim.json": "0193e1b7e9d728f89d0c737ff628bb24bc11e8a4",
+    "walkable.geojson": "2e65c38c1fabe4a048e613cfae0236b5db7d5c57"
+   },
+   "outputs": {
+    "decor.svg": "e3d15dfbb209985408e8f5dfb1f025e99ca1aff1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
