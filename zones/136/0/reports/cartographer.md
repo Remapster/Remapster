@@ -1,26 +1,26 @@
-# Beaucedine Glacier [S], map 136/0, rounds r0 and r1 of the regeneration run
+# Beaucedine Glacier [S], map 136/0, round r0 of the regeneration run
 
-One remark and two findings, all done. Nothing else in the drawing changed.
-- north-east-terrace-no-floor: floor-6 is gone; the high terrace in J-7 is bare paper. Every line round it is as it was, and so is the low floor round the pit and to the west and south.
-- F007: the third hole (wall-87) is 5 px wide instead of 6 and half a px farther south-east. A strip of floor of a little over 1 px is now free on both sides.
-- F008 (r1): floor-5, the narrow ledge at (886, 1252) to (951, 1276), is gone too. No high ground that nobody reaches has floor now.
+There were two remarks and no findings. One remark was new, and one was already done.
+- tower-rings-out: the plan of all six towers is gone: floor-10 to floor-21, wall-61 to wall-84 and the groups tower-1 to tower-6. The snow runs on under each tower as plain floor, with no hole and no line. Every cliff, ledge and ramp is as it was.
+- north-east-terrace-no-floor: done in the last run, and still so. The high terrace in J-7 is bare paper, and every line round it is there.
 
-## Done
+Nothing else in the drawing changed. The handoffs tower-1 to tower-6 now give the centre of each tower's foot and the cliff line north of it.
+
+## Done in earlier runs
 - The land is terraces about 20 yalms apart. Every cliff between them is one simplified line from the height map, and the floor ends exactly on it.
 - Five ramps are open between their two side lines.
-- Three pits are marked as pits.
-- Six stone towers have a round room and a covered flight.
+- Three pits are marked as pits, and three small shafts as holes people can drop through.
 - The way to Xarcabard [S] runs as far as the data and the game map have it. The tunnel to Batallia Downs [S] is a covered way.
 - Cliffs beyond the walked floor have paler lines.
 
 ## On purpose
+- The data has a room and stairs under each tower, with drops of about 11 yalms. `svgq finish` lists them as drops with no line; they stay out (tower-rings-out).
 - Lines of my own replace the traced ones, which were broken at many places. `diff --traced` therefore lists many traced ids as dropped.
 - The way ends at a steep bank at (1267, 850) and (814, 1331), though the game map shows both going on.
-- Three ledges in the brief's table of floor nobody walks have no floor: (864, 865), (881, 1289) and (1082, 825). They open flat into high ground that stays out (F004).
-- The hole at (979, 1231) stands 2 to 3 px off its true place and is smaller than the other two, to stay clear of both cliff lines.
+- High ledges that nobody reaches have no floor: (864, 865), (881, 1289), (1082, 825) (F004) and (886, 1252) to (951, 1276) (F008).
+- The hole at (979, 1231) stands 2 to 3 px off its true place and is smaller than the other two, to stay clear of both cliff lines (F007).
 - Snow drifts, boulders, black structures and gate posts have no lines.
-- The snow over the tower flights (level 1 in the brief) has no piece of its own, so that the covered ways show.
 
 ## Unsure
 - The coast north of y 856 and south of y 1312 is from the game map only.
-- Whether the snow drifts, about 4 yalms high, need ledges.
+- Whether the snow drifts need ledges. They are up to about 5 yalms high and at most about 13 yalms long, and people walk round them. The game map draws none. I read the whole list of drops, but looked at the pictures only for the eastern snowfield (1175, 920) to (1335, 1200).
