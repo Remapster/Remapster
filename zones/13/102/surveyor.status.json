@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (mine 0.993; all floor 0.993); marked not floor, in none of these shares: 9761.5 m.u.² of reached floor: mine.ops[2] 9486.5 (the black sheets at the bottom of the pit: a backdrop, no way leads down there); mine.ops[3] 89.2 (tops of pit props, beams and nets under the ceiling of the west tunnel, 4 to 6 yalms over the way); mine.ops[4] 96 (tops of pit props, beams and nets under the ceiling of the east tunnel, 4 to 6 yalms over the way); mine.ops[5] 37.2 (beam tops and nets under the ceiling where the west tunnel lies higher); mine.ops[6] 52.6 (crates and a table on the deck); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a8e0512b4c932311e2e2ea9f74fa7442806517ce",
+    "frame.json": "8b38db166d652562e5818c6bbc94064df4b85a74",
+    "walkable.geojson": "12f9893168d1332351533ddeb9d8f88fa8646cb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pit-backdrop",
+   "text": "The big rectangle on floor-L0 (height 80) is no floor: three flat black sheets (gb_yuka01) 40 yalms under the deck, the dark of the pit. The trim removes them and marks them as not floor. Draw no floor and no outline from it. The deck and the tunnel pieces that the brief lists as level 1 (P1) are the main floor here.",
+   "applies_to": {
+    "box": [
+     200,
+     202,
+     368,
+     258
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "deck-edges",
+   "text": "The arena is a wooden deck at height 120 over a deep pit. The tracer gives no line along its edges, because the pit has no ground: take them from the picture. The narrow part runs from about x 249 to 290, the wide part from about x 290 to 334. The small traced boxes on the deck are metal plates, crates and a table, not walls.",
+   "applies_to": {
+    "box": [
+     236,
+     218,
+     336,
+     242
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "rock-columns",
+   "text": "The three large rings beside the deck are rock columns cut open, with rings of planks round them that nobody reaches. They are no floor. The trim removes their upper halves, which hung over the deck, and the hanging rocks and ceiling panels.",
+   "applies_to": {
+    "box": [
+     238,
+     184,
+     328,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "deck-gate",
+   "text": "A palisade of planks stands across the deck at about x 291, from edge to edge, with a double gate in its middle (_0d0 in the brief, 7.5 yalm wide). The cut leaves little of it to see from above. The two frames at about x 255 and x 270 (_gb_mon_02) are posts with a rope and a lantern in the pictures, and the way under them is open.",
+   "applies_to": {
+    "box": [
+     289,
+     220,
+     294,
+     240
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-walls",
+   "text": "The tunnel sides are rock that slopes up slowly, so the traced lines have gaps and a few false strokes straight across the way, at about x 154-160, 177-183, 216-228, at the west bend, at the deck's east end (x 334) and at the bend and mouth in the north-east. The way is open at all of them but the north-east mouth, for which see tunnel-ends. The floor's edge in the picture is the better guide.",
+   "applies_to": {
+    "box": [
+     109,
+     196,
+     404,
+     316
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "Both tunnels are cut off in the data. The north-east one ends at about (398, 202) with nothing behind it and no exit in the data. The west one ends at about (115, 314), but the exit z0d0 to Newton Movalpolos lies in the middle of it, at (200, 286), and leads west. So the tunnel west of x 200 may be only the way past the exit. The trim shows all of it, so either choice can be drawn.",
+   "applies_to": {
+    "box": [
+     109,
+     196,
+     404,
+     316
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a8e0512b4c932311e2e2ea9f74fa7442806517ce",
+    "frame.json": "8b38db166d652562e5818c6bbc94064df4b85a74",
+    "walkable.geojson": "12f9893168d1332351533ddeb9d8f88fa8646cb8"
+   },
+   "outputs": {
+    "trim.json": "f3c34fc2bcda5e6e308da1bd178114ac1f0e4272"
+   }
+  }
+ ]
+}
