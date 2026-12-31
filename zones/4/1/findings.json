@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "4/1",
- "next_id": 5,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -118,6 +118,46 @@
     "H-11": "the coast wall-12 and the sea beside it turn pale toward the open end at 1076,1440 (F003); rock-3 is clear of the shore"
    },
    "summary": "The name Bibiki Bay stands on open sea at its given place, and the drawn sea runs on under it to the edges of the map, with compose's fade as the style guide has it. The walls, floors and paths are the same as in the last review and are right. Only the pale far coast stays open, low, for compose."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-31T09:27Z",
+   "reviewed": {
+    "decor.svg": "b07d9bd415c8e079e1a9c6a77d4444366e8c37fb",
+    "drawing.svg": "a7b0468fa80c883c9552b47e8b7af5c4712bb076",
+    "labels.json": "14a4d1d646d5b428dc8c5aaa39f037919d5a1320",
+    "map.svg": "1cc1da3434aea953d2c9a3df0d67a9442ea4825e"
+   },
+   "coverage": {
+    "F-6": "wall-23 closes the blind north-west tunnel at its end; the sides stay dashed, the mouth to the path is open",
+    "G-6": "the ledge has a gap at y 771 to 781 where the rock face goes on: raised; its red arrow at 913,791 is right, the west end at 882,815 is a real slope",
+    "F-7": "rock wall-t4f47f and both walls join; the shelf at 780 to 796, 934 to 947 is drawn as floor: raised, low",
+    "G-7": "walls join, hills lie clear of them, the shore meets the hill line",
+    "H-6": "both walls of the path join; the leader crosses only wall-te2ee5",
+    "I-6": "path narrows into the dashed tunnel to Buburimu Peninsula, mouth open",
+    "H-7": "docks, pier and Manaclipper as remark ships asks: pier open at 1060 to 1068, no gangway beside it",
+    "I-7": "slope to the docks open at 1081 to 1097, 846; coast wall-13 pales from about 1165,920 on (F003)",
+    "J-7": "hill line wall-22 ends in the open where the data ends; coast wall-13 is very pale beside it (F003); exit arrow points at the name",
+    "F-8": "path round the hills runs clear between its walls; three hills as on the game map",
+    "G-8": "way down to the shore ends at the coast line; walls and shore join",
+    "F-9": "path narrows between two unbroken walls, no opening that misleads",
+    "G-9": "hills inside closed land, south wall unbroken",
+    "H-8": "open sea in even colour, north shore of the headland joins",
+    "I-8": "island wall-14 closed, paper inside, sea all round",
+    "H-9": "headland, hill line and small rock join the coast; paper inside, no floor",
+    "F-10": "wall-24 closes the blind south-west tunnel at its end; sides dashed, mouth to the path open",
+    "G-10": "upper way runs over the dashed low tunnel, sloping way and beach part at ledge-tf6bfb, open at its north end; walls join",
+    "H-10": "two rocks stand in the sea, clear of the shore; the name lies on coloured water",
+    "G-11": "bridge's south edge, small rock and coast join, nothing open",
+    "H-11": "coast wall-12 pales toward its open end (F003), sea fades softly"
+   },
+   "remarks": {
+    "cartographer:tunnel-end-f6": "followed: wall-23 closes the end at 749 to 755, 715 to 720, sides dashed, mouth open",
+    "cartographer:tunnel-end-f10": "followed: wall-24 closes the end at 715 to 720, 1293 to 1299, sides dashed, mouth open",
+    "decorator:ships": "followed: ship-manaclipper with its mark for the live ship, middle at 1065.4,922.1, turned 270 degrees, no gangway or outline beside it, the pier open from 1060 to 1068 at y 906"
+   },
+   "summary": "The three remarks are followed: both blind tunnels are closed at their ends, and the Manaclipper lies at its dock with the pier open to it. One ledge on the northern path has a gap where the rock face goes on (G-6), and a high rock shelf is drawn as floor of the western path (F-7). The rest of the map reads well and matches the game map; the pale far coast stays open, low, for compose."
   }
  ],
  "findings": [
@@ -261,6 +301,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "wall-13 is still pale from about 1160,920 on beside the dark wall-22, and wall-12 from about 1040,1395 on; the sea right at these shores is paler too, though S-05 has it full up to 40 px from the coast"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-13 is still pale from about 1165,915 on beside the dark wall-22, and wall-12 from about 1040,1390 on"
     }
    ]
   },
@@ -320,6 +367,68 @@
    "title": "The edges of the docks are fainter than those of the pier on 4/2",
    "text": "The docks have rm-s-water_edge, the thin, lighter line for ponds and basins inside the floor. The pier on 4/2, the same kind of planks over the sea, has rm-s-wall_built (wall-301, wall-302 there). One kind of thing has one style on all maps (Z-01), and beside planks a wall is built (W-01). Right: rm-s-wall_built on these three lines. The walkway to the ferry is only 5 px wide; if the stronger lines close it, widen it to about 8 px, as 4/2 does, with its mouth to the ferry (1061 to 1066, 906) still open and the ferry's gangway meeting it.",
    "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "G-6/c3",
+   "box": [
+    907,
+    769,
+    918,
+    783
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-ta1ab9"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The terrace's ledge has a gap where the rock face goes on",
+   "text": "Between ledge-1 (ends at 913,771) and ledge-ta1ab9 (starts at 916,781) the map shows a 10 px way up and down the terrace. The height map has no smooth slope there: at y 774 to 776 the ground falls from 34.8 at x 908 to 30.3 at x 912, about 4.5 yalms in 5, with two breaks in the height map at x 909 and x 911, and the texture shows the same banded rock face running through. The drops in stops.geojson run through the gap too (drop.0.2a9e441a, and drop.0.f247305f with 3.1 yalms at 910,774 to 778), and barriers.geojson is unbroken there. F001 and the handoff terrace-ledge took the gap for a way because the walkable data has floor in it; by W-05 as it is since 2026-12-29 that data does not tell. Right: one ledge from the north wall at 912,761 through about 913,771, 910,773, 910,778 to 916,781 and on as ledge-ta1ab9. The way round the west end at 882,815 stays open, and the handoff terrace-ledge says that this is the only one.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "F-7/d4",
+   "box": [
+    776,
+    922,
+    804,
+    952
+   ],
+   "ids": [
+    "wall-ted7e6",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "A high rock shelf is drawn as floor of the western path",
+   "text": "The handoff shelf-f7 is right about this one. At about 782 to 796, 935 to 946 the ground is 44 to 47 yalms high, 7 or more above the path at 37.7, up to 14 px wide, and reachable.geojson leaves it out. The map has it as floor, so the path looks about 14 px wide and its middle lies on the rock. By F-05 such ground is bare paper behind the wall. Right: wall-ted7e6 runs along the foot of the shelf, about 781,934 to 782,943, 790,947 and 797,951, then on as now, with no floor behind it. The path there is about 5 px wide in the data; as with the tunnels, draw it wide enough, about 8 px between the walls, that its floor still shows and the way stays open.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

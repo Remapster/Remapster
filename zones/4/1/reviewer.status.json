@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -274,7 +274,56 @@
     "cartographer:tunnel-end-f10",
     "decorator:ships"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "b07d9bd415c8e079e1a9c6a77d4444366e8c37fb",
+      "drawing.svg": "a7b0468fa80c883c9552b47e8b7af5c4712bb076",
+      "labels.json": "14a4d1d646d5b428dc8c5aaa39f037919d5a1320",
+      "map.svg": "1cc1da3434aea953d2c9a3df0d67a9442ea4825e"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The coast fades while the hill line beside it stays dark"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "G-6/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The terrace's ledge has a gap where the rock face goes on"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "F-7/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A high rock shelf is drawn as floor of the western path"
+      }
+     ],
+     "remarks": {
+      "cartographer:tunnel-end-f10": "61841a1a46d1",
+      "cartographer:tunnel-end-f6": "ca112919b0c4",
+      "decorator:ships": "2d6a568dc9a0"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -343,6 +392,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 4 started: regeneration ticket #887; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   }
  ]
 }
