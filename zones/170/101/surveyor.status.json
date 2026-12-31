@@ -1,0 +1,206 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (cave 0.999, under-objects 0.999; all floor 0.999); marked not floor, in none of these shares: 612.3 m.u.² of reached floor: cave.ops[1] 356.6 (lily pads and flowers on the pool: plants on water); cave.ops[2] 255.7 (the tops of three closed stone domes, 5 yalm high and steep-sided: roofs, no way up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "74b039e0e866b4c92f3f4edad52d1485780b98e2",
+    "walkable.geojson": "6a227491d022202c1395e8ac07e79abc0ae8e83c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rim-lines-rough",
+   "text": "The rock slopes up from the floor with no sharp foot, so the traced rim is rough and has gaps. With the default settings most of it was missing; cave.tracing now has shortest_line_yalm 4 and reach_yalm 4, which brings most of it back. Some lines are false: a few cut across the floor, as at the mouth of the south tunnel (242, 330) and at its bend (270, 392), and there are small loops along the hall's edge. Check the rim against the texture and height maps and walkable.geojson.",
+   "applies_to": {
+    "box": [
+     180,
+     100,
+     332,
+     412
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "domes",
+   "text": "Three closed stone domes, each with a low sloping tail, about 5 yalm high. Landmarks people walk round. Their tops (P9, P10, P11 in the brief) are marked as not floor: roofs with no way up seen, no bridges, although the brief says they cross the floor. The trim cave shows them, under-objects the ground they stand on.",
+   "applies_to": {
+    "box": [
+     211,
+     207,
+     295,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "warp-platform",
+   "text": "A solid stone platform 2.5 yalm high with steps on its west side (P4 in the brief). Its top is floor and shows in the trim cave. It is no bridge: nobody walks under it. The trim under-objects removes it to show the ground.",
+   "applies_to": {
+    "box": [
+     304,
+     385,
+     320,
+     399
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pool",
+   "text": "A pool, with lily pads and tall flowers on it. The brief's data calls the water deep; the pictures show its dark bed instead, and a black shaft in the middle that goes down to about 26 yalm, over 20 below the rim. All of it is pool, no pit in the floor. The small pieces of walkable floor on the pool are the lily pads, marked as not floor. Lines traced inside the pool are its bed.",
+   "applies_to": {
+    "box": [
+     211,
+     231,
+     295,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ledges-beside-pool",
+   "text": "On both sides of the pool a rock step of about 1.5 to 3 yalm crosses the hall from the pool to the rock wall, near y 246. The ground north of it is the higher. The walkable floor runs over it. It is too high to walk up, so by the climb limit in the brief it is a drop to the south; draw it as a ledge on both sides. The trim under-objects has the traced lines for them; cave has not.",
+   "applies_to": {
+    "box": [
+     196,
+     243,
+     312,
+     249
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ledge-north-tunnel",
+   "text": "A rock step of about 2.5 yalm crosses the whole north tunnel near y 173, from 50 yalm on the south side down to 47.5 on the north side.",
+   "applies_to": {
+    "box": [
+     236,
+     170,
+     268,
+     177
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-tunnel-end",
+   "text": "The north tunnel stops at a straight cut at x 281, where the data ends. The brief lists no exit there.",
+   "applies_to": {
+    "box": [
+     270,
+     103,
+     282,
+     120
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-east-out-of-reach",
+   "text": "The brief calls the north-east part of the hall out of reach. In the 3D view it is open ground, and the heights run on without a step from the middle at y 200 to 230. I found no wall there, so I kept it as plain floor. An unseen wall is possible; I could not check for one.",
+   "applies_to": {
+    "box": [
+     261,
+     193,
+     297,
+     233
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hanging-ornament",
+   "text": "Removed with the cave roof: a carved stone ornament that hangs from the roof over the pool, at 71 to 78 yalm. No floor on it. There is no game map to say whether it should be drawn.",
+   "applies_to": {
+    "box": [
+     243,
+     243,
+     263,
+     261
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "74b039e0e866b4c92f3f4edad52d1485780b98e2",
+    "walkable.geojson": "6a227491d022202c1395e8ac07e79abc0ae8e83c"
+   },
+   "outputs": {
+    "trim.json": "08f6e575ac325ed9959502e2e7dc336d101747d3"
+   }
+  }
+ ]
+}
