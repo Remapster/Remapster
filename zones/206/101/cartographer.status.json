@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2e426a5d5fbf92e052063e1ef8f38d19a676cd48",
+    "features.geojson": "09168741a6306c5a93849207df513a916d0f78ff",
+    "frame.json": "9478ea5fad9d23a8db3e1ce538648d4db8d8493c",
+    "trim.json": "d7e316bb228bc251860a0f2f7d8755bd99b82195",
+    "walkable.geojson": "9f9d87317786c1959515eeee50a9c17b76e7b9df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -45,7 +62,7 @@
   },
   {
    "id": "stands-full-lines",
-   "text": "The stands have full lines, as the exit is on them (F-03). But the data has an unseen wall between the exit's mouth and the seats, so perhaps nobody gets to the seats. Question for the editor: full lines or pale ones for the seats?",
+   "text": "The stands have full lines, as the exit is on them (F-03). The data calls the seats unreached, behind an unseen wall in front of the exit's mouth. That wall ends at 917,1366, and the stair at the south pier may lead round it. Question for the editor: full lines or pale ones for the seats?",
    "applies_to": {
     "box": [
      633,
@@ -64,7 +81,7 @@
   },
   {
    "id": "unseen-wall-sw",
-   "text": "An unseen wall stops people both ways in front of the corridor from Fei'Yin. It runs along the inner edge of the ring and turns to the outer wall at its west end. So the ring's edge has no gap for the stair here, unlike in the other five parts, and a short line crosses the ring at 820,1340. The part of the stands behind it is an island on purpose. East of 917,1366 the data shows no such wall, and I carried the edge on to the pier.",
+   "text": "An unseen wall stops people both ways in front of the corridor from Fei'Yin, from 806,1352 to 917,1366. It is drawn as the ring's inner edge without a gap for the middle stair there, and a short line across the ring at 820,1340. East of 917,1366 the data shows no such wall, so the ring stays open there. By the stair at the south pier people may then get to the seats, though the data calls all behind the wall unreached. Nobody has tried it.",
    "applies_to": {
     "box": [
      765,
@@ -73,7 +90,6 @@
      1401
     ]
    },
-   "meant": true,
    "for": [
     "decorator",
     "reviewer",
@@ -85,7 +101,7 @@
   },
   {
    "id": "seat-rows",
-   "text": "The stands are rows of seats, each about 1 yalm high and 9 px deep. I drew lines at three edges only: the ring's inner edge and both sides of the walk half way up (height 14.4). A line at every row would be near black. Thin lines for the rows, as for stairs, would help. Cracked and sunken blocks in the rows are left out.",
+   "text": "The stands are rows of seats, each about 1 yalm high and 9 px deep. I drew lines at three edges only: the ring's inner edge and both sides of the walk half way up (height 14.4). A line at every row would be near black. Thin lines for the rows, as for stairs, would help. Cracked and sunken blocks in the rows are left out. Leave the rows out on the stairs, which have twice as many steps.",
    "applies_to": {
     "box": [
      686,
@@ -104,7 +120,7 @@
   },
   {
    "id": "stand-stairs",
-   "text": "A stair about 14 px wide, steps of half a yalm, climbs the middle of each of the six parts of the stands, from the lowest walk to the ring, in line with the short corridor there (east, west and the four slants). The gaps in the edge lines are these stairs. I left plain floor.",
+   "text": "Each of the six parts of the stands has three stairs, steps of half a yalm, from the lowest walk to the ring: one about 14 px wide in its middle, in line with the short corridor there, and one along each of its two piers, about 14 px wide from the pier's wall. The gaps in the edge lines are these stairs, and the lines' free ends there are meant. I left plain floor.",
    "applies_to": {
     "box": [
      686,
@@ -115,6 +131,25 @@
    },
    "for": [
     "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pier-stairs-top",
+   "text": "The top of the stairs along the piers (F001). Seen in 3D from close by, at both sides of all six piers: the half steps go on to the top row of seats, at a height of about 27.5. Above it stands only the broken kerb of the ring, about half a yalm high, read off level views at 27.4 to 28.6 beside the north pier. That is just what people can walk up. What looks like a face from below is the row beside the stair. So the ring's edge is open there too. Nobody has tried it in the game.",
+   "applies_to": {
+    "box": [
+     686,
+     602,
+     1490,
+     1406
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -248,6 +283,21 @@
    },
    "outputs": {
     "drawing.svg": "edc66da0de8e0e054ac5767a47e3c7555edcc1d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2e426a5d5fbf92e052063e1ef8f38d19a676cd48",
+    "features.geojson": "09168741a6306c5a93849207df513a916d0f78ff",
+    "frame.json": "9478ea5fad9d23a8db3e1ce538648d4db8d8493c",
+    "trim.json": "d7e316bb228bc251860a0f2f7d8755bd99b82195",
+    "walkable.geojson": "9f9d87317786c1959515eeee50a9c17b76e7b9df"
+   },
+   "outputs": {
+    "drawing.svg": "6560d13c1fcecc9e77d8e9bbcecee9ca9dab516a"
    }
   }
  ]
