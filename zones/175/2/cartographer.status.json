@@ -41,6 +41,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1684b345d27e8b9dde3dea23b36510f6805eb4a2",
+    "edges.geojson": "12b774ce18a23c124012c72359079739650ac7c0",
+    "features.geojson": "44d2aec3bde74afe1111afdf0c0f0b71a032c6a5",
+    "frame.json": "770bc51d39e3e464d96f4c17210e663f34203850",
+    "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+    "walkable.geojson": "34783692b67c6fa829901c3d9b925f863e1b329f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "pending": [
@@ -89,12 +107,26 @@
    "outputs": {
     "drawing.svg": "6dd7a4a382232e31ec355e3cb99038ac60977275"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1684b345d27e8b9dde3dea23b36510f6805eb4a2",
+    "edges.geojson": "12b774ce18a23c124012c72359079739650ac7c0",
+    "features.geojson": "44d2aec3bde74afe1111afdf0c0f0b71a032c6a5",
+    "frame.json": "770bc51d39e3e464d96f4c17210e663f34203850",
+    "trim.json": "b378ca969ac6db794519ae6c9b11562d065ba3fa",
+    "walkable.geojson": "34783692b67c6fa829901c3d9b925f863e1b329f"
+   },
+   "outputs": {
+    "drawing.svg": "c3acd5c0a1c729ebf16e492e6ce15334f0e135ac"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "l13-west-closed",
-   "text": "The way west that the original has here (to 195/14) is closed by rock at about x 1487 (F001). The wall is drawn on purpose, though walkable.geojson, the texture map and the traced lines run on to x 1472, and the brief's table of differences lists nothing. No floor, name, arrow or link belongs west of the wall.",
    "applies_to": {
     "box": [
      1436,
@@ -103,6 +135,8 @@
      1646
     ]
    },
+   "id": "l13-west-closed",
+   "text": "The way west that the original has here (to 195/14) is closed by rock at about x 1487 (F001). The wall is drawn on purpose, though walkable.geojson, the texture map and the traced lines run on to x 1472, and the brief's table of differences lists nothing. No floor, name, arrow or link belongs west of the wall.",
    "for": [
     "decorator",
     "reviewer",
@@ -113,9 +147,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "l12-pocket",
-   "meant": true,
-   "text": "With the west closed at L-13, no drawn floor leads into this pocket: reach calls it an island. It stays. An open shaft is in the ceiling over the north end of the way at L-12 (mg view from (1500, 1481), yaw 90, pitch 60), with broken slabs on the floor under it, so people seem to fall in from above; they get out by dropping over ledge-5. The way to 175/3 beside it is walled off from it, as on the original.",
    "applies_to": {
     "box": [
      1418,
@@ -124,13 +155,73 @@
      1658
     ]
    },
+   "id": "l12-pocket",
+   "meant": true,
+   "text": "With the west closed at L-13, no drawn floor leads into this pocket: reach calls it an island. It stays. An open shaft is in the ceiling over its north end, near (1500, 1484), with broken slabs on the floor under it, so people seem to fall in there; they get out by dropping over ledge-5. The end of the way to 175/3 beside it has a shaft and slabs of its own, near (1504, 1506): the brief's arrival from 175/1 at (1502, 1508) is that one. Rock stands between the two, so the wall between them is right.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "m8-no-ledge",
+   "applies_to": {
+    "box": [
+     1676,
+     972,
+     1724,
+     1010
+    ]
+   },
+   "text": "No ledge here, unlike the original 195/16, as the remark no-ledge-m-8 asks. The floor rises evenly along the tunnel, from 17.4 yalms at x 1680 to 23.1 at x 1720, and people walk it both ways. If a red arrow came over from the original with the ledge, take it out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "l7-ledge",
+   "applies_to": {
+    "box": [
+     1548,
+     912,
+     1580,
+     944
+    ]
+   },
+   "text": "ledge-13 across the tunnel stays, as on the original. The floor drops there from 28.5 yalms in the west to about 26.5 in the east with no way back up beside it, so its red arrow points east (E-09).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "d4-own-wing",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     500,
+     460,
+     560,
+     500
+    ]
+   },
+   "text": "reach names exit z4vc as not reachable, and as new against the original. Nothing changed there: the northwest wing has only this exit and never joined the others. reach counts from the largest joined area, and without the ledge in M-8 that is now the one of exit z4v4.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ]
 }
