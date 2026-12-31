@@ -1,12 +1,14 @@
-# Decorator, map 176/5, round r2
+# Decorator, map 176/5, round r0 (regeneration ticket)
 
-No findings and no remarks were open. Nothing of mine changed in this round.
+## Remarks
 
-The floorplan changed under my work: `ledge-1` and `ledge-3` now reach the walls, the two hollows are gone, and door _4w9 is two short straight lines. Only `ledge-3` touches something of mine, the one-way arrow `oneway.tunnel`. The part of the ledge that the arrow crosses is the same as before, so the arrow stays where it is.
+- **drop-to-map-4-arrow** (Bev): done. The new arrow `oneway.to-map-4` stands at the north mouth of the southwest tunnel, tail at (768, 1142), head at (761, 1097), pointing north and a little west. It has 0.9 of the stencil's size, which the two points give, and leaves about 7 px free on each side of its head. No ledge is drawn there. The 3D view shows the ground falling away to the north, beyond the mouth. I did not measure the fall or test the way back.
 
-## What is there, and why so little
+Nothing else in the decor changed. No findings were open.
 
-- **One-way arrow** (F002, settled in r1): one arrow for the four steps on the way down to the south cavern, as two do not fit.
+## What is there
+
+- **One-way arrows**: `oneway.to-map-4`, and `oneway.tunnel` for the four steps on the way down to the south cavern (F002, settled earlier). The old handoff described `oneway.tunnel` as mirrored and crossing two ledges. It is drawn unmirrored and crosses `ledge-4` only. I corrected the text, not the arrow.
 - **Names and landmarks**: none. The game map shows only the cave's outline, the title and the compass. mapgen adds the last two.
 - **Exits**: the brief lists none to another zone. The two passages get no label (E-04).
 - **Water**: the data has pools and puddles, the game map plain ground. By S-01 they are left out.
@@ -14,5 +16,6 @@ The floorplan changed under my work: `ledge-1` and `ledge-3` now reach the walls
 
 ## Unsure
 
-- Whether people can get back up the steps in the game. The data gives heights of more than 1.0 yalm, which the brief counts as too high, but nobody has tried it.
+- The tip of the new arrow lies about 11 px past the end of the drawn floor, where the way has faded out. The remark's points put it there. At 0.65 of its size it would lie wholly on the way, but then it would not reach both points.
+- `stops.geojson` marks a way back (`way_back`) for the drops in the tunnel to the south cavern. By E-09 a drop in a tunnel keeps its arrow all the same.
 - Whether the editors want the pools after all. The cartographer would have to cut them out of the floor first.
