@@ -1,6 +1,6 @@
-# Review r0 of map 5/102, Uleguerand Range
+# Review r1 of map 5/102, Uleguerand Range
 
-The five caves agree with the heights and the texture. Two things keep the map from being used: the six exits to Bearclaw Pinnacle have no signs, and their names lie over the tunnels. In the west cave the south mouth of the high tunnel looks joined to the middle tunnel below it.
+The west cave is put right: both mouths of the high tunnel read as mouths, and the crumbs and the sliver are gone. Still open are the missing signs for Bearclaw Pinnacle (F001, compose) and the name Xarcabard without a way (F002, data). One low blemish is new: the floor's tone breaks off at the two mouths (compose).
 
 ## Routes
 
@@ -12,14 +12,15 @@ The five caves agree with the heights and the texture. Two things keep the map f
 - East cave: z054 (K-7) to the T at (1424, 816) and by K-8 and L-8 over ledge-4 to the way south. Clear; both arms of the T end in the 3D view.
 - South cave: z052 (J-9) round the loop and by J-10 and K-10 over ledge-5 to the way out in J-11. Clear, but the name of z054 lies over z052: raised.
 - West cave, low: the surface at (820, 1223) by F-9 and G-9 to z05a (G-8). It can be followed under the other storeys; z05a has no sign: raised.
-- West cave, low: the surface at (698, 1100) runs on under the middle tunnel to a dead end. Dark crumbs at (748, 1104): raised, low.
+- West cave, low: the surface at (698, 1100) runs on under the middle tunnel to a dead end. The dark crumbs at (748, 1104) are gone in r1.
 - West cave, middle: the surface at (698, 1074) by F-8 and F-9 to the surface at (846, 1223). Clear. The end at (785, 1067) lies 12 yalms over the tunnel it seems to meet; the map shows a wall there.
-- West cave, high: the west mouth at (737, 1072) by the loops of F-8 and G-9 to the south mouth at (848, 1183). The south mouth reads as a way on to (846, 1223): raised. The end at (815, 1139) is a dead end 31 yalms over the middle tunnel: cleared up in 3D.
+- West cave, high: the west mouth at (737, 1072) by the loops of F-8 and G-9 to the south mouth at (848, 1183). Walked again in r1: both mouths now end before the middle tunnel; the break in tone there is raised, low. The end at (815, 1139) is a dead end 31 yalms over the middle tunnel: cleared up in 3D.
 - Xarcabard (F-14): a name and arrow without a way: raised.
 
 ## Unsure
 
 - Whether mapgen adds the signs of E-12 only after this review. map.svg has none, so the finding is for compose. If they cannot be made, the decorator has to place the labels by hand.
-- A finding for compose or data does not send the map back by itself. The one for the cartographer does.
+- F001 is high, but it is compose's and does not send the map back. Unless the signs come later, the map should not go out as it is. If mapgen cannot make them, an editor has to let the decorator place the labels.
+- Beside the south mouth the middle tunnel has no side line for about 7 px on each side, at (844, 1190) and (853, 1190). Accepted with F003, as a line there would join the two tunnels again.
 - Whether the shafts from the surface need a marker, as the cartographer asks: the style guide has no rule for it, so nothing is raised.
 - There is no game map to compare with.

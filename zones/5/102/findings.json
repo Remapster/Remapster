@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "5/102",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -46,6 +46,34 @@
     "K-11": "ledge-5 at (1349, 1360) and its small red arrow down to the west are right. Clean."
    },
    "summary": "The five caves are drawn true to the data: ways, junctions, dead ends and the five one-way drops are at their places. The six exits to Bearclaw Pinnacle have no signs, and their names and arrows lie over the tunnels and over each other. In the west cave the south mouth of the high tunnel looks joined to the middle tunnel far below it."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T20:47Z",
+   "reviewed": {
+    "decor.svg": "a5fed9f5ef36bb7431a089632395c6900ea0ae52",
+    "drawing.svg": "acc6a23e6709135fae8fbc458b2fa29e5d2b6a67",
+    "labels.json": "31b06d0f7d82bd5b9472d131429a73a1aad1551b",
+    "map.svg": "a6cdf114f61e615d9b9806877b3f88abef0dac51"
+   },
+   "coverage": {
+    "H-7": "Not changed since r0. The name of z056 still lies over the tunnel (F001).",
+    "H-8": "Not changed since r0. Way to the surface and the tunnel south are right; names still run into the south of the cell (F001).",
+    "I-8": "Not changed since r0. Junctions and dead end are right; the names at the south edge remain (F001).",
+    "H-9": "Not changed since r0. Two names and two arrows still lie over each other, ledge-2 and its red arrow (F001).",
+    "J-9": "Not changed since r0. The loop is right; the name of z054 still covers z052 (F001).",
+    "E-8": "Not changed since r0. The middle tunnel's way to the surface fades. Clean.",
+    "E-9": "Not changed since r0. The low tunnel's way to the surface fades. Clean.",
+    "F-8": "The west mouth's sides now thin to points at (734, 1072) and clearly stop before the middle tunnel; lint's loose end there is this mouth. The floor's tone still breaks off at x 746.",
+    "F-9": "wall-30 is one faint line now at (751, 1105). The rest is as it was and right.",
+    "G-8": "High tunnel and the way of z05a are right; z05a still has no sign (F001).",
+    "G-9": "The high tunnel ends in a mouth at (848, 1186) and the middle one comes out from under it. wall-28 is one faint line, the brown sliver at (845, 1147) is gone. Doors _051 and _054 are far above.",
+    "F-10": "Not changed since r0. The low tunnel's way south fades. Clean.",
+    "G-10": "wall-35 moved a little; the middle tunnel's way south is open and fades. Clean.",
+    "F-14": "Xarcabard and its arrow still stand on empty paper (F002)."
+   },
+   "summary": "The west cave reads better now: the high tunnel has two mouths of its own, and the middle tunnel comes out from under the south one. Only a low blemish in tone is new. The six exits to Bearclaw Pinnacle still have no signs, their names still lie over the tunnels, and Xarcabard is still named without a way there."
   }
  ],
  "findings": [
@@ -80,6 +108,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "map.svg still has no sign at any of the six ways, and the five names and arrows lie where they were. The decorator says in bearclaw-signs that the labels can be placed by hand if mapgen cannot make the signs; that needs a word from the editors."
     }
    ]
   },
@@ -110,6 +145,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The name and its arrow are still drawn at (784, 1754) and no way is there."
     }
    ]
   },
@@ -133,7 +175,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The high tunnel's south mouth looks joined to the middle tunnel",
@@ -163,6 +205,13 @@
       "floor-34",
       "floor-42"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The high sides run to points at 1186 and the middle tunnel starts under them with lines of its own, so the two no longer read as one. The two differences the cartographer names are well reasoned: covered lines within 2 px of the high walls would only thicken them, and longer sides would be joined to the middle walls."
     }
    ]
   },
@@ -184,7 +233,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The high tunnel's west mouth is cut off square",
@@ -209,6 +258,13 @@
       "wall-49",
       "wall-50"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sides thin to points at (734, 1072) and are no longer cut off square. What is left is the tone of the way's floor, which is compose's and has a finding of its own."
     }
    ]
   },
@@ -228,7 +284,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Dark crumbs on two tunnel junctions",
@@ -251,6 +307,13 @@
       "wall-28",
       "wall-30"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-28 and wall-30 are one faint line each, like the other covered lines."
     }
    ]
   },
@@ -269,7 +332,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A sliver of the low tunnel shows outside the high wall",
@@ -291,6 +354,44 @@
      "changed": [
       "floor-19"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No brown shows west of wall-50 at (845, 1147) any more."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "compose",
+   "cell": "F-8/b4",
+   "box": [
+    726,
+    1064,
+    748,
+    1078
+   ],
+   "ids": [
+    "floor-33",
+    "floor-34"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The floor's tone breaks off at the high tunnel's two mouths",
+   "text": "The pale tone of the high tunnel stops in a straight edge where the way past it begins: at x 746 for floor-33 here, and at y 1186 for floor-34 at (848, 1186). floor-33 then has one flat tone and ends as a faint square at 727 instead of fading out. At the other mouths, such as (880, 1070), tone and floor go on and fade together (E-02). Right: the same here, also on such short ways. The drawing's shapes are fine. Also in: G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
