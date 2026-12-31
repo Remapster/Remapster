@@ -1,6 +1,6 @@
-# Heavens Tower, map 242/104, round r0
+# Heavens Tower, map 242/104, round r1
 
-There was no feedback and there were no findings. This map has no game map, so shapes come from the texture and height maps and the 3D view.
+This map has no game map, so shapes come from the texture and height maps and the 3D view.
 
 ## What is drawn
 - The way people walk, with full lines: the curved stairs in the south-west, the south landing, the south walkway, the lift platform (room 427), the north walkway, the door _6q2, the stairs under the chamber, the chamber (room 428) and its side room behind the door _6q3.
@@ -19,4 +19,8 @@ There was no feedback and there were no findings. This map has no game map, so s
 - Whether the four large openings should be brown. The guide's rule for a railed shaft over a lower map says so, but they are large and one sees the lit floor below.
 - Whether the platform is a lift: it looks like one, the data does not say it.
 - Whether the balcony should be drawn as floor of its own.
-- compose shades the ring south of the landing, as if the ring lay lower there. It lies at about the same height as the landing.
+
+## Round r1
+- F001: fixed. The landing and the curved stairs are a floor of their own on the lower level. The shadow now lies on the stairs, and none on the ring or the landing.
+- F002: fixed. The dark outer line of the stairs ends where the map's own floor ends; from there the ring's pale edge goes on.
+- Nothing else was changed.
