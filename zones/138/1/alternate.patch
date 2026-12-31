@@ -1,5 +1,5 @@
 alternate 138/1 of 161/1, layout 1
-drawing.svg   from 4c33d1638fa4608692b65b23cdcfe5dc61d2606f gives 486a1b5a5b8106a8814f9e4c9a354dcc7e8a455f
+drawing.svg   from 4c33d1638fa4608692b65b23cdcfe5dc61d2606f gives 888efe77d0ee94b35d36ed52c1d5690673c0bc95
 decor.svg     from cef820475f6bb9168ad64f6ebc18c77d6d866fcb gives ccb92ef56bda18cad7039ed3e71d2af7e77f5be4
 labels.json   from b4c115aa9a14fca3db3d194b3c682761f4f465ff
 --- 161/1/drawing.svg
@@ -58,7 +58,7 @@ labels.json   from b4c115aa9a14fca3db3d194b3c682761f4f465ff
  L787,1005
  L787,1070
  L813,1070
-@@ -281,30 +277,16 @@ <path id="ledge-1" data-layer="walls" class="rm-s-wall_built" d="
+@@ -281,28 +277,20 @@ <path id="ledge-1" data-layer="walls" class="rm-s-wall_built" d="
  L916,998
  "/>
  <path id="wall-t26cf2" data-layer="walls" class="rm-s-wall_built" d="
@@ -73,9 +73,8 @@ labels.json   from b4c115aa9a14fca3db3d194b3c682761f4f465ff
 +M732,1017
  L732,999
 -L728,999
-+L726,999
- "/>
- <path id="wall-6" data-layer="walls" class="rm-s-wall_built" d="M728,985 L728,999"/>
+-"/>
+-<path id="wall-6" data-layer="walls" class="rm-s-wall_built" d="M728,985 L728,999"/>
 -<path id="floor-10" data-layer="context" class="rm-f-floor_built" d="
 -M704,967
 -L704,979
@@ -88,12 +87,17 @@ labels.json   from b4c115aa9a14fca3db3d194b3c682761f4f465ff
 -L704,1017
 -L672,1017
 -L672,1005
--Z
--"/>
++L726,999
++"/>
++<path id="floor-11" data-layer="context" class="rm-f-floor_built" d="
++M726,985
++L726,999
++L672,999
++L672,985
+ Z
+ "/>
  </g>
- <g id="east-corridor" data-name="East Corridor">
- <path id="floor-13" data-layer="floor-L0" class="rm-f-floor_built" d="
-@@ -379,12 +361,12 @@ <path id="wall-2" data-layer="walls" class="rm-s-wall_built" d="
+@@ -379,12 +367,12 @@ <path id="wall-2" data-layer="walls" class="rm-s-wall_built" d="
  <path id="wall-2" data-layer="walls" class="rm-s-wall_built" d="
  M712,716
  L712,944
