@@ -76,6 +76,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "43d3d9dcb9d2ba6bbc01c7a16520645b829740b7",
+    "drawing.svg": "1d5f6158d568f1c39bcd5c8e3382378642f56c58",
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "bc7d75d0d26ded6f46dc29c20c24f11fc146d480"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -188,14 +207,32 @@
    "at": "2026-12-30"
   },
   {
-   "id": "palm-crowns",
-   "text": "Ten crowns, palm-crown.*, after palm-crowns: five fronds on each side of the trunk's far end, 9.5 px long. The fan leans back along the trunk, from 62 to 158 degrees off the near bank, because the bank is only about 7 px away and no frond may lie on the landing. Two sides are shorter on purpose, to keep off the lines of the grid: the south side of palm-crown.G-9.north (from 5.5 px, line at y 1216) and the west side of palm-crown.E-8.west (from 7.5 px, line at x 576). The fronds start at the outer edge of the trunk's side lines, 4 px from its middle, as the remark says.",
    "applies_to": {
     "box": [
      568,
      704,
      1202,
      1320
+    ]
+   },
+   "id": "palm-crowns",
+   "text": "Ten crowns, palm-crown.*, after palm-crowns: five fronds on each side of the trunk's far end, 9.5 px long. The fan leans back along the trunk, from 62 to 158 degrees off the near bank, because the bank is only about 7 px away and no frond may lie on the landing. Two sides are shorter on purpose, to keep off the lines of the grid: the south side of palm-crown.G-9.north (from 5.5 px, line at y 1216) and the west side of palm-crown.E-8.west (from 7.5 px, line at x 576). The fronds start at the outer edge of the trunk's side lines, 4 px from its middle, as the remark says.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pond-sand-clearing-fill",
+   "text": "The hollow at (828,1485) is filled with the pond colour (rm-f-pond, S-03), after the cartographer's remark hollows-with-water. The fill, water.pond.sand-clearing, has the points of the closed line wall-101, which is its edge, so no thin pond edge of mine is added. The greener colour beside the sea is meant.",
+   "applies_to": {
+    "box": [
+     818,
+     1475,
+     838,
+     1495
     ]
    },
    "for": [
@@ -274,6 +311,24 @@
    },
    "outputs": {
     "decor.svg": "8985adedb8236207d11d8280f7542e24e9620073",
+    "labels.json": "15db0241605b4f730133217c30f167c7de6f33dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "43d3d9dcb9d2ba6bbc01c7a16520645b829740b7",
+    "drawing.svg": "1d5f6158d568f1c39bcd5c8e3382378642f56c58",
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "bc7d75d0d26ded6f46dc29c20c24f11fc146d480"
+   },
+   "outputs": {
+    "decor.svg": "8ba6b789475ae1f027ba0bf96267fc2553cf2e2f",
     "labels.json": "15db0241605b4f730133217c30f167c7de6f33dc"
    }
   }

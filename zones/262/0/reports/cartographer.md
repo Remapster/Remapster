@@ -1,9 +1,10 @@
 # Foret de Hennetiel, 262/0, round r0 of the regeneration run
 
 ## Changed in this round
-- palm-bridges: the ten felled palms are narrow bridges now, two at each of the five crossings, on the middle lines the remark gives. Each is a strip of floor 6 px wide that reaches 2 px into the landing at both ends (floor-17 to floor-26), with a thin line along each side (wall-102 to wall-121).
-- The lighter shore line is cut open at the 20 ends, over the 6 px of the strip. The pieces between and beside the bridges stay where they were, some under new ids (wall-122 to wall-141).
-- Nothing else in the drawing changed. The handoffs on the crossings are written anew to fit: the bridges join the lands into a northern group (exit z7a0) and a southern one (exits z7a2, z7a4, z7a6).
+- hollows-with-water: the hollow at the south end of the sand clearing, (828,1485), is no pit any more. The mark is off its closed line (wall-101), which stays in its place and size, with no floor inside. In the preview it is no longer brown. The handoff asks the decorator to fill it with the pond colour and takes back what was said of a dry pit.
+- palm-bridges: done in the last run, unchanged. The ten bridges are floor-17 to floor-26, their side lines wall-102 to wall-121.
+- Nothing else in the drawing changed.
+- I checked the brief's other hollows with water against the drawn floor. The large ones are all clear of it, in the rivers. The small ones, 2 to 18 square yalms, are puddles in the paths and stay plain floor.
 
 ## What I drew
 - Floor: the sunken reddish paths, clearings, landings and beaches, taken from the texture and the heights, then simplified. Walls run along the foot of the bank. The land between stays paper, as the surveyor advised and as on the game map.
@@ -23,3 +24,5 @@
 - Whether people can climb the banks onto the green land. The data says yes, the pictures say no.
 - The free coast in the south-west: the inlet follows the game map, but the data has nothing there to check it against.
 - Whether the northern and the southern group of lands, and the sand clearing, are joined by boat only. I found no other way, and the remark names no palm between them.
+- The small puddles in the paths. The brief's table calls each hollow a pond, but its smallest are 2 to 18 square yalms. I looked closely at three spots, not at every one. If the editors want them shown, the floor needs a gap at each.
+- finish still lists 976 drops with no line, 12 loose ends and 23 doors with no wall. I did not go through the drops one by one: most of the land is left as paper on purpose. The loose ends are coasts and river banks that stop where the data does. The doors are the palms at the crossings and three others that belong to no room.
