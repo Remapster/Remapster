@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "afed30e72d2bb5fd45be04e391a3c2726f8dab1f",
+    "edges.geojson": "22020c87c8f647759f8703b03218ab4afa0c9fe6",
+    "features.geojson": "68ba0b25634f048c0060d0867395ecbad03e8c85",
+    "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+    "trim.json": "2ba4a148fa1f101dd9f69f129c0ddbabd29ea6a5",
+    "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bearclaw-signs",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     950,
+     690,
+     1445,
+     1182
+    ]
+   },
+   "text": "Six ways lead to Bearclaw Pinnacle, so E-12 asks for signs made by mapgen and for their labels to be left alone. The five Bearclaw labels are therefore still at their starting places. The decorator's preview draws no signs: there the names and arrows lie over the tunnels and over each other, and z052 and z05a overlap. Check that the finished map has a sign at all six ways: z052 (1312, 1104), z054 (1360, 899), z056 (1072, 705), z058 (1090, 912), z05a (864, 1104; its way fades out at about (880, 1070)) and z05c (1168, 959). z05c has no label of its own, it shares that of z058. If mapgen makes no signs here, the labels must be placed by hand: send the map back to the decorator.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "xarcabard-label",
+   "applies_to": {
+    "box": [
+     685,
+     1625,
+     885,
+     1785
+    ]
+   },
+   "text": "The label of exit z050, Xarcabard, does not belong on this map: the exit is on the surface, on map 5/0, and no floor of this map is near it (E-04; surface-exit-z050 of the cartographer). The decorator took it out of labels.json, but compose puts it back from exits.json, and the decorator has no way to stop that. It has to be left out in the data or by compose, or taken off by an editor.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "small-arrows",
+   "meant": true,
+   "text": "The five red arrows, at ledge-1 to ledge-5, have the smallest size allowed, 0.3 (L-06). The tunnels are about 6 to 8 px wide between their lines, so the head, 6 px wide, cannot keep 2 px free on both sides.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "no-arrow-shaft",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1216,
+     640,
+     1248,
+     672
+    ]
+   },
+   "text": "stops.geojson has a drop of 32 yalms at (1231, 654). It is the shaft from the surface into the north cave, a hole seen from above, so it has no arrow (E-09). People come down it from map 5/0.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "afed30e72d2bb5fd45be04e391a3c2726f8dab1f",
+    "edges.geojson": "22020c87c8f647759f8703b03218ab4afa0c9fe6",
+    "features.geojson": "68ba0b25634f048c0060d0867395ecbad03e8c85",
+    "frame.json": "19f2388589b82a54b13f66dacc91f7545a2865ee",
+    "trim.json": "2ba4a148fa1f101dd9f69f129c0ddbabd29ea6a5",
+    "walkable.geojson": "135eff06eae6f1f9cb9dc42bcbffab34c143006a"
+   },
+   "outputs": {
+    "decor.svg": "a5fed9f5ef36bb7431a089632395c6900ea0ae52",
+    "labels.json": "31b06d0f7d82bd5b9472d131429a73a1aad1551b"
+   }
+  }
+ ]
+}
