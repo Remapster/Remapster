@@ -55,7 +55,7 @@
     {
       "anchor": {
         "map": [
-          1280,
+          1272,
           1094.44
         ]
       },
@@ -78,7 +78,7 @@
       "link": {
         "zone": 94
       },
-      "note": "exits: wrapped to stand clear of the walls in the west, between two grid lines; the arrow from the end of the drawn way",
+      "note": "exits: wrapped to stand clear of the walls in the west, between two grid lines; the arrow at x 1272, in line with the end of the drawn way",
       "style": "label.exit",
       "type": "exit"
     },
@@ -111,6 +111,35 @@
       "note": "exits: one line between two grid lines, the arrow from the end of the drawn way",
       "style": "label.exit",
       "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1032,
+          1190
+        ]
+      },
+      "id": "teleport.maw_past_right:115",
+      "label": {
+        "align": "center",
+        "offset": [
+          -40,
+          42
+        ],
+        "text": "West Sarutabaruta",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot",
+        "attach": "top"
+      },
+      "link": {
+        "zone": 115
+      },
+      "note": "exits.json: the zone that the maw past right here leads to; under the Maw between the two mountains, as the east has no room beside Windurst Waters [S]; the dot 8 px east of the listed place, clear of the mountain",
+      "type": "door"
     }
   ],
   "units": "px"
