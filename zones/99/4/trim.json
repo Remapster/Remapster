@@ -3,7 +3,7 @@
  "trims": [
   {
    "name": "upper",
-   "why": "the whole map: the entrance corridor, the cross halls and their four rooms, and the trap room at 72 yalm",
+   "why": "the whole map from above: the entrance corridor, the cross halls and their four rooms, the trap room at 72 yalm, and the arena with its terrace, ramps, bridges, platforms and corridors",
    "target": [
     {
      "source": "main",
@@ -32,6 +32,161 @@
       90
      ],
      "why": "nobody reaches these: ledges in the walls at 75.5 to 76 yalm, tops of wall hangings and lamps at 76 to 81, and the outer tops of the halls and rooms at 86; the highest real floor is at 74.1"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:963",
+      "0:968",
+      "0:969"
+     ],
+     "why": "the middle platform and the two ramps of the arena: the cut tears holes in their steep sides"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220,
+      160,
+      276,
+      205
+     ],
+     "h": [
+      74.5,
+      90
+     ],
+     "why": "nobody reaches these in the arena: tops of the rock blocks on the north terrace, 5 yalm straight up from its floor at 72, ledges in the steep ring wall, and the back rims and spikes of the side houses"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ky_pt23"
+     ],
+     "why": "the 17 rock cones outside the arena's ring wall: the cut leaves loose rings of them, and no floor is near"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      227,
+      163.5,
+      269,
+      205
+     ],
+     "h": [
+      50,
+      59
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      241,
+      163.5,
+      255,
+      179
+     ],
+     "h": [
+      50,
+      61.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      245.5,
+      211,
+      250.5,
+      219
+     ],
+     "h": [
+      50,
+      66
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "the ground of the arena at 56 yalm, with the ways the upper trim hides: the corridor under the north terrace, the way under the trap room to the foot of its shaft, and the ground under the bridges and side houses",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      246,
+      143,
+      250,
+      174
+     ],
+     "h": [
+      50,
+      66
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      227,
+      143,
+      269,
+      219
+     ],
+     "h": [
+      50,
+      61.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the corridors, the ring wall and the trap room"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:293"
+     ],
+     "why": "the north terrace over the corridor at 56 to 60 yalm"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:965",
+      "0:966",
+      "0:970",
+      "0:971"
+     ],
+     "why": "the bridges and side platforms of the arena, over its ground"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:968",
+      "0:969"
+     ],
+     "why": "the ramps to the terrace, over the arena's ground; the upper trim shows them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:955",
+      "0:956",
+      "0:957",
+      "0:958",
+      "0:959",
+      "0:960"
+     ],
+     "why": "the six side houses, over the arena's ground"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:228"
+     ],
+     "why": "the floor of the trap room, over the shaft and the lower way"
     }
    ]
   }

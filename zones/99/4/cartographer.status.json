@@ -41,13 +41,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "7d4952d40abce809f0cdb52a05b2b5f907f62a76",
+    "edges.geojson": "8a04d61e51f151962db8504f81237d2dbbb4bc25",
+    "features.geojson": "5c5770e320e4316efbcbd9c638760d436133de1b",
+    "frame.json": "d4d0092b338f050c9f578d0ac67cb2fcbd157ed0",
+    "trim.json": "423c858319675b2f88a0e04b49df0b9d296fe879",
+    "walkable.geojson": "63e4b5410828a6a9290ed9d651f6aef70bee31dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "arena-kept",
-   "meant": true,
-   "text": "The brief calls the ground at H-6 gone and this map's data has no floor there, but the arena is kept on purpose, as in the original; only the way beyond the north drop is longer (F004). mg view --of zone shows it standing in zone 99: ring wall, terrace, ramps, bridges, middle platform, and the corridors to the north and south, where the drawing has them. The views of maps 1, 2, 3, 5 and 6 do not show it, as the surveyor's arena-in-no-map says. So the cut most likely left it out by mistake. Please decide on the cut. If the arena is to go, remove the groups north-corridor, arena, north-terrace, west-ramp, east-ramp, middle-platform and lower-corridor, and nothing else.",
    "applies_to": {
     "box": [
      908,
@@ -56,27 +71,29 @@
      876
     ]
    },
+   "id": "arena-kept",
+   "meant": true,
+   "text": "The arena belongs to this map now (F001) and the new data has it. Checked against both trims: ring wall, terrace, ramps, bridges, middle platform and corridors lie where the drawing has them. svgq reach calls the arena, its north corridor and the two channels islands, because the only way in is the fall through the trap door; that is no mistake.",
    "for": [
-    "surveyor",
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-31"
   },
   {
-   "id": "way-to-map-2",
-   "text": "The arena's north corridor meets the end of a corridor of map 99/2 at about (992, 577). The brief lists no passage there, because this map's data lacks the arena. The line across the corridor at y 588 is meant: the zone view shows a drop there, down to map 2's corridor. How tall it is was not measured. Since F004 the way beyond is drawn from y 588 to y 556, where map 2's corridor turns east. That leaves 32 px of floor north of the line for the head of the one-way arrow of F003.",
    "applies_to": {
     "box": [
      980,
-     552,
+     540,
      1004,
      660
     ]
    },
+   "id": "way-to-map-2",
    "meant": true,
+   "text": "The passage to 99/2 lies at (992, 574). The line across the corridor at y 588 is a drop of 6 yalm, from 61.8 down to 55.8, one way to the north. As the remark north-way-fade asks, floor-2 now runs from y 576 to y 544 and joins the end of floor-1, so the sides go on and fade.",
    "for": [
     "surveyor",
     "decorator",
@@ -84,11 +101,9 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-31"
   },
   {
-   "id": "way-under-trap-room",
-   "text": "The dashed lines in the trap room are the lower corridor from the arena, which runs on under the room to the foot of the trap door _2r8. By the geometry, people get to the arena by falling through that door (not tested in the game), so no drawn way joins the halls and the arena.",
    "applies_to": {
     "box": [
      976,
@@ -97,17 +112,17 @@
      880
     ]
    },
+   "id": "way-under-trap-room",
+   "text": "The dashed lines in the trap room are the lower corridor from the arena, floor 55.8 yalm, which runs on under the room (72.8) to the foot of the trap door _2r8. The brief lists the drop there, 17 yalm. No drawn way joins the halls and the arena, as people fall through the door (by the data, not tried in the game).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-31"
   },
   {
-   "id": "lamps-banners-fire-stands",
-   "text": "Differences 2 to 5 of the brief are hanging lamps in the four side rooms. At H-6 the new objects are a lamp, banners and two fire stands in the trap room. None changes a floor or a wall, so the drawing stays as it was.",
    "applies_to": {
     "box": [
      908,
@@ -116,6 +131,8 @@
      1076
     ]
    },
+   "id": "lamps-banners-fire-stands",
+   "text": "Differences 2 to 5 of the brief are hanging lamps in the four side rooms. At H-6 the new objects are a lamp, banners and two fire stands in the trap room. None changes a floor or a wall, so the drawing stays as it was.",
    "for": [
     "decorator",
     "reviewer"
@@ -125,8 +142,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "north-room-off-game-map",
-   "text": "The game map ends the north hall in a short stub. The corridor and the trap room beyond it are walkable in the data and stay, as in the original. The game map does not draw the arena either.",
    "applies_to": {
     "box": [
      976,
@@ -135,6 +150,8 @@
      918
     ]
    },
+   "id": "north-room-off-game-map",
+   "text": "The game map ends the north hall in a short stub. The corridor and the trap room beyond it are walkable in the data and stay, as in the original. The game map does not draw the arena either.",
    "for": [
     "decorator",
     "reviewer"
@@ -142,6 +159,81 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-25"
+  },
+  {
+   "id": "arena-channels",
+   "text": "The two channels south of the middle platform are water by the brief (Hollows with water, W-12), though the pictures show dark, dry ground. wall-t15382 and wall-2 are now closed outlines and floor-3 has a hole in each. Decorator: please fill both with rm-f-pond. They are only about 0.7 yalm deeper than the ground beside them; the 7.3 yalm in the brief is measured from the tops of the fire stands in them. The outlines keep the thin rm-s-water_edge they had.",
+   "applies_to": {
+    "box": [
+     974,
+     779,
+     1010,
+     817
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "terrace-blocks",
+   "text": "wall-12 is new against the original: rock blocks with the wall between them, about 5 yalm straight up from the terrace floor, at its north end. Nobody gets onto them, so there is bare paper inside (F-05). The brief lists changed objects at this place. The thin strip of floor behind the middle part is the corridor below.",
+   "applies_to": {
+    "box": [
+     971,
+     655,
+     1013,
+     674
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "side-houses-overhang",
+   "text": "The six side houses widen upwards. The drawn line is their foot, where people on the ground are stopped; the rim in the upper trim stands up to 7 px further in, at 72 yalm. So measure.py drops lists 16 yalm drops just off the line there. The line stays at the foot.",
+   "applies_to": {
+    "box": [
+     908,
+     746,
+     1076,
+     818
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "unseen-wall-one-side",
+   "text": "By the data an unseen wall along the bridge to the west side platform stops people from the north-west only. The bridge edge is drawn there. I would add no arrow: ramps lead back up in the same arena (E-09).",
+   "applies_to": {
+    "box": [
+     967,
+     756,
+     976,
+     765
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -188,6 +280,22 @@
    },
    "outputs": {
     "drawing.svg": "8202c893aca2325cb3a8acd9ec7098ee68fb7074"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "7d4952d40abce809f0cdb52a05b2b5f907f62a76",
+    "edges.geojson": "8a04d61e51f151962db8504f81237d2dbbb4bc25",
+    "features.geojson": "5c5770e320e4316efbcbd9c638760d436133de1b",
+    "frame.json": "d4d0092b338f050c9f578d0ac67cb2fcbd157ed0",
+    "trim.json": "423c858319675b2f88a0e04b49df0b9d296fe879",
+    "walkable.geojson": "63e4b5410828a6a9290ed9d651f6aef70bee31dc"
+   },
+   "outputs": {
+    "drawing.svg": "0bc9b4ad8d3e9069a9b4ee01ab03cdd34b1a228b"
    }
   }
  ]

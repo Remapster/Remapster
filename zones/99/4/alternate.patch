@@ -1,27 +1,107 @@
 alternate 99/4 of 151/4, layout 1
-drawing.svg   from 1ca7c637465e5c1be5eeb1faf3df27f4db99aadc gives 8202c893aca2325cb3a8acd9ec7098ee68fb7074
-decor.svg     from f00a7830d4f0203166ccb009a2cbe5e6a7045472 gives 57533fdd7d43f587d06bf69bf3a122d601db504c
+drawing.svg   from 1ca7c637465e5c1be5eeb1faf3df27f4db99aadc gives 0bc9b4ad8d3e9069a9b4ee01ab03cdd34b1a228b
+decor.svg     from f00a7830d4f0203166ccb009a2cbe5e6a7045472 gives 9e4fbce5bcf534cd550c77ff6f7e69da4331cc73
 labels.json   from 3be6c05cee00cb94c2db58e2e31eb581683dad11
 --- 151/4/drawing.svg
 +++ 99/4/drawing.svg
-@@ -93,11 +93,11 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
+@@ -93,7 +93,7 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="eve
  L986,657
  Z
  "/>
 -<path id="floor-2" data-layer="context" class="rm-f-floor_built" fill-rule="evenodd" d="
--M986,544
--L998,544
--L998,576
--L986,576
 +<path id="floor-2" data-layer="context" class="rm-f-floor_built" data-covered="no" fill-rule="evenodd" d="
-+M986,556
-+L998,556
-+L998,588
-+L986,588
+ M986,544
+ L998,544
+ L998,576
+@@ -107,7 +107,15 @@ <g id="arena" data-name="Arena">
+ <g id="arena" data-name="Arena">
+ <path id="floor-3" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="evenodd" d="
+ M913,749
+-A80,80 0 1 1 1071,749
++A80,80 0 0 1 973,659
++L978,672
++L986,672
++L986,663
++L998,663
++L998,672
++L1006,672
++L1011,659
++A80,80 0 0 1 1071,749
+ L1070,753
+ L1062,754
+ L1058,759
+@@ -185,6 +193,16 @@ <path id="floor-3" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L1044,703
+ L1052,695
  Z
++M976,781
++L982,781
++L982,815
++L976,814
++Z
++M1002,781
++L1008,781
++L1008,814
++L1002,815
++Z
  "/>
- <path id="wall-9" data-layer="walls" class="rm-s-wall_built" d="M986,576 L986,656"/>
-@@ -741,7 +741,7 @@ <path id="floor-16" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="ev
+ <path id="wall-t78869" data-layer="walls" class="rm-s-wall_built" d="M913,749 A80,80 0 1 1 1071,749"/>
+ <path id="wall-t3090b" data-layer="walls" class="rm-s-wall" d="
+@@ -229,10 +247,20 @@ <path id="wall-11" data-layer="walls" class="rm-s-wall" d="
+ L1009,814
+ L998,816
+ "/>
+-<path id="wall-t15382" data-layer="walls" class="rm-s-water_edge" d="M976,781 L976,814"/>
+-<path id="wall-1" data-layer="walls" class="rm-s-water_edge" d="M982,781 L982,814"/>
+-<path id="wall-2" data-layer="walls" class="rm-s-water_edge" d="M1008,781 L1008,814"/>
+-<path id="wall-3" data-layer="walls" class="rm-s-water_edge" d="M1002,781 L1002,814"/>
++<path id="wall-t15382" data-layer="walls" class="rm-s-water_edge" d="
++M976,781
++L982,781
++L982,815
++L976,814
++Z
++"/>
++<path id="wall-2" data-layer="walls" class="rm-s-water_edge" d="
++M1002,781
++L1008,781
++L1008,814
++L1002,815
++Z
++"/>
+ </g>
+ <g id="north-terrace" data-name="North Terrace">
+ <path id="floor-19" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="evenodd" d="
+@@ -244,10 +272,28 @@ <path id="floor-19" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="ev
+ "/>
+ <path id="floor-18" data-layer="floor-L1" class="rm-f-floor_built" fill-rule="evenodd" d="
+ M966,660
++A80,80 0 0 1 973,659
++L978,672
++L986,672
++L986,663
++L998,663
++L998,672
++L1006,672
++L1011,659
+ A80,80 0 0 1 1018,660
+ L1018,671
+ A26,26 0 0 1 966,671
+ Z
++"/>
++<path id="wall-12" data-layer="walls" class="rm-s-wall_built" d="
++M973,659
++L978,672
++L986,672
++L986,663
++L998,663
++L998,672
++L1006,672
++L1011,659
+ "/>
+ <path id="ledge-tec48e" data-layer="walls" class="rm-s-wall_built" d="M966,671 A26,26 0 0 0 1018,671"/>
+ <path id="ledge-2" data-layer="walls" class="rm-s-wall_built" d="M986,697 L986,716"/>
+@@ -741,7 +787,7 @@ <path id="floor-16" data-layer="floor-L0" class="rm-f-floor_built" fill-rule="ev
  L986,1190
  Z
  "/>
@@ -32,7 +112,28 @@ labels.json   from 3be6c05cee00cb94c2db58e2e31eb581683dad11
  L1060,1190
 --- 151/4/decor.svg
 +++ 99/4/decor.svg
-@@ -117,7 +117,8 @@ <g id="lower-corridor" data-name="Lower Corridor">
+@@ -103,6 +103,20 @@ <circle id="bowl-bridge-6" data-layer="decorations" class="rm-f-ink_deco" cx="10
+ <circle id="bowl-bridge-6" data-layer="decorations" class="rm-f-ink_deco" cx="1026.5" cy="743.6" r="1.6"/>
+ <circle id="bowl-bridge-7" data-layer="decorations" class="rm-f-ink_deco" cx="1038.5" cy="729.4" r="1.6"/>
+ <circle id="bowl-bridge-8" data-layer="decorations" class="rm-f-ink_deco" cx="1038.5" cy="743.6" r="1.6"/>
++<path id="pond-channel-west" data-layer="water" class="rm-f-pond" d="
++M976,781
++L982,781
++L982,815
++L976,814
++Z
++"/>
++<path id="pond-channel-east" data-layer="water" class="rm-f-pond" d="
++M1002,781
++L1008,781
++L1008,814
++L1002,815
++Z
++"/>
+ </g>
+ <g id="north-terrace" data-name="North Terrace">
+ </g>
+@@ -117,7 +131,8 @@ <g id="lower-corridor" data-name="Lower Corridor">
  <g id="lower-corridor" data-name="Lower Corridor">
  </g>
  <g id="trap-room" data-name="Trap Room">

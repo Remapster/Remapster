@@ -243,6 +243,97 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1151",
+   "new_remarks": [
+    "surveyor:arena-in-data",
+    "cartographer:north-way-fade",
+    "decorator:no-trap-floor-name"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "9e4fbce5bcf534cd550c77ff6f7e69da4331cc73",
+      "drawing.svg": "0bc9b4ad8d3e9069a9b4ee01ab03cdd34b1a228b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "429aef04aab0cc8977ff9ab757f8936805163ed4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "H-5/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "A pale strip of the lower corridor shows inside the rock wall on the terrace"
+      }
+     ],
+     "remarks": {
+      "cartographer:north-way-fade": "3a9dcce44514",
+      "decorator:no-trap-floor-name": "24367fe8f32e",
+      "surveyor:arena-in-data": "83fd3e39f86a"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "surveyor:arena-in-data",
+     "cartographer:north-way-fade",
+     "decorator:no-trap-floor-name"
+    ],
+    "remarks": {
+     "surveyor:arena-in-data": "83fd3e39f86a",
+     "cartographer:north-way-fade": "3a9dcce44514",
+     "decorator:no-trap-floor-name": "24367fe8f32e"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "5c5770e320e4316efbcbd9c638760d436133de1b",
+      "frame.json": "d4d0092b338f050c9f578d0ac67cb2fcbd157ed0",
+      "surveyor.feedback.json": "4e38851cb15a2830bb5179d912f6e0fa2ea13d62",
+      "walkable.geojson": "63e4b5410828a6a9290ed9d651f6aef70bee31dc"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "7d4952d40abce809f0cdb52a05b2b5f907f62a76",
+      "edges.geojson": "8a04d61e51f151962db8504f81237d2dbbb4bc25",
+      "features.geojson": "5c5770e320e4316efbcbd9c638760d436133de1b",
+      "frame.json": "d4d0092b338f050c9f578d0ac67cb2fcbd157ed0",
+      "trim.json": "423c858319675b2f88a0e04b49df0b9d296fe879",
+      "walkable.geojson": "63e4b5410828a6a9290ed9d651f6aef70bee31dc"
+     },
+     "decorator": {
+      "decorator.feedback.json": "83788963e9c9399fcb655d81c926cde2d535f398",
+      "drawing.svg": "0bc9b4ad8d3e9069a9b4ee01ab03cdd34b1a228b",
+      "edges.geojson": "8a04d61e51f151962db8504f81237d2dbbb4bc25",
+      "features.geojson": "5c5770e320e4316efbcbd9c638760d436133de1b",
+      "frame.json": "d4d0092b338f050c9f578d0ac67cb2fcbd157ed0",
+      "trim.json": "423c858319675b2f88a0e04b49df0b9d296fe879",
+      "walkable.geojson": "63e4b5410828a6a9290ed9d651f6aef70bee31dc"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -290,6 +381,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #1151; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

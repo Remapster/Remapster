@@ -227,6 +227,98 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #871",
+   "new_remarks": [
+    "cartographer:middle-arch-open",
+    "decorator:hall-no-statue",
+    "decorator:round-room-fire-stand",
+    "reviewer:no-statues-here"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "dd14ff6a38b7364445e6d3695519b1d3caa341f5",
+      "drawing.svg": "32a465411f3861d2d3789199c7816734bca17079",
+      "labels.json": "26f45ed785c66bdb1fda2172591c7c5212fa009a",
+      "map.svg": "9e3077d61cb1af7776cd8783e2e85f3959f567fc"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "I-10/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "A darker patch with a straight edge lies on the way past the south passage"
+      }
+     ],
+     "remarks": {
+      "cartographer:middle-arch-open": "9a654a5a00c9",
+      "decorator:hall-no-statue": "3f768122ada3",
+      "decorator:round-room-fire-stand": "b5e96a2b9e33",
+      "reviewer:no-statues-here": "98fdb6a7cb6d"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:middle-arch-open",
+     "decorator:hall-no-statue",
+     "decorator:round-room-fire-stand",
+     "reviewer:no-statues-here"
+    ],
+    "remarks": {
+     "cartographer:middle-arch-open": "9a654a5a00c9",
+     "decorator:hall-no-statue": "3f768122ada3",
+     "decorator:round-room-fire-stand": "b5e96a2b9e33",
+     "reviewer:no-statues-here": "98fdb6a7cb6d"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+      "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+      "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "ccb789ef65dc4b5a3347976ea3b5d434c163e5df",
+      "edges.geojson": "bca61efcd5b6044d030c442ef9b4f4e6452928c4",
+      "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+      "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+      "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28",
+      "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+     },
+     "decorator": {
+      "decorator.feedback.json": "14b6b4825699e6178a9c357b00d014242305940c",
+      "drawing.svg": "32a465411f3861d2d3789199c7816734bca17079",
+      "edges.geojson": "bca61efcd5b6044d030c442ef9b4f4e6452928c4",
+      "features.geojson": "e77786dcbc12b002f6a50bdf5534b9179aefb082",
+      "frame.json": "858b12c00bccf39824546c78fffa84a58e55c9b3",
+      "trim.json": "5405abf813d32e0ef077cc95485d2b37b8577f28",
+      "walkable.geojson": "1f4fd911b61c451456a9a253b239a59df1183589"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -274,6 +366,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 4 started: regeneration ticket #871; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

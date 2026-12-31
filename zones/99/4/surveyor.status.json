@@ -17,42 +17,26 @@
    "by": "coordinator",
    "at": "2026-12-25",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (upper 0.990, lower 0.991; all floor 0.984); marked not floor, in none of these shares: 120 m.u.² of reached floor: upper.ops[1] 57 (nobody reaches these: ledges in the walls at 75.5 to 76 yalm, tops of wall hangings and lamps at 76 to 81, and the outer tops of the halls and rooms at 86; the highest real floor is at 74.1); upper.ops[3] 63 (nobody reaches these in the arena: tops of the rock blocks on the north terrace, 5 yalm straight up from its floor at 72, ledges in the steep ring wall, and the back rims and spikes of the side houses); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "5c5770e320e4316efbcbd9c638760d436133de1b",
+    "frame.json": "d4d0092b338f050c9f578d0ac67cb2fcbd157ed0",
+    "surveyor.feedback.json": "4e38851cb15a2830bb5179d912f6e0fa2ea13d62",
+    "walkable.geojson": "63e4b5410828a6a9290ed9d651f6aef70bee31dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "arena-in-no-map",
-   "applies_to": {
-    "box": [
-     227,
-     143,
-     269,
-     219
-    ]
-   },
-   "text": "The brief calls the ground at H-6 gone. It is gone from this map's data only: the zone still has the arena (bo1_wall, bo1_pass1, bo1_house1), its ground and bridges, the way from it to the trap room (bo1_pass3) and the shaft under the trap door (bo1_tr_st_a, floor at 55.8 yalm). The meshes found at two points there, (248, 184) and (248, 205), are in none of the maps 1, 2, 3, 5 and 6. So the cut may have left the arena out by mistake. A trim cannot bring it back. Decide on the cut before the arena is taken out of the drawing. If the arena comes back, this map needs its second trim again; the original's trims are in trim.json, but their object ids do not fit this zone.",
-   "for": [
-    "editor",
-    "cartographer",
-    "decorator",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-25"
-  },
-  {
-   "id": "one-trim",
-   "text": "This map has one trim, upper. The original's trim lower showed the way under the trap room and the arena, and this map's data has neither. The floor climbs from 55.8 yalm at the passage to 71.8 in the halls.",
-   "for": [
-    "cartographer",
-    "decorator",
-    "reviewer"
-   ],
-   "by": "surveyor",
-   "at": "2026-12-25"
-  },
-  {
-   "id": "trap-door",
    "applies_to": {
     "box": [
      246.5,
@@ -61,17 +45,17 @@
      217
     ]
    },
-   "text": "The dark rectangle in the northern room is the closed trap door _2r8, level with the raised floor at 72.8 yalm. The walkable data has a hole there; draw plain floor. What lies below is not in this map's data (arena-in-no-map).",
+   "id": "trap-door",
+   "text": "The dark rectangle in the northern room is the closed trap door _2r8, level with the raised floor at 72.8 yalm. The walkable data has a hole there; draw plain floor. Below it the lower trim shows the foot of the shaft and the corridor to the arena, at 55.8 yalm (ways-below).",
    "for": [
     "cartographer",
     "decorator",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-25"
+   "at": "2026-12-31"
   },
   {
-   "id": "north-room-not-on-game-map",
    "applies_to": {
     "box": [
      243.8,
@@ -80,6 +64,7 @@
      229.5
     ]
    },
+   "id": "north-room-not-on-game-map",
    "text": "The game map ends the north hall in a short stub at about y 227. The data has a corridor and the trap room beyond it, both walkable. They stay on the map.",
    "for": [
     "cartographer",
@@ -130,7 +115,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "passage-false-line",
    "applies_to": {
     "box": [
      255.5,
@@ -139,6 +123,7 @@
      298
     ]
    },
+   "id": "passage-false-line",
    "text": "The short traced line across the east end of the entrance corridor is where the data was cut at the passage to 99/3, not a wall. Leave it open.",
    "for": [
     "cartographer",
@@ -146,6 +131,110 @@
    ],
    "by": "surveyor",
    "at": "2026-12-25"
+  },
+  {
+   "id": "two-trims",
+   "text": "The arena is in this map's data now (remark arena-in-data), so the map has two trims. upper: the halls and rooms as before, and the arena from above. lower: the arena's ground at 56 yalm and the ways that upper hides. South of the trap room upper's picture is unchanged. Take heights and drops of the terrace, ramps, bridges, middle platform and side platforms from upper, those of the ground and the lower ways from lower.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ways-below",
+   "applies_to": {
+    "box": [
+     227,
+     143,
+     269,
+     219
+    ]
+   },
+   "text": "What lower shows and upper hides: 1) the corridor under the north terrace, x 246 to 250, y 164 to 174, floor 56 to 59 yalm under the terrace at 72, with the door _2r9 at its south end; 2) the corridor from the arena under the trap room to the foot of the shaft, x 246 to 250, y 212 to 218.5, floor 55.8 under 72.8; 3) the open ground at 56 under the two long bridges to the middle platform (about y 184) and under the two side platforms at (241, 190) and (255, 190). In 3D the bridges stand on pillars and one can see right through under them.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "solid-in-lower",
+   "applies_to": {
+    "box": [
+     227,
+     163,
+     269,
+     205
+    ]
+   },
+   "text": "In lower the ground also runs on under the six side houses (tops at 72.5 to 75.4) and the two ramps to the terrace. These are solid down to the ground, seen in 3D: nobody walks there, so draw no way under them. The ragged edge of the ground there, the broken arcs of the ring wall and the traced lines along both are no walls. Take the ring wall, houses and ramps from upper. The white round hole in the middle is the solid middle platform.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-tops-not-floor",
+   "applies_to": {
+    "box": [
+     227,
+     160,
+     269,
+     205
+    ]
+   },
+   "text": "Marked as no floor in the arena, all above 74.5 yalm: the tops of the rock blocks at the north end of the terrace, 5 yalm straight up from its floor (their outline still shows in upper), ledges in the ring wall, and spikes and back rims of the side houses. The flat tops of the side houses at about 73 stay in the picture; I saw no way up to them. The rock cones outside the ring wall are taken away: no floor is there, and the game map draws none of them.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-drop",
+   "applies_to": {
+    "box": [
+     246,
+     143,
+     250,
+     150
+    ]
+   },
+   "text": "The north corridor climbs to about 61.8 yalm at y 147 and drops there to 55.8, the level of the passage to 99/2: 6 yalm. Both trims show it, and upper has a traced line across it. The short traced line further north, at y 143.5, is only where the data was cut at the passage: no wall.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-line-gaps",
+   "applies_to": {
+    "box": [
+     227,
+     163,
+     269,
+     212
+    ]
+   },
+   "text": "upper's traced lines miss real edges in the arena: the inner rims of the six side houses, parts of the middle platform and the south-east side of the block before it, and the sides of the corridor between the arena and the trap room (lower has those). Those along the ramps at the north-east and north-west are broken scraps. Take these edges from the pictures.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -160,6 +249,20 @@
    },
    "outputs": {
     "trim.json": "5eed39034ccd235c2270769bea13b843c83388a2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "5c5770e320e4316efbcbd9c638760d436133de1b",
+    "frame.json": "d4d0092b338f050c9f578d0ac67cb2fcbd157ed0",
+    "surveyor.feedback.json": "4e38851cb15a2830bb5179d912f6e0fa2ea13d62",
+    "walkable.geojson": "63e4b5410828a6a9290ed9d651f6aef70bee31dc"
+   },
+   "outputs": {
+    "trim.json": "423c858319675b2f88a0e04b49df0b9d296fe879"
    }
   }
  ]

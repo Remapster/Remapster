@@ -1,12 +1,12 @@
-# Report, map 99/1, round r1
+# Report, map 99/1, round r0 of the regeneration run
 
-No remarks are open. This round answers three findings; the rest of the drawing is as after r0.
+No findings were open. One remark and the changed rule E-02 are done; the rest of the drawing is as it was.
 
 ## This round
 
-- **F003, fixed.** The tunnel is drawn as a covered way: paper colour, two thin dashed sides, also past the passage.
-- **F004, fixed.** The three small chambers are straight, with eight corners, 32 px wide.
-- **F001, fixed.** The ways past the passages at J-8 and I-10 have dashed sides, like the other two.
+- **Remark middle-arch-open, done.** The ledge from the original across the middle west arch of the great hall (G-8) is taken out. The arch is open; this map's two wall bumps stay. The 3D view shows level floor through it.
+- **E-02, solid sides past the passages.** J-8 and I-10 were marked as covered, which kept them dashed. The marks are gone and both are solid, like G-7. J-8 needed data-covered="no", as compose still dashed it by itself; the 3D view shows nothing over it but its own roof. This replaces what F001 asked for under the older rule.
+- **The tunnel at I-11 stays dashed.** It is a covered way (E-08, F003).
 
 ## Changed against the original
 
@@ -23,6 +23,8 @@ No remarks are open. This round answers three findings; the rest of the drawing 
 
 ## Unsure
 
+- I-10: the way past the passage goes through the outer wall of the courtyard on 99/5. It is solid, as compose judges it; if that wall counts as a building over the way, it would be dashed.
+- Why compose dashes J-8 without the mark. I did not find the cause.
 - Whether the 10 px cut of the chambers' corners is the same as on 99/2, which is not in this folder.
 - Whether the pit needs more than its one dashed line to be understood.
 - Whether players fall from room to pit to tunnel, one way only. This is read from the trap door and the lid.
