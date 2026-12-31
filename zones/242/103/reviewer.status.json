@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -81,8 +81,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "642fe83c30986d55e650145314aa00f4c6a70e94",
+      "drawing.svg": "b8e67ea9d2ff747d1b81f1d1c99d8f97a72b5b8f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8174de71c607f41b13c1e8f337522d6331a50db8"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "F-12/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The way up to 242/104 takes a corner of the hall's darker tone"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r2: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "789202166fc3ec4a3f813e49db3bda94444cee0e",
+      "walkable.geojson": "6629a6a767b50da23fceb0c8c39e4ba54bd43a56"
+     },
+     "cartographer": {
+      "edges.geojson": "fd06f92c4aabb9e93a7f5b5d61987cbad75ee85d",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "789202166fc3ec4a3f813e49db3bda94444cee0e",
+      "trim.json": "d3a5a83c0e573175e732bc24da3b923d473ada80",
+      "walkable.geojson": "6629a6a767b50da23fceb0c8c39e4ba54bd43a56"
+     },
+     "decorator": {
+      "drawing.svg": "b8e67ea9d2ff747d1b81f1d1c99d8f97a72b5b8f",
+      "edges.geojson": "fd06f92c4aabb9e93a7f5b5d61987cbad75ee85d",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "789202166fc3ec4a3f813e49db3bda94444cee0e",
+      "trim.json": "d3a5a83c0e573175e732bc24da3b923d473ada80",
+      "walkable.geojson": "6629a6a767b50da23fceb0c8c39e4ba54bd43a56"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -100,6 +150,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r2: no open medium+"
   }
  ]
 }

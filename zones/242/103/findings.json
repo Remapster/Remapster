@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "242/103",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -109,6 +109,49 @@
     "K-12": "outer wall tapers off at the cut, no dashes left"
    },
    "summary": "Both ramp ends are mended: the ways off the map fade evenly at full width and the walls of the basins are whole. The fix set the height tone flat, so the west ramp no longer gets lighter as it climbs and looks just like the east ramp, which goes down."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-31T21:21Z",
+   "reviewed": {
+    "decor.svg": "642fe83c30986d55e650145314aa00f4c6a70e94",
+    "drawing.svg": "b8e67ea9d2ff747d1b81f1d1c99d8f97a72b5b8f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8174de71c607f41b13c1e8f337522d6331a50db8"
+   },
+   "coverage": {
+    "F-6": "unchanged, clean",
+    "G-6": "unchanged, ramp clean",
+    "H-6": "unchanged, open top step",
+    "E-7": "unchanged, ramp clean",
+    "F-7": "unchanged, ramp clean",
+    "E-8": "the ramp gets lighter again on its way up, softly",
+    "F-8": "half dome and basins clean",
+    "G-7": "unchanged, clean",
+    "H-7": "unchanged, clean",
+    "G-8": "unchanged, clean",
+    "H-8": "unchanged, clean",
+    "D-9": "outer wall clean",
+    "D-10": "outer wall clean",
+    "E-9": "ramp clearly lighter than the hall",
+    "E-10": "lighter ramp, half dome closed",
+    "F-9": "unchanged, clean",
+    "G-9": "unchanged, clean",
+    "F-10": "unchanged, clean",
+    "G-10": "unchanged, clean",
+    "H-9": "unchanged, clean",
+    "H-10": "unchanged, clean",
+    "E-11": "ramp light up to its end, walls clean",
+    "F-11": "half dome closed and filled like the others",
+    "E-12": "outer wall tapers off at the cut",
+    "F-12": "way ends at full width; a faint darker corner beside the half dome, see the finding for compose",
+    "G-11": "unchanged, clean",
+    "H-11": "unchanged, clean",
+    "G-12": "basin wall whole",
+    "H-12": "unchanged, clean"
+   },
+   "summary": "The map is sound and ready for the editors: the west ramp gets lighter again as it climbs, both ways off the map end cleanly, and all walls are whole. What is left is a faint darker corner at the top of the west ramp, which only compose can take away."
   }
  ],
  "findings": [
@@ -224,7 +267,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The west ramp climbs 15 yalms without a change of tone",
@@ -246,6 +289,43 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "With the heights -64, 26 and 56 the west ramp gets lighter on its way up and can be told from the east ramp. This is no duplicate of F002: that one was about the sideways fade and the frayed wall of the basin, which stay fixed, and this one about the tone of the whole ramp. The faint darker corner left at the ramp's end comes from compose and is a low finding for it."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "F-12/b1",
+   "box": [
+    742,
+    1456,
+    784,
+    1514
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 2,
+   "title": "The way up to 242/104 takes a corner of the hall's darker tone",
+   "text": "Beside the south-west half dome the end of the west ramp has a soft corner in the tone of the hall, from about (757,1460) to (745,1507), some 15 px wide. The ramp is at 41 yalms there and the hall behind the wall at 26. compose gives floor-2, the way past the cut, the tone of the nearest floor, and near the wall that is the bridge on its other side. Right: a way takes the tone of the floor at its own mouth, here the top of the ramp, over its full width. The cartographer tried other shapes, and each brought a stray line or a worn wall (handoff west-ramp-tone). It is faint and misleads nobody.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
