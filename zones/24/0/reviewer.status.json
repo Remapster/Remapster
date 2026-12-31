@@ -82,6 +82,106 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #208",
+   "new_remarks": [
+    "decorator:river-name-beside-river"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2944b01617e8ff7474aafe142fcf9b81935104ca",
+      "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+      "labels.json": "0f30f11f86c75896a4675f2beea96680bec0d573",
+      "map.svg": "d1e6cfd5e37054b29265b98da648cb6a4e74ec78"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "K-8/d3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Valkurm Dunes stands on the map twice"
+      }
+     ],
+     "remarks": {
+      "decorator:river-name-beside-river": "d8e698962777"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2944b01617e8ff7474aafe142fcf9b81935104ca",
+      "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+      "labels.json": "200a8d940b666582066f7788834a0795d6e951a8",
+      "map.svg": "c12d6c927bde4f3581be5fdcb231c06c5ccb18a5"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:river-name-beside-river": "d8e698962777"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "decorator:river-name-beside-river"
+    ],
+    "remarks": {
+     "decorator:river-name-beside-river": "d8e698962777"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+      "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+      "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+     },
+     "cartographer": {
+      "edges.geojson": "e5bba26a1bc5963725862dfeece1db7038c451a6",
+      "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+      "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+      "trim.json": "91661ded7acc097f331065ac6442ef066900af64",
+      "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c9b8e62bd2a99e3ec206f0809e1e5d65e9b5443e",
+      "drawing.svg": "f20b9dc41bc086395197222a52353534f6c42c1e",
+      "edges.geojson": "e5bba26a1bc5963725862dfeece1db7038c451a6",
+      "features.geojson": "16f72f2d30262860b7eaca8e1a432d81099a785a",
+      "frame.json": "d4f7fa52129ce4c683e254144bbaa9f435604527",
+      "trim.json": "91661ded7acc097f331065ac6442ef066900af64",
+      "walkable.geojson": "df6651c16f459d3117494ab542a693e1ede3aed8"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -104,6 +204,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 2 started: regeneration ticket #208; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }
