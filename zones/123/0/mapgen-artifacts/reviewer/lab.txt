@@ -1,0 +1,49 @@
+labels: OK: all 9 labels clear. To look at: exit.zone_line:z3f0 has an arrowhead on its own label
+exit.zone_line:z3f4  "Yhoator Jungle"  box 1266 1138.1 1530.7 1182.2  OK
+    exit, class exit (42 px), anchor 1222 1008
+    clearance 10.1 px (to decorations arrow.yhoator-2.head)
+exit.zone_line:z3f8  "Yhoator Jungle"  box 1302 1371.1 1566.7 1415.2  OK
+    exit, class exit (42 px), anchor 1240 1320
+    clearance 10 px (to decorations arrow.yhoator-4.head)
+exit.zone_line:z3f2  "Sea Serpent / Grotto"  box 222.8 1368.1 430 1456.3  OK
+    exit, class exit (42 px), anchor 521 1431
+    clearance 109.3 px (to label hidden-valley)
+exit.zone_line:z3fc  "Ifrit's Cauldron"  box 1540 635.1 1813.1 679.2  OK
+    exit, class exit (42 px), anchor 1462 668
+    clearance 13.6 px (to landmarks mount-yuhtunga.body)
+exit.zone_line:z3f0  "Kazham"  box 843.5 508.1 990.5 552.2  OK
+    has an arrowhead on its own label
+    exit, class exit (42 px), anchor 896 604
+    clearance 109.8 px (to walls wall-1)
+mount-yuhtunga  "Mount Yuhtunga"  box 1362.4 401.6 1579.6 435.2  OK
+    relief_name, class region (32 px), anchor 1471 416
+    clearance 49.9 px (to landmarks mount-yuhtunga.lines)
+gemini-falls  "Gemini Falls"  box 1624 723.4 1764.6 752.8  OK
+    water_name, class water (28 px), anchor 1458 862
+    leader 1458,862 1505,850 1590,736 1620.4,736
+    clearance 44.2 px (to label exit.zone_line:z3fc)
+hidden-valley  "Hidden Valley"  box 356.8 1565.6 534 1599.2  OK
+    its leader crosses the wall wall-33
+    region, class region (32 px), anchor 735 1424
+    leader 735,1424 735,1580 538.4,1580
+    clearance 109.3 px (to label exit.zone_line:z3f2)
+outpost  "Outpost"  box 941 1620.7 1060.3 1656.4  OK
+    building, class building (34 px), anchor 897 1460
+    leader 897,1460 897,1636 936.2,1636
+    clearance 119.7 px (to walls wall-57)
+9 of 9 labels clear of grid lines, walls, room outlines, decoration (by 3 px), the frame's edge and water
+leaders: NOT OK, 2 of 3: gemini-falls ends on no drawn floor; outpost ends on no drawn floor, ends 3 px outside outpost
+gemini-falls  "Gemini Falls"  straight, 221.1 px, 2 bends, from 1458,862
+    end: no drawn floor
+    ends on no drawn floor
+hidden-valley  "Hidden Valley"  elbow, 352.6 px, 1 bends, from 735,1424
+    end: floor floor-6
+    crosses 1 line: wall-33
+    crossing walls wall-33 at 735,1456
+outpost  "Outpost"  elbow, 215.2 px, 1 bends, from 897,1460
+    end: no drawn floor
+    ends on no drawn floor
+    ends 3 px outside outpost
+3 leaders. Rules: ends on its room's data floor; crosses at most one line (its own outline, or the street edge); never along a line (<4 px for >16 px) nor beside another leader (<12 px)
+decor-check: OK
+nothing lies on a wall or sticks out of its room
