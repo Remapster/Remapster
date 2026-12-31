@@ -226,6 +226,41 @@
     "decorator:stairs-up-go-on": "followed"
    },
    "summary": "The map reads well and all three new remarks are followed: the south corridor is closed by a wall, the stairs up are open at their top, and dashes carry their inner rim on. One thing is left for the cartographer: the two railed openings in the middle of the stairs down are bare paper, where W-12 has a pit. The square rim end of F007 is still there, for compose."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-31T08:52Z",
+   "reviewed": {
+    "decor.svg": "54348643a9b69b528277dd3fe5e06dc22dd2fc3c",
+    "drawing.svg": "627265fd92d2865d56a06104a21c94c8b574f24b",
+    "labels.json": "1903d5336885b0926a8db34097b8918bc66e0dc7",
+    "map.svg": "f1df6bbce52a6f70726ac363dd1cf4e846bce2b0"
+   },
+   "coverage": {
+    "E-7": "wall-3 is one closed circle, filled brown up to its line; ring and treads unchanged",
+    "F-7": "Pit joins the flight cleanly, treads end on its rim; ledge-1 and hall wall unchanged",
+    "E-8": "Round west room and its corridor mouth unchanged and whole",
+    "F-8": "Corridor bend unchanged, both walls whole",
+    "E-6": "Upper half of the pit is brown up to the line; the curved floor edge still ends on it, no gap",
+    "F-6": "Pit closes round on the hall's side, hall floor plain right up to it",
+    "F-5": "Hall's round wall and pale tower outline unchanged and clean",
+    "G-5": "Round end of the hall unchanged and clean",
+    "G-6": "Corridor mouth open at full width, unchanged",
+    "G-7": "Hall wall whole, floor runs on into the central hall, unchanged",
+    "G-8": "South-west wall of the central hall whole, unchanged",
+    "F-9": "Pit meets the flight cleanly, treads end on its rim; corridor mouth and ledge-2 unchanged",
+    "G-9": "Walls of both halls whole, unchanged",
+    "E-9": "wall-4 is one closed circle, filled brown up to its line; ring and treads unchanged",
+    "E-10": "Curved floor edge still ends on the pit's rim, no gap; ring wall unchanged",
+    "F-10": "Pit closes round on the hall's side; hall wall unchanged",
+    "J-9": "Foot of the stairs up open, treads faint; middle stays floor of this map",
+    "J-10": "Stairs' top open, dashes still there, way to the east corridor free; rim end at (1235,1221) still square, F007",
+    "G-10": "East side of the hall whole, unchanged",
+    "F-11": "South end of the hall and pale tower outline unchanged",
+    "G-11": "South end of the hall whole, unchanged"
+   },
+   "summary": "Both openings in the stairs down are now brown pits with one closed rim each, and nothing beside them moved. The three editors' remarks are still followed. Only F007 is left, low, for compose: one end of the rim at the stairs up is cut off square."
   }
  ],
  "findings": [
@@ -577,6 +612,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still so: the rim of the stairs up ends at (1235,1221) at full width with a square end. Its other end, at (1216,1235), is square too, but the dashes go on from there, so only the first needs the taper."
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the rim of the stairs up still ends at (1235,1221) at full width with a square end. compose has to taper it."
     }
    ]
   },
@@ -598,7 +640,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The railed openings in both stairs down are not drawn as pits",
@@ -623,6 +665,13 @@
       "wall-t9613a",
       "wall-4"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-3 and wall-4 are each one closed circle with data-pit, filled brown right up to the line; the curved floor edges still end on them at (685,832) and (685,1216). It is no duplicate of F002: that one was about the way and the outer wall of the ring stopping half way round, which is still fixed; this one was about the middle of the stairs."
     }
    ]
   }
