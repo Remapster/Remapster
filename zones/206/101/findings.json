@@ -77,6 +77,81 @@
     "K-11": "outer wall and corner of the closed south-east blind corridor"
    },
    "summary": "The plan is right: ring, stands, piers, arena, corridor and chambers stand where the data has them, the lines join, and the way in from Fei'Yin is clear. The stairs along both sides of every pier are missing, and the edges of the middle walk are closed across them. The whole map has one floor colour and no shadow, so nothing shows that the arena lies some 27 yalms below the ring."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-31T22:39Z",
+   "reviewed": {
+    "decor.svg": "969b14fd88b525d608482a440c29bb29a53c0939",
+    "drawing.svg": "6560d13c1fcecc9e77d8e9bbcecee9ca9dab516a",
+    "labels.json": "fc7fb67c66d2184d5d9ff635ca694ac42d97fd42",
+    "map.svg": "e3d47241c2066e364f1e5b48661f655d3de6d229"
+   },
+   "coverage": {
+    "H-3": "unchanged, chamber wall closed",
+    "I-3": "unchanged, chamber wall closed",
+    "F-4": "blind corridor's tip, unchanged",
+    "G-4": "blind corridor closed, side chamber's top solid; unchanged",
+    "F-5": "outer wall clean",
+    "G-5": "middle stair and the ring edge's gap as before",
+    "H-4": "north chamber and corridor unchanged",
+    "I-4": "unchanged, mirrors H-4",
+    "H-5": "stair along the pier drawn, ring edge and middle walk's edge open at it, seat rows end before it",
+    "I-5": "mirrors H-5, stair and both gaps fit",
+    "J-4": "unchanged, chamber top and blind corridor closed",
+    "K-4": "unchanged",
+    "J-5": "middle stair and its gap as before",
+    "K-5": "unchanged, outer wall and ring edge clean",
+    "E-6": "outer block unchanged",
+    "F-6": "upper stair along the pier, ring edge ends before it, passage open",
+    "E-7": "ring edge ends short of the pier, open at the stair",
+    "F-7": "both flights and the gaps of the three edges fit, seat rows end before them",
+    "G-6": "both edges of the middle walk end before the pier stairs; middle stairs as before",
+    "H-6": "lower stair along the north pier drawn, ledge open at it",
+    "G-7": "lower flights on both sides of the pier, rows end before them",
+    "H-7": "unchanged, parapet and north gate as before",
+    "I-6": "lower stair along the north pier drawn, ledge-23 ends before it",
+    "J-6": "both edges of the middle walk end before the pier stairs",
+    "I-7": "unchanged, north gate and parapet as before",
+    "J-7": "lower flights on both sides of the pier, rows end before them",
+    "K-6": "upper stair along the pier, ring edge open at it, passage open",
+    "L-6": "unchanged",
+    "K-7": "both flights and the gaps of the edges fit",
+    "L-7": "outer wall unchanged, ring edge clean",
+    "E-8": "west stair and blind corridor as before",
+    "F-8": "west stairs as before; edges run clean to their new ends",
+    "E-9": "outer wall and block unchanged",
+    "F-9": "both flights along the pier, gaps of the three edges fit",
+    "G-8": "lower stair along the pier, rows end before it, parapet closed",
+    "H-8": "arena floor unchanged",
+    "G-9": "lower flights on both sides of the pier, middle walk open at them",
+    "H-9": "parapet and south gate unchanged, first steps beside the south pier fit",
+    "I-8": "arena floor unchanged",
+    "J-8": "lower stair along the pier, rows end before it; east stair as before",
+    "I-9": "parapet and south gate unchanged, first steps beside the south pier fit",
+    "J-9": "lower flights on both sides of the pier, middle walk open at them",
+    "K-8": "east stairs as before, edges clean",
+    "L-8": "blind corridor unchanged",
+    "K-9": "both flights along the pier, gaps of the three edges fit",
+    "L-9": "outer wall and block unchanged",
+    "E-10": "outer wall unchanged",
+    "F-10": "ring edge ends short of the pier, open at the upper stair; passage open",
+    "E-11": "exit's arrow and fade unchanged",
+    "F-11": "exit corridor and the short line across the ring unchanged",
+    "G-10": "middle stair and edges unchanged, no gap at the ring because of the unseen wall",
+    "H-10": "both flights beside the south pier, middle walk open at them",
+    "G-11": "exit corridor opens onto the ring, unchanged",
+    "H-11": "upper stair reaches the ring, edge open there; the kerb is one low step in 3D",
+    "I-10": "both flights beside the south pier, middle walk open at them",
+    "J-10": "middle stairs and edges as before",
+    "I-11": "upper stair reaches the ring, edge open there",
+    "J-11": "ring edge's gap and blind corridor unchanged",
+    "K-10": "upper stair along the pier, ring edge open at it, passage open",
+    "L-10": "unchanged",
+    "K-11": "unchanged"
+   },
+   "summary": "Every part of the stands now has its three stairs, and the edges of the ring and of the middle walk are open at each of them, but for the middle stair in the south-west, which an unseen wall shuts. The lines are clean. What is left is for compose: one floor colour for all heights, and no shadow."
   }
  ],
  "findings": [
@@ -118,7 +193,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The middle walk's edges are closed across the stairs along the piers",
@@ -174,6 +249,13 @@
       "ledge-27",
       "ledge-28"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 24 lines of the middle walk end about 14 px off the piers, with the stairs open between. The 11 more gaps at the ring are right too: seen in 3D from 1040,1376 and 1130,632, the kerb above the top step is about as low as one step of the stair. The face I spoke of was the row beside it."
     }
    ]
   },
@@ -193,7 +275,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The stairs along both sides of each pier are not drawn",
@@ -240,6 +322,13 @@
       "stair.ne.pier-b.lower",
       "stair.ne.pier-b.upper"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 24 flights are drawn, on both sides of all six piers and in both tiers, as thin and pale as the middle stairs. The seat rows end before them, and no line touches a pier."
     }
    ]
   },
@@ -271,6 +360,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so: arena, middle walk, ring and north chamber are all #f1daa4 on the finished map, the tone has only the one shape over floor-1, and shading.gen.drops is empty. For the editors."
     }
    ]
   }
