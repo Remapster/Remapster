@@ -87,10 +87,8 @@
 <path id="stairs-corridor" class="rm-s-stair" data-layer="stairs" d="M950,1014 L950,1034 M955,1014 L955,1034 M960,1014 L960,1034 M965,1014 L965,1034 M970,1014 L970,1034"/>
 </g>
 <g id="hall" data-name="Hall">
-<rect id="basin-north" class="rm-f-paper rm-s-decoration" data-layer="decorations" x="1056" y="972" width="20" height="20"/>
-<circle id="basin-north-disc" class="rm-f-paper rm-s-decoration" data-layer="decorations" cx="1066" cy="982" r="5.5"/>
-<rect id="basin-east" class="rm-f-paper rm-s-decoration" data-layer="decorations" x="1083" y="1014" width="20" height="20"/>
-<circle id="basin-east-disc" class="rm-f-paper rm-s-decoration" data-layer="decorations" cx="1093" cy="1024" r="5.5"/>
+<use id="teleporter-north" data-layer="decorations" href="#rm-teleporter-aht-urhgan" x="1056" y="972" width="20" height="20"/>
+<use id="teleporter-east" data-layer="decorations" href="#rm-teleporter-aht-urhgan" x="1083" y="1014" width="20" height="20"/>
 </g>
 <g id="east-part" data-name="East part of the hall">
 </g>
