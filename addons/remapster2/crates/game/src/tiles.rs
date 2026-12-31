@@ -89,6 +89,9 @@ fn work(session: u32, folders: Folders, mut ends: Ends) {
             report::log(line);
             continue;
         }
+        if let Done::Index(index) = &done {
+            report::maps(index.version);
+        }
         while let Err(back) = ends.done.send(done) {
             if !addon::is_live(session) {
                 break 'session;

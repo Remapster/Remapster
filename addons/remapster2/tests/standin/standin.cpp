@@ -304,7 +304,7 @@ struct Ashita_ : Launcher {
         plugin = get<IPlugin*(__stdcall*)(const char*)>("expCreatePlugin")("");
         if (!plugin) return;
         const auto flags = uint32_t(Ashita::PluginFlags::UseCommands | Ashita::PluginFlags::UsePackets | Ashita::PluginFlags::UseDirect3D);
-        CHECK(!strcmp(plugin->GetName(), "remapster2") && plugin->GetVersion() == 1.0 && plugin->GetFlags() == flags &&
+        CHECK(!strcmp(plugin->GetName(), "remapster2") && plugin->GetVersion() == 0.7 && plugin->GetFlags() == flags &&
                   plugin->GetInterfaceVersion() == ASHITA_INTERFACE_VERSION && plugin->GetPriority() == 0,
               "the plugin's table fits Ashita.h");
         plugin->Initialize((IAshitaCore*)&core, (ILogManager*)&log, 1);

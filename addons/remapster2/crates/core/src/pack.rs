@@ -26,6 +26,9 @@ pub const SHEET: Bounds = [0.0, 0.0, UNITS, UNITS];
 #[derive(Clone, Debug, Default, Deserialize, PartialEq)]
 pub struct Index {
     pub format: u32,
+    /// Which set of maps this is, from `zones/version.txt`: the fourth number of the version. 0: the pack does not say.
+    #[serde(default)]
+    pub version: u32,
     pub zones: BTreeMap<u16, Zone>,
     /// Of every zone that has a name in the repository, also those without a map here: exits lead to them.
     pub names: BTreeMap<u16, String>,
