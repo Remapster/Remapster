@@ -109,6 +109,31 @@
     "cartographer:hollows-with-water": "followed: ledge-tf20e4, ledge-1, ledge-2, ledge-ta1a7f, ledge-3 and ledge-4 have no data-pit any more, keep their lines as edges with no floor inside, and are filled with rm-f-pond right up to them"
    },
    "summary": "The six channels are ponds now, as the remark asks, and the hatches and wells beside them are still holes. The two halves follow the data and the game map, all doors are open, and all floor in each half is reached. The two east corridors end open though nothing lies beyond them; a wall line should close each."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T18:47Z",
+   "reviewed": {
+    "decor.svg": "abc9f5a79852c585caaaf6b42b26599a788c85c8",
+    "drawing.svg": "57711be4ac74f33181f62ac7eae7fb46636a4ddc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "2aaf1fcc6a6e120eab9a29a41726ef72469dd455"
+   },
+   "coverage": {
+    "K-6": "wall-25 closes the corridor beyond door _0rc, both corners join flush",
+    "L-6": "only the outer edge of wall-25, no stub pokes out",
+    "K-7": "unchanged, door _0rc open between its jambs",
+    "L-7": "unchanged, corridor corner joins",
+    "J-7": "unchanged hall, both doors open",
+    "I-9": "unchanged: channel and outlets green, hatches hole-brown",
+    "J-9": "unchanged hall, all doors open",
+    "J-10": "only the outer edge of wall-26, no stub pokes out",
+    "K-9": "unchanged, door _0rd open between its jambs",
+    "L-9": "unchanged, corridor corner joins",
+    "K-10": "wall-26 closes the corridor beyond door _0rd, both corners join flush"
+   },
+   "summary": "Both east corridors are closed at the end of their floor now, with clean corners, and nothing else changed. The six channels are still ponds, all doors are open and all floor in each half is reached. No finding is left open."
   }
  ],
  "findings": [
@@ -187,7 +212,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Open wall ends of the two east corridors are cut square",
@@ -213,6 +238,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The four wall ends are still cut square at full width, at x 1472 in K-6 and L-6 and at x 1344 in J-10 and K-10. If the cartographer closes the two corridor ends, as the new finding asks, no open end is left and this one is settled with it."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No open wall end is left: wall-25 and wall-26 close both corridors, and the four walls meet them at full width, as W-10 asks where a line meets another."
     }
    ]
   },
@@ -279,7 +311,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The two east corridors end open though nothing lies beyond",
@@ -302,6 +334,13 @@
       "wall-25",
       "wall-26"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-25 at x 1472 and wall-26 at x 1344 close the two corridors from side wall to side wall; the corners join with nothing poking out, and the floor and the openings at doors _0rc and _0rd are unchanged."
     }
    ]
   }
