@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -62,7 +62,39 @@
     "cartographer:north-way-covered",
     "decorator:arrow-to-map-2"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "73db0395db496c40a28d54658e3ad75f2cd1e719",
+      "drawing.svg": "a057e2fe5dccdb26026c9e7036b73739afab2f20",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "0503d2fce567f78b1a920fdd4db8ade419dbe3c7"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-8/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The free-standing rock column in the cave way is not drawn"
+      }
+     ],
+     "remarks": {
+      "cartographer:north-way-covered": "6242d3c17b1d",
+      "decorator:arrow-to-map-2": "75d38fd85bf1"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -96,6 +128,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #839; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
