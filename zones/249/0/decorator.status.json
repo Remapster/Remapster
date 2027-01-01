@@ -43,12 +43,29 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the ship drawn at the dock by hand, as remark ships asks"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d6a9c48a8eb6b8984b736ae50ce31b8437311d98",
+    "drawing.svg": "635f8175d15738cdbe66bc4ee0ee8e087f457200",
+    "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+    "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "hilltops-no-outline",
-   "text": "The game map draws outlines of the rock heights round the town. They are left out in the decor too: the brief lists the hilltops under Not floor and asks for no outline.",
    "applies_to": {
     "box": [
      740,
@@ -57,6 +74,8 @@
      1260
     ]
    },
+   "id": "hilltops-no-outline",
+   "text": "The game map draws outlines of the rock heights round the town. They are left out in the decor too: the brief lists the hilltops under Not floor and asks for no outline.",
    "for": [
     "reviewer"
    ],
@@ -65,8 +84,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "exit-label-west",
-   "text": "The label Buburimu Peninsula and its arrow stand at the west end of the drawn road, after E-05. The game map prints the name east of the road, with the arrow on the road.",
    "applies_to": {
     "box": [
      450,
@@ -75,6 +92,8 @@
      900
     ]
    },
+   "id": "exit-label-west",
+   "text": "The label Buburimu Peninsula and its arrow stand at the west end of the drawn road, after E-05. The game map prints the name east of the road, with the arrow on the road.",
    "for": [
     "reviewer"
    ],
@@ -83,8 +102,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "blacksmiths-leader",
-   "text": "The leader of Blacksmiths' Guild Salesroom crosses the dashed outline of room 489 and one street wall. The room lies under the upper terrace, so the leader has to cross the terrace's edge as well; the game map's leader takes the same way.",
    "applies_to": {
     "box": [
      755,
@@ -93,6 +110,8 @@
      1290
     ]
    },
+   "id": "blacksmiths-leader",
+   "text": "The leader of Blacksmiths' Guild Salesroom crosses the dashed outline of room 489 and one street wall. The room lies under the upper terrace, so the leader has to cross the terrace's edge as well; the game map's leader takes the same way.",
    "for": [
     "reviewer"
    ],
@@ -101,8 +120,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "sailors-stay-one-leader",
-   "text": "The game map gives Sailors' Stay two leaders, one to each storey. The label format holds one; it ends in the upper storey. Both storeys are one outline.",
    "applies_to": {
     "box": [
      1052,
@@ -111,6 +128,8 @@
      1100
     ]
    },
+   "id": "sailors-stay-one-leader",
+   "text": "The game map gives Sailors' Stay two leaders, one to each storey. The label format holds one; it ends in the upper storey. Both storeys are one outline.",
    "for": [
     "reviewer"
    ],
@@ -119,8 +138,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "boat-moved",
-   "text": "The boat in the dock is drawn about 1 px east of its place and slightly narrower, so that its outline keeps off the coast.",
    "applies_to": {
     "box": [
      974,
@@ -129,6 +146,8 @@
      1210
     ]
    },
+   "id": "boat-moved",
+   "text": "The boat in the dock is drawn about 1 px east of its place and slightly narrower, so that its outline keeps off the coast.",
    "for": [
     "reviewer"
    ],
@@ -137,8 +156,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "warehouse-leader",
-   "text": "svgq leaders says the leader of Warehouse ends off room 489. The Warehouse has no room number, so it is measured against its neighbour; the leader ends on the Warehouse's own floor.",
    "applies_to": {
     "box": [
      857,
@@ -147,6 +164,8 @@
      1205
     ]
    },
+   "id": "warehouse-leader",
+   "text": "svgq leaders says the leader of Warehouse ends off room 489. The Warehouse has no room number, so it is measured against its neighbour; the leader ends on the Warehouse's own floor.",
    "for": [
     "reviewer"
    ],
@@ -155,8 +174,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "ships",
-   "text": "Remark ships: the ferry at the dock is there on purpose, though the game map draws none. The place, the size and the direction are those of the game. The stencil carries data-live=\"ship\", so the addon's map has none.",
    "applies_to": {
     "box": [
      923,
@@ -165,12 +182,32 @@
      1406
     ]
    },
+   "id": "ships",
+   "text": "Remark ships: the ferry at the dock is there on purpose, though the game map draws none. The place, the size and the direction are those of the game. The stencil carries data-live=\"ship\", so the addon's map has none.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "orlando-leader",
+   "applies_to": {
+    "box": [
+     775,
+     1015,
+     945,
+     1122
+    ]
+   },
+   "text": "Remark orlando-dot-middle is carried out: the dot of Orlando's Antiques stands at (918,1098) and the leader runs straight there from (800,1022). svgq leaders reports two lines crossed: the room's own outline and the terrace wall wall-3. The remark allows both.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -224,6 +261,24 @@
    "outputs": {
     "decor.svg": "0a5a7d45af006627d68b3325c662d3b6781d6614",
     "labels.json": "5c406c965b1778759417e7a355d33a6415d727ff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d6a9c48a8eb6b8984b736ae50ce31b8437311d98",
+    "drawing.svg": "635f8175d15738cdbe66bc4ee0ee8e087f457200",
+    "edges.geojson": "165d0001d0ce8ee14e54f23f9c85679f86aaca43",
+    "features.geojson": "f5d66460decb6ae88afd6ea4f29f3194a6c332e7",
+    "frame.json": "1f4d00bfe56404cac136a122792d93d935b79338",
+    "trim.json": "724d0c1ccfa03c24dfc0175a6232c9e7c9e59091",
+    "walkable.geojson": "13fb64fd0e43f815e1a00e16bded4f6fae32c875"
+   },
+   "outputs": {
+    "decor.svg": "0a5a7d45af006627d68b3325c662d3b6781d6614",
+    "labels.json": "779d8fc6d6b0c9007969b7ceeec545834effbb25"
    }
   }
  ]
