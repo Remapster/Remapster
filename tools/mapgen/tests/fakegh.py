@@ -38,8 +38,9 @@ class FakeGh:
         self.said[issue].append(x)
         return x
 
-    def pr(self, number, commit, labels=(), message_only=False, branch='work'):
-        doc = {'number': number, 'merged_at': WHEN, 'base': {'ref': 'master'}, 'head': {'ref': branch}, 'merge_commit_sha': commit, 'labels': [{'name': x} for x in labels]}
+    def pr(self, number, commit, labels=(), message_only=False, branch='work', repo={'id': 1}):
+        doc = {'number': number, 'merged_at': WHEN, 'base': {'ref': 'master', 'repo': {'id': 1}}, 'head': {'ref': branch, 'repo': repo},
+               'merge_commit_sha': commit, 'labels': [{'name': x} for x in labels]}
         self.pulls[number] = doc
         if not message_only:
             self.pulls.setdefault(commit, []).append(doc)

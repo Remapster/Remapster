@@ -34,6 +34,13 @@ Where to look in `crates/core/src`:
 
 ## Build and install
 
+`cargo test --locked --workspace` runs the tests. It needs only [Rust](https://rustup.rs), which fetches the version in `rust-toolchain.toml` by itself. A test about a font that is slow to draw measures time, and can fail on a computer that is busy with other work.
+
+The DLL is a 32-bit one for Windows:
+
+- **On Windows**, with the C++ build tools of Visual Studio: `rustup target add i686-pc-windows-msvc`, then `cargo build --release --locked --target i686-pc-windows-msvc -p rm-game`. It is in `target/i686-pc-windows-msvc/release/`.
+- **On Linux**, with `rustup target add i686-pc-windows-msvc` and the scripts below, which also make the packages. `build.sh` says at its top what it needs. Microsoft's libraries come from [xwin](https://github.com/Jake-Shadle/xwin), which unpacks them for `x86` when told to, and `XWIN_DIR` is that folder.
+
 ```sh
 tools/build.sh           # the DLL for both launchers, build/remapster.dll
 tools/build.sh test      # the tests that need no Windows
@@ -51,7 +58,7 @@ To update, replace the DLL, the Lua file, `data/` and `maps/`. Leave the players
 
 Nine pictures of the whole look are compared with `crates/preview/tests/looks/`. After a change that is meant, look at the new ones and keep them with `KEEP=1 cargo test -p rm-preview --test looks`.
 
-The script says at its top what each needs. The maps come from [`tools/addon/`](../../tools/addon/README.md).
+The maps come from [`tools/addon/`](../../tools/addon/README.md).
 
 | | Windower 4 | Ashita v4 |
 |---|---|---|

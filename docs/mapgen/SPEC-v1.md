@@ -1,6 +1,6 @@
 # Map generation pipeline: spec v1 (superseded)
 
-Status: **superseded by [SPEC.md](SPEC.md) (v2), 2026-12-14.** Kept because v2 refers to its sections for the data stages that did not change (frame, collision, bake, reach, walkable, features, refs). Built as steps 1-5; Lower Jeuno attempt 1 is in [reports/245-attempt-1.md](reports/245-attempt-1.md).
+Status: **superseded by [SPEC.md](SPEC.md) (v2), 2026-12-14.** Kept because v2 refers to its sections for the data stages that did not change (frame, collision, bake, reach, walkable, features, refs). Built as steps 1-5. The report on attempt 1 of Lower Jeuno is not in this repository.
 
 This spec covers the tooling that turns one Remapster map (a zone and one of its floors) into a layered SVG. The SVG shows the true walkable area and is inked to look like Spalose's parchment maps. Scripts make the exact geometry. An agent does the styling inside fixed limits. An automatic check and a human review decide whether the result is good.
 
@@ -8,7 +8,7 @@ The first target is **Lower Jeuno (zone 245, map_id 0)**. It was picked because 
 
 Related documents:
 
-- POC and survey (read-only, sibling workspace): `remapster-svg-poc/poc/svg/151_1/REPORT.md` and `poc/svg/survey/SUMMARY.md`.
+- POC and survey (not in this repository): `remapster-svg-poc/poc/svg/151_1/REPORT.md` and `poc/svg/survey/SUMMARY.md`.
 - Style: [`../style/style-sheet.md`](../style/style-sheet.md), [`../style/tokens.json`](../../assets/style/tokens.json), [`../../assets/stencils/`](../../assets/stencils/).
 - Labels and ornaments: [`../ornaments/format.md`](../ornaments/format.md), [`../ornaments/ornament-rules.yaml`](../ornaments/ornament-rules.yaml).
 - Markers: [`../../tools/gatherers/README.md`](../../tools/gatherers/README.md), `metadata/generated/markers/`.

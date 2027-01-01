@@ -17,7 +17,7 @@ from tools.mapgen.mmb import Placed
 from tools.mapgen.tests.soup import HAVE_RECAST
 
 
-HAVE_CLIENT = os.path.exists(os.path.join(DEFAULT_ROOT, 'VTABLE.DAT'))
+HAVE_CLIENT = bool(DEFAULT_ROOT) and os.path.exists(os.path.join(DEFAULT_ROOT, 'VTABLE.DAT'))
 PINNED = {'0': 'd9e1596d350804f7', '1': '4616e5f29e5db9eb', '2': '3221b695660a1bdb'}
 
 

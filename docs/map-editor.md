@@ -2,7 +2,9 @@
 
 Change the labels, stencils and shapes of a finished map by hand, in your browser, and write remarks on it for the agents that draw the maps. Everything runs on your own computer. Nothing reaches the others until you send it.
 
-You need a GitHub account that can see this repository, and about 2 GB of free disk space. You do not need the game or Claude.
+You need about 3 GB of free disk space, and a GitHub account to send what you changed. You do not need the game or Claude.
+
+**Sending is for those who may write to this repository.** Anybody can try the editor, but **Send** and the lines under "Send it by hand" push a branch here, which GitHub refuses from everybody else. Is a map wrong and you cannot send it? [Report it](https://github.com/Remapster/downloads/issues).
 
 - [Set up on Windows](#set-up-on-windows), once
 - [Set up on Linux](#set-up-on-linux), once
@@ -42,7 +44,7 @@ git config --global user.name "$(gh api user --jq .login)"
 git config --global user.email "$(gh api user --jq .id)+$(gh api user --jq .login)@users.noreply.github.com"
 ```
 
-**3. The maps.** This makes the folder `Remapster` in your user folder, about 1.1 GB.
+**3. The maps.** This makes the folder `Remapster` in your user folder. It downloads about 600 MB and takes 2 GB on the disk.
 
 ```
 cd ~

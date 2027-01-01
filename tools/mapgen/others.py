@@ -13,7 +13,7 @@ import subprocess
 # its branch, `mapgen/9-3-1` for a map and `mapgen/9-1` for a zone (`pipeline/` before 2026-12-22).
 TITLE = re.compile(r'Map generation: .*?\((\d+)(?:/(\d+))?\)')
 BRANCH = re.compile(r'(?:mapgen|pipeline)/(\d+)(?:-(\d+))?-\d+')
-FIELDS = 'number,title,headRefName,isDraft,url,createdAt,author'
+FIELDS = 'number,title,headRefName,isDraft,url,createdAt,author,isCrossRepository'
 TIMEOUT = 15                                     # seconds; a network that does not answer costs no more
 
 
@@ -37,7 +37,8 @@ def line(key, pr):
 
 def lines(key, run=subprocess.run, which=shutil.which):
     """The lines for `key` ('9/3', or '9' for a zone): one per open pull request of another branch with that map or
-    zone, or one that says why there is no answer. Never raises."""
+    zone, or one that says why there is no answer. Never raises. One from a fork is left out: no run of ours is there, and its title and
+    branch are a stranger's words, which an agent would read here."""
     zone, _, mid = key.partition('/')
     mine = (zone, mid or None)
     if not which('gh'):
@@ -53,5 +54,5 @@ def lines(key, run=subprocess.run, which=shutil.which):
         prs = json.loads(got.stdout)
     except (OSError, subprocess.SubprocessError, ValueError) as e:
         return [f'{key}: gh listed no pull requests ({type(e).__name__}); the run goes on']
-    return [line(key, pr) for pr in prs if pr.get('headRefName') != here
+    return [line(key, pr) for pr in prs if pr.get('headRefName') != here and not pr.get('isCrossRepository')
             and (k := key_of(pr.get('title'), pr.get('headRefName'))) and same(k, mine)]

@@ -60,7 +60,7 @@ Node is not needed. Nothing in the repository runs JavaScript.
 
 ## 0. Git, gh and the repository
 
-Everything else runs from a checkout, so this comes first. The repository is private: your GitHub account needs access to it. Ask an editor for it.
+Everything else runs from a checkout, so this comes first. Anybody can clone it. Only who may write to it can push a branch here; everybody else makes a fork and opens a pull request from that ([CONTRIBUTING](../../CONTRIBUTING.md)).
 
 | OS | Git |
 |---|---|
@@ -90,9 +90,9 @@ gh auth login
 gh auth setup-git
 ```
 
-Without it, git asks for a password over https, and GitHub does not take one. On Linux git fails that way on this repository, and with gh as its credential helper it reads it (2026-12-22). Git for Windows has its own sign-in window, which may do instead **(not tried)**.
+Without it, git asks for a password over https when it pushes, and GitHub does not take one. Git for Windows has its own sign-in window, which may do instead **(not tried)**.
 
-Then clone the repository, about 1.1 GB. `--filter=blob:none` leaves out the old versions of the files; git fetches one from GitHub when something asks for it:
+Then clone the repository: about 600 MB to download, 2 GB on the disk. `--filter=blob:none` leaves out the old versions of the files; git fetches one from GitHub when something asks for it:
 
 ```
 git clone --filter=blob:none https://github.com/Remapster/Remapster.git
@@ -301,4 +301,4 @@ Then the tests:
 ./mgpy -m unittest discover -s tools/mapgen/tests -t .
 ```
 
-Tests that need OpenGL or `rsvg-convert` skip without them. The Lower Jeuno texture tests (`test_texture.LowerJeunoTextureMapTests`) run whenever OpenGL works, and need the client and a built 245: run `mg install recast` and `setup 245` first, or expect those three to fail in a fresh checkout.
+Tests that need OpenGL or `rsvg-convert` skip without them. Those that read the game's files skip without the client, and a few of these also without Recast. Without the fonts of step 6 some tests of finished pictures fail: run `mg install` first.

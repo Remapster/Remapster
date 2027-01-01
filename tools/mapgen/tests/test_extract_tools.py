@@ -600,7 +600,7 @@ TRIM_230 = {'format': 'remapster-trim/2', 'trims': [
 
 def _have_client():
     from tools.gatherers.dat import DEFAULT_ROOT
-    return os.path.exists(os.path.join(DEFAULT_ROOT, 'FFXiMain.dll'))
+    return bool(DEFAULT_ROOT) and os.path.exists(os.path.join(DEFAULT_ROOT, 'FFXiMain.dll'))
 
 
 @unittest.skipUnless(HAVE_GL and _have_client() and soup.HAVE_RECAST, 'needs a GL context, the FFXI install and Recast')
