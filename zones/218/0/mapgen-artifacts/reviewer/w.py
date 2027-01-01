@@ -1,52 +1,41 @@
 import json
-led="The ledge there stands on a brick wall top with a hollow 4 to 5 yalm deep on one side."
 c={
-"S1":"The cave mouth at H-4 is closed; wall-133 and wall-137 meet and follow the cliff in the heights and the texture. Nothing is left behind it.",
-"S2":"The ruin, its covered ways, stairs and arrows are gone and the data shows sand there. ledge-t16a86 is right: "+led+" The ledge at the ruin's west entrance (E-6/d3) is gone though the platform still stands: see the finding.",
-"S3":"The ruin and its covered way are gone, open sand in the data. ledge-t1098b is right: "+led,
-"S4":"The hall and the covered way to the north are gone, open sand in the data. ledge-t36183 is right: "+led+" The loose stones are small and not on the game map.",
-"S5":"The cliffs are as in the original and match the heights. The ruin, its arrow and the covered way through the cliff at J-7 are gone, the wall runs through. ledge-t91b79 is right: "+led,
-"S6":"The cave mouth at K-5/L-5 is closed; wall-137 and wall-139 meet and follow the cliff in the heights and the texture. The maw stands on open floor.",
-"S7":"The central court, its pit and the covered ways are gone, open sand in the data. ledge-t36183, ledge-t6c6f1 and ledge-t80ee6 are right: each has a hollow about 5 yalm deep on one side.",
-"S8":"The ruin is gone, open sand in the data. The three ledges stand at real drops of 4 to 5 yalm. The ledge at the entrance I-7/d4 is gone though the platform still stands: see the finding.",
-"S9":"The cave mouth at K-7 is closed; wall-136 and wall-138 meet and follow the cliff in the heights and the texture.",
-"S10":"The cave mouth at M-8 is closed; wall-138 and wall-139 meet and follow the cliff. The join with wall-29 is as in the original.",
-"S11":"The ruin, its covered ways and arrows are gone, and wall-133 is closed where they went under it. ledge-tbada6 is right: "+led+" The ledge at the entrance C-10/d4 is gone though the platform still stands: see the finding.",
-"S12":"The ruin, its covered ways and arrows are gone, open sand in the data. ledge-t2e411 and ledge-t80ee6 are right. The ledge at the entrance G-9/b3 is gone though the platform still stands: see the finding.",
-"S13":"The cave mouth at H-10 is closed; wall-135 and wall-136 meet and follow the cliff in the heights and the texture.",
-"S14":"The ruin and its covered way south are gone, the cliff runs through. ledge-te9f78 is right: "+led+" The paved entrance at J-9/b1 has no line; the original draws none there either.",
-"S15":"The ruin and its covered way south are gone and wall-142 is closed. ledge-t221bd stands at a drop of about 4 yalm. The natural cave on the west side and the red arrow stay, and the heights bear both out. The point added to wall-134 at (465,1402) keeps the marker conflux 8 off the line.",
-"whole":"Beside the original only the ruins, their covered ways, the five cave mouths and the exit names are gone. Cliffs, Revelation Rock, both waters, palms and the three names are as on the game map. The walkable floor shows no way, water or building that no spot covers. The map has no exit arrows; its one way out, the maw at L-5, is a marker."}
-f={"role":"cartographer","cell":"E-6/d3","box":[672,774,685,795],"ids":["ledge-1","ledge-2","ledge-3","ledge-4"],"severity":"low","category":"missing",
-"title":"Four ledges at the old ruin entrances are gone, but their drops are still there",
-"text":"The original has a short ledge behind the entrance of four ruins: ledge-1 at E-6 (675,777) to (682,792), ledge-2 at I-7 (1187,937) to (1194,952), ledge-3 at G-9 (867,1161) to (874,1176) and ledge-4 at C-10 (419,1321) to (426,1336). They went out with the ruins. In this map's own data the paved platform with its broken walls still stands at all four, and its back edge is where those ledges ran: at I-7 the ground goes from -0.8 to 1.5 yalm within 2 px at (1187,944), at C-10 from 7.1 to 9.1 yalm at (420,1328). The 3D views from (700,784) and (445,1326), looking west, show the platforms. W-05 asks for a line there, and the smaller wall tips in the same sand have one. Right would be the four ledges back in the place and shape of the original. Also in: I-7, G-9, C-10."}
+"S1":"cliff closed by wall-133 and wall-137 where the cave mouth was, nothing behind it",
+"S2":"ledge-1 is back along the west and south edge of the slab, ends open; ledge-t16a86 stands at its hollow; no rest of the ruin. Loose ends are meant",
+"S3":"ruin gone, open sand; ledge-t1098b stands at its hollow, its loose ends are meant",
+"S4":"ruin gone, open sand up to the spurs of the rock; ledge-t36183 stands free, loose ends meant",
+"S5":"ledge-2 is back on the slab's edge, ledge-t91b79 at its hollow; no trench or arrow left",
+"S6":"bay closed by wall-137 and wall-139, no way behind; the maw's name is clear of the cliff",
+"S7":"central ruin and court gone, floor runs on; ledge-t80ee6, ledge-t36183 and ledge-t6c6f1 are short lines people walk round",
+"S8":"ledge-2 follows the slab; ledge-t6c6f1, ledge-t91b79 and ledge-te9f78 at their hollows; way south to J-9 open",
+"S9":"bay closed by wall-136 and wall-138, nothing behind it",
+"S10":"cliff closed by wall-138 and wall-139; wall-29 beside it is the original's far cliff",
+"S11":"ledge-4 is back on the slab's edge, ledge-tbada6 at its hollow; ruin, signs and covered ways gone",
+"S12":"ledge-3 is back on the slab's edge, ledge-t2e411 at its hollow; ways to H-10 and F-10 open",
+"S13":"bay closed by wall-135 and wall-136, nothing behind it",
+"S14":"ruin and its covered way gone, bay closed; the slab at (1270,1102) has no line, as in the original",
+"S15":"ruin gone; covered way to the plateau open at both mouths, red arrow on the drop; ledge-t221bd at its hollow; the slab at (492,1416) has no line, as in the original",
+"whole":"same desert as the original without ruins, exits and signs; both ponds, the rock, palms and three printed names are there; no other way, road or water in this zone's data or game map"}
 d={"format":"remapster-review-delta/1",
-"summary":"The map shows the desert of its original with the ruins filled with sand and every cave mouth closed, as the data has it. The three stretches of desert edge taken over from 125/0 lie at the foot of the cliff in this map's own data. One low finding: four short ledges at the old ruin entrances were taken out though their drops are still there.",
-"remarks":{"cartographer:desert-edge-from-125":"followed: all three stretches were measured in this map's data; it shows the wider desert, so the lines from 125/0 stay for wall and floor",
-"reviewer:desert-edge-from-125":"followed: checked each stretch in the heights and the texture. D-10 (wall-140): at y 1310 the ground goes from 11 to 18 yalm at x 525 to 527, on the line. E-12 (wall-134): the line runs along the cliff foot in the texture, with sand at 7 to 10 yalm inside and 15 to 20 behind. F-9 (wall-133): 9 yalm at (761,1186) inside, 18 at (753,1186) behind. floor-1 follows the same lines. The old lines would have cut off open sand."},
-"coverage":c,"new":[f],"changes":[]}
-json.dump(d,open('out/review-delta.json','w'),indent=1,ensure_ascii=False)
-open('out/report.md','w').write("""# Review r0 of 218/0, Abyssea - Altepa
+"summary":"The four slab ledges of the remark slab-ledges are drawn, on the edges the heights show and with both ends open. Ruins and exits of the original are gone, every old cave mouth is closed and all ways are clear. No new findings.",
+"remarks":{"cartographer:slab-ledges":"followed: ledge-1 to ledge-4 are open built lines at the points given, along the west and south edge of each slab in heights and texture; floor runs on under them, and no covered way, trench or arrow came back"},
+"coverage":c,"new":[],
+"changes":[{"id":"F001","status":"fixed","why":"Looked at all four at zoom 6 over heights, texture and original: ledge-1 (677,787), ledge-2 (1189,947), ledge-3 (869,1171) and ledge-4 (421,1331) lie on the slab's edge, where the ground rises from about -0.8 to 1.7 yalm within 4 px (at C-10 from 7.1 to 9.9)."}]}
+json.dump(d,open("out/review-delta.json","w"),indent=1)
+r=open("out/report.md").read()
+routes=r[r.index("## Routes"):r.index("## Unsure of")]
+open("out/report.md","w").write("""# Review r0 of 218/0, Abyssea - Altepa
 
-One finding, low. All 15 spots and the whole map were compared with the original, the data and the game map.
+No new findings; F001 is fixed. All 15 spots and the whole map were compared with the original, and the map with the heights, the texture and the game map.
 
-## Remark desert-edge-from-125
+## Remark slab-ledges
 
-This map's own heights and texture show the wider desert at all three places, so the lines from 125/0 are right: D-10 (wall-140), E-12 (wall-134), F-9 (wall-133). floor-1 follows them.
+Followed. ledge-1 (E-6), ledge-2 (I-7), ledge-3 (G-9) and ledge-4 (C-10) lie along the west and south edge of their slabs, where the heights step up by about 1 to 2.8 yalms. Both ends are open, the floor runs on under them, and no arrow, trench or covered way came back.
 
-## Routes
-
-- The maw (L-5) west to Revelation Rock: K-5, K-6, J-6, I-7. Clear, no line across.
-- The maw south to M-8: L-6, M-7. Clear; the bays at K-7, M-7 and M-8 end at closed cliff.
-- Revelation Rock to H-4, J-9 and H-10: closed bays, no way on. The short ledges on the way are real drops that people walk round.
-- Revelation Rock to Scorchvale: G-9, F-10, F-11, E-11. Clear.
-- Scorchvale to the Oasis of Hubol: by D-10 on the west and E-10 on the east of the big hill. Clear.
-- Scorchvale to the high plateau: only by the covered way at C-11 and C-12; back down by the red arrow at D-11.
-- F-12: the short covered way ends at rock, as in the original.
+"""+routes+"""Walked again in this review on the whole map and at zoom 2: the four new ledges close no way.
 
 ## Unsure of
 
-- **The four ledges of the finding** (E-6, I-7, G-9, C-10). The last review let them stay out, as the game map does not show them. The original has them and the platforms still stand here, so I raised it, as low: the edges are only 1 to 2.3 yalm high.
-- **The ten short ledges in the open sand.** They look like stray ticks at full size and the game map does not show them. Each stands at a hollow 4 to 5 yalm deep, more than the 2 yalm in the cartographer's handoff, so W-05 asks for them. An editor may prefer the sand empty.
-- **The paved entrances at J-9 and D-11** have drops of about 2 yalm too. The original has no line there, so I did not raise them.
+- **Two more slabs of the same kind have no line**: J-9 (1270,1102), with a step of about 2 yalms, and D-11 (492,1416), about 1 to 2 yalms. The remark names only four and the original has no line at these two, so I did not raise them. An editor may want them alike.
+- **The short ledges in the open sand**, now fourteen, look like stray ticks at full size, and the game map shows none. They stand at real drops (W-05), so they stay.
 """)
