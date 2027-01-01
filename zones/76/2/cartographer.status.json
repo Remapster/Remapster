@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "b65f40dfc616d32aed624740da1e08aad131e460",
+    "edges.geojson": "0e09b502633b93e37a146156e5089969b43be878",
+    "features.geojson": "42fbf35da03b0f8820c9fbffb8e0de30096230c1",
+    "frame.json": "26d3b745ab543491e581594317ca03bb103f5c36",
+    "trim.json": "92061efd57637078f5749e78842893466a586455",
+    "walkable.geojson": "f5703c4b2ea84689563b6fa56607c155ce0fbda5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "whole-map-one-floor",
-   "text": "The battlefield has no exits, so reach calls the whole floor an island. The floor is closed on purpose.",
    "applies_to": {
     "box": [
      735,
@@ -33,7 +49,9 @@
      1342
     ]
    },
+   "id": "whole-map-one-floor",
    "meant": true,
+   "text": "The battlefield has no exits, so reach calls the whole floor an island. The floor is closed on purpose.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +60,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "apse-drop-west",
-   "text": "The round south end lies about 4.5 yalms under the hall and its half-round balcony. The game map shows no line here; the drop is real in the height data, so it has a ledge (W-05). I found no stairs. Nothing shows whether people can jump down, so the walls keep full strength (no data-unreached) and no way down is claimed.",
    "applies_to": {
     "box": [
      832,
@@ -52,18 +68,18 @@
      1404
     ]
    },
+   "id": "apse-drop-west",
    "meant": true,
+   "text": "Nobody gets to the round south end, about 4.5 yalms under the hall and its half-round balcony: stops.geojson has an unseen wall along the whole balcony edge, both ways. So its outer wall wall-16 is pale (data-unreached, F-03), as ticket-2026-12-31 asks. ledge-1 and the walls of the hall keep full strength, and the floor stays. No red arrow and no stairs here. The game map shows no line at the drop; it is real in the height data (W-05).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "apse-drop-east",
-   "text": "The round south end lies about 4.5 yalms under the hall and its half-round balcony. The game map shows no line here; the drop is real in the height data, so it has a ledge (W-05). I found no stairs. Nothing shows whether people can jump down, so the walls keep full strength (no data-unreached) and no way down is claimed.",
    "applies_to": {
     "box": [
      1088,
@@ -72,14 +88,16 @@
      1404
     ]
    },
+   "id": "apse-drop-east",
    "meant": true,
+   "text": "Nobody gets to the round south end, about 4.5 yalms under the hall and its half-round balcony: stops.geojson has an unseen wall along the whole balcony edge, both ways. So its outer wall wall-20 is pale (data-unreached, F-03), as ticket-2026-12-31 asks. ledge-2 and the walls of the hall keep full strength, and the floor stays. No red arrow and no stairs here. The game map shows no line at the drop; it is real in the height data (W-05).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "id": "narrow-doorways",
@@ -93,8 +111,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "stairs-centre-north",
-   "text": "Flight of stairs in the corridor: rises to the south, 0 to 4 yalms. The drawing has plain floor. The treads are about 12 px wide, in the middle of the corridor.",
    "applies_to": {
     "box": [
      1012,
@@ -103,6 +119,8 @@
      970
     ]
    },
+   "id": "stairs-centre-north",
+   "text": "Flight of stairs in the corridor: rises to the south, 0 to 4 yalms. The drawing has plain floor. The treads are about 12 px wide, in the middle of the corridor.",
    "for": [
     "decorator"
    ],
@@ -111,8 +129,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "stairs-west",
-   "text": "Flight of stairs in the corridor: rises to the east, 0 to 4 yalms. The drawing has plain floor. The treads are about 12 px wide, in the middle of the corridor.",
    "applies_to": {
     "box": [
      886,
@@ -121,6 +137,8 @@
      1100
     ]
    },
+   "id": "stairs-west",
+   "text": "Flight of stairs in the corridor: rises to the east, 0 to 4 yalms. The drawing has plain floor. The treads are about 12 px wide, in the middle of the corridor.",
    "for": [
     "decorator"
    ],
@@ -129,8 +147,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "stairs-east",
-   "text": "Flight of stairs in the corridor: rises to the west, 0 to 4 yalms. The drawing has plain floor. The treads are about 12 px wide, in the middle of the corridor.",
    "applies_to": {
     "box": [
      1142,
@@ -139,6 +155,8 @@
      1100
     ]
    },
+   "id": "stairs-east",
+   "text": "Flight of stairs in the corridor: rises to the west, 0 to 4 yalms. The drawing has plain floor. The treads are about 12 px wide, in the middle of the corridor.",
    "for": [
     "decorator"
    ],
@@ -147,8 +165,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "stairs-south-west",
-   "text": "Flight of stairs in the corridor: goes down to the south, 0 to -4 yalms. The drawing has plain floor. The treads are about 12 px wide, in the middle of the corridor.",
    "applies_to": {
     "box": [
      756,
@@ -157,6 +173,8 @@
      1226
     ]
    },
+   "id": "stairs-south-west",
+   "text": "Flight of stairs in the corridor: goes down to the south, 0 to -4 yalms. The drawing has plain floor. The treads are about 12 px wide, in the middle of the corridor.",
    "for": [
     "decorator"
    ],
@@ -165,8 +183,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "stairs-south-east",
-   "text": "Flight of stairs in the corridor: goes down to the south, 0 to -4 yalms. The drawing has plain floor. The treads are about 12 px wide, in the middle of the corridor.",
    "applies_to": {
     "box": [
      1268,
@@ -175,6 +191,8 @@
      1226
     ]
    },
+   "id": "stairs-south-east",
+   "text": "Flight of stairs in the corridor: goes down to the south, 0 to -4 yalms. The drawing has plain floor. The treads are about 12 px wide, in the middle of the corridor.",
    "for": [
     "decorator"
    ],
@@ -194,8 +212,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "outside-terrace",
-   "text": "The floor ends in the row of pillars, as on the game map. The terrace, rocks and discs south of it are scenery and are not drawn.",
    "applies_to": {
     "box": [
      776,
@@ -204,6 +220,8 @@
      1588
     ]
    },
+   "id": "outside-terrace",
+   "text": "The floor ends in the row of pillars, as on the game map. The terrace, rocks and discs south of it are scenery and are not drawn.",
    "for": [
     "decorator",
     "reviewer"
@@ -227,6 +245,22 @@
    },
    "outputs": {
     "drawing.svg": "827f683289f8d7aeec7ee85578fba92341b282d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "b65f40dfc616d32aed624740da1e08aad131e460",
+    "edges.geojson": "0e09b502633b93e37a146156e5089969b43be878",
+    "features.geojson": "42fbf35da03b0f8820c9fbffb8e0de30096230c1",
+    "frame.json": "26d3b745ab543491e581594317ca03bb103f5c36",
+    "trim.json": "92061efd57637078f5749e78842893466a586455",
+    "walkable.geojson": "f5703c4b2ea84689563b6fa56607c155ce0fbda5"
+   },
+   "outputs": {
+    "drawing.svg": "8600b2b304b1d51d5439c632bf969886f4275cd9"
    }
   }
  ]
