@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "86/6",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -59,6 +59,29 @@
     "H-9": "unchanged: the passage to 86/8 is open and fades out"
    },
    "summary": "The cave is clear and as on the game map: one way through, four open passages, walls that join. The wall passes the drain's mouth in the northeast again, as on the zone's other maps. Nothing is left to change."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T07:40Z",
+   "reviewed": {
+    "decor.svg": "350a657f36b10c1526bfdcb790e9d2328a76fd0c",
+    "drawing.svg": "9f64042979041e9c328e669bedd3d7fbf79c7e58",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e0920767d15d85fdb0ee0ab881d3bb02446c7117"
+   },
+   "coverage": {
+    "G-7": "only the short way on to 86/1, open and fading; clean",
+    "G-8": "walls join, the ways north and southwest are open, the floor ends cleanly at the pond's west shore; the drops at (899, 980) and (920, 968) are faces of 1.1 to 1.2 yalm close to the wall, which need no line",
+    "H-8": "the pond fills the hollow from wall to wall, its two shores are light lines and close nothing; the wall passes the drain's mouth at (999, 994), as settled in F002; the rock at (980, 1044) is drawn as floor, the drop at (981, 1032) is the low shelf beside it",
+    "I-8": "only the short way on to 86/7, open and fading; clean",
+    "H-9": "only the short way on to 86/8, open and fading; clean"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed",
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The cave is clear: one way through, four open passages, walls that join. The hollow in H-8 is now a pond from wall to wall, as the brief's table Hollows with water asks, and its light shores leave the way open. One blemish is left: a tall rock at the west wall is drawn as floor."
   }
  ],
  "findings": [
@@ -168,6 +191,38 @@
    "title": "A drain's mouth is drawn as a dead end",
    "text": "The side of the wall runs out into a small hook with floor in it. It is the mouth of a drain beside the pool in the way: black in the texture, outside the walkable floor, and not on the game map. The same mouths are on 86/2, 86/5, 86/9, 86/11, 86/12, 86/14, 86/15, 86/17 and 86/18, and there the wall goes straight past them. Right (W-07, Z-01): the wall and floor-1 pass the mouth as on the game map. Here it is at about (1000,992).",
    "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-8/a3",
+   "box": [
+    974,
+    1034,
+    987,
+    1052
+   ],
+   "ids": [
+    "wall-t6b67d",
+    "wall-t7445a",
+    "floor-6"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The tall rock at the west wall is drawn as floor",
+   "text": "At (980, 1044) a rock leans on the west wall. The height map has its top at 6.2 to 6.7 yalm from (976, 1045) to (980, 1045), and the ground at its foot at 0.4 yalm at (985, 1045). The 3D view from (1000, 1045) to the west shows a steep rock several times a player's height, and the brief lists it under Barriers the floor hides. The wall runs behind it at about x 976, so the rock shows as floor people can walk on. The handoff boulder-and-rocks gives only the low drops of 1.1 to 1.2 yalm as its reason, which does not fit this rock. It stands out about 9 px, more than 5 yalm, too much for a bump that can go (W-07). Right would be: the wall goes round its front in one soft bend, about (974, 1035), (981, 1037), (985, 1041), (985, 1047), (979, 1052), and floor-6 ends at that line. The game map leaves the rock out, and the way beside it stays wide, so this is only a blemish. The low shelf north of it, x 974 to 980, needs no line (W-05).",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
