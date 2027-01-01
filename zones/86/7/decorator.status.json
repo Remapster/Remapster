@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "1618c5e60f5cd337054bd88881f09db166158cd4",
+    "drawing.svg": "d70275f5069091ca6b97161bd55291b9b2b9abcb",
+    "edges.geojson": "ce5aafe85d70db3883306af86d5d4754af58951c",
+    "features.geojson": "c79332712d5b6cf0e3495bb2ba1c993a8ca8b92b",
+    "frame.json": "49a5515da7f6437295c530d9adaa78313e040e74",
+    "trim.json": "aeb3daa1f7c5dc4f7c4209f1057ff40753df8431",
+    "walkable.geojson": "7a648e7a6c1b22607460f7f8a2d3c8acf864d562"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "decor-empty",
-   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the outline of the cave and the rock pillar, and prints no name but the title. The map has no exits, so there are no exit labels.",
    "applies_to": {
     "box": [
      862,
@@ -34,16 +51,16 @@
      1186
     ]
    },
+   "id": "decor-only-pond",
+   "text": "decor.svg holds only the pond at I-8, and labels.json is empty, on purpose. The game map draws only the outline of the cave and the rock pillar, and prints no name but the title. The map has no exits, so there are no exit labels.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "no-water",
-   "text": "The data flags water on the dark sand north-east of the pillar and in the hole beside it. In 3D the patch is dry dark sand in a shallow hollow, and the game map shows open way. No water is drawn.",
    "applies_to": {
     "box": [
      1096,
@@ -52,16 +69,16 @@
      1080
     ]
    },
+   "id": "pond-i8-filled",
+   "text": "ticket-2026-12-31 holds here: the brief's table Hollows with water lists I-8 as deep. The hollow north-east of the pillar is filled as a pond (W-12), though the 3D view and the game map show bare ground. It reaches from the cave wall to the pillar on purpose: its two shores are light lines, and the way round the pillar leads through it with no wall across. The brief's other hollow with water, at (1120, 1049), lies in the cleft behind the cave wall, which the cartographer left out (holes-closed), so no water is drawn there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
-   "id": "plants-boulders-left-out",
-   "text": "Low flowering plants, low rock banks and a few boulders at the walls are left out: the game map draws none of them. The banks have no steps, so there are no stairs.",
    "applies_to": {
     "box": [
      896,
@@ -70,6 +87,8 @@
      1152
     ]
    },
+   "id": "plants-boulders-left-out",
+   "text": "Low flowering plants, low rock banks and a few boulders at the walls are left out: the game map draws none of them. The banks have no steps, so there are no stairs.",
    "for": [
     "reviewer"
    ],
@@ -93,6 +112,24 @@
    },
    "outputs": {
     "decor.svg": "1ead44584f17a5db02ad37d1e6a3151e73d3dc17",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "1618c5e60f5cd337054bd88881f09db166158cd4",
+    "drawing.svg": "d70275f5069091ca6b97161bd55291b9b2b9abcb",
+    "edges.geojson": "ce5aafe85d70db3883306af86d5d4754af58951c",
+    "features.geojson": "c79332712d5b6cf0e3495bb2ba1c993a8ca8b92b",
+    "frame.json": "49a5515da7f6437295c530d9adaa78313e040e74",
+    "trim.json": "aeb3daa1f7c5dc4f7c4209f1057ff40753df8431",
+    "walkable.geojson": "7a648e7a6c1b22607460f7f8a2d3c8acf864d562"
+   },
+   "outputs": {
+    "decor.svg": "8459c17b178a7014eca2483f6213505c510280c6",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
