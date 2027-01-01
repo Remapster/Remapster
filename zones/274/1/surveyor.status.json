@@ -42,7 +42,7 @@
   },
   {
    "id": "central-shaft",
-   "text": "The middle is an open shaft about 36 map units square; the data has no floor in it. The game map draws its square outline and the four ways that end in it. At the end of each way is a diamond platform at height 140 (mesh me1_elv01), level with the way. The brief's markers map_to_g, map_to_h, map_to_i and map_to_j lie one at each platform, so all four look like lifts and passages to another map: keep the wall open there. Keep the platforms and the outline of the shaft.",
+   "text": "The middle is an open shaft about 36 map units square; the data has no floor in it. The game map draws its square outline and the four ways that end in it. At the end of each way is a diamond platform at height 140 (mesh me1_elv01), level with the way. Three of them are lifts to 274/2: north, west and south (markers map_to_g, map_to_h and map_to_i). The east one is no lift, and nobody gets to it, as the door to its chamber never opens (cartographer's remarks doors-that-never-open and parts-nobody-reaches, Akaden, 2027-01-01). Keep the wall open at all four platforms, and keep the platforms and the outline of the shaft.",
    "applies_to": {
     "box": [
      261,
@@ -57,7 +57,7 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
    "id": "gate-front",
@@ -155,7 +155,7 @@
   },
   {
    "id": "east-gate",
-   "text": "The brief's exit table is empty, but its marker 'zone' is at px (1847, 862), about 10 map units outside a gate in the east wall of the east hall, at (451, 216). In 3D the gate stands closed. It is most likely the way out: leave the wall open there, about 4 map units wide. The trim ends at the gate, as the data has no floor behind it. The chambers at the four outer corners and the far west have no marker and no opening I found: dead ends.",
+   "text": "The brief's exit table is empty, but its marker 'zone' is at px (1847, 862), about 10 map units outside a gate in the east wall of the east hall, at (451, 216). In 3D the gate stands closed. It is most likely the way out: leave the wall open there, about 4 map units wide. The trim ends at the gate, as the data has no floor behind it. The chambers at the four outer corners lie behind doors that never open: nobody gets there (remark parts-nobody-reaches, Akaden, 2027-01-01). The chamber in the far west is a dead end that people do get into.",
    "applies_to": {
     "box": [
      446,
@@ -170,7 +170,7 @@
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
    "id": "high-patches",

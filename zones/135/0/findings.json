@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "135/0",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -83,6 +83,49 @@
     "F-7": "unchanged; the tunnel is drawn to its end, with the small gap between dashes at the tip (F001)"
    },
    "summary": "The name Outpost and its leader are gone, and nothing else on the map changed. The three closed ways stand as before. Only the small gap between dashes on the tunnel closed end is left."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T07:35Z",
+   "reviewed": {
+    "decor.svg": "4ce350886cb135a662bcd342cbfea451e5b340f7",
+    "drawing.svg": "3f4da2f195a3549dfb30b0b2dbc320f7c397a3e1",
+    "labels.json": "98da2ab35a6920e9b73928c9858145d75fb56a47",
+    "map.svg": "4c4b9676a6ec663634a15ce9b4dbe914217cbc0b"
+   },
+   "coverage": {
+    "S1": "The castle gate is closed by a built wall at x 526, where the walkable floor ends; the hall behind it is rightly gone (E-11).",
+    "S2": "The tunnel is drawn as far as people walk, to x 788, with a dashed line round its end. The gap between dashes at the tip is still there (F001).",
+    "S3": "The name Outpost is rightly gone: this zone has no such marker, and the texture and game map show bare snow at the spot. Open floor, no mark left.",
+    "S4": "The road ends at a closed wall at x 1325, where the walkable floor ends at the new rocks; floor-12 behind it is rightly gone, also its part in K-9 (E-11). The name there is the wrong zone's: raised.",
+    "whole": "Beside the original only the three closed ways, their exit names and arrows, and Outpost differ. No other way, wall, road or water differs on the walkable floor, game map or texture. No exit arrows here. The one name left, Dynamis - Xarcabard at J-9, repeats the title: raised. finish, labels, leaders, doors and decor-check are clear."
+   },
+   "summary": "The map follows its original, and the three ways whose exits are gone are closed with nothing drawn behind them. The name Dynamis - Xarcabard at J-9 came over from the original, but here it names the zone the player is already in; the way there leads to Xarcabard. The small gap between dashes on the tunnel's closed end is still there."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2027-01-01T07:38Z",
+   "reviewed": {
+    "decor.svg": "4ce350886cb135a662bcd342cbfea451e5b340f7",
+    "drawing.svg": "3f4da2f195a3549dfb30b0b2dbc320f7c397a3e1",
+    "labels.json": "1b1467b345f1aafd54851a5979be002df6c7f912",
+    "map.svg": "96ef0ec5d670d4001324c8d06071e04c5dd79e1e"
+   },
+   "coverage": {
+    "F-7": "Unchanged. The covered way ends at x 788; the gap between dashes at its tip is still there (F001).",
+    "I-8": "Unchanged: open snowfield, the rock's two edges and the east cliff are whole.",
+    "J-8": "Unchanged: the cliff by the floor is dark, the far cliffs are pale, the covered way is closed at its end.",
+    "K-8": "Empty paper, rightly.",
+    "I-9": "Unchanged: open snowfield, its south edge is whole and the way south is open.",
+    "J-9": "The name reads Xarcabard, clear of the wall, and its leader ends on the floor of the dead end. The road is closed at the rocks.",
+    "K-9": "The end of the name Xarcabard stands on empty paper, between the grid lines; nothing is drawn behind the closed road.",
+    "I-10": "Unchanged: the covered way south is dashed and closed at its end, as in the original.",
+    "J-10": "Unchanged: pale far cliffs only.",
+    "K-10": "Unchanged: the end of a pale far cliff only."
+   },
+   "summary": "The name at J-9 now reads Xarcabard, the zone this spot leads to, and nothing else on the map changed. The three closed ways stand as before. Only the small gap between dashes on the tunnel's closed end is left."
   }
  ],
  "findings": [
@@ -123,6 +166,20 @@
     },
     {
      "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-44 is as it was: at zoom 8 the gap of about 3 px is still on the tip at 788,850. It stays low, for compose."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked again at zoom 8: the dashes of wall-44 still leave a gap of about 3 px on the tip at 788,850. It stays low, for compose."
+    },
+    {
+     "loop": 4,
      "round": 1,
      "by": "reviewer",
      "status": "open",
@@ -174,6 +231,53 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The label and its leader are gone in H-9 and I-9, and labels.json is empty. The decorator is right that a dark, spired wall stands near 1050,1090; it is on neither the game map nor the original, so it needs no name."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "J-9/d3",
+   "box": [
+    1296,
+    1130,
+    1516,
+    1186
+   ],
+   "ids": [
+    "exit-name.dynamis-xarcabard"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 4,
+   "raised": 0,
+   "title": "The way out at J-9 has this zone's own name, not Xarcabard",
+   "text": "The label exit-name.dynamis-xarcabard came over from the original, 112/0, where it names the way into Dynamis. This map is Dynamis - Xarcabard itself, so the label tells players that the spot leads to where they already are. The table of exits in this map's brief.md has the same spot, 1322,1178, as leading to Xarcabard (112), and the marker in features.geojson has zone 112. N-02 asks for the name of the other zone beside such a way. Right would be the text Xarcabard, in the same type door, with its leader and dot where they are; the shorter name should still start near the leader, between the same grid lines. Put the note right too: it cites the original's table. Your handoff no-names-no-water still says that labels.json is empty and the zone has no exits, so bring it up to date. If you have a reason to have no name here at all, give it in your reply.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label now reads Xarcabard, the zone this spot leads to by the brief's table of exits. Type, leader and dot are as they were, and the name starts at the same x, near the leader, between the same grid lines. Its note now cites this map's table. The id is still the original's, exit-name.dynamis-xarcabard, so that the label can be matched to it. The handoff no-names-no-water is brought up to date.",
+     "changed": [
+      "exit-name.dynamis-xarcabard"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The label reads Xarcabard, in the same type, with its leader and dot in place; it is clear of walls and grid lines. Its note and the handoff no-names-no-water are up to date. That the id is still the original's shows nowhere on the map and is fine."
     }
    ]
   }
