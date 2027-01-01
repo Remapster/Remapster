@@ -38,12 +38,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "056dead41b07fe5f075134c0d88eac2c5c435008",
+    "edges.geojson": "5393718b7fe1be73a1204583d3a8caf5e5850c3e",
+    "features.geojson": "a3e62d8ade5c26a0f78583f37b4aa8bad53d8b28",
+    "frame.json": "f0f0d5d31c2ac30c67c43071507724500ea20b9f",
+    "trim.json": "569ae738b2f80f484a564e6c8b87f35a952afa5e",
+    "walkable.geojson": "83ad1469fc316813cdb0fc115b55cb0e78c3b084"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "gates-not-drawn",
-   "text": "Gates of upright bars stand across two corridors, at (992, 1023) and (1120, 1088). They are not drawn: the map has no door symbols, the game map does not show them, and the data does not tell whether players can open them.",
    "applies_to": {
     "box": [
      986,
@@ -52,16 +68,16 @@
      1092
     ]
    },
+   "id": "gates-are-walls",
+   "text": "The fixed bars across two corridors, at (992, 1024) and (1120, 1088), never open. The cartographer draws each as one wall line, wall-911 and wall-912 (remark barred-gates, E-01). The decor adds nothing there on purpose: no gate lines (R-03), no barrier bar (E-15), no arrow and no label.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "devices-and-machine",
-   "text": "The game map draws neither the six devices nor the machine. The steps of the devices and the machine are added on purpose, from the texture, the height map and the 3D view. The orbs of the devices are left out, as F004 asks. The machine is a circle 16 px across, its foot in the height map; the six small globes round it are left out, as they are too small to read.",
    "applies_to": {
     "box": [
      986,
@@ -70,6 +86,8 @@
      1132
     ]
    },
+   "id": "devices-and-machine",
+   "text": "The game map draws neither the six devices nor the machine. The steps of the devices and the machine are added on purpose, from the texture, the height map and the 3D view. The orbs of the devices are left out, as F004 asks. The machine is a circle 16 px across, its foot in the height map; the six small globes round it are left out, as they are too small to read.",
    "for": [
     "reviewer"
    ],
@@ -111,6 +129,23 @@
    "outputs": {
     "decor.svg": "c51752bfabe0a56e8d446fc6b81161a2db48d082",
     "labels.json": "7318b65667ed635fb79c242446cd0bf304ab8bf6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "056dead41b07fe5f075134c0d88eac2c5c435008",
+    "edges.geojson": "5393718b7fe1be73a1204583d3a8caf5e5850c3e",
+    "features.geojson": "a3e62d8ade5c26a0f78583f37b4aa8bad53d8b28",
+    "frame.json": "f0f0d5d31c2ac30c67c43071507724500ea20b9f",
+    "trim.json": "569ae738b2f80f484a564e6c8b87f35a952afa5e",
+    "walkable.geojson": "83ad1469fc316813cdb0fc115b55cb0e78c3b084"
+   },
+   "outputs": {
+    "decor.svg": "c51752bfabe0a56e8d446fc6b81161a2db48d082",
+    "labels.json": "6ae73503fcd29168fd92ee97a511a6ecdddbbbcd"
    }
   }
  ]
