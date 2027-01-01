@@ -83,6 +83,48 @@
     "cartographer:hollows-with-water": "followed"
    },
    "summary": "The map is clean and every way can be followed. The small hall's gutter and the southern channel are ponds now, and the ladder doorway has one clear ledge. Only blemishes are left: the ladder has no red arrow, and four short walls end square."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T05:12Z",
+   "reviewed": {
+    "decor.svg": "0c91c3ba33962c9de3fdc4b3b4c38f6dac5a891e",
+    "drawing.svg": "14b655eec25e82c4d388138c759fe34b45606f69",
+    "labels.json": "1d62ed46aba1db56b93b0e754c1dc582b506ce76",
+    "map.svg": "aa6e805262934d3bb8600a65beb063f327a7f6d6"
+   },
+   "coverage": {
+    "B-4": "the passage to 27/2 is open and fades out past the edge",
+    "C-4": "tunnel walls straight and joined, way open to the west",
+    "C-5": "fork open on all sides, corners meet",
+    "D-4": "the basin is a pond up to its full line, with no floor or brown in it; people pass it on the north and west",
+    "D-5": "tunnel bend, walls joined",
+    "E-4": "fork is open on all three sides, walls joined",
+    "F-4": "the passage to 27/2 is open and fades out past the edge",
+    "E-5": "tunnel bend, walls joined",
+    "F-5": "tunnel bend, way runs on south to the round hall",
+    "C-6": "dead end closed by a wall, as the floor data ends there",
+    "F-6": "red two-way arrow crosses the middle of ledge-1, one head in the tunnel and one in the hall; the ladder picture is gone and the ledge still shows",
+    "G-6": "round hall wall clean and joined",
+    "F-7": "round hall wall clean and joined",
+    "G-7": "doorway to the channel is open, steps and light shore line show the way into the water; wall-1 and wall-2, flagged by lint, are the piers of the doorway and end square (F002)",
+    "H-7": "dead end of the channel closed by a plain wall, water up to it",
+    "G-8": "channel with a walkway on both sides, edges and walls joined",
+    "H-8": "fork of the channel, water in one piece, edges joined",
+    "G-9": "fork of the channel, water in one piece; the south-west walkway is cut off by the water only, as the handoff channel-walkway says",
+    "H-9": "fork of the channel, edges and walls joined",
+    "F-9": "west dead end closed by a plain wall, water up to it",
+    "G-10": "south dead end closed by a plain wall, water up to it",
+    "I-9": "bend of the channel, edges and walls joined",
+    "I-10": "channel ends at a light shore line with steps, so the way into the water shows",
+    "J-10": "entrance hall open to the west and south, closed at the shut gate in the north; ledge-t7ee48 and ledge-ta9267, flagged by lint, are the stone blocks beside the ramp and end square (F002)",
+    "J-11": "way to Tavnazian Safehold is open and fades out, the arrow starts at its end and the name stands clear below it"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The map is clean and every way can be followed. The climb between the north-west tunnel and the round hall has its small red two-way arrow across ledge-1, and the ladder picture is gone. Only one blemish is left, for compose: four short walls end square."
   }
  ],
  "findings": [
@@ -180,6 +222,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The free ends of ledge-t7ee48, ledge-ta9267, wall-1 and wall-2 are still square at full width. This is for compose and holds nothing up."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The free ends of ledge-t7ee48, ledge-ta9267, wall-1 and wall-2 are still square at full width. This is for compose and holds nothing up."
     }
    ]
   },
@@ -198,7 +247,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "the climb at the rope ladder has a picture and no red arrow",
@@ -221,6 +270,13 @@
       "rope-ladder",
       "climb-round-hall"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "climb-round-hall, a rm-two-way at 0.3 of its size, crosses the middle of ledge-1 with one head in the tunnel and one in the hall, and the ladder picture is gone. The 3D view shows a rope ladder from the hall floor to just over the tunnel's edge and nothing that speaks for down only, so two-way stays. The data does not prove the climb; the handoff climb-round-hall asks the editor to check it in the game. The doorway is too narrow for 2 px free on both sides, and the arrow is already at the smallest size L-06 allows."
     }
    ]
   }
