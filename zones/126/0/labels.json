@@ -206,24 +206,58 @@
       "type": "door"
     },
     {
-      "id": "place.outpost",
-      "type": "region",
       "anchor": {
         "map": [
           828,
           786
         ]
       },
+      "id": "place.outpost",
       "label": {
-        "text": "Outpost",
+        "align": "center",
         "offset": [
           57,
           -20
         ],
-        "align": "center",
+        "text": "Outpost",
         "valign": "middle"
       },
-      "note": "brief: marker outpost at (828, 786), no name on the game map (N-02). One type smaller than building: between the two buttresses and the plateau's wall the field is too narrow for that"
+      "note": "brief: marker outpost at (828, 786), no name on the game map (N-02). One type smaller than building: between the two buttresses and the plateau's wall the field is too narrow for that",
+      "type": "region"
+    },
+    {
+      "id": "teleport.dynamis_hieroglyphics:41",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1041,
+          892
+        ]
+      },
+      "label": {
+        "text": "Dynamis - Qufim",
+        "align": "center",
+        "valign": "middle",
+        "offset": [
+          188,
+          -42
+        ]
+      },
+      "leader": {
+        "points": [
+          [
+            -3,
+            -24
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot",
+        "attach": "auto"
+      },
+      "link": {
+        "zone": 41
+      },
+      "note": "feedback: dynamis-name; the brief's exit at (1035, 892). Dot in the middle of the way, 6 px east of the marker, which lies on the wall. No land beside it is wide enough, so the name stands on the plateau to the east with a leader"
     }
   ],
   "units": "px"

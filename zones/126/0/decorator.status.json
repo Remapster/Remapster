@@ -109,6 +109,25 @@
    "by": "remy",
    "at": "2026-12-31",
    "what": "pending: Delkfutt's Tower traced by hand from Spalose's hand-drawn tower, as the remark tower-hand-trace asks"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "b2eb203f74a2d8b2edcdd77fc4d3ceb6fd35b928",
+    "drawing.svg": "42050b670bb58c679c9e8785099793f1b99926ac",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "b47f6db00ab7f89d779f685e41a7fcf58a6829da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -122,14 +141,14 @@
     ]
    },
    "id": "tower-hand-trace",
+   "meant": true,
    "text": "Delkfutt's Tower is a trace of Spalose's hand-drawn tower, by Akaden's wish (remark tower-hand-trace), so it differs from the game map on purpose. It hides a piece of the north-west cave from about x 702 to 757 (F-06, an exception for this map): the cave goes in behind it and comes out on the other side. The paper shape delkfutts-tower-back hides the cave's dashed lines between the spires. The tower also covers the end of the way in and the end of ledge-5. Ledge-6 ends on the corner of its foot, and the exit arrow starts 5 px further west than before, clear of the foot.",
    "for": [
     "reviewer"
    ],
    "units": "px",
-   "by": "remy",
-   "at": "2026-12-31",
-   "meant": true
+   "by": "decorator",
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -236,7 +255,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "jeuno-banner",
    "applies_to": {
     "box": [
      1232,
@@ -245,6 +263,7 @@
      1477
     ]
    },
+   "id": "jeuno-banner",
    "text": "The banner of Jeuno (N-16) stands on the open sea at full size, at the first place svgq.py banner gives. The rule allows the sea for Jeuno. The map had no small label The Grand Duchy of Jeuno to take out.",
    "for": [
     "reviewer"
@@ -254,7 +273,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "teleport-dots",
    "applies_to": {
     "box": [
      676,
@@ -263,6 +281,7 @@
      972
     ]
    },
+   "id": "teleport-dots",
    "text": "The dots of the two teleport names stand a little off their markers on purpose: Misareaux Coast at (684, 753) in the middle of the cave's arm, not (682, 746) on its side (F011), and Escha - Zi'Tah at (866, 968) on the floor, not (851, 964) on the wall (F010).",
    "for": [
     "reviewer"
@@ -270,6 +289,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "dynamis-name",
+   "applies_to": {
+    "box": [
+     1030,
+     830,
+     1320,
+     900
+    ]
+   },
+   "text": "The name Dynamis - Qufim is there by the remark dynamis-name, which settles F012. The way in is only about 9 px wide and no land beside it holds the name, also not in two lines, so it stands on the plateau to the east with a leader that crosses one wall, wall-t14cca. Its dot is at (1041, 892), in the middle of the way, not on the marker at (1035, 892), which lies on the wall.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -411,6 +448,24 @@
    "outputs": {
     "decor.svg": "1a6bae632a1c94f1b91f65cec702169c755bfc30",
     "labels.json": "00d5eb04bea9cac36f7492173e7bdd7279658207"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "b2eb203f74a2d8b2edcdd77fc4d3ceb6fd35b928",
+    "drawing.svg": "42050b670bb58c679c9e8785099793f1b99926ac",
+    "edges.geojson": "b8a748cfb145905edf1e33c8fbd7bebbe2e5b696",
+    "features.geojson": "ef35e26a62d9e0471eca7e1ef61137eb83321802",
+    "frame.json": "ad0c5ca6c2c410dcee30ca6d4460cbb4433bf08c",
+    "trim.json": "21e04c12931a42125f96c8e7b05f0d0b26a7f071",
+    "walkable.geojson": "b47f6db00ab7f89d779f685e41a7fcf58a6829da"
+   },
+   "outputs": {
+    "decor.svg": "1a6bae632a1c94f1b91f65cec702169c755bfc30",
+    "labels.json": "84383b60ea1792ab5c9be6ed5f6137f092183223"
    }
   }
  ]
