@@ -16,6 +16,7 @@ Machine settings go in `local.settings.json` at the repository root (git ignores
 | `workDir` | the work root, for everything written outside git (default `build/`; SPEC 24) |
 | `workDirCapacity` | its size budget in GB, for pruning archives (default: the disk's) |
 | `editorName`, `editorEmail` | who a run commits as (default: git's user) |
+| `handDrawnMaps` | the folder of the hand-drawn maps (`100.png`, `153_2.png`), for the comparison in `mg edit` (default: none). The editor only shows them on this computer |
 | `commitTrailer` | a line added to each of those commits |
 | `heavyLock` | the machine's lock for heavy steps (default `/tmp/remapster-heavy.lock`) |
 | `agentPlaces` | the machine's folder for the slots of the sessions (default `/tmp/remapster-agents`) |

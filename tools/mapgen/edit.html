@@ -88,6 +88,11 @@ svg text { text-rendering: geometricPrecision; }        /* as wide at every zoom
 #divider::after { content: ''; position: absolute; left: 1px; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #000a, 0 2px 6px #0008; }
 #divider b { position: absolute; top: 12px; padding: 2px 9px; background: #17191cdd; border-radius: 4px; font-weight: 500; white-space: nowrap; }
 #divider b:first-child { right: 20px; } #divider b:last-child { left: 20px; }
+#divider.fixed { pointer-events: none; } #divider.fixed::after { display: none; }
+#other { position: absolute; inset: 0; overflow: hidden; background: var(--bg); pointer-events: none; }
+#other > div { position: absolute; left: 0; top: 0; width: 2048px; height: 2048px; transform-origin: 0 0; overflow: hidden; }
+#other > div.moves { will-change: transform; } #other > div.height { background: #2f4a66; }        /* where a height map has no floor: none of its greys */
+#other img { position: absolute; display: block; max-width: none; }
 #empty { position: absolute; inset: 0; overflow: auto; padding: 34px 24px; display: flex; justify-content: center; }
 #empty .in { width: min(960px, 100%); }
 #empty h1 { font-size: 22px; font-weight: 600; margin: 0 0 14px; }
@@ -184,6 +189,7 @@ dialog.wide { max-width: min(1000px, 94vw); }
 <nav id="tools" aria-label="Tools"></nav>
 <main id="view" tabindex="0" aria-label="The map">
   <div id="stage" hidden></div>
+  <div id="other" hidden><div></div></div>
   <svg id="over"></svg>
   <textarea id="typing" hidden spellcheck="false" aria-label="The text of the label"></textarea>
   <div id="divider" hidden><b>Before</b><b>After</b></div>
@@ -246,6 +252,7 @@ const ICONS = {
   remark: 'M12 21l-5-7.500a6.500 6.500 0 1110 0zM12 7v5M9.500 9.500h5', eye: 'M3 12q9-13 18 0-9 13-18 0zM9.500 12a2.500 2.500 0 105 0 2.500 2.500 0 10-5 0', shut: 'M3 12q9-13 18 0-9 13-18 0zM5 20L19 4',
   toback: 'M5 20h14M12 4v11M8 11l4 4 4-4', back: 'M12 5v13M8 14l4 4 4-4', fore: 'M12 19V6M8 10l4-4 4 4', tofront: 'M5 4h14M12 20V9M8 13l4-4 4 4',
   stencil: 'M12 3l6 9h-4l4 5H6l4-5H6zM12 17v4', pen: 'M6 18l3-10 8-3 2 2-3 8-10 3zM6 18l6-6', point: 'M5 19L19 5M10 5h9v9', round: 'M5 12a7 7 0 1014 0 7 7 0 10-14 0', box: 'M5 6h14v12H5z', free: 'M4 16c3-9 6-9 6-3s3 6 5 0 3-6 5-6',
+  compare: 'M4 5h16v14H4zM12 3v18M15 9h2M15 12h2M15 15h2',
   marker: 'M4 10l2-5h12l2 5M5 10v9h14v-9M4 10h16M10 19v-5h4v5',
   none: 'M4 12h16', dot: 'M9 12h11M5.500 12a1.500 1.500 0 103 0 1.500 1.500 0 10-3 0', ring: 'M10 12h10M4 12a3 3 0 106 0 3 3 0 10-6 0', square: 'M9 12h11M4 9.500h5v5H4z', arrow: 'M4 12h16M10 7l-6 5 6 5',
 };
@@ -794,21 +801,21 @@ const toView = p => [p[0] * tab.view.z + tab.view.x, p[1] * tab.view.z + tab.vie
 const MINZ = .1, MAXZ = 12;
 function fit(t = tab) {
   if (!t) return;
-  const w = $('view').clientWidth, hh = $('view').clientHeight, z = Math.min(w, hh) / SIDE * .985;
-  t.view = { z, x: (w - SIDE * z) / 2, y: (hh - SIDE * z) / 2, fit: true };
+  const w = viewWide(), hh = $('view').clientHeight, z = Math.min(w, hh) / SIDE * .985;
+  t.view = { z, x: (w - SIDE * z) / 2, y: (hh - SIDE * z) / 2, fit: true, half: halved() };
   paintView();
 }
 function zoomTo(z, at) {                                 // the point `at` of the view stays where it is
   if (!tab?.view) return;
-  at ||= [$('view').clientWidth / 2, $('view').clientHeight / 2];
+  at ||= [viewWide() / 2, $('view').clientHeight / 2];
   z = clamp(z, MINZ, MAXZ);
   const m = toMap(at);
-  tab.view = { z, x: at[0] - m[0] * z, y: at[1] - m[1] * z };
+  tab.view = { z, x: at[0] - m[0] * z, y: at[1] - m[1] * z, half: halved() };
   paintView();
 }
 function panBy(dx, dy) {
-  const v = tab.view, w = $('view').clientWidth, hh = $('view').clientHeight, s = SIDE * v.z, keep = 80;
-  tab.view = { z: v.z, x: clamp(v.x + dx, keep - s, w - keep), y: clamp(v.y + dy, keep - s, hh - keep) };
+  const v = tab.view, w = viewWide(), hh = $('view').clientHeight, s = SIDE * v.z, keep = 80;
+  tab.view = { z: v.z, x: clamp(v.x + dx, keep - s, w - keep), y: clamp(v.y + dy, keep - s, hh - keep), half: halved() };
   paintView();
 }
 let still = 0;
@@ -819,7 +826,7 @@ function paintView() {                                   // while it moves the l
   clearTimeout(still); still = setTimeout(() => s.classList.remove('moves'), 180);
   s.style.transform = `translate(${x}px, ${y}px) scale(${z})`;
   $('zoom').textContent = Math.round(z * 100) + ' %';
-  paintOver();
+  paintOther(); paintOver();
 }
 function layer(tag, cls, html) {
   const e = tag === 'svg' ? document.createElementNS(NS, 'svg') : document.createElement(tag);
@@ -1021,7 +1028,7 @@ function paintNow() {
   asked = 0;
   if (tool === 'draw' && !oneRemark(tab)) { tool = 'select'; cursor(); }       // its remark went: nothing to draw for
   const t = tab, there = !!t?.state;
-  if (there) { if (!t.view) fit(t); stageOf(t); }
+  if (there) { if (!t.view) fit(t); stageOf(t); askOthers(t); refit(t); }
   const shown = there && t.stage.ready;
   $('stage').hidden = !shown; $('empty').hidden = !!t; $('wait').hidden = !t || shown;
   if (t && !shown) $('wait').querySelector('span').textContent = t.failed || t.busy || 'Opening the map ...', $('wait').querySelector('i').hidden = !!t.failed;
@@ -1033,15 +1040,112 @@ function paintNow() {
     drawMissing(t);
     paintCompare(t);
   } else $('divider').hidden = true;
-  paintOver(); paintPanel(); paintStatus(); placeTyping(); paintTools();
+  paintOther(); paintOver(); paintPanel(); paintStatus(); placeTyping(); paintTools();
 }
-function paintCompare(t) {
+function paintCompare(t) {                               // the map before and after a compose
   const on = t.compare && t.result?.after, s = t.stage;
-  $('divider').hidden = !on;
   if (!on) { if (s.cmp) { s.cmp.forEach(e => e.remove()); s.cmp = null; } return; }
   if (!s.cmp) { s.cmp = [picture(t.result.before || t.result.after), picture(t.result.after)]; $('stage').append(...s.cmp); }
   s.cmp[1].style.clipPath = `inset(0 0 0 ${t.split}px)`;
-  $('divider').style.left = toView([t.split, 0])[0] + 'px';
+  paintDivider(toView([t.split, 0])[0], 'Before', 'After');
+}
+function paintDivider(x, left, right, fixed = false) {
+  const d = $('divider');
+  d.hidden = false; d.classList.toggle('fixed', fixed); d.style.left = x + 'px';
+  d.firstChild.textContent = left; d.lastChild.textContent = right;
+}
+
+// ---- our map against one other picture (EDITOR.md, "Comparing") -------------------------------------------------------------------
+// The other picture lies in #other, over the stage and in px of the screen, and is moved as the stage is. What shows of it is cut out there:
+// its half, what is right of the line, or the circle round the mouse. What is chosen here holds for all maps
+const OURS = 'Our map', MODES = [['side', 'Side by side', 'Ours on the left, the other on the right. Both move together'], ['wiper', 'Wiper', 'A line that you drag'], ['peek', 'Peek', 'Hold the left mouse button to see the other picture in a circle round the mouse']];
+let other = { kind: null, floor: {}, mode: 'wiper', split: SIDE / 2, ring: 130 }, otherOn = false;
+try { other = { ...other, ...JSON.parse(localStorage.getItem('edit.other') || '{}') }; } catch (e) {}
+const comparing = t => !!t && (t.compare || otherOn);    // nothing is edited meanwhile
+const kindsOf = t => t?.others?.kinds || [], otherKind = t => kindsOf(t).find(k => k.id === other.kind);
+const otherFloor = t => { const all = otherKind(t)?.floors || []; return all.find(f => f.id === other.floor[other.kind]) || all[0]; };
+const paired = t => otherOn && !!t?.state && !t.compare && (!t.others || !!otherFloor(t));       // while the list is on its way, the view stays as it is
+const halved = () => paired(tab) && other.mode === 'side', viewWide = () => $('view').clientWidth / (halved() ? 2 : 1);
+const inHalf = q => halved() && q[0] >= viewWide() ? [q[0] - viewWide(), q[1]] : q;       // the same place in the left half
+function setOther(more) {
+  other = { ...other, ...more };
+  try { localStorage.setItem('edit.other', JSON.stringify(other)); } catch (e) {}
+  if (gesture) endGesture(true);
+  paint(); cursor();
+}
+function compareOther(on) {
+  if (!tab?.state) return;
+  endTyping();
+  if (gesture) endGesture(true);
+  if (on) { endPen(tab); tool = 'select'; for (const t of tabs) t.others = null; compareOther.fresh = true; }        // the files may have come since
+  otherOn = on; tab.compare = false;
+  paint(); cursor();
+}
+async function askOthers(t) {                            // which pictures there are of the map, once it is compared
+  if (!otherOn || t.others || t.asking) return;
+  t.asking = true;
+  let got;
+  try { got = await call('GET', `/api/others/${t.map}`); } catch (e) { got = { kinds: [] }; failed('The other pictures of this map could not be looked up.', e); }
+  t.asking = false; t.others = got;
+  if (t !== tab) return;
+  const first = got.kinds.find(k => k.floors.length), now = otherKind(t);
+  if (first && !now?.floors.length && (compareOther.fresh || !now)) setOther({ kind: first.id });        // switched on here: then with one that is there
+  else if (otherOn && now && !now.floors.length) note(`${shortName(mapOf(t.map))} has no ${now.name.toLowerCase()} here. ${now.why}`);
+  compareOther.fresh = false;
+  paint(); cursor();
+}
+function refit(t) {                                      // the view got half as wide, or whole again: its middle stays
+  const v = t.view, half = halved();
+  if (!!v.half === half) return;
+  if (v.fit) fit(t); else { t.view = { ...v, x: v.x + (half ? -1 : 1) * $('view').clientWidth / 4, half }; paintView(); }
+}
+const otherPics = new Map();                             // the last few, decoded: back to one of them is at once
+function otherPic(f) {
+  let e = otherPics.get(f.url);
+  if (!e) {
+    e = picture(f.url);
+    const [x, y, w, hh] = f.at;
+    Object.assign(e.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: hh + 'px' });
+    e.onerror = () => { otherPics.delete(f.url); note('The picture to compare with could not be read.', { bad: true }); };
+    e.onload = () => { e.there = true; cursor(); };
+  }
+  otherPics.delete(f.url); otherPics.set(f.url, e);
+  if (otherPics.size > 4) otherPics.delete(otherPics.keys().next().value);
+  return e;
+}
+function paintOther() {
+  const o = $('other'), t = tab, on = paired(t) && !!t.stage?.ready && !!t.view;
+  o.hidden = !on;
+  if (!on) { if (!(t?.compare && t.result?.after)) $('divider').hidden = true; return; }
+  const f = otherFloor(t), sheet = o.firstChild, { x, y, z } = t.view, w = viewWide(), side = other.mode === 'side', name = otherKind(t)?.name || '', line = toView([other.split, 0])[0];
+  if (paintOther.url !== f?.url) { paintOther.url = f?.url; sheet.replaceChildren(...f ? [otherPic(f)] : []); }
+  sheet.className = other.kind === 'height' ? 'height' : '';
+  sheet.classList.toggle('moves', $('stage').classList.contains('moves'));
+  sheet.style.transform = `translate(${x + (side ? w : 0)}px, ${y}px) scale(${z})`;
+  o.style.clipPath = side ? `inset(0 0 0 ${w}px)` : other.mode === 'wiper' ? `inset(0 0 0 ${clamp(line, 0, w)}px)` : gesture?.type === 'peek' && mouse ? `circle(${other.ring}px at ${mouse[0]}px ${mouse[1]}px)` : 'circle(0)';
+  if (other.mode === 'peek') $('divider').hidden = true; else paintDivider(side ? w : line, OURS, name, side);
+}
+function overOther() {                                   // the mark at the same place of the other half, and the rim of the circle
+  if (!paired(tab) || !mouse) return '';
+  const ring = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="2"/>`, [x, y] = mouse, w = viewWide();
+  if (gesture?.type === 'peek') return ring(x, y, other.ring);
+  if (!halved()) return '';
+  const at = x < w ? x + w : x - w, cross = `M${at - 16} ${y}h10M${at + 6} ${y}h10M${at} ${y - 16}v10M${at} ${y + 6}v10`;
+  return ring(at, y, 5) + `<path d="${cross}" stroke="#000" stroke-opacity=".6" stroke-width="4"/><path d="${cross}" stroke="#fff" stroke-width="2"/>`;
+}
+const otherHint = t => !paired(t) ? 'There is nothing to compare this map with in that picture. D or Esc goes back' : t.others && !otherPic(otherFloor(t)).there ? 'The picture is on its way ...'
+  : { side: 'Drag moves both maps. The cross shows the same place on the other one. D or Esc goes back', wiper: 'Drag the line to compare. D or Esc goes back', peek: 'Hold the left button to look through to the other picture. Space + drag moves the map. D or Esc goes back' }[other.mode];
+function otherPanel(t) {
+  const f = otherFloor(t), kind = otherKind(t), seg = (list, is, act, label) => h('div', { cls: 'seg', role: 'group', 'aria-label': label, style: 'flex-wrap:wrap' }, list.map(([id, name, tip]) => h('button', { cls: is === id ? 'on' : '', 'aria-pressed': String(is === id), tip: tip || name, onclick: () => act(id) }, name)));
+  const ring = h('input', { type: 'range', min: 50, max: 400, step: 10, 'aria-label': 'Size of the circle', oninput: ev => setOther({ ring: +ev.target.value }) });
+  ring.value = other.ring;
+  return [section('Compare our map with', !t.others && h('p', { cls: 'small muted' }, 'Looking for its pictures ...'),
+      h('div', { cls: 'files' }, kindsOf(t).map(k => h('button', { cls: k.id === other.kind ? 'on' : '', 'aria-pressed': String(k.id === other.kind), disabled: !k.floors.length, tip: k.why || `Compare our map with its ${k.name.toLowerCase()}`, onclick: () => setOther({ kind: k.id }) }, h('b', {}, k.name), k.why && h('span', { cls: 'muted' }, k.why)))),
+      kind?.floors.length > 1 && seg(kind.floors.map(x => [x.id, x.name]), f.id, id => setOther({ floor: { ...other.floor, [other.kind]: id } }), 'Which level'),
+      f?.note && h('p', { cls: 'small muted' }, f.note)),
+    section('How', seg(MODES, other.mode, mode => setOther({ mode }), 'How to compare'), h('p', { cls: 'small muted' }, MODES.find(([m]) => m === other.mode)[2] + '.'),
+      other.mode === 'peek' && h('label', { cls: 'row' }, h('span', { cls: 'word' }, 'Circle'), h('span', { cls: 'grow' }, ring))),
+    section(null, h('button', { cls: 'main', tip: 'D or Esc', onclick: () => compareOther(false) }, shaping(t) ? 'Back to the shapes' : 'Back to the labels'))];
 }
 
 // ---- kinds: what can be selected ----------------------------------------------------------------------------------------------
@@ -1395,7 +1499,7 @@ function overlaps(g, box) {                              // whether a frame touc
 let hover = null;
 function paintOver() {
   const o = $('over');
-  if (!tab?.state || !tab.view || tab.compare) { o.innerHTML = ''; return; }
+  if (!tab?.state || !tab.view || comparing(tab)) { o.innerHTML = overOther(); return; }
   const out = [], pt = p => toView(p).map(v => v.toFixed(1)).join(','), two = (d, wide = 1.5, col = '#6fb0ff') => `<path d="${d}" fill="none" stroke="#0b1420" stroke-opacity=".55" stroke-width="${wide + 2}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${wide}"/>`;
   const frame = (key, wide, col) => {
     const [k, id] = kindOf(key), g = k.geom(tab, id);
@@ -1425,7 +1529,6 @@ function paintOver() {
   if (gesture?.type === 'frame' && gesture.moved) { const [a, b] = [gesture.from, gesture.to]; out.push(two('M' + [a, [b[0], a[1]], b, [a[0], b[1]]].map(pt).join('L') + 'Z', 1)); }
   for (const [a, v, lo, hi] of gesture?.lines || []) out.push(`<path d="M${pt(a ? [lo, v] : [v, lo])}L${pt(a ? [hi, v] : [v, hi])}" stroke="#f0208c" stroke-width="1.2"/>`);
   o.innerHTML = out.join('');
-  if (tab.compare === false && !$('divider').hidden) $('divider').hidden = true;
 }
 
 // ---- tools: pointer, wheel ----------------------------------------------------------------------------------------------------
@@ -1438,14 +1541,17 @@ const keepLast = more => { last = { ...last, ...more }; try { localStorage.setIt
 function setTool(name) {
   if (tool === 'pen' && name !== 'pen') endPen(tab);
   if (tab && (name === 'pen' || name === 'free')) select(tab, []);       // the keys are for what one draws
-  tool = name; panelSign = ''; paint(); cursor();
+  tool = name; panelSign = '';
+  if (name !== 'select' && otherOn) otherOn = false;     // one wants to change the map: back to it
+  paint(); cursor();
 }
 const inView = ev => { const b = $('view').getBoundingClientRect(); return [ev.clientX - b.left, ev.clientY - b.top]; };
 function cursor() {
   let c = 'default', tip = '';
   if (gesture?.type === 'pan') c = 'grabbing';
   else if (space) c = 'grab';
-  else if (tab?.state && mouse && !tab.compare) {
+  else if (paired(tab) && other.mode === 'peek') c = 'crosshair';
+  else if (tab?.state && mouse && !comparing(tab)) {
     if (tool === 'label') { c = 'text'; tip = 'Click: a new label. Drag: a label with a line that begins where you press'; }
     else if (TOOLS[tool]) { c = TOOLS[tool].cur; tip = TOOLS[tool].hint; }
     else {
@@ -1455,16 +1561,17 @@ function cursor() {
     }
   }
   $('view').style.cursor = c;
-  $('hint').textContent = tab?.compare ? 'Drag the line to compare. Esc goes back' : tip || (tab?.state ? shaping(tab) ? 'Click a shape to change it. T: a stencil. P: a new shape. M: labels. ?: all keys' : 'Click a label to change it. T: a new label. ?: all keys' : '');
+  $('hint').textContent = tab?.compare ? 'Drag the line to compare. Esc goes back' : otherOn && tab?.state ? otherHint(tab) : tip || (tab?.state ? shaping(tab) ? 'Click a shape to change it. T: a stencil. P: a new shape. M: labels. ?: all keys' : 'Click a label to change it. T: a new label. ?: all keys' : '');
 }
 $('view').addEventListener('pointerdown', ev => {
   if (!tab?.state || ev.target.closest('#notes, #empty, #typing, #divider')) return;
-  const q = inView(ev), p = toMap(q);
+  const q = inView(ev), p = toMap(inHalf(q));
   mouse = q;
   endTyping();
   $('view').focus({ preventScroll: true });
   if (gesture) return;
-  if (ev.button === 1 || ev.button === 0 && (space || tab.compare)) gesture = { type: 'pan', q };
+  if (ev.button === 0 && !space && paired(tab) && other.mode === 'peek') gesture = { type: 'peek', q };
+  else if (ev.button === 1 || ev.button === 0 && (space || comparing(tab))) gesture = { type: 'pan', q };
   else if (ev.button !== 0) return;
   else if (tool === 'label') gesture = { type: 'new', q, from: p, to: p };
   else if (TOOLS[tool]) { const g = TOOLS[tool].down(q, p, ev); gesture = g && { type: 'tool', q, from: p, to: p, ...g }; }
@@ -1486,10 +1593,11 @@ $('view').addEventListener('pointerdown', ev => {
 $('view').addEventListener('pointermove', ev => {
   mouse = inView(ev);
   if (!tab?.state) return;
-  const p = toMap(mouse), g = gesture;
+  const p = toMap(inHalf(mouse)), g = gesture;
   $('at').textContent = `${Math.round(p[0])}, ${Math.round(p[1])} px`;
   const c = [Math.floor((p[0] - 64) / 128), Math.floor((p[1] - 64) / 128)];
   $('cell').textContent = c.every(v => v >= 0 && v < 15) ? `${'ABCDEFGHIJKLMNO'[c[0]]}-${c[1] + 1}` : '';
+  if (paired(tab) && g?.type !== 'pan') { paintOther(); paintOver(); return; }
   if (!g) { const was = hover; cursor(); if (was !== hover || TOOLS[tool]?.follows) paintOver(); return; }
   if (g.type === 'pan') { panBy(mouse[0] - g.q[0], mouse[1] - g.q[1]); g.q = mouse; if (tab.compare) paintCompare(tab); return; }
   if (!g.moved && dist(mouse, g.q) < 3) return;          // a click with a shaking hand moves nothing
@@ -1529,7 +1637,8 @@ function endGesture(stop) {
   const g = gesture;
   gesture = null; again = !stop && g?.once && !g.moved ? { id: g.once, p: g.from } : null;
   if (!g || !tab) return;
-  if (stop) { if (g.type === 'frame') tab.sel = g.was; else if (g.type !== 'pan') cancel(tab); }
+  if (g.type === 'peek') ;                               // the circle goes, and nothing was changed
+  else if (stop) { if (g.type === 'frame') tab.sel = g.was; else if (g.type !== 'pan') cancel(tab); }
   else if (g.type === 'new') newLabel(g.from, g.moved ? g.to : null);
   else if (g.type === 'tool') g.end?.(g);
   else if (g.type === 'frame' && g.click && !g.moved) select(tab, [g.click]);
@@ -1543,7 +1652,7 @@ $('view').addEventListener('click', ev => { if (again && ev.detail === 1 && tab?
 $('view').addEventListener('auxclick', ev => ev.preventDefault());
 $('view').addEventListener('dblclick', ev => {
   if (tool === 'pen' && tab?.pen) return addShape(tab, tab.pen);
-  if (!tab?.state || tab.compare || tool !== 'select' || ev.target.closest('#notes, #empty, #typing, #divider')) return;
+  if (!tab?.state || comparing(tab) || tool !== 'select' || ev.target.closest('#notes, #empty, #typing, #divider')) return;
   const key = hitAt(toMap(inView(ev)));
   if (key?.startsWith('remark:') || key && !handleAt(inView(ev))) changeText(tab, key);
   const i = key?.startsWith('item:') && oneItem(tab);    // what the first click selected: the second comes in whole px, and may lie beside a thin river
@@ -1557,14 +1666,15 @@ $('view').addEventListener('wheel', ev => {
   const now = performance.now(), line = ev.deltaMode === 1 ? 30 : ev.deltaMode === 2 ? 400 : 1;
   if (now - wheel.at > 250) wheel.pad = ev.deltaMode === 0 && (ev.deltaX !== 0 && !ev.shiftKey || Math.abs(ev.deltaY) < 40 && !(ev.wheelDeltaY && ev.wheelDeltaY % 120 === 0));
   wheel.at = now;
-  if (ev.ctrlKey || ev.metaKey) zoomTo(tab.view.z * Math.exp(-clamp(ev.deltaY * line, -60, 60) * (wheel.pad || Math.abs(ev.deltaY) < 40 ? .012 : .0035)), inView(ev));
+  if (ev.ctrlKey || ev.metaKey) zoomTo(tab.view.z * Math.exp(-clamp(ev.deltaY * line, -60, 60) * (wheel.pad || Math.abs(ev.deltaY) < 40 ? .012 : .0035)), inHalf(inView(ev)));
   else if (wheel.pad || ev.shiftKey) panBy(-ev.deltaX * line - (ev.shiftKey && !ev.deltaX ? ev.deltaY * line : 0), ev.shiftKey ? 0 : -ev.deltaY * line);
-  else zoomTo(tab.view.z * Math.exp(-clamp(ev.deltaY * line, -240, 240) * .0018), inView(ev));
+  else zoomTo(tab.view.z * Math.exp(-clamp(ev.deltaY * line, -240, 240) * .0018), inHalf(inView(ev)));
   if (typed) placeTyping();
   if (tab.compare) paintCompare(tab);
 }, { passive: false });
 $('divider').addEventListener('pointerdown', ev => { $('divider').setPointerCapture(ev.pointerId); ev.preventDefault(); });
-$('divider').addEventListener('pointermove', ev => { if ($('divider').hasPointerCapture(ev.pointerId)) { tab.split = clamp(toMap(inView(ev))[0], 0, SIDE); paintCompare(tab); } });
+$('divider').addEventListener('pointermove', ev => { if ($('divider').hasPointerCapture(ev.pointerId)) { const at = clamp(toMap(inView(ev))[0], 0, SIDE); if (tab.compare) { tab.split = at; paintCompare(tab); } else { other.split = at; paintOther(); } } });
+$('divider').addEventListener('pointerup', () => { if (otherOn) setOther({}); });      // kept for the next time
 new ResizeObserver(() => { if (tab?.view) { if (tab.view.fit) fit(); else paintView(); if (tab.stage) paintCompare(tab); } tabEnds(); }).observe($('view'));
 
 // ---- what one can do with labels -------------------------------------------------------------------------------------------------
@@ -2798,7 +2908,7 @@ $('typing').addEventListener('keydown', ev => {
 
 // ---- keys ------------------------------------------------------------------------------------------------------------------------
 const KEYS = [
-  ['The map', [['Mouse wheel', 'Zoom towards the mouse'], ['Space + drag, middle button', 'Move the map'], ['0', 'The whole map'], ['1', '100 %'], ['+  -', 'Zoom in, zoom out'], [`${CTRL}+O,  G`, 'Open maps; go to the next of the list']]],
+  ['The map', [['Mouse wheel', 'Zoom towards the mouse'], ['Space + drag, middle button', 'Move the map'], ['0,  1', 'The whole map; 100 %'], ['+  -', 'Zoom in, zoom out'], ['D', 'Compare our map with another picture of it, and back'], [`${CTRL}+O,  G`, 'Open maps; go to the next of the list']]],
   ['Labels', [['V', 'Select'], ['T', 'New label: click, or drag for one with a line'], ['Double click, Enter', 'Change the text'], ['Esc', 'End typing, let go of the selection'], ['Arrow keys', 'Move by 1 px, with Shift by 10 px'], ['Shift while dragging', 'Straight across or down; turns in steps of 15 degrees'], ['Shift + click, drag a frame', 'Select several'], ['S', 'Snapping on or off'], [`${CTRL} while dragging`, 'No snapping'], ['Delete', 'Remove what is selected, or only its selected node'], ['Alt + click a node', 'Take the node away']]],
   ['Shapes', [['M', 'From labels to shapes, and back'], ['T', 'New stencil: each click sets one'], ['P', `New shape by its nodes: Enter ends it, ${CTRL}+Z takes a node back`], ['F', 'New shape, drawn freehand'], ['Double click, N', 'Show the nodes of a shape'], ['Click once more', 'What else lies there'], ['Page up, Page down', 'Before or behind what it touches; with Shift to the front or the back']]],
   ['Remarks', [['R', 'New remark: click where it belongs'], ['C  A  B  F', 'Circle, arrow, rectangle or freehand drawing for the chosen remark'], ['H,  K', 'Hide or show the remarks, the markers']]],
@@ -2821,12 +2931,13 @@ addEventListener('keydown', ev => {
   if (c && k === 'z') { did(); if (!gesture) (ev.shiftKey ? redo : undo)(tab); return; }
   if (c && k === 'y') { did(); if (!gesture) redo(tab); return; }
   if (k === ' ' && !ev.target.closest('button')) { did(); if (!space) { space = true; cursor(); } return; }
-  if (k === 'Escape') { if (!gesture && !tab.compare && drawing(tab)) tab.pen = null; if (gesture) endGesture(true); else if (tab.compare) { tab.compare = false; paint(); } else if (tool !== 'select') setTool('select'); else if (tab.nodes) { tab.nodes = tab.node = null; paint(); } else select(tab, []); cursor(); return; }
+  if (k === 'Escape') { if (!gesture && !comparing(tab) && drawing(tab)) tab.pen = null; if (gesture) endGesture(true); else if (tab.compare) { tab.compare = false; paint(); } else if (otherOn) compareOther(false); else if (tool !== 'select') setTool('select'); else if (tab.nodes) { tab.nodes = tab.node = null; paint(); } else select(tab, []); cursor(); return; }
   if (!c && k === '0') return fit();
   if (!c && k === '1') return zoomTo(1);
   if (k === '+' || k === '=') { did(); return zoomTo(tab.view.z * 1.25); }
   if (k === '-') { did(); return zoomTo(tab.view.z / 1.25); }
-  if (tab.compare || gesture) return;
+  if (!c && k === 'd' && !gesture) { did(); if (!ev.repeat) compareOther(tab.compare || !otherOn); return; }
+  if (comparing(tab) || gesture) return;
   if (c && 'cxvd'.includes(k)) {
     if (k === 'v') { did(); paste(tab); } else if (tab.sel.length) {
       did();
@@ -2865,7 +2976,7 @@ document.addEventListener('click', ev => {               // after a click on a b
 let panelSign = '', syncs = [];                          // the panel is built anew when its sign changes, else only its values are
 function paintPanel() {
   const t = tab, one = t?.state && t.sel.length === 1 && exists(t, t.sel[0]) ? t.sel[0] : null, e = one?.startsWith('label:') && entry(t, one.slice(6));
-  const sign = !t?.state ? 'none' : [t.map, t.mode, t.compare, tool, t.sel.join(), e && [!!e.leader, !!e.arrow, e.type === 'exit', !!e.label.sub], one ? kindOf(one)[0].sign?.(t, splitKey(one)[1]) ?? one : remarksSign(t) + (shaping(t) ? t.state.decor.removed : t.state.removed || []).map(x => x.id).join() + ONES.map(k => t.state[k] && drawn.get(t.state[k]) === null), !t.sel.length && [t.result?.id, JSON.stringify([START.drafts, START.changed])]].join('|');
+  const sign = !t?.state ? 'none' : [t.map, t.mode, t.compare, otherOn && JSON.stringify([other.kind, other.floor, other.mode, t.others]), tool, t.sel.join(), e && [!!e.leader, !!e.arrow, e.type === 'exit', !!e.label.sub], one ? kindOf(one)[0].sign?.(t, splitKey(one)[1]) ?? one : remarksSign(t) + (shaping(t) ? t.state.decor.removed : t.state.removed || []).map(x => x.id).join() + ONES.map(k => t.state[k] && drawn.get(t.state[k]) === null), !t.sel.length && [t.result?.id, JSON.stringify([START.drafts, START.changed])]].join('|');
   if (sign !== panelSign) {
     panelSign = sign; syncs = [];
     const top = $('panel').scrollTop, field = document.activeElement, typing = inField(field) && $('panel').contains(field) && field.getAttribute('aria-label');
@@ -2873,6 +2984,7 @@ function paintPanel() {
     let parts;
     if (!t?.state) parts = [];
     else if (t.compare) parts = resultPanel(t);
+    else if (otherOn) parts = otherPanel(t);
     else if (tool === 'label') parts = newPanel(t);
     else if (TOOLS[tool]) parts = TOOLS[tool].panel(t);
     else if (one) { const [k, id] = kindOf(one); parts = k.panel(t, id); }
@@ -3119,14 +3231,15 @@ function paintStatus() {
 }
 function paintTools() {
   const b = (name, tip, act, on, off) => h('button', { tip, 'aria-label': tip, cls: on ? 'on' : '', disabled: off, onclick: act }, icon(name)), t = tab, no = !t?.state;
-  const back = drawing(t) || t?.undo.length > 0, on = !drawing(t) && t?.redo.length > 0, sign = [tool, no, snaps, pins, marks, t?.mode, !!back, on].join();
+  const back = drawing(t) || t?.undo.length > 0, on = !drawing(t) && t?.redo.length > 0, sign = [tool, no, snaps, pins, marks, t?.mode, !!back, on, otherOn].join();
   if (paintTools.was === sign) return;
   paintTools.was = sign;
   [...$('mode').children].forEach((e, i) => { const on = !no && t.mode === ['labels', 'shapes'][i]; e.disabled = no; e.classList.toggle('on', on); e.setAttribute('aria-pressed', String(on)); });
   $('tools').replaceChildren(b('select', 'Select and move (V)', () => setTool('select'), tool === 'select', no), ...(shaping(t) ? [b('stencil', 'New stencil (T)', () => setTool('stencil'), tool === 'stencil', no), b('pen', 'New shape by its nodes (P)', () => setTool('pen'), tool === 'pen', no), b('free', 'New shape, freehand (F)', () => setTool('free'), tool === 'free', no)]
       : [b('label', 'New label (T)', () => setTool('label'), tool === 'label', no)]), h('hr'),
     b('remark', 'New remark for those who draw the map (R)', () => remarkKey('r'), tool === 'remark', no), b(pins ? 'eye' : 'shut', `${pins ? 'Hide' : 'Show'} all remarks (H)`, () => setPins(!pins), false, no),
-    b('marker', `${marks ? 'Hide' : 'Show'} the shop and travel markers (K)`, () => setMarks(!marks), marks, no), h('hr'),
+    b('marker', `${marks ? 'Hide' : 'Show'} the shop and travel markers (K)`, () => setMarks(!marks), marks, no),
+    b('compare', 'Compare our map with the game map, the hand-drawn map, the texture map or the height map (D)', () => compareOther(!otherOn), otherOn, no), h('hr'),
     b('undo', `Undo (${CTRL}+Z)`, () => undo(tab), false, no || !back), b('redo', `Redo (${CTRL}+Shift+Z)`, () => redo(tab), false, no || !on), h('hr'),
     b('snap', `Snapping is ${snaps ? 'on' : 'off'} (S). ${CTRL} held: drag freely`, () => setSnaps(!snaps), snaps, no || shaping(t)), h('hr'), b('help', 'All keys (?)', help));
 }

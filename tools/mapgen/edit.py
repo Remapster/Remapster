@@ -7,7 +7,9 @@ claude nor Recast.
 
 **What it answers.** The calls of EDITOR.md and nothing else. Each needs the token in a header (a picture or font: `?t=`), which only the
 page has, a Host of this server and, where there is one, its Origin. A map is one of the list of finished maps, never a path. What it
-serves besides are the pictures of our own maps in build/edit/, the fonts and the sheets of paper (Editor.assets). So never img/maps, the game's art or a ref/ folder.
+serves besides are the pictures of our own maps in build/edit/, the fonts and the sheets of paper (Editor.assets), and for a comparison the
+four kinds of editcompare.py: the game map, the hand-drawn map, the texture map and the height map, by their kind and never by a path. The browser keeps
+none of those four, and nothing here writes one anywhere.
 
 **What it writes.** On save the files of a map (editdoc.save); build/edit/ (drafts, open.json, server.json, work.json, pictures). Compose runs as a
 process of its own (Jobs, `compose`), which writes map.svg and renders/map.webp.
@@ -34,7 +36,7 @@ import urllib.parse
 import urllib.request
 import webbrowser
 
-from . import alternate, editdecor, editdoc, editmarkers, editsend, editwork, osys, paper, picture, zonefile
+from . import alternate, editdecor, editcompare, editdoc, editmarkers, editsend, editwork, osys, paper, picture, zonefile
 from .bundle import Bundle
 from .imgio import atomic_write
 
@@ -301,6 +303,14 @@ class Editor:
                 'behind': editdoc.behind(b, draft['base']) if draft else [],
                 'drawn': self.drawn(b, base['state']), 'generated': editdoc.generated(b), 'pics': self.pics(b), 'markers': markers, 'problems': problems}
 
+    def others(self, key, _):
+        """The other pictures of a map that ours can be compared with."""
+        got = editcompare.offers(self.bundle(key))
+        for kind in got:
+            for f in kind['floors']:
+                f['url'] = f'/other/{key}/{kind["id"]}/{f["id"]}?t={self.token}'
+        return {'kinds': got}
+
     def drawn(self, bundle, what):
         return pic().draw(bundle, labels=what.get('labels') or [], title=what.get('title'), compass=what.get('compass'), signs=what.get('signs'))
 
@@ -390,11 +400,12 @@ def signed(body):
 
 CALLS = [(method, re.compile(url), what) for method, url, what in (
     ('GET', '/api/start', Editor.start), ('GET', '/api/lists', Editor.lists), ('POST', '/api/who', Editor.who), ('PUT', '/api/open', Editor.put_open),
-    ('GET', f'/api/map/{MAP}', Editor.doc), ('PUT', f'/api/draft/{MAP}', Editor.put_draft), ('DELETE', f'/api/draft/{MAP}', Editor.drop_draft),
+    ('GET', f'/api/map/{MAP}', Editor.doc), ('GET', f'/api/others/{MAP}', Editor.others), ('PUT', f'/api/draft/{MAP}', Editor.put_draft), ('DELETE', f'/api/draft/{MAP}', Editor.drop_draft),
     ('POST', f'/api/rebase/{MAP}', Editor.rebase), ('POST', f'/api/draw/{MAP}', Editor.draw), ('POST', f'/api/crossed/{MAP}', Editor.crossed),
     ('POST', f'/api/save/{MAP}', Editor.save), ('POST', f'/api/compose/{MAP}', Editor.compose), ('GET', r'/api/job/(\d+)', Editor.job),
     ('GET', '/api/send', Editor.sendable), ('POST', '/api/account', Editor.account), ('POST', '/api/send', Editor.send))]
 PIC = re.compile(rf'/pic/{MAP}/([\w-]+)/([\w-]+\.(?:png|webp))')
+OTHER = re.compile(rf'/other/{MAP}/([a-z]+)/(\w+)')
 JOB = re.compile(r'job-\d+/(?:before|after)\.webp')
 
 
@@ -486,9 +497,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.guard(None)
             text, policy = page(editor.token)
             return self.send(200, text, 'text/html; charset=utf-8', **{'Content-Security-Policy': policy})
-        if self.command == 'GET' and path.startswith(('/pic/', '/asset/')):
+        if self.command == 'GET' and path.startswith(('/pic/', '/asset/', '/other/')):
             self.guard(urllib.parse.parse_qs(u.query).get('t', [''])[0])
             self.body()
+            other = OTHER.fullmatch(path)
+            if other:
+                got = editcompare.picture(editor.bundle(other[1]), other[2], other[3])
+                if got is None:
+                    raise Refused(404, 'There is no such picture.')
+                return self.send(200, *got)
             m, asset = PIC.fullmatch(path), editor.assets.get(path[len('/asset/'):])
             return self.file(editor.picture(*m.groups()) if m else asset and os.path.join(editor.repo, asset))
         self.guard(self.headers.get(HEADER) or '')

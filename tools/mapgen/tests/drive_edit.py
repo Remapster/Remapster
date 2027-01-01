@@ -4,10 +4,10 @@ It opens maps of a throwaway checkout and does with the mouse and the keys what 
 undo, switch tabs, reload, save, compose. After each step it looks at the page's state, at what is drawn and at the files, and takes
 screenshots. It needs `chromium` (or $CHROMIUM) and nothing beside Python: a small client of the DevTools protocol is below.
 
-It changes zones/ of CHECKOUT, so give it one that nobody works in, with the maps 230/0, 104/0, 82/0, 151/1, 245/0, 246/0, 61/0, 103/0, 105/0, 138/1, 161/1, 238/1 and 238/2. With changes in zones/ it
+It changes zones/ of CHECKOUT, so give it one that nobody works in, with the maps 230/0, 104/0, 82/0, 151/1, 14/1, 245/0, 246/0, 61/0, 103/0, 105/0, 138/1, 161/1, 238/1 and 238/2. With changes in zones/ it
 refuses, unless `--reset` lets it put zones/ back to git and clear the drafts. It never touches the checkout that it is run from.
 
-The steps are in eight parts that do not need each other: each begins with zones/ as in git and no drafts. `--part 2` runs one, so that
+The steps are in nine parts that do not need each other: each begins with zones/ as in git and no drafts. `--part 2` runs one, so that
 they can run side by side, each in a checkout of its own; without it they run one after the other, and zones/ is put back in between.
 """
 import argparse
@@ -26,6 +26,7 @@ import tempfile
 import time
 import urllib.request
 
+import numpy as np
 from PIL import Image, ImageChops, ImageStat
 
 from tools.mapgen.editdoc import data_of
@@ -270,7 +271,8 @@ class Drive:
              ('ten',),
              ('signs', 'signs_saved', 'signs_of_two', 'signs_automatic', 'names', 'doors'),
              ('markers', 'markers_crowded', 'markers_saved', 'markers_floors', 'markers_of_two', 'markers_alternate', 'nation'),
-             ('send',))
+             ('send',),
+             ('others', 'others_side', 'others_wiper', 'others_peek', 'others_elsewhere', 'others_gone'))
 
     def run(self):
         b, js = self.b, self.js
@@ -727,7 +729,7 @@ class Drive:
         self.chooser()
         self.ok('the filter is kept', [k for k, _ in self.rows()] == ['104/0'])
         b.call('Page.reload')
-        self.wait("typeof tabs !== 'undefined' && !!tab?.state", 'the page again', 30)
+        self.wait("typeof tab !== 'undefined' && !!tab?.state", 'the page again', 30)
         self.quiet()
         self.chooser()
         self.ok('also over a reload', [k for k, _ in self.rows()] == ['104/0'])
@@ -809,7 +811,7 @@ class Drive:
         b, js = self.b, self.js
         os.remove(os.path.join(self.repo, 'build/edit/work.json'))     # as in a folder where an older editor saved these
         b.call('Page.reload')
-        self.wait("typeof tabs !== 'undefined' && !!tab?.state", 'the page again', 30)
+        self.wait("typeof tab !== 'undefined' && !!tab?.state", 'the page again', 30)
         self.quiet()
         self.ok('a name the browser knows gets what is not committed, with its state', js("[by, workOf('230/0'), workOf('245/0'), workOf('104/0')]") == ['Spalose', 'saved', 'saved', 'composed'])
         self.ok('and the other gets nothing', js('Object.keys(START.work)') == ['Spalose'])
@@ -2114,6 +2116,167 @@ class Drive:
         self.b.size(1366, 768)
 
 
+    # ---- our map against another picture of it. All of these are made up: a cross on plain ground
+
+    CROSS = 1300, 700                                    # where it is on our map, in px
+
+    def made_up(self, size, at, ground):
+        img = Image.new('RGB', (size, size), ground)
+        for box in ((at[0] - 30, at[1] - 3, at[0] + 30, at[1] + 3), (at[0] - 3, at[1] - 30, at[0] + 3, at[1] + 30)):
+            img.paste((255, 0, 255), tuple(round(v) for v in box))
+        return img
+
+    def others(self):
+        """Hand-drawn maps of 230/0 and 14/1, whose frame is ours, a game map that is shifted, and a texture map of 230/0 alone."""
+        from tools.mapgen import imgio
+        from tools.mapgen.bundle import SETTINGS, Bundle
+        b, js, path = self.b, self.js, os.path.join(self.repo, SETTINGS)
+        self.was_settings = path, data_of(path)
+        self.away = tempfile.mkdtemp(prefix='drive-edit-others-')
+        folder = os.path.join(self.away, 'drawn')
+        os.mkdir(folder)
+        with open(path, 'w', encoding='utf-8') as fh:
+            json.dump({'workDir': os.path.join(self.away, 'work'), 'handDrawnMaps': folder}, fh)
+        x, y = self.CROSS
+        self.made_up(2048, (x, y), (40, 120, 60)).save(os.path.join(folder, '230.png'))
+        one = Bundle('14/1', self.repo).frame()           # the same place by the old addon's numbers of 14_1.png
+        east, north = (x / 4 + one['record']['off_x']) / one['s'], -(y / 4 + one['record']['off_y']) / one['s']
+        self.made_up(2048, (4 * (.8 * east + 2 * 231.773), 4 * (-.8 * north + 2 * 247.723)), (40, 120, 60)).save(os.path.join(folder, '14_1.png'))
+        m = Bundle('230/0', self.repo)
+        os.makedirs(m.cache)
+        frame, shift = m.frame(), (16, -8)
+        imgio.write_image(m.cache, 'gamemap', np.asarray(self.made_up(2048, (x + shift[0], y + shift[1]), (40, 60, 140))),
+                          {'shift': {'px_2048': shift}, 'source': {'file_id': frame['record']['file_id']}})
+        for name, ground in (('L0', (150, 110, 60)), ('full', (90, 90, 90))):
+            imgio.write_image(m.cache, f'texturemap.{name}', np.asarray(self.made_up(2048, (x, y), ground)), {'px_per_yalm': frame['s'] * 4})
+        js("localStorage.removeItem('edit.other')")
+        b.key('d')
+        self.wait('otherOn && !!tab.others && !!otherFloor(tab) && otherPic(otherFloor(tab)).there', 'the other picture')
+        self.ok('D begins with the first picture that there is', js('other.kind') == 'game' and js("[...document.querySelectorAll('#panel .files button')].map(e => e.disabled)") == [False] * 4)
+
+    def pixel(self, p):
+        time.sleep(.3)
+        return Image.open(io.BytesIO(base64.b64decode(self.b.call('Page.captureScreenshot', format='png')['data']))).convert('RGB').getpixel((round(p[0]), round(p[1])))
+
+    def crossed(self, by=(0, 0)):
+        """Whether the cross of the other picture is where our map has that place, moved on the screen by `by`."""
+        p = self.at(json.dumps(self.CROSS))
+        r, g, bl = self.pixel([p[0] + by[0], p[1] + by[1]])
+        return r > 200 and g < 70 and bl > 200
+
+    def half(self):
+        return self.js("$('view').clientWidth / 2")
+
+    def pick(self, name):
+        self.button(name)
+        self.wait('!asked && !!otherFloor(tab) && otherPic(otherFloor(tab)).there', f'the {name.lower()}')
+
+    def others_side(self):
+        b, js = self.b, self.js
+        fit = js('tab.view.z')
+        self.button('Side by side')
+        self.wait('!asked && halved()', 'two halves')
+        self.ok('the map fits its half', js('tab.view.z') < fit)
+        self.ok('each half has its name', js("$('divider').textContent") == 'Our mapGame map' and not js("$('divider').hidden"))
+        for name in ('Game map', 'Hand-drawn map', 'Texture map'):
+            self.pick(name)
+            self.ok(f'{name}: the same place is at the same spot of its half', self.crossed([self.half(), 0]))
+        b.wheel(self.at(json.dumps(self.CROSS)), -400)
+        p = self.at(json.dumps(self.CROSS))
+        self.ok('also after zooming', self.crossed([self.half(), 0]))
+        b.wheel([p[0] + self.half(), p[1]], -300)
+        q = self.at(json.dumps(self.CROSS))
+        self.ok('the wheel over the other half zooms to the place under the mouse', abs(q[0] - p[0]) < 2 and abs(q[1] - p[1]) < 2)
+        b.drag([q[0] + self.half(), q[1]], [q[0] + self.half() - 60, q[1] + 40])
+        now = self.at(json.dumps(self.CROSS))
+        self.ok('a drag in the other half moves both', abs(now[0] - q[0] + 60) < 2 and abs(now[1] - q[1] - 40) < 2 and self.crossed([self.half(), 0]))
+        b.mouse('Moved', [now[0] + 40, now[1] + 40])
+        self.ok('a mark is at the same spot of the other half', js("!!$('over').querySelector('circle')"))
+        self.shot('side')
+
+    def others_wiper(self):
+        b, js = self.b, self.js
+        mid = js("toMap([viewWide() / 2, $('view').clientHeight / 2])")
+        self.button('Wiper')
+        self.wait('!asked && !halved()', 'the whole view')
+        got = js("toMap([viewWide() / 2, $('view').clientHeight / 2])")
+        self.ok('what was in the middle stays there', all(abs(a - c) < 2 for a, c in zip(mid, got)))
+        b.key('0')
+        x = js("$('divider').getBoundingClientRect().left + 12")
+        p = self.at(json.dumps(self.CROSS))
+        b.drag([x, 300], [p[0] - 80, 300])
+        self.ok('right of the line is the other picture', self.crossed())
+        b.drag([p[0] - 80, 300], [p[0] + 80, 300])
+        self.ok('left of it ours', not self.crossed())
+        self.button('With roofs')
+        self.wait('otherPic(otherFloor(tab)).there', 'the other level')
+        self.ok('another level', js('otherFloor(tab).id') == 'full')
+        self.shot('wiper')
+
+    def others_peek(self):
+        b, js = self.b, self.js
+        self.button('Peek')
+        self.wait("!asked && other.mode === 'peek'", 'the whole view')
+        self.ok('ours fills the view', js("$('divider').hidden") and not self.crossed())
+        p, view = self.at(json.dumps(self.CROSS)), js('tab.view')
+        was = js('tab.state')
+        b.drag([p[0] - 200, p[1]], [p[0] + 30, p[1] + 20], hold=lambda: (self.ok('while the button is held, the circle shows the other', self.crossed()), self.shot('peek')))
+        self.ok('then it is gone, and nothing moved', not self.crossed() and js('tab.view') == view and js('tab.state') == was)
+        b.drag(p, [p[0] + 50, p[1]], button='middle')
+        self.ok('the middle button moves the map', abs(js('tab.view.x') - view['x'] - 50) < 2)
+
+    def others_elsewhere(self):
+        b, js = self.b, self.js
+        b.key('0')
+        self.pick('Hand-drawn map')
+        self.button('Wiper')
+        split = js('other.split')
+        self.open('14_1', '14/1')
+        self.wait("!$('divider').hidden && !!otherFloor(tab) && otherPic(otherFloor(tab)).there", 'the hand-drawn map of 14/1', 30)
+        now = js('[other.kind, other.mode, other.split]')
+        self.ok(f'the picture, the way and the line are the same on another map: {now}', now == ['drawn', 'wiper', split])
+        p = self.at(json.dumps(self.CROSS))
+        x = js("$('divider').getBoundingClientRect().left + 12")
+        b.drag([x, 300], [p[0] - 80, 300])
+        self.ok('on a map with a frame of ours it lies on the same place too', self.crossed())
+        self.ok('the game has no map of it', js("kindsOf(tab).find(k => k.id === 'game').why") and js("document.querySelector('#panel .files button').disabled"))
+        self.shot('own-frame')
+        self.open('82', '82/0')
+        self.wait("!!tab.others && !!document.querySelector('.note')", 'the map without that picture says so')
+        self.ok('ours alone is there', js("$('other').hidden && $('divider').hidden") and 'has no hand-drawn map here' in js("$('notes').textContent"))
+        self.pick('Height map')
+        self.ok('its height map is', not js("$('other').hidden"))
+        self.shot('height')
+
+    def others_gone(self):
+        b, js = self.b, self.js
+        b.key('Escape')
+        self.ok('Esc goes back to the labels', not js('otherOn') and js("$('other').hidden && $('divider').hidden"))
+        with open(self.was_settings[0], 'w', encoding='utf-8') as fh:       # the game may come from the main checkout's settings all the same
+            json.dump({'workDir': os.path.join(self.away, 'none'), 'handDrawnMaps': os.path.join(self.away, 'none')}, fh)
+        js("other.kind = 'drawn'")
+        b.key('d')
+        self.wait('!asked && !!tab.others && !!otherFloor(tab)', 'without the folders D begins with a picture that is there')
+        self.ok('the hand-drawn map and the texture map are grey, each with its reason, and the height map is there',
+                js("[...document.querySelectorAll('#panel .files button')].map(e => e.disabled && e.title.length > 20).slice(1)") == [True, True, False])
+        b.key('d')
+        self.ok('nothing was changed', js('tabs.every(t => !t.dirty)'))
+
+
+    was_settings = None
+
+    def settings_back(self):
+        """local.settings.json as it was before `others`, also when a step failed."""
+        if self.was_settings:
+            path, data = self.was_settings
+            if data is None:
+                os.remove(path)
+            else:
+                with open(path, 'wb') as fh:
+                    fh.write(data)
+            shutil.rmtree(self.away, ignore_errors=True)
+
+
 def main(what=Drive, doc=__doc__):
     p = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('checkout')
@@ -2156,6 +2319,7 @@ def main(what=Drive, doc=__doc__):
                 if sys.exc_info()[0]:
                     print('\n'.join(drive.b.errors))
                 drive.b.close()
+                drive.settings_back()
             server.stop()
     print(f'All steps {f"of part {a.part} " if a.part else ""}passed in {time.time() - T0:.0f} s. {made} screenshots in {shots}')
     if a.reset:
