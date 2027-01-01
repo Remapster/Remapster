@@ -192,6 +192,30 @@
     "decorator:cargo-b-dot": "followed"
    },
    "summary": "Port San d'Oria is readable, and its exits, rooms, names and the remarks' changes are right: the water reaches the game map's east edge north of the hall's wall, and the dot of Cargo Room B stands clear. One thing misleads: the avenue looks open to the north pier, though a rope closes it at y 692 and nobody gets there. One low blemish is left for compose, a pale patch in the water at the top of the hall's east wall."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2027-01-01T05:04Z",
+   "reviewed": {
+    "decor.svg": "29184f7004709e49782d90955e1a177dd2d1ec7a",
+    "drawing.svg": "8b3cff1e6a57796d03c6457f8ec3ca8179a89b55",
+    "labels.json": "137e1a4c9eda999189e180e21beb6144d6e67320",
+    "map.svg": "24a5d09cd191ff6af0e67d9cd781a5a332e327b3"
+   },
+   "coverage": {
+    "G-3": "pier head and west jetty at half strength, still closed and joined; water unchanged",
+    "H-3": "east jetty paler too, one even tone with the pier, its stairs faint",
+    "G-4": "pier's west wall pale and straight, no break in it",
+    "H-4": "pier's east wall pale and straight, pillar-1 clear of it",
+    "G-5": "wall-3 closes the avenue at y 692 and joins both walls; pale lines begin right north of it, the stairs' five lines stay faint",
+    "H-5": "airship pier keeps its full lines and is open as before, the north pier beside it is pale; wall-4 joins at (976, 683)",
+    "G-6": "square's walls unchanged and joined to wall-3, floor even",
+    "H-6": "wall-4 along the pier's south side as before, agency, barrels and rope unchanged",
+    "I-5": "airship and the pier's closed end unchanged",
+    "J-5": "pale patch at the top of the hall's east wall is still there (F007, compose); Airship Docks clear"
+   },
+   "summary": "A faithful, readable map of Port San d'Oria. The avenue is now closed at y 692, where a rope stops people, and the north pier behind it steps back with paler lines. Both exits and every named place can be reached, and the editors' remarks are followed. One low blemish is left for compose: a pale patch in the water at the top of the hall's east wall."
   }
  ],
  "findings": [
@@ -409,7 +433,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The avenue looks open to the north pier, but a rope closes it at y 692",
@@ -433,6 +457,13 @@
       "wall-3",
       "wall-4"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-3 closes the avenue from (934, 692) to (976, 692) and joins both walls; wall-td623d, round the pier and both jetties, has half its strength; the lines south of it and round the airship pier keep their full strength, and the floor is as it was. The wall line is right for the rope: it is a thing that fills the way from side to side (E-01), and the game map draws a line there. No bar is needed."
     }
    ]
   },
@@ -463,6 +494,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The pale patch is still there, about x 1205 to 1254, y 600 to 690. water.docks is right as it is; the fade is compose's."
     }
    ]
   }
