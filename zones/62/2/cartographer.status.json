@@ -54,19 +54,61 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "e22970ed1cf983720b697a72294aa6029cac0b67",
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "lava-as-pits",
-   "text": "The lava of the two canyons, the hall pools and the lava cavern is drawn as pits (data-pit, W-12): the ground drops to lava nobody walks on. The big closed shapes inside the cavern pits are rock pillars and stay paper. If the lava gets a drawing of its own, it goes inside these outlines.",
+   "text": "The lava of the two canyons and of the small pools in the halls and caves is drawn as pits (data-pit, W-12): the ground drops to lava nobody walks on. The two lakes of the lava cavern are no pits, see lava-lakes.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1224,
+     1080,
+     1500,
+     1320
+    ]
+   },
+   "id": "lava-lakes",
+   "text": "Remark lava-lakes: wall-46 and wall-47, the two lakes of lava in the cavern (J-9 to K-10), have no data-pit any more. They are no floor and get no fill, so they show the bare paper inside their outlines, and so do the closed shapes in them, which are rock pillars. Only the path between the lakes is floor. That lake and pillar have the same colour is meant; the lakes need no water, brown or tone.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -175,8 +217,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tunnel-steps-one-way",
-   "text": "Remark tunnel-steps: ledge-3 (H-7, down to the east), ledge-4 (K-6, down to the east) and ledge-5 (G-9, down to the south) run right across the tunnel on purpose. Each is a step of 4.5 to 5.5 yalms that, by the remark, people can drop down and not climb; it was tried on 62/1, not walked on this map. The tunnels stay in use one way, so each needs its red arrow (E-09), in a small size, as the tunnels are about 28 px wide. H-7: across x 982 near y 857, pointing east. K-6: across x 1366 near y 806, pointing east. G-9: across y 1110 near x 870, pointing south.",
    "applies_to": {
     "box": [
      850,
@@ -185,17 +225,17 @@
      1118
     ]
    },
+   "id": "tunnel-steps-one-way",
+   "text": "Remark tunnel-steps: ledge-3 (H-7, down to the east), ledge-4 (K-6, down to the east) and ledge-5 (G-9, down to the south) run right across the tunnel on purpose. Each is a step of 4.5 to 5.5 yalms that, by the remark, people can drop down and not climb; it was tried on 62/1, not walked on this map. The tunnels stay in use one way, so each has its red arrow (E-09), in a small size, as the tunnels are about 28 px wide. H-7: across x 982 near y 857, pointing east. K-6: across x 1366 near y 806, pointing east. G-9: across y 1110 near x 870, pointing south.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
-   "id": "platform-front",
-   "text": "New in this run, from no remark: ledge-6 is the built front of the platform in the end hall, a wall 6 to 7 yalms high in the middle. People walk up on the rock ramps on both sides of it, between it and ledge-1 and ledge-2; its two ends are open there on purpose. The unseen walls of stops.geojson there follow the outer edges of the ramps and do not close them.",
    "applies_to": {
     "box": [
      1345,
@@ -204,13 +244,15 @@
      1464
     ]
    },
+   "id": "platform-front",
+   "text": "Added in the run of 2026-12-30, from no remark: ledge-6 is the built front of the platform in the end hall, a wall 6 to 7 yalms high in the middle. People walk up on the rock ramps on both sides of it, between it and ledge-1 and ledge-2; its two ends are open there on purpose. The unseen walls of stops.geojson there follow the outer edges of the ramps and do not close them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -258,6 +300,38 @@
    },
    "outputs": {
     "drawing.svg": "5cb7ec8f455bdb5fc3e8c881321fadb665e7eefe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "e22970ed1cf983720b697a72294aa6029cac0b67",
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   },
+   "outputs": {
+    "drawing.svg": "fee01946c8fda60292b9d29b986ea31cb2415f08"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "e22970ed1cf983720b697a72294aa6029cac0b67",
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   },
+   "outputs": {
+    "drawing.svg": "1321f5953d3a725c290abab28b38f509b2b9c7de"
    }
   }
  ]

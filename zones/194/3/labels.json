@@ -14,13 +14,13 @@
       },
       "id": "exit.zone_line:z5e6",
       "label": {
-        "text": "East Sarutabaruta",
         "align": "left",
-        "valign": "middle",
         "offset": [
           40,
           -142
-        ]
+        ],
+        "text": "East Sarutabaruta",
+        "valign": "middle"
       },
       "link": {
         "zone": 116
@@ -30,24 +30,50 @@
       "type": "exit"
     },
     {
-      "id": "place.marguerite-tower",
-      "type": "place",
       "anchor": {
         "map": [
           1056,
           1250
         ]
       },
+      "id": "place.marguerite-tower",
       "label": {
-        "text": "Marguerite Tower",
         "align": "center",
-        "valign": "middle",
         "offset": [
           0,
           0
+        ],
+        "text": "Marguerite Tower",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1026, 374), under the title; stands by the drawing instead, as F002 asks and as on 194/14",
+      "type": "place"
+    },
+    {
+      "id": "door.false-wall",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1135,
+          1069
         ]
       },
-      "note": "gamemap: printed at (1026, 374), under the title; stands by the drawing instead, as F002 asks and as on 194/14"
+      "label": {
+        "text": "False Wall",
+        "offset": [
+          28,
+          37
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "none",
+        "attach": "left"
+      },
+      "note": "feedback: false-wall-label; the leader ends at the ring's wall line just south of the stairs, as the false wall itself (1133, 1056) lies under them"
     }
   ],
   "units": "px"

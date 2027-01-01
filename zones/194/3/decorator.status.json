@@ -38,18 +38,37 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "412f2cd7eebd9f22fd872d157a99d14625b7fdf0",
+    "drawing.svg": "dae5f033920aa6f787ccb8f479f3378ad9c404bd",
+    "edges.geojson": "05aad49bba4b456232f1646c4d9547b5dcb8b2fb",
+    "features.geojson": "c2325cb52f8df055d77ea7bad3a5a79e429e1e4b",
+    "frame.json": "4c3cc130f4559fee0f211d6a67ef758b5dde9ddb",
+    "trim.json": "255482436d977795e5866deced88edcee6bcd82d",
+    "walkable.geojson": "b8c6e88da8b701021d5799d010bf3c14a195e3e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "way-under-stairs-unlabelled",
-   "text": "The way to the room at I-8 and the round room starts at the false wall _5e3, hidden under the entrance stairs. I drew no label or sign there: R-07 allows one only where the game map or a remark names such a door, and neither does. The room therefore looks cut off from the ring; the floorplan is right.",
+   "id": "false-wall-leader-on-wall",
+   "text": "The remark false-wall-label asks for the label door.false-wall and for its leader to end at the wall line of the ring beside the stairs. So it has no dot, and svgq.py leaders reports that it ends on a wall and on no floor: that is meant. The false wall itself, _5e3 at (1133, 1056), lies under the entrance stairs, 13 px north of the leader's end. The room at I-8 therefore still looks cut off from the ring; the floorplan is right.",
    "applies_to": {
     "box": [
      1104,
      1040,
-     1200,
-     1072
+     1275,
+     1125
     ]
    },
    "for": [
@@ -57,11 +76,9 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "beyond-game-map",
-   "text": "The game map does not draw the platforms' small flights of steps (two treads each) or the dome in the round room (two circles). They are real, and drawn small on purpose. The devices and orbs on the platforms are left out, as on 194/1 and 194/2 (F003). The six round stones at the dome's foot and the four holes are too small to draw.",
    "applies_to": {
     "box": [
      978,
@@ -70,6 +87,8 @@
      1201
     ]
    },
+   "id": "beyond-game-map",
+   "text": "The game map does not draw the platforms' small flights of steps (two treads each) or the dome in the round room (two circles). They are real, and drawn small on purpose. The devices and orbs on the platforms are left out, as on 194/1 and 194/2 (F003). The six round stones at the dome's foot and the four holes are too small to draw.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-arrow-north",
-   "text": "The exit arrow points north from the end of the drawn stairs, as on the game map. The zone's data gives 90 degrees (south), which is wrong for the way out.",
    "applies_to": {
     "box": [
      1170,
@@ -88,6 +105,8 @@
      930
     ]
    },
+   "id": "exit-arrow-north",
+   "text": "The exit arrow points north from the end of the drawn stairs, as on the game map. The zone's data gives 90 degrees (south), which is wrong for the way out.",
    "for": [
     "reviewer"
    ],
@@ -129,6 +148,24 @@
    "outputs": {
     "decor.svg": "9a5dceaa42d67c1e8939a72b13d33fe03c01d861",
     "labels.json": "d7f91845b8e3d93f319a92121a532e2ff16e5292"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "412f2cd7eebd9f22fd872d157a99d14625b7fdf0",
+    "drawing.svg": "dae5f033920aa6f787ccb8f479f3378ad9c404bd",
+    "edges.geojson": "05aad49bba4b456232f1646c4d9547b5dcb8b2fb",
+    "features.geojson": "c2325cb52f8df055d77ea7bad3a5a79e429e1e4b",
+    "frame.json": "4c3cc130f4559fee0f211d6a67ef758b5dde9ddb",
+    "trim.json": "255482436d977795e5866deced88edcee6bcd82d",
+    "walkable.geojson": "b8c6e88da8b701021d5799d010bf3c14a195e3e9"
+   },
+   "outputs": {
+    "decor.svg": "9a5dceaa42d67c1e8939a72b13d33fe03c01d861",
+    "labels.json": "2ab4f6356a83cd27fdaf31424bc8702b8a59856e"
    }
   }
  ]
