@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "92d7c9449d6e1e4055d4d0d42255a896c438bca1",
+    "edges.geojson": "5f64f39fcc1ee0fb141668a4b5c88c955150419c",
+    "features.geojson": "592d6385d2df7abce8fe0ce2199b18080dcc8b08",
+    "frame.json": "8da0e23eaec6f3c69f89865cc42abc8836fa5755",
+    "trim.json": "18418a2474726bc7709f3490a701dd308987f0ef",
+    "walkable.geojson": "08491e658263159600c8b8d40b9c5dd23e371770"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "way-under-g7",
-   "text": "The north corridor's west end (height -6) leads on south to map 164/4, under the corner of the exit way (height 3). The two do not join, although the game map puts them in one line with a pale patch between. The corner's north wall is closed on purpose; the lower way runs up to it with dashed sides. compose gave this way no side walls and no fade of its own, so its sides are drawn on walls-hidden.",
    "applies_to": {
     "box": [
      918,
@@ -50,6 +66,8 @@
      926
     ]
    },
+   "id": "way-under-g7",
+   "text": "The north corridor's west end (height -6) leads on south to map 164/4, under the corner of the exit way (height 3). The two do not join, although the game map puts them in one line with a pale patch between. The corner's north wall is closed on purpose; the lower way runs up to it with dashed sides. compose gave this way no side walls and no fade of its own, so its sides are drawn on walls-hidden.",
    "for": [
     "decorator",
     "reviewer"
@@ -59,8 +77,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rooms-differ",
-   "text": "The game map's block of 12 equal rooms is not in the data. Drawn instead: the 7 store rooms the data has, the west corridor that joins the two stubs, 3 store rooms in the north-east, and the three halls behind the doors _mk6, _mk7 and _mk8.",
    "applies_to": {
     "box": [
      830,
@@ -69,6 +85,8 @@
      1220
     ]
    },
+   "id": "rooms-differ",
+   "text": "The game map's block of 12 equal rooms is not in the data. Drawn instead: the 7 store rooms the data has, the west corridor that joins the two stubs, 3 store rooms in the north-east, and the three halls behind the doors _mk6, _mk7 and _mk8.",
    "for": [
     "decorator",
     "reviewer"
@@ -129,8 +147,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "past-door-4kx",
-   "text": "The walls and floor-2 run 6 px past the door _4kx on purpose, beyond the end of this map's data at y 832. Without that, compose joins the sides of the way to the door's inner edges and they flare.",
    "applies_to": {
     "box": [
      1238,
@@ -139,12 +155,52 @@
      842
     ]
    },
+   "id": "past-door-4kx",
+   "text": "The walls and floor-2 run 6 px past the door _4kx on purpose, beyond the end of this map's data at y 832. Without that, compose joins the sides of the way to the door's inner edges and they flare.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "east-way-dashed",
+   "applies_to": {
+    "box": [
+     1144,
+     1106,
+     1192,
+     1134
+    ]
+   },
+   "text": "The way past the east gate, floor-10, has dashed sides on purpose: the remark east-way-covered asks for it. This replaces the solid sides that F001 asked for on floor-10. floor-9, past the door _4kx, keeps the solid sides of F001: no remark names it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-gate",
+   "applies_to": {
+    "box": [
+     1144,
+     1110,
+     1156,
+     1130
+    ]
+   },
+   "text": "The gate _4k0, two metal leaves 6 yalms wide, stands across the way to 164/2 at about (1150, 1120). The geometry shows it shut. The data here does not say how it opens, or whether it needs an item, so I cannot tell if it is a gate for R-03 or one that is drawn open (E-01). The drawing leaves the way open, 12 px wide between the walls at y 1114 and 1126; no gate is drawn.",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -176,6 +232,22 @@
    },
    "outputs": {
     "drawing.svg": "a14ea41330683ec483cd6bd4aa2a90a19407d560"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "92d7c9449d6e1e4055d4d0d42255a896c438bca1",
+    "edges.geojson": "5f64f39fcc1ee0fb141668a4b5c88c955150419c",
+    "features.geojson": "592d6385d2df7abce8fe0ce2199b18080dcc8b08",
+    "frame.json": "8da0e23eaec6f3c69f89865cc42abc8836fa5755",
+    "trim.json": "18418a2474726bc7709f3490a701dd308987f0ef",
+    "walkable.geojson": "08491e658263159600c8b8d40b9c5dd23e371770"
+   },
+   "outputs": {
+    "drawing.svg": "5576f088db6318468a12ba048de334e9e86c7081"
    }
   }
  ]
