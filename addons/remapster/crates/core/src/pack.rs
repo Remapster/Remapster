@@ -297,6 +297,8 @@ pub enum MoverKind {
     /// A door, a boulder. The first of `size` is how long it lies across the way, the other how thick it is. `turn`: clockwise,
     /// in radians. `seconds`: how long it moves.
     Gate { turn: f32, seconds: f32 },
+    /// Gas that comes and goes. Nobody gets through while it is there, which is when its door is closed.
+    Gas,
 }
 
 /// A lift has fewer landings on one map.
@@ -324,6 +326,7 @@ impl Mover {
                     turn.is_finite() && floors.len() <= FLOORS && floors.iter().all(|v| v.is_finite())
                 }
                 MoverKind::Gate { turn, seconds } => turn.is_finite() && lasts(seconds),
+                MoverKind::Gas => true,
             }
     }
 }
@@ -574,6 +577,9 @@ mod tests {
             assert_eq!(read(&list(&gate.replacen(from, to, 1))), [], "{to}");
         }
         assert_eq!(read(&list(&gate.replacen(r#""size": [5.8, 2.8], "#, "", 1))), [], "a gate has a size");
+        let gas = r#"{ "door": "_07i", "move": "gas", "at": [312, 266], "size": [0.96, 0.17] }"#;
+        assert_eq!(read(&list(gas))[0].kind, MoverKind::Gas);
+        assert_eq!(read(&list(&gas.replacen("0.96", "0", 1))), [], "gas has a size");
         assert_eq!(read(&list(good)), [bridge]);
         assert_eq!(read(""), [], "a pack from before");
         for (from, to) in [

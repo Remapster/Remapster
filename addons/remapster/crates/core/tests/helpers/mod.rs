@@ -117,6 +117,9 @@ const LIFT: &str =
 const GATE: &str =
     r#"{ "door": "_9gt", "move": "gate", "at": [252.05, 206], "size": [16, 1], "turn": 1.5708, "seconds": 1 }"#;
 
+/// On the same map, and larger than its picture has to be.
+const GAS: &str = r#"{ "door": "_9gs", "move": "gas", "at": [232, 190], "size": [6, 8] }"#;
+
 /// How that bridge stands: whether it is down.
 pub fn bridge(down: bool) -> Moving {
     Moving { zone: 9, doors: vec![(Door(*b"_9ab"), down)], ..Default::default() }
@@ -141,7 +144,7 @@ fn data(map: MapId) -> MapData {
     };
     let moving = match (map.zone, map.map) {
         (9, 0) => [BRIDGE, LIFT].join(","),
-        (9, 1) => [&LIFT.replace("[10]", "[10], \"round\": true"), GATE].join(","),
+        (9, 1) => [&LIFT.replace("[10]", "[10], \"round\": true"), GATE, GAS].join(","),
         _ => String::new(),
     };
     let text = format!(

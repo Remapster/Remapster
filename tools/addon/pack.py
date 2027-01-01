@@ -48,7 +48,7 @@ CELL = 32                     # map units in a grid cell
 PLACE = {'maps', 'x', 'y'}
 # What moving.json must say of each, and what it can.
 FIELDS = {'bridge': ({'door', 'move', 'size', 'under', 'seconds'}, PLACE), 'gate': ({'door'}, PLACE | {'size', 'turn', 'seconds'}),
-          'lift': ({'door'}, PLACE | {'size', 'floors', 'round'})}
+          'gas': ({'door', 'move'}, PLACE | {'size'}), 'lift': ({'door'}, PLACE | {'size', 'floors', 'round'})}
 GATE_SECONDS = 0.5
 SHIPS = {'airship', 'ferry', 'manaclipper'}      # crates/core/src/pack.rs
 BOX = re.compile(r'legend\.\d+')         # a name in the box of the signs, tools/mapgen/signs.py: it stands for all ways into its zone, so it leads nowhere
@@ -234,6 +234,9 @@ def moving(atlas, m):
         there = {'door': door, 'at': [round(v, 2) for v in at], 'size': [round(v, 2) for v in size]}
         if kind != 'bridge' and not (all(0 <= v <= UNITS for v in at) and all(0 < v <= UNITS for v in there['size'])):
             raise Stop(f'{m.key}: {door} is off the map or has no size')
+        if kind == 'gas':
+            out.append({**there, 'move': 'gas'})
+            continue
         if kind == 'lift':
             floors = p['floors'].get(str(m.id))
             if not floors:

@@ -1,4 +1,4 @@
-//! The pictures of what moves on a map: ships, the platforms of lifts and their arrows, gates. They are as sharp as the tiles beside
+//! The pictures of what moves on a map: ships, the platforms of lifts and their arrows, gates, gas. They are as sharp as the tiles beside
 //! them, so they are drawn anew when those have another level, and have a small sheet of their own. Until that is there, the ones
 //! from before show in the new size.
 use crate::{
@@ -29,10 +29,14 @@ pub enum Part {
     GateUnknown,
     GateFar,
     GateUnknownFar,
+    Gas,
+    GasUnknown,
+    GasFar,
+    GasUnknownFar,
 }
 
 /// The files, in the order of `Part`.
-const FILES: [&str; 10] = [
+const FILES: [&str; 14] = [
     "ship-airship",
     "ship-ferry",
     "ship-manaclipper",
@@ -43,6 +47,10 @@ const FILES: [&str; 10] = [
     "gate-unknown",
     "gate-far",
     "gate-unknown-far",
+    "gas",
+    "gas-unknown",
+    "gas-far",
+    "gas-unknown-far",
 ];
 
 /// The ends of a picture that a bar is made of are this share of it. What is between them can be stretched or come again.

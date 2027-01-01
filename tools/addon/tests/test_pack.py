@@ -217,6 +217,15 @@ class Pack(unittest.TestCase):
             with self.subTest(why), self.assertRaisesRegex(Stop, why):
                 self.bridge(found, **{**said, **more})
 
+    def test_gas(self):
+        found = {'door': '_abc', 'size': [5, 10], 'turn': 0.5}
+        said = {'move': 'gas', 'size': None, 'under': None, 'seconds': None}
+        self.assertEqual(self.bridge(found, **said), [{'door': '_abc', 'move': 'gas', 'at': [200, 300], 'size': [4, 8]}])
+        self.assertEqual(self.bridge({**found, 'maps': [3]}, **said), [])
+        for why, more in (('does not know', {'seconds': 30}), ('does not know', {'turn': 0}), ('off the map', {'x': 900}), ('no size', {'size': [7, 0]})):
+            with self.subTest(why), self.assertRaisesRegex(Stop, why):
+                self.bridge(found, **{**said, **more})
+
     def test_ships(self):
         def ships(*rows):
             self.repo.text(f'zones/7/{zonedata.MOVING}', zonedata.text(zonedata.MOVING, 7, rows))
