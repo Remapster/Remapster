@@ -78,6 +78,7 @@ KINDS = {
     'detail': ('Fine line', 'decorations', 'rm-s-detail', False),
     'dark': ('Small dark shape', 'decorations', 'rm-f-ink_deco', True),
     'covered': ('Covered edge, dashed', 'landmarks', 'rm-s-trail', False),
+    'barrier': ('Barrier across a way', 'decorations', 'rm-f-barrier rm-s-barrier', True),
     'stair': ('Stair tread', 'stairs', 'rm-s-stair', False),
 }
 COMMON = {'id', 'class', 'fill', 'fill-rule', 'data-layer', 'data-name', 'data-tree', 'data-chain', 'data-unreached', 'data-sub-area', BY_HAND}
