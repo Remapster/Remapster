@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "164/2",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -56,6 +56,46 @@
     "H-10": "unchanged: passage behind _4k9 runs on and fades"
    },
    "summary": "The tunnel behind the gate _mkg now ends at the wall, so F001 is fixed. The rest of the map is as it was: clean, every way open, the exit named. No new findings."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:33Z",
+   "reviewed": {
+    "decor.svg": "7cc352e975145340b3708fe8debc2b3c29814485",
+    "drawing.svg": "3c5d1bfd394afa939d98955b422a3e32e1b0d5c9",
+    "labels.json": "88d3698a4c5bbd312ed1fdffd7c11826a797ebd2",
+    "map.svg": "2197b36df0ea415ae262e0b81f9b264806ee9387"
+   },
+   "coverage": {
+    "G-5": "the way past gate _4kx bends west and fades out open; its sides are solid, raised with G-10",
+    "G-6": "eight cells, each with its doorway, shared walls single; the door between the two western cells of the south row is there as in the texture",
+    "H-6": "north gate hall has the slanted corners of gate-hall-corners, opening x 986 to 998 kept; fork, corridor and both flights follow the data",
+    "I-5": "exit way open at the top, fades out, arrow and name clear; the upper flight reads as stairs",
+    "I-6": "three corridors join openly, flights drawn across them, the narrow door _4ku keeps its small jambs",
+    "J-6": "east hall with four pillars, open at door _mkb to the corridor",
+    "G-7": "north hall with four pillars, its way to the ring corridor open at _mk9; corridor corners square as in the data",
+    "F-8": "way past the west gate has dashed sides and an open, fading end; the gate hall stays square (gate-ways-covered)",
+    "G-8": "south-west cell shares the corridor wall at x 870, north wall on y 1029, doorway x 880 to 888 kept (two-cells-one-wall); central cells all have their doorways",
+    "H-7": "north-east cell shares the corridor wall at x 986, south wall on y 955 from x 964, doorway x 968 to 976 kept (two-cells-one-wall); cave walls uneven and closed",
+    "I-7": "stairs lead down to the cave, built walls change to rock at door _4kz, way open",
+    "H-8": "ring corridor, east gate hall and the long flight down follow the data; the cell doorway at y 1005 to 1011 is open",
+    "I-8": "platform has the notch and ledge of platform-notch, only the planks light, rock behind them natural; the ladder stands square to the edge in the notch (platform-ladder); stub tunnel closed",
+    "F-9": "cross-shaped corridor, its three arms end at a wall, dead ends in the data",
+    "G-9": "south hall with four pillars open at _mka; three cells beside the corridor, each with its doorway; the hall's west part, out of reach in the data, is cut off only by crates, tables and jars, so it is rightly floor",
+    "G-10": "way past gate _4kv open and fading; its sides are solid, raised",
+    "H-9": "south gate hall has the slanted corners of gate-hall-corners, opening x 986 to 998 kept; three cells with doorways; cave closed all round",
+    "I-9": "cave meets the built stairs at door _mk1, open; flights follow the height map",
+    "H-10": "way past the south gate has dashed sides and an open, fading end (gate-ways-covered)"
+   },
+   "remarks": {
+    "cartographer:gate-ways-covered": "followed: floor-9 and floor-13 have data-covered=\"yes\", their sides are dashed, shapes and open ends unchanged",
+    "cartographer:gate-hall-corners": "followed: both halls slant from x 979 and 1005 to the gate openings at x 986 and 998, and the floor follows",
+    "cartographer:two-cells-one-wall": "followed: both cells use the corridor's wall, at x 986 and x 870, and keep their doorways",
+    "cartographer:platform-notch": "followed: ledge and planks run through the six points with the notch, the rock behind is natural floor",
+    "decorator:platform-ladder": "followed: the rails and two rungs stand at a right angle to the edge, in the notch"
+   },
+   "summary": "All five remarks of this run are carried out: dashed gate ways, slanted hall corners, shared cell walls, the platform's notch and its ladder. The map is clean and every way is open. One small thing is left: two of the four ways past gates still have solid sides."
   }
  ],
  "findings": [
@@ -114,6 +154,37 @@
    "title": "The shut tunnel at the platform is drawn as an open passage",
    "text": "Behind the platform a short tunnel runs south-east behind the gate _mkg (1183, 1055). floor-16 is on context, so its sides are dashed and fade out, as at a passage to another map. No exit, passage or game map has a way here: the data's floor ends at about (1192, 1064) in the dark. Maps 164/3 (gate _mkh) and 164/4 (gates _mki to _mkm) have the same gate and tunnel and draw it as a short stub closed by the wall. A player would look for a map behind this one. Right: the tunnel is floor of this map up to its true end, about (1195, 1061) to (1190, 1067), with natural walls on both sides that join across that end; nothing goes on or fades past it.",
    "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "G-10/b1",
+   "box": [
+    854,
+    1212,
+    874,
+    1250
+   ],
+   "ids": [
+    "floor-11",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Two ways past gates have solid sides, the other two dashed",
+   "text": "The ways past the gates _4kv (864,1215), floor-11, and _4kx (928,704), floor-3, have solid sides. In 3D a closed gate fills each of these ways from wall to wall, as at (832,992) and (992,1214), whose ways are dashed since gate-ways-covered. E-02 asks for dashed sides where a gate lies over the way, so one map now shows the same thing in two ways. This also answers the question in the handoff gate-ways-sides: yes, dash them. Right: data-covered=\"yes\" on floor-11 and floor-3, with their shapes and open ends as they are. Also in: G-5, H-6.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

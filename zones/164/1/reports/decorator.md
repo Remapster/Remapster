@@ -1,4 +1,14 @@
-# Decorator, map 164/1, rounds r0 and r1
+# Decorator, map 164/1
+
+## This run, r0 (2026-12-31)
+
+No findings and no remarks for the decorator. Nothing in `decor.svg` or `labels.json` was changed.
+
+- **east-way-covered** is the cartographer's: floor-10 has `data-covered="yes"`, and in my preview both its sides are dashed from x 1150 and fade out. No decor or label lies on it.
+- The preview still has all 41 stair lines and 12 pillars, and the exit label is clear.
+- **Open question**: the gate _4k0 at (1150, 1120) looks shut in the geometry, but no file here says how it opens. I drew no gate (R-03) and ask the editor in `handoff.json` (east-gate-shut).
+
+## Run of 2026-12-27, rounds r0 and r1
 
 r0 had no remarks and no findings. r1 had one finding:
 

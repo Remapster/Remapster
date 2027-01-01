@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "413eebc0459037ab6a12f7e58c9bfbaf0d267d43",
+    "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -183,14 +201,14 @@
   },
   {
    "id": "left-out",
-   "text": "Left out as small: the rock pillar at (948, 990) and the four pillars of the upper hall, each under 9 square yalm. The round stone furnace in the middle of the hall at (1184, 858) could be a landmark.",
+   "text": "Left out of the walls as small: the four pillars of the upper hall, each under 9 square yalm; the decorator has drawn them as small squares (F006). The round stone furnace in the middle of the hall at (1184, 858) could be a landmark.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -211,7 +229,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "north-way-dashed",
    "applies_to": {
     "box": [
      788,
@@ -220,7 +237,27 @@
      962
     ]
    },
+   "id": "north-way-dashed",
    "text": "The way past gate _4k9 has dashed sides on purpose (floor-3, data-covered=\"yes\"), by the remark north-way-covered: the gate fills the whole way. The west way past door _4kv keeps its solid sides (floor-2, \"no\"), as F001 and F004 asked. So the two ways to 164/2 differ, and F001's reason, that they should look alike, no longer holds.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "free-rock",
+   "text": "Rock column from floor to ceiling, free in the cave (wall-25). Closed outline with bare paper inside, by W-08 and F009; the game map leaves it out. It is no hole and no pit, so it has no mark. People walk round it on both sides: keep both ways clear.",
+   "applies_to": {
+    "box": [
+     938,
+     985,
+     956,
+     995
+    ]
+   },
    "for": [
     "decorator",
     "reviewer"
@@ -275,6 +312,22 @@
    },
    "outputs": {
     "drawing.svg": "0ef085a5e66353e4beba2b17d2898c58de184c58"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "413eebc0459037ab6a12f7e58c9bfbaf0d267d43",
+    "edges.geojson": "e7622de66edfab2c4135499c94792d7068e43b9f",
+    "features.geojson": "aec4d2376258f1e85fd5c9d650ac232efc35f11a",
+    "frame.json": "4e0e3bc2c361ffa93ef7af096952dd5e35b5464e",
+    "trim.json": "b84b14168fe542205de789622e223216f1a98be2",
+    "walkable.geojson": "09d43316d754aad54eaa67f8c501d4ff6d8ba8ba"
+   },
+   "outputs": {
+    "drawing.svg": "c00c73c21815072a958ae57242bac7a1ab1c0f59"
    }
   }
  ]

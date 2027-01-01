@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,12 +38,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5576f088db6318468a12ba048de334e9e86c7081",
+    "edges.geojson": "5f64f39fcc1ee0fb141668a4b5c88c955150419c",
+    "features.geojson": "592d6385d2df7abce8fe0ce2199b18080dcc8b08",
+    "frame.json": "8da0e23eaec6f3c69f89865cc42abc8836fa5755",
+    "trim.json": "18418a2474726bc7709f3490a701dd308987f0ef",
+    "walkable.geojson": "08491e658263159600c8b8d40b9c5dd23e371770"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-landmarks",
-   "text": "The game map shows no water, landmark or gold building here, and prints one name, that of the exit. So the decor is stairs and the pillars of the halls only. Its block of 12 rooms is not in the data (rooms-differ), so it is left out here too.",
    "applies_to": {
     "box": [
      830,
@@ -52,6 +63,8 @@
      1220
     ]
    },
+   "id": "no-landmarks",
+   "text": "The game map shows no water, landmark or gold building here, and prints one name, that of the exit. So the decor is stairs and the pillars of the halls only. Its block of 12 rooms is not in the data (rooms-differ), so it is left out here too.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +73,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-thinned",
-   "text": "The real steps are about 1.6 px apart. They are drawn 4 to 5 px apart (F-08), so each flight has fewer lines than steps. The lines run from wall to wall, though in the game the steps are on the kerbs and the middle track is a smooth slope.",
    "applies_to": {
     "box": [
      856,
@@ -70,6 +81,8 @@
      956
     ]
    },
+   "id": "stairs-thinned",
+   "text": "The real steps are about 1.6 px apart. They are drawn 4 to 5 px apart (F-08), so each flight has fewer lines than steps. The lines run from wall to wall, though in the game the steps are on the kerbs and the middle track is a smooth slope.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +91,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-label-place",
-   "text": "The game map's arrow starts at the end of its shorter road, at about y 795. The drawn road goes on to y 732, so the arrow starts at y 740 and is 52 px long. The label stands about 5 px higher and 17 px further west than printed, centred over the arrow.",
    "applies_to": {
     "box": [
      730,
@@ -88,12 +99,33 @@
      745
     ]
    },
+   "id": "exit-label-place",
+   "text": "The game map's arrow starts at the end of its shorter road, at about y 795. The drawn road goes on to y 732, so the arrow starts at y 740 and is 52 px long. The label stands about 5 px higher and 17 px further west than printed, centred over the arrow.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "east-gate-shut",
+   "applies_to": {
+    "box": [
+     1144,
+     1110,
+     1156,
+     1130
+    ]
+   },
+   "text": "The gate _4k0 stands across the way to 164/2 at about (1150, 1120), 6 yalms wide, and the geometry shows it shut. No remark says how it opens, so no gate is drawn and the way stays open. Question for the editor: is it a shut gate for R-03, and does it need a key, a lockpick or an item (golden yellow between the lines, and a sack or key by E-14), or does it open and shut by itself (E-01, drawn open as now)? The same gate is the west gate of 164/2, so both maps need the same answer.",
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
