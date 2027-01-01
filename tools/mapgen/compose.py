@@ -2789,6 +2789,12 @@ def uneven_field(seed, wave, n=SEA_GRID):
     return np.clip(ndimage.map_coordinates(small, np.meshgrid(at, at, indexing='ij'), order=3) * 1.3, -1, 1)
 
 
+def sea_seed(map_key, repo='.'):
+    """What `uneven_field` of the map's open sea is seeded with: its own key, or the one that `sea_as` in its settings.json names, for
+    maps whose sea is to look the same, as 44/1 and 44/2 as 4/2."""
+    return load_settings(map_key, repo).get('sea_as', map_key)
+
+
 def name_reach(name, shore):
     """The water a name on the sea lies in: round its letters and on to the nearest point of the coast `shore`, narrower there."""
     if shore.is_empty:
@@ -4103,7 +4109,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         name = zone_namer(repo)
         add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in items) + (signs.arrow_svg(label_items(doc), frame, tokens, name) if signs else ''))
     on_sea = [] if open_sea(water_of(decor)) == [] else label_shapes(root)
-    sea = sea_fade(decor, floor_all, tokens, shores, on_sea, frame['map'])
+    sea = sea_fade(decor, floor_all, tokens, shores, on_sea, sea_seed(bundle.map, repo))
     if sea is not None:                           # inside the other mask: the two fades multiply
         root.find('svg:defs', NS).extend(fragment('<mask id="rm-sea-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
                                                   f'<image x="0" y="0" width="512" height="512" preserveAspectRatio="none" href="{png_uri(sea[0])}"/></mask>'))
