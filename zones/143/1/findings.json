@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "143/1",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -110,6 +110,37 @@
     "cartographer:heap-fifth-closed": "followed"
    },
    "summary": "The fifth heap of rock, at (972,1056), is now closed like the four others: the tunnel ends in a rounded wall on each side and the floor between is out. The way from the exit runs round over G-8 and H-7, and the exit and all three ways to the other maps can be reached. The rest is right and easy to read, and nothing is left to fix."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T04:03Z",
+   "reviewed": {
+    "decor.svg": "6acdfb6257cc4dc19500ac8651003a38c9d845a9",
+    "drawing.svg": "e150438d9a8ec6f3cb67863a47a457376be2a641",
+    "labels.json": "8d0373504660f4faec2910c06608d15f15958bdd",
+    "map.svg": "b52f38c05cf6d90ecac3530e07fd66b38d2f9614"
+   },
+   "coverage": {
+    "F-6": "only the edge of the north-west cave touches it, clean",
+    "G-6": "cave spiral with its ledges and gaps for the climb, passage to map 2 fades out open; clean",
+    "I-6": "passage to map 2 runs north and fades out, open; clean",
+    "F-7": "round end chamber and its tunnel, walls join, clean",
+    "G-7": "ledge-7 starts on ledge-6 at (918,871) and follows the step; the gap to the north wall is open. ledge-6 ends too early at (930,853), raised",
+    "H-7": "ledge-7 tapers to its open end at (985,872), the slope east of it is free; the heap at (992,907) is closed on both sides",
+    "I-7": "cave spiral with its ledges and gaps, junction south of it open; the dirt heap at (1186,928) is walked round and needs no line",
+    "J-7": "the bend of the tunnel, both walls whole, clean",
+    "F-8": "exit tunnel fades out, arrow to North Gustaberg in the row of the game map, clean",
+    "G-8": "heaps at (928,972) and (968,992) closed on both sides, the way round is open, clean",
+    "H-8": "fifth heap at (972,1056) still closed on both sides, the other ways open, clean",
+    "I-8": "water between its banks, lift open to the east bank, Elevator readable and its leader ends on the lift",
+    "H-9": "the long bend of the tunnel, both walls whole, clean",
+    "I-9": "cliff line between the south hall and the water, side ways open, clean"
+   },
+   "remarks": {
+    "cartographer:hall-step-line": "followed"
+   },
+   "summary": "The ledge across the big hall is drawn as the remark hall-step-line asks: it starts on ledge-6, follows the edge in the height map and ends in the open at (985,872), so the hall no longer looks level. The exit and all three ways to the other maps can be reached. One blemish is left: ledge-6 stops about 11 px before its own drop ends."
   }
  ],
  "findings": [
@@ -227,6 +258,36 @@
    "title": "The same lift is labelled in two styles on maps 1 and 3",
    "text": "The lift is one thing on both maps, but its label Elevator has type building on map 1 (upright, 34 px, strong) and type door on map 3 (italic, 26 px, pale). Z-01 asks for one style for one kind of thing. On map 3 the larger type does not fit between the two bridges, where the label stands, and N-03 allows the smaller one there. So map 1 is the one to change: type door for lift.elevator, with its place and leader kept.",
    "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "G-7/d1",
+   "box": [
+    928,
+    850,
+    944,
+    857
+   ],
+   "ids": [
+    "ledge-6"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "ledge-6 stops 11 px before its drop ends",
+   "text": "ledge-6 ends at (930,853), but the same rock face goes on east to about (941,853). The height map has a sharp edge there, with about 4.1 to 4.4 yalm north of it and 2.9 south: a drop of 1.2 to 1.5 yalm from x 931 to x 940, about 1 yalm at x 941, and a slope from x 943 on (`./mgpy measure.py grid 926 849 948 859 --step 1`). In 3D it is a bare rock face (`./mg view 143 1 --at 937,872 --yaw 0 --pitch -15 --height 6`). W-05 asks for a line along such a drop. What right looks like: ledge-6 goes on from (930,853) over about (932,854) and (937,854) to (941,853) and ends there in the open. Its course west of (930,853), ledge-7 and the gap to the north wall stay as they are, as the remark hall-step-line asks. Nobody has tried this piece in the game.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
