@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -79,7 +79,33 @@
    "new_remarks": [
     "cartographer:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d50a6942e1345cefb62ec14a22dd8daf32ca2d26",
+      "drawing.svg": "a06f285464f0ea281ef9d06a38ab16fee43dbb15",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8e076c3d0c94aa66bb762c260e4b2109b5b36207"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-9/b2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The sunken shelf on the disc's southwest rim has no ledge"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "97fa02780c32",
+      "decorator:wood-round-the-arena": "e98bf21fb6e0"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -90,7 +116,43 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:wood-round-the-arena"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "97fa02780c32",
+     "decorator:wood-round-the-arena": "e98bf21fb6e0"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "b2e47cf4a1d756dc701a8701304595afadce689c",
+      "walkable.geojson": "50dc343c989ccd3220ee82d001b738d3e351e798"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "626cea6e50b84898fe406dc4d8cc64af9d91bbc2",
+      "edges.geojson": "de42c5c80d1592681f456197a32266852984de13",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "b2e47cf4a1d756dc701a8701304595afadce689c",
+      "trim.json": "4a8ef331498109ee542b56f6f5b20bb16e59fee5",
+      "walkable.geojson": "50dc343c989ccd3220ee82d001b738d3e351e798"
+     },
+     "decorator": {
+      "decorator.feedback.json": "181121fcd710a0c13cdadb51e657208d35f64d8d",
+      "drawing.svg": "a06f285464f0ea281ef9d06a38ab16fee43dbb15",
+      "edges.geojson": "de42c5c80d1592681f456197a32266852984de13",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "b2e47cf4a1d756dc701a8701304595afadce689c",
+      "trim.json": "4a8ef331498109ee542b56f6f5b20bb16e59fee5",
+      "walkable.geojson": "50dc343c989ccd3220ee82d001b738d3e351e798"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -113,6 +175,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1763; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
