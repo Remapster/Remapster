@@ -59,6 +59,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "3bf42e35013d179235225c1da45d5c3a815e6434",
+    "edges.geojson": "1040992c1966ca2db45aa0da7b1e4e447565680e",
+    "features.geojson": "a57b361b58fd9e3430a1f64fdf30572e1b02dc0c",
+    "frame.json": "537345c2190870b5f4b00d3119a5954754eb430b",
+    "trim.json": "408bd7fe493fee8b69c9027e476f7d495aaf95e5",
+    "walkable.geojson": "a3f365e5378a42888b003a44ac0f0f33ade59af0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -170,7 +188,7 @@
   },
   {
    "id": "left-out",
-   "text": "Not drawn, as the surveyor marked them: bone burrows, giant shells, bones, the rock slabs outside the tunnels, the small level 1 pieces, and the rock pillars that ticket-2026-12-31 does not list (see pillars-not-listed). No stairs were seen.",
+   "text": "Not drawn, as the surveyor marked them: bone burrows, giant shells, bones, the rock slabs outside the tunnels and the small level 1 pieces. Four low or narrow rocks stay out too, as F006 says: (1151,1034), (1147,1093), (1394,1012) and (1220,1026). No stairs were seen.",
    "for": [
     "decorator",
     "reviewer"
@@ -184,24 +202,14 @@
    "applies_to": {
     "box": [
      1095,
-     888,
+     883,
      1413,
      1123
     ]
    },
-   "text": "Ten small closed outlines, wall-10 to wall-19, are free-standing rock pillars with bare paper inside, drawn for ticket-2026-12-31 and W-08. They are solid rock, no holes or pits: no fill and no mark. The game map does not draw them. Keep labels and icons off them.",
+   "text": "Thirteen small closed outlines, wall-10 to wall-22, are free-standing rock pillars with bare paper inside, drawn for W-08, ticket-2026-12-31 and F006. They are solid rock, no holes or pits: no fill and no mark. The game map does not draw them. Keep labels and icons off them.",
    "for": [
     "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-31"
-  },
-  {
-   "id": "pillars-not-listed",
-   "text": "Three more rock pillars come close to the 10 px of W-08, but ticket-2026-12-31 does not list them, so they are not drawn: (1141,891), about as wide as the drawn one beside it but ending well under the ceiling, and (1202,1013) and (1358,1038), which reach up as high as the drawn ones and are about 8 to 10 px wide. Should they have an outline too?",
-   "for": [
     "reviewer"
    ],
    "units": "px",
@@ -270,6 +278,22 @@
    },
    "outputs": {
     "drawing.svg": "80f20a1d5a7935aa2c7a0e2b789a038ed5ff0bfc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "3bf42e35013d179235225c1da45d5c3a815e6434",
+    "edges.geojson": "1040992c1966ca2db45aa0da7b1e4e447565680e",
+    "features.geojson": "a57b361b58fd9e3430a1f64fdf30572e1b02dc0c",
+    "frame.json": "537345c2190870b5f4b00d3119a5954754eb430b",
+    "trim.json": "408bd7fe493fee8b69c9027e476f7d495aaf95e5",
+    "walkable.geojson": "a3f365e5378a42888b003a44ac0f0f33ade59af0"
+   },
+   "outputs": {
+    "drawing.svg": "6bb2186802341152465fd76b9c236e771a7b1043"
    }
   }
  ]

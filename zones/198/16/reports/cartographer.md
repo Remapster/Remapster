@@ -1,6 +1,10 @@
-# Maze of Shakhrami, map 198/16: cartographer, r0 of the ticket run
+# Maze of Shakhrami, map 198/16: cartographer, r1 of the ticket run
 
 ## This round
+
+**F006, fixed:** three more rock pillars have an outline, wall-20 to wall-22 in the table. They fill the boxes the reviewer gave. The first ten are unchanged.
+
+## The round before
 
 **ticket-2026-12-31, done:** all ten rock pillars it lists have a closed natural line, with bare paper inside and no mark of a hole. In the 3D view each is solid rock from the floor up.
 
@@ -16,6 +20,9 @@
 | wall-17 | J-9 | (1308, 1116) | 10 x 11 |
 | wall-18 | K-8 | (1371, 1025) | 12 x 12 |
 | wall-19 | K-8 | (1406, 1032) | 10 x 10 |
+| wall-20 (F006) | I-7 | (1141, 891) | 13 x 13 |
+| wall-21 (F006) | I-8 | (1202, 1013) | 12 x 10 |
+| wall-22 (F006) | K-8 | (1358, 1038) | 10 x 10 |
 
 The floor, floor-2 and floor-3, has an opening under each. No other line moved.
 
@@ -24,13 +31,12 @@ The handoff is brought up to date: the two tunnel clefts are pits now (F002), an
 ## Left out on purpose
 
 - Bones, burrows and shells, as the ticket says.
-- Four small rocks: (1147, 1093), (1151, 1034), (1220, 1026) and (1394, 1012). None reaches the ceiling, and two are only low stumps.
+- Four small rocks: (1147, 1093), (1151, 1034), (1220, 1026) and (1394, 1012). They are low or narrow, and F006 leaves them out too.
 
 ## Unsure
 
-- **Three pillars the ticket does not list, not drawn.** (1141, 891) is about as wide as wall-10 beside it, but ends well under the ceiling. (1202, 1013) and (1358, 1038) reach up as high as the drawn ones and are about 8 to 10 px wide. W-08 says "about 10 px", so the reviewer may want them too.
 - **The size of the outlines.** They follow the gap in the height map, as the ticket measured. On the texture map the foot of most pillars is 2 to 4 px narrower.
 
 ## Checks
 
-`svgq.py finish` finds every way reachable. It still names one sliver of floor at the pit wall-8, five doors at the den, and drops with no line, among them those at the pillars not drawn. The sliver and the doors lie on lines this round did not touch.
+`svgq.py finish` finds every way reachable. It still names one sliver of floor at the pit wall-8, five doors at the den, and drops with no line; I did not go through those. The sliver and the doors lie on lines this run did not touch.
