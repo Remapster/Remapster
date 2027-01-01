@@ -1,6 +1,6 @@
 # Map pack and packages
 
-Builds the packages that players install (`addons/remapster2/tools/package.sh`), and for them the map pack: what [`addons/remapster2`](../../addons/remapster2/README.md) draws from, each map's shapes, labels, exits and markers, and where the world falls on it. It reads only what git has. The pack itself is never committed.
+Builds the packages that players install (`addons/remapster/tools/package.sh`), and for them the map pack: what [`addons/remapster`](../../addons/remapster/README.md) draws from, each map's shapes, labels, exits and markers, and where the world falls on it. It reads only what git has. The pack itself is never committed.
 
 ```sh
 PACK="uv run -q --python $(cat tools/mapgen/python-version) --with-requirements tools/addon/requirements.txt python"
@@ -11,16 +11,16 @@ $PACK -m unittest discover -s tools/addon/tests -t .
 
 In zsh write `${=PACK}`. `./mgpy` does not do: it has no zstd, which Python 3.13 lacks too.
 
-The format is `addons/remapster2/crates/core/src/pack.rs`. The same input gives the same bytes. The build prints the size of each map, and every marker and kind of marker that it leaves out.
+The format is `addons/remapster/crates/core/src/pack.rs`. The same input gives the same bytes. The build prints the size of each map, and every marker and kind of marker that it leaves out.
 
 | file | what it is |
 |---|---|
 | `rules.py` | which marker is on which map, where exits lead, the checks |
-| `kinds.py` | which kinds of markers the map shows, from [`markers.toml`](../../addons/remapster2/data/markers.toml), and which it leaves out and why |
+| `kinds.py` | which kinds of markers the map shows, from [`markers.toml`](../../addons/remapster/data/markers.toml), and which it leaves out and why |
 | `pack.py` | reads the composed files, writes the pack |
 | `package.py` | builds the zips for Windower and Ashita from one commit |
 | `paper.py` | makes the paper of each theme from `assets/paper/sheet.webp` and `assets/style/tokens.json`, with mapgen's own code: `paper-<theme>.jpg`, 1024 by 1024 |
-| `ships.py` | makes the pictures of the ships in the paper theme (`addons/remapster2/themes/paper/paper/icons/ship-*.svg`) from the stencils of the maps, `assets/stencils/ship-*.svg`: `$PACK -m tools.addon.ships`, after a stencil changed. The finished maps show a ship at its dock; their files for the addon do not ([SPEC 41](../../docs/mapgen/SPEC.md)) |
+| `ships.py` | makes the pictures of the ships in the paper theme (`addons/remapster/themes/paper/paper/icons/ship-*.svg`) from the stencils of the maps, `assets/stencils/ship-*.svg`: `$PACK -m tools.addon.ships`, after a stencil changed. The finished maps show a ship at its dock; their files for the addon do not ([SPEC 41](../../docs/mapgen/SPEC.md)) |
 | `leaks.py` | refuses a zip with something in it that must not leave: the game's data, pictures, names and folders of the computer that built it. `$PACK -m tools.addon.leaks ZIP...` looks into finished packages, whose commit has to be in the repository |
 | `licences.py` | collects the licences of the crates and of Rust's library |
 

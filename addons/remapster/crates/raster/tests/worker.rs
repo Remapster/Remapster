@@ -40,7 +40,7 @@ struct Pack(PathBuf);
 
 impl Pack {
     fn new(name: &str, files: &[&[u8]]) -> Self {
-        let folder = std::env::temp_dir().join(format!("remapster2-{name}-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("remapster-{name}-{}", std::process::id()));
         fs::create_dir_all(&folder).unwrap();
         let maps: Vec<String> = (0..files.len())
             .map(|i| format!(r#""{i}":{{"file":"1-{i}","name":null,"scale":0.4,"off_x":0,"off_y":0}}"#))

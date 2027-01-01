@@ -1,4 +1,4 @@
-"""Which markers the map shows, and as what: the table addons/remapster2/data/markers.toml, which explains itself, and the kinds
+"""Which markers the map shows, and as what: the table addons/remapster/data/markers.toml, which explains itself, and the kinds
 that stay out."""
 import os
 import re
@@ -8,8 +8,8 @@ from collections import Counter
 
 from .rules import Stop
 
-TABLE = 'addons/remapster2/data/markers.toml'
-ICONS = 'addons/remapster2/themes/paper/paper/icons'
+TABLE = 'addons/remapster/data/markers.toml'
+ICONS = 'addons/remapster/themes/paper/paper/icons'
 LAYERS = ('travel', 'shops')
 # The ordinary ways to another map. As an exit one needs no entry: the map draws exit.svg. Any other marker of these kinds is the
 # far end of a way that goes only here, or one whose target nobody wrote down.

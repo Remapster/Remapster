@@ -7,7 +7,7 @@ import unittest
 from tools.mapgen import colour_names, paper
 
 REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-THEME = os.path.join(REPO, 'addons/remapster2/themes/paper/paper')
+THEME = os.path.join(REPO, 'addons/remapster/themes/paper/paper')
 # These are the addon's own, and no map has them.
 OWN = {'ruler', 'on-ruler', 'bar-dark', 'bar-light', 'cone', 'cone-edge', 'name', 'name-water'}
 

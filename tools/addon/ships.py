@@ -1,8 +1,8 @@
 """python -m tools.addon.ships
 
 The pictures of what the addon draws live, from the stencils of the maps (`live` in assets/style/tokens.json), so that a ship has one
-drawing: writes addons/remapster2/themes/paper/paper/icons/<name>.svg. Run it when a stencil changed, then make paper.zip again
-(addons/remapster2/themes/GUIDE.md). The colours get the names that themes change, as in the maps (tools/mapgen/colour_names.py)."""
+drawing: writes addons/remapster/themes/paper/paper/icons/<name>.svg. Run it when a stencil changed, then make paper.zip again
+(addons/remapster/themes/GUIDE.md). The colours get the names that themes change, as in the maps (tools/mapgen/colour_names.py)."""
 import json
 import os
 
@@ -11,7 +11,7 @@ from lxml import etree
 from tools.mapgen.colour_names import LINES, PALETTE
 
 REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
-ICONS = 'addons/remapster2/themes/paper/paper/icons'
+ICONS = 'addons/remapster/themes/paper/paper/icons'
 SVG = '{http://www.w3.org/2000/svg}'
 
 

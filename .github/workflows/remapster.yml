@@ -1,4 +1,4 @@
-name: remapster2
+name: remapster
 
 # GitHub bills each job by the whole minute, a minute on Windows as nearly two on Linux.
 on:
@@ -6,9 +6,9 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - addons/remapster2/**
-      - '!addons/remapster2/README.md'
-      - '!addons/remapster2/tests/BY-HAND.md'
+      - addons/remapster/**
+      - '!addons/remapster/README.md'
+      - '!addons/remapster/tests/BY-HAND.md'
       - tools/addon/**
       - '!tools/addon/README.md'
       - tools/gatherers/**
@@ -23,15 +23,15 @@ on:
       - zones/world.json
       - zones/*/seen.json
       - zones/*/floors.json
-      - .github/workflows/remapster2.yml
+      - .github/workflows/remapster.yml
   # Fills the cache when its key changes. A pull request can read master's cache, but not that of another pull request.
   push:
     branches: [master]
     paths:
-      - addons/remapster2/**/Cargo.toml
-      - addons/remapster2/Cargo.lock
-      - addons/remapster2/rust-toolchain.toml
-      - .github/workflows/remapster2.yml
+      - addons/remapster/**/Cargo.toml
+      - addons/remapster/Cargo.lock
+      - addons/remapster/rust-toolchain.toml
+      - .github/workflows/remapster.yml
   # By hand, for any branch. On master it fills the cache of that job again, for when GitHub has thrown it out.
   workflow_dispatch:
     inputs:
@@ -71,10 +71,10 @@ jobs:
           sparse-checkout-cone-mode: false
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: addons/remapster2
+          workspaces: addons/remapster
           save-if: ${{ github.ref == 'refs/heads/master' }}
       - name: Format, lints and tests
-        working-directory: addons/remapster2
+        working-directory: addons/remapster
         run: |
           rustup component add rustfmt clippy
           cargo fmt --all --check
@@ -82,13 +82,13 @@ jobs:
           cargo test --locked --workspace
       # The DLL's crate is empty on Linux. This needs none of Microsoft's files.
       - name: Lints of the DLL
-        working-directory: addons/remapster2
+        working-directory: addons/remapster
         run: |
           rustup target add i686-pc-windows-msvc
           cargo clippy --locked --target i686-pc-windows-msvc -p rm-game --lib
           cargo clippy --locked --target i686-pc-windows-msvc -p rm-game --lib --features standin
       - name: The Lua side of Windower
-        working-directory: addons/remapster2
+        working-directory: addons/remapster
         run: |
           sudo apt-get install -y --no-install-recommends lua5.1
           lua5.1 tests/windower.lua
@@ -97,7 +97,7 @@ jobs:
         run: uv run --python "$(cat tools/mapgen/python-version)" --with-requirements tools/addon/requirements.txt python -m unittest discover -s tools/addon/tests -t .
 
   # What players have. Files that somebody holds open and names of devices are others there.
-  # Only by hand: gh workflow run remapster2.yml --ref BRANCH
+  # Only by hand: gh workflow run remapster.yml --ref BRANCH
   windows:
     if: ${{ inputs.job == 'windows' }}
     runs-on: windows-latest
@@ -106,17 +106,17 @@ jobs:
       RUSTFLAGS: -Dwarnings
     defaults:
       run:
-        working-directory: addons/remapster2
+        working-directory: addons/remapster
     steps:
       - uses: actions/checkout@v5
         with:
           sparse-checkout: |
-            /addons/remapster2/
+            /addons/remapster/
           sparse-checkout-cone-mode: false
       - run: rustup target add i686-pc-windows-msvc
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: addons/remapster2
+          workspaces: addons/remapster
           save-if: ${{ github.ref == 'refs/heads/master' }}
       - name: Tests of the core and the files
         run: cargo test --locked --target i686-pc-windows-msvc -p rm-core -p rm-raster

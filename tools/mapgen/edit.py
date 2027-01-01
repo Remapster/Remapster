@@ -48,7 +48,7 @@ HEADER, SIGN = 'X-Edit-Token', 'X-Edit-Checkout'         # SIGN: on every answer
 BODY = 32 * 2 ** 20                         # bytes of a request at most
 AT_ONCE = 2                                 # composes at a time
 KEEP = 5                                    # befores and afters of a map that are kept
-FONTS = [f'addons/remapster2/themes/paper/paper/fonts/{n}.ttf' for n in ('CrimsonPro[wght]', 'CrimsonPro-Italic[wght]', 'UncialAntiqua-Regular')]
+FONTS = [f'addons/remapster/themes/paper/paper/fonts/{n}.ttf' for n in ('CrimsonPro[wght]', 'CrimsonPro-Italic[wght]', 'UncialAntiqua-Regular')]
 TYPES = {'.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.ttf': 'font/ttf'}
 FOREVER = 'private, max-age=31536000, immutable'
 MAP = r'(\d+/\d+)'

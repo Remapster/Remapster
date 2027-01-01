@@ -25,7 +25,7 @@ dll() {
   # Panics name the file they come from. No folder of this computer goes into the DLL, nor the time of the build.
   local crates sysroot
   sysroot="$(rustc --print sysroot)"
-  flags+=" --remap-path-prefix=$sysroot=rust --remap-path-prefix=$PWD=remapster2 --remap-path-prefix=$folder=build"
+  flags+=" --remap-path-prefix=$sysroot=rust --remap-path-prefix=$PWD=remapster --remap-path-prefix=$folder=build"
   cargo fetch --locked --target "$triple" >&2
   for crates in "${CARGO_HOME:-$HOME/.cargo}"/registry/src/*; do flags+=" --remap-path-prefix=$crates=crates"; done
   flags+=" -Cstrip=symbols -Clink-arg=/DEBUG:NONE -Clink-arg=/Brepro"

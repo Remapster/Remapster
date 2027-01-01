@@ -222,13 +222,13 @@ ZONE_REVIEWER = 'zone-reviewer'
 ROLES[ZONE_REVIEWER] = Role(ZONE_REVIEWER, 'review-in', None, ('review-delta.json',), (), (), draws=False)
 # What a sandbox may not hold: the paths and files of the hand-drawn maps, and the word itself. An editor's name is no
 # trace (Spalose gives remarks and runs mapgen from a folder of that name).
-TRACES = re.compile(r'mapgen\.agent|img/maps|assets/examples|remapster2/routes|art\.png|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
+TRACES = re.compile(r'mapgen\.agent|img/maps|assets/examples|remapster2?/routes|art\.png|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
 # The contents of a data: URI, such as a mask in map.svg: letters of a picture's code are no trace, though they can spell one.
 EMBEDDED = re.compile(r'(\bdata:[\w.+-]+/[\w.+-]+(?:;(?!base64,)[\w.+=-]+)*)(?:(;base64),(?:[A-Za-z0-9+/=]|&#(?:1[03]|x0?[ad]);)*|,[^\s"\'()<>]*)', re.I)
 TEXT = ('.md', '.json', '.geojson', '.txt', '.svg')
 # The folders of the hand-drawn maps (addons/remapster/img/maps: refs.ART_DIR), of their crops and of the addon's
-# hand-drawn routes (addons/remapster2/routes), wherever they stand
-DRAWN = ('img/maps', 'assets/examples', 'remapster2/routes')
+# hand-drawn routes (addons/remapster/routes, until 2027-01-01 addons/remapster2/routes), wherever they stand
+DRAWN = ('img/maps', 'assets/examples', 'remapster/routes', 'remapster2/routes')
 
 
 def sha(path):

@@ -1,4 +1,4 @@
-"""The names of the colours in the addon's maps, by which a theme of the addon changes them (addons/remapster2/themes/GUIDE.md).
+"""The names of the colours in the addon's maps, by which a theme of the addon changes them (addons/remapster/themes/GUIDE.md).
 
 `name` gives each element that sets a colour one more class for it, and changes nothing else, so the map looks as before:
 - `fill-water`, `stroke-ground_edge`: the colour is this one.

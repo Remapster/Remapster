@@ -1,4 +1,4 @@
-"""Builds what players install: a zip for each launcher, from one commit. Run it by addons/remapster2/tools/package.sh, which says what
+"""Builds what players install: a zip for each launcher, from one commit. Run it by addons/remapster/tools/package.sh, which says what
 it needs."""
 import argparse
 import os

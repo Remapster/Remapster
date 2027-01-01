@@ -1,4 +1,4 @@
-"""Builds the map pack of addons/remapster2 (README.md) from what git has. The format is crates/core/src/pack.rs."""
+"""Builds the map pack of addons/remapster (README.md) from what git has. The format is crates/core/src/pack.rs."""
 import argparse
 import dataclasses
 import glob
@@ -25,7 +25,7 @@ from .rules import NEAR, PX, UNITS, Atlas, Stop, is_exit
 REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = 'build/maps-pack'
 # The hand-drawn ways and notes, each over all of the map that its name has, such as 7-0.png: by Spalose, from the first addon.
-ROUTES = 'addons/remapster2/routes'
+ROUTES = 'addons/remapster/routes'
 FORMAT = 4                    # crates/core/src/pack.rs
 VERSION = 'zones/version.txt'  # of the maps
 COMPOSED_FORMAT = 2           # tools/mapgen/addon.py

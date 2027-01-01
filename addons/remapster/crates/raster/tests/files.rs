@@ -21,7 +21,7 @@ struct Here(PathBuf);
 
 impl Here {
     fn new(name: &str) -> Self {
-        let here = Self(std::env::temp_dir().join(format!("remapster2-files-{name}-{}", std::process::id())));
+        let here = Self(std::env::temp_dir().join(format!("remapster-files-{name}-{}", std::process::id())));
         let _ = fs::remove_dir_all(&here.0);
         fs::create_dir_all(here.0.join("settings")).unwrap();
         fs::create_dir_all(here.0.join("maps")).unwrap();

@@ -25,7 +25,7 @@ from . import paper
 from .rules import Stop
 
 REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
-SOURCE = 'addons/remapster2'
+SOURCE = 'addons/remapster'
 # {what a package has: the kind of it}. FOLDER is where all but the DLL is.
 WINDOWER, ASHITA = 'addons/remapster', 'resources/remapster'
 KINDS = [

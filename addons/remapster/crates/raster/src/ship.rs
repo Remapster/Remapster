@@ -150,7 +150,7 @@ mod tests {
 
     impl Here {
         fn new(name: &str) -> Self {
-            let here = Self(env::temp_dir().join(format!("remapster2-ship-{name}-{}", process::id())));
+            let here = Self(env::temp_dir().join(format!("remapster-ship-{name}-{}", process::id())));
             _ = fs::remove_dir_all(&here.0);
             fs::create_dir_all(here.0.join("themes")).unwrap();
             here

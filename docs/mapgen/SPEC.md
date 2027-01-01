@@ -1536,7 +1536,7 @@ Added 2026-12-22 (Akaden). The repository was the addon's folder with everything
 | `docs/ornaments/validate.py`, `make_examples.py`, `scan_art.py` | `tools/ornaments/` |
 | `pipeline.settings.json` | `mapgen.settings.json` |
 
-Since 2027-01-01 nothing of the first addon is under `addons/` any more: `addons/remapster/metadata/zones/<zone>.json` is `zones/<zone>/first-addon.json`. Its name and contents are its own, with comments, and `frame.zone_doc` reads it. `zones/first-addon.no_map.json` is what it showed where it had no map; no tool reads that one.
+Since 2027-01-01 nothing of the first addon is under `addons/` any more: `addons/remapster/metadata/zones/<zone>.json` is `zones/<zone>/first-addon.json`. The new addon, until then `addons/remapster2/`, has the folder `addons/remapster/`. The guards know both names of its `routes/`. The old file's contents are its own, with comments, and `frame.zone_doc` reads it. `zones/first-addon.no_map.json` is what it showed where it had no map; no tool reads that one.
 
 - Sections 12 to 15 and the review responses keep the old names: they say what was done then.
 - **The hand-drawn maps stay hidden.** The guards (`sandbox.TRACES`, `sandbox.DRAWN`, `ui.NEVER`) match `img/maps` under any folder, and `assets/examples`, where the crops are. The tests take the folder from `refs.ART_DIR`, so another move that a guard does not follow fails them. The gallery was the one exception until 2026-12-31 (section 9.5).
@@ -1967,7 +1967,7 @@ Added 2026-12-24. Akaden wants Spalose's old paper behind the generated maps, an
 
 A veil over the [U] maps, when it is built, should take the token `paper` like everything else. If compose draws it before the colours change, it gets the paper of its theme by itself.
 
-**The addon** gets the changed colours with its files (section 41) and without the paper: `compose-addon` leaves the layer `texture` out. The paper is in the map pack once for each theme, and the addon lays it over the maps itself (`addons/remapster2/README.md`, "Paper and colours of the zones").
+**The addon** gets the changed colours with its files (section 41) and without the paper: `compose-addon` leaves the layer `texture` out. The paper is in the map pack once for each theme, and the addon lays it over the maps itself (`addons/remapster/README.md`, "Paper and colours of the zones").
 
 **Finished maps** get both with `mg compose <map>` and `mg picture <map>`. `ximap` calls a map out of date when its zone has another theme now, or when `paper.py` or the tokens changed. It does not notice a new sheet: after `tools/style/paper.py`, run `mg picture` for every finished map.
 
@@ -2274,7 +2274,7 @@ Added 2026-12-30, decided by Akaden. `mg compose` draws the whole map into `map.
 | `markers` | the kinds of markers drawn on the map, by their names in `markers.json` and the exits' files. `layer:travel` and `layer:shops` are all that the addon shows on that layer, with its pictures. None for the addon, which draws them itself |
 | `icon_size` | px of the 2048 px map for one of an icon, 2 without it. Or one size for each name in `markers`, and for single kinds of a layer by their names in `markers.toml`, which come first: `{"layer:travel": 1.5, "airship": 1}` |
 | `box_end` | `[right, bottom]`: the px of the 2048 px map that the box of section 57 ends before when it stands past the right one, for a target whose window covers what is past them. Without it the box stays where `map.svg` has it |
-| `icons` | pictures for kinds that the addon has none for, with the px that is on the place. The others come from the addon's own table, `addons/remapster2/data/markers.toml` |
+| `icons` | pictures for kinds that the addon has none for, with the px that is on the place. The others come from the addon's own table, `addons/remapster/data/markers.toml` |
 
 | name | in `map.svg` | section |
 |---|---|---|

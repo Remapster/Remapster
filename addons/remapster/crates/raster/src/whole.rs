@@ -91,7 +91,7 @@ mod tests {
     use std::env;
 
     fn folder(name: &str) -> PathBuf {
-        let folder = env::temp_dir().join(format!("remapster2-whole-{name}-{}", process::id()));
+        let folder = env::temp_dir().join(format!("remapster-whole-{name}-{}", process::id()));
         _ = fs::remove_dir_all(&folder);
         fs::create_dir_all(&folder).unwrap();
         folder
