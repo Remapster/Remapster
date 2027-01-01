@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "245/0",
- "next_id": 33,
+ "next_id": 37,
  "rounds": [
   {
    "loop": 1,
@@ -341,6 +341,77 @@
     "G-12": "unchanged: stables' south arm follows the floor, stall lines end on the outline, leader clear"
    },
    "summary": "Both faults sent back are fixed: the east walkway now reads as one open way, and the south gate has its tower lines. Nothing new was found; the map is complete and clear. One low question for compose stays open, the colour inside the rooms."
+  },
+  {
+   "loop": 7,
+   "round": 0,
+   "at": "2027-01-01T05:01Z",
+   "reviewed": {
+    "decor.svg": "39d4ff0cd3006469fae6a30154a3c2e8d7d0fdc9",
+    "drawing.svg": "985db9d8d690562e95ad0066d5d3ddf3860826ee",
+    "labels.json": "9f47b93866dc3cc3ea0a3ba87373f713b32b3770",
+    "map.svg": "b0b852a8a3581adfae6318f78bf4a649099db328"
+   },
+   "coverage": {
+    "J-4": "the way to the Residential Area is open at its end, both walls even, blue arrow clear of it; nothing drawn past it",
+    "I-5": "Upper Jeuno stairway: sides solid, then dashed and fading, thin treads; the arc joins the ring; way open to the crossing",
+    "J-5": "residential flight open from wall to wall, the arc stops at both its walls; plinth closed; Port Jeuno way starts open",
+    "H-6": "ring ends on the square's wall, hedge inside the corner; the leader of Holy Owen's Square crosses wall and hedge corner as on the game map; gold block closed",
+    "I-6": "street open from the ring room to the square, fountain whole, both fenced corners closed; the dot of Holy Owen's Square is 5 px from the hedge, raised low",
+    "H-7": "gold Chamber whole, closed at _6ta and _6t9 on purpose (R-06); tower and thin arch right",
+    "I-7": "stairs to the walkway open at both ends, so the free end of wall-21 is right; inn door _6tb open; the Auction House dot is inside its strip but close to wall-21, in the same low finding",
+    "J-6": "Port Jeuno stairway dashed and fading, thin treads; both rings end on walls; inn rooms share one line",
+    "K-6": "rings join the arc; the Port Jeuno arrow starts outside them and crosses nothing",
+    "J-7": "inn, back door _6tc, passage and door _6tf all open; the stairs in the passage down to the Tenshodo hall are missing, raised; rooms now have the floor colour (F032)",
+    "G-8": "only bare paper and the street's west wall at its corner, which runs on straight",
+    "H-8": "flight to the sunken middle open at its head, bridge edges solid over dashed sides, planters inside the wall, walkway clear; free ends of wall-36, wall-38 and wall-23 are stair sides",
+    "G-9": "street wall long and straight, tower closed on it, Market Bridge name clear of the wall, south bridge as the north one",
+    "H-9": "the dot of Gems by Kshama is at (1012,1200) on open floor west of counter and dashed line; Waag-Deeg's dot is in the shared part of the shops; thin arch over the walkway; lower fronts dashed",
+    "I-8": "Merry Minstrel round wall closed on the walkway's east wall, dot well inside; Aldo's Room outline right",
+    "J-8": "hall, passage and Aldo's Room open at _6tg and _6th, but the floor colour covers only two wedges of the passage between them, raised for compose",
+    "I-9": "the dot of Othon's Garments is at (1090,1133), in the part of the room east of the dashed line, clear of it and of the walls; its leader leaves by the room's own wall only",
+    "F-10": "street's west wall in one long straight line, floor exactly up to it",
+    "G-10": "both flights open at head and foot, stalls clear of the wall, thin arches between the towers, covered bay and the front of room 465 dashed",
+    "F-11": "gate towers closed, each with its inner line; the way between them open under one thin arch",
+    "G-11": "stairs to the walkway open below, stables open at _6t1, wall closed at _6t2 as remark merchants-house wants",
+    "H-10": "passage and back room joined and open at the door; the leader of Gems by Kshama passes the corner at (1088,1274) about 6 px clear, as kshama-dot wants",
+    "I-10": "only leaders: three, well apart, each with a short level part; Waag-Deeg's moved bend keeps its distance",
+    "E-12": "the road fades out near y 1570 as remark rolanberry-road wants; the arrow leads on from it, the name is clear of both",
+    "F-12": "way out open under the thin gate arch, road sides even and fading, no line across",
+    "G-12": "stables closed all round on this side, both stall lines end on the wall, the leader leaves by one wall"
+   },
+   "remarks": {
+    "decorator:othon-dot": "followed",
+    "decorator:kshama-dot": "followed",
+    "decorator:arches-thin": "followed"
+   },
+   "summary": "The map has what the ticket asks for: the dots of Othon's Garments and Gems by Kshama stand where the two remarks put them, and the name of Gems by Kshama moved with its leader. Ways, walls, exits and names are in order. Missing are the stairs in the passage down to the Tenshodo hall, and the floor colour leaves most of the passage to Aldo's Room bare."
+  },
+  {
+   "loop": 7,
+   "round": 1,
+   "at": "2027-01-01T05:07Z",
+   "reviewed": {
+    "decor.svg": "0297ff97a578f79fa730b415452eae781ca6e9a5",
+    "drawing.svg": "985db9d8d690562e95ad0066d5d3ddf3860826ee",
+    "labels.json": "aa468b44b6dfba45d46b577d052ac2b6858b35cf",
+    "map.svg": "0d42138bc763b3a4d6a1abdfe9dd3f8f7280bee9"
+   },
+   "coverage": {
+    "I-5": "unchanged: Upper Jeuno stairway open and fading, arc and rings clear of it",
+    "H-6": "the new leader of Holy Owen's Square runs clear of the ring and no longer crosses the hedge corner",
+    "I-6": "the dot of Holy Owen's Square is on open floor, far from hedge, fountain and walls; its leader slips between hedge end and wall corner, tight but readable",
+    "J-5": "unchanged: residential flight and the start of the Port Jeuno way open, arc stops at both walls",
+    "J-6": "unchanged: Port Jeuno stairway dashed and fading, rings whole, inn rooms share one line",
+    "H-7": "the leader of the Lower Auction House runs level, then slants over the strip's edge into it, clear of tower and arch; gold Chamber unchanged",
+    "G-8": "unchanged: bare paper and the street's west wall, straight",
+    "H-8": "unchanged: flights, bridge, planters and walkway as before, nothing across a way",
+    "I-7": "the dot of the Lower Auction House is inside its strip, in the wider south end, clear of wall-21; stairs and inn door unchanged",
+    "J-7": "the map still shows plain floor in the passage down to the Tenshodo hall: the six treads are in decor.svg and not in map.svg, raised for compose",
+    "I-8": "Merry Minstrel and Aldo's Room unchanged; the west end of the passage still has a slanted edge of floor colour (F034)",
+    "J-8": "the passage to Aldo's Room is still bare paper in its middle (F034), the rest unchanged"
+   },
+   "summary": "The ticket's two dots still stand where the remarks put them, and the dots of Holy Owen's Square and the Lower Auction House now have room round them. The decorator has nothing left to do. Two faults are left for compose, both on the way from the inn to Aldo's Room: the stairs in decor.svg do not reach the map, and one passage is filled only in part."
   }
  ],
  "findings": [
@@ -1917,7 +1988,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 6,
    "raised": 0,
    "title": "The rooms' floor has the colour of the bare paper",
@@ -1936,6 +2007,178 @@
      "by": "reviewer",
      "status": "open",
      "text": "unchanged: the rooms away from the walkway still have the colour of the bare paper; it is for compose and the editors"
+    },
+    {
+     "loop": 7,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the rooms now have the laid floor colour, alike on both sides of the walkway's east wall, and the counter of Gems by Kshama stands out; the one passage that is filled only in part is a fault of its own, raised new"
+    }
+   ]
+  },
+  {
+   "id": "F033",
+   "role": "decorator",
+   "cell": "J-7/b3",
+   "box": [
+    1262,
+    906,
+    1290,
+    940
+   ],
+   "ids": [
+    "floor-15"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "withdrawn",
+   "loop": 7,
+   "raised": 0,
+   "title": "The stairs down to the Tenshodo hall are not drawn",
+   "text": "The passage inn-passage (floor-15) between door _6tc and door _6tf goes down from 0.1 to -3.9 yalm, and the texture L0 shows a flight of treads across it, from about (1283,912) to (1270,935). The map has plain floor there. The handoff indoor-flight leaves it out because it lies wholly inside a passage. F-08 says otherwise since 2026-12-29: a flight on a way people walk, between two levels of a passage, is drawn also when it lies wholly inside a building. People walk this way from the inn to the hall and on to Aldo's Room. Right: thin rm-s-stair lines square to the climb, 4 to 6 px apart, from side to side of the passage between those two points. The stairs inside the hall itself stay out, as they lie in a room.",
+   "history": [
+    {
+     "loop": 7,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 7,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "The flight in the passage down to the Tenshodo hall is in decor.svg: six treads, 5 px apart, from side to side of the passage, from about (1282,913) to (1270,934), where the texture and the height map show it. The stairs inside the hall stay out. The handoff indoor-flight is gone. But it does not show on the map yet: compose leaves it out. The same lines in the open street do come through, so it seems to drop stairs inside an outline on interiors. That is for compose; see the handoff tenshodo-stairs-left-out.",
+     "changed": [
+      "stairs.tenshodo"
+     ]
+    },
+    {
+     "loop": 7,
+     "round": 1,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "nothing is left for the decorator: the six treads are in decor.svg, in the right place and 5 px apart. The map still lacks them because compose leaves them out, so all its points are carried into the new finding for compose, 'The stairs down to the Tenshodo hall are in decor.svg but not on the map'"
+    }
+   ]
+  },
+  {
+   "id": "F034",
+   "role": "compose",
+   "cell": "J-8/a2",
+   "box": [
+    1204,
+    978,
+    1282,
+    1034
+   ],
+   "ids": [
+    "floor-17",
+    "floor-17.floor"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 7,
+   "raised": 0,
+   "title": "The passage to Aldo's Room is only partly filled with floor colour",
+   "text": "The passage hall-passage (floor-17) joins the Tenshodo hall and Aldo's Room through doors _6tg and _6th. Its fill floor-17.floor is two thin triangles, one at each end, with slanted edges; the middle of the passage has the colour of the bare paper. The outline is drawn as two open lines, and compose closes each line by itself instead of joining them across the two doors into one shape. The texture L0 shows floor from end to end. Right: one even floor colour over the whole passage, as in floor-15, which is also two lines and is filled whole. Also in: I-8.",
+   "history": [
+    {
+     "loop": 7,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 7,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged: floor-17.floor is still two triangles and the middle of the passage is bare paper. It is no duplicate of F032: that one was about rooms that got no floor colour at all, and they have it now; here compose does fill the outline, but closes its two lines one by one"
+    }
+   ]
+  },
+  {
+   "id": "F035",
+   "role": "decorator",
+   "cell": "I-6/a3",
+   "box": [
+    1085,
+    780,
+    1130,
+    800
+   ],
+   "ids": [
+    "place.holy-owens-square",
+    "shop.auction-house"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 7,
+   "raised": 0,
+   "title": "Two leader dots stand close to a line",
+   "text": "The dot of Holy Owen's Square at (1100,793) is 5 px from hedge.square, though the open square beside it has more room: svgq leaders names (1126,799), with 14 px free. The dot of the Lower Auction House at (1097,930) is 5 px from wall-21; the strip is narrow, and (1087,952) has 9 px free. N-11 wants a dot as far from walls and borders as it can be. Right: both dots nearer the middle of their place, the Auction House's still inside its strip, as remark lower-auction-house asks. Names stay where they are. Also in: I-7.",
+   "history": [
+    {
+     "loop": 7,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 7,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The dot of Holy Owen's Square is at (1134,806), in the open square with at least 21 px free all round; its leader no longer crosses the hedge, only the street's wall, but still slants past that wall for about 28 px. The dot of the Lower Auction House is at (1087,952), in the wider end of its strip, with about 9 px free; its leader now slants up to the level part. Both names stay where they were.",
+     "changed": [
+      "place.holy-owens-square",
+      "shop.auction-house"
+     ]
+    },
+    {
+     "loop": 7,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the dot of Holy Owen's Square is at (1134,806) on open floor, and its leader no longer crosses the hedge; the dot of the Lower Auction House is at (1087,952) inside its strip, clear of both lines. The square's leader passes close to the hedge's end and the wall's corner, but it reads as a leader"
+    }
+   ]
+  },
+  {
+   "id": "F036",
+   "role": "compose",
+   "cell": "J-7/b3",
+   "box": [
+    1262,
+    906,
+    1290,
+    940
+   ],
+   "ids": [
+    "stairs.tenshodo",
+    "floor-15"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 7,
+   "raised": 1,
+   "title": "The stairs down to the Tenshodo hall are in decor.svg but not on the map",
+   "text": "This takes over F033, as the decorator has done its part. decor.svg has stairs.tenshodo: six rm-s-stair lines on the layer stairs, 5 px apart, from side to side of the passage floor-15, from (1276,909) to (1275,937). map.svg has no element of that id, and the map shows plain floor there. All the other flights of decor.svg, which lie in the open or on the ways out, do show. The decorator's handoff tenshodo-stairs-left-out takes it that compose drops stairs inside an outline on interiors. The passage goes down from 0.1 to -3.9 yalm, and the texture L0 shows the treads. F-08 wants a flight on a way people walk, between two levels of a passage, also when it lies wholly inside a building. Right: the six lines show on the map like those of the other flights.",
+   "history": [
+    {
+     "loop": 7,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

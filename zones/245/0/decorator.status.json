@@ -40,12 +40,48 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "61eec245ef0d66d3089d62b0ad9cc4b26e9d456c",
+    "drawing.svg": "985db9d8d690562e95ad0066d5d3ddf3860826ee",
+    "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+    "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+    "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "61eec245ef0d66d3089d62b0ad9cc4b26e9d456c",
+    "drawing.svg": "985db9d8d690562e95ad0066d5d3ddf3860826ee",
+    "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+    "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+    "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "overhead-bars",
-   "text": "The thin brown lines between the towers, over the walkway and across the south gate are arches overhead, which the game map draws. People walk under them; they are not walls.",
    "applies_to": {
     "box": [
      740,
@@ -54,6 +90,8 @@
      1494
     ]
    },
+   "id": "overhead-bars",
+   "text": "The thin brown lines between the towers, over the walkway and across the south gate are arches overhead, which the game map draws. People walk under them; they are not walls.",
    "for": [
     "reviewer"
    ],
@@ -62,8 +100,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "tower-rings",
-   "text": "The tower rings and the arcs follow the game's data, so they lie up to about 40 px from where the game map prints them. They stop at the street and the ways, where no floor is hidden by them. The gap in the Residential arc is closed by a smooth line.",
    "applies_to": {
     "box": [
      920,
@@ -72,6 +108,8 @@
      800
     ]
    },
+   "id": "tower-rings",
+   "text": "The tower rings and the arcs follow the game's data, so they lie up to about 40 px from where the game map prints them. They stop at the street and the ways, where no floor is hidden by them. The gap in the Residential arc is closed by a smooth line.",
    "for": [
     "reviewer"
    ],
@@ -80,8 +118,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "exit-arrows",
-   "text": "The arrows of Upper Jeuno and Port Jeuno start outside the tower's outer ring, as on the game map and as F027 asked, so they stand away from the ends of their ways.",
    "applies_to": {
     "box": [
      1000,
@@ -90,6 +126,8 @@
      772
     ]
    },
+   "id": "exit-arrows",
+   "text": "The arrows of Upper Jeuno and Port Jeuno start outside the tower's outer ring, as on the game map and as F027 asked, so they stand away from the ends of their ways.",
    "for": [
     "reviewer"
    ],
@@ -98,26 +136,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "indoor-flight",
-   "text": "The flight from the inn down to the Tenshodo hall, about (1277,925), is not drawn: it lies wholly inside a passage behind doors (F-08).",
-   "applies_to": {
-    "box": [
-     1257,
-     880,
-     1301,
-     951
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "no-water",
-   "text": "The brief lists water at (612,854) to (1038,1472), west of the street. The game map shows plain ground there, so none is drawn.",
    "applies_to": {
     "box": [
      612,
@@ -126,12 +144,86 @@
      1472
     ]
    },
+   "id": "no-water",
+   "text": "The brief lists water at (612,854) to (1038,1472), west of the street. The game map shows plain ground there, so none is drawn.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "shop-leaders",
+   "applies_to": {
+    "box": [
+     1005,
+     1089,
+     1320,
+     1440
+    ]
+   },
+   "text": "The dots of Othon's Garments and Gems by Kshama stand where othon-dot and kshama-dot ask. Othon's dot is inside the drawn outline of room 458, but about 9 px off its data floor: the texture shows room floor there that the data leaves out. The leader of Gems by Kshama crosses the counter, as kshama-dot allows, and the outlines of the rooms and the passage stacked there. The bend of Waag-Deeg's leader moved 8 px east, to (1158,1310), to keep 12 px from it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "square-leader",
+   "applies_to": {
+    "box": [
+     995,
+     655,
+     1140,
+     812
+    ]
+   },
+   "text": "The leader of Holy Owen's Square goes out between the end of the hedge and the corner of the street's wall, about 1 px from the hedge's line and 4 px from the corner, and crosses only the wall. It slants past that wall for about 28 px, which svgq leaders still reports. Steeper it would run along the tower's outer ring, flatter along the hedge.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "auction-dot",
+   "applies_to": {
+    "box": [
+     1065,
+     930,
+     1102,
+     972
+    ]
+   },
+   "text": "The dot of the Lower Auction House at (1087,952) is inside its strip, in the wider south end. svgq leaders calls it outside auction.forecourt only because that line is open and the check closes it with a straight line.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tenshodo-stairs-left-out",
+   "applies_to": {
+    "box": [
+     1262,
+     906,
+     1290,
+     940
+    ]
+   },
+   "text": "For compose: stairs.tenshodo is in decor.svg, on stairs with rm-s-stair, in the group inn-passage, but compose leaves it out, so the map still shows plain floor (F033). The same lines drawn in the open street do come through, so it seems to drop stairs inside an outline on interiors. F-08 wants this flight drawn. I did not move it to another layer to get round this.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -169,6 +261,42 @@
    "outputs": {
     "decor.svg": "39d4ff0cd3006469fae6a30154a3c2e8d7d0fdc9",
     "labels.json": "ca7851edd04569657751bac9c230158360d9f399"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "61eec245ef0d66d3089d62b0ad9cc4b26e9d456c",
+    "drawing.svg": "985db9d8d690562e95ad0066d5d3ddf3860826ee",
+    "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+    "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+    "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
+   },
+   "outputs": {
+    "decor.svg": "39d4ff0cd3006469fae6a30154a3c2e8d7d0fdc9",
+    "labels.json": "9f47b93866dc3cc3ea0a3ba87373f713b32b3770"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "61eec245ef0d66d3089d62b0ad9cc4b26e9d456c",
+    "drawing.svg": "985db9d8d690562e95ad0066d5d3ddf3860826ee",
+    "edges.geojson": "59311262752e58228c6465d1e2f59401b09c4af9",
+    "features.geojson": "af737bf8a373b78dd83a3efd2ea29f604f779fcc",
+    "frame.json": "6bf24d0dc1e5e7612a61b2ea90d03b760e3a8c66",
+    "trim.json": "29e4c73ff0c42e0b1a0271a0bddd4b458d2569cf",
+    "walkable.geojson": "46d511121911f0e929dddae4a74a53018f2fa363"
+   },
+   "outputs": {
+    "decor.svg": "0297ff97a578f79fa730b415452eae781ca6e9a5",
+    "labels.json": "aa468b44b6dfba45d46b577d052ac2b6858b35cf"
    }
   }
  ]
