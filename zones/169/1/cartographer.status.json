@@ -53,12 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "aea4772f1668bb51f2dd4aac8cb7ab0b0b67530b",
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "619fa05ae396c1a2c69e77b949d40bc8ed95a672"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "fountain-drop",
-   "text": "The line across the way at exit z4p6 is meant: the landing past it stands 4 yalms over the walkway east of it, a drop people take from west to east only. Judged from the shapes. It needs the red one-way arrow, pointing east.",
    "applies_to": {
     "box": [
      752,
@@ -67,77 +83,18 @@
      680
     ]
    },
+   "id": "fountain-drop",
    "meant": true,
+   "text": "The line across the way at exit z4p6 is meant: the landing past it stands 4 yalms over the walkway east of it, a drop people take from west to east only. Judged from the shapes. It needs the red one-way arrow, pointing east. The landing is now about 29 px long (x 750 to 779) and fades towards x 750, so keep the arrow's tail short.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "exit-ways-cross",
-   "text": "The way past z4p6 runs west from the landing, turns south under the way past z4p0 (floor -8, floor-26 on the upper level) and comes out at x 730 to 742, y 678 to 712, where it fades. Its sides under the upper way are hidden, the upper way's lines are whole. The two do not join. The exit arrow of z4p6 can start at about (736,712), its label with it. The crossing itself is map floor and not context, as compose joins two ways that touch in context into one crossroads.",
-   "applies_to": {
-    "box": [
-     696,
-     646,
-     780,
-     714
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "sump-west",
-   "text": "The west end of this canal lies 2 yalms under the canal bed, before a barred arch. Nobody walks there. It is drawn as floor with a ledge, not as a pit, as it is the end of the canal and has a stone floor.",
-   "applies_to": {
-    "box": [
-     917,
-     729,
-     927,
-     743
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "sump-south",
-   "text": "As at the north-west canal: the sunk end of the canal before a barred arch, floor with a ledge, not a pit.",
-   "applies_to": {
-    "box": [
-     1109,
-     1113,
-     1119,
-     1127
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "bed-tunnels",
-   "text": "The narrow canals, the two round chambers and the way to exit z4p4 are not on the game map. They are walkable floor at canal bed level or lower, so they are drawn, with plain walls: the whole map is under a roof, so the dashed sides of a covered way would say nothing here.",
    "applies_to": {
     "box": [
      650,
@@ -146,6 +103,8 @@
      1142
     ]
    },
+   "id": "bed-tunnels",
+   "text": "The narrow canals, the two round chambers and the way to exit z4p4 are not on the game map. They are walkable floor at canal bed level or lower, so they are drawn, with plain walls: the whole map is under a roof, so the dashed sides of a covered way would say nothing here.",
    "for": [
     "decorator",
     "reviewer"
@@ -155,8 +114,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "canal-ends",
-   "text": "At the ends of the canals the bed runs on through a low arch under the walkway. The two lines across the bed there, and at the three small bridges, are the edges of the walkway above and close nothing.",
    "applies_to": {
     "box": [
      840,
@@ -165,6 +122,8 @@
      1192
     ]
    },
+   "id": "canal-ends",
+   "text": "At the ends of the canals the bed runs on through a low arch under the walkway. The two lines across the bed there, and at the three small bridges, are the edges of the walkway above and close nothing.",
    "for": [
     "decorator",
     "reviewer"
@@ -174,8 +133,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-low-walls",
-   "text": "Left out on purpose: the low walls with gaps in the middle basin of the hall, at y 1103 and y 1137, on a step of 1 yalm. Drawn, they made a cage of the hall, and their gaps closed up. Four low passages lead from the north and south basins under the cross walkways into the middle basin, at x 747 to 754 and x 782 to 789; the short faint lines mark them.",
    "applies_to": {
     "box": [
      733,
@@ -184,6 +141,8 @@
      1162
     ]
    },
+   "id": "hall-low-walls",
+   "text": "Left out on purpose: the low walls with gaps in the middle basin of the hall, at y 1103 and y 1137, on a step of 1 yalm. Drawn, they made a cage of the hall, and their gaps closed up. Four low passages lead from the north and south basins under the cross walkways into the middle basin, at x 747 to 754 and x 782 to 789; the short faint lines mark them.",
    "for": [
     "decorator",
     "reviewer"
@@ -203,8 +162,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "gated-alcoves",
-   "text": "In three alcoves a wall with a gate stands across the walkway: doors _4pf, _4p9 and _4pa. The short lines there are these walls, open at the gate.",
    "applies_to": {
     "box": [
      929,
@@ -213,6 +170,8 @@
      759
     ]
    },
+   "id": "gated-alcoves",
+   "text": "In three alcoves a wall with a gate stands across the walkway: doors _4pf, _4p9 and _4pa. The short lines there are these walls, open at the gate.",
    "for": [
     "decorator",
     "reviewer"
@@ -222,8 +181,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "door-4pb",
-   "text": "Door _4pb fills its corridor but for 2 px on each side. No jambs are drawn, as they would vanish in the wall lines.",
    "applies_to": {
     "box": [
      816,
@@ -232,6 +189,8 @@
      1000
     ]
    },
+   "id": "door-4pb",
+   "text": "Door _4pb fills its corridor but for 2 px on each side. No jambs are drawn, as they would vanish in the wall lines.",
    "for": [
     "reviewer"
    ],
@@ -240,8 +199,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-canal",
-   "text": "The curved canal north of (1184,770) is scenery with no floor in the data and not on the game map: left out.",
    "applies_to": {
     "box": [
      1148,
@@ -250,6 +207,8 @@
      769
     ]
    },
+   "id": "closed-canal",
+   "text": "The curved canal north of (1184,770) is scenery with no floor in the data and not on the game map: left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -259,8 +218,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tone-heights",
-   "text": "Heights set: lowest -42.5, main -12.5, highest 77.5. The scale must span 120 yalms, 30 on each side of the main floor, and a floor takes the next shade only a full step (7.5 yalms) under the main one. So the main floor is set over the walkways: floor at -20 and lower is one shade darker, and the walkways at -16 keep the plain colour. The way past to 169/2 at (1088,1184) stays nearly plain, as the data has only 2 px of its floor here.",
    "applies_to": {
     "box": [
      650,
@@ -269,6 +226,8 @@
      1222
     ]
    },
+   "id": "tone-heights",
+   "text": "Heights set: lowest -42.5, main -12.5, highest 77.5. The scale must span 120 yalms, 30 on each side of the main floor, and a floor takes the next shade only a full step (7.5 yalms) under the main one. So the main floor is set over the walkways: floor at -20 and lower is one shade darker, and the walkways at -16 keep the plain colour. The way past to 169/2 at (1088,1184) stays nearly plain, as the data has only 2 px of its floor here.",
    "for": [
     "reviewer"
    ],
@@ -277,8 +236,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "round-pillars",
-   "text": "In the middle of each of the two round chambers, at (1056,1056) and (672,1120), stands a massive round stone pillar. The floor is plain there: the decorator draws the pillar as a circle of 6 px radius, a landmark, as on map 169/2.",
    "applies_to": {
     "box": [
      1049,
@@ -287,6 +244,8 @@
      1063
     ]
    },
+   "id": "round-pillars",
+   "text": "In the middle of each of the two round chambers, at (1056,1056) and (672,1120), stands a massive round stone pillar. The floor is plain there: the decorator draws the pillar as a circle of 6 px radius, a landmark, as on map 169/2.",
    "for": [
     "decorator",
     "reviewer"
@@ -294,6 +253,122 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "exit-ways-apart",
+   "text": "As the editors' remark exit-ways-apart asks, the two ways past the exits no longer cross. The way past z4p0 runs straight south, x 730 to 742, and fades out at y 712: the name Inner Horutoto Ruins and its arrow belong under it. The way past z4p6 is only the landing, x 750 to 779, y 666 to 678, fading to the west: the name Full Moon Fountain belongs to it and must not stand at the south end of the other way. The stairs west of the landing and the lower way under the corridor are left out on purpose. The southward way is map floor as far as y 680 and context only after that, as the fade of the landing otherwise wipes out its east wall.",
+   "applies_to": {
+    "box": [
+     688,
+     624,
+     800,
+     736
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "bridge-water",
+   "text": "New: the data has deep water in the canal bed under the three small bridges, and W-12 (2026-12-31) makes that a pond though the 3D view shows bare stone. The floor is open there. To fill as ponds: 987,787 to 997,813; 1115,915 to 1125,941; 1179,1043 to 1189,1069, each running on under its bridge. The light lines across the bed at both ends are shores people wade through: the data's walker gets to the bed north of the first bridge on foot, so nothing is shut there.",
+   "applies_to": {
+    "box": [
+     987,
+     787,
+     997,
+     813
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sump-west",
+   "text": "Changed: the sunk west end of this canal before a barred arch is water in the data (shallow), so by W-12 it is a pond now, no longer floor. Closed line 919,731 to 925,741, no floor in it; to fill as a pond. An unseen wall at x 925 keeps people out.",
+   "applies_to": {
+    "box": [
+     917,
+     729,
+     927,
+     743
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "sump-south",
+   "text": "Changed: as at the north-west canal, a pond now. Closed line 1111,1115 to 1117,1125, to fill as a pond. An unseen wall at x 1117 keeps people out.",
+   "applies_to": {
+    "box": [
+     1109,
+     1113,
+     1119,
+     1127
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "north-bed",
+   "text": "The bed north of the bridge at (992,800) is no island: people wade to it through the water under the bridge.",
+   "applies_to": {
+    "box": [
+     925,
+     730,
+     998,
+     788
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-small-water",
+   "text": "The brief's 20 small hollows with water in the hall (3 to 7 square yalms) are not drawn: those measured are slits about 1 px wide beside the channel and the low walls, or lie in the dark shafts outside the slanted walls. No pond fits there between the lines.",
+   "applies_to": {
+    "box": [
+     726,
+     1046,
+     810,
+     1194
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -340,6 +415,22 @@
    },
    "outputs": {
     "drawing.svg": "2c434469d983fa6b3b7bec56527963514abf5d68"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "aea4772f1668bb51f2dd4aac8cb7ab0b0b67530b",
+    "edges.geojson": "4ec66500cd08aead6b23393919a8966fcaf1a447",
+    "features.geojson": "5260acd2b7ae45f2b4873ffac48e5a7257e05234",
+    "frame.json": "d8c4626955ad569dea513aad754adc8c2a950aa9",
+    "trim.json": "af25cd7e4f7a13f8cad5c26e809d87ba1c113c3b",
+    "walkable.geojson": "619fa05ae396c1a2c69e77b949d40bc8ed95a672"
+   },
+   "outputs": {
+    "drawing.svg": "60d4119cf3477660bea21826217c3089eb401fa7"
    }
   }
  ]
