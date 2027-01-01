@@ -56,6 +56,40 @@
     "J-10": "wall clean and the way east open; the floor corner of F001 and the seam of F002 are still there"
    },
    "summary": "The map is right and easy to read, and the two lanterns at the north gate are now drawn as on 160/2. Only the three small blemishes in what compose adds are left."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T04:14Z",
+   "reviewed": {
+    "decor.svg": "801a0fb7a309a8703d10ca115696ee06c6b4fbe5",
+    "drawing.svg": "1a965f31b4a984a8d1cc32f5f2b959cb75b2b796",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3535f46fd85a1ba5f172925aa6cdb45d16dc6b45"
+   },
+   "coverage": {
+    "F-6": "gate way to 160/5 open and fading at its end, lantern-1 clear of the wall, walls join",
+    "G-6": "gate gap about 13 px wide stays open, lantern-2 clear of the wall, walls join",
+    "F-7": "the pond is cut out of the floor and filled up to its line, edge as in the floor data; ledge-1 meets it without a gap; pillars clear",
+    "G-7": "pond edge follows the data; ledge-2 and ledge-3 end where the drop fades, the slope between them is open",
+    "F-8": "south end of the pond lies on the cave wall, no gap and no floor over the water",
+    "G-8": "pond and its rock follow the data; the rock is cut off on purpose (pond-rock), its strips of floor are too narrow to draw; ledge-4 is right",
+    "H-7": "tunnel open from the chamber on, walls follow the floor, no stairs as it is a ramp",
+    "H-8": "walls clean; the change of shade now runs across the way from wall to wall",
+    "I-8": "long tunnel open, way to 160/2 open and fading at its end",
+    "J-8": "east wall of the way to 160/2 joins at the passage and fades at its end",
+    "H-9": "only the west wall of the crossing and its corner, clean",
+    "I-9": "all four ways out of the crossing are open; both pairs of pillars stand clear of the walls",
+    "H-10": "way to 160/3 open, its sides solid and fading",
+    "I-10": "way to 160/3 open, its east wall joins at the passage",
+    "J-9": "north side of the way to 160/3 open, narrowed at the gate as the data has it",
+    "J-10": "south side of the way to 160/3 joins and fades, gate gap open"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed",
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The pond in the south-west of the chamber is there: cut out of the floor along the edge in the floor data and filled right up to its line. All four ways out and the tunnel are open and easy to follow. One small blemish for compose is left at the east gate."
   }
  ],
  "findings": [
@@ -93,6 +127,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "floor-5 still shows a small corner outside the rounded wall on both sides of the gate; compose has not changed it"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "floor-5 still shows a small darker corner outside the rounded wall at (1289,1198) and (1289,1233)"
     }
    ]
   },
@@ -114,7 +155,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Faint seams across the floor at three passages",
@@ -133,6 +174,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The faint darker line still crosses the floor at y 1024 and at x 1280; nothing changed at y 1280 either"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at zoom 10 to 14 no darker line crosses the floor any more at y 1024, y 1280 or x 1280; only the soft edge along the walls shifts by a hair there"
     }
    ]
   },
@@ -151,7 +199,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Hard, angular tone edge in the tunnel",
@@ -170,6 +218,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The same angular edge is still there from (1069,972) to (1072,999); compose has not changed it"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the darker shade now begins along an edge that runs across the way, from wall to wall, at about (1065,994) to (1083,979); the lengthwise patch is gone"
     }
    ]
   },
