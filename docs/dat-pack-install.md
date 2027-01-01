@@ -11,7 +11,7 @@ You need [XIPivot](https://github.com/HealsCodes/XIPivot/releases) by Heals, whi
 | Windower 4 | 0.4.7, `XIPivot_Windower_v0.4.7.zip` |
 | Ashita v4 | 4.3.001, `XIPivot_Ashita_v4_4.3.001.zip` |
 
-Then take `remapster-maps-….zip` from [Releases](https://github.com/Remapster/Remapster/releases). It is about 1 GB, and the same file for both.
+Then take `remapster-maps-dat-….zip` from [Releases](https://github.com/Remapster/Remapster/releases). It is about 1 GB, and the same file for both. The zips with `png` and `svg` in their names have the same maps to look at outside the game, and XIPivot cannot use them.
 
 ## Install
 

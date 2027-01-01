@@ -9,6 +9,7 @@
 | `markers/` | `chest.png` and `coffer.png`, the first addon's markers. The target `bg-wiki` draws them on its maps; the new addon shows neither. |
 | `targets/` | What a finished map is made into for one use of it, one file for each: `addon.json`, `bg-wiki.json` and `dat.json` (docs/mapgen/SPEC.md, sections 56 and 59). |
 | `datpack/` | `README.txt`, the page for players in the DAT pack ([docs/dat-pack.md](../docs/dat-pack.md)). |
+| `packs/` | `png.txt` and `svg.txt`, the `README.txt` of the PNG pack and the SVG pack (docs/mapgen/SPEC.md, section 61). |
 | `style/` | The map style as data: `tokens.json` is the one to edit; `tokens.css` and the preview sheet are built from it with `./mgpy tools/style/build.py --png`. `measured.json` is what `tools/style/measure.py` read off the art. The rules in words: [`docs/style/`](../docs/style/README.md). |
 | `examples/style/`, `examples/ornaments/` | Crops of the hand-drawn maps, for people. mapgen's agents never get them: its guards name `assets/examples`. |
 

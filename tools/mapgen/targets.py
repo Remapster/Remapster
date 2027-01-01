@@ -41,7 +41,21 @@ def full(root, repo):
     return out.getvalue()
 
 
-OUTPUTS = {'png': png, 'dat': full}      # `output`: the bytes of the PNG of a map with its markers. `addon` is made by addon.py
+def png_full(root, repo):
+    """The PNG of `png` in all its colours, for the PNG pack. 1% is the most that any other way of packing gains: the paper's grain is noise."""
+    from lxml import etree
+    from . import picture
+    out = io.BytesIO()
+    picture.render(etree.tostring(root), repo).save(out, 'PNG', optimize=True)
+    return out.getvalue()
+
+
+def svg(root, repo):
+    from . import plainsvg
+    return plainsvg.make(root, repo)
+
+
+OUTPUTS = {'png': png, 'dat': full, 'png-full': png_full, 'svg': svg}      # `output`: the bytes of the file of a map with its markers. `addon` is made by addon.py
 
 
 def load(name):

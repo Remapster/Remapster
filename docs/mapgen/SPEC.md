@@ -2273,7 +2273,7 @@ Added 2026-12-30, decided by Akaden. `mg compose` draws the whole map into `map.
 |---|---|
 | `format` | 1 |
 | `about` | for people: who uses it, and why it leaves out what it does |
-| `output` | `addon`: the two files of section 41. `png`: one picture of 2048 px with 256 colours, 0.7 to 1.4 MB, transparent outside the torn edge. `dat`: the same in all its colours, and the game's map file made from it (section 59). Another kind is one more function in `targets.OUTPUTS` |
+| `output` | `addon`: the two files of section 41. `png`: one picture of 2048 px with 256 colours, 0.7 to 1.4 MB, transparent outside the torn edge. `dat`: the same in all its colours, and the game's map file made from it (section 59). `png-full` and `svg` are for the packs (section 61). Another kind is one more function in `targets.OUTPUTS` |
 | `leave_out` | what of the finished map it does without, by the names below |
 | `markers` | the kinds of markers drawn on the map, by their names in `markers.json` and the exits' files. `layer:travel` and `layer:shops` are all that the addon shows on that layer, with its pictures. None for the addon, which draws them itself |
 | `icon_size` | px of the 2048 px map for one of an icon, 2 without it. Or one size for each name in `markers`, and for single kinds of a layer by their names in `markers.toml`, which come first: `{"layer:travel": 1.5, "airship": 1}` |
@@ -2405,6 +2405,29 @@ All maps are tried first, and all that is wrong is said at once. The check is wr
 **The box at the exits** (section 57). The game's menu covers the last 130 px of the map window at the top right, and there the box stood on 18 of the 20 maps that have one. Akaden decided on 2026-12-31 that it moves, in this target only. It may not go to the very bottom instead: the chat log covers that, from about px 1872 when the bottom of the map is in view (seen on 61/0 the same day). So `box_end` in `dat.json` is `[1895, 1871]`. `signs.move_box` takes a box that reaches past the right one out of `map.svg` as it is and looks for its place again by the rules of section 57, with the field ending at those px, and also clear of the target's own markers. 16 of the 18 stay at the top right, further left or below the title; on 61/0 it stands at the bottom right, just above the chat log, on 111/0 at the top left. The box of 51/0 stays at the bottom left, under the chat log: the only free place above it is squeezed between the title and the name of the sea. `signs.json`, `map.svg` and the addon's files stay as they are. For an alternate it needs the built `drawing.svg` and `decor.svg` (section 46), which git does not see. If no place is free, or `map.svg` is older than `signs.json`, the box stays and the command says so.
 
 **Markers.** The pack shows only travel and shop markers, none of them from the community's 893 positions (checked on 2026-12-31, 821 markers).
+
+## 61. The PNG pack and the SVG pack: `pack.py`, `plainsvg.py`
+
+Added 2027-01-01, asked for by Akaden. `mg pack png|svg|dat --out DIR [<map> ...]` makes one pack of all finished maps to download. It publishes nothing. `dat` is `mg datpack` (section 60).
+
+**What it leaves in DIR.** One zip or several, and `packs.json`, which says of each zip its name, kind, size, SHA-256, number of maps and commit (`tools/addon/packsjson.py`). A second run into the same folder replaces the entries of its own kind and leaves the others. With maps named it is a trial: the zip has `trial` in its name and in `packs.json`. It needs a clean checkout and no game. The same commit with the same `rsvg-convert` gives the same bytes.
+
+**The maps** are made from the target `bg-wiki` (section 56), so both packs show its markers: chests, coffers, Cavernous Maws and vortices. What differs for a pack is in `pack.KINDS`.
+
+- Each finished map has one file. An alternate has a drawing of its own in `map.svg`, so it has its own file. A map marked `same_as` or `part_of` another has none, and `MAPS.txt` lists it with the file that shows it, as the addon shows that drawing for it.
+- A file is called as the title says: zone, map number, and the map's own name where it has one (`Castle Oztroja - Map 7.png`). A `#` goes, and so does what Windows does not allow. Two maps with one name stop the command.
+- In each zip is one folder, `remapster-maps-png` or `remapster-maps-svg`, with `README.txt` (`assets/packs/`), `MAPS.txt`, `ART-LICENCE.txt` and `maps/`.
+
+**The PNG pack** has every colour of the map, at 2048 px. The grain of the paper is noise, so a file has about 6.6 MB, and no other way of packing PNGs got more than 1% off that (measured with each filter and level). All maps are over 5 GB, and a release on GitHub takes files of 2 GB at most. So there are four zips, by regions of `zones/world.json` (`pack.PARTS`). They have the same folder and the same `MAPS.txt`, and can be unpacked in one place. A region that is in no zip stops the command, and so does a zip that is too large.
+
+**The SVG pack** has no picture in it. `plainsvg.make` takes the shapes that `map.svg` has for the addon in place of its pictures (section 41), and then:
+
+- **Paper.** The sheet goes, and the flat paper stays as a plain background. Without any, a map cannot be read on a dark page, and the fades of the sea and of ways are patches, as they are shapes in the colour of the paper.
+- **Paper round names** on dark ground is part of a mask in `map.svg`. Here it is a blurred copy of the names, under all lines.
+- **Markers** exist only as PNG. They are traced: cut into 24 flat colours, each one shape. So is the wear of Tavnazia's banner.
+- **Text** stays text. The fonts are in `fonts/` beside `maps/`, and each SVG names them with `@font-face`. Firefox, Chromium and Inkscape 1.4 find them when a file is opened from the unpacked folder (tried on 2027-01-01 with none installed). Inkscape does not find a file with brackets in its name, so `[wght]` is taken out of the names there. librsvg does not read `@font-face`, so programs that draw with it need the fonts installed.
+
+`plainsvg.check` reads every SVG again out of the finished zip: no `image`, no `feImage`, no data, and no link but to itself and the fonts.
 
 ## Review responses
 

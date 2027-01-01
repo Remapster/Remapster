@@ -4,7 +4,7 @@ Steps: frame, collision, bake, reach, features, walkable, heights, barriers, dro
 compose, check, setup (the steps frame to brief in order), and regress (setup + check on the regression set, one table against the
 POC and survey numbers). `compose` builds map.svg from the cartographer's drawing.svg (SPEC 11) and skips maps with no
 drawing; `compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `compose-addon <map>` makes the addon's
-SVG and its labels from a map.svg (SPEC 41, `compose-addon -h`), and `compose --target bg-wiki <map>` a picture for BG-Wiki (SPEC 56). `title <map or zone>` finds the title's place and writes
+SVG and its labels from a map.svg (SPEC 41, `compose-addon -h`), and `compose --target bg-wiki <map>` a picture for BG-Wiki (SPEC 56). `pack png|svg --out DIR` makes the zips of all finished maps (SPEC 61). `title <map or zone>` finds the title's place and writes
 title.json, which compose draws it by; a run does that itself (SPEC 43, `title -h`), and `compass <map or zone>` does the same for
 the compass and compass.json (SPEC 45), and `signs` for the signs, their legend and signs.json (SPEC 57). `levels <zone>` writes the level of each
 map into zone.json, and `levels <map> --set N` sets one by hand (`levels -h`). `q` lists the regeneration tickets, `q next N` composes
@@ -397,6 +397,9 @@ def main(argv=None):
     if argv[:1] == ['datpack']:
         from . import datpack
         return datpack.main(argv[1:])
+    if argv[:1] == ['pack']:
+        from . import pack
+        return pack.main(argv[1:])
     if argv[:1] == ['compose-addon']:
         from . import addon
         return addon.main(argv[1:])
@@ -411,8 +414,8 @@ def main(argv=None):
                                                 'agent-out',
                                                 'extract', 'drawsheet', 'picture', 'feedback', 'stale', 'workdir',
                                                 'archive', 'doctor', 'config', 'stop', 'fresh', 'review', 'next', 'accept', 'reruns', 'advance', 'run', 'wait', 'timings', 'decide', 'findings', 'view', 'tone', 'filters', 'ui', 'edit',
-                                                'trim', 'zones', 'cut', 'move-names', 'new-terms', 'artifacts', 'compose-addon', 'datpack', 'build', 'patch', 'alternates', 'q'],
-                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; edit: the map editor, see `edit -h`; compose-addon: see `compose-addon -h`; datpack: see `datpack -h`; build, patch: an alternate\'s files, see `build -h`; alternates: see `alternates -h`; q: regeneration tickets, see `q -h`; trim: see `trim -h` (the '
+                                                'trim', 'zones', 'cut', 'move-names', 'new-terms', 'artifacts', 'compose-addon', 'datpack', 'pack', 'build', 'patch', 'alternates', 'q'],
+                   help='extract: see `extract -h` (SPEC 16); view: see `view -h`; tone: see `tone -h`; filters: see `filters -h`; ui: see `ui -h`; edit: the map editor, see `edit -h`; compose-addon: see `compose-addon -h`; datpack: see `datpack -h`; pack: see `pack -h`; build, patch: an alternate\'s files, see `build -h`; alternates: see `alternates -h`; q: regeneration tickets, see `q -h`; trim: see `trim -h` (the '
                    'surveyor\'s schema-checked trim.json edits)')
     p.add_argument('maps', nargs='*', help='feedback: optionally `approve`, `pending` or `add` first; a map: <zone> (its one map) or <zone>/<the game\'s number>; <zone>_<n> is the map with Remapster number n (regress: '
                    f'default {",".join(REGRESS)})')
