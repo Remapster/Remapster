@@ -1,19 +1,19 @@
 # Decorator, 66/7 Mamool Ja Training Grounds
 
-## r2
+## r0, regeneration ticket
 
-- **F005, fixed**: the south court has its pool, a pond with a thin edge. My r0 reading of it as a dry pit was wrong.
-- **F006, partly**: five conifers are drawn. Three stand on their trunks; the two in the southwest court are moved 6 and 18 px south to clear the ledges. The trees at 1026,828 and 1051,898 are left out, as the stencil has no clear spot within 25 px.
+- **F008, fixed**: the beastmen hut in the north court is drawn whole: the eight-sided deck (hut-west) with the six-sided top on it (hut-west-top). Its front, its sides and the place of the top were checked from above in 3D.
+- **The pool** (F007, the cartographer's): pool-south follows the new, rounded hole in the floor exactly. The preview shows no gap and no hard corner.
 
 ## As before
 
-- **Landmarks**: the foot of the beastmen hut in the north court and the jar with a barred door in the southwest cave.
-- **Stairs**: none. The ways up to the ledges, and the ledges added in r1, are grass without steps.
+- **Landmarks**: the jar with a barred door in the southwest cave.
+- **Trees**: five conifers. Those at 1026,828 and 1051,898 are left out, as the stencil has no clear spot within 25 px.
+- **Stairs**: none. The ways up to the ledges are grass without steps.
 - **Labels**: none. The game map prints only the title, and there are no exits.
 
 ## Unsure of
 
-- The pool has angular corners, because it follows the hole in the floor. A rounded edge vanished under the floor in places, so the hole would have to be rounded first.
-- Whether tree-5, 18 px from its trunk, is still close enough.
-- Whether the pool and the trees match 66/5 and 66/9, which cannot be seen from this folder.
-- The hut and the jar are not on the game map.
+- The size of the six-sided top: 66/3 cannot be seen from this folder. It is drawn 11 by 8 px; its rim measures about 8 by 5 px.
+- The west end of the deck: trees hide it. It is the mirror of the front, at x 828; beams reach to about x 824.
+- Whether the pool's edge matches 66/5: about 1 px of its 2 px line shows, as the floor covers the outer half.
