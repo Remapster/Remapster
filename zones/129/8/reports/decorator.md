@@ -1,18 +1,27 @@
-# Report of the decorator, 129/8 Ghoyu's Reverie, r0
+# Report: 129/8 Ghoyu's Reverie, decorator, r0 of the run of 2026-12-31
 
-There were no remarks and no findings.
+No change to `decor.svg` or `labels.json`: both stay empty on purpose. There was no remark and no open finding for me.
 
-**Result: no decor and no labels, on purpose.** `decor.svg` and `labels.json` are as I got them.
+## The ticket (F001, F002)
 
-- **Game map**: it draws the cave's outline and the crack lines at the two fissures, and prints no name but the title. The floorplan has all of this.
-- **Water**: none in the brief, the texture map or the game map.
-- **Stairs**: none. The two sloping tunnels and the way down in the east have no lines across the climb in the texture map, so they are ramps.
-- **Labels**: no exits to other zones. The passages to other maps get no name.
-- **Rocks and plants**: small things on the cave's floor that the game map leaves out; left out here too.
+Both are changes to the floorplan, and the cartographer has made them. I looked at them in the preview, over the texture and height maps and in 3D:
+
+- **F001**: the shelf east of the south pit is floor, with a ledge on its chamber side. The pit's rim follows the edge of the shelf.
+- **F002**: the hollow has one line along its edge, and the rock stub has none.
+
+Neither needs decor. I put no red arrow there: the data shows no drop, only unseen walls along parts of the edges, and there is no room for one.
+
+## The rest of the map
+
+- **Landmarks and names**: the game map shows none inside the frame.
+- **Water**: none.
+- **Stairs**: none; the sloping tunnels are ramps.
+- **Exits**: none to other zones. The eight passages get no name.
 
 ## Unsure
 
-- Two giant shells lie in the big chamber, round (1051, 1146) and (1092, 1138). The game map does not show them, so I left them out. They would be easy to add if an editor wants them.
-- The eastern point of the south fissure, at (1014, 1196), is a shelf about 4 yalm deep, not the deep pit. It is in the handoff for the cartographer. I did not test whether players can step out of it.
+- Whether people can drop onto the shelf or into the hollow, through the gaps between the unseen walls. Only a test in the game can tell.
+- The boulder at (1081, 1083) is just large enough for the outline that W-08 now asks for round a free rock. It is in the handoff for the cartographer.
+- Two giant shells lie in the big chamber, round (1051, 1146) and (1092, 1138). The game map does not show them, so they are still left out. The stencil `giant-clam` is for Korroloka Tunnel only.
 
-I looked at the whole used part of the preview beside the game map. `decor-check`, `labels` and `reach` report nothing.
+`decor-check` and `labels` report nothing; `reach` lists only the shelf and the hollow, both as meant.

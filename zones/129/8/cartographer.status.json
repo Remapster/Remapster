@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "2ff459d37a483c7dbf59adf538f56d816f6eaedf",
+    "edges.geojson": "374643b13d5e2a18e86903ab77f344a77e25b37a",
+    "features.geojson": "6c246597e4d95dafe082ab0f0bb700f90ceed97e",
+    "frame.json": "9072b55466ebbc2ce4070fe4213d78c4ad9f4a9f",
+    "trim.json": "d76eec737cb3665b847d4fdaa716a83454123cf8",
+    "walkable.geojson": "cdc88da4948be717802273fafcaa86db512c3675"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "fissure-pits",
-   "text": "The two brown shapes are deep fissures (bottoms at -16 and -24 yalm), drawn as pits: no floor people walk lies below, on any map of the zone. The game map shows only parts of their rims, as crack lines; the shapes here follow the texture map. walkable.geojson counts their bottoms as floor, which is not a way on. The rock pillars in them are left out.",
    "applies_to": {
     "box": [
      892,
@@ -33,6 +49,8 @@
      1228
     ]
    },
+   "id": "fissure-pits",
+   "text": "The two brown shapes are deep fissures (bottoms at -16 and -24 yalm), drawn as pits: no floor people walk lies below, on any map of the zone. The game map shows only parts of their rims, as crack lines; the shapes here follow the texture map. walkable.geojson counts their bottoms as floor, which is not a way on. The rock pillars in them are left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +60,8 @@
    "at": "2026-12-28"
   },
   {
-   "id": "fissure-notch",
-   "text": "The pointed notch on the east side of the eastern fissure is a shelf about 4 yalm below the chamber that opens onto the fissure. It is about 6 yalm across and is drawn as part of the pit.",
+   "id": "fissure-shelf",
+   "meant": true,
    "applies_to": {
     "box": [
      1000,
@@ -52,34 +70,36 @@
      1204
     ]
    },
+   "text": "The shelf east of the south pit, about 4 yalm below the chamber, is floor now, with the ledge ledge-1 on its chamber side and the pit's rim on the other. Nobody gets back up from it, so it is an island on purpose. stops.geojson has unseen walls along much of its north and south edge, stopping people both ways, and none at its east point: whether people can drop in there is not known, so I ask for no red arrow.",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
    "id": "rock-stub-hollow",
-   "text": "Left out on purpose: a rock stub and the hollow round it, about 2 yalm deep and 7 yalm across with sloping sides. The game map does not draw it.",
+   "meant": true,
    "applies_to": {
     "box": [
      1000,
      1172,
      1018,
-     1188
+     1190
     ]
    },
+   "text": "The hollow round the rock stub, about 2 yalm deep, has one line along its edge, ledge-ta27d2. The stub in it has none, as the ticket asks. It is an island on purpose. stops.geojson has an unseen wall along its north edge, stopping people both ways, and none along the east and south: whether people can drop in there is not known, so I ask for no red arrow.",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "door-3lk",
-   "text": "Door _3lk stands inside the tunnel, not at its end. The tunnel is narrower than the box of the door, so its walls run through that box; the way itself is open. Only a thin sill lies across the floor there, and it has no line.",
    "applies_to": {
     "box": [
      1266,
@@ -88,6 +108,8 @@
      1006
     ]
    },
+   "id": "door-3lk",
+   "text": "Door _3lk stands inside the tunnel, not at its end. The tunnel is narrower than the box of the door, so its walls run through that box; the way itself is open. Only a thin sill lies across the floor there, and it has no line.",
    "for": [
     "decorator",
     "reviewer"
@@ -97,8 +119,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "boulders",
-   "text": "The only piece on level 1 is the top of a group of boulders. The chamber's floor goes on under it, with no outline.",
    "applies_to": {
     "box": [
      1070,
@@ -107,6 +127,8 @@
      1090
     ]
    },
+   "id": "boulders",
+   "text": "The only piece on level 1 is the top of a group of boulders. The chamber's floor goes on under it, with no outline.",
    "for": [
     "decorator",
     "reviewer"
@@ -130,6 +152,22 @@
    },
    "outputs": {
     "drawing.svg": "e6b4ba3322cbb65b8b7f16f29e42c9859cd4ee0e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "2ff459d37a483c7dbf59adf538f56d816f6eaedf",
+    "edges.geojson": "374643b13d5e2a18e86903ab77f344a77e25b37a",
+    "features.geojson": "6c246597e4d95dafe082ab0f0bb700f90ceed97e",
+    "frame.json": "9072b55466ebbc2ce4070fe4213d78c4ad9f4a9f",
+    "trim.json": "d76eec737cb3665b847d4fdaa716a83454123cf8",
+    "walkable.geojson": "cdc88da4948be717802273fafcaa86db512c3675"
+   },
+   "outputs": {
+    "drawing.svg": "7edd5b66078874ed4c4d9518e006702a4d704dd1"
    }
   }
  ]
