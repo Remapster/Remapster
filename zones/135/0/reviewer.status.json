@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -235,7 +235,43 @@
    "at": "2027-01-01",
    "why": "regeneration ticket #1931",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "4ce350886cb135a662bcd342cbfea451e5b340f7",
+      "drawing.svg": "3f4da2f195a3549dfb30b0b2dbc320f7c397a3e1",
+      "labels.json": "98da2ab35a6920e9b73928c9858145d75fb56a47",
+      "map.svg": "4c4b9676a6ec663634a15ce9b4dbe914217cbc0b"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "F-7/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "A gap between dashes falls on the tunnel's closed end"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "J-9/d3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The way out at J-9 has this zone's own name, not Xarcabard"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -300,6 +336,11 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 4 started: regeneration ticket #1931; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
