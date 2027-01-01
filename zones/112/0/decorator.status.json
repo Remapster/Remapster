@@ -86,6 +86,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "560405b21849aee5350278bbc46ff41f22ad3a04",
+    "drawing.svg": "6112ec85fa2247289f5651cd3fc7e2c1b8d9a04b",
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -142,6 +161,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "dynamis-name-dot",
+   "text": "The dot of the label Dynamis - Xarcabard is at (1311, 1183), about 12 px west of the marker at (1322, 1178), on purpose: the marker lies close to the road's walls, and its place is set by hand and not exact.",
+   "applies_to": {
+    "box": [
+     1290,
+     1125,
+     1525,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -196,6 +233,24 @@
    "outputs": {
     "decor.svg": "17920a09607c89e51200d79021be421085f862df",
     "labels.json": "8dae1302dfb2747ccfd82773df95e36219ebcb3c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "560405b21849aee5350278bbc46ff41f22ad3a04",
+    "drawing.svg": "6112ec85fa2247289f5651cd3fc7e2c1b8d9a04b",
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   },
+   "outputs": {
+    "decor.svg": "17920a09607c89e51200d79021be421085f862df",
+    "labels.json": "15b5054febd73c6b3c779224c670f76813e71014"
    }
   }
  ]

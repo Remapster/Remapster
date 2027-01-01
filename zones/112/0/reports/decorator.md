@@ -8,9 +8,15 @@
 - stops.geojson has no drops here, so there are no one-way arrows.
 - The checks of labels, leaders and decor pass.
 
+## Round r1
+
+- F012: fixed. "Dynamis - Xarcabard", type door, stands north of the Beaucedine road at x 1296 to 1516, y 1130 to 1158, with a short straight leader and no exit arrow. The name comes from the brief's table of exits. The dot is at (1311, 1183), in the middle of the road, about 12 px west of the marker.
+- Nothing else changed. The checks of labels and leaders pass.
+
 ## Unsure
 
 - The structures with stones on the field, about 15 by 35 px, block the way in the game, but the game map leaves them out. So did I. Plain rocks there would be an option.
 - The great tower of the castle is a strong landmark in the game, and the game map does not draw it.
 - The Uleguerand arrow points north as on the game map, while the way itself ends eastward.
 - The box of "Outpost" ends about 3 px below the y 1145 the remark gives; it keeps 12 px from the wall.
+- The place of the Dynamis - Xarcabard entrance is set by hand in the data and not exact, so the dot may be a few px off.
