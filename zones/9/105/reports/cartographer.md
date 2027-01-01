@@ -1,16 +1,14 @@
-# Report: 9/105, round r0
+# Report: 9/105, round r0 (regeneration ticket)
 
-No remarks and no findings to answer. The map has no game map, so shapes come from the texture and height maps and the 3D view.
+## Remarks
+- `one-way-doorway`: done. The wall south of the east hall (I-8) is cut at y 1018 from x 1146 to 1158. These are the ends of the line, as the remark gives them; with its square ends the free opening on the finished map is 9 px. The line `wall-t1f3d5` is now two pieces, `wall-t1f3d5.1` and `wall-t1f3d5.2`. Nothing else in the drawing changed. The bar and the arrow are the decorator's (handoff `doorway-east-hall`, no longer a question).
 
-## Drawn
-- Built walls and laid floor throughout: north corridor, west corridor, rift hall, warp hall, east hall, east corridor.
-- Gaps in the traced lines along the stairs are closed, and the stub lines at their ends are gone. The north corners are square.
-- The warp platform is on floor-L1, with a ledge that is open at its stairs.
+No open findings. The changes on master to the decorator's feedback ask nothing of this drawing.
 
-## Left out on purpose
-- The floor south of both exits to The Shrouded Maw (handoff `ends-at-exits`). The triggers fill the corridors from wall to wall. This goes against the reachable data, which knows no exits, and is my reading of E-02. A version with that floor is in `scratch/drawing-full.svg`.
+## Left out on purpose, as before
+- The floor south of both exits to The Shrouded Maw (handoff `ends-at-exits`): my reading of E-02. It goes against the reachable data, which knows no exits.
 - Pilasters, pillar feet and the low steps round the rift.
 
 ## Unsure
-- `doorway-east-hall`: drawn shut, but the arrival point south of it suggests that it opens. `svgq.py reach` therefore reports exit zi9i as cut off.
+- `doorway-east-hall`: the game's data shows no door there and a brick wall behind the frame. That it opens, and which way, rests on the remark alone.
 - `lift-rift-hall`: whether the lift to 9/16 comes down to this floor.
