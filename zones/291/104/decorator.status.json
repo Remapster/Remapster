@@ -21,12 +21,29 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "55be0092fe25ce0818ff97fd4975e63afe54af38",
+    "drawing.svg": "bd248ffc0b1d722d381b6ddc0cfe6ca4f2fdd6bd",
+    "edges.geojson": "de28bd4ba92e51deef9a48e3181ac347eb979f84",
+    "features.geojson": "226f498f94e0df80708adc3c5245d47d37444caa",
+    "frame.json": "c62ad7af3e1814ebd759fe7c6201f3e980507d53",
+    "trim.json": "6836a4c6462eb734158e9fc6afa8183141f196f5",
+    "walkable.geojson": "cd2336bd82897d8ec11ee782136b65ca1c7cd51d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "bamboo-all-round",
-   "text": "Drawn for the remark wood-round-the-arena. In the 3D pictures bamboo stands on all sides, on the slope above the shore, and its crowns cover the land behind. The shore itself, about 0.9 yalm high, is what stops people first; the wood stands behind it. The paper strip between shore and wood is the open bank. Its width, about 120 px, is read from the pictures by eye.",
    "applies_to": {
     "box": [
      64,
@@ -35,6 +52,8 @@
      1984
     ]
    },
+   "id": "bamboo-all-round",
+   "text": "Drawn for the remark wood-round-the-arena. In the 3D pictures bamboo stands on all sides, on the slope above the shore, and its crowns cover the land behind. The shore itself, about 0.9 yalm high, is what stops people first; the wood stands behind it. The paper strip between shore and wood is the open bank. Its width, about 120 px, is read from the pictures by eye. In the north-east corner the wood stops short of the frame: see title-and-compass-room.",
    "for": [
     "reviewer"
    ],
@@ -43,11 +62,16 @@
    "at": "2026-12-31"
   },
   {
-   "id": "title-and-compass-room",
-   "text": "The wood fills the land out to the frame, and the decorator's preview shows neither title nor compass, also without the wood. Check on the finished map that both find a place. If not, the wood can be cut back in a corner, best the north-east or the south-west.",
    "applies_to": {
-    "feature": "wood.bamboo"
+    "box": [
+     1350,
+     64,
+     1984,
+     413
+    ]
    },
+   "id": "title-and-compass-room",
+   "text": "The wood now leaves the north-east corner free, K-1 to O-3. The untrimmed texture map shows bare grass there, from about x 1495 to the east edge and down to y 413. The wood's edge follows that grass in the south; in the west the gap is up to about 145 px wider than the grass, to make room for the title. Bamboo still closes the ring between this corner and the pond. In the preview 557 x 131 px with 16 px round it is free of bamboo, for instance with its top left at (1411, 80). The preview draws no title or compass, so whether compose places them there is to be checked on the finished map.",
    "for": [
     "reviewer"
    ],
@@ -56,11 +80,11 @@
    "at": "2026-12-31"
   },
   {
-   "id": "one-water-colour",
-   "text": "Pond and stream are one sheet of water in the data and have one fill, the green of ponds (S-03), so that no seam shows at the rocks. The three rocks stay paper.",
    "applies_to": {
     "feature": "water.pond"
    },
+   "id": "one-water-colour",
+   "text": "Pond and stream are one sheet of water in the data and have one fill, the green of ponds (S-03), so that no seam shows at the rocks. The three rocks stay paper.",
    "for": [
     "reviewer"
    ],
@@ -69,11 +93,11 @@
    "at": "2026-12-31"
   },
   {
-   "id": "rock-east-on-shore",
-   "text": "decor-check names rock-east on wall-1. That is meant: the rock leans against the east bank and its fill ends on the shore line.",
    "applies_to": {
     "feature": "rock-east"
    },
+   "id": "rock-east-on-shore",
+   "text": "The rock against the east bank is two shapes now: rock-east-fill, the paper, which ends at the inner edge of wall-1 (x 1441.5), and rock-east, the outline, open on its east side with both ends on wall-1. The half px is meant: at x 1441 a line of water up to 1 px wide showed between rock and shore (up to half a px is left near the top), at x 1442 the fill lay on the wall.",
    "for": [
     "reviewer"
    ],
@@ -82,8 +106,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: there is no game map, no exit, and no source here names the pond or the stream.",
    "applies_to": {
     "box": [
      545,
@@ -92,6 +114,8 @@
      2048
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: there is no game map, no exit, and no source here names the pond or the stream.",
    "for": [
     "reviewer"
    ],
@@ -116,6 +140,24 @@
    },
    "outputs": {
     "decor.svg": "6ed99cae7b33897e87520ca6bdb78f0ac5407652",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "55be0092fe25ce0818ff97fd4975e63afe54af38",
+    "drawing.svg": "bd248ffc0b1d722d381b6ddc0cfe6ca4f2fdd6bd",
+    "edges.geojson": "de28bd4ba92e51deef9a48e3181ac347eb979f84",
+    "features.geojson": "226f498f94e0df80708adc3c5245d47d37444caa",
+    "frame.json": "c62ad7af3e1814ebd759fe7c6201f3e980507d53",
+    "trim.json": "6836a4c6462eb734158e9fc6afa8183141f196f5",
+    "walkable.geojson": "cd2336bd82897d8ec11ee782136b65ca1c7cd51d"
+   },
+   "outputs": {
+    "decor.svg": "a67d8af214920ab3ba715ed095f7352717f2ca27",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
