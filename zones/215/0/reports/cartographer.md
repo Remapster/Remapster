@@ -1,4 +1,22 @@
-# Report, 215/0, round r1
+# Report, 215/0, run of 2026-12-31, round r0
+
+## This round
+
+- **F004** and **ticket-2026-12-31**: both spots in the west plain are put right, in six shapes.
+  - E-8 (638,1025): wall-682 is a small closed rock of its own. The plain's edge runs past it in one line, and the gap between them is floor.
+  - F-8 (765,971): the two stubs are gone. The hill wall-627 meets the plain's edge in one point on each side, (767,969) and (757,973).
+- floor-100 follows the new lines at both spots. The Tor and the rest of the drawing did not change, and the changes that came from master stay.
+- The dark ground ways-west is the decorator's (F005). The handoff says where it has to reach.
+
+## Unsure
+
+- The drawing of 7/0 was not in the sandbox. The shapes come from the points in F004, so they were not compared with 7/0. One point, (758,970) on wall-627, is kept from the old line, as F004 does not name it.
+- The foot of the rock wall-682 is about 1 px wider in the texture than the outline from F004. The outline was kept.
+- `svgq finish` ends "NOT OK" on two checks, as in the last run. reach names the narrow way near (1360,1202), and drops lists drops with no line. No line in this round touches the narrow way; the list of drops was not gone through again.
+
+What follows is the report of the run of 2026-12-29, as it was.
+
+# Run of 2026-12-29, round r1
 
 ## This round
 
