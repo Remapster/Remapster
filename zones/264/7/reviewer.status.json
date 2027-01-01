@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -78,7 +78,40 @@
    "new_remarks": [
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "752f17d97cf1401352f434ddf32ef9dafb8270ad",
+      "drawing.svg": "78bdedb29549d69102c1ceedc0970c7b9c807025",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "ae89942f3d02ffe3a4632193f8be76475ce9be81"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-8/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Can players climb to the hilltops? The reason for leaving them out does not hold"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-9/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "ledge-1 stops about 5 px before its drop ends"
+      }
+     ],
+     "remarks": {
+      "decorator:ticket-2026-12-31": "863acbee1c49"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -87,7 +120,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "decorator:ticket-2026-12-31": "863acbee1c49"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ec006ff5f1e12c59aa2bc61caf63406ba0182e1f",
+      "frame.json": "faf78652a276be4a7f6f61080049c8097c6023a7",
+      "walkable.geojson": "8e5057b8b19a9a65cb4a9fb668b97ea0c4345ceb"
+     },
+     "cartographer": {
+      "edges.geojson": "f7daea5c141dbc62d2238232f17cf70ca71d0c3c",
+      "features.geojson": "ec006ff5f1e12c59aa2bc61caf63406ba0182e1f",
+      "frame.json": "faf78652a276be4a7f6f61080049c8097c6023a7",
+      "trim.json": "6a3b00eba821e6bd5a25bb579d62272de7557a1c",
+      "walkable.geojson": "8e5057b8b19a9a65cb4a9fb668b97ea0c4345ceb"
+     },
+     "decorator": {
+      "decorator.feedback.json": "744f6be82796b50397787c1414c6db3e8b7604a1",
+      "drawing.svg": "78bdedb29549d69102c1ceedc0970c7b9c807025",
+      "edges.geojson": "f7daea5c141dbc62d2238232f17cf70ca71d0c3c",
+      "features.geojson": "ec006ff5f1e12c59aa2bc61caf63406ba0182e1f",
+      "frame.json": "faf78652a276be4a7f6f61080049c8097c6023a7",
+      "trim.json": "6a3b00eba821e6bd5a25bb579d62272de7557a1c",
+      "walkable.geojson": "8e5057b8b19a9a65cb4a9fb668b97ea0c4345ceb"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -110,6 +176,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1725; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
