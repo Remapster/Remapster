@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "193/1",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -45,6 +45,53 @@
     "H-12": "south end of the chamber closed as in the data, clean"
    },
    "summary": "The map is accurate and easy to use: tunnels, chambers, pools, holes, pillars, the exit and all five passages agree with the data and the game map, and every way is open. What is left are three blemishes: the boxy shore of the middle pool, a small hook at the end of the southern passage, and the arrow's light border over the tunnel walls."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T04:43Z",
+   "reviewed": {
+    "decor.svg": "11acd197c2c6e2747059eedf31d68570c863f7c6",
+    "drawing.svg": "9714c95da883b2c930aa3bead16c01390321a7c9",
+    "labels.json": "f4dfa0014d43bbc36da7d3d418b8007f1a5ea5dd",
+    "map.svg": "250a25b9acba7a4782ad7cf5700362e2fdeff6ac"
+   },
+   "coverage": {
+    "G-2": "The exit tunnel bends as in the texture and on the game map, walls join, way open.",
+    "H-2": "The way past the zone line to La Theine Plateau is open, runs on and fades; the arrow stands clear of it, as on the game map. Name clear.",
+    "G-3": "North chamber has its true outline, all three ways are open. The pond fills its cut up to the thin shore.",
+    "H-3": "The pond reaches the rock and fills the mouth of the east tunnel, where people wade; the tongue of rock is in the texture. East tunnel open and clean.",
+    "F-3": "Wide tunnel follows the texture, both walls unbroken, corner as on the game map.",
+    "F-4": "Both bends at their true place and width, walls joined, nothing in the way.",
+    "G-4": "West tunnel narrows and turns south as in the data. The ring tunnel goes down to its passage: steps across the climb, which the texture shows, then the way on fades open.",
+    "I-3": "Tunnel turns south as in the data, walls unbroken; the 2.6 yalm face the brief lists at (1104,424) is the foot of its east wall.",
+    "H-4": "North and east sides of the ring at their true width; bumps in the east wall are in the texture. The free rock at (1060,523), 8 by 11 px, has no outline (new finding).",
+    "I-4": "Two stepped bends go down east and south; the texture shows lines across the climb at both. Way open into the small chamber.",
+    "G-5": "The narrow tunnel opens into the ring at its true place; corner and walls fit the texture.",
+    "H-5": "South side of the ring clean and open, the bumps are in the data. The free rock at (1012,612), 11 by 8 px, has no outline (new finding, with H-4).",
+    "I-5": "Small chamber and the tunnel south of it fit the texture, way open all along.",
+    "H-6": "Way on from the middle chamber to the next map bends north and fades out open, both sides level.",
+    "I-6": "The east tunnel runs on past the data edge, bends east and fades, no line across.",
+    "G-6": "Stepped bend up to the passage, lines across the climb in the texture; walls join, way open.",
+    "G-7": "The middle pool now has a rounded north-west corner and an uneven, bowed south side at the same place; water and shore follow the cut. The rock column at (919,927) has its closed outline with bare paper inside, like the three pillars.",
+    "H-7": "The pool runs up to the east wall without a gap or spill; the bank south of it is floor, as in the height map.",
+    "F-7": "West wall of the middle chamber follows the texture, no gap.",
+    "F-8": "South-west corner of the chamber joined, nooks are in the data.",
+    "G-8": "Way south open. The ledge runs from wall to wall; the smaller red arrow crosses it northwards, clear of both walls, which keep full strength.",
+    "G-9": "Both sides of the southern passage run straight on to the south-east and fade out about level; the hook is gone.",
+    "H-9": "Stepped S-bend down to the passage, lines across the climb in the texture; the way on fades north, open.",
+    "G-10": "North-west chamber with its hole, filled up to the line; outline fits the texture.",
+    "H-10": "Stepped bends and the tunnel into the north-east chamber are open, hole filled. The data calls this southern part out of reach, but the passage at (1056,1152) leads in, so full lines are right.",
+    "G-11": "Both tunnels and the south-west chamber fit the texture; hole filled up to its line, no arrow, as it should be.",
+    "H-11": "Mirror of G-11: ways open, hole filled, walls joined.",
+    "G-12": "South end of the chamber closed all round, as on the game map.",
+    "H-12": "South end of the chamber closed all round; the nook in its east wall is in the data."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed",
+    "decorator:ticket-2026-12-31": "followed"
+   },
+   "summary": "The ticket's changes are all in the map: the middle pool has a rounded, uneven shore, the southern passage fades out straight without a hook, and the rock column beside the pool has its outline. All ways, the exit and the five passages are open and agree with the data and the game map. What is left is one low finding: two free rocks in the ring tunnel have no outline."
   }
  ],
  "findings": [
@@ -63,7 +110,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The middle pool has straight, square edges",
@@ -85,6 +132,13 @@
      "changed": [
       "floor-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The north-west corner runs in a curve from about (939,893) to (953,878) and the south side is an uneven bow; size and place are the same, and water and shore follow the new cut without a gap."
     }
    ]
   },
@@ -103,7 +157,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The light border of the red arrow pales the walls beside it",
@@ -115,6 +169,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The decorator made the arrow half its size. Its light border keeps clear of both tunnel walls, which have full strength; only the ledge fades where the arrow crosses it, as E-09 wants."
     }
    ]
   },
@@ -133,7 +194,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The east wall of the southern passage ends in a hook",
@@ -155,6 +216,43 @@
      "changed": [
       "floor-8"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both sides of floor-8 run straight on to the south-east and fade out about level; nothing turns in along the open end."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "H-4/d3",
+   "box": [
+    1055,
+    517,
+    1065,
+    529
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Two free rocks in the ring tunnel have no outline",
+   "text": "At (1060, 523) a rock of about 8 by 11 px stands free in the east side of the ring tunnel, with floor all round it. The height map has its foot rising steeply from -0.4 to over 1 yalm and its tip at about 4.8 yalm, so people walk round it. A second one of the same shape and height, about 11 by 8 px, stands at (1012, 612) in the south side, box 1007,608 to 1019,617. Both cover about 72 square px, nearly as much as the pillar wall-1 in G-7 (about 78), which has its outline. They are at the lower limit of W-08 (from about 10 px across, also where the game map leaves it out). Right: each has a small closed natural outline along its foot, with bare paper inside, like wall-1 and wall-3. The smaller stalagmites beside them stay out. Also in: H-5.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
