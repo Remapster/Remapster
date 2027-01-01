@@ -104,6 +104,34 @@
     "whole": "ways, coast, water, bridges, trees and lighthouse are as in the original; the four exits with names and arrows, four towers, Nashron's Fist and the way in K-5 are gone with reason; no further way, road or building in the texture or game map. Two gates lack a line and the Maw's name is far from it (both raised)"
    },
    "summary": "The map follows its original well: the four closed tunnels end at their lids, the way behind the gate in K-5 is gone, and the ramp in I-11 is open. The gates in E-7 and D-11 have only one of their two lines, and the name at the Maw in F-4 stands far from it."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T07:27Z",
+   "reviewed": {
+    "decor.svg": "49e4725b716f23d39348fd2a23385639be048048",
+    "drawing.svg": "feff48f35cfe7d8fbdb4f076dc4f05ff8f4e9c03",
+    "labels.json": "57679a77a168513ea5be22c237235351c2a51251",
+    "map.svg": "65397ce940fe9c812777a4bce769009de84a8a0c"
+   },
+   "coverage": {
+    "F-3": "only the name Jugner Forest stands here, still far from the Maw in F-4 (F003); the rest is bare paper",
+    "D-6": "the end of the inlet fades out between its two banks, as in the original",
+    "E-6": "the inlet and its banks are as before, no line across",
+    "E-7": "the gate has both lines now, straight across the opening, as in the original; the tunnel still ends at its lid",
+    "F-6": "nothing changed: the way, the blind tunnel and the bridge over the inlet are open and clear",
+    "F-7": "nothing changed: the bridge joins both banks, the dead end is closed",
+    "E-8": "nothing changed: the way south from E-7 is open to the bridge, the shore is whole",
+    "F-8": "nothing changed: the bridge over the inlet is open at both ends",
+    "D-10": "nothing changed: the tunnel ends at its lid with wall-203",
+    "E-10": "nothing changed: the ledge has its open slope in the middle",
+    "D-11": "the gate has both lines now, as in the original; the tower stays out and the tunnel behind the gate is open to its lid",
+    "E-11": "nothing changed: ledges, trees and walls as in the original",
+    "D-12": "nothing changed: the dead end is closed all round",
+    "E-12": "nothing changed: the drop has its ledge and red arrow, the tunnel to F-13 is open"
+   },
+   "summary": "The gates in E-7 and D-11 have both their lines now, like the other two, and nothing else in the drawing changed. Only the name at the Maw in F-4 is left: it still stands far from it, a low finding for compose."
   }
  ],
  "findings": [
@@ -185,7 +213,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Two of the four gates have only one of their two lines",
@@ -208,6 +236,13 @@
       "gate-west-1",
       "gate-southwest-2"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen at zoom 8 beside the original: gate-west-1 in E-7 and gate-southwest-2 in D-11 are in, each gate is two lines straight across its way, and the other two lines and the openings in the walls are as before."
     }
    ]
   },
@@ -238,6 +273,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The name has not moved: it is still centred at (770, 392), and svgq.py labels measures 88 px from its box to the Maw, with no leader. A better spot than the one the finding names: svgq.py labelspot finds room centred at (768, 462), box (700, 448) to (836, 476), 34 px from the Maw and clear of the lines. The name is also in labels.json now, with the old offset [2, -104]; for this spot the offset is [0, -36]."
     }
    ]
   }
