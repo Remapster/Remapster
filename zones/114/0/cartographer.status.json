@@ -41,6 +41,23 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "62669a5bb4c44b78c42603a724893191ef27ca91"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -78,17 +95,15 @@
   },
   {
    "id": "mouths-widened",
-   "text": "At the three natural mouths (west 694 1162, north 1141 809, east 1335 1045) the rocks stand up to about 5 px further apart than in the data, so that the way in stays open at this scale. The gates of the sunken courts are 8 px wide for the same reason; in the data they are about 3 px.",
+   "text": "At the three natural mouths (west 694 1162, north 1141 809, east 1335 1045) the rocks stand up to about 5 px further apart than in the data, so that the way in stays open at this scale. The gates of the sunken courts are 8 px wide for the same reason; in the data they are about 3 px. The two gates of the middle court have a ledge across.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2027-01-01"
   },
   {
-   "id": "north-east-exit-meant",
-   "text": "Exit z366 is reached through the covered way from the court gate at 1360 907, under the cliff line. The reach check takes the cliff above the way for a wall across it.",
    "applies_to": {
     "box": [
      1270,
@@ -97,7 +112,9 @@
      910
     ]
    },
+   "id": "north-east-exit-meant",
    "meant": true,
+   "text": "Exit z366 is reached through the covered way from the court gate at 1360 907, under the cliff line. The reach check takes the cliff above the way for a wall across it.",
    "for": [
     "reviewer"
    ],
@@ -106,8 +123,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "west-end-meant",
-   "text": "The west tunnel past its exit, under the cliff line.",
    "applies_to": {
     "box": [
      648,
@@ -116,7 +131,9 @@
      1112
     ]
    },
+   "id": "west-end-meant",
    "meant": true,
+   "text": "The west tunnel past its exit, under the cliff line.",
    "for": [
     "reviewer"
    ],
@@ -135,8 +152,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "oasis",
-   "text": "The Oasis of Garidav: two joined pools with palms round them. floor-1 has a hole for the water, on the traced shore (wall-t84e51 and wall-tcb8e9), closed at the neck and at the south-east. Its points: M813,1186 L816,1184 L822,1181 L823,1174 L819,1162 L810,1159 L801,1161 L790,1169 L786,1178 L787,1184 L808,1191 L802,1203 L804,1210 L809,1211 L815,1210 L819,1203 L817,1194 Z. I cannot see decor.svg: if pond.garidav has other points, put it and pond.garidav.edge on these. No wall line is drawn there: the edge is the decorator's (S-04).",
    "applies_to": {
     "box": [
      770,
@@ -145,6 +160,8 @@
      1215
     ]
    },
+   "id": "oasis",
+   "text": "The Oasis of Garidav: two joined pools with palms round them. floor-1 has a hole for the water, on the traced shore (wall-t84e51 and wall-tcb8e9), closed at the neck and at the south-east. Its points: M813,1186 L816,1184 L822,1181 L823,1174 L819,1162 L810,1159 L801,1161 L790,1169 L786,1178 L787,1184 L808,1191 L802,1203 L804,1210 L809,1211 L815,1210 L819,1203 L817,1194 Z. I cannot see decor.svg: if pond.garidav has other points, put it and pond.garidav.edge on these. No wall line is drawn there: the edge is the decorator's (S-04).",
    "for": [
     "decorator",
     "reviewer"
@@ -154,8 +171,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "outpost-tent",
-   "text": "The outpost is a round red tent at 744 1230. Nothing is drawn for it.",
    "applies_to": {
     "box": [
      734,
@@ -164,6 +179,8 @@
      1240
     ]
    },
+   "id": "outpost-tent",
+   "text": "The outpost is a round red tent at 744 1230. Nothing is drawn for it.",
    "for": [
     "decorator"
    ],
@@ -182,8 +199,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "court-debris",
-   "text": "Fallen stones lie at the east end of the middle court, box 1040 1064 1052 1080. The arm rises there to the desert and is drawn open, as on the game map.",
    "applies_to": {
     "box": [
      1036,
@@ -192,12 +207,14 @@
      1082
     ]
    },
+   "id": "court-debris",
+   "text": "Fallen stones lie at the east end of the middle court, box 1040 1064 1052 1080. The ramp there ends on a fallen stone platform, closed by ledge-8; see middle-court-east-drop.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2027-01-01"
   },
   {
    "id": "dune-arches",
@@ -211,8 +228,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "sand-pit-1",
-   "text": "A steep pit in the sand, 6 to 8 yalms deep, closed on purpose: people can only drop in. The game map does not show it.",
    "applies_to": {
     "box": [
      966,
@@ -221,18 +236,18 @@
      824
     ]
    },
+   "id": "sand-pit-1",
    "meant": true,
+   "text": "A steep funnel in the sand, 6 to 8 yalms deep, closed on purpose: a pit (W-12). The data has no walkable floor in it, and unseen walls along most of its rim keep people out. It gets no red arrow. The game map does not show it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2027-01-01"
   },
   {
-   "id": "sand-pit-2",
-   "text": "A steep pit in the sand, 6 to 8 yalms deep, closed on purpose: people can only drop in. The game map does not show it.",
    "applies_to": {
     "box": [
      1003,
@@ -241,18 +256,18 @@
      889
     ]
    },
+   "id": "sand-pit-2",
    "meant": true,
+   "text": "A steep funnel in the sand, 6 to 8 yalms deep, closed on purpose: a pit (W-12). The data has no walkable floor in it, and unseen walls along most of its rim keep people out. It gets no red arrow. The game map does not show it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2027-01-01"
   },
   {
-   "id": "sand-pit-3",
-   "text": "A steep pit in the sand, 6 to 8 yalms deep, closed on purpose: people can only drop in. The game map does not show it.",
    "applies_to": {
     "box": [
      903,
@@ -261,18 +276,18 @@
      981
     ]
    },
+   "id": "sand-pit-3",
    "meant": true,
+   "text": "A steep funnel in the sand, 6 to 8 yalms deep, closed on purpose: a pit (W-12). The data has no walkable floor in it, and unseen walls along most of its rim keep people out. It gets no red arrow. The game map does not show it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2027-01-01"
   },
   {
-   "id": "sand-pit-4",
-   "text": "A steep pit in the sand, 6 to 8 yalms deep, closed on purpose: people can only drop in. The game map does not show it.",
    "applies_to": {
     "box": [
      1195,
@@ -281,18 +296,18 @@
      987
     ]
    },
+   "id": "sand-pit-4",
    "meant": true,
+   "text": "A steep funnel in the sand, 6 to 8 yalms deep, closed on purpose: a pit (W-12). The data has no walkable floor in it, and unseen walls along most of its rim keep people out. It gets no red arrow. The game map does not show it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2027-01-01"
   },
   {
-   "id": "sand-pit-5",
-   "text": "A steep pit in the sand, 6 to 8 yalms deep, closed on purpose: people can only drop in. The game map does not show it.",
    "applies_to": {
     "box": [
      744,
@@ -301,14 +316,73 @@
      1049
     ]
    },
+   "id": "sand-pit-5",
    "meant": true,
+   "text": "A steep funnel in the sand, 6 to 8 yalms deep, closed on purpose: a pit (W-12). The data has no walkable floor in it, and unseen walls along most of its rim keep people out. It gets no red arrow. The game map does not show it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2027-01-01"
+  },
+  {
+   "id": "middle-court-east-drop",
+   "applies_to": {
+    "box": [
+     1040,
+     1064,
+     1054,
+     1080
+    ]
+   },
+   "text": "ledge-8 closes the east end of the middle court on purpose, though the game map draws it open: people drop from the stone platform 1.6 to 1.9 yalms to the desert and cannot get back up. It needs one small red arrow (E-09, F009) across the ledge at 1052,1073, pointing east, its head on the desert and clear of the dashed tunnel at x 1069.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "middle-court-gate-drops",
+   "applies_to": {
+    "box": [
+     968,
+     1032,
+     1030,
+     1092
+    ]
+   },
+   "text": "ledge-9 and ledge-10 lie across the two mouths of the middle court on purpose: the steps below each landing are broken off, so people who come out of the tunnels drop about 3 yalms into the court and cannot get back. Each needs a small red arrow, or the mouth reads as walled up. At 1013,1040 it points west, its tail in the dashed tunnel; at 976,1076 it points north, its tail in the tunnel. The court is 10 px wide, 7 px between its lines, so keep the heads short. The landings are only about 3 px deep, so the lines stand at the mouths and not at the landings' edges (W-05, tunnel ending in a drop).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "middle-court-one-way",
+   "applies_to": {
+    "box": [
+     968,
+     1032,
+     1054,
+     1080
+    ]
+   },
+   "text": "The middle court is closed all round on purpose. By the data people only come out here, from Quicksand Caves and the Cloister of Tremors, and leave over the east ledge.",
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -355,6 +429,21 @@
    },
    "outputs": {
     "drawing.svg": "137f79b672b5c9e4ea98cfb0f03dbdce2a7cbef7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "62669a5bb4c44b78c42603a724893191ef27ca91"
+   },
+   "outputs": {
+    "drawing.svg": "171b3ad5b433b45d92c249dbcc77b76e32898e87"
    }
   }
  ]
