@@ -166,6 +166,85 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1726",
+   "new_remarks": [
+    "cartographer:ticket-2026-12-31",
+    "cartographer:strange-apparatus-room",
+    "decorator:strange-apparatus"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "55b97d97c989d8937ea71cf4b7e94512e4df5a24",
+      "drawing.svg": "4598272d718244e0adaf83c4e85002777af795b6",
+      "labels.json": "a13db0c462cb6f762efa8f180c5c2e70a63cbdb8",
+      "map.svg": "c71f92f813e707c2cd1a15abe169e748a9a88aae"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:strange-apparatus-room": "10158839ba42",
+      "cartographer:ticket-2026-12-31": "d7a919e02af1",
+      "decorator:strange-apparatus": "d03084cf5e7c"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "cartographer:strange-apparatus-room",
+     "decorator:strange-apparatus"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "d7a919e02af1",
+     "cartographer:strange-apparatus-room": "10158839ba42",
+     "decorator:strange-apparatus": "d03084cf5e7c"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b96b0045c59873dae356061e516eed709d35e61b",
+      "frame.json": "0dc2c61d9513dac4a66d9d55b63a768b359888af",
+      "walkable.geojson": "c4a4d541b921f8119ea9c60930b528771385e241"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "4bbd38c4aea1e505abe7b4310a57e9cd64cfe6e8",
+      "edges.geojson": "b6e28dcab3d58d50b25755095b70f02509dc6823",
+      "features.geojson": "b96b0045c59873dae356061e516eed709d35e61b",
+      "frame.json": "0dc2c61d9513dac4a66d9d55b63a768b359888af",
+      "trim.json": "aaa4e1416c64d8d37c6226aac7016d9007f41b44",
+      "walkable.geojson": "c4a4d541b921f8119ea9c60930b528771385e241"
+     },
+     "decorator": {
+      "decorator.feedback.json": "77e2844bb114bf8430e8cc3fae3d63b566daec09",
+      "drawing.svg": "4598272d718244e0adaf83c4e85002777af795b6",
+      "edges.geojson": "b6e28dcab3d58d50b25755095b70f02509dc6823",
+      "features.geojson": "b96b0045c59873dae356061e516eed709d35e61b",
+      "frame.json": "0dc2c61d9513dac4a66d9d55b63a768b359888af",
+      "trim.json": "aaa4e1416c64d8d37c6226aac7016d9007f41b44",
+      "walkable.geojson": "c4a4d541b921f8119ea9c60930b528771385e241"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -203,6 +282,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 3 started: regeneration ticket #1726; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
