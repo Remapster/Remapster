@@ -24,12 +24,28 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "5ce83fd925fc5f202d6ab51fb661a9a51335d056",
+    "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+    "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+    "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+    "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+    "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "connected",
-   "text": "The brief lists no exit, so svgq reach has nowhere to start and calls the whole drawn floor one island. All halls, chambers and corridors join, down to the sills of the lift shaft.",
    "applies_to": {
     "box": [
      380,
@@ -38,17 +54,17 @@
      1660
     ]
    },
+   "id": "connected",
    "meant": true,
+   "text": "svgq reach finds no exit with an id to start from and calls the whole drawn floor one island. All halls, chambers and corridors join, down to the sills of the lift shaft.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "lift-shaft",
-   "text": "The square is an open shaft (data-pit): looking down in the whole zone shows no floor below. The four diamonds in it are the lift platforms, one at the end of each corridor. The game's data has no floor for them; they are drawn from the picture and stay light. Each is a place for the label Elevator, if the lift is to be named (E-10).",
    "applies_to": {
     "box": [
      976,
@@ -57,6 +73,8 @@
      1128
     ]
    },
+   "id": "lift-shaft",
+   "text": "The square is an open shaft (data-pit): looking down in the whole zone shows no floor below. The four diamonds in it are the lift platforms, one at the end of each corridor. The game's data has no floor for them; they are drawn from the picture and stay light. Each is a place for the label Elevator, if the lift is to be named (E-10).",
    "for": [
     "decorator",
     "reviewer"
@@ -66,8 +84,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lift-doors",
-   "text": "_pme and _pmf are the boxes of the lift platforms and _pmh the gate at the shaft; svgq doors calls them narrow or without a line. The way onto each platform is open, 12 px wide.",
    "applies_to": {
     "box": [
      1036,
@@ -76,6 +92,8 @@
      1068
     ]
    },
+   "id": "lift-doors",
+   "text": "_pme and _pmf are the boxes of the lift platforms and _pmh the gate at the shaft; svgq doors calls them narrow or without a line. The way onto each platform is open, 12 px wide.",
    "for": [
     "reviewer"
    ],
@@ -84,8 +102,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-dividers",
-   "text": "A real wall parts each of the four inner halls, with one door in it. The game map leaves this wall out. The strips at its foot that the brief lists as floor lie inside the wall and are not drawn. The others are at (1308,828), (796,1276) and (1276,1308).",
    "applies_to": {
     "box": [
      786,
@@ -94,6 +110,8 @@
      804
     ]
    },
+   "id": "hall-dividers",
+   "text": "A real wall parts each of the four inner halls, with one door in it. The game map leaves this wall out. The strips at its foot that the brief lists as floor lie inside the wall and are not drawn. The others are at (1308,828), (796,1276) and (1276,1308).",
    "for": [
     "decorator",
     "reviewer"
@@ -103,8 +121,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "wall-piers",
-   "text": "The square halls have a wall mass in the middle of each side, about 16 yalm wide and 5.6 deep, up to the ceiling; the long halls have one on each short side. The game map draws these walls straight. They are drawn on purpose, as people walk round them. One of many: the hall at D-4.",
    "applies_to": {
     "box": [
      517,
@@ -113,6 +129,8 @@
      627
     ]
    },
+   "id": "wall-piers",
+   "text": "The square halls have a wall mass in the middle of each side, about 16 yalm wide and 5.6 deep, up to the ceiling; the long halls have one on each short side. The game map draws these walls straight. They are drawn on purpose, as people walk round them. One of many: the hall at D-4.",
    "for": [
     "reviewer"
    ],
@@ -122,17 +140,15 @@
   },
   {
    "id": "corridor-width",
-   "text": "Corridors are drawn 18 px wide, to the outer edge of the sloping skirting, as on the game map. The walkable floor between the skirting is about 13 px. So the long strips the brief lists as floor behind a door are part of the corridor and no rooms. At doors and at the mouths of the halls the way narrows to its true 12 px.",
+   "text": "By the remark corridors-as-wide-as-map-1 the corridors are 14 px wide and the chambers 48 px across, along their walls. The sloping skirting outside them, about 2 px on each side, is left out, so the long strips the brief lists as floor behind a door are not drawn: they are no rooms. Doorways and hall mouths are 12 px, so the wall steps in by 1 px on each side there. The outlines of the diamond halls are kept; their slanted walls only run on 2 px to meet the narrower corridors.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "diamond-crosses",
-   "text": "The dark red cross in the middle of each diamond hall is plain floor here: it looks sunk 4.5 yalm, but the walkable floor runs flat over it. The drops that svgq names there are meant to have no line. The others are at (796,1052), (1308,1052) and (1052,1308).",
    "applies_to": {
     "box": [
      1022,
@@ -141,6 +157,8 @@
      826
     ]
    },
+   "id": "diamond-crosses",
+   "text": "The dark red cross in the middle of each diamond hall is plain floor here: it looks sunk 4.5 yalm, but the walkable floor runs flat over it. The drops that svgq names there are meant to have no line. The others are at (796,1052), (1308,1052) and (1052,1308).",
    "for": [
     "decorator",
     "reviewer"
@@ -150,8 +168,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-gate",
-   "text": "The niche in the east wall of the east hall is drawn closed. A zone marker lies behind it, at (1627,1054), but the brief lists no exit, and the picture shows no way on. If it is an exit, the wall has to be opened here.",
    "applies_to": {
     "box": [
      1575,
@@ -160,12 +176,34 @@
      1075
     ]
    },
+   "id": "east-exit",
+   "text": "The way through the east hall's east wall is the exit to Woh Gates in the brief. It was open in the drawing this run started from and stays open; only its width changed, to 14 px (y 1045 to 1059), from the hall to the end of the short way past the exit.",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "west-door-recess",
+   "applies_to": {
+    "box": [
+     507,
+     1019,
+     523,
+     1085
+    ]
+   },
+   "text": "F003: the west hall's west wall steps out to x 514 from y 1021 to 1083, with floor in it. The doorway, 12 px wide, moved with the wall and now lies at x 509 to 514. The walkable data stops at x 521; the floor in the recess is from the texture map and the game map.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -198,6 +236,22 @@
    },
    "outputs": {
     "drawing.svg": "6258a97eb57c2b23be366d81cf8188a218ba3f16"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "5ce83fd925fc5f202d6ab51fb661a9a51335d056",
+    "edges.geojson": "a44b85e7bda972ca752f85680d8c9f8d0e5934cb",
+    "features.geojson": "746b099d91347f841dca286081a8c4990b8459c5",
+    "frame.json": "2a0c6eb83f59124304b6903240a6463a03c1e2b6",
+    "trim.json": "921627068156c49a4c3f147ff7b49ffa5971432b",
+    "walkable.geojson": "ff183b038f59012d152c4b13b01b2aaf7558b124"
+   },
+   "outputs": {
+    "drawing.svg": "9b7b3afd6e3d8bd28eb7569bbb5f0c3209a3568a"
    }
   }
  ]
