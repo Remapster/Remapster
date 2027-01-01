@@ -1,6 +1,6 @@
 alternate 98/0 of 120/0, layout 1
 drawing.svg   from 4bf74a4b215d29a0c9157dacfde046fabe034d38 gives 7ded7e38f4d3c670a975325398c6d358c83552ec
-decor.svg     from 72ec9fd06938e36d0954a0b46129d89b8fa0bf57 gives 89de606ef957cab1e7561e8e6a3a40c5580147fe
+decor.svg     from 72ec9fd06938e36d0954a0b46129d89b8fa0bf57 gives 27832204af7e72465c7dd7d47eac8efc6fedc9bd
 labels.json   from 707f9aad49566c4127c4995bb9b7bac9a04b5dcd
 --- 120/0/drawing.svg
 +++ 98/0/drawing.svg
@@ -889,7 +889,7 @@ labels.json   from 707f9aad49566c4127c4995bb9b7bac9a04b5dcd
  <use id="hill-27" data-layer="decorations" height="36.7" href="#rm-hill" width="38.9" x="772.6" y="843.4"/>
  <use id="hill-28" data-layer="decorations" height="32" href="#rm-hill" width="33.8" x="832.1" y="883.9"/>
  <use id="hill-29" data-layer="decorations" height="35.7" href="#rm-hill" width="37.8" x="882.1" y="918.4" transform="translate(1802,0) scale(-1,1)"/>
-@@ -423,6 +424,48 @@ <path id="tower-6" data-layer="landmarks" class="rm-f-ink_deco" d="
+@@ -423,10 +424,80 @@ <path id="tower-6" data-layer="landmarks" class="rm-f-ink_deco" d="
  "/>
  </g>
  <g id="forts" data-name="Forts">
@@ -938,7 +938,39 @@ labels.json   from 707f9aad49566c4127c4995bb9b7bac9a04b5dcd
  </g>
  <g id="old-walls" data-name="Old walls">
  </g>
-@@ -470,11 +513,22 @@ <path id="water.sea" data-layer="water" class="rm-f-water" d="
+ <g id="ramparts" data-name="Ramparts">
++<path id="gate-2q0.line-1" data-layer="decorations" class="rm-f-ink" d="
++M702.75,748.5
++L702.75,756.5
++L701.25,756.5
++L701.25,748.5
++Z
++"/>
++<path id="gate-2q0.line-2" data-layer="decorations" class="rm-f-ink" d="
++M698.75,748.5
++L698.75,756.5
++L697.25,756.5
++L697.25,748.5
++Z
++"/>
++<path id="gate-2q1.line-1" data-layer="decorations" class="rm-f-ink" d="
++M724.65,839.1
++L729.16,847.23
++L727.85,847.96
++L723.34,839.83
++Z
++"/>
++<path id="gate-2q1.line-2" data-layer="decorations" class="rm-f-ink" d="
++M721.15,841.04
++L725.66,849.17
++L724.35,849.9
++L719.84,841.77
++Z
++"/>
+ </g>
+ <g id="side-cave" data-name="Side cave">
+ </g>
+@@ -470,11 +541,22 @@ <path id="water.sea" data-layer="water" class="rm-f-water" d="
  L1425,610
  L1405,645
  L1390,661
@@ -966,10 +998,74 @@ labels.json   from 707f9aad49566c4127c4995bb9b7bac9a04b5dcd
  L1237,662
  L1226,645
  L1215,620
-@@ -599,6 +653,5 @@ <path id="water.sea" data-layer="water" class="rm-f-water" d="
+@@ -599,6 +681,69 @@ <path id="water.sea" data-layer="water" class="rm-f-water" d="
  L0,2048
  Z
  "/>
 -<use id="banner" data-layer="decorations" height="308.8" href="#rm-banner-jeuno" width="352" x="160" y="323"/>
++</g>
++<g id="west-rampart" data-name="West rampart">
++<path id="gate-2q2.line-1" data-layer="decorations" class="rm-f-ink" d="
++M771.25,752.5
++L771.25,761.5
++L769.75,761.5
++L769.75,752.5
++Z
++"/>
++<path id="gate-2q2.line-2" data-layer="decorations" class="rm-f-ink" d="
++M767.25,752.5
++L767.25,761.5
++L765.75,761.5
++L765.75,752.5
++Z
++"/>
++</g>
++<g id="middle-wall" data-name="Middle wall">
++<path id="gate-2q3.line-1" data-layer="decorations" class="rm-f-ink" d="
++M1090.75,875.5
++L1090.75,884.5
++L1089.25,884.5
++L1089.25,875.5
++Z
++"/>
++<path id="gate-2q3.line-2" data-layer="decorations" class="rm-f-ink" d="
++M1086.75,875.5
++L1086.75,884.5
++L1085.25,884.5
++L1085.25,875.5
++Z
++"/>
++</g>
++<g id="south-west-wall" data-name="South west wall">
++<path id="gate-2q4.line-1" data-layer="decorations" class="rm-f-ink" d="
++M1011.57,1063.6
++L1018.81,1057.26
++L1019.8,1058.39
++L1012.55,1064.73
++Z
++"/>
++<path id="gate-2q4.line-2" data-layer="decorations" class="rm-f-ink" d="
++M1014.2,1066.61
++L1021.45,1060.27
++L1022.43,1061.4
++L1015.19,1067.74
++Z
++"/>
++</g>
++<g id="south-gate" data-name="South gate">
++<path id="gate-2q5.line-1" data-layer="decorations" class="rm-f-ink" d="
++M1434.5,1367.25
++L1443.5,1367.25
++L1443.5,1368.75
++L1434.5,1368.75
++Z
++"/>
++<path id="gate-2q5.line-2" data-layer="decorations" class="rm-f-ink" d="
++M1434.5,1371.25
++L1443.5,1371.25
++L1443.5,1372.75
++L1434.5,1372.75
++Z
++"/>
  </g>
  </svg>

@@ -176,6 +176,81 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1783",
+   "new_remarks": [
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "27832204af7e72465c7dd7d47eac8efc6fedc9bd",
+      "drawing.svg": "7ded7e38f4d3c670a975325398c6d358c83552ec",
+      "labels.json": "35e6098c51babbfd65329d03f26a6293ede92534",
+      "map.svg": "f12ea4c79bf20797715315ca92594190efa4d6bf"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:east-valley-blocked": "509bf2219d1c",
+      "cartographer:ground-behind-wall-h9": "2554b147a311",
+      "decorator:ticket-2026-12-31": "5d0847d038c3"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:east-valley-blocked",
+     "cartographer:ground-behind-wall-h9",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:east-valley-blocked": "509bf2219d1c",
+     "cartographer:ground-behind-wall-h9": "2554b147a311",
+     "decorator:ticket-2026-12-31": "5d0847d038c3"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+      "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+      "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "dc876ad9ea8a59a5f62abbd7ecdf6930b5f208f4",
+      "edges.geojson": "53f6eeba64e50dbf65c2d8c5c850de69f60aebe0",
+      "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+      "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+      "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+      "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+     },
+     "decorator": {
+      "decorator.feedback.json": "cf49ca15371fdef509041117735d9a260a73c48b",
+      "drawing.svg": "7ded7e38f4d3c670a975325398c6d358c83552ec",
+      "edges.geojson": "53f6eeba64e50dbf65c2d8c5c850de69f60aebe0",
+      "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+      "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+      "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+      "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -213,6 +288,21 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 2 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1783; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

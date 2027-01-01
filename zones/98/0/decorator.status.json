@@ -61,6 +61,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "cf49ca15371fdef509041117735d9a260a73c48b",
+    "drawing.svg": "7ded7e38f4d3c670a975325398c6d358c83552ec",
+    "edges.geojson": "53f6eeba64e50dbf65c2d8c5c850de69f60aebe0",
+    "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+    "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -156,7 +175,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "exit-names-on-sea",
    "applies_to": {
     "box": [
      120,
@@ -165,6 +183,7 @@
      1600
     ]
    },
+   "id": "exit-names-on-sea",
    "text": "Three exit names stand on the sea. Rolanberry Fields [S] does so on the game map too. Both Garlaige Citadel [S] names moved so that their map numbers stand clear (#92): Map #2 was crossed by the coast line, Map #1 by the grid line at y 1600. For the eastern one the land has no room for three lines between its arrow, the way to Meriphataud and the coast. Both names now stand left of their arrows, between the grid lines at 1472 and 1600. The eastern arrow is longer, 146 px, so that it ends beside its name; both arrows cross the coast line with the shaft, not the head. svgq labels reports the eastern name as crossing wall-111 and its arrowhead as on the label: that is the empty corner of the text box, the letters are clear in the preview. The two exits are 294 px apart, too far for one shared label (E-05).",
    "for": [
     "reviewer"
@@ -174,7 +193,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "jeuno-banner-gone",
    "applies_to": {
     "box": [
      160,
@@ -183,6 +201,7 @@
      632
     ]
    },
+   "id": "jeuno-banner-gone",
    "text": "The banner of Jeuno came over from the original and is taken out: N-16 names Sauromugue Champaign but not its [S] map, and alternates not named leave it out. svgq banner asked for it too.",
    "for": [
     "reviewer"
@@ -192,7 +211,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "maw-name",
    "applies_to": {
     "box": [
      1335,
@@ -201,6 +219,7 @@
      1410
     ]
    },
+   "id": "maw-name",
    "text": "The Cavernous Maw's label came over from the original with the name of this map and a link to zone 98. By the brief it leads to Sauromugue Champaign (120), so its text and link now say that (N-02), and its id is the one of exits.json, teleport.maw_past_left:120 (F003). svgq leaders now reports its leader, only because it knows the original's leader by the old id: the leader is the approved one, unchanged.",
    "for": [
     "reviewer"
@@ -210,7 +229,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "road-through-gate",
    "applies_to": {
     "box": [
      745,
@@ -219,7 +237,26 @@
      764
     ]
    },
+   "id": "road-through-gate",
    "text": "The road leaves the original's line west of x 794 to pass through the middle of the gate _2q2 (F002). East of there it is unchanged.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shut-gates",
+   "applies_to": {
+    "box": [
+     697,
+     742,
+     1447,
+     1373
+    ]
+   },
+   "text": "By remark ticket-2026-12-31 (R-03) the gates _2q0 to _2q5 each have two thin lines across the opening. mg view from both sides shows all six shut: a grille in _2q3 and _2q4, a closed double door in the other four. The openings are 6 to 7.6 px wide between the wall ends, so the lines stand 2.5 px apart. These walls run across the way, not along it, and are 3 px thick, so the two lines lie along both faces of the wall and run 1 px past its ends to join them: at high zoom this looks like a small frame. At _2q2 each line stands at one of the rampart's two walls, over the walk on top. They are plain, as the remark says the gates open by examining; the data here cannot confirm that. The doors _2q6 and _2q7 at Garlaige Citadel [S] are exits and have none.",
    "for": [
     "reviewer"
    ],
@@ -294,6 +331,24 @@
    },
    "outputs": {
     "decor.svg": "89de606ef957cab1e7561e8e6a3a40c5580147fe",
+    "labels.json": "35e6098c51babbfd65329d03f26a6293ede92534"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "cf49ca15371fdef509041117735d9a260a73c48b",
+    "drawing.svg": "7ded7e38f4d3c670a975325398c6d358c83552ec",
+    "edges.geojson": "53f6eeba64e50dbf65c2d8c5c850de69f60aebe0",
+    "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+    "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+   },
+   "outputs": {
+    "decor.svg": "27832204af7e72465c7dd7d47eac8efc6fedc9bd",
     "labels.json": "35e6098c51babbfd65329d03f26a6293ede92534"
    }
   }
