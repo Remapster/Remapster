@@ -1,11 +1,15 @@
-import json
+import json,re
 p='out/review-delta.json';d=json.load(open(p))
-d['summary']="The arena, its two ramps, the doorways, walkways and round platforms are where the data has them, every way is open and the rim is closed, as the map has no exit. Two blemishes are left: the bays nobody can reach have lines as strong as the rest, and the open ends of the ledges and handrails are cut off square."
-d['new']=[
-{"role":"cartographer","cell":"G-11/a2","box":[773,1288,955,1406],"ids":["wall-t96f8b","wall-tbc3e5"],"severity":"low","category":"design",
-"title":"The outer bays nobody can reach have full-strength lines",
-"text":"The four outer bays of each chamber (west: box 773,1288 to 955,1406; east: box 1093,1288 to 1275,1406) lie behind the pit and the pillars. The handoffs west-bays and east-bays say nobody gets onto them, and the 3D view agrees: they are the sloping foot of the chamber's wall. They look like small rooms with a missing door, as their lines are as strong as those of the walked floor. F-03 asks for half opacity there and has no exception for small parts. Right would be: the parts of wall-t96f8b and wall-tbc3e5 that bound only these four bays become pieces of their own with data-unreached=\"1\". The two northern bays beside each walkway join the corridor and keep full lines, and so do the pit outlines wall-1 and wall-4. The floor stays as it is. Also in: F-10, G-10, F-11, I-10, J-10, I-11, J-11."},
-{"role":"compose","cell":"G-7/b4","box":[838,954,884,1006],"ids":["ledge-t4da48","ledge-tb89ab","ledge-1","ledge-2","wall-2","wall-3","wall-5","wall-6"],"severity":"low","category":"design",
-"title":"Open ends of ledges and handrails are cut off square",
-"text":"The free ends of the four ledges, at (882,956), (840,1004), (1166,956) and (1208,1004), and the north ends of the four handrails, at y 1208 and x 847, 881, 1167 and 1201, keep their full 3 px and end square. W-10 has an end in the open taper: a ledge to a point where a way only runs beside it, a short built wall to half its width. The ramp runs beside the ledges, whose drop fades out there. If compose takes these ends for the sides of an opening, which stay wide, that is for the editors to settle. Also in: G-8, I-7, I-8, G-9, I-9."}]
+d['summary']="The arena, its two ramps, the doorways, walkways and round platforms are where the data has them, every way is open and the rim is closed, as the map has no exit. The eight outer bays nobody can reach now step back with pale lines, so the ticket's change is in the map. One low blemish is left, for compose: the open ends of the ledges and handrails are cut off square."
+d['remarks']={"cartographer:ticket-2026-12-31":"followed"}
+d['new']=[]
+d['changes']=[
+{"id":"F001","status":"fixed","why":"In the finished map the four outer bays of each chamber have lines at half opacity (wall-t96f8b.2 and wall-tbc3e5.2, data-unreached=\"1\") and plain floor. The two northern bays of each chamber and the pit outlines wall-1 and wall-4 keep full lines. The pieces meet on the pit's outline with no gap or stub."},
+{"id":"F002","status":"open","why":"Still so at zoom 8 and 10: the free ends of ledge-t4da48, ledge-tb89ab, ledge-1 and ledge-2 and the north ends of wall-2, wall-3, wall-5 and wall-6 keep 3 px and end square. It is compose's or the editors' to settle; no role has to act."}]
 json.dump(d,open(p,'w'),indent=1)
+p='out/report.md';t=open(p).read()
+t=t.replace("The map is clear and true to the data. Two low findings: full-strength lines round the bays nobody can reach, and square open ends of ledges and handrails.",
+"The map is clear and true to the data. The ticket's change is in it: the four outer bays of each chamber have pale lines, all else keeps its strength (F001 fixed). One low finding stays open, for compose: square open ends of ledges and handrails (F002). Nothing new.")
+t=re.sub(r"- The four outer bays of each chamber: no way in\..*","- The four outer bays of each chamber (F-10, G-10, F-11, G-11; I-10, J-10, I-11, J-11): no way in, and the pale lines now say so. They no longer read as rooms with a missing door.",t)
+t=t.replace("## Checks\n\n","## Checks\n\n- The thin line across each walkway at y 1247 in the cell pictures is the edge of floor-2 and floor-3 in the overlay. The west walkway, cropped without the overlay, has no line there, and the whole map shows none in the east.\n")
+open(p,'w').write(t)
