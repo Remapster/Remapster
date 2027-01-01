@@ -56,6 +56,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "16561e71d4a82bf1e5870394cb3726937a77bfa9",
+    "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+    "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+    "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+    "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+    "walkable.geojson": "ac7dc57833fb58993d8067127ca88a21edd89d80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -105,7 +123,7 @@
     ]
    },
    "id": "exit-arrows-moved",
-   "text": "Both exit arrows start where the drawn ways end, not at the zone lines: the anchor of Yhoator Jungle is now (755, 941), after the first bend (west-exit-way-shorter), that of Den of Rancor (1409, 1214) as before. The game map prints Yhoator Jungle on two lines; it stands on one line here because the grid line y 960 would cut two.",
+   "text": "Both exit arrows start where the drawn ways end, not at the zone lines: the anchor of Yhoator Jungle is now (755, 941), after the first bend (west-exit-way-shorter), that of Den of Rancor (1408, 1216), in the cave's open south end. Its arrow points straight south, as the cave does there, not at the zone line's 112.8 degrees. The game map prints Yhoator Jungle on two lines; it stands on one line here because the grid line y 960 would cut two.",
    "for": [
     "reviewer"
    ],
@@ -164,6 +182,23 @@
    "outputs": {
     "decor.svg": "335a410a12470d6edeac5e0c0a1096589c09ba4d",
     "labels.json": "c06a189df5aca720f6f59629ce6deb82f72b20f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "16561e71d4a82bf1e5870394cb3726937a77bfa9",
+    "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+    "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+    "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+    "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+    "walkable.geojson": "ac7dc57833fb58993d8067127ca88a21edd89d80"
+   },
+   "outputs": {
+    "decor.svg": "335a410a12470d6edeac5e0c0a1096589c09ba4d",
+    "labels.json": "d1f6e5101b05c35488aef370ab7fe477f8f7a888"
    }
   }
  ]

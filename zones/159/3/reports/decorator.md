@@ -12,3 +12,7 @@ This run carries out two remarks of 2026-12-30 that the cartographer has drawn. 
 - The name Yhoator Jungle stands on one line; the game map has two. Two lines round the same spot would be cut by the grid line y 960.
 - From the earlier run: the one-way arrow rests on measured heights and was not tried in the game.
 - From the earlier run: the garden's large roots, columns and lilies are left out. The game map does not show the garden.
+
+# Round r1
+
+No findings for the decorator. The cartographer opened the end of the cave to Den of Rancor to the south (F004). Its arrow now starts in that opening, at (1408, 1216), and points straight south; the name is centred under it. Water, stairs and the other exit are unchanged, as the drawing did not change there.
