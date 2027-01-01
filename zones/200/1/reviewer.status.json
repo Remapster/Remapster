@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -135,7 +135,23 @@
    "new_remarks": [
     "cartographer:east-gate-hall-corners"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4abbaa846bbcc5b7601e5a8eba5363089b2a4954",
+      "drawing.svg": "97b046c9c3acfd8fe18e41bd00870c53056a393e",
+      "labels.json": "47260c3d7732fdebc642998d60a169f3e6aa5003",
+      "map.svg": "0622b23ef6b795c27965047edf1a3c7fa12d66cb"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:east-gate-hall-corners": "31b9f9b7ecdd"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -146,7 +162,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:east-gate-hall-corners"
+    ],
+    "remarks": {
+     "cartographer:east-gate-hall-corners": "31b9f9b7ecdd"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "551d266a6e555038f7b405ebd6fc1ef3d16194d2",
+      "frame.json": "deabe694f4a4202c56e37069833918a4503e3e60",
+      "walkable.geojson": "b0c089873429ad3ec87dd9c6d4c1e0817f0fcee0"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "09c29d17adec8f4c450512019eb387927b16d24e",
+      "edges.geojson": "a1221c44a65af494bacd872ec2aba8119acf92bf",
+      "features.geojson": "551d266a6e555038f7b405ebd6fc1ef3d16194d2",
+      "frame.json": "deabe694f4a4202c56e37069833918a4503e3e60",
+      "trim.json": "4e1f4f5a5fac55116266bb7a45e3ed501a4cfa64",
+      "walkable.geojson": "b0c089873429ad3ec87dd9c6d4c1e0817f0fcee0"
+     },
+     "decorator": {
+      "drawing.svg": "97b046c9c3acfd8fe18e41bd00870c53056a393e",
+      "edges.geojson": "a1221c44a65af494bacd872ec2aba8119acf92bf",
+      "features.geojson": "551d266a6e555038f7b405ebd6fc1ef3d16194d2",
+      "frame.json": "deabe694f4a4202c56e37069833918a4503e3e60",
+      "trim.json": "4e1f4f5a5fac55116266bb7a45e3ed501a4cfa64",
+      "walkable.geojson": "b0c089873429ad3ec87dd9c6d4c1e0817f0fcee0"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -184,6 +233,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1692; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
