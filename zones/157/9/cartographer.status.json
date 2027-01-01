@@ -53,20 +53,37 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "851fa10f8d4d1628730af67fa7f307a4bdcfb468"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "applies_to": {
+    "box": [
+     1161,
+     777,
+     1271,
+     887
+    ]
+   },
    "id": "spiral-ne",
    "meant": true,
-   "applies_to": {
-    "box": [
-     1161,
-     777,
-     1271,
-     887
-    ]
-   },
    "text": "Spiral stairs down to 157/8. The flight goes down clockwise round the open middle and passes under the curved ledge. The quarter below that ledge is floor of 157/8; it is drawn as floor inside the full circle, not on context, because the chamber wall stands all the way round and the game map shows the full circle. On context the fade broke that wall.",
    "for": [
     "decorator",
@@ -77,7 +94,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "well-ne",
    "applies_to": {
     "box": [
      1161,
@@ -86,27 +102,28 @@
      887
     ]
    },
-   "text": "F001: the ring round the middle of the spiral stairs is a rim about 1.6 yalm high that people cannot climb. It is a wall line with plain floor inside, no hole and no pit, as the game map leaves the middle plain. The way down is the flight.",
+   "id": "well-ne",
    "meant": true,
+   "text": "F008: the ring round the middle of the spiral stairs is the rim of an open shaft, and the shaft is a pit (W-12): brown inside the ring, with no floor there. Floor of 157/8 lies below, but the rim, 1.2 to 1.6 yalm over the floor beside it, keeps people out, so it is no hole. The game map leaves the middle plain; the rule of 2026-12-30 goes before that. The way down is the flight. This replaces what was said here for F001.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     1161,
+     1161,
+     1271,
+     1271
+    ]
+   },
    "id": "spiral-se",
    "meant": true,
-   "applies_to": {
-    "box": [
-     1161,
-     1161,
-     1271,
-     1271
-    ]
-   },
    "text": "Spiral stairs down to 157/8. The flight goes down clockwise round the open middle and passes under the curved ledge. The quarter below that ledge is floor of 157/8; it is drawn as floor inside the full circle, not on context, because the chamber wall stands all the way round and the game map shows the full circle. On context the fade broke that wall.",
    "for": [
     "decorator",
@@ -117,7 +134,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "well-se",
    "applies_to": {
     "box": [
      1161,
@@ -126,27 +142,28 @@
      1271
     ]
    },
-   "text": "F001: the ring round the middle of the spiral stairs is a rim about 1.6 yalm high that people cannot climb. It is a wall line with plain floor inside, no hole and no pit, as the game map leaves the middle plain. The way down is the flight.",
+   "id": "well-se",
    "meant": true,
+   "text": "F008: the ring round the middle of the spiral stairs is the rim of an open shaft, and the shaft is a pit (W-12): brown inside the ring, with no floor there. Floor of 157/8 lies below, but the rim, 1.2 to 1.6 yalm over the floor beside it, keeps people out, so it is no hole. The game map leaves the middle plain; the rule of 2026-12-30 goes before that. The way down is the flight. This replaces what was said here for F001.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
+   "applies_to": {
+    "box": [
+     777,
+     1161,
+     887,
+     1271
+    ]
+   },
    "id": "spiral-sw",
    "meant": true,
-   "applies_to": {
-    "box": [
-     777,
-     1161,
-     887,
-     1271
-    ]
-   },
    "text": "Spiral stairs down to 157/8. The flight goes down clockwise round the open middle and passes under the curved ledge. The quarter below that ledge is floor of 157/8; it is drawn as floor inside the full circle, not on context, because the chamber wall stands all the way round and the game map shows the full circle. On context the fade broke that wall.",
    "for": [
     "decorator",
@@ -157,7 +174,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "well-sw",
    "applies_to": {
     "box": [
      777,
@@ -166,15 +182,16 @@
      1271
     ]
    },
-   "text": "F001: the ring round the middle of the spiral stairs is a rim about 1.6 yalm high that people cannot climb. It is a wall line with plain floor inside, no hole and no pit, as the game map leaves the middle plain. The way down is the flight.",
+   "id": "well-sw",
    "meant": true,
+   "text": "F008: the ring round the middle of the spiral stairs is the rim of an open shaft, and the shaft is a pit (W-12): brown inside the ring, with no floor there. Floor of 157/8 lies below, but the rim, 1.2 to 1.6 yalm over the floor beside it, keeps people out, so it is no hole. The game map leaves the middle plain; the rule of 2026-12-30 goes before that. The way down is the flight. This replaces what was said here for F001.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "stairs-to-draw",
@@ -187,7 +204,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "basin-pool",
    "applies_to": {
     "box": [
      1111,
@@ -196,6 +212,7 @@
      1175
     ]
    },
+   "id": "basin-pool",
    "text": "The basin has walls and no floor on purpose: its bottom lies 3.5 yalm under the hall behind a rim, the data flags it as water and the game map fills it grey-green. It needs the pool, or it reads as solid. F002: its far end is now blunt, (1174, 1145), (1173, 1160), (1160, 1173), (1145, 1174), without the jambs of the honeycomb door; water.basin has to follow this outline. The door shuts it off from the southeast chamber.",
    "for": [
     "decorator",
@@ -206,8 +223,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "warp-pad-ledge",
-   "meant": true,
    "applies_to": {
     "box": [
      793,
@@ -216,17 +231,18 @@
      838
     ]
    },
-   "text": "The circle is the edge of the warp pad, 2 yalm over the floor. It is open at the southeast, where the way up runs between two side rails; their free ends are meant.",
+   "id": "warp-pad-ledge",
+   "meant": true,
+   "text": "The circle is the edge of the warp pad, 2 yalm over the floor. It is open at the southeast, where the way up runs between two side rails; their free ends are meant. By the brief's exits it leads to Upper Delkfutt's Tower (158). It is a teleport, so no wall is opened for it and nothing is drawn on context.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "hall-centre-solid",
    "applies_to": {
     "box": [
      966,
@@ -235,6 +251,7 @@
      1082
     ]
    },
+   "id": "hall-centre-solid",
    "text": "The pillar in the middle of the hall is solid, not a hole: no floor on this map and no mark. F004: its four sides bow gently between corners at (974, 974) and (1074, 1074), as on 157/6 and 157/8; the game map draws a plain square.",
    "for": [
     "decorator",
@@ -299,6 +316,21 @@
    },
    "outputs": {
     "drawing.svg": "570b1dba74d78fd24bfb49f9286db57ec3a75cfe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "13f018ac8d889278de1409322df2cca93373d8e5",
+    "features.geojson": "79509c9877f5d8a0154638cadf4200ca5a66250c",
+    "frame.json": "66d75c48cd0047abd0ad6085c66e273e33b8fcc9",
+    "trim.json": "3fb5094241220b08446c14461857672584404202",
+    "walkable.geojson": "851fa10f8d4d1628730af67fa7f307a4bdcfb468"
+   },
+   "outputs": {
+    "drawing.svg": "e7a4670d559db664b9791e8254151c58c8a738a3"
    }
   }
  ]

@@ -1,7 +1,8 @@
-# Middle Delkfutt's Tower, 157/9, round r2
+# Middle Delkfutt's Tower, 157/9, round r0 of the run of 2026-12-31
 
 ## This round
-- F004: the pillar in the middle of the hall has four gently bowed sides instead of a plain square. I drew it from this map's data, as I cannot see the outline of 157/8.
+- F008: the open middles of the three spiral stairs are pits now, filled brown by compose, and the floor is cut out there. The ring lines did not move. This goes before the game map, which leaves the middles plain.
+- The ticket asks for the name of Upper Delkfutt's Tower at the warp pad. That is the decorator's. Nothing in the walls or floors changes for it, as the pad is a teleport inside the chamber.
 
 ## The drawing
 There is no feedback. I drew the hall, its seven chambers, the corridors, the basin and the warp pad.
