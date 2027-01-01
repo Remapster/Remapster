@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -25,12 +25,24 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "4aee3cb587fc668bc38e381505a86f0f47771637",
+    "drawing.svg": "65c9e01150d1719411c12a648e6bed3068720c86",
+    "edges.geojson": "d2edca72a30eee356b0fbee7aa6697447208da3c",
+    "features.geojson": "86ea79d40a5acbd3d35d77e0767bf422af7d34d5",
+    "frame.json": "105d0cfebdc4f7ba5ba2cac41624ce26227e9884",
+    "trim.json": "e767a094f2804bca6662ad04a65f0e3ba1a9b119",
+    "walkable.geojson": "d4dc16af0a597afa231625be69dfaf53c77fb83b"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "guntower-removed",
-   "text": "Row 4: the guntower at I-8 is gone in the game. Its shape, its label Grauberg Guntower and the leader are taken out. The game map of this zone does not name it either.",
    "applies_to": {
     "box": [
      1149,
@@ -39,6 +51,8 @@
      1078
     ]
    },
+   "id": "guntower-removed",
+   "text": "Row 4: the guntower at I-8 is gone in the game. Its shape, its label Grauberg Guntower and the leader are taken out. The game map of this zone does not name it either.",
    "for": [
     "reviewer"
    ],
@@ -47,8 +61,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gates-no-names",
-   "text": "Rows 1 to 3 and 17 to 19: the three exits are gone, so there is no exit name, arrow or decor at J-4, L-4 and C-14. The map has no exits.",
    "applies_to": {
     "box": [
      1228,
@@ -57,12 +69,14 @@
      592
     ]
    },
+   "id": "gates-no-names",
+   "text": "Rows 1 to 3 and 17 to 19: the three exits are gone, so there is no exit name, arrow or decor at J-4, L-4 and C-14. The map has no exits. The shut gates of the original (gate.north-west, gate.north-east, gate.south-west) are left out as well: in the 3D view no gate and no ground is at any of the three places, and the way ends before them at a closed cliff. See the remark gates-of-the-original.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2027-01-01"
   },
   {
    "id": "rows-without-decor",
@@ -75,8 +89,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "east-lake-kept",
-   "text": "The lake east of J-9 stays as on the original: the game map of this zone draws it too. The texture shows a small valley of grass and rock at its west end and the brief lists no water there. A known difference from the data.",
    "applies_to": {
     "box": [
      1249,
@@ -85,12 +97,24 @@
      1257
     ]
    },
+   "id": "east-lake-kept",
+   "text": "The lake east of J-9 stays as on the original: the game map of this zone draws it too. The texture shows a small valley of grass and rock at its west end and the brief lists no water there. A known difference from the data.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "stream-arrows-kept",
+   "text": "The three one-way arrows drop.north-stream, drop.west-stream-north and drop.west-stream-south stand as the remark stream-drops gives them. They are wider than the narrow streams and lie over the banks; place and size are the editor's.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
