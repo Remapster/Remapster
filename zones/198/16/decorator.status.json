@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,12 +38,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "80f20a1d5a7935aa2c7a0e2b789a038ed5ff0bfc",
+    "edges.geojson": "1040992c1966ca2db45aa0da7b1e4e447565680e",
+    "features.geojson": "a57b361b58fd9e3430a1f64fdf30572e1b02dc0c",
+    "frame.json": "537345c2190870b5f4b00d3119a5954754eb430b",
+    "trim.json": "408bd7fe493fee8b69c9027e476f7d495aaf95e5",
+    "walkable.geojson": "a3f365e5378a42888b003a44ac0f0f33ade59af0"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "drop-arrow",
-   "text": "The one-way arrow points east, down the drop of about 6 yalms (E-09). The tunnel is about 16 to 20 px wide and the arrow's head 21 px, and a stencil keeps its own size (L-06), so one wing of the head lies over the north wall, and its light border over both. This is F001, which is with compose. The game map shows neither the drop nor an arrow.",
    "applies_to": {
     "box": [
      965,
@@ -52,12 +63,14 @@
      1140
     ]
    },
+   "id": "drop-arrow",
+   "text": "The one-way arrow points east, down the drop of about 6 yalms (E-09). It is drawn at half size (L-06), so its head, about 10 px wide, stays clear of both walls of the narrow tunnel. F001 is settled. The game map shows neither the drop nor an arrow.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "id": "no-names-no-water",
@@ -70,8 +83,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "shells-left-out",
-   "text": "The giant fossil shells on the floor of the south-east cave are not drawn, as the game map does not show them. They are the one thing here that could serve as a landmark, if the editors want more than the game map has.",
    "applies_to": {
     "box": [
      1348,
@@ -80,12 +91,32 @@
      1284
     ]
    },
+   "id": "shells-left-out",
+   "text": "The giant fossil shells on the floor of the south-east cave are not drawn, as the game map does not show them. They are the one thing here that could serve as a landmark, if the editors want more than the game map has.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "small-step-no-arrow",
+   "applies_to": {
+    "box": [
+     780,
+     1064,
+     797,
+     1082
+    ]
+   },
+   "text": "stops.geojson has a second drop here, 1.5 yalms high and about 7 px long, at the rim of the bone cave. It has no arrow on purpose: it is uneven rock at the edge of the cave, no ledge across a way, and the data finds a way back up.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
