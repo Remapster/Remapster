@@ -73,6 +73,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6cc62fd5b58c73e946ed3be388d3c3dc30d69e32",
+    "drawing.svg": "dd491def368f74393f580eb139b9b92a86e17f32",
+    "edges.geojson": "3bf4e32711468baf55ae94acb0cfe31864b2c713",
+    "features.geojson": "e7f46307516c37b695d35ce5cd000ffa57291ddd",
+    "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+    "trim.json": "e1aaac4dc17c904bfeb322ab3298c8ee9822f7d9",
+    "walkable.geojson": "b37767059774a12750f8bc17c1de7fcb3180f452"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -242,8 +261,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "maw-name-on-road",
-   "text": "West Sarutabaruta, the name at the Cavernous Maw, stands on the field and over a stretch of the road, and svgq labels reports that. It is meant: the east has no free place beside Windurst Waters [S], and here the leader is short and crosses no wall or mountain. Its dot is 8 px east of the place in exits.json, which the brief calls not exact, to stay clear of the mountain.",
    "applies_to": {
     "box": [
      890,
@@ -252,12 +269,33 @@
      1252
     ]
    },
+   "id": "maw-name-on-road",
+   "text": "West Sarutabaruta, the name at the Cavernous Maw, stands on the field and over a stretch of the road, and svgq labels reports that. It is meant: the east has no free place beside Windurst Waters [S], and here the leader is short and crosses no wall or mountain. Its dot is 8 px east of the place in exits.json, which the brief calls not exact, to stay clear of the mountain.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "fort-gate-no-mark",
+   "text": "Remark ticket-2026-12-31: door _2n0 at (1120, 568) has no gate mark (R-03). mg view from the south, the north and inside the arch shows an open stone arch over the road, with no gate leaf in it. The data does have a door there, 8 yalms wide and 5 high, across the whole way, and the view may leave out doors that move. So it is not proven that the gate stands open. Question for the editor: does it stand shut in the game, and does a player open it by examining it, or does it need something? If it stands shut, the mark is two lines across the 8 px way, 2.5 px apart, plain or golden yellow.",
+   "applies_to": {
+    "box": [
+     1108,
+     560,
+     1132,
+     574
+    ]
+   },
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -366,6 +404,24 @@
    "outputs": {
     "decor.svg": "756aad1168a9d3c445b2c6f20beb21ff1397c68d",
     "labels.json": "9bfa3c9a9f4622b42c984c47e29571a9c550a3c4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6cc62fd5b58c73e946ed3be388d3c3dc30d69e32",
+    "drawing.svg": "dd491def368f74393f580eb139b9b92a86e17f32",
+    "edges.geojson": "3bf4e32711468baf55ae94acb0cfe31864b2c713",
+    "features.geojson": "e7f46307516c37b695d35ce5cd000ffa57291ddd",
+    "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+    "trim.json": "e1aaac4dc17c904bfeb322ab3298c8ee9822f7d9",
+    "walkable.geojson": "b37767059774a12750f8bc17c1de7fcb3180f452"
+   },
+   "outputs": {
+    "decor.svg": "756aad1168a9d3c445b2c6f20beb21ff1397c68d",
+    "labels.json": "bbd06502158c7b85aeaa31ca1c5288c9b6b52d5e"
    }
   }
  ]

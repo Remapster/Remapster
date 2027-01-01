@@ -1,19 +1,17 @@
 # Report, West Sarutabaruta [S], round r0
 
-Three findings were open and are answered. Only labels changed; decor.svg is as it came.
+One remark was new, and no finding was open. The map is unchanged: decor.svg and labels.json are as they came.
 
-## Findings
+## The new remark
 
-- **F002**: the name West Sarutabaruta [S], which came along from the original, is gone with its leader. The Cavernous Maw has one name, West Sarutabaruta.
-- **F003**: that name now stands directly under the Maw, between the two mountains, with a leader of 25 px that crosses no wall and no mountain. The dot is 8 px farther east, clear of the mountain.
-- **F001**: the arrow to Windurst Waters [S] is at x 1272, in line with its tunnel. The name moved with it.
+- **ticket-2026-12-31**, door _2n0 in I-4 (1120, 568): no gate mark drawn, because nothing here shows a shut gate. The 3D view from the south, the north and inside the gate shows an open stone arch over the road, with no gate leaf in it. This is no proof that the gate stands open: the data has a door of 8 by 5 yalms across the whole way, and the view may leave out doors that move. Someone has to look in the game. If it stands shut, R-03 wants two lines across the way, 2.5 px apart, as the way is only 8 px wide: plain if a player opens it by examining it, golden yellow between them if it needs something.
 
-## Remarks
+## Earlier remarks, unchanged
 
 - **banner-windurst**: unchanged from the last run: full size, in L-9 to O-12, its words between two grid lines. The small name Windurst is gone.
 - **horutoto-towers-as-115**: each of the three towers is only the tower drawing, on its true place. No rings, rooms or stairs.
 - **balga-tunnel-no-arrow**: no red arrow stands at the mouth of the tunnel in G-9.
-- **one-way-arrows-from-115**: all four arrows stay. The heights across each ledge were measured again in this round and bear them out. The last column, the drops the simulated walker found, is from the last run:
+- **one-way-arrows-from-115**: all four arrows stay. The heights and drops in this table were measured in earlier runs, not again in this round:
 
 | arrow | place (px) | points | ground above | ground below | walker's drop there |
 |---|---|---|---|---|---|
@@ -22,7 +20,7 @@ Three findings were open and are answered. Only labels changed; decor.svg is as 
 | one-way.starfall-ledge, I-7 | (1185, 943) | south | 15.1 yalms | 7.5, then 4 | 6.3 yalms |
 | one-way.south-pass, G-9 | (886, 1166) | south | 14.4 yalms | 6.0 | 7.3 yalms |
 
-People walk up steps of 1 yalm at most, so none of the four can be climbed at the ledge. By the last run's check, people reach the ground above and below each on foot. Another way leads back up from all four, so nobody is trapped below.
+People walk up steps of 1 yalm at most, so none of the four can be climbed at the ledge. By an earlier run's check, people reach the ground above and below each on foot. Another way leads back up from all four, so nobody is trapped below.
 
 ## Unchanged from the last run
 
@@ -32,6 +30,7 @@ People walk up steps of 1 yalm at most, so none of the four can be climbed at th
 
 ## Unsure
 
+- Whether the gate to Fort Karugo-Narugo [S] stands shut in the game (see the new remark).
 - The name West Sarutabaruta lies over a stretch of the road, and `svgq labels` reports it. The east had no free place: the walls, Windurst Waters [S], its arrow and the sea leave no room. If the road should stay clear, the name of the exit or the banner would have to move.
 - The arrows were measured in the data, not tried in the game.
 - The banner could stand about 60 px nearer to the gate, but partly north of the place the remark names. The game map prints it farther west, where the name Windurst Waters [S] is in the way.
