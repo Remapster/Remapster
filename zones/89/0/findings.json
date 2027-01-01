@@ -267,6 +267,28 @@
     "decorator:stream-drops": "followed: the three arrows stand at 954,790, 753,1316 and 731,1460 with the directions and sizes the remark gives."
    },
    "summary": "The three shut gates have their marks as R-03 asks, and the three red arrows in the streams are at their places; nothing was lost in this run. All exits are open and the map reads as the game map does. One older fault is new to this review: the neck west of Skyrend is drawn open, though a row of boulders closes it."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2027-01-01T07:10Z",
+   "reviewed": {
+    "decor.svg": "b2ca197965726c8b8db06239f94bd05c2374c1a1",
+    "drawing.svg": "0b8ee3941472dcc863efeeb5d4c8cf149fe16659",
+    "labels.json": "51c56ceb91c214a5328eec3d14989926f7d63a60",
+    "map.svg": "41023551548b2d89ab89ad714c431b63d1616ee5"
+   },
+   "coverage": {
+    "C-7": "unchanged, clean",
+    "B-8": "Skyrend's name unmoved and clear of the paler line",
+    "C-8": "wall-3 closes the neck at the boulders, wall-965 behind it is paler, both join without a gap",
+    "D-7": "Skyrend's north edge whole, clean",
+    "D-8": "standing stones and the cave as before, no seam in the floor",
+    "E-8": "way down from Skyrend open as before",
+    "D-9": "unchanged, clean",
+    "E-9": "unchanged, clean"
+   },
+   "summary": "The one open finding is put right: a wall closes the neck west of Skyrend at the boulders, and the ground behind it is paler. Nothing else on the map changed, and there is nothing new to raise. The three gate marks and the three stream arrows are still there."
   }
  ],
  "findings": [
@@ -588,7 +610,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The neck west of Skyrend looks open, but boulders close it",
@@ -611,6 +633,13 @@
       "wall-3",
       "wall-965"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-3 now runs across the neck at the boulders, 380,1017 to 381,1031, at full strength and joined on both sides; wall-965 round the ground west of it is paler and the floor there stayed"
     }
    ]
   }

@@ -1,6 +1,6 @@
-# Review r0 of 89/0, Grauberg [S]
+# Review r1 of 89/0, Grauberg [S]
 
-All 91 cells looked at. One finding, for the cartographer (medium): the neck west of Skyrend (C-8) is drawn open, but a row of boulders closes it at about x 378. The reached floor and the game map end there too. Earlier reviews did not raise it.
+The 8 cells of this review looked at, after all 91 in r0. F007 is fixed: a wall closes the neck west of Skyrend at the boulders, and the ground behind it has paler lines. Nothing else changed on the map, and there is nothing new to raise.
 
 The ticket: the gates _2h0, _2h1 and _2h2 stand shut from wall to wall in the 3D view, and the map has the mark of R-03 at each. The second gate in each gate house is raised. The small _2h3 is the door of the hut and gets no mark. The three red arrows in the streams are where the remark stream-drops puts them.
 
@@ -9,7 +9,7 @@ The ticket: the gates _2h0, _2h1 and _2h2 stand shut from wall to wall in the 3D
 - Pashhow Marshlands [S], north-west, to the north-east exit: J-3, J-4, J-5, K-5, L-5, L-4. A shut gate near each exit, else open.
 - North-east field to the guntower: J-5, J-6, J-7, I-8. Open; the gun platforms do not block the way.
 - Guntower to the middle field and Witchfire Glen: H-8, G-8, G-7, F-7, F-6, F-5. Open; the stream in the glen has lighter shores where people wade.
-- Middle field to Skyrend: F-9, E-8, D-8, C-8. Open to Skyrend; raised the neck west of it.
+- Middle field to Skyrend: F-9, E-8, D-8, C-8. Open to Skyrend; the neck west of it is now closed at the boulders (F007).
 - Middle field down the north stream to the north road: G-7, G-6, H-6. One way, with its arrow.
 - Middle field down the west stream to the south field, and on to the valley with the hut: F-9, F-10, F-11, E-12. One way, with an arrow at each.
 - Guntower to the south field: I-9, I-10, J-10, J-11, H-11. Open.
