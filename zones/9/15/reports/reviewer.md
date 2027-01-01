@@ -1,10 +1,30 @@
-# Review r0, map 9/15
+# Review r1, map 9/15
 
-The map has what the ticket asks for: walls, floors, passages, pit and labels follow the style guide of today. Two low findings, both for compose; nothing for a role.
+The map has what the ticket asks for: the exit to Promyvion - Vahzl has its name and arrow, and the way past it fades out. F004 and F005 are fixed, and there are no new findings. Before, in r0, F002 was fixed and F003 withdrawn.
 
-Unsure of:
-- The tapered ends of the stair corridor at (704, 960). W-10 keeps full width beside an opening in a built wall, and compose may count this end as one. The picture of F-04 shows tapered ends.
-- The walk along the hall's south wall and its two passages lie past this map's data. The whole-zone view shows the walk, its parapet, its flights and two arches. I kept it as settled in F001, though Z-02 could leave it to map 9/14.
-- The pit at -64 counts as walkable in the data. No way down was found by the surveyor, and I saw none, so it is a pit (W-12) and not a hole.
-- The brief lists ways to map 9/13 at (906, 914) and (1145, 927). The whole-zone view shows solid wall at both, over the pit, so I agree with the cartographer that nothing is open there.
-- The lint gap and loose end are the stair corridor's open end. The labels check says the west lift has no leader: it is drawn in decor.svg.
+## Why an exit and not a teleport
+
+The stair corridor goes down to -64 and ends at (704, 960) in an open arch as wide as the corridor. The whole-zone view shows nothing beyond, and no passage to another map is listed there. The brief's spot (770, 1048) is set by hand and lies 11 px outside the corridor's south wall, which is solid.
+
+## Routes
+
+- Hall to the exit in the southwest, G-7, F-7, F-8, E-8: clear; the way goes on past (704, 960), fades out, and the arrow and name say where it leads (F004, F005).
+- Hall to the west and east lifts, G-7, H-7, I-7: clear, both named.
+- Hall to map 9/14 by the side stairs and the south walk, G-8, H-8, I-8, H-9: clear, both openings fade out.
+- Hall to the two rooms north of it, G-6, H-6, I-6: clear.
+- Hall by the east corridor to the row of rooms in the north, I-7, I-6, H-6, G-6: clear, doorways narrow as in the data.
+- Northwest room to map 9/12 by the west corridor, F-6, F-7, F-8, G-8: clear; it crosses over the stair corridor, whose walls are dashed there.
+- Northeast rooms to map 9/12 by the east corridor, J-6, J-7, J-8, I-8: clear.
+
+## Unsure of
+
+- That the zone line lies at the open end is read from the shape of the corridor. The data has no zone line there, and nobody tried it in the game for this review.
+- The walk along the hall's south wall lies past this map's data. I kept it, as settled in F001.
+- The pit at -64 counts as walkable in the data, but no way down was found, so it stays a pit (W-12).
+
+## Checks
+
+- lint: its one gap, at (717, 960), is where the corridor's wall goes on past the exit, 6 px beside the upper west corridor. They are two corridors, so nothing is to be joined.
+- reach: the two ways to map 9/13 it names are meant; the cartographer's handoffs say there is solid wall.
+- drops: those with no line are at most 2 yalms high and short: two spots in the pit, and the posts beside the stage stairs.
+- labels: the west lift's leader is in decor.svg, so the check does not see it.

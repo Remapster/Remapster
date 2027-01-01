@@ -1,11 +1,13 @@
 # Review r0 of map 9/103 (Pso'Xja)
 
-One finding, low: the low steps round the north hall (H-6) are missing.
+This run is for regeneration ticket #1768, which asks for two faint step rings in the north hall (H-6). **The map does not have them yet.** The decorator has not run since the ticket was opened. F001 stays open, low, with the measured radii (about 31 and 25 px) and a note that the inner ring must stop at the four pillars. All 9 cells were looked at again; nothing new was raised.
+
+F001 is low, and a low finding alone does not send the map back. For the ticket to be met, the decorator has to be run.
 
 ## Routes
 
 - Platform to Beaucedine Glacier (I-9) to the Elevator (H-8), by I-9, H-9, H-8: open all the way, the stairs of the platform read as the only way up. Nothing raised.
-- Elevator (H-8) to the north hall (H-6), by H-8, H-7, H-6: open, doorway _09r is an opening. The hall is a dead end round a half dome. Raised: the low steps.
+- Elevator (H-8) to the north hall (H-6), by H-8, H-7, H-6: open, doorway _09r is an opening. The hall is a dead end round a half dome. The three lines on the north side still read as a flight to a pillar: F001 stays open.
 - Crossing (H-9) to the west corridor (G-8), by H-9, G-9, G-8: both flights at the bend read as stairs. The way ends at the fallen stone, and the slabs show why. Nothing raised.
 - West corridor behind the fallen stone (G-8): pale and closed at both ends, as a part nobody can reach.
 

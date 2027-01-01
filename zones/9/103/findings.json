@@ -25,6 +25,29 @@
     "I-9": "exit chamber: platform with its ledge open only at the stairs; the two loose ends that lint names are the sides of these stairs; no arrow needed, as the stairs lead back up; the name Beaucedine Glacier is pale and near enough, without an arrow, as a teleport's"
    },
    "summary": "A small, clean map: the walls join, every way people walk is open, and lift, platform, stairs and both names read well. One blemish: the low steps round the north hall are missing, so its three stair lines stand alone. What closes the west corridor and what lies under the dome are questions for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T03:51Z",
+   "reviewed": {
+    "decor.svg": "d03d17e52434f4f2df81c71a265d3b9132ffd4c9",
+    "drawing.svg": "4c533d19b4926d05ce9c519453b80c170e6e59a3",
+    "labels.json": "64dc9f303fa76fe1649515e0cf00f4b5af3a805f",
+    "map.svg": "8de34bb6b41ffd25dc322269c3de2f192893448c"
+   },
+   "coverage": {
+    "H-5": "only the tip of the north hall's wall reaches in, it joins; clean",
+    "H-6": "the two step rings are still missing (F001), only the three lines stand there; wall, pillars and corridor are clean, the hole and half dome wait for the editors",
+    "G-7": "only the top edge of the closed end wall of the west corridor, pale as it should be; clean",
+    "H-7": "straight corridor, both walls unbroken and open at both ends; clean",
+    "G-8": "wall-2 closes the corridor at the fallen stone from wall to wall, the slabs show why, the part behind is pale (F-03); reach lists it as meant, and the reason holds as far as the data goes",
+    "H-8": "hall, step rings, lift plate and four pillars read well; door _09r is open, _i9f stands free at the lift plate with no wall beside it and its way is open; the Elevator leader has to cross the rings that go all round the lift, it stays readable",
+    "G-9": "both flights at the bend read as stairs, the walls run along them on both sides to a square corner; clean",
+    "H-9": "the crossing is open to the lift hall, the west bend and the exit chamber, the corners join; clean",
+    "I-9": "platform with its ledge, open only at the stairs; the two free ends lint names are the sides of the stairs, as meant; the small pale name stands beside the teleport without an arrow (N-02)"
+   },
+   "summary": "The map is as at the last review: small and clean, the walls join, every way people walk is open and both names read well. What the regeneration ticket asks for is not on it yet: the two faint step rings in the north hall (F001, low, for the decorator)."
   }
  ],
  "findings": [
@@ -57,6 +80,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not drawn yet: round (1024, 742) the map still has only stair-hall-1 to stair-hall-3. Measured again on the height map: the outer step is at a radius of about 31 px (x 993 and 1054, y 772), the inner one at about 25 px (x 999 and 1049, y 767). So two faint rings, class rm-s-stair, centre (1024, 742), radii 31 and 25, each open on the north between x 1017 and 1031 where the three lines are. The middles of hall-pillar-1 to hall-pillar-4 lie about 26 px from the centre, so the inner ring has to stop at each pillar and go on behind it. This is what the regeneration ticket asks for."
     }
    ]
   }

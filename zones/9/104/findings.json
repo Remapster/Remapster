@@ -25,6 +25,29 @@
     "I-9": "both flights lie where the heights step down (-48.1 to -51.6 to -55.8), corner rounded as the wall is, nothing across the way"
    },
    "summary": "A small, clean map: every way is open from the round room by the lift hall to the platform and down to the rubble, and both labels are clear. Walls, platform, stairs and rubble agree with the heights and the texture. One blemish: the shrine in the round room is one lopsided outline round two different things."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T03:49Z",
+   "reviewed": {
+    "decor.svg": "cbd0b53dd067614d4e0143d03fb38db104f63f9e",
+    "drawing.svg": "9a9df2e86a5caa1d6a6634ab5e0b427a5c6aa585",
+    "labels.json": "da0056eeb927d762e06e7929a445319e682645b9",
+    "map.svg": "61679269766eb85b604816acdaaeaa97a6f1071f"
+   },
+   "coverage": {
+    "E-8": "only the west rim of the round room reaches in, its line is closed; the rest is bare paper",
+    "F-8": "round room closed but for its corridor, piers as in the data; the line from 743,1014 to 743,1034 that the ticket asks for is not there, so dome and opening still share one outline (F001, open)",
+    "I-7": "room, platform and its stairs as in the data; the two free ends at 1146,915 and 1158,915 stand at the foot of the stairs, where the drop runs out; name small and without arrow (N-02)",
+    "I-8": "corridor open from the hall to the north room and to the south, corners join, nothing across",
+    "G-8": "corridor walls run straight and unbroken on both sides, open at door _i95",
+    "H-8": "hall wall closed but for its two corridors; lift circle, leader and Elevator clear; door _i9h of the lift stands in the open hall, its way stays open and the handoff lift-door names it for a marker",
+    "G-9": "bare paper but for the pale west end of the south corridor at its east edge",
+    "H-9": "rubble line closes the corridor from wall to wall, boulder behind it; the floor beyond is pale and closed (F-03); the drops found at x 1018 to 1036 are the fallen blocks",
+    "I-9": "both flights of stairs lie where the heights step down, corner rounded as the wall is, nothing across the way"
+   },
+   "summary": "A small, clean map with every way open, but it does not have the line this run is for: no role ran and the drawing is the one of the last review. F001 stays open: in the round room one outline still runs round the half dome and the half-round opening."
   }
  ],
  "findings": [
@@ -55,6 +78,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not done. wall-t3e60f is as before and no line runs from (743,1014) to (743,1034); no role ran since it was raised. Height and texture still show two things that meet in a straight edge at x 743 over exactly that length. The regeneration ticket asks for the same line: a built line between the two points, ending on the outline at both ends, without fill and without a hole or pit mark."
     }
    ]
   }

@@ -93,6 +93,47 @@
     "cartographer:elevator-rooms-one-door": "followed: the wall line runs straight across at (864,1030), (1056,890), (1158,1056) and (992,1158), the necks stay as floor, and the doors at (890,1056), (1030,864), (1184,1030) and (1018,1184) are open. The 3D view shows all four walled up."
    },
    "summary": "The four doorways of the elevator rooms are closed as the editors' feedback asks, and each room keeps its one open door. Walls, floors, stairs, exit and names sit on the data and read well. Two blemishes: compose shades the four closed necks as if there were a drop, and the round hall has no red arrow, which W-11 asks for if people can drop in."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2027-01-01T03:50Z",
+   "reviewed": {
+    "decor.svg": "d9e06cae8c7290f9bf299a34597d6091a9b1ead5",
+    "drawing.svg": "dac73e25255b33eac46f1e617c83de38dcc3016d",
+    "labels.json": "9c7cded04486e78a9fd4ffdb69ee1f20113e16a2",
+    "map.svg": "c8104f538870d229aed1785a05f2decca232ffd4"
+   },
+   "coverage": {
+    "H-7": "four rooms, doors at (1030,864), (992,901), (1019,928) and (1056,953) open; wall-28 closes the neck at (1056,890); the square hole is filled up to its line and has no arrow, as W-11 asks",
+    "F-8": "the corridor turns from the west block to the south with clean corners; no gap and nothing across the way",
+    "F-9": "straight corridor with faint stair lines from y 1102 to 1198 that stay clear of both walls; the name of the west elevator begins at its east edge and is clear of all lines",
+    "G-8": "four rooms of the west block, openings clear, walls join; wall-14 closes the neck at (864,1030), the door at (890,1056) is open",
+    "I-8": "four rooms, doors at (1147,992), (1120,1019) and (1184,1030) open; wall-58 closes the neck at (1158,1056); the square hole is filled up to its line, without an arrow, as it should be",
+    "H-9": "four rooms, doors at (1029,1120), (1056,1147) and (1018,1184) open; wall-74 closes the neck at (992,1158); the square hole is filled up to its line, without an arrow, as it should be",
+    "H-8": "wall-41 is filled up to its line and the ledges are floor, but the red arrow of the round drop is still missing (F003); passages open, walls join",
+    "F-10": "second flight of stairs, the way fades out past the zone line, then the brown arrow and the name Beaucedine Glacier; all clear of each other"
+   },
+   "summary": "The map reads well and its walls, floors, doors, stairs, exit and names sit on the data. The one thing the ticket asks for is not there yet: the round drop in the hall has no red arrow, as no role has run since. The brown shade in the four closed necks is gone."
+  },
+  {
+   "loop": 5,
+   "round": 1,
+   "at": "2027-01-01T03:54Z",
+   "reviewed": {
+    "decor.svg": "96f708b6c3137bb5c29df10107481e1bc082afb6",
+    "drawing.svg": "dac73e25255b33eac46f1e617c83de38dcc3016d",
+    "labels.json": "9c7cded04486e78a9fd4ffdb69ee1f20113e16a2",
+    "map.svg": "0d759ed17adb267ceeb7d8215e1ace200da11bb7"
+   },
+   "coverage": {
+    "H-7": "unchanged and clean: the passage south at (1056,953) stays clear of the new arrow; the neck at (1056,890) is closed, the square hole has no arrow",
+    "G-8": "unchanged and clean: openings clear, the neck at (864,1030) closed, the door at (890,1056) open",
+    "H-8": "one small red arrow crosses wall-41 at about (1045,985), tail on the ledge, head in the dark part, clear of the walls; the ledge beside it can still be walked",
+    "I-8": "unchanged and clean: doors open, the neck at (1158,1056) closed, the square hole has no arrow",
+    "H-9": "unchanged and clean: doors open, the neck at (992,1158) closed, the square hole has no arrow"
+   },
+   "summary": "The round drop in the hall now has its one red arrow, from the ledge into the dark part, with floor free on both sides. Nothing else changed: walls, floors, doors, stairs, exit and names sit on the data and read well. Nothing is left open."
   }
  ],
  "findings": [
@@ -183,7 +224,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "Drop shadow on level floor in the four closed necks",
@@ -195,6 +236,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The shade is gone. In all four necks the floor now has the same colour as the middle of the rooms, (241,218,164), measured beside the closed walls at (1056,894), (1154,1056), (864,1026) and (992,1154). The wall lines still close the necks."
     }
    ]
   },
@@ -211,9 +259,9 @@
    "ids": [
     "wall-41"
    ],
-   "severity": "low",
+   "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The round drop in the hall has no red arrow",
@@ -225,6 +273,36 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still missing: neither decor.svg nor map.svg has an rm-one-way, and the hall shows none. It was low only because the unseen plate at -0.8 yalm left a doubt whether this is a pit. The regeneration ticket now settles it as a round drop with ledges inside, and the 3D view shows the walked hall of 9/4 open below, so the arrow W-11 asks for is clearly missing: medium. For the decorator: exactly one small rm-one-way on decorations, across wall-41, tail on the ledge, head in the dark part. The ticket's example (1056,991) lies on the edge, but the corner of wall-37 at (1064,982) is only about 12 px behind it, and the tail is 13 px long even at the smallest size, 0.3. More room is a little to the north-west, in front of the passage from the north rooms: about (1046,985), turned about 119 degrees so that it points to the middle of the hall, size about 0.4 to 0.45. There the tail has the open passage behind it and about 13 px to the walls on both sides. Any spot on the ledge is fine if the tail touches no wall. wall-41, its data-hole and its fill stay as they are, and the three square holes get no arrow. The handoffs hall-shaft and pits that say no arrow: for the hall that is the older rule, for the square holes it still holds.",
+     "set": {
+      "severity": [
+       "low",
+       "medium"
+      ]
+     }
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "One small rm-one-way (size 0.45) now crosses wall-41 at (1045,985), turned 119 degrees towards the middle of the hall. The tail is on the ledge in front of the north passage, the head in the dark part, and floor is free on both sides. It stands there and not at (1056,991) because the corner of wall-37 is close behind that spot. The three square holes have no arrow. The unseen plate at -0.8 yalm is not settled by the data; I followed the ticket, which takes the shaft for a drop.",
+     "changed": [
+      "hall-drop-arrow"
+     ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "hall-drop-arrow is the only red arrow on the map. It crosses wall-41 at (1045,985) and points to the middle of the hall, its tail on the ledge in front of the north passage and its head in the dark part. It touches no other wall and leaves floor free on both sides. The three square holes have none. This is what W-11 and the ticket ask for."
     }
    ]
   }

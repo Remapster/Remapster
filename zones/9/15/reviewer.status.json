@@ -196,6 +196,103 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1750",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "214885cd713de6b18cae94ba10d4f6a04e320eda",
+      "drawing.svg": "ce24f215793d594db5c32cc38f159ddb67d4208e",
+      "labels.json": "8518f865401f85eae02ffc17d1001163c0aee4fb",
+      "map.svg": "f6c1ae7de3744ba7fcc7a2a5aa0d88de9ea93ab5"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "E-8/d1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The exit to Promyvion - Vahzl has no name and no arrow"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "E-8/d1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The stair corridor breaks off at its exit, with no way past it"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "214885cd713de6b18cae94ba10d4f6a04e320eda",
+      "drawing.svg": "cabe8b8e5294d2771efcc24b1c671b42f91396c3",
+      "labels.json": "4b9fd4fab4b1990b2454845e40d89bbee7790512",
+      "map.svg": "f791cbd880c1b62528fad62605354350f12d67c6"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+      "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+      "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+     },
+     "cartographer": {
+      "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+      "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+      "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+      "trim.json": "f4c2003d18cf5dde5390f5667edb5d7a1b87554d",
+      "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+     },
+     "decorator": {
+      "drawing.svg": "cabe8b8e5294d2771efcc24b1c671b42f91396c3",
+      "edges.geojson": "4e16011efafc3acaee8bef38ae1ca8879ffa22c1",
+      "features.geojson": "40017a61d92585c703b121c89b57c5404eeb410b",
+      "frame.json": "a99eed7a9896c55917b0e195a65da66a044ea596",
+      "trim.json": "f4c2003d18cf5dde5390f5667edb5d7a1b87554d",
+      "walkable.geojson": "565df264e75f283eff479947075b9835fc500d7d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -238,6 +335,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1750; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 2 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

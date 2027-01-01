@@ -74,6 +74,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dac73e25255b33eac46f1e617c83de38dcc3016d",
+    "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+    "features.geojson": "d6db93c0225033f0e65b763910f9e5e7b47dc4ac",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "trim.json": "c108b9eff36661f6caca1c99c9d192604212e8b8",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -133,19 +151,20 @@
    "at": "2026-12-27"
   },
   {
-   "id": "neck-shade",
+   "id": "hall-arrow",
    "applies_to": {
     "box": [
-     838,
-     838,
-     1210,
-     1210
+     967,
+     979,
+     1068,
+     1082
     ]
    },
-   "text": "In the preview a soft brown shade lies on the floor at the four closed necks: (864,1024), (1056,896), (1152,1056) and (992,1152), strongest at the north and east one. It is compose's shadow for a drop (shading.gen.drops), not decor. The height map shows the necks and the rooms before them level at 0, so by the data there is no ledge to show there. It lies only at the four gaps closed by the remark elevator-rooms-one-door. Likely cause, not proven: the lift rooms have no floor in the height data, so compose takes another height for them. The wall lines are right and stay; the shade needs a look in compose or in the marks of the drawing.",
+   "text": "The round drop in the hall (wall-41) has exactly one red arrow, hall-drop-arrow, at (1045,985), as W-11 asks for a round drop with ledges inside. This replaces 'no red arrow' in the cartographer's entry hall-shaft. The three square holes have none, as before. Still open for an editor: the data has an unseen plate at -0.8 yalm over the shaft. If a try in the game shows that it keeps people from dropping in, the shaft is a pit (W-12): the cartographer then changes wall-41, and the arrow goes.",
    "for": [
     "reviewer",
-    "cartographer"
+    "cartographer",
+    "editor"
    ],
    "units": "px",
    "by": "decorator",
@@ -218,6 +237,23 @@
    },
    "outputs": {
     "decor.svg": "d9e06cae8c7290f9bf299a34597d6091a9b1ead5",
+    "labels.json": "9c7cded04486e78a9fd4ffdb69ee1f20113e16a2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dac73e25255b33eac46f1e617c83de38dcc3016d",
+    "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+    "features.geojson": "d6db93c0225033f0e65b763910f9e5e7b47dc4ac",
+    "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+    "trim.json": "c108b9eff36661f6caca1c99c9d192604212e8b8",
+    "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+   },
+   "outputs": {
+    "decor.svg": "96f708b6c3137bb5c29df10107481e1bc082afb6",
     "labels.json": "9c7cded04486e78a9fd4ffdb69ee1f20113e16a2"
    }
   }

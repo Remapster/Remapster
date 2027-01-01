@@ -44,6 +44,31 @@
     "I-8": "mirror of G-8: corridor, door and room match the data; the loose ends at y 1030 are the door frame"
    },
    "summary": "Two mirrored lift halls with side rooms and south corridors, all on one floor, and brought to the style guide of today: straight built walls, laid floor in one tone, doors at their true width, four filled holes without arrows, and plain lift platforms named Elevator. Walls, floor and openings match the heights, the texture and the 3D views. One blemish: the leaders of the two labels stop beside the word."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T03:57Z",
+   "reviewed": {
+    "decor.svg": "cb5b8b5d03eabcc7cd4ec07a0e4edb4869ec1e1e",
+    "drawing.svg": "472e279085769bd16f9dc61458a3df02b4197a35",
+    "labels.json": "3beddb1d006e80c9a000ac524a7f1b3e99502b7c",
+    "map.svg": "b3f43daad503ca26147622f125ed74f237b32922"
+   },
+   "coverage": {
+    "F-7": "Room with its floor hole, filled up to its line and without an arrow (W-11, E-09); the way east is open at its true width. Clean.",
+    "G-7": "The west hall's wall is a smooth arc that starts and ends at (905, 915) and (941, 951), and the floor follows it. Room doors at true width: the gap lint prints at (890, 934) and the free end at (890, 922) are that door's frame. The Elevator leader ends under the word's last letters. Clean.",
+    "G-8": "Corridor joins the hall and the south room; the free ends at (922, 1030) and (934, 1030) are the door's frame. Plain floor under the hatch where people fall in. Clean.",
+    "H-7": "Both hall walls are smooth arcs here with bare paper between them, and the halls do not join, as in the data and on the game map. The two platforms are plain floor in a closed line. Clean.",
+    "I-7": "The east hall's wall is a smooth arc that starts and ends at (1143, 915) and (1107, 951), and the floor follows it. Doors at true width: the gap lint prints at (1158, 934) and the free end at (1158, 922) are a door's frame. The hole is filled, no arrow. The leader ends under the word's first letters. Clean.",
+    "I-8": "Mirror of G-8: the corridor joins the hall and the south room, and the free ends at (1114, 1030) and (1126, 1030) are the door's frame. Clean.",
+    "J-7": "The east room opens to the room beside it at its true door width; the hole is filled up to its line, no arrow. No way leads on, in the data or on the game map. Clean."
+   },
+   "remarks": {
+    "cartographer:round-halls-smooth": "followed",
+    "decorator:elevator-leaders-meet-word": "followed"
+   },
+   "summary": "Two mirrored lift halls with their side rooms and south corridors, all on one floor. The walls of both round halls are now smooth arcs with the floor along them, and both leaders come up under their word Elevator. Ways, holes and labels match the data and the style guide. No fault found."
   }
  ],
  "findings": [
@@ -63,7 +88,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The leaders of both Elevator labels stop beside the word, not at it",
@@ -75,6 +100,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each word is 8 px nearer to its lift and 6 px higher, and each leader slants more. The leaders now end at (926, 825), under the last letters of the west word, and at (1122, 825), under the first letters of the east one. They end 7 px above the grid line at y 832. The words keep clear of the lines at x 960 and x 1088, and the dots are still in the middle of the platforms.",
+     "changed": [
+      "lift.west",
+      "lift.east"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen at zoom 4 and 8: the leaders now end at (926, 825) under the last letters of the west word and at (1122, 825) under the first letters of the east one, above the grid line at y 832. The dots are still in the middle of the platforms, and both words keep clear of the grid lines."
     }
    ]
   }

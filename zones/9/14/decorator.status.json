@@ -92,6 +92,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cd6c9155598ba66cc01542ac10c33fefd681e1d9",
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "8199b580208cdbbd76d28202303746815760d520",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -177,7 +195,44 @@
     ]
    },
    "id": "platform-and-rubble",
-   "text": "The raised platform in the southwest room and the fallen blocks across the southeast corridor are in the 3D view but not on the game's map. The platform has no inner line: in 3D its rim is flat paving, and the steps explain the shape. The blocks stay as they were, as remark southeast-corridor-closed asks. Whether people get past them is not known; the wall that closes the corridor is at x 1280.",
+   "text": "The raised platform in the southwest room and the fallen blocks across the southeast corridor are in the 3D view but not on the game's map. The platform has no inner line: in 3D its rim is flat paving, and the steps explain the shape. The blocks keep their shapes and places, as remark southeast-corridor-closed asks. They stay at full strength beside the pale walls on purpose: they show why the corridor is closed.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wall-3-under-block",
+   "applies_to": {
+    "box": [
+     1168,
+     1136,
+     1230,
+     1168
+    ]
+   },
+   "text": "wall-3 reads badly where it crosses the drawn blocks, so it needs the other bend that handoff rubble offers. It runs through rubble-block (x 1189 to 1199, y 1147 to 1161), whose fill hides about 15 px of it: on the preview the line is two short stubs with a block between them, not one wall. It also touches the west tip of rubble-slab at (1200, 1144). decor-check names the block. A course that clears all blocks, along the west side of the whole heap: (1192, 1139), (1186, 1147), (1175, 1155), (1175, 1165). Measured from the middle of the line it keeps 4.8 px or more from every block. wall-tb9737 and wall-4 then meet at (1192, 1139), wall-2 and wall-4 at (1175, 1165). There is no room for the line between the blocks: rubble-stone and rubble-block are 4 px apart. I did not move or cut a block, as they are to keep their shapes and lie where the heap has them. I have not seen this course composed.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "heap-climb",
+   "applies_to": {
+    "box": [
+     1180,
+     1136,
+     1230,
+     1168
+    ]
+   },
+   "text": "The 3D view shows no open way past the heap, so the closing is right by E-01. What speaks against it: on the north side the leaning slab starts less than 1 yalm above the floor in places (about x 1201 to 1204), rises at roughly 40 degrees to -29.7 and ends in a drop of about 2.3 yalm to the east. That is within the climb limits of the brief (1 yalm, 50 degrees), and the floor data runs on under the heap. So someone may be able to scramble over it from west to east. Only a try in the game can tell; if it works, the wall line and the pale walls have to go.",
    "for": [
     "reviewer"
    ],
@@ -270,6 +325,23 @@
    "outputs": {
     "decor.svg": "c4a55dfa586886a9caa5788a3a1eac31b1687b1a",
     "labels.json": "8058826ccb09014c8424f5b60eb6a46de9289c37"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cd6c9155598ba66cc01542ac10c33fefd681e1d9",
+    "edges.geojson": "fdd33824eb93c9533253cb1d1405741dd1190362",
+    "features.geojson": "77c94d9efb0e8aa0d6cba31f231671b69744ca42",
+    "frame.json": "c300f829469e26a1f937ff1603adece5215ba95a",
+    "trim.json": "8199b580208cdbbd76d28202303746815760d520",
+    "walkable.geojson": "bd16a39ee4dcdfba56eb8509f63da688daafd1cb"
+   },
+   "outputs": {
+    "decor.svg": "c4a55dfa586886a9caa5788a3a1eac31b1687b1a",
+    "labels.json": "710aa57d99006f9fbba76f3dcf32b69039a384dc"
    }
   }
  ]

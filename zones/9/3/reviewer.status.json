@@ -265,6 +265,102 @@
      }
     }
    }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1741",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d9e06cae8c7290f9bf299a34597d6091a9b1ead5",
+      "drawing.svg": "dac73e25255b33eac46f1e617c83de38dcc3016d",
+      "labels.json": "9c7cded04486e78a9fd4ffdb69ee1f20113e16a2",
+      "map.svg": "c8104f538870d229aed1785a05f2decca232ffd4"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "H-8/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The round drop in the hall has no red arrow"
+      }
+     ],
+     "remarks": {
+      "cartographer:elevator-rooms-one-door": "c4d65081800b"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "96f708b6c3137bb5c29df10107481e1bc082afb6",
+      "drawing.svg": "dac73e25255b33eac46f1e617c83de38dcc3016d",
+      "labels.json": "9c7cded04486e78a9fd4ffdb69ee1f20113e16a2",
+      "map.svg": "0d759ed17adb267ceeb7d8215e1ace200da11bb7"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:elevator-rooms-one-door": "c4d65081800b"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:elevator-rooms-one-door"
+    ],
+    "remarks": {
+     "cartographer:elevator-rooms-one-door": "c4d65081800b"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d6db93c0225033f0e65b763910f9e5e7b47dc4ac",
+      "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+      "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "c8fc0d072f7c213d96c2557188b674cd67e149d7",
+      "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+      "features.geojson": "d6db93c0225033f0e65b763910f9e5e7b47dc4ac",
+      "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+      "trim.json": "c108b9eff36661f6caca1c99c9d192604212e8b8",
+      "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+     },
+     "decorator": {
+      "drawing.svg": "dac73e25255b33eac46f1e617c83de38dcc3016d",
+      "edges.geojson": "1ef0cb339331453257e345b4d96eb49bd76dc85f",
+      "features.geojson": "d6db93c0225033f0e65b763910f9e5e7b47dc4ac",
+      "frame.json": "4184749806387c2c31f26a18395582c978ab0040",
+      "trim.json": "c108b9eff36661f6caca1c99c9d192604212e8b8",
+      "walkable.geojson": "ddbd54c625777833efd4546f6ae2c64dc72f9867"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -327,6 +423,26 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 5 started: regeneration ticket #1741; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 5 completed: r1: no open medium+"
   }
  ]
 }
