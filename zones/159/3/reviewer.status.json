@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -161,7 +161,47 @@
     "cartographer:garden-pond-wall",
     "cartographer:west-exit-way-shorter"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "335a410a12470d6edeac5e0c0a1096589c09ba4d",
+      "drawing.svg": "6d4f831ea6bc9a285c062aff183c53f65f5fed78",
+      "labels.json": "c06a189df5aca720f6f59629ce6deb82f72b20f7",
+      "map.svg": "70cab10956fb183107674861693f25956d9f6dc1"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the two garden ledges are cut square"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "K-9/c4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "A wall line runs across the end of the cave to Den of Rancor"
+      }
+     ],
+     "remarks": {
+      "cartographer:garden-pond-wall": "fdd46ad051b3",
+      "cartographer:west-exit-way-shorter": "f241b923f9b0"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -210,6 +250,11 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 3 started: regeneration ticket #1800; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
