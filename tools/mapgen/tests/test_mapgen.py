@@ -48,7 +48,7 @@ class OwnFrameTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.repo = tmp.name
-        os.makedirs(os.path.join(self.repo, 'zones', '900'))
+        os.makedirs(os.path.join(self.repo, 'zones', '900'), exist_ok=True)
         self.game = [MapRecord(900, i, 0, 2, 0, 0, 5470 + i) for i in (0, 1)]
         self.client = SimpleNamespace(map_records=lambda: {900: self.game})
 
@@ -75,8 +75,8 @@ class OwnFrameTests(unittest.TestCase):
 
     def test_mg_zones_lists_no_old_number_that_a_map_of_ours_has(self):
         self.client.file_table = lambda: {}
-        os.makedirs(os.path.join(self.repo, frame.ZONES_DIR))
-        with open(os.path.join(self.repo, frame.ZONES_DIR, '900.json'), 'w', encoding='utf-8') as fh:
+        os.makedirs(os.path.join(self.repo, 'zones', '900'), exist_ok=True)
+        with open(os.path.join(self.repo, 'zones', '900', 'first-addon.json'), 'w', encoding='utf-8') as fh:
             json.dump({'maps': [{'id': 0, 'bg': 'a.png'}, {'bg': 'b.png'}, {'bg': 'c.png'}]}, fh)
         self.zone()
         rest = lambda: [m['remapster'] for m in zonefile.build(900, self.client, self.repo)['remapster_only']]
@@ -112,13 +112,13 @@ class OwnFrameTests(unittest.TestCase):
         self.assertEqual(zonefile.build(900, self.client, self.repo)['decks'], decks)
 
     def test_a_zone_the_old_addon_never_had_gets_its_exits(self):
-        """201 has no file in the old addon's metadata/zones: setup stopped there (2026-12-31)."""
+        """201 has no first-addon.json: setup stopped there (2026-12-31)."""
         b = bundle.Bundle('900/0', self.repo)
         f = {'zone': 900, 'map_id': 0, 'remapster_map': None, 'record': {**self.OURS, 'file_id': None}}
         self.assertEqual(features.save_ornaments(b, f, [], '2026-11-27', self.repo)['theme'], 'default')
-        old = os.path.join(self.repo, frame.ZONES_DIR)
-        os.makedirs(old)
-        with open(os.path.join(old, '900.json'), 'w', encoding='utf-8') as fh:
+        old = os.path.join(self.repo, 'zones', '900')
+        os.makedirs(old, exist_ok=True)
+        with open(os.path.join(old, 'first-addon.json'), 'w', encoding='utf-8') as fh:
             fh.write('{ "style": "woe", "maps": [], }')
         self.assertEqual(features.save_ornaments(b, f, [], '2026-11-27', self.repo)['theme'], 'woe')
 

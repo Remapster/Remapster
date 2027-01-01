@@ -36,7 +36,7 @@ The owner settled three points on 2026-12-14. The rest of this page follows them
 | `addons/remapster/metadata/ornaments/strings/<lang>.json` | generator and translators | string table for text keys |
 | `addons/remapster/img/ornaments/symbols/*.svg` | artist | compass, banner ribbon, crests, stamps, arrows |
 
-`<id>` is the number the game gives the map. `map` in the file is the Remapster map number: the 1-based index into `addons/remapster/metadata/zones/<zone>.json` `maps[]`. `map_id` is the client's map record id, which can differ (Oztroja map 1 is map_id 1, but its map_id 15 is Remapster map 7).
+`<id>` is the number the game gives the map. `map` in the file is the Remapster map number: the 1-based index into `zones/<zone>/first-addon.json` `maps[]`. `map_id` is the client's map record id, which can differ (Oztroja map 1 is map_id 1, but its map_id 15 is Remapster map 7).
 
 ## Map file
 
@@ -183,7 +183,7 @@ Upper case and letter spacing are style, not text: the banner stores "Castle Ozt
 - `palette` names colours; styles refer to them as `@name`. A theme variant changes the palette and every style follows.
 - `extends` works on themes (shadowreign extends default and swaps the paper and ink) and on styles (`label.exit.field` extends `label.exit`).
 - A style holds one block per part: `text`, `sub`, `pre` (font, size in map units, weight, italic, case, letter spacing, line height, fill, halo, opacity), `leader`, `arrow`, `stroke` (colour, width, dash, arrow head), `dot` (shape, size, fill), and defaults for `layer`, `min_zoom`, `priority`, `collide`, `symbol`.
-- A map picks its theme with `theme`. The default is the zone's existing margin style (`addons/remapster/metadata/zones/<zone>.json` `style`: abyssea, dynamis, escha, shadowreign, woe), so themed parchment and themed runtime margins stay in step.
+- A map picks its theme with `theme`. The default is the zone's existing margin style (`zones/<zone>/first-addon.json` `style`: abyssea, dynamis, escha, shadowreign, woe), so themed parchment and themed runtime margins stay in step.
 
 The style keys in [`examples/theme-default.json`](examples/theme-default.json) cover every type in the survey. The naming is `<family>.<variant>`: `label.exit`, `label.exit.field`, `label.exit.residential`, `callout.password`, `callout.building`, `label.water.sea`, `note.handwritten`. Spalose can restyle all password callouts by editing `callout.password` once.
 
@@ -217,4 +217,4 @@ Decided by the owner on 2026-12-14: on a generated map the exit label is the cli
 ## What this does not cover
 
 - The map geometry itself (floor fill, walls, water, building fills, terrain colours). That is the SVG generator's job; ornaments draw on top.
-- Runtime markers (`addons/remapster/metadata/zones/*.json` markers, `addons/remapster/metadata/markers`). Ornaments complement them. The rules file says, per type, what the runtime already draws and how a rule avoids drawing it twice: zone-line exit labels replace the `zone` icon, floor-link labels are generated hidden where `map_*` markers exist.
+- Runtime markers (`zones/<zone>/first-addon.json` markers, `addons/remapster/metadata/markers`). Ornaments complement them. The rules file says, per type, what the runtime already draws and how a rule avoids drawing it twice: zone-line exit labels replace the `zone` icon, floor-link labels are generated hidden where `map_*` markers exist.

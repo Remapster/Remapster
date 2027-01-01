@@ -3,7 +3,7 @@
 One directory per zone, with fixed file names, so tools and people find a zone's data without a lookup. mapgen's spec defines it: [docs/mapgen/SPEC.md](../docs/mapgen/SPEC.md), sections 4 and 5. Add new names here when a step starts writing them.
 
 ```
-zones/world.json             the tree of regions, the name of every zone, and the theme of some (docs/zone-data.md, as the five below)
+zones/world.json             the tree of regions, the name of every zone, and the theme of some (docs/zone-data.md, as the six below)
 zones/version.txt            the number of this set of maps, a plain number: whoever publishes a new set, in the addon or as DATs, makes it one
                              higher first. It is the fourth number of the addon's version
 zones/water-names.json       where the names of seas, rivers and lakes may stand, measured by hand, for the decorator (SPEC 39)
@@ -13,6 +13,8 @@ zones/<zone>/                zone-wide files (npcs.json, icons.json: names reser
   jumps.json                 the places that players are carried between, where a zone has them (SPEC 58)
   exits.generated.json       the exits tools/gatherers finds in the game's files; a new run replaces it
   seen.json                  what the old addon's debug mode saw in the game
+  first-addon.json           the first addon's own file of the zone, with comments: its maps, with the names of the hand-drawn pictures and where they
+                             lie, and its markers. Only mapgen reads it. Nobody edits it: the markers that count are in markers.json and exits.json
   floors.json                the floor boxes made by hand
   zone.json                  the zone's maps: the game's id, the level, name, Remapster's number and picture, or none; and the
                              editors' marks, "same_as", "part_of", "empty", "alternate_of", and "frame", a place and scale of our own
@@ -86,4 +88,4 @@ Rules:
 - **Writes** go through a temporary file and a rename, so a file made read-only through a hardlink (the role's sandbox) can still be replaced. `tools/mapgen/imgio.py` reads and writes the images; `zone_dir()` in `tools/mapgen/bundle.py` is the one place that turns the map's number into its folder.
 - **Caches and runs.** Collision triangles, Recast spans, renders and the extraction go to the work root's `cache/<zone>/<id>/`; the roles' sandboxes, check output and run reports to its `runs/<zone>/<id>/`. Not here.
 - **Folders without a map.** A zone that mapgen draws nothing of has only the files of [docs/zone-data.md](../docs/zone-data.md), and no `zone.json`.
-- **The old addon** loads nothing from here. It has its own copy of the markers in `addons/remapster/metadata/zones`, which nobody edits any more, and its pictures in `addons/remapster/img/maps`, which is not in this repository.
+- **The first addon** loads nothing from here. It is not in this repository, nor are its pictures. Of its data this has each zone's `first-addon.json`, and `zones/first-addon.no_map.json`, what it showed in a zone without a map.

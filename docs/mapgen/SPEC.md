@@ -132,7 +132,7 @@ zones/
 - **Per-map files** go in `<id>/`, always, even for a one-map zone, so no tool needs a special case. **Zone-wide files** go in the zone root.
 - **Everything else goes to the work root** (section 24): caches rebuilt from the DATs (collision triangles, Recast spans, reach, R0 renders, the texture and game maps, the extraction) to `cache/<zone>/<id>/`, and a run's files (sandboxes, check outputs, brief, reports, review images) to `runs/<zone>/<id>/`. They are not part of `zones/`. A stage reads its inputs from `zones/` or the work root, and writes named outputs to `zones/` and the rest to the work root.
 - **No manifest.** The fixed names and the sidecars carry everything. A manifest is added only if a zone ever needs files outside the list.
-- **What the addon loads stays with the addon**: `addons/remapster/metadata/zones/<zone>.json` (map numbers, and the old copy of the hand-placed markers, whose place is `zones/` since 2026-12-24, [zone-data.md](../zone-data.md)) and `addons/remapster/img/maps/<map>.png` (Spalose's art). What only mapgen reads and writes is here since 2026-12-22 (section 35): `ornaments.json` (labels) and `settings.json` (settings and findings) in the map's folder.
+- **What the first addon had of a zone** is `zones/<zone>/first-addon.json` (map numbers, and the old copy of the hand-placed markers, which nobody edits any more, [zone-data.md](../zone-data.md)), until 2027-01-01 `addons/remapster/metadata/zones/<zone>.json`. Its pictures, `addons/remapster/img/maps/<map>.png` (Spalose's art), are not in this repository. What only mapgen reads and writes is here since 2026-12-22 (section 35): `ornaments.json` (labels) and `settings.json` (settings and findings) in the map's folder.
 - **Not in `zones/`:** the texture and game maps (Q1). Both are renders of Square Enix data, both can be rebuilt from the DATs, and both live in the work root's `cache/` (section 24).
 - **The shipped SVG** is `zones/<zone>/<id>/map.svg` (Q3). `img/svg/` is not used; it holds nothing yet.
 - **Not in `zones/`**: anything that shows Spalose's art. `check` writes its comparisons to the work root only.
@@ -1336,7 +1336,7 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 - `151_1` still means Remapster's map 1, the way `addons/remapster/img/maps` names its pictures. The command says which map of the game that is. Where Remapster has one picture for two of the game's maps, or a map the game does not have, it says that instead.
 - The addon's `metadata/` and `img/` keep Remapster's numbers.
 
-**`zones/<zone>/zone.json`** lists the zone's maps. `mg zones [<zone> ...]` writes it from the client and `addons/remapster/metadata/zones`, and keeps what the editors wrote.
+**`zones/<zone>/zone.json`** lists the zone's maps. `mg zones [<zone> ...]` writes it from the client and the zone's `first-addon.json`, and keeps what the editors wrote.
 
 | field | what | from |
 |---|---|---|
@@ -1344,7 +1344,7 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 | `type`, `look`, `wade`, of the zone or of one map in `maps` | city, world, dungeon or battlefield; for a battlefield the type whose look it takes; whether its water can be walked through (section 37) | an editor: `mg zones 85 --type dungeon`. `wade` is written once for a new zone |
 | `maps[].id` | the game's number | the client's map records |
 | `maps[].name` | the map's name, or null | the zone's when it has one map, else people |
-| `maps[].remapster`, `image` | its place, from 1, in `maps` of `addons/remapster/metadata/zones/<zone>.json`, and its picture in `addons/remapster/img/maps`; null without one | `addons/remapster/metadata/zones` |
+| `maps[].remapster`, `image` | its place, from 1, in `maps` of `zones/<zone>/first-addon.json`, and the name of its hand-drawn picture; null without one | `first-addon.json` |
 | `maps[].visual_id`, `visual_id_uncertain` | the number players see (section 51); `true` where nobody has made sure of it | people |
 | `maps[].linked_by` | what ties the two: the `id` there, its picture's DAT, or both having one map | computed |
 | `maps[].level` | the storey of the zone the map lies on, 0 the lowest (section 43) | computed from the height maps by `mg levels` and a title's step; an editor's where `"level_by_hand": true` stands beside it |
@@ -1535,6 +1535,8 @@ Added 2026-12-22 (Akaden). The repository was the addon's folder with everything
 | `docs/icons/inventory.py` | `tools/icons/` |
 | `docs/ornaments/validate.py`, `make_examples.py`, `scan_art.py` | `tools/ornaments/` |
 | `pipeline.settings.json` | `mapgen.settings.json` |
+
+Since 2027-01-01 nothing of the first addon is under `addons/` any more: `addons/remapster/metadata/zones/<zone>.json` is `zones/<zone>/first-addon.json`. Its name and contents are its own, with comments, and `frame.zone_doc` reads it. `zones/first-addon.no_map.json` is what it showed where it had no map; no tool reads that one.
 
 - Sections 12 to 15 and the review responses keep the old names: they say what was done then.
 - **The hand-drawn maps stay hidden.** The guards (`sandbox.TRACES`, `sandbox.DRAWN`, `ui.NEVER`) match `img/maps` under any folder, and `assets/examples`, where the crops are. The tests take the folder from `refs.ART_DIR`, so another move that a guard does not follow fails them. The gallery was the one exception until 2026-12-31 (section 9.5).

@@ -4,7 +4,7 @@ Remapster shows better maps in Final Fantasy XI: an addon by Akaden, first with 
 
 | folder | what it is |
 |---|---|
-| [`addons/`](addons/) | [`remapster2/`](addons/remapster2/README.md) is the next map addon, for Windower 4 and Ashita v4, in development. `remapster/` is only what mapgen reads of the first addon, `metadata/zones`: its code and its pictures, the hand-drawn maps among them, are not in this repository. |
+| [`addons/`](addons/) | [`remapster2/`](addons/remapster2/README.md) is the next map addon, for Windower 4 and Ashita v4, in development. The first addon is not in this repository, neither its code nor its pictures, the hand-drawn maps among them. What mapgen reads of its data is in `zones/<zone>/first-addon.json`. |
 | [`assets/`](assets/README.md) | Stencils, the style's data, and example pictures. |
 | [`docs/`](docs/README.md) | Texts: mapgen's spec and installation, the measurements behind the style, the rules for icons and ornaments. |
 | [`tools/`](tools/) | Scripts. [`mapgen/`](tools/mapgen/README.md) makes maps, [`gatherers/`](tools/gatherers/README.md) places markers, [`mapdat/`](tools/mapdat/README.md) puts a PNG into a map file of the game; `style/`, `icons/` and `ornaments/` hold the small ones. |
@@ -29,7 +29,7 @@ Remapster is made by Akaden and Spalose.
 | what | licence |
 |---|---|
 | the code: all scripts and programs, with the examples that mapgen works from (`assets/examples`, `assets/style`) and the stencils, ornaments and the torn edge that it draws with (`assets/stencils`, `assets/ornaments`, `assets/edge`), the pictures of ships that are made from the stencils, and the scripts of the agents in `zones/` | [Apache License 2.0](LICENSE). Whoever passes it on, changed or not, passes on [`NOTICE`](NOTICE) too, which names the project |
-| the art: the maps, also the hand-drawn ones wherever the project publishes them (but not the examples above), the markers, the paper, the five themes of the addon, and the map data in `zones/`, `addons/remapster/metadata` and `tools/gatherers/bounds.json` | [the licence of the art](ART-LICENCE.md). All rights stay with Akaden and Spalose. Screenshots, streams and videos of the game with the map in them need no permission. The themes `midnight`, `blueprint`, `dark-clean` and `game` may be the start of a theme of your own, if it names us |
+| the art: the maps, also the hand-drawn ones wherever the project publishes them (but not the examples above), the markers, the paper, the five themes of the addon, and the map data in `zones/` and `tools/gatherers/bounds.json` | [the licence of the art](ART-LICENCE.md). All rights stay with Akaden and Spalose. Screenshots, streams and videos of the game with the map in them need no permission. The themes `midnight`, `blueprint`, `dark-clean` and `game` may be the start of a theme of your own, if it names us |
 | the work of others: fonts, crates, libraries, code that says so in the file | their own. For mapgen they are in [`THIRD_PARTY.md`](tools/mapgen/THIRD_PARTY.md). The packages of the addon have those of all that is built into the DLL |
 
 Anyone may publish a changed version of the addon. It may not have our art or our map data in it unless Akaden or Spalose said yes. Only a theme that somebody made from `midnight`, `blueprint`, `dark-clean` or `game` needs no yes there, if it names us and has no pieces of `paper` in it.

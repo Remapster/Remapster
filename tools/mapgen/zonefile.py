@@ -14,8 +14,8 @@ root's runs/ and cache/. The id is the number the game itself gives the map and 
 
 Where each field comes from (`mapgen zones` writes them again; it keeps what the editors wrote):
 - `id`: the client's map records (FFXiMain.dll, tools/gatherers/dat.py);
-- `remapster`, `image`: the map's place, from 1, in `maps` of the addon's (addons/remapster/) metadata/zones/<zone>.json, and its `bg`, a file
-  of its img/maps. null: Remapster has no map for it. One Remapster map may show two of the game's (9/8 and 9/9 are its map 16);
+- `remapster`, `image`: the map's place, from 1, in `maps` of the first addon's zones/<zone>/first-addon.json, and its `bg`, the
+  name of the hand-drawn picture. null: Remapster has no map for it. One Remapster map may show two of the game's (9/8 and 9/9 are its map 16);
 - `visual_id`: the number players see, an editor's (mapnumbers.py); `visual_id_uncertain`: true where nobody has made sure of it;
 - `linked_by`: what ties the two: `zone file id` (the `id` there), `zone file dat path` (its picture's DAT is the record's)
   or `only record` (both have one map);
@@ -333,7 +333,7 @@ def old_id(zone, n, repo='.'):
 # ---- writing it ---------------------------------------------------------------------------------------------------------
 
 def links(records, entries, file_ids):
-    """{game map id: (Remapster's number, how)} from a zone's client records and its `maps` in metadata/zones: by the map's
+    """{game map id: (Remapster's number, how)} from a zone's client records and its `maps` in first-addon.json: by the map's
     `id`, else its picture's DAT, else when both have one map. The first to claim a map has it."""
     by_id, out = {r.map_id: r for r in records}, {}
     for n, e in enumerate(entries, 1):
@@ -350,18 +350,19 @@ def links(records, entries, file_ids):
 
 
 def build(zone, client, repo='.', file_ids=None):
-    """The zone's zone.json as the client and metadata/ give it, with what the editors wrote in the one that is there; None for
+    """The zone's zone.json as the client and first-addon.json give it, with what the editors wrote in the one that is there; None for
     a zone the client has no map of."""
     from tools.gatherers.cli import zone_name
-    from .frame import ZONES_DIR as OLD
-    from .frame import load_lenient
+    from .frame import zone_doc
     records = sorted(client.map_records().get(zone, []), key=lambda r: r.map_id)
     if not records:
         return None
     if file_ids is None:
         file_ids = {rel.replace('\\', '/'): fid for fid, rel in client.file_table().items()}
-    p = os.path.join(repo, OLD, f'{zone}.json')
-    entries = (load_lenient(p).get('maps') or []) if os.path.exists(p) else []
+    try:
+        entries = zone_doc(zone, repo).get('maps') or []
+    except FileNotFoundError:                            # the first addon never had the zone
+        entries = []
     by = links(records, entries, file_ids)
     old = load(zone, repo) or {'maps': []}
     had = {m['id']: m for m in old['maps']}

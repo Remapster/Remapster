@@ -91,9 +91,7 @@ class PureTests(unittest.TestCase):
         """Also on a map with a frame of our own: the old addon's pixels are those of its picture, in another frame (202/0, 2026-12-31)."""
         with tempfile.TemporaryDirectory() as repo:
             os.makedirs(os.path.join(repo, 'zones', '7'))
-            old = os.path.join(repo, 'addons', 'remapster', 'metadata', 'zones')
-            os.makedirs(old)
-            with open(os.path.join(old, '7.json'), 'w') as fh:
+            with open(zonedata.path(7, zonedata.FIRST_ADDON, repo), 'w') as fh:
                 fh.write('{"maps": [{"markers": [{"marker": "protocrystal", "x": 1048, "y": 1072}, {"marker": "homepoint_1", "x": 9, "y": 9}]}]}')
 
             def write(name, *rows):

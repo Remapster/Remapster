@@ -13,7 +13,7 @@ Files and folders are named here as they are in the source repository of the pro
 | the hand-drawn maps | wherever the project publishes them. Only the examples below are not art here |
 | the hand-drawn routes that lie over a map | `addons/remapster2/routes` |
 | the maps that mapgen draws | `map.svg` and the other drawings in `zones/` |
-| the map data: markers, exits, positions and shapes | everything else in `zones/` but the scripts, and `addons/remapster/metadata`. The data and text files in the folders `mapgen-artifacts` are part of it, and so are the boxes in `tools/gatherers/bounds.json`, which say which map a part of a zone belongs to |
+| the map data: markers, exits, positions and shapes | everything else in `zones/` but the scripts. The data and text files in the folders `mapgen-artifacts` are part of it, and so are the boxes in `tools/gatherers/bounds.json`, which say which map a part of a zone belongs to |
 | the markers | the PNG files in `addons/remapster2/themes/paper/paper/icons` and in `assets/markers` |
 | the paper | `assets/paper` |
 | the themes | `paper`, `midnight`, `blueprint`, `dark-clean` and `game`: their folders in `addons/remapster2/themes`, and the zip that is made of each |
@@ -35,7 +35,7 @@ The fonts in the themes have licences of their own, which lie beside them.
 
 ## The community mapping effort
 
-Some of the map data was gathered for the first Remapster, about ten years ago, in a community mapping effort: by us and by helpers. We thank everybody who took part. These are the positions with `"source": "community"` in `zones/<zone>/markers.json`, which also stand in comments in `addons/remapster/metadata/zones`, and the boxes in `tools/gatherers/bounds.json`. They belong to the art like the rest of the map data, and everything in this licence goes for them too.
+Some of the map data was gathered for the first Remapster, about ten years ago, in a community mapping effort: by us and by helpers. We thank everybody who took part. These are the positions with `"source": "community"` in `zones/<zone>/markers.json`, which also stand in comments in `zones/<zone>/first-addon.json`, and the boxes in `tools/gatherers/bounds.json`. They belong to the art like the rest of the map data, and everything in this licence goes for them too.
 
 ## What you may do
 
