@@ -609,6 +609,19 @@
     <path class="rm-f-one_way" fill-rule="evenodd" d="M24.57 10.99 A9.6 9.6 0 1 1 10.99 24.57 A9.6 9.6 0 1 1 24.57 10.99 Z M20.75 14.81 A4.2 4.2 0 1 1 14.81 20.75 A4.2 4.2 0 1 1 20.75 14.81 Z"/>
     <path class="rm-f-one_way" d="M25.56 21.88 L21.88 25.56 L26.12 29.8 L20.89 35.03 L24.28 38.42 L29.52 33.19 L31.5 35.17 L27.39 39.27 L30.79 42.67 L38.57 34.89 Z"/>
   </symbol>
+<symbol id="rm-sack" viewBox="0 0 48 48" rm:anchor="24 24" style="overflow:visible">
+    <title>Item sack: a small full sack, tied at its neck with a light cord, in the red of the jump line, with a light glow.</title>
+    <g class="rm-glow rm-c-one_way_light" fill="none" stroke-linecap="round" stroke-linejoin="round" style="mix-blend-mode:screen">
+      <path stroke-width="8" stroke-opacity="0.0624" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/>
+      <path stroke-width="7.04" stroke-opacity="0.159" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/>
+      <path stroke-width="6.08" stroke-opacity="0.225" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/>
+      <path stroke-width="5.12" stroke-opacity="0.243" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/>
+      <path stroke-width="4.16" stroke-opacity="0.135" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/>
+    </g>
+    <path class="rm-f-one_way_light" d="M20 14.4 H28 V19.4 H20 Z"/>
+    <path class="rm-f-one_way" d="M20 15.2 L14.8 8.4 Q17.8 5 21 7.6 Q24 4.2 27 7.6 Q30.2 5 33.2 8.4 L28 15.2 Z"/>
+    <path class="rm-f-one_way" d="M20 18.6 C14.6 22 10.6 28 10.6 33.6 C10.6 39 14 41.4 24 41.4 C34 41.4 37.4 39 37.4 33.6 C37.4 28 33.4 22 28 18.6 Z"/>
+  </symbol>
 <symbol id="rm-one-way" viewBox="0 0 112 40" rm:anchor="44 21" style="overflow:visible">
     <title>One-way arrow. Its tail lies where people come from, its head where they get to. It points right; turn it with rotate.</title>
     <g class="rm-glow rm-c-one_way_light" fill="none" stroke-linecap="round" stroke-linejoin="round" style="mix-blend-mode:screen">
@@ -1501,64 +1514,69 @@
 <text x="40" y="9850.6" class="rm-t-building" style="font-size:28px">key</text>
 <text x="40" y="9880.6" class="rm-t-door" style="font-size:20px;font-style:normal">48x48 px, anchor 24,24</text>
 <rect x="430" y="9588" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
-<use href="#rm-one-way" xlink:href="#rm-one-way" x="435" y="9666.1" width="210" height="75"/>
-<path style="stroke:#c0241c;stroke-width:2;fill:none" d="M511.5 9705.475 h12 M517.5 9699.475 v12"/>
-<text x="430" y="9850.6" class="rm-t-building" style="font-size:28px">one-way</text>
-<text x="430" y="9880.6" class="rm-t-door" style="font-size:20px;font-style:normal">112x40 px, anchor 44,21</text>
+<use href="#rm-sack" xlink:href="#rm-sack" x="468" y="9631.6" width="144" height="144"/>
+<path style="stroke:#c0241c;stroke-width:2;fill:none" d="M534 9703.6 h12 M540 9697.6 v12"/>
+<text x="430" y="9850.6" class="rm-t-building" style="font-size:28px">sack</text>
+<text x="430" y="9880.6" class="rm-t-door" style="font-size:20px;font-style:normal">48x48 px, anchor 24,24</text>
 <rect x="820" y="9588" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
-<use href="#rm-ship-airship" xlink:href="#rm-ship-airship" x="825" y="9598.6" width="210" height="210"/>
-<path style="stroke:#c0241c;stroke-width:2;fill:none" d="M924 9703.6 h12 M930 9697.6 v12"/>
-<text x="820" y="9850.6" class="rm-t-building" style="font-size:28px">ship-airship</text>
-<text x="820" y="9880.6" class="rm-t-door" style="font-size:20px;font-style:normal">204x204 px, anchor 102,102</text>
+<use href="#rm-one-way" xlink:href="#rm-one-way" x="825" y="9666.1" width="210" height="75"/>
+<path style="stroke:#c0241c;stroke-width:2;fill:none" d="M901.5 9705.475 h12 M907.5 9699.475 v12"/>
+<text x="820" y="9850.6" class="rm-t-building" style="font-size:28px">one-way</text>
+<text x="820" y="9880.6" class="rm-t-door" style="font-size:20px;font-style:normal">112x40 px, anchor 44,21</text>
 <rect x="1210" y="9588" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
-<use href="#rm-ship-ferry" xlink:href="#rm-ship-ferry" x="1215" y="9598.6" width="210" height="210"/>
+<use href="#rm-ship-airship" xlink:href="#rm-ship-airship" x="1215" y="9598.6" width="210" height="210"/>
 <path style="stroke:#c0241c;stroke-width:2;fill:none" d="M1314 9703.6 h12 M1320 9697.6 v12"/>
-<text x="1210" y="9850.6" class="rm-t-building" style="font-size:28px">ship-ferry</text>
-<text x="1210" y="9880.6" class="rm-t-door" style="font-size:20px;font-style:normal">198x198 px, anchor 99,99</text>
+<text x="1210" y="9850.6" class="rm-t-building" style="font-size:28px">ship-airship</text>
+<text x="1210" y="9880.6" class="rm-t-door" style="font-size:20px;font-style:normal">204x204 px, anchor 102,102</text>
 <rect x="1600" y="9588" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
-<use href="#rm-ship-manaclipper" xlink:href="#rm-ship-manaclipper" x="1652.4" y="9646" width="115.2" height="115.2"/>
+<use href="#rm-ship-ferry" xlink:href="#rm-ship-ferry" x="1605" y="9598.6" width="210" height="210"/>
 <path style="stroke:#c0241c;stroke-width:2;fill:none" d="M1704 9703.6 h12 M1710 9697.6 v12"/>
-<text x="1600" y="9850.6" class="rm-t-building" style="font-size:28px">ship-manaclipper</text>
-<text x="1600" y="9880.6" class="rm-t-door" style="font-size:20px;font-style:normal">38x38 px, anchor 19,19</text>
+<text x="1600" y="9850.6" class="rm-t-building" style="font-size:28px">ship-ferry</text>
+<text x="1600" y="9880.6" class="rm-t-door" style="font-size:20px;font-style:normal">198x198 px, anchor 99,99</text>
 <rect x="1990" y="9588" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
-<use href="#rm-banner-sandoria" xlink:href="#rm-banner-sandoria" x="1995" y="9619.1625" width="210" height="168.875"/>
+<use href="#rm-ship-manaclipper" xlink:href="#rm-ship-manaclipper" x="2042.4" y="9646" width="115.2" height="115.2"/>
 <path style="stroke:#c0241c;stroke-width:2;fill:none" d="M2094 9703.6 h12 M2100 9697.6 v12"/>
-<text x="1990" y="9850.6" class="rm-t-building" style="font-size:28px">banner-sandoria</text>
-<text x="1990" y="9880.6" class="rm-t-door" style="font-size:20px;font-style:normal">480x386 px, anchor 240,193</text>
+<text x="1990" y="9850.6" class="rm-t-building" style="font-size:28px">ship-manaclipper</text>
+<text x="1990" y="9880.6" class="rm-t-door" style="font-size:20px;font-style:normal">38x38 px, anchor 19,19</text>
 <rect x="40" y="9918" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
-<use href="#rm-banner-bastok" xlink:href="#rm-banner-bastok" x="56.1818" y="9928.6" width="187.6364" height="210"/>
+<use href="#rm-banner-sandoria" xlink:href="#rm-banner-sandoria" x="45" y="9949.1625" width="210" height="168.875"/>
 <path style="stroke:#c0241c;stroke-width:2;fill:none" d="M144 10033.6 h12 M150 10027.6 v12"/>
-<text x="40" y="10180.6" class="rm-t-building" style="font-size:28px">banner-bastok</text>
-<text x="40" y="10210.6" class="rm-t-door" style="font-size:20px;font-style:normal">344x385 px, anchor 172,192</text>
+<text x="40" y="10180.6" class="rm-t-building" style="font-size:28px">banner-sandoria</text>
+<text x="40" y="10210.6" class="rm-t-door" style="font-size:20px;font-style:normal">480x386 px, anchor 240,193</text>
 <rect x="430" y="9918" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
-<use href="#rm-banner-windurst" xlink:href="#rm-banner-windurst" x="435" y="9953.975" width="210" height="159.25"/>
+<use href="#rm-banner-bastok" xlink:href="#rm-banner-bastok" x="446.1818" y="9928.6" width="187.6364" height="210"/>
 <path style="stroke:#c0241c;stroke-width:2;fill:none" d="M534 10033.6 h12 M540 10027.6 v12"/>
-<text x="430" y="10180.6" class="rm-t-building" style="font-size:28px">banner-windurst</text>
-<text x="430" y="10210.6" class="rm-t-door" style="font-size:20px;font-style:normal">480x364 px, anchor 240,182</text>
+<text x="430" y="10180.6" class="rm-t-building" style="font-size:28px">banner-bastok</text>
+<text x="430" y="10210.6" class="rm-t-door" style="font-size:20px;font-style:normal">344x385 px, anchor 172,192</text>
 <rect x="820" y="9918" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
-<use href="#rm-banner-jeuno" xlink:href="#rm-banner-jeuno" x="825" y="9941.4864" width="210" height="184.2273"/>
+<use href="#rm-banner-windurst" xlink:href="#rm-banner-windurst" x="825" y="9953.975" width="210" height="159.25"/>
 <path style="stroke:#c0241c;stroke-width:2;fill:none" d="M924 10033.6 h12 M930 10027.6 v12"/>
-<text x="820" y="10180.6" class="rm-t-building" style="font-size:28px">banner-jeuno</text>
-<text x="820" y="10210.6" class="rm-t-door" style="font-size:20px;font-style:normal">440x386 px, anchor 220,193</text>
+<text x="820" y="10180.6" class="rm-t-building" style="font-size:28px">banner-windurst</text>
+<text x="820" y="10210.6" class="rm-t-door" style="font-size:20px;font-style:normal">480x364 px, anchor 240,182</text>
 <rect x="1210" y="9918" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
-<use href="#rm-banner-ahturhgan" xlink:href="#rm-banner-ahturhgan" x="1215" y="9961.225" width="210" height="144.75"/>
+<use href="#rm-banner-jeuno" xlink:href="#rm-banner-jeuno" x="1215" y="9941.4864" width="210" height="184.2273"/>
 <path style="stroke:#c0241c;stroke-width:2;fill:none" d="M1314 10033.6 h12 M1320 10027.6 v12"/>
-<text x="1210" y="10180.6" class="rm-t-building" style="font-size:28px">banner-ahturhgan</text>
-<text x="1210" y="10210.6" class="rm-t-door" style="font-size:20px;font-style:normal">560x386 px, anchor 280,193</text>
+<text x="1210" y="10180.6" class="rm-t-building" style="font-size:28px">banner-jeuno</text>
+<text x="1210" y="10210.6" class="rm-t-door" style="font-size:20px;font-style:normal">440x386 px, anchor 220,193</text>
 <rect x="1600" y="9918" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
-<use href="#rm-banner-adoulin" xlink:href="#rm-banner-adoulin" x="1605" y="9932.275" width="210" height="202.65"/>
+<use href="#rm-banner-ahturhgan" xlink:href="#rm-banner-ahturhgan" x="1605" y="9961.225" width="210" height="144.75"/>
 <path style="stroke:#c0241c;stroke-width:2;fill:none" d="M1704 10033.6 h12 M1710 10027.6 v12"/>
-<text x="1600" y="10180.6" class="rm-t-building" style="font-size:28px">banner-adoulin</text>
-<text x="1600" y="10210.6" class="rm-t-door" style="font-size:20px;font-style:normal">400x386 px, anchor 200,193</text>
+<text x="1600" y="10180.6" class="rm-t-building" style="font-size:28px">banner-ahturhgan</text>
+<text x="1600" y="10210.6" class="rm-t-door" style="font-size:20px;font-style:normal">560x386 px, anchor 280,193</text>
 <rect x="1990" y="9918" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
-<use href="#rm-banner-tavnazia" xlink:href="#rm-banner-tavnazia" x="1995" y="9938.0104" width="210" height="191.1792"/>
+<use href="#rm-banner-adoulin" xlink:href="#rm-banner-adoulin" x="1995" y="9932.275" width="210" height="202.65"/>
 <path style="stroke:#c0241c;stroke-width:2;fill:none" d="M2094 10033.6 h12 M2100 10027.6 v12"/>
-<text x="1990" y="10180.6" class="rm-t-building" style="font-size:28px">banner-tavnazia</text>
-<text x="1990" y="10210.6" class="rm-t-door" style="font-size:20px;font-style:normal">424x386 px, anchor 212,193</text>
+<text x="1990" y="10180.6" class="rm-t-building" style="font-size:28px">banner-adoulin</text>
+<text x="1990" y="10210.6" class="rm-t-door" style="font-size:20px;font-style:normal">400x386 px, anchor 200,193</text>
 <rect x="40" y="10248" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
-<use href="#rm-compass" xlink:href="#rm-compass" x="57.2093" y="10258.6" width="185.5814" height="210"/>
-<path style="stroke:#c0241c;stroke-width:2;fill:none" d="M144 10371.9023 h12 M150 10365.9023 v12"/>
-<image href="../examples/style/compass.jpg" xlink:href="../examples/style/compass.jpg" x="270" y="10293" width="140" height="140" preserveAspectRatio="xMidYMid slice"/>
-<text x="40" y="10510.6" class="rm-t-building" style="font-size:28px">compass</text>
-<text x="40" y="10540.6" class="rm-t-door" style="font-size:20px;font-style:normal">380x430 px, anchor 190,232</text>
+<use href="#rm-banner-tavnazia" xlink:href="#rm-banner-tavnazia" x="45" y="10268.0104" width="210" height="191.1792"/>
+<path style="stroke:#c0241c;stroke-width:2;fill:none" d="M144 10363.6 h12 M150 10357.6 v12"/>
+<text x="40" y="10510.6" class="rm-t-building" style="font-size:28px">banner-tavnazia</text>
+<text x="40" y="10540.6" class="rm-t-door" style="font-size:20px;font-style:normal">424x386 px, anchor 212,193</text>
+<rect x="430" y="10248" width="220" height="230" rx="6" style="fill:none;stroke:#00000018"/>
+<use href="#rm-compass" xlink:href="#rm-compass" x="447.2093" y="10258.6" width="185.5814" height="210"/>
+<path style="stroke:#c0241c;stroke-width:2;fill:none" d="M534 10371.9023 h12 M540 10365.9023 v12"/>
+<image href="../examples/style/compass.jpg" xlink:href="../examples/style/compass.jpg" x="660" y="10293" width="140" height="140" preserveAspectRatio="xMidYMid slice"/>
+<text x="430" y="10510.6" class="rm-t-building" style="font-size:28px">compass</text>
+<text x="430" y="10540.6" class="rm-t-door" style="font-size:20px;font-style:normal">380x430 px, anchor 190,232</text>
 </svg>
