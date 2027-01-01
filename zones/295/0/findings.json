@@ -78,6 +78,38 @@
     "whole": "Beside the original only the closed ways and the names differ; texture, floor data and stops show no other new way, wall, road, water or building. No exit arrow is left over. Two names are wrong here: Dynamis - Bastok (K-8, L-8) and Dynamis - Bastok [D] (H-9, I-9), see the finding. changes.md cannot list them, as the original has them too. The drops without a line are settled by the handoff crates. Ground out of reach: E-8 is two gold buildings; the terrace at H-8 stays open, as its stairs are plain in the texture (handoff auction-stairs)."
    },
    "summary": "The four ways out of the original are closed at the right spots, and the names of buildings nobody can enter are gone. New since the last review are two names that came over from the original, Dynamis - Bastok and Dynamis - Bastok [D]. They name ways into Dynamis that lie in Bastok Mines and not in this zone, so they have to go. Nothing else is to be changed."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T06:42Z",
+   "reviewed": {
+    "decor.svg": "014f270b97dd375463bb585a4db879630b568e40",
+    "drawing.svg": "9da3d2249b7bcf5150fb0c49c895dd46fb29d337",
+    "labels.json": "5e08a729311b0e7700c10789590be115496fc4b7",
+    "map.svg": "b232e1d8e86c26896ac65653db15f1d65e13a241"
+   },
+   "coverage": {
+    "J-7": "No change; walkway, sunken street and gold as in the original.",
+    "K-7": "No change; the gold block has no name, rightly.",
+    "G-8": "No change; the Depot, its name and the covered way are as in the original.",
+    "H-8": "No change; three stairs open to the terrace, the leader's dot stands well inside the gold.",
+    "I-8": "No change; stairs and walls of the terrace are clean.",
+    "J-8": "No change; the street wall is one clean line.",
+    "K-8": "Dynamis - Bastok and its leader are gone, nothing left of them. The court with its stairs and the block in the middle is clean.",
+    "L-8": "The name is gone. wall-t97461 closes the court all along the east, and nothing stands behind it.",
+    "G-9": "No change; the leader of South Auction House crosses the walls as in the original.",
+    "H-9": "Dynamis - Bastok [D] is gone; clear floor and the gate's stairs remain.",
+    "I-9": "The dot and leader are gone. Stairs on the west, the stables' yard on the east, both clean.",
+    "J-9": "No change; yard, tower and the building without a name are clean.",
+    "K-9": "No change; the court's south wall and the cliff line join well.",
+    "L-9": "No change; the court's corner is closed, wall-40 runs on as in the original.",
+    "M-9": "No change; only the tapered end of wall-40 at its west edge, else bare paper.",
+    "H-10": "No change; the gate is closed between the towers. Bastok Mines and South Gate are clear of all lines.",
+    "I-10": "No change; the wall is closed and the cliff line tapers.",
+    "J-10": "No change; the wall is closed, the cliff line runs below it."
+   },
+   "summary": "The two names of ways into Dynamis are gone with their leaders, and nothing else changed. The map is its approved original with the four ways out closed and the names taken out that do not hold here. No findings are open."
   }
  ],
  "findings": [
@@ -131,7 +163,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Two names of ways into Dynamis that are not in this zone",
@@ -154,6 +186,13 @@
       "door.dynamis_d",
       "door.dynamis"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both labels and their leaders are gone from the map in H-9, I-9, K-8 and L-8. Bastok Mines is unchanged, and nothing else moved."
     }
    ]
   }
