@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "297/0",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -45,6 +45,28 @@
     "G-10": "West bed, corner block and the plaza's south wall unchanged, clean."
    },
    "summary": "The one open fault is mended: the exit to Ru'Lude Gardens has its name just below the floor it belongs to. Nothing else in the map changed."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T07:02Z",
+   "reviewed": {
+    "decor.svg": "37c87c580841cd358dc8754f1710b5d5fb2d9f56",
+    "drawing.svg": "593959a95d9ff1605ee4bd6e355a281f42374ddc",
+    "labels.json": "c036ef0e503f5276dd95ea32a67bb880411db8fe",
+    "map.svg": "cb421117580a1a439d18619997e252cfecc51077"
+   },
+   "coverage": {
+    "S1": "the palace stands as a gold shape, closed along its front wall, with no floor behind it and no name; the steps to the shut door are as on the original",
+    "S2": "the corridor lies open with solid walls and its four steps, the gallery is closed at its north door, the east vestibule ends at the gold block; heights and texture agree",
+    "S3": "the west vestibule is closed at the gold block, which keeps its shape without a name (N-15)",
+    "S4": "the exit's floor is closed all round, as it should be; the dot on it belongs to dynamis-jeuno-d, a name that is wrong here, see the new finding",
+    "S5": "the embassy rooms are gone, the porch is closed under its balcony, beds and plaza as in the texture",
+    "S6": "the south gate is closed, with no floor, name or arrow behind it; the lifts end at the gold; the south porch is closed; heights and texture agree",
+    "S7": "the embassy rooms are gone and the porch is closed; the dot at the lower edge belongs to dynamis-jeuno, a name that is wrong here, see the new finding",
+    "whole": "same ground, rings and platforms as the original but for the listed places, and the walkable floor and texture show no other way; the only fault is the two names of ways into Dynamis, taken over from the original"
+   },
+   "summary": "Walls, floors and closed ways follow the original and show what this zone closes. The regeneration brought in two names from the original, Dynamis - Jeuno and Dynamis - Jeuno [D], that mark ways into Dynamis. Here they name ways that do not exist, one of them at the spot of the real exit to Ru'Lude Gardens."
   }
  ],
  "findings": [
@@ -89,6 +111,37 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The name is there in the door type, on two lines, right below the floor of the exit, with no arrow and no opening. It crosses nothing. The 2 px it keeps instead of 3 are the price of standing near, as the finding allowed, and it reads clearly."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "F-9",
+   "box": [
+    625,
+    1032,
+    820,
+    1136
+   ],
+   "ids": [
+    "dynamis-jeuno-d",
+    "dynamis-jeuno"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Two names mark ways into Dynamis that are not here",
+   "text": "The labels dynamis-jeuno-d (\"Dynamis - Jeuno [D]\", dot at 815,1131) and dynamis-jeuno (\"Dynamis - Jeuno\", dot at 1130,1190) came over from the original, 243/0. In Ru'Lude Gardens they name the ways into the two Dynamis zones. This map is Dynamis - Jeuno [D] itself, and the brief's table of exits has one way out only: Ru'Lude Gardens at (810, 1118). So the first name gives the zone the player is already in, with its dot at the very spot of the real exit, where it contradicts exit-rulude just below; the second promises a way to another zone in the covered way, where there is none. The names are right on the original (N-02), but this is a place where the game differs (E-11: a closed way has no name). Right looks like: both labels are out of labels.json, with their leaders, and exit-rulude stays as it is, the only name at that spot. Also in: E-8, I-9, I-10, J-10, K-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
