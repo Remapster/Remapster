@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e1977ffd7a8eb69826ee624b1cf6b794174ca71b",
+    "edges.geojson": "8e9d51e0c2b6cd9c0d3e4b07675c78b1946c2f66",
+    "features.geojson": "089e678dae9e9c441c15eaba5df2e3ece5d1d673",
+    "frame.json": "7a82889a553fde23f75404ec3adbb6e97f77f668",
+    "trim.json": "94dc332efd9015d1fc57640ea20730dbb9f768c9",
+    "walkable.geojson": "28ce25d911e24bd000e86f3b03d4da02c8137c8d"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "machine-drawn",
-   "text": "The machine in the middle of the chamber is drawn as a landmark, with the paper colour inside, because people walk round it (L-01, L-03). The game map does not draw it and the texture map has it removed; its footprint was measured from mg view pictures taken from four sides. It has no label: neither the game map nor the brief gives it a name.",
    "applies_to": {
     "box": [
      1558,
@@ -34,16 +45,16 @@
      1325
     ]
    },
+   "id": "machine-drawn",
+   "text": "The machine in the middle of the chamber is drawn as a landmark, with the paper colour inside, because people walk round it (L-01, L-03). The game map does not draw it and the texture map has it removed; its footprint was measured from mg view pictures taken from four sides. It has no label: neither the game map nor the brief gives it a name. The remark chamber-round says that the machine stays as it is.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game map prints no name but the title, the map has no exit, and the passage to 198/16 gets no label (E-04).",
    "applies_to": {
     "box": [
      1420,
@@ -52,6 +63,8 @@
      1344
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the map has no exit, and the passage to 198/16 gets no label (E-04).",
    "for": [
     "reviewer"
    ],
