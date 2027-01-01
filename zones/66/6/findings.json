@@ -96,6 +96,36 @@
     "I-10": "Only the way past the passage to 66/5, open, solid sides, fading. Clean."
    },
    "summary": "The map reads well: three halls with terraces, tunnels between them and six open passages, as the data and the game map have them. The change the regeneration ticket asks for is not in it: all 26 small bridges still lie between open ledge ends. One finding for the cartographer; nothing else is wrong."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T04:04Z",
+   "reviewed": {
+    "decor.svg": "a75708d2e67f25b7fdc7acb6d5187719652231e5",
+    "drawing.svg": "7453adce66884dafa24449bb9938d083980b45de",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e9f7bc54ed67ab007dd551a87510b7d5a551b459"
+   },
+   "coverage": {
+    "G-6": "Unchanged: the short way past door _1uu, dashed under the gate and fading. Clean.",
+    "H-6": "Unchanged: chamber, open way to 66/9, tunnel and closed dead end. Clean.",
+    "G-7": "ledge-105 to ledge-108 close the four bridges towards the hall and join the terrace edge on both sides; short ends open, faint lines kept. Clean.",
+    "H-7": "The ticket spot is right: ledge-109 joins (1035,860) and (1044,860). ledge-110 to ledge-112 do the same at the other three. The ramp stays open.",
+    "G-8": "ledge-114 and ledge-116 close the two bridges towards the hall; tunnels and chamber ledges unchanged. Clean.",
+    "H-8": "ledge-125, ledge-126, ledge-127 and ledge-129 close the four bridges; tree-3 stays clear of the lines. Clean.",
+    "I-7": "ledge-121 to ledge-124 close the four bridges and join the terrace edge. Clean.",
+    "I-8": "ledge-128 and ledge-130 close the two bridges; ramp, ledge-20 and the east mouth stay open as they should. Clean.",
+    "J-7": "Unchanged: chamber and open passage to 66/10. Clean.",
+    "J-8": "Unchanged: fork and closed dead end. Clean.",
+    "F-8": "ledge-113 and ledge-115 close the two bridges; the way to 66/3 is unchanged. Clean.",
+    "F-9": "ledge-117 and ledge-119 close the two bridges. Clean.",
+    "G-9": "ledge-118 and ledge-120 close the two bridges; the ramp between ledge-38 and ledge-42 stays open. Clean.",
+    "H-9": "Unchanged: open door _1uh, tunnel, closed dead end, ledge-24. Clean.",
+    "G-10": "Unchanged: open way to 66/4, dashed under the gate. Clean.",
+    "H-10": "Unchanged: chamber with ledge-26, way on to 66/5. Clean."
+   },
+   "summary": "The map has what the regeneration ticket asks for: each of the 26 small bridges has a solid line along its edge towards the hall, which joins the terrace edge on both sides, and the faint lines under the bridges are still there. All ways, ramps and passages are open. No new findings."
   }
  ],
  "findings": [
@@ -334,7 +364,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The 26 small bridges have no line along their edge towards the hall",
@@ -381,6 +411,13 @@
       "ledge-129",
       "ledge-130"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen in close crops of all three halls: ledge-105 to ledge-130 join the two ledge ends at each of the 26 bridges. The short ends are open, and the light floors and the faint lines are unchanged. lint names no free end at a bridge any more. This is not the same point as F001: that one was about bridges that were not drawn at all, and its fix still holds."
     }
    ]
   }
