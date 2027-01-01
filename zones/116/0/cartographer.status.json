@@ -76,6 +76,24 @@
    "by": "remy",
    "at": "2026-12-31",
    "what": "pending: the three Horutoto towers drawn as towers by hand, at the request of Akaden"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6fd47e3fd5c18d50ff0635a8695720662f665154",
+    "edges.geojson": "2e49a38371d21d9c29abdf162d9ba2070d194884",
+    "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+    "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+    "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac",
+    "walkable.geojson": "6bd7076d71411c3d248e11b5b52fd0071e2984b9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -147,13 +165,14 @@
    },
    "id": "headlands",
    "text": "Two headlands beside the south beach that nobody can reach: floor, with lines at half opacity (F-03). The game map shows them as land.",
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -166,13 +185,14 @@
    },
    "id": "land-behind-ponds-drawn",
    "text": "Land behind the two small ponds, which nobody reaches. Its walls have half opacity and its floor ends straight where the data ends. The ponds lie between the shore lines, about (818,1206)-(846,1229) and (884,1299)-(907,1326); the game map shows no water there. The line from the north pond to the south one (wall-42) follows the game map, as the data stops there (F003).",
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -184,14 +204,14 @@
     ]
    },
    "id": "small-rocks",
-   "text": "Single boulders under about 80 square yalms and the low, broken rock groups people can walk between have no line: at this scale they would be blots. The game map shows many such spots as small hill marks. Rocks from about 200 square yalms, three long ridges and all terrace edges are drawn.",
+   "text": "Single boulders under about 80 square yalms and the low, broken rock groups people can walk between have no line: at this scale they would be blots. The game map shows many such spots as small hill marks. Rocks from about 200 square yalms, three long ridges and all terrace edges are drawn. The floor now has a hole in each of the 32 drawn rocks and three long ridges, so bare paper shows inside (F-05). They are raised rock, no pits or ponds: no fill, and no stencil is needed inside them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -212,8 +232,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "west-way-short",
-   "text": "The northern way to West Sarutabaruta (floor-1) ends at x 667, open from (667,531) to (667,550), as the remark west-way-open-end asks. It is 17 px long, so shorter than the usual 32 px on purpose. compose draws no sides beside so short a way, so wall-10 and wall-11 run on along it to its end; their two free ends there are the open mouth, not a gap to close.",
    "applies_to": {
     "box": [
      645,
@@ -222,6 +240,8 @@
      558
     ]
    },
+   "id": "west-way-short",
+   "text": "The northern way to West Sarutabaruta (floor-1) ends at x 667, open from (667,531) to (667,550), as the remark west-way-open-end asks. It is 17 px long, so shorter than the usual 32 px on purpose. compose draws no sides beside so short a way, so wall-10 and wall-11 run on along it to its end; their two free ends there are the open mouth, not a gap to close.",
    "for": [
     "decorator",
     "reviewer"
@@ -240,15 +260,34 @@
     ]
    },
    "id": "towers-no-floor",
-   "meant": true,
+   "text": "The three Horutoto towers, at (976,432), (1328,944) and (1232,1392), are drawn as plain field on purpose: no round room, no ring, no doorway, no stairs (remark horutoto-towers-no-floor, an exception for the Sarutabaruta maps). This takes back the older handoff towers-rooms. Each needs its tower stencil. The exits z388, z38a and z38c lie under the towers, so their names belong to the towers and no way to them is drawn. The drops that svgq lists there, up to 13 yalms, are the sides of the hidden stairways: they get no line.",
    "for": [
     "decorator",
     "reviewer"
    ],
-   "text": "The three Horutoto towers, at (976,432), (1328,944) and (1232,1392), are drawn as plain field on purpose: no round room, no ring, no doorway, no stairs (remark horutoto-towers-no-floor, an exception for the Sarutabaruta maps). This takes back the older handoff towers-rooms. Each needs its tower stencil. The exits z388, z38a and z38c lie under the towers, so their names belong to the towers and no way to them is drawn; that they are reported as not reachable is no mistake.",
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
+  },
+  {
+   "id": "lake-island-unreached",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     774,
+     1127,
+     794,
+     1144
+    ]
+   },
+   "text": "The island in the lake is floor that nobody reaches, with a line at half opacity (F-03). The game map shows it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -327,6 +366,22 @@
    },
    "outputs": {
     "drawing.svg": "588cc21e535b971ac8ffce283be519329ec9a4c2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6fd47e3fd5c18d50ff0635a8695720662f665154",
+    "edges.geojson": "2e49a38371d21d9c29abdf162d9ba2070d194884",
+    "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+    "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+    "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac",
+    "walkable.geojson": "6bd7076d71411c3d248e11b5b52fd0071e2984b9"
+   },
+   "outputs": {
+    "drawing.svg": "1bdf5e52be3bc3ea95452c8fcff95d46c0b8731d"
    }
   }
  ]
