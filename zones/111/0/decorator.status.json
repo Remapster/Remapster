@@ -82,6 +82,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6f9736f36b0532a5637ce101514b8dcd2db0d836",
+    "drawing.svg": "9177ec27f75d27416f6a30467b66227f7d3e4537",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "e9e0f82765975e3e8dc26f6a93c2df2250b42d3e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -89,19 +108,19 @@
    "applies_to": {
     "box": [
      520,
-     720,
-     1380,
-     1430
+     620,
+     1410,
+     1465
     ]
    },
    "id": "psoxja-arrows",
-   "text": "Remark psoxja-one-arrow: each of the six Pso'Xja exits has one straight arrow from its tower to its label and no leader. The arrows cross walls and terraces on purpose, and this goes before E-05, N-11 and the earlier finding F001. No head lies on a line. Gaps and lengths are those of the remark glacier-tower-stencil: the tails start at the edge of the new towers, the heads stay where they were. The east tower's label stands in the south-east: the nearer free ground north-east of the tower is too narrow to keep 3 px from the walls.",
+   "text": "Remark psoxja-one-arrow: each of the six Pso'Xja exits has one straight arrow from its tower to its label and no leader. The arrows cross walls and terraces on purpose, and this goes before E-05, N-11 and the earlier finding F001. New in this run: the far cliffs (wall-20 to wall-31) ran through the names of the north, middle and east towers and under the arrowheads of the middle and south towers. These four names and arrows moved into free ground, so their angles, lengths and heads are no longer those of the remark glacier-tower-stencil; the gaps are. The northwest and southwest ones are as before. The middle and east arrows are now 345 and 308 px long, more than the about 270 px that psoxja-one-arrow names as tried: no nearer free place was found.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -196,28 +215,10 @@
   {
    "applies_to": {
     "box": [
-     1050,
-     685,
-     1380,
-     1380
-    ]
-   },
-   "id": "psoxja-label-grid-lines",
-   "text": "Two Pso'Xja labels fail the grid line check. North tower (z33c): the line at y 704 runs through the top of the name; its place was changed on master and the message says to keep it. East tower (z338): the line at y 1344 runs between the name and its map number, through no word. 30 px higher the label would fit between the lines, but the arrow's head would then come onto the edge of the ground.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-30"
-  },
-  {
-   "applies_to": {
-    "box": [
      520,
-     685,
-     1380,
-     1470
+     620,
+     1410,
+     1465
     ]
    },
    "id": "psoxja-map-numbers",
@@ -227,10 +228,9 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2027-01-01"
   },
   {
-   "id": "tower-stencils",
    "applies_to": {
     "box": [
      730,
@@ -239,6 +239,7 @@
      1330
     ]
    },
+   "id": "tower-stencils",
    "text": "Remark glacier-tower-stencil: the six towers are the stencil tower-beaucedine, at the places the remark gives, and the stair lines and buttresses are out. Free distance to the nearest wall or ledge, edge to edge: southwest 2.8 px, all others 5.7 px or more. The remark asks for about 3 px, so the southwest tower stays where the remark puts it.",
    "for": [
     "reviewer"
@@ -248,22 +249,40 @@
    "at": "2026-12-31"
   },
   {
-   "id": "psoxja-signs",
    "applies_to": {
     "box": [
      520,
-     685,
-     1380,
-     1470
+     620,
+     1410,
+     1465
     ]
    },
-   "text": "The ticket says this map gets entrance signs (E-12: six ways into Pso'Xja). The decorator's preview shows no sign and no box, with the six arrows or, in a test, without them. E-12 says to draw no arrow at such exits and to leave their labels; the remarks psoxja-one-arrow and glacier-tower-stencil ask for arrows, and they rank higher, so the arrows stay in labels.json. Please look at the finished map: if the signs are drawn, the names and arrows of these six should not show beside them, and no sign should cover a tower. If both show, or no sign does, an editor has to say which holds.",
+   "id": "psoxja-signs",
+   "text": "E-12: mapgen draws the signs at the six towers, and F012 says the finished map has them. The decorator's preview shows names and arrows in their place. The remarks psoxja-one-arrow and glacier-tower-stencil ask for arrows, so they stay in labels.json. Please look at the finished map: names and arrows of these six should not show beside the signs. If both show, an editor has to say which holds.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
+  },
+  {
+   "id": "dynamis-name-place",
+   "text": "Remark dynamis-name: the name Dynamis - Beaucedine stands below the way at F-11, type door, on one line, with a straight leader to the middle of the way at (801,1361). The remark gives (800,1356); the dot is 5 px lower to keep clear of the wall. The way is about 10 px wide, and no free place for the name was found nearer. The leader crosses one wall, the way's south side. 134/0 takes its drawing from this map: there this name should not be taken over, as that map is Dynamis - Beaucedine itself.",
+   "applies_to": {
+    "box": [
+     685,
+     1350,
+     918,
+     1504
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -354,6 +373,24 @@
    "outputs": {
     "decor.svg": "81c8d3fcad41d401fb3385d7b133568901e0bebe",
     "labels.json": "b7f41f7cb176440cbdd1ed25428f9487f4f9a04d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6f9736f36b0532a5637ce101514b8dcd2db0d836",
+    "drawing.svg": "9177ec27f75d27416f6a30467b66227f7d3e4537",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "e9e0f82765975e3e8dc26f6a93c2df2250b42d3e"
+   },
+   "outputs": {
+    "decor.svg": "81c8d3fcad41d401fb3385d7b133568901e0bebe",
+    "labels.json": "8b75f80fdd81592cc52fbfd6905948f79927d502"
    }
   }
  ]

@@ -62,6 +62,30 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "243ccb752405c77a588d81ea6da37a5c43d02258",
+    "drawing.svg": "792223721874ed810b1f47327015becf03ecf409",
+    "edges.geojson": "43db01af884dc6327569695c2e29e30fa6ee8a5d",
+    "features.geojson": "530f40642bee6dd9f21545a1f894d4d51257b1fe",
+    "frame.json": "cd55e3fc41670ed38260095ba03ac2f2e5c72030",
+    "trim.json": "1b78e507f8181db500074f21f97e8c9e29e620a3",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -104,7 +128,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tower-name-out",
    "applies_to": {
     "box": [
      930,
@@ -113,6 +136,7 @@
      866
     ]
    },
+   "id": "tower-name-out",
    "text": "Remark heavens-tower-no-name: the name Heavens Tower is taken out (N-15), and nothing stands in its place. The tower's gold shape and outline are unchanged. The group in decor.svg keeps its data-name, as in drawing.svg: it names the area in the file and is not lettered on the map.",
    "for": [
     "reviewer"
@@ -123,13 +147,31 @@
   },
   {
    "id": "auction-house-name-kept",
-   "text": "North Auction House keeps its name, as remark heavens-tower-no-name asks: it is open floor that people still reach. It is now the only name on the map. The game map of this event prints no names of buildings: the text and its note come from the original, whose game map is not in this folder. Its leader crosses two lines, as in the approved original.",
+   "text": "North Auction House keeps its name, as remark heavens-tower-no-name asks: it is open floor that people still reach. Beside it the map has only the exit name Windurst Walls. The game map of this event prints no names of buildings: the text and its note come from the original, whose game map is not in this folder. Its leader crosses two lines, as in the approved original.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
+  },
+  {
+   "id": "exit-name-windurst-walls",
+   "applies_to": {
+    "box": [
+     109,
+     1652,
+     300,
+     1680
+    ]
+   },
+   "text": "The exit name Windurst Walls (F001) stands west of the closed wall wall-tbc5ee, between the two mounds, 26 px from the exit's point (300, 1680), so it has no leader. It names the way out of the event at that point, not the stairway behind the wall, which stays left out (E-11). It has no exit arrow. The point is set by hand and not exact.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -200,6 +242,42 @@
    "outputs": {
     "decor.svg": "dad653d774fcafe5d1755b3a0ae2c0bc9e941555",
     "labels.json": "f34c3c4c9a44c27888b207f0eb7042abed1b8f2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "243ccb752405c77a588d81ea6da37a5c43d02258",
+    "drawing.svg": "792223721874ed810b1f47327015becf03ecf409",
+    "edges.geojson": "43db01af884dc6327569695c2e29e30fa6ee8a5d",
+    "features.geojson": "530f40642bee6dd9f21545a1f894d4d51257b1fe",
+    "frame.json": "cd55e3fc41670ed38260095ba03ac2f2e5c72030",
+    "trim.json": "1b78e507f8181db500074f21f97e8c9e29e620a3",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   },
+   "outputs": {
+    "decor.svg": "dad653d774fcafe5d1755b3a0ae2c0bc9e941555",
+    "labels.json": "218afadec175cf6b14f4267ac436dde35c66cedc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "243ccb752405c77a588d81ea6da37a5c43d02258",
+    "drawing.svg": "792223721874ed810b1f47327015becf03ecf409",
+    "edges.geojson": "43db01af884dc6327569695c2e29e30fa6ee8a5d",
+    "features.geojson": "530f40642bee6dd9f21545a1f894d4d51257b1fe",
+    "frame.json": "cd55e3fc41670ed38260095ba03ac2f2e5c72030",
+    "trim.json": "1b78e507f8181db500074f21f97e8c9e29e620a3",
+    "walkable.geojson": "f36cccfe9882ed134b21a8cfe66358281558cf34"
+   },
+   "outputs": {
+    "decor.svg": "dad653d774fcafe5d1755b3a0ae2c0bc9e941555",
+    "labels.json": "cb49ef797c0315f917903f7f57029ace8ee83fb8"
    }
   }
  ]

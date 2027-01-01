@@ -244,6 +244,105 @@
      }
     }
    }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #2076",
+   "new_remarks": [
+    "decorator:dynamis-name"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "285a96ecc74919fb0ff96068b3c6d3d329075889",
+      "drawing.svg": "1efbb40df47c9244eb12923c5b18d417c81dc66d",
+      "labels.json": "1cbcf7fd0a95e092013d97434b3685cc537dbd45",
+      "map.svg": "abe360ca5a06d04d0c93dad3b342c280af043024"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F013",
+       "role": "decorator",
+       "cell": "F-7/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The dot of Abyssea - Attohwa stands right beside the cliff line"
+      }
+     ],
+     "remarks": {
+      "cartographer:bank-e9-whole": "35ebe547c32d",
+      "cartographer:bank-f6-whole": "56be506dee55",
+      "cartographer:bank-h8-whole": "5500ff087117",
+      "cartographer:bank-j7-whole": "63216fed072a",
+      "cartographer:bank-j8-whole": "5427576fd927",
+      "cartographer:headland-closed": "1f54abf22180",
+      "decorator:dynamis-name": "2e09a6069292",
+      "decorator:labels-bibiki-onzozo": "46dbdc338f7e"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:bank-j7-whole",
+     "cartographer:bank-j8-whole",
+     "cartographer:bank-h8-whole",
+     "cartographer:bank-e9-whole",
+     "cartographer:bank-f6-whole",
+     "cartographer:headland-closed",
+     "decorator:labels-bibiki-onzozo",
+     "decorator:dynamis-name"
+    ],
+    "remarks": {
+     "cartographer:bank-j7-whole": "63216fed072a",
+     "cartographer:bank-j8-whole": "5427576fd927",
+     "cartographer:bank-h8-whole": "5500ff087117",
+     "cartographer:bank-e9-whole": "35ebe547c32d",
+     "cartographer:bank-f6-whole": "56be506dee55",
+     "cartographer:headland-closed": "1f54abf22180",
+     "decorator:labels-bibiki-onzozo": "46dbdc338f7e",
+     "decorator:dynamis-name": "2e09a6069292"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "161ba949095143a85419cacf9e59780dded6a874",
+      "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+      "walkable.geojson": "e3d5980c6647230753aa364adf495df2717fa571"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "400dd5e188313b70e5184d7905ef100f4f6823b0",
+      "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+      "features.geojson": "161ba949095143a85419cacf9e59780dded6a874",
+      "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+      "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+      "walkable.geojson": "e3d5980c6647230753aa364adf495df2717fa571"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c6f147583ef08034222786f1de36463dbad2c3f4",
+      "drawing.svg": "1efbb40df47c9244eb12923c5b18d417c81dc66d",
+      "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+      "features.geojson": "161ba949095143a85419cacf9e59780dded6a874",
+      "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+      "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+      "walkable.geojson": "e3d5980c6647230753aa364adf495df2717fa571"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -291,6 +390,21 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 5 started: regeneration ticket #2076; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 196" width="560" height="196">
+<title>Right: The room whole and named, on the map its way comes from; Wrong: The way fades out</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-ink{fill:#432206}
+.rm-t-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:26px;fill:#6e4523;fill-opacity:0.5;font-weight:500;font-style:italic}
+</style>
+<defs class="stencils">
+<symbol id="rm-strange-apparatus" viewBox="0 0 30 29" style="overflow:visible"><path class="rm-f-paper rm-s-step" d="M15 1.6 Q17.9 1.6 18.2 5 L18.5 8.8 Q20.2 11.4 20.4 16.6 Q20.5 19 22.1 19 Q23.6 18.8 23.6 16.2 L23.5 7.2 Q27 9.8 27.7 16.6 L28.6 26 Q24.2 26.6 20.2 25.4 L19.2 27.4 L10.8 27.4 L9.8 25.4 Q5.8 26.6 1.4 26 L2.3 16.6 Q3 9.8 6.5 7.2 L6.4 16.2 Q6.4 18.8 7.9 19 Q9.5 19 9.6 16.6 Q9.8 11.4 11.5 8.8 L11.8 5 Q12.1 1.6 15 1.6 Z"/><path class="rm-f-ink" d="M11.5 18 Q15 16.7 18.5 18 L18.5 23.8 Q15 25 11.5 23.8 Z"/><path class="rm-s-detail" d="M15 5.6 L15 12"/></symbol>
+</defs>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="350" height="150" viewBox="375 790 350 150"><rect class="rm-f-paper" x="375" y="790" width="350" height="150"/>
+<path class="rm-f-floor_field" d="M662 855L667 852L681 851L704 851C720 850 722 812 754 812V912C726 912 722 870 704 869L682 865L667 868L662 865Z"/>
+<path class="rm-f-floor_built" d="M635 855A28 28 0 1 0 635 865L638 865L643 870L662 870L662 850L643 850L638 855Z"/>
+<path class="rm-s-wall" d="M662 855L667 852L681 851L704 851C720 850 722 812 754 812M662 865L667 868L682 865L704 869C722 870 726 912 754 912"/>
+<path class="rm-s-wall_built" d="M662 855L662 850L643 850L638 855L635 855A28 28 0 1 0 635 865L638 865L643 870L662 870L662 865"/>
+<use href="#rm-strange-apparatus" x="592" y="843" width="30" height="29"/>
+<text class="rm-t-door" x="568" y="868" text-anchor="end">Strange Apparatus</text>
+</svg>
+<path class="right" d="M2 163l4.5 5 8-11"/>
+<text class="cap" x="19" y="168">The room whole and named, on the</text>
+<text class="cap" x="19" y="186">map its way comes from</text>
+<svg x="360" width="200" height="150" viewBox="550 790 200 150"><defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="668" y1="0" x2="704" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="end" maskUnits="userSpaceOnUse" x="550" y="790" width="210" height="150"><rect x="550" y="790" width="210" height="150" fill="url(#fade)"/></mask></defs>
+<rect class="rm-f-paper" x="550" y="790" width="200" height="150"/>
+<g mask="url(#end)"><path class="rm-f-floor_field" d="M668 851L704 851C720 850 722 812 754 812V912C726 912 722 870 704 869L668 869Z"/>
+<path class="rm-s-wall" d="M668 851L704 851C720 850 722 812 754 812M668 869L704 869C722 870 726 912 754 912"/></g>
+</svg>
+<path class="wrong" d="M363 158l10 10M373 158l-10 10"/>
+<text class="cap" x="379" y="168">The way fades out</text>
+</svg>

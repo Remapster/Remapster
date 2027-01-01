@@ -1,16 +1,17 @@
 # Report of the decorator, 294/0, r0
 
-## Remarks
-- **ticket-2026-12-31**: done. I checked it first, and it holds: the brief's table of exits lists this way out to Southern San d'Oria, and N-02 gives a teleport to another zone that zone's name. "Southern San d'Oria" now stands beside (1458, 1271) in K-10, small and pale, on two lines. There is no room for it on the street under the word Eastgate, so it stands just outside the wall, with a thin leader to the spot.
+## Findings
+- **F002**: fixed. "Dynamis - San d'Oria [D]" in Eastgate and "Dynamis - San d'Oria" by Lion Square are out, with their leaders. They came from the original, where they name ways into Dynamis. The brief's table of exits has only the way out to Southern San d'Oria here.
 
-There were no findings for me. F001, which is for the data, asks for the same name.
+## Remarks
+- **ticket-2026-12-31**: holds, and was already carried out in the last run. "Southern San d'Oria" stands beside (1458, 1271) in K-10, small and pale, on two lines, clear of the word Eastgate. I left it as it is.
 
 ## What stayed
-- decor.svg and all other labels are unchanged.
+- decor.svg and the ten other labels are unchanged.
+- The label check still objects to five street and square names (Pikeman's Way, Victory Square, Westgate, Eastgate, Cavalry Way). They came from the approved original, so they stay.
 
 ## Not sure
 - The spot of the way out is set by hand and not exact. If it moves, the dot of the leader moves with it.
-- The leader crosses the closed wall beside the spot. Someone could take that for a way through the wall.
+- The leader to it crosses the closed wall beside the spot. Someone could take that for a way through the wall.
 - I could not look at 296/0 and 297/0 from here, so I did not compare how they place their names.
-- The battlefield page leaves starting points without a name. I read this spot as a way out, as the brief lists it, and not as a starting point.
-- South Auction House keeps its name, as in the last run: it is a landmark with an open counter. The data calls its platform out of reach.
+- The next regeneration from the original may bring the two Dynamis names back.

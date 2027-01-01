@@ -1,19 +1,22 @@
 # Decorator, map 187/0 (Dynamis - Windurst), round r0
 
-One remark was new, and there were no findings. The rest of the map stays as the last run left it.
+Two findings were open, both about names that came over from the original. Only `labels.json` changed; water, landmarks and decorations are as the last run left them.
+
+## Findings
+
+- **F001:** fixed. "Dynamis - Windurst" at C-12 is gone. The exit at B-13 is now named "Windurst Walls", small and pale, just west of the closed wall and between the two mounds. It is 26 px from the exit's point, so it has no leader. It has no exit arrow, and the wall stays closed.
+- **F002:** fixed. "Dynamis - Windurst [D]" beside the tower is gone, and nothing takes its place.
 
 ## Remarks
 
-- **heavens-tower-no-name:** done. The name "Heavens Tower" at H-6 is gone, and nothing takes its place. The building keeps its shape, its gold and its outline. "North Auction House" stays.
+- **heavens-tower-no-name:** still followed. The tower has no name and keeps its shape, gold and outline. "North Auction House" stays.
 
-## Looked at and left as it was
+## Checks
 
-- I compared the whole preview with the game map. The gold buildings, the water, the islets and the two mounds beside the gate at B-13 are all there.
-- **Closed ways (C-7, H-4, K-14, B-13):** no stairs, name or arrow stands behind the walls. The game map still draws the roads at C-7 and K-14 and the stairs at B-13; they are left out on purpose (E-11).
-- **The six other buildings nobody can enter here** lost their names in the last run (N-15). They stay without.
-
-The checks of labels, leaders and decor pass. The leader of North Auction House crosses two lines, as in the approved original.
+I looked at the whole preview and the whole game map. The checks of labels and decor pass. The leader of North Auction House crosses two lines, as in the approved original.
 
 ## Unsure
 
-- The game map of this event prints no names of buildings. "North Auction House" comes from the original, and I could not check it here.
+- The exit's point is set by hand and not exact. If it moves, the name moves with it.
+- The name stands on the far side of the closed wall, where the original has its stairway. It could be read as a way through the wall. The place on the near side is too narrow for it without crossing a wall.
+- The game map of this event prints no names. "North Auction House" comes from the original, and I could not check it here.

@@ -39,6 +39,30 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "545d022f4e8ec80cf36e68f4538696900e5c40ef",
+    "drawing.svg": "85232083acba001edea711f96d9a8da8a008b877",
+    "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+    "features.geojson": "a3f93b486803e5aae0421da5326fff5f011ae567",
+    "frame.json": "eadfb8c860b2bc67dfc96a201b83f8321bf63b94",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -115,6 +139,16 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "dynamis-names-gone",
+   "text": "The two names the original has for its ways into Dynamis, door.dynamis-d in Eastgate and door.dynamis by Lion Square, are out with their leaders (F002): this zone has no way to either. A later regeneration from 230/0 can bring them back; they do not belong here. The trees beside both spots stay, as on the original.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -151,6 +185,42 @@
    "outputs": {
     "decor.svg": "2e750a10de4e9de942f119adb18ba34486f47f90",
     "labels.json": "2479468b81239eb290a708a64b651c67c6e3b237"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "545d022f4e8ec80cf36e68f4538696900e5c40ef",
+    "drawing.svg": "85232083acba001edea711f96d9a8da8a008b877",
+    "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+    "features.geojson": "a3f93b486803e5aae0421da5326fff5f011ae567",
+    "frame.json": "eadfb8c860b2bc67dfc96a201b83f8321bf63b94",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+   },
+   "outputs": {
+    "decor.svg": "2e750a10de4e9de942f119adb18ba34486f47f90",
+    "labels.json": "20be7eab73aeedff303e33485e2bc7651d2c24db"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "545d022f4e8ec80cf36e68f4538696900e5c40ef",
+    "drawing.svg": "85232083acba001edea711f96d9a8da8a008b877",
+    "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+    "features.geojson": "a3f93b486803e5aae0421da5326fff5f011ae567",
+    "frame.json": "eadfb8c860b2bc67dfc96a201b83f8321bf63b94",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+   },
+   "outputs": {
+    "decor.svg": "2e750a10de4e9de942f119adb18ba34486f47f90",
+    "labels.json": "7d76ec40aa69076586964b1160243b73acd6a4aa"
    }
   }
  ]

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "185/0",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -91,6 +91,73 @@
     "whole": "Beside the original only the rooms, their names, the four exits and what lay behind them are gone. Game map, street texture and walkable floor show no other change. The flagged label spacing, loose ends and the auction house's leader are the original's too."
    },
    "summary": "The map follows its original, and what the event changes is drawn: all four closed ways end at a wall with nothing behind, the 16 house rooms are gone and the buildings nobody can enter have no name. No findings."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T06:52Z",
+   "reviewed": {
+    "decor.svg": "1b2f41e5da182db549cd121bf1db816325eeb406",
+    "drawing.svg": "6873611c4231ad057d1333390912b516b607d5e0",
+    "labels.json": "a3299ded9a4bc6c126d8346d4a87f5549708db98",
+    "map.svg": "a585ec4fe83654cc672d907e4d74ec10bddfe922"
+   },
+   "coverage": {
+    "S1": "The manor's porch ends at a closed wall, the room behind is gone and its name too. Clean.",
+    "S2": "The house is gone, the street wall runs on behind the walkway. Clean.",
+    "S3": "Three houses gone, the wall runs unbroken behind both walkways. Clean.",
+    "S4": "The tavern's room is gone, wall-45 closes the back of the balcony. Clean.",
+    "S5": "The Residential street ends at a closed wall, nothing behind it. The way out at (1632, 601) near here has no name: raised.",
+    "S6": "The house is gone, the wall is closed behind the walkway. Clean.",
+    "S7": "The guild's stairwell is closed at the back and the landing's edge meets wall-46, as the heights show. Sundries gone, wall closed. Clean.",
+    "S8": "Grocery and the house at F-9 gone, both walls closed. The listed drop at (708, 1012) is barrels in front of the house, no ledge. Clean.",
+    "S9": "wall-53 closes the way north, nothing behind it. The raised ground beside it stays as on the original. Clean.",
+    "S10": "Both shops gone, one straight wall behind the walkway. The new ground is a strip at the house front under the walkway and needs no line. Clean.",
+    "S11": "The house is gone, wall-5 is closed. Clean.",
+    "S12": "Both houses gone, the wall is closed, the stairs to the walkway are open. Clean.",
+    "S13": "wall-47 closes Westgate, no tunnel behind it. Clean.",
+    "S14": "wall-50 closes Eastgate, no tunnel behind it. Clean.",
+    "S15": "The stables keep their gold shape without a name. The new ground and the two listed drops are the inside of that building, hidden by the gold (R-06). Clean.",
+    "whole": "Same streets, walls and landmarks as the original but for the listed places; no exit arrows left. The texture's court far north and the tunnels lie behind closings and are rightly left out. Two names of ways into Dynamis came over from the original: raised."
+   },
+   "summary": "Walls, floors and closings are right: all four ways end at a wall, nothing is drawn behind them, and the houses are shut and nameless. Two names that came in from the changed original are wrong here: they mark the ways into Dynamis, which exist only in the city. The one way out that the brief lists has no name."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2027-01-01T06:59Z",
+   "reviewed": {
+    "decor.svg": "1b2f41e5da182db549cd121bf1db816325eeb406",
+    "drawing.svg": "6873611c4231ad057d1333390912b516b607d5e0",
+    "labels.json": "cb34dd8513ad3615a9af199cbdf0a0a8c9a5ee50",
+    "map.svg": "a8741cfd560c16bb6ff0ec861c462b8e24efbedf"
+   },
+   "coverage": {
+    "M-4": "The closed end of the Residential street, unchanged. Clean.",
+    "L-5": "Wall and tree of Lion Square's north corner, unchanged. Clean.",
+    "M-5": "The new leader's dot stands on clear floor south of the tree, and the leader crosses only the street's edge. Clean.",
+    "K-6": "The tavern's closed balcony and the stairs of Lion Square. Clean.",
+    "J-7": "Only the corner of Victory Square's wall. Clean.",
+    "K-7": "The wall is closed behind the walkway, the stairs are clear. Clean.",
+    "L-6": "Lion Square's stairs and monument as before. Clean.",
+    "M-6": "The name Dynamis - San d'Oria and its leader are gone, both trees and Lion Square stay. Clean.",
+    "L-7": "Stairs, block and west walkway as before. Clean.",
+    "M-7": "The stairs to the walkway are open, the wall behind is closed. Clean.",
+    "J-8": "Victory Square's east stairs and wall as before. Clean.",
+    "K-8": "Cavalry Way's stairs and wall as before. Clean.",
+    "J-9": "Square, stall and lane end as before. Clean.",
+    "K-9": "The wall passage with its dashed arches as in the original. Clean.",
+    "L-8": "Stairs and the lane's open mouth as before. Clean.",
+    "M-8": "Walkway's end and closed wall as before. Clean.",
+    "L-9": "Eastgate's lawn, stairs and walls as before. Clean.",
+    "I-10": "Street wall as before. Clean.",
+    "J-10": "The lane opens into the stables' yard as before. Clean.",
+    "I-11": "Gold stables without a name, lawn as before. Clean.",
+    "J-11": "The name Dynamis - San d'Oria [D] is gone, lawn and tree stay. Clean.",
+    "K-10": "The Dynamis leader is gone from the lawn, tree and walls stay. Clean.",
+    "L-10": "wall-50 closes Eastgate, nothing behind it. Clean."
+   },
+   "summary": "Both findings of the last review are fixed: the two names of ways into Dynamis are gone, and the way out to Southern San d'Oria has its name. Nothing else on the map changed, and nothing new was found."
   }
  ],
  "findings": [
@@ -182,6 +249,99 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The dashed and pale sides behind the three closed gates are gone altogether (E-11), so nothing is left to differ in strength."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "M-6/b1",
+   "box": [
+    1278,
+    710,
+    1916,
+    1402
+   ],
+   "ids": [
+    "door.dynamis",
+    "door.dynamis-d"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 4,
+   "raised": 0,
+   "title": "Two names mark ways into Dynamis that are not in this zone",
+   "text": "The labels door.dynamis, \"Dynamis - San d'Oria\" with its dot at (1606, 716), and door.dynamis-d, \"Dynamis - San d'Oria [D]\" with its dot at (1355, 1242), came over from the changed original. There they name the ways from the city into Dynamis (N-02). This map is Dynamis - San d'Oria itself: the first name points from the map to the same map, and the second promises a way to another zone. The brief's table of exits for this map has neither; its only entry leads to Southern San d'Oria (230). Right: take both labels out of labels.json together with their leaders. The trees beside the dots and all other names stay. Also in: K-10, K-11.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both labels are out of labels.json with their leaders. The trees and all other names are as they were.",
+     "changed": [
+      "door.dynamis",
+      "door.dynamis-d"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both labels and their leaders are gone at M-6, K-10 and K-11; the trees and the other names stand as before."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "M-5/b1",
+   "box": [
+    1612,
+    586,
+    1652,
+    616
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 4,
+   "raised": 0,
+   "title": "The way out to Southern San d'Oria has no name",
+   "text": "The brief's table of exits has one entry, to Southern San d'Oria (230) at (1632, 601), and its markers have dynamis_threshold at the same spot, on walkable floor beside the tree. It is no zone line, so exits.json is empty and compose draws no exit label. N-02 asks for the other zone's name, small and pale, beside such a way. Right: a label of type door, \"Southern San d'Oria\", on the empty paper beside the street, with a thin leader to clear floor at the spot, and no arrow. The handoff no-exits is about the original's four zone lines and does not cover this one. The brief calls the position set by hand and not exact; if you have a reason to leave the name out, say so in your reply.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Added Southern San d'Oria, type door, on the empty paper east of the street, with a thin leader and no arrow. The dot is at (1659, 627), about 37 px from the brief's spot (1632, 601): nearer to it the dot would stand close to the tree or the wall. The leader crosses one line, the street's edge.",
+     "changed": [
+      "door.southern-sandoria"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Southern San d'Oria stands small and pale on empty paper east of the street, without an arrow. Its dot is on clear floor at (1659, 627), about 37 px from the brief's spot; that spot is not exact and lies beside the tree, so the distance is fine. The leader crosses only the street's edge."
     }
    ]
   }
