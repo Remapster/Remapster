@@ -1,0 +1,18 @@
+import json
+p='out/review-delta.json'; d=json.load(open(p))
+d['summary']="The five floating grounds are true in shape, closed all round and easy to read. All 24 net marks stand on the shores as the remark asks, outside the floor and clear of each other, and the missing columns of the south ground are drawn. Only two blemishes in the line work are left, both for compose."
+d['remarks']={"decorator:mesh-marks-at-edges":"followed"}
+d['new']=[
+{"role":"compose","cell":"J-5/d4","box":[1305,672,1352,714],"ids":["mesh-18","mesh-17","mesh-05","mesh-08","mesh-13","mesh-06"],"severity":"low","category":"design","title":"Some net marks cover part of the shore line and thin it to a hairline",
+"text":"The marks lie on top of the wall line, so where the foot of a mark reaches over the line it hides most of its width. The shore is 3 px wide beside the mark and under 1 px at (1329,692) by mesh-18. The same shows at (1236,692) by mesh-17, (1300,948) by mesh-05, (830,1025) by mesh-08, (1084,1605) by mesh-13 and (780,876) by mesh-06. The places and turns of the marks are those of the remark and stay. Right would be the wall line on top of the marks at its full width, as W-04 has it where a lighter line meets a wall. Also in: F-7, F-8, J-7, H-13."},
+{"role":"compose","cell":"J-5/c3","box":[1278,600,1318,671],"ids":["wall-3","wall-5","wall-6","wall-9","wall-14"],"severity":"low","category":"design","title":"Six free ends of fences and ruined walls are cut off square",
+"text":"These ends stand free and keep their full width up to a square cut: the south end of wall-3 (1281,644), the south end of wall-5 (1289,668), the east end of wall-6 (1314,655), the south end of wall-9 (1309,1001), and both ends of wall-14 (1124,1531) and (1115,1555). Their other free ends, and those of wall-11 to wall-13, narrow as W-10 asks. The plain lines in the drawing are right. Right would be the same narrowing to half the width at these six ends; the line or column beside each does not join it. Also in: J-8, I-12."}]
+d['changes']=[{"id":"F003","status":"fixed","why":"All five columns stand at the named places as pillar-26 to pillar-30, in the same small square as pillar-8. The two extra ones, pillar-31 and pillar-32, sit on column marks or columns seen in 3D, and leave the ways free."}]
+json.dump(d,open(p,'w'),indent=1)
+r=open('out/report.md').read()
+r=r.replace("# Review r1, map 38/103 (Apollyon)","# Review r0 of the regeneration run, map 38/103 (Apollyon)")
+r=r.replace("- South ground, r1: five tall columns are missing (raised, low).","- All five grounds, this run: walked again with the net marks in place. The marks read as decoration outside the shore; none looks like floor or closes a way. South ground: the seven new columns leave the ways free.")
+r=r.replace("## Checks\n","## Checks\n\n- decorator:mesh-marks-at-edges: all 24 marks compared by script with the remark's list (place, stencil, turn, mirroring): no difference. Looked at closely: none on floor, none touches another mark or a name.\n- Raised, low, for compose: some marks cover part of the shore line; six free wall ends are cut off square.\n- F003: fixed.",1)
+r=r.replace("- The decorator looked at all 13 new column places in 3D; I compared them with the height map and saw only some in 3D.\n","- Of the seven new columns of the south ground I saw those round (1085,1552) and (1105,1520) in 3D; the others I compared with the map and the height map only.\n")
+r=r.replace("- The south end of wall-9 (J-8) is cut off square since pillar-24 stands 8 px below it. Too small to raise.\n","- Why compose leaves the six wall ends square: perhaps it counts a near line or column as a join. I did not look into it.\n")
+open('out/report.md','w').write(r)

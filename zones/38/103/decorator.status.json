@@ -45,6 +45,25 @@
    "by": "Remy",
    "at": "2026-12-31",
    "what": "pending: pending: the marks along the edges of the islands, by hand, as remark mesh-marks-at-edges asks"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "b0a2b3965e17407a4f0937e23c70cba63f29bbed",
+    "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+    "edges.geojson": "8efd2d4c86de50529e9e62309f19228d3ec1dcba",
+    "features.geojson": "13d909f38288c79f3752000bb251451af8be856f",
+    "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+    "trim.json": "3c399da7d5d0146a8e50e57614ad14bfa4beff34",
+    "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -69,8 +88,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "trees-thinned",
-   "text": "The bare trees stand for groups, not for each single tree of the game: where the real trees crowd, fewer are drawn, and some are moved a few px (L-07). The tree at the south graveyard stands about 17 px east of its real place, so that the graves show.",
    "applies_to": {
     "box": [
      1225,
@@ -79,6 +96,8 @@
      670
     ]
    },
+   "id": "trees-thinned",
+   "text": "The bare trees stand for groups, not for each single tree of the game: where the real trees crowd, fewer are drawn, and some are moved a few px (L-07). The tree at the south graveyard stands about 17 px east of its real place, so that the graves show.",
    "for": [
     "reviewer"
    ],
@@ -87,8 +106,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "graveyard-north",
-   "text": "A second small graveyard lies in the north of the north-east ground: graves, thin iron fences with posts, and low pieces of ruined brick wall by two tall columns. The barrier data has none of these, so the drawing has no fence there. The decor shows some of the graves and the two columns. Whether the fences stop people in the game is not known.",
    "applies_to": {
     "box": [
      1280,
@@ -97,6 +114,8 @@
      556
     ]
    },
+   "id": "graveyard-north",
+   "text": "A second small graveyard lies in the north of the north-east ground: graves, thin iron fences with posts, and low pieces of ruined brick wall by two tall columns. The barrier data has none of these, so the drawing has no fence there. The decor shows some of the graves and the two columns. Whether the fences stop people in the game is not known.",
    "for": [
     "cartographer",
     "reviewer"
@@ -106,8 +125,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "south-columns",
-   "text": "The south ground has a few tall square columns like those of F002 that are not drawn. Seen in 3D: (1162,1427) and (1181,1427). Rings in the height map, not checked in 3D: (1123,1517), (1046,1542) and (1066,1619). No finding asks for them, so they were left; say if they should be drawn too.",
    "applies_to": {
     "box": [
      1040,
@@ -116,12 +133,24 @@
      1625
     ]
    },
+   "id": "south-columns",
+   "text": "The five columns of F003 are drawn, and two more of the south ground that the finding does not name: (1046,1523) and (1117,1498), pillar-31 and pillar-32. In 3D, seen from (1085,1552) looking west and from (1105,1520) looking north-east, both stand about 8 yalms high, as high as the one at (1066,1619). Left out on purpose: the broken stumps at (1046,1562) and (1046,1581), about 4 and 2 yalms high, and the column at (1082,1517), which stands in the wall line drawn there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
+  },
+  {
+   "id": "mesh-marks",
+   "text": "decorator:mesh-marks-at-edges: the 24 marks came with the changed files on master. Each was compared with the remark and matches it in place, stencil, turn and mirroring. None was moved or added.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -176,6 +205,24 @@
    },
    "outputs": {
     "decor.svg": "6bad59d0647bb4ef9121cd98dbac80b5a9a7510d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "b0a2b3965e17407a4f0937e23c70cba63f29bbed",
+    "drawing.svg": "801146be6c3530da9c932230d900c5eac9ff3287",
+    "edges.geojson": "8efd2d4c86de50529e9e62309f19228d3ec1dcba",
+    "features.geojson": "13d909f38288c79f3752000bb251451af8be856f",
+    "frame.json": "e830fe1fc3be998464625418c09ea4ffe47e3eed",
+    "trim.json": "3c399da7d5d0146a8e50e57614ad14bfa4beff34",
+    "walkable.geojson": "9dfbeba33143d2ca525c2a5fc3b6605dc908aad3"
+   },
+   "outputs": {
+    "decor.svg": "78fe6fe6f4f5bd97559b2c93daf1e71816e120dc",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
