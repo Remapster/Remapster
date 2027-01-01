@@ -1,3 +1,13 @@
+# Cartographer, map 253/0, regeneration run of 2026-12-31 (second ticket), round r0
+
+One change in the drawing: the tunnel's mouth in K-9.
+
+- **ticket-2026-12-31, F006 (fixed):** wall-4 now ends at (1466, 1133) and wall-5 at (1466, 1140), 7 px apart instead of 5. The point before each end moved 1 px with it, and so did the floor's edge. On the preview the mouth reads as open; compose now tapers the two line ends there, as it does at most other tunnel mouths. It is a little wider than the true floor there, and 2 px wider than on the original (5/0), on purpose.
+- **ticket-2026-12-31, F007:** the small mountain stencil in H-9 is the decorator's. No wall or floor changes for it.
+- **small-hollows-out:** still done. None of the eight hollows has a line or a hole in the floor.
+
+Nothing else was changed. The original keeps its narrower mouth, unless somebody changes it there too. The points under "Still unsure" and "Unsure" below still stand.
+
 # Cartographer, map 253/0, regeneration run of 2026-12-31, round r0
 
 One change in the drawing: the end of a tunnel in F-9.
@@ -8,7 +18,7 @@ One change in the drawing: the end of a tunnel in F-9.
 - **Rows 7 and 16 to 20:** I looked at these against the texture maps. The drawing fits, and nothing changed.
 - I compared the whole preview with the game map and found nothing else to change.
 
-Still unsure: door _712 is in the data at (812, 1192), beside the new tunnel end, but its foot is at 114 yalm and the tunnel floor at about 34, so I drew no opening for it. `svgq doors` calls it narrow. Also the points under "Unsure" below. `svgq reach` still reports the narrow tunnel mouth in K-9; it is open, and its lines are the original's.
+Still unsure: door _712 is in the data at (812, 1192), beside the new tunnel end, but its foot is at 114 yalm and the tunnel floor at about 34, so I drew no opening for it. `svgq doors` calls it narrow. Also the points under "Unsure" below. (The tunnel mouth in K-9, named here before, is settled by F006 above.)
 
 # Run of 2026-12-28
 
