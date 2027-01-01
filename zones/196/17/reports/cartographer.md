@@ -1,21 +1,25 @@
 # Gusgen Mines, map 196/17, round r0
 
-There was no feedback and there were no findings.
+Regeneration ticket: one remark and one finding.
 
-## Drawn
-- The outer rock wall of both caverns and the tunnels, as two natural lines along the edge of the texture map. The gaps in the traced lines are closed; only the passage to 196/15 is open.
-- One floor of natural ground, and a 34 px way on past the passage.
-- Four rock pillars; two of them had no traced line.
-- Three ledges, at the rock terraces in the north, west and east bays of the large cavern.
+## Remark shelf-outlines-closed: done
+- Each of the three ledges in the large cavern runs on to the cave wall: north to (1003,858), west to (924,915), east to (1060,907). The rest of each line is as it was.
+- The floor is taken out of the three shelves, so bare paper shows there. The cave wall behind them stays.
+- The cave wall has a few more points, where the ledges meet it. That moves it by less than 1 px.
+- The heights agree with the remark: a sharp step of about 1.4 to 2.5 yalm all along, also where the ledges were open before.
 
-## Left out on purpose
-- The other terrace edges, within about 3 px of the outer wall, and the low slopes near the track.
-- The two closed sheds, the open sheds, the watchtower, carts and tunnel timbers, as the brief says.
-- Level 1: its two pieces are tops of tunnel timbers.
+## Finding F001: fixed
+- The tone runs between a main floor of -0.92 and a highest of 29.08 yalm. The south tunnel gets lighter towards the passage to 196/15; the caverns stay plain.
+- The real top, 24.5 yalm, is not possible: mapgen needs 30 yalm above the main floor.
+
+## Left as it was
+- The outer wall, tunnels, pillars and the passage.
+- The other terrace edges, close to the outer wall, and the low slopes near the track have no line.
+- The sheds, watchtower, carts and tunnel timbers are not drawn, as the brief says.
 - The ceiling opening over (992, 928): the floor under it is plain.
 
 ## Unsure
-- The three terrace ledges are not on the game map. The heights show steps of 1 to 2.4 yalm, but the walkable floor runs over them in one piece, so nobody has checked in the game that they stop people.
-- Where exactly the open ends of those ledges can be walked up is judged from the heights.
-- The two closed sheds block the way but have no outline, as the brief asks. The decorator or the editors may want them shown.
+- That nobody can get onto the shelves comes from the heights and the data; no note says it was tried in the game.
+- The shelves are small, about 10 px deep, and the game map does not show them.
+- I did not see maps 196/1 and 196/15, so I could not compare how their shelves or their tone at the passage look.
 - The game map sits a few px off the data, mostly to the east; positions follow the data.

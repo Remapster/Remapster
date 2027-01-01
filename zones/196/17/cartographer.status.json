@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "cd5dcf0bc35ed7644cd78b9e166fe4180774458f",
+    "edges.geojson": "bd2ff931cc7f12dd518d297f91e233ccef885aad",
+    "features.geojson": "11dc24f672940ead22af94a04fb54bb38cbe080e",
+    "frame.json": "62024457448db49fe43e5d95ba5f474ea1f60681",
+    "trim.json": "7c6a85c955bb0602d5cad9bceadc0f2eb55a7fb8",
+    "walkable.geojson": "ae38bbd2dfd40e43f54f1ac38b0590efea79a232"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "rock-terraces",
-   "text": "Three short ledges in the north, west and east bays of the large cavern (ledge-tf0f3f, ledge-t7dee0, ledge-401) are the edges of rock terraces, 1 to 2.4 yalm high in the heights. The game map does not draw them. One end of each is open on purpose: the step gets lower there and the walkable floor goes on. lint names the three ends as loose.",
    "applies_to": {
     "box": [
      916,
@@ -33,17 +50,16 @@
      948
     ]
    },
+   "text": "The three rock shelves in the north, west and east bays of the large cavern are closed, as the remark shelf-outlines-closed asks: each ledge (ledge-tf0f3f, ledge-t7dee0, ledge-401) meets the cave wall at both ends, and inside is bare paper, no floor. The cave wall behind each shelf stays. They are no holes or pits. Nobody gets onto them, so they need no arrow. The game map does not draw them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "terrace-edges-left-out",
-   "text": "The other terrace edges are left out on purpose: they lie within about 3 px of the outer wall, in both caverns, and would only double it. The lower rock steps nearer the track are slopes people walk up.",
    "applies_to": {
     "box": [
      916,
@@ -52,6 +68,8 @@
      1124
     ]
    },
+   "id": "terrace-edges-left-out",
+   "text": "The other terrace edges are left out on purpose: they lie within about 3 px of the outer wall, in both caverns, and would only double it. The lower rock steps nearer the track are slopes people walk up.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rock-pillars",
-   "text": "The four small closed outlines in the large cavern are rock pillars that reach the ceiling. They are neither holes nor pits. The game map draws none. The lines run round the rock foot, where the walkable floor ends.",
    "applies_to": {
     "box": [
      940,
@@ -70,6 +86,8 @@
      949
     ]
    },
+   "id": "rock-pillars",
+   "text": "The four small closed outlines in the large cavern are rock pillars that reach the ceiling. They are neither holes nor pits. The game map draws none. The lines run round the rock foot, where the walkable floor ends.",
    "for": [
     "decorator",
     "reviewer"
@@ -79,8 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-sheds",
-   "text": "Two closed wooden sheds stand at (1013, 921) and (950, 969) px. The brief lists them as things without an outline, so plain floor runs under them; walls.svg has lines round them (wall-t33e4f, wall-tc86a6), left out on purpose. People walk round them.",
    "applies_to": {
     "box": [
      944,
@@ -89,6 +105,8 @@
      976
     ]
    },
+   "id": "closed-sheds",
+   "text": "Two closed wooden sheds stand at (1013, 921) and (950, 969) px. The brief lists them as things without an outline, so plain floor runs under them; walls.svg has lines round them (wall-t33e4f, wall-tc86a6), left out on purpose. People walk round them.",
    "for": [
     "decorator",
     "reviewer"
@@ -98,8 +116,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "passage-196-15",
-   "text": "The tunnel is open at x 960, the passage to map 196/15. The floor past it, to x 926, is only the faint way on.",
    "applies_to": {
     "box": [
      926,
@@ -108,6 +124,8 @@
      1128
     ]
    },
+   "id": "passage-196-15",
+   "text": "The tunnel is open at x 960, the passage to map 196/15. The floor past it, to x 926, is only the faint way on.",
    "for": [
     "decorator",
     "reviewer"
@@ -117,22 +135,40 @@
    "at": "2026-12-27"
   },
   {
-   "id": "small-drops",
-   "text": "svgq finish lists three drops with no line, at (1014, 938), (1040, 1084) and (1035, 886). They are carts and crates, not ledges.",
    "applies_to": {
     "box": [
-     1012,
-     884,
+     948,
+     882,
      1043,
-     1087
+     1101
     ]
    },
+   "id": "small-drops",
+   "text": "svgq finish lists seven drops of up to 1.4 yalm with no line, at (1014, 1098), (950, 886), (1015, 938), (1040, 1081), (981, 964), (1034, 884) and (978, 960). They lie at carts, crates, sheds and other small things on the cavern floor, not at ledges.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tone-south-tunnel",
+   "applies_to": {
+    "box": [
+     926,
+     1112,
+     1064,
+     1192
+    ]
+   },
+   "text": "The tone heights are set for F001: main floor -0.92, highest 29.08 yalm, the lowest top mapgen allows with this main floor. The south tunnel gets lighter in steps towards the passage to 196/15; both caverns keep the plain colour.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -149,6 +185,22 @@
    },
    "outputs": {
     "drawing.svg": "7891aa6257c5b9b0875d6bbce1db41dbf41e63ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "cd5dcf0bc35ed7644cd78b9e166fe4180774458f",
+    "edges.geojson": "bd2ff931cc7f12dd518d297f91e233ccef885aad",
+    "features.geojson": "11dc24f672940ead22af94a04fb54bb38cbe080e",
+    "frame.json": "62024457448db49fe43e5d95ba5f474ea1f60681",
+    "trim.json": "7c6a85c955bb0602d5cad9bceadc0f2eb55a7fb8",
+    "walkable.geojson": "ae38bbd2dfd40e43f54f1ac38b0590efea79a232"
+   },
+   "outputs": {
+    "drawing.svg": "9d29dd1cbdef2e8ae6ee4e7fb98446a94fa0c1bb"
    }
   }
  ]
