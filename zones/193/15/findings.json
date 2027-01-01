@@ -111,6 +111,67 @@
     "cartographer:ticket-2026-12-31": "followed"
    },
    "summary": "The four rock columns of ticket-2026-12-31 have closed outlines at the right places, clear of the walls, and the older columns are all still there. All tunnels, halls, the six passages and the exit are open and joined, and the climbs to 193/1 now get lighter. One low finding: ten more free columns of nearly the same size as outlined ones have no outline."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T07:31Z",
+   "reviewed": {
+    "decor.svg": "1b0764b87464519fbe1e12fb8213894d0c487aa9",
+    "drawing.svg": "9e096523a2b7665b54ee51ee9f42b55063f79c19",
+    "labels.json": "24e60f49fea859b31c17e9a4f339bff3132d53b5",
+    "map.svg": "4f67698bffad9dad3e7c2826bd9a9ce2f15e37fc"
+   },
+   "coverage": {
+    "G-4": "The passage to 193/1 at (928, 512) is open, its walls fade and the floor is lighter; stairs at the bend.",
+    "H-4": "Stair bend closed on both sides, stair lines faint and between the walls; clean.",
+    "K-3": "The way to La Theine Plateau is open and fades; the exit arrow starts just past its end, clear of the lines.",
+    "J-4": "Tunnel with both walls unbroken and the way free; clean.",
+    "K-4": "Tunnel bend, walls joined, nothing across the way; clean.",
+    "G-5": "Stair bend and the lower bend of the northwest tunnel, walls joined; clean.",
+    "H-5": "Stair bend in the north, tunnel to the crossing chamber in the south, both open; clean.",
+    "G-6": "Passage to 193/1 at (960, 800) open, floor and walls fade to the west; clean.",
+    "H-6": "Two stair bends between unbroken walls, floor lighter to the west; clean.",
+    "I-5": "Crossing chamber with its three ways open; the passage to 193/1 at (1184, 704) fades out just below it and does not join it, which is right.",
+    "J-5": "Tunnel east of the crossing chamber, walls unbroken; clean.",
+    "I-6": "Two stair bends, both ways free between their walls; clean.",
+    "J-6": "Tunnel going south from the stair bend, walls joined; clean.",
+    "F-7": "North-west corner of the upper west hall, wall joined; clean.",
+    "G-7": "North side of the upper west hall, the way from the small hall comes in open; clean.",
+    "F-8": "West side of the hall and column wall-14, closed with bare paper inside; clean.",
+    "G-8": "The new column wall-23 is closed, paper inside, free of wall-16 and of the wall; the way to the middle hall is open.",
+    "H-7": "Small hall with column wall-2, both tunnels open into it; clean.",
+    "I-7": "East end of the small hall and the tunnel to the stair bend, walls joined; clean.",
+    "H-8": "The new column wall-24 is closed, paper inside, clear of wall-17; the curved way to the side chamber is open.",
+    "I-8": "East wall of the middle hall, unbroken; clean.",
+    "J-7": "Stair bend of the east tunnel, walls joined, stair lines between them; clean.",
+    "F-9": "The way from the upper west hall to the west hall is open, walls joined; clean.",
+    "G-9": "South wall of the upper west hall and of the side chamber, closed; clean.",
+    "F-10": "The new columns wall-25 and wall-27 are closed, with paper inside; the way comes in open from the north.",
+    "G-10": "Columns wall-10 and wall-12 and the east wall of the west hall, all closed; clean.",
+    "H-9": "Passage to 193/1 at (1056, 1152) open and fading to the south; column wall-8 closed; clean.",
+    "I-9": "The way from the middle hall to the east hall is open, walls joined; clean.",
+    "H-10": "North-west of the east hall, columns wall-4 and wall-7 closed; clean.",
+    "I-10": "The new columns wall-26 and wall-28 are closed, paper inside, clear of wall-1 and the wall; the way comes in open.",
+    "E-12": "The round chamber, small hall and plain open door are drawn whole, the apparatus stands upright in the middle, and the dashed tunnel runs in without a fade.",
+    "F-11": "The new column wall-29 is closed and wall-18 stands free of the wall; the ledge runs from wall to wall and the tunnel mouth at (802, 1440) is open.",
+    "F-12": "Covered way with dashed sides to the apparatus room and a closed southern end, as the handoffs say; clean.",
+    "G-11": "The new column wall-31 is closed, clear of the ledge and the arrow; the ledge meets the east wall; clean.",
+    "H-11": "The new column wall-32 is closed, clear of the ledge and the arrow; the ledge meets the west wall; clean.",
+    "G-12": "South wall of the west hall closed, column wall-9 clear of it; clean.",
+    "H-12": "South wall of the east hall closed, column wall-3 clear of it; clean.",
+    "I-11": "The new column wall-30 is closed; the arrow's light border reaches its line, but ten-free-columns keeps the arrow where it is. wall-19 stands free; the passage to 193/2 is open.",
+    "I-12": "South-east corner of the east hall, closed; clean.",
+    "C-13": "Empty, rightly: the game map has only its compass there, and the data has no floor.",
+    "C-14": "Empty, rightly: the lower half of the game map's compass, no floor in the data.",
+    "I-14": "Empty, rightly: the game map has only its title banner there, and the data has no floor."
+   },
+   "remarks": {
+    "cartographer:strange-apparatus-room": "followed",
+    "cartographer:ten-free-columns": "followed",
+    "decorator:strange-apparatus": "followed"
+   },
+   "summary": "The ten free rock columns of ten-free-columns now have closed outlines at the right places, and the room with the Strange Apparatus is drawn whole and named, as its two remarks ask. All tunnels, halls, the six passages and the exit are open and joined. F003 is fixed and there is no new finding."
   }
  ],
  "findings": [
@@ -204,7 +265,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Ten free rock columns of about 10 by 8 px have no outline",
@@ -236,6 +297,13 @@
       "wall-32",
       "floor-2"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each of the ten spots has a closed outline with bare paper inside, wall-23 to wall-32, at the place and about in the shape of the height map. None touches a wall, and the 19 older columns are still there."
     }
    ]
   }
