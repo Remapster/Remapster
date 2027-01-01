@@ -119,6 +119,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "cf2a0c4c7865a015abf282ac285488e76a377320",
+    "drawing.svg": "cb920d3a46bb098d9d25fef45ce367f77fda982c",
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6020bd952806cba5904f5b18cf1a762f904f8881",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "af064eea3ae9a78bebec75f94c2b12b59def9228"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -247,6 +266,42 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "maw-name",
+   "applies_to": {
+    "box": [
+     1070,
+     1020,
+     1196,
+     1130
+    ]
+   },
+   "text": "Abyssea - Misareaux now stands on the sand north of Siren Sands, as the remark ticket-2026-12-31 asks. Its leader crosses no wall. `leaders` says that it crosses the label of Siren Sands: that is only the empty right edge of the text box, the letters end about 5 px beside it. `labels` names palm-selbina-1: that is the empty corner of the palm's box, no frond or trunk touches the letters. The dot is on the sand, about 8 px west of the place in the data, which lies beside the cliff line.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "dynamis-name",
+   "applies_to": {
+    "box": [
+     805,
+     773,
+     945,
+     935
+    ]
+   },
+   "text": "Dynamis - Valkurm is there by the remark dynamis-name. The place it gives, 944,908, lies inside the cliff, about 6 px behind the wall line, so the dot stands on the sand in front of it, at 937,930. There is no room for the name within 40 px of it, so it has a leader, which crosses the cliff line once.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -372,6 +427,24 @@
    "outputs": {
     "decor.svg": "719c8e0748be7ed1673fa3f173d9c5d151c3eb8b",
     "labels.json": "5baaa86b6a9a1ea1baf4de7232ead7d04088d8a9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "cf2a0c4c7865a015abf282ac285488e76a377320",
+    "drawing.svg": "cb920d3a46bb098d9d25fef45ce367f77fda982c",
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6020bd952806cba5904f5b18cf1a762f904f8881",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "af064eea3ae9a78bebec75f94c2b12b59def9228"
+   },
+   "outputs": {
+    "decor.svg": "719c8e0748be7ed1673fa3f173d9c5d151c3eb8b",
+    "labels.json": "8f35a07ef048276c138d19cfedd4a151e5225216"
    }
   }
  ]
