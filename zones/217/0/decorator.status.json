@@ -38,12 +38,33 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "feff48f35cfe7d8fbdb4f076dc4f05ff8f4e9c03",
+    "edges.geojson": "01c3921d19c2a6aadccae9609dfec4d36434c8f3",
+    "features.geojson": "22d72e917ab27617cc55c163632b5e87ff368e86",
+    "frame.json": "1f52665e9f0e2b056b229af03d1641d7931636e6",
+    "trim.json": "4a9a8ae816a25d1b91107105818fec6b6b767665",
+    "walkable.geojson": "b8c5f7748bde1ba5cf01e87dee845670ac294bfb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "camp-towers-gone",
-   "text": "Rows 1, 4, 5 and 8: the towers of the original's four camps are taken out (tower-nashrons-fist, tower-ludiwa, tower-southwest-fort, tower-east-fort). The game has no such structures here: the 3D view shows a bare grass island at the lake, and only fire bowls, stumps and planks at the others. The built walls with gates in D-11 and K-5 still stand and stay drawn. The new fire bowls, stumps and planks are too small to draw, and the game map draws none.",
    "applies_to": {
     "box": [
      820,
@@ -52,6 +73,8 @@
      1362
     ]
    },
+   "id": "camp-towers-gone",
+   "text": "Rows 1, 4, 5 and 8: the towers of the original's four camps are taken out (tower-nashrons-fist, tower-ludiwa, tower-southwest-fort, tower-east-fort). The game has no such structures here: the 3D view shows a bare grass island at the lake, and only fire bowls, stumps and planks at the others. The built walls with gates in D-11 and K-5 still stand and stay drawn. The new fire bowls, stumps and planks are too small to draw, and the game map draws none.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +83,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "nashrons-fist-name-gone",
-   "text": "Row 1: the name Nashron's Fist is taken out with its leader. This zone's game map does not print it, though the original's does, and the structure it named is gone.",
    "applies_to": {
     "box": [
      868,
@@ -70,6 +91,8 @@
      1320
     ]
    },
+   "id": "nashrons-fist-name-gone",
+   "text": "Row 1: the name Nashron's Fist is taken out with its leader. This zone's game map does not print it, though the original's does, and the structure it named is gone.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +101,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ramp-i11-no-arrow",
-   "text": "Row 9: the original's one-way arrow (drop-southeast) is taken out. The new tile is a ramp from about 47 to 40 yalms that people can walk both ways, so there is no drop. The texture shows no steps, so no stairs are drawn. The other two one-way arrows, in F-5 and E-12, are outside the table and stay.",
    "applies_to": {
     "box": [
      1110,
@@ -88,6 +109,8 @@
      1460
     ]
    },
+   "id": "ramp-i11-no-arrow",
+   "text": "Row 9: the original's one-way arrow (drop-southeast) is taken out. The new tile is a ramp from about 47 to 40 yalms that people can walk both ways, so there is no drop. The texture shows no steps, so no stairs are drawn. The other two one-way arrows, in F-5 and E-12, are outside the table and stay.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +119,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "small-rows",
-   "text": "Rows 6, 7, 10 to 13, 15, 16 and 18 to 23 change no decor: the original's decor has nothing for them, and what is new there is small camp gear or ground of the same shape. Rows 2, 3, 14 and 24 to 27 are the closed tunnels, which the cartographer ended at their lids; row 17 lies behind the closed gate in K-5, where the map now ends; the decor had no name or arrow there.",
    "applies_to": {
     "box": [
      496,
@@ -106,6 +127,8 @@
      1544
     ]
    },
+   "id": "small-rows",
+   "text": "Rows 6, 7, 10 to 13, 15, 16 and 18 to 23 change no decor: the original's decor has nothing for them, and what is new there is small camp gear or ground of the same shape. Rows 2, 3, 14 and 24 to 27 are the closed tunnels, which the cartographer ended at their lids; row 17 lies behind the closed gate in K-5, where the map now ends; the decor had no name or arrow there.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +137,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "lighthouse-stays",
-   "text": "The lighthouse in L-5 stays as in the approved original: the 3D view shows it standing, with its causeway. The game map draws none of it.",
    "applies_to": {
     "box": [
      1520,
@@ -124,6 +145,8 @@
      706
     ]
    },
+   "id": "lighthouse-stays",
+   "text": "The lighthouse in L-5 stays as in the approved original: the 3D view shows it standing, with its causeway. The game map draws none of it.",
    "for": [
     "reviewer"
    ],
@@ -132,8 +155,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "lake-colour",
-   "text": "The game map draws Lake Jaroia in the same green as the two springs. It keeps the lake colour of the approved original, as the style guide gives lakes the colour of the sea.",
    "applies_to": {
     "box": [
      818,
@@ -142,12 +163,32 @@
      1362
     ]
    },
+   "id": "lake-colour",
+   "text": "The game map draws Lake Jaroia in the same green as the two springs. It keeps the lake colour of the approved original, as the style guide gives lakes the colour of the sea.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "not-carried-over",
+   "text": "Of the three entries under 'Not carried over', the gate lines gate-west-1 and gate-southwest-2 are now in the decor. The exit name exit.zone_line:z2b2 in E-7 stays out: that exit is gone here (row 25).",
+   "applies_to": {
+    "box": [
+     584,
+     874,
+     648,
+     912
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -183,6 +224,40 @@
    "outputs": {
     "decor.svg": "659f5901d70bd9f502c2cb95849384b4510f6c3a",
     "labels.json": "de6bc28b9445e3360897ee4ff88c8f5cb3565853"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "feff48f35cfe7d8fbdb4f076dc4f05ff8f4e9c03",
+    "edges.geojson": "01c3921d19c2a6aadccae9609dfec4d36434c8f3",
+    "features.geojson": "22d72e917ab27617cc55c163632b5e87ff368e86",
+    "frame.json": "1f52665e9f0e2b056b229af03d1641d7931636e6",
+    "trim.json": "4a9a8ae816a25d1b91107105818fec6b6b767665",
+    "walkable.geojson": "b8c5f7748bde1ba5cf01e87dee845670ac294bfb"
+   },
+   "outputs": {
+    "decor.svg": "8b45d7f2a2211572c738cb388905240e91683fdf",
+    "labels.json": "de6bc28b9445e3360897ee4ff88c8f5cb3565853"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "feff48f35cfe7d8fbdb4f076dc4f05ff8f4e9c03",
+    "edges.geojson": "01c3921d19c2a6aadccae9609dfec4d36434c8f3",
+    "features.geojson": "22d72e917ab27617cc55c163632b5e87ff368e86",
+    "frame.json": "1f52665e9f0e2b056b229af03d1641d7931636e6",
+    "trim.json": "4a9a8ae816a25d1b91107105818fec6b6b767665",
+    "walkable.geojson": "b8c5f7748bde1ba5cf01e87dee845670ac294bfb"
+   },
+   "outputs": {
+    "decor.svg": "49e4725b716f23d39348fd2a23385639be048048",
+    "labels.json": "57679a77a168513ea5be22c237235351c2a51251"
    }
   }
  ]

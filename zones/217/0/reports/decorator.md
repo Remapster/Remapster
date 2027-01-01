@@ -19,3 +19,11 @@ There were no remarks and no findings. The decor is the approved original's; onl
 
 ## Round r1
 The cartographer ended the map at the closed gate in K-5 (F001). No decor or name lay behind it, so decor and labels are unchanged.
+
+## Regeneration run, round r0
+- F002, fixed: the gates in E-7 and D-11 have their second line again (gate-west-1, gate-southwest-2). Both stand shut in the 3D view. Nothing else in the decor changed, and no label.
+- The exit name that the original changed in E-7 is not brought over: that exit is gone here.
+
+Unsure:
+- The gates are plain between their lines, as in the original. The data I have does not say whether one needs a key or an item here.
+- The name Jugner Forest stands far above its Maw in F-4. That is F003, which is for compose, so I left the label alone.
