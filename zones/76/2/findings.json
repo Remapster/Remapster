@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "76/2",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -111,6 +111,45 @@
     "decorator:platform-stencil": "followed"
    },
    "summary": "The five platforms are now the teleporter stencil, at the places and in the size the remark platform-stencil gives, and their old drawing is gone. The halls, rooms, doorways and stairs are as before and match the game map. I found nothing that needs a change."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T04:33Z",
+   "reviewed": {
+    "decor.svg": "41fdab605dd6c89ae4f7c046cfb88d586fd31013",
+    "drawing.svg": "8600b2b304b1d51d5439c632bf969886f4275cd9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "aee9e330a38b402778ba79f888de3093009b16e5"
+   },
+   "coverage": {
+    "G-6": "Corridor with its bend, doorway to the north-west room and door _24f at (896,800) open; the walls join. The thin line across the doorway is the picture's floor overlay.",
+    "H-6": "The north-west room is closed but for its doorway; the teleporter stencil stands in its middle. The west side of the north-east room is clean.",
+    "G-7": "The north-west hall has its full square and an opening north and south. The low plinths are left out, as on the game map.",
+    "H-7": "Centre north room with its stencil, narrow doorway south and the first treads of the stairs; clean.",
+    "I-6": "North-east room with its stencil, corridor bend and door _24g at (1152,800) open; the mirror of G-6, walls join.",
+    "I-7": "The north-east hall has its full square, open north and south; clean.",
+    "F-8": "Corner corridor and west room, doorways open, walls join; clean.",
+    "G-8": "Room south of the hall with door _24e at (896,992), its west doorway and the west flight of stairs; all open, no line across a way.",
+    "F-9": "The west room's foot, the corridor bend and the room at (768,1152) with door _24c at (768,1184) and the stairs south of it; clean.",
+    "G-9": "South-west room with its stencil and door _24b at (896,1184); door _24d at (928,1088) open. The 1 yalm drops the tool lists are the platform's edge, which needs no ledge (W-05).",
+    "H-8": "The stairs from the centre north room end at an open doorway into the ring's north room; its two side doorways and corridor bends are open.",
+    "I-8": "Room south of the east hall with door _24h at (1152,992), corridor bends and the east flight of stairs; clean.",
+    "H-9": "South side of the ring: room, two doorways, both bends; the block inside the ring is paper, as on the game map.",
+    "I-9": "South-east room with its stencil and door _24k at (1152,1184); door _24i at (1120,1088) open. The 1 yalm drops listed are the platform's edge (W-05).",
+    "J-8": "East end of the corridor bend and of the east room; the mirror of F-8, walls join.",
+    "J-9": "Room at (1280,1152) with its west doorway, door _24j at (1280,1184) and the stairs south of it; clean.",
+    "F-10": "Stairs, bend and the two doorways into the south-west hall are open; walls join.",
+    "G-10": "South-west hall with full-strength walls and ledge-1 along its south edge. wall-16 starts at (844,1340) and (948,1340), pale below the hall's wall but for the tiny dark stub raised for compose.",
+    "G-11": "wall-16 is pale all the way round and ledge-1 keeps full strength, as ticket-2026-12-31 asks; the floor stays, the drop has its shadow, no red arrow.",
+    "I-10": "South-east hall with full-strength walls and ledge-2 along its south edge. wall-20 starts at (1100,1340) and (1204,1340), pale below the hall's wall but for the tiny dark stub raised for compose.",
+    "I-11": "wall-20 is pale all the way round and ledge-2 keeps full strength, as ticket-2026-12-31 asks; the floor stays, the drop has its shadow, no red arrow.",
+    "J-10": "Stairs, bend and the two doorways into the south-east hall are open; the mirror of F-10."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The outer walls of the two round south ends, wall-16 and wall-20, are now pale, and the ledges, the hall walls and the floor are as before, as ticket-2026-12-31 asks. Halls, rooms, doorways, stairs and the five platforms match the game map and the data. One blemish for compose: a tiny dark stub at each of the four joints where a pale wall meets the hall."
   }
  ],
  "findings": [
@@ -178,6 +217,39 @@
    "title": "The round platforms are drawn otherwise than on 76/1 and 76/4",
    "text": "The same raised square platform with a blue disc stands in rooms of all five maps (texture and 3D). Here it is a bare circle, on 76/3 two circles, on 76/1 and 76/4 a square with a disc. One landmark has one drawing (Z-01). Right for all five maps, as 76/4 has it (platform-centre and platform-centre-disc): a square of 20 by 20 px with a disc of radius 6 at its centre, both rm-s-decoration, no fill. The centres here are right: (960,768), (1088,768), (896,1152), (1152,1152), (1024,896).",
    "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "G-10",
+   "box": [
+    842,
+    1338,
+    846,
+    1344
+   ],
+   "ids": [
+    "wall-13",
+    "wall-15",
+    "wall-17",
+    "wall-19"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "A dark stub where each pale wall meets the hall",
+   "text": "At (844,1340), (948,1340), (1100,1340) and (1204,1340) the first 2 px of the pale walls wall-16 and wall-20 below the hall's wall are at full strength, 3 px wide, so the pale line begins with a dark nub (crop 832,1328 to 860,1380 at zoom 16). It comes from the joint caps in map.svg: the second path of wall-13, wall-15, wall-17 and wall-19 has a piece from y 1340 to 1343.2, which runs down along the pale wall. drawing.svg is right, so the cartographer has nothing to change. Right: where a full-strength wall meets a pale one, its cap does not run along the pale one, which is at half opacity from the hall's wall on (F-03). Also in: I-10.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

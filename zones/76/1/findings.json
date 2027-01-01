@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "76/1",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -116,6 +116,46 @@
     "decorator:platform-stencil": "followed"
    },
    "summary": "The teleporter platform at (1024, 960) is now the stencil teleporter-aht-urhgan, upright, 20 px, over the platform in the texture, and the old drawing of it is gone. Everything else is as it was approved: all walls join, all 11 doors are open, all floor hangs together and the twelve flights are in place. No new findings."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T04:32Z",
+   "reviewed": {
+    "decor.svg": "c860d40c2096f5028ed38ab96fa78b14797a1961",
+    "drawing.svg": "4bdd94f441b85c3587104e0f5f166261d736bcd7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9cc8f6286bf76126635b3d91cfc3984ddf2273b4"
+   },
+   "coverage": {
+    "G-6": "Only the corner of the north-west corridor (wall-99); square, joined, floor up to the line.",
+    "H-6": "Doorway (1024,800) now has its sides on x 1020 and 1028, 8 px, and the walls of corridor and chamber end on them; floor fits. Flight stair-1 in place, north end closed at the shut door.",
+    "I-6": "Only the corner of the north-east corridor (wall-117); square and joined, floor up to the line.",
+    "F-7": "Doorways (800,896) and (768,928) are 8 px, sides joined to corridor and chamber; flight stair-2 centred.",
+    "G-7": "Doorways (960,864), (960,928), (864,960) and (928,960) are 8 px and open; the sealed door at (864,896) has an unbroken wall, wall-21.",
+    "F-8": "Doorways (768,992), (832,992), (832,1056) and the one between two chambers at (800,1024), wall-19 and wall-20, are 8 px; no gap or stub.",
+    "G-8": "Doorway between two chambers at (864,1024), wall-32 and wall-33, and (896,1056) are 8 px; flights 4, 6 and 7 lie in the middle of their corridors.",
+    "H-7": "Doorways (992,832) and (1056,832) and the east one at (1088,864) and (1088,928) are 8 px, joined and open; the sealed door at (1024,928) stays a plain wall, wall-242.",
+    "I-7": "Doorways (1088,864), (1088,928), (1120,960) and (1184,960) are 8 px; sealed door (1184,896) has an unbroken wall, wall-64.",
+    "H-8": "Doorway (1024,992) is 8 px; stencil teleporter-aht-urhgan upright at (1024,960), clear of the walls; hall plain floor.",
+    "I-8": "Doorway between two chambers at (1184,1024), wall-52 and wall-53, and (1152,1056) are 8 px; flights 5 and 8 in the middle of their corridors.",
+    "J-7": "Doorways (1248,896) and (1280,928) are 8 px, sides joined; flight stair-3 centred.",
+    "J-8": "Doorways (1216,992), (1280,992), (1216,1056) and the one between two chambers at (1248,1024), wall-65 and wall-66, are 8 px; walls and floor meet them.",
+    "F-9": "Doorways (832,1120) and (832,1184) are 8 px and joined; flight stair-10 centred; west arm of the screen cross wall-88 stands free, as the handoff says.",
+    "G-9": "Doorway (896,1120) is 8 px; the sealed door at (896,1184) has an unbroken wall, wall-159; screen cross wall-88 and wall-89 clear of the walls.",
+    "F-10": "Doorway (832,1248) is 8 px; corridor corner wall-214 square and joined.",
+    "G-10": "Doorway (864,1280), wall-219 and wall-220, is 8 px; the large hall is closed and its corners join.",
+    "H-9": "Doorway (1024,1184) is 8 px, sides joined, floor fits; hall corners closed and no plinths drawn, flight stair-12 centred.",
+    "I-9": "Doorways (1152,1120), (1216,1120) and (1216,1184) are 8 px; sealed door (1152,1184) has an unbroken wall, wall-177.",
+    "H-10": "Doorways (992,1280), (1056,1280) and (1024,1248) are 8 px; screen cross wall-90 and wall-91 leaves room to walk round.",
+    "I-10": "Doorways (1184,1280) and (1216,1248) are 8 px; the large hall is closed and its corners join.",
+    "J-9": "Doorways (1216,1120) and (1216,1184) are 8 px on the east side too; walls and floor meet, chamber corner joined.",
+    "J-10": "Doorway (1216,1248) is 8 px; corridor corner wall-237 square and joined."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "All 42 doorways are now 8 px wide, 4 px to each side of their middle, also those between two chambers side by side; the wall ends and the floor meet them without a gap, and all 11 doors are open. The rest is as it was approved: all floor hangs together, the twelve flights and the teleporter platform are in place. One blemish for compose: the free ends of the three screen crosses are cut off square."
   }
  ],
  "findings": [
@@ -596,6 +636,41 @@
    "title": "Doorways are a gap in one line, on 76/2, 76/3 and 76/5 a short neck",
    "text": "On 76/2, 76/3 and 76/5 the same doorway is a short neck: the wall of the room, a gap in the land of about 6 px, then the wall of the corridor, with the two sides of the opening drawn between them. That is the shape of the data, texture and walkable floor: at (1024,800) the corridor ends at y 797, the room begins at y 803, and only x 1020 to 1028 is floor between them. Here the corridor's walls run on to the room and one line with a gap stands for the doorway, so the same place looks different from map to map (Z-01, R-06 of the dungeon page). Between two rooms side by side this map has the neck already (wall-19 and wall-20). Right: every doorway as those, and as wall-27 of 76/2 or wall-te0d6d of 76/3. It holds for each doorway between a corridor and a room and between two corridors; the ids are examples, of (1024,800), (832,1120), (864,960) and (928,960). The floor goes with the walls. Also in: F-8, G-7, G-8, G-9, G-10, H-8, H-9, H-10, I-7, I-8, I-9, J-7, J-8, J-9, J-10.",
    "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "H-10/c3",
+   "box": [
+    1010,
+    1266,
+    1038,
+    1294
+   ],
+   "ids": [
+    "wall-88",
+    "wall-89",
+    "wall-90",
+    "wall-91",
+    "wall-92",
+    "wall-93"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The free ends of the screen crosses are cut off square",
+   "text": "The three screen crosses, centred on (1024, 1280), (832, 1216) and (1216, 1216), end in the open on all four arms, 12 ends in all, and map.svg draws each at its full 3 px with a square end. W-10 has a built wall under 112 px narrow to half its width over its last quarter, here 6 px, and never end square. drawing.svg has the plain lines W-10 asks for, so the cartographer has nothing to change; compose leaves out the taper, perhaps because the two lines of a cross meet in their middle. Place and length of the crosses are right. Also in: F-9, G-9, F-10, G-10, I-9, J-9, I-10, J-10.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

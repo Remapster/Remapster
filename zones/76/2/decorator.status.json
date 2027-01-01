@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -57,6 +57,20 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "98844db643d47f9101c8d08d6c461a250aff967b",
+    "drawing.svg": "8600b2b304b1d51d5439c632bf969886f4275cd9",
+    "edges.geojson": "0e09b502633b93e37a146156e5089969b43be878",
+    "features.geojson": "42fbf35da03b0f8820c9fbffb8e0de30096230c1",
+    "frame.json": "26d3b745ab543491e581594317ca03bb103f5c36",
+    "trim.json": "92061efd57637078f5749e78842893466a586455",
+    "walkable.geojson": "f5703c4b2ea84689563b6fa56607c155ce0fbda5"
+   }
   }
  ],
  "handoff": [
@@ -124,7 +138,7 @@
     ]
    },
    "id": "apse-no-arrow-west",
-   "text": "The round south end of the west hall lies about 4.5 yalms under the hall and its balcony. No one-way arrow is drawn: stops.geojson has an unseen wall along the whole edge that stops people both ways.",
+   "text": "The round south end of the west hall lies about 4.5 yalms under the hall and its balcony. No one-way arrow is drawn: stops.geojson has an unseen wall along the whole edge that stops people both ways. Nobody gets there, so its outer wall wall-16 is pale, as ticket-2026-12-31 asks; the same remark wants no red arrow.",
    "for": [
     "reviewer"
    ],
@@ -142,7 +156,7 @@
     ]
    },
    "id": "apse-no-arrow-east",
-   "text": "The round south end of the east hall lies about 4.5 yalms under the hall and its balcony. No one-way arrow is drawn: stops.geojson has an unseen wall along the whole edge that stops people both ways.",
+   "text": "The round south end of the east hall lies about 4.5 yalms under the hall and its balcony. No one-way arrow is drawn: stops.geojson has an unseen wall along the whole edge that stops people both ways. Nobody gets there, so its outer wall wall-20 is pale, as ticket-2026-12-31 asks; the same remark wants no red arrow.",
    "for": [
     "reviewer"
    ],
@@ -159,25 +173,6 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
-  },
-  {
-   "id": "apse-out-of-reach",
-   "text": "reachable.geojson and stops.geojson now put the round south ends of both halls out of reach: an unseen wall runs along the balcony's edge and stops people both ways. The drawing has their walls at full strength, from when this was not known. Please check whether they should have the paler lines of F-03 (data-unreached). The east end is the same, box 1085,1340 to 1219,1402.",
-   "applies_to": {
-    "box": [
-     829,
-     1340,
-     963,
-     1402
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-31"
   }
  ],
  "pending": [
