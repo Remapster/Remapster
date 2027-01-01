@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -207,7 +207,34 @@
    "new_remarks": [
     "cartographer:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "605d59ed8b542933388f4a1dce8e6143f2e0c386",
+      "drawing.svg": "701ac8e7e3432398a7838876a10c155a51a4af92",
+      "labels.json": "4b31d7538100a4e8a3247d04006bb48e732de4b2",
+      "map.svg": "3243dbdfcd3c1621407fc4a490e38671c07ccebd"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "G-7/a3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Full line sticks out into the pale terrace walls"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "973b7e48d3fa",
+      "decorator:no-drop-low-hall": "b165c7efa1af",
+      "decorator:platform-stencil": "ce73d8546178"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -218,7 +245,45 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:no-drop-low-hall",
+     "decorator:platform-stencil"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "973b7e48d3fa",
+     "decorator:no-drop-low-hall": "b165c7efa1af",
+     "decorator:platform-stencil": "ce73d8546178"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "10099ebcf105dc9afeb17316c4339f7c47611e86",
+      "frame.json": "cb5607928361c19dc9abe558c4afd70fd4a428d9",
+      "walkable.geojson": "7234f86e5190ccbecc51ccd27c99cb00eecd2409"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "9ec38ae79b4722dd1b5a7eb7470cc3e338ac8d7b",
+      "edges.geojson": "f74e4fb0c9017f40a54c8fad4d5683266c2d3bc3",
+      "features.geojson": "10099ebcf105dc9afeb17316c4339f7c47611e86",
+      "frame.json": "cb5607928361c19dc9abe558c4afd70fd4a428d9",
+      "trim.json": "798d47503c0fd66c064fec814f9385a1dda7e1f4",
+      "walkable.geojson": "7234f86e5190ccbecc51ccd27c99cb00eecd2409"
+     },
+     "decorator": {
+      "decorator.feedback.json": "cf81501311146672cd4fbf2c14e12b62b92024a0",
+      "drawing.svg": "701ac8e7e3432398a7838876a10c155a51a4af92",
+      "edges.geojson": "f74e4fb0c9017f40a54c8fad4d5683266c2d3bc3",
+      "features.geojson": "10099ebcf105dc9afeb17316c4339f7c47611e86",
+      "frame.json": "cb5607928361c19dc9abe558c4afd70fd4a428d9",
+      "trim.json": "798d47503c0fd66c064fec814f9385a1dda7e1f4",
+      "walkable.geojson": "7234f86e5190ccbecc51ccd27c99cb00eecd2409"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -271,6 +336,16 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 4 started: regeneration ticket #1863; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
