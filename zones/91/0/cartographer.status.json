@@ -71,6 +71,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "669e8cb081a74b5d2be2228411930060d7dba1ec",
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+    "walkable.geojson": "fd2eb6d98888d8684293064ecaf68726c15529d1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -418,7 +436,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "crystal-chains",
    "applies_to": {
     "box": [
      1340,
@@ -427,6 +444,7 @@
      1365
     ]
    },
+   "id": "crystal-chains",
    "text": "By the remark crystal-chain-walls, each crystal ridge is now one natural wall on its middle line, for the decorator's chain of crystals to lie over. The remark's ids chain-wall-1 to chain-wall-4 are refused by compose, so they are, in that order: wall-905 (K-7), wall-906 (K-8), wall-907 (L-8, L-9), wall-908 (K-10, K-11). ledge-25 to ledge-33 are gone. Four ends meet the rock wall: (1350, 787), (1432, 971), (1483, 1062) and (1344, 1361).",
    "for": [
     "decorator",
@@ -437,7 +455,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "crystal-way-round",
    "applies_to": {
     "box": [
      1383,
@@ -446,6 +463,7 @@
      1296
     ]
    },
+   "id": "crystal-way-round",
    "text": "The north end of wall-908 stays open at (1388, 1289), 10 px short of the cliff line. A strip of grass about 3 yalms wide leads round the tip there, and it is the only way into the ground in K-11 east of the ridge. Let the chain of crystals end at (1388, 1289) and not close it.",
    "for": [
     "decorator",
@@ -456,8 +474,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "partings-basin",
-   "meant": true,
    "applies_to": {
     "box": [
      480,
@@ -466,6 +482,8 @@
      1470
     ]
    },
+   "id": "partings-basin",
+   "meant": true,
    "text": "By the remark partings-ledge-closed, ledge-4 runs from wall to wall, so the basin of Fountain of Partings is cut off from the fields and reach calls exit z2j8 not reachable. That is meant: people come in by that exit in D-11.",
    "for": [
     "decorator",
@@ -476,7 +494,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "partings-drop",
    "applies_to": {
     "box": [
      558,
@@ -485,6 +502,7 @@
      1328
     ]
    },
+   "id": "partings-drop",
    "text": "The basin lies about 3 yalms higher than the fields north of ledge-4. By the data people can drop from the basin to the fields, but not get back up. Nobody tried it in the game as far as I know. If the feedback for you says nothing else, it is a drop for a red arrow (E-09), from the basin to the fields, for instance at (592, 1313).",
    "for": [
     "decorator"
@@ -494,7 +512,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "field-walls-longer",
    "applies_to": {
     "box": [
      874,
@@ -503,6 +520,7 @@
      1550
     ]
    },
+   "id": "field-walls-longer",
    "text": "Three field walls are longer for F014: (950, 1165) to (963, 1178); (998, 1548) to (1008, 1534); (875, 1367) to (886, 1381). Please keep trees and labels off them.",
    "for": [
     "decorator",
@@ -511,6 +529,63 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-30"
+  },
+  {
+   "id": "shut-gates",
+   "applies_to": {
+    "box": [
+     1074,
+     605,
+     1500,
+     1752
+    ]
+   },
+   "text": "Nine gates stand shut across an open way and need the mark of R-03 (ticket-2026-12-31): seen in mg view from both sides, _2j0 to _2j4 have shut wooden leaves and _2j5 to _2j8 a grille down to the ground. The marks go on decorations, so they are the decorator's and are not in this drawing. Walls and floor are ready: every gate is open, with wall on both sides. Each mark is two closed shapes, rm-f-ink, 1.5 px thick with 2.5 px between them, as all the ways are narrower than 12 px. These paths fitted in a test with compose: _2j0 (J-5): M1281.7,682.5 L1287.7,685.5 L1287.1,686.9 L1281.1,683.9 Z M1279.9,686.1 L1285.9,689.1 L1285.3,690.5 L1279.3,687.5 Z; _2j1 (J-6): M1269.2,702.5 L1276.2,706 L1275.6,707.4 L1268.6,703.9 Z M1267.4,706.1 L1274.4,709.6 L1273.8,711 L1266.8,707.5 Z; _2j2 (I-5): M1165.1,617.8 L1160.1,623.8 L1159,622.8 L1164,616.8 Z M1162,615.2 L1157,621.2 L1155.9,620.2 L1160.9,614.2 Z; _2j3 (K-5): M1388.3,682 L1392.8,689 L1391.6,689.8 L1387.1,682.8 Z M1384.9,684.2 L1389.4,691.2 L1388.2,692 L1383.7,685 Z; _2j4 (H-14): M1084.5,1737.9 L1092,1740.9 L1091.5,1742.3 L1084,1739.3 Z M1083,1741.7 L1090.5,1744.7 L1090,1746.1 L1082.5,1743.1 Z; _2j5 (H-6): M1085.9,783.1 L1089.9,790.1 L1088.6,790.9 L1084.6,783.9 Z M1082.4,785.1 L1086.4,792.1 L1085.1,792.9 L1081.1,785.9 Z; _2j6 (I-7): M1123.8,860 L1123.8,868 L1122.2,868 L1122.2,860 Z M1119.8,860 L1119.8,868 L1118.2,868 L1118.2,860 Z; _2j7 (J-6): M1296.9,825.5 L1304.9,822 L1305.5,823.4 L1297.5,826.9 Z M1298.5,829.1 L1306.5,825.6 L1307.1,827 L1299.1,830.5 Z; _2j8 (L-9): M1484,1117.2 L1492,1117.2 L1492,1118.8 L1484,1118.8 Z M1484,1121.2 L1492,1121.2 L1492,1122.8 L1484,1122.8 Z. The doors _2j9 (F-13) and _2ja (D-11) are the doors of the two exits to Crawlers' Nest [S] and get none.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "shut-gates-open-how",
+   "applies_to": {
+    "box": [
+     1074,
+     605,
+     1500,
+     1752
+    ]
+   },
+   "text": "How the nine gates of shut-gates open is not in the data given to the cartographer. They are taken as opened by examining them, so the marks are plain. If one needs a key or an item, or never opens, please say so: then it is golden yellow between the lines, or a wall line.",
+   "for": [
+    "editor",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "tower-7",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1117,
+     853,
+     1125,
+     876
+    ]
+   },
+   "text": "The inside of the two gate towers of _2j6, which nobody enters. They are new: this gate had no towers on the map, though it is built like the others.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -573,6 +648,22 @@
    },
    "outputs": {
     "drawing.svg": "fc904859d91bcfb01db0b42c8425d33c2f306702"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "669e8cb081a74b5d2be2228411930060d7dba1ec",
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+    "walkable.geojson": "fd2eb6d98888d8684293064ecaf68726c15529d1"
+   },
+   "outputs": {
+    "drawing.svg": "fa65e80d233fcab46c59518e5210e295b2df3cd2"
    }
   }
  ]
