@@ -14,6 +14,7 @@ mod tests;
 
 use crate::{
     draw::{Argb, Rect},
+    scale::Scale,
     state::{Action, Layer, Layers},
     theme::{Markers, NameSizes},
     work::Art,
@@ -33,7 +34,7 @@ const PORTAL_ART: usize = 3;
 pub struct Labels {
     /// How many of the items have their place.
     placed: usize,
-    scale: f32,
+    scale: Scale,
     look: Sizes,
     markers: Markers,
     /// SVG attributes for the text of a tooltip.

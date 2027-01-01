@@ -26,11 +26,13 @@ pub enum Command {
 }
 
 /// The most used commands come last.
-pub const HELP: [&str; 10] = [
+pub const HELP: [&str; 12] = [
     "rmap compass, rmap minimap: shows it or not",
+    "rmap size 60: how large buttons, texts, minimap and compass are, from 50 to 150 percent; size: says how large they are now",
     "rmap rotate north, rotate you, rotate camera: what is up on the minimap; rotate: the next of them",
     "rmap cone: shows what the camera sees, or not; cone camera, cone you: where that starts",
     "rmap hidecompass: hides the game's own compass with its clock and position, or gives it back",
+    "rmap window: the full map is a window that you can move and resize, or maximized; window reset: puts that window back",
     "rmap theme: which themes there are; theme NAME: that one for all; theme minimap NAME, also fullmap or compass: only for that",
     "rmap theme zip NAME: makes a zip to share of a theme package; GUIDE.md in the folder data/themes says how to make one",
     "rmap reset: undoes what you changed; reset all: also what counts for all characters",
@@ -56,6 +58,8 @@ fn read(line: &str) -> Command {
         // What the Lua side binds to the Escape key, while that does something here.
         ("escape", "") => Command::Act(Action::Escape),
         ("pin", "") => Command::Act(Action::TogglePin),
+        ("window", "") => Command::Act(Action::ToggleMaximized),
+        ("window", reset) if reset.eq_ignore_ascii_case("reset") => Command::Act(Action::ResetWindow),
         ("center" | "centre", "") => Command::Act(Action::Centre),
         ("back", "") => Command::Act(Action::Back),
         ("show", "") => Command::Act(Action::Show(true)),
@@ -71,6 +75,8 @@ fn read(line: &str) -> Command {
         ("compass", "") => Command::Act(Action::ToggleWidget(Widget::Compass)),
         ("hidecompass", "") => Command::Act(Action::ToggleHideCompass),
         ("minimap", "") => Command::Act(Action::ToggleWidget(Widget::Minimap)),
+        ("size", "") => Command::Act(Action::InterfaceTo(None)),
+        ("size", n) => size(n).map_or(Command::Unknown, |n| Command::Act(Action::InterfaceTo(Some(n)))),
         ("top", "") => Command::Act(Action::OnTop(true)),
         ("under", "") => Command::Act(Action::OnTop(false)),
         ("settings", "") => Command::Act(Action::Settings),
@@ -90,6 +96,11 @@ fn read(line: &str) -> Command {
         ("version", "") => Command::Version,
         _ => Command::Unknown,
     }
+}
+
+/// In percent, with the sign or without.
+fn size(text: &str) -> Option<u16> {
+    text.strip_suffix('%').unwrap_or(text).trim_end().parse().ok()
 }
 
 fn who(text: &str) -> Command {
@@ -132,6 +143,8 @@ mod tests {
     #[test]
     fn words_in_any_case() {
         assert_eq!(parse("  FULL "), Command::Act(Action::ToggleFull));
+        assert_eq!(parse("Window"), Command::Act(Action::ToggleMaximized));
+        assert_eq!(parse("window Reset"), Command::Act(Action::ResetWindow));
         assert_eq!(parse("escape"), Command::Act(Action::Escape));
         assert_eq!(parse("rotate"), Command::Act(Action::Turn(None)));
         assert_eq!(parse("Rotate Camera"), Command::Act(Action::Turn(Some(Turning::Camera))));
@@ -142,6 +155,8 @@ mod tests {
         assert_eq!(parse("Compass"), Command::Act(Action::ToggleWidget(Widget::Compass)));
         assert_eq!(parse("HideCompass"), Command::Act(Action::ToggleHideCompass));
         assert_eq!(parse("minimap"), Command::Act(Action::ToggleWidget(Widget::Minimap)));
+        let size = |n| Command::Act(Action::InterfaceTo(n));
+        assert_eq!([parse("size"), parse("Size 60"), parse("size 75 %")], [None, Some(60), Some(75)].map(size));
         assert_eq!((parse("stats"), parse("version")), (Command::Stats, Command::Version));
         assert_eq!((parse("reset"), parse("RESET All")), (Command::Act(Action::Reset), Command::Act(Action::ResetAll)));
         assert_eq!((parse("who"), parse("who 11")), (Command::Who(1), Command::Who(11)));
@@ -159,9 +174,12 @@ mod tests {
             "cone off",
             "hidecompass on",
             "full map",
+            "window 1",
             "pad",
             "pad x",
             "pad 300",
+            "size small",
+            "size -5",
             "who me",
             "who doors me",
             "watch",

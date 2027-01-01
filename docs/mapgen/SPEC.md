@@ -2265,6 +2265,7 @@ Added 2026-12-30, decided by Akaden. `mg compose` draws the whole map into `map.
 | `leave_out` | what of the finished map it does without, by the names below |
 | `markers` | the kinds of markers drawn on the map, by their names in `markers.json` and the exits' files. `layer:travel` and `layer:shops` are all that the addon shows on that layer, with its pictures. None for the addon, which draws them itself |
 | `icon_size` | px of the 2048 px map for one of an icon, 2 without it. Or one size for each name in `markers`, and for single kinds of a layer by their names in `markers.toml`, which come first: `{"layer:travel": 1.5, "airship": 1}` |
+| `box_end` | `[right, bottom]`: the px of the 2048 px map that the box of section 57 ends before when it stands past the right one, for a target whose window covers what is past them. Without it the box stays where `map.svg` has it |
 | `icons` | pictures for kinds that the addon has none for, with the px that is on the place. The others come from the addon's own table, `addons/remapster2/data/markers.toml` |
 
 | name | in `map.svg` | section |
@@ -2387,6 +2388,8 @@ Added 2026-12-31, asked for by Akaden for the beta of 2027-01-01. `mg datpack [-
 - two DATs are the same, or the finished zip, read again file by file, is not what was checked
 
 All maps are tried first, and all that is wrong is said at once. The check is written anew and shares no code with `mapdat`, which made the files.
+
+**The box at the exits** (section 57). The game's menu covers the last 130 px of the map window at the top right, and there the box stood on 18 of the 20 maps that have one. Akaden decided on 2026-12-31 that it moves, in this target only. It may not go to the very bottom instead: the chat log covers that, from about px 1872 when the bottom of the map is in view (seen on 61/0 the same day). So `box_end` in `dat.json` is `[1895, 1871]`. `signs.move_box` takes a box that reaches past the right one out of `map.svg` as it is and looks for its place again by the rules of section 57, with the field ending at those px, and also clear of the target's own markers. 16 of the 18 stay at the top right, further left or below the title; on 61/0 it stands at the bottom right, just above the chat log, on 111/0 at the top left. The box of 51/0 stays at the bottom left, under the chat log: the only free place above it is squeezed between the title and the name of the sea. `signs.json`, `map.svg` and the addon's files stay as they are. For an alternate it needs the built `drawing.svg` and `decor.svg` (section 46), which git does not see. If no place is free, or `map.svg` is older than `signs.json`, the box stays and the command says so.
 
 **Markers.** The pack shows only travel and shop markers, none of them from the community's 893 positions (checked on 2026-12-31, 821 markers).
 

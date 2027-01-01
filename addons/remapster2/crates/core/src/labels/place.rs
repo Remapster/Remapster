@@ -56,7 +56,7 @@ impl Labels {
     /// Room for a name of the player's at `of`: which of these places around that is the best, and the zoom from which on it shows
     /// there. Those of the map itself come before it, and then what `free` has.
     pub fn room(&self, free: &mut Free, of: [f32; 2], around: [Rect; 4]) -> (usize, f32) {
-        let (gap, mut best) = (GAP * self.scale, (0, f32::INFINITY));
+        let (gap, mut best) = (GAP * self.scale.ui(), (0, f32::INFINITY));
         for (way, covers) in around.into_iter().enumerate() {
             let item = Item { covers, own: true, ..Item::new(of) };
             let from = item.shows_from(&self.items, gap).max(item.shows_from(&free.items, gap));
@@ -78,7 +78,7 @@ impl Labels {
     pub fn place_some(&mut self, many: usize) -> bool {
         // Of two that would overlap when both are shown, the later one waits until the zoom is past that. One that is shown
         // stays while the map gets larger, so a later one never makes room for an earlier one: it waits from the start.
-        let gap = GAP * self.scale;
+        let gap = GAP * self.scale.ui();
         let end = self.placed.saturating_add(many).min(self.items.len());
         for i in std::mem::replace(&mut self.placed, end)..end {
             let (before, rest) = self.items.split_at_mut(i);
@@ -88,8 +88,8 @@ impl Labels {
             }
             // The best place where it shows when the map opens, or as soon after that as it can. It stays the same at every zoom, so
             // that the name never jumps. This takes long, so it ends with the first that none can beat.
-            let reaches = FARTHER.map(|farther| item.reach_of(farther, self.opening, self.scale));
-            let zooms = [self.opening, WALLS_UNTIL * self.scale];
+            let reaches = FARTHER.map(|farther| item.reach_of(farther, self.opening, self.scale.ui()));
+            let zooms = [self.opening, WALLS_UNTIL * self.scale.screen];
             let (mut from, mut best) = ([f32::INFINITY; FARTHER.len()], None);
             for (way, reach) in reaches.into_iter().enumerate() {
                 if way >= NEARBY && best.is_some() {

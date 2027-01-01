@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "5/102",
- "next_id": 8,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -74,6 +74,55 @@
     "F-14": "Xarcabard and its arrow still stand on empty paper (F002)."
    },
    "summary": "The west cave reads better now: the high tunnel has two mouths of its own, and the middle tunnel comes out from under the south one. Only a low blemish in tone is new. The six exits to Bearclaw Pinnacle still have no signs, their names still lie over the tunnels, and Xarcabard is still named without a way there."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-31T23:56Z",
+   "reviewed": {
+    "decor.svg": "a5fed9f5ef36bb7431a089632395c6900ea0ae52",
+    "drawing.svg": "1ce31ac26ddd611e2c8711abfdc0b2212b3f8b9d",
+    "labels.json": "6b9348c451f23ad6d6cb7050f0fff3f4e9725f7e",
+    "map.svg": "d8bb4407c0b5c00464006f612f3c60633b81d57a"
+   },
+   "coverage": {
+    "H-5": "junction and both dead ends closed and clean",
+    "I-5": "tunnels and dead end clean, junctions open",
+    "H-6": "the way of z056 ends at its sign, clean",
+    "I-6": "south side of the loop closed and clean",
+    "J-5": "tunnel and east side of the loop clean",
+    "K-5": "ledge-1 runs from wall to wall, its red arrow points down to the south",
+    "J-6": "loop closed; the west arm of the junction fades out as the handoff says",
+    "K-6": "junction open, the east arm fades out; the T of the east cave is closed at both ends",
+    "H-7": "way from z058 to the junction clean",
+    "I-7": "signs of z058 and z05c at the ends of their ways; ledge-3 from wall to wall with its red arrow",
+    "H-8": "way out to the surface fades to the west and is open at door _058; surface-ground is rightly left out",
+    "I-8": "dead end closed, junctions open",
+    "K-7": "way of z054 ends at its sign, both branches open",
+    "K-8": "the loop is closed round its middle and open on both sides",
+    "L-8": "ledge-4 from wall to wall with its red arrow, the way out fades to the south",
+    "E-8": "way of the middle tunnel fades out to the west, clean",
+    "F-8": "high loop and middle tunnel stand apart, covered lines wall-31, wall-32 and wall-33 show the low tunnel below; the west mouth tapers, its tone still breaks off at x 746 (F007)",
+    "E-9": "way of the low tunnel fades out to the west, clean",
+    "F-9": "the round end at (721, 1108) is gone, the low tunnel runs in under the middle one with wall-29 and wall-30; doors _052 to _057 stand far above, so no gap is due",
+    "G-8": "sign of z05a at the end of its way, the high wall is closed below it; the way's floor is still pale",
+    "H-9": "ledge-2 from wall to wall with its red arrow, the way out widens and fades to the west",
+    "G-9": "the way past z05a is closed off from the high tunnel but has its pale tone; at (848, 1186) the high tunnel lies over the bend of the middle one and its sides run apart, their ends blunt; doors _051 and _054 stand 40 yalms and more above, so no gap is due",
+    "F-10": "way of the low tunnel fades out to the south, clean",
+    "G-10": "way of the middle tunnel fades out to the south, clean",
+    "J-9": "sign of z052 at the end of its way, the loop is closed round its middle and open all round",
+    "K-9": "east side of the loop clean; the 2.2 yalm step at (1363, 1170) is a narrow shelf at the wall's foot and needs no line",
+    "J-10": "tunnel south from the loop clean",
+    "K-10": "tunnel clean, both sides whole; the 2.2 yalm step at (1357, 1294) is a narrow shelf at the wall's foot and needs no line",
+    "J-11": "the way out fades to the west, clean",
+    "K-11": "ledge-5 from wall to wall with its red arrow, the corner is closed"
+   },
+   "remarks": {
+    "cartographer:way-out-in-low-tunnel": "followed in part: the high wall goes round (880, 1102) without a gap and covered lines show the low tunnel, but the way past the exit is still pale; raised for compose",
+    "cartographer:low-west-tunnel-goes-on": "followed: the round end is gone, both sides run to the middle tunnel's edge, and covered lines show the way on wherever no wall above lies on it",
+    "cartographer:top-tunnel-over-middle": "followed: the high tunnel's sides run apart and end before the middle tunnel's walls begin, and dashes show its bend from the west"
+   },
+   "summary": "The six ways to Bearclaw Pinnacle have their signs and the stray name Xarcabard is gone, and the four caves outside the west one are clean. In the west cave the tunnels now read as three storeys, as the remarks ask. One point of them is missing: the way past exit z05a still has the pale tone of the high tunnel, which compose has to change."
   }
  ],
  "findings": [
@@ -96,7 +145,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "No signs at the six ways to Bearclaw Pinnacle",
@@ -115,6 +164,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "map.svg still has no sign at any of the six ways, and the five names and arrows lie where they were. The decorator says in bearclaw-signs that the labels can be placed by hand if mapgen cannot make the signs; that needs a word from the editors."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six ways end at a sign now: z052 (1281, 1104), z054 (1360, 927), z056 (1072, 736), z058 (1104, 881), z05a (880, 1064) and z05c (1168, 928). One box at the top right names Bearclaw Pinnacle once, and no name or long arrow lies over a tunnel."
     }
    ]
   },
@@ -133,7 +189,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Xarcabard is named on a map that has no way there",
@@ -152,6 +208,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The name and its arrow are still drawn at (784, 1754) and no way is there."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The name Xarcabard and its arrow are gone from the finished map; the paper round (784, 1754) is empty."
     }
    ]
   },
@@ -389,6 +452,75 @@
     {
      "loop": 1,
      "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The tone still breaks off in a straight edge at x 746 at the west mouth and at y 1186 at the south mouth. It is a blemish only."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "compose",
+   "cell": "G-8/b4",
+   "box": [
+    875,
+    1062,
+    886,
+    1104
+   ],
+   "ids": [
+    "floor-16",
+    "floor-19"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The way past exit z05a has the tone of the wrong tunnel",
+   "text": "The way north to Bearclaw Pinnacle, floor-16 and the end of floor-19 between (880, 1062) and (880, 1100), is as pale as the high tunnel at (870, 1104). It belongs to the low tunnel: the exit lies at about 9 yalms, the high floor beside it at 82 to 88. The wall between them is closed, but the like tone still says that the high tunnel leads out here. The remark way-out-in-low-tunnel asks for the dark tone of the low tunnel, as at (848, 1125). heightmap.L0 has no height between y 1080 and 1096 there, and the nearest it has is the high floor's 82 to 85 at y 1104, so the tone seems to be taken from that. The cartographer reports that no change to the drawing helped (exit-z05a-tone). Right: the tone of about 9 yalms on both shapes north of the high wall, for instance from the height of the exit or from a height that can be set for a floor. Also in: G-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "cartographer",
+   "cell": "G-9/a4",
+   "box": [
+    836,
+    1180,
+    861,
+    1189
+   ],
+   "ids": [
+    "wall-49",
+    "wall-50"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The high tunnel's two sides end blunt at its south mouth",
+   "text": "wall-50 ends at (839, 1186) and wall-49 at (858, 1186) at full width, with round ends. W-10 lets a wall that ends in the open taper to a point, and the same two walls do so at the west mouth, at (734, 1072). Here compose probably takes each end as meeting the dashes of wall-60 and wall-45, which run within 6 px of them. Right: both ends just over 6 px from those dashes, so that they taper. The sides still run apart and end before the middle tunnel's walls at 1195, as the remark top-tunnel-over-middle asks. If there is no room for that, leave them as they are.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"

@@ -1,0 +1,169 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (hall 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2b87ba1f3ab07e3c5dd24c3b893df2afcab51978",
+    "frame.json": "93160b459c19affa4a326630d9af3c106a8e74f0",
+    "walkable.geojson": "209dba4d2697383456e2542720d98495451c5bc3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (hall 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2b87ba1f3ab07e3c5dd24c3b893df2afcab51978",
+    "frame.json": "93160b459c19affa4a326630d9af3c106a8e74f0",
+    "walkable.geojson": "209dba4d2697383456e2542720d98495451c5bc3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "beyond-gate",
+   "text": "Corrected in r1 (F003); the first version said the opposite. The map is the corridor and the round chamber EAST of zone line z5q0. People arrive at z5q1, (890, 1028) px, and leave by walking west over the line at x 829 px. Corridor and chamber are floor at 24.25 yalms, open from one to the other, and the trim shows them whole.",
+   "applies_to": {
+    "box": [
+     207,
+     205,
+     415,
+     309
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gate-east",
+   "text": "Corrected in r1 (F003). The tall stone gate of two leaves at x 736 px (0:68 and 0:69 tg_uramon_p01) stands west of zone line z5q0 and is shut. People leave at the line, before they get to it. The way past the exit runs west from the line and ends before the gate. The short preview lines at the gate are its two leaves, cut 2 yalms up.",
+   "applies_to": {
+    "box": [
+     178,
+     236,
+     207,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-behind-gate",
+   "text": "The big hall west of the gate is in the pictures and the wall lines, but nobody walks it: it is the place behind the exit and is not drawn (E-02). It takes the place of the handoffs rock-front-east and open-ends, which treated the hall as the map.",
+   "applies_to": {
+    "box": [
+     92,
+     150,
+     184,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chamber-rim",
+   "text": "The preview draws the chamber's rim at the back of a sloping foot of rock. The flat floor ends further in, by the height map at about (1280, 980) px, (1326, 898) px, then past the north-west pillar (1408, 850) px, (1504, 850) px, (1588, 898) px, (1636, 980) px, up to the east pillar; the south half mirrors it at y 1028 px. The three pillars lean on the rim. The flat ground inside their outlines is inside the rock: no floor. The platform in the middle is about 0.4 yalm high, with low steps on its west side, and people walk over it.",
+   "applies_to": {
+    "box": [
+     308,
+     205,
+     415,
+     309
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wrong-side-data",
+   "text": "Until F004 is fixed, walkable.geojson, reachable.geojson, the brief's levels and the cover count only the hall, and call corridor and chamber unreached. So the cover's 100% says nothing about them. Checked by hand instead: the cover lists every unreached patch of 20 square map units or more that no picture shows, and in corridor and chamber all of them are rock ledges 2 yalms or more over the floor. None is at floor height.",
+   "applies_to": {
+    "box": [
+     96,
+     150,
+     415,
+     364
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes only ceilings and what stands more than 2 yalms over the floor, in corridor, chamber and hall alike. There is no game map, so no shape it draws is lost.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2b87ba1f3ab07e3c5dd24c3b893df2afcab51978",
+    "frame.json": "93160b459c19affa4a326630d9af3c106a8e74f0",
+    "walkable.geojson": "209dba4d2697383456e2542720d98495451c5bc3"
+   },
+   "outputs": {
+    "trim.json": "0b071b2e8fa3714e1d42929dc1fc9c049ac68fa1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2b87ba1f3ab07e3c5dd24c3b893df2afcab51978",
+    "frame.json": "93160b459c19affa4a326630d9af3c106a8e74f0",
+    "walkable.geojson": "209dba4d2697383456e2542720d98495451c5bc3"
+   },
+   "outputs": {
+    "trim.json": "d8c2a925e9dfffc0d57dddcf07fb7b22875793db"
+   }
+  }
+ ]
+}

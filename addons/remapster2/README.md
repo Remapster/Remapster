@@ -27,7 +27,7 @@ Where to look in `crates/core/src`:
 |---|---|
 | `core/` | `act.rs`: what somebody asks for. `apply.rs`: what new files and settings change. `widgets.rs`, `fullmap.rs`: one frame. `themes.rs`: choosing a theme. |
 | `minimap.rs`, `parts.rs` | Where the parts of the minimap are, and which there are. |
-| `full.rs`, `window.rs` | The full map: what it shows, and its window. |
+| `full.rs`, `window.rs`, `frame.rs` | The full map: what it shows, its window, and how that is moved and resized. |
 | `title.rs`, `list.rs` | The region, the zone and the map in its title, and the lists that open from them. |
 | `labels/` | The names on the maps: made, given a picture, given a place, drawn. |
 | `sheets.rs`, `names.rs`, `board.rs`, `paper.rs`, `tiles.rs` | The textures: `asked` of the tile thread, `coming` from it, `ready` in the game. |
@@ -119,6 +119,8 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `full` | opens and closes the full map |
 | `close` | closes the full map |
 | `pin` | keeps the full map open, or lets it go again; menus lie over a pinned map and get the clicks on them. Somebody who opens the map while a menu of the game stays open gets it pinned, as another one would not show |
+| `window` | the full map is a window of your own place and size, or maximized |
+| `window reset` | puts that window back in the middle, at its first size |
 | `center`, `back` | puts you in the middle of the full map, on your own map and at the same zoom, or shows the map that it showed before |
 | `in`, `out` | zooms the map that you see |
 | `rotate`, `rotate camera` | what is up on the minimap: `north`, `you` for where you face, or `camera` for where the camera looks. Alone it goes to the next one |
@@ -133,6 +135,7 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `unwatch Leaping Lizzy`, `unwatch` | takes it away from that name, or from all of them |
 | `show`, `hide` | turns the map on and off |
 | `settings` | opens and closes the settings |
+| `size 80`, `size` | makes everything of ours larger or smaller, from 50 to 150 percent, or says how large it is |
 | `edit` | begins the edit mode, or ends it: drag the minimap, the compass or a button, pull a corner to resize |
 | `theme` | which themes there are |
 | `theme moss`, `theme mine/moss` | uses this pack for each widget that it has a theme for; with the name of the package when several have a pack `moss` |
@@ -176,9 +179,19 @@ A box belongs only where the game's number is wrong or missing, or where it cuts
 
 **The title of the full map** has the region, the zone and the map, and each opens a list. The regions with their zones come from [`zones/world.json`](../../zones/world.json), in `regions` of the pack's index. An older pack has none, and then the title has no list for the region and the zone. A map is called by its name or by the number in the title of the finished map, `number` in the index, which is another one than the game's. The list of maps is there only for a zone with several. Names that are too long for the window get shorter, that of the region first. A list is made when it opens and only its rows that show are drawn, so a closed one costs nothing. `core/tests/lists.rs` holds the rules.
 
+**The full map is maximized or a window.** It starts maximized. The button beside the pin makes it a window, and the same button maximizes it again. `core/src/frame.rs` holds the rules, and the last tests in `core/tests/full.rs` play them with the mouse.
+
+- **Move it** by the title, where no button or name is. Three lines mark a part of it that is always free. Within 10 pixels, on a screen 1080 high, it jumps to an edge or the middle of the screen, as the minimap does in the edit mode.
+- **Resize it** at an edge or a corner. What the mouse can take hold of lights up. The map keeps its zoom, and the window shows more or less of it.
+- **A maximized map does not move.** Its title and its edges do nothing, so nobody moves it by accident. The button comes first.
+- **It never leaves the screen.** It is never larger than the maximized map, so no size needs more tiles. The least size follows from the theme: the shortest title, the buttons and a map 420 pixels wide have room, which is about 430 by 410 pixels on a screen 1080 high with the interface at 75 percent, and 580 by 550 at 100. Another size of the interface leaves the place and the size of the window as they are, unless its controls need more room. In a narrow window the region leaves the title first.
+- **Its place** is kept as the distance from the nearest corner, on a screen 1080 high, below `[fullmap]` in the settings: `corner`, `offset`, `width`, `height` and `maximized`. On a smaller screen it is moved and made smaller until it fits, and the settings keep what the player chose.
+- **While it is resized** no picture is made and nothing is written. When the mouse lets go, the settings are written, and the names once more if the title has another length now.
+- **The minimap and the compass** are away while the full map is open, however small it is.
+
 The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in the settings says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
 
-**The pictures of markers** are those of the old addon, one PNG for each kind, drawn pixel for pixel: `raster/src/marker.rs`. The shop signs (76 to 78 pixels) have half their size below 1620 lines and their own above, all others always their own. The half is made once, with the sheet. `data/markers.toml` says which kind has which picture and which pixel of it stands on the place, and the pack takes that over as a share of the picture's size. A marker whose picture is missing or damaged has that of an exit, and chat says so once. A theme can make all of them larger or smaller, put a plate under them (`[markers]`), and have other pictures in some zones, in folders such as `icons-dynamis`. Only a theme that has such a folder is drawn again when the zone changes.
+**The pictures of markers** are those of the old addon, one PNG for each kind: `raster/src/marker.rs`. At an interface size of 100 percent they are drawn pixel for pixel. The shop signs (76 to 78 pixels) then have half their size below 1620 lines and their own above, all others always their own. At another size each is that much larger or smaller. The half is made once, with the sheet. `data/markers.toml` says which kind has which picture and which pixel of it stands on the place, and the pack takes that over as a share of the picture's size. A marker whose picture is missing or damaged has that of an exit, and chat says so once. A theme can make all of them larger or smaller, put a plate under them (`[markers]`), and have other pictures in some zones, in folders such as `icons-dynamis`. Only a theme that has such a folder is drawn again when the zone changes.
 
 **The mouse over a marker** says what it is, and over an exit without a name where it leads. The same goes for a number at one of many ways into a zone, whose name is only in a box on the map ([SPEC 57](../../docs/mapgen/SPEC.md)). The name of an exit says it itself.
 
@@ -266,7 +279,7 @@ There is no command and no key for it, no timer and no second try. `Order` in `c
 | the button | Rests 10 seconds after every scan, whoever made it: we, the game's own menu or another addon. Zoning, closing the map and a reload of the addon do not end that. It does nothing where the game would not open its own map window: a zone that is not in the game's list of maps, a Mog House, or while you stand on something that moves (`lists` and `in_mog_house` in `game/src/client.rs`, `is_moved` in `game/src/crowd.rs`). Nor where this addon has no map yet. |
 | the results | Hollow dots, on the full map and the minimap, also of a scan from the game's own menu. They are placed from where you stood when the scan was sent. A scan says nothing about the height, so they show on the map that you were on, and nothing says on which floor they are. The live dot of the same character takes their place, and can be clicked just as well: until the next scan or zone, also when the results have faded. A live dot that the last scan did not find has no click. The switches of the NPCs and monsters count for them too. |
 | the circle | How far the scan reached, where you stood. It stays there. After 10 seconds it fades with the results, and after 60 both are gone; a new scan and zoning end them at once. |
-| how far | The best that the main or the sub job reaches at its present level, from [this table](https://www.bg-wiki.com/ffxi/Wide_Scan), as data in `RANGES` in `core/src/scan.rs`. For fields below level 20 the table has no number: 65 yalms is an assumption. The circle is a help only; the server decides whom it finds. |
+| how far | 150 yalms with every job at any level. No source has another number for towns, fields or dungeons at this range. Square Enix gave all jobs the first range of a Ranger [in December 2013](https://forum.square-enix.com/ffxi/threads/38764) (fifth post), without a number; 150 is from [this page](https://wiki.ffo.jp/html/2869.html). A Ranger from level 20 and a Beastmaster from level 60 reach farther, also as the sub job, by that page and [BG-Wiki](https://www.bg-wiki.com/ffxi/Wide_Scan): `RANGES` in `core/src/scan.rs`. BG-Wiki also has 50, 65 and 100 yalms for the other jobs, which is what a Beastmaster had before 2013. On the retail server a Black Mage found somebody 153.5 yalms away, so the numbers may be a little low. When a scan finds somebody beyond its circle, the circle grows to them. It never gets smaller, as an empty border proves nothing. It is a help only; the server decides whom it finds. |
 | tracking | The tracked one has a crosshair, on the minimap too, and an arrow at its rim when it is farther away. It moves with the server's packets. It ends when the server says so and with the zone. Tracking from the game's own menu shows the same. |
 | `tracking_continuity` | "Stop tracking when in sight" in the settings, off at the start. When the live dot of the tracked one shows, tracking ends, and that dot has the ring of a watched name until it is gone. Only that one, and it is not written into the list of names. A click on the live dot of somebody whom the last scan has found gives it that ring at once and sends nothing; another click takes the ring away, and so does turning this off. |
 
@@ -370,6 +383,13 @@ A **theme** is the look of one **widget**: of the minimap, or of the full map, w
 - **The maps** look as in `paper`, in all eight types and in all kinds of zones. The packs have no `map.toml`, so they get ours. `paper-map` below `[game]` does the same for what lies on the maps, which has its colours and its font from `theme.toml`: dots, the arrow, ways out, pins and the letters of the ruler. `on_map` in `core/src/theme.rs` says where a value comes from, and `map_css` colours the pictures.
 - **Beside the sheet**, where the full map shows more than the map has, the window goes on (`beside` in `core/src/window.rs`). In our other themes the paper goes on there. Our windows are solid, also where those of the game let the scene through, as they lie over a map.
 
+**The size of the interface** is one number for everything of ours: "Interface size" on the page "General" of the settings, `//rmap size 80`, or `interface-size` at the top of a settings file. It goes from 50 to 150 percent and is 75 at the start. `core/src/scale.rs` is the only place that makes a scale of it and of the height of the screen, and `core/tests/size.rs` checks that all that shows and all that can be clicked follows.
+
+- **What follows:** the minimap with its buttons, the compass, all windows and menus, text, names, markers, dots and pins. The size of the minimap that a player has set is that at 100 percent, and so are all sizes in a `theme.toml`.
+- **What does not:** the maps themselves, so a smaller minimap shows less of the map and not a coarser one. The distance of the minimap and the compass from the edges of the screen stays as well. A larger minimap never goes over the far side of the screen.
+- **The smallest size** depends on the screen, as text has to stay readable: 100 percent at 720 lines, 80 at 900, 70 at 1080, and 50 from 1440 lines on. A smaller one in a file is kept for another screen, and this one shows its smallest.
+- **A change** needs no reload. The sheets are drawn anew for the new size. Until one is there, its widget goes on in the old size, so what shows and what can be clicked are always the same. The old texture is let go before the new one is made.
+
 **The settings** have three tabs, for what counts for everything, for the minimap and for the compass, and below them what every tab has. A new option is one more line in `Now::rows` of `core/src/panel.rs`: the panel measures itself, and its rows get lower on a screen where the highest tab would not fit.
 
 **The edit mode** is the only way to move the minimap and its buttons. It ends with "Done", Escape, a zone change, a menu of the game, the full map, a logout and an unload. If a mouse button is still down when the addon is unloaded, the game gets its release: there is nothing left of us that could keep it.
@@ -382,6 +402,7 @@ What still is in code, and why:
 | which dots show, and 6 yalms for "higher up" | Rules of fairness, not of looks. No file can change what a watched name does. |
 | where names go when they are close to each other, their leaders or walls | One set of rules for 68 maps; a wrong number hides names. |
 | the shapes of the maps, and the fonts and sizes of the names on them | They are in the maps' files. |
+| the range of the interface size, and the smallest that a screen can have | Below it nobody could read the smallest text. |
 | a few distances in the header, the settings and the edit mode | They follow from the sizes of the text and icons, which the theme has. |
 | the file name of each icon | The theme has to find them somehow. |
 

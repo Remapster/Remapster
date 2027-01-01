@@ -77,6 +77,9 @@ impl Core {
     }
 
     pub(super) fn full_map(&mut self, passed: f32, now: &Snapshot, list: &mut DrawList) {
+        if let Some(at) = now.mouse {
+            self.drag_window(at, Some(now.number));
+        }
         let home = self.home();
         let Some(window) = &self.window else { return };
         let of = |id: MapId| self.index.zones.get(&id.zone)?.maps.get(&id.map);
@@ -103,7 +106,7 @@ impl Core {
         self.list.take_if(|list| list.subject != subject);
         let free = self.menu.is_none() && self.list.is_none();
         // The other parts of the title can be clicked while a list is open.
-        let on_title = now.mouse.filter(|at| self.menu.is_none() && !on_window(at) && !self.full.holding());
+        let on_title = now.mouse.filter(|at| self.menu.is_none() && !on_window(at) && !self.grabs());
         let mouse = now.mouse.filter(|at| free && !on_window(at));
 
         let look = self.look_of(subject.0, Widget::Fullmap);
@@ -145,7 +148,7 @@ impl Core {
             // A ship can come from beyond the sheet, where the window has something else.
             let ([x, y], side) = (view.place([0.0; 2]), pack::UNITS * view.pixels_per_unit);
             let (clip, tiles) = (window.map.and(Rect { x, y, w: side, h: side }), &self.tiles);
-            let (height, scale) = (player.filter(|(home, _)| home == id).map(|_| now.at.height), window.scale);
+            let (height, scale) = (player.filter(|(home, _)| home == id).map(|_| now.at.height), window.screen_scale);
             let parts = moving::On { list: picture.list, clip, view, map, tiles, mask: None, height, scale };
             self.moving.draw(parts, *id, self.names.data_of(*id), self.clock, pictures, theme);
             window.beside(&mut picture, view);
@@ -163,7 +166,7 @@ impl Core {
                 cone::draw(&mut picture, theme, window.scale, &self.behaviour, now, &scene, None);
             }
             self.scan.draw_range(&mut picture, &sight, range, width, None);
-            let held = self.full.holding() || self.pins.window.as_ref().is_some_and(|w| w.held.is_some());
+            let held = self.grabs() || self.pins.window.as_ref().is_some_and(|w| w.held.is_some());
             on_map = mouse.filter(|m| !held && window.open_map(*m, view));
             self.names.labels.draw(list, view, window.map, on_map, &mut self.hits.buttons);
             window.cut(&mut self.hits.buttons, view);
@@ -207,7 +210,15 @@ impl Core {
             window.shade(&mut picture);
         }
         let map = shown.map(|(id, _)| id);
-        let content = Content { full: &self.full, map, mouse, layers, route: has_route, scan: self.ready() };
+        let content = Content {
+            full: &self.full,
+            map,
+            mouse,
+            layers,
+            route: has_route,
+            scan: self.ready(),
+            held: self.held.map(|h| h.side),
+        };
         window.draw(list, sheet, &content, &mut self.hits);
         let (start, clip) = window.title();
         let title = self.names.title(subject).and_then(|(title, texts, whole)| {
@@ -215,6 +226,9 @@ impl Core {
             let on = title::On { sheet, clip, theme, scale: window.scale, start, open, mouse: on_title };
             title.draw(list, &on, texts, whole, &mut self.hits)
         });
+        let on_edge = mouse.filter(|_| !self.full.holding());
+        let mut p = Pictures { list, clip: window.all, sheet };
+        window.draw_grabs(&mut p, on_edge, self.held.map(|h| h.side), &self.hits);
         let pins = shown.as_ref().filter(|_| with_pins && self.map_drawn);
         let pins = pins.and_then(|(id, view)| Some(Shown { view, id: *id, map: of(*id)? }));
         if let (Some((_, view)), Some(mouse)) = (&shown, on_map) {
@@ -252,17 +266,23 @@ impl Core {
                 });
                 self.hits.holds.push((Hold::Pin, Area::of(seen)));
             }
-            let mouse = now.mouse.filter(|_| free && !self.full.holding() && edited.held.is_none());
-            let around = Around { scale: window.scale, within: window.map, over, mouse, clock: self.clock };
-            let mut picture = Pictures { list, clip: window.all, sheet };
+            let mouse = now.mouse.filter(|_| free && !self.grabs() && edited.held.is_none());
+            let around = Around {
+                scale: window.scale,
+                within: if window.frame.is_some() { window.around } else { window.map },
+                over,
+                mouse,
+                clock: self.clock,
+            };
+            let mut picture = Pictures { list, clip: window.around, sheet };
             // Its symbols lie on the usual paper in every zone.
             let theme = &self.sheets.worn[Widget::Fullmap].theme;
             edited.draw(&mut picture, &self.pins, pin, theme, &around, &mut self.hits);
         }
         self.pins.window = edited;
         if let Some(menu) = &self.menu {
-            let mut picture = Pictures { list, clip: window.all, sheet };
-            menu.draw(&mut picture, theme, window.scale, window.all, now.mouse, &mut self.hits);
+            let mut picture = Pictures { list, clip: window.around, sheet };
+            menu.draw(&mut picture, theme, window.scale, window.around, now.mouse, &mut self.hits);
         }
         if let Some(open) = &mut self.list {
             if let Some(at) = now.mouse {

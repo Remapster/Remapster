@@ -108,6 +108,19 @@ class Targets(unittest.TestCase):
             with self.subTest(kind):
                 self.assertEqual(size, 1 if entry['layer'] == 'shops' or Image.open(io.BytesIO(data)).width > 70 else 1.5)
 
+    def test_only_the_dat_moves_the_box_of_the_exits(self):
+        self.assertEqual([n for n in ('addon', 'bg-wiki', 'dat') if 'box_end' in targets.load(n)], ['dat'])
+        zone = os.path.join(REPO, 'zones', '61', '0')
+        before = {p: read(p) for p in files(zone)}
+        seen = {}
+        with mock.patch.dict(targets.OUTPUTS, dat=lambda root, repo: etree.tostring(root)):
+            for name, target in (('now', targets.load('dat')), ('before', {k: v for k, v in targets.load('dat').items() if k != 'box_end'})):
+                atlas = SimpleNamespace(maps={'61/0': SimpleNamespace(markers=[])})
+                seen[name] = etree.fromstring(targets.compose(os.path.join(zone, 'map.svg'), target, targets.Icons(target, REPO), atlas, REPO)[2])
+        now, was = ({e.get('id'): etree.tostring(e) for e in root.iter() if e.get('id')} for root in seen.values())
+        self.assertEqual({i for i in was if now[i] != was[i]}, {'ornaments', 'ornaments.gen', 'ornaments.gen.legend', 'rm-legend-grid'})
+        self.assertEqual({p: read(p) for p in files(zone)}, before)
+
     def run_mg(self, *args):
         """What `mg <args>` wrote into a work root of its own: (its code, what it printed, {file: bytes})."""
         work = self.enterContext(tempfile.TemporaryDirectory())

@@ -1,0 +1,146 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "4c95fd62fe4fbba372ba54e2505059caea25a833",
+      "drawing.svg": "296a40ade4b99940c17debf72e1efbab928edbf4",
+      "labels.json": "e9492ad22af0831a874acb7c0306c7f5d4d2d1c8",
+      "map.svg": "af8c0bff3234a2578abf3587ba4c1d791f9568fa"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-8",
+       "severity": "critical",
+       "category": "wrong",
+       "title": "The hall behind the exit is drawn; the corridor and round chamber people walk in are missing"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "F-8/d3",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The arrow to Fei'Yin points into the arena instead of out of it"
+      },
+      {
+       "id": "F003",
+       "role": "surveyor",
+       "cell": "F-8",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The handoff beyond-gate calls the arena's own floor ground past the exit"
+      },
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "F-8",
+       "severity": "critical",
+       "category": "wrong",
+       "title": "The reach data starts on the wrong side of zone line z5q0"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "surveyor",
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "surveyor",
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "c74a8e2684a1c1fbf861c93c56f1a8a2f5553822",
+      "drawing.svg": "ddab078debe200958d0abe3df02e90c144940644",
+      "labels.json": "6ce51aebfac8ecd7329ef00ddbd9d16a01a90ee5",
+      "map.svg": "8003a0bbe99a56b9666d5d0b75b5a160da00d783"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "F-8",
+       "severity": "critical",
+       "category": "wrong",
+       "title": "The reach data starts on the wrong side of zone line z5q0"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "2b87ba1f3ab07e3c5dd24c3b893df2afcab51978",
+      "frame.json": "93160b459c19affa4a326630d9af3c106a8e74f0",
+      "walkable.geojson": "209dba4d2697383456e2542720d98495451c5bc3"
+     },
+     "cartographer": {
+      "edges.geojson": "404898dc46a25bb48b336a4a38ab9b53f5a12fde",
+      "features.geojson": "2b87ba1f3ab07e3c5dd24c3b893df2afcab51978",
+      "frame.json": "93160b459c19affa4a326630d9af3c106a8e74f0",
+      "trim.json": "d8c2a925e9dfffc0d57dddcf07fb7b22875793db",
+      "walkable.geojson": "209dba4d2697383456e2542720d98495451c5bc3"
+     },
+     "decorator": {
+      "drawing.svg": "ddab078debe200958d0abe3df02e90c144940644",
+      "edges.geojson": "404898dc46a25bb48b336a4a38ab9b53f5a12fde",
+      "features.geojson": "2b87ba1f3ab07e3c5dd24c3b893df2afcab51978",
+      "frame.json": "93160b459c19affa4a326630d9af3c106a8e74f0",
+      "trim.json": "d8c2a925e9dfffc0d57dddcf07fb7b22875793db",
+      "walkable.geojson": "209dba4d2697383456e2542720d98495451c5bc3"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r0: open for the roles: 1 critical, 1 high, 1 medium, sent back from the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

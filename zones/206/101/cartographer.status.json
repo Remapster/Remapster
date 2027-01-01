@@ -1,0 +1,304 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2e426a5d5fbf92e052063e1ef8f38d19a676cd48",
+    "features.geojson": "09168741a6306c5a93849207df513a916d0f78ff",
+    "frame.json": "9478ea5fad9d23a8db3e1ce538648d4db8d8493c",
+    "trim.json": "d7e316bb228bc251860a0f2f7d8755bd99b82195",
+    "walkable.geojson": "9f9d87317786c1959515eeee50a9c17b76e7b9df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2e426a5d5fbf92e052063e1ef8f38d19a676cd48",
+    "features.geojson": "09168741a6306c5a93849207df513a916d0f78ff",
+    "frame.json": "9478ea5fad9d23a8db3e1ce538648d4db8d8493c",
+    "trim.json": "d7e316bb228bc251860a0f2f7d8755bd99b82195",
+    "walkable.geojson": "9f9d87317786c1959515eeee50a9c17b76e7b9df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-parts",
+   "text": "The map is two parts, one over the other. floor-L1 is the stands with the ring at their top, where people arrive from Fei'Yin. floor-L0 is the arena with its corridor and three chambers, some 28 yalms below the ring. No way on foot joins them: a parapet stands between the lowest seats and the arena, so the way over is probably a transport. That the arena is an island in svgq reach is right.",
+   "applies_to": {
+    "box": [
+     919,
+     413,
+     1257,
+     1175
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stands-full-lines",
+   "text": "The stands have full lines, as the exit is on them (F-03). The data calls the seats unreached, behind an unseen wall in front of the exit's mouth. That wall ends at 917,1366, and the stair at the south pier may lead round it. Question for the editor: full lines or pale ones for the seats?",
+   "applies_to": {
+    "box": [
+     633,
+     549,
+     1543,
+     1459
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "unseen-wall-sw",
+   "text": "An unseen wall stops people both ways in front of the corridor from Fei'Yin, from 806,1352 to 917,1366. It is drawn as the ring's inner edge without a gap for the middle stair there, and a short line across the ring at 820,1340. East of 917,1366 the data shows no such wall, so the ring stays open there. By the stair at the south pier people may then get to the seats, though the data calls all behind the wall unreached. Nobody has tried it.",
+   "applies_to": {
+    "box": [
+     765,
+     1112,
+     1062,
+     1401
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "seat-rows",
+   "text": "The stands are rows of seats, each about 1 yalm high and 9 px deep. I drew lines at three edges only: the ring's inner edge and both sides of the walk half way up (height 14.4). A line at every row would be near black. Thin lines for the rows, as for stairs, would help. Cracked and sunken blocks in the rows are left out. Leave the rows out on the stairs, which have twice as many steps.",
+   "applies_to": {
+    "box": [
+     686,
+     602,
+     1490,
+     1406
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "stand-stairs",
+   "text": "Each of the six parts of the stands has three stairs, steps of half a yalm, from the lowest walk to the ring: one about 14 px wide in its middle, in line with the short corridor there, and one along each of its two piers, about 14 px wide from the pier's wall. The gaps in the edge lines are these stairs, and the lines' free ends there are meant. I left plain floor.",
+   "applies_to": {
+    "box": [
+     686,
+     602,
+     1490,
+     1406
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pier-stairs-top",
+   "text": "The top of the stairs along the piers (F001). Seen in 3D from close by, at both sides of all six piers: the half steps go on to the top row of seats, at a height of about 27.5. Above it stands only the broken kerb of the ring, about half a yalm high, read off level views at 27.4 to 28.6 beside the north pier. That is just what people can walk up. What looks like a face from below is the row beside the stair. So the ring's edge is open there too. Nobody has tried it in the game.",
+   "applies_to": {
+    "box": [
+     686,
+     602,
+     1490,
+     1406
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-steps",
+   "text": "The corridor north of the arena goes down to the chambers by low steps, seen in 3D between about y 670 and 770. Plain floor here.",
+   "applies_to": {
+    "box": [
+     1075,
+     670,
+     1101,
+     770
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "piers",
+   "text": "Six solid piers cross the stands and nobody gets onto them: closed outline, bare paper inside (F-05). The ring runs through each by a narrow passage, 13 px wide, open at both ends. The block outside that passage is solid too. The white gaps in the texture map are the backs of the piers, no pits.",
+   "applies_to": {
+    "box": [
+     633,
+     549,
+     1543,
+     1459
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "gates",
+   "text": "Five of the six gates round the arena are shut by a door with no floor behind: a wall line (E-01). Only the north gate is open. The two loose ends that lint names at 1075,875 and 1101,875 are its two sides, where the dashed corridor begins.",
+   "applies_to": {
+    "box": [
+     960,
+     866,
+     1216,
+     1144
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "under-stands",
+   "text": "The corridor and most of the side chambers lie under the stands, so they are dashed there (F-07). The north chamber, and the tops of the side chambers, lie outside the stands and are solid. The small islands svgq reach names there are parts of these chambers cut by the outer wall above.",
+   "applies_to": {
+    "box": [
+     889,
+     413,
+     1287,
+     664
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "blind-corridors",
+   "text": "Five short corridors leave the ring and end at a wall. They are no exits.",
+   "applies_to": {
+    "box": [
+     582,
+     558,
+     1594,
+     1450
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "tone",
+   "text": "mg tone has a least scale of 120 yalm, so the stands and the arena get nearly the same tone. I left its heights as they are.",
+   "applies_to": {
+    "box": [
+     633,
+     549,
+     1543,
+     1459
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2e426a5d5fbf92e052063e1ef8f38d19a676cd48",
+    "features.geojson": "09168741a6306c5a93849207df513a916d0f78ff",
+    "frame.json": "9478ea5fad9d23a8db3e1ce538648d4db8d8493c",
+    "trim.json": "d7e316bb228bc251860a0f2f7d8755bd99b82195",
+    "walkable.geojson": "9f9d87317786c1959515eeee50a9c17b76e7b9df"
+   },
+   "outputs": {
+    "drawing.svg": "edc66da0de8e0e054ac5767a47e3c7555edcc1d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2e426a5d5fbf92e052063e1ef8f38d19a676cd48",
+    "features.geojson": "09168741a6306c5a93849207df513a916d0f78ff",
+    "frame.json": "9478ea5fad9d23a8db3e1ce538648d4db8d8493c",
+    "trim.json": "d7e316bb228bc251860a0f2f7d8755bd99b82195",
+    "walkable.geojson": "9f9d87317786c1959515eeee50a9c17b76e7b9df"
+   },
+   "outputs": {
+    "drawing.svg": "6560d13c1fcecc9e77d8e9bbcecee9ca9dab516a"
+   }
+  }
+ ]
+}

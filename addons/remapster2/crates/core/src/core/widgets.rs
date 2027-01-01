@@ -12,6 +12,7 @@ use crate::{
     paint::{Paint, quad},
     panel::part_name,
     parts::{Part, Shape},
+    scale::Scale,
     scan::{Sight, Tip},
     sheet::{Icon, Pictures, faint, weather_name},
     state::{Action, Layer, Snapshot},
@@ -56,7 +57,8 @@ impl Core {
             let Some(sheet) = &self.sheets.ready[Widget::Fullmap] else { return };
             let mut p = Pictures { list, clip, sheet };
             let desk = desk(&self.behaviour, &self.layout, &self.strip);
-            edit.draw(&mut p, &self.themes[Widget::Fullmap], desk, (scale, clip), now.mouse, &mut self.hits);
+            let window = Scale::new(clip.h, self.sheets.sizes[Widget::Fullmap]).ui();
+            edit.draw(&mut p, &self.themes[Widget::Fullmap], desk, (window, clip), now.mouse, &mut self.hits);
         } else if let (Some(menu), Some(sheet)) = (&self.menu, &self.sheets.ready[Widget::Minimap]) {
             let mut p = Pictures { list, clip, sheet };
             menu.draw(&mut p, &self.themes[Widget::Minimap], scale, clip, now.mouse, &mut self.hits);
@@ -152,7 +154,7 @@ impl Core {
             Turning::You => -heading,
             Turning::Camera => -camera(now),
         };
-        let view = View::new(at, layout.view.middle(), zoom * layout.scale, turn);
+        let view = View::new(at, layout.view.middle(), zoom * layout.screen_scale, turn);
         self.tiles.look_home(viewed(id, look, false, &view, Reach::Round(layout.reach)), &mut list.uploads);
         // Without the mask there is no telling where the map ends.
         let (Some(sheet), Some([mask, frame])) = (&self.sheets.ready[Widget::Minimap], self.sheets.around(layout.view))
@@ -172,7 +174,7 @@ impl Core {
             self.marks.see(id, data, &self.index);
             self.moving.see(id, data);
         }
-        let (tiles, height, scale) = (&self.tiles, Some(now.at.height), layout.scale);
+        let (tiles, height, scale) = (&self.tiles, Some(now.at.height), layout.screen_scale);
         let parts = moving::On { list, clip, view: &view, map, tiles, mask: Some(mask), height, scale };
         let of = self.pictures_of(self.pins_of[Widget::Minimap]);
         self.moving.draw(parts, id, None, self.clock, of, theme);

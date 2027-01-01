@@ -286,6 +286,63 @@
     "I-9": "unchanged; open sea below the south-east cape"
    },
    "summary": "The red arrow at ledge-3 is there and right, and nothing else on the map changed. The bushes, coasts, hollow, basins, tunnel and exit stand as in r0. Only the low finding F003 for compose stays open."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2026-12-31T23:00Z",
+   "reviewed": {
+    "decor.svg": "13a4f0a195552b0d594939a51edda292ca4d510b",
+    "drawing.svg": "307d8a42461bcf064176396260adfd2afa1ec0c5",
+    "labels.json": "984074d4da67c89407015a32c608f63d257056c4",
+    "map.svg": "8294e0d83a38446c9433a92d0c10386447e0b7ec"
+   },
+   "coverage": {
+    "A-5": "coast wall-12 and the inlet with its prong are closed round the water, as faintly on the game map; clean",
+    "B-5": "coast wall-12 clean; the islet wall-17 is pale (S-02) and has paper inside",
+    "A-6": "wall-15 runs from the prong to the map's edge, land bare; clean",
+    "B-6": "only the west shore of the bay at the east side, bare land else; clean",
+    "C-5": "coast wall-12 round the headland, water up to the line, shape as on the game map; clean",
+    "C-6": "the bay's shore closes at its tip, land bare; clean",
+    "D-6": "the narrow bay runs to a point at its south-west tip as on the game map, water fills it; clean",
+    "E-6": "the north-east cape of Azouph Isle, one unbroken coast line with water up to it; clean",
+    "H-5": "the north cape of Hediva Isle, coast wall-11 clean",
+    "G-6": "the north-west cape, coast closed, water up to it; clean",
+    "H-6": "coast clean; bushes scrub-1 to 5 stand on bare land clear of coast and wall-2; the north basin's west wall is closed",
+    "I-6": "coast, north basin's east wall and its open way south clean; the isle's name stands in the sea clear of the coast; door _27a is a box of 1.0 by 0.5 yalm, 1 yalm tall, far too small to shut the basin, which is 35 px wide: a thing on the floor, no gate, so no line",
+    "A-7": "the small inlet wall-16 is closed on land and open only at the map's edge, water fills it, as faintly on the game map; clean",
+    "E-7": "coast of Azouph Isle, one line, water up to it; clean",
+    "F-7": "the west tip of Hediva Isle, coast closed; clean",
+    "E-8": "coast wall-12 with its small cape as on the game map; clean",
+    "F-8": "open strait, only the tip of a cape at the east edge; clean",
+    "G-7": "coast and the hollow's west wall clean; scrub-13 to 19 clear of both; the narrow way between wall-1 and the inner hill is open",
+    "H-7": "pond with its thin edge against the north wall; ledge-1 and ledge-2 end where the step in the height map ends, the gap between them is open; wall-8 closes the inner hill, bare inside with bushes",
+    "G-8": "coast, west wall and the start of ledge-6 clean; scrub-39 stands clear of wall-1",
+    "H-8": "ledge-3 follows the step from wall-8 to wall-7 and has its red arrow to the north; ledge-4 to 7 follow the steps of the height map and their open ends lie on smooth ground; the tunnel's mouth is open",
+    "I-7": "the way into the east basin is open between wall-3 and wall-6; the basin's north end is open at the data's edge (E-01) but still a hard straight line at y 924 (F003); bushes and coast clean",
+    "J-7": "open sea with a short piece of coast; clean",
+    "I-8": "ledge-10 closes the basin's south end from wall-6 to wall-5 without a gap, as the remark asks; ledge-8 and ledge-9 leave the real gap open; bushes clear of the coast and the walls",
+    "J-8": "the east cape, coast as on the game map, scrub-30 just clear of it; clean",
+    "A-9": "the north shore of the west bay, one line from the map's edge; clean",
+    "A-10": "the bay is closed on land by wall-13 and filled to its line; clean",
+    "D-9": "the head of the east bay, coast closed at its corner; clean",
+    "E-9": "coast wall-12 with its headland as on the game map; clean",
+    "E-10": "the east cape of Azouph Isle, one line; clean",
+    "F-9": "the south-west cape, coast one line; clean",
+    "G-9": "the dashed tunnel fades out at its south end and the exit arrow goes on from there, its head clear of coast and bushes; scrub-39 to 49 clear of the tunnel and the coast",
+    "G-10": "the exit's name stands in the sea clear of the coast, as the land has no room for it; it needs no leader, the arrow points at it",
+    "H-9": "the tunnel's dashed sides run on without a line across from the mouth round both bends, over the exit at (993, 1104); scrub-42 to 44 clear of it and of the coast; the hilltop floor in the south is left out as raised ground nobody gets onto (F-05)",
+    "I-9": "open sea, only the foot of a cape at the north edge; clean",
+    "D-11": "the coast crosses the south-east corner, bare land else; clean",
+    "E-11": "coast wall-12, one line with water up to it; clean",
+    "D-12": "coast wall-12, one line with water up to it; clean",
+    "A-13": "the south coast starts at the map's edge, the water fades out there softly; clean",
+    "B-13": "the south coast, one line with water up to it; clean",
+    "C-13": "the south coast, one line with water up to it; clean",
+    "D-13": "the south-east cape, coast as on the game map; clean",
+    "C-14": "the tip of the south cape, coast closed; clean"
+   },
+   "summary": "The map reads well: the hollow, both basins, the tunnel, the exit, the red arrow at ledge-3, the bushes and both coasts are right, and nothing of the last map is gone. There is no new finding. Only the low finding F003 for compose stays, the hard floor edge at the north end of the east basin."
   }
  ],
  "findings": [
@@ -445,6 +502,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the floor of the east basin still stops at y 924 (x 1159 to 1190) in a hard straight line; compose has not changed it"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the floor of the east basin still stops at y 924 (x 1159 to 1190) in a hard straight line; the south edge at y 1024 stays gone"
     }
    ]
   },

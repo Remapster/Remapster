@@ -4,6 +4,7 @@ use crate::{
     draw::{Argb, Rect},
     pack::{self, Index, MapData},
     paint::escaped,
+    scale::Scale,
     sheet,
     state::{Action, Layer},
     theme::{Theme, Tint},
@@ -30,8 +31,8 @@ const OPENING: [f32; 2] = [1490.0, 820.0];
 const CLOSEST_OPENING: f32 = 4.0;
 
 impl Labels {
-    /// `scale`: screen pixels per pixel of a screen 1080 high.
-    pub fn new(map: MapId, data: &MapData, index: &Index, scale: f32, theme: &Theme, words: &Words) -> Self {
+    pub fn new(map: MapId, data: &MapData, index: &Index, of: Scale, theme: &Theme, words: &Words) -> Self {
+        let scale = of.ui();
         let sizes = theme.names.size;
         let [plate, icon] =
             [sizes.plate, sizes.icons * theme.markers.size.scale].map(|size| (size * scale).round().max(1.0));
@@ -44,12 +45,12 @@ impl Labels {
         let [left, top, right, bottom] =
             index.zones.get(&map.zone).and_then(|z| z.maps.get(&map.map)?.drawn).unwrap_or(pack::SHEET);
         let fits = (OPENING[0] / (right - left)).min(OPENING[1] / (bottom - top));
-        let opening = fits.clamp(1.0, CLOSEST_OPENING) * scale;
+        let opening = fits.clamp(1.0, CLOSEST_OPENING) * of.screen;
         let (items, line) = (Vec::new(), Rect::default());
         let (layers, walls) = (Layer::ALL.into_iter().collect(), data.walls.clone());
         let mut new = Self {
             placed: 0,
-            scale,
+            scale: of,
             look: Sizes { sizes, pad: theme.names.pad, tip: theme.text.size.icons },
             markers: theme.markers.clone(),
             tips: theme.style(theme.text.size.weight, Tint::OnInk),
@@ -129,7 +130,7 @@ impl Labels {
     /// `exit`: with what the pack has of it.
     fn label(&mut self, label: &pack::Label, leader: Option<&pack::Leader>, exit: Option<(Exit, &pack::Exit)>) {
         // Pixels per map unit for everything that belongs to the text.
-        let k = TEXT * self.scale;
+        let k = TEXT * self.scale.ui();
         let size = |text: Option<&String>| text?.trim().trim_end_matches("px").parse::<f32>().ok();
         let own = size(label.style.get("font-size")).unwrap_or(9.0);
         let (first, last) = (&label.lines[0], &label.lines[label.lines.len() - 1]);
@@ -162,7 +163,7 @@ impl Labels {
         let (smallest, largest) = (self.look.sizes.smallest, self.look.sizes.largest.max(self.look.sizes.smallest));
         for line in &label.lines {
             let size = size(line.font_size.as_ref()).unwrap_or(own) * TEXT;
-            let size = if size.is_finite() { size.clamp(smallest, largest) } else { smallest } * self.scale;
+            let size = if size.is_finite() { size.clamp(smallest, largest) } else { smallest } * self.scale.ui();
             let mut text = |style| {
                 self.art.push(Art::Text { text: line.text.clone(), size, style });
                 self.art.len() - 1
@@ -177,7 +178,7 @@ impl Labels {
                     .filter(|v: &f32| v.is_finite())
                     .unwrap_or(1.0);
                 let opacity = (opacity * label.opacity).clamp(FAINTEST, 1.0);
-                let width = 2.0 * self.look.sizes.glow * self.scale;
+                let width = 2.0 * self.look.sizes.glow * self.scale.ui();
                 let glow = format!(
                     "class=\"fill-paper stroke-paper\" stroke-width=\"{width}\" stroke-linejoin=\"round\"{font}"
                 );
@@ -186,7 +187,7 @@ impl Labels {
             let at = [line.x - hangs[0], line.y - hangs[1]].map(|v| v * k);
             item.lines.push(Line { text, glow, size, at });
         }
-        item.leader = leader.map(|l| Leader::new(l, self.scale, self.look.sizes.line, self.leader));
+        item.leader = leader.map(|l| Leader::new(l, self.scale.ui(), self.look.sizes.line, self.leader));
         item.exit = exit.map(|e| e.0);
         self.items.push(item);
     }

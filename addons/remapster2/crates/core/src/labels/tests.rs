@@ -16,6 +16,8 @@ use crate::{
     work::{ArtRequest, MapId, OnSheet},
 };
 
+/// As it is on a screen 1080 high.
+const FULL: Scale = Scale { screen: 1.0, size: 1.0 };
 const HERE: MapId = MapId { zone: 1, map: 0 };
 const CLIP: Rect = Rect { x: 100.0, y: 50.0, w: 800.0, h: 600.0 };
 
@@ -74,10 +76,10 @@ fn a_marker_stands_on_its_anchor_with_its_tooltip_above_its_middle() {
         r#"{"format":2,"labels":[],"leaders":[],"exits":[],"markers":[{"kind":"home","x":100,"y":100}],"walls":[]}"#,
     )
     .unwrap();
-    let mut labels = Labels::new(HERE, &data, &index, 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
+    let mut labels = Labels::new(HERE, &data, &index, FULL, &Theme::ours(Widget::Fullmap), &Words::ours());
     let mut places = places(&labels.request(1, Widget::Fullmap, "", ""));
     let pin = labels.items[0].icon;
-    assert_eq!(labels.art[pin], sheet::marker("pin", 22.0, 1.0, &Theme::ours(Widget::Fullmap).markers));
+    assert_eq!(labels.art[pin], sheet::marker("pin", 22.0, FULL, &Theme::ours(Widget::Fullmap).markers));
     (places[pin].w, places[pin].h) = (33, 43);
     labels.drawn([1024.0; 2], places.clone());
     let item = &labels.items[0];
@@ -91,7 +93,7 @@ fn a_marker_stands_on_its_anchor_with_its_tooltip_above_its_middle() {
 }
 
 fn labels(data: &MapData) -> Labels {
-    let mut labels = Labels::new(HERE, data, &index(), 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
+    let mut labels = Labels::new(HERE, data, &index(), FULL, &Theme::ours(Widget::Fullmap), &Words::ours());
     labels.drawn([1024.0; 2], places(&labels.request(1, Widget::Fullmap, "", "")));
     labels
 }
@@ -271,7 +273,7 @@ fn a_name_that_could_not_be_drawn_leaves_its_place_to_others() {
     let mut long = name("a", 2, [256.0, 256.0]);
     long.lines.push(pack::Line { text: "missing".into(), x: 256.0, y: 266.0, font_size: None });
     let data = MapData { labels: vec![long, name("b", 1, [256.0, 261.0])], ..Default::default() };
-    let mut labels = Labels::new(HERE, &data, &index(), 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
+    let mut labels = Labels::new(HERE, &data, &index(), FULL, &Theme::ours(Widget::Fullmap), &Words::ours());
     let request = labels.request(1, Widget::Fullmap, "", "");
     let mut places = places(&request);
     assert!(draw(&labels, 2.0, None).0.vertices.is_empty(), "no pictures yet");
@@ -374,7 +376,7 @@ fn a_name_has_the_colour_that_the_map_gives_it() {
     ] {
         let label = pack::Label { colour: colour.into(), ..name("a", 1, [0.0; 2]) };
         let map = MapData { labels: vec![label], ..Default::default() };
-        let labels = Labels::new(HERE, &map, &index(), 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
+        let labels = Labels::new(HERE, &map, &index(), FULL, &Theme::ours(Widget::Fullmap), &Words::ours());
         let request = labels.request(1, Widget::Fullmap, "", "");
         let start = format!("class=\"fill-{class}\"");
         assert!(
@@ -394,7 +396,7 @@ fn what_a_file_says_cannot_leave_its_attribute() {
         HERE,
         &MapData { labels: vec![bad], ..Default::default() },
         &index(),
-        1.0,
+        FULL,
         &Theme::ours(Widget::Fullmap),
         &Words::ours(),
     );
@@ -414,7 +416,7 @@ fn a_tip_can_be_a_window_of_the_game() {
     let markers =
         r#"{"format":2,"labels":[],"leaders":[],"exits":[],"markers":[{"kind":"home","x":256,"y":256}],"walls":[]}"#;
     let data: MapData = serde_json::from_str(markers).unwrap();
-    let mut labels = Labels::new(HERE, &data, &index, 1.0, &Theme::ours(Widget::Fullmap), &Words::ours());
+    let mut labels = Labels::new(HERE, &data, &index, FULL, &Theme::ours(Widget::Fullmap), &Words::ours());
     labels.drawn([1024.0; 2], places(&labels.request(1, Widget::Fullmap, "", "")));
     let drawn = |game: Option<crate::theme::Game>| {
         let tex = crate::draw::Tex::Sheet(Widget::Fullmap);

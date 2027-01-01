@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-31",
+   "what": "extract cover passed (arena 1.000, stands 0.993; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "09168741a6306c5a93849207df513a916d0f78ff",
+    "frame.json": "9478ea5fad9d23a8db3e1ce538648d4db8d8493c",
+    "walkable.geojson": "9f9d87317786c1959515eeee50a9c17b76e7b9df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-parts",
+   "text": "The map is two parts, one over the other. Trim arena: the fighting floor (height 1.6), the corridor north and three round chambers (down to -1). Trim stands: the stands round the arena, in tiers from 4.4 up to a ring at 28.5, and the corridor from Fei'Yin, which opens onto that ring. The exit z5q2 is on the upper part, so players arrive there. brief.md and walkable.geojson call that part out of reach, but its floor runs without a break from the exit to the lowest tier. I found no walk between the two parts: a parapet stands between the lowest tier and the arena, and the way over is probably a transport. Whether the stands get full or pale lines (F-03) is open: the exit speaks for full.",
+   "applies_to": {
+    "box": [
+     112,
+     134,
+     400,
+     412
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arena-rim",
+   "text": "In trim arena the cut slices the stands: the ragged pieces outside the parapet (radius about 43 map units round 272,251) are the lowest tiers, no edge of the map. The parapet is the arena's rim, two close lines in the preview. Take the stands from trim stands.",
+   "applies_to": {
+    "box": [
+     214,
+     193,
+     330,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "closed-gates",
+   "text": "Six gates stand round the arena. Five are shut by a door (gar_tougi_d01) and only the north one is open, to the corridor. No floor lies behind the five.",
+   "applies_to": {
+    "box": [
+     240,
+     226,
+     304,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "corridor-under-stands",
+   "text": "The corridor north and most of the two side chambers lie under the stands, about 28 yalms below the ring. The north chamber lies outside the stands. Trim stands leaves the chambers out, so their walls come from trim arena alone.",
+   "applies_to": {
+    "box": [
+     220,
+     101,
+     324,
+     214
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-gaps",
+   "text": "The white gaps in trim stands, behind each of the six piers and in the outer wall beside them, have no surface below the cut at height 32. They are the backs of the piers, not pits. The six sloping pieces toward the arena are the feet of the piers, cut at 32, not stairs.",
+   "applies_to": {
+    "box": [
+     158,
+     137,
+     386,
+     365
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "blind-corridors",
+   "text": "Six short corridors leave the ring. Only the south-west one goes on, to Fei'Yin. The other five end after some 13 map units and the data has no exit there. I looked into the west one in 3D: it ends at a wall.",
+   "applies_to": {
+    "box": [
+     145,
+     138,
+     399,
+     363
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "There is no game map for this map to compare with. Removed: the ceiling, the upper piers and the arches over everything (above height 32 in trim stands), and in trim arena the stands too, which trim stands shows. The cover still lists small patches on and inside the piers and on the ceiling: no floor.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-31"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "09168741a6306c5a93849207df513a916d0f78ff",
+    "frame.json": "9478ea5fad9d23a8db3e1ce538648d4db8d8493c",
+    "walkable.geojson": "9f9d87317786c1959515eeee50a9c17b76e7b9df"
+   },
+   "outputs": {
+    "trim.json": "d7e316bb228bc251860a0f2f7d8755bd99b82195"
+   }
+  }
+ ]
+}
