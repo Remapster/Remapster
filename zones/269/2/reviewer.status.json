@@ -37,6 +37,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1708; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ],
  "state": "completed",
@@ -146,6 +166,106 @@
       "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
      },
      "decorator": {
+      "drawing.svg": "52e8ba99c9123a88bb140b165612893503b36e25",
+      "edges.geojson": "784772d3dd755eecafd2d5b54f4aebbbfd3980c5",
+      "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",
+      "frame.json": "905e694f98ad19de93f54b129a14d578dd013086",
+      "trim.json": "9b07cc0e98d3d5bb707f736e2d5224618a3fcbfa",
+      "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
+     }
+    }
+   }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1708",
+   "new_remarks": [
+    "decorator:ticket-2026-12-31"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "c3ca7f901771965c2dc58c95cd26cf39b464e0b9",
+      "drawing.svg": "52e8ba99c9123a88bb140b165612893503b36e25",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6888db56b8891bd4b2858bbbe03c7e5edfab3cdd"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "E-9/c3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The teleport to Morimar Basalt Fields has no name"
+      }
+     ],
+     "remarks": {
+      "decorator:ticket-2026-12-31": "5751065bedc8"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "c3ca7f901771965c2dc58c95cd26cf39b464e0b9",
+      "drawing.svg": "52e8ba99c9123a88bb140b165612893503b36e25",
+      "labels.json": "562297a1b5491cd745e5c66f1cbe270182f3c4e3",
+      "map.svg": "b522a0a11b4138a662343825e638039b2facc736"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:ticket-2026-12-31": "5751065bedc8"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "decorator:ticket-2026-12-31": "5751065bedc8"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",
+      "frame.json": "905e694f98ad19de93f54b129a14d578dd013086",
+      "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
+     },
+     "cartographer": {
+      "edges.geojson": "784772d3dd755eecafd2d5b54f4aebbbfd3980c5",
+      "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",
+      "frame.json": "905e694f98ad19de93f54b129a14d578dd013086",
+      "trim.json": "9b07cc0e98d3d5bb707f736e2d5224618a3fcbfa",
+      "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
+     },
+     "decorator": {
+      "decorator.feedback.json": "ac938ae48167f9f06eae1dfd4a95cb412f05fa66",
       "drawing.svg": "52e8ba99c9123a88bb140b165612893503b36e25",
       "edges.geojson": "784772d3dd755eecafd2d5b54f4aebbbfd3980c5",
       "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",

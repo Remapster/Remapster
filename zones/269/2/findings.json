@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "269/2",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -56,6 +56,60 @@
     "I-9": "unchanged; south wall of the bend in order"
    },
    "summary": "The three lava openings are now closed pits with the dark fill, whole in shape, and nothing lies over them. The cave wall joins the north and east ones, and the hall and the ways beside all three stay open. No new findings."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T05:12Z",
+   "reviewed": {
+    "decor.svg": "c3ca7f901771965c2dc58c95cd26cf39b464e0b9",
+    "drawing.svg": "52e8ba99c9123a88bb140b165612893503b36e25",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6888db56b8891bd4b2858bbbe03c7e5edfab3cdd"
+   },
+   "coverage": {
+    "I-6": "end chamber closed, its tunnel open into the hall; no name at the place of arrival from Ra'Kaznar Inner Court, which is right by N-02",
+    "J-6": "hall clean; the north and east pits are filled up to their lines and the cave wall meets both; vent shafts left out (W-07)",
+    "I-7": "the bend down from the west and the wide way south are open, walls join; the slope is a ramp without a line",
+    "J-7": "hall's south end and the way west are open; the wall meets the east pit on its south side",
+    "F-7": "only the top of the north tunnel's wall; clean, no break",
+    "E-8": "west hall whole, the side tunnel to the south-west is open at its foot; clean",
+    "F-8": "the rock in the ring has bare paper inside and closed walls; the tunnels north and south of it are open",
+    "G-7": "the bend's outer wall runs on into H-7; clean",
+    "H-7": "north end chamber closed as on the game map, its tunnel open to the way below; no marker of a teleport lies here",
+    "G-8": "the bend between the west hall and the middle is open and the slope has no line, as it is a ramp; clean",
+    "H-8": "the way past the rock tip at b1 stays open; the south hall and its two tunnels join; clean",
+    "I-8": "the wide way south, its branch east and the bend west are open as on the game map; walls join; clean",
+    "J-8": "the loop round the rock is open on both sides of the south pit, which is filled up to its line; clean",
+    "I-9": "foot of the south-east bend, one unbroken wall; clean",
+    "E-9": "the south-west end chamber is drawn right and closed, but the teleport to Morimar Basalt Fields in it has no name (N-02): raised",
+    "F-9": "the bend down to the south way is open, its slope a ramp without a line; clean",
+    "G-9": "the way east, the narrow way west and the side tunnel south all open from the junction; clean",
+    "H-9": "only the south wall of the tunnel above; clean",
+    "G-10": "foot of the south end chamber, closed as on the game map; its marker is a question mark, which is not drawn (N-02)"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "not followed, and rightly: the brief marks the point at 1120,768 \"people only arrive here\", and N-02 (Akaden and Spalose, 2026-12-30) ends \"Teleports inside the zone and places of arrival have none\". The editors' rule ranks above this remark by Bev, which leaves that sentence out. No finding for I-6."
+   },
+   "summary": "The cave is drawn whole: walls join, all ways are open, and the three lava pits are closed and filled. Ra'Kaznar Inner Court is not named in I-6, and rightly: people only arrive there, and N-02 gives places of arrival no name. The teleport that people do leave by, to Morimar Basalt Fields in E-9, has no name and needs one."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T05:14Z",
+   "reviewed": {
+    "decor.svg": "c3ca7f901771965c2dc58c95cd26cf39b464e0b9",
+    "drawing.svg": "52e8ba99c9123a88bb140b165612893503b36e25",
+    "labels.json": "562297a1b5491cd745e5c66f1cbe270182f3c4e3",
+    "map.svg": "b522a0a11b4138a662343825e638039b2facc736"
+   },
+   "coverage": {
+    "E-8": "unchanged; west hall and the way down to the end chamber open, no lettering near it",
+    "F-8": "unchanged; ring rock and both tunnels clean",
+    "E-9": "Morimar Basalt Fields stands west of the end chamber, clear of its wall and between two horizontal grid lines; the chamber stays closed, with no arrow",
+    "F-9": "unchanged; the bend is open and clean"
+   },
+   "summary": "The teleport to Morimar Basalt Fields now has its name, small and pale, on bare paper beside its chamber. Nothing else on the map changed. No findings are open. Ra'Kaznar Inner Court stays without a name in I-6, as people only arrive there (N-02)."
   }
  ],
  "findings": [
@@ -178,6 +232,50 @@
    "title": "Lava is drawn by hand in the canopy colour, unlike the pits on 269/1",
    "text": "These six shapes fill the lava with rm-f-canopy and edge it with rm-s-water_edge. 269/1 shows the same lava as dark pits with a wall line, which compose fills (W-12), so one kind of thing has two drawings in the zone (Z-01). Once the cartographer has drawn the three as pits, take out these six shapes and nothing else, so that no pale fill or thin edge lies over the pits. Also in: J-7, J-8.",
    "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "E-9/c3",
+   "box": [
+    650,
+    1120,
+    694,
+    1176
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The teleport to Morimar Basalt Fields has no name",
+   "text": "The brief's table of exits has a teleport to Morimar Basalt Fields (265) at 672,1153, marked \"people only leave here; Teleport to\". N-02 (Akaden and Spalose, 2026-12-30) gives a teleport to another zone that zone's name beside it, small and pale. The map has nothing there, so this end chamber reads as a dead end though it is a way out of the zone. Right: one label \"Morimar Basalt Fields\", type door, beside the chamber on the bare paper, clear of the walls and between two horizontal grid lines, with no arrow and no opening in the wall. The place in your handoff teleport-265-name (anchor 672,1153, offset -90,-2.6, wrap 169) will do if the label check passes it. ticket-2026-12-31 says nothing else needs to change, but it is by Bev and the editors' rule ranks above it. The name at I-6 stays left out.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The name Morimar Basalt Fields stands west of the chamber, type door, on two lines, on bare paper between two horizontal grid lines. No leader, arrow or opening. Offset -95,-2.6: 5 px further from the wall than the place in my handoff, where the text box had no spare room. The label check passes. The name at I-6 stays left out.",
+     "changed": [
+      "teleport.morimar"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "teleport.morimar is on the map, type door, in two lines on bare paper about 8 px west of the chamber's wall. It reads as that chamber's name without a leader (N-10), and no line touches it. The only line through it is a vertical grid line, which N-05 allows for level text."
+    }
+   ]
   }
  ]
 }
