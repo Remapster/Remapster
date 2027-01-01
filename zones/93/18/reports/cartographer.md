@@ -1,19 +1,16 @@
-# Ruhotz Silvermines, map 93/18, r0
-
-First drawing. There were no remarks and no findings to answer.
+# Ruhotz Silvermines, map 93/18, r0 of the regeneration ticket
 
 ## What I did
-- One natural floor with uneven walls, all on level 0: the hall, the chamber south of it and the tunnels. The walls keep the ids of the three long traced lines, moved onto the edge of the walked floor.
-- The three passages (93/15, 93/17, 93/7) are open, with a short way past each.
-- Five rock pillars in the hall have outlines. The game map leaves them out, but people walk round them.
-- The four rock shelves at the hall's walls have a ledge (W-05), a drop of about 2.5 yalms.
+- **ticket-2026-12-31, W-05, and F001:** the lower terrace in front of each of the four shelves has a ledge now, `ledge-5` to `ledge-8`. It is one shape turned by quarter turns, so the four sides are alike. It follows the steep nose, a drop of about 2.4 yalms, and runs on along one flank to the shelf's own ledge.
+- **ticket-2026-12-31, Z-01, the lift:** the platform is the decorator's, and the drawing has no shape or paper fill there. The handoff `lift-deck` gives the measured deck and its two ramps.
+- Everything else in the drawing is as it was.
 
 ## Left out on purpose
-- The shed, the lean-to, the winches and the spoil heap: the brief and the game map do not make them walls.
-- Lines on the lower terraces and in the south chamber: mostly slopes people can walk up.
-- Small rocks on the hall floor, about 6 px wide.
+- The far side of each terrace has no line: it is a smooth slope, and people walk up there. `lint` lists these four free ends.
+- The other terraces along the hall's walls are about 7 px wide at the foot of the wall, and W-05 gives such a low shelf no line of its own.
+- The drops that `finish` still lists in the hall are at small rocks, the spoil heap, the lean-to and other objects on the floor.
 
 ## Unsure
-- The walkable floor joins the four shelves to the hall; the heights show a step of 1.3 to 2.5 yalms all along. I went by the heights.
-- The nose of each lower terrace is steep, about 2 yalms, for up to 10 px. It could have a short line.
-- The long climb to 93/7 rises 24 yalms but changes shade only once, because one step of tone is 15 yalms. I left the heights as they are.
+- F001 asked for a short line with both ends open. The flank I followed drops 1.0 to 1.1 yalm, right at the limit of what people can walk up. Nobody has tried it in the game.
+- The new line lies about 7 px from the shelf's ledge. It reads as a terrace at full size, but it is tight.
+- I cannot see 93/2 and 93/10 from here, so I have not compared their terraces or lifts with these.

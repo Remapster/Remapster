@@ -19,13 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c69ee91344dae4430d21d0d44b3a297281de9bd4",
+    "edges.geojson": "1398bc7ee08c52c277958f5ab794501072e46af9",
+    "features.geojson": "b4dc893b56b30f62b79a86e1718da4f736d68d01",
+    "frame.json": "908dc5b57ba7f382c2e9356042470de68a1d8da8",
+    "trim.json": "1368291c393ea7fdf3fa80e8f4dffd6e61916cb5",
+    "walkable.geojson": "cd6b8004962c9633e85c44f40cc8649ba0b5e986"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "shelf-n",
-   "meant": true,
-   "text": "Rock shelf against the north wall, about 2.5 yalms above the terrace in front of it. The ledge meets the wall at both ends: by the height map nobody can walk up, only drop off. walkable.geojson joins it to the hall all the same. The game map does not draw it. The same shape lies on all four sides, turned by quarter turns.",
    "applies_to": {
     "box": [
      966,
@@ -34,6 +49,9 @@
      934
     ]
    },
+   "id": "shelf-n",
+   "meant": true,
+   "text": "Rock shelf against the north wall, about 2.5 yalms above the terrace in front of it. The ledge meets the wall at both ends: by the height map nobody can walk up, only drop off. walkable.geojson joins it to the hall all the same. The game map does not draw it. The same shape lies on all four sides, turned by quarter turns.",
    "for": [
     "decorator",
     "reviewer"
@@ -43,9 +61,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "shelf-e",
-   "meant": true,
-   "text": "As shelf-n, on the east wall.",
    "applies_to": {
     "box": [
      1050,
@@ -54,6 +69,9 @@
      1008
     ]
    },
+   "id": "shelf-e",
+   "meant": true,
+   "text": "As shelf-n, on the east wall.",
    "for": [
     "decorator",
     "reviewer"
@@ -63,9 +81,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "shelf-s",
-   "meant": true,
-   "text": "As shelf-n, on the south wall.",
    "applies_to": {
     "box": [
      976,
@@ -74,6 +89,9 @@
      1068
     ]
    },
+   "id": "shelf-s",
+   "meant": true,
+   "text": "As shelf-n, on the south wall.",
    "for": [
     "decorator",
     "reviewer"
@@ -83,9 +101,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "shelf-w",
-   "meant": true,
-   "text": "As shelf-n, on the west wall.",
    "applies_to": {
     "box": [
      916,
@@ -94,6 +109,9 @@
      1018
     ]
    },
+   "id": "shelf-w",
+   "meant": true,
+   "text": "As shelf-n, on the west wall.",
    "for": [
     "decorator",
     "reviewer"
@@ -103,8 +121,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "lower-terraces",
-   "text": "The lower terrace in front of each shelf has no line. Its sides are slopes people can walk up; only its nose, some 3 to 10 px long, is a steep drop of about 2 yalms: (981,935) to (990,936) in the north, and the same turned on the other sides. A line there would be a loose fleck beside the shelf's ledge. The terraces in the south chamber are slopes and steps of about 1 yalm.",
    "applies_to": {
     "box": [
      916,
@@ -113,16 +129,17 @@
      1140
     ]
    },
+   "id": "lower-terraces",
+   "text": "The lower terrace in front of each shelf has its ledge now, ledge-5 to ledge-8, one shape turned by quarter turns. In the north it runs round the steep nose, (978,935) to (990,937), a drop of about 2.4 yalms, and on along the east flank to ledge-1 at (996,925). The flank is a rock face of 1.0 to 1.1 yalm in the height map and the 3D view. The free end is meant: west of (978,935) the ground is a smooth slope, the way up onto the terrace, and lint lists it as a loose end. So no red arrow is needed. The other terraces along the hall's walls, such as (948,936), (1048,948), (1034,1048) and (936,1036), are about 7 px wide at the foot of the wall and have no line of their own (W-05, low shelf). The terraces in the south chamber are slopes and steps of about 1 yalm.",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   },
   {
-   "id": "pillars",
-   "text": "The five small closed outlines in the hall are rock pillars from floor to ceiling, not holes or pits. The game map does not draw them.",
    "applies_to": {
     "box": [
      940,
@@ -131,6 +148,8 @@
      1044
     ]
    },
+   "id": "pillars",
+   "text": "The five small closed outlines in the hall are rock pillars from floor to ceiling, not holes or pits. The game map does not draw them.",
    "for": [
     "decorator",
     "reviewer"
@@ -140,8 +159,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hall-objects-plain",
-   "text": "Left as plain floor: the two winches on their plank decks, (974,955) to (1012,970) and (1013,1017) to (1043,1033); the spoil heap, (1020,986) to (1042,1010); the closed plank shed, (1014,941) to (1027,948); the lean-to, (941,963) to (944,975). The traced lines of the last two, wall-t32fd8 and wall-t20b6c, are left out on purpose. The game map draws none of these. The winches would be the best landmarks, if any.",
    "applies_to": {
     "box": [
      940,
@@ -150,6 +167,27 @@
      1034
     ]
    },
+   "id": "hall-objects-plain",
+   "text": "Left as plain floor in the drawing: the lift on its plank deck in the north, see lift-deck; the open crane on its deck, (1013,1017) to (1043,1033); the spoil heap, (1020,986) to (1042,1010); the closed plank shed, (1014,941) to (1027,948); the lean-to, (941,963) to (944,975). The traced lines of the last two, wall-t32fd8 and wall-t20b6c, are left out on purpose. The game map draws none of these.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "applies_to": {
+    "box": [
+     844,
+     860,
+     1122,
+     1256
+    ]
+   },
+   "id": "three-open-ends",
+   "text": "The ends to 93/15 (864,896), 93/17 (1056,896) and 93/7 (1088,1248) are passages and stay open, though the game map draws them round and closed. The way past 93/15 bends north-west as the tunnel does. The way past 93/17 is a straight strip; the tunnel there opens into the next chamber after about 16 px.",
    "for": [
     "decorator",
     "reviewer"
@@ -159,23 +197,23 @@
    "at": "2026-12-28"
   },
   {
-   "id": "three-open-ends",
-   "text": "The ends to 93/15 (864,896), 93/17 (1056,896) and 93/7 (1088,1248) are passages and stay open, though the game map draws them round and closed. The way past 93/15 bends north-west as the tunnel does. The way past 93/17 is a straight strip; the tunnel there opens into the next chamber after about 16 px.",
+   "id": "lift-deck",
    "applies_to": {
     "box": [
-     844,
-     860,
-     1122,
-     1256
+     973,
+     954,
+     1013,
+     970
     ]
    },
+   "text": "For the lift of ticket-2026-12-31 (Z-01), measured in the texture and height maps: the deck is (978,955) to (1008,970), at -0.7 yalm. A ramp of planks lies at each end, lower than the deck: west (974,957) to (978,967), east (1008,957) to (1012,967). The lift itself is the middle field, (989,957) to (998,967). The floor round it is at about -1.3 to -1.6. The drawing has plain natural floor there and no fill of the paper colour; the platform is the decorator's.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -192,6 +230,22 @@
    },
    "outputs": {
     "drawing.svg": "3ec9054ae7c4a115854fc055dfdc0d7300f33be0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c69ee91344dae4430d21d0d44b3a297281de9bd4",
+    "edges.geojson": "1398bc7ee08c52c277958f5ab794501072e46af9",
+    "features.geojson": "b4dc893b56b30f62b79a86e1718da4f736d68d01",
+    "frame.json": "908dc5b57ba7f382c2e9356042470de68a1d8da8",
+    "trim.json": "1368291c393ea7fdf3fa80e8f4dffd6e61916cb5",
+    "walkable.geojson": "cd6b8004962c9633e85c44f40cc8649ba0b5e986"
+   },
+   "outputs": {
+    "drawing.svg": "1bdcfd34ebd9dccb42f946f7d06b2787935bb681"
    }
   }
  ]
