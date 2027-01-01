@@ -17,7 +17,122 @@
     "date": "2026-12-31",
     "orphans": []
   },
-  "generated": [],
+  "generated": [
+    {
+      "anchor": {
+        "map": [
+          244.5,
+          217.5
+        ]
+      },
+      "id": "agent:relief.revelation-rock",
+      "label": {
+        "align": "center",
+        "offset": [
+          -2.5,
+          -22.5
+        ],
+        "text": "Revelation Rock",
+        "valign": "middle"
+      },
+      "type": "relief_name",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "relief.revelation-rock",
+        "confidence": "medium"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          148,
+          345.5
+        ]
+      },
+      "id": "agent:region.scorchvale",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Scorchvale",
+        "valign": "middle"
+      },
+      "type": "door",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "region.scorchvale",
+        "confidence": "medium"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          149.25,
+          293.25
+        ]
+      },
+      "id": "agent:water.the-oasis-of-hubol",
+      "label": {
+        "align": "center",
+        "offset": [
+          -68.25,
+          -35.75
+        ],
+        "text": "The Oasis\nof Hubol",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "right",
+        "points": [
+          [
+            -45.5,
+            -31.25
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "type": "water_name",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "water.the-oasis-of-hubol",
+        "confidence": "medium"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          370.25,
+          168
+        ]
+      },
+      "id": "teleport.maw_abyssea_left:107",
+      "label": {
+        "align": "right",
+        "offset": [
+          -10.5,
+          -10
+        ],
+        "text": "South Gustaberg",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 107
+      },
+      "type": "door",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "teleport.maw_abyssea_left:107",
+        "confidence": "medium"
+      }
+    }
+  ],
   "manual": [],
   "overrides": {}
 }
