@@ -44,6 +44,12 @@ Dependencies: Python 3.8+ and PyYAML (`pip install pyyaml`, or `uv run --with py
 
 `./mgpy -m tools.gatherers.moving [ZONE ...]` is a tool of its own. It writes `zones/<zone>/moving.generated.json`, the place of each door that the zone's `moving.json` names ([docs/zone-data.md](../../docs/zone-data.md#moving-things)), from the RID boxes. A door is on a map when floor of its heightmap, at a height that the box has, covers more than 5 percent of the ground from the box to 2.5 yalms around it. The tool stops for a door that the game's files do not have or that lies on no map, unless `moving.json` gives its `maps`. `--list` prints every door (`_`) and lift (`@`) of the zones instead, with size and maps.
 
+## What players still need to record
+
+`python3 -m tools.gatherers.missing <folder of the addon>/missing.lua` writes the list that [remapster_capture](https://github.com/Remapster/remapster_capture) shows to players: for each zone the names of the things that we have no good position of, and how many there are. The names are from the client, and the hand-placed markers say which of them are really there, and how often. [`missing.py`](missing.py) has the kinds and why others are left out. The list has no ids and no positions.
+
+Run it again after an update of the game, and when `markers.generated.json` files were added, and commit the result in the addon's repository.
+
 ## Data sources and tiers
 
 The owner's policy (2026-12-14) is to depend on neither LandSandBoat (LSB) nor GordianXI. Every marker records the tier and source that produced it:
