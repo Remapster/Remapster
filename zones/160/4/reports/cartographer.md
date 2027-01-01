@@ -1,23 +1,25 @@
-# Den of Rancor, map 160/4, round r0
+# Den of Rancor, map 160/4, round r0 of the run of 2026-12-31
 
-No remarks and no findings to answer.
+A run for a regeneration ticket, with one remark and no findings.
 
-**Drawn.** The chamber, the tunnel and the crossing as one natural floor with natural walls, and a short way past each of the four passages.
+**Remark ticket-2026-12-31: it holds, and is carried out.**
+- Checked: the floor data leaves out 190 square yalms here, and the brief lists the spot under "Hollows with water": deep, 1.2 yalms under the floor beside it. The brief puts the water at -7.0 to -7.4.
+- The floor beside it is at about -5 on the west shelf, -4 to -5.7 on the south rock, and -6.9 to -7.1 on the north-east side. So it is a clear hollow on the west and south, and nearly level with the chamber on the north-east.
+- Drawn: the water is cut out of the floor along its edge in `walkable.geojson`, with one closed natural wall line, wall-1, and no mark (W-12). The decorator fills it.
 
-**Moved or added**
-- Walls the traced lines missed: the east side of the long tunnel, the east side of the south tunnel, the north side of the east tunnel.
-- The gate in the north is open and as narrow as in the data; the game map closes the chamber there.
-- Five ledges in the chamber. Three are those the surveyor named; two are at the south wall (ledge-4 and ledge-t8c133). Between ledge-2 and ledge-3 a slope is left open.
-- The south wall goes round two rocks that stand out into the chamber.
-- The main floor for the height tone is set to -7, the chamber. The value worked out, -14, lies halfway down the ramp.
+**Moved or left out for it**
+- Where under 5 px of floor lay between the water and the cave wall, the edge lies on the wall. Small jogs on the west side are straightened.
+- ledge-1 now ends on the pond's edge. ledge-t8c133 is gone, as the pond's edge runs along the same drop.
+- The handoff dark-patch is replaced by south-west-pond.
 
-**Left out**
-- Traced lines round the roped pillars, which are under 9 square yalms. The two upper-level pieces P52 and P64 are the tops of such pillars.
-- The sills across the tunnel.
+All else in the drawing is as it was.
 
 **Unsure**
-- The dark patch in the south-west of the chamber: drawn as floor, though the data flags water.
-- The two ledges at the south wall drop only 1.1 to 1.4 yalms. They can go if they clutter the chamber.
-- The third ledge ends at x 912. The surveyor has it run to about x 932, but there the step is under 1 yalm.
+- The north-east edge has the full wall line that W-12 asks for, though the ground hardly drops there. A lighter line would fit that side better, if an editor wants it.
+- The rock south of the pond is now cut off from the chamber in the drawing. It stays floor, as in the data, but it could also be drawn as a rock with bare paper inside.
+
+**Still unsure from the run of 2026-12-27**
+- ledge-4 at the south wall drops only 1.1 to 1.4 yalms. It can go if it clutters the chamber.
+- ledge-3 ends at x 912. The surveyor has it run to about x 932, but there the step is under 1 yalm.
 - The narrowing past the east passage is a gate on map 160/3, placed from a 3D view, so to within a few px.
-- A very faint line crosses the floor at three passages in the preview, where compose lays its height tone twice over the join. The floors in the drawing meet exactly. Without the tone set to -7 it does not show, but then the crossing looks as high as the chamber.
+- A very faint line may cross the floor at the passages in the preview, where compose lays its height tone twice over the join.
