@@ -95,6 +95,35 @@
     "whole": "Same ways, walls, lawns, stairs and landmarks as the original but for what is gone here; the texture shows no new road, building or barrier, and the data's floor past the four gates is rightly left out. Two names were carried over that do not hold here: door.dynamis (L-6) and door.dynamis-d (K-10), raised. No exit arrows on this map. Grid lines through street names, and South Auction House's leader, are as on the original. I did not go through the 187 listed drops; drawing.svg is the same file as in the last two reviews."
    },
    "summary": "Walls, floors and decor match the approved original but for what this zone lacks, and the gates and house doors are closed. Two names new on the original were carried over and are wrong here: they mark ways into Dynamis that do not exist inside Dynamis."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T06:45Z",
+   "reviewed": {
+    "decor.svg": "2e750a10de4e9de942f119adb18ba34486f47f90",
+    "drawing.svg": "85232083acba001edea711f96d9a8da8a008b877",
+    "labels.json": "7d76ec40aa69076586964b1160243b73acd6a4aa",
+    "map.svg": "b17bd99c354130759d5d8958c8432924b5d5a92d"
+   },
+   "coverage": {
+    "L-5": "Walls and the tree by Lion Square as before; no dot or leader left beside the tree. Clean.",
+    "M-5": "The way to the closed Residential gate is open along its length, walls join. Clean.",
+    "L-6": "door.dynamis and its leader are gone; stairs, monument and tree are unchanged. Clean.",
+    "M-6": "No leader crosses wall-t942c3 any more; the name Lion Square stands clear of walls. Clean.",
+    "L-7": "Stairs, the block's outline and the balcony ledge as before. Clean.",
+    "M-7": "Walkway stairs, balcony ledge and the closed outer wall as before. Clean.",
+    "J-9": "Auction stairs, stall, tree and the lane's end as before. Clean.",
+    "K-9": "The dashed passages under the walkway and Cavalry Way as before. Clean.",
+    "L-9": "Eastgate's lawn, steps and outer wall as before. Clean.",
+    "I-10": "The closed block north of the stables' yard and the yard's floor as before. Clean.",
+    "J-10": "The side way to the stables' yard is open at both ends. Clean.",
+    "K-10": "door.dynamis-d and its leader are gone; the tree and the lawn stay. The one dot left is that of Southern San d'Oria, on open floor. Clean.",
+    "L-10": "The closed gate and the name Southern San d'Oria with its leader are unchanged. Clean.",
+    "I-11": "The stables' gold shape and outline without a name, as before. Clean.",
+    "J-11": "The words of door.dynamis-d are gone from the paper beside the yard; lawn, tree and wall unchanged. Clean."
+   },
+   "summary": "The two names of ways into Dynamis are gone with their leaders, and nothing else changed. The map matches its approved original but for what this zone lacks. No new findings."
   }
  ],
  "findings": [
@@ -148,7 +177,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Two names of ways into Dynamis that this zone does not have",
@@ -171,6 +200,13 @@
       "door.dynamis-d",
       "door.dynamis"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both labels, their leaders and dots are gone from Eastgate (K-10) and Lion Square (L-6, M-6); the trees beside them and teleport.southern-sandoria are unchanged."
     }
    ]
   }
