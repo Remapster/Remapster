@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "150/0",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -42,6 +42,50 @@
     "H-11": "way to z466 climbs, bends north and fades; arrow and label follow on from it"
    },
    "summary": "The map shows all three caves with every tunnel open and every exit to Davoi marked, and it adds the chambers the game map leaves blank. Walls join, the one-way ledge is right and all five labels are clear. Only small blemishes are left: three stalagmites drawn too small, and details of the one-way arrow, the altar and the broken tube."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:49Z",
+   "reviewed": {
+    "decor.svg": "98a76706f876ba8d9c47a3d48b2da6d6389f4d75",
+    "drawing.svg": "9660192062d43aa99781bdc0013bf122eb2a569f",
+    "labels.json": "84b65599fc64c41786b8caabb89aba17588ccf68",
+    "map.svg": "eea992587d3f39757daa7b4dc3ef138a53681a59"
+   },
+   "coverage": {
+    "J-5": "north chamber closed all round, tunnel to the east open; clean",
+    "K-5": "tunnel bends south with both walls whole; clean",
+    "J-6": "chamber, tunnel and ledge as in the height map; the red arrow now stands clear of the ledge and the walls",
+    "K-6": "tunnel to exit z460 open, its end has the sign of E-12; clean",
+    "E-6": "chamber wall whole, crystals in place; the southwest half of the tube is drawn open with floor inside, but nobody gets in: raised",
+    "F-6": "the paper fill of the tube's northeast half runs up to its lines all round, no strip of floor left; rest clean",
+    "E-7": "southwest corner of the chamber, one whole wall; clean",
+    "F-7": "chamber opens into the tunnel south and east; the floor gets lighter as the tunnel climbs; clean",
+    "I-6": "only paper and the west tip of the ledge chamber at its edge; clean",
+    "I-7": "the blind chamber ends in a closed point, as in the height map; clean",
+    "J-7": "tunnel opens into the east hall; wall-t2a82c and wall-t54830 are now round closed outlines of their true size, paper inside; clean",
+    "G-7": "tunnel climbs to exit z464, open, with its sign; the lighter floor is the high ground of 15 yalm and more; clean",
+    "H-7": "north chamber and the bend of the blind way, both open to the south; clean",
+    "G-8": "west loop, both tunnels open and whole; clean",
+    "H-8": "crossing of the ways north, west, east and south all open; clean",
+    "I-8": "altar chamber: the altar's north and west corners are in their true place and it keeps clear of the south wall; exit z468 open with its sign; clean",
+    "J-8": "hall opens south into the small chamber and the tunnel; wall-t13588 and wall-t1da0c are small pillars, closed, of their true size; clean",
+    "K-7": "east side of the hall; wall-tf62e0 is now a round closed outline of its true size; clean",
+    "K-8": "southeast corner of the hall, one whole wall; clean",
+    "J-9": "tunnel south and west to exit z462, open to its end, with its sign; clean",
+    "G-9": "both tunnels run south and east, open into the south chamber; clean",
+    "H-9": "the loop's tunnel comes down into the chamber, open at its foot; clean",
+    "G-10": "south chamber open to the exit tunnel; the drops listed here are plants, no ledge; clean",
+    "H-10": "east side of the south chamber, one whole wall; the sign of z466 stands on bare paper; clean",
+    "G-11": "tunnel turns east, both walls whole; clean",
+    "H-11": "tunnel to exit z466 open to its end, with its sign; clean"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed: the three stalagmites are round closed outlines of their true size, with bare paper inside",
+    "decorator:ticket-2026-12-31": "followed: the arrow is clear of ledge and wall, the altar stands in its place with its southeast end a little short, and the tube's fill reaches its lines"
+   },
+   "summary": "All three caves are whole, every tunnel is open and the five exits to Davoi have their signs. The ticket's four points are carried out: three pillars, the red arrow and the tube's fill are right, and the altar is in place but for a short end. One small thing is left: the southwest half of the broken tube is drawn as if people could walk in."
   }
  ],
  "findings": [
@@ -62,7 +106,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Three stalagmites are drawn smaller than they are",
@@ -87,6 +131,13 @@
       "wall-tf62e0",
       "floor-6"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t2a82c, wall-t54830 and wall-tf62e0 are round closed outlines, 9 to 10 px wide, and lie on the pillars of the height map; paper inside"
     }
    ]
   },
@@ -105,7 +156,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The one-way arrow touches the ledge and the wall",
@@ -127,6 +178,13 @@
      "changed": [
       "ledge-one-way"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at zoom 8 the head stands in the middle of the low side with free floor to the ledge and the wall, and the short tail ends on the high side clear of the tunnel's walls"
     }
    ]
   },
@@ -146,7 +204,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The altar stands 2 to 3 px northwest of its place",
@@ -169,6 +227,13 @@
       "altar",
       "altar-step"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "the north and west corners lie on those of the texture; the southeast end is about 3 px short so that the outline does not touch the south wall, which the finding allowed for"
     }
    ]
   },
@@ -187,7 +252,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The paper fill of the tube leaves a strip of floor",
@@ -209,6 +274,45 @@
      "changed": [
       "tube-northeast"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at zoom 8 no strip of floor shows between the fill and its lines, and the lines keep their width"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "E-6/d4",
+   "box": [
+    668,
+    802,
+    704,
+    833
+   ],
+   "ids": [
+    "wall-2",
+    "wall-3",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The southwest half of the tube looks open, but nobody gets in",
+   "text": "wall-2 and wall-3 leave the east end of the tube open, about (698,803) to (701,811), with floor inside. reachable.geojson leaves the whole inside out (the brief: 240 square yalms at E-6, out of reach), and its edge runs across the mouth at about (699,804) to (702,807). The 3D view from (712,800) shows a flag pole and a broken piece in the narrow mouth, and behind them a net of hexagons that fills the tube from side to side. Both halves are built alike, and the northeast half is already closed with bare paper inside. Right is the same here: join the east ends of wall-2 and wall-3 in a blunt nose and take the floor out of it. The handoffs tube-southwest and tube-halves say that people can walk in and need the change too; the decorator then gives this half the paper fill of tube-northeast. If you have proof that people get in, say so and leave it.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
