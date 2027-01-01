@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "296/0",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -54,6 +54,30 @@
     "J-8": "the end of the name keeps 6 px or more from the isles' walls; the bridge is free"
    },
    "summary": "The exit to Windurst Walls now has its name and an arrow that points into the tower's archway. The rest of the map is as it was in the last review, and nothing is left open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T07:01Z",
+   "reviewed": {
+    "decor.svg": "dad653d774fcafe5d1755b3a0ae2c0bc9e941555",
+    "drawing.svg": "fbf8b5dcd9985b30b248ce707caa45f376d957b1",
+    "labels.json": "c64a753b006c4e1ee733890c641a0b1438e92bab",
+    "map.svg": "3adafbe250920fbd77c73374c01474fe3dd923d7"
+   },
+   "coverage": {
+    "S1": "wall-24 closes the mouth of the canal way and meets ledge-1 and ledge-tcea0b; covered way, name and arrow are gone. The House of the Hero keeps its shape without its name; what the game lost is inside it.",
+    "S2": "Yoran-Oran's Manor: only inner walls and floor are gone in the game; the gold stays, name and leader are gone. Right.",
+    "S3": "Heavens Tower keeps its gold and has no name, as N-15 says. Right.",
+    "S4": "Zonpa-Zippa's Manor: inner walls and a step gone in the game; the gold stays, the name is gone. Right.",
+    "S5": "Consulate of Jeuno and Shantotto's Manor: only inner parts gone; outlines and porch stay, names and leaders are gone. Right.",
+    "S6": "wall-22 closes the road and meets wall-t118cc and wall-t8a6d4; nothing is drawn behind it.",
+    "S7": "Koru-Moru's Manor: inner walls and floor gone in the game; the gold stays, the name is gone. Right.",
+    "S8": "wall-tbc5ee closes the arch on the unseen wall at x 284; way, stairs inside, blue name and arrow are gone, the front steps and mounds stay. The name Dynamis - Windurst north-east of it is raised.",
+    "S9": "wall-23 closes the road on the unseen wall at (1329,1775) to (1353,1766) and joins wall-15 and wall-te2de4; nothing is drawn behind it.",
+    "whole": "Isles, bridges, water and ledges are those of the original, and the floor and texture show no other change. The Windurst Walls arrow points into the archway; the nearest name to its tip is the wrong one, Dynamis - Windurst [D]: raised with Dynamis - Windurst at C-12. The label tool's 'over water' for Windurst Walls is fine, the land there has no room. The new reach line at E-5 is 5 px beside the manor, drawn as in the original."
+   },
+   "summary": "The four gone exits are closed at the right places and the shut buildings have lost their names, as before. The new original brought two names of ways into Dynamis along, Dynamis - Windurst and Dynamis - Windurst [D]. This map lies inside Dynamis - Windurst [D] and has neither way, so both mislead here."
   }
  ],
  "findings": [
@@ -98,6 +122,37 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The name stands on the water south-east of the archway, and its arrow ends at (1024, 868) on the floor in front of it, so it reads as the exit and not as the tower's name. The land there has no room, so the water and the 42 px size are fine."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-7/d3",
+   "box": [
+    1068,
+    900,
+    1209,
+    955
+   ],
+   "ids": [
+    "dynamis-windurst-d",
+    "dynamis-windurst"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Two names of ways into Dynamis stand on the map of Dynamis itself",
+   "text": "The labels dynamis-windurst-d (Dynamis - Windurst [D], H-7, box 1068,900 to 1209,955) and dynamis-windurst (Dynamis - Windurst, box 336,1528 to 547,1556) came over from the original. Also in: C-12, D-12. There they name the ways from Windurst Walls into the two Dynamis zones (N-02). This map is Dynamis - Windurst [D], zone 296: the first is its own title, and the second names a zone that no way leads to from here. The brief's table of exits has one exit only, Windurst Walls (239) at (1031,854), and no marker for either name. The first also stands closer to the arrow in the archway than Windurst Walls does, so a player can take it for where that exit leads. Right: take both labels out of labels.json. The exit label exit.windurst-walls with its leader stays as it is, and so does North Auction House. The names came with the change of the original, but the game differs here, so this is not a change to keep.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -89,7 +89,35 @@
    "at": "2027-01-01",
    "why": "regeneration ticket #2095",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "dad653d774fcafe5d1755b3a0ae2c0bc9e941555",
+      "drawing.svg": "fbf8b5dcd9985b30b248ce707caa45f376d957b1",
+      "labels.json": "c64a753b006c4e1ee733890c641a0b1438e92bab",
+      "map.svg": "3adafbe250920fbd77c73374c01474fe3dd923d7"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-7/d3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two names of ways into Dynamis stand on the map of Dynamis itself"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -124,6 +152,11 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 2 started: regeneration ticket #2095; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
