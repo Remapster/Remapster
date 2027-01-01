@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "b56d80482819b7aafe3d9c2fb4ade84e07fcdda4",
+    "edges.geojson": "b911e63e29dc753706765cf0c9d5668b121accd4",
+    "features.geojson": "168a069f66401f4ab1121587a9d7d1d7c411fe3e",
+    "frame.json": "41d23241f8cf028f1697cb08311e4e547bc9c015",
+    "trim.json": "695923381d815f666118dcf89c6276e7e5cce83f",
+    "walkable.geojson": "f7a68c0f5e24ca2cfceb0042595a6cea2b7ce7b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -76,7 +94,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "gates",
    "applies_to": {
     "box": [
      614,
@@ -85,6 +102,7 @@
      1306
     ]
    },
+   "id": "gates",
    "text": "These gates stand as open arches in the 3D view, each looked at, and are drawn open: (640,790), (768,656), (896,784), (714,877), (662,912), (764,912), their mirror images east and south, and (1152,1296). Not among them are the four shut gates, see shut-gates. The door _11n at (896,1296) is shut in the 3D view but is a door in the data that can move, so it is drawn open to its width.",
    "for": [
     "decorator",
@@ -95,7 +113,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "shut-gates",
    "applies_to": {
     "box": [
      860,
@@ -104,6 +121,7 @@
      1200
     ]
    },
+   "id": "shut-gates",
    "text": "Remark shut-gates: four gates are closed with a built wall line on purpose, wall-24 (1024,656), wall-25 (1024,1168), wall-26 (896,1040), wall-27 (1152,1040). Fixed door leaves fill them in the 3D view. walkable.geojson and the traced lines show the way open there; that is a known difference. The two south ramps end at the shut doors, and the floor on both sides stays at full strength: people get to both by other ways. The way up into the middle hall is by the two north ramps. No arrow and no door symbol.",
    "for": [
     "decorator",
@@ -202,7 +220,7 @@
    },
    "id": "chamber-east",
    "meant": true,
-   "text": "Same shape as the west chamber, same drawing (T-07); catching plane at -20. People arrive here from map 37/127 and the data says arriving only. There is no walked way out of the chamber to that map, so there is no opening. An arrival needs no brown arrow (E-09).",
+   "text": "Same shape as the west chamber, same drawing (T-07); catching plane at -20. People arrive here from map 37/127 and the data says arriving only. There is no walked way out of the chamber to that map, so there is no opening. An arrival needs no brown arrow (E-09). The marker map_to_a belongs on the platform, at about (1151,1455), not on the rim (remark rim-pieces-pale).",
    "for": [
     "editor",
     "decorator",
@@ -223,7 +241,7 @@
    },
    "id": "chamber-pillars",
    "meant": true,
-   "text": "The five short lines in each shaft chamber are the pillars between the outer wall and the shaft, 3 to 4 yalms high. They cut the sloping rim into pieces; only the two beside the corridor join it on foot. The other pieces are floor, not raised ground, so they stay floor with full lines; the marker map_to_a (1137,1500) stands on one of them.",
+   "text": "Remark rim-pieces-pale: in each shaft chamber five short lines, the pillars, cut the sloping rim into six pieces. The two beside the corridor join it on foot and keep full lines. The four behind the pillars are cut off, so their lines are paler on purpose (F-03, data-unreached): the outer wall there, the three pillars between them, and the shaft's edge along them. Their floor stays as it is. The two upper pillars, the platform and the way to it have full lines. The shaft's outline, wall-17 and wall-23, is one closed pale line for the pit fill; wall-30 and wall-33 lie on it as full lines where people get to, so the double line there is meant.",
    "for": [
     "reviewer",
     "decorator"
@@ -281,6 +299,22 @@
    },
    "outputs": {
     "drawing.svg": "10d592bf424f545817a486ef23ca136c3038e62d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "b56d80482819b7aafe3d9c2fb4ade84e07fcdda4",
+    "edges.geojson": "b911e63e29dc753706765cf0c9d5668b121accd4",
+    "features.geojson": "168a069f66401f4ab1121587a9d7d1d7c411fe3e",
+    "frame.json": "41d23241f8cf028f1697cb08311e4e547bc9c015",
+    "trim.json": "695923381d815f666118dcf89c6276e7e5cce83f",
+    "walkable.geojson": "f7a68c0f5e24ca2cfceb0042595a6cea2b7ce7b4"
+   },
+   "outputs": {
+    "drawing.svg": "2845a432c840a5ca8627848e4abfd130943f2bad"
    }
   }
  ]
