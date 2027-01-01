@@ -19,12 +19,14 @@ Files and folders are named here as they are in the source repository of the pro
 | the themes | `paper`, `midnight`, `blueprint`, `dark-clean` and `game`: their folders in `addons/remapster/themes`, and the zip that is made of each |
 | what players get of all this | the files of the maps, the five themes and the DLL's own copies of them, in the packages of the addon; the maps in the PNG pack and the SVG pack; and our picture in each file of the DAT pack. The rest of such a file is not ours and no part of the art |
 
-These parts of `assets` are not art here, but under the licence of the code, as mapgen works with them as with a script:
+These parts of `assets` are not art here, but under the licence of the code:
 
 - the examples in `assets/examples` and `assets/style`, also where they show parts of the maps
 - the stencils in `assets/stencils`
 - the ornaments in `assets/ornaments`
 - the torn edge in `assets/edge`
+
+The reason: the pictures in `assets/examples` show people the style, on its preview sheet and in the documents, and with the others mapgen works as with a script.
 
 Two more things are under the licence of the code, although they lie among the art:
 
@@ -35,7 +37,7 @@ The fonts in the themes and in the SVG pack have licences of their own, which li
 
 ## The community mapping effort
 
-Some of the map data was gathered for the first Remapster, about ten years ago, in a community mapping effort: by us and by helpers. We thank everybody who took part. These are the positions with `"source": "community"` in `zones/<zone>/markers.json`, which also stand in comments in `zones/<zone>/first-addon.json`, and the boxes in `tools/gatherers/bounds.json`. They belong to the art like the rest of the map data, and everything in this licence goes for them too.
+Some of the map data was gathered about ten years ago, in a community mapping effort: by us and by helpers. We thank everybody who took part. These are the positions with `"source": "community"` in `zones/<zone>/markers.json`, which also stand in comments in `zones/<zone>/first-addon.json`, and the boxes in `tools/gatherers/bounds.json`. They belong to the art like the rest of the map data, and everything in this licence goes for them too.
 
 ## What you may do
 
