@@ -135,6 +135,124 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #1793",
+   "new_remarks": [
+    "cartographer:west-tunnel-mouth",
+    "decorator:west-valley-open"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "666cdcef18d3918a08afa9ce274ea1dd70d2d795",
+      "drawing.svg": "559230c0844723f5d5e08f1b22e3b680868f49a2",
+      "labels.json": "dbcf41d7e907b6a156a047ca5934ca0558b52a72",
+      "map.svg": "923f9b24730ebaeb7f13d1f01cf8107e87b3c9ce"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "K-9/a1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Rock steps of 2.5 to 3 yalm in the open fields have no line"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "I-9/d2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Five ledges in the fields are low stone walls, not drops"
+      }
+     ],
+     "remarks": {
+      "cartographer:west-tunnel-mouth": "e297083d87e5",
+      "decorator:west-valley-open": "f74a8c7cfd3a"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "666cdcef18d3918a08afa9ce274ea1dd70d2d795",
+      "drawing.svg": "86aead762afe88c76373a9f3d5dad1920b958720",
+      "labels.json": "dbcf41d7e907b6a156a047ca5934ca0558b52a72",
+      "map.svg": "5cac3d62e2ee682885f86221a1a9106ae3a740a7"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:west-tunnel-mouth": "e297083d87e5",
+      "decorator:west-valley-open": "f74a8c7cfd3a"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:west-tunnel-mouth",
+     "decorator:west-valley-open"
+    ],
+    "remarks": {
+     "cartographer:west-tunnel-mouth": "e297083d87e5",
+     "decorator:west-valley-open": "f74a8c7cfd3a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+      "frame.json": "08bd74793e9d8a450433e2d899776c584e344b6e",
+      "walkable.geojson": "1412050fbc3a7f9ab1eb1f16814f0eedd1fd586c"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "fe1b536b48582740be4415cb3781f5d623242c5e",
+      "edges.geojson": "ec98ba407bd838732d3d4295d8217bb320640ebf",
+      "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+      "frame.json": "08bd74793e9d8a450433e2d899776c584e344b6e",
+      "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+      "walkable.geojson": "1412050fbc3a7f9ab1eb1f16814f0eedd1fd586c"
+     },
+     "decorator": {
+      "decorator.feedback.json": "60c27a3d2e261656de03235b79106c0f104fd332",
+      "drawing.svg": "86aead762afe88c76373a9f3d5dad1920b958720",
+      "edges.geojson": "ec98ba407bd838732d3d4295d8217bb320640ebf",
+      "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+      "frame.json": "08bd74793e9d8a450433e2d899776c584e344b6e",
+      "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+      "walkable.geojson": "1412050fbc3a7f9ab1eb1f16814f0eedd1fd586c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -167,6 +285,26 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #1793; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }
