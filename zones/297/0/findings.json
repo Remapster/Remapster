@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "297/0",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -45,6 +45,73 @@
     "G-10": "West bed, corner block and the plaza's south wall unchanged, clean."
    },
    "summary": "The one open fault is mended: the exit to Ru'Lude Gardens has its name just below the floor it belongs to. Nothing else in the map changed."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T07:02Z",
+   "reviewed": {
+    "decor.svg": "37c87c580841cd358dc8754f1710b5d5fb2d9f56",
+    "drawing.svg": "593959a95d9ff1605ee4bd6e355a281f42374ddc",
+    "labels.json": "c036ef0e503f5276dd95ea32a67bb880411db8fe",
+    "map.svg": "cb421117580a1a439d18619997e252cfecc51077"
+   },
+   "coverage": {
+    "S1": "the palace stands as a gold shape, closed along its front wall, with no floor behind it and no name; the steps to the shut door are as on the original",
+    "S2": "the corridor lies open with solid walls and its four steps, the gallery is closed at its north door, the east vestibule ends at the gold block; heights and texture agree",
+    "S3": "the west vestibule is closed at the gold block, which keeps its shape without a name (N-15)",
+    "S4": "the exit's floor is closed all round, as it should be; the dot on it belongs to dynamis-jeuno-d, a name that is wrong here, see the new finding",
+    "S5": "the embassy rooms are gone, the porch is closed under its balcony, beds and plaza as in the texture",
+    "S6": "the south gate is closed, with no floor, name or arrow behind it; the lifts end at the gold; the south porch is closed; heights and texture agree",
+    "S7": "the embassy rooms are gone and the porch is closed; the dot at the lower edge belongs to dynamis-jeuno, a name that is wrong here, see the new finding",
+    "whole": "same ground, rings and platforms as the original but for the listed places, and the walkable floor and texture show no other way; the only fault is the two names of ways into Dynamis, taken over from the original"
+   },
+   "summary": "Walls, floors and closed ways follow the original and show what this zone closes. The regeneration brought in two names from the original, Dynamis - Jeuno and Dynamis - Jeuno [D], that mark ways into Dynamis. Here they name ways that do not exist, one of them at the spot of the real exit to Ru'Lude Gardens."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2027-01-01T07:06Z",
+   "reviewed": {
+    "decor.svg": "37c87c580841cd358dc8754f1710b5d5fb2d9f56",
+    "drawing.svg": "593959a95d9ff1605ee4bd6e355a281f42374ddc",
+    "labels.json": "b4da0715e7ff4e35ab04e834fcadc31c780b096f",
+    "map.svg": "fe9812edd5550a9be9ec9f1daedf40dfc83ccc1e"
+   },
+   "coverage": {
+    "F-9": "dynamis-jeuno-d is gone with its dot and leader; Ru'Lude Gardens stands alone just below the exit's floor and reads at once",
+    "G-9": "beds, stairs and the closed west porch unchanged, clean",
+    "F-10": "only the pale platform, unchanged",
+    "G-10": "the plaza's corner and bed closed, unchanged",
+    "H-8": "street, stairs and the name Quadrangle unchanged, clean",
+    "I-8": "street and bed unchanged, clean",
+    "H-9": "court, plinth and porches unchanged, clean",
+    "I-9": "dynamis-jeuno is gone with its dot and leader; the covered way is clear, and its crossing lines are the plaza's edge above it, as on the original",
+    "F-7": "pale platform only, unchanged",
+    "G-7": "pale ring and the shut room's gold, unchanged",
+    "F-8": "the name dynamis-jeuno-d west of the auction house is gone; counter and its leader unchanged",
+    "G-8": "street and stairs unchanged, clean",
+    "H-10": "south porch and the way to the gate unchanged, clean",
+    "I-10": "the leader of dynamis-jeuno is gone; lifts end at the gold, unchanged",
+    "H-11": "south gate closed, tower outline bare, unchanged",
+    "I-11": "pale ring lines only, unchanged",
+    "J-10": "the name dynamis-jeuno and its leader are gone; only the pale ring lines remain",
+    "K-10": "the name dynamis-jeuno is gone; only the outer ring lines remain",
+    "J-11": "ring lines only, unchanged",
+    "K-11": "ring lines only, unchanged",
+    "D-7": "ring lines and the auction house's leader, unchanged",
+    "E-7": "pale platform and the auction house's leader, unchanged",
+    "D-8": "ring lines only, unchanged",
+    "J-8": "pale platform, unchanged",
+    "J-9": "pale platform's closed end and a ring line, unchanged",
+    "K-9": "ring lines only, unchanged",
+    "D-9": "ring lines only, unchanged",
+    "E-9": "pale platform only; nothing of the removed name or its leader is left",
+    "E-10": "ring line only, unchanged",
+    "L-9": "ring lines only, unchanged",
+    "L-10": "ring lines only, unchanged"
+   },
+   "summary": "The one open fault is mended: the two names of ways into Dynamis are gone with their leaders, and Ru'Lude Gardens is the only name at the only exit. Nothing else in the map changed."
   }
  ],
  "findings": [
@@ -89,6 +156,55 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The name is there in the door type, on two lines, right below the floor of the exit, with no arrow and no opening. It crosses nothing. The 2 px it keeps instead of 3 are the price of standing near, as the finding allowed, and it reads clearly."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "F-9",
+   "box": [
+    625,
+    1032,
+    820,
+    1136
+   ],
+   "ids": [
+    "dynamis-jeuno-d",
+    "dynamis-jeuno"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "Two names mark ways into Dynamis that are not here",
+   "text": "The labels dynamis-jeuno-d (\"Dynamis - Jeuno [D]\", dot at 815,1131) and dynamis-jeuno (\"Dynamis - Jeuno\", dot at 1130,1190) came over from the original, 243/0. In Ru'Lude Gardens they name the ways into the two Dynamis zones. This map is Dynamis - Jeuno [D] itself, and the brief's table of exits has one way out only: Ru'Lude Gardens at (810, 1118). So the first name gives the zone the player is already in, with its dot at the very spot of the real exit, where it contradicts exit-rulude just below; the second promises a way to another zone in the covered way, where there is none. The names are right on the original (N-02), but this is a place where the game differs (E-11: a closed way has no name). Right looks like: both labels are out of labels.json, with their leaders, and exit-rulude stays as it is, the only name at that spot. Also in: E-8, I-9, I-10, J-10, K-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Took both labels, dynamis-jeuno and dynamis-jeuno-d, out of labels.json with their leaders. exit-rulude stays as it was, the only name at the way out. Nothing else was changed.",
+     "changed": [
+      "dynamis-jeuno",
+      "dynamis-jeuno-d"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both labels are gone from the map with their dots and leaders, and Ru'Lude Gardens is the only name at the exit. This is no duplicate of F001: that one was about the missing name of the exit, which is still there; this one was about two names too many."
     }
    ]
   }
