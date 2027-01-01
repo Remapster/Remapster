@@ -303,6 +303,66 @@
     "whole": "Same land as the original but for the listed closed ways, gates, three new exits and lost objects; no unlisted road, water or way in the game map, texture or floor; each exit's name is the nearest to its arrow's tip. All seven gates look open (raised)"
    },
    "summary": "The map does not yet have what the ticket asks: all seven shut gates still show as open gaps between two blocks, also the locked one at H-7. Everything else is as in the last review, and no other fault was found."
+  },
+  {
+   "loop": 5,
+   "round": 1,
+   "at": "2027-01-01T04:30Z",
+   "reviewed": {
+    "decor.svg": "f0e4715040b7f35b125839cc8aef860690dcbaa9",
+    "drawing.svg": "21bd662c2c83da3c3358a8f42d1c5789c1603632",
+    "labels.json": "29405a66da56bcf66ccceeae3f84f268dca3cd04",
+    "map.svg": "92f272376139803b84669b2223b55781f21e2c75"
+   },
+   "coverage": {
+    "F-5": "Exit to East Ronfaure [S] open, dashed under rock, arrow starts at its end; clean",
+    "G-5": "The gate's two lines begin at wall-46; rocks close the lake's north shore; clean",
+    "H-4": "North shore of the lake with pale lines, nobody gets there; clean",
+    "H-5": "Lake, island with its tree and shore as on the original; clean",
+    "K-4": "Rock wall and tree clean, the lake's name is clear of all lines",
+    "J-5": "Walls, trees and road clean; the small Assault gate in the rock stays undrawn, as no exit is in the data",
+    "K-5": "Road between ledge-302 and ledge-303 open; the gate south of it starts at the blocks; clean",
+    "L-4": "Gate _2a2 has its two plain lines from wall-48 across the way; exit fades out; clean",
+    "L-5": "The gate's lines end on wall-49, floor and walls go on through it; clean",
+    "F-6": "Ways to Maiden's Spring and to East Ronfaure [S] clean",
+    "G-6": "Gate _2a0 has its two plain lines between wall-46 and wall-47; wall-66 closes the valley with its arrow clear of the rock",
+    "F-7": "ledge-322, road and trees clean",
+    "G-7": "Road, ledges and trees clean, wall-66 meets the rock",
+    "H-6": "Lake shore, hills and log-4 clean",
+    "I-6": "wall-62 closes the way from the rock to the shore; clean",
+    "H-7": "Gate _2a3 has two lines from wall-50 to wall-51 with the yellow of a locked gate between them, parallel to the slanted gate; clean",
+    "I-7": "Logs and river clean, wall-65 with its arrow as the remark asks",
+    "J-6": "Road between its ledges, trees clear of it; clean",
+    "K-6": "Gate _2a1 has its two plain lines between wall-44 and wall-45; the way east is open; clean",
+    "J-7": "Road, ledges and the north end of wall-61 clean",
+    "K-7": "wall-58 closes the valley, nothing behind it",
+    "L-6": "Rock in the valley and the way to the northern Vunkerl Inlet [S] open, arrow starts at its end; clean",
+    "G-8": "Hill closed with its peaks, road and ledges clean",
+    "H-8": "Road between ledge-312 and ledge-313, hill and raised ground closed; clean",
+    "I-8": "Road open to the river, arrow at the stones, orc tower and knoll clean",
+    "J-8": "wall-61 closes the valley with its arrow east; the cave ends closed, no exit",
+    "J-9": "wall-59 closes the way, hills on rock, nothing of the closed land behind",
+    "K-8": "Only the south end of wall-58, which meets the rock",
+    "K-9": "Gate _2a4 has its two plain lines between wall-52 and wall-53, the blocks run on past them; clean",
+    "L-9": "The way to Vunkerl Inlet [S] is open and dashed under the rock; clean",
+    "F-10": "Road between ledge-320 and ledge-321, raised ground closed; clean",
+    "G-10": "Rock wall closed, ledge-1 meets it; clean",
+    "F-11": "Road and rock wall clean",
+    "G-11": "Gate _2a5 has its two plain lines between wall-54 and wall-55, tree-40 clear of it; clean",
+    "H-10": "River with its crossings, raised ground closed by ledge-1; clean",
+    "I-10": "wall-64 meets the rock, river clean",
+    "H-11": "Logs, river and the maw's leader clean",
+    "I-11": "The name Jugner Forest is clear of the walls; clean",
+    "J-10": "Rock spike with its two ledges, arrow at the stones, trees clear; clean",
+    "K-10": "ledge-325 and the way north to the gate clean",
+    "J-11": "Gate _2a6 begins at wall-56; ledge-300 and the stones have their arrows; clean",
+    "K-11": "Rock wall and trees clean",
+    "G-12": "The way to La Vaule [S] is open and fades out, arrow clear of its name",
+    "H-12": "River, log-3, ledge-323 and the cave's end as on the original; clean",
+    "I-12": "The way to the southern Vunkerl Inlet [S] is open, its arrow points clear of Vadout Brook",
+    "J-12": "Gate _2a6 has its two plain lines ending on wall-57; river end clean"
+   },
+   "summary": "The map now has what the ticket asks: all seven shut gates are drawn across their ways, and the locked one at H-7 is yellow between its lines. Both open findings are fixed, and no new fault was found."
   }
  ],
  "findings": [
@@ -645,7 +705,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 5,
    "raised": 0,
    "title": "The locked gate at H-7 (_2a3) shows as an open gap",
@@ -669,6 +729,13 @@
       "gate-h7-2a3-a",
       "gate-h7-2a3-b"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Gate _2a3 has two thin lines from wall-50 to wall-51, parallel to the slanted gate, with the colour of a locked gate between them up to the blocks. Walls and floor are unchanged, and the yellow shows at zoom 1."
     }
    ]
   },
@@ -698,7 +765,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 5,
    "raised": 0,
    "title": "Six more shut gates show as open gaps",
@@ -731,6 +798,13 @@
       "gate-j12-2a6-a",
       "gate-j12-2a6-b"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six gates have two thin plain lines straight from block to block, halfway along the blocks, with no gap at either end. Each reads as shut at zoom 1, and tree-40 is clear of the gate at G-11."
     }
    ]
   }
