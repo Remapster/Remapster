@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6b563a44cb61b66077837efd2f2f745998db5dae",
+    "drawing.svg": "b05c4bbd76b677884a67286a2320eb69318ee4fc",
+    "edges.geojson": "d3f90f123b5bd266fdf2e48adf03cff80fd8f970",
+    "features.geojson": "f514fc17c9e378ddf21b0a56ba749a5bd2b2acb7",
+    "frame.json": "dc0942f6a22516bfbbeb1275611baf363e295ace",
+    "trim.json": "4faad0dc7708beaf3ec752c48f67a9f8d6522011",
+    "walkable.geojson": "215fb303146e89e7dee57f7ccae51ef9efed16e2"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "decor-stairs-only",
-   "text": "The game map shows no name, landmark, water or wood on this map, only its title and compass, which compose adds. So the decor is the two flights of stairs, and labels.json is empty on purpose: the brief lists no exit, and a passage gets no name (E-04).",
    "applies_to": {
     "box": [
      846,
@@ -34,6 +46,8 @@
      1330
     ]
    },
+   "id": "decor-stairs-only",
+   "text": "The game map shows no name, landmark, water or wood on this map, only its title and compass, which compose adds. So the decor is the two flights of stairs, and labels.json is empty on purpose: the brief lists no exit, and a passage gets no name (E-04).",
    "for": [
     "reviewer"
    ],
@@ -42,8 +56,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "channel-no-water",
-   "text": "The data flags the sunk channel as water. The 3D view shows dark dry paving and the game map plain floor, so no water is drawn (S-01).",
    "applies_to": {
     "box": [
      856,
@@ -52,16 +64,16 @@
      1320
     ]
    },
+   "id": "channel-no-water",
+   "text": "Checked for remark ticket-2026-12-31 and kept: no water is drawn in the sunk channel. I agree with the cartographer's handoff channel-plain. In the 3D view the dark paving of the channel runs through the doorways of the cross walls I looked at. The ledge on the doorway's side runs through too, but the doorways of the main tunnel lie by turns west and east and I saw no bridge, so people must cross the channel to get on: it is part of the way and no hollow beside it. The game map draws plain floor. Against it: the brief lists 5607.5 square yalms of water here, and W-12 lets the floor data decide at the bottom of a hollow. Whether W-12 covers water that people walk in is for the reviewer or an editor; nobody has looked in the game. If it is to be water: the cartographer first cuts the channel out of floor-1, then I fill it. The colour needs a word too, rm-f-pond as the ticket says of 167/16, or rm-f-water. This folder has no water.webp, so I would trace the channel from the texture map.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "low-steps-left-out",
-   "text": "The three low steps from the ledge down into the channel, 1 yalm in all and 6 px wide, have no stair lines: the channel they lead to is drawn as plain floor, so the lines would float in the middle of the way.",
    "applies_to": {
     "box": [
      904,
@@ -70,6 +82,8 @@
      1188
     ]
    },
+   "id": "low-steps-left-out",
+   "text": "The three low steps from the ledge down into the channel, 1 yalm in all and 6 px wide, have no stair lines: the channel they lead to is drawn as plain floor, so the lines would float in the middle of the way.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +92,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-beyond-passage",
-   "text": "The stairs that climb on past the passage belong to map 167/16. The faded strip north of y 1152 has none here.",
    "applies_to": {
     "box": [
      856,
@@ -88,6 +100,8 @@
      1152
     ]
    },
+   "id": "stairs-beyond-passage",
+   "text": "The stairs that climb on past the passage belong to map 167/16. The faded strip north of y 1152 has none here.",
    "for": [
     "reviewer"
    ],

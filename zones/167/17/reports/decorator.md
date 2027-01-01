@@ -1,13 +1,24 @@
-# Decorator, 167/17 Bostaunieux Oubliette, round r0
+# Decorator, 167/17 Bostaunieux Oubliette, round r0 (regeneration ticket)
 
-There were no remarks and no findings.
+Nothing in the drawing or the labels changed. There were no open findings.
 
-- **Stairs**: two flights by the passage to 167/16, five lines each, 6 px apart (F-08). One climbs west from x 895 to x 871, the other north from y 1178 to y 1154. Both ends come from the height map and the 3D view.
-- **Water**: none. The data flags the sunk channel as water, but it is dry paving in the 3D view and plain floor on the game map.
-- **Landmarks and decorations**: none. The game map shows none, and I saw none in the 3D views of both chambers and the main tunnel.
-- **Labels**: none. The game map prints only the title, the brief lists no exit, and a passage gets no name (E-04).
+## Remark ticket-2026-12-31: not carried out
+
+The remark asks to check first whether the sunk channel counts as a hollow with water (W-12), and to fill it only if so. I left it as plain floor:
+
+- The channel is part of the way, not a hollow beside it. In the 3D view its paving runs on through the doorways of the cross walls. The ledge on that side runs through as well, but the doorways of the main tunnel lie by turns west and east and I saw no bridge, so people must cross the channel to get on.
+- The 3D view shows dry paving and the game map plain floor from wall to wall.
+- The cartographer checked it too and kept the floor whole (handoff channel-plain). Water drawn now would lie hidden under that floor.
+
+Against it: the floor data does have water here, and by W-12 that data decides at the bottom of a hollow. The reviewer or an editor has the last word.
+
+## On the map
+
+- **Stairs**: the two flights by the passage to 167/16, as before.
+- **Water, landmarks, decorations, labels**: none. The game map shows none but its title, and the brief lists no exit that needs a name.
 
 ## Unsure
 
-- The three low steps from the ledge into the channel (x 905 to 911, y 1181 to 1187) have no lines. The channel is drawn as plain floor, so they would float in the middle of the way.
-- The stairs go on past the passage. The faded strip north of y 1152 has no lines, as that flight belongs to 167/16.
+- Whether W-12 also holds for water that people walk in. Nobody has looked in the game.
+- If it does, the cartographer cuts the channel out of the floor first, then I fill it. It must also be settled whether it has the colour of a pond, as the ticket says of 167/16, or of a river.
+- The three low steps from the ledge into the channel (x 905 to 911, y 1181 to 1187) have no lines, as the channel is plain floor. If it becomes water, look at them again.
