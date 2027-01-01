@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9d29dd1cbdef2e8ae6ee4e7fb98446a94fa0c1bb",
+    "edges.geojson": "bd2ff931cc7f12dd518d297f91e233ccef885aad",
+    "features.geojson": "11dc24f672940ead22af94a04fb54bb38cbe080e",
+    "frame.json": "62024457448db49fe43e5d95ba5f474ea1f60681",
+    "trim.json": "7c6a85c955bb0602d5cad9bceadc0f2eb55a7fb8",
+    "walkable.geojson": "ae38bbd2dfd40e43f54f1ac38b0590efea79a232"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose. The game map prints no name in this area, the brief lists no exit to another zone, and a passage gets no name (E-04).",
    "applies_to": {
     "box": [
      916,
@@ -34,6 +45,8 @@
      1192
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints no name in this area, the brief lists no exit to another zone, and a passage gets no name (E-04).",
    "for": [
     "reviewer"
    ],
@@ -42,8 +55,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "sheds-drawn",
-   "text": "The two small paper-coloured shapes are the closed wooden sheds people walk round. The game map does not draw them; they are added to explain the floor nobody walks on (L-03).",
    "applies_to": {
     "box": [
      944,
@@ -52,6 +63,8 @@
      976
     ]
    },
+   "id": "sheds-drawn",
+   "text": "The two small paper-coloured shapes are the closed wooden sheds people walk round. The game map does not draw them; they are added to explain the floor nobody walks on (L-03).",
    "for": [
     "reviewer"
    ],
@@ -60,8 +73,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rail-track-left-out",
-   "text": "The rail track through the tunnels and round both caverns is left out. The game map does not draw it, and in tunnels about 12 px wide its lines would crowd the walls. The open sheds, watchtower, carts, wood heaps and lamp posts are left out too.",
    "applies_to": {
     "box": [
      916,
@@ -70,6 +81,8 @@
      1192
     ]
    },
+   "id": "rail-track-left-out",
+   "text": "The rail track through the tunnels and round both caverns is left out. The game map does not draw it, and in tunnels about 12 px wide its lines would crowd the walls. The open sheds, watchtower, carts, wood heaps and lamp posts are left out too.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +91,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ceiling-opening",
-   "text": "The ceiling has a round opening above this spot, and the marker land_h stands close by. Nothing is drawn: the floor here is plain, and a hole gets no arrow (E-09). Whether people drop in here from the map above was not checked.",
    "applies_to": {
     "box": [
      984,
@@ -88,12 +99,32 @@
      936
     ]
    },
+   "id": "ceiling-opening",
+   "text": "The ceiling has a round opening above this spot, and the marker land_h stands close by. The brief marks it as the foot of a drop from map 196/16, set by hand: people only arrive here. Nothing is drawn: the floor here is plain, and a hole gets no arrow (E-09).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "shelves-no-arrow",
+   "applies_to": {
+    "box": [
+     916,
+     852,
+     1068,
+     950
+    ]
+   },
+   "text": "The three rock shelves in the north, west and east bays are closed and bare inside, as the remark shelf-outlines-closed asks. They get no red arrow and no decoration: nobody gets onto them, so there is no drop to show (E-09).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
