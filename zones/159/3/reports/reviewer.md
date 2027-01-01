@@ -1,6 +1,6 @@
-# Review r0 of the run for the regeneration ticket, map 159/3
+# Review r1 of the run for the regeneration ticket, map 159/3
 
-All 21 cells asked for are looked at. Both remarks of 2026-12-30 (garden-pond-wall, west-exit-way-shorter) are followed. One new finding, medium, for the cartographer: a wall line across the end of the cave to Den of Rancor (K-9). It is not part of the ticket, and the reviews of 2026-12-27 did not raise it. F001 is accepted, as E-09 allows the fading; F002 stays open, low, for compose.
+The 7 cells asked for are looked at. F004 is fixed: the cave to Den of Rancor ends open to the south (K-9), and its arrow starts in the opening. Both remarks of 2026-12-30 (garden-pond-wall, west-exit-way-shorter) are still followed. Nothing new. F002 stays open, low, for compose.
 
 ## Routes
 
@@ -12,11 +12,10 @@ All 21 cells asked for are looked at. Both remarks of 2026-12-30 (garden-pond-wa
 - West hall by the south stairs, past two chambers, to the library: H-8, H-9, I-9, J-9. Clear.
 - Library by the north door, past four chambers, to the east hall: J-9, J-8, K-8, L-8. Clear.
 - East hall to the north corridor, over the ledge: L-8, L-7, K-7, J-7. Clear; one way, east to west. `stops.geojson` also has a drop there with no way back.
-- East hall by the stairs and the cave to Den of Rancor: L-8, L-9, K-9, K-10. Raised: the end of the cave looks shut to the south.
+- East hall by the stairs and the cave to Den of Rancor: L-8, L-9, K-9, K-10. Clear; the end that looked shut in r0 is open now (F004).
 
 ## Unsure of
 
 - **One-way arrow at the broken edge (K-7)**: the data supports it; nobody has tried it in the game.
 - **Door _mfa (J-9)**: it may be a hidden or one-way door. It is drawn as a plain opening, as R-07 asks.
 - **East half**: the game map does not show it, so it could only be checked against the data.
-- **Severity in K-9**: the name and the arrow still show that an exit is there. It is medium because the line itself is wrong and lies across the way.

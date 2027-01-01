@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -204,6 +204,31 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "335a410a12470d6edeac5e0c0a1096589c09ba4d",
+      "drawing.svg": "16561e71d4a82bf1e5870394cb3726937a77bfa9",
+      "labels.json": "d1f6e5101b05c35488aef370ab7fe477f8f7a888",
+      "map.svg": "6da4fbf38eaa98bdb37b4d30bd914916c85a1e61"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the two garden ledges are cut square"
+      }
+     ],
+     "remarks": {
+      "cartographer:garden-pond-wall": "fdd46ad051b3",
+      "cartographer:west-exit-way-shorter": "f241b923f9b0"
+     }
     }
    ],
    "ticket": true,
@@ -216,7 +241,42 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:garden-pond-wall",
+     "cartographer:west-exit-way-shorter"
+    ],
+    "remarks": {
+     "cartographer:garden-pond-wall": "fdd46ad051b3",
+     "cartographer:west-exit-way-shorter": "f241b923f9b0"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+      "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+      "walkable.geojson": "ac7dc57833fb58993d8067127ca88a21edd89d80"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "688587bd499784a4fc0d2c8419083cd7ffc6f186",
+      "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+      "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+      "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+      "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+      "walkable.geojson": "ac7dc57833fb58993d8067127ca88a21edd89d80"
+     },
+     "decorator": {
+      "drawing.svg": "16561e71d4a82bf1e5870394cb3726937a77bfa9",
+      "edges.geojson": "25fc71607824706fefb5c54ad6ca48dfe26e6ab3",
+      "features.geojson": "dfbe626137ea8bea361f86d06b107143917f68ac",
+      "frame.json": "3a1eb38b72a7ed4d045406a73a4f17e51368abed",
+      "trim.json": "f8181a965a148406980261fad8592a2959ead2f3",
+      "walkable.geojson": "ac7dc57833fb58993d8067127ca88a21edd89d80"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -259,6 +319,16 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }
