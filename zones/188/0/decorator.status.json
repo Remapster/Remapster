@@ -61,6 +61,24 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "01ef9df042e74858794afcc39b5a4d6b55b34641",
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "e1b5db030e3ab8542b8b4a88f00b97e13c822d40",
+    "frame.json": "ab9767163f17e07a3fe27e878591bdbd74143764",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -165,7 +183,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-steps",
    "applies_to": {
     "box": [
      1011,
@@ -174,6 +191,7 @@
      870
     ]
    },
+   "id": "hall-steps",
    "text": "The nine stair lines in the middle of the hall came with the change on master and hold here too: the height map climbs from the hall floor at -2 to the gallery at 5 yalm between y 870 and 826, and the texture shows the treads (F-08).",
    "for": [
     "reviewer"
@@ -183,7 +201,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "pits-clear",
    "applies_to": {
     "box": [
      950,
@@ -192,6 +209,7 @@
      1238
     ]
    },
+   "id": "pits-clear",
    "text": "The five openings round the Quadrangle are brown here by the remark quadrangle-pits-brown, unlike in 243/0. No decor or label lies on the brown; the stairs and the planter only stand beside it.",
    "for": [
     "reviewer"
@@ -199,6 +217,16 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "dynamis-names-gone",
+   "text": "The labels dynamis-jeuno and dynamis-jeuno-d came from 243/0 with the change on master and are taken out with their leaders (F001). There they name the ways into Dynamis (N-02); this map is that Dynamis, and the brief lists no such way here (E-11). Keep this difference when changes of the original are taken over again.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -268,6 +296,23 @@
    "outputs": {
     "decor.svg": "4b52fb3b88f00b636232cc4b87e487c3cafd1738",
     "labels.json": "58c37e5d01acdb9e46973f98fc840d50172c6227"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "01ef9df042e74858794afcc39b5a4d6b55b34641",
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "e1b5db030e3ab8542b8b4a88f00b97e13c822d40",
+    "frame.json": "ab9767163f17e07a3fe27e878591bdbd74143764",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   },
+   "outputs": {
+    "decor.svg": "4b52fb3b88f00b636232cc4b87e487c3cafd1738",
+    "labels.json": "7f249177156162dadb2895fa2bc669bc551006b8"
    }
   }
  ]
