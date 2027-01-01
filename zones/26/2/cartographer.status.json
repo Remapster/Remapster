@@ -58,6 +58,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "1e1e48bbeb733d02d866569d3eacb16fd65e4e3b",
+    "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+    "features.geojson": "819969321253b985ccac3e9e33f3f069ef6731f4",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "ebb3ac8b65dc46ec45c1cf9d8fc08947d79ebdde"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -111,13 +129,13 @@
     ]
    },
    "id": "fishing-water",
-   "text": "No floor is drawn in the channel and the pool: the water belongs there, between the bank lines, and on into the east tunnel to about x 935. The two built bars at x 800-813 and x 845-859 are plank bridges.",
+   "text": "No floor is drawn in the channel and the pool: the water belongs there, between the bank lines, and on into the east tunnel to about x 935. The two built bars at x 800-813 and x 845-859 are plank bridges. The bank lines are unchanged in the run of 2026-12-31. F008 is about the fill of this water and is the decorator's: the brief lists all three parts as hollows with water.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -214,8 +232,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "bridge-pits",
-   "text": "The shaft on both sides of Breakaway Bridge is two pits (W-12), wall-41 and wall-42; compose fills them brown. Put nothing on the brown but the stairs' own treads. Along the planks the pit's line lies 1 px outside wall-33 and wall-34 on purpose: the bridge keeps its straight edge, and both pits get the same brown.",
    "applies_to": {
     "box": [
      1018,
@@ -224,6 +240,8 @@
      1218
     ]
    },
+   "id": "bridge-pits",
+   "text": "The shaft on both sides of Breakaway Bridge is two pits (W-12), wall-41 and wall-42; compose fills them brown. Put nothing on the brown but the stairs' own treads. Both outlines are built lines on purpose, also along the rock: one closed outline can have only one class, and a natural one makes the bridge's edges swell (F007, ticket-2026-12-31). Along the planks they lie exactly on wall-33 and wall-34. Along the rock their bends are drawn as curves, with points on tenths of a px, so that they still read as rock.",
    "for": [
     "decorator",
     "reviewer"
@@ -233,8 +251,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "bridge-pit-or-hole",
-   "text": "Question: can people step off the open side of the ramp to 26/3 (about (1050, 1174)) or off the rock at the foot of the stairs to 26/1 (about (1123, 1190)) and land on the floor of map 26/3? Rope rails stand along the bridge and the planks, but mg view shows none along the bare rock of the ramp, and stops.geojson knows this map's own floor only. If they can, W-11 asks for a hole: data-hole in place of data-pit on wall-41 and wall-42. Drawn as pits now, as F005 asks.",
    "applies_to": {
     "box": [
      1018,
@@ -243,6 +259,8 @@
      1218
     ]
    },
+   "id": "bridge-pit-or-hole",
+   "text": "Question: can people step off the open side of the ramp to 26/3 (about (1050, 1174)) or off the rock at the foot of the stairs to 26/1 (about (1123, 1190)) and land on the floor of map 26/3? Rope rails stand along the bridge and the planks, but mg view shows none along the bare rock of the ramp, and stops.geojson knows this map's own floor only. If they can, W-11 asks for a hole: data-hole in place of data-pit on wall-41 and wall-42. Drawn as pits now, as F005 asks.",
    "for": [
     "editor",
     "reviewer"
@@ -311,6 +329,22 @@
    },
    "outputs": {
     "drawing.svg": "48345e8c941610e47eb464dfed5258443dfab4c8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "1e1e48bbeb733d02d866569d3eacb16fd65e4e3b",
+    "edges.geojson": "de163fc4309b8f60c401496e0b375fe7abceb3a1",
+    "features.geojson": "819969321253b985ccac3e9e33f3f069ef6731f4",
+    "frame.json": "c78686380139020cb37eedbab916a0643ecec631",
+    "trim.json": "2209097fa49ce9625468d1f75800d0f499b05fd8",
+    "walkable.geojson": "ebb3ac8b65dc46ec45c1cf9d8fc08947d79ebdde"
+   },
+   "outputs": {
+    "drawing.svg": "f3ebc115a010dbb113f76391c47e27105fa29df8"
    }
   }
  ]
