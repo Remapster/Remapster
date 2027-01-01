@@ -1,6 +1,6 @@
 finish: NOT OK, 2 of 4 checks to look at
-  lint: NOT OK, 30 loose ends
-  reach: OK: nothing but 13 places a handoff says are meant
+  lint: NOT OK, 34 loose ends
+  reach: OK: nothing but 22 places a handoff says are meant
   doors: OK: all 3 doors open
   drops: NOT OK, 26 beside walked floor with no drawn line, the tallest 2.6 yalm (2 more with a line just off, 0 elsewhere)
 
@@ -11,6 +11,8 @@ loose end: ledge-13: a free end at 1179,986, no other wall within 13 px and no e
 loose end: ledge-13: a free end at 1189,986, no other wall within 13 px and no exit, door or walkway join near it  at 1189,986
 loose end: ledge-46: a free end at 897,1014, no other wall within 13 px and no exit, door or walkway join near it  at 897,1014
 loose end: ledge-46: a free end at 886,1025, no other wall within 13 px and no exit, door or walkway join near it  at 886,1025
+loose end: ledge-42: a free end at 920,1034, no other wall within 13 px and no exit, door or walkway join near it  at 920,1034
+loose end: ledge-43: a free end at 906,1048, no other wall within 13 px and no exit, door or walkway join near it  at 906,1048
 loose end: ledge-7: a free end at 806,1051, no other wall within 13 px and no exit, door or walkway join near it  at 806,1051
 loose end: ledge-7: a free end at 806,1061, no other wall within 13 px and no exit, door or walkway join near it  at 806,1061
 loose end: ledge-16: a free end at 1196,1079, no other wall within 13 px and no exit, door or walkway join near it  at 1196,1079
@@ -21,6 +23,8 @@ loose end: ledge-22: a free end at 1196,1097, no other wall within 13 px and no 
 loose end: ledge-22: a free end at 1204,1097, no other wall within 13 px and no exit, door or walkway join near it  at 1204,1097
 loose end: ledge-23: a free end at 1292,1097, no other wall within 13 px and no exit, door or walkway join near it  at 1292,1097
 loose end: ledge-23: a free end at 1300,1097, no other wall within 13 px and no exit, door or walkway join near it  at 1300,1097
+loose end: ledge-50: a free end at 1014,1128, no other wall within 13 px and no exit, door or walkway join near it  at 1014,1128
+loose end: ledge-49: a free end at 1000,1142, no other wall within 13 px and no exit, door or walkway join near it  at 1000,1142
 loose end: ledge-53: a free end at 1034,1151, no other wall within 13 px and no exit, door or walkway join near it  at 1034,1151
 loose end: ledge-53: a free end at 1023,1162, no other wall within 13 px and no exit, door or walkway join near it  at 1023,1162
 loose end: ledge-10: a free end at 1126,1179, no other wall within 13 px and no exit, door or walkway join near it  at 1126,1179
@@ -35,10 +39,10 @@ loose end: ledge-29: a free end at 823,1300, no other wall within 13 px and no e
 loose end: ledge-35: a free end at 841,1300, no other wall within 13 px and no exit, door or walkway join near it  at 841,1300
 loose end: ledge-4: a free end at 986,1313, no other wall within 13 px and no exit, door or walkway join near it  at 986,1313
 loose end: ledge-4: a free end at 972,1320, no other wall within 13 px and no exit, door or walkway join near it  at 972,1320
-out/drawing.svg: 30 loose ends
+out/drawing.svg: 34 loose ends
 
 == reach ==
-reach: OK: nothing but 13 places a handoff says are meant
+reach: OK: nothing but 22 places a handoff says are meant
   meant: island 232.3 yalm² at J-8/a4 (meant: arches-east)
   meant: island 232.3 yalm² at J-8/b4 (meant: arches-east)
   meant: island 232.3 yalm² at J-9/a1 (meant: arches-east)
@@ -51,7 +55,16 @@ reach: OK: nothing but 13 places a handoff says are meant
   meant: island 195.7 yalm² at J-9/b1 (meant: arches-east)
   meant: island 195.4 yalm² at F-10/d2 (meant: arches-west)
   meant: island 195.3 yalm² at G-10/a2 (meant: arches-west)
+  meant: island 166.6 yalm² at G-8/c2 (meant: dry-north-west)
+  meant: island 166.6 yalm² at H-9/b3 (meant: dry-south-east)
+  meant: island 165.1 yalm² at G-8/b3 (meant: dry-north-west)
+  meant: island 165.1 yalm² at H-9/c3 (meant: dry-south-east)
   meant: island 20.5 yalm² at H-8/c4 (meant: small-corner-under-ramp)
+  meant: island 18.3 yalm² at I-7/b3 (meant: channel-end-3)
+  meant: island 14.9 yalm² at H-7/b2 (meant: channel-end-1)
+  meant: island 14.9 yalm² at I-9/b1 (meant: channel-end-5)
+  meant: island 14.9 yalm² at F-9/d2 (meant: channel-end-4)
+  meant: island 14.9 yalm² at G-10/c4 (meant: channel-end-2)
 out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
   way to 169/1: drawn  at 576,1056 E-8/a4
   way to 169/1: drawn  at 736,1024 F-8/b3
@@ -69,7 +82,16 @@ out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
   island 195.7 yalm² at J-9/b1, box 1241 1092 1255.5 1128.5, cells J-9; walls round it: ledge-24, ledge-25, ledge-26; ledge-24 shuts it (people can only drop into it there, 5.4 yalm, not get back)
   island 195.4 yalm² at F-10/d2, box 792 1241 828.5 1255.5, cells F-10; walls round it: ledge-30, ledge-31, ledge-32; ledge-30 shuts it (about level by the height maps)
   island 195.3 yalm² at G-10/a2, box 836 1241 872.5 1255.5, cells G-10; walls round it: ledge-36, ledge-37, ledge-38; ledge-36 shuts it (about level by the height maps)
+  island 166.6 yalm² at G-8/c2, box 879.5 992 913 1010.5, cells G-8; walls round it: ledge-t180d3; ledge-t180d3 shuts it (about level by the height maps)
+  island 166.6 yalm² at H-9/b3, box 1007.5 1166 1041 1184.5, cells H-9; walls round it: ledge-td8376; ledge-td8376 shuts it (about level by the height maps)
+  island 165.1 yalm² at G-8/b3, box 864 1007.5 882.5 1041, cells G-8; walls round it: ledge-t892c8; ledge-t892c8 shuts it (about level by the height maps)
+  island 165.1 yalm² at H-9/c3, box 1038 1135.5 1056.5 1169, cells H-9; walls round it: ledge-t9421b; ledge-t9421b shuts it (about level by the height maps)
   island 20.5 yalm² at H-8/c4, box 1039.5 1063 1049.5 1073, cells H-8; walls round it: wall-100, wall-tf3379.1
+  island 18.3 yalm² at I-7/b3, box 1116 919 1124.5 924.5, cells I-7; walls round it: ledge-13, ledge-t2f184.1; ledge-13 shuts it (about level by the height maps); ledge-t2f184.1 shuts it (about level by the height maps)
+  island 14.9 yalm² at H-7/b2, box 996 860 1000.5 868.5, cells H-7; walls round it: ledge-1, ledge-t29941.1; ledge-1 shuts it (people can only drop into it there, 4.5 yalm, not get back); ledge-t29941.1 shuts it (people can only drop out of it there, 4.7 yalm, not get in)
+  island 14.9 yalm² at I-9/b1, box 1116 1112 1124.5 1116.5, cells I-9; walls round it: ledge-10, ledge-t84abd.1; ledge-10 shuts it (people can only drop into it there, 4.5 yalm, not get back); ledge-t84abd.1 shuts it (about level by the height maps)
+  island 14.9 yalm² at F-9/d2, box 796 1124 804.5 1128.5, cells F-9; walls round it: ledge-7, ledge-t92390.1; ledge-7 shuts it (people can only drop into it there, 4.5 yalm, not get back); ledge-t92390.1 shuts it (about level by the height maps)
+  island 14.9 yalm² at G-10/c4, box 920 1308 924.5 1316.5, cells G-10; walls round it: ledge-4, ledge-td9da6.1; ledge-4 shuts it (people can only drop into it there, 4.5 yalm, not get back); ledge-td9da6.1 shuts it (people can only drop out of it there, 4.7 yalm, not get in)
   exit z4p2 to zone 239: reachable  at 992,747.3 H-6/a2
   ink: judged by ../preview/map.svg; 1 gap no wider than a line closed too (--json lists them)
   not a split: ledge-3, the edge of an upper floor drawn over lower floor
@@ -82,7 +104,7 @@ out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
   not a split: ledge-t017d2.1, the edge of an upper floor drawn over lower floor
   not a split: ledge-39, the edge of an upper floor drawn over lower floor
   not a split: wall-99, the edge of an upper floor drawn over lower floor
-  1 exits, 0 not reachable; 13 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 10 lines of another level split nothing
+  1 exits, 0 not reachable; 22 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 10 lines of another level split nothing
 
 == doors ==
 doors: OK: all 3 doors open
