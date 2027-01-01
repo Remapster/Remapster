@@ -19,7 +19,7 @@ const SLACK: f32 = 0.15;
 /// zoom and start inside. With more than `SLACK` the map would jump when it is taken hold of.
 const ROOM: [f32; 2] = [SLACK, 0.06];
 /// A press that moves less than this many pixels, on a screen 1080 high, does not drag the map.
-const STILL: f32 = 3.0;
+pub const STILL: f32 = 3.0;
 /// Steps back that are remembered.
 const HISTORY: usize = 32;
 /// How long "No map yet" stays after a click, in seconds, and how much of that it takes to fade.
@@ -216,6 +216,12 @@ impl Full {
         self.shown = None;
     }
 
+    /// The window moves or gets another size: nothing of the map belongs to a place of the screen any more.
+    pub fn let_go(&mut self) {
+        self.release();
+        self.fixed = None;
+    }
+
     /// To the player, at the same zoom. `home` is their map.
     pub fn centre(&mut self, home: Option<MapId>) {
         self.release();
@@ -328,7 +334,9 @@ impl Full {
         self.held = Some(Held { hold, before: self.number, from: at, moved: false, looked, off });
         match hold {
             Hold::Map => self.fix(at),
-            Hold::Move(_) | Hold::Corner(..) | Hold::Part(_) | Hold::Pin | Hold::List => self.held = None,
+            Hold::Move(_) | Hold::Corner(..) | Hold::Part(_) | Hold::Pin | Hold::List | Hold::Frame(_) => {
+                self.held = None
+            }
             Hold::Zoom => {
                 self.fixed = None;
                 self.drag(at, window);
@@ -356,7 +364,7 @@ impl Full {
                 self.chosen = true;
                 self.zoom.jump_to_share(window.share(at[1] - held.off));
             }
-            Hold::Move(_) | Hold::Corner(..) | Hold::Part(_) | Hold::Pin | Hold::List => {}
+            Hold::Move(_) | Hold::Corner(..) | Hold::Part(_) | Hold::Pin | Hold::List | Hold::Frame(_) => {}
         }
     }
 

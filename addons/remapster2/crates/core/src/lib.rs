@@ -13,6 +13,7 @@ mod core;
 mod dots;
 pub mod draw;
 mod edit;
+mod frame;
 mod full;
 pub mod input;
 pub mod labels;

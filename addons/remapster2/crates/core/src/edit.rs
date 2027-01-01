@@ -41,15 +41,15 @@ pub struct Desk<'a> {
     pub compass: Option<&'a Strip>,
 }
 
-/// One of the two, as far as moving it goes.
+/// One of the two, or the window of the full map, as far as moving it goes.
 #[derive(Clone, Copy)]
-struct Body {
-    view: Rect,
-    screen: Rect,
-    scale: f32,
-    screen_scale: f32,
+pub struct Body {
+    pub view: Rect,
+    pub screen: Rect,
+    pub scale: f32,
+    pub screen_scale: f32,
     /// How far its border goes beyond it.
-    around: f32,
+    pub around: f32,
 }
 
 impl Desk<'_> {
@@ -104,7 +104,7 @@ impl Edit {
             Hold::Part(part) => {
                 desk.minimap.and_then(|l| Some((l.view, l.items.iter().find(|i| i.part == part)?.middle)))
             }
-            Hold::Map | Hold::Zoom | Hold::Pin | Hold::List => None,
+            Hold::Map | Hold::Zoom | Hold::Pin | Hold::List | Hold::Frame(_) => None,
         };
         let held = what.map(|(view, middle)| Held { hold, from: at, number, view, middle });
         self.held = held.filter(|_| at.iter().all(|v| v.is_finite()));
@@ -153,7 +153,7 @@ impl Edit {
                 let place = nearest(layout, item.half.map(|h| 2.0 * h), at);
                 own.buttons.entry(of).or_default().at[part as usize] = Some(place);
             }
-            Hold::Map | Hold::Zoom | Hold::Pin | Hold::List => {}
+            Hold::Map | Hold::Zoom | Hold::Pin | Hold::List | Hold::Frame(_) => {}
         }
         *own != old
     }
@@ -249,7 +249,7 @@ fn within(size: f32, screen: f32, around: f32) -> [f32; 2] {
     [around, (screen - size - around).max(around)]
 }
 
-fn moved(view: Rect, by: [f32; 2], body: &Body) -> Rect {
+pub fn moved(view: Rect, by: [f32; 2], body: &Body) -> Rect {
     let along = |from: f32, by: f32, size: f32, screen: f32| {
         let [least, most] = within(size, screen, body.around);
         let (to, middle) = (from + by, ((screen - size) / 2.0).round());
@@ -305,7 +305,7 @@ fn is_centred(from: f32, size: f32, screen: f32) -> bool {
 
 /// The nearest corner of the screen and how far from it, so that it stays there on another screen; or the middle, when it is exactly
 /// there.
-fn placed(view: Rect, body: &Body) -> (Edge, [f32; 2]) {
+pub fn placed(view: Rect, body: &Body) -> (Edge, [f32; 2]) {
     let along = |from: f32, size: f32, screen: f32, middle: bool| {
         let far = |pixels: f32| (pixels / body.screen_scale * 10.0).round() / 10.0;
         if middle && is_centred(from, size, screen) {
