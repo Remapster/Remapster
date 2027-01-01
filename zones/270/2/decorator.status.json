@@ -20,30 +20,66 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "189cce360fc7d2cb0526766bca1bb5fc12edc1cf",
+    "drawing.svg": "560741355667934d8fc27cb80b3de9593ff488bb",
+    "edges.geojson": "977e39eb3055827124e0deb3a498eb4d2f22f9e6",
+    "features.geojson": "c46bd05d89d46a2a5d6287e376903215701dbf4c",
+    "frame.json": "08ed6efb657062dace7580f2ce8883f3323aceac",
+    "trim.json": "e6b5c97878895117738df22d66f996cd0f45734e",
+    "walkable.geojson": "1a45e804bbc5364e7724934acd274dcd58f9ca0e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "b3811a27906b650f2d176409829dfc2c6c5e0498",
+    "drawing.svg": "560741355667934d8fc27cb80b3de9593ff488bb",
+    "edges.geojson": "977e39eb3055827124e0deb3a498eb4d2f22f9e6",
+    "features.geojson": "c46bd05d89d46a2a5d6287e376903215701dbf4c",
+    "frame.json": "08ed6efb657062dace7580f2ce8883f3323aceac",
+    "trim.json": "e6b5c97878895117738df22d66f996cd0f45734e",
+    "walkable.geojson": "1a45e804bbc5364e7724934acd274dcd58f9ca0e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "decor-empty",
-   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave: no landmark, no water, no name but the zone's title, which mapgen adds. The brief lists no exits.",
    "applies_to": {
     "box": [
      780,
      735,
      1260,
-     1240
+     1270
     ]
    },
+   "id": "decor-empty",
+   "text": "decor.svg is empty on purpose. The game map draws only the cave: no landmark, no water, no name but the zone's title, which mapgen adds. labels.json has one name, Yorcia Weald, which the remark teleport-name asks for.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "warp-crystals",
-   "text": "The two warps, at (988, 764) and (922, 1210), are small crystals standing on the floor. The game map does not show them and signs for warps are not built yet (P-01), so they are not drawn.",
    "applies_to": {
     "box": [
      910,
@@ -52,16 +88,16 @@
      1220
     ]
    },
+   "id": "warp-crystals",
+   "text": "The two warps, at (988, 764) and (922, 1210), are small crystals standing on the floor. The game map does not show them and signs for warps are not built yet (P-01), so the crystals are not drawn. The south one leads to Yorcia Weald and has that name below it. At the north one people only arrive, from Ra'Kaznar Inner Court, so it has no name (N-02, teleport-name).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "rock-patches-plain",
-   "text": "The dark patches in this tunnel are grey rock in the floor, seen in 3D: no water and no pit. The floor dips about 2 yalm here without steps, so it stays plain.",
    "applies_to": {
     "box": [
      1040,
@@ -70,6 +106,8 @@
      976
     ]
    },
+   "id": "rock-patches-plain",
+   "text": "The dark patches in this tunnel are grey rock in the floor, seen in 3D: no water and no pit. The floor dips about 2 yalm here without steps, so it stays plain.",
    "for": [
     "reviewer"
    ],
@@ -94,6 +132,42 @@
    "outputs": {
     "decor.svg": "0f04f5e6a811b13831bfdc8e5a909c1c305c1324",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "189cce360fc7d2cb0526766bca1bb5fc12edc1cf",
+    "drawing.svg": "560741355667934d8fc27cb80b3de9593ff488bb",
+    "edges.geojson": "977e39eb3055827124e0deb3a498eb4d2f22f9e6",
+    "features.geojson": "c46bd05d89d46a2a5d6287e376903215701dbf4c",
+    "frame.json": "08ed6efb657062dace7580f2ce8883f3323aceac",
+    "trim.json": "e6b5c97878895117738df22d66f996cd0f45734e",
+    "walkable.geojson": "1a45e804bbc5364e7724934acd274dcd58f9ca0e"
+   },
+   "outputs": {
+    "decor.svg": "0f04f5e6a811b13831bfdc8e5a909c1c305c1324",
+    "labels.json": "04ca8b69e50b1802ce8bde677cb223f44c68b3b6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "b3811a27906b650f2d176409829dfc2c6c5e0498",
+    "drawing.svg": "560741355667934d8fc27cb80b3de9593ff488bb",
+    "edges.geojson": "977e39eb3055827124e0deb3a498eb4d2f22f9e6",
+    "features.geojson": "c46bd05d89d46a2a5d6287e376903215701dbf4c",
+    "frame.json": "08ed6efb657062dace7580f2ce8883f3323aceac",
+    "trim.json": "e6b5c97878895117738df22d66f996cd0f45734e",
+    "walkable.geojson": "1a45e804bbc5364e7724934acd274dcd58f9ca0e"
+   },
+   "outputs": {
+    "decor.svg": "0f04f5e6a811b13831bfdc8e5a909c1c305c1324",
+    "labels.json": "3e1cdf3b58c50e0c3e9b5d8baa43df12f876cde0"
    }
   }
  ]

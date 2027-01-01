@@ -1,17 +1,13 @@
-# Cirdas Caverns, 270/2, round r0
+# Cirdas Caverns, 270/2, round r0 (regeneration ticket)
 
-Nothing is added to the floorplan: `decor.svg` has no shapes and `labels.json` no labels.
+One name is taken out and one is added. `decor.svg` is unchanged and still has no shapes.
 
-- **Game map**: looked over whole. It draws the cave's outline and its rock islands, and prints only the title, which mapgen adds.
-- **Water**: none in the data. The dark patches on the tunnel floors are grey rock; I looked at the largest group in 3D (H-7, I-7).
-- **Stairs**: none. The floor rises and dips gently, with no lines across it in the texture.
-- **Landmarks and decorations**: none on the game map. Roots on the walls, hanging plants and small mushrooms are left out, as L-09 asks for roots.
-- **Exits**: the brief lists none, so there are no exit labels.
-- **Remarks and findings**: none this round.
-
-The preview was compared with the game map over the whole cave (F-5 to J-10).
+- **teleport-name**: done. "Ra'Kaznar Inner Court" is gone from H-6. "Yorcia Weald" stands just below the small chamber with the teleport at (922, 1210), type door, in one line, with no arrow and no leader. The teleport is in G-9; the name itself lies just under the grid line, in G-10 and H-10. It is 5 px clear of the wall and between two horizontal grid lines.
+- **ticket-2026-12-31**: not followed, as teleport-name replaces it. This run's message still quotes the ticket's old text.
+- **Finding F001**: settled by teleport-name: the brief's table of exits is right. The entry `teleport-direction` is therefore out of `handoff.json`.
+- **The rest of the map**: left as it was.
 
 ## Unsure
 
-- The two warps are small crystals in the north and south-west chambers, the only ways in or out. The guide has no sign for warps yet (P-01), so I left them out. If the editors want them, the `crystal` stencil would fit.
-- One marker, `zone_from_2` at (721, 1423), lies outside the cave. I took it as a marker only and drew nothing for it.
+- A vertical grid line runs through the end of "Yorcia Weald". The style guide only asks to keep clear of the horizontal ones, and the name stands centred under its chamber this way.
+- The markers in `features.geojson` (`zone_to`, `zone_from_2`) still seem to say the reverse of the table of exits. They are not mine to change.
