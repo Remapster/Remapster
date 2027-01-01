@@ -1,6 +1,13 @@
 # Report, 122/0 (Ro'Maeve), round r0, cartographer
 
-There were no remarks and no findings.
+This run is for the ticket of 2026-12-31. Only the spots it names changed; the rest is the drawing of 2026-12-28.
+
+## Remarks and findings
+
+- **ticket-2026-12-31**: its F001 and F003 are done, see below. F002 is the decorator's, F004 is for compose.
+- **F001**: the covered way at each round junction ends at the hall's mouth, sides and floor. The side across from the named one moved 3 px, to meet its wall.
+- **F003**: the south edge of the land runs on at y 1452 to x 84 and x 1960, as a pale line.
+- **F004**, only looked at: in my preview a dark patch still lies on the walk at about 295,1070, and one at about 98,1230. At 148,1060 there is next to nothing. I looked closely at the outer hall west only.
 
 ## What is drawn
 
@@ -18,6 +25,7 @@ There were no remarks and no findings.
 
 ## Unsure
 
+- `svgq.py finish` lists 37 drops with no line, the same as before this round; the tallest are 6.4 yalms, at 860,950 and 1188,950. I did not look into them, as no remark or finding names them.
 - Whether the 12-yalm land is really out of reach. I measured the walls and ramps; I could not test it in the game.
 - Built or natural: the stone is worn everywhere, and the split between the two is my choice.
 - The dashed lower chambers make the outer side of each hall busy. If it reads badly, they are the first thing to thin out.
