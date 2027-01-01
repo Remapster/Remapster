@@ -1,7 +1,8 @@
-# Decorator, map 96/1, round r0 (regeneration ticket)
+# Decorator, map 96/1, round r1 (regeneration ticket)
 
-- **west-valley-open**: done. The two wall walks between the three round towers in the western valley are taken out; the towers stay as they were. The 3D view shows the walks as bridges between the towers, with open ground below. On the preview the valley is open from the shore to the tunnel in the east.
-- Nothing else in the decor or the labels changed in this round. The moved tunnel mouth at F-9 touches nothing of the decor.
+- **Round r1**: the decor and the labels are as in r0. The new drawing has 24 short rock steps in the fields in place of five low walls. None touches a landmark, hill, arrow or label. They get no red arrow, as the cartographer's note field-steps says that people walk round each.
+- **west-valley-open**: done in r0. The two wall walks between the three round towers in the western valley are taken out; the towers stay as they were. The 3D view shows the walks as bridges between the towers, with open ground below. On the preview the valley is open from the shore to the tunnel in the east.
+- Nothing else in the decor or the labels changed in r0. The moved tunnel mouth at F-9 touches nothing of the decor.
 - No findings are open for the decorator.
 
 ## Drawn
