@@ -133,6 +133,25 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9898dd4971de661a60be69ddb4a19a95d29ca428",
+    "drawing.svg": "b95ad6bdba252bcc0d2e7582518708ae4b287811",
+    "edges.geojson": "ca3fa162ba407508f33e71662ce2b1509d9f50c1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f5edb36adf4c5ddc9669b78066161f2137858cb5",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "26d30bd3616dd3d2b77dee58309ca3569ebcfa92"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -227,16 +246,16 @@
    "at": "2026-12-29"
   },
   {
+   "applies_to": {
+    "box": [
+     1246,
+     1022,
+     1380,
+     1184
+    ]
+   },
    "id": "tor-cliff-lines-drawn",
    "text": "Remarks tor-cliff-lines and tor-fine-lines: the cliffs are cliff-1 to cliff-6, drawn anew from the edges of this run's floor: one width, 0.5 px, against 3 px for a wall. Where a cliff is about 1.2 px wide or more, a line runs inside it along each edge; where it is narrower, one line runs down its middle and lies up to about 0.2 px over the floor on either side (19 of 11207 square px in all). They are filled shapes in rm-f-ink, not strokes, as the thinnest solid line class that shows here is 1.5 px. The floor's edges stand on quarter px; the lines beside them lie half their own width further in, so their points have two decimals.",
-   "applies_to": {
-    "box": [
-     1246,
-     1022,
-     1380,
-     1184
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -245,16 +264,16 @@
    "at": "2026-12-29"
   },
   {
+   "applies_to": {
+    "box": [
+     1246,
+     1022,
+     1380,
+     1184
+    ]
+   },
    "id": "tor-foot-open",
    "text": "No line stands where a ledge touches the ground of the plain, as the cartographer's handoff tor-cliffs-to-draw asks: (1371,1097), (1367,1107), (1257,1139), (1325,1175), (1335,1179). Only the darker ground parts them there. The first two are the ways up tested in the game; I do not know whether people can walk up at the others.",
-   "applies_to": {
-    "box": [
-     1246,
-     1022,
-     1380,
-     1184
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -263,16 +282,16 @@
    "at": "2026-12-29"
   },
   {
+   "applies_to": {
+    "box": [
+     1246,
+     1022,
+     1380,
+     1184
+    ]
+   },
    "id": "tor-bare-chips",
    "text": "Finding F006: two slits in the top's floor, at (1349,1047) and (1271,1157), under 1 px wide, get no line and no rock tone. The height map shows a slope there and no clear cliff. They show as faint pale marks at high zoom only.",
-   "applies_to": {
-    "box": [
-     1246,
-     1022,
-     1380,
-     1184
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -281,16 +300,16 @@
    "at": "2026-12-29"
   },
   {
+   "applies_to": {
+    "box": [
+     1246,
+     1022,
+     1380,
+     1184
+    ]
+   },
    "id": "tor-cliff-faces",
    "text": "Remark tor-cliff-tone: cliff-faces keeps its pale rock tone, rm-f-rock, cut anew to the new gaps. It stops at the wall lines of the hills and rocks that touch the Tor.",
-   "applies_to": {
-    "box": [
-     1246,
-     1022,
-     1380,
-     1184
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -299,8 +318,6 @@
    "at": "2026-12-29"
   },
   {
-   "id": "ways-darker-fill",
-   "text": "Remark ways-darker: ways-west and ways-east lay rm-f-canopy over the ground of floor-100 and floor-200, up to the wall lines as compose draws them, under half a px into their edge. decor-check lists them on many walls for that. In this run they were made again only where the floorplan changed: round the Tor, round the rock at (638,1025) and at the plain's edge near (765,971). If the plains' walls or floors change again, they must follow (scratch/wash2.py, after a compose). The height tone of the plains does not show through them.",
    "applies_to": {
     "box": [
      560,
@@ -309,16 +326,16 @@
      1325
     ]
    },
+   "id": "ways-darker-fill",
+   "text": "Remark ways-darker: ways-west and ways-east lay rm-f-canopy over the ground of floor-100 and floor-200, up to the wall lines as compose draws them, under half a px into their edge. decor-check lists them on many walls for that. In this run ways-west was cut anew only round ledge-5, in the box (748,1022) to (764,1040); ways-east is unchanged. If the plains' walls or floors change again, they must follow (scratch/wash3.py, after a compose). The height tone of the plains does not show through them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
   },
   {
-   "id": "tor-touches-hills",
-   "text": "In the new floorplan the hole of floor-200 round the Tor reaches the hill at (1373,1055) and the rock at (1283,1179), so no ground is drawn between them and the Tor, and the way round its foot is closed at both. The height map shows a low saddle at each, so this may be right; walkable.geojson has floor there, but marks it as barrier. I drew it as the floorplan has it: rock tone up to the hill's own wall line. Please check whether people can pass.",
    "applies_to": {
     "box": [
      1276,
@@ -327,6 +344,8 @@
      1184
     ]
    },
+   "id": "tor-touches-hills",
+   "text": "In the new floorplan the hole of floor-200 round the Tor reaches the hill at (1373,1055) and the rock at (1283,1179), so no ground is drawn between them and the Tor, and the way round its foot is closed at both. The height map shows a low saddle at each, so this may be right; walkable.geojson has floor there, but marks it as barrier. I drew it as the floorplan has it: rock tone up to the hill's own wall line. Please check whether people can pass.",
    "for": [
     "cartographer",
     "reviewer"
@@ -334,6 +353,42 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-29"
+  },
+  {
+   "id": "west-plain-step-shows",
+   "applies_to": {
+    "box": [
+     748,
+     1022,
+     764,
+     1040
+    ]
+   },
+   "text": "Remark west-plain-step: the dark ground ways-west lay over the cartographer's new ledge-5 and hid it. It is cut out there now, so the ledge shows from rock to rock. It has no red arrow, as the cartographer's handoff west-plain-step asks: nobody has tested a jump down.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "chasm-ends-no-decor",
+   "applies_to": {
+    "box": [
+     796,
+     736,
+     1022,
+     1248
+    ]
+   },
+   "text": "Remark chasm-ends-narrow: nothing of the decor lies on or beside the two new points at (799,750) and (976,1243). The land freed there stays empty, as the game map draws no peak on it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -459,6 +514,24 @@
    },
    "outputs": {
     "decor.svg": "f93b29a91ba086dff754738302a81c2005abdfc1",
+    "labels.json": "6fdc2247a05b90c9227583f1822887541675fb7b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9898dd4971de661a60be69ddb4a19a95d29ca428",
+    "drawing.svg": "b95ad6bdba252bcc0d2e7582518708ae4b287811",
+    "edges.geojson": "ca3fa162ba407508f33e71662ce2b1509d9f50c1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f5edb36adf4c5ddc9669b78066161f2137858cb5",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "26d30bd3616dd3d2b77dee58309ca3569ebcfa92"
+   },
+   "outputs": {
+    "decor.svg": "85425dfedf96ef4953e8bb55751c5f3c3aee7a51",
     "labels.json": "6fdc2247a05b90c9227583f1822887541675fb7b"
    }
   }

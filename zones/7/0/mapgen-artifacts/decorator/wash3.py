@@ -1,10 +1,9 @@
-"""ways-west / ways-east: the ground colour made again only where the floorplan changed: round the rock at (638,1025) and round the Tor.
-Needs a fresh preview/map.svg (./mg compose). Elsewhere the shapes stay point for point."""
+"""ways-west made again only round ledge-5 (remark west-plain-step). Needs a fresh preview/map.svg and scratch/decor.r0.svg."""
 import sys; sys.path.insert(0,'scratch')
 from tor import *; from gaps import ink,poly
 I=ink().buffer(-.35); tor=unary_union(list(load().values())); F=dict(all_floor())
 s=open('out/decor.svg').read(); base=open('scratch/decor.r0.svg').read()
-for i,k,B in (('floor-100','ways-west',box(752,930,812,990)),('floor-200','ways-east',box(1244,1016,1386,1186))):
+for i,k,B in (('floor-100','ways-west',box(748,1022,764,1040)),):
     old=poly(re.search(rf'<path id="{k}"[^>]* d="([^"]*)"',base)[1])
     g=unary_union([old.difference(B),F[i].difference(I).difference(tor).intersection(B)]).buffer(.03,join_style=2).buffer(-.03,join_style=2)
     # slivers past the outer side of a smoothed wall line
