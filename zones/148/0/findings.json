@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "148/0",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -46,6 +46,31 @@
     "K-7": "unchanged: the way past z440 fades out, its arrow starts at the end"
    },
    "summary": "The two ledges and their red arrows are drawn and lead the right way, the pond's edge is even and the idol stands free. What is left is small: both arrow heads touch a wall, and a faint band crosses two tunnels."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T03:57Z",
+   "reviewed": {
+    "decor.svg": "f4b8288e06af087165adb5f685d405381482994f",
+    "drawing.svg": "63f82f390fe94da112685b97e4d0b872f53d57b2",
+    "labels.json": "a211e27260e880ed8dcd8fc2021abdcbf8b1cbe5",
+    "map.svg": "35406caa6e3e5ad7c1dbc57603d165c98806953e"
+   },
+   "coverage": {
+    "I-6": "the hall's west side closes cleanly, the pond's edge is even and meets the north wall",
+    "J-6": "the east side of the hall is clean, the pond and its rock read well",
+    "I-7": "the ledge runs from wall to wall; one-way-south has both wings against the walls (F006)",
+    "J-7": "ledge-12, door _441 and the idol are right; one-way-north touches the east wall (F006); the way to z440 is arrive-only but reads as a way out",
+    "K-7": "the way past z440 fades out softly; the brown arrow below it points out of an arrive-only exit",
+    "F-7": "the way past z444 fades out softly, and its brown arrow starts at the road's end",
+    "G-7": "the bend and the small chamber are clean, both sides close",
+    "F-8": "the bone closes both sides of its gap and the gap is open; the rock steps along the north wall are narrow shelves that need no line (W-05)",
+    "G-8": "door _440 is open at its true width, the bone's east end sticks out of the wall as in the texture",
+    "F-9": "the south wall is clean, the crystal stands clear; the steps along the wall are narrow shelves, no line needed",
+    "G-9": "the hall's south-east corner closes cleanly"
+   },
+   "summary": "The halls, tunnels, doors and ledges stand where the data has them, and nothing closes a way. What the ticket asks is not done yet: both red arrows are still at 0.45 of their size and touch the walls. New: exit z440, where the data says people only arrive, is drawn as a way out."
   }
  ],
  "findings": [
@@ -266,7 +291,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A faint band crosses the tunnel where the way past the exit begins",
@@ -285,6 +310,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The band still crosses both tunnels, at y 895 (partly under the arrow's head now) and at x 1312."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Read the colours along both tunnels at high zoom: the floor has one even tone across y 895 and across x 1312. No band is left."
     }
    ]
   },
@@ -313,6 +345,44 @@
     {
      "loop": 1,
      "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not done yet; this is what the ticket asks for. Both arrows are still at 0.45 (width 50.4), so their heads are about 9.5 px wide. one-way-south: its wings touch the west wall at (1179,882) and the east wall at (1188,884), with 9 to 10 px of floor between them. one-way-north: its right wing touches the east wall at (1250,864). Right: both at size 0.3 (L-06: width 33.6, height 12, x = X - 13.2, y = Y - 6.3), a head of about 6.3 px. Keep the anchors on the ledges: one-way-south at about (1184,877), pointing straight down the tunnel so that the head stays in its middle; one-way-north at about (1245,869), with the head clear of the east wall. That leaves close to 2 px on both sides (E-09)."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "decorator",
+   "cell": "J-7/d4",
+   "box": [
+    1300,
+    918,
+    1420,
+    1056
+   ],
+   "ids": [
+    "exit.zone_line:z440",
+    "exit.zone_line:z442"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Exit z440 is drawn as a way out, but people only arrive there",
+   "text": "The brief's table of exits marks z440 at (1313,928): people only arrive here; and z442: people only leave here. The map gives both the same brown arrow to Beadeaux, so a player would walk east to leave and could not. E-09 (2026-12-29): where people only arrive, no brown exit arrow stands, and the mouth of an exit marked for one direction has the red arrow in the direction people can go. The drops agree: they lead from door _441 into the hall and from the hall to z442. Right: no brown arrow at z440; a small rm-one-way at its mouth, near (1313,928) or a little further east where the tunnel is wider, pointing west into the map, in the middle of the floor. The floor is only 8 to 10 px wide there, so size 0.3 (L-06). The name Beadeaux and the brown arrow stay for z442, placed so that the name clearly belongs to that exit. z442 needs no second red arrow: one-way-south already points out through it. Also in: K-7, J-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
