@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -79,7 +79,33 @@
     "cartographer:ticket-2026-12-31",
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "d58c63761cc1f683f38fc3ec958f81ad64eac9be",
+      "drawing.svg": "8ab4ac76f7d12ce4cc6ef1def54e086064d11b9f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a787b592486c05c9163dcaac9aa0027c255b27fe"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-5/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The free ends of the partition walls are cut off square"
+      }
+     ],
+     "remarks": {
+      "cartographer:ticket-2026-12-31": "209104153598",
+      "decorator:ticket-2026-12-31": "209104153598"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -90,7 +116,43 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ticket-2026-12-31",
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "cartographer:ticket-2026-12-31": "209104153598",
+     "decorator:ticket-2026-12-31": "209104153598"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "cfdf7685d651556555d573f10d6dbd8ff79904b3",
+      "frame.json": "4863e589d9316837bfbc15a5b0d9b48534108c5a",
+      "walkable.geojson": "fdd9ea8acdb64df0e90acf240d26e243bfeb547b"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "2f25ee0c7623b50eeb67a1040591c5d96735c52c",
+      "edges.geojson": "2be1cb55492cefb3f1998a619d795c762c54b21f",
+      "features.geojson": "cfdf7685d651556555d573f10d6dbd8ff79904b3",
+      "frame.json": "4863e589d9316837bfbc15a5b0d9b48534108c5a",
+      "trim.json": "549d3cf512855d33619ada12f67f218c03685592",
+      "walkable.geojson": "fdd9ea8acdb64df0e90acf240d26e243bfeb547b"
+     },
+     "decorator": {
+      "decorator.feedback.json": "0dcea7d200daa32e7a092b52f35d44d5e0a77c38",
+      "drawing.svg": "8ab4ac76f7d12ce4cc6ef1def54e086064d11b9f",
+      "edges.geojson": "2be1cb55492cefb3f1998a619d795c762c54b21f",
+      "features.geojson": "cfdf7685d651556555d573f10d6dbd8ff79904b3",
+      "frame.json": "4863e589d9316837bfbc15a5b0d9b48534108c5a",
+      "trim.json": "549d3cf512855d33619ada12f67f218c03685592",
+      "walkable.geojson": "fdd9ea8acdb64df0e90acf240d26e243bfeb547b"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -113,6 +175,16 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1798; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
