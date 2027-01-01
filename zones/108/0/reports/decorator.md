@@ -1,23 +1,21 @@
 # Decorator, map 108/0 Konschtat Highlands, round r0
 
-This run answers five remarks, two findings and the regeneration ticket. Everything else is as it was.
+This run answers the regeneration ticket and finding F003. Only three windmills moved; everything else is as it was.
 
 ## Remarks
-- **trees-bare**: all six trees are bare, each with its foot where the remark puts it, 62 to 70 px high. I used `tree-bare-3` for all, as the ticket names it for this map; they differ a little in size and some are mirrored.
-- **crag-front-view**: the Crag of Dem is the stencil `crag`, in its own size, the middle of its foot at (1200, 954). The old outline and its two inner lines are gone.
-- **crystal-ridges-as-chains**: both ridges are chains through the points given. The one in J-7 has one point more, see below.
-- **rock-off-road**: rock-7 is 8 px west and 3 px up. The road runs past it unbroken.
-- **crag-leader-crossing**: the name is at y 1064 and the leader bends at (1376, 1064). It crosses the cliff near (1355, 1044), away from the corner.
+- **ticket-2026-12-31**: checked first, and it holds: the sails of all three mills lay over the road. Each mill moved south with its sails: mill-8 by 8 px, mill-9 by 6 px, mill-11 by 5 px.
+- **crag-front-view**, **crag-leader-crossing**, **crystal-ridges-as-chains**, **rock-off-road** and **trees-bare** were carried out in the last run. Nothing of theirs changed.
 
 ## Findings
-- **F001** and **F002** are fixed. For F002 the finding asked for the name higher and the remark for lower; the remark counts more.
+- **F003** is fixed, as above.
 
 ## Unsure
-- **The chain in J-7 begins at the Crag, not at x 1280.** I added the point (1258, 880) before the two given. Without it an opening of some 23 px was left between the Crag and the chain, though the ridge is solid there in the game. If the editors want only the two points, take the first one out. The wall under the chain still begins at 1280; the handoff tells the cartographer.
-- tree-5 and tree-6 stand close, and the top of tree-6 touches the trunk of tree-5. Their feet are where the remark puts them.
+- mill-8 is clear of the road by only about 0.4 px, measured from the edge of its line. I kept to the 8 px asked for, as it must move no farther than it has to. The road's edge is soft, so it reads as clear.
+- "Abyssea - Konschtat" came in on master, and I left it where it is. It stands 46 px from the maw it names, with no leader, and `svgq.py labels` mentions that.
+- The chain in J-7 still has the one point more than its remark lists, (1258, 880), so that it begins at the Crag. The handoff explains it.
 - `svgq.py leaders` still reports the leader of Crag of Dem: it crosses the road and one wall, as on the game map.
-- The windmill is still a small drawing of my own, as there is no stencil for one. A sail of the one at (798, 800) comes very near the road.
 
 ## Checked
-- The road in the south-west shows to its end at (782, 1305) with the new height tone.
-- All six labels are clear, and `decor-check` finds nothing.
+- I measured all 14 mills against the road: none touches it.
+- All seven labels are clear, and `decor-check` finds nothing.
+- I looked at the moved mills close up, and at the whole map beside the game map.
