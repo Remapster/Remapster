@@ -1,9 +1,9 @@
-# Decorator, map 159/1, round r1
+# Decorator, map 159/1, round r0 (regeneration ticket of 2026-12-31)
 
 This round:
 
-- F001: the one-way arrow stands 1 px farther south, clear of both walls by 1 px. Its soft light border still pales a little of both walls.
-- The floorplan changed only at the three exits, whose sides are solid now. Nothing of the decor or the labels had to move.
+- garden-bank-ledge: the pond's edge in F-10 follows the cartographer's two new ledges, through (736,1299), (741,1303), (742,1304) in the west and (800,1299), (795,1303), (794,1304) in the east. The old corners at (742,1305) and (794,1305) are gone. In the preview the colour ends on the ledges, with no gap and nothing past them.
+- Nothing else of the decor or the labels changed. The ledges have no one-way arrow: the slope in the same hall leads back up (E-09).
 
 The decor as a whole:
 
