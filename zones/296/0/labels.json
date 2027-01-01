@@ -32,27 +32,25 @@
       "type": "building"
     },
     {
-      "id": "exit.windurst-walls",
-      "type": "exit",
-      "style": "label.exit",
-      "link": 239,
       "anchor": {
         "map": [
           1024,
           868
         ]
       },
+      "id": "exit.windurst-walls",
       "label": {
-        "text": "Windurst Walls",
-        "wrap": 215,
+        "align": "center",
         "offset": [
           126,
           144
         ],
-        "align": "center",
-        "valign": "middle"
+        "text": "Windurst Walls",
+        "valign": "middle",
+        "wrap": 215
       },
       "leader": {
+        "attach": "left",
         "points": [
           [
             0,
@@ -60,10 +58,53 @@
           ]
         ],
         "shape": "elbow",
-        "start": "arrow",
-        "attach": "left"
+        "start": "arrow"
       },
-      "note": "brief: table of exits, Windurst Walls (239) at (1031, 854), set by hand, no id there; in open water beside the archway, on two lines and in the smaller exit class (42 px), as the city class (48 px) fits nowhere near without crossing a wall"
+      "link": 239,
+      "note": "brief: table of exits, Windurst Walls (239) at (1031, 854), set by hand, no id there; in open water beside the archway, on two lines and in the smaller exit class (42 px), as the city class (48 px) fits nowhere near without crossing a wall",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          328,
+          1574
+        ]
+      },
+      "id": "dynamis-windurst",
+      "label": {
+        "align": "left",
+        "offset": [
+          10,
+          -34
+        ],
+        "text": "Dynamis - Windurst",
+        "valign": "middle"
+      },
+      "note": "feedback: dynamis-name; brief: table of exits, Dynamis - Windurst (187). The game map prints no name here",
+      "type": "door"
+    },
+    {
+      "anchor": {
+        "map": [
+          1024,
+          912
+        ]
+      },
+      "id": "dynamis-windurst-d",
+      "label": {
+        "align": "left",
+        "offset": [
+          46,
+          13
+        ],
+        "text": "Dynamis - Windurst [D]",
+        "valign": "middle",
+        "wrap": 156
+      },
+      "note": "feedback: dynamis-name; brief: table of exits, Dynamis - Windurst [D] (296). The game map prints no name here; wrapped to stand between the tower and the isle",
+      "type": "door"
     }
   ],
   "units": "px"
