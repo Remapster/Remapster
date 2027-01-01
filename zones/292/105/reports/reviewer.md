@@ -1,22 +1,22 @@
 # Review r0, map 292/105 (Reisenjima Henge)
 
-No findings. The map is one long arena on natural ground, with one closed rim and a bamboo wood all round it.
+One finding, for `compose`: the map still has no title. The drawing itself has no fault: one long arena on natural ground, with one closed rim and a bamboo wood all round it.
 
-- **The remark `bamboo-round-the-rim` is followed.** The wood closes round the arena on all four sides, in the bamboo stencil, and no plant touches the floor or the rim. 3D views to the north, east, south and west show bamboo on each side. The outline `wood.rim` (x 676 to 1374, y 156 to 1888) fits the crowns the surveyor measured (x 672 to 1376, y 152 to 1896).
-- The few darker plants are one of the four tints compose gives a wood, not a fault.
-- `svgq.py finish` lists 14 drops beside walked floor with no line. New 3D views in I-10, I-11 and I-12 show bushes on smooth grass there; I-11 had been judged from the texture only. For I-4, I-9 and G-10 I rely on the last run's 3D views and the texture.
-- The bank outside the rim has no floor. It rises to about 15 yalms and nobody gets to it, which fits the cartographer's handoff `bank-is-no-floor`.
-- The rim's lines are as in the last run (`drawing.svg` is the same file), so its measurement then still holds: 1.4 px on average from the edge of the walkable floor, 12 px at most.
+- **The remark `ticket-2026-12-31` is followed by its second way.** It lets the wood stay whole if the handoff says so, and the handoff `title-beside-the-wood` does. I agree with the reason: a 3D view to the north shows the bamboo closed from side to side, and the editor's remark `bamboo-round-the-rim` wants it all round. `decor.svg` is the same file as in the last review.
+- **The title would fit without a gap in the wood.** Measured on the finished map, with 16 px kept from every plant and line, 80 % (558 x 105 px) fits top left, top right and bottom left. 100 % and 90 % fit nowhere. Bottom right, which the handoff names too, is taken by the compass as the map stands. This does not agree with what the ticket quotes from `title.json`, so the title's placement is to be checked.
+- `svgq.py finish`, `decor-check`, `labels` and `leaders` report nothing but the closed arena, which a handoff says is meant (T-06).
+- The bank outside the rim has no floor. It rises to about 15 yalms and nobody gets to it, as the handoff `bank-is-no-floor` says.
+- The rim's lines are as in the earlier runs (`drawing.svg` is the same file), so the first run's measurement still holds: 1.4 px on average from the edge of the walkable floor, 12 px at most. I did not measure again.
 
 ## Routes
 
 The map has no exits, passages or named places, so I started on its only floor.
 
 - North end to south end: H-3, H-4 to H-12, H-13. Open all the way, nothing across it. Nothing raised.
-- Round the rim: G-3 to G-13, H-13, I-13 to I-3, H-3. Closed all round; no spot reads as an opening, and the wood now shows why the arena ends. Nothing raised.
+- Round the rim: G-3 to G-13, H-13, I-13 to I-3, H-3. Closed all round; no spot reads as an opening, and the wood shows why the arena ends. Nothing raised.
 
 ## Unsure
 
-- **Maps 292/104 and 292/106.** The remark names them as the pattern, and the decorator asks for a comparison of the wood's depth and density. They are not in this folder, so I could not compare; somebody should lay the three side by side (T-07, Z-01).
-- **`settings.json`.** It changed on master for this run, but neither the file nor what changed in it is in this folder. I cannot say whether that change is in the map.
-- **The rim itself.** It is an unseen wall, known from the walkable floor. `stops.geojson` confirms it only on short pieces (last run's check). Nobody has tried the rest in the game.
+- **Why the title is missing.** The title's program and `title.json` are not in this folder. It may keep more distance than 16 px, or look only at some places along the edges.
+- **Maps 292/104 and 292/106.** The remark `bamboo-round-the-rim` names them as the pattern. They are not in this folder, so the wood's depth and density are not compared (T-07, Z-01).
+- **The rim itself.** It is an unseen wall, known from the walkable floor. Nobody is known to have tried it in the game.
