@@ -225,6 +225,65 @@
       "note": "gamemap: printed at (1708, 1272)",
       "room": 435,
       "type": "building"
+    },
+    {
+      "id": "dynamis-jeuno",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1130,
+          1190
+        ]
+      },
+      "label": {
+        "text": "Dynamis -\nJeuno",
+        "offset": [
+          213,
+          75
+        ],
+        "align": "left"
+      },
+      "leader": {
+        "points": [
+          [
+            185,
+            63
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "feedback: dynamis-name; no clear room beside (1135, 1182), so wrapped and moved out with a leader"
+    },
+    {
+      "id": "dynamis-jeuno-d",
+      "type": "door",
+      "anchor": {
+        "map": [
+          815,
+          1131
+        ]
+      },
+      "label": {
+        "text": "Dynamis -\nJeuno [D]",
+        "offset": [
+          -188,
+          -74
+        ],
+        "align": "left"
+      },
+      "leader": {
+        "points": [
+          [
+            -88,
+            0
+          ]
+        ],
+        "shape": "straight",
+        "attach": "bottom",
+        "start": "dot"
+      },
+      "note": "feedback: dynamis-name; no clear room beside (810, 1126), so wrapped and moved out with a leader"
     }
   ],
   "units": "px"
