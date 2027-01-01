@@ -70,6 +70,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "966f6fa6276d57e8c28576e4506480d19089c4c4",
+    "drawing.svg": "4c3defe02c33f6f42e4c17b73944999cf4f8c7be",
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -132,21 +151,20 @@
     "box": [
      1296,
      1200,
-     1340,
-     1236
+     1440,
+     1312
     ]
    },
    "id": "transference-exit",
-   "text": "The brief lists an exit to the Hall of Transferrence at (1325,1220), set by hand, not exact and without an id. It has no label, as the brief says such an exit has none. The spot is the round platform round-platform-south-east at the promyvion_exit marker, not a door or gate.",
+   "text": "By the remark ticket-2026-12-31 the round platform in J-10 (round-platform-south-east) now has the name Hall of Transference, label portal.hall-of-transference: type door, two lines, no arrow and no leader. It counts as a way out, not a place of arrival: the brief lists it in its table of exits, and in features.geojson its promyvion_exit marker alone of the five has a zone, 14. The data has no zone line there. I could not see 20/0 from here; compare the wording and look with it. The name stands about 39 px under the platform, off the island, because the floor is too narrow for it and the grid line y 1216 runs beside the platform.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2027-01-01"
   },
   {
-   "id": "spire-landmark",
    "applies_to": {
     "box": [
      1052,
@@ -155,6 +173,7 @@
      1192
     ]
    },
+   "id": "spire-landmark",
    "text": "The Spire is the stencil spire, seen from the front, in its own size of 71 by 85 px, by the remark spire-tower-from-front. Its foot is at about y 1189 and its middle at about (1088,1149). Its fill is the light floor colour that the stencil brings along, not the paper colour the remark speaks of; I did not change the stencil.",
    "for": [
     "reviewer"
@@ -164,7 +183,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "spire-label",
    "applies_to": {
     "box": [
      974,
@@ -173,16 +191,16 @@
      1360
     ]
    },
-   "text": "By the remark spire-no-exit-arrow this one exit has no arrow and no leader, and its name stands under the island with its middle at (1088,1333). There the grid line y 1344 runs through the lower part of the name, against N-04, and svgq.py labels reports that and the distance to the exit. I kept the place because a remark goes before the style guide. To clear the line the name would have to go up to about y 1321, about 2 px from the island's south end.",
+   "id": "spire-label",
+   "text": "By the remark spire-no-exit-arrow this one exit has no arrow and no leader, and its name stands under the island with its middle at (1088,1333). There the grid line y 1344 runs through the lower part of the name, against N-05, and svgq.py labels reports that and the distance to the exit. I kept the place because a remark goes before the style guide. To clear the line the name would have to go up to about y 1321, about 2 px from the island's south end.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
-   "id": "grid-signs",
    "applies_to": {
     "box": [
      411,
@@ -191,13 +209,14 @@
      1608
     ]
    },
-   "text": "The 38 grid signs, ids grid-edge-1 to -38, stand in the order of the remark grid-signs-at-edges and as it gives them, but for one: grid-edge-7 in H-9 has its foot at (1032,1102) and not (1028,1102), because at the given spot its bars reached about 5 px onto the floor at (1003,1081). In the bay it stands in, which is hardly wider than the sign, its bars still touch the outline on both sides. Where the edge slants, one end of a foot lies up to about 3 px inside the edge line. grid-edge-15 in I-9 and grid-edge-38 in J-11 stand about 5 px off a slanted edge, as given; nearer, they would lie on floor.",
+   "id": "grid-signs",
+   "text": "The 38 grid signs, ids grid-edge-1 to -38, stand in the order of the remark grid-signs-at-edges and as it gives them, but for six. For F009, grid-edge-16, -18 and -19 stand 3 px farther east, -26 3 px farther south and -37 3 px farther west, so that their feet end at the outer side of the line. And grid-edge-7 in H-9 has its foot at (1032,1102) and not (1028,1102), because at the given spot its bars reached about 5 px onto the floor at (1003,1081). In the bay it stands in, which is hardly wider than the sign, its bars still touch the outline on both sides. Where the edge slants, one end of a foot of the other signs can lie up to about 1 px, in H-9 2 px, past the middle of the edge line. grid-edge-15 in I-9 and grid-edge-38 in J-11 stand about 5 px off a slanted edge, as given; nearer, they would lie on floor.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -251,6 +270,24 @@
    "outputs": {
     "decor.svg": "aab98ef11c25d86446fce4b51abd00b86a290542",
     "labels.json": "b7725f8b1674cf50df1073021b7825baaad83ab3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "966f6fa6276d57e8c28576e4506480d19089c4c4",
+    "drawing.svg": "4c3defe02c33f6f42e4c17b73944999cf4f8c7be",
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   },
+   "outputs": {
+    "decor.svg": "c26f705e64a746e61897252a2638c2f37193e204",
+    "labels.json": "d126a8e269f20ea55002e2050733280790b5dade"
    }
   }
  ]
