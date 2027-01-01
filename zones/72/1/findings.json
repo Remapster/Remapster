@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/1",
- "next_id": 9,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -102,6 +102,33 @@
     "I-9": "Unchanged: bare paper but for the tip of the terrace's east corner."
    },
    "summary": "The map is right and reads well: walls join, every doorway is open, the platforms and the ledge are as the editors asked. The door to Zhayolm Remnants now has its name and an arrow, clear of all lines. One low question is left for the editors: paler lines round the low terrace or not."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T06:19Z",
+   "reviewed": {
+    "decor.svg": "9da0d75b761e7f6e1ee01b1f14c6e1d0736df2c6",
+    "drawing.svg": "a5c53f6498f42af1be5d5f569e4573679de46099",
+    "labels.json": "631628134c9a47e583ed042caf8f3b1a9098e8dc",
+    "map.svg": "e7fab6ce80f08a3bc881d2b1396b31846685df17"
+   },
+   "coverage": {
+    "F-7": "west half of the northwest chamber: square, walls join, its south doorway is open",
+    "G-7": "east half of the northwest chamber: closed corners, doorway open; lint's two loose ends are the door's sides",
+    "F-8": "bend of the northwest corridor: both walls end on the chamber's wall",
+    "G-8": "west chamber and corridor: three doorways open, also door _207 at (928,1056); all walls meet",
+    "H-7": "stair hall behind the north door: closed at its north end, six pale stair lines, door gap open; the small pale name Zhayolm Remnants stands 8 px clear of its east wall (N-02)",
+    "H-8": "main hall: both corridors and the way to the north door open, four round pillars; door _20p is an open gap, _20v is a trap door in the floor (R-07)",
+    "G-9": "bare paper, only the tip of the terrace's pale wall touches it; nothing to draw",
+    "H-9": "the terrace's outer wall wall-t9d5eb is pale as ticket-2026-12-31 asks, ledge, hall walls and both free pillars full, no arrow, floor and shadow kept; three platform stencils in place",
+    "I-8": "east chamber and its corridor: square, walls meet, both doorways open",
+    "I-9": "bare paper, only the tip of the terrace's pale wall touches it; nothing to draw"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The ticket is done: the outer wall of the south terrace is pale, while the ledge, the hall, the free pillars and the floor are unchanged and no arrow came back. The rest matches the data and the game map: walls join and every doorway is open. One blemish is left for compose: two dark stubs of about 2 px where the pale wall meets the ledge."
   }
  ],
  "findings": [
@@ -444,7 +471,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "For the editors: should the low terrace have paler lines?",
@@ -463,6 +490,44 @@
      "by": "reviewer",
      "status": "open",
      "text": "unchanged on the map; it waits for the editors' decision and asks nothing of a role until then"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Akaden decided yes on 2026-12-31; wall-t9d5eb is now pale. The two free pillars keep full lines, as ticket-2026-12-31 asks for the outer walls only"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "compose",
+   "cell": "H-9/a2",
+   "box": [
+    968,
+    1116,
+    1080,
+    1120
+   ],
+   "ids": [
+    "wall-t9d5eb",
+    "ledge-taf043"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Two dark stubs where the pale terrace wall meets the ledge",
+   "text": "wall-t9d5eb is pale (data-unreached), but its first 2 px or so below the ledge, at (971,1118) and (1077,1118), are at full strength. At zoom 2 they show as two small dark teeth under the ledge. The drawing has no line of its own there: the cartographer's handoff pale-wall-stubs says that compose lays its corner pieces at full strength. Right: the pale wall is pale right up to the ledge's line, and the ledge stays as it is. Any pale wall that ends on a full one may show the same.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

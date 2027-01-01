@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "95db9e64fbeb242a61e391ef2891e543d3c7b591",
+    "edges.geojson": "696a18545c469ddf985f4277098fe720cd48c957",
+    "features.geojson": "80f26a633c91b8c3aa5acba93b4bc399c3da9aab",
+    "frame.json": "bb2e22cd12fcff01bd2d3e0479c4299e19cce2a2",
+    "trim.json": "459981fd362b4dfe62435341a4bee948223a1085",
+    "walkable.geojson": "b355b7a6842e4d9ccdf5ac625eb5a67511f5d3ff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "north-ledge",
-   "text": "The line along y 932 and round the platform of the northern basin is a ledge, a sheer drop of about 4.4 yalms that the game map does not draw. No stairs or ramp lead back up in the data, so it needs the one-way arrow F003 asks for.",
    "applies_to": {
     "box": [
      960,
@@ -50,18 +66,17 @@
      936
     ]
    },
+   "id": "north-ledge",
+   "text": "The line along y 932 and round the platform of the northern basin is a ledge, a sheer drop of about 4.4 yalms that the game map does not draw. An unseen wall runs along it and nobody can drop here, so it gets no red arrow (ticket-2026-12-31). The ledge keeps its full strength.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "north-end-island",
-   "meant": true,
-   "text": "The low floor under the arches is shut in by the arches and the ledge: it joins the hall only by the drop. It is walkable in the data and floor on the game map.",
    "applies_to": {
     "box": [
      958,
@@ -70,17 +85,18 @@
      935
     ]
    },
+   "id": "north-end-island",
+   "meant": true,
+   "text": "The low terrace under the arches is out of reach: an unseen wall stands on its edge. Its outer wall, wall-t9f1eb, is pale on purpose (data-unreached, F-03, Z-01, ticket-2026-12-31). The ledge, the hall's walls, the floor and the outlines of the two columns on it keep their full strength, as the remark names the outer walls only.",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "halls-no-exit",
-   "meant": true,
-   "text": "The halls are shut all round: this map has no exits in the data. People come and go by the teleporters. The east corridor and the south stairs end at closed doors with no floor behind them.",
    "applies_to": {
     "box": [
      800,
@@ -89,6 +105,9 @@
      1215
     ]
    },
+   "id": "halls-no-exit",
+   "meant": true,
+   "text": "The halls are shut all round: this map has no exits in the data. People come and go by the teleporters. The east corridor and the south stairs end at closed doors with no floor behind them.",
    "for": [
     "decorator",
     "reviewer"
@@ -98,8 +117,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "north-arches",
-   "text": "The north wall runs along the arches, as on the game map. The paved strip, parapet and towers outside them are only a view and are left out.",
    "applies_to": {
     "box": [
      932,
@@ -108,6 +125,8 @@
      908
     ]
    },
+   "id": "north-arches",
+   "text": "The north wall runs along the arches, as on the game map. The paved strip, parapet and towers outside them are only a view and are left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -117,8 +136,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-stairs",
-   "text": "The corridor south of the door at (1024, 1088) is not on the game map but is walkable floor, so it is drawn. Stairs climb 4 yalms southward in it, about y 1109 to 1131, x 1018 to 1030. The floor is left plain for them.",
    "applies_to": {
     "box": [
      1010,
@@ -127,6 +144,8 @@
      1152
     ]
    },
+   "id": "south-stairs",
+   "text": "The corridor south of the door at (1024, 1088) is not on the game map but is walkable floor, so it is drawn. Stairs climb 4 yalms southward in it, about y 1109 to 1131, x 1018 to 1030. The floor is left plain for them.",
    "for": [
     "decorator",
     "reviewer"
@@ -136,8 +155,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "narrow-doorways",
-   "text": "Each doorway between halls, bends and chambers is a gap in one wall line, 8 px between line ends (about 4 yalms of clear way, R-06). In the data the wall is about 5 px thick: the chambers keep their true size, and the corridors and bends run on up to 5 px to meet them (F007).",
    "applies_to": {
     "box": [
      800,
@@ -146,6 +163,8 @@
      1190
     ]
    },
+   "id": "narrow-doorways",
+   "text": "Each doorway between halls, bends and chambers is a gap in one wall line, 8 px between line ends (about 4 yalms of clear way, R-06). In the data the wall is about 5 px thick: the chambers keep their true size, and the corridors and bends run on up to 5 px to meet them (F007).",
    "for": [
     "reviewer"
    ],
@@ -154,8 +173,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "plain-floor-things",
-   "text": "Floor runs on under the three basins at (1024, 924), (980, 948), (1068, 948) with their posts, and under the four round column bases at about (1005, 974), (1042, 974), (1005, 1010), (1042, 1010). They have no lines in the drawing.",
    "applies_to": {
     "box": [
      964,
@@ -164,6 +181,8 @@
      1024
     ]
    },
+   "id": "plain-floor-things",
+   "text": "Floor runs on under the three basins at (1024, 924), (980, 948), (1068, 948) with their posts, and under the four round column bases at about (1005, 974), (1042, 974), (1005, 1010), (1042, 1010). They have no lines in the drawing.",
    "for": [
     "decorator",
     "reviewer"
@@ -173,8 +192,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "court-columns",
-   "text": "The two columns on the low floor are walls in the drawing now, wall-tde62f and wall-t62f72 (F006). F001 asks the decorator for the same two columns: do not draw them a second time.",
    "applies_to": {
     "box": [
      991,
@@ -183,6 +200,8 @@
      927
     ]
    },
+   "id": "court-columns",
+   "text": "The two columns on the low floor are walls in the drawing now, wall-tde62f and wall-t62f72 (F006). F001 asks the decorator for the same two columns: do not draw them a second time.",
    "for": [
     "decorator",
     "reviewer"
@@ -190,6 +209,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "terrace-foot-stubs",
+   "applies_to": {
+    "box": [
+     966,
+     924,
+     1082,
+     936
+    ]
+   },
+   "text": "Where the pale terrace wall meets the ledge, at (971, 932) and (1077, 932), the finished map shows a dark stub about 2 px high at the foot of the pale line. It comes from compose, which draws its corner patch in full ink also along the pale wall. Ending the wall 1 px higher did not help. The drawing is right there; if it is to go, it is for compose, and probably on every map of the zone with such a terrace.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -221,6 +258,22 @@
    },
    "outputs": {
     "drawing.svg": "de0fe7b1f1516bd40dc949b42befaf6032a347b7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "95db9e64fbeb242a61e391ef2891e543d3c7b591",
+    "edges.geojson": "696a18545c469ddf985f4277098fe720cd48c957",
+    "features.geojson": "80f26a633c91b8c3aa5acba93b4bc399c3da9aab",
+    "frame.json": "bb2e22cd12fcff01bd2d3e0479c4299e19cce2a2",
+    "trim.json": "459981fd362b4dfe62435341a4bee948223a1085",
+    "walkable.geojson": "b355b7a6842e4d9ccdf5ac625eb5a67511f5d3ff"
+   },
+   "outputs": {
+    "drawing.svg": "a4dcdc0e303f5f7dfc953189b313ec0a7c9f0cae"
    }
   }
  ]

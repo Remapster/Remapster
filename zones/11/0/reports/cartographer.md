@@ -1,30 +1,22 @@
 # Oldton Movalpolos
 
-## Round r0, regeneration ticket
+## Round r0, regeneration ticket of 2026-12-31
 
 ### Remarks
-- scaffold-gaps-pit-k10: done. wall-43 and wall-44 have data-pit="1"; the preview fills both brown.
-- scaffold-gap-pit-f7: done. wall-34 has data-pit="1"; the preview fills it brown.
-- hall-drop-k10: done as written. floor-1 ends at x 1427, with a new ledge there (ledge-124). ledge-3 is cut: x 1420 to 1427 keeps its id, x 1456 to 1472 is ledge-11. ledge-7 is a plain line on walls. ledge-8 is unchanged.
+- ticket-2026-12-31: checked, it holds, done. All 37 cave outlines (wall-87 to wall-123) have data-unreached="1" and are pale in the preview. Nothing else in the drawing changed.
+  - No floor of walkable.geojson or reachable.geojson lies in the caves. The walkable floor that is not drawn lies past the exits.
+  - The game map leaves the caves without its floor colour; H-10 and H-11 are green there. So both conditions of F-03 hold.
+  - Unseen walls line the walkways where they cross the caves.
+  - The cave round the timber hall is pale too. The hall itself is as hall-drop-k10 has it.
+- scaffold-gaps-pit-k10, scaffold-gap-pit-f7, hall-drop-k10: done in the last run, unchanged.
 
-### Kept from master
-- floor-57, the way past exit z0be, is as it was changed: data-covered="no", solid sides. This takes the place of the dashed sides of the last run (F005).
-- Nothing else in the drawing changed.
+I did not open 12/0, which is not in my folder: that it draws such outlines pale is taken from the remark.
 
 ### To check in the game
-hall-drop-k10 says that nobody gets back up from the lower hall, and that the data shows no way. I find two ways in the heights, and see the first one in the 3D view:
-- the ramp at 1412,1306 north to the deck at -14, then the flight at 1420,1295 to the platform at -12;
-- the ramp at 1424,1328 south, then west along y 1340 and north to the west walk at -12.
-
-I did not walk them in the game. The ledge is right either way; whether it needs a red arrow depends on this (E-09).
-
-### What the checks report
-- Exit z0ba is no longer reachable from the other exits. This follows from hall-drop-k10. Exit z0b8 is cut off as before.
-- Loose ends: cave outlines the game map also leaves open, and the ends of ledges in the hall.
-- Doors in the hall: they stand in the lower hall or are lids in a floor. The gate _0b9 lies along the north wall of the lower hall, where no opening is drawn.
-- Drops with no line: the sides of the steps at the two landings, a piece past the exits, and edges in the hall.
+- At the hub of the green cave (H-10, H-11) the data has eight short gaps in the unseen walls, and one in the hall, where its walker falls 32 to 40 yalms onto the black planes. I take these for gaps in the data. If people can fall in at the hub, the outlines there need full strength (F-03). See cave-falls in the handoff.
+- hall-drop-k10 says that nobody gets back up from the lower hall. In the last run I found two ways up in the heights: the ramp at 1412,1306 north to the deck at -14, then the flight at 1420,1295; and the ramp at 1424,1328 south, then west along y 1340 and north to the west walk. The ledge is right either way; the red arrow depends on it (E-09).
 
 ### Unsure (still holds)
-- Whether people can also drop from the east walk at x 1456.
+- Whether people can also drop from the east walk at x 1456. By hall-drop-k10 exit z0ba is cut off from the other exits.
 - Whether the inside of the caves should be filled as a pit (W-12). It is paper, like the game map.
 - The hall is dense: some lines stand 6 to 8 px apart.

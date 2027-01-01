@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/6",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -66,6 +66,29 @@
     "decorator:platform-stencil": "followed"
    },
    "summary": "A small, clean map that follows the game map. The red arrow into the west hall is gone and the ledge has no gap; both teleporter platforms are the new stencil at the asked places and size. Walls join, the exit and doorways are open. No new findings."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T06:23Z",
+   "reviewed": {
+    "decor.svg": "561f892246b1d7a924e7ee7cf516f7ec111aad69",
+    "drawing.svg": "eaa76f389591a77dfeccc222ee8044737344c6e6",
+    "labels.json": "630c439520421d87f3bb643f2bb3fc532e76aaf7",
+    "map.svg": "7fb2fa0017c2632c1aee0760e887d67eed64ff1c"
+   },
+   "coverage": {
+    "G-7": "only the north tip of the terrace's pale wall touches the cell's lower edge; the rest is bare paper, as on the game map",
+    "G-8": "wall-tde800 is pale all along the curve and both short sides; the ledge has its full line without a gap, no red arrow; floor and the two columns as before; the round platform stands on the balcony",
+    "G-9": "only the south tip of the pale wall comes near the cell's upper edge; the rest is bare paper, as on the game map",
+    "H-8": "the hall's walls are full and closed but for the corridor; the pale wall ends on them at (964, 971) and (964, 1077); north platform in place; _208 is an open doorway between two short walls; a darker stub of about 2 px at both of its ends, raised for compose",
+    "I-8": "the corridor's walls join at every corner, its narrow doorways are open, the stairs are thin lines across the climb; nothing closes the way",
+    "I-9": "the exit's doorway is open and its way fades out to the west; the arrow starts where the way ends, and the name Bhaflau Thickets is clear of all lines"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "A small, clean map that follows the game map. The outer wall of the low terrace is now pale from end to end; the ledge, the two columns and the walls of the entrance hall keep full lines, and no red arrow is back. Walls join, the exit and the doorways are open. One low finding for compose: a tiny darker stub at both ends of the pale wall."
   }
  ],
  "findings": [
@@ -227,6 +250,36 @@
    "title": "The columns in the low court are missing",
    "text": "Beside the balcony stand thick round columns that people walk round, about 11.7 square yalms each in the traced walls, so above the 9 that may be left out (W-08). 72/8, 72/10 and 72/11 draw them at the same drop; here they are missing (Z-01). Right: a small closed rm-s-wall_built outline, as wall-t854ff on 72/10, at (954, 996), (954, 1052).",
    "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "H-8/a1",
+   "box": [
+    959,
+    968,
+    965,
+    1080
+   ],
+   "ids": [
+    "wall-tde800"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The pale wall has a darker stub at both ends",
+   "text": "Where the pale outer wall of the low terrace meets the entrance hall, at (962, 971) and (962, 1077), its last 2 px or so before the hall's wall are darker than the rest. In map.svg, wall-tde800 is two paths, the line and a short piece that squares its ends, each with opacity 0.5, so they add up where they overlap. It shows only when zoomed in far. Right: one even half opacity up to the hall's wall (F-03), for instance with the opacity once on the group. drawing.svg is right; the cartographer has nothing to change. Other pale built walls that end on a full one may have the same.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

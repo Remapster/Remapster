@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "82b4802c335e88130cb5f82c26a104d56fa766d7",
+    "edges.geojson": "408a157aae12396ca12b579b2b83a1ba851cc6e4",
+    "features.geojson": "1f35fc3ee72b5a0d5c34903fbc0e1acc67c31c9c",
+    "frame.json": "90d2e278a9d796056db50f990d6e6646f283d9ca",
+    "trim.json": "d7de90bbfc9faf9c349f361f9584b9bd13ffa000",
+    "walkable.geojson": "8a1570f1f95e16d8e196388e0b79038244dbd3f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "hall-ledge",
-   "meant": true,
    "applies_to": {
     "box": [
      900,
@@ -50,18 +66,37 @@
      1090
     ]
    },
-   "text": "The game map does not draw this line, the data has it: the west part of the hall lies 4.5 yalms below the east part and the round terrace. The data shows no stairs or ramp, so the low part has no way back and reach calls it an island. That is meant. A red arrow (E-09) may fit if it is a one-way drop; the data does not say how people get back up.",
+   "id": "hall-ledge",
+   "meant": true,
+   "text": "The game map does not draw this line, the data has it: the west part of the hall, the low curved terrace, lies 4.5 yalms below the east part. Nobody gets there: an unseen wall stands along the whole ledge and stops people both ways, and it was tried in the game (ticket-2026-12-31). So reach calls it an island, and that is meant. No red arrow (E-09) belongs here. The ledge keeps its full strength.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "exit-doorway",
-   "meant": true,
+   "id": "pale-terrace",
+   "applies_to": {
+    "box": [
+     900,
+     958,
+     968,
+     1090
+    ]
+   },
+   "text": "The outer walls of the low terrace, from 964, 971 round the arcade to 964, 1077, are pale on purpose (ticket-2026-12-31, F-03, Z-01). The ledge, the walls of the hall and the floor are not.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
    "applies_to": {
     "box": [
      1112,
@@ -70,6 +105,8 @@
      976
     ]
    },
+   "id": "exit-doorway",
+   "meant": true,
    "text": "The exit to Caedarva Mire is a true narrow doorway, about 6 px clear, like the three others in the corridor (R-06). The game map draws it as wide as the corridor. reach calls the exit not reachable because it expects a 40 px mouth; the doorway is open.",
    "for": [
     "decorator",
@@ -80,7 +117,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "past-the-exit",
    "applies_to": {
     "box": [
      1076,
@@ -89,6 +125,7 @@
      976
     ]
    },
+   "id": "past-the-exit",
    "text": "Past the exit doorway the way runs on straight west and fades out, as on the game map. In the data it turns north at about u 1100 to a doorway at u 1088, v 928; that corner is left out on purpose.",
    "for": [
     "decorator",
@@ -99,7 +136,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-west-end",
    "applies_to": {
     "box": [
      874,
@@ -108,6 +144,7 @@
      1118
     ]
    },
+   "id": "hall-west-end",
    "text": "The hall ends at the arcade, as on the game map. The gallery outside it, the rocks and the towers are only seen through the arches and are left out on purpose. The piers of the arcade are not drawn one by one.",
    "for": [
     "decorator",
@@ -118,7 +155,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-corridor",
    "applies_to": {
     "box": [
      1076,
@@ -127,6 +163,7 @@
      1036
     ]
    },
+   "id": "stairs-corridor",
    "text": "A flight of steps climbs east here, from 0 to 4 yalms, about u 1077 to 1099. It is plain floor in the drawing.",
    "for": [
     "decorator"
@@ -136,7 +173,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-basins",
    "applies_to": {
     "box": [
      944,
@@ -145,6 +181,7 @@
      1078
     ]
    },
+   "id": "hall-basins",
    "text": "Two low platforms with a turquoise disc: one on the round terrace at 955, 1024, one at 981, 1066. The floor runs on under them; F001 says how to draw them. The dark floor patterns in the hall are flat and no pits.",
    "for": [
     "decorator"
@@ -154,7 +191,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "court-columns",
    "applies_to": {
     "box": [
      948,
@@ -163,14 +199,15 @@
      1057
     ]
    },
-   "text": "The two small closed outlines at 954, 996 and 954, 1052 are thick round columns (F003), no holes or pits. A one-way arrow over the ledge should keep clear of them.",
+   "id": "court-columns",
+   "text": "The two small closed outlines at 954, 996 and 954, 1052 are thick round columns (F003), no holes or pits. They keep full lines: ticket-2026-12-31 asks for pale lines on the outer walls of the terrace only.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -202,6 +239,22 @@
    },
    "outputs": {
     "drawing.svg": "b37e8caf29c6621f87628c84bd00d54d8c649036"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "82b4802c335e88130cb5f82c26a104d56fa766d7",
+    "edges.geojson": "408a157aae12396ca12b579b2b83a1ba851cc6e4",
+    "features.geojson": "1f35fc3ee72b5a0d5c34903fbc0e1acc67c31c9c",
+    "frame.json": "90d2e278a9d796056db50f990d6e6646f283d9ca",
+    "trim.json": "d7de90bbfc9faf9c349f361f9584b9bd13ffa000",
+    "walkable.geojson": "8a1570f1f95e16d8e196388e0b79038244dbd3f8"
+   },
+   "outputs": {
+    "drawing.svg": "48cc04e00593687c38bca49f8b1002c5b912fc23"
    }
   }
  ]

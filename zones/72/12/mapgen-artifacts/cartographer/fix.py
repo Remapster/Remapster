@@ -1,7 +1,0 @@
-p='scratch/gen.py'; s=open(p).read()
-s=s.replace("A89,89 0 0 1 833,927","A89,89 0 0 1 929,947 A89,89 0 0 1 896,953 A89,89 0 0 1 863,947 A89,89 0 0 1 833,927")
-s=s.replace('data-layer=\\"context\\"','data-layer=\\"context\\" data-covered=\\"no\\"')
-s=s.replace('nw+=door(102,864,704,True)+door(104','nw+=door(104')
-s=s.replace('"M843,892 L877,892 L877,902 A19,19 0 0 0 915,902 L915,892 L949,892"),','"M843,892 L877,892 L877,902 A19,19 0 0 0 915,902 L915,892 L949,892"),\n("wall-tac3a0",B,"M868,899 L871,901 L871,904 L868,906 L865,904 L865,901 Z"),\n("wall-t8e604",B,"M924,899 L927,901 L927,904 L924,906 L921,904 L921,901 Z"),')
-s=s.replace('"ledge-te06c7":"ledge-taf7a6"','"ledge-te06c7":"ledge-taf7a6","wall-tac3a0":"wall-t324ef","wall-t8e604":"wall-t6d52c"')
-open(p,'w').write(s)

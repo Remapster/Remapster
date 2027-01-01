@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/10",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -69,6 +69,30 @@
     "decorator:platform-stencil": "followed"
    },
    "summary": "The map is clean and reads at once: from Caedarva Mire down the corridor and its stairs to the hall with its three teleporter platforms. The red arrow is gone, the ledge is whole, and the platforms have their stencil as asked. No findings; whether the low part of the hall gets paler lines is a question for an editor (F-03)."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T06:22Z",
+   "reviewed": {
+    "decor.svg": "56c0748f4ff6584c734d4ac8add37f29a41c1c5a",
+    "drawing.svg": "0f6ad625fee209bcdaf32b353cef63728579e896",
+    "labels.json": "d601a9f01cfaa34cdaf9ff99fff06791a33bfcba",
+    "map.svg": "3477e4eacbcb06686c353247f85b3d6f07341ecd"
+   },
+   "coverage": {
+    "G-7": "Exit way to Caedarva Mire open through its true doorway and fading north under the arrow; wall-1 and wall-2 join their walls. The reach check calls it shut only because the zone line is wider than the doorway.",
+    "H-7": "Corridor walls straight and joined, doorway at wall-5 open, stair lines across the climb.",
+    "G-8": "South wall of the corridor closed and joined, doorway at wall-4 open, nothing else here.",
+    "H-8": "Hall open from the corridor by the doorway at wall-7 and wall-8; ledge whole with no gap and no arrow, as no-drop-low-hall asks; the three platforms are the same stencil. Hall walls keep full ink.",
+    "G-9": "Only the west tip of the terrace's pale wall at its edge; bare paper otherwise.",
+    "H-9": "wall-tc3dc1, wall-9 and wall-t95597 are pale and meet cleanly at the two tips; ledge, floor and the two pillars keep full strength, no arrow. Nobody reaches the terrace: an unseen wall stands on the ledge. The 1 yalm steps the drops check lists along wall-9 are the arches' sills, those in H-8 the platforms.",
+    "I-9": "Only the east tip of the terrace's pale wall at its edge; bare paper otherwise."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The map is clean and reads at once: from Caedarva Mire down the corridor and its stairs to the hall with its three teleporter platforms. The outer walls of the low terrace are now pale as the ticket asks, and the ledge, hall walls and floor are as before. Two low blemishes for compose, nothing for a role."
   }
  ],
  "findings": [
@@ -167,6 +191,68 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The red arrow is gone with its light border; ledge-te43c2, wall-t95597 and the pillar wall-ta004d have their full colour."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "H-8/a4",
+   "box": [
+    966,
+    1081,
+    1082,
+    1090
+   ],
+   "ids": [
+    "wall-tc3dc1",
+    "wall-t95597"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "A short dark stub tops each pale terrace wall",
+   "text": "Below the hall's south wall the first 2 px or so of wall-tc3dc1 (971, 1086) and wall-t95597 (1077, 1086) are in full ink, then the line turns pale with a hard step. The drawing marks both walls data-unreached from end to end, so the piece comes from compose squaring the corner. Right: the pale line begins straight at the lower edge of the hall's wall. It shows only close up.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "G-7/b3",
+   "box": [
+    880,
+    900,
+    912,
+    934
+   ],
+   "ids": [
+    "wall-t193dd",
+    "wall-tc1ec5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "The two sides of the way to Caedarva Mire narrow unevenly",
+   "text": "Past the exit the west side (884) starts to narrow at about y 931, below the doorway, and is a thin line at its end; the east side (908) keeps its full width up to about y 919 and ends twice as wide. At the doorway the west wall is therefore thinner than wall-1, whose round end shows as a small bump at (882, 928). Right: both sides keep full width up to the doorway and fade alike (E-02).",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

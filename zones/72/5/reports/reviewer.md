@@ -1,32 +1,33 @@
-# Report, review r0 of 72/5 (regeneration ticket #786)
+# Report, review r0 of 72/5 (regeneration ticket #1861)
 
-All 28 cells looked at. The three changed remarks are followed: nine more thick columns, six teleporter stencils, no arrows at the hall ledges. F005 is fixed. Two new low questions go to the editors; nothing goes back to a role.
+All 28 cells looked at. The ticket is done: the outer walls of the three low terraces are pale (wall-9.2, wall-11.2, wall-12.2). The ledges, hall walls, columns and floor are full as before, and no arrow came back. The four changed remarks are followed. F006 is fixed, nothing new is raised, and nothing goes back to a role.
 
 ## Unsure
 
-- **The three window courts (new question).** Nobody can reach them, but the game map colours them as floor. By F-03 an editor decides whether their walls get paler.
-- **The portals to Aht Urhgan Whitegate (new question).** The name points to the platform in the east hall. The two portals in the table of exits lie 27 and 41 px from it, so they may be other spots.
-- **The third entry to Aht Urhgan Whitegate, (1180, 1105).** It is the marker assault_seal, set by hand, with no word on a portal. No name there seems right to me.
-- **Doors _20r and _20s.** The 3D view shows level floor and candle stands, so no lift is drawn.
-- **The four columns of the east hall.** Their bases are drawn as thin decoration. By the cartographer's figure the columns are under the 9 square yalms of W-08; I did not measure them again.
+- **The portals to Aht Urhgan Whitegate (F007, still open, for the editors).** The name points to the platform in the east hall. The two portals in the table of exits lie 27 and 41 px from it. Remark staging-point-name speaks of one Runic Portal in the hall, which fits the platform but does not settle it.
+- **The columns on the terraces.** They stay full while the walls round them are pale, because ticket-2026-12-31 names the outer walls only. I cannot see here how the other maps of the zone and the Remnants draw them, so the zone review should compare.
+- **The third entry to Aht Urhgan Whitegate, (1180, 1105).** It is the marker assault_seal, with no word on a portal, so it has no name.
+- **The name at the covered way.** Nyzul Isle is on two lines and 9 px higher than remark nyzul-isle-at-the-stair says, to keep clear of the wall below. I take that as following it.
 
 ## Routes
 
 The map has no exits and no passages, so the routes start at the teleporters.
 
-- North-west teleporter (G-8) to the north hall (H-6), by G-7 and H-7: open; the hall ends at the ledge, see the question on the courts.
+- North-west teleporter (G-8) to the north hall (H-6), by G-7 and H-7: open; the hall ends at the ledge, and the pale terrace behind it shows that nobody gets there.
 - North-west teleporter (G-8) to the west chambers (E-8, E-9), by F-8 and back by F-9 and F-10: open.
 - West teleporter (G-9) to the north-west and south-west ones (G-8, G-9): open.
 - North-west and south-west teleporters to the north-east and south-east ones (H-8, H-9), by the stairs, and between those two: open.
 - South-west teleporter (G-9) to the south hall (H-11), by G-10 and H-10: open; the hall ends at the ledge as in the north.
-- North-east teleporter (H-8) to the east hall (J-8), by I-8, I-7 and J-7: open; the side chamber in I-7 is a dead end, as on the game map.
-- South-east teleporter (H-9) to the east hall (J-9), by I-9, I-10 and J-10: open; the side chamber in I-10 is a dead end, as on the game map.
-- East hall to its west corridor (I-8, I-9): ends at a wall on purpose, at a closed door (west-stair).
+- North-east teleporter (H-8) to the east hall (J-8), by I-8, I-7 and J-7: open up to the gate _20c, which stands shut and opens by examining it (camp-gates); the side chamber in I-7 is a dead end, as on the game map.
+- South-east teleporter (H-9) to the east hall (J-9), by I-9, I-10 and J-10: the same, with the gate _20d; the side chamber in I-10 is a dead end, as on the game map.
+- East hall to its west corridor (I-8, I-9): ends at a wall on purpose, at a closed door (west-stair); the name Nyzul Isle above it says where it leads.
 
 ## Checked and fine
 
-- svgq lint, labels, leaders and decor-check are clean. reach lists only the four places that handoffs call meant.
-- svgq doors lists twelve doors: ten are doorways of true width, open in the pictures, and two are _20r and _20s.
-- svgq drops: the 20 without a line are steps of 1 yalm, the shelf along the great windows and the feet of platforms. The 36 with a line just off are window and wall pillars beside drawn walls.
-- The game map has no landmarks, and its one name, Nyzul Isle, is in place.
-- gone.md lists only the old platform drawings, which the stencils replace.
+- svgq lint, leaders and decor-check are clean. reach lists only the four places that handoffs call meant.
+- svgq labels flags the grid line through Nyzul Isle / Staging Point; remark staging-point-name sets that place.
+- svgq doors lists twelve doors with no line: ten are doorways of true width, open in the pictures, two of them with the camp gates, and two are _20r and _20s, where the floor is level.
+- Drops without a line: 20 steps of 1 yalm, the shelf along the great windows and the feet of platforms. The other 36 have a drawn wall just beside them.
+- The unseen walls in stops.geojson run along the three ledges, which are drawn without a gap.
+- The joins of the pale walls with the north hall (west side) and the east hall (both sides), and the gate _20c, were looked at at zoom 16: no gap, no stub.
+- The outline agrees with the game map, and gone.md lists nothing.

@@ -196,14 +196,14 @@
   },
   {
    "id": "not-on-game-map",
-   "text": "Four parts are missing on the game map but are floor in the data: the chamber and loop in the north-west, the cave in the far west, the ring of four caves in the south-east, and the chamber and loop in the south. People reach the last two. The first two lie behind rock doors that do not open and have paler walls (see shut-door-north, shut-door-west).",
+   "text": "Four parts are missing on the game map but are floor in the data: the chamber and loop in the north-west, the cave in the far west, the ring of four caves in the south-east, and the chamber and loop in the south. All four lie behind rock doors that do not open and have paler walls (see shut-door-north, shut-door-west, shut-door-east, shut-door-south).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
    "id": "shut-door-north",
@@ -244,6 +244,46 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-31"
+  },
+  {
+   "id": "shut-door-east",
+   "applies_to": {
+    "box": [
+     1634,
+     1463,
+     1812,
+     1720
+    ]
+   },
+   "meant": true,
+   "text": "Remark two-more-doors-are-walls: the rock door _pi1 at (1788, 1472) does not open, so wall-6 closes the way there on purpose. Behind it lie the way down and the ring of four caves, which nobody can reach: walls paler (data-unreached), floor as usual. It is no climb: no vine and no arrow here.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
+  },
+  {
+   "id": "shut-door-south",
+   "applies_to": {
+    "box": [
+     785,
+     1824,
+     997,
+     1984
+    ]
+   },
+   "meant": true,
+   "text": "Remark two-more-doors-are-walls: the rock door _pib at (796, 1824) does not open, so wall-5 closes the way there on purpose. Behind it lie the way south and the chamber with its loop, which nobody can reach: walls paler (data-unreached), floor as usual. It is no climb: no vine and no arrow here.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [

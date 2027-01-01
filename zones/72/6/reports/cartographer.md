@@ -1,26 +1,21 @@
-# Report, map 72/6, round r1
+# Report, map 72/6, round r0 (regeneration ticket)
 
-**This round:** F003 is fixed: the two free-standing columns in the west hall are drawn, on their traced lines, and cut out of the floor. Nothing else in the drawing changed. The handoff no longer calls the two platforms basins with water (F001).
+**This round:** the outer wall of the low terrace west of the entrance hall is now pale. Nothing else in the drawing changed.
 
-There are no remarks.
+**Remarks**
+- ticket-2026-12-31: done. `wall-tde800`, the whole outer wall of the terrace, has `data-unreached="1"`; the preview shows it pale. The ledge, the walls of the entrance hall and the floor are as before. I drew no arrow, and the handoff now tells the decorator that none belongs there.
 
-**Drawn:** the west hall, the entrance hall, the corridor and a short way past the exit to Bhaflau Thickets. All walls are built. The outline follows the game map, at the positions of the data.
+**Corrected in the handoff:** it said that people can drop down to the terrace. They cannot: an unseen wall stands on the edge.
 
-**More than the game map shows**
-- The ledge between the two halls: the west hall lies 4.5 yalms lower. The north piece the trace missed is drawn too.
-- The four narrow doorways in the corridor, at their true width. Each is one line across the way; the data has a wall about 5 px thick there.
+**Still holds from the last run**
+- The ledge between the two halls, the two columns and the four narrow doorways are more than the game map shows.
+- The west wall is one smooth curve along the row of arches. The terrace, parapet and rocks outside it are only seen, and left out.
+- The way past the exit has solid, fading sides (`data-covered="no"`). The corner behind it, which ends at a shut door, is left out.
 
-**Moved or left out on purpose**
-- The west wall is one smooth curve along the row of arches. The terrace, parapet and rocks outside it are only seen.
-- The piers of the arches and the columns standing half in the walls.
-- The corner past the exit, which ends at a shut door.
-- The way past the exit has solid, fading sides, as on the game map (`data-covered="no"`); compose had dashed them.
-
-**What the checks still say**
-- `reach` flagged exit z20c, because the wall crosses part of its wide zone line. The doorway itself is open.
-- `reach` flagged the west hall as cut off. It is, by the ledge; see below.
-- `drops` lists drops up to 1.5 yalms at the column bases in the corridor. They are no ledges.
-- `doors` lists _20r and _20s, which lie far off this map's floor, and _208, whose opening is there: 10 px between the line ends for a door of 6.4 px, about 7 px clear once the lines have their width.
+**What the checks say**
+- `lint`: nothing. `reach`: two places, both meant in the handoff.
+- `doors`: _20r and _20s lie far off this map's floor; _208 has its opening.
+- `drops`: steps of 1 yalm at the platform at (980, 980), which are no ledges, and one place at (990, 1080) beside the drawn south wall.
 
 **Unsure**
-- How people get out of the west hall. No stairs or ramp were found.
+- The two columns on the terrace keep full lines, as the remark names the outer walls only. I cannot see the other maps of the zone from here: if their columns there are pale, these should be too (Z-01).

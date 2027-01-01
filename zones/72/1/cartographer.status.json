@@ -36,13 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "931a002ea0e9c3da9af2d41581570ecbca9e4ef3",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "191091a8d2c5af35a40d7193dd55cddf8741e753",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "south-ledge",
-   "meant": true,
-   "text": "The line along y 1116 and round the bay is a real drop of 4.5 yalms from the main hall to the south terrace. The game map does not draw it. No stairs down were found, so the terrace is an island in the drawing; the data counts it as reached. A one-way arrow (E-09) may fit here if people drop down.",
    "applies_to": {
     "box": [
      960,
@@ -51,17 +66,18 @@
      1180
     ]
    },
+   "id": "south-ledge",
+   "meant": true,
+   "text": "The line along y 1116 and round the bay is a real drop of 4.5 yalms from the main hall to the south terrace. The game map does not draw it. An unseen wall stands along the whole of it, so nobody gets down (tried in the game on 2026-12-27): the terrace is an island nobody reaches. Draw no arrow here. The ledge keeps its full strength, as it is the edge of the hall.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "terrace-arcade",
-   "text": "The terrace ends in the arc of the arcade, as on the game map and where the walkable floor ends. The balcony outside it has no walkable floor and is left out; the piers have no lines.",
    "applies_to": {
     "box": [
      932,
@@ -70,17 +86,17 @@
      1204
     ]
    },
+   "id": "terrace-arcade",
+   "text": "The terrace ends in the arc of the arcade, as on the game map and where the walkable floor ends. The balcony outside it has no walkable floor and is left out; the piers have no lines. This outer wall (wall-t9d5eb) is pale on purpose, data-unreached, for ticket-2026-12-31 (F-03, Z-01).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
-   "id": "north-stair-hall",
-   "text": "Behind the door at (1024,960) the drawing shows a stair hall the game map leaves out; the game map closes the way with a round end there. People can walk it. Stairs climb north from y 940 to y 916, 0 to 4 yalms, about x 1017 to 1031: please draw them. The north end is shut by a closed door, and no exit is listed.",
    "applies_to": {
     "box": [
      1008,
@@ -89,6 +105,8 @@
      964
     ]
    },
+   "id": "north-stair-hall",
+   "text": "Behind the door at (1024,960) the drawing shows a stair hall the game map leaves out; the game map closes the way with a round end there. People can walk it. Stairs climb north from y 940 to y 916, 0 to 4 yalms, about x 1017 to 1031: please draw them. The north end is shut by a closed door, and no exit is listed.",
    "for": [
     "decorator",
     "reviewer"
@@ -98,8 +116,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "narrow-doorways",
-   "text": "The doorways have their true width, about 4 yalms, where the game map draws them as wide as the corridors (R-06). Only (928,1056) and (1024,960) have a door in the data; the openings at (832,957), (867,992), (896,1021), (1120,1056) and (1152,1021) are the same narrow frames without one. Corridors are drawn right up to the chamber walls, up to 5 px further than their floor, so that each doorway is one line and not two.",
    "applies_to": {
     "box": [
      800,
@@ -108,6 +124,8 @@
      1070
     ]
    },
+   "id": "narrow-doorways",
+   "text": "The doorways have their true width, about 4 yalms, where the game map draws them as wide as the corridors (R-06). Only (928,1056) and (1024,960) have a door in the data; the openings at (832,957), (867,992), (896,1021), (1120,1056) and (1152,1021) are the same narrow frames without one. Corridors are drawn right up to the chamber walls, up to 5 px further than their floor, so that each doorway is one line and not two.",
    "for": [
     "decorator",
     "reviewer"
@@ -117,8 +135,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-frames",
-   "text": "The small stubs of floor in the outer walls of the chambers are closed door frames or half pillars with no floor behind; the walls run straight across them.",
    "applies_to": {
     "box": [
      800,
@@ -127,6 +143,8 @@
      1024
     ]
    },
+   "id": "closed-frames",
+   "text": "The small stubs of floor in the outer walls of the chambers are closed door frames or half pillars with no floor behind; the walls run straight across them.",
    "for": [
     "reviewer"
    ],
@@ -135,8 +153,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hall-features",
-   "text": "No lines for the three round basins at (982,1098), (1066,1098) and (1024,1124), nor for the four round pillar bases at (1005,1037), (1042,1037), (1005,1074) and (1042,1074): floor runs on under them. The game map draws none; they are yours if they help.",
    "applies_to": {
     "box": [
      963,
@@ -145,6 +161,8 @@
      1146
     ]
    },
+   "id": "hall-features",
+   "text": "No lines for the three round basins at (982,1098), (1066,1098) and (1024,1124), nor for the four round pillar bases at (1005,1037), (1042,1037), (1005,1074) and (1042,1074): floor runs on under them. The game map draws none; they are yours if they help.",
    "for": [
     "decorator"
    ],
@@ -153,9 +171,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-exits",
-   "meant": true,
-   "text": "The map has no exit in the data, so svgq reach calls the whole hall with its chambers an island. People arrive by teleporter.",
    "applies_to": {
     "box": [
      800,
@@ -164,6 +179,9 @@
      1146
     ]
    },
+   "id": "no-exits",
+   "meant": true,
+   "text": "The map has no exit in the data, so svgq reach calls the whole hall with its chambers an island. People arrive by teleporter.",
    "for": [
     "reviewer"
    ],
@@ -172,8 +190,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "terrace-pillars",
-   "text": "The two free pillars on the south terrace, at (996,1126) and (1052,1126), are now closed wall outlines in the drawing (wall-t7c7a7, wall-t114b5), for F005. F001 asks the decorator for circles at the same two spots: please do not draw them a second time. The half pillars in the side walls at (972,1120) and (1080,1120) stay left out.",
    "applies_to": {
     "box": [
      990,
@@ -182,13 +198,33 @@
      1133
     ]
    },
+   "id": "terrace-pillars",
+   "text": "The two free pillars on the south terrace, at (996,1126) and (1052,1126), are now closed wall outlines in the drawing (wall-t7c7a7, wall-t114b5), for F005. F001 asks the decorator for circles at the same two spots: please do not draw them a second time. The half pillars in the side walls at (972,1120) and (1080,1120) stay left out. They keep full lines: ticket-2026-12-31 asks for pale lines on the outer walls of the terrace only.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
+  },
+  {
+   "id": "pale-wall-stubs",
+   "applies_to": {
+    "box": [
+     966,
+     1112,
+     1082,
+     1122
+    ]
+   },
+   "text": "Where the pale terrace wall meets the ledge, at (971,1118) and (1077,1118), the first 2 px or so are dark: compose draws its corner pieces there at full strength, also for the end of the pale wall. The drawing has no line of its own there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -220,6 +256,22 @@
    },
    "outputs": {
     "drawing.svg": "8b90ff9dc5466e26fc6d29d8ae9b7f6d96f86ae5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "931a002ea0e9c3da9af2d41581570ecbca9e4ef3",
+    "edges.geojson": "27f1b212bed441a807553d7c2a79be80ed54ef79",
+    "features.geojson": "191091a8d2c5af35a40d7193dd55cddf8741e753",
+    "frame.json": "1045255278d2fb8ca684ab1e7ca97dd6d3a37d54",
+    "trim.json": "d03c8a8cb309efdb2d9d87ac7d7f6734075a7cbc",
+    "walkable.geojson": "e5300eb289fbd988fddf91955c85805a1b627eb3"
+   },
+   "outputs": {
+    "drawing.svg": "a5c53f6498f42af1be5d5f569e4573679de46099"
    }
   }
  ]

@@ -300,6 +300,66 @@
     "decorator:banner-san-doria": "followed"
    },
    "summary": "All six changed remarks are on the map: the rows of hills are closed outlines, the Oubliette's mouth has its ledge and red arrow, and San d'Oria's banner stands in the north-east. All ways between the hills stay open. Only two low findings for compose are open, so nothing goes back to a role."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2027-01-01T07:11Z",
+   "reviewed": {
+    "decor.svg": "754f29db719fb00ff2df761004870b3d7bc66b0c",
+    "drawing.svg": "9e4cf55c2b7855c2bf6cbf8ed264e6fe6532196a",
+    "labels.json": "a564e2cfcff59a8d85e370d22408c762c6e6cd5e",
+    "map.svg": "a4de0b4cbad525c6cef89e37e0bed4a011680929"
+   },
+   "coverage": {
+    "E-4": "the covered way to Ghelsba Outpost is dashed, open at its mouth and fades; cliffs join it on both sides",
+    "F-4": "both cliffs run on without a gap, floor meets the line",
+    "F-5": "west cliff whole, the road starts on open floor as a soft band, trees clear of it",
+    "G-4": "the north cliff turns down here, whole",
+    "G-5": "north cliff whole; road runs between the trees, no crown on it",
+    "H-5": "the wall arm is closed to the field as on the game map, shadow along it; cliff whole",
+    "I-5": "both ways into Northern San d'Oria open, dashed under the gate and fading; the hall's floor runs on evenly into floor-9",
+    "H-6": "small rocks tied by one line on the narrow neck; road clear of the trees",
+    "I-6": "the south gate is open between its two towers, its way dashed and fading; the arrow starts past its end",
+    "F-6": "the west tower is filled dark as on the game map, its door to the east open; road whole",
+    "G-6": "the hill is closed, bare paper inside, and tied to the small rock by wall-10 (saddles-rocks-g-6)",
+    "F-7": "west cliff whole, and the north side of the bay closed below it",
+    "G-7": "road bends between the trees without a crown on it",
+    "J-6": "city wall whole; its east side goes on pale as the game map has it, the arrow's head stops clear of it",
+    "I-7": "both cliffs whole, the field narrows to the arch as on the game map",
+    "J-7": "the arch is open, its short way to East Ronfaure fades; the cliff east of it tapers out",
+    "E-7": "the bay's north-west corner, cliff whole",
+    "E-8": "ledge-6 closes the cave mouth and the small red arrow points east across it; dashed way fades, name clear without a leader",
+    "F-8": "the bay is open to the east, road and trees clear of each other",
+    "H-7": "trees grouped as on the game map, none on the road; the cliff nose is closed",
+    "H-8": "the small rock and the long hill are closed and tied by wall-1 (saddles-closed-other)",
+    "I-8": "east cliff whole, bare paper beyond it",
+    "G-8": "the spur, small rock and long hill are closed and tied by wall-6; the way south of them stays open",
+    "F-9": "south-west cliff whole, floor meets the line",
+    "G-9": "the Outpost is a closed house with its name on a slanted leader that ends inside it; the roads join beside it",
+    "H-9": "hill closed, small rock tied to the east cliff by wall-5; wide way between them open",
+    "I-9": "the cliff spur is closed, road ends softly on open floor north-west of the big rock",
+    "H-10": "hill closed with bare paper inside; ruined walls stand free, wall-t6740a still square at its east end (F003)",
+    "I-10": "big rock closed; ruined walls as in the texture, wall-tb4c9e and wall-te13a6 still square at one end (F003)",
+    "J-9": "the way to East Ronfaure is open between two whole cliffs",
+    "K-9": "the way fades out in the open, sides solid, the arrow starts past its end",
+    "J-10": "east cliff whole from top to bottom",
+    "F-10": "the new ruined wall wall-17 stands where the height map has it, clear of the road, both ends taper; wall-t79437 tapers too",
+    "G-10": "Knightwell is one green pond with a thin edge; road and trees clear; hill closed",
+    "F-11": "road ends on open floor, wall-t25bc6 leaves most of the way south open",
+    "G-11": "south cliff whole; Knightwell's leader ends with its dot well inside the water",
+    "F-12": "the way to La Theine Plateau is open between two cliffs and fades; the arrow stands clear below it",
+    "H-11": "the new ruined wall wall-16 stands where the height map has it, floor all round; its south end is square (F003)",
+    "I-11": "the new ruined wall wall-15 stands north-east of the tower, both ends taper; the long field wall is closed as on the game map",
+    "H-12": "south cliff whole; Knightwell's leader crosses it once, bare paper otherwise",
+    "I-12": "south cliff whole, closed as south-ground asks; the name Knightwell stands clear of it",
+    "J-11": "wall-15 ends clear of the east cliff, which is whole; the long field wall meets it",
+    "J-12": "the south-east corner of the strip is closed and rounded as on the game map"
+   },
+   "remarks": {
+    "cartographer:ruined-walls-three-more": "followed"
+   },
+   "summary": "The three ruined field walls of the ticket are on the map, at the points the remark gives and where the height map shows them. Nothing else went wrong in the rerun: every way is open, every cliff whole. One low finding for compose stays open (F003); F010 is fixed."
   }
  ],
  "findings": [
@@ -474,6 +534,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Unchanged since the last review: wall-te13a6 at its east end, wall-tb4c9e at its south end and wall-t6740a at its east end are still square. The other short walls taper. It is for compose."
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged for wall-te13a6 at its east end, wall-tb4c9e at its south end and wall-t6740a at its east end. The new wall-16 in H-11 is square at its south end (1018, 1424) too. The other short walls taper, also the new wall-15 and wall-17. It is for compose."
     }
    ]
   },
@@ -790,7 +857,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "the hall's way out has darker bands along its sides",
@@ -802,6 +869,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 16 floor-9 has one even tone from side to side, with no darker bands and no step at x 1104; it fades at its end."
     }
    ]
   }

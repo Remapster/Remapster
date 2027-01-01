@@ -260,6 +260,123 @@
      }
     }
    }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #1928",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "4af507fc671fbb281b5540b2b7b87d6fe5d284a5",
+      "drawing.svg": "5b256a6edcbff2ae387b192399160b202e3e1407",
+      "labels.json": "52fbe5add9cb7c4f4163731c3270036d94cf85a6",
+      "map.svg": "0085750c8f527c0d2c6eccd26054f1a854ae5432"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "L-6/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The two boats in L-6 are hard to recognise"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-9/c1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Three teleport names of Valkurm Dunes stand on the Dynamis map"
+      }
+     ],
+     "remarks": {
+      "cartographer:b8-tunnel-shut": "4d50ea022296",
+      "cartographer:l6-boats-shut": "e458fa287247",
+      "cartographer:m10-boats-shut": "a020d8fe2bf8",
+      "decorator:l6-north-boat": "8c90d6f63c76"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "026ae6a3a6aa18e8b0ebe30f0b5dc2abb3f5e155",
+      "drawing.svg": "5b256a6edcbff2ae387b192399160b202e3e1407",
+      "labels.json": "fb00f41b096812c0adbba994012bda5356dbcb31",
+      "map.svg": "d9c57b14006635b89781916c72599ec0bce2d8e9"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:b8-tunnel-shut": "4d50ea022296",
+      "cartographer:l6-boats-shut": "e458fa287247",
+      "cartographer:m10-boats-shut": "a020d8fe2bf8",
+      "decorator:l6-north-boat": "8c90d6f63c76"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:l6-boats-shut",
+     "cartographer:m10-boats-shut",
+     "cartographer:b8-tunnel-shut",
+     "decorator:l6-north-boat"
+    ],
+    "remarks": {
+     "cartographer:l6-boats-shut": "e458fa287247",
+     "cartographer:m10-boats-shut": "a020d8fe2bf8",
+     "cartographer:b8-tunnel-shut": "4d50ea022296",
+     "decorator:l6-north-boat": "8c90d6f63c76"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "5257b1b266d9679f1d4b9c91d814324036b1ba20",
+      "frame.json": "27388d01dfe692a181a43cfc98894899cd0ccbe8",
+      "walkable.geojson": "062706342a5032a376fcd4a2c57370ba1128e633"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "4ea3878f8f01e2791961fd873dd9cb37d4e0836b",
+      "edges.geojson": "99ba5d5675d882e6fdf89afccf7bd14f878db34b",
+      "features.geojson": "5257b1b266d9679f1d4b9c91d814324036b1ba20",
+      "frame.json": "27388d01dfe692a181a43cfc98894899cd0ccbe8",
+      "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+      "walkable.geojson": "062706342a5032a376fcd4a2c57370ba1128e633"
+     },
+     "decorator": {
+      "decorator.feedback.json": "3deeb4680dd9af04018f6ff2be413b1ebb0de4c6",
+      "drawing.svg": "5b256a6edcbff2ae387b192399160b202e3e1407",
+      "edges.geojson": "99ba5d5675d882e6fdf89afccf7bd14f878db34b",
+      "features.geojson": "5257b1b266d9679f1d4b9c91d814324036b1ba20",
+      "frame.json": "27388d01dfe692a181a43cfc98894899cd0ccbe8",
+      "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+      "walkable.geojson": "062706342a5032a376fcd4a2c57370ba1128e633"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -322,6 +439,26 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 5 started: regeneration ticket #1928; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 completed: r1: no open medium+"
   }
  ]
 }

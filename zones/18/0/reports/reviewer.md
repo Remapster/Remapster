@@ -1,11 +1,10 @@
-# Review r0 of 18/0, Promyvion - Dem (regeneration ticket #763)
+# Review r0 of 18/0, Promyvion - Dem (regeneration ticket #1777)
 
-All four new remarks are followed, and the two older ones still hold. There is one new finding, a low one for the decorator: five grid signs break the edge line with one foot.
+The ticket's change is on the map, F009 is fixed, and there is no new finding.
 
-- **spire-ground-plain-floor**: the way and the ground round the Spire are plain floor with full lines, closed in the south. No seam at y 996; the gate at y 992 is open.
-- **spire-tower-from-front**: the tower stands whole, with free floor on all sides.
-- **spire-no-exit-arrow**: no arrow and no leader; the middle of the name is at (1088,1333).
-- **grid-signs-at-edges**: 38 signs, at the places given. The foot of `grid-edge-7` is 4 px east of its place, and its handoff says why.
+- **ticket-2026-12-31**: the round platform in J-10 has the name "Hall of Transference", type `door`, on two lines. It stands on the paper under the platform, about 39 px from it, without an arrow or a leader. It is clear of the edge, the two grid signs beside it and the horizontal grid lines. The brief's table of exits lists the place, and of the five `promyvion_exit` markers only this one has a zone (14), so I judge it as a way out.
+- **F009**: none of the five signs lies on floor any more, and the edge line is unbroken at each.
+- The remarks of earlier runs still hold: the Spire as a tower on plain floor without an arrow, its name at (1088,1333), the 38 grid signs, the two large pits brown, and the four tiny openings closed.
 
 ## Routes
 
@@ -15,17 +14,17 @@ All four new remarks are followed, and the two older ones still hold. There is o
 - Northeast part, south to its two ends: K-8 to J-9 through the narrow way at J-8, and L-8 to L-10. Both ends are closed, no exit there.
 - Doors _0id (K-4), _0ic (H-6) and _0i0 (E-10) to their round places: each opening and neck reads as open.
 - Northwest part, from F-3 by E-4, F-5 and F-6 to the bays at D-6, G-7, H-4 and H-7: open, the ruin walls leave ways between them.
-- West part, from D-9 by D-8, E-7, F-8 and F-9 to G-7, G-10 and D-11: open past all four pits. Raised the foot of `grid-edge-19` (E-11).
+- West part, from D-9 by D-8, E-7, F-8 and F-9 to G-7, G-10 and D-11: open past all four pits.
 - South part, round the large pit: G-11, H-11, I-11, I-12, H-12, H-13, G-13, G-14. Narrow at I-12 and H-13, but open.
-- Southeast part, from K-9 by J-10 and J-11 to K-11 and J-12: the neck at J-11 is only about 9 px wide, but open.
+- Southeast part, from the tip in K-9 by the platform in J-10 and J-11 to K-11 and J-12: the neck at J-11 is only about 9 px wide, but open. The name Hall of Transference is the nearest one to the platform and reads as belonging to it.
 
 ## Unsure of
 
-- **Grid line through the exit's name**: the line y 1344 runs through the foot of the letters, against N-05. The remark gives the place and goes first, so I raise nothing. An editor could allow about 12 px higher, but then the name nearly touches the island.
-- **`grid-edge-7`** (H-9): 42 px wide in a bay hardly wider. It looks crowded and touches the line on both sides. The remark gives the size, so I raise nothing.
-- **Fill of the Spire**: the stencil brings a light floor colour, where the remark speaks of the paper colour. The remark also asks for this stencil as it is, so I count it as followed.
-- **The four closed tiny openings** (875,752), (1360,949), (725,1104), (747,1264): closed as no-tiny-openings asks. The last review saw small ragged gaps there in 3D; I did not look again. Nobody has tried in the game whether one can fall in.
-- **Black or sky in the pits**: the data cannot tell. I go by large-openings-are-pits.
-- **Hall of Transferrence** (J-10): the brief lists this exit at (1325,1220), set by hand and not exact. It has no name on the map; the spot is a platform, and signs for warps are not built yet (P-01).
+- **Hall of Transference**: 20/0 is not in this folder, so I could not compare the wording and look with it. That the platform is a way out rests on the brief and the marker; nobody has tried it in the game.
+- **The other four round platforms** (F-3, M-5, E-8, H-12) have the same kind of marker but no zone in the data, so they have no name. If they lead to the Hall of Transference too, they would need it.
+- **Grid line through "Spire of Dem"**: the line y 1344 runs through the foot of the letters, against N-05. The remark gives the place and goes first, so I raise nothing.
+- **`grid-edge-7`** (H-9): 42 px wide in a bay hardly wider; it touches the line on both sides. The remark gives the size, so I raise nothing.
+- **Fill of the Spire**: the stencil brings a light floor colour, where the remark speaks of the paper colour. The remark also asks for this stencil, so I count it as followed.
+- **The four closed tiny openings** (875,752), (1360,949), (725,1104), (747,1264): closed as no-tiny-openings asks. I did not look again in 3D, and nobody has tried in the game whether one can fall in.
 - **Five separate parts**: nothing in the data shows how people get from one to the next, and the map does not say.
-- **Drops**: I did not go through the 136 listed drops one by one. The top of the list is short pieces up to 3.4 yalms high, and the handoff ruin-walls says small walls, posts and mounds have no line.
+- **Drops**: I did not go through the 136 listed drops one by one. The tallest are short pieces up to 3.4 yalms high, and the handoff ruin-walls says small walls, posts and mounds have no line.

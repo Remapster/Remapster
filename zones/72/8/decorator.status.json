@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -62,12 +62,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "37ba2d39294c395049558f929cfad033d4612121",
+    "drawing.svg": "7ccafcccfcb0ca818f8820ffab6f052dd2877c61",
+    "edges.geojson": "5b304f1328c998ae1ff78a18a2a263394544c494",
+    "features.geojson": "32cc359cb3be2d5ffddcbac389617f9e05165f6b",
+    "frame.json": "775c7c0447da1c4d6d2a6c4807ffd9b54609c91a",
+    "trim.json": "7a3037f30cffbe541c2e84b4018e8aafa1bb4b41",
+    "walkable.geojson": "e17773f747e0b7d9bd154ea581bf20cc466805ec"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "platforms-drawn",
-   "text": "The two teleporter platforms are not on the game map. They have the stencil teleporter-aht-urhgan as the remark platform-stencil asks: upright, 20 px square instead of the stencil's own 24, with their middles at 1066,982 and 1093,1024. The smaller size is meant. The pale blue disc is part of the stencil and is no water.",
    "applies_to": {
     "box": [
      1054,
@@ -76,6 +88,8 @@
      1036
     ]
    },
+   "id": "platforms-drawn",
+   "text": "The two teleporter platforms are not on the game map. They have the stencil teleporter-aht-urhgan as the remark platform-stencil asks: upright, 20 px square instead of the stencil's own 24, with their middles at 1066,982 and 1093,1024. The smaller size is meant. The pale blue disc is part of the stencil and is no water.",
    "for": [
     "reviewer"
    ],
@@ -84,8 +98,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "no-drop-arrow",
-   "text": "No arrow stands at the ledge between the hall and its lower east part, and that is meant (remark no-drop-low-hall): tried in the game, nobody can drop there or climb up. svgq reach still says that people can drop in; the remark goes before it. The ledge line stays whole. The older notes call it unsettled whether players get down there; for this edge it is settled now. If no other way leads into the east part, whether its outer lines should be paler as a part nobody can reach (F-03) is for the cartographer and the reviewer to decide.",
    "applies_to": {
     "box": [
      1034,
@@ -94,13 +106,14 @@
      1103
     ]
    },
+   "id": "no-drop-arrow",
+   "text": "No arrow stands at the ledge between the hall and its lower east part, and that is meant (remark no-drop-low-hall): tried in the game, nobody can drop there or climb up. svgq reach still says that people can drop in; the remark goes before it. The ledge line stays whole and at full strength. The outer wall of the east part, wall-t36b5b, is pale on purpose: Akaden decided it on 2026-12-31 for all twelve maps of the zone (ticket-2026-12-31, F-03, Z-01).",
    "for": [
-    "reviewer",
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-31"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {

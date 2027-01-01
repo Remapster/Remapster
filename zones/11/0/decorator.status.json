@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -62,6 +62,20 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "de55d4451638d9ad6f0970bc0977ee6ca0b2b0d0",
+    "drawing.svg": "70f3984f69c495ea86b15ddfcb10194826528b08",
+    "edges.geojson": "77e93fe7d1e3c5871da74ed7a11beb825c7a3dec",
+    "features.geojson": "907046c33470b7ec06e1a793486b3e8d6a7ee347",
+    "frame.json": "a024d23b859e8c5a92e6e61069b50ae08897d6e8",
+    "trim.json": "d62fc29e21976bb61a064cfaa85d0019e4b457f0",
+    "walkable.geojson": "3472da95d5b1b2d8c60e36971cd1a0180ad97a55"
+   }
   }
  ],
  "handoff": [
@@ -75,13 +89,13 @@
     ]
    },
    "id": "green-cave-fill",
-   "text": "The green cave is filled as a pond (rm-f-pond): the game map fills it green and the data flags a plane 60 yalm down as water. brief.md says the game map shows no water there, but the picture is green. The fill follows the cartographer's cave wall, so it goes up to 14 px past the data's plane in the east. The round pillar in the middle stays plain, as on the game map.",
+   "text": "The green cave is filled as a pond (rm-f-pond): the game map fills it green, though the data has only a plane 60 yalm down there and no water surface. The fill follows the cartographer's cave outline, wall-104 to wall-107. Since ticket-2026-12-31 that outline is pale like those of the other caves. I added no edge of my own (S-04, rm-s-water_edge): it would lie on the same line and darken it again. The fill keeps its full colour and the shape still reads clearly in the preview. The ticket also says the ponds stay as the remarks have them, but no remark I have names this one; if its outline should be stronger, that is the cartographer's line. The round pillar in the middle stays plain, as on the game map.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2027-01-01"
   },
   {
    "applies_to": {
@@ -138,7 +152,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "hall-drop-way-back",
    "applies_to": {
     "box": [
      1398,
@@ -147,6 +160,7 @@
      1345
     ]
    },
+   "id": "hall-drop-way-back",
    "text": "The red arrow drop-e is drawn as hall-drop-k10 asks, which says it was tried in the game and nobody gets back up. The pictures suggest otherwise, as the cartographer's hall-way-back says: the height map climbs from the lower hall (-20) north at x 1408 to 1416, y 1290 to 1306 to the deck at -14, and the 3D view from 1424,1284 shows a second ramp from that deck up to the platform at -12. I have not tried it in the game. If people can walk up there, E-09 has no arrow in a hall with a ramp back up, and drop-e should go; the ledge stays either way. An editor should decide.",
    "for": [
     "reviewer"

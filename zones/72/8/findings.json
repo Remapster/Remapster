@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "72/8",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -60,6 +60,27 @@
     "decorator:platform-stencil": "followed"
    },
    "summary": "Both remarks are followed: the red arrow is gone from the ledge, the ledge line is whole, and both teleporter platforms have the new stencil at their places. The rest is as before: the ways are open, the walls join, and the exit has its name and arrow. No findings."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2027-01-01T06:43Z",
+   "reviewed": {
+    "decor.svg": "bb4d279540050bf19daa0bf97a4e31344f32680e",
+    "drawing.svg": "7ccafcccfcb0ca818f8820ffab6f052dd2877c61",
+    "labels.json": "3a09c220d718074aac7a033d31e258b397a971fb",
+    "map.svg": "005afa24c80d342e6986a612b5ca75d97d0dfe85"
+   },
+   "coverage": {
+    "G-8": "corridor walls join at the corners; the doorways at x 928 and y 1056 are open and as wide as the walkable floor there; the stairs are thin and faint; the exit's upper side fades out",
+    "H-8": "hall walls closed and at full strength, doorway at x 992 (door _20a) open as it should be, teleporter-north upright at 1066,982; no arrow at the ledge; its rim of 1 yalm needs no line",
+    "I-8": "wall-t36b5b is pale all round the low terrace; ledge-t30bee, both pillars and the floor keep full strength, no arrow; teleporter-east at 1093,1024. A dark stub of under 2 px at both joints, raised for compose",
+    "G-9": "lower side of the exit way is solid and fades out, the doorway at x 864 is open, the name and arrow to Bhaflau Thickets are clear"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The ticket is followed: the outer wall of the low terrace in I-8 is pale, while the ledge, the hall's walls, the pillars and the floor keep full strength, and no arrow came back. The ways are open, the walls join, and the exit has its name and arrow. One blemish for compose: a tiny dark stub at both joints of the pale wall."
   }
  ],
  "findings": [
@@ -120,6 +141,38 @@
    "title": "No one-way arrow at the drop into the low court",
    "text": "At the east side of the hall the floor drops about 4.5 yalms to the low court in front of the arches. Only a low kerb stands on the edge, and the court has no stairs or ramp back up, so by the data it works one way (E-09). 72/6, 72/9 and 72/10 have a red arrow at the very same drop; here there is none, so the same place reads as harmless (Z-01). Right: the stencil rm-one-way across the ledge beside the half-round balcony, pointing right, in its own size, with its tail on the hall and its head on the court, clear of the platforms.",
    "status": "withdrawn"
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-8/a1",
+   "box": [
+    1082,
+    968,
+    1090,
+    1080
+   ],
+   "ids": [
+    "wall-t30bee",
+    "wall-t0b93e",
+    "ledge-t30bee"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Dark stubs where the pale terrace wall meets the hall",
+   "text": "Where the pale wall-t36b5b meets the hall's wall at (1084,971) and (1084,1077), a full-strength stub runs on over it from the wall's edge at x 1085.5 to x 1087.2. At zoom 10 the wall seems to poke out before the pale line begins (W-04). drawing.svg is clean: the stubs are the corner pieces that compose adds to wall-t30bee, wall-t0b93e and ledge-t30bee, each with an arm of 3.2 px to the east along the pale wall. Right: no full-strength arm along a wall with data-unreached, so that the pale line starts at the dark wall's edge. Also in: H-8.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
