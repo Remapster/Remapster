@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "39/0",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -84,6 +84,25 @@
     "decorator:l6-north-boat": "followed"
    },
    "summary": "The map follows its original and shows what this zone has otherwise. The ways in L-6 and M-10 now end at a wall just behind the wrecked boats, the beach in B-8 ends at the mangroves with no tunnel, and the palisade closes the way in G-9. Nothing is drawn behind any of them. Only a blemish at the small boats in L-6 is left."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2027-01-01T07:19Z",
+   "reviewed": {
+    "decor.svg": "4af507fc671fbb281b5540b2b7b87d6fe5d284a5",
+    "drawing.svg": "5b256a6edcbff2ae387b192399160b202e3e1407",
+    "labels.json": "52fbe5add9cb7c4f4163731c3270036d94cf85a6",
+    "map.svg": "0085750c8f527c0d2c6eccd26054f1a854ae5432"
+   },
+   "coverage": {
+    "S1": "The way ends at a wall right across, nothing behind it. The two boats are still hard to make out (F001). Place 4: sand runs on without a break in the texture and the heights, so no change is right.",
+    "S2": "The beach is closed along the mangroves from the shore to the cliff, the tunnel is gone. The bare land by the sea's edge is as b8-tunnel-shut asks.",
+    "S3": "The palisade runs from wall to wall along its line in the texture map, the road ends at it, nothing is drawn behind.",
+    "S4": "The way ends at a wall behind the three boats, nothing south of it. The boats can be told apart.",
+    "whole": "Land, sea, roads, palms and floor match the original but for the closed ways. The four exit names and arrows are gone. Wrong: the teleport names Abyssea - Misareaux, Lufaise Meadows and Dynamis - Valkurm came over from the original; raised. The Outpost leader is as on the original, and OF on the grid line keeps its given position (N-14)."
+   },
+   "summary": "The ways, walls and boats are as in the last review: L-6 and M-10 end at a wall behind the wrecked boats, the beach in B-8 ends at the mangroves, and the palisade closes the way in G-9. New since then are three small names taken over from the original, for teleports that this zone does not have; one of them is this zone's own name. They must go."
   }
  ],
  "findings": [
@@ -111,6 +130,45 @@
    "history": [
     {
      "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked again at zoom 2 and 10: the boats are unchanged, the western one a small zigzag, the eastern one a crumb on the wall. Still only a blemish; they can stay as they are if there is no room."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "I-9/c1",
+   "box": [
+    808,
+    776,
+    1352,
+    1172
+   ],
+   "ids": [
+    "teleport.maw_abyssea_left:216",
+    "teleport.swirling_vortex:24",
+    "teleport.dynamis:39"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 5,
+   "raised": 0,
+   "title": "Three teleport names of Valkurm Dunes stand on the Dynamis map",
+   "text": "Three labels came over from the original, 103/0, and name teleports that this zone's data does not have: teleport.maw_abyssea_left:216 (Abyssea - Misareaux, dot at (1152, 1123), I-9), teleport.swirling_vortex:24 (Lufaise Meadows, at (1216, 1159), I-9 and J-9) and teleport.dynamis:39 (Dynamis - Valkurm, dot at (937, 930), G-7). The last one names the map the player is already on, as if it were a way out. How to tell: exits.json of this zone is empty, and the only exit in the brief's table is Valkurm Dunes (103) at (964, 936); no maw, vortex or way into Dynamis is listed. The notes of these labels speak of the original's exits and feedback. T-03 keeps names only as far as the things are there, and the ticket keeps the original's changes except where the game differs here. Right: take these three labels out of labels.json with their leaders and links, and put nothing in their place. Outpost, Siren Sands, Whitebone Sands and Sea of Zafmlug stay where they are. Also in: G-6, G-7, I-8, J-9.",
+   "history": [
+    {
+     "loop": 5,
      "round": 0,
      "by": "reviewer",
      "status": "open",
