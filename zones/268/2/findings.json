@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "268/2",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -43,6 +43,50 @@
     "I-11": "south wall of the basin, closed, small bumps as in the data"
    },
    "summary": "The cave reads at once: every tunnel, chamber and dead end of the game map is there, all ways are open, all walls close, and the south basin is water as on the game map. One blemish: the floor has a single tone although it climbs from about -10 to 20 yalms."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:21Z",
+   "reviewed": {
+    "decor.svg": "3ef46003daa1a71993f160ded120e2582e7ff2ae",
+    "drawing.svg": "e6c3bd627ac273425e22f1c2a8ec13534e54594f",
+    "labels.json": "4462190bc916b097c9ec1f84aa84318083e45d16",
+    "map.svg": "21ff263a81fcff49b6a4598dba0158db9e07df12"
+   },
+   "coverage": {
+    "F-6": "bare paper, no floor here; right",
+    "G-6": "cave and tunnel walls close, way east and west open",
+    "F-7": "ring round the rock open all round, walls close; the B of the name keeps about 6 px from the wall",
+    "G-7": "Ceizak Battlegrounds on bare paper, type door, crosses no wall; tunnel to F-7 open",
+    "H-6": "tunnel and cave walls join, ways to G-6, I-6 and H-7 open",
+    "I-6": "cave closed all round, way south open",
+    "H-7": "high dead end closed and without a name: the brief marks it as a place of arrival, so N-02 gives it none",
+    "I-7": "side cave, tunnel east and short dead end south all open to each other, walls join",
+    "E-7": "only the west bend of the ring wall, unbroken",
+    "E-8": "corner of the same wall, closed",
+    "F-8": "ring joins the way east past the rock spur, tunnel south open, walls join",
+    "J-7": "side cave east and tunnel south open, wall tips close",
+    "I-8": "dead end from I-7 closes at the top, cave wall below joins",
+    "J-8": "tunnel opens into the cave without a line across, walls join",
+    "G-8": "fork of three ways open, ramp down to the hall has no change of tone (F001)",
+    "F-9": "tunnel opens into the south-west cave, walls close",
+    "G-9": "ramp opens into the hall, no line across; walls join",
+    "H-8": "low dead end closed, a shade darker than the ramp beyond it; way down to the hall open; the name stands just above its tip",
+    "H-9": "hall open to both ramps and the north tunnel, shore line meets the walls",
+    "I-9": "ramp open at both ends, walls join at the hall corner; its tone does not change (F001)",
+    "F-10": "south edge of the south-west cave, one closed wall",
+    "J-9": "south lobe of the east cave, closed",
+    "I-10": "basin wall joins the hall wall and shore, water fills up to the line",
+    "J-10": "east tip of the basin, wall closed, water inside it",
+    "H-10": "shore line closes hall against water, basin wall joins it, no gap",
+    "H-11": "south wall of the basin, closed",
+    "I-11": "south wall of the basin, closed, water up to the line"
+   },
+   "remarks": {
+    "decorator:ticket-2026-12-31": "Followed in its aim, not to the letter. The brief marks (1040, 907), Ra'Kaznar Inner Court, as a place where people only arrive, and N-02 gives those no name. The teleport that leads out is the low dead end at (973, 965), and the picture of N-02 shows that dead end with Ceizak Battlegrounds. That name is there, type door, clear of the walls. The direction is asked of the editors in a new data finding. The tone part is F001: still open, as only the low dead end differs."
+   },
+   "summary": "The cave reads at once: all ways are open, all walls close, and the basin is water as on the game map. The one teleport people leave by now has its zone's name, Ceizak Battlegrounds, small and pale. Left are the height tone, which shows only the low dead end, and a question to the editors about the direction of the two teleports."
   }
  ],
  "findings": [
@@ -69,6 +113,43 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Partly better: the low dead end (-10) is now a shade darker, #e3c27e against #eac883, and changes at about (1025, 978) on the ramp. The hall (0), the upper caves (10) and the high dead end (20) still have one colour, #eac883, so the ramps at G-8 and I-9 and the climb in H-7 do not show. mg tone says no point is set and one step is 15 yalms, more than the 10 between these floors. The cartographer did not run, so nobody has tried closer points yet. Still low: the ways read without it."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "H-7/c3",
+   "box": [
+    944,
+    884,
+    1064,
+    1000
+   ],
+   "ids": [
+    "teleport.ceizak"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Which of the two teleports leads out?",
+   "text": "decorator:ticket-2026-12-31 asks for the name Ra'Kaznar Inner Court at (1040, 907). The brief says people only arrive there, and only leave at (973, 965), to Ceizak Battlegrounds. The map follows the brief: Ceizak Battlegrounds is named, Ra'Kaznar Inner Court is not. The picture of N-02 agrees with it, but the text of N-02 says H-7, which is the cell of the Ra'Kaznar marker; the other one is in H-8. Both markers were set by hand, and nothing in this folder settles the direction. Please confirm it in the game. If people can leave at (1040, 907), Ra'Kaznar Inner Court is missing there, type door. If not, the map is right as it is. Also in: H-8.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",

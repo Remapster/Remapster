@@ -27,9 +27,19 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "loop 2 started: regeneration ticket #1704; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ],
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -98,7 +108,40 @@
    "new_remarks": [
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "3ef46003daa1a71993f160ded120e2582e7ff2ae",
+      "drawing.svg": "e6c3bd627ac273425e22f1c2a8ec13534e54594f",
+      "labels.json": "4462190bc916b097c9ec1f84aa84318083e45d16",
+      "map.svg": "21ff263a81fcff49b6a4598dba0158db9e07df12"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-8/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "The floor shows none of its heights"
+      },
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "H-7/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Which of the two teleports leads out?"
+      }
+     ],
+     "remarks": {
+      "decorator:ticket-2026-12-31": "4640b3710b14"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -107,7 +150,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:ticket-2026-12-31"
+    ],
+    "remarks": {
+     "decorator:ticket-2026-12-31": "4640b3710b14"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "570fbcd7cb6de059fa273734a28d56297bc9e28d",
+      "frame.json": "6ff238b34942d8e2e1d328d8fbf19541f462c7b9",
+      "walkable.geojson": "a0ec380fdc753dd07d40ba8a39d52b96c835daa9"
+     },
+     "cartographer": {
+      "edges.geojson": "b6fc7f43db89d4e19e87f9fdbc038d04545a67e8",
+      "features.geojson": "570fbcd7cb6de059fa273734a28d56297bc9e28d",
+      "frame.json": "6ff238b34942d8e2e1d328d8fbf19541f462c7b9",
+      "trim.json": "2e2678be97c85b8b5bcfb09556215046f7e795d6",
+      "walkable.geojson": "a0ec380fdc753dd07d40ba8a39d52b96c835daa9"
+     },
+     "decorator": {
+      "decorator.feedback.json": "204e8a863a738daec698d8494eaa4f238ce2e747",
+      "drawing.svg": "e6c3bd627ac273425e22f1c2a8ec13534e54594f",
+      "edges.geojson": "b6fc7f43db89d4e19e87f9fdbc038d04545a67e8",
+      "features.geojson": "570fbcd7cb6de059fa273734a28d56297bc9e28d",
+      "frame.json": "6ff238b34942d8e2e1d328d8fbf19541f462c7b9",
+      "trim.json": "2e2678be97c85b8b5bcfb09556215046f7e795d6",
+      "walkable.geojson": "a0ec380fdc753dd07d40ba8a39d52b96c835daa9"
+     }
+    }
+   }
   }
  ]
 }
