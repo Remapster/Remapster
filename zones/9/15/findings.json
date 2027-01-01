@@ -144,6 +144,28 @@
     "H-9": "the two short ways to map 9/14 fade out; passages have no name (E-04); clean"
    },
    "summary": "Rooms, corridors, hall, pit and lifts are right, and every wall joins. One thing is missing, and it is what the ticket asks for: the stair corridor in the southwest is the exit to Promyvion - Vahzl, but it breaks off at (704, 960) with no name, no arrow and no way past it. The tone seam of the upper west corridor is gone."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2027-01-01T03:58Z",
+   "reviewed": {
+    "decor.svg": "214885cd713de6b18cae94ba10d4f6a04e320eda",
+    "drawing.svg": "cabe8b8e5294d2771efcc24b1c671b42f91396c3",
+    "labels.json": "4b9fd4fab4b1990b2454845e40d89bbee7790512",
+    "map.svg": "f791cbd880c1b62528fad62605354350f12d67c6"
+   },
+   "coverage": {
+    "F-6": "unchanged: corner room and west corridor joined; clean",
+    "G-6": "unchanged: both rooms joined; clean",
+    "G-7": "unchanged: pit, lift bridge and the turned Elevator label right; clean",
+    "E-7": "the exit's name and arrow stand here on bare paper, clear of each other, of the walls and of the horizontal grid lines; clean",
+    "F-7": "the way past the exit fades out beside the west corridor, its arrowhead is clear of wall-t5040c; clean",
+    "E-8": "the stair corridor goes on over y 960 without a seam in floor or walls; clean",
+    "F-8": "unchanged: crossing, flights and tones right; the exit it leads to has its name now",
+    "G-8": "unchanged: upper west corridor fades out, side stairs and pit corner joined; clean"
+   },
+   "summary": "The map has what the ticket asks for: the exit to Promyvion - Vahzl has its name and arrow at the end of the stair corridor, and the way past it fades out. Rooms, corridors, hall, pit and lifts are as before. Nothing is left to fix."
   }
  ],
  "findings": [
@@ -316,7 +338,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The exit to Promyvion - Vahzl has no name and no arrow",
@@ -338,6 +360,13 @@
      "changed": [
       "exit.promyvion-vahzl"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Promyvion - Vahzl stands in exit lettering west of the way, and its dark brown arrow points north from (704, 912), where the way has faded out. Name and arrowhead are clear of each other and of every wall. The arrow lies along the grid line at x 704 and still reads clearly."
     }
    ]
   },
@@ -358,7 +387,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The stair corridor breaks off at its exit, with no way past it",
@@ -380,6 +409,13 @@
      "changed": [
       "floor-16"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-16 carries the corridor on from y 960 in the same tone with no seam. Both side walls go on, solid, and fade out with it, and no line stands across. The fade beside wall-t5040c, 6 px away, looks clean."
     }
    ]
   }
