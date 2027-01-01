@@ -1,10 +1,10 @@
-# Sea Serpent Grotto, map 176/2, decorator, r0 of the regeneration
+# Sea Serpent Grotto, map 176/2, decorator, r0 of the regeneration for water
 
-- Remark drop-to-map-1-arrow: done. A red one-way arrow (`drop-to-map-1`) crosses the new ledge at the south-west mouth, F-7. Its tail is at about (781,889) on the high floor, its head at about (749,921) on the low ground. It has 0.9 of the usual size, which gives the 45 px of the remark, and floor stays free on both sides.
-- All else is unchanged: the pool, the twelve mounds and the arrows at the other three ledges. The simulated walker now has a drop at each of those three, in the direction its arrow points.
-- No stairs, as the climbs are ramps. No labels, as the game map prints only the title and there is no exit to another zone.
+- Remark ticket-2026-12-31: done. Four ponds are filled with the pond colour: the northern chamber (H-3) and the foot of the drops at G-5, H-8 and I-11. They follow the cartographer's shore points; the islets stay floor. The shore lines are the cartographer's, so the ponds have no second edge.
+- The red arrows at these three drops stay, now at 0.65 of their size. The one at I-11 also moved 6 px west and turned 20 degrees, as its tip touched an islet.
+- Remark drop-to-map-1-arrow: done in the last run and unchanged.
+- All else is unchanged: the pool at G-7 and the twelve mounds, which now stand in the water of the northern chamber. No stairs, as the climbs are ramps. No labels, as the game map prints only the title and there is no exit to another zone.
 
 Unsure:
-- The low ground at the south-west mouth is a strip only 32 px deep that fades out, so the tip of the new arrow lies where the floor is nearly gone. It is where the remark puts it, and it reads well in the preview.
-- The brief lists more water in the northern chamber and at the feet of the three ledges. The game map does not show it, so it is not drawn.
-- The pool has the greener colour of ponds; the game map's faint tint does not settle it.
+- The mound at (1068,398) lies half over the shore line, between the water and the wall. The texture has it there, so it stays.
+- The pool at G-7 has a thin dark edge from the decorator, while the four new ponds have the cartographer's lighter shore line. Side by side they look slightly different.

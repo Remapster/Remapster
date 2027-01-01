@@ -57,21 +57,45 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e2a62d021509a311ab7de1a7ddfd0d234027a2ec",
+    "drawing.svg": "b885bf8376fcd54f13af4f112cc7c1fcf8580638",
+    "edges.geojson": "2e37474cf81e0f40f48e99279dc683b2b78db1d8",
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "trim.json": "b32bb9093e1a65fac31055244e940df051719de8",
+    "walkable.geojson": "822f45a19f0548b88e638561794649af680887fb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "ponds-filled",
+   "text": "By the remark ticket-2026-12-31 the northern chamber and the foot of the three drops are filled as ponds, though the game map shows plain ground there. The fills follow the cartographer's shore points, with the islets left open, and have no edge of their own: the shore lines are in the drawing. This replaces the older handoff water-not-drawn.",
    "applies_to": {
-    "sub_area": "pool-chamber"
+    "box": [
+     845,
+     320,
+     1173,
+     1460
+    ]
    },
-   "id": "water-not-drawn",
-   "text": "Only the pool the game map tints is drawn as water. The other water of the brief (northern chamber, feet of the three rock faces) is left out: the game map shows plain ground at the rock faces and does not draw the northern chamber, and people walk through it. If water is wanted there, the cartographer has to cut the floor first.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -119,13 +143,13 @@
     ]
    },
    "id": "mounds-overlap",
-   "text": "Some mounds of the northern chamber overlap in pairs, because they do so in the texture. mound-3 and mound-12 stand against the chamber's wall.",
+   "text": "Some mounds of the northern chamber overlap in pairs, because they do so in the texture. They stand in the water with their paper fill over it. mound-3 stands on the bank against the chamber's wall and covers a few px of the shore line, so decor-check names it; mound-12 stands against the wall. That is meant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -137,7 +161,7 @@
     ]
    },
    "id": "drop-arrows-turned",
-   "text": "The three one-way arrows drop-north, drop-middle and drop-south are not quite square to their ledges: square, the heads would run into a wall of the narrow low ways.",
+   "text": "The three one-way arrows drop-north, drop-middle and drop-south have 0.65 of their size, as the remark ticket-2026-12-31 says. They are not quite square to their ledges. Each head reaches over the strip of rock face to the pond at the foot, which is where people land. drop-south was moved 6 px west and turned 20 degrees, so that its head keeps clear of the two islets.",
    "for": [
     "reviewer"
    ],
@@ -214,6 +238,24 @@
    },
    "outputs": {
     "decor.svg": "93be184b250593ae0d6cbdc4c3e2f40fdaac4b8e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e2a62d021509a311ab7de1a7ddfd0d234027a2ec",
+    "drawing.svg": "b885bf8376fcd54f13af4f112cc7c1fcf8580638",
+    "edges.geojson": "2e37474cf81e0f40f48e99279dc683b2b78db1d8",
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "trim.json": "b32bb9093e1a65fac31055244e940df051719de8",
+    "walkable.geojson": "822f45a19f0548b88e638561794649af680887fb"
+   },
+   "outputs": {
+    "decor.svg": "c4830db4c512f2da59c826f41fd9ab5f3dd2b2cc",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
