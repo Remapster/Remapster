@@ -1,6 +1,12 @@
 # Review r0 of Xarcabard [S] (137/0)
 
-All 38 cells looked at. The ticket's wish is met: wall-52 to wall-60 and wall-62 are about 12 px wide in their middle, widened to both sides, and brown; the floor between them stays open. Both remarks are followed. F002, F003 and F004 are fixed, F001 is accepted. One new finding, low, for the cartographer: a fourth snow drift at G-8 without a line.
+All 38 cells looked at. No role reran, and the map has only part of what the ticket asks:
+
+- I-8, a ledge along the drift from (1168, 1074) to (1190, 1078): done, it is ledge-1.
+- I-8, take ledge-t589aa out: not done, and I do not ask for it. The ticket's reason is that the walkable floor runs over it; W-05 says that this floor does not tell. Measured, the ground steps about 4 yalms on both sides, and barriers.geojson has a face there. F001 stays accepted.
+- G-8, a ledge from (904, 972) by (912, 976) to (921, 981): not done. F005 stays open, low, for the cartographer.
+
+No new finding. A low finding does not send the map back, so the cartographer has to be sent on purpose if the ticket's ledge at G-8 is to be drawn in this run.
 
 ## Routes
 
@@ -17,6 +23,7 @@ stops.geojson has no drop, only unseen walls along the ledges, so no red arrow i
 
 ## Unsure of
 
+- ledge-t589aa. The ticket and W-05 disagree. If an editor has tried in the game that people walk over this drift, that goes before my measurement, and the line should go.
 - The snow drifts (G-8, H-8, I-8). The editors may prefer all four without a line, as they are low and the game map draws none; the rule W-05 asks for lines.
 - wall-94 reaches x 704 where the remark southeast-crevice says about 699. I took the 12 px of W-12 as the reason and call the remark followed.
 - Between wall-52 and wall-54, at (610, 922), only about 4 px of floor stay free between the lines. It reads as open, but it is the tightest spot of the widening.
