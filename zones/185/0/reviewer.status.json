@@ -189,6 +189,101 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "why": "regeneration ticket #2090",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "1b2f41e5da182db549cd121bf1db816325eeb406",
+      "drawing.svg": "6873611c4231ad057d1333390912b516b607d5e0",
+      "labels.json": "a3299ded9a4bc6c126d8346d4a87f5549708db98",
+      "map.svg": "a585ec4fe83654cc672d907e4d74ec10bddfe922"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "M-6/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two names mark ways into Dynamis that are not in this zone"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "M-5/b1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The way out to Southern San d'Oria has no name"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "1b2f41e5da182db549cd121bf1db816325eeb406",
+      "drawing.svg": "6873611c4231ad057d1333390912b516b607d5e0",
+      "labels.json": "cb34dd8513ad3615a9af199cbdf0a0a8c9a5ee50",
+      "map.svg": "a8741cfd560c16bb6ff0ec861c462b8e24efbedf"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ae5bd6f49c2148b3bc6f77d959d1fec082f3c57b",
+      "frame.json": "594de7ebfcd69aad1658008437f6e8915118fb86",
+      "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+     },
+     "cartographer": {
+      "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+      "features.geojson": "ae5bd6f49c2148b3bc6f77d959d1fec082f3c57b",
+      "frame.json": "594de7ebfcd69aad1658008437f6e8915118fb86",
+      "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+      "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+     },
+     "decorator": {
+      "drawing.svg": "6873611c4231ad057d1333390912b516b607d5e0",
+      "edges.geojson": "a64698b13da8405165b7b0e9fb3104036a853319",
+      "features.geojson": "ae5bd6f49c2148b3bc6f77d959d1fec082f3c57b",
+      "frame.json": "594de7ebfcd69aad1658008437f6e8915118fb86",
+      "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+      "walkable.geojson": "3f31700a8e199b025549788457b89fc8c2bff01f"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -236,6 +331,26 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "loop 4 started: regeneration ticket #2090; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }
