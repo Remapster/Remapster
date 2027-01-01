@@ -1,6 +1,6 @@
 # Review r0 of 208/2, Quicksand Caves, for the regeneration ticket
 
-> Out of date since 2027-01-01: the sand bowl at M-9. Its rim is whole and has a red one-way arrow, as people drop there to Map #1 and cannot climb out. Akaden's remarks `bowl-m9-rim-whole` and `bowl-m9-drop-arrow` say so.
+> Out of date since 2027-01-01: the sand bowls at E-11 and M-9. Each rim is whole and has a red one-way arrow, as people drop in and cannot climb out. The one at M-9 drops to Map #1. Akaden's remarks `bowl-e11-rim-whole`, `bowl-e11-drop-arrow`, `bowl-m9-rim-whole` and `bowl-m9-drop-arrow` say so.
 
 The map is in good order. The basin at G-14 is a pond now, as the remark hollows-with-water asks: filled up to its closed line, with no pit mark and no floor inside. The three new rocks (wall-17, wall-18, wall-19) lie where the texture has them. F002, the faint band across the west exit, is gone. There are no new findings.
 
