@@ -77,6 +77,25 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "18a6c251521c148ab45ebf8373e5142fd3a3937e",
+    "drawing.svg": "8250f743d59bc16fc211640a23f90a186025fad0",
+    "edges.geojson": "4cd437451cc74198b4e2223cbbfc83ee60c8f4b4",
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "b3c58f126e6f182986081e5175a84c857ec6db9d",
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9",
+    "walkable.geojson": "44517d80ed6439498f9791bc1fb4038cd9f7afd6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -171,7 +190,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "tower-without-name",
    "applies_to": {
     "box": [
      572,
@@ -180,6 +198,7 @@
      812
     ]
    },
+   "id": "tower-without-name",
    "text": "Delkfutt's Tower has no name here on purpose (remark delkfutts-tower-no-name, N-15): people enter it on the original but not here. Its shape stays as drawn. The label and its leader were gone from labels.json already when this run began.",
    "for": [
     "reviewer"
@@ -189,7 +208,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "outpost-close-to-buttresses",
    "applies_to": {
     "box": [
      834,
@@ -198,6 +216,7 @@
      790
     ]
    },
+   "id": "outpost-close-to-buttresses",
    "text": "svgq labels reports Outpost 2 px from great-wall-south and 2.6 px from great-wall-north, under the 3 px of N-07. It took the smaller type region already, the field between the buttresses and the plateau's wall leaves no more room, and it reads clearly in the preview. It came in with the changes on master, so it stays.",
    "for": [
     "reviewer"
@@ -207,7 +226,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "tower-hand-trace",
    "applies_to": {
     "box": [
      680,
@@ -216,14 +234,33 @@
      802
     ]
    },
+   "id": "tower-hand-trace",
+   "meant": true,
    "text": "Delkfutt's Tower is a trace of Spalose's hand-drawn tower, as on the original 126/0, by Akaden's wish of 2026-12-31 (its remark tower-hand-trace). It hides a piece of the north-west cave from about x 702 to 757 on purpose, and the paper shape delkfutts-tower-back hides the cave's dashed lines between the spires.",
    "for": [
     "reviewer"
    ],
    "units": "px",
-   "by": "remy",
-   "at": "2026-12-31",
-   "meant": true
+   "by": "decorator",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "exit-in-pit-no-label",
+   "applies_to": {
+    "box": [
+     996,
+     930,
+     1022,
+     958
+    ]
+   },
+   "text": "The brief lists an exit to Qufim Island at (1008, 940), set by hand and not exact. It has no id, exits.json has no label for it, and the point lies in the water of the pit, on no floor. So it has no name here: N-02 gives none to places of arrival, and E-04 leaves out an exit whose place is on no floor. If players do leave by it, it needs the name Qufim Island, type door.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -348,6 +385,24 @@
    "outputs": {
     "decor.svg": "005c4ad91546be8bf0d73baba5bfc74f27c24906",
     "labels.json": "5b10e1c186cf9d1a2ee147c7cc8637d1f5198725"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "18a6c251521c148ab45ebf8373e5142fd3a3937e",
+    "drawing.svg": "8250f743d59bc16fc211640a23f90a186025fad0",
+    "edges.geojson": "4cd437451cc74198b4e2223cbbfc83ee60c8f4b4",
+    "features.geojson": "aa4b5015de23872ce95910b03bdeb9d5894f4c2a",
+    "frame.json": "b3c58f126e6f182986081e5175a84c857ec6db9d",
+    "trim.json": "06fc27bc2eb3b65430db238f6cb550f0a86cb4c9",
+    "walkable.geojson": "44517d80ed6439498f9791bc1fb4038cd9f7afd6"
+   },
+   "outputs": {
+    "decor.svg": "005c4ad91546be8bf0d73baba5bfc74f27c24906",
+    "labels.json": "3ef5679c4f3d43d6dbc22106a998e880c8eb7ae2"
    }
   }
  ]
