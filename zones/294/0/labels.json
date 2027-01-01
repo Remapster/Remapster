@@ -196,30 +196,82 @@
       "type": "building"
     },
     {
-      "id": "teleport.southern-sandoria",
-      "type": "door",
       "anchor": {
         "map": [
           1458,
           1271
         ]
       },
+      "id": "teleport.southern-sandoria",
       "label": {
-        "text": "Southern\nSan d'Oria",
+        "align": "left",
         "offset": [
           40,
           38
         ],
-        "align": "left",
+        "text": "Southern\nSan d'Oria",
         "valign": "middle"
       },
       "leader": {
+        "attach": "left",
         "points": [],
         "shape": "straight",
-        "attach": "left",
         "start": "dot"
       },
-      "note": "brief: table of exits, Southern San d'Oria (230) at (1458, 1271); feedback: ticket-2026-12-31. Outside the wall with a leader, as the street under Eastgate has no room for it"
+      "note": "brief: table of exits, Southern San d'Oria (230) at (1458, 1271); feedback: ticket-2026-12-31. Outside the wall with a leader, as the street under Eastgate has no room for it",
+      "type": "door"
+    },
+    {
+      "anchor": {
+        "map": [
+          1606,
+          716
+        ]
+      },
+      "id": "door.dynamis",
+      "label": {
+        "align": "left",
+        "offset": [
+          88,
+          18
+        ],
+        "text": "Dynamis - San d'Oria",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "left",
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "brief: exits, Dynamis - San d'Oria (185) at (1582, 698); feedback: dynamis-name; the dot stands on clear floor beside the tree that covers that spot",
+      "type": "door"
+    },
+    {
+      "anchor": {
+        "map": [
+          1355,
+          1242
+        ]
+      },
+      "id": "door.dynamis-d",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          130
+        ],
+        "text": "Dynamis -\nSan d'Oria [D]",
+        "valign": "middle"
+      },
+      "leader": {
+        "attach": "top",
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "brief: exits, Dynamis - San d'Oria [D] (294) at (1380, 1244); feedback: dynamis-name; the dot stands on clear lawn beside the tree that covers that spot",
+      "type": "door"
     }
   ],
   "units": "px"
