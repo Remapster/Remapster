@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -332,7 +332,37 @@
    "at": "2027-01-01",
    "why": "regeneration ticket #1918",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "74120990a0b2e640de5cb4df01a5974f9dfcc28f",
+      "drawing.svg": "aabebdf4c13f44f51290fd6ec39a24eaafdc25d1",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "424924514ea69fe846f0d465fabf00d54efe5848"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "H-8/c2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "drop.island is a second arrow on the west spur, where nothing drops"
+      }
+     ],
+     "remarks": {
+      "decorator:no-gallery-arrow": "28abc0ddec20"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -417,6 +447,11 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 5 started: regeneration ticket #1918; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 5 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }

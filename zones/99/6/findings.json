@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "99/6",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -117,6 +117,23 @@
     "I-9": "Unchanged: the corner tower is closed and the way to 99/1 and 99/2 fades out."
    },
    "summary": "The three spurs of the round deck now have small red one-way arrows, with the narrow bright glow and the faded line of the ticket. The south gallery stays without an arrow, as the editors asked. Nothing new was found."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2027-01-01T07:36Z",
+   "reviewed": {
+    "decor.svg": "74120990a0b2e640de5cb4df01a5974f9dfcc28f",
+    "drawing.svg": "aabebdf4c13f44f51290fd6ec39a24eaafdc25d1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "424924514ea69fe846f0d465fabf00d54efe5848"
+   },
+   "coverage": {
+    "S1": "West walkway and chamber fit the height and texture; the low way west is closed at x 960 with nothing behind it; the bulge at the walkway is gone as in the data. drop.island doubles drop.spur-west on the west spur: raised. Door _2rz is an object inside the chamber and needs no opening.",
+    "S2": "Deck, tower foot, bridge and dashed island are right, the shore runs on under the bridge, and the low way north is closed at y 896 under its bulge. The north and south spurs have one arrow each; the west one has two, as drop.island stands at its mouth: raised.",
+    "whole": "Against the original only the listed changes, the two bulges gone on the east wall (handoff bulges) and the way north that is closed (F003) differ. The passage at I-8 is open. No exits and no names here, as the data has none. The south gallery has no arrow, as the remark no-gallery-arrow asks."
+   },
+   "summary": "The zone's own changes (west walkway with its chamber, round deck with tower and bridge, closed low ways west and north) are drawn as the last run left them and fit the data. One thing is wrong: the original's arrow drop.island came along with the regeneration and stands on the deck where nothing drops, right behind drop.spur-west."
   }
  ],
  "findings": [
@@ -379,6 +396,36 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "drop.spur-west, drop.spur-north and drop.spur-south stand across the three end lines and point outwards. At size 0.3 each tail fits its spur and each head is clear of the gallery's edge. The handoff says that nobody has tried the drops in the game."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "H-8/c2",
+   "box": [
+    1020,
+    983,
+    1040,
+    995
+   ],
+   "ids": [
+    "drop.island"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 5,
+   "raised": 0,
+   "title": "drop.island is a second arrow on the west spur, where nothing drops",
+   "text": "drop.island at (1033, 990) is the original's arrow for its island, whose west edge lies at x 1034. Here that edge is only the dashed island under the deck, and the round deck of this zone lies over it. At (1033, 990) the deck runs on level into its west spur, so there is no edge to drop from. stops.geojson has the one drop on this side at the end of the spur, x 1017, and drop.spur-west at (1016, 992) already shows it; along the deck's rim beside the spur it has unseen walls. The two arrows now stand one behind the other, the head of drop.island lies on the spur's north wall and fades it, and a player reads two drops. Right is one arrow on this spur: take out drop.island and keep drop.spur-west, drop.spur-north and drop.spur-south as they are. The game differs from the original here (table row 3), so the original's arrow need not stay.",
+   "history": [
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
