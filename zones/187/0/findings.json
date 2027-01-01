@@ -99,6 +99,39 @@
     "whole": "Land, water, bridges and gold shapes are as in the original; game map, texture and floor show no further difference. The names dynamis-windurst (C-12) and dynamis-windurst-d (I-7) are the original's and wrong here: both raised. No exit arrows on this map. North Auction House keeps its name and leader, which crosses two lines as in the original."
    },
    "summary": "The drawing is right: the four closed ways end at a wall with nothing behind them, and the shut buildings keep their gold shapes without names. Two names have come over from the original that do not belong here: Dynamis - Windurst and Dynamis - Windurst [D] mark ways into Dynamis from Windurst Walls, but this map is Dynamis - Windurst itself. Its one exit in the brief, to Windurst Walls, has no name."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2027-01-01T07:00Z",
+   "reviewed": {
+    "decor.svg": "dad653d774fcafe5d1755b3a0ae2c0bc9e941555",
+    "drawing.svg": "792223721874ed810b1f47327015becf03ecf409",
+    "labels.json": "cb49ef797c0315f917903f7f57029ace8ee83fb8",
+    "map.svg": "c6277df0377460ef590d5629d89b2245ead1fc44"
+   },
+   "coverage": {
+    "B-12": "Yard corner and north mound join; nothing changed.",
+    "C-12": "The name Dynamis - Windurst is gone, and the wall under it is whole.",
+    "B-13": "Windurst Walls stands west of the closed wall between the mounds, clear of both and of the wall, close to the exit point. The wall is closed.",
+    "C-13": "Yard floor and walls clean.",
+    "I-6": "Ring and gold edge whole.",
+    "J-6": "Shore and ledges as in the original.",
+    "I-7": "The name Dynamis - Windurst [D] is gone; plain, even water in its place.",
+    "J-7": "Shore and ledges clean, no rest of the name.",
+    "G-6": "Ring whole, water even.",
+    "H-6": "Plain gold, no name.",
+    "G-7": "The bridge joins the ring, open.",
+    "H-7": "Ring and gold porch whole; nothing left of the name beside the tip.",
+    "I-8": "Open water, even.",
+    "J-8": "The bridge is open at both ends, ledges as in the original.",
+    "D-12": "The name is gone, plain paper; the road edge is whole.",
+    "D-13": "Road open, both walls whole.",
+    "E-13": "Road open, both walls whole.",
+    "B-14": "South mound and yard corner join.",
+    "C-14": "Yard wall whole."
+   },
+   "summary": "Both wrong names are gone, and the exit to Windurst Walls has its name beside the closed wall. Nothing else in the drawing changed. The map is ready for the editors."
   }
  ],
  "findings": [
@@ -117,7 +150,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The exit to Windurst Walls is named Dynamis - Windurst",
@@ -140,6 +173,13 @@
       "dynamis-windurst",
       "windurst-walls"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Dynamis - Windurst is gone from C-12. Windurst Walls stands between the two mounds in B-13, small and pale, 26 px from the exit point, clear of every line, with no arrow; the wall is still closed."
     }
    ]
   },
@@ -158,7 +198,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "Dynamis - Windurst [D] is named, but there is no way to it here",
@@ -180,6 +220,13 @@
      "changed": [
       "dynamis-windurst-d"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The label is gone from H-7 and I-7, nothing stands in its place and the water there is even."
     }
    ]
   }
