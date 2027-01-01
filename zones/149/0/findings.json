@@ -503,6 +503,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The three pools are ponds now: the same outlines, rm-f-pond on the water layer, drawn as water.north-pool is. The gold shapes are gone and the cartographer's walls stay. I renamed them to go with the north pool: well.west is water.west-pool, well.south is water.camp-pool (water.south-pool was taken by the one in the river), well.east is water.east-pool. water.north-pool stays green, against the ticket, as W-12 and L-01 together ask. The handoff gold-wells has a new text.",
+     "changed": [
+      "water.west-pool",
+      "water.camp-pool",
+      "water.east-pool"
+     ]
     }
    ]
   },
@@ -534,6 +546,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both ends of the river have the bar of E-15: one closed shape with four corners, 4 px wide, rm-f-barrier with rm-s-barrier, its ends on the wall lines. The ids are the same. The stakes are fixed scenery without a door box, and the data has no floor or water behind them that people get to. But in the 3D view they leave gaps, and nobody has tried it in the game, so the handoff river-ends also asks the editor to confirm that they always close the river.",
+     "changed": [
+      "barrier.north",
+      "barrier.west"
+     ]
     }
    ]
   },
