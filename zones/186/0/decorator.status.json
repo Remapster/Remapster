@@ -25,30 +25,53 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2027-01-01",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9faac5bb4c678e3d2b2918247a59d09c29b095cd",
+    "edges.geojson": "05d5d4ff439f5c1870027e3e91f6bbfe733e6afa",
+    "features.geojson": "370f9482b1a8de4d2ecc6c37c4edcae8bcbc8429",
+    "frame.json": "23032c36db8399c9e152260fcc8f88dd503a8aa9",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "53ae6cc096f9c67a7a53f0e6d781929ce277089f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "decor-as-original",
-   "text": "Decor and labels are the original's (234/0), unchanged. The game map of this map draws the same gold buildings, towers and stairs. Its four gone exits need no decor, and there are no exit labels or arrows.",
+   "text": "decor.svg is the original's (234/0) as the run placed it, unchanged this round. The game map of this map draws the same gold buildings, towers and stairs. The four gone exits need no decor and have no exit label or arrow.",
    "for": [
     "reviewer",
     "editor"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2027-01-01"
   },
   {
    "id": "names-from-original",
-   "text": "The game map of this map prints no names inside the town. The nine labels are the original's, kept by T-03; the 'gamemap: printed at' in their notes means the original's game map. The buildings still stand, but the rooms of the shops, the inn and the stables are gone in this map's data: whether 'as far as they are there' still covers their names is for the editors. The room ids in labels.json are the original's too; this map has no rooms.",
+   "text": "The game map of this map prints no names inside the town. Ore Street, Depot, South Gate and South Auction House are the original's, kept by T-03; 'gamemap: printed at' in their notes means the original's game map.",
    "for": [
     "reviewer",
     "editor"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2027-01-01"
   },
   {
    "id": "table-places-unchanged",
@@ -62,17 +85,15 @@
   },
   {
    "id": "leaders-as-original",
-   "text": "svgq leaders lists six leaders: they cross more than one line on the way out of the crowded street, and five end on a gold building where no floor is drawn. They are the original's, left as they are.",
+   "text": "svgq leaders lists one leader: South Auction House crosses three lines. It is the original's, left as it is.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-25"
+   "at": "2027-01-01"
   },
   {
-   "id": "ore-street-flight",
-   "text": "The texture shows a flight of stairs down into the sunken Ore Street, x 976 to 1011, y 722 to 749, height 0 to -7. The original has no stair lines there, so none were added. If the editors want them, add them on both maps.",
    "applies_to": {
     "box": [
      976,
@@ -81,6 +102,8 @@
      749
     ]
    },
+   "id": "ore-street-flight",
+   "text": "The texture shows a flight of stairs down into the sunken Ore Street, x 976 to 1011, y 722 to 749, height 0 to -7. The original has no stair lines there, so none were added. If the editors want them, add them on both maps.",
    "for": [
     "reviewer",
     "editor"
@@ -90,9 +113,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "sunken-street-east",
-   "meant": true,
-   "text": "Both parts of the sunken Ore Street join under the walkway at x 1267 to 1293: the lower height map shows one floor at -7 running through. The walkway's edges are drawn over it.",
    "applies_to": {
     "box": [
      1127,
@@ -101,12 +121,34 @@
      947
     ]
    },
+   "id": "sunken-street-east",
+   "meant": true,
+   "text": "Both parts of the sunken Ore Street join under the walkway at x 1267 to 1293: the lower height map shows one floor at -7 running through. The walkway's edges are drawn over it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-25"
+  },
+  {
+   "id": "bastok-mines-name",
+   "applies_to": {
+    "box": [
+     1409,
+     1003,
+     1680,
+     1048
+    ]
+   },
+   "text": "The name Bastok Mines (type door, no exit arrow) is a difference from the original, which has Dynamis - Bastok there. Its place comes from the brief's table of exits, set by hand and not exact. The data has no zone line for it and does not say whether players leave here or only arrive. If they only arrive, N-02 wants no name: then take out door.bastok_mines. The two names of the ways into Dynamis are left out here on purpose and must not come back with the next update from the original.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2027-01-01"
   }
  ],
  "pending": [
@@ -142,6 +184,40 @@
    "outputs": {
     "decor.svg": "014f270b97dd375463bb585a4db879630b568e40",
     "labels.json": "68cf915c684210e49d3fda5271d9235269a19724"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9faac5bb4c678e3d2b2918247a59d09c29b095cd",
+    "edges.geojson": "05d5d4ff439f5c1870027e3e91f6bbfe733e6afa",
+    "features.geojson": "370f9482b1a8de4d2ecc6c37c4edcae8bcbc8429",
+    "frame.json": "23032c36db8399c9e152260fcc8f88dd503a8aa9",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "53ae6cc096f9c67a7a53f0e6d781929ce277089f"
+   },
+   "outputs": {
+    "decor.svg": "014f270b97dd375463bb585a4db879630b568e40",
+    "labels.json": "f7a0edd214340e61fc4db45cc8633dad6c3000ef"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2027-01-01",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9faac5bb4c678e3d2b2918247a59d09c29b095cd",
+    "edges.geojson": "05d5d4ff439f5c1870027e3e91f6bbfe733e6afa",
+    "features.geojson": "370f9482b1a8de4d2ecc6c37c4edcae8bcbc8429",
+    "frame.json": "23032c36db8399c9e152260fcc8f88dd503a8aa9",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "53ae6cc096f9c67a7a53f0e6d781929ce277089f"
+   },
+   "outputs": {
+    "decor.svg": "014f270b97dd375463bb585a4db879630b568e40",
+    "labels.json": "f0129ad6d926fb66d1369b837654755561930458"
    }
   }
  ]
