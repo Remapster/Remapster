@@ -62,7 +62,7 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | `drop` | beside a name in the title: a list opens under it. Turned, it stands between two names |
 | `centre` | the button that finds you |
 | `knob` | on the line of the zoom. The map turns it, as that line is upright |
-| `chosen` | around a button that is on or under the mouse. In the title and around the chosen entry of a list it is stretched |
+| `chosen` | around a button that is on or under the mouse. In the title it is stretched |
 | `layer-travel`, `layer-shops`, `layer-npcs`, `layer-monsters`, `layer-players`, `layer-party`, `layer-pins`, `layer-route` | the switches of the layers |
 | `dot` | a plain white square. Lines and plain grounds are made of it, so leave it as it is |
 
@@ -70,7 +70,7 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 
 | Picture | What it is |
 |---|---|
-| `menu`, `menu-row` | under a menu, and under the entry below the mouse, both stretched |
+| `menu`, `menu-row` | under a menu or a list, and under the entry below the mouse and the chosen entry of a list, both stretched |
 | `menu-bar`, `title-bar` | only in windows like those of the game: under every entry, and behind a title, both stretched |
 | `check` | an entry that is on |
 | `centre-here`, `copy`, `open-map`, `details`, `eye`, `eye-closed` | centre here, copy the position, open the map, show details, watch, hide |
@@ -79,8 +79,8 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | `turn-north`, `turn-you`, `turn-camera` | the three ways that it can turn: not at all, with you, with the camera |
 | `cone`, `cone-from` | the view cone, and where it starts |
 | `theme`, `minimap`, `fullmap`, `row-compass` | the rows for the themes and for each part |
-| `shape`, `size`, `width`, `height` | shape and size of the minimap, width and height of the compass |
-| `over`, `fade`, `paper`, `track` | over the menus of the game, fades without the mouse, old paper, stop tracking when in sight |
+| `shape`, `size`, `width`, `height` | shape and size of the minimap (`size` is also the interface size), width and height of the compass |
+| `over`, `fade`, `paper`, `track` | over the menus of the game, fades without the mouse, background picture, stop tracking when in sight |
 | `by-height`, `by-distance`, `row-hide-compass` | the switches of the compass |
 | `edit`, `save-all`, `reset` | move and resize, use for all characters, undo all changes |
 | `left`, `right`, `switch-on`, `switch-off` | the arrows beside a choice, and a switch |

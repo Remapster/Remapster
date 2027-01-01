@@ -20,7 +20,8 @@ Press **Alt+M**. The map of the place where you are opens, and it stays sharp wh
 - NPCs, monsters, your party and your pet are dots. Other players are off until you turn them on. You see only those whom the game itself shows near you.
 - Add pins of your own, with a symbol, a colour, a number and a name.
 - The radar button does a real Wide Scan and shows the results on the map. Click on one to track it.
-- Airships and ferries are on the map while they are at the dock. Lifts, gates and the drawbridge of Port Bastok move as they do in the game.
+- Airships and ferries are on the map while they are at the dock. Lifts, gates and the drawbridge of Port Bastok move as they do in the game, and the gas of Attohwa Chasm comes and goes.
+- Attohwa Chasm and map 4 of Castle Oztroja have notes that Spalose drew by hand. The switch "Route" shows them.
 
 <p align="center">
 <img src="docs/pictures/wide-scan.webp" width="49%" alt="The results of a Wide Scan as dots inside a circle on the map of West Sarutabaruta">
@@ -140,16 +141,16 @@ On Ashita all commands begin with one slash, such as `/rmap edit`. There `/rmap`
 
 | command | what it does |
 |---|---|
-| `//rmap` | lists all commands |
+| `//rmap` | lists the commands |
 | `//rmap settings` | opens the settings |
 | `//rmap edit` | move and resize with the mouse, then press "Done" |
-| `//rmap size 80` | the size of everything that the addon draws, from 50 to 150 percent |
+| `//rmap size 80` | how large buttons, texts, minimap and compass are, from 50 to 150 percent. A small screen does not go down to 50, as you could not read it |
 | `//rmap window` | the full map as a window, or maximized. `//rmap window reset` puts the window back in the middle |
 | `//rmap hide`, `//rmap show` | turns the map off and on |
 | `//rmap rotate` | what is up on the minimap: north, where you face, or where the camera looks |
 | `//rmap compass` | shows the compass or not |
 | `//rmap theme` | lists the themes |
-| `//rmap reset` | undoes all your changes. Your pins stay |
+| `//rmap reset` | undoes your changes. `//rmap reset all` also undoes what you set for all characters. Your pins stay |
 | `//rmap version` | the version, for a report |
 
 [All commands and keys](addons/remapster/README.md#keys-commands-and-gamepad) are in the addon's README.
@@ -177,7 +178,7 @@ Take the line out of your script if you added one.
 
 ## Known limits
 
-- We tested it mostly on a private server, with the game under Wine on Linux. On Windows with the retail server we tried an earlier test version by hand, on both launchers.
+- We tested it mostly on a private server, with the game under Wine on Linux. On Windows with the retail server we tried a test package of this version by hand, on both launchers.
 - After an update of the game some parts may be missing until we have a new version, such as the dots of other characters. The chat says so.
 - The circle of a Wide Scan is not exact. All jobs get 150 yalms, and Ranger and Beastmaster more from higher levels. It grows if the scan finds somebody farther away.
 - On a 4K screen the home points and some other small markers are too small.
