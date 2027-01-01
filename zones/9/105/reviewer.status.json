@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -162,6 +162,25 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "feedback changed since the last loop",
+   "new_remarks": [
+    "cartographer:one-way-doorway",
+    "decorator:one-way-doorway"
+   ],
+   "rounds": [],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer"
+   ]
   }
  ],
  "history": [
@@ -199,6 +218,11 @@
    "by": "reviewer",
    "at": "2026-12-31",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: feedback changed since the last loop; first the cartographer"
   }
  ]
 }
