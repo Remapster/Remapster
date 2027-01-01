@@ -139,6 +139,54 @@
     "H-11": "round room darker, like its tunnel; clean"
    },
    "summary": "The west tunnels and their round rooms have full strength, and the low tunnels and channel beds are a shade darker than the walkways, as on map 1. Nothing is left for a role. Two low findings remain for the editors: the west tunnels keep the plain tone, as the walkable data has no floor there, and four sunken floors have no shadow."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T03:39Z",
+   "reviewed": {
+    "decor.svg": "c150623718ab9d631cd6e756769ef271aa97c2fb",
+    "drawing.svg": "ee4d75c85453193d53e7d312459f9ce8adefc67a",
+    "labels.json": "446ff2152a4695a40eeb6d2e99068d78b44fd03b",
+    "map.svg": "dda8b8add6cde1fb32fe3d55014d89b54340961b"
+   },
+   "coverage": {
+    "F-6": "the way to map 1 is open and fades out, clean",
+    "G-6": "round room, pillar and tunnel join, darker tone as on map 1, clean",
+    "F-7": "tunnel bends south with both walls joined, clean",
+    "G-7": "tunnel runs under the bridge into the channel, stairs beside it open at the foot, clean",
+    "H-6": "exit way goes straight north and fades out below its arrow, the three flights follow the bends, clean",
+    "H-7": "sump filled as a pond at the channel's end, round rooms and corridor joined, clean",
+    "I-7": "corridor turns south round the channel's head, sump filled as a pond, clean",
+    "H-8": "corridor-under-stairs followed: dashed sides run from the open mouth into the round room, treads stand in the gaps; furnished room and its doors clean",
+    "I-8": "channel corner and its stairs, blind round room, corner floor of the east hall, clean",
+    "H-9": "four ponds of the round hall, filled up to their lines, kerb gaps have light shore lines; walkways and stairs clean",
+    "I-9": "channel with its sump as a pond, bridge over the bed, tunnel east, clean",
+    "F-8": "two ways to map 1 fade out where they cross, channel stairs open at the foot, clean",
+    "G-8": "four ponds of the round hall, filled up to their lines, kerb gaps have light shore lines; stairs and walkways clean",
+    "F-9": "channel with its sump as a pond, stairs to the west hall, west tunnel joined, clean",
+    "G-9": "middle hall with both flights, walkway bends, corner floors of the west hall, clean",
+    "D-8": "the way to map 1 is open and fades out, now in the darker tone",
+    "E-8": "tunnel bends south, walls joined, darker tone, clean",
+    "D-9": "two round rooms with their pillars and the tunnel between, full strength, darker tone, clean",
+    "E-9": "tunnel junctions open, walls joined, darker tone as the other tunnels, clean",
+    "J-8": "small red arrow points east into the channel at a gap in its kerb, edge and bed steps stay readable; hall and tunnel clean",
+    "J-9": "small red arrow points west into the channel at a gap in its kerb, edge and bed steps stay readable; hall and tunnel clean",
+    "E-10": "round room with its pillar opens north to the tunnel, clean",
+    "F-10": "small red arrow points south into the channel at a gap in its kerb; tunnel enters under the bridge; the small water patches of the brief are too small to draw",
+    "G-10": "small red arrow points north into the channel at a gap in its kerb; sump as a pond, round room with pillar, clean",
+    "H-10": "channel stairs open at the foot, bridge over the bed, tunnel bends, clean",
+    "G-11": "round room opens north, clean",
+    "H-11": "round room with its pillar opens north, darker tone, clean",
+    "I-10": "two tunnels from the north join the east-west one, openings clear, clean",
+    "J-10": "round room with its pillar opens west, darker tone, clean"
+   },
+   "remarks": {
+    "cartographer:corridor-under-stairs": "followed",
+    "decorator:treads-over-corridor": "followed",
+    "decorator:channel-drop-arrows": "followed"
+   },
+   "summary": "The three new remarks are followed: the lower corridor runs on under the long stairs into the round room, the treads stand in the gaps of its dashes, and each side of both big channels has a small red arrow at a real gap in its kerb. The sunken floors of the round halls and the five ends of the canals are now ponds, as the data has water there. I found nothing new, and both older low findings are settled."
   }
  ],
  "findings": [
@@ -400,7 +448,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 2,
    "title": "Four sunken floors have no shadow at the foot of their drop",
@@ -419,6 +467,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "still so: the floors inside ledge-t180d3, ledge-t892c8, ledge-td8376 and ledge-t9421b have no shadow, and the new height tone does not set them off from the walkways either. compose has not replied"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the four sunken floors are ponds now, by W-12 and the brief's table of hollows with water, so there is no floor left that lacks a shadow"
     }
    ]
   },
@@ -598,7 +653,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The west tunnels keep the plain tone, as the walkable data leaves them out",
@@ -610,6 +665,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the west tunnels, their round rooms, the west hall's channel and the round room at (928, 1248) are now darker than the walkways, like the north and south tunnels"
     }
    ]
   }
