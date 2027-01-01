@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "129/8",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -29,6 +29,36 @@
     "H-10": "fork of the south-west and south ways right, both open (_3lg, _3lt)"
    },
    "summary": "The map is clean and easy to read: chamber, tunnels and all eight passages follow the data and the game map, and every way is open. Three low blemishes remain: a shelf drawn as part of the south pit, a hollow with no line beside it, and a slanted tone edge in the north-east tunnel."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T05:34Z",
+   "reviewed": {
+    "decor.svg": "0cc876c4a6368634211a894f30b2d9c157c69562",
+    "drawing.svg": "7edd5b66078874ed4c4d9518e006702a4d704dd1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "73f0e77c4933c51def34ef971fcc22bb623e7ad9"
+   },
+   "coverage": {
+    "J-7": "The chamber, its dead-end side arm and the passage north to 129/4 (_3l7) are closed where they should be; the way north is open and fades.",
+    "J-8": "Both tunnels and the fork are clear. The tone step now lies square across the tunnel. Door _3lk, flagged as walled through, stands inside a tunnel narrower than its box: the way is open.",
+    "K-8": "The passage east to 129/4 (_3ll) is open and fades, its walls meet those of J-8.",
+    "F-8": "The bend and both tunnel arms are closed and smooth; the floor runs on into G-8 and F-9.",
+    "F-9": "The passage south to 129/2 (_3le) is open and fades.",
+    "G-8": "The tunnel runs through with both walls whole.",
+    "G-9": "The tunnel opens into the chamber. The west fissure is a brown pit with a closed rim, and the chamber's west wall ends on it.",
+    "H-8": "The passage north to 129/3 (_3lh) is open and fades, and the chamber's north wall is whole. The free boulder at (1081, 1083) has no outline: raised, low.",
+    "I-8": "The tunnel east and the passage north to 129/3 (_3lj) are open; the recess at d4 is closed.",
+    "H-9": "The pit's east rim, the shelf with ledge-1 and the hollow with ledge-ta27d2 are as the ticket asks. All lines meet the rim. Both are small islands on purpose.",
+    "I-9": "The chamber's east wall is whole and the passage east to 129/4 (_3li) is open and fades.",
+    "G-10": "The passage west to 129/10 (_3lg) is open and fades; the south pit's tip at the top is closed.",
+    "H-10": "The fork to 129/10 and the passage south to 129/11 (_3lt) are open, and wall-t8b579 meets the pit's rim."
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The map is clean and easy to read: every way and all eight passages are open, and both changes of the ticket are drawn as asked. The three earlier findings are fixed. One low blemish is new: the free boulder in H-8 has no outline."
   }
  ],
  "findings": [
@@ -47,7 +77,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south pit covers a shallow shelf at its east point",
@@ -72,6 +102,13 @@
       "wall-t8b579",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The east rim of wall-2 runs from (1003, 1189) to (1001, 1203) and the brown ends there. The shelf is floor with ledge-1 round its point at (1014, 1196), and wall-t8b579 ends on the rim."
     }
    ]
   },
@@ -90,7 +127,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The hollow beside the south pit has no ledge",
@@ -114,6 +151,13 @@
       "wall-2",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-ta27d2 runs as one natural line along the hollow's edge, which the heights show as a step of about 2 yalm, and the stub has none. It can be told apart from the pit's rim at zoom 2."
     }
    ]
   },
@@ -132,7 +176,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The tone step in the tunnel lies slanted to the way",
@@ -140,6 +184,43 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The tone edge now runs from about (1254, 1000) to (1262, 1007), square across the tunnel."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "H-8/d4",
+   "box": [
+    1074,
+    1078,
+    1087,
+    1089
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The free boulder in the chamber has no outline",
+   "text": "The boulder at (1081, 1083) stands free on the chamber's floor, about 11 by 10 px. Its top is at 1.9 yalm and the floor round it at -0.4 to 0, a step of about 2 yalm within half a px, and the 3D view shows steep rock sides, so it is no low mound. W-08 on the dungeon page gives a free rock that people walk round, from about 10 px across, a closed outline with bare paper inside, also where the game map leaves it out. Right: one closed natural outline round the large rock, from about (1075, 1082) by (1078, 1079), (1084, 1079) and (1086, 1085) to (1084, 1088) and (1078, 1087), with no floor-1 inside. The small stones beside it at (1074, 1083) and (1079, 1093) are under 10 px and stay plain floor. Nobody has tried in the game whether people can get onto it; the size is just over the limit.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",
