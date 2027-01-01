@@ -1,6 +1,14 @@
 # Monarch Linn (31/101), cartographer, round r0
 
-There were no remarks and no findings. The map has no game map, so shapes come from the texture and height maps and the 3D views.
+## This round
+- ticket-2026-12-31 and F001: followed. The height map shows all the named drops as sharp edges, so each has a ledge (W-05), pale like the rest of the terrace (F-03).
+  - North cleft, F-7: ledge-10 at the end of the shelf (8 to 4 yalms). ledge-9 along the higher west side (11.5 to 8 yalms), which only F001 names.
+  - South cleft, F-9: ledge-11 round the grass shelf (8 to 5 yalms), ledge-12 at the second rise along y 1157 (5 to 8 yalms).
+  - Their ends are moved by a few px to meet the cleft walls.
+- Nothing else in the drawing was changed. The list of drops with no line still has 55 entries beside floor in the data; the tallest are at the outer rock and the black plane, and were not looked at again one by one.
+
+## From the first run
+The map has no game map, so shapes come from the texture and height maps and the 3D views.
 
 ## Drawn
 - At full strength: the grass disc, the steps at its east rim, the lower cave with its closed chamber and one rock column.
