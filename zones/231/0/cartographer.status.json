@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "3a72e79026625f37f8f7c6a904794aff299ba08c",
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "6e783e84c0fbccf4986157f1f47a1beaa8b36da9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "cathedral-gold",
-   "text": "The Cathedral is gold on the game map, so rooms 359 and 360 have no outline (R-06). Only plain floor lies under it, and the two walls of the approach end open at 1552,880 and 1582,901: the gold shape must cover that floor and meet both ends. Its doors _6fa, _6fb and _6fc show no opening on purpose.",
    "applies_to": {
     "box": [
      1460,
@@ -50,6 +66,8 @@
      1000
     ]
    },
+   "id": "cathedral-gold",
+   "text": "The Cathedral is gold on the game map, so rooms 359 and 360 have no outline (R-06). Only plain floor lies under it, and the two walls of the approach end open at 1552,880 and 1582,901: the gold shape must cover that floor and meet both ends. Its doors _6fa, _6fb and _6fc show no opening on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -59,8 +77,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "chimney-plinths",
-   "text": "Four small gold buildings of the game map stand beside the guild landings, at about 746,343, 688,400, 680,660 and 680,736. The drawing leaves plain floor there: they need their gold shapes to make sense. Since the lowest height is set to -30, their plinths show as lighter patches in the darker yards: the gold should cover them as far as it can.",
    "applies_to": {
     "box": [
      660,
@@ -69,6 +85,8 @@
      760
     ]
    },
+   "id": "chimney-plinths",
+   "text": "Four small gold buildings of the game map stand beside the guild landings, at about 746,343, 688,400, 680,660 and 680,736. The drawing leaves plain floor there: they need their gold shapes to make sense. Since the lowest height is set to -30, their plinths show as lighter patches in the darker yards: the gold should cover them as far as it can.",
    "for": [
     "decorator",
     "reviewer"
@@ -78,8 +96,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "guild-lower-halls",
-   "text": "Rooms 349 and 352 lie at -12, partly under the street at 0 to -4. The part under the street is dashed on walls-hidden, so that no solid line crosses the way. The solid street wall runs over their doors _6f1 and _6f4: the doors are below it and open into the dashed hall, so the report of a wall through them is expected.",
    "applies_to": {
     "box": [
      590,
@@ -88,6 +104,8 @@
      780
     ]
    },
+   "id": "guild-lower-halls",
+   "text": "Rooms 349 and 352 lie at -12, partly under the street at 0 to -4. The part under the street is dashed on walls-hidden, so that no solid line crosses the way. The solid street wall runs over their doors _6f1 and _6f4: the doors are below it and open into the dashed hall, so the report of a wall through them is expected.",
    "for": [
     "decorator",
     "reviewer"
@@ -97,8 +115,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "yard-under-walk",
-   "text": "The south yard of Laborman's Way (-12) is reached from the north yard under the plank walk at y 602-627, between the dashed lines. svgq reach calls it an island because the walk's edges are closed above it.",
    "applies_to": {
     "box": [
      664,
@@ -107,6 +123,8 @@
      770
     ]
    },
+   "id": "yard-under-walk",
+   "text": "The south yard of Laborman's Way (-12) is reached from the north yard under the plank walk at y 602-627, between the dashed lines. svgq reach calls it an island because the walk's edges are closed above it.",
    "for": [
     "decorator",
     "reviewer"
@@ -116,8 +134,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "landing-door",
-   "text": "The exit to Carpenter's Landing is a door at yard level (-12) in the wall under the stairs, seen in 3D. The gap at 813,597 is that door, not a way onto the stairs. Nothing is drawn past it, as the stairs lie over it.",
    "applies_to": {
     "box": [
      795,
@@ -126,6 +142,8 @@
      612
     ]
    },
+   "id": "landing-door",
+   "text": "The exit to Carpenter's Landing is a door at yard level (-12) in the wall under the stairs, seen in 3D. The gap at 813,597 is that door, not a way onto the stairs. Nothing is drawn past it, as the stairs lie over it.",
    "for": [
     "decorator",
     "reviewer"
@@ -135,8 +153,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "inn-inner-door",
-   "text": "Door _6fd is inside the Phoenix Perch Inn, between its hall and a bedroom. The inn has one outline with both, as on the game map, so that door has no gap.",
    "applies_to": {
     "box": [
      700,
@@ -145,6 +161,8 @@
      1086
     ]
    },
+   "id": "inn-inner-door",
+   "text": "Door _6fd is inside the Phoenix Perch Inn, between its hall and a bedroom. The inn has one outline with both, as on the game map, so that door has no gap.",
    "for": [
     "decorator",
     "reviewer"
@@ -154,8 +172,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "moat-railing",
-   "text": "The outer line of the moat follows its railing, as on the game map. The data's water runs on past it in boxes: end the water at the line. The black water south-west of the bridge at 1408-1510,1184-1280 is not on the game map and has no line.",
    "applies_to": {
     "box": [
      1011,
@@ -164,6 +180,8 @@
      1280
     ]
    },
+   "id": "moat-railing",
+   "text": "The outer line of the moat follows its railing, as on the game map. The data's water runs on past it in boxes: end the water at the line. The black water south-west of the bridge at 1408-1510,1184-1280 is not on the game map and has no line.",
    "for": [
     "decorator",
     "reviewer"
@@ -173,8 +191,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "chateau-end",
-   "text": "The drawbridge runs on past its north end (y 724) in a short faint piece, 1203-1229,692-724: the way to the Chateau d'Oraguille, where the data ends. It is no exit in the brief, but the game map names it.",
    "applies_to": {
     "box": [
      1190,
@@ -183,6 +199,8 @@
      800
     ]
    },
+   "id": "chateau-end",
+   "text": "The drawbridge runs on past its north end (y 724) in a short faint piece, 1203-1229,692-724: the way to the Chateau d'Oraguille, where the data ends. It is no exit in the brief, but the game map names it.",
    "for": [
     "decorator",
     "reviewer"
@@ -192,8 +210,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "stairs-seen",
-   "text": "Stairs seen: 576-598,947-998; 627-666,912-934; 576-600,858-896; 666-691,499-523 and 562-588; 691-738,525-563; 640-664,653-680 and 717-743; the same pair turned at the Carpenters' Guild, about 665,382 and 718,335; 758-800,612-651; 757-803,742-785; 803-845,540-582; 801-845,582-627; inn 786-806,990-1010; furniture shop 868-893,1046-1056; approach to the Cathedral about 1462,993; consulate doors.",
    "applies_to": {
     "box": [
      560,
@@ -202,6 +218,8 @@
      1210
     ]
    },
+   "id": "stairs-seen",
+   "text": "Stairs seen: 576-598,947-998; 627-666,912-934; 576-600,858-896; 666-691,499-523 and 562-588; 691-738,525-563; 640-664,653-680 and 717-743; the same pair turned at the Carpenters' Guild, about 665,382 and 718,335; 758-800,612-651; 757-803,742-785; 803-845,540-582; 801-845,582-627; inn 786-806,990-1010; furniture shop 868-893,1046-1056; approach to the Cathedral about 1462,993; consulate doors.",
    "for": [
     "decorator"
    ],
@@ -210,8 +228,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "kerbs",
-   "text": "The kerbs between lawn and road, which the game map draws, are not in walls: the floor colour changes there. The fountain and the flower beds have plain floor under them.",
    "applies_to": {
     "box": [
      690,
@@ -220,12 +236,33 @@
      1310
     ]
    },
+   "id": "kerbs",
+   "text": "The kerbs between lawn and road, which the game map draws, are not in walls: the floor colour changes there. The fountain and the flower beds have plain floor under them.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-23"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1470,
+     1172,
+     1546,
+     1246
+    ]
+   },
+   "id": "residential-bridge-drawn",
+   "text": "Remark residential-bridge: the way to the Residential Area narrows on purpose to a bridge 18 px wide, from 1492,1210 and 1504,1198 to 1505,1223 and 1517,1211. The notch on each side of it is where the ground drops 8 yalms to black water. The remark wants no new water, so both notches stay bare and the moat still ends at its line, at 1510,1187. Laid floor goes on to the line 1502,1234 to 1530,1206, where natural ground begins.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -257,6 +294,22 @@
    },
    "outputs": {
     "drawing.svg": "438044b06a69a95a0c726ab48fecec6d077c306a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "3a72e79026625f37f8f7c6a904794aff299ba08c",
+    "edges.geojson": "f455778780c312d72249cc13ed48db0e7f457147",
+    "features.geojson": "0aa19344918a4669ac213839347005ba6a285b5c",
+    "frame.json": "0f0e75781372f851726cff1c8f2dcd88c4cc7ac8",
+    "trim.json": "723699aa383e54d7b6e0be5d947c6c2e0e783588",
+    "walkable.geojson": "6e783e84c0fbccf4986157f1f47a1beaa8b36da9"
+   },
+   "outputs": {
+    "drawing.svg": "adbbb0305e5d35c55bdb1dfadb1baff12a83afe2"
    }
   }
  ]
