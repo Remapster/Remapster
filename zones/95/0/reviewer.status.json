@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -310,7 +310,31 @@
    "new_remarks": [
     "decorator:ticket-2026-12-31"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2027-01-01",
+     "reviewed": {
+      "decor.svg": "756aad1168a9d3c445b2c6f20beb21ff1397c68d",
+      "drawing.svg": "dd491def368f74393f580eb139b9b92a86e17f32",
+      "labels.json": "bbd06502158c7b85aeaa31ca1c5288c9b6b52d5e",
+      "map.svg": "b70435dac2a1b6303822f678507e71a4fe665cd3"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:balga-tunnel-ledge": "588657f25acd",
+      "cartographer:horutoto-towers-as-115": "c8cf6fe2088d",
+      "decorator:balga-tunnel-no-arrow": "02100d0ae8b5",
+      "decorator:banner-windurst": "714c94f6604a",
+      "decorator:horutoto-towers-as-115": "c8cf6fe2088d",
+      "decorator:one-way-arrows-from-115": "7cc112aa78ff",
+      "decorator:ticket-2026-12-31": "e3f5b8094146",
+      "reviewer:horutoto-towers-as-115": "c8cf6fe2088d",
+      "reviewer:one-way-arrows-from-115": "7cc112aa78ff"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -319,7 +343,57 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2027-01-01",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:balga-tunnel-ledge",
+     "cartographer:horutoto-towers-as-115",
+     "decorator:balga-tunnel-no-arrow",
+     "decorator:banner-windurst",
+     "decorator:horutoto-towers-as-115",
+     "decorator:one-way-arrows-from-115",
+     "decorator:ticket-2026-12-31",
+     "reviewer:horutoto-towers-as-115",
+     "reviewer:one-way-arrows-from-115"
+    ],
+    "remarks": {
+     "cartographer:balga-tunnel-ledge": "588657f25acd",
+     "cartographer:horutoto-towers-as-115": "c8cf6fe2088d",
+     "decorator:balga-tunnel-no-arrow": "02100d0ae8b5",
+     "decorator:banner-windurst": "714c94f6604a",
+     "decorator:horutoto-towers-as-115": "c8cf6fe2088d",
+     "decorator:one-way-arrows-from-115": "7cc112aa78ff",
+     "decorator:ticket-2026-12-31": "e3f5b8094146",
+     "reviewer:horutoto-towers-as-115": "c8cf6fe2088d",
+     "reviewer:one-way-arrows-from-115": "7cc112aa78ff"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e7f46307516c37b695d35ce5cd000ffa57291ddd",
+      "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+      "walkable.geojson": "b37767059774a12750f8bc17c1de7fcb3180f452"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "63b9eee8b7af5b9f8df508d0198bbbb261570436",
+      "edges.geojson": "3bf4e32711468baf55ae94acb0cfe31864b2c713",
+      "features.geojson": "e7f46307516c37b695d35ce5cd000ffa57291ddd",
+      "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+      "trim.json": "e1aaac4dc17c904bfeb322ab3298c8ee9822f7d9",
+      "walkable.geojson": "b37767059774a12750f8bc17c1de7fcb3180f452"
+     },
+     "decorator": {
+      "decorator.feedback.json": "6cc62fd5b58c73e946ed3be388d3c3dc30d69e32",
+      "drawing.svg": "dd491def368f74393f580eb139b9b92a86e17f32",
+      "edges.geojson": "3bf4e32711468baf55ae94acb0cfe31864b2c713",
+      "features.geojson": "e7f46307516c37b695d35ce5cd000ffa57291ddd",
+      "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+      "trim.json": "e1aaac4dc17c904bfeb322ab3298c8ee9822f7d9",
+      "walkable.geojson": "b37767059774a12750f8bc17c1de7fcb3180f452"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -377,6 +451,16 @@
    "by": "coordinator",
    "at": "2027-01-01",
    "what": "loop 4 started: regeneration ticket #1870; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2027-01-01",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
