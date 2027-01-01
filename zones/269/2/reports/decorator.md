@@ -1,16 +1,19 @@
-# Decorator, map 269/2 (Moh Gates), r0 of the ticket run
+# Decorator, map 269/2 (Moh Gates), r1 of the ticket run
+
+## Findings
+
+- F003, fixed: the name "Morimar Basalt Fields" (type door, two lines) stands west of the end chamber at E-9, clear of the walls and grid lines.
 
 ## Remarks
 
 - ticket-2026-12-31, not done: the name "Ra'Kaznar Inner Court" is not placed. N-02 (Akaden and Spalose, 2026-12-30) also says "Teleports inside the zone and places of arrival have none", which the ticket leaves out. The brief marks the point at (1120, 768) "people only arrive here; Teleport from". The remark is by Bev, so the editors' rule counts more.
 
-Nothing on the map changed: `decor.svg` and `labels.json` are as they were, both empty.
+The label of F003 is the only change to the map. `decor.svg` is as it was, without shapes.
 
 ## For an editor to decide
 
-- Morimar Basalt Fields (265) at (672, 1153), E-9: the brief marks it "people only leave here; Teleport to", so by N-02 it should have its name. The ticket does not ask for it and says nothing else needs to change, so it is not added.
-- Both marks in the brief were set by hand. If the two directions are swapped, the ticket is right about Ra'Kaznar Inner Court. I could not check the directions against anything else here.
-- A clear place for either name is in `handoff.json`.
+- Both marks in the brief were set by hand. If the two directions are swapped, the ticket is right about Ra'Kaznar Inner Court, and the name at E-9 has to go. I could not check the directions against anything else here.
+- A clear place for Ra'Kaznar Inner Court is in `handoff.json`.
 
 ## State of the decor
 

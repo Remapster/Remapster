@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -52,6 +52,25 @@
     "trim.json": "9b07cc0e98d3d5bb707f736e2d5224618a3fcbfa",
     "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "ac938ae48167f9f06eae1dfd4a95cb412f05fa66",
+    "drawing.svg": "52e8ba99c9123a88bb140b165612893503b36e25",
+    "edges.geojson": "784772d3dd755eecafd2d5b54f4aebbbfd3980c5",
+    "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",
+    "frame.json": "905e694f98ad19de93f54b129a14d578dd013086",
+    "trim.json": "9b07cc0e98d3d5bb707f736e2d5224618a3fcbfa",
+    "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -82,8 +101,8 @@
      1242
     ]
    },
-   "id": "no-names",
-   "text": "labels.json is empty: the game map prints no name but the title, and the brief has no exit with an id. The two teleports are in the entries teleport-276-arrival and teleport-265-name.",
+   "id": "one-name",
+   "text": "The map has one label on purpose, teleport.morimar (F003). The game map prints no name but the title, and the brief has no exit with an id. For the teleport at I-6 see teleport-276-arrival.",
    "for": [
     "reviewer"
    ],
@@ -138,7 +157,7 @@
      1180
     ]
    },
-   "text": "The brief marks the teleport to Morimar Basalt Fields (265) at 672,1153 'people only leave here; Teleport to' (set by hand). By N-02 this one should have its zone's name, and the map has none. It is not added, because ticket-2026-12-31 says that nothing else needs to change. Please decide. A place that is clear: type door, anchor 672,1153, offset -90,-2.6, wrap 169.",
+   "text": "The teleport to Morimar Basalt Fields (265) has its name since F003, by N-02, though ticket-2026-12-31 says that nothing else needs to change. The chamber stays closed and has no arrow: it is a teleport, not a zone line. Its direction, 'Teleport to', was set by hand in the data.",
    "for": [
     "reviewer",
     "editor"
@@ -181,6 +200,24 @@
    "outputs": {
     "decor.svg": "c3ca7f901771965c2dc58c95cd26cf39b464e0b9",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "ac938ae48167f9f06eae1dfd4a95cb412f05fa66",
+    "drawing.svg": "52e8ba99c9123a88bb140b165612893503b36e25",
+    "edges.geojson": "784772d3dd755eecafd2d5b54f4aebbbfd3980c5",
+    "features.geojson": "8c7716f08ed3c31327fd5a941258f2ba33c5ed04",
+    "frame.json": "905e694f98ad19de93f54b129a14d578dd013086",
+    "trim.json": "9b07cc0e98d3d5bb707f736e2d5224618a3fcbfa",
+    "walkable.geojson": "7c4512e87434d59ca71cf9b0b7d8fa4bd30500ae"
+   },
+   "outputs": {
+    "decor.svg": "c3ca7f901771965c2dc58c95cd26cf39b464e0b9",
+    "labels.json": "562297a1b5491cd745e5c66f1cbe270182f3c4e3"
    }
   }
  ]
