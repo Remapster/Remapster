@@ -19,6 +19,42 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "65e80da923e409b3eaaa3df077d61f4ab7ece4fe",
+    "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+    "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+    "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+    "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+    "walkable.geojson": "54ed657dc3e9a929692ef9af14e5ae20278fb025"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "65e80da923e409b3eaaa3df077d61f4ab7ece4fe",
+    "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+    "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+    "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+    "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+    "walkable.geojson": "54ed657dc3e9a929692ef9af14e5ae20278fb025"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -64,8 +100,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "causeway-gates",
-   "text": "Doors _3e2 and _3e3 stand on the causeway between two pools. The game map draws the strip there as floor, so it is drawn as open causeway, with no room and no line across.",
    "applies_to": {
     "box": [
      978,
@@ -74,6 +108,8 @@
      1355
     ]
    },
+   "id": "causeway-gates",
+   "text": "Doors _3e2 and _3e3 stand on the causeway between two pools. The game map draws the strip there as floor, so it is drawn as open causeway, with no room and no line across.",
    "for": [
     "decorator",
     "reviewer"
@@ -93,8 +129,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "frame-cut",
-   "text": "The outermost alcove of each outer hall reaches past the map's frame (to x = 29 and 2019). It is cut at the frame.",
    "applies_to": {
     "box": [
      60,
@@ -103,6 +137,8 @@
      1262
     ]
    },
+   "id": "frame-cut",
+   "text": "The outermost alcove of each outer hall reaches past the map's frame (to x = 29 and 2019). It is cut at the frame.",
    "for": [
     "decorator",
     "reviewer"
@@ -112,8 +148,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "frame-cut-east",
-   "text": "As frame-cut, on the east side.",
    "applies_to": {
     "box": [
      1938,
@@ -122,6 +156,8 @@
      1262
     ]
    },
+   "id": "frame-cut-east",
+   "text": "As frame-cut, on the east side.",
    "for": [
     "decorator",
     "reviewer"
@@ -131,8 +167,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "lower-chamber-1",
-   "text": "A chamber level with the sunken floor; people enter it by a way under the walk round the hall, so it has no opening on the drawn level.",
    "applies_to": {
     "box": [
      72,
@@ -141,7 +175,9 @@
      1154
     ]
    },
+   "id": "lower-chamber-1",
    "meant": true,
+   "text": "A chamber level with the sunken floor; people enter it by a way under the walk round the hall, so it has no opening on the drawn level.",
    "for": [
     "reviewer"
    ],
@@ -150,8 +186,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "lower-chamber-2",
-   "text": "A chamber level with the sunken floor; people enter it by a way under the walk round the hall, so it has no opening on the drawn level.",
    "applies_to": {
     "box": [
      1921,
@@ -160,7 +194,9 @@
      1154
     ]
    },
+   "id": "lower-chamber-2",
    "meant": true,
+   "text": "A chamber level with the sunken floor; people enter it by a way under the walk round the hall, so it has no opening on the drawn level.",
    "for": [
     "reviewer"
    ],
@@ -169,8 +205,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "lower-chamber-3",
-   "text": "A chamber level with the sunken floor; people enter it by a way under the walk round the hall, so it has no opening on the drawn level.",
    "applies_to": {
     "box": [
      1504,
@@ -179,7 +213,9 @@
      619
     ]
    },
+   "id": "lower-chamber-3",
    "meant": true,
+   "text": "A chamber level with the sunken floor; people enter it by a way under the walk round the hall, so it has no opening on the drawn level.",
    "for": [
     "reviewer"
    ],
@@ -188,8 +224,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "lower-chamber-4",
-   "text": "A chamber level with the sunken floor; people enter it by a way under the walk round the hall, so it has no opening on the drawn level.",
    "applies_to": {
     "box": [
      480,
@@ -198,7 +232,9 @@
      619
     ]
    },
+   "id": "lower-chamber-4",
    "meant": true,
+   "text": "A chamber level with the sunken floor; people enter it by a way under the walk round the hall, so it has no opening on the drawn level.",
    "for": [
     "reviewer"
    ],
@@ -207,8 +243,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "band-chamber-1",
-   "text": "A chamber under the raised strip; its door opens under the strip's edge to the low basin beside it.",
    "applies_to": {
     "box": [
      469,
@@ -217,7 +251,9 @@
      1310
     ]
    },
+   "id": "band-chamber-1",
    "meant": true,
+   "text": "A chamber under the raised strip; its door opens under the strip's edge to the low basin beside it.",
    "for": [
     "reviewer"
    ],
@@ -226,8 +262,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "band-chamber-2",
-   "text": "A chamber under the raised strip; its door opens under the strip's edge to the low basin beside it.",
    "applies_to": {
     "box": [
      1544,
@@ -236,13 +270,109 @@
      1310
     ]
    },
+   "id": "band-chamber-2",
    "meant": true,
+   "text": "A chamber under the raised strip; its door opens under the strip's edge to the low basin beside it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "south-edge-ends",
+   "text": "The south edge of the land at y 1452 ends free at x 84 and x 1960 on purpose: the game map's line fades out there.",
+   "applies_to": {
+    "box": [
+     80,
+     1446,
+     1964,
+     1458
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hall-shadows",
+   "text": "For F004: in my preview of this round a soft dark patch still lies on the walk at about 295,1070, and one at about 98,1230. At 148,1060 I see next to nothing. I looked closely at the outer hall west only. Nothing in the drawing was changed for it.",
+   "applies_to": {
+    "box": [
+     60,
+     1040,
+     340,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-road-step",
+   "text": "ledge-335 closes the inner ring road from wall to wall on purpose: a step of 3 yalms, high in the south (4 yalms), low in the north (1 yalm). People can only get down it, northwards. The arrow is yours (F006).",
+   "applies_to": {
+    "box": [
+     702,
+     1254,
+     742,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ring-road-step-east",
+   "text": "As ring-road-step, on the east side: ledge-336.",
+   "applies_to": {
+    "box": [
+     1306,
+     1254,
+     1346,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "ramp-side",
+   "text": "ledge-337 and its mirror ledge-338 are the side of a ramp, high in the north-west. They end in the open on purpose, where the ramp comes down to the ground; people walk round the end.",
+   "applies_to": {
+    "box": [
+     668,
+     1070,
+     698,
+     1098
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -259,6 +389,38 @@
    },
    "outputs": {
     "drawing.svg": "1bfa40823508216eae52d908db7559401a0db1df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "65e80da923e409b3eaaa3df077d61f4ab7ece4fe",
+    "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+    "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+    "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+    "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+    "walkable.geojson": "54ed657dc3e9a929692ef9af14e5ae20278fb025"
+   },
+   "outputs": {
+    "drawing.svg": "14e7dd87018ccc5da94d97729be727b84fd53028"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "65e80da923e409b3eaaa3df077d61f4ab7ece4fe",
+    "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+    "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+    "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+    "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+    "walkable.geojson": "54ed657dc3e9a929692ef9af14e5ae20278fb025"
+   },
+   "outputs": {
+    "drawing.svg": "4c0c87e6d2170d7b23cf88dbb9de0c24795c647a"
    }
   }
  ]
