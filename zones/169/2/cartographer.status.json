@@ -88,6 +88,24 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "feaf8c54c5441287b458ba1e6d51fb6e0f1f8256",
+    "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+    "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+    "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+    "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+    "walkable.geojson": "c9ddc484e0f5b7aba82c07fe6f626749248a6601"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -197,9 +215,9 @@
      1066
     ]
    },
-   "id": "sunken-north-west",
+   "id": "dry-north-west",
    "meant": true,
-   "text": "The four sunken floors of this round hall, 2 to 5 yalms under the walkways, are ponds: the brief lists them under Hollows with water, and by W-12 that goes before the 3D view, which shows bare ground. Their floor is left out. Decorator: please fill the four outlines with the pond class. This replaces what F004 settled (floor, no pits), as the water was not known then. Two gaps in the kerb, at (917, 1034) and (906, 1045), lead from the broken corner with the roots down into the water; each has a light shore line, as the water is shallow. The water joins under two walkways, as the faint lines show. The corner itself is walked floor and stays dry. A root lies across the gaps, so it is not proven that players get past it. The low kerb across each pond has no line.",
+   "text": "The four sunken floors of this round hall, 2 to 5 yalms under the walkways, are dry floor, by the remark canal-is-dry: no pond, no pit, no shore line. That remark goes before the brief's table Hollows with water. Two gaps in the kerb, at (917, 1034) and (906, 1045), are open on purpose: they lead from the south-east corner with the roots down to two of the floors. The other two join these under two walkways, as the faint lines show, so none is an island. A root lies across the gaps, so it is not proven that players get past it. The low kerb across each floor has no line.",
    "for": [
     "decorator",
     "reviewer"
@@ -217,9 +235,9 @@
      1194
     ]
    },
-   "id": "sunken-south-east",
+   "id": "dry-south-east",
    "meant": true,
-   "text": "The four sunken floors of this round hall, 2 to 5 yalms under the walkways, are ponds: the brief lists them under Hollows with water, and by W-12 that goes before the 3D view, which shows bare ground. Their floor is left out. Decorator: please fill the four outlines with the pond class. This replaces what F004 settled (floor, no pits), as the water was not known then. Two gaps in the kerb, at (1003, 1142) and (1014, 1131), lead from the broken corner with the roots down into the water; each has a light shore line, as the water is shallow. The water joins under two walkways, as the faint lines show. The corner itself is walked floor and stays dry. A root lies across the gaps, so it is not proven that players get past it. The low kerb across each pond has no line.",
+   "text": "The four sunken floors of this round hall, 2 to 5 yalms under the walkways, are dry floor, by the remark canal-is-dry: no pond, no pit, no shore line. That remark goes before the brief's table Hollows with water. Two gaps in the kerb, at (1003, 1142) and (1014, 1131), are open on purpose: they lead from the north-west corner with the roots down to two of the floors. The other two join these under two walkways, as the faint lines show, so none is an island. A root lies across the gaps, so it is not proven that players get past it. The low kerb across each floor has no line.",
    "for": [
     "decorator",
     "reviewer"
@@ -237,9 +255,9 @@
      869
     ]
    },
-   "id": "sump-1",
+   "id": "channel-end-1",
    "meant": true,
-   "text": "The end of the channel, 2 yalms deeper than the rest, before a grating. The brief has water in it, so its floor is left out: decorator, please fill it as a pond.",
+   "text": "The end of the channel, 2 yalms deeper than the rest, before a grating. It is dry floor, by the remark canal-is-dry: no pond and no pit. On the preview compose gives it the plain tone, lighter than the channel beside it, though it lies deeper; the drawing does not set this.",
    "for": [
     "decorator",
     "reviewer"
@@ -257,9 +275,9 @@
      1317
     ]
    },
-   "id": "sump-2",
+   "id": "channel-end-2",
    "meant": true,
-   "text": "The end of the channel, 2 yalms deeper than the rest, before a grating. The brief has water in it, so its floor is left out: decorator, please fill it as a pond.",
+   "text": "The end of the channel, 2 yalms deeper than the rest, before a grating. It is dry floor, by the remark canal-is-dry: no pond and no pit. On the preview compose gives it the plain tone, lighter than the channel beside it, though it lies deeper; the drawing does not set this.",
    "for": [
     "decorator",
     "reviewer"
@@ -277,9 +295,9 @@
      925
     ]
    },
-   "id": "sump-3",
+   "id": "channel-end-3",
    "meant": true,
-   "text": "The end of the channel, 2 yalms deeper than the rest, before a grating. The brief has water in it, so its floor is left out: decorator, please fill it as a pond.",
+   "text": "The end of the channel, 2 yalms deeper than the rest, before a grating. It is dry floor, by the remark canal-is-dry: no pond and no pit. On the preview compose gives it the plain tone, lighter than the channel beside it, though it lies deeper; the drawing does not set this.",
    "for": [
     "decorator",
     "reviewer"
@@ -297,9 +315,9 @@
      1129
     ]
    },
-   "id": "sump-4",
+   "id": "channel-end-4",
    "meant": true,
-   "text": "The end of the channel, 2 yalms deeper than the rest, before a grating. The brief has water in it, so its floor is left out: decorator, please fill it as a pond.",
+   "text": "The end of the channel, 2 yalms deeper than the rest, before a grating. It is dry floor, by the remark canal-is-dry: no pond and no pit. On the preview compose gives it the plain tone, lighter than the channel beside it, though it lies deeper; the drawing does not set this.",
    "for": [
     "decorator",
     "reviewer"
@@ -317,9 +335,9 @@
      1117
     ]
    },
-   "id": "sump-5",
+   "id": "channel-end-5",
    "meant": true,
-   "text": "The end of the channel, 2 yalms deeper than the rest, before a grating. The brief has water in it, so its floor is left out: decorator, please fill it as a pond.",
+   "text": "The end of the channel, 2 yalms deeper than the rest, before a grating. It is dry floor, by the remark canal-is-dry: no pond and no pit. On the preview compose gives it the plain tone, lighter than the channel beside it, though it lies deeper; the drawing does not set this.",
    "for": [
     "decorator",
     "reviewer"
@@ -624,25 +642,6 @@
   {
    "applies_to": {
     "box": [
-     461,
-     1050,
-     776,
-     1267
-    ]
-   },
-   "id": "west-tunnels-tone",
-   "text": "The west tunnels, box (461, 1050) to (776, 1267), and the round room, box (888, 1229) to (947, 1267), keep the plain tone though they lie at -21.5 like the darker north and south tunnels. The likely cause is that walkable.geojson has no floor in them, as the search never enters by the passage at (576, 1056). Please let it start there too; the drawing cannot set this.",
-   "for": [
-    "surveyor",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
      923,
      1051,
      997,
@@ -657,25 +656,6 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
-  },
-  {
-   "id": "small-water",
-   "text": "The brief's table Hollows with water also has about 40 patches of 3 to 7 square yalms in the two big halls. They are 2 to 4 px across, less than an outline would take, so they are left as plain floor.",
-   "applies_to": {
-    "box": [
-     790,
-     1046,
-     1322,
-     1322
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -753,6 +733,22 @@
    },
    "outputs": {
     "drawing.svg": "ee4d75c85453193d53e7d312459f9ce8adefc67a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "feaf8c54c5441287b458ba1e6d51fb6e0f1f8256",
+    "edges.geojson": "f7f3c78e0d55a4b889fa01bda668cd069a549be1",
+    "features.geojson": "ef516e9ba9f4c36050df82ad6e74c3d78e4ea0f2",
+    "frame.json": "bbd4ff11b7cea00fb4e0e3ad12a0c4a7d5367608",
+    "trim.json": "ae28f9d3d72f597292f8c6054bdf3cb0f214781d",
+    "walkable.geojson": "c9ddc484e0f5b7aba82c07fe6f626749248a6601"
+   },
+   "outputs": {
+    "drawing.svg": "604f057daa4eb21606d4bf1a59ac94282d52a589"
    }
   }
  ]
