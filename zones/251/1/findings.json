@@ -26,6 +26,33 @@
     "H-13": "Hall ends at y 1644 as on the game map; the way past it is open and fades, the arrow starts at its end and Ro'Maeve stands below the tip. Clean."
    },
    "summary": "A clear, faithful map: the way runs open from Ro'Maeve to the shrine, and walls, gates, water and stairs sit on the data and match the game map. Two blemishes remain, both from compose: the gate arms end square, and the landings in the south hall have one stair line too many."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T03:27Z",
+   "reviewed": {
+    "decor.svg": "0e5b302b923d0e35548815ef36a06723cf158a1d",
+    "drawing.svg": "d1c9363d1a8fcfbd85c6e40fbd6985b165c4719c",
+    "labels.json": "fb3cc49c408423e7b11ea32ad46d3295392c121f",
+    "map.svg": "e6faa9375a0639d64250f5bc283bbc2eaec4dc00"
+   },
+   "coverage": {
+    "H-4": "The label Ru'Aun Gardens stands east of the hall, its leader ends in the middle of the round platform and crosses only the platform's ledge and the two water edges; no exit arrow. Platform, steps and water are whole.",
+    "H-5": "Shrine steps, the south end of the water and the neck to the long stairs join cleanly; the way is open.",
+    "H-6": "Long stairs and the way under the north gate are open, dashed under the gate top. The arms wall-911 and wall-921 still end square (F001).",
+    "H-7": "The gate's south edge, its steps and the narrow way join; the way is open from wall to wall.",
+    "H-8": "Round platform with both statue bases closed and stairs on each side of them; people can walk round both. Clean.",
+    "H-9": "South gate as the north one: way dashed under the gate top, open at both ends, all lines join.",
+    "H-10": "The landing between the two flights is plain floor now (F002). The arms wall-912 and wall-922 still end square at y 1272 (F001).",
+    "H-11": "Two flights with a free landing between them, both walls straight and whole.",
+    "H-12": "Last pair of flights with a free landing; walls straight, the hall runs on without a seam.",
+    "H-13": "The hall narrows to the exit, its sides fade out, and the arrow to Ro'Maeve starts where they end."
+   },
+   "remarks": {
+    "decorator:platform-to-gardens": "followed"
+   },
+   "summary": "A clear, faithful map: the way runs open from Ro'Maeve to the round platform, and the new label Ru'Aun Gardens now says where that platform leads. The extra stair lines of the south hall are gone. One blemish is left, for compose: the four gate arms still end square."
   }
  ],
  "findings": [
@@ -59,6 +86,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so on the new map.svg: wall-911 and wall-921 end square at y 712, wall-912 and wall-922 at y 1272, at full width. W-10 asks for a taper."
     }
    ]
   },
@@ -79,7 +113,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "An extra stair line in each landing of the south hall",
@@ -91,6 +125,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The three extra lines are gone from map.svg; the landings at y 1260, 1388 and 1516 are plain floor, and each pair reads as two flights."
     }
    ]
   }

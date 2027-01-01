@@ -39,10 +39,10 @@ ALT, CTRL, SHIFT = 1, 2, 8
 class Browser:
     """A page of headless Chromium, by the DevTools protocol."""
 
-    def __init__(self, width=1366, height=768, scale=1):
+    def __init__(self, width=1366, height=768, scale=1, gpu=False):
         self.tmp = tempfile.mkdtemp(prefix='drive-edit-')
         self.p = subprocess.Popen([os.environ.get('CHROMIUM') or shutil.which('chromium') or 'chrome', '--headless=new', '--remote-debugging-port=0', '--no-first-run',
-                                   '--disable-extensions', f'--user-data-dir={self.tmp}', 'about:blank'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                   '--disable-extensions', *(['--enable-gpu', '--ignore-gpu-blocklist'] if gpu else []), f'--user-data-dir={self.tmp}', 'about:blank'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         port = os.path.join(self.tmp, 'DevToolsActivePort')
         until(lambda: os.path.exists(port) and open(port).read().count('\n'), 'Chromium starts', 20)
         self.port = int(open(port).readline())
@@ -269,7 +269,7 @@ class Drive:
              ('leaving', 'closed', 'older', 'stopped', 'asked', 'broken', 'sizes'),
              ('two_people', 'filtered', 'together', 'next_map', 'known'),
              ('ten',),
-             ('signs', 'signs_saved', 'signs_of_two', 'signs_automatic', 'names', 'doors'),
+             ('grid', 'signs', 'signs_saved', 'signs_of_two', 'signs_automatic', 'names', 'doors'),
              ('markers', 'markers_crowded', 'markers_saved', 'markers_floors', 'markers_of_two', 'markers_alternate', 'nation'),
              ('send',),
              ('others', 'others_side', 'others_wiper', 'others_peek', 'others_elsewhere', 'others_gone'))
@@ -284,7 +284,7 @@ class Drive:
         self.wait("tab?.map === '230/0' && !!tab.state", '230/0 opens', 30)
         self.quiet()
         self.ok('the map opens from the start page', js('tab.state.labels.length') >= 21)
-        self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
+        self.wait('[...document.querySelectorAll("#stage img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
         self.shot('map')
         steps = self.PARTS[self.part - 1]
         if not {'two_people', 'remarks'} & {*steps}:       # these are asked who it is
@@ -573,7 +573,7 @@ class Drive:
         self.wait('!tabs[0].job', 'compose ends', 180)
         self.ok('it ended well', js('tabs[0].result?.state') == 'done')
         self.button('Compare before and after')
-        self.wait("tab.compare && document.querySelectorAll('#stage > img').length > 5 && [...document.querySelectorAll('#stage > img')].every(i => i.complete)", 'the two pictures', 20)
+        self.wait("tab.compare && document.querySelectorAll('#stage img').length > 5 && [...document.querySelectorAll('#stage img')].every(i => i.complete)", 'the two pictures', 20)
         time.sleep(.5)
         self.shot('compare')
         was = js('tab.state.labels')
@@ -585,7 +585,7 @@ class Drive:
         b.key('y', CTRL)
         self.quiet()
         self.ok('and redo', not js('tab.compare') and js('tab.state.labels') == was)
-        self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
+        self.wait('[...document.querySelectorAll("#stage img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
         self.shot('after')
 
     # ---- sending, to a bare repository that git takes for GitHub
@@ -858,6 +858,32 @@ class Drive:
         """What a run does before it composes: `mg signs`, and then compose."""
         for what in ('signs', 'compose')[:1 + compose]:
             subprocess.run([sys.executable, '-m', 'tools.mapgen', what, key], cwd=self.repo, check=True, capture_output=True)
+
+    def grid(self):
+        """The grid shows on a map with the box of the signs, drawn by the processor and by the graphics card: on OpenGL, Chromium drew nothing of it."""
+        for gpu in (False, True):
+            b = Browser(gpu=gpu)
+            try:
+                until(lambda: b.js("document.readyState === 'complete'"), 'an empty page')
+                by = b.js("(g => g ? g.getParameter(g.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? g.RENDERER) : 'the processor')(document.createElement('canvas').getContext('webgl'))")
+                b.call('Page.navigate', url=self.server.url)
+                until(lambda: b.js("typeof START !== 'undefined' && START.maps.length > 0"), 'the start page')
+                b.js("by = 'Akaden', localStorage.setItem('edit.by', by), void openMap('61/0')")
+                until(lambda: b.js("tab?.map === '61/0' && !!tab.stage?.ready && !tab.drawing && !asked && !!tab.stage.hole"), 'the map with its box', 30)
+                both = b.js("[...document.querySelectorAll('#stage *')].filter(e => (s => s.clipPath !== 'none' && s.mixBlendMode !== 'normal')(getComputedStyle(e))).length")
+                self.ok('no layer has a clip and a blend mode at once', both == 0)
+                seen = []
+                for show in ('', 'hidden'):
+                    b.js(f"tab.stage.grid.style.visibility = '{show}'")
+                    time.sleep(.4)
+                    path = os.path.join(self.shots, f'{self.part}-grid-{"gpu" if gpu else "cpu"}{"-without" if show else ""}.png')
+                    b.shot(path)
+                    with Image.open(path) as im:
+                        seen.append(np.asarray(im.convert('RGB')).astype(int))
+                n = int((abs(seen[0] - seen[1]).max(2) > 12).sum())
+                self.ok(f'the grid shows, drawn by {by}: {n} px', n > 10000)
+            finally:
+                b.close()
 
     def signs_drawn(self):
         self.wait('!tab.drawing && drawn.get(tab.state.signs) !== undefined', 'the signs are drawn')
@@ -2101,7 +2127,7 @@ class Drive:
         self.b.key('0')
         self.shot('scaled')
         self.open('82', '82/0')
-        self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
+        self.wait('[...document.querySelectorAll("#stage img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
         self.shot('alternate')
         self.b.size(1366, 768)
         self.b.key('?')

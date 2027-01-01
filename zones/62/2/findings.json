@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "62/2",
- "next_id": 10,
+ "next_id": 12,
  "rounds": [
   {
    "loop": 1,
@@ -153,6 +153,61 @@
     "decorator:tunnel-step-arrows": "followed"
    },
    "summary": "The map keeps all it had and now shows the three steps in the tunnels at H-7, K-6 and G-9, each with a ledge from wall to wall and a small red arrow. The platform front in the end hall is new and matches the heights and the 3D view. Every way can be followed; only the small tone patches of F009, for compose, are left."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2027-01-01T03:39Z",
+   "reviewed": {
+    "decor.svg": "7b52339ce367b2ef35c65859f687ce49c67911f2",
+    "drawing.svg": "1321f5953d3a725c290abab28b38f509b2b9c7de",
+    "labels.json": "0633afa58b3f3ca28572acf51af2ecdfe9704dad",
+    "map.svg": "ae634f53aac78ab39a3e044cf1869a7b23488777"
+   },
+   "coverage": {
+    "E-6": "the high tunnel bends to exit z1qk, tone steps along its ramp, walls whole; the seam at its south end is raised at E-7",
+    "F-6": "north end of the canyon pit closed, bridge at y 800 open on both sides, upper ledges as handed on",
+    "E-7": "a hair-thin paper-coloured seam crosses the road at exit z1qk (raised); the arrow is clear of the lower cave; the small door boxes _1qt, _1qu, _1qv, _jqc stand free in the chamber, no doorways",
+    "F-7": "canyon pit whole, doorway _1qe open, bridge at y 928 open; the pale wedge of F009 is gone",
+    "H-6": "hall with pool wall-56, pools wall-82 and wall-83 join the wall, way between them open, clean",
+    "G-7": "pools, curved pool and furnace clear; the south side of the road past z1qi ends ragged (raised); its arrow points to its name",
+    "H-7": "ledge-3 runs wall to wall under its arrow pointing east, doorway _1qc open, corridors clean",
+    "I-6": "corridor walls whole, both turns open, clean",
+    "J-6": "junction open to all three sides, clean",
+    "I-7": "two pools on the walls, wide way between them, all lines join",
+    "J-7": "corridor to the east bridge, clean",
+    "K-6": "ledge-4 runs wall to wall under its arrow pointing east, the passage to 62/1 fades out open",
+    "D-9": "road past exit z1qm turns north as in the data and fades at its arrow, tone steps along the ramp",
+    "E-8": "corridor walls whole, clean",
+    "E-9": "junction open to three sides, clean",
+    "F-8": "canyon pit, bridge at y 1056 and doorway _1qd open, pool wall-52 joins the wall",
+    "G-8": "pool wall-51 joins the wall, hall narrows into the south corridor, west end of the east canyon closed",
+    "F-9": "south end of the canyon pit closed, walkways taper off beside it, clean",
+    "G-9": "ledge-5 runs wall to wall under its arrow pointing south, doorway _1qn open",
+    "H-8": "bridge at x 1056 open at both ends, walkways taper off on the walls, clean",
+    "I-8": "sloping way climbs between its two lines from the north walkway to the ledge in d2 and is open there",
+    "H-9": "pools wall-53 and wall-54 on the walls, wide way between; the two lint slivers do not show",
+    "I-9": "chamber with doorway _1qb open, junction open, clean",
+    "J-8": "east bridge open, low tunnel dashed under the corridor, doorway _1qa open, cauldron clear of the wall",
+    "K-8": "east end of the canyon pit closed, clean",
+    "J-9": "lake wall-46 has no fill any more, its lines stay; low chamber dashed under the corridor, _jq boxes stand free in it, doorway _1ql open",
+    "K-9": "lakes wall-46 and wall-47 bare paper, rocks inside outlined, path between them light and open to the hall",
+    "L-9": "red arrow points east on the passage to 62/1, in the middle and free of the walls, doorway _1q9 open behind it, the way fades out",
+    "E-10": "chamber with pool wall-55, people walk round it, open to the passage",
+    "F-10": "red arrow points east on the passage to 62/1, in the middle and free of the walls, the way fades out open",
+    "I-10": "red arrow points west on the passage to 62/1, in the middle and free of the walls and of pool wall-59, the way fades out open",
+    "J-10": "lake wall-46 bare paper, outline closed, rocks inside outlined, clean",
+    "J-11": "west bay of the end hall with pools wall-60 and wall-62, clean",
+    "K-10": "causeway runs open between the two lakes to the end hall, lake outlines join it, doorway _1qp open",
+    "L-10": "east side of lake wall-47 closed, bare paper, clean",
+    "K-11": "platform front ledge-6 with its ramps open on both sides, its ends wide as at an opening; ledge-1 and ledge-2 join pools and wall, four pillars, clean",
+    "K-12": "back wall of the end hall closed, clean"
+   },
+   "remarks": {
+    "cartographer:lava-lakes": "followed",
+    "decorator:drops-to-map-1": "followed"
+   },
+   "summary": "Both changed remarks are followed: the two lava lakes show bare paper with their lines and rocks kept, and the three ways down to 62/1 at F-10, I-10 and L-9 each have a small red arrow. Every way can be followed, and the three tunnel steps are as before. Only two blemishes at the exits of the high tunnel are new, and the tone patches of F009 are gone."
   }
  ],
  "findings": [
@@ -566,7 +621,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Small tone patches with hard edges",
@@ -592,6 +647,74 @@
      "by": "reviewer",
      "status": "open",
      "text": "still there: the darker patch with a hard edge at the pit in K-9/a2 and the small pale wedge in F-7/a1 at about (710,861). Also in: J-8/c4 and d4, a pale patch with hard edges beside the cauldron, about (1316,1054) to (1328,1067)"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the floor is even at all three spots now, seen at zoom 8 to 10: no darker patch at the lake's edge in K-9/a2, no pale wedge in F-7/a1, no pale patch beside the cauldron in J-8"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "cartographer",
+   "cell": "E-7/b1",
+   "box": [
+    598,
+    833,
+    618,
+    836
+   ],
+   "ids": [
+    "floor-2",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "A thin seam crosses the road at exit z1qk",
+   "text": "Between the tunnel's floor and the short way past the exit a wedge of bare paper shows, up to 1 px high, from (598,834) to (617,835). floor-2 ends there on the slanted edge from (598,834) to (617,835), while floor-5 begins level at y 835 from x 598 to 618. E-02 wants the floor to go on without a seam. Right: floor-5 starts on the same two points as floor-2 ends on, (598,834) and (617,835); the rest of both shapes stays. I looked at four of the six other ways past an exit or passage close up, z1qi, z1qm, K-6 and I-10, and saw no such seam there.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "role": "compose",
+   "cell": "G-7/a1",
+   "box": [
+    836,
+    859,
+    849,
+    867
+   ],
+   "ids": [
+    "floor-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The road past exit z1qi ends with a ragged dark edge in the south",
+   "text": "The south side of the short way past the exit does not fade evenly: from about (837,866) to (848,861) its upper half fades while its lower half stays dark, with a stepped edge and a dark hook at the end. The north side beside it fades cleanly. E-02 wants all of it to fade out at the open end. Right: the whole width of the south line fades like the north one. floor-6 bends up there close above the hall's wall, which may be the reason.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

@@ -512,6 +512,11 @@ class ComposeTests(unittest.TestCase):
         self.assertAlmostEqual(road(182, 95), bare(182, 95), delta=12)
         self.assertAlmostEqual(road(205, 95), bare(205, 95), delta=2)
 
+    def test_a_sea_as_that_of_another_map(self):
+        for settings, seed in (({}, '44/1'), ({'sea_as': '4/2'}, '4/2')):
+            with mock.patch('tools.mapgen.compose.load_settings', return_value=settings):
+                self.assertEqual(compose.sea_seed('44/1'), seed)
+
     def test_open_sea_fades_out_from_the_coast(self):
         """Style guide S-05: water that reaches the square edge of the map is sea, full at every drawn coast, the floor's or not, and
         gone a short way out; a lake keeps its strength, and so does a narrow sea."""
