@@ -122,8 +122,8 @@ fn follows(scene: &str, by: f32, before: &[(String, [f32; 2])], after: &[(String
     assert!(one == two, "{scene}: {:?} became {:?}", one.get(other), two.get(other));
     assert!(before.len() > 3, "{scene}: {}", before.len());
     for (i, ((name, a), (_, b))) in before.iter().zip(after).enumerate() {
-        // What is as long as the window of the full map goes by the screen.
-        for n in (0..2).filter(|n| a[*n].min(b[*n]) < 1000.0) {
+        // What is as long as the window of the full map goes by the screen. What does not show has no size.
+        for n in (0..2).filter(|n| (0.0..1000.0).contains(&a[*n].min(b[*n]))) {
             // Each may be a pixel off, as things begin and end at whole ones.
             assert!((a[n] * by - b[n]).abs() < by + 1.1, "{scene}, {i} {name} x {by}: {a:?} became {b:?}");
         }
@@ -177,8 +177,9 @@ fn all_that_shows_and_all_that_can_be_clicked_follows_the_size() {
                     .collect()
             };
             // Two with as many digits, as the settings show them. At the largest one the track of the zoom gets shorter, as it always
-            // does where the tools have no room, and so do the rows of the settings, as the tab of the minimap has many.
-            for [one, two] in [[50.0, 90.0], [100.0, if zone == 9 { 110.0 } else { 140.0 }]] {
+            // does where the tools have no room, and the rows of the settings get lower, as the page of the minimap has so many.
+            let most = if zone == 9 || scene.starts_with("settings") { 110.0 } else { 150.0 };
+            for [one, two] in [[50.0, 90.0], [100.0, most]] {
                 let (before, after, by) = (of(one), of(two), two / one);
                 follows(scene, by, &hits(&before), &hits(&after));
                 follows(scene, by, &drawn(&before), &drawn(&after));

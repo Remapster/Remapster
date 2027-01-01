@@ -205,8 +205,18 @@ impl Full {
         *self = Self::default();
     }
 
+    /// One that shows without being open, as the settings show it, is open from now on. Under a menu that is there only a pinned one
+    /// shows. False when it was open already.
+    pub fn keep(&mut self, pinned: bool) -> bool {
+        let new = !self.open;
+        if new {
+            (self.open, self.pinned) = (true, pinned);
+        }
+        new
+    }
+
     pub fn toggle_pin(&mut self) {
-        self.pinned = !self.pinned;
+        self.pinned = self.open && !self.pinned;
         self.asked = None;
     }
 

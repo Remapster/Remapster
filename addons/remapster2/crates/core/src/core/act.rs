@@ -220,7 +220,12 @@ impl Core {
                 // Its tab would go on showing it.
                 self.open.panel_mut().filter(|p| p.tab == Tab::Full).into_iter().for_each(|p| p.tab = Tab::General);
             }
-            Action::TogglePin => self.full.toggle_pin(),
+            Action::TogglePin => {
+                // One that only its tab shows stays from now on, pinned.
+                if !self.full_visible() || !self.full.keep(true) {
+                    self.full.toggle_pin();
+                }
+            }
             Action::ToggleMaximized => self.change(|own, now| own.maximized = Some(!now.behaviour.maximized)),
             // All of it said, as the settings that the characters share may have another one.
             Action::ResetWindow => {
@@ -266,6 +271,7 @@ impl Core {
                 if let Some((id, map)) = self.shown_map()
                     && let Some(at) = Pin::place(map.world(units))
                 {
+                    self.keep_full();
                     self.open.close();
                     self.pins.add(id, at);
                     self.show_pins();
@@ -274,6 +280,7 @@ impl Core {
                 }
             }
             Action::EditPin(pin) => {
+                self.keep_full();
                 self.open.close();
                 self.pins.edit(pin);
             }
@@ -361,8 +368,16 @@ impl Core {
         let Some(files) = &self.files else { return };
         self.list = List::new(of, subject, self.home(), &self.index, &files.words, |map| self.can_draw(map));
         self.opened += 1;
+        self.keep_full();
         self.open.close();
         self.pins.window = None;
+    }
+
+    /// Somebody works with the full map. If only its tab of the settings shows it, it must not go with them.
+    fn keep_full(&mut self) {
+        if self.full_visible() {
+            self.full.keep(self.menu_open);
+        }
     }
 
     /// The map that the full map shows.

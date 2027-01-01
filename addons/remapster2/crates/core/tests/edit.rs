@@ -308,6 +308,77 @@ fn an_open_full_map_is_open_again_after_the_tabs() {
     assert_eq!(seen(&d), [false, true, false]);
 }
 
+/// The full map shows only because its tab is open. Who works with it there keeps it, when that ends the settings.
+#[test]
+fn work_on_the_full_map_of_the_tab_keeps_it() {
+    let pin = |d: &Desk| d.g.worker.pins().len();
+    let works: [(&str, fn(&mut Desk)); 5] = [
+        ("region", |d| d.act(Action::List(Choose::Region))),
+        ("map", |d| d.act(Action::List(Choose::Map))),
+        ("add a pin", |d| d.act(Action::AddPin([300.0, 300.0]))),
+        ("edit a pin", |d| {
+            // By its number, which is one of the first.
+            let found = (0..9).any(|pin| {
+                d.act(Action::EditPin(pin));
+                d.button(Action::PinDone).is_some()
+            });
+            assert!(found);
+        }),
+        ("pin it", |d| {
+            d.press(Action::TogglePin);
+            d.act(Action::Settings);
+        }),
+    ];
+    for (what, work) in works {
+        let mut d = Desk::new(PAPER);
+        if what == "edit a pin" {
+            d.act(Action::ToggleFull);
+            d.wait();
+            d.act(Action::AddPin([300.0, 300.0]));
+            d.act(Action::PinDone);
+            d.act(Action::ToggleFull);
+            d.wait();
+        }
+        let before = pin(&d);
+        d.act(Action::Settings);
+        d.press(Action::Tab(Tab::Full));
+        d.wait();
+        work(&mut d);
+        d.wait();
+        assert_eq!(seen(&d), [false, true, false], "{what}");
+        assert!(d.hits.panel.is_none() || what.contains("a pin"), "{what}");
+        match what {
+            "region" | "map" => assert!(!d.hits.choices.is_empty(), "{what}"),
+            "pin it" => assert!(d.own().maximized.is_none()),
+            _ => assert!(d.button(Action::PinDone).is_some(), "{what}: its window is open"),
+        }
+        assert_eq!(pin(&d), before + usize::from(what == "add a pin"), "{what}");
+    }
+}
+
+/// A menu of the game ends the settings, and what was open on the full map of their tab goes in the same frame.
+#[test]
+fn a_menu_of_the_game_ends_all_on_the_full_map_of_the_tab() {
+    for pinned in [false, true] {
+        let mut d = Desk::new(PAPER);
+        d.act(Action::Settings);
+        d.press(Action::Tab(Tab::Full));
+        d.wait();
+        if pinned {
+            d.press(Action::TogglePin);
+        }
+        d.act(Action::OpenMenu([900.0, 600.0]));
+        assert!(d.hits.menu.is_some());
+        d.now.menu_open = true;
+        d.frame();
+        assert_eq!((d.hits.panel.is_some(), d.hits.full != Full::Hidden), (false, pinned));
+        d.wait();
+        d.now.menu_open = false;
+        d.wait();
+        assert_eq!(seen(&d), [!pinned, pinned, false], "only a pinned one stays");
+    }
+}
+
 /// The eyes on the page "General" are the switches of the minimap and the compass, and the only ones. The full map has none.
 #[test]
 fn the_eyes_switch_the_minimap_and_the_compass() {

@@ -449,8 +449,11 @@ impl Core {
 
     /// The menu, the panel and the edit mode end with what they are for. So nothing keeps the mouse that nobody can see.
     fn close_what_ended(&mut self, now: &Snapshot) {
-        let (shows, full) = (now.visible && !self.hidden, self.full_visible());
-        let game_menu = now.menu_open && !self.full.pinned();
+        let shows = now.visible && !self.hidden;
+        // First the settings: with them goes the full map that only their tab shows, and what is open on it.
+        self.open.close_what_ended(shows, self.full_visible(), now.menu_open);
+        let full = self.full_visible();
+        let game_menu = now.menu_open && !self.full.pinned() && self.open.only() != Some(Widget::Fullmap);
         if !shows || game_menu || self.menu.as_ref().is_some_and(|m| m.map.is_some() != full) {
             self.menu = None;
         }
@@ -462,7 +465,6 @@ impl Core {
             window.free |= !now.menu_open;
             !full || now.menu_open && window.free
         });
-        self.open.close_what_ended(shows, full, now.menu_open);
     }
 
     fn front(&self) -> Widget {
