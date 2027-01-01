@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,31 +20,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "66e68f739112ac3c669c6f32df650c42ade0a1bd",
+    "edges.geojson": "e86307cbb3e6c2fc7e34c9c6655b11d037d3502a",
+    "features.geojson": "5ab113f5c2376c78f661d2950abff9d86f8153d8",
+    "frame.json": "e5d7e038c9dcef5abfc86f350e12921efdad4596",
+    "trim.json": "bbbd6ad45a0d8f9d8196d12d2ea107b92adf4a2d",
+    "walkable.geojson": "03feb2eb2097800b789be3d7447869d3b39700ca"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "west-tunnel-mouth",
-   "text": "Seen in 3D from (840, 1440) looking west, a closed rock wall stands where the tunnel west of the west hall opens on the map. The walkable floor runs through it. Nothing shows that people can walk through; if they cannot, the mouth near x 802 should be closed. The decor adds nothing there.",
-   "applies_to": {
-    "box": [
-     780,
-     1420,
-     820,
-     1465
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "rock-steps",
-   "text": "The nine tunnel bends with stair lines are steps in the natural rock: the texture shows ridges across the climb there, and 3D views in the northwest tunnel show real treads. The game map does not draw them. The sloping floor between the bends has no such ridges and stays plain.",
    "applies_to": {
     "box": [
      915,
@@ -53,6 +45,8 @@
      875
     ]
    },
+   "id": "rock-steps",
+   "text": "The nine tunnel bends with stair lines are steps in the natural rock: the texture shows ridges across the climb there, and 3D views in the northwest tunnel show real treads. The game map does not draw them. The sloping floor between the bends has no such ridges and stays plain.",
    "for": [
     "reviewer"
    ],
@@ -61,8 +55,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "drop-arrows",
-   "text": "The red arrows in the two big halls point north, from the high south part down to the low north part, about 4 yalm. The game map does not draw this drop.",
    "applies_to": {
     "box": [
      798,
@@ -71,6 +63,8 @@
      1430
     ]
    },
+   "id": "drop-arrows",
+   "text": "The red arrows in the two big halls point north, from the high south part down to the low north part, about 4 yalm. The game map does not draw this drop.",
    "for": [
     "reviewer"
    ],

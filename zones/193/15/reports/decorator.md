@@ -1,14 +1,12 @@
 # Decorator, map 193/15, r0
 
-No remarks and no findings to answer.
+Run for ticket-2026-12-31. No remarks for the decorator and no findings to answer.
 
-- **Water, landmarks, rooms:** none. The brief, the game map and the pictures show none.
-- **Stairs (F-08):** nine flights at the tunnel bends, four in the northwest tunnel, three in the west one, two in the east one. They are steps in the natural rock. The lines are evenly spaced and fanned; they do not follow each ridge.
-- **Drops (E-09):** one red arrow in each big hall, pointing north, down the ledge.
-- **Label:** La Theine Plateau, in two lines right of its arrow, as on the game map. It stands about 65 px higher than printed, to keep clear of a grid line. Its arrow starts at the end of the drawn road.
-- **Rock columns:** left as the cartographer drew them, with no symbol added.
+- **Rock columns:** the cartographer outlined the four that the ticket names. They need nothing from the decor: no symbol, as with the 15 others. The two near the ledge, at (800, 1367) and (1119, 1367), stand clear of the red arrows.
+- **Decor and label:** looked at again on the new floorplan and left as they were. That is nine stair flights at the tunnel bends (F-08), one red arrow north down the ledge in each big hall (E-09), and the exit label La Theine Plateau.
+- **Water, landmarks, rooms:** none, as before. The game map shows none.
+- **Handoff:** the entry on the mouth of the west tunnel is taken out. F001 settled it: people can walk through there, and both ways stay open.
 
 ## Unsure
 
-- Whether people can walk from the west hall into the tunnel west of it: in 3D a rock wall closes its mouth. It is in the handoff.
-- The steps were looked at in 3D in the northwest tunnel only; the other flights rest on the same ridges in the texture and on the height map.
+- In the run of 2026-12-27 the steps were looked at in 3D in the northwest tunnel only. The other flights rest on the same ridges in the texture and on the height map. This was not looked at again.

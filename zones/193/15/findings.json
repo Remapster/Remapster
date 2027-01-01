@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "193/15",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -55,6 +55,62 @@
     "I-14": "rightly empty: the game map has only its title banner here, and the data has no floor; our banner stands at the top left"
    },
    "summary": "The map follows the data and the game map closely: all tunnels, halls, the six passages and the exit are there, open and joined, and the ledges and stair lines are in place. Open for the editors: whether people can walk through the rock at two spots of the west tunnel, and why the climbs to 193/1 have no height tone. Nothing is asked of the three roles."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2027-01-01T04:38Z",
+   "reviewed": {
+    "decor.svg": "c157b17d8ae5549d71e5237f4b3b2c0cb29bfc27",
+    "drawing.svg": "66e68f739112ac3c669c6f32df650c42ade0a1bd",
+    "labels.json": "85163c9c0b970d63014d0096d578673eec4b628b",
+    "map.svg": "8a29f950c6cd61a25fb7465d0d355e8e52ba8efb"
+   },
+   "coverage": {
+    "G-4": "passage to 193/1 at (928,512) open and fading, stairs at the bend, floor lighter up here as it should be; clean",
+    "H-4": "bend with stairs, both walls unbroken, tone darkens down the climb; clean",
+    "K-3": "exit to La Theine Plateau open, sides fade, arrow starts just past the end of the floor; clean",
+    "J-4": "tunnel with both walls unbroken, no line across it; clean",
+    "K-4": "tunnel bend, walls joined, way open; clean",
+    "G-5": "bend with stairs, walls joined at the south-west corner, way open; clean",
+    "H-5": "two tunnels apart from each other as in the data, stairs at the bend; clean",
+    "G-6": "passage to 193/1 at (960,800) open, light and fading; clean",
+    "H-6": "two bends with stairs, tone gets lighter up the climb; clean",
+    "I-5": "crossing chamber open to all three ways; passage to 193/1 at (1184,704) ends apart from the chamber, as on the game map; clean",
+    "J-5": "tunnel to the exit, both walls unbroken; clean",
+    "I-6": "two separate bends with stairs, walls joined; clean",
+    "J-6": "tunnel south, walls joined, way open; clean",
+    "F-7": "north-west corner of the hall, walls joined; clean",
+    "G-7": "hall mouth to the north-east tunnel open; clean",
+    "F-8": "column wall-14 closed with paper inside, west wall unbroken; clean",
+    "G-8": "wall-16 drawn where the ticket asks, floor free between it and the wall; small column at (843,973) has no outline, see the finding on it",
+    "H-7": "small hall, both ways out open, column wall-2 closed with paper inside; clean",
+    "I-7": "tunnel meets the hall, mouth open, walls joined; clean",
+    "H-8": "wall-17 drawn where the ticket asks, clear of the wall; chamber and way kept apart as in the data; column at (1077,1075) has no outline, see the finding at G-8",
+    "I-8": "east wall of the hall unbroken; clean",
+    "J-7": "last bend of the east tunnel with stairs, walls joined; clean",
+    "F-9": "tunnel from the upper hall to the west hall, both mouths open, walls joined; clean",
+    "G-9": "south edge of the hall and of the small chamber, both closed; clean",
+    "F-10": "tunnel opens into the west hall, column wall-15 closed; columns at (825,1290) and (811,1326) have no outline, see the finding at G-8",
+    "G-10": "north and east wall of the west hall unbroken, columns wall-10 and wall-12 closed; clean",
+    "H-9": "passage to 193/1 at (1056,1152) open and fading, column wall-8 closed; clean",
+    "I-9": "tunnel from the middle hall to the east hall, walls joined, way open; clean",
+    "H-10": "north-west part of the east hall, columns wall-7 and wall-4 closed; clean",
+    "I-10": "tunnel opens into the east hall, column wall-1 closed; columns at (1096,1290) and (1109,1326) have no outline, see the finding at G-8",
+    "F-11": "wall-18 drawn where the ticket asks, clear of the wall; mouth of the covered way open as F001 settled; column at (818,1355) has no outline, see the finding at G-8",
+    "G-11": "ledge runs from wall to wall with its red arrow north, columns wall-11 and wall-13 closed; column at (875,1361) has no outline, see the finding at G-8",
+    "F-12": "covered way to 193/14 dashed and open, its southern end closed as the rock there; clean",
+    "G-12": "south wall of the west hall closed, column wall-9 closed; the doubtful floor of the brief is this hall, reached by the covered way from 193/14 (F001); clean",
+    "H-11": "ledge from wall to wall, columns wall-5 and wall-6 closed; column at (1067,1361) has no outline, see the finding at G-8",
+    "I-11": "wall-19 drawn where the ticket asks, clear of the wall; red arrow north over the ledge; passage to 193/2 at (1152,1440) open; column at (1102,1355) has no outline, see the finding at G-8",
+    "H-12": "south wall of the east hall closed, column wall-3 closed; clean",
+    "I-12": "south-east corner joined; clean",
+    "I-14": "the game map has only its title banner here, no ground; rightly empty"
+   },
+   "remarks": {
+    "cartographer:ticket-2026-12-31": "followed"
+   },
+   "summary": "The four rock columns of ticket-2026-12-31 have closed outlines at the right places, clear of the walls, and the older columns are all still there. All tunnels, halls, the six passages and the exit are open and joined, and the climbs to 193/1 now get lighter. One low finding: ten more free columns of nearly the same size as outlined ones have no outline."
   }
  ],
  "findings": [
@@ -111,7 +167,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The climbs to 193/1 have no height tone",
@@ -119,6 +175,43 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The tone group in map.svg is filled now: the floor gets lighter up the climbs, and is clearly lighter at (928, 512), (960, 800) and (1184, 704) than in the halls."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "G-8/a1",
+   "box": [
+    837,
+    968,
+    849,
+    978
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Ten free rock columns of about 10 by 8 px have no outline",
+   "text": "The column at (843, 973) is about 10 by 8 px on the height map, stands free in the hall and has no outline. Nine more like it, about 8 to 10 px across: (825, 1290), (811, 1326), (818, 1355), (875, 1361), (1077, 1075), (1096, 1290), (1109, 1326), (1102, 1355) and (1067, 1361). The map outlines columns whose drawn shape is only about 7 by 6 px, such as wall-12 and wall-14, so a player would take these ten spots for open floor. W-08 asks for a closed outline from about 10 px across, and these lie at that limit, so it is a blemish and not a clear break of the rule. Right would be one closed outline with bare paper inside round each of the ten, as wall-16 has; if an editor answers the handoff more-columns otherwise, that counts. The red arrows stay where they are. The 19 columns already drawn stay. Also in: F-10, F-11, G-11, H-8, H-11, I-10, I-11.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",

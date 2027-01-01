@@ -20,12 +20,34 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "f0e65fa4cf10363082575b869b148f41b4ce61e3",
+    "drawing.svg": "9714c95da883b2c930aa3bead16c01390321a7c9",
+    "edges.geojson": "360d50a9e25310fa6dbbaf1b980eac4c10904090",
+    "features.geojson": "7c4c42d8da9ed4685a215c7cb993b8645931471e",
+    "frame.json": "9f31de5d54dbd8c1ab956d417a08f62b151e2f60",
+    "trim.json": "a4dc0883319e82bc0b75a72e8a62b30368c4d66c",
+    "walkable.geojson": "6ca36eee32d0f0a6a56a5569ee8180db771f3738"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "stepped-slopes",
-   "text": "The bends near the passages have rough natural steps in the rock, with lines across the climb in the texture and risers in the 3D view. By F-08 they are drawn as stairs, eight flights, though the game map shows none and the cartographer calls them a natural slope. If they should stay plain floor, remove every stair-* element.",
    "applies_to": {
     "box": [
      916,
@@ -34,6 +56,8 @@
      1274
     ]
    },
+   "id": "stepped-slopes",
+   "text": "The bends near the passages have rough natural steps in the rock, with lines across the climb in the texture and risers in the 3D view. By F-08 they are drawn as stairs, eight flights, though the game map shows none and the cartographer calls them a natural slope. If they should stay plain floor, remove every stair-* element.",
    "for": [
     "reviewer",
     "cartographer"
@@ -43,8 +67,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-way-arrow-shifted",
-   "text": "The stencil's anchor lies about 14 px south of the ledge, and it is turned 94 degrees instead of 90. The tunnel north of the ledge is only 16 px wide, narrower than the arrow's head; so placed, the head lies mostly on the lower floor in the wider part. The arrow still crosses the ledge from south to north, but its light border pales the walls beside the head, and its tail lies on the faded way of the passage.",
    "applies_to": {
     "box": [
      846,
@@ -53,16 +75,16 @@
      1124
     ]
    },
+   "id": "one-way-arrow-smaller",
+   "text": "The red arrow at the south ledge is now half its full size (E-09, L-06), centred on the ledge and pointing north. Head and light border keep clear of both tunnel walls, which was the matter of F002. The border still fades the ledge where the arrow crosses it, as E-09 wants.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "pool-shores",
-   "text": "The shores of both pools follow the cartographer's cut in the floor, so they are more angular than the walls. The water of the north pool also fills the mouth of the east tunnel: people wade through there, so the way is open.",
    "applies_to": {
     "box": [
      916,
@@ -71,12 +93,14 @@
      922
     ]
    },
+   "id": "pool-shores",
+   "text": "The shores of both pools follow the cartographer's cut in the floor. The middle pool's water and shore were laid anew along the rounded cut (ticket-2026-12-31). The water of the north pool also fills the mouth of the east tunnel: people wade through there, so the way is open.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -94,6 +118,42 @@
    },
    "outputs": {
     "decor.svg": "58a789f9ec603ee629de0c30fbc4bd744dd18fee",
+    "labels.json": "f4dfa0014d43bbc36da7d3d418b8007f1a5ea5dd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f0e65fa4cf10363082575b869b148f41b4ce61e3",
+    "drawing.svg": "785b99c7ef320dd0c0628ce2e8a80c7930b6552c",
+    "edges.geojson": "360d50a9e25310fa6dbbaf1b980eac4c10904090",
+    "features.geojson": "7c4c42d8da9ed4685a215c7cb993b8645931471e",
+    "frame.json": "9f31de5d54dbd8c1ab956d417a08f62b151e2f60",
+    "trim.json": "a4dc0883319e82bc0b75a72e8a62b30368c4d66c",
+    "walkable.geojson": "6ca36eee32d0f0a6a56a5569ee8180db771f3738"
+   },
+   "outputs": {
+    "decor.svg": "42ef3aa46d04113e034a4f4ae935108c9b14f0bb",
+    "labels.json": "f4dfa0014d43bbc36da7d3d418b8007f1a5ea5dd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "f0e65fa4cf10363082575b869b148f41b4ce61e3",
+    "drawing.svg": "9714c95da883b2c930aa3bead16c01390321a7c9",
+    "edges.geojson": "360d50a9e25310fa6dbbaf1b980eac4c10904090",
+    "features.geojson": "7c4c42d8da9ed4685a215c7cb993b8645931471e",
+    "frame.json": "9f31de5d54dbd8c1ab956d417a08f62b151e2f60",
+    "trim.json": "a4dc0883319e82bc0b75a72e8a62b30368c4d66c",
+    "walkable.geojson": "6ca36eee32d0f0a6a56a5569ee8180db771f3738"
+   },
+   "outputs": {
+    "decor.svg": "11acd197c2c6e2747059eedf31d68570c863f7c6",
     "labels.json": "f4dfa0014d43bbc36da7d3d418b8007f1a5ea5dd"
    }
   }

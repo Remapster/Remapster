@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "28cea98bf2d172a34aae5a881ca892637cba4b09",
+    "edges.geojson": "e86307cbb3e6c2fc7e34c9c6655b11d037d3502a",
+    "features.geojson": "5ab113f5c2376c78f661d2950abff9d86f8153d8",
+    "frame.json": "e5d7e038c9dcef5abfc86f350e12921efdad4596",
+    "trim.json": "bbbd6ad45a0d8f9d8196d12d2ea107b92adf4a2d",
+    "walkable.geojson": "03feb2eb2097800b789be3d7447869d3b39700ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "west-tunnel",
-   "text": "The tunnel west of the west hall is a covered way (E-08) on purpose: paper floor, thin dashed sides, both mouths open. The game map does not draw it, and seen from the hall and from the tunnel a rock wall stands across its mouth near x 802, where the east hall has an open hole at the same spot. The walkable floor runs through that rock. Whether people can walk through it is not proven: if they cannot, the tunnel is cut off from the hall on this map.",
    "applies_to": {
     "box": [
      660,
@@ -33,6 +49,8 @@
      1582
     ]
    },
+   "id": "west-tunnel",
+   "text": "The tunnel west of the west hall is a covered way (E-08) on purpose: paper floor, thin dashed sides, both mouths open. The game map does not draw it. Pictures show a rock wall across it near (802, 1440) and (728, 1504), but remy's tester walked through both in the game on 2026-12-28 (F001, accepted): the rock is only picture, and both ways stay open with no line.",
    "for": [
     "decorator",
     "reviewer",
@@ -40,11 +58,9 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "hall-ledges",
-   "text": "The line across each big hall is a ledge of about 4 yalm: high in the south, low in the north, one way only. The game map does not draw it. It needs a red arrow in each hall, pointing north (E-09).",
    "applies_to": {
     "box": [
      798,
@@ -53,6 +69,8 @@
      1390
     ]
    },
+   "id": "hall-ledges",
+   "text": "The line across each big hall is a ledge of about 4 yalm: high in the south, low in the north, one way only. The game map does not draw it. It needs a red arrow in each hall, pointing north (E-09).",
    "for": [
     "decorator",
     "reviewer"
@@ -62,8 +80,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rock-columns",
-   "text": "The 15 small closed outlines in the halls are standing rock columns of 14 to 18 square yalms that people walk round, no holes or pits, so they have no mark. The game map does not draw them; they are over the size in W-08. Smaller rocks are left out.",
    "applies_to": {
     "box": [
      770,
@@ -72,17 +88,17 @@
      1490
     ]
    },
+   "id": "rock-columns",
+   "text": "The 19 small closed outlines in the halls are standing rock columns that people walk round, no holes or pits, so they have no mark. The game map does not draw them. Four came in with ticket-2026-12-31: wall-16 (854,992), wall-17 (1065,1056), wall-18 (800,1367) and wall-19 (1119,1367). Each stands close to the wall on purpose: floor about 3 to 4 yalm wide runs on behind it, so none is joined to the wall.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-overlap",
-   "text": "The game map draws the small chamber across the middle hall and the way beside it, with crossing lines. In the data they lie apart with rock between them, so the drawing keeps them apart.",
    "applies_to": {
     "box": [
      855,
@@ -91,6 +107,8 @@
      1070
     ]
    },
+   "id": "no-overlap",
+   "text": "The game map draws the small chamber across the middle hall and the way beside it, with crossing lines. In the data they lie apart with rock between them, so the drawing keeps them apart.",
    "for": [
     "reviewer"
    ],
@@ -99,8 +117,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-end",
-   "text": "The floor past the zone line to La Theine Plateau ends near y 354, though the data runs on to (1408, 348): only a short piece is wanted there (E-02), and it fades out.",
    "applies_to": {
     "box": [
      1360,
@@ -109,6 +125,8 @@
      392
     ]
    },
+   "id": "exit-end",
+   "text": "The floor past the zone line to La Theine Plateau ends near y 354, though the data runs on to (1408, 348): only a short piece is wanted there (E-02), and it fades out.",
    "for": [
     "decorator",
     "reviewer"
@@ -116,6 +134,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "more-columns",
+   "applies_to": {
+    "box": [
+     806,
+     969,
+     1114,
+     1366
+    ]
+   },
+   "text": "Ten more free columns, 8 to 10 px across and about 21 to 23 square yalm at the foot on the height map, have no outline: (843,973), (1077,1075), (825,1290), (1096,1290), (811,1326), (1109,1326), (818,1355), (1102,1355), (875,1361), (1067,1361). ticket-2026-12-31 does not name them, and they lie at the limit of about 10 px in W-08, so they are left as they were. Should they have one too?",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -132,6 +169,22 @@
    },
    "outputs": {
     "drawing.svg": "792c7f5d957b32372f9a9a68459268a16874ec8e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "28cea98bf2d172a34aae5a881ca892637cba4b09",
+    "edges.geojson": "e86307cbb3e6c2fc7e34c9c6655b11d037d3502a",
+    "features.geojson": "5ab113f5c2376c78f661d2950abff9d86f8153d8",
+    "frame.json": "e5d7e038c9dcef5abfc86f350e12921efdad4596",
+    "trim.json": "bbbd6ad45a0d8f9d8196d12d2ea107b92adf4a2d",
+    "walkable.geojson": "03feb2eb2097800b789be3d7447869d3b39700ca"
+   },
+   "outputs": {
+    "drawing.svg": "66e68f739112ac3c669c6f32df650c42ade0a1bd"
    }
   }
  ]
