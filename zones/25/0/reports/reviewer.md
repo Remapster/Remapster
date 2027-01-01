@@ -1,16 +1,16 @@
 # Review r0 of map 25/0, Misareaux Coast
 
-All 72 cells were looked at. One new finding, low; F007 and F008 are fixed. Nothing sends the map back.
+All 72 cells were looked at. F009 is fixed and there is no new finding. Nothing sends the map back.
 
 ## The ticket
 
-- High hills: 65 `rm-high-hill` stencils stand where the game map has its hills. No `rm-hill` or `rm-mountain` is left.
-- Banner: Tavnazia's stands at full size at (1400,323) to (1824,709), on empty paper, its words between two grid lines. The banner check finds nothing under it.
-- The five new remarks are followed.
+- The name Escha - Ru'Aun stands 12 px farther left, its box at x 723 to 803. The leader starts at (814,638), and about 12 px of it show on land before the bank at (826,637).
+- The dot is still at (896,632), on open floor south of the bridge. The leader check finds nothing wrong.
+- The name is about 7 px clear of the bank, and high-hill-10 below it stays clear.
 
 ## Routes
 
-- Sacrarium (H-4) to the bridge (G-5) and south by G-6 to G-7: open. The light shore at G-5 reads as a place to get into the water. Raised: the leader of Escha - Ru'Aun.
+- Sacrarium (H-4) to the bridge (G-5) and south by G-6 to G-7: open. The light shore at G-5 reads as a place to get into the water. The leader of Escha - Ru'Aun now reads as coming from its name (F009, fixed).
 - G-7 west into the vortex's tunnel: ends open with the data; the name Qufim Island beside it says why.
 - G-7 east by H-6 to I-6 and I-7: open. The light shore at I-6 is clear.
 - I-7 east by J-7 to Lufaise Meadows (K-7): open; the ramps in the ledges show.
@@ -19,7 +19,7 @@ All 72 cells were looked at. One new finding, low; F007 and F008 are fixed. Noth
 - Ledge at D-6 to the two Riverne sites: name and arrow are clear. The covered way behind it ends open with the data, as does the one at F-7; the map does not show that they belong together.
 - G-8 south by H-9 and the tunnel at H-10 to I-10, J-11 and Tavnazian Safehold (K-10): open; the three ramps at J-11 are free of trees.
 - J-11 by K-11 to the beach (L-12): open, ends at the sea.
-- I-11 to the dead end behind door _0p0: I cropped it. The game map draws it openly, so solid sides are right, and it stays open at the data's edge.
+- I-11 to the dead end behind door _0p0: an earlier review cropped it, and it looks the same. The game map draws it openly, so solid sides are right, and it stays open at the data's edge.
 - South lookout (F-11, G-11): its covered way ends open with the data, as the handoff south-lookout says.
 
 ## Checks
