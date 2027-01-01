@@ -38,15 +38,34 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "0243db8eb29c1240e2a071496a2519e6a59193e9",
+    "drawing.svg": "1a965f31b4a984a8d1cc32f5f2b959cb75b2b796",
+    "edges.geojson": "be50516919cb6b93419dfab467063b9141772b3b",
+    "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+    "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+    "trim.json": "7c5057b47a713ba6f5791dd1dfb5b941023dc4e2",
+    "walkable.geojson": "516ec749896eaaefa1e28f1cd0c460f9cccbe8c8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "pillars-drawn",
-   "text": "The eight roped stone pillars are drawn as small paper-coloured blocks, though the game map has none: they are solid, 6 to 10 yalms tall, and frame the way to the gate and the mouth of the north-west tunnel. In the crossing each touching pair is one block with a line between. The two lanterns at the gate are drawn as small circles (F004). The four pillars at the gate stand against the wall and are left out.",
    "applies_to": {
     "feature": "pillar-1"
    },
+   "id": "pillars-drawn",
+   "text": "The eight roped stone pillars are drawn as small paper-coloured blocks, though the game map has none: they are solid, 6 to 10 yalms tall, and frame the way to the gate and the mouth of the north-west tunnel. In the crossing each touching pair is one block with a line between. The two lanterns at the gate are drawn as small circles (F004). The four pillars at the gate stand against the wall and are left out.",
    "for": [
     "reviewer"
    ],
@@ -55,26 +74,24 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-water",
-   "text": "No water is drawn on the dark patch, though the data flags it. The 3D view shows dark gravel and the game map plain ground.",
+   "id": "south-west-pond",
    "applies_to": {
     "box": [
-     804,
-     916,
+     803,
+     918,
      864,
-     992
+     990
     ]
    },
+   "text": "The deep water of the floor data is drawn as a pond (water.pond, rm-f-pond), by remark ticket-2026-12-31 and W-12. This replaces the earlier handoff no-water. The 3D view shows dark gravel and the game map plain ground; by W-12 neither counts here. The pond has no edge line of the decorator's: the cartographer's closed line wall-1 is its edge, and the fill follows its points. The hollow is shallow on the chamber side: the height map has the floor there at -6.9 to -7.1, the brief has the water at -7.0 to -7.4. The brief gives 1.2 yalms under the floor beside it. No arrow: it is a pond, no ledge people drop from.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "no-stairs",
-   "text": "No stairs in the tunnel: the four dark curves across it are single low sills far apart on a ramp, not treads.",
    "applies_to": {
     "box": [
      936,
@@ -83,6 +100,8 @@
      1030
     ]
    },
+   "id": "no-stairs",
+   "text": "No stairs in the tunnel: the four dark curves across it are single low sills far apart on a ramp, not treads.",
    "for": [
     "reviewer"
    ],
@@ -91,8 +110,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-drop-arrows",
-   "text": "The chamber ledges have no one-way arrow. They are 1.1 to 1.5 yalms high with free ends, and people walk round them within the same chamber, so no way works in one direction only.",
    "applies_to": {
     "box": [
      798,
@@ -101,6 +118,8 @@
      994
     ]
    },
+   "id": "no-drop-arrows",
+   "text": "The chamber ledges have no one-way arrow. They are 1.1 to 1.5 yalms high with free ends, and people walk round them within the same chamber, so no way works in one direction only.",
    "for": [
     "reviewer"
    ],
@@ -151,6 +170,24 @@
    },
    "outputs": {
     "decor.svg": "f420e9c0809d5de8d38ba4e5e732e4395b407917",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "0243db8eb29c1240e2a071496a2519e6a59193e9",
+    "drawing.svg": "1a965f31b4a984a8d1cc32f5f2b959cb75b2b796",
+    "edges.geojson": "be50516919cb6b93419dfab467063b9141772b3b",
+    "features.geojson": "8eb1aeef41466d8c5e190a0ba608b16d4971cf4b",
+    "frame.json": "b01c857e4208ac837d4187ec647588982b193247",
+    "trim.json": "7c5057b47a713ba6f5791dd1dfb5b941023dc4e2",
+    "walkable.geojson": "516ec749896eaaefa1e28f1cd0c460f9cccbe8c8"
+   },
+   "outputs": {
+    "decor.svg": "801a0fb7a309a8703d10ca115696ee06c6b4fbe5",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

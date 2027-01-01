@@ -1,14 +1,12 @@
-# Decorator, map 160/4 (Den of Rancor), r1
+# Decorator, map 160/4 (Den of Rancor), r0 of the run for the regeneration ticket
 
-- **F004**: fixed. The two lanterns at the gate are drawn as small circles, as the finding describes them for 160/2.
-
-- **Water**: none. The data flags the dark patch in the south-west of the chamber, but it is gravel in the 3D view and plain ground on the game map.
-- **Landmarks**: the game map draws none.
-- **Decorations**: the eight roped stone pillars, four in the chamber and four in the crossing, as small plain blocks. The game map does not show them. They are solid and help people see where they are.
-- **Stairs**: none. The tunnel is a ramp with a few low sills.
-- **One-way arrows**: none. The ledges in the chamber can be walked round.
-- **Labels**: none. The game map prints only the title, and there are no exits to other zones.
+- **ticket-2026-12-31**: done. The south-west of the chamber (F-7, F-8, G-7, G-8) is a pond now, `water.pond`, filled with `rm-f-pond` along the cartographer's edge `wall-1`. I checked first whether it holds:
+  - The brief lists deep water there, at -7.0 to -7.4, and counts the place as a hollow, 1.2 yalms under the floor beside it.
+  - The 3D view shows a low bank round the dark gravel. By W-12 the gravel, and the plain ground of the game map, say nothing against the water.
+  - The cartographer has cut it out of the floor, and its line is the pond's edge, so I drew no second one.
+- **Handoff**: `south-west-pond` replaces `no-water`. The others still hold.
+- **Everything else** is as it was: the eight stone pillars, the two lanterns, no stairs, no one-way arrows, no labels. The game map prints no name for the pond, so it has none.
 
 Unsure:
-- Whether the game shows water on the dark patch: the data's flag and the pictures disagree.
+- How deep the hollow is. On the chamber side the height map has the floor at -6.9 to -7.1, so the bank there is less than half a yalm high. The 1.2 yalms of the brief probably come from the higher rock on the other sides.
 - Whether the editors want the pillars at all, as the game map leaves them out.
