@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,23 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d3d0c0692b84f07965eaee597e8eddcad65fe46d",
+    "edges.geojson": "01d1d949c4860299f4e97cc9c08f1e4a3f4accb2",
+    "features.geojson": "0e8ac596f873c7644b9c7090fc6424f7d3d8ccd8",
+    "frame.json": "79f347d9f9b9d06ef3a5bdb7ed228d4c7338b4f3",
+    "trim.json": "5603c03dde86730657fd6474a8da86981be12e11",
+    "walkable.geojson": "e76ea88974c9864625fed6bd022e235d371e1db3"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "arena-emblem",
-   "text": "The lines in the middle of the arena are a real low relief in the floor, about 0.1 yalm high, traced from the height map. People walk over it, so it has thin lines and no fill, and is no ledge. There is no game map to compare it with.",
    "applies_to": {
     "box": [
      964,
@@ -34,6 +45,8 @@
      1082
     ]
    },
+   "id": "arena-emblem",
+   "text": "The lines in the middle of the arena are a real low relief in the floor, about 0.1 yalm high, traced from the height map. People walk over it, so it has thin lines and no fill, and is no ledge. There is no game map to compare it with.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +55,6 @@
    "at": "2026-12-31"
   },
   {
-   "id": "gallery-braziers",
-   "text": "Two more braziers stand at (640, 1004) and (640, 1044), in the west only. They are left out on purpose: between the pale outer wall and the full line in front of them there is no room for the symbol without touching a line, and nobody can get to them.",
    "applies_to": {
     "box": [
      630,
@@ -52,6 +63,8 @@
      1054
     ]
    },
+   "id": "gallery-braziers",
+   "text": "Two more braziers stand at (640, 1004) and (640, 1044), in the west only. They are left out on purpose: between the pale outer wall and the full line in front of them there is no room for the symbol without touching a line, and nobody can get to them.",
    "for": [
     "reviewer"
    ],
@@ -60,16 +73,16 @@
    "at": "2026-12-31"
   },
   {
-   "id": "west-way",
-   "text": "The passage at the west door has no label, as passages get none (E-04). That it leads to the Arena (165/101) is the cartographer's reading, not proved by the data. If an editor says it is a closed corridor, the floor needs an end wall there; nothing in the decor depends on it.",
    "applies_to": {
     "box": [
-     472,
-     1012,
-     556,
-     1036
+     436,
+     1010,
+     558,
+     1038
     ]
    },
+   "id": "west-way",
+   "text": "The corridor behind the west door is now closed by a wall at x 440 (ticket-2026-12-31, E-01). The decor adds nothing there on purpose: no label, no arrow and no barrier bar, as the floor does not go on behind the wall. Whether the game carries players from this door into the battle on 165/101 is the cartographer's open question for the editor. If it does, the red dashed line (E-13) comes from the zone's jumps and compose, not from the decor.",
    "for": [
     "reviewer"
    ],
